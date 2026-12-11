@@ -15,6 +15,7 @@ import os, random, sys, uuid
 
 out_dir = sys.argv[1]
 NFILES_PER_DIR = int(os.environ.get("FPD", "100"))
+HOTD = int(os.environ.get("HOTD", "2"))  # ultime HOTD date = calde
 TEAMS, TABLES, DATES = 20, 100, 20
 BLOCK0 = 1073741825
 BS = 134217728
@@ -91,7 +92,7 @@ for t in range(TEAMS):
                     "<mtime>%d</mtime><atime>%d</atime><preferredBlockSize>%d</preferredBlockSize>"
                     "<permission>%s:hadoop:0640</permission><blocks>%s</blocks>\n</inode>\n"
                     % (fid, fname, mt, mt, BS, owner, "".join(blocks)))
-                if d >= DATES - 2:
+                if d >= DATES - HOTD:
                     hot.write("/data/%s/%s/%s/%s\n" % (tname, tbl, dname, fname))
                 nfiles += 1
 files_xml.close(); hot.close()

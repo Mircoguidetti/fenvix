@@ -8,19 +8,20 @@ Byte freddi in due modi indipendenti:
   B = calcolati dal catalogo (fsimage XML) + dimensione degli oggetti dall'istogramma, cold_from_xml.py
 Compressione (stesso cold.bin): zram lz4 vero (kernel, mem_used), lz4/zstd in python.
 Per i metodi in python si aggiunge la stessa spesa di zram misurata con lz4 (mem_used/compr).
-Uso: calc20.py  (legge results/)"""
+Uso: calc20.py  (legge results/; env SNAP, BJSON, PREFIX, BASE per la prova a 8 milioni di file)"""
 import json, os, statistics as st
 G = "/tmp/claude-0/s/867835953231/scratchpad/g2/results"
+E = os.environ.get; SNAP = E("SNAP", "S0_snapshot"); BJ = E("BJSON", "big_xml_B.json"); PRE = E("PREFIX", "C"); BASE = E("BASE", "C0_base")
 MB = 1e6 / 1  # byte -> MB decimali (1e6); RSS da kB -> MB con /1024 (MiB)
 def rss(name):
     rows = [l.split() for l in open(f"{G}/{name}/rss.txt") if len(l.split()) == 5]
     return st.mean(int(r[1]) for r in rows) / 1024 * 1.048576   # MiB -> MB decimali
 def histo(cls):
-    for l in open(f"{G}/S0_snapshot/histo.txt"):
+    for l in open(f"{G}/{SNAP}/histo.txt"):
         p = l.split()
         if len(p) >= 4 and p[3] == cls: return int(p[2]) / int(p[1])
-an = json.load(open(f"{G}/S0_snapshot/analysis.json"))
-B = json.load(open(f"{G}/big_xml_B.json"))
+an = json.load(open(f"{G}/{SNAP}/analysis.json"))
+B = json.load(open(f"{G}/{BJ}"))
 fsz = histo("org.apache.hadoop.hdfs.server.namenode.INodeFile"); dsz = histo("org.apache.hadoop.hdfs.server.namenode.INodeDirectory")
 coldA = {"file": an["cold_bytes"], "file+cartelle": an["cold_bytes"] + an["ext_dir_bytes"]}
 bf = B["cold_files"] * fsz + B["cold_name_bytes"] + B["cold_blockarr_bytes"]
@@ -28,9 +29,9 @@ bd = B["cold_dtdirs"] * dsz + B["cold_dtdir_name_bytes"] + B["cold_dtdir_arrayli
 coldB = {"file": bf, "file+cartelle": bf + bd}
 print(f"INodeFile {fsz:.0f} B, INodeDirectory {dsz:.0f} B (istogramma)")
 for k in coldA: print(f"byte freddi {k}: A={coldA[k]/MB:.1f} MB  B={coldB[k]/MB:.1f} MB  diff={(coldA[k]-coldB[k])/coldA[k]*100:+.3f}%")
-comp = {"file": json.load(open(f"{G}/S0_snapshot/cold.bin.compress.json")),
-        "file+cartelle": json.load(open(f"{G}/S0_snapshot/cold_ext.bin.compress.json"))}
-cfgs = [c for c in sorted(os.listdir(G)) if c.startswith("C") and os.path.exists(f"{G}/{c}/rss.txt")]
+comp = {"file": json.load(open(f"{G}/{SNAP}/cold.bin.compress.json")),
+        "file+cartelle": json.load(open(f"{G}/{SNAP}/cold_ext.bin.compress.json"))}
+cfgs = [c for c in sorted(os.listdir(G)) if c.startswith(PRE) and os.path.exists(f"{G}/{c}/rss.txt")]
 R = {c: rss(c) for c in cfgs}
 print("RSS media (MB):", {c: round(v) for c, v in R.items()})
 out = []
@@ -46,7 +47,7 @@ for k in ("file", "file+cartelle"):
     for m, rf in remain_frac.items():
         for cf in cfgs:
             fa = coldA[k] * (1 - rf) / MB; fb = coldB[k] * (1 - rf) / MB
-            same = fa / R[cf] * 100; vsC0 = (R["C0_base"] - (R[cf] - fa)) / R["C0_base"] * 100
+            same = fa / R[cf] * 100; vsC0 = (R[BASE] - (R[cf] - fa)) / R[BASE] * 100
             out.append(dict(freddi=k, compressione=m, config=cf, liberati_A_MB=round(fa), liberati_B_MB=round(fb),
                             pct_stessa_config_A=round(same, 1), pct_stessa_config_B=round(fb / R[cf] * 100, 1),
                             pct_vs_C0_base=round(vsC0, 1)))
@@ -54,4 +55,4 @@ print(f"{'freddi':14}{'compressione':40}{'config':14}{'lib.A':>7}{'lib.B':>7}{'%
 for o in out:
     print(f"{o['freddi']:14}{o['compressione']:40}{o['config']:14}{o['liberati_A_MB']:7}{o['liberati_B_MB']:7}"
           f"{o['pct_stessa_config_A']:6}{o['pct_stessa_config_B']:6}{o['pct_vs_C0_base']:7}")
-json.dump(dict(rss=R, coldA=coldA, coldB=coldB, righe=out), open(f"{G}/calc20.json", "w"), indent=1)
+json.dump(dict(rss=R, coldA=coldA, coldB=coldB, righe=out), open(f"{G}/calc20_{SNAP}.json", "w"), indent=1)

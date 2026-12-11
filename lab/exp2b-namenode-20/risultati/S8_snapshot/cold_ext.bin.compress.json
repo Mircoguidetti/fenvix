@@ -1,0 +1,20 @@
+{
+ "bytes": 1121310856,
+ "lz4_4k": 368724774,
+ "zstd1_4k": 260725519,
+ "zstd3_4k": 244274749,
+ "zstd3_64k": 179199061,
+ "zstd3_4k_dict_secondhalf_bytes": 560656384,
+ "zstd3_4k_dict_secondhalf": 101310902,
+ "zstd3_4k_nodict_secondhalf": 119375949,
+ "zram_lz4_mem_used": 404189184,
+ "zram_lz4_compr": 397118647,
+ "lz4_4k_ratio": 3.041,
+ "zstd1_4k_ratio": 4.301,
+ "zstd3_4k_ratio": 4.59,
+ "zstd3_64k_ratio": 6.257,
+ "zstd3_4k_dict_secondhalf_ratio": 5.534,
+ "zstd3_4k_nodict_secondhalf_ratio": 4.697,
+ "zram_lz4_mem_used_ratio": 2.774,
+ "zram_lz4_compr_ratio": 2.824
+}

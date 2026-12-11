@@ -4,22 +4,23 @@
 set -u
 NAME=$1; MEAS=$2; RSEC=$3; READS=$4; JOPTS=$5; EXTRA_ENV=${6:-}
 G=/tmp/claude-0/s/867835953231/scratchpad/g2; H=$G/hadoop/hadoop-3.5.0
+IMG=${IMG:-$G/big}; NBLK=${NBLK:-6000000}
 OUT=$G/results/$NAME; mkdir -p $OUT; rm -f $OUT/*
 export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 HADOOP_CONF_DIR=$G/conf
 unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS
 pkill -f proc_namenode; sleep 2
 # immagine pulita
 find $G/nn/current -name 'edits_*' -delete; rm -f $G/nn/current/fsimage_*
-cp $G/big/fsimage_0000000000000000000* $G/nn/current/; echo 0 > $G/nn/current/seen_txid
+cp $IMG/fsimage_0000000000000000000* $G/nn/current/; echo 0 > $G/nn/current/seen_txid
 export HDFS_NAMENODE_OPTS="$JOPTS -Xlog:gc:file=$OUT/gc.log:time,uptime"
 echo "$JOPTS | env: $EXTRA_ENV" > $OUT/config.txt
 ( cd $G && env $EXTRA_ENV setsid nohup $H/bin/hdfs namenode > $OUT/nn.log 2>&1 & )
-for i in $(seq 1 120); do grep -q "NameNode RPC up" $OUT/nn.log 2>/dev/null && break; sleep 2; done
+for i in $(seq 1 600); do grep -q "NameNode RPC up" $OUT/nn.log 2>/dev/null && break; sleep 2; done
 PID=$(pgrep -f proc_namenode | head -1); echo "pid=$PID" >> $OUT/config.txt
 CP=$($H/bin/hadoop classpath --glob)
 WARM=90
 TOTAL=$((WARM + MEAS + 30))
-java -Xmx3g -cp "$G/drv:$CP" NNDriver $G/big/hot_paths.txt 6000000 $RSEC $READS $TOTAL $OUT/driver.txt > $OUT/driver.err 2>&1 &
+java -Xmx3g -cp "$G/drv:$CP" NNDriver $IMG/hot_paths.txt $NBLK $RSEC $READS $TOTAL $OUT/driver.txt > $OUT/driver.err 2>&1 &
 DRV=$!
 # attende READY (primo giro di rapporti) poi riscaldamento
 for i in $(seq 1 600); do grep -q READY $OUT/driver.txt 2>/dev/null && break; sleep 1; done

@@ -99,3 +99,32 @@ Il cliente che oggi gira con la JVM non regolata (C0) e passa al prodotto più l
 4. **Disco virtuale, non NVMe:** i tempi di rilettura su NVMe vero non li ho misurati.
 5. **Scala:** 4 milioni di file e 4 GB di heap. Le NameNode vere sono più grandi. Il fuori heap (circa 420–560 MB) pesa meno a scala grande, quindi la percentuale dovrebbe salire. Non l'ho misurato.
 6. **CPU del GC:** con SoftMax le raccolte minori sono 2,9 volte di più. Il costo in CPU non l'ho misurato.
+
+## Prova dura: 8 milioni di file, 30% caldi (caso Yahoo)
+
+**Come:** stesso metodo, ma con 8.000.000 di file e 12.000.000 di blocchi, Xmx8g. I caldi sono le ultime 6 date su 20, cioè il 30%: è il 70% di file freddi dello studio Yahoo. Script: `queue3.sh`.
+
+| Config (MISURATO) | RSS MiB | Heap | Fuori heap | Errori | Blocchi GC |
+|---|---|---|---|---|---|
+| D0 base | 6038 | 5171 | 848 | 0 | 0 |
+| D6 SoftMax 5000m + ARENA 2 | 5018 | 4293 | 700 | 0 | 0 |
+
+- **Byte freddi** (file + cartelle): 1.121.310.856, con A = B al byte.
+- **Compressione:** zram lz4 2,77; zstd 64 KB 6,26.
+- **Disco:** liberati 1.095.032 kB; rilettura con mediana 20 µs e p99 122 µs.
+
+| Leva (stessa config) | D0 base | **D6 regolata** |
+|---|---|---|
+| zram lz4 | 11,3% | 13,6% |
+| zstd 64 KB nel prodotto | 14,8% | **17,8%** |
+| Disco | 17,7% | **21,3%** |
+
+Il calcolo è rifatto in due modi (calc20.py e il ricalcolo separato), con lo stesso risultato.
+
+**Cosa dice:**
+1. **Nel caso Yahoo il disco resta sopra il 20%** (21,3%). La compressione da sola arriva al 17,8%.
+2. **La scala non aiuta** (MISURATO). Il fuori heap cresce con l'heap: da 563 a 848 MiB. Con lo stesso 30% di file caldi, il catalogo da 4 milioni dà circa 17,9% con zstd (calcolato con il metodo B) e quello da 8 milioni dà 17,8%.
+   - Il fuori heap cresce per i dati del GC: NMT a 4 milioni di file dà "GC committed" 344 MB.
+3. **La strada per portare anche la compressione sopra il 20% nel caso Yahoo:**
+   - I dati del GC per le pagine fredde chiuse potrebbero essere tolti, perché il GC non le visita. È un'ipotesi di progetto, non l'ho verificata.
+   - Oppure una soglia di temperatura più corta di 20 giorni. Non l'ho verificato.

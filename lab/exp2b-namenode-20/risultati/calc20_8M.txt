@@ -1,0 +1,25 @@
+INodeFile 96 B, INodeDirectory 88 B (istogramma)
+byte freddi file: A=1069.3 MB  B=1069.3 MB  diff=+0.000%
+byte freddi file+cartelle: A=1121.3 MB  B=1121.3 MB  diff=+0.000%
+RSS media (MB): {'D0_8M_base': 6332, 'D6_8M_soft5000_arena2': 5262}
+freddi        compressione                            config          lib.A  lib.B    %A    %B  %vsC0
+file          zram lz4 (misurato nel kernel)          D0_8M_base        695    695  11.0  11.0   11.0
+file          zram lz4 (misurato nel kernel)          D6_8M_soft5000_arena2    695    695  13.2  13.2   27.9
+file          zstd1 4KB (+spesa zram)                 D0_8M_base        820    820  13.0  13.0   13.0
+file          zstd1 4KB (+spesa zram)                 D6_8M_soft5000_arena2    820    820  15.6  15.6   29.9
+file          zstd3 4KB (+spesa zram)                 D0_8M_base        836    836  13.2  13.2   13.2
+file          zstd3 4KB (+spesa zram)                 D6_8M_soft5000_arena2    836    836  15.9  15.9   30.1
+file          zstd3 4KB dizionario (+spesa zram)      D0_8M_base        882    882  13.9  13.9   13.9
+file          zstd3 4KB dizionario (+spesa zram)      D6_8M_soft5000_arena2    882    882  16.8  16.8   30.8
+file          zstd3 64KB nel prodotto (+spesa zram)   D0_8M_base        901    901  14.2  14.2   14.2
+file          zstd3 64KB nel prodotto (+spesa zram)   D6_8M_soft5000_arena2    901    901  17.1  17.1   31.1
+file+cartelle zram lz4 (misurato nel kernel)          D0_8M_base        717    717  11.3  11.3   11.3
+file+cartelle zram lz4 (misurato nel kernel)          D6_8M_soft5000_arena2    717    717  13.6  13.6   28.2
+file+cartelle zstd1 4KB (+spesa zram)                 D0_8M_base        856    856  13.5  13.5   13.5
+file+cartelle zstd1 4KB (+spesa zram)                 D6_8M_soft5000_arena2    856    856  16.3  16.3   30.4
+file+cartelle zstd3 4KB (+spesa zram)                 D0_8M_base        873    873  13.8  13.8   13.8
+file+cartelle zstd3 4KB (+spesa zram)                 D6_8M_soft5000_arena2    873    873  16.6  16.6   30.7
+file+cartelle zstd3 4KB dizionario (+spesa zram)      D0_8M_base        915    915  14.5  14.5   14.5
+file+cartelle zstd3 4KB dizionario (+spesa zram)      D6_8M_soft5000_arena2    915    915  17.4  17.4   31.3
+file+cartelle zstd3 64KB nel prodotto (+spesa zram)   D0_8M_base        939    939  14.8  14.8   14.8
+file+cartelle zstd3 64KB nel prodotto (+spesa zram)   D6_8M_soft5000_arena2    939    939  17.8  17.8   31.7

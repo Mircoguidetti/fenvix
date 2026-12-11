@@ -1,0 +1,22 @@
+{
+ "total_live_bytes": 4435265600,
+ "inodefile_size": 96,
+ "inodefiles": 8000000,
+ "dirs": 42022,
+ "hot_files": 2400000,
+ "cold_files": 5600000,
+ "cold_objects": 16800000,
+ "cold_bytes": 1069342856,
+ "cold_inodefile": 537600000,
+ "cold_names": 374942856,
+ "cold_blockarrays": 156800000,
+ "inodefile_klass_consistent": 5600000,
+ "inodefile_klass_other": 0,
+ "array_len_mismatch": 0,
+ "cold_dirs": 28000,
+ "ext_dir_bytes": 51968000,
+ "ext_arraylists_found": 28000,
+ "ext_arrays_found": 28000,
+ "outside_copy": 0,
+ "hprof_subrecords": 58500768
+}

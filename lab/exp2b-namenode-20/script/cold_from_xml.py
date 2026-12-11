@@ -10,7 +10,8 @@ Estensione: cartelle dt= fredde: nome byte[] + ArrayList (32 B) + Object[] con c
 Uscita: JSON con i conteggi. Uso: cold_from_xml.py <fsimage.xml> <out.json>"""
 import json, re, sys
 a8 = lambda x: (x + 7) // 8 * 8
-HOT = ("dt=2026-11-19", "dt=2026-11-20")
+HOTD = int(__import__("os").environ.get("HOTD", "2"))  # ultime HOTD date su 20 = calde
+HOT = tuple("dt=2026-11-%02d" % d for d in range(21 - HOTD, 21))
 rin = re.compile(r"<inode><id>(\d+)</id><type>(FILE|DIRECTORY)</type><name>([^<]*)</name>")
 rdir = re.compile(r"<directory><parent>(\d+)</parent>(.*)</directory>")
 rch = re.compile(r"<child>(\d+)</child>")

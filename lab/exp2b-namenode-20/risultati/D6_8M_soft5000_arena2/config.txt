@@ -1,0 +1,2 @@
+-XX:+UseZGC -XX:+ZGenerational -Xms256m -Xmx8g -XX:ZUncommitDelay=1 -XX:SoftMaxHeapSize=5000m | env: MALLOC_ARENA_MAX=2
+pid=10500

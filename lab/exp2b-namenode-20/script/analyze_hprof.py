@@ -10,7 +10,8 @@ Uso: analyze_hprof.py <snapdir>
 """
 import bisect, json, mmap, re, struct, sys
 d = sys.argv[1]
-HOT_DIRS = {b"dt=2026-11-19", b"dt=2026-11-20"}
+HOTD = int(__import__("os").environ.get("HOTD", "2"))  # ultime HOTD date su 20 = calde
+HOT_DIRS = {("dt=2026-11-%02d" % d).encode() for d in range(21 - HOTD, 21)}
 
 def a8(x): return (x + 7) & ~7
 
