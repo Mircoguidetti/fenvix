@@ -128,3 +128,35 @@ Il calcolo è rifatto in due modi (calc20.py e il ricalcolo separato), con lo st
 3. **La strada per portare anche la compressione sopra il 20% nel caso Yahoo:**
    - I dati del GC per le pagine fredde chiuse potrebbero essere tolti, perché il GC non le visita. È un'ipotesi di progetto, non l'ho verificata.
    - Oppure una soglia di temperatura più corta di 20 giorni. Non l'ho verificato.
+
+## Caso Yahoo anche con la compressione: compressione "per oggetti"
+
+**Idea:** il prodotto conosce gli oggetti freddi, quindi li comprime meglio di zram. Script: `objcomp.py`.
+- Dentro ogni blocco di K oggetti consecutivi mette insieme i campi uguali degli INodeFile (12 colonne da 8 byte) e ci salva le differenze tra un oggetto e il successivo.
+- Separa intestazioni e testi dei nomi, e salva in differenze i riferimenti dei BlockInfo[].
+- Poi applica zstd.
+- Conta anche la tabella dei tipi, che serve per ricostruire l'ordine.
+
+**Verifica:** ogni blocco viene ricostruito dai soli dati compressi e confrontato byte per byte con l'originale. Risultato: 16.407 blocchi su 16.407 identici (K=1024), 4.102 su 4.102 (K=4096).
+
+Byte freddi veri del NameNode da 8 milioni di file, 30% caldi (MISURATO):
+
+| Blocco | zstd normale | Per oggetti, liv. 3 | Per oggetti, liv. 19 |
+|---|---|---|---|
+| 64 KB (K=1024) | 6,46 | 13,37 | 16,35 |
+| 255 KB (K=4096) | 6,44 | 15,18 | **19,04** |
+
+**DRAM liberata, configurazione D6 regolata, caso Yahoo:**
+- **20,1%** (CALCOLO da misure) con i blocchi da 255 KB e livello 19.
+- Il calcolo è rifatto in due modi: `calc_obj.py` dà 20,1%, il ricalcolo in awk dà 20,06%.
+- Restano le cartelle fredde con zstd 6,26 e la spesa di +1,9% misurata con zram.
+- Con i blocchi da 64 KB: 19,9%.
+
+**In più (STIMA dal codice di ZGC 21, non misurata):** togliendo il remembered set dalle pagine fredde chiuse si arriva al 20,7%. Il remembered set sono 2 bitmap da 1 bit ogni 8 byte (`zRememberedSet.cpp`, `to_bit_size = size / oopSize`), cioè il 3,1% delle pagine.
+
+**Costo:** leggere un file freddo richiede di decomprimere il suo blocco da 255 KB. Con zstd 19 ci vogliono 168 µs di mediana (p99 279 µs, misurato in Python con la libreria zstd in C). La ricostruzione degli oggetti non è misurata in C: non l'ho verificato.
+
+**Riassunto caso Yahoo (30% caldi):**
+- disco 21,3%;
+- compressione per oggetti 20,1%;
+- con le mappe del GC, circa 20,7% (stima).
