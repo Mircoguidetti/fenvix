@@ -1,0 +1,64 @@
+initial_report dn=0 ms=1249
+initial_report dn=1 ms=963
+initial_report dn=2 ms=761
+initial_report dn=3 ms=1005
+initial_report dn=4 ms=835
+initial_report dn=5 ms=834
+initial_report dn=6 ms=996
+initial_report dn=7 ms=823
+initial_report dn=8 ms=889
+initial_report dn=9 ms=844
+initial_report dn=10 ms=1011
+initial_report dn=11 ms=827
+initial_report dn=12 ms=968
+initial_report dn=13 ms=863
+initial_report dn=14 ms=604
+initial_report dn=15 ms=627
+initial_report dn=16 ms=683
+initial_report dn=17 ms=674
+initial_report dn=18 ms=758
+initial_report dn=19 ms=701
+READY 1797022873525
+t=1797022883911 reads=5004 readErr=0 reports=0 avgReportMs=0
+t=1797022893911 reads=9841 readErr=0 reports=0 avgReportMs=0
+t=1797022903911 reads=15005 readErr=0 reports=1 avgReportMs=542
+t=1797022913911 reads=19844 readErr=0 reports=1 avgReportMs=542
+t=1797022923911 reads=25005 readErr=0 reports=2 avgReportMs=516
+t=1797022933911 reads=29845 readErr=0 reports=2 avgReportMs=516
+t=1797022943911 reads=35004 readErr=0 reports=3 avgReportMs=506
+t=1797022953911 reads=39845 readErr=0 reports=3 avgReportMs=506
+t=1797022963911 reads=45005 readErr=0 reports=4 avgReportMs=504
+t=1797022973911 reads=49837 readErr=0 reports=4 avgReportMs=504
+t=1797022983911 reads=55005 readErr=0 reports=5 avgReportMs=495
+t=1797022993911 reads=59843 readErr=0 reports=5 avgReportMs=495
+t=1797023003911 reads=65005 readErr=0 reports=6 avgReportMs=497
+t=1797023013911 reads=69841 readErr=0 reports=6 avgReportMs=497
+t=1797023023911 reads=75005 readErr=0 reports=7 avgReportMs=492
+t=1797023033911 reads=79845 readErr=0 reports=7 avgReportMs=492
+t=1797023043911 reads=85004 readErr=0 reports=8 avgReportMs=488
+t=1797023053911 reads=89838 readErr=0 reports=8 avgReportMs=488
+t=1797023063911 reads=95005 readErr=0 reports=9 avgReportMs=489
+t=1797023073911 reads=99841 readErr=0 reports=9 avgReportMs=489
+t=1797023083911 reads=105005 readErr=0 reports=10 avgReportMs=494
+t=1797023093911 reads=109841 readErr=0 reports=10 avgReportMs=494
+t=1797023103911 reads=115005 readErr=0 reports=11 avgReportMs=495
+t=1797023113911 reads=119841 readErr=0 reports=11 avgReportMs=495
+t=1797023123911 reads=125005 readErr=0 reports=12 avgReportMs=499
+t=1797023133911 reads=129839 readErr=0 reports=12 avgReportMs=499
+t=1797023143911 reads=135005 readErr=0 reports=13 avgReportMs=500
+t=1797023153911 reads=139837 readErr=0 reports=13 avgReportMs=500
+t=1797023163911 reads=145004 readErr=0 reports=14 avgReportMs=496
+t=1797023173911 reads=150005 readErr=0 reports=15 avgReportMs=487
+t=1797023183911 reads=155004 readErr=0 reports=15 avgReportMs=487
+t=1797023193911 reads=159844 readErr=0 reports=15 avgReportMs=487
+t=1797023203911 reads=165004 readErr=0 reports=16 avgReportMs=488
+t=1797023213911 reads=169840 readErr=0 reports=16 avgReportMs=488
+t=1797023223911 reads=175003 readErr=0 reports=17 avgReportMs=491
+t=1797023233911 reads=179842 readErr=0 reports=17 avgReportMs=491
+t=1797023243911 reads=185003 readErr=0 reports=18 avgReportMs=494
+t=1797023253911 reads=189844 readErr=0 reports=18 avgReportMs=494
+t=1797023263911 reads=195005 readErr=0 reports=19 avgReportMs=497
+t=1797023273911 reads=199845 readErr=0 reports=19 avgReportMs=497
+t=1797023283911 reads=205004 readErr=0 reports=20 avgReportMs=501
+t=1797023293911 reads=209841 readErr=0 reports=20 avgReportMs=501
+DONE reads=209845 readErr=0 reports=21

@@ -1,0 +1,11 @@
+{
+ "files_total": 4000000,
+ "cold_files": 3600000,
+ "hot_files": 400000,
+ "cold_name_bytes": 241035320,
+ "cold_blockarr_bytes": 100800000,
+ "cold_dtdirs": 36000,
+ "cold_dtdir_name_bytes": 1152000,
+ "cold_dtdir_arraylist_bytes": 1152000,
+ "cold_dtdir_objarr_bytes": 41184000
+}

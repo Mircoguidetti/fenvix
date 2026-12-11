@@ -1,0 +1,7 @@
+C0_base 80 rss 3538 shm 2951 anon 563 maj 20 min 90 reads=259800 readErr=0 reports=25 avgReportMs=502
+C1_soft3000 60 rss 3043 shm 2471 anon 547 maj 22 min 168 reads=209824 readErr=0 reports=20 avgReportMs=497
+C2_soft2750 60 rss 2844 shm 2310 anon 510 maj 22 min 218 reads=209841 readErr=0 reports=20 avgReportMs=501
+C3_soft2500 60 rss 2748 shm 2196 anon 527 maj 22 min 258 reads=209820 readErr=0 reports=20 avgReportMs=504
+C4_arena2 60 rss 3354 shm 2877 anon 451 maj 18 min 90 reads=209840 readErr=0 reports=20 avgReportMs=544
+C5_nmt 24 rss 3445 shm 2858 anon 562 maj 18 min 82 reads=119844 readErr=0 reports=11 avgReportMs=515
+C6_soft2500_arena2 60 rss 2571 shm 2123 anon 423 maj 24 min 262 reads=209833 readErr=0 reports=20 avgReportMs=494

@@ -1,0 +1,75 @@
+INodeFile 96 B, INodeDirectory 88 B (istogramma)
+byte freddi file: A=687.4 MB  B=687.4 MB  diff=+0.000%
+byte freddi file+cartelle: A=734.1 MB  B=734.1 MB  diff=+0.000%
+RSS media (MB): {'C0_base': 3710, 'C1_soft3000': 3191, 'C2_soft2750': 2982, 'C3_soft2500': 2881, 'C4_arena2': 3517, 'C5_nmt': 3612, 'C6_soft2500_arena2': 2696}
+freddi        compressione                            config          lib.A  lib.B    %A    %B  %vsC0
+file          zram lz4 (misurato nel kernel)          C0_base           443    443  11.9  11.9   11.9
+file          zram lz4 (misurato nel kernel)          C1_soft3000       443    443  13.9  13.9   25.9
+file          zram lz4 (misurato nel kernel)          C2_soft2750       443    443  14.9  14.9   31.6
+file          zram lz4 (misurato nel kernel)          C3_soft2500       443    443  15.4  15.4   34.3
+file          zram lz4 (misurato nel kernel)          C4_arena2         443    443  12.6  12.6   17.2
+file          zram lz4 (misurato nel kernel)          C5_nmt            443    443  12.3  12.3   14.6
+file          zram lz4 (misurato nel kernel)          C6_soft2500_arena2    443    443  16.4  16.4   39.3
+file          zstd1 4KB (+spesa zram)                 C0_base           531    531  14.3  14.3   14.3
+file          zstd1 4KB (+spesa zram)                 C1_soft3000       531    531  16.6  16.6   28.3
+file          zstd1 4KB (+spesa zram)                 C2_soft2750       531    531  17.8  17.8   33.9
+file          zstd1 4KB (+spesa zram)                 C3_soft2500       531    531  18.4  18.4   36.6
+file          zstd1 4KB (+spesa zram)                 C4_arena2         531    531  15.1  15.1   19.5
+file          zstd1 4KB (+spesa zram)                 C5_nmt            531    531  14.7  14.7   16.9
+file          zstd1 4KB (+spesa zram)                 C6_soft2500_arena2    531    531  19.7  19.7   41.6
+file          zstd3 4KB (+spesa zram)                 C0_base           541    541  14.6  14.6   14.6
+file          zstd3 4KB (+spesa zram)                 C1_soft3000       541    541  17.0  17.0   28.6
+file          zstd3 4KB (+spesa zram)                 C2_soft2750       541    541  18.2  18.2   34.2
+file          zstd3 4KB (+spesa zram)                 C3_soft2500       541    541  18.8  18.8   36.9
+file          zstd3 4KB (+spesa zram)                 C4_arena2         541    541  15.4  15.4   19.8
+file          zstd3 4KB (+spesa zram)                 C5_nmt            541    541  15.0  15.0   17.2
+file          zstd3 4KB (+spesa zram)                 C6_soft2500_arena2    541    541  20.1  20.1   41.9
+file          zstd3 4KB dizionario (+spesa zram)      C0_base           570    570  15.4  15.4   15.4
+file          zstd3 4KB dizionario (+spesa zram)      C1_soft3000       570    570  17.9  17.9   29.4
+file          zstd3 4KB dizionario (+spesa zram)      C2_soft2750       570    570  19.1  19.1   35.0
+file          zstd3 4KB dizionario (+spesa zram)      C3_soft2500       570    570  19.8  19.8   37.7
+file          zstd3 4KB dizionario (+spesa zram)      C4_arena2         570    570  16.2  16.2   20.6
+file          zstd3 4KB dizionario (+spesa zram)      C5_nmt            570    570  15.8  15.8   18.0
+file          zstd3 4KB dizionario (+spesa zram)      C6_soft2500_arena2    570    570  21.2  21.2   42.7
+file          zstd3 64KB nel prodotto (+spesa zram)   C0_base           582    582  15.7  15.7   15.7
+file          zstd3 64KB nel prodotto (+spesa zram)   C1_soft3000       582    582  18.2  18.2   29.7
+file          zstd3 64KB nel prodotto (+spesa zram)   C2_soft2750       582    582  19.5  19.5   35.3
+file          zstd3 64KB nel prodotto (+spesa zram)   C3_soft2500       582    582  20.2  20.2   38.0
+file          zstd3 64KB nel prodotto (+spesa zram)   C4_arena2         582    582  16.6  16.6   20.9
+file          zstd3 64KB nel prodotto (+spesa zram)   C5_nmt            582    582  16.1  16.1   18.3
+file          zstd3 64KB nel prodotto (+spesa zram)   C6_soft2500_arena2    582    582  21.6  21.6   43.0
+file+cartelle zram lz4 (misurato nel kernel)          C0_base           472    472  12.7  12.7   12.7
+file+cartelle zram lz4 (misurato nel kernel)          C1_soft3000       472    472  14.8  14.8   26.7
+file+cartelle zram lz4 (misurato nel kernel)          C2_soft2750       472    472  15.8  15.8   32.3
+file+cartelle zram lz4 (misurato nel kernel)          C3_soft2500       472    472  16.4  16.4   35.1
+file+cartelle zram lz4 (misurato nel kernel)          C4_arena2         472    472  13.4  13.4   17.9
+file+cartelle zram lz4 (misurato nel kernel)          C5_nmt            472    472  13.1  13.1   15.4
+file+cartelle zram lz4 (misurato nel kernel)          C6_soft2500_arena2    472    472  17.5  17.5   40.1
+file+cartelle zstd1 4KB (+spesa zram)                 C0_base           568    568  15.3  15.3   15.3
+file+cartelle zstd1 4KB (+spesa zram)                 C1_soft3000       568    568  17.8  17.8   29.3
+file+cartelle zstd1 4KB (+spesa zram)                 C2_soft2750       568    568  19.0  19.0   34.9
+file+cartelle zstd1 4KB (+spesa zram)                 C3_soft2500       568    568  19.7  19.7   37.6
+file+cartelle zstd1 4KB (+spesa zram)                 C4_arena2         568    568  16.1  16.1   20.5
+file+cartelle zstd1 4KB (+spesa zram)                 C5_nmt            568    568  15.7  15.7   17.9
+file+cartelle zstd1 4KB (+spesa zram)                 C6_soft2500_arena2    568    568  21.1  21.1   42.7
+file+cartelle zstd3 4KB (+spesa zram)                 C0_base           578    578  15.6  15.6   15.6
+file+cartelle zstd3 4KB (+spesa zram)                 C1_soft3000       578    578  18.1  18.1   29.6
+file+cartelle zstd3 4KB (+spesa zram)                 C2_soft2750       578    578  19.4  19.4   35.2
+file+cartelle zstd3 4KB (+spesa zram)                 C3_soft2500       578    578  20.1  20.1   37.9
+file+cartelle zstd3 4KB (+spesa zram)                 C4_arena2         578    578  16.4  16.4   20.8
+file+cartelle zstd3 4KB (+spesa zram)                 C5_nmt            578    578  16.0  16.0   18.2
+file+cartelle zstd3 4KB (+spesa zram)                 C6_soft2500_arena2    578    578  21.5  21.5   42.9
+file+cartelle zstd3 4KB dizionario (+spesa zram)      C0_base           601    601  16.2  16.2   16.2
+file+cartelle zstd3 4KB dizionario (+spesa zram)      C1_soft3000       601    601  18.8  18.8   30.2
+file+cartelle zstd3 4KB dizionario (+spesa zram)      C2_soft2750       601    601  20.2  20.2   35.8
+file+cartelle zstd3 4KB dizionario (+spesa zram)      C3_soft2500       601    601  20.9  20.9   38.5
+file+cartelle zstd3 4KB dizionario (+spesa zram)      C4_arena2         601    601  17.1  17.1   21.4
+file+cartelle zstd3 4KB dizionario (+spesa zram)      C5_nmt            601    601  16.6  16.6   18.8
+file+cartelle zstd3 4KB dizionario (+spesa zram)      C6_soft2500_arena2    601    601  22.3  22.3   43.5
+file+cartelle zstd3 64KB nel prodotto (+spesa zram)   C0_base           620    620  16.7  16.7   16.7
+file+cartelle zstd3 64KB nel prodotto (+spesa zram)   C1_soft3000       620    620  19.4  19.4   30.7
+file+cartelle zstd3 64KB nel prodotto (+spesa zram)   C2_soft2750       620    620  20.8  20.8   36.3
+file+cartelle zstd3 64KB nel prodotto (+spesa zram)   C3_soft2500       620    620  21.5  21.5   39.1
+file+cartelle zstd3 64KB nel prodotto (+spesa zram)   C4_arena2         620    620  17.6  17.6   21.9
+file+cartelle zstd3 64KB nel prodotto (+spesa zram)   C5_nmt            620    620  17.2  17.2   19.4
+file+cartelle zstd3 64KB nel prodotto (+spesa zram)   C6_soft2500_arena2    620    620  23.0  23.0   44.1

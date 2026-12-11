@@ -1,0 +1,4 @@
+PAGED rssanon_before_kB=671440 rssanon_after_kB=116 swap_after_kB=671324
+cache 0 rss 118784 swap 130646016 swapcached 556789760 inactive_anon 556900352 active_anon 8192  <- cgroup prima del recupero
+cache 0 rss 122880 swap 686755840 swapcached 679936 inactive_anon 786432 active_anon 16384  <- cgroup dopo il recupero (usage prima=558469120 dopo=2207744)
+bytes=687435320 rssanon_before_kB=671440 rssanon_after_kB=116 swap_before_kB=0 swap_after_kB=671324 freed_kB=671324 reread_pages=2622 us_median=39.7 us_p99=84.6 us_max=317.4
