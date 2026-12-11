@@ -1,0 +1,14 @@
+LOADED n=12000000 in 1.6s
+RESULT tag=base3 requests=2400000 p50_us=1 p90_us=2 p99_us=46 p999_us=1777 max_ms=27.3
+WINDOW t=0s p50_us=1 p99_us=26 max_ms=23.9
+WINDOW t=10s p50_us=1 p99_us=16 max_ms=4.7
+WINDOW t=20s p50_us=1 p99_us=100 max_ms=25.3
+WINDOW t=30s p50_us=1 p99_us=30 max_ms=5.4
+WINDOW t=40s p50_us=1 p99_us=28 max_ms=3.2
+WINDOW t=50s p50_us=1 p99_us=69 max_ms=25.0
+WINDOW t=60s p50_us=1 p99_us=72 max_ms=8.2
+WINDOW t=70s p50_us=1 p99_us=53 max_ms=23.7
+WINDOW t=80s p50_us=1 p99_us=47 max_ms=3.3
+WINDOW t=90s p50_us=1 p99_us=41 max_ms=5.2
+WINDOW t=100s p50_us=1 p99_us=71 max_ms=3.9
+WINDOW t=110s p50_us=1 p99_us=170 max_ms=27.3

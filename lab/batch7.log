@@ -1,0 +1,7 @@
+LOADED n=12000000 hot=1200000 coldMB=2075 in 12.8s
+RESULT tag=d70_1 requests=2400000 p50_us=1 p90_us=5 p99_us=545 p999_us=2446 max_ms=30.0
+mem_usage_MB max=2246 avg=2228
+LOADED n=12000000 hot=1200000 coldMB=2075 in 13.9s
+RESULT tag=d50_1 requests=2400000 p50_us=1 p90_us=7 p99_us=963 p999_us=20886 max_ms=149.4
+mem_usage_MB max=1604 avg=1593
+BATCH_DONE

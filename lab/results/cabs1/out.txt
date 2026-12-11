@@ -1,0 +1,14 @@
+LOADED n=12000000 hot=1200000 coldMB=2075 in 11.7s
+RESULT tag=cabs1 requests=2400000 p50_us=1 p90_us=8 p99_us=939 p999_us=5891 max_ms=78.9
+WINDOW t=0s p50_us=1 p99_us=1298 max_ms=4.7
+WINDOW t=10s p50_us=1 p99_us=1421 max_ms=33.7
+WINDOW t=20s p50_us=1 p99_us=846 max_ms=6.8
+WINDOW t=30s p50_us=1 p99_us=1130 max_ms=9.6
+WINDOW t=40s p50_us=1 p99_us=744 max_ms=5.4
+WINDOW t=50s p50_us=1 p99_us=1423 max_ms=78.9
+WINDOW t=60s p50_us=1 p99_us=892 max_ms=27.9
+WINDOW t=70s p50_us=1 p99_us=521 max_ms=5.6
+WINDOW t=80s p50_us=1 p99_us=459 max_ms=3.8
+WINDOW t=90s p50_us=1 p99_us=699 max_ms=10.0
+WINDOW t=100s p50_us=1 p99_us=894 max_ms=29.0
+WINDOW t=110s p50_us=1 p99_us=688 max_ms=5.0

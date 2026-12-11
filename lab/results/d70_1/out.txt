@@ -1,0 +1,19 @@
+LOADED n=12000000 hot=1200000 coldMB=2075 in 12.8s
+RESULT tag=d70_1 requests=2400000 p50_us=1 p90_us=5 p99_us=545 p999_us=2446 max_ms=30.0
+SERVICE hot_read share=77.2% p50_us=0.8 p90_us=1.2 p99_us=6.4 p999_us=20.5 max_ms=29.97
+SERVICE hot_write share=8.6% p50_us=0.5 p90_us=1.4 p99_us=6.7 p999_us=21.3 max_ms=3.83
+SERVICE cold_read share=12.8% p50_us=1.6 p90_us=11.8 p99_us=30.2 p999_us=2049.2 max_ms=7.07
+SERVICE cold_write share=1.4% p50_us=1.1 p90_us=2.0 p99_us=12.5 p999_us=1411.9 max_ms=5.25
+QUEUE p50_us=0.1 p90_us=0.1 p99_us=445.8 p999_us=2349.2 late_over_50us=1.71%
+WINDOW t=0s p50_us=1 p99_us=658 max_ms=7.9
+WINDOW t=10s p50_us=1 p99_us=900 max_ms=27.7
+WINDOW t=20s p50_us=1 p99_us=674 max_ms=6.0
+WINDOW t=30s p50_us=1 p99_us=746 max_ms=6.9
+WINDOW t=40s p50_us=1 p99_us=432 max_ms=5.0
+WINDOW t=50s p50_us=1 p99_us=710 max_ms=15.4
+WINDOW t=60s p50_us=1 p99_us=379 max_ms=3.4
+WINDOW t=70s p50_us=1 p99_us=248 max_ms=3.9
+WINDOW t=80s p50_us=1 p99_us=363 max_ms=6.1
+WINDOW t=90s p50_us=1 p99_us=626 max_ms=30.0
+WINDOW t=100s p50_us=1 p99_us=301 max_ms=4.1
+WINDOW t=110s p50_us=1 p99_us=181 max_ms=7.1

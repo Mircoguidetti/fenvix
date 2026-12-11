@@ -1,0 +1,14 @@
+LOADED n=12000000 in 1.4s
+RESULT tag=nwbase1 requests=2400000 p50_us=1 p90_us=2 p99_us=35 p999_us=1376 max_ms=17.4
+WINDOW t=0s p50_us=1 p99_us=34 max_ms=6.0
+WINDOW t=10s p50_us=1 p99_us=30 max_ms=3.2
+WINDOW t=20s p50_us=1 p99_us=24 max_ms=2.9
+WINDOW t=30s p50_us=1 p99_us=28 max_ms=17.4
+WINDOW t=40s p50_us=1 p99_us=29 max_ms=5.2
+WINDOW t=50s p50_us=1 p99_us=65 max_ms=4.7
+WINDOW t=60s p50_us=1 p99_us=44 max_ms=4.1
+WINDOW t=70s p50_us=1 p99_us=62 max_ms=4.7
+WINDOW t=80s p50_us=1 p99_us=38 max_ms=4.5
+WINDOW t=90s p50_us=1 p99_us=35 max_ms=17.1
+WINDOW t=100s p50_us=1 p99_us=36 max_ms=2.0
+WINDOW t=110s p50_us=1 p99_us=22 max_ms=4.6

@@ -1,0 +1,6 @@
+LOADED n=12000000 in 1.7s
+RESULT tag=smoke requests=800000 p50_us=1 p90_us=2 p99_us=53 p999_us=1884 max_ms=27.8
+WINDOW t=0s p50_us=1 p99_us=39 max_ms=8.6
+WINDOW t=10s p50_us=1 p99_us=31 max_ms=4.6
+WINDOW t=20s p50_us=1 p99_us=164 max_ms=5.1
+WINDOW t=30s p50_us=1 p99_us=63 max_ms=27.8

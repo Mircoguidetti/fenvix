@@ -1,0 +1,28 @@
+LOADED n=12000000 hot=1200000 coldMB=2075 in 13.7s
+RESULT tag=c60_1 requests=2400000 p50_us=1 p90_us=6 p99_us=755 p999_us=2807 max_ms=31.3
+mem_usage_MB max=1925 avg=1901
+LOADED n=12000000 hot=1200000 coldMB=2075 in 13.9s
+RESULT tag=c60_2 requests=2400000 p50_us=1 p90_us=6 p99_us=698 p999_us=2395 max_ms=28.0
+mem_usage_MB max=1925 avg=1901
+LOADED n=12000000 hot=1200000 coldMB=2075 in 11.7s
+RESULT tag=c70_1 requests=2400000 p50_us=1 p90_us=5 p99_us=671 p999_us=2884 max_ms=34.4
+mem_usage_MB max=2246 avg=2216
+LOADED n=12000000 hot=1200000 coldMB=2075 in 10.5s
+RESULT tag=c70_2 requests=2400000 p50_us=1 p90_us=6 p99_us=599 p999_us=2644 max_ms=30.3
+mem_usage_MB max=2246 avg=2231
+LOADED n=12000000 hot=1200000 coldMB=2075 in 9.5s
+RESULT tag=c80_1 requests=2400000 p50_us=1 p90_us=2 p99_us=380 p999_us=2553 max_ms=26.1
+mem_usage_MB max=2567 avg=2549
+LOADED n=12000000 hot=1200000 coldMB=2075 in 11.6s
+RESULT tag=c80_2 requests=2400000 p50_us=1 p90_us=2 p99_us=396 p999_us=2511 max_ms=32.0
+mem_usage_MB max=2567 avg=2548
+LOADED n=12000000 hot=1200000 coldMB=2075 in 12.6s
+RESULT tag=c50v_1 requests=2400000 p50_us=1 p90_us=7 p99_us=857 p999_us=4321 max_ms=75.4
+mem_usage_MB max=1604 avg=1593
+LOADED n=12000000 hot=1200000 coldMB=2075 in 13.8s
+RESULT tag=c50h_1 requests=2400000 p50_us=1 p90_us=7 p99_us=1142 p999_us=4375 max_ms=15.1
+mem_usage_MB max=1604 avg=1514
+LOADED n=12000000 hot=1200000 coldMB=2075 in 15.4s
+RESULT tag=c50h_2 requests=2400000 p50_us=1 p90_us=7 p99_us=1142 p999_us=4753 max_ms=44.3
+mem_usage_MB max=1604 avg=1523
+BATCH_DONE

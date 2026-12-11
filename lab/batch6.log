@@ -1,0 +1,15 @@
+page-cluster=0
+LOADED n=12000000 hot=1200000 coldMB=2075 in 11.8s
+RESULT tag=c70p0_1 requests=2400000 p50_us=1 p90_us=6 p99_us=669 p999_us=3001 max_ms=35.6
+mem_usage_MB max=2246 avg=2230
+LOADED n=12000000 hot=1200000 coldMB=2075 in 11.6s
+RESULT tag=c70p0_2 requests=2400000 p50_us=1 p90_us=5 p99_us=616 p999_us=2550 max_ms=29.4
+mem_usage_MB max=2246 avg=2230
+LOADED n=12000000 hot=1200000 coldMB=2075 in 13.0s
+RESULT tag=c50p0_1 requests=2400000 p50_us=1 p90_us=7 p99_us=824 p999_us=5879 max_ms=56.6
+mem_usage_MB max=1604 avg=1587
+LOADED n=12000000 hot=1200000 coldMB=2075 in 13.4s
+RESULT tag=c50p0_2 requests=2400000 p50_us=1 p90_us=6 p99_us=779 p999_us=2678 max_ms=27.7
+mem_usage_MB max=1604 avg=1593
+restored page-cluster=3
+BATCH_DONE

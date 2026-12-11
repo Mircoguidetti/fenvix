@@ -1,0 +1,16 @@
+LOADED n=12000000 in 5.2s
+RESULT tag=shalf3 requests=2400000 p50_us=1 p90_us=8 p99_us=514 p999_us=5050 max_ms=47.6
+mem_usage_MB max=1700 avg=1687
+LOADED n=12000000 in 1.4s
+RESULT tag=nwbase1 requests=2400000 p50_us=1 p90_us=2 p99_us=35 p999_us=1376 max_ms=17.4
+mem_usage_MB max=3513 avg=3390
+LOADED n=12000000 in 4.8s
+RESULT tag=nwhalf1 requests=2400000 p50_us=1 p90_us=11 p99_us=631 p999_us=6289 max_ms=72.9
+mem_usage_MB max=1700 avg=1684
+LOADED n=12000000 in 5.2s
+RESULT tag=nwhalf2 requests=2400000 p50_us=1 p90_us=10 p99_us=567 p999_us=4257 max_ms=74.9
+mem_usage_MB max=1700 avg=1677
+LOADED n=12000000 in 3.7s
+RESULT tag=q75_2 requests=2400000 p50_us=1 p90_us=9 p99_us=1844 p999_us=19934 max_ms=103.2
+mem_usage_MB max=2550 avg=2530
+BATCH_DONE

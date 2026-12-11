@@ -1,0 +1,4 @@
+pgmajfault 1522533
+total_swap 0
+total_swapcached 0
+total_pgmajfault 1522533

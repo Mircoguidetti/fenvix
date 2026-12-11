@@ -1,0 +1,22 @@
+LOADED n=12000000 in 1.9s
+RESULT tag=base1 requests=2400000 p50_us=1 p90_us=2 p99_us=52 p999_us=2181 max_ms=30.4
+mem_usage_MB max=3470 avg=3407
+LOADED n=12000000 in 1.6s
+RESULT tag=base2 requests=2400000 p50_us=1 p90_us=2 p99_us=67 p999_us=2057 max_ms=28.0
+mem_usage_MB max=3442 avg=3375
+LOADED n=12000000 in 1.6s
+RESULT tag=base3 requests=2400000 p50_us=1 p90_us=2 p99_us=46 p999_us=1777 max_ms=27.3
+mem_usage_MB max=3484 avg=3375
+LOADED n=12000000 in 5.7s
+RESULT tag=half1 requests=2400000 p50_us=1 p90_us=9 p99_us=608 p999_us=55147 max_ms=122.5
+mem_usage_MB max=1700 avg=1682
+LOADED n=12000000 in 5.0s
+RESULT tag=half2 requests=2400000 p50_us=2 p90_us=10 p99_us=785 p999_us=60396 max_ms=157.7
+mem_usage_MB max=1700 avg=1684
+LOADED n=12000000 in 4.8s
+RESULT tag=half3 requests=2400000 p50_us=1 p90_us=10 p99_us=811 p999_us=109517 max_ms=210.8
+mem_usage_MB max=1700 avg=1683
+LOADED n=12000000 in 3.5s
+RESULT tag=q75_1 requests=2400000 p50_us=1 p90_us=9 p99_us=1686 p999_us=30376 max_ms=132.6
+mem_usage_MB max=2550 avg=2531
+BATCH_DONE

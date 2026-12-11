@@ -1,0 +1,15 @@
+[0.006s][info][gc] Using G1
+[5.267s][info][gc] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 397M->395M(5120M) 520.497ms
+[5.820s][info][gc] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 619M->439M(5120M) 132.090ms
+[6.582s][info][gc] GC(2) Pause Young (Normal) (G1 Evacuation Pause) 663M->443M(5120M) 70.798ms
+[7.394s][info][gc] GC(3) Pause Young (Normal) (G1 Evacuation Pause) 699M->443M(5120M) 0.988ms
+[8.342s][info][gc] GC(4) Pause Young (Normal) (G1 Evacuation Pause) 699M->443M(5120M) 1.764ms
+[9.293s][info][gc] GC(5) Pause Young (Normal) (G1 Evacuation Pause) 699M->443M(5120M) 1.900ms
+[10.205s][info][gc] GC(6) Pause Young (Normal) (G1 Evacuation Pause) 699M->443M(5120M) 0.970ms
+[11.164s][info][gc] GC(7) Pause Young (Normal) (G1 Evacuation Pause) 699M->443M(5120M) 1.033ms
+[12.338s][info][gc] GC(8) Pause Young (Normal) (G1 Evacuation Pause) 699M->443M(5120M) 0.911ms
+[13.175s][info][gc] GC(9) Pause Young (Normal) (G1 Evacuation Pause) 699M->443M(5120M) 0.897ms
+[47.999s][info][gc] GC(10) Pause Young (Normal) (G1 Evacuation Pause) 763M->464M(5120M) 20.528ms
+[91.680s][info][gc] GC(11) Pause Young (Normal) (G1 Evacuation Pause) 712M->470M(5120M) 10.910ms
+[134.728s][info][gc] GC(12) Pause Young (Normal) (G1 Evacuation Pause) 714M->475M(5120M) 11.167ms
+[154.486s][info][gc] GC(13) Pause Young (Normal) (G1 Evacuation Pause) 795M->396M(5120M) 74.181ms

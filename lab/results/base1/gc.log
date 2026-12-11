@@ -1,0 +1,24 @@
+[0.023s][info][gc] Using G1
+[0.310s][info][gc] GC(0) Pause Young (Normal) (G1 Evacuation Pause) 305M->299M(5120M) 60.074ms
+[0.416s][info][gc] GC(1) Pause Young (Normal) (G1 Evacuation Pause) 523M->525M(5120M) 61.536ms
+[0.512s][info][gc] GC(2) Pause Young (Normal) (G1 Evacuation Pause) 749M->753M(5120M) 58.640ms
+[0.604s][info][gc] GC(3) Pause Young (Normal) (G1 Evacuation Pause) 977M->981M(5120M) 58.082ms
+[0.699s][info][gc] GC(4) Pause Young (Normal) (G1 Evacuation Pause) 1205M->1211M(5120M) 55.468ms
+[0.801s][info][gc] GC(5) Pause Young (Normal) (G1 Evacuation Pause) 1435M->1437M(5120M) 61.435ms
+[0.894s][info][gc] GC(6) Pause Young (Normal) (G1 Evacuation Pause) 1661M->1665M(5120M) 57.890ms
+[0.998s][info][gc] GC(7) Pause Young (Normal) (G1 Evacuation Pause) 1889M->1893M(5120M) 67.922ms
+[1.100s][info][gc] GC(8) Pause Young (Normal) (G1 Evacuation Pause) 2117M->2121M(5120M) 64.556ms
+[1.201s][info][gc] GC(9) Pause Young (Normal) (G1 Evacuation Pause) 2345M->2349M(5120M) 64.515ms
+[1.297s][info][gc] GC(10) Pause Young (Concurrent Start) (G1 Evacuation Pause) 2573M->2577M(5120M) 60.124ms
+[1.297s][info][gc] GC(11) Concurrent Mark Cycle
+[1.413s][info][gc] GC(12) Pause Young (Normal) (G1 Evacuation Pause) 2801M->2807M(5120M) 72.734ms
+[2.624s][info][gc] GC(11) Pause Remark 3089M->3089M(5120M) 0.845ms
+[3.888s][info][gc] GC(11) Pause Cleanup 3097M->3097M(5120M) 0.339ms
+[3.946s][info][gc] GC(11) Concurrent Mark Cycle 2649.787ms
+[12.218s][info][gc] GC(13) Pause Young (Prepare Mixed) (G1 Evacuation Pause) 3143M->3087M(5120M) 55.043ms
+[51.868s][info][gc] GC(14) Pause Young (Mixed) (G1 Evacuation Pause) 3311M->3099M(5120M) 19.941ms
+[94.907s][info][gc] GC(15) Pause Young (Mixed) (G1 Evacuation Pause) 3343M->3102M(5120M) 18.214ms
+[136.784s][info][gc] GC(16) Pause Young (Mixed) (G1 Evacuation Pause) 3338M->3112M(5120M) 27.065ms
+[142.199s][info][gc] GC(17) Pause Young (Concurrent Start) (G1 Humongous Allocation) 3144M->3114M(5120M) 25.961ms
+[142.199s][info][gc] GC(18) Concurrent Mark Cycle
+[142.579s][info][gc] GC(18) Concurrent Mark Cycle 379.849ms

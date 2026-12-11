@@ -1,0 +1,3 @@
+pswpin 288508
+pswpout 557917
+pgmajfault 831476

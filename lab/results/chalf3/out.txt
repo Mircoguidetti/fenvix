@@ -1,0 +1,14 @@
+LOADED n=12000000 hot=1200000 coldMB=2075 in 15.7s
+RESULT tag=chalf3 requests=2400000 p50_us=1 p90_us=6 p99_us=737 p999_us=3540 max_ms=74.1
+WINDOW t=0s p50_us=1 p99_us=1413 max_ms=74.1
+WINDOW t=10s p50_us=1 p99_us=1169 max_ms=29.0
+WINDOW t=20s p50_us=1 p99_us=819 max_ms=10.7
+WINDOW t=30s p50_us=1 p99_us=742 max_ms=3.7
+WINDOW t=40s p50_us=1 p99_us=560 max_ms=4.2
+WINDOW t=50s p50_us=1 p99_us=813 max_ms=15.9
+WINDOW t=60s p50_us=1 p99_us=606 max_ms=5.0
+WINDOW t=70s p50_us=1 p99_us=520 max_ms=4.8
+WINDOW t=80s p50_us=1 p99_us=609 max_ms=4.7
+WINDOW t=90s p50_us=1 p99_us=582 max_ms=10.4
+WINDOW t=100s p50_us=1 p99_us=534 max_ms=17.4
+WINDOW t=110s p50_us=1 p99_us=281 max_ms=4.0
