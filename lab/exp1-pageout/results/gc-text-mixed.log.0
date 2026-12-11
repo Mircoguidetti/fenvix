@@ -1,0 +1,21 @@
+[0.113s][info][gc] Using The Z Garbage Collector
+[0.690s][info][gc] GC(0) Major Collection (Warmup)
+[0.752s][info][gc] GC(0) Major Collection (Warmup) 104M(10%)->92M(9%) 0.062s
+[0.934s][info][gc] GC(1) Major Collection (Warmup)
+[1.033s][info][gc] GC(1) Major Collection (Warmup) 208M(20%)->136M(13%) 0.099s
+[1.204s][info][gc] GC(2) Major Collection (Warmup)
+[1.379s][info][gc] GC(3) Minor Collection (Allocation Rate)
+[1.557s][info][gc] GC(3) Minor Collection (Allocation Rate) 320M(31%)->398M(39%) 0.179s
+[1.592s][info][gc] GC(4) Minor Collection (Allocation Rate)
+[1.746s][info][gc] GC(4) Minor Collection (Allocation Rate) 466M(46%)->440M(43%) 0.154s
+[1.746s][info][gc] GC(2) Major Collection (Warmup) 310M(30%)->440M(43%) 0.542s
+[1.746s][info][gc] GC(5) Minor Collection (Allocation Rate)
+[1.964s][info][gc] GC(5) Minor Collection (Allocation Rate) 440M(43%)->526M(51%) 0.218s
+[1.964s][info][gc] GC(6) Major Collection (Allocation Rate)
+[2.097s][info][gc] GC(7) Minor Collection (Allocation Rate)
+[2.203s][info][gc] GC(7) Minor Collection (Allocation Rate) 288M(28%)->286M(28%) 0.107s
+[2.231s][info][gc] GC(6) Major Collection (Allocation Rate) 526M(51%)->280M(27%) 0.266s
+[2.231s][info][gc] GC(8) Major Collection (System.gc())
+[2.408s][info][gc] GC(8) Major Collection (System.gc()) 280M(27%)->276M(27%) 0.178s
+[15.979s][info][gc] GC(9) Major Collection (Diagnostic Command)
+[16.204s][info][gc] GC(9) Major Collection (Diagnostic Command) 282M(28%)->276M(27%) 0.224s

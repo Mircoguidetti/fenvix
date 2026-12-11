@@ -1,0 +1,185 @@
+{
+ "records": 12000000,
+ "hot": "0.10",
+ "heap": "6g",
+ "zram": "lzo-rle lzo [lz4]",
+ "runs": [
+  {
+   "kind": "random",
+   "placement": "mixed",
+   "ready": "READY pid=2272 records=12000000 hot=1200000 payloadMB=2512",
+   "phases": [
+    {
+     "phase": "A_caricato",
+     "heapResidentMB": 3208,
+     "anonMB": 250,
+     "swappedMB": 0,
+     "zramOrigMB": 0,
+     "zramComprMB": 0,
+     "zramUsedMB": 0,
+     "netDramMB": 3459,
+     "systemDeltaMB": 3533,
+     "majflt": 320
+    },
+    {
+     "phase": "B_dopo_pageout",
+     "heapResidentMB": 0,
+     "anonMB": 250,
+     "swappedMB": 3208,
+     "zramOrigMB": 3208,
+     "zramComprMB": 3046,
+     "zramUsedMB": 3057,
+     "netDramMB": 3307,
+     "systemDeltaMB": 3436,
+     "majflt": 320
+    },
+    {
+     "phase": "C_dopo_letture_calde",
+     "heapResidentMB": 2575,
+     "anonMB": 250,
+     "swappedMB": 633,
+     "zramOrigMB": 633,
+     "zramComprMB": 608,
+     "zramUsedMB": 1172,
+     "netDramMB": 3998,
+     "systemDeltaMB": 4123,
+     "majflt": 659569
+    },
+    {
+     "phase": "D_dopo_gc_completo",
+     "heapResidentMB": 3208,
+     "anonMB": 251,
+     "swappedMB": 0,
+     "zramOrigMB": 0,
+     "zramComprMB": 0,
+     "zramUsedMB": 0,
+     "netDramMB": 3459,
+     "systemDeltaMB": 3547,
+     "majflt": 821415
+    }
+   ],
+   "pageout": "PAGEOUT ranges=2 mappedMB=3214 advisedMB=3213",
+   "pageoutSecs": 9.54,
+   "hot": "HOTDONE reads=85310000 sink=0",
+   "gcSecs": 2.77
+  },
+  {
+   "kind": "text",
+   "placement": "mixed",
+   "ready": "READY pid=2326 records=12000000 hot=1200000 payloadMB=2226",
+   "phases": [
+    {
+     "phase": "A_caricato",
+     "heapResidentMB": 2920,
+     "anonMB": 389,
+     "swappedMB": 0,
+     "zramOrigMB": 0,
+     "zramComprMB": 0,
+     "zramUsedMB": 0,
+     "netDramMB": 3309,
+     "systemDeltaMB": 3393,
+     "majflt": 332
+    },
+    {
+     "phase": "B_dopo_pageout",
+     "heapResidentMB": 2,
+     "anonMB": 389,
+     "swappedMB": 2917,
+     "zramOrigMB": 2917,
+     "zramComprMB": 1495,
+     "zramUsedMB": 1558,
+     "netDramMB": 1949,
+     "systemDeltaMB": 2052,
+     "majflt": 332
+    },
+    {
+     "phase": "C_dopo_letture_calde",
+     "heapResidentMB": 2425,
+     "anonMB": 389,
+     "swappedMB": 494,
+     "zramOrigMB": 494,
+     "zramComprMB": 251,
+     "zramUsedMB": 1412,
+     "netDramMB": 4227,
+     "systemDeltaMB": 4329,
+     "majflt": 620735
+    },
+    {
+     "phase": "D_dopo_gc_completo",
+     "heapResidentMB": 2913,
+     "anonMB": 389,
+     "swappedMB": 1,
+     "zramOrigMB": 1,
+     "zramComprMB": 0,
+     "zramUsedMB": 1,
+     "netDramMB": 3304,
+     "systemDeltaMB": 3413,
+     "majflt": 745734
+    }
+   ],
+   "pageout": "PAGEOUT ranges=595 mappedMB=2922 advisedMB=2919",
+   "pageoutSecs": 10.96,
+   "hot": "HOTDONE reads=87450000 sink=1",
+   "gcSecs": 2.81
+  },
+  {
+   "kind": "zeros",
+   "placement": "mixed",
+   "ready": "READY pid=2380 records=12000000 hot=1200000 payloadMB=2511",
+   "phases": [
+    {
+     "phase": "A_caricato",
+     "heapResidentMB": 3208,
+     "anonMB": 317,
+     "swappedMB": 0,
+     "zramOrigMB": 0,
+     "zramComprMB": 0,
+     "zramUsedMB": 0,
+     "netDramMB": 3525,
+     "systemDeltaMB": 3606,
+     "majflt": 322
+    },
+    {
+     "phase": "B_dopo_pageout",
+     "heapResidentMB": 0,
+     "anonMB": 317,
+     "swappedMB": 3208,
+     "zramOrigMB": 3208,
+     "zramComprMB": 359,
+     "zramUsedMB": 373,
+     "netDramMB": 691,
+     "systemDeltaMB": 783,
+     "majflt": 322
+    },
+    {
+     "phase": "C_dopo_letture_calde",
+     "heapResidentMB": 2574,
+     "anonMB": 318,
+     "swappedMB": 633,
+     "zramOrigMB": 633,
+     "zramComprMB": 60,
+     "zramUsedMB": 311,
+     "netDramMB": 3204,
+     "systemDeltaMB": 3295,
+     "majflt": 659308
+    },
+    {
+     "phase": "D_dopo_gc_completo",
+     "heapResidentMB": 3206,
+     "anonMB": 318,
+     "swappedMB": 0,
+     "zramOrigMB": 0,
+     "zramComprMB": 0,
+     "zramUsedMB": 0,
+     "netDramMB": 3524,
+     "systemDeltaMB": 3638,
+     "majflt": 821274
+    }
+   ],
+   "pageout": "PAGEOUT ranges=1 mappedMB=3216 advisedMB=3215",
+   "pageoutSecs": 4.91,
+   "hot": "HOTDONE reads=79570000 sink=0",
+   "gcSecs": 3.05
+  }
+ ]
+}

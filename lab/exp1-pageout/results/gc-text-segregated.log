@@ -1,0 +1,1185 @@
+[0.018s][info][gc,init] Initializing The Z Garbage Collector
+[0.018s][info][gc,init] Version: 21.0.13.1+2-1-24.04.1-Ubuntu (release)
+[0.018s][info][gc,init] NUMA Support: Disabled
+[0.018s][info][gc,init] CPUs: 4 total, 4 available
+[0.018s][info][gc,init] Memory: 13674M
+[0.018s][info][gc,init] Large Page Support: Disabled
+[0.018s][info][gc,init] Address Space Type: Contiguous/Unrestricted/Complete
+[0.018s][info][gc,init] Address Space Size: 98304M
+[0.018s][info][gc,init] Heap Backing File: /memfd:java_heap
+[0.018s][info][gc,init] Heap Backing Filesystem: tmpfs (0x1021994)
+[0.019s][info][gc,init] Min Capacity: 256M
+[0.019s][info][gc,init] Initial Capacity: 256M
+[0.019s][info][gc,init] Max Capacity: 6144M
+[0.019s][info][gc,init] Soft Max Capacity: 6144M
+[0.019s][info][gc,init] Medium Page Size: 32M
+[0.019s][info][gc,init] Pre-touch: Disabled
+[0.019s][info][gc,init] Available space on backing filesystem: N/A
+[0.019s][info][gc,init] Uncommit: Enabled
+[0.019s][info][gc,init] Uncommit Delay: 1s
+[0.020s][info][gc,init] GC Workers for Old Generation: 1 (dynamic)
+[0.020s][info][gc,init] GC Workers for Young Generation: 1 (dynamic)
+[0.056s][info][gc,init] GC Workers Max: 1 (dynamic)
+[0.057s][info][gc,init] Runtime Workers: 3
+[0.057s][info][gc     ] Using The Z Garbage Collector
+[0.069s][info][gc,metaspace] CDS archive(s) mapped at: [0x00007f84d3000000-0x00007f84d3c9e000-0x00007f84d3c9e000), size 13230080, SharedBaseAddress: 0x00007f84d3000000, ArchiveRelocationMode: 1.
+[0.069s][info][gc,metaspace] Compressed class space mapped at: 0x00007f84d4000000-0x00007f8514000000, reserved size: 1073741824
+[0.069s][info][gc,metaspace] Narrow klass base: 0x00007f84d3000000, Narrow klass shift: 0, Narrow klass range: 0x100000000
+[0.978s][info][gc          ] GC(0) Major Collection (Warmup)
+[0.978s][info][gc,task     ] GC(0) Using 1 Workers for Young Generation
+[0.978s][info][gc,task     ] GC(0) Using 1 Workers for Old Generation
+[0.978s][info][gc,phases   ] GC(0) Y: Young Generation
+[0.979s][info][gc,phases   ] GC(0) Y: Pause Mark Start (Major) 0.024ms
+[1.120s][info][gc,phases   ] GC(0) Y: Concurrent Mark 141.212ms
+[1.120s][info][gc,phases   ] GC(0) Y: Pause Mark End 0.022ms
+[1.120s][info][gc,phases   ] GC(0) Y: Concurrent Mark Free 0.002ms
+[1.120s][info][gc,phases   ] GC(0) Y: Concurrent Reset Relocation Set 0.001ms
+[1.123s][info][gc,reloc    ] GC(0) Y: Using tenuring threshold: 1 (Computed)
+[1.133s][info][gc,phases   ] GC(0) Y: Concurrent Select Relocation Set 12.174ms
+[1.133s][info][gc,phases   ] GC(0) Y: Pause Relocate Start 0.017ms
+[1.230s][info][gc,phases   ] GC(0) Y: Concurrent Relocate 97.283ms
+[1.230s][info][gc,alloc    ] GC(0) Y:                         Mark Start        Mark End      Relocate Start    Relocate End   
+[1.230s][info][gc,alloc    ] GC(0) Y: Allocation Stalls:          0                0                0                0         
+[1.231s][info][gc,load     ] GC(0) Y: Load: 1.01 (25%) / 0.56 (14%) / 0.24 (6%)
+[1.231s][info][gc,mmu      ] GC(0) Y: MMU: 2ms/98.8%, 5ms/99.5%, 10ms/99.8%, 20ms/99.8%, 50ms/99.9%, 100ms/100.0%
+[1.231s][info][gc,marking  ] GC(0) Y: Mark: 1 stripe(s), 2 proactive flush(es), 1 terminate flush(es), 0 completion(s), 0 continuation(s) 
+[1.231s][info][gc,marking  ] GC(0) Y: Mark Stack Usage: 32M
+[1.231s][info][gc,nmethod  ] GC(0) Y: NMethods: 411 registered, 0 unregistered
+[1.231s][info][gc,metaspace] GC(0) Y: Metaspace: 0M used, 0M committed, 1088M reserved
+[1.231s][info][gc,reloc    ] GC(0) Y:                        Candidates     Selected     In-Place         Size        Empty    Relocated 
+[1.231s][info][gc,reloc    ] GC(0) Y: Small Pages:                  260          216            0         520M           0M          63M 
+[1.231s][info][gc,reloc    ] GC(0) Y: Medium Pages:                   0            0            0           0M           0M           0M 
+[1.231s][info][gc,reloc    ] GC(0) Y: Large Pages:                    2            0            0          98M           0M           0M 
+[1.231s][info][gc,reloc    ] GC(0) Y: Forwarding Usage: 16M
+[1.231s][info][gc,reloc    ] GC(0) Y: Age Table:
+[1.231s][info][gc,reloc    ] GC(0) Y:                    Live             Garbage             Small              Medium             Large        
+[1.231s][info][gc,reloc    ] GC(0) Y: Eden             174M (3%)          443M (7%)         260 / 216            0 / 0              2 / 0        
+[1.231s][info][gc,heap     ] GC(0) Y: Min Capacity: 256M(4%)
+[1.231s][info][gc,heap     ] GC(0) Y: Max Capacity: 6144M(100%)
+[1.231s][info][gc,heap     ] GC(0) Y: Soft Max Capacity: 6144M(100%)
+[1.231s][info][gc,heap     ] GC(0) Y: Heap Statistics:
+[1.231s][info][gc,heap     ] GC(0) Y:                Mark Start          Mark End        Relocate Start      Relocate End           High               Low         
+[1.231s][info][gc,heap     ] GC(0) Y:  Capacity:      618M (10%)         758M (12%)         768M (12%)         772M (13%)         772M (13%)         618M (10%)    
+[1.231s][info][gc,heap     ] GC(0) Y:      Free:     5526M (90%)        5386M (88%)        5376M (88%)        5640M (92%)        5642M (92%)        5372M (87%)    
+[1.231s][info][gc,heap     ] GC(0) Y:      Used:      618M (10%)         758M (12%)         768M (12%)         504M (8%)          772M (13%)         502M (8%)     
+[1.231s][info][gc,heap     ] GC(0) Y: Young Generation Statistics:
+[1.231s][info][gc,heap     ] GC(0) Y:                Mark Start          Mark End        Relocate Start      Relocate End    
+[1.231s][info][gc,heap     ] GC(0) Y:      Used:      618M (10%)         758M (12%)         768M (12%)         504M (8%)     
+[1.231s][info][gc,heap     ] GC(0) Y:      Live:         -               174M (3%)          174M (3%)          174M (3%)     
+[1.231s][info][gc,heap     ] GC(0) Y:   Garbage:         -               443M (7%)          443M (7%)            0M (0%)     
+[1.231s][info][gc,heap     ] GC(0) Y: Allocated:         -               140M (2%)          150M (2%)          329M (5%)     
+[1.231s][info][gc,heap     ] GC(0) Y: Reclaimed:         -                  -                 0M (0%)          443M (7%)     
+[1.231s][info][gc,heap     ] GC(0) Y:  Promoted:         -                  -                 0M (0%)            0M (0%)     
+[1.231s][info][gc,heap     ] GC(0) Y: Compacted:         -                  -                  -                76M (1%)     
+[1.231s][info][gc,phases   ] GC(0) Y: Young Generation 618M(10%)->504M(8%) 0.253s
+[1.231s][info][gc,phases   ] GC(0) O: Old Generation
+[1.232s][info][gc,phases   ] GC(0) O: Concurrent Mark 0.956ms
+[1.232s][info][gc,phases   ] GC(0) O: Pause Mark End 0.020ms
+[1.232s][info][gc,phases   ] GC(0) O: Concurrent Mark Free 0.073ms
+[1.234s][info][gc,phases   ] GC(0) O: Concurrent Process Non-Strong 1.850ms
+[1.234s][info][gc,phases   ] GC(0) O: Concurrent Reset Relocation Set 0.001ms
+[1.235s][info][gc,phases   ] GC(0) O: Concurrent Select Relocation Set 1.254ms
+[1.235s][info][gc,task     ] GC(0) O: Using 1 Workers for Old Generation
+[1.258s][info][gc,task     ] GC(0) O: Using 1 Workers for Old Generation
+[1.258s][info][gc,phases   ] GC(0) O: Concurrent Remap Roots 23.357ms
+[1.259s][info][gc,phases   ] GC(0) O: Pause Relocate Start 0.023ms
+[1.259s][info][gc,phases   ] GC(0) O: Concurrent Relocate 0.108ms
+[1.259s][info][gc,alloc    ] GC(0) O:                         Mark Start        Mark End      Relocate Start    Relocate End   
+[1.259s][info][gc,alloc    ] GC(0) O: Allocation Stalls:          0                0                0                0         
+[1.259s][info][gc,load     ] GC(0) O: Load: 1.01 (25%) / 0.56 (14%) / 0.24 (6%)
+[1.259s][info][gc,mmu      ] GC(0) O: MMU: 2ms/98.8%, 5ms/99.5%, 10ms/99.8%, 20ms/99.8%, 50ms/99.9%, 100ms/100.0%
+[1.259s][info][gc,marking  ] GC(0) O: Mark: 1 stripe(s), 1 proactive flush(es), 1 terminate flush(es), 0 completion(s), 0 continuation(s) 
+[1.259s][info][gc,marking  ] GC(0) O: Mark Stack Usage: 0M
+[1.259s][info][gc,nmethod  ] GC(0) O: NMethods: 297 registered, 114 unregistered
+[1.259s][info][gc,metaspace] GC(0) O: Metaspace: 0M used, 0M committed, 1088M reserved
+[1.259s][info][gc,ref      ] GC(0) O:                       Encountered   Discovered     Enqueued 
+[1.259s][info][gc,ref      ] GC(0) O: Soft References:               75            0            0 
+[1.259s][info][gc,ref      ] GC(0) O: Weak References:              147            0            0 
+[1.259s][info][gc,ref      ] GC(0) O: Final References:               0            0            0 
+[1.259s][info][gc,ref      ] GC(0) O: Phantom References:             1            0            0 
+[1.259s][info][gc,heap     ] GC(0) O: Min Capacity: 256M(4%)
+[1.259s][info][gc,heap     ] GC(0) O: Max Capacity: 6144M(100%)
+[1.259s][info][gc,heap     ] GC(0) O: Soft Max Capacity: 6144M(100%)
+[1.259s][info][gc,heap     ] GC(0) O: Heap Statistics:
+[1.259s][info][gc,heap     ] GC(0) O:                Mark Start          Mark End        Relocate Start      Relocate End           High               Low         
+[1.259s][info][gc,heap     ] GC(0) O:  Capacity:      618M (10%)         772M (13%)         772M (13%)         772M (13%)         772M (13%)         618M (10%)    
+[1.259s][info][gc,heap     ] GC(0) O:      Free:     5526M (90%)        5638M (92%)        5590M (91%)        5590M (91%)        5642M (92%)        5372M (87%)    
+[1.259s][info][gc,heap     ] GC(0) O:      Used:      618M (10%)         506M (8%)          554M (9%)          554M (9%)          772M (13%)         502M (8%)     
+[1.259s][info][gc,heap     ] GC(0) O: Old Generation Statistics:
+[1.259s][info][gc,heap     ] GC(0) O:                Mark Start          Mark End        Relocate Start      Relocate End    
+[1.259s][info][gc,heap     ] GC(0) O:      Used:        0M (0%)            0M (0%)            0M (0%)            0M (0%)     
+[1.259s][info][gc,heap     ] GC(0) O:      Live:         -                 0M (0%)            0M (0%)            0M (0%)     
+[1.259s][info][gc,heap     ] GC(0) O:   Garbage:         -                 0M (0%)            0M (0%)            0M (0%)     
+[1.259s][info][gc,heap     ] GC(0) O: Allocated:         -                 0M (0%)            0M (0%)            0M (0%)     
+[1.259s][info][gc,heap     ] GC(0) O: Reclaimed:         -                  -                 0M (0%)            0M (0%)     
+[1.259s][info][gc,heap     ] GC(0) O: Compacted:         -                  -                  -                 0M (0%)     
+[1.259s][info][gc,phases   ] GC(0) O: Old Generation 504M(8%)->554M(9%) 0.028s
+[1.259s][info][gc          ] GC(0) Major Collection (Warmup) 616M(10%)->554M(9%) 0.281s
+[1.931s][info][gc          ] GC(1) Major Collection (Warmup)
+[1.931s][info][gc,task     ] GC(1) Using 1 Workers for Young Generation
+[1.931s][info][gc,task     ] GC(1) Using 1 Workers for Old Generation
+[1.931s][info][gc,phases   ] GC(1) Y: Young Generation
+[1.931s][info][gc,phases   ] GC(1) Y: Pause Mark Start (Major) 0.026ms
+[2.266s][info][gc,phases   ] GC(1) Y: Concurrent Mark 334.398ms
+[2.266s][info][gc,phases   ] GC(1) Y: Pause Mark End 0.018ms
+[2.266s][info][gc,phases   ] GC(1) Y: Concurrent Mark Free 0.002ms
+[2.266s][info][gc,phases   ] GC(1) Y: Concurrent Reset Relocation Set 0.030ms
+[2.268s][info][gc,reloc    ] GC(1) Y: Using tenuring threshold: 1 (Computed)
+[2.407s][info][gc,phases   ] GC(1) Y: Concurrent Select Relocation Set 140.280ms
+[2.407s][info][gc,phases   ] GC(1) Y: Pause Relocate Start 0.019ms
+[2.809s][info][gc,phases   ] GC(1) Y: Concurrent Relocate 402.176ms
+[2.809s][info][gc,alloc    ] GC(1) Y:                         Mark Start        Mark End      Relocate Start    Relocate End   
+[2.809s][info][gc,alloc    ] GC(1) Y: Allocation Stalls:          0                0                0                0         
+[2.809s][info][gc,load     ] GC(1) Y: Load: 1.01 (25%) / 0.56 (14%) / 0.24 (6%)
+[2.809s][info][gc,mmu      ] GC(1) Y: MMU: 2ms/98.7%, 5ms/99.5%, 10ms/99.7%, 20ms/99.8%, 50ms/99.9%, 100ms/100.0%
+[2.809s][info][gc,marking  ] GC(1) Y: Mark: 1 stripe(s), 2 proactive flush(es), 1 terminate flush(es), 0 completion(s), 0 continuation(s) 
+[2.809s][info][gc,marking  ] GC(1) Y: Mark Stack Usage: 32M
+[2.809s][info][gc,nmethod  ] GC(1) Y: NMethods: 297 registered, 114 unregistered
+[2.809s][info][gc,metaspace] GC(1) Y: Metaspace: 0M used, 0M committed, 1088M reserved
+[2.809s][info][gc,reloc    ] GC(1) Y:                        Candidates     Selected     In-Place         Size        Empty    Relocated 
+[2.809s][info][gc,reloc    ] GC(1) Y: Small Pages:                  566          431            0        1132M           0M         137M 
+[2.809s][info][gc,reloc    ] GC(1) Y: Medium Pages:                   0            0            0           0M           0M           0M 
+[2.809s][info][gc,reloc    ] GC(1) Y: Large Pages:                    2            0            0          98M           0M           0M 
+[2.809s][info][gc,reloc    ] GC(1) Y: Forwarding Usage: 32M
+[2.809s][info][gc,reloc    ] GC(1) Y: Age Table:
+[2.810s][info][gc,reloc    ] GC(1) Y:                    Live             Garbage             Small              Medium             Large        
+[2.810s][info][gc,reloc    ] GC(1) Y: Eden             167M (3%)          884M (14%)        526 / 431            0 / 0              0 / 0        
+[2.810s][info][gc,reloc    ] GC(1) Y: Survivor 1       174M (3%)            3M (0%)          40 / 0              0 / 0              2 / 0        
+[2.810s][info][gc,heap     ] GC(1) Y: Min Capacity: 256M(4%)
+[2.810s][info][gc,heap     ] GC(1) Y: Max Capacity: 6144M(100%)
+[2.810s][info][gc,heap     ] GC(1) Y: Soft Max Capacity: 6144M(100%)
+[2.810s][info][gc,heap     ] GC(1) Y: Heap Statistics:
+[2.810s][info][gc,heap     ] GC(1) Y:                Mark Start          Mark End        Relocate Start      Relocate End           High               Low         
+[2.810s][info][gc,heap     ] GC(1) Y:  Capacity:     1230M (20%)        1518M (25%)        1634M (27%)        1638M (27%)        1638M (27%)        1230M (20%)    
+[2.810s][info][gc,heap     ] GC(1) Y:      Free:     4914M (80%)        4626M (75%)        4510M (73%)        4648M (76%)        4950M (81%)        4506M (73%)    
+[2.810s][info][gc,heap     ] GC(1) Y:      Used:     1230M (20%)        1518M (25%)        1634M (27%)        1496M (24%)        1638M (27%)        1194M (19%)    
+[2.810s][info][gc,heap     ] GC(1) Y: Young Generation Statistics:
+[2.810s][info][gc,heap     ] GC(1) Y:                Mark Start          Mark End        Relocate Start      Relocate End    
+[2.810s][info][gc,heap     ] GC(1) Y:      Used:     1230M (20%)        1518M (25%)        1458M (24%)        1316M (21%)    
+[2.810s][info][gc,heap     ] GC(1) Y:      Live:         -               342M (6%)          167M (3%)          167M (3%)     
+[2.810s][info][gc,heap     ] GC(1) Y:   Garbage:         -               887M (14%)         886M (14%)           0M (0%)     
+[2.810s][info][gc,heap     ] GC(1) Y: Allocated:         -               288M (5%)          404M (7%)         1148M (19%)    
+[2.810s][info][gc,heap     ] GC(1) Y: Reclaimed:         -                  -                 1M (0%)          887M (14%)    
+[2.810s][info][gc,heap     ] GC(1) Y:  Promoted:         -                  -               174M (3%)          174M (3%)     
+[2.810s][info][gc,heap     ] GC(1) Y: Compacted:         -                  -                  -               167M (3%)     
+[2.810s][info][gc,phases   ] GC(1) Y: Young Generation 1230M(20%)->1496M(24%) 0.878s
+[2.810s][info][gc,phases   ] GC(1) O: Old Generation
+[2.811s][info][gc,phases   ] GC(1) O: Concurrent Mark 1.003ms
+[2.811s][info][gc,phases   ] GC(1) O: Pause Mark End 0.017ms
+[2.811s][info][gc,phases   ] GC(1) O: Concurrent Mark Free 0.002ms
+[2.811s][info][gc          ] GC(2) Minor Collection (Allocation Rate)
+[2.811s][info][gc,task     ] GC(2) Using 1 Workers for Young Generation
+[2.811s][info][gc,phases   ] GC(2) y: Young Generation
+[2.811s][info][gc,phases   ] GC(2) y: Pause Mark Start 0.008ms
+[2.932s][info][gc,phases   ] GC(1) O: Concurrent Process Non-Strong 121.132ms
+[2.932s][info][gc,phases   ] GC(1) O: Concurrent Reset Relocation Set 0.008ms
+[2.934s][info][gc,phases   ] GC(1) O: Concurrent Select Relocation Set 1.849ms
+[3.348s][info][gc,phases   ] GC(2) y: Concurrent Mark 536.552ms
+[3.348s][info][gc,phases   ] GC(2) y: Pause Mark End 0.068ms
+[3.348s][info][gc,phases   ] GC(2) y: Concurrent Mark Free 0.001ms
+[3.348s][info][gc,phases   ] GC(2) y: Concurrent Reset Relocation Set 0.089ms
+[3.349s][info][gc,reloc    ] GC(2) y: Using tenuring threshold: 1 (Computed)
+[3.402s][info][gc,phases   ] GC(2) y: Concurrent Select Relocation Set 54.345ms
+[3.403s][info][gc,phases   ] GC(2) y: Pause Relocate Start 0.018ms
+[3.673s][info][gc,phases   ] GC(2) y: Concurrent Relocate 269.810ms
+[3.673s][info][gc,alloc    ] GC(2) y:                         Mark Start        Mark End      Relocate Start    Relocate End   
+[3.673s][info][gc,alloc    ] GC(2) y: Allocation Stalls:          0                0                0                0         
+[3.673s][info][gc,load     ] GC(2) y: Load: 1.01 (25%) / 0.56 (14%) / 0.24 (6%)
+[3.673s][info][gc,mmu      ] GC(2) y: MMU: 2ms/96.6%, 5ms/98.6%, 10ms/99.3%, 20ms/99.7%, 50ms/99.9%, 100ms/99.9%
+[3.673s][info][gc,marking  ] GC(2) y: Mark: 1 stripe(s), 2 proactive flush(es), 1 terminate flush(es), 0 completion(s), 0 continuation(s) 
+[3.673s][info][gc,marking  ] GC(2) y: Mark Stack Usage: 32M
+[3.673s][info][gc,nmethod  ] GC(2) y: NMethods: 297 registered, 114 unregistered
+[3.673s][info][gc,metaspace] GC(2) y: Metaspace: 0M used, 0M committed, 1088M reserved
+[3.673s][info][gc,reloc    ] GC(2) y:                        Candidates     Selected     In-Place         Size        Empty    Relocated 
+[3.673s][info][gc,reloc    ] GC(2) y: Small Pages:                  659          470            0        1318M           0M         150M 
+[3.673s][info][gc,reloc    ] GC(2) y: Medium Pages:                   0            0            0           0M           0M           0M 
+[3.673s][info][gc,reloc    ] GC(2) y: Large Pages:                    0            0            0           0M           0M           0M 
+[3.673s][info][gc,reloc    ] GC(2) y: Forwarding Usage: 35M
+[3.673s][info][gc,reloc    ] GC(2) y: Age Table:
+[3.673s][info][gc,reloc    ] GC(2) y:                    Live             Garbage             Small              Medium             Large        
+[3.673s][info][gc,reloc    ] GC(2) y: Eden             183M (3%)          966M (16%)        575 / 470            0 / 0              0 / 0        
+[3.673s][info][gc,reloc    ] GC(2) y: Survivor 1       167M (3%)            0M (0%)          84 / 0              0 / 0              0 / 0        
+[3.673s][info][gc,heap     ] GC(2) y: Min Capacity: 256M(4%)
+[3.673s][info][gc,heap     ] GC(2) y: Max Capacity: 6144M(100%)
+[3.673s][info][gc,heap     ] GC(2) y: Soft Max Capacity: 6144M(100%)
+[3.673s][info][gc,heap     ] GC(2) y: Heap Statistics:
+[3.673s][info][gc,heap     ] GC(2) y:                Mark Start          Mark End        Relocate Start      Relocate End           High               Low         
+[3.673s][info][gc,heap     ] GC(2) y:  Capacity:     1638M (27%)        1992M (32%)        2044M (33%)        2046M (33%)        2046M (33%)        1638M (27%)    
+[3.673s][info][gc,heap     ] GC(2) y:      Free:     4646M (76%)        4152M (68%)        4100M (67%)        4472M (73%)        4646M (76%)        4098M (67%)    
+[3.673s][info][gc,heap     ] GC(2) y:      Used:     1498M (24%)        1992M (32%)        2044M (33%)        1672M (27%)        2046M (33%)        1498M (24%)    
+[3.673s][info][gc,heap     ] GC(2) y: Young Generation Statistics:
+[3.673s][info][gc,heap     ] GC(2) y:                Mark Start          Mark End        Relocate Start      Relocate End    
+[3.673s][info][gc,heap     ] GC(2) y:      Used:     1318M (21%)        1812M (29%)        1696M (28%)        1324M (22%)    
+[3.673s][info][gc,heap     ] GC(2) y:      Live:         -               351M (6%)          183M (3%)          183M (3%)     
+[3.673s][info][gc,heap     ] GC(2) y:   Garbage:         -               966M (16%)         966M (16%)           0M (0%)     
+[3.673s][info][gc,heap     ] GC(2) y: Allocated:         -               494M (8%)          546M (9%)         1140M (19%)    
+[3.673s][info][gc,heap     ] GC(2) y: Reclaimed:         -                  -                 0M (0%)          966M (16%)    
+[3.673s][info][gc,heap     ] GC(2) y:  Promoted:         -                  -               167M (3%)          167M (3%)     
+[3.673s][info][gc,heap     ] GC(2) y: Compacted:         -                  -                  -               183M (3%)     
+[3.673s][info][gc,phases   ] GC(2) y: Young Generation 1498M(24%)->1672M(27%) 0.862s
+[3.673s][info][gc          ] GC(2) Minor Collection (Allocation Rate) 1498M(24%)->1674M(27%) 0.862s
+[3.673s][info][gc          ] GC(3) Minor Collection (Allocation Rate)
+[3.673s][info][gc,task     ] GC(3) Using 1 Workers for Young Generation
+[3.673s][info][gc,phases   ] GC(3) y: Young Generation
+[3.673s][info][gc,phases   ] GC(3) y: Pause Mark Start 0.019ms
+[4.046s][info][gc,phases   ] GC(3) y: Concurrent Mark 372.808ms
+[4.046s][info][gc,phases   ] GC(3) y: Pause Mark End 0.018ms
+[4.046s][info][gc,phases   ] GC(3) y: Concurrent Mark Free 0.002ms
+[4.047s][info][gc,phases   ] GC(3) y: Concurrent Reset Relocation Set 0.134ms
+[4.048s][info][gc,reloc    ] GC(3) y: Using tenuring threshold: 1 (Computed)
+[4.100s][info][gc,phases   ] GC(3) y: Concurrent Select Relocation Set 53.617ms
+[4.100s][info][gc,phases   ] GC(3) y: Pause Relocate Start 0.018ms
+[4.365s][info][gc,phases   ] GC(3) y: Concurrent Relocate 264.478ms
+[4.365s][info][gc,alloc    ] GC(3) y:                         Mark Start        Mark End      Relocate Start    Relocate End   
+[4.365s][info][gc,alloc    ] GC(3) y: Allocation Stalls:          0                0                0                0         
+[4.365s][info][gc,load     ] GC(3) y: Load: 1.01 (25%) / 0.56 (14%) / 0.24 (6%)
+[4.365s][info][gc,mmu      ] GC(3) y: MMU: 2ms/96.6%, 5ms/98.6%, 10ms/99.3%, 20ms/99.7%, 50ms/99.9%, 100ms/99.9%
+[4.365s][info][gc,marking  ] GC(3) y: Mark: 1 stripe(s), 2 proactive flush(es), 1 terminate flush(es), 0 completion(s), 0 continuation(s) 
+[4.365s][info][gc,marking  ] GC(3) y: Mark Stack Usage: 32M
+[4.365s][info][gc,nmethod  ] GC(3) y: NMethods: 297 registered, 114 unregistered
+[4.365s][info][gc,metaspace] GC(3) y: Metaspace: 0M used, 0M committed, 1088M reserved
+[4.365s][info][gc,reloc    ] GC(3) y:                        Candidates     Selected     In-Place         Size        Empty    Relocated 
+[4.365s][info][gc,reloc    ] GC(3) y: Small Pages:                  663          466            0        1326M           0M         149M 
+[4.365s][info][gc,reloc    ] GC(3) y: Medium Pages:                   0            0            0           0M           0M           0M 
+[4.365s][info][gc,reloc    ] GC(3) y: Large Pages:                    0            0            0           0M           0M           0M 
+[4.365s][info][gc,reloc    ] GC(3) y: Forwarding Usage: 35M
+[4.365s][info][gc,reloc    ] GC(3) y: Age Table:
+[4.365s][info][gc,reloc    ] GC(3) y:                    Live             Garbage             Small              Medium             Large        
+[4.365s][info][gc,reloc    ] GC(3) y: Eden             182M (3%)          959M (16%)        571 / 466            0 / 0              0 / 0        
+[4.365s][info][gc,reloc    ] GC(3) y: Survivor 1       183M (3%)            0M (0%)          92 / 0              0 / 0              0 / 0        
+[4.365s][info][gc,heap     ] GC(3) y: Min Capacity: 256M(4%)
+[4.365s][info][gc,heap     ] GC(3) y: Max Capacity: 6144M(100%)
+[4.365s][info][gc,heap     ] GC(3) y: Soft Max Capacity: 6144M(100%)
+[4.365s][info][gc,heap     ] GC(3) y: Heap Statistics:
+[4.365s][info][gc,heap     ] GC(3) y:                Mark Start          Mark End        Relocate Start      Relocate End           High               Low         
+[4.365s][info][gc,heap     ] GC(3) y:  Capacity:     2046M (33%)        2270M (37%)        2326M (38%)        2328M (38%)        2328M (38%)        2046M (33%)    
+[4.365s][info][gc,heap     ] GC(3) y:      Free:     4470M (73%)        3874M (63%)        3818M (62%)        4168M (68%)        4470M (73%)        3816M (62%)    
+[4.365s][info][gc,heap     ] GC(3) y:      Used:     1674M (27%)        2270M (37%)        2326M (38%)        1976M (32%)        2328M (38%)        1674M (27%)    
+[4.365s][info][gc,heap     ] GC(3) y: Young Generation Statistics:
+[4.365s][info][gc,heap     ] GC(3) y:                Mark Start          Mark End        Relocate Start      Relocate End    
+[4.365s][info][gc,heap     ] GC(3) y:      Used:     1326M (22%)        1922M (31%)        1794M (29%)        1444M (24%)    
+[4.365s][info][gc,heap     ] GC(3) y:      Live:         -               366M (6%)          182M (3%)          182M (3%)     
+[4.365s][info][gc,heap     ] GC(3) y:   Garbage:         -               959M (16%)         959M (16%)           0M (0%)     
+[4.365s][info][gc,heap     ] GC(3) y: Allocated:         -               596M (10%)         652M (11%)        1261M (21%)    
+[4.365s][info][gc,heap     ] GC(3) y: Reclaimed:         -                  -                 0M (0%)          959M (16%)    
+[4.365s][info][gc,heap     ] GC(3) y:  Promoted:         -                  -               183M (3%)          183M (3%)     
+[4.365s][info][gc,heap     ] GC(3) y: Compacted:         -                  -                  -               182M (3%)     
+[4.365s][info][gc,phases   ] GC(3) y: Young Generation 1674M(27%)->1976M(32%) 0.692s
+[4.365s][info][gc          ] GC(3) Minor Collection (Allocation Rate) 1674M(27%)->1978M(32%) 0.692s
+[4.365s][info][gc,task     ] GC(1) O: Using 1 Workers for Old Generation
+[4.447s][info][gc,task     ] GC(1) O: Using 1 Workers for Old Generation
+[4.447s][info][gc,phases   ] GC(1) O: Concurrent Remap Roots 81.963ms
+[4.448s][info][gc,phases   ] GC(1) O: Pause Relocate Start 0.019ms
+[4.448s][info][gc          ] GC(4) Minor Collection (Allocation Rate)
+[4.448s][info][gc,task     ] GC(4) Using 1 Workers for Young Generation
+[4.448s][info][gc,phases   ] GC(4) y: Young Generation
+[4.448s][info][gc,phases   ] GC(1) O: Concurrent Relocate 0.125ms
+[4.448s][info][gc,phases   ] GC(4) y: Pause Mark Start 0.015ms
+[4.907s][info][gc,phases   ] GC(4) y: Concurrent Mark 458.446ms
+[4.907s][info][gc,phases   ] GC(4) y: Pause Mark End 0.020ms
+[4.907s][info][gc,phases   ] GC(4) y: Concurrent Mark Free 0.002ms
+[4.907s][info][gc,phases   ] GC(4) y: Concurrent Reset Relocation Set 0.203ms
+[4.908s][info][gc,reloc    ] GC(4) y: Using tenuring threshold: 2 (Computed)
+[4.922s][info][gc,phases   ] GC(4) y: Concurrent Select Relocation Set 14.753ms
+[4.922s][info][gc,phases   ] GC(4) y: Pause Relocate Start 0.019ms
+[5.210s][info][gc,phases   ] GC(4) y: Concurrent Relocate 288.049ms
+[5.210s][info][gc,alloc    ] GC(4) y:                         Mark Start        Mark End      Relocate Start    Relocate End   
+[5.210s][info][gc,alloc    ] GC(4) y: Allocation Stalls:          0                0                0                0         
+[5.210s][info][gc,load     ] GC(4) y: Load: 1.01 (25%) / 0.56 (14%) / 0.24 (6%)
+[5.210s][info][gc,mmu      ] GC(4) y: MMU: 2ms/96.6%, 5ms/98.6%, 10ms/99.3%, 20ms/99.7%, 50ms/99.9%, 100ms/99.9%
+[5.210s][info][gc,marking  ] GC(4) y: Mark: 1 stripe(s), 2 proactive flush(es), 1 terminate flush(es), 0 completion(s), 0 continuation(s) 
+[5.210s][info][gc,marking  ] GC(4) y: Mark Stack Usage: 32M
+[5.210s][info][gc,nmethod  ] GC(4) y: NMethods: 297 registered, 114 unregistered
+[5.210s][info][gc,metaspace] GC(4) y: Metaspace: 0M used, 0M committed, 1088M reserved
+[5.210s][info][gc,reloc    ] GC(4) y:                        Candidates     Selected     In-Place         Size        Empty    Relocated 
+[5.210s][info][gc,reloc    ] GC(4) y: Small Pages:                  812          589            0        1624M           0M         188M 
+[5.210s][info][gc,reloc    ] GC(4) y: Medium Pages:                   0            0            0           0M           0M           0M 
+[5.210s][info][gc,reloc    ] GC(4) y: Large Pages:                    0            0            0           0M           0M           0M 
+[5.210s][info][gc,reloc    ] GC(4) y: Forwarding Usage: 45M
+[5.210s][info][gc,reloc    ] GC(4) y: Age Table:
+[5.210s][info][gc,reloc    ] GC(4) y:                    Live             Garbage             Small              Medium             Large        
+[5.210s][info][gc,reloc    ] GC(4) y: Eden             230M (4%)         1209M (20%)        720 / 588            0 / 0              0 / 0        
+[5.210s][info][gc,reloc    ] GC(4) y: Survivor 1       182M (3%)            1M (0%)          92 / 1              0 / 0              0 / 0        
+[5.210s][info][gc,heap     ] GC(4) y: Min Capacity: 256M(4%)
+[5.210s][info][gc,heap     ] GC(4) y: Max Capacity: 6144M(100%)
+[5.210s][info][gc,heap     ] GC(4) y: Soft Max Capacity: 6144M(100%)
+[5.210s][info][gc,heap     ] GC(4) y: Heap Statistics:
+[5.210s][info][gc,heap     ] GC(4) y:                Mark Start          Mark End        Relocate Start      Relocate End           High               Low         
+[5.210s][info][gc,heap     ] GC(4) y:  Capacity:     2328M (38%)        2666M (43%)        2676M (44%)        2678M (44%)        2678M (44%)        2328M (38%)    
+[5.210s][info][gc,heap     ] GC(4) y:      Free:     3988M (65%)        3478M (57%)        3468M (56%)        4054M (66%)        4056M (66%)        3466M (56%)    
+[5.210s][info][gc,heap     ] GC(4) y:      Used:     2156M (35%)        2666M (43%)        2676M (44%)        2090M (34%)        2678M (44%)        2088M (34%)    
+[5.210s][info][gc,heap     ] GC(4) y: Young Generation Statistics:
+[5.210s][info][gc,heap     ] GC(4) y:                Mark Start          Mark End        Relocate Start      Relocate End    
+[5.210s][info][gc,heap     ] GC(4) y:      Used:     1624M (26%)        2134M (35%)        2144M (35%)        1558M (25%)    
+[5.210s][info][gc,heap     ] GC(4) y:      Live:         -               412M (7%)          412M (7%)          412M (7%)     
+[5.210s][info][gc,heap     ] GC(4) y:   Garbage:         -              1211M (20%)        1211M (20%)           0M (0%)     
+[5.210s][info][gc,heap     ] GC(4) y: Allocated:         -               510M (8%)          520M (8%)         1145M (19%)    
+[5.210s][info][gc,heap     ] GC(4) y: Reclaimed:         -                  -                 0M (0%)         1211M (20%)    
+[5.210s][info][gc,heap     ] GC(4) y:  Promoted:         -                  -                 0M (0%)            0M (0%)     
+[5.210s][info][gc,heap     ] GC(4) y: Compacted:         -                  -                  -               230M (4%)     
+[5.210s][info][gc,phases   ] GC(4) y: Young Generation 2156M(35%)->2090M(34%) 0.763s
+[5.210s][info][gc          ] GC(4) Minor Collection (Allocation Rate) 2156M(35%)->2090M(34%) 0.763s
+[5.210s][info][gc,alloc    ] GC(1) O:                         Mark Start        Mark End      Relocate Start    Relocate End   
+[5.211s][info][gc,alloc    ] GC(1) O: Allocation Stalls:          0                0                0                0         
+[5.211s][info][gc,load     ] GC(1) O: Load: 1.01 (25%) / 0.56 (14%) / 0.24 (6%)
+[5.211s][info][gc,mmu      ] GC(1) O: MMU: 2ms/96.6%, 5ms/98.6%, 10ms/99.3%, 20ms/99.7%, 50ms/99.9%, 100ms/99.9%
+[5.211s][info][gc,marking  ] GC(1) O: Mark: 1 stripe(s), 1 proactive flush(es), 1 terminate flush(es), 0 completion(s), 0 continuation(s) 
+[5.211s][info][gc,marking  ] GC(1) O: Mark Stack Usage: 0M
+[5.211s][info][gc,nmethod  ] GC(1) O: NMethods: 297 registered, 114 unregistered
+[5.211s][info][gc,metaspace] GC(1) O: Metaspace: 0M used, 0M committed, 1088M reserved
+[5.211s][info][gc,ref      ] GC(1) O:                       Encountered   Discovered     Enqueued 
+[5.211s][info][gc,ref      ] GC(1) O: Soft References:               75            0            0 
+[5.211s][info][gc,ref      ] GC(1) O: Weak References:              147            0            0 
+[5.211s][info][gc,ref      ] GC(1) O: Final References:               0            0            0 
+[5.211s][info][gc,ref      ] GC(1) O: Phantom References:             1            0            0 
+[5.211s][info][gc,heap     ] GC(1) O: Min Capacity: 256M(4%)
+[5.211s][info][gc,heap     ] GC(1) O: Max Capacity: 6144M(100%)
+[5.211s][info][gc,heap     ] GC(1) O: Soft Max Capacity: 6144M(100%)
+[5.211s][info][gc,heap     ] GC(1) O: Heap Statistics:
+[5.211s][info][gc,heap     ] GC(1) O:                Mark Start          Mark End        Relocate Start      Relocate End           High               Low         
+[5.211s][info][gc,heap     ] GC(1) O:  Capacity:     1230M (20%)        1638M (27%)        2328M (38%)        2328M (38%)        2328M (38%)        1230M (20%)    
+[5.211s][info][gc,heap     ] GC(1) O:      Free:     4914M (80%)        4646M (76%)        3988M (65%)        3988M (65%)        4950M (81%)        3816M (62%)    
+[5.211s][info][gc,heap     ] GC(1) O:      Used:     1230M (20%)        1498M (24%)        2156M (35%)        2156M (35%)        2328M (38%)        1194M (19%)    
+[5.211s][info][gc,heap     ] GC(1) O: Old Generation Statistics:
+[5.211s][info][gc,heap     ] GC(1) O:                Mark Start          Mark End        Relocate Start      Relocate End    
+[5.211s][info][gc,heap     ] GC(1) O:      Used:        0M (0%)          180M (3%)          532M (9%)          532M (9%)     
+[5.211s][info][gc,heap     ] GC(1) O:      Live:         -                 0M (0%)            0M (0%)            0M (0%)     
+[5.211s][info][gc,heap     ] GC(1) O:   Garbage:         -                 0M (0%)            0M (0%)            0M (0%)     
+[5.211s][info][gc,heap     ] GC(1) O: Allocated:         -               180M (3%)          532M (9%)          532M (9%)     
+[5.211s][info][gc,heap     ] GC(1) O: Reclaimed:         -                  -                 0M (0%)            0M (0%)     
+[5.211s][info][gc,heap     ] GC(1) O: Compacted:         -                  -                  -                 0M (0%)     
+[5.211s][info][gc,phases   ] GC(1) O: Old Generation 1496M(24%)->2156M(35%) 2.401s
+[5.211s][info][gc          ] GC(1) Major Collection (Warmup) 1230M(20%)->2090M(34%) 3.280s
+[5.221s][info][gc          ] GC(5) Major Collection (Warmup)
+[5.221s][info][gc,task     ] GC(5) Using 1 Workers for Young Generation
+[5.221s][info][gc,task     ] GC(5) Using 1 Workers for Old Generation
+[5.221s][info][gc,phases   ] GC(5) Y: Young Generation
+[5.221s][info][gc,phases   ] GC(5) Y: Pause Mark Start (Major) 0.023ms
+[5.849s][info][gc,phases   ] GC(5) Y: Concurrent Mark 627.505ms
+[5.849s][info][gc,phases   ] GC(5) Y: Pause Mark End 0.020ms
+[5.849s][info][gc,phases   ] GC(5) Y: Concurrent Mark Free 0.001ms
+[5.849s][info][gc,phases   ] GC(5) Y: Concurrent Reset Relocation Set 0.068ms
+[5.850s][info][gc,reloc    ] GC(5) Y: Using tenuring threshold: 1 (Computed)
+[5.988s][info][gc,phases   ] GC(5) Y: Concurrent Select Relocation Set 139.140ms
+[5.989s][info][gc,phases   ] GC(5) Y: Pause Relocate Start 0.019ms
+[6.300s][info][gc,phases   ] GC(5) Y: Concurrent Relocate 311.585ms
+[6.300s][info][gc,alloc    ] GC(5) Y:                         Mark Start        Mark End      Relocate Start    Relocate End   
+[6.300s][info][gc,alloc    ] GC(5) Y: Allocation Stalls:          0                0                0                0         
+[6.300s][info][gc,load     ] GC(5) Y: Load: 1.09 (27%) / 0.58 (14%) / 0.25 (6%)
+[6.300s][info][gc,mmu      ] GC(5) Y: MMU: 2ms/96.6%, 5ms/98.6%, 10ms/99.3%, 20ms/99.7%, 50ms/99.9%, 100ms/99.9%
+[6.300s][info][gc,marking  ] GC(5) Y: Mark: 1 stripe(s), 2 proactive flush(es), 1 terminate flush(es), 0 completion(s), 0 continuation(s) 
+[6.300s][info][gc,marking  ] GC(5) Y: Mark Stack Usage: 32M
+[6.300s][info][gc,nmethod  ] GC(5) Y: NMethods: 297 registered, 114 unregistered
+[6.300s][info][gc,metaspace] GC(5) Y: Metaspace: 0M used, 0M committed, 1088M reserved
+[6.300s][info][gc,reloc    ] GC(5) Y:                        Candidates     Selected     In-Place         Size        Empty    Relocated 
+[6.300s][info][gc,reloc    ] GC(5) Y: Small Pages:                  792          478            0        1584M           0M         152M 
+[6.300s][info][gc,reloc    ] GC(5) Y: Medium Pages:                   0            0            0           0M           0M           0M 
+[6.300s][info][gc,reloc    ] GC(5) Y: Large Pages:                    0            0            0           0M           0M           0M 
+[6.300s][info][gc,reloc    ] GC(5) Y: Forwarding Usage: 36M
+[6.300s][info][gc,reloc    ] GC(5) Y: Age Table:
+[6.300s][info][gc,reloc    ] GC(5) Y:                    Live             Garbage             Small              Medium             Large        
+[6.300s][info][gc,reloc    ] GC(5) Y: Eden             186M (3%)          981M (16%)        584 / 478            0 / 0              0 / 0        
+[6.300s][info][gc,reloc    ] GC(5) Y: Survivor 1       230M (4%)            1M (0%)         116 / 0              0 / 0              0 / 0        
+[6.300s][info][gc,reloc    ] GC(5) Y: Survivor 2       182M (3%)            1M (0%)          92 / 0              0 / 0              0 / 0        
+[6.300s][info][gc,heap     ] GC(5) Y: Min Capacity: 256M(4%)
+[6.300s][info][gc,heap     ] GC(5) Y: Max Capacity: 6144M(100%)
+[6.300s][info][gc,heap     ] GC(5) Y: Soft Max Capacity: 6144M(100%)
+[6.300s][info][gc,heap     ] GC(5) Y: Heap Statistics:
+[6.300s][info][gc,heap     ] GC(5) Y:                Mark Start          Mark End        Relocate Start      Relocate End           High               Low         
+[6.300s][info][gc,heap     ] GC(5) Y:  Capacity:     2678M (44%)        3032M (49%)        3158M (51%)        3160M (51%)        3160M (51%)        2678M (44%)    
+[6.300s][info][gc,heap     ] GC(5) Y:      Free:     4028M (66%)        3112M (51%)        2986M (49%)        3470M (56%)        4028M (66%)        2984M (49%)    
+[6.300s][info][gc,heap     ] GC(5) Y:      Used:     2116M (34%)        3032M (49%)        3158M (51%)        2674M (44%)        3160M (51%)        2116M (34%)    
+[6.300s][info][gc,heap     ] GC(5) Y: Young Generation Statistics:
+[6.300s][info][gc,heap     ] GC(5) Y:                Mark Start          Mark End        Relocate Start      Relocate End    
+[6.300s][info][gc,heap     ] GC(5) Y:      Used:     1584M (26%)        2500M (41%)        2212M (36%)        1726M (28%)    
+[6.300s][info][gc,heap     ] GC(5) Y:      Live:         -               599M (10%)         186M (3%)          186M (3%)     
+[6.300s][info][gc,heap     ] GC(5) Y:   Garbage:         -               984M (16%)         983M (16%)           0M (0%)     
+[6.300s][info][gc,heap     ] GC(5) Y: Allocated:         -               916M (15%)        1042M (17%)        1539M (25%)    
+[6.300s][info][gc,heap     ] GC(5) Y: Reclaimed:         -                  -                 1M (0%)          984M (16%)    
+[6.300s][info][gc,heap     ] GC(5) Y:  Promoted:         -                  -               412M (7%)          412M (7%)     
+[6.300s][info][gc,heap     ] GC(5) Y: Compacted:         -                  -                  -               186M (3%)     
+[6.300s][info][gc,phases   ] GC(5) Y: Young Generation 2116M(34%)->2674M(44%) 1.079s
+[6.300s][info][gc,phases   ] GC(5) O: Old Generation
+[6.302s][info][gc          ] GC(6) Minor Collection (Allocation Rate)
+[6.302s][info][gc,task     ] GC(6) Using 1 Workers for Young Generation
+[6.302s][info][gc,phases   ] GC(6) y: Young Generation
+[6.303s][info][gc,phases   ] GC(6) y: Pause Mark Start 0.105ms
+[6.557s][info][gc,phases   ] GC(5) O: Concurrent Mark 256.753ms
+[6.557s][info][gc,phases   ] GC(5) O: Pause Mark End 0.024ms
+[6.557s][info][gc,phases   ] GC(5) O: Concurrent Mark Free 0.001ms
+[6.558s][info][gc,phases   ] GC(5) O: Concurrent Process Non-Strong 0.751ms
+[6.558s][info][gc,phases   ] GC(5) O: Concurrent Reset Relocation Set 0.000ms
+[6.559s][info][gc,phases   ] GC(5) O: Concurrent Select Relocation Set 0.920ms
+[6.882s][info][gc,phases   ] GC(6) y: Concurrent Mark 579.168ms
+[6.882s][info][gc,phases   ] GC(6) y: Pause Mark End 0.023ms
+[6.882s][info][gc,phases   ] GC(6) y: Concurrent Mark Free 0.001ms
+[6.882s][info][gc,phases   ] GC(6) y: Concurrent Reset Relocation Set 0.309ms
+[6.884s][info][gc,reloc    ] GC(6) y: Using tenuring threshold: 1 (Computed)
+[6.959s][info][gc,phases   ] GC(6) y: Concurrent Select Relocation Set 76.442ms
+[6.959s][info][gc,phases   ] GC(6) y: Pause Relocate Start 0.020ms
+[7.362s][info][gc,phases   ] GC(6) y: Concurrent Relocate 402.924ms
+[7.362s][info][gc,alloc    ] GC(6) y:                         Mark Start        Mark End      Relocate Start    Relocate End   
+[7.362s][info][gc,alloc    ] GC(6) y: Allocation Stalls:          0                0                0                0         
+[7.362s][info][gc,load     ] GC(6) y: Load: 1.09 (27%) / 0.58 (14%) / 0.25 (6%)
+[7.362s][info][gc,mmu      ] GC(6) y: MMU: 2ms/94.7%, 5ms/97.9%, 10ms/98.9%, 20ms/99.5%, 50ms/99.8%, 100ms/99.9%
+[7.362s][info][gc,marking  ] GC(6) y: Mark: 1 stripe(s), 2 proactive flush(es), 1 terminate flush(es), 0 completion(s), 0 continuation(s) 
+[7.362s][info][gc,marking  ] GC(6) y: Mark Stack Usage: 32M
+[7.362s][info][gc,nmethod  ] GC(6) y: NMethods: 297 registered, 114 unregistered
+[7.362s][info][gc,metaspace] GC(6) y: Metaspace: 0M used, 0M committed, 1088M reserved
+[7.362s][info][gc,reloc    ] GC(6) y:                        Candidates     Selected     In-Place         Size        Empty    Relocated 
+[7.362s][info][gc,reloc    ] GC(6) y: Small Pages:                  865          630            0        1730M           0M         201M 
+[7.362s][info][gc,reloc    ] GC(6) y: Medium Pages:                   0            0            0           0M           0M           0M 
+[7.362s][info][gc,reloc    ] GC(6) y: Large Pages:                    0            0            0           0M           0M           0M 
+[7.362s][info][gc,reloc    ] GC(6) y: Forwarding Usage: 48M
+[7.362s][info][gc,reloc    ] GC(6) y: Age Table:
+[7.362s][info][gc,reloc    ] GC(6) y:                    Live             Garbage             Small              Medium             Large        
+[7.362s][info][gc,reloc    ] GC(6) y: Eden             246M (4%)         1295M (21%)        771 / 630            0 / 0              0 / 0        
+[7.362s][info][gc,reloc    ] GC(6) y: Survivor 1       186M (3%)            1M (0%)          94 / 0              0 / 0              0 / 0        
+[7.362s][info][gc,heap     ] GC(6) y: Min Capacity: 256M(4%)
+[7.362s][info][gc,heap     ] GC(6) y: Max Capacity: 6144M(100%)
+[7.362s][info][gc,heap     ] GC(6) y: Soft Max Capacity: 6144M(100%)
+[7.362s][info][gc,heap     ] GC(6) y: Heap Statistics:
+[7.362s][info][gc,heap     ] GC(6) y:                Mark Start          Mark End        Relocate Start      Relocate End           High               Low         
+[7.362s][info][gc,heap     ] GC(6) y:  Capacity:     3160M (51%)        3380M (55%)        3442M (56%)        3444M (56%)        3444M (56%)        3160M (51%)    
+[7.362s][info][gc,heap     ] GC(6) y:      Free:     3466M (56%)        2764M (45%)        2702M (44%)        3256M (53%)        3466M (56%)        2700M (44%)    
+[7.362s][info][gc,heap     ] GC(6) y:      Used:     2678M (44%)        3380M (55%)        3442M (56%)        2888M (47%)        3444M (56%)        2678M (44%)    
+[7.362s][info][gc,heap     ] GC(6) y: Young Generation Statistics:
+[7.362s][info][gc,heap     ] GC(6) y:                Mark Start          Mark End        Relocate Start      Relocate End    
+[7.362s][info][gc,heap     ] GC(6) y:      Used:     1730M (28%)        2432M (40%)        2306M (38%)        1752M (29%)    
+[7.362s][info][gc,heap     ] GC(6) y:      Live:         -               433M (7%)          246M (4%)          246M (4%)     
+[7.362s][info][gc,heap     ] GC(6) y:   Garbage:         -              1296M (21%)        1295M (21%)           0M (0%)     
+[7.362s][info][gc,heap     ] GC(6) y: Allocated:         -               702M (11%)         764M (12%)        1505M (25%)    
+[7.362s][info][gc,heap     ] GC(6) y: Reclaimed:         -                  -                 1M (0%)         1296M (21%)    
+[7.362s][info][gc,heap     ] GC(6) y:  Promoted:         -                  -               186M (3%)          186M (3%)     
+[7.362s][info][gc,heap     ] GC(6) y: Compacted:         -                  -                  -               246M (4%)     
+[7.362s][info][gc,phases   ] GC(6) y: Young Generation 2678M(44%)->2888M(47%) 1.060s
+[7.362s][info][gc          ] GC(6) Minor Collection (Allocation Rate) 2678M(44%)->2888M(47%) 1.060s
+[7.362s][info][gc,task     ] GC(5) O: Using 1 Workers for Old Generation
+[7.447s][info][gc,task     ] GC(5) O: Using 1 Workers for Old Generation
+[7.447s][info][gc,phases   ] GC(5) O: Concurrent Remap Roots 84.174ms
+[7.447s][info][gc,phases   ] GC(5) O: Pause Relocate Start 0.020ms
+[7.447s][info][gc          ] GC(7) Minor Collection (Allocation Rate)
+[7.447s][info][gc,task     ] GC(7) Using 1 Workers for Young Generation
+[7.447s][info][gc,phases   ] GC(7) y: Young Generation
+[7.447s][info][gc,phases   ] GC(7) y: Pause Mark Start 0.019ms
+[7.449s][info][gc,phases   ] GC(5) O: Concurrent Relocate 2.240ms
+[8.094s][info][gc,phases   ] GC(7) y: Concurrent Mark 647.161ms
+[8.095s][info][gc,phases   ] GC(7) y: Pause Mark End 0.019ms
+[8.095s][info][gc,phases   ] GC(7) y: Concurrent Mark Free 0.001ms
+[8.095s][info][gc,phases   ] GC(7) y: Concurrent Reset Relocation Set 0.178ms
+[8.096s][info][gc,reloc    ] GC(7) y: Using tenuring threshold: 1 (Computed)
+[8.180s][info][gc,phases   ] GC(7) y: Concurrent Select Relocation Set 84.581ms
+[8.180s][info][gc,phases   ] GC(7) y: Pause Relocate Start 0.020ms
+[8.634s][info][gc,phases   ] GC(7) y: Concurrent Relocate 453.882ms
+[8.634s][info][gc,alloc    ] GC(7) y:                         Mark Start        Mark End      Relocate Start    Relocate End   
+[8.634s][info][gc,alloc    ] GC(7) y: Allocation Stalls:          0                0                0                0         
+[8.634s][info][gc,load     ] GC(7) y: Load: 1.09 (27%) / 0.58 (14%) / 0.25 (6%)
+[8.634s][info][gc,mmu      ] GC(7) y: MMU: 2ms/94.7%, 5ms/97.9%, 10ms/98.9%, 20ms/99.5%, 50ms/99.8%, 100ms/99.9%
+[8.634s][info][gc,marking  ] GC(7) y: Mark: 1 stripe(s), 2 proactive flush(es), 1 terminate flush(es), 0 completion(s), 0 continuation(s) 
+[8.634s][info][gc,marking  ] GC(7) y: Mark Stack Usage: 32M
+[8.634s][info][gc,nmethod  ] GC(7) y: NMethods: 297 registered, 114 unregistered
+[8.634s][info][gc,metaspace] GC(7) y: Metaspace: 0M used, 0M committed, 1088M reserved
+[8.634s][info][gc,reloc    ] GC(7) y:                        Candidates     Selected     In-Place         Size        Empty    Relocated 
+[8.634s][info][gc,reloc    ] GC(7) y: Small Pages:                  945          671            0        1890M           0M         214M 
+[8.634s][info][gc,reloc    ] GC(7) y: Medium Pages:                   0            0            0           0M           0M           0M 
+[8.634s][info][gc,reloc    ] GC(7) y: Large Pages:                    0            0            0           0M           0M           0M 
+[8.634s][info][gc,reloc    ] GC(7) y: Forwarding Usage: 51M
+[8.634s][info][gc,reloc    ] GC(7) y: Age Table:
+[8.634s][info][gc,reloc    ] GC(7) y:                    Live             Garbage             Small              Medium             Large        
+[8.634s][info][gc,reloc    ] GC(7) y: Eden             262M (4%)         1379M (22%)        821 / 670            0 / 0              0 / 0        
+[8.634s][info][gc,reloc    ] GC(7) y: Survivor 1       246M (4%)            1M (0%)         124 / 1              0 / 0              0 / 0        
+[8.634s][info][gc,heap     ] GC(7) y: Min Capacity: 256M(4%)
+[8.634s][info][gc,heap     ] GC(7) y: Max Capacity: 6144M(100%)
+[8.634s][info][gc,heap     ] GC(7) y: Soft Max Capacity: 6144M(100%)
+[8.634s][info][gc,heap     ] GC(7) y: Heap Statistics:
+[8.634s][info][gc,heap     ] GC(7) y:                Mark Start          Mark End        Relocate Start      Relocate End           High               Low         
+[8.634s][info][gc,heap     ] GC(7) y:  Capacity:     3444M (56%)        3722M (61%)        3778M (61%)        3782M (62%)        3782M (62%)        3444M (56%)    
+[8.634s][info][gc,heap     ] GC(7) y:      Free:     3116M (51%)        2422M (39%)        2366M (39%)        2942M (48%)        3116M (51%)        2362M (38%)    
+[8.634s][info][gc,heap     ] GC(7) y:      Used:     3028M (49%)        3722M (61%)        3778M (61%)        3202M (52%)        3782M (62%)        3028M (49%)    
+[8.634s][info][gc,heap     ] GC(7) y: Young Generation Statistics:
+[8.634s][info][gc,heap     ] GC(7) y:                Mark Start          Mark End        Relocate Start      Relocate End    
+[8.634s][info][gc,heap     ] GC(7) y:      Used:     1890M (31%)        2586M (42%)        2396M (39%)        1818M (30%)    
+[8.634s][info][gc,heap     ] GC(7) y:      Live:         -               508M (8%)          262M (4%)          262M (4%)     
+[8.634s][info][gc,heap     ] GC(7) y:   Garbage:         -              1381M (22%)        1381M (22%)           0M (0%)     
+[8.635s][info][gc,heap     ] GC(7) y: Allocated:         -               696M (11%)         752M (12%)        1555M (25%)    
+[8.635s][info][gc,heap     ] GC(7) y: Reclaimed:         -                  -                 0M (0%)         1381M (22%)    
+[8.635s][info][gc,heap     ] GC(7) y:  Promoted:         -                  -               245M (4%)          246M (4%)     
+[8.635s][info][gc,heap     ] GC(7) y: Compacted:         -                  -                  -               262M (4%)     
+[8.635s][info][gc,phases   ] GC(7) y: Young Generation 3028M(49%)->3202M(52%) 1.187s
+[8.635s][info][gc          ] GC(7) Minor Collection (Allocation Rate) 3028M(49%)->3204M(52%) 1.188s
+[8.635s][info][gc,alloc    ] GC(5) O:                         Mark Start        Mark End      Relocate Start    Relocate End   
+[8.635s][info][gc,alloc    ] GC(5) O: Allocation Stalls:          0                0                0                0         
+[8.635s][info][gc,load     ] GC(5) O: Load: 1.09 (27%) / 0.58 (14%) / 0.25 (6%)
+[8.635s][info][gc,mmu      ] GC(5) O: MMU: 2ms/94.7%, 5ms/97.9%, 10ms/98.9%, 20ms/99.5%, 50ms/99.8%, 100ms/99.9%
+[8.635s][info][gc,marking  ] GC(5) O: Mark: 1 stripe(s), 2 proactive flush(es), 1 terminate flush(es), 0 completion(s), 0 continuation(s) 
+[8.635s][info][gc,marking  ] GC(5) O: Mark Stack Usage: 32M
+[8.635s][info][gc,nmethod  ] GC(5) O: NMethods: 297 registered, 114 unregistered
+[8.635s][info][gc,metaspace] GC(5) O: Metaspace: 0M used, 0M committed, 1088M reserved
+[8.635s][info][gc,ref      ] GC(5) O:                       Encountered   Discovered     Enqueued 
+[8.635s][info][gc,ref      ] GC(5) O: Soft References:               75            0            0 
+[8.635s][info][gc,ref      ] GC(5) O: Weak References:              147          114           32 
+[8.635s][info][gc,ref      ] GC(5) O: Final References:               0            0            0 
+[8.635s][info][gc,ref      ] GC(5) O: Phantom References:             1            1            0 
+[8.635s][info][gc,reloc    ] GC(5) O:                        Candidates     Selected     In-Place         Size        Empty    Relocated 
+[8.635s][info][gc,reloc    ] GC(5) O: Small Pages:                  217            2            0         434M           0M           0M 
+[8.635s][info][gc,reloc    ] GC(5) O: Medium Pages:                   0            0            0           0M           0M           0M 
+[8.635s][info][gc,reloc    ] GC(5) O: Large Pages:                    2            0            0          98M           0M           0M 
+[8.635s][info][gc,reloc    ] GC(5) O: Forwarding Usage: 0M
+[8.635s][info][gc,heap     ] GC(5) O: Min Capacity: 256M(4%)
+[8.635s][info][gc,heap     ] GC(5) O: Max Capacity: 6144M(100%)
+[8.635s][info][gc,heap     ] GC(5) O: Soft Max Capacity: 6144M(100%)
+[8.635s][info][gc,heap     ] GC(5) O: Heap Statistics:
+[8.635s][info][gc,heap     ] GC(5) O:                Mark Start          Mark End        Relocate Start      Relocate End           High               Low         
+[8.635s][info][gc,heap     ] GC(5) O:  Capacity:     2678M (44%)        3160M (51%)        3444M (56%)        3444M (56%)        3444M (56%)        2678M (44%)    
+[8.635s][info][gc,heap     ] GC(5) O:      Free:     4028M (66%)        3054M (50%)        3118M (51%)        3114M (51%)        4028M (66%)        2700M (44%)    
+[8.635s][info][gc,heap     ] GC(5) O:      Used:     2116M (34%)        3090M (50%)        3026M (49%)        3030M (49%)        3444M (56%)        2116M (34%)    
+[8.635s][info][gc,heap     ] GC(5) O: Old Generation Statistics:
+[8.635s][info][gc,heap     ] GC(5) O:                Mark Start          Mark End        Relocate Start      Relocate End    
+[8.635s][info][gc,heap     ] GC(5) O:      Used:      532M (9%)          948M (15%)        1136M (18%)        1136M (18%)    
+[8.635s][info][gc,heap     ] GC(5) O:      Live:         -               525M (9%)          525M (9%)          525M (9%)     
+[8.635s][info][gc,heap     ] GC(5) O:   Garbage:         -                 6M (0%)            6M (0%)            0M (0%)     
+[8.635s][info][gc,heap     ] GC(5) O: Allocated:         -               416M (7%)          604M (10%)         609M (10%)    
+[8.635s][info][gc,heap     ] GC(5) O: Reclaimed:         -                  -                 0M (0%)            5M (0%)     
+[8.635s][info][gc,heap     ] GC(5) O: Compacted:         -                  -                  -                 0M (0%)     
+[8.635s][info][gc,phases   ] GC(5) O: Old Generation 2674M(44%)->3030M(49%) 2.334s
+[8.635s][info][gc          ] GC(5) Major Collection (Warmup) 2116M(34%)->3204M(52%) 3.414s
+[8.643s][info][gc          ] GC(8) Minor Collection (Allocation Rate)
+[8.643s][info][gc,task     ] GC(8) Using 1 Workers for Young Generation
+[8.643s][info][gc,phases   ] GC(8) y: Young Generation
+[8.643s][info][gc,phases   ] GC(8) y: Pause Mark Start 0.017ms
+[9.410s][info][gc,phases   ] GC(8) y: Concurrent Mark 766.676ms
+[9.410s][info][gc,phases   ] GC(8) y: Pause Mark End 0.021ms
+[9.410s][info][gc,phases   ] GC(8) y: Concurrent Mark Free 0.001ms
+[9.410s][info][gc,phases   ] GC(8) y: Concurrent Reset Relocation Set 0.212ms
+[9.411s][info][gc,reloc    ] GC(8) y: Using tenuring threshold: 1 (Computed)
+[9.502s][info][gc,phases   ] GC(8) y: Concurrent Select Relocation Set 91.951ms
+[9.503s][info][gc,phases   ] GC(8) y: Pause Relocate Start 0.020ms
+[9.951s][info][gc,phases   ] GC(8) y: Concurrent Relocate 448.094ms
+[9.951s][info][gc,alloc    ] GC(8) y:                         Mark Start        Mark End      Relocate Start    Relocate End   
+[9.951s][info][gc,alloc    ] GC(8) y: Allocation Stalls:          0                0                0                0         
+[9.951s][info][gc,load     ] GC(8) y: Load: 1.09 (27%) / 0.58 (14%) / 0.25 (6%)
+[9.951s][info][gc,mmu      ] GC(8) y: MMU: 2ms/94.7%, 5ms/97.9%, 10ms/98.9%, 20ms/99.5%, 50ms/99.8%, 100ms/99.9%
+[9.951s][info][gc,marking  ] GC(8) y: Mark: 1 stripe(s), 2 proactive flush(es), 1 terminate flush(es), 0 completion(s), 0 continuation(s) 
+[9.951s][info][gc,marking  ] GC(8) y: Mark Stack Usage: 32M
+[9.951s][info][gc,nmethod  ] GC(8) y: NMethods: 297 registered, 114 unregistered
+[9.951s][info][gc,metaspace] GC(8) y: Metaspace: 0M used, 0M committed, 1088M reserved
+[9.951s][info][gc,reloc    ] GC(8) y:                        Candidates     Selected     In-Place         Size        Empty    Relocated 
+[9.951s][info][gc,reloc    ] GC(8) y: Small Pages:                  917          642            0        1834M           0M         205M 
+[9.951s][info][gc,reloc    ] GC(8) y: Medium Pages:                   0            0            0           0M           0M           0M 
+[9.951s][info][gc,reloc    ] GC(8) y: Large Pages:                    0            0            0           0M           0M           0M 
+[9.951s][info][gc,reloc    ] GC(8) y: Forwarding Usage: 49M
+[9.951s][info][gc,reloc    ] GC(8) y: Age Table:
+[9.951s][info][gc,reloc    ] GC(8) y:                    Live             Garbage             Small              Medium             Large        
+[9.951s][info][gc,reloc    ] GC(8) y: Eden             250M (4%)         1319M (21%)        785 / 641            0 / 0              0 / 0        
+[9.951s][info][gc,reloc    ] GC(8) y: Survivor 1       262M (4%)            1M (0%)         132 / 1              0 / 0              0 / 0        
+[9.951s][info][gc,heap     ] GC(8) y: Min Capacity: 256M(4%)
+[9.951s][info][gc,heap     ] GC(8) y: Max Capacity: 6144M(100%)
+[9.951s][info][gc,heap     ] GC(8) y: Soft Max Capacity: 6144M(100%)
+[9.951s][info][gc,heap     ] GC(8) y: Heap Statistics:
+[9.951s][info][gc,heap     ] GC(8) y:                Mark Start          Mark End        Relocate Start      Relocate End           High               Low         
+[9.951s][info][gc,heap     ] GC(8) y:  Capacity:     3782M (62%)        4094M (67%)        4166M (68%)        4168M (68%)        4168M (68%)        3782M (62%)    
+[9.951s][info][gc,heap     ] GC(8) y:      Free:     2926M (48%)        2050M (33%)        1978M (32%)        2420M (39%)        2926M (48%)        1976M (32%)    
+[9.951s][info][gc,heap     ] GC(8) y:      Used:     3218M (52%)        4094M (67%)        4166M (68%)        3724M (61%)        4168M (68%)        3218M (52%)    
+[9.951s][info][gc,heap     ] GC(8) y: Young Generation Statistics:
+[9.951s][info][gc,heap     ] GC(8) y:                Mark Start          Mark End        Relocate Start      Relocate End    
+[9.951s][info][gc,heap     ] GC(8) y:      Used:     1834M (30%)        2710M (44%)        2520M (41%)        2076M (34%)    
+[9.951s][info][gc,heap     ] GC(8) y:      Live:         -               513M (8%)          251M (4%)          250M (4%)     
+[9.951s][info][gc,heap     ] GC(8) y:   Garbage:         -              1320M (21%)        1320M (21%)           0M (0%)     
+[9.951s][info][gc,heap     ] GC(8) y: Allocated:         -               876M (14%)         948M (15%)        1825M (30%)    
+[9.951s][info][gc,heap     ] GC(8) y: Reclaimed:         -                  -                 0M (0%)         1320M (21%)    
+[9.951s][info][gc,heap     ] GC(8) y:  Promoted:         -                  -               261M (4%)          262M (4%)     
+[9.951s][info][gc,heap     ] GC(8) y: Compacted:         -                  -                  -               250M (4%)     
+[9.951s][info][gc,phases   ] GC(8) y: Young Generation 3218M(52%)->3724M(61%) 1.308s
+[9.951s][info][gc          ] GC(8) Minor Collection (Allocation Rate) 3218M(52%)->3724M(61%) 1.308s
+[9.951s][info][gc          ] GC(9) Major Collection (Allocation Rate)
+[9.952s][info][gc,task     ] GC(9) Using 1 Workers for Young Generation
+[9.952s][info][gc,task     ] GC(9) Using 1 Workers for Old Generation
+[9.952s][info][gc,phases   ] GC(9) Y: Young Generation
+[9.952s][info][gc,phases   ] GC(9) Y: Pause Mark Start (Major) 0.021ms
+[10.719s][info][gc,phases   ] GC(9) Y: Concurrent Mark 767.069ms
+[10.719s][info][gc,phases   ] GC(9) Y: Pause Mark End 0.017ms
+[10.719s][info][gc,phases   ] GC(9) Y: Concurrent Mark Free 0.002ms
+[10.720s][info][gc,phases   ] GC(9) Y: Concurrent Reset Relocation Set 0.211ms
+[10.720s][info][gc,reloc    ] GC(9) Y: Using tenuring threshold: 1 (Computed)
+[10.831s][info][gc,phases   ] GC(9) Y: Concurrent Select Relocation Set 111.870ms
+[10.832s][info][gc,phases   ] GC(9) Y: Pause Relocate Start 0.020ms
+[11.400s][info][gc,phases   ] GC(9) Y: Concurrent Relocate 568.262ms
+[11.400s][info][gc,alloc    ] GC(9) Y:                         Mark Start        Mark End      Relocate Start    Relocate End   
+[11.400s][info][gc,alloc    ] GC(9) Y: Allocation Stalls:          0                0                0                0         
+[11.400s][info][gc,load     ] GC(9) Y: Load: 1.16 (29%) / 0.60 (15%) / 0.26 (6%)
+[11.400s][info][gc,mmu      ] GC(9) Y: MMU: 2ms/94.7%, 5ms/97.9%, 10ms/98.9%, 20ms/99.5%, 50ms/99.8%, 100ms/99.9%
+[11.400s][info][gc,marking  ] GC(9) Y: Mark: 1 stripe(s), 2 proactive flush(es), 1 terminate flush(es), 0 completion(s), 0 continuation(s) 
+[11.400s][info][gc,marking  ] GC(9) Y: Mark Stack Usage: 32M
+[11.400s][info][gc,nmethod  ] GC(9) Y: NMethods: 297 registered, 114 unregistered
+[11.400s][info][gc,metaspace] GC(9) Y: Metaspace: 0M used, 0M committed, 1088M reserved
+[11.400s][info][gc,reloc    ] GC(9) Y:                        Candidates     Selected     In-Place         Size        Empty    Relocated 
+[11.400s][info][gc,reloc    ] GC(9) Y: Small Pages:                 1038          745            0        2076M           0M         238M 
+[11.400s][info][gc,reloc    ] GC(9) Y: Medium Pages:                   0            0            0           0M           0M           0M 
+[11.400s][info][gc,reloc    ] GC(9) Y: Large Pages:                    0            0            0           0M           0M           0M 
+[11.400s][info][gc,reloc    ] GC(9) Y: Forwarding Usage: 57M
+[11.400s][info][gc,reloc    ] GC(9) Y: Age Table:
+[11.400s][info][gc,reloc    ] GC(9) Y:                    Live             Garbage             Small              Medium             Large        
+[11.400s][info][gc,reloc    ] GC(9) Y: Eden             291M (5%)         1532M (25%)        912 / 745            0 / 0              0 / 0        
+[11.400s][info][gc,reloc    ] GC(9) Y: Survivor 1       250M (4%)            1M (0%)         126 / 0              0 / 0              0 / 0        
+[11.400s][info][gc,heap     ] GC(9) Y: Min Capacity: 256M(4%)
+[11.400s][info][gc,heap     ] GC(9) Y: Max Capacity: 6144M(100%)
+[11.400s][info][gc,heap     ] GC(9) Y: Soft Max Capacity: 6144M(100%)
+[11.400s][info][gc,heap     ] GC(9) Y: Heap Statistics:
+[11.400s][info][gc,heap     ] GC(9) Y:                Mark Start          Mark End        Relocate Start      Relocate End           High               Low         
+[11.400s][info][gc,heap     ] GC(9) Y:  Capacity:     4168M (68%)        4528M (74%)        4604M (75%)        4608M (75%)        4608M (75%)        4168M (68%)    
+[11.400s][info][gc,heap     ] GC(9) Y:      Free:     2420M (39%)        1616M (26%)        1540M (25%)        2126M (35%)        2420M (39%)        1536M (25%)    
+[11.400s][info][gc,heap     ] GC(9) Y:      Used:     3724M (61%)        4528M (74%)        4604M (75%)        4018M (65%)        4608M (75%)        3724M (61%)    
+[11.400s][info][gc,heap     ] GC(9) Y: Young Generation Statistics:
+[11.400s][info][gc,heap     ] GC(9) Y:                Mark Start          Mark End        Relocate Start      Relocate End    
+[11.400s][info][gc,heap     ] GC(9) Y:      Used:     2076M (34%)        2880M (47%)        2704M (44%)        2118M (34%)    
+[11.400s][info][gc,heap     ] GC(9) Y:      Live:         -               542M (9%)          291M (5%)          291M (5%)     
+[11.400s][info][gc,heap     ] GC(9) Y:   Garbage:         -              1533M (25%)        1532M (25%)           0M (0%)     
+[11.400s][info][gc,heap     ] GC(9) Y: Allocated:         -               804M (13%)         880M (14%)        1826M (30%)    
+[11.400s][info][gc,heap     ] GC(9) Y: Reclaimed:         -                  -                 1M (0%)         1533M (25%)    
+[11.400s][info][gc,heap     ] GC(9) Y:  Promoted:         -                  -               250M (4%)          250M (4%)     
+[11.400s][info][gc,heap     ] GC(9) Y: Compacted:         -                  -                  -               291M (5%)     
+[11.400s][info][gc,phases   ] GC(9) Y: Young Generation 3724M(61%)->4018M(65%) 1.449s
+[11.400s][info][gc,phases   ] GC(9) O: Old Generation
+[11.409s][info][gc          ] GC(10) Minor Collection (Allocation Rate)
+[11.409s][info][gc,task     ] GC(10) Using 1 Workers for Young Generation
+[11.409s][info][gc,phases   ] GC(10) y: Young Generation
+[11.409s][info][gc,phases   ] GC(10) y: Pause Mark Start 0.021ms
+[12.018s][info][gc,phases   ] GC(10) y: Concurrent Mark 608.560ms
+[12.018s][info][gc,phases   ] GC(10) y: Pause Mark End 0.016ms
+[12.018s][info][gc,phases   ] GC(10) y: Concurrent Mark Free 0.000ms
+[12.018s][info][gc,phases   ] GC(10) y: Concurrent Reset Relocation Set 0.173ms
+[12.019s][info][gc,reloc    ] GC(10) y: Using tenuring threshold: 1 (Computed)
+[12.118s][info][gc,phases   ] GC(10) y: Concurrent Select Relocation Set 99.665ms
+[12.118s][info][gc,phases   ] GC(10) y: Pause Relocate Start 0.018ms
+[12.347s][info][gc,phases   ] GC(9) O: Concurrent Mark 946.182ms
+[12.347s][info][gc,phases   ] GC(9) O: Pause Mark End 0.037ms
+[12.347s][info][gc,phases   ] GC(9) O: Concurrent Mark Free 0.001ms
+[12.348s][info][gc,phases   ] GC(9) O: Concurrent Process Non-Strong 0.758ms
+[12.348s][info][gc,phases   ] GC(9) O: Concurrent Reset Relocation Set 0.001ms
+[12.350s][info][gc,phases   ] GC(9) O: Concurrent Select Relocation Set 2.027ms
+[12.549s][info][gc,phases   ] GC(10) y: Concurrent Relocate 430.792ms
+[12.549s][info][gc,alloc    ] GC(10) y:                         Mark Start        Mark End      Relocate Start    Relocate End   
+[12.549s][info][gc,alloc    ] GC(10) y: Allocation Stalls:          0                0                0                0         
+[12.549s][info][gc,load     ] GC(10) y: Load: 1.16 (29%) / 0.60 (15%) / 0.26 (6%)
+[12.549s][info][gc,mmu      ] GC(10) y: MMU: 2ms/94.7%, 5ms/97.9%, 10ms/98.9%, 20ms/99.5%, 50ms/99.8%, 100ms/99.9%
+[12.549s][info][gc,marking  ] GC(10) y: Mark: 1 stripe(s), 2 proactive flush(es), 1 terminate flush(es), 0 completion(s), 0 continuation(s) 
+[12.549s][info][gc,marking  ] GC(10) y: Mark Stack Usage: 32M
+[12.549s][info][gc,nmethod  ] GC(10) y: NMethods: 297 registered, 114 unregistered
+[12.549s][info][gc,metaspace] GC(10) y: Metaspace: 0M used, 0M committed, 1088M reserved
+[12.549s][info][gc,reloc    ] GC(10) y:                        Candidates     Selected     In-Place         Size        Empty    Relocated 
+[12.549s][info][gc,reloc    ] GC(10) y: Small Pages:                 1065          751            0        2130M           0M         240M 
+[12.549s][info][gc,reloc    ] GC(10) y: Medium Pages:                   0            0            0           0M           0M           0M 
+[12.549s][info][gc,reloc    ] GC(10) y: Large Pages:                    0            0            0           0M           0M           0M 
+[12.549s][info][gc,reloc    ] GC(10) y: Forwarding Usage: 57M
+[12.549s][info][gc,reloc    ] GC(10) y: Age Table:
+[12.549s][info][gc,reloc    ] GC(10) y:                    Live             Garbage             Small              Medium             Large        
+[12.549s][info][gc,reloc    ] GC(10) y: Eden             293M (5%)         1544M (25%)        919 / 751            0 / 0              0 / 0        
+[12.549s][info][gc,reloc    ] GC(10) y: Survivor 1       291M (5%)            0M (0%)         146 / 0              0 / 0              0 / 0        
+[12.549s][info][gc,heap     ] GC(10) y: Min Capacity: 256M(4%)
+[12.549s][info][gc,heap     ] GC(10) y: Max Capacity: 6144M(100%)
+[12.549s][info][gc,heap     ] GC(10) y: Soft Max Capacity: 6144M(100%)
+[12.549s][info][gc,heap     ] GC(10) y: Heap Statistics:
+[12.549s][info][gc,heap     ] GC(10) y:                Mark Start          Mark End        Relocate Start      Relocate End           High               Low         
+[12.549s][info][gc,heap     ] GC(10) y:  Capacity:     4608M (75%)        4880M (79%)        4972M (81%)        4974M (81%)        4974M (81%)        4608M (75%)    
+[12.549s][info][gc,heap     ] GC(10) y:      Free:     2114M (34%)        1264M (21%)        1172M (19%)        1758M (29%)        2114M (34%)        1170M (19%)    
+[12.549s][info][gc,heap     ] GC(10) y:      Used:     4030M (66%)        4880M (79%)        4972M (81%)        4386M (71%)        4974M (81%)        4030M (66%)    
+[12.549s][info][gc,heap     ] GC(10) y: Young Generation Statistics:
+[12.549s][info][gc,heap     ] GC(10) y:                Mark Start          Mark End        Relocate Start      Relocate End    
+[12.549s][info][gc,heap     ] GC(10) y:      Used:     2130M (35%)        2980M (49%)        2780M (45%)        2194M (36%)    
+[12.549s][info][gc,heap     ] GC(10) y:      Live:         -               585M (10%)         293M (5%)          293M (5%)     
+[12.549s][info][gc,heap     ] GC(10) y:   Garbage:         -              1544M (25%)        1544M (25%)           0M (0%)     
+[12.549s][info][gc,heap     ] GC(10) y: Allocated:         -               850M (14%)         942M (15%)        1900M (31%)    
+[12.549s][info][gc,heap     ] GC(10) y: Reclaimed:         -                  -                 0M (0%)         1544M (25%)    
+[12.549s][info][gc,heap     ] GC(10) y:  Promoted:         -                  -               291M (5%)          291M (5%)     
+[12.549s][info][gc,heap     ] GC(10) y: Compacted:         -                  -                  -               293M (5%)     
+[12.549s][info][gc,phases   ] GC(10) y: Young Generation 4030M(66%)->4386M(71%) 1.141s
+[12.549s][info][gc          ] GC(10) Minor Collection (Allocation Rate) 4030M(66%)->4386M(71%) 1.141s
+[12.549s][info][gc,task     ] GC(9) O: Using 1 Workers for Old Generation
+[12.655s][info][gc,task     ] GC(9) O: Using 1 Workers for Old Generation
+[12.656s][info][gc,phases   ] GC(9) O: Concurrent Remap Roots 106.132ms
+[12.656s][info][gc,phases   ] GC(9) O: Pause Relocate Start 0.019ms
+[12.656s][info][gc          ] GC(11) Minor Collection (Allocation Rate)
+[12.656s][info][gc,task     ] GC(11) Using 1 Workers for Young Generation
+[12.656s][info][gc,phases   ] GC(11) y: Young Generation
+[12.656s][info][gc,phases   ] GC(11) y: Pause Mark Start 0.011ms
+[12.659s][info][gc,phases   ] GC(9) O: Concurrent Relocate 3.421ms
+[13.451s][info][gc,phases   ] GC(11) y: Concurrent Mark 794.573ms
+[13.451s][info][gc,phases   ] GC(11) y: Pause Mark End 0.024ms
+[13.451s][info][gc,phases   ] GC(11) y: Concurrent Mark Free 0.002ms
+[13.451s][info][gc,phases   ] GC(11) y: Concurrent Reset Relocation Set 0.259ms
+[13.452s][info][gc,reloc    ] GC(11) y: Using tenuring threshold: 1 (Computed)
+[13.565s][info][gc,phases   ] GC(11) y: Concurrent Select Relocation Set 113.480ms
+[13.565s][info][gc,phases   ] GC(11) y: Pause Relocate Start 0.021ms
+[14.132s][info][gc,phases   ] GC(11) y: Concurrent Relocate 566.580ms
+[14.132s][info][gc,alloc    ] GC(11) y:                         Mark Start        Mark End      Relocate Start    Relocate End   
+[14.132s][info][gc,alloc    ] GC(11) y: Allocation Stalls:          0                0                0                0         
+[14.132s][info][gc,load     ] GC(11) y: Load: 1.16 (29%) / 0.60 (15%) / 0.26 (6%)
+[14.132s][info][gc,mmu      ] GC(11) y: MMU: 2ms/94.7%, 5ms/97.9%, 10ms/98.9%, 20ms/99.5%, 50ms/99.8%, 100ms/99.9%
+[14.132s][info][gc,marking  ] GC(11) y: Mark: 1 stripe(s), 2 proactive flush(es), 1 terminate flush(es), 0 completion(s), 0 continuation(s) 
+[14.132s][info][gc,marking  ] GC(11) y: Mark Stack Usage: 32M
+[14.132s][info][gc,nmethod  ] GC(11) y: NMethods: 300 registered, 114 unregistered
+[14.132s][info][gc,metaspace] GC(11) y: Metaspace: 0M used, 0M committed, 1088M reserved
+[14.132s][info][gc,reloc    ] GC(11) y:                        Candidates     Selected     In-Place         Size        Empty    Relocated 
+[14.132s][info][gc,reloc    ] GC(11) y: Small Pages:                 1209          867            0        2418M           0M         277M 
+[14.132s][info][gc,reloc    ] GC(11) y: Medium Pages:                   0            0            0           0M           0M           0M 
+[14.132s][info][gc,reloc    ] GC(11) y: Large Pages:                    0            0            0           0M           0M           0M 
+[14.132s][info][gc,reloc    ] GC(11) y: Forwarding Usage: 66M
+[14.132s][info][gc,reloc    ] GC(11) y: Age Table:
+[14.132s][info][gc,reloc    ] GC(11) y:                    Live             Garbage             Small              Medium             Large        
+[14.132s][info][gc,reloc    ] GC(11) y: Eden             339M (6%)         1782M (29%)       1061 / 866            0 / 0              0 / 0        
+[14.132s][info][gc,reloc    ] GC(11) y: Survivor 1       293M (5%)            2M (0%)         148 / 1              0 / 0              0 / 0        
+[14.132s][info][gc,heap     ] GC(11) y: Min Capacity: 256M(4%)
+[14.132s][info][gc,heap     ] GC(11) y: Max Capacity: 6144M(100%)
+[14.132s][info][gc,heap     ] GC(11) y: Soft Max Capacity: 6144M(100%)
+[14.132s][info][gc,heap     ] GC(11) y: Heap Statistics:
+[14.132s][info][gc,heap     ] GC(11) y:                Mark Start          Mark End        Relocate Start      Relocate End           High               Low         
+[14.132s][info][gc,heap     ] GC(11) y:  Capacity:     4974M (81%)        5256M (86%)        5256M (86%)        5258M (86%)        5258M (86%)        4974M (81%)    
+[14.132s][info][gc,heap     ] GC(11) y:      Free:     1532M (25%)         888M (14%)         888M (14%)        2668M (43%)        2668M (43%)         886M (14%)    
+[14.132s][info][gc,heap     ] GC(11) y:      Used:     4612M (75%)        5256M (86%)        5256M (86%)        3476M (57%)        5258M (86%)        3476M (57%)    
+[14.132s][info][gc,heap     ] GC(11) y: Young Generation Statistics:
+[14.132s][info][gc,heap     ] GC(11) y:                Mark Start          Mark End        Relocate Start      Relocate End    
+[14.132s][info][gc,heap     ] GC(11) y:      Used:     2418M (39%)        3072M (50%)        2778M (45%)         996M (16%)    
+[14.132s][info][gc,heap     ] GC(11) y:      Live:         -               633M (10%)         340M (6%)          339M (6%)     
+[14.132s][info][gc,heap     ] GC(11) y:   Garbage:         -              1784M (29%)        1783M (29%)           0M (0%)     
+[14.132s][info][gc,heap     ] GC(11) y: Allocated:         -               654M (11%)         654M (11%)         656M (11%)    
+[14.132s][info][gc,heap     ] GC(11) y: Reclaimed:         -                  -                 0M (0%)         1784M (29%)    
+[14.132s][info][gc,heap     ] GC(11) y:  Promoted:         -                  -               293M (5%)          293M (5%)     
+[14.132s][info][gc,heap     ] GC(11) y: Compacted:         -                  -                  -               339M (6%)     
+[14.132s][info][gc,phases   ] GC(11) y: Young Generation 4612M(75%)->3476M(57%) 1.476s
+[14.132s][info][gc          ] GC(11) Minor Collection (Allocation Rate) 4612M(75%)->3476M(57%) 1.476s
+[14.132s][info][gc,alloc    ] GC(9) O:                         Mark Start        Mark End      Relocate Start    Relocate End   
+[14.132s][info][gc,alloc    ] GC(9) O: Allocation Stalls:          0                0                0                0         
+[14.132s][info][gc,load     ] GC(9) O: Load: 1.16 (29%) / 0.60 (15%) / 0.26 (6%)
+[14.132s][info][gc,mmu      ] GC(9) O: MMU: 2ms/94.7%, 5ms/97.9%, 10ms/98.9%, 20ms/99.5%, 50ms/99.8%, 100ms/99.9%
+[14.132s][info][gc,marking  ] GC(9) O: Mark: 1 stripe(s), 3 proactive flush(es), 1 terminate flush(es), 0 completion(s), 0 continuation(s) 
+[14.132s][info][gc,marking  ] GC(9) O: Mark Stack Usage: 32M
+[14.132s][info][gc,nmethod  ] GC(9) O: NMethods: 300 registered, 114 unregistered
+[14.132s][info][gc,metaspace] GC(9) O: Metaspace: 0M used, 0M committed, 1088M reserved
+[14.132s][info][gc,ref      ] GC(9) O:                       Encountered   Discovered     Enqueued 
+[14.132s][info][gc,ref      ] GC(9) O: Soft References:               75            0            0 
+[14.132s][info][gc,ref      ] GC(9) O: Weak References:              115           82            0 
+[14.132s][info][gc,ref      ] GC(9) O: Final References:               0            0            0 
+[14.132s][info][gc,ref      ] GC(9) O: Phantom References:             1            1            0 
+[14.132s][info][gc,reloc    ] GC(9) O:                        Candidates     Selected     In-Place         Size        Empty    Relocated 
+[14.132s][info][gc,reloc    ] GC(9) O: Small Pages:                  775            6            0        1550M           0M           2M 
+[14.132s][info][gc,reloc    ] GC(9) O: Medium Pages:                   0            0            0           0M           0M           0M 
+[14.132s][info][gc,reloc    ] GC(9) O: Large Pages:                    2            0            0          98M           0M           0M 
+[14.132s][info][gc,reloc    ] GC(9) O: Forwarding Usage: 0M
+[14.132s][info][gc,heap     ] GC(9) O: Min Capacity: 256M(4%)
+[14.132s][info][gc,heap     ] GC(9) O: Max Capacity: 6144M(100%)
+[14.132s][info][gc,heap     ] GC(9) O: Soft Max Capacity: 6144M(100%)
+[14.132s][info][gc,heap     ] GC(9) O: Heap Statistics:
+[14.132s][info][gc,heap     ] GC(9) O:                Mark Start          Mark End        Relocate Start      Relocate End           High               Low         
+[14.132s][info][gc,heap     ] GC(9) O:  Capacity:     4168M (68%)        4974M (81%)        4974M (81%)        4974M (81%)        4974M (81%)        4168M (68%)    
+[14.132s][info][gc,heap     ] GC(9) O:      Free:     2420M (39%)        1652M (27%)        1534M (25%)        1534M (25%)        2420M (39%)        1170M (19%)    
+[14.132s][info][gc,heap     ] GC(9) O:      Used:     3724M (61%)        4492M (73%)        4610M (75%)        4610M (75%)        4974M (81%)        3724M (61%)    
+[14.132s][info][gc,heap     ] GC(9) O: Old Generation Statistics:
+[14.133s][info][gc,heap     ] GC(9) O:                Mark Start          Mark End        Relocate Start      Relocate End    
+[14.133s][info][gc,heap     ] GC(9) O:      Used:     1648M (27%)        2192M (36%)        2192M (36%)        2184M (36%)    
+[14.133s][info][gc,heap     ] GC(9) O:      Live:         -              1634M (27%)        1634M (27%)        1634M (27%)    
+[14.133s][info][gc,heap     ] GC(9) O:   Garbage:         -                13M (0%)           13M (0%)            0M (0%)     
+[14.133s][info][gc,heap     ] GC(9) O: Allocated:         -               544M (9%)          544M (9%)          549M (9%)     
+[14.133s][info][gc,heap     ] GC(9) O: Reclaimed:         -                  -                 0M (0%)           13M (0%)     
+[14.133s][info][gc,heap     ] GC(9) O: Compacted:         -                  -                  -                 2M (0%)     
+[14.133s][info][gc,phases   ] GC(9) O: Old Generation 4018M(65%)->4610M(75%) 2.732s
+[14.133s][info][gc          ] GC(9) Major Collection (Allocation Rate) 3724M(61%)->3476M(57%) 4.181s
+[14.143s][info][gc          ] GC(12) Minor Collection (Allocation Rate)
+[14.143s][info][gc,task     ] GC(12) Using 1 Workers for Young Generation
+[14.143s][info][gc,phases   ] GC(12) y: Young Generation
+[14.143s][info][gc,phases   ] GC(12) y: Pause Mark Start 0.020ms
+[14.574s][info][gc,phases   ] GC(12) y: Concurrent Mark 430.423ms
+[14.574s][info][gc,phases   ] GC(12) y: Pause Mark End 0.019ms
+[14.575s][info][gc,phases   ] GC(12) y: Concurrent Mark Free 0.002ms
+[14.576s][info][gc,phases   ] GC(12) y: Concurrent Reset Relocation Set 0.354ms
+[14.577s][info][gc,reloc    ] GC(12) y: Using tenuring threshold: 1 (Computed)
+[14.694s][info][gc,phases   ] GC(12) y: Concurrent Select Relocation Set 118.389ms
+[14.694s][info][gc,phases   ] GC(12) y: Pause Relocate Start 0.017ms
+[14.960s][info][gc,phases   ] GC(12) y: Concurrent Relocate 265.795ms
+[14.960s][info][gc,alloc    ] GC(12) y:                         Mark Start        Mark End      Relocate Start    Relocate End   
+[14.960s][info][gc,alloc    ] GC(12) y: Allocation Stalls:          0                0                0                0         
+[14.960s][info][gc,load     ] GC(12) y: Load: 1.16 (29%) / 0.60 (15%) / 0.26 (6%)
+[14.960s][info][gc,mmu      ] GC(12) y: MMU: 2ms/94.7%, 5ms/97.9%, 10ms/98.9%, 20ms/99.5%, 50ms/99.8%, 100ms/99.9%
+[14.960s][info][gc,marking  ] GC(12) y: Mark: 1 stripe(s), 1 proactive flush(es), 1 terminate flush(es), 0 completion(s), 0 continuation(s) 
+[14.960s][info][gc,marking  ] GC(12) y: Mark Stack Usage: 32M
+[14.960s][info][gc,nmethod  ] GC(12) y: NMethods: 300 registered, 114 unregistered
+[14.960s][info][gc,metaspace] GC(12) y: Metaspace: 0M used, 0M committed, 1088M reserved
+[14.960s][info][gc,reloc    ] GC(12) y:                        Candidates     Selected     In-Place         Size        Empty    Relocated 
+[14.960s][info][gc,reloc    ] GC(12) y: Small Pages:                  498          268            0         996M           0M          85M 
+[14.960s][info][gc,reloc    ] GC(12) y: Medium Pages:                   0            0            0           0M           0M           0M 
+[14.960s][info][gc,reloc    ] GC(12) y: Large Pages:                    0            0            0           0M           0M           0M 
+[14.960s][info][gc,reloc    ] GC(12) y: Forwarding Usage: 20M
+[14.960s][info][gc,reloc    ] GC(12) y: Age Table:
+[14.960s][info][gc,reloc    ] GC(12) y:                    Live             Garbage             Small              Medium             Large        
+[14.960s][info][gc,reloc    ] GC(12) y: Eden             104M (2%)          549M (9%)         327 / 268            0 / 0              0 / 0        
+[14.960s][info][gc,reloc    ] GC(12) y: Survivor 1       339M (6%)            2M (0%)         171 / 0              0 / 0              0 / 0        
+[14.960s][info][gc,heap     ] GC(12) y: Min Capacity: 256M(4%)
+[14.960s][info][gc,heap     ] GC(12) y: Max Capacity: 6144M(100%)
+[14.960s][info][gc,heap     ] GC(12) y: Soft Max Capacity: 6144M(100%)
+[14.960s][info][gc,heap     ] GC(12) y: Heap Statistics:
+[14.960s][info][gc,heap     ] GC(12) y:                Mark Start          Mark End        Relocate Start      Relocate End           High               Low         
+[14.960s][info][gc,heap     ] GC(12) y:  Capacity:     5258M (86%)        5258M (86%)        5258M (86%)        5258M (86%)        5258M (86%)        5258M (86%)    
+[14.960s][info][gc,heap     ] GC(12) y:      Free:     2668M (43%)        2666M (43%)        2666M (43%)        3214M (52%)        3214M (52%)        2664M (43%)    
+[14.960s][info][gc,heap     ] GC(12) y:      Used:     3476M (57%)        3478M (57%)        3478M (57%)        2930M (48%)        3480M (57%)        2930M (48%)    
+[14.960s][info][gc,heap     ] GC(12) y: Young Generation Statistics:
+[14.960s][info][gc,heap     ] GC(12) y:                Mark Start          Mark End        Relocate Start      Relocate End    
+[14.960s][info][gc,heap     ] GC(12) y:      Used:      996M (16%)         998M (16%)         658M (11%)         108M (2%)     
+[14.960s][info][gc,heap     ] GC(12) y:      Live:         -               444M (7%)          104M (2%)          104M (2%)     
+[14.960s][info][gc,heap     ] GC(12) y:   Garbage:         -               551M (9%)          551M (9%)            0M (0%)     
+[14.960s][info][gc,heap     ] GC(12) y: Allocated:         -                 2M (0%)            2M (0%)            3M (0%)     
+[14.960s][info][gc,heap     ] GC(12) y: Reclaimed:         -                  -                 0M (0%)          551M (9%)     
+[14.960s][info][gc,heap     ] GC(12) y:  Promoted:         -                  -               339M (6%)          339M (6%)     
+[14.960s][info][gc,heap     ] GC(12) y: Compacted:         -                  -                  -               104M (2%)     
+[14.960s][info][gc,phases   ] GC(12) y: Young Generation 3476M(57%)->2930M(48%) 0.817s
+[14.960s][info][gc          ] GC(12) Minor Collection (Allocation Rate) 3476M(57%)->2930M(48%) 0.817s
+[14.960s][info][gc          ] GC(13) Major Collection (System.gc())
+[14.960s][info][gc,task     ] GC(13) Using 1 Workers for Young Generation
+[14.960s][info][gc,task     ] GC(13) Using 1 Workers for Old Generation
+[14.960s][info][gc,phases   ] GC(13) Y: Young Generation (Promote All)
+[14.960s][info][gc,phases   ] GC(13) Y: Pause Mark Start 0.021ms
+[15.100s][info][gc,phases   ] GC(13) Y: Concurrent Mark 139.487ms
+[15.100s][info][gc,phases   ] GC(13) Y: Pause Mark End 0.020ms
+[15.100s][info][gc,phases   ] GC(13) Y: Concurrent Mark Free 0.002ms
+[15.101s][info][gc,phases   ] GC(13) Y: Concurrent Reset Relocation Set 0.270ms
+[15.102s][info][gc,reloc    ] GC(13) Y: Using tenuring threshold: 0 (Promote All)
+[15.145s][info][gc,phases   ] GC(13) Y: Concurrent Select Relocation Set 44.581ms
+[15.145s][info][gc,phases   ] GC(13) Y: Pause Relocate Start 0.023ms
+[15.189s][info][gc,phases   ] GC(13) Y: Concurrent Relocate 43.332ms
+[15.189s][info][gc,alloc    ] GC(13) Y:                         Mark Start        Mark End      Relocate Start    Relocate End   
+[15.189s][info][gc,alloc    ] GC(13) Y: Allocation Stalls:          0                0                0                0         
+[15.189s][info][gc,load     ] GC(13) Y: Load: 1.16 (29%) / 0.60 (15%) / 0.26 (6%)
+[15.189s][info][gc,mmu      ] GC(13) Y: MMU: 2ms/94.7%, 5ms/97.9%, 10ms/98.9%, 20ms/99.5%, 50ms/99.8%, 100ms/99.9%
+[15.189s][info][gc,marking  ] GC(13) Y: Mark: 1 stripe(s), 1 proactive flush(es), 1 terminate flush(es), 0 completion(s), 0 continuation(s) 
+[15.189s][info][gc,marking  ] GC(13) Y: Mark Stack Usage: 32M
+[15.189s][info][gc,nmethod  ] GC(13) Y: NMethods: 300 registered, 114 unregistered
+[15.189s][info][gc,metaspace] GC(13) Y: Metaspace: 0M used, 0M committed, 1088M reserved
+[15.189s][info][gc,reloc    ] GC(13) Y:                        Candidates     Selected     In-Place         Size        Empty    Relocated 
+[15.189s][info][gc,reloc    ] GC(13) Y: Small Pages:                   54            1            0         108M           0M           0M 
+[15.189s][info][gc,reloc    ] GC(13) Y: Medium Pages:                   0            0            0           0M           0M           0M 
+[15.189s][info][gc,reloc    ] GC(13) Y: Large Pages:                    0            0            0           0M           0M           0M 
+[15.189s][info][gc,reloc    ] GC(13) Y: Forwarding Usage: 0M
+[15.189s][info][gc,reloc    ] GC(13) Y: Age Table:
+[15.189s][info][gc,reloc    ] GC(13) Y:                    Live             Garbage             Small              Medium             Large        
+[15.189s][info][gc,reloc    ] GC(13) Y: Eden               0M (0%)            1M (0%)           1 / 0              0 / 0              0 / 0        
+[15.189s][info][gc,reloc    ] GC(13) Y: Survivor 1       104M (2%)            1M (0%)          53 / 1              0 / 0              0 / 0        
+[15.189s][info][gc,heap     ] GC(13) Y: Min Capacity: 256M(4%)
+[15.189s][info][gc,heap     ] GC(13) Y: Max Capacity: 6144M(100%)
+[15.189s][info][gc,heap     ] GC(13) Y: Soft Max Capacity: 6144M(100%)
+[15.189s][info][gc,heap     ] GC(13) Y: Heap Statistics:
+[15.189s][info][gc,heap     ] GC(13) Y:                Mark Start          Mark End        Relocate Start      Relocate End           High               Low         
+[15.189s][info][gc,heap     ] GC(13) Y:  Capacity:     5258M (86%)        5162M (84%)        4778M (78%)        4346M (71%)        5258M (86%)        4346M (71%)    
+[15.189s][info][gc,heap     ] GC(13) Y:      Free:     3214M (52%)        3214M (52%)        3214M (52%)        3216M (52%)        3216M (52%)        3212M (52%)    
+[15.189s][info][gc,heap     ] GC(13) Y:      Used:     2930M (48%)        2930M (48%)        2930M (48%)        2928M (48%)        2932M (48%)        2928M (48%)    
+[15.189s][info][gc,heap     ] GC(13) Y: Young Generation Statistics:
+[15.189s][info][gc,heap     ] GC(13) Y:                Mark Start          Mark End        Relocate Start      Relocate End    
+[15.189s][info][gc,heap     ] GC(13) Y:      Used:      108M (2%)          108M (2%)            4M (0%)            0M (0%)     
+[15.189s][info][gc,heap     ] GC(13) Y:      Live:         -               104M (2%)            0M (0%)            0M (0%)     
+[15.189s][info][gc,heap     ] GC(13) Y:   Garbage:         -                 3M (0%)            3M (0%)            0M (0%)     
+[15.189s][info][gc,heap     ] GC(13) Y: Allocated:         -                 0M (0%)            0M (0%)            0M (0%)     
+[15.189s][info][gc,heap     ] GC(13) Y: Reclaimed:         -                  -                 0M (0%)            3M (0%)     
+[15.189s][info][gc,heap     ] GC(13) Y:  Promoted:         -                  -               103M (2%)          104M (2%)     
+[15.189s][info][gc,heap     ] GC(13) Y: Compacted:         -                  -                  -                 0M (0%)     
+[15.189s][info][gc,phases   ] GC(13) Y: Young Generation (Promote All) 2930M(48%)->2928M(48%) 0.229s
+[15.189s][info][gc,phases   ] GC(13) Y: Young Generation (Collect Roots)
+[15.189s][info][gc,phases   ] GC(13) Y: Pause Mark Start (Major) 0.023ms
+[15.215s][info][gc,phases   ] GC(13) Y: Concurrent Mark 25.905ms
+[15.215s][info][gc,phases   ] GC(13) Y: Pause Mark End 0.020ms
+[15.217s][info][gc,phases   ] GC(13) Y: Concurrent Mark Free 1.159ms
+[15.218s][info][gc,phases   ] GC(13) Y: Concurrent Reset Relocation Set 0.775ms
+[15.220s][info][gc,reloc    ] GC(13) Y: Using tenuring threshold: 0 (Computed)
+[15.222s][info][gc,phases   ] GC(13) Y: Concurrent Select Relocation Set 4.190ms
+[15.222s][info][gc,phases   ] GC(13) Y: Pause Relocate Start 0.014ms
+[15.222s][info][gc,phases   ] GC(13) Y: Concurrent Relocate 0.121ms
+[15.222s][info][gc,alloc    ] GC(13) Y:                         Mark Start        Mark End      Relocate Start    Relocate End   
+[15.222s][info][gc,alloc    ] GC(13) Y: Allocation Stalls:          0                0                0                0         
+[15.222s][info][gc,load     ] GC(13) Y: Load: 1.16 (29%) / 0.60 (15%) / 0.26 (6%)
+[15.222s][info][gc,mmu      ] GC(13) Y: MMU: 2ms/94.7%, 5ms/97.9%, 10ms/98.9%, 20ms/99.5%, 50ms/99.8%, 100ms/99.9%
+[15.222s][info][gc,marking  ] GC(13) Y: Mark: 1 stripe(s), 1 proactive flush(es), 1 terminate flush(es), 0 completion(s), 0 continuation(s) 
+[15.222s][info][gc,marking  ] GC(13) Y: Mark Stack Usage: 0M
+[15.222s][info][gc,nmethod  ] GC(13) Y: NMethods: 300 registered, 114 unregistered
+[15.222s][info][gc,metaspace] GC(13) Y: Metaspace: 0M used, 0M committed, 1088M reserved
+[15.222s][info][gc,heap     ] GC(13) Y: Min Capacity: 256M(4%)
+[15.222s][info][gc,heap     ] GC(13) Y: Max Capacity: 6144M(100%)
+[15.222s][info][gc,heap     ] GC(13) Y: Soft Max Capacity: 6144M(100%)
+[15.222s][info][gc,heap     ] GC(13) Y: Heap Statistics:
+[15.222s][info][gc,heap     ] GC(13) Y:                Mark Start          Mark End        Relocate Start      Relocate End           High               Low         
+[15.222s][info][gc,heap     ] GC(13) Y:  Capacity:     4346M (71%)        4106M (67%)        4058M (66%)        4058M (66%)        4346M (71%)        4058M (66%)    
+[15.222s][info][gc,heap     ] GC(13) Y:      Free:     3216M (52%)        3216M (52%)        3216M (52%)        3216M (52%)        3216M (52%)        3216M (52%)    
+[15.222s][info][gc,heap     ] GC(13) Y:      Used:     2928M (48%)        2928M (48%)        2928M (48%)        2928M (48%)        2928M (48%)        2928M (48%)    
+[15.222s][info][gc,heap     ] GC(13) Y: Young Generation Statistics:
+[15.222s][info][gc,heap     ] GC(13) Y:                Mark Start          Mark End        Relocate Start      Relocate End    
+[15.222s][info][gc,heap     ] GC(13) Y:      Used:        0M (0%)            0M (0%)            0M (0%)            0M (0%)     
+[15.222s][info][gc,heap     ] GC(13) Y:      Live:         -                 0M (0%)            0M (0%)            0M (0%)     
+[15.223s][info][gc,heap     ] GC(13) Y:   Garbage:         -                 0M (0%)            0M (0%)            0M (0%)     
+[15.223s][info][gc,heap     ] GC(13) Y: Allocated:         -                 0M (0%)            0M (0%)            0M (0%)     
+[15.223s][info][gc,heap     ] GC(13) Y: Reclaimed:         -                  -                 0M (0%)            0M (0%)     
+[15.223s][info][gc,heap     ] GC(13) Y:  Promoted:         -                  -                 0M (0%)            0M (0%)     
+[15.223s][info][gc,heap     ] GC(13) Y: Compacted:         -                  -                  -                 0M (0%)     
+[15.223s][info][gc,phases   ] GC(13) Y: Young Generation (Collect Roots) 2928M(48%)->2928M(48%) 0.033s
+[15.223s][info][gc,phases   ] GC(13) O: Old Generation
+[15.256s][info][gc,heap     ] Uncommitted: 1502M(24%)
+[16.345s][info][gc,heap     ] Uncommitted: 824M(13%)
+[16.762s][info][gc,phases   ] GC(13) O: Concurrent Mark 1539.948ms
+[16.763s][info][gc,phases   ] GC(13) O: Pause Mark End 0.101ms
+[16.763s][info][gc,phases   ] GC(13) O: Concurrent Mark Free 0.002ms
+[16.765s][info][gc,phases   ] GC(13) O: Concurrent Process Non-Strong 2.073ms
+[16.765s][info][gc,phases   ] GC(13) O: Concurrent Reset Relocation Set 0.015ms
+[16.768s][info][gc,phases   ] GC(13) O: Concurrent Select Relocation Set 2.588ms
+[16.768s][info][gc,task     ] GC(13) O: Using 1 Workers for Old Generation
+[16.800s][info][gc,task     ] GC(13) O: Using 1 Workers for Old Generation
+[16.800s][info][gc,phases   ] GC(13) O: Concurrent Remap Roots 32.362ms
+[16.800s][info][gc,phases   ] GC(13) O: Pause Relocate Start 0.027ms
+[16.805s][info][gc,phases   ] GC(13) O: Concurrent Relocate 4.708ms
+[16.805s][info][gc,alloc    ] GC(13) O:                         Mark Start        Mark End      Relocate Start    Relocate End   
+[16.805s][info][gc,alloc    ] GC(13) O: Allocation Stalls:          0                0                0                0         
+[16.805s][info][gc,load     ] GC(13) O: Load: 1.31 (33%) / 0.64 (16%) / 0.27 (7%)
+[16.805s][info][gc,mmu      ] GC(13) O: MMU: 2ms/94.7%, 5ms/97.9%, 10ms/98.9%, 20ms/99.5%, 50ms/99.7%, 100ms/99.9%
+[16.805s][info][gc,marking  ] GC(13) O: Mark: 1 stripe(s), 1 proactive flush(es), 1 terminate flush(es), 0 completion(s), 0 continuation(s) 
+[16.805s][info][gc,marking  ] GC(13) O: Mark Stack Usage: 32M
+[16.805s][info][gc,nmethod  ] GC(13) O: NMethods: 297 registered, 117 unregistered
+[16.805s][info][gc,metaspace] GC(13) O: Metaspace: 0M used, 0M committed, 1088M reserved
+[16.805s][info][gc,ref      ] GC(13) O:                       Encountered   Discovered     Enqueued 
+[16.805s][info][gc,ref      ] GC(13) O: Soft References:               75            0            0 
+[16.805s][info][gc,ref      ] GC(13) O: Weak References:              115           82            0 
+[16.805s][info][gc,ref      ] GC(13) O: Final References:               0            0            0 
+[16.805s][info][gc,ref      ] GC(13) O: Phantom References:             1            1            0 
+[16.805s][info][gc,reloc    ] GC(13) O:                        Candidates     Selected     In-Place         Size        Empty    Relocated 
+[16.805s][info][gc,reloc    ] GC(13) O: Small Pages:                 1415            4            0        2830M           2M           2M 
+[16.805s][info][gc,reloc    ] GC(13) O: Medium Pages:                   0            0            0           0M           0M           0M 
+[16.805s][info][gc,reloc    ] GC(13) O: Large Pages:                    2            0            0          98M           0M           0M 
+[16.805s][info][gc,reloc    ] GC(13) O: Forwarding Usage: 0M
+[16.805s][info][gc,heap     ] GC(13) O: Min Capacity: 256M(4%)
+[16.805s][info][gc,heap     ] GC(13) O: Max Capacity: 6144M(100%)
+[16.805s][info][gc,heap     ] GC(13) O: Soft Max Capacity: 6144M(100%)
+[16.805s][info][gc,heap     ] GC(13) O: Heap Statistics:
+[16.805s][info][gc,heap     ] GC(13) O:                Mark Start          Mark End        Relocate Start      Relocate End           High               Low         
+[16.805s][info][gc,heap     ] GC(13) O:  Capacity:     4346M (71%)        2932M (48%)        2932M (48%)        2932M (48%)        4346M (71%)        2932M (48%)    
+[16.805s][info][gc,heap     ] GC(13) O:      Free:     3216M (52%)        3216M (52%)        3218M (52%)        3226M (53%)        3226M (53%)        3216M (52%)    
+[16.805s][info][gc,heap     ] GC(13) O:      Used:     2928M (48%)        2928M (48%)        2926M (48%)        2918M (47%)        2928M (48%)        2918M (47%)    
+[16.805s][info][gc,heap     ] GC(13) O: Old Generation Statistics:
+[16.805s][info][gc,heap     ] GC(13) O:                Mark Start          Mark End        Relocate Start      Relocate End    
+[16.805s][info][gc,heap     ] GC(13) O:      Used:     2928M (48%)        2928M (48%)        2926M (48%)        2918M (47%)    
+[16.805s][info][gc,heap     ] GC(13) O:      Live:         -              2915M (47%)        2915M (47%)        2915M (47%)    
+[16.805s][info][gc,heap     ] GC(13) O:   Garbage:         -                12M (0%)           10M (0%)            1M (0%)     
+[16.805s][info][gc,heap     ] GC(13) O: Allocated:         -                 0M (0%)            0M (0%)            1M (0%)     
+[16.805s][info][gc,heap     ] GC(13) O: Reclaimed:         -                  -                 2M (0%)           11M (0%)     
+[16.805s][info][gc,heap     ] GC(13) O: Compacted:         -                  -                  -                 2M (0%)     
+[16.805s][info][gc,phases   ] GC(13) O: Old Generation 2928M(48%)->2918M(47%) 1.583s
+[16.805s][info][gc          ] GC(13) Major Collection (System.gc()) 2930M(48%)->2918M(47%) 1.845s
+[17.346s][info][gc,heap     ] Uncommitted: 4M(0%)
+[18.347s][info][gc,heap     ] Uncommitted: 6M(0%)
+[67.787s][info][gc          ] GC(14) Major Collection (Diagnostic Command)
+[67.787s][info][gc,task     ] GC(14) Using 1 Workers for Young Generation
+[67.787s][info][gc,task     ] GC(14) Using 1 Workers for Old Generation
+[67.787s][info][gc,phases   ] GC(14) Y: Young Generation (Promote All)
+[67.787s][info][gc,phases   ] GC(14) Y: Pause Mark Start 0.029ms
+[67.806s][info][gc,phases   ] GC(14) Y: Concurrent Mark 18.237ms
+[67.806s][info][gc,phases   ] GC(14) Y: Pause Mark End 0.019ms
+[67.806s][info][gc,phases   ] GC(14) Y: Concurrent Mark Free 0.002ms
+[67.806s][info][gc,phases   ] GC(14) Y: Concurrent Reset Relocation Set 0.000ms
+[67.807s][info][gc,reloc    ] GC(14) Y: Using tenuring threshold: 0 (Promote All)
+[67.808s][info][gc,phases   ] GC(14) Y: Concurrent Select Relocation Set 1.890ms
+[67.808s][info][gc,phases   ] GC(14) Y: Pause Relocate Start 0.014ms
+[67.809s][info][gc,phases   ] GC(14) Y: Concurrent Relocate 1.320ms
+[67.809s][info][gc,alloc    ] GC(14) Y:                         Mark Start        Mark End      Relocate Start    Relocate End   
+[67.809s][info][gc,alloc    ] GC(14) Y: Allocation Stalls:          0                0                0                0         
+[67.809s][info][gc,load     ] GC(14) Y: Load: 1.02 (26%) / 0.66 (16%) / 0.29 (7%)
+[67.809s][info][gc,mmu      ] GC(14) Y: MMU: 2ms/94.7%, 5ms/97.9%, 10ms/98.9%, 20ms/99.5%, 50ms/99.7%, 100ms/99.9%
+[67.809s][info][gc,marking  ] GC(14) Y: Mark: 1 stripe(s), 1 proactive flush(es), 1 terminate flush(es), 0 completion(s), 0 continuation(s) 
+[67.809s][info][gc,marking  ] GC(14) Y: Mark Stack Usage: 32M
+[67.809s][info][gc,nmethod  ] GC(14) Y: NMethods: 441 registered, 117 unregistered
+[67.809s][info][gc,metaspace] GC(14) Y: Metaspace: 0M used, 1M committed, 1088M reserved
+[67.809s][info][gc,reloc    ] GC(14) Y:                        Candidates     Selected     In-Place         Size        Empty    Relocated 
+[67.809s][info][gc,reloc    ] GC(14) Y: Small Pages:                    4            3            0           8M           0M           0M 
+[67.809s][info][gc,reloc    ] GC(14) Y: Medium Pages:                   0            0            0           0M           0M           0M 
+[67.809s][info][gc,reloc    ] GC(14) Y: Large Pages:                    0            0            0           0M           0M           0M 
+[67.809s][info][gc,reloc    ] GC(14) Y: Forwarding Usage: 0M
+[67.809s][info][gc,reloc    ] GC(14) Y: Age Table:
+[67.809s][info][gc,reloc    ] GC(14) Y:                    Live             Garbage             Small              Medium             Large        
+[67.809s][info][gc,reloc    ] GC(14) Y: Eden               0M (0%)            7M (0%)           4 / 3              0 / 0              0 / 0        
+[67.809s][info][gc,heap     ] GC(14) Y: Min Capacity: 256M(4%)
+[67.809s][info][gc,heap     ] GC(14) Y: Max Capacity: 6144M(100%)
+[67.809s][info][gc,heap     ] GC(14) Y: Soft Max Capacity: 6144M(100%)
+[67.809s][info][gc,heap     ] GC(14) Y: Heap Statistics:
+[67.809s][info][gc,heap     ] GC(14) Y:                Mark Start          Mark End        Relocate Start      Relocate End           High               Low         
+[67.809s][info][gc,heap     ] GC(14) Y:  Capacity:     2926M (48%)        2926M (48%)        2926M (48%)        2928M (48%)        2928M (48%)        2926M (48%)    
+[67.809s][info][gc,heap     ] GC(14) Y:      Free:     3218M (52%)        3218M (52%)        3218M (52%)        3224M (52%)        3224M (52%)        3216M (52%)    
+[67.809s][info][gc,heap     ] GC(14) Y:      Used:     2926M (48%)        2926M (48%)        2926M (48%)        2920M (48%)        2928M (48%)        2920M (48%)    
+[67.809s][info][gc,heap     ] GC(14) Y: Young Generation Statistics:
+[67.809s][info][gc,heap     ] GC(14) Y:                Mark Start          Mark End        Relocate Start      Relocate End    
+[67.809s][info][gc,heap     ] GC(14) Y:      Used:        8M (0%)            8M (0%)            8M (0%)            0M (0%)     
+[67.809s][info][gc,heap     ] GC(14) Y:      Live:         -                 0M (0%)            0M (0%)            0M (0%)     
+[67.809s][info][gc,heap     ] GC(14) Y:   Garbage:         -                 7M (0%)            7M (0%)            0M (0%)     
+[67.809s][info][gc,heap     ] GC(14) Y: Allocated:         -                 0M (0%)            0M (0%)            0M (0%)     
+[67.809s][info][gc,heap     ] GC(14) Y: Reclaimed:         -                  -                 0M (0%)            7M (0%)     
+[67.809s][info][gc,heap     ] GC(14) Y:  Promoted:         -                  -                 0M (0%)            0M (0%)     
+[67.809s][info][gc,heap     ] GC(14) Y: Compacted:         -                  -                  -                 0M (0%)     
+[67.809s][info][gc,phases   ] GC(14) Y: Young Generation (Promote All) 2926M(48%)->2920M(48%) 0.022s
+[67.809s][info][gc,phases   ] GC(14) Y: Young Generation (Collect Roots)
+[67.811s][info][gc,phases   ] GC(14) Y: Pause Mark Start (Major) 1.825ms
+[67.823s][info][gc,phases   ] GC(14) Y: Concurrent Mark 11.607ms
+[67.823s][info][gc,phases   ] GC(14) Y: Pause Mark End 0.013ms
+[67.823s][info][gc,phases   ] GC(14) Y: Concurrent Mark Free 0.146ms
+[67.823s][info][gc,phases   ] GC(14) Y: Concurrent Reset Relocation Set 0.001ms
+[67.824s][info][gc,reloc    ] GC(14) Y: Using tenuring threshold: 0 (Computed)
+[67.824s][info][gc,phases   ] GC(14) Y: Concurrent Select Relocation Set 0.881ms
+[67.824s][info][gc,phases   ] GC(14) Y: Pause Relocate Start 0.012ms
+[67.824s][info][gc,phases   ] GC(14) Y: Concurrent Relocate 0.113ms
+[67.824s][info][gc,alloc    ] GC(14) Y:                         Mark Start        Mark End      Relocate Start    Relocate End   
+[67.824s][info][gc,alloc    ] GC(14) Y: Allocation Stalls:          0                0                0                0         
+[67.824s][info][gc,load     ] GC(14) Y: Load: 1.02 (26%) / 0.66 (16%) / 0.29 (7%)
+[67.824s][info][gc,mmu      ] GC(14) Y: MMU: 2ms/8.8%, 5ms/63.2%, 10ms/81.4%, 20ms/90.6%, 50ms/96.2%, 100ms/98.1%
+[67.824s][info][gc,marking  ] GC(14) Y: Mark: 1 stripe(s), 1 proactive flush(es), 1 terminate flush(es), 0 completion(s), 0 continuation(s) 
+[67.824s][info][gc,marking  ] GC(14) Y: Mark Stack Usage: 0M
+[67.824s][info][gc,nmethod  ] GC(14) Y: NMethods: 441 registered, 117 unregistered
+[67.824s][info][gc,metaspace] GC(14) Y: Metaspace: 0M used, 1M committed, 1088M reserved
+[67.824s][info][gc,heap     ] GC(14) Y: Min Capacity: 256M(4%)
+[67.824s][info][gc,heap     ] GC(14) Y: Max Capacity: 6144M(100%)
+[67.824s][info][gc,heap     ] GC(14) Y: Soft Max Capacity: 6144M(100%)
+[67.824s][info][gc,heap     ] GC(14) Y: Heap Statistics:
+[67.824s][info][gc,heap     ] GC(14) Y:                Mark Start          Mark End        Relocate Start      Relocate End           High               Low         
+[67.824s][info][gc,heap     ] GC(14) Y:  Capacity:     2928M (48%)        2928M (48%)        2928M (48%)        2928M (48%)        2928M (48%)        2928M (48%)    
+[67.824s][info][gc,heap     ] GC(14) Y:      Free:     3224M (52%)        3224M (52%)        3224M (52%)        3224M (52%)        3224M (52%)        3224M (52%)    
+[67.824s][info][gc,heap     ] GC(14) Y:      Used:     2920M (48%)        2920M (48%)        2920M (48%)        2920M (48%)        2920M (48%)        2920M (48%)    
+[67.824s][info][gc,heap     ] GC(14) Y: Young Generation Statistics:
+[67.824s][info][gc,heap     ] GC(14) Y:                Mark Start          Mark End        Relocate Start      Relocate End    
+[67.824s][info][gc,heap     ] GC(14) Y:      Used:        0M (0%)            0M (0%)            0M (0%)            0M (0%)     
+[67.824s][info][gc,heap     ] GC(14) Y:      Live:         -                 0M (0%)            0M (0%)            0M (0%)     
+[67.824s][info][gc,heap     ] GC(14) Y:   Garbage:         -                 0M (0%)            0M (0%)            0M (0%)     
+[67.824s][info][gc,heap     ] GC(14) Y: Allocated:         -                 0M (0%)            0M (0%)            0M (0%)     
+[67.824s][info][gc,heap     ] GC(14) Y: Reclaimed:         -                  -                 0M (0%)            0M (0%)     
+[67.824s][info][gc,heap     ] GC(14) Y:  Promoted:         -                  -                 0M (0%)            0M (0%)     
+[67.824s][info][gc,heap     ] GC(14) Y: Compacted:         -                  -                  -                 0M (0%)     
+[67.824s][info][gc,phases   ] GC(14) Y: Young Generation (Collect Roots) 2920M(48%)->2920M(48%) 0.015s
+[67.824s][info][gc,phases   ] GC(14) O: Old Generation
+[69.360s][info][gc,heap     ] Uncommitted: 8M(0%)
+[71.848s][info][gc,phases   ] GC(14) O: Concurrent Mark 4023.843ms
+[71.848s][info][gc,phases   ] GC(14) O: Pause Mark End 0.020ms
+[71.848s][info][gc,phases   ] GC(14) O: Concurrent Mark Free 0.000ms
+[71.850s][info][gc,phases   ] GC(14) O: Concurrent Process Non-Strong 1.065ms
+[71.850s][info][gc,phases   ] GC(14) O: Concurrent Reset Relocation Set 0.001ms
+[71.851s][info][gc,phases   ] GC(14) O: Concurrent Select Relocation Set 0.970ms
+[71.851s][info][gc,task     ] GC(14) O: Using 1 Workers for Old Generation
+[71.879s][info][gc,task     ] GC(14) O: Using 1 Workers for Old Generation
+[71.880s][info][gc,phases   ] GC(14) O: Concurrent Remap Roots 28.963ms
+[71.880s][info][gc,phases   ] GC(14) O: Pause Relocate Start 0.018ms
+[71.881s][info][gc,phases   ] GC(14) O: Concurrent Relocate 1.527ms
+[71.881s][info][gc,alloc    ] GC(14) O:                         Mark Start        Mark End      Relocate Start    Relocate End   
+[71.881s][info][gc,alloc    ] GC(14) O: Allocation Stalls:          0                0                0                0         
+[71.881s][info][gc,load     ] GC(14) O: Load: 1.02 (25%) / 0.66 (17%) / 0.30 (7%)
+[71.881s][info][gc,mmu      ] GC(14) O: MMU: 2ms/8.8%, 5ms/63.2%, 10ms/81.4%, 20ms/90.6%, 50ms/96.2%, 100ms/98.1%
+[71.881s][info][gc,marking  ] GC(14) O: Mark: 1 stripe(s), 1 proactive flush(es), 1 terminate flush(es), 0 completion(s), 0 continuation(s) 
+[71.881s][info][gc,marking  ] GC(14) O: Mark Stack Usage: 32M
+[71.881s][info][gc,nmethod  ] GC(14) O: NMethods: 431 registered, 127 unregistered
+[71.881s][info][gc,metaspace] GC(14) O: Metaspace: 0M used, 1M committed, 1088M reserved
+[71.881s][info][gc,ref      ] GC(14) O:                       Encountered   Discovered     Enqueued 
+[71.881s][info][gc,ref      ] GC(14) O: Soft References:              174            0            0 
+[71.881s][info][gc,ref      ] GC(14) O: Weak References:              326          292           36 
+[71.881s][info][gc,ref      ] GC(14) O: Final References:               0            0            0 
+[71.881s][info][gc,ref      ] GC(14) O: Phantom References:             1            1            0 
+[71.881s][info][gc,reloc    ] GC(14) O:                        Candidates     Selected     In-Place         Size        Empty    Relocated 
+[71.881s][info][gc,reloc    ] GC(14) O: Small Pages:                 1411            1            0        2822M           0M           0M 
+[71.881s][info][gc,reloc    ] GC(14) O: Medium Pages:                   0            0            0           0M           0M           0M 
+[71.881s][info][gc,reloc    ] GC(14) O: Large Pages:                    2            0            0          98M           0M           0M 
+[71.881s][info][gc,reloc    ] GC(14) O: Forwarding Usage: 0M
+[71.881s][info][gc,heap     ] GC(14) O: Min Capacity: 256M(4%)
+[71.881s][info][gc,heap     ] GC(14) O: Max Capacity: 6144M(100%)
+[71.881s][info][gc,heap     ] GC(14) O: Soft Max Capacity: 6144M(100%)
+[71.881s][info][gc,heap     ] GC(14) O: Heap Statistics:
+[71.881s][info][gc,heap     ] GC(14) O:                Mark Start          Mark End        Relocate Start      Relocate End           High               Low         
+[71.881s][info][gc,heap     ] GC(14) O:  Capacity:     2928M (48%)        2920M (48%)        2920M (48%)        2922M (48%)        2928M (48%)        2920M (48%)    
+[71.881s][info][gc,heap     ] GC(14) O:      Free:     3224M (52%)        3224M (52%)        3224M (52%)        3226M (53%)        3226M (53%)        3222M (52%)    
+[71.881s][info][gc,heap     ] GC(14) O:      Used:     2920M (48%)        2920M (48%)        2920M (48%)        2918M (47%)        2922M (48%)        2918M (47%)    
+[71.881s][info][gc,heap     ] GC(14) O: Old Generation Statistics:
+[71.881s][info][gc,heap     ] GC(14) O:                Mark Start          Mark End        Relocate Start      Relocate End    
+[71.881s][info][gc,heap     ] GC(14) O:      Used:     2920M (48%)        2920M (48%)        2920M (48%)        2918M (47%)    
+[71.881s][info][gc,heap     ] GC(14) O:      Live:         -              2915M (47%)        2915M (47%)        2915M (47%)    
+[71.881s][info][gc,heap     ] GC(14) O:   Garbage:         -                 4M (0%)            4M (0%)            1M (0%)     
+[71.881s][info][gc,heap     ] GC(14) O: Allocated:         -                 0M (0%)            0M (0%)            0M (0%)     
+[71.881s][info][gc,heap     ] GC(14) O: Reclaimed:         -                  -                 0M (0%)            2M (0%)     
+[71.881s][info][gc,heap     ] GC(14) O: Compacted:         -                  -                  -                 1M (0%)     
+[71.881s][info][gc,phases   ] GC(14) O: Old Generation 2920M(48%)->2918M(47%) 4.057s
+[71.881s][info][gc          ] GC(14) Major Collection (Diagnostic Command) 2926M(48%)->2918M(47%) 4.094s
+[73.361s][info][gc,heap     ] Uncommitted: 4M(0%)
+[76.936s][info][gc,exit     ] Stopping ZGC
+[76.936s][info][gc,stats    ] === Garbage Collection Statistics =======================================================================================================================
+[76.936s][info][gc,stats    ]                                                              Last 10s              Last 10m              Last 10h                Total
+[76.936s][info][gc,stats    ]                                                              Avg / Max             Avg / Max             Avg / Max             Avg / Max
+[76.936s][info][gc,stats    ]        Contention: Mark Segment Reset Contention                     0 / 0                 0 / 0                 0 / 0                 0 / 0           ops/s
+[76.936s][info][gc,stats    ]        Contention: Mark SeqNum Reset Contention                      0 / 0                 0 / 0                 0 / 0                 0 / 0           ops/s
+[76.936s][info][gc,stats    ]          Critical: Allocation Stall                                  0 / 0                 0 / 0                 0 / 0                 0 / 0           ops/s
+[76.936s][info][gc,stats    ]          Critical: Allocation Stall                              0.000 / 0.000         0.000 / 0.000         0.000 / 0.000         0.000 / 0.000       ms
+[76.936s][info][gc,stats    ]          Critical: JNI Critical Stall                                0 / 0                 0 / 0                 0 / 0                 0 / 0           ops/s
+[76.936s][info][gc,stats    ]          Critical: JNI Critical Stall                            0.000 / 0.000         0.000 / 0.000         0.000 / 0.000         0.000 / 0.000       ms
+[76.936s][info][gc,stats    ]          Critical: Relocation Stall                                  0 / 0                 0 / 0                 0 / 0                 0 / 0           ops/s
+[76.936s][info][gc,stats    ]          Critical: Relocation Stall                              0.000 / 0.000         0.000 / 0.000         0.000 / 0.000         0.000 / 0.000       ms
+[76.936s][info][gc,stats    ]  Major Collection: Major Collection                           4094.324 / 4094.324   2849.253 / 4181.077   2849.253 / 4181.077   2849.253 / 4181.077    ms
+[76.936s][info][gc,stats    ]            Memory: Allocation Rate                                   0 / 2               235 / 1854            235 / 1854            235 / 1854        MB/s
+[76.936s][info][gc,stats    ]            Memory: Defragment                                        0 / 0                 0 / 0                 0 / 0                 0 / 0           ops/s
+[76.936s][info][gc,stats    ]            Memory: Out Of Memory                                     0 / 0                 0 / 0                 0 / 0                 0 / 0           ops/s
+[76.936s][info][gc,stats    ]            Memory: Page Cache Flush                                  0 / 0                 0 / 0                 0 / 0                 0 / 0           MB/s
+[76.936s][info][gc,stats    ]            Memory: Page Cache Hit L1                                 0 / 0               101 / 927             101 / 927             101 / 927         ops/s
+[76.936s][info][gc,stats    ]            Memory: Page Cache Hit L2                                 0 / 0                 0 / 0                 0 / 0                 0 / 0           ops/s
+[76.936s][info][gc,stats    ]            Memory: Page Cache Hit L3                                 0 / 0                 1 / 80                1 / 80                1 / 80          ops/s
+[76.936s][info][gc,stats    ]            Memory: Page Cache Miss                                   0 / 2                32 / 318              32 / 318              32 / 318         ops/s
+[76.936s][info][gc,stats    ]            Memory: Uncommit                                          1 / 8                30 / 1502             30 / 1502             30 / 1502        MB/s
+[76.936s][info][gc,stats    ]            Memory: Undo Object Allocation Failed                     0 / 0                 0 / 0                 0 / 0                 0 / 0           ops/s
+[76.936s][info][gc,stats    ]            Memory: Undo Object Allocation Succeeded                  0 / 0                 3 / 282               3 / 282               3 / 282         ops/s
+[76.936s][info][gc,stats    ]            Memory: Undo Page Allocation                              0 / 0                 0 / 0                 0 / 0                 0 / 0           ops/s
+[76.936s][info][gc,stats    ]  Minor Collection: Minor Collection                              0.000 / 0.000      1034.181 / 1476.346   1034.181 / 1476.346   1034.181 / 1476.346    ms
+[76.936s][info][gc,stats    ]    Old Generation: Old Generation                             4056.768 / 4056.768   2189.148 / 4056.768   2189.148 / 4056.768   2189.148 / 4056.768    ms
+[76.937s][info][gc,stats    ]         Old Pause: Pause Mark End                                0.020 / 0.020         0.036 / 0.101         0.036 / 0.101         0.036 / 0.101       ms
+[76.937s][info][gc,stats    ]         Old Pause: Pause Relocate Start                          0.018 / 0.018         0.021 / 0.027         0.021 / 0.027         0.021 / 0.027       ms
+[76.937s][info][gc,stats    ]         Old Phase: Concurrent Mark                            4023.843 / 4023.843   1128.114 / 4023.843   1128.114 / 4023.843   1128.114 / 4023.843    ms
+[76.937s][info][gc,stats    ]         Old Phase: Concurrent Mark Continue                      0.000 / 0.000         0.000 / 0.000         0.000 / 0.000         0.000 / 0.000       ms
+[76.937s][info][gc,stats    ]         Old Phase: Concurrent Mark Free                          0.000 / 0.000         0.013 / 0.073         0.013 / 0.073         0.013 / 0.073       ms
+[76.937s][info][gc,stats    ]         Old Phase: Concurrent Process Non-Strong                 1.065 / 1.065        21.272 / 121.132      21.272 / 121.132      21.272 / 121.132     ms
+[76.937s][info][gc,stats    ]         Old Phase: Concurrent Relocate                           1.527 / 1.527         2.021 / 4.708         2.021 / 4.708         2.021 / 4.708       ms
+[76.937s][info][gc,stats    ]         Old Phase: Concurrent Remap Roots                       28.963 / 28.963       59.492 / 106.132      59.492 / 106.132      59.492 / 106.132     ms
+[76.937s][info][gc,stats    ]         Old Phase: Concurrent Reset Relocation Set               0.001 / 0.001         0.004 / 0.015         0.004 / 0.015         0.004 / 0.015       ms
+[76.937s][info][gc,stats    ]         Old Phase: Concurrent Select Relocation Set              0.970 / 0.970         1.601 / 2.588         1.601 / 2.588         1.601 / 2.588       ms
+[76.937s][info][gc,stats    ]      Old Subphase: Concurrent Classes Purge                      0.026 / 0.026         0.054 / 0.114         0.054 / 0.114         0.054 / 0.114       ms
+[76.937s][info][gc,stats    ]      Old Subphase: Concurrent Classes Unlink                     0.640 / 0.640         0.695 / 1.182         0.695 / 1.182         0.695 / 1.182       ms
+[76.937s][info][gc,stats    ]      Old Subphase: Concurrent Mark Follow                     4023.585 / 4023.585   1127.767 / 4023.585   1127.767 / 4023.585   1127.767 / 4023.585    ms
+[76.937s][info][gc,stats    ]      Old Subphase: Concurrent Mark Root Colored                  0.060 / 0.060         0.041 / 0.064         0.041 / 0.064         0.041 / 0.064       ms
+[76.937s][info][gc,stats    ]      Old Subphase: Concurrent Mark Root Uncolored                0.072 / 0.072         0.094 / 0.123         0.094 / 0.123         0.094 / 0.123       ms
+[76.937s][info][gc,stats    ]      Old Subphase: Concurrent Mark Roots                         0.253 / 0.253         0.339 / 0.406         0.339 / 0.406         0.339 / 0.406       ms
+[76.937s][info][gc,stats    ]      Old Subphase: Concurrent References Enqueue                 0.012 / 0.012         0.003 / 0.012         0.003 / 0.012         0.003 / 0.012       ms
+[76.937s][info][gc,stats    ]      Old Subphase: Concurrent References Process                 0.090 / 0.090         0.114 / 0.183         0.114 / 0.183         0.114 / 0.183       ms
+[76.937s][info][gc,stats    ]      Old Subphase: Concurrent Remap Remembered                  28.431 / 28.431       58.799 / 105.477      58.799 / 105.477      58.799 / 105.477     ms
+[76.937s][info][gc,stats    ]      Old Subphase: Concurrent Remap Roots Colored                0.066 / 0.066         0.108 / 0.156         0.108 / 0.156         0.108 / 0.156       ms
+[76.937s][info][gc,stats    ]      Old Subphase: Concurrent Remap Roots Uncolored              0.289 / 0.289         0.311 / 0.390         0.311 / 0.390         0.311 / 0.390       ms
+[76.937s][info][gc,stats    ]      Old Subphase: Concurrent Roots ClassLoaderDataGraph         0.034 / 0.051         0.026 / 0.086         0.026 / 0.086         0.026 / 0.086       ms
+[76.937s][info][gc,stats    ]      Old Subphase: Concurrent Roots CodeCache                    0.285 / 0.285         0.277 / 0.356         0.277 / 0.356         0.277 / 0.356       ms
+[76.937s][info][gc,stats    ]      Old Subphase: Concurrent Roots JavaThreads                  0.027 / 0.071         0.043 / 0.123         0.043 / 0.123         0.043 / 0.123       ms
+[76.937s][info][gc,stats    ]      Old Subphase: Concurrent Roots OopStorageSet                0.005 / 0.007         0.012 / 0.043         0.012 / 0.043         0.012 / 0.043       ms
+[76.937s][info][gc,stats    ]      Old Subphase: Concurrent Weak Roots OopStorageSet           0.108 / 0.170         0.168 / 0.772         0.168 / 0.772         0.168 / 0.772       ms
+[76.937s][info][gc,stats    ]            System: Java Threads                                     11 / 11               10 / 11               10 / 11               10 / 11          threads
+[76.937s][info][gc,stats    ]  Young Generation: Young Generation                              0.000 / 0.000       914.791 / 1448.733    914.791 / 1448.733    914.791 / 1448.733    ms
+[76.937s][info][gc,stats    ]  Young Generation: Young Generation                              0.000 / 0.000      1033.950 / 1476.167   1033.950 / 1476.167   1033.950 / 1476.167    ms
+[76.937s][info][gc,stats    ]  Young Generation: Young Generation (Collect Roots)             15.034 / 15.034       24.181 / 33.327       24.181 / 33.327       24.181 / 33.327      ms
+[76.937s][info][gc,stats    ]  Young Generation: Young Generation (Promote All)               22.156 / 22.156      125.356 / 228.556     125.356 / 228.556     125.356 / 228.556     ms
+[76.937s][info][gc,stats    ]       Young Pause: Pause Mark End                                0.016 / 0.019         0.022 / 0.068         0.022 / 0.068         0.022 / 0.068       ms
+[76.937s][info][gc,stats    ]       Young Pause: Pause Mark Start                              0.029 / 0.029         0.026 / 0.105         0.026 / 0.105         0.026 / 0.105       ms
+[76.937s][info][gc,stats    ]       Young Pause: Pause Mark Start (Major)                      1.825 / 1.825         0.324 / 1.825         0.324 / 1.825         0.324 / 1.825       ms
+[76.937s][info][gc,stats    ]       Young Pause: Pause Relocate Start                          0.013 / 0.014         0.018 / 0.023         0.018 / 0.023         0.018 / 0.023       ms
+[76.937s][info][gc,stats    ]       Young Phase: Concurrent Mark                              14.922 / 18.237      427.046 / 794.573     427.046 / 794.573     427.046 / 794.573     ms
+[76.937s][info][gc,stats    ]       Young Phase: Concurrent Mark Continue                      0.000 / 0.000         0.000 / 0.000         0.000 / 0.000         0.000 / 0.000       ms
+[76.937s][info][gc,stats    ]       Young Phase: Concurrent Mark Free                          0.074 / 0.146         0.078 / 1.159         0.078 / 1.159         0.078 / 1.159       ms
+[76.937s][info][gc,stats    ]       Young Phase: Concurrent Relocate                           0.717 / 1.320       283.212 / 568.262     283.212 / 568.262     283.212 / 568.262     ms
+[76.937s][info][gc,stats    ]       Young Phase: Concurrent Reset Relocation Set               0.001 / 0.001         0.192 / 0.775         0.192 / 0.775         0.192 / 0.775       ms
+[76.937s][info][gc,stats    ]       Young Phase: Concurrent Select Relocation Set              1.386 / 1.890        68.367 / 140.280      68.367 / 140.280      68.367 / 140.280     ms
+[76.937s][info][gc,stats    ]    Young Subphase: Concurrent Mark Follow                       13.977 / 17.075      426.302 / 793.873     426.302 / 793.873     426.302 / 793.873     ms
+[76.937s][info][gc,stats    ]    Young Subphase: Concurrent Mark Root Colored                  0.203 / 0.243         0.228 / 0.801         0.228 / 0.801         0.228 / 0.801       ms
+[76.937s][info][gc,stats    ]    Young Subphase: Concurrent Mark Root Uncolored                0.579 / 0.768         0.373 / 0.768         0.373 / 0.768         0.373 / 0.768       ms
+[76.937s][info][gc,stats    ]    Young Subphase: Concurrent Mark Roots                         0.941 / 1.156         0.739 / 1.156         0.739 / 1.156         0.739 / 1.156       ms
+[76.937s][info][gc,stats    ]    Young Subphase: Concurrent Relocate Remset FP                 0.032 / 0.035        59.618 / 165.001      59.618 / 165.001      59.618 / 165.001     ms
+[76.937s][info][gc,stats    ]    Young Subphase: Concurrent Roots ClassLoaderDataGraph         0.045 / 0.046         0.033 / 0.061         0.033 / 0.061         0.033 / 0.061       ms
+[76.937s][info][gc,stats    ]    Young Subphase: Concurrent Roots CodeCache                    0.334 / 0.363         0.269 / 0.425         0.269 / 0.425         0.269 / 0.425       ms
+[76.937s][info][gc,stats    ]    Young Subphase: Concurrent Roots JavaThreads                  0.124 / 0.404         0.054 / 0.404         0.054 / 0.404         0.054 / 0.404       ms
+[76.937s][info][gc,stats    ]    Young Subphase: Concurrent Roots OopStorageSet                0.039 / 0.071         0.019 / 0.075         0.019 / 0.075         0.019 / 0.075       ms
+[76.937s][info][gc,stats    ]    Young Subphase: Concurrent Weak Roots OopStorageSet           0.116 / 0.123         0.173 / 0.765         0.173 / 0.765         0.173 / 0.765       ms
+[76.937s][info][gc,stats    ] =========================================================================================================================================================
+[76.937s][info][gc,heap,exit] Heap
+[76.937s][info][gc,heap,exit]  ZHeap           used 2920M, capacity 2920M, max capacity 6144M
+[76.937s][info][gc,heap,exit]  Metaspace       used 980K, committed 1152K, reserved 1114112K
+[76.937s][info][gc,heap,exit]   class space    used 67K, committed 128K, reserved 1048576K
