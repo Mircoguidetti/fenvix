@@ -2,10 +2,11 @@
 // (HTTP 127.0.0.1:8099) legge lo stream del "modello" finto o chiede un completamento a tsserver.
 const http = require('http'), { spawn } = require('child_process'), path = require('path');
 const MB = parseInt(process.env.AGENTE_MB || '150');
-const heap = []; for (let i = 0; i < MB * 16; i++) heap.push('x'.repeat(65536 - 64) + i); // ~MB MiB di stringhe
+const heap = []; for (let i = 0; i < MB * 16; i++) { const a = new Array(8192); for (let j = 0; j < 8192; j++) a[j] = i * 8192 + j + 0.5; heap.push(a); } // ~MB MiB di numeri (revisione: le stringhe con repeat non occupavano RAM)
 const ts = spawn('node', [path.join('/app/node_modules/typescript/lib/tsserver.js'), '--disableAutomaticTypingAcquisition'],
                  { cwd: '/app', stdio: ['pipe', 'pipe', 'ignore'] });
 let seq = 0, buf = '', attese = {};
+ts.stdout.setEncoding('utf8');
 ts.stdout.on('data', d => {
   buf += d.toString();
   for (;;) {
@@ -31,8 +32,8 @@ http.createServer(async (q, s) => {
   if (u.pathname === '/attesa') {
     const w = u.searchParams.get('w'); const t0 = Date.now(); let n = 0, last = t0, maxgap = 0;
     http.get(`http://127.0.0.1:8098/stream?w=${w}`, r => {
-      r.on('data', () => { const now = Date.now(); maxgap = Math.max(maxgap, now - last); last = now; n++; });
-      r.on('end', () => s.end(JSON.stringify({ pezzi: n, maxgap_ms: maxgap, durata_ms: Date.now() - t0 })));
+      r.on('data', d => { const now = Date.now(); maxgap = Math.max(maxgap, now - last); last = now; n += d.toString().split('\n').length - 1; });
+      r.on('end', () => { maxgap = Math.max(maxgap, Date.now() - last); s.end(JSON.stringify({ pezzi: n, maxgap_ms: maxgap, durata_ms: Date.now() - t0 })); });
     }).on('error', e => s.end(JSON.stringify({ errore: String(e) })));
     return;
   }

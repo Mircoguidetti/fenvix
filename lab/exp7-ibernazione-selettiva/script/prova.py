@@ -388,12 +388,15 @@ def main():
     if cond == "H":
         os.makedirs(f"{fr}/sel", exist_ok=True)
         for p in sel:
-            try:
-                scrivi(f"{fr}/sel/tasks", str(p))
-            except OSError:
-                pass
+            scrivi(f"{fr}/sel/cgroup.procs", str(p))  # cgroup.procs sposta tutti i thread (revisione: tasks ne sposta uno)
+        tid_attesi = sum(len(os.listdir(f"/proc/{p}/task")) for p in sel)
+        ev["thread_spostati"] = [len(leggi(f"{fr}/sel/tasks").split()), tid_attesi]
         scrivi(f"{fr}/sel/freezer.state", "FROZEN")
+        tf = time.time()
         while leggi(f"{fr}/sel/freezer.state").strip() != "FROZEN":
+            if time.time() - tf > 5:
+                scrivi(f"{fr}/sel/freezer.state", "THAWED")
+                raise RuntimeError("freezer bloccato")
             time.sleep(0.005)
         ev["congelato_s"] = round(time.time() - t0, 3)
     if cond in ("S", "H"):
@@ -429,6 +432,8 @@ def main():
     time.sleep(max(0.0, t0 + W - time.time()))
     tW = time.time()
     ev["fine_attesa_s"] = round(tW - t0, 3)
+    if cond == "H" and leggi(f"{fr}/sel/freezer.state").strip() != "THAWED":
+        scrivi(f"{fr}/sel/freezer.state", "THAWED")
     ris["ts_ritorno"] = chiedi("http://127.0.0.1:8099/ts")
     ris["pronto_file_s"] = round(pronto(), 4)
     ris["pronto_s"] = round(time.time() - tW, 4)
@@ -457,8 +462,8 @@ def main():
                 pass
         try:
             os.rmdir(f"{fr}/sel")
-        except OSError:
-            pass
+        except OSError as e:
+            ev["errore_pulizia"] = str(e)
     sh(f"docker rm -f {NOME} >/dev/null", check=False)
     os.makedirs(out, exist_ok=True)
     with open(f"{out}/{cond}_{int(W)}_{rep:02d}.json", "w") as f:

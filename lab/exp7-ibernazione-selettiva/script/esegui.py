@@ -1,11 +1,14 @@
 """Prova 4: N (10), S (20), H (20) per attese di 12 s e 60 s, ordine casuale (seme 7). Avvia il modello finto."""
 import os, random, subprocess, sys, time
+os.environ["no_proxy"] = os.environ["NO_PROXY"] = "127.0.0.1,localhost"  # le richieste locali non passano dal proxy
 REP = {"N": 10, "S": 20, "H": 20}
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 qui = os.path.dirname(os.path.abspath(__file__))
 modello = subprocess.Popen([sys.executable, "-I", f"{qui}/modello.py"])
 time.sleep(1)
+import urllib.request
+urllib.request.urlopen("http://127.0.0.1:8098/stream?w=0.1", timeout=5).read()  # il modello finto risponde?
 ordine = [(c, w, r) for c, n in REP.items() for w in (12, 60) for r in range(n)]
 random.Random(7).shuffle(ordine)
 try:
