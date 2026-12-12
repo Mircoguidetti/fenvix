@@ -26,7 +26,7 @@ fonte o stimati (da dichiarare come stima).
 La cartella condivisa del progetto si è riempita a 12,0 GiB ("No space left on device"; non ho verificato se è un limite fisso).
 In `/mnt/project-files/agenti/tracce/` restano **104 file su 240**, tutti con sha256 controllato (`sha256_240.txt`).
 Gli altri 136 si scaricano sul disco della sessione quando servono: 173 file hanno richiesto meno di 10 minuti.
-- Tracce: `scarica.py <cartella_locale> /tmp/tree.json`, poi `cd <cartella_locale> && sha256sum -c --ignore-missing sha256_240.txt`.
+- Tracce: `python3 -I scarica.py <cartella_locale> /tmp/tree.json`, poi `cd <cartella_locale> && sha256sum -c <repo>/lab/tracce/sha256_240.txt` (percorso completo del file nel repo; con `--ignore-missing` controlla solo i file presenti, per esempio i 104 nella cartella condivisa).
 - Metadati SWE-rebench-V2 (32.079 compiti, colonna `image_name` con l'immagine Docker di ogni compito, revisione d7608f0):
   `./metadati.sh <cartella_locale>` (409 MiB, controlla lo sha256).
 

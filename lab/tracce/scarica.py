@@ -19,4 +19,6 @@ def get(f):
             return 'ok'
     return 'FAIL '+f['path']
 with ThreadPoolExecutor(6) as ex:
-    for i,r in enumerate(ex.map(get,files)): print(i+1,len(files),r,flush=True)
+    res=list(ex.map(get,files))
+for i,r in enumerate(res): print(i+1,len(files),r,flush=True)
+sys.exit(0 if all(r in('ok','skip') for r in res) else 1)

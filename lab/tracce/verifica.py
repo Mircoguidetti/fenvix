@@ -11,3 +11,4 @@ for rel,sz in exp.items():
 print('file attesi',len(exp),'mancanti/errati',len(bad),bad[:5])
 for k in rows: print(k,'righe',rows[k],'GiB',round(byt[k]/2**30,2))
 print('colonne',cols)
+sys.exit(1 if bad else 0)
