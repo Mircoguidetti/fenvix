@@ -1,0 +1,15 @@
+cond      n | RAM attesa MiB | RAM per minuto | swap MiB per minuto | CPU container s | pronto s mediana/max
+N         10 |  210.3 | 346.0 307.7 132.4 132.6 132.9 |   0.0   0.0   0.0   0.0   0.0 |   0.88 |  0.08 /  0.09
+S-libero  10 |   69.1 |  61.8  64.8  72.5  73.1  73.6 | 402.1  10.7   0.4   0.1   0.2 |   1.12 |  0.10 /  0.21
+F-pigro   10 |   21.5 |  22.5  21.2  21.2  21.2  21.2 | 373.2   0.0   0.0   0.0   0.0 |   0.59 |  0.24 /  0.42
+R-tardi   10 |   11.7 |  12.6  11.6  11.5  11.5  11.5 |   0.0   0.0   0.0   0.0   0.0 |   3.55 |  2.25 /  2.97
+
+Densità (attesa 300 s, quota 0,9, lavoro 33.3 s, RAM in lavoro = N 210 MiB), sandbox per server:
+  u=0.05: N 131, S-libero 332, F-pigro 685, R-tardi 460
+  u=0.1: N 131, S-libero 332, F-pigro 612, R-tardi 349
+  u=0.2: N 131, S-libero 308, F-pigro 331, R-tardi 235
+
+Regola (PIANO.md): R vale se con u = 0,1 supera sia S-libero sia F-pigro.
+  R-tardi 349, S-libero 332, F-pigro 612 -> NON VALE
+  soglia u* (R-tardi meglio di S-libero se u < u*): 0.110 core
+  soglia u* (R-tardi meglio di F-pigro se u < u*): 0.000 core

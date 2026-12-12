@@ -14,7 +14,8 @@ RAM della zram (mem_used_total), CPU di tutta la macchina (/proc/stat), pswpin/p
 Prontezza: tempo dalla fine dell'attesa a quando tutti i file dell'anteprima (urls.txt, presi con Playwright)
 rispondono 200, scaricati con 8 connessioni in parallelo.
 """
-import ctypes, json, os, signal, subprocess, sys, threading, time, urllib.request, urllib.error
+SVUOTA_CACHE = False
+import resource, ctypes, json, os, signal, subprocess, sys, threading, time, urllib.request, urllib.error
 from concurrent.futures import ThreadPoolExecutor
 
 IMG = "exp3app:1"
@@ -229,6 +230,18 @@ def richiama(cg):
     return pagine
 
 
+def attendi_scrittura(massimo=30.0):
+    """Aspetta che il kernel finisca di scrivere sul disco le pagine mandate in swap (Writeback in /proc/meminfo
+    sotto 1 MiB). Solo dopo, la swap cache è pulita e si può liberare (revisione prova 3: restava ~78 MiB in RAM)."""
+    t = time.time()
+    while time.time() - t < massimo:
+        wb = next(int(l.split()[1]) for l in open("/proc/meminfo") if l.startswith("Writeback:"))
+        if wb < 1024:
+            break
+        time.sleep(0.05)
+    return round(time.time() - t, 3)
+
+
 def stringi(cg, altro):
     """Come ScaleOps abbassa la memoria data al container: si abbassa il limite del cgroup fino a quello che resta
     davvero in uso (anon + cache + 16 MiB). Serve perché con lo swap su disco le pagine scritte restano in RAM
@@ -335,6 +348,9 @@ def pronto():
 def main():
     cond, rep, out = sys.argv[1], int(sys.argv[2]), sys.argv[3]
     W = float(sys.argv[4]) if len(sys.argv) > 4 else 12.0
+    global SVUOTA_CACHE
+    SVUOTA_CACHE = os.environ.get("SVUOTA_CACHE") == "1"  # ripetizione dopo revisione: swap cache liberata davvero
+    ris_svuota = SVUOTA_CACHE
     swap = {"S-zram-lzo-rle": "zram:lzo-rle", "S-disco": "disco", "S-disco-pigro": "disco", "F-disco": "disco", "S-libero": "disco",
             "F-pigro": "disco"}.get(cond, "zram:lz4")
     os.environ["no_proxy"] = os.environ["NO_PROXY"] = "127.0.0.1,localhost"
@@ -361,7 +377,7 @@ def main():
         return int(br.stdout.readline().split()[1]) / 1000
     ricarica()        # una visita col browser che resta aperto (cache del browser calda come per un utente)
     time.sleep(5)
-    ris = {"n_url": len(URLS), "condizione": cond, "ripetizione": rep, "attesa_s": W, "swap": swap, "eventi": {}}
+    ris = {"n_url": len(URLS), "condizione": cond, "ripetizione": rep, "attesa_s": W, "swap": swap, "eventi": {}, "svuota_cache": ris_svuota}
     v0 = vmstat()
     t0 = time.time()
     m0 = memstat(cg)
@@ -374,17 +390,33 @@ def main():
         ev["spenti"] = spegni_dev(cg)
         ev["spento_s"] = round(time.time() - t0, 3)
     if cond != "N":
+        cpu0 = sum(resource.getrusage(resource.RUSAGE_SELF)[:2])  # CPU spesa da questo programma (pageout e riduzione)
         ev["anon_prima_kib"] = anon_proc(cg)
         ev["aree_pageout"] = pageout(cg)
         time.sleep(0.2)  # secondo passaggio: prende le pagine che il primo salta (revisione exp3, residuo di ~40 MiB)
         pageout(cg)
         ev["pageout_fine_s"] = round(time.time() - t0, 3)
         ev["anon_swap_dopo_kib"] = anon_proc(cg)
-        ev["limite_mib"] = round(stringi(cg, altro) / 2**20, 1)
+        if SVUOTA_CACHE:
+            # ripetizione dopo revisione: la swap cache (~80-95 MiB) non si libera abbassando il limite (il kernel
+            # toglie prima la page cache), quindi si svuota il cgroup con memory.force_empty, uguale per S e F
+            ev["attesa_scrittura_s"] = attendi_scrittura()
+            if cond.startswith("F"):
+                congela("FROZEN")
+                ev["congelato_s"] = round(time.time() - t0, 3)
+            tf = time.time()
+            scrivi(f"{cg}/memory.force_empty", "1")
+            ev["svuotamento_s"] = round(time.time() - tf, 3)
+            m = memstat(cg)
+            ev["dopo_svuotamento_mib"] = {k: round(m[k] / 2**20, 1) for k in ("usage", "total_rss", "total_cache")}
+            ev["limite_mib"] = -1
+        else:
+            ev["limite_mib"] = round(stringi(cg, altro) / 2**20, 1)
+        ev["cpu_host_s"] = round(sum(resource.getrusage(resource.RUSAGE_SELF)[:2]) - cpu0, 3)
         ev["limite_fine_s"] = round(time.time() - t0, 3)
         if cond == "S-libero":  # swap dei nodi: nessun limite tenuto, il dev server può riportare su le pagine
             allarga(cg)
-        if cond.startswith("F"):
+        if cond.startswith("F") and not SVUOTA_CACHE:
             congela("FROZEN")
             ev["congelato_s"] = round(time.time() - t0, 3)
     richiamo = {}

@@ -2,6 +2,8 @@
 import os, random, subprocess, sys, time
 REP = {"N": 10, "S-libero": 10, "F-pigro": 10, "R-tardi": 10}
 OUT = sys.argv[1]
+if len(sys.argv) > 2:  # ripetizione di alcune condizioni, es. "S-libero,F-pigro"
+    REP = {c: REP[c] for c in sys.argv[2].split(",")}
 os.makedirs(OUT, exist_ok=True)
 ordine = [(c, r) for c, n in REP.items() for r in range(n)]
 random.Random(6).shuffle(ordine)
