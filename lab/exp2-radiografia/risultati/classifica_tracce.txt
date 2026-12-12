@@ -1,0 +1,15 @@
+# python3 -I script/classifica_tracce.py su 4 file letti per intero (12/12/2026):
+# openhands/minimax_m25/swe-rebench-v2 (primi 3 leggibili) + openhands/qwen36_27b/scale-swe (primo leggibile)
+traiettorie 10000, chiamate a tool 586500
+tool: [('execute_bash', 354917), ('str_replace_editor', 217111), ('finish', 10000), ('think', 4471), ('fetch', 1)]
+lingue: [('python', 2479), ('go', 2326), ('typescript', 1741), ('javascript', 1328), ('rust', 854), ('java', 646), ('php', 582), ('c', 37)]
+sfondo (& / nohup / setsid): 67 traiettorie (0.67%)
+gradle (demone): 105 traiettorie (1.05%)
+maven: 516 traiettorie (5.16%)
+language server: 7 traiettorie (0.07%)
+dev server (vite/next/npm run dev/webpack serve): 22 traiettorie (0.22%)
+watch (--watch / -w): 26 traiettorie (0.26%)
+jupyter/ipython: 2 traiettorie (0.02%)
+gradle per lingua: [('java', 103), ('javascript', 1), ('typescript', 1)]
+# Secondo conto indipendente (revisore esterno, altri file: deepseek swe-rebench-v2, 7.500 traiettorie):
+# sfondo <=0,6%, language server 0, gradle 81 (78 Java). Stesso ordine di grandezza.
