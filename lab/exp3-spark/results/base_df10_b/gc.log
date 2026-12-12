@@ -1,0 +1,387 @@
+[2026-12-11T23:53:08.494+0000][0.035s] Using The Z Garbage Collector
+[2026-12-11T23:53:09.707+0000][1.248s] GC(0) Major Collection (Metadata GC Threshold)
+[2026-12-11T23:53:09.785+0000][1.326s] GC(0) Major Collection (Metadata GC Threshold) 130M(2%)->70M(1%) 0.078s
+[2026-12-11T23:53:10.677+0000][2.218s] GC(1) Major Collection (Metadata GC Threshold)
+[2026-12-11T23:53:10.784+0000][2.324s] GC(1) Major Collection (Metadata GC Threshold) 136M(2%)->84M(1%) 0.107s
+[2026-12-11T23:53:14.226+0000][5.767s] GC(2) Major Collection (Metadata GC Threshold)
+[2026-12-11T23:53:14.345+0000][5.886s] GC(2) Major Collection (Metadata GC Threshold) 262M(4%)->134M(2%) 0.119s
+[2026-12-11T23:53:14.988+0000][6.529s] GC(3) Major Collection (Warmup)
+[2026-12-11T23:53:15.258+0000][6.798s] GC(3) Major Collection (Warmup) 652M(11%)->710M(12%) 0.269s
+[2026-12-11T23:53:15.590+0000][7.130s] GC(4) Major Collection (Warmup)
+[2026-12-11T23:53:15.806+0000][7.346s] GC(4) Major Collection (Warmup) 1230M(20%)->616M(10%) 0.216s
+[2026-12-11T23:53:16.690+0000][8.230s] GC(5) Major Collection (Warmup)
+[2026-12-11T23:53:16.892+0000][8.432s] GC(5) Major Collection (Warmup) 1854M(30%)->702M(11%) 0.202s
+[2026-12-11T23:53:18.516+0000][10.057s] GC(6) Minor Collection (Allocation Rate)
+[2026-12-11T23:53:18.616+0000][10.156s] GC(6) Minor Collection (Allocation Rate) 3820M(62%)->448M(7%) 0.100s
+[2026-12-11T23:53:21.843+0000][13.384s] GC(7) Minor Collection (Allocation Rate)
+[2026-12-11T23:53:21.917+0000][13.458s] GC(7) Minor Collection (Allocation Rate) 5222M(85%)->350M(6%) 0.074s
+[2026-12-11T23:53:26.550+0000][18.091s] GC(8) Minor Collection (Allocation Rate)
+[2026-12-11T23:53:26.642+0000][18.182s] GC(8) Minor Collection (Allocation Rate) 5722M(93%)->338M(6%) 0.091s
+[2026-12-11T23:53:31.567+0000][23.108s] GC(9) Minor Collection (Allocation Rate)
+[2026-12-11T23:53:31.814+0000][23.355s] GC(9) Minor Collection (Allocation Rate) 5762M(94%)->836M(14%) 0.247s
+[2026-12-11T23:53:32.502+0000][24.043s] GC(10) Minor Collection (Allocation Rate)
+[2026-12-11T23:53:32.725+0000][24.266s] GC(10) Minor Collection (Allocation Rate) 2976M(48%)->1162M(19%) 0.223s
+[2026-12-11T23:53:32.992+0000][24.533s] GC(11) Minor Collection (Allocation Rate)
+[2026-12-11T23:53:33.240+0000][24.781s] GC(11) Minor Collection (Allocation Rate) 2036M(33%)->1338M(22%) 0.248s
+[2026-12-11T23:53:33.479+0000][25.020s] GC(12) Minor Collection (Allocation Rate)
+[2026-12-11T23:53:33.716+0000][25.257s] GC(12) Minor Collection (Allocation Rate) 2068M(34%)->1324M(22%) 0.237s
+[2026-12-11T23:53:34.801+0000][26.341s] GC(13) Major Collection (Allocation Rate)
+[2026-12-11T23:53:35.076+0000][26.617s] GC(13) Major Collection (Allocation Rate) 4088M(67%)->1336M(22%) 0.276s
+[2026-12-11T23:53:36.027+0000][27.568s] GC(14) Minor Collection (Allocation Rate)
+[2026-12-11T23:53:36.274+0000][27.815s] GC(14) Minor Collection (Allocation Rate) 4016M(65%)->1570M(26%) 0.247s
+[2026-12-11T23:53:37.031+0000][28.572s] GC(15) Minor Collection (Allocation Rate)
+[2026-12-11T23:53:37.244+0000][28.785s] GC(15) Minor Collection (Allocation Rate) 3774M(61%)->1666M(27%) 0.213s
+[2026-12-11T23:53:38.149+0000][29.690s] GC(16) Minor Collection (Allocation Rate)
+[2026-12-11T23:53:38.383+0000][29.923s] GC(16) Minor Collection (Allocation Rate) 4294M(70%)->1828M(30%) 0.234s
+[2026-12-11T23:53:39.196+0000][30.737s] GC(17) Minor Collection (Allocation Rate)
+[2026-12-11T23:53:39.393+0000][30.933s] GC(17) Minor Collection (Allocation Rate) 4352M(71%)->1932M(31%) 0.197s
+[2026-12-11T23:53:40.111+0000][31.652s] GC(18) Major Collection (Allocation Rate)
+[2026-12-11T23:53:40.481+0000][32.022s] GC(18) Major Collection (Allocation Rate) 4256M(69%)->2502M(41%) 0.371s
+[2026-12-11T23:53:41.105+0000][32.646s] GC(19) Minor Collection (Allocation Rate)
+[2026-12-11T23:53:41.347+0000][32.887s] GC(19) Minor Collection (Allocation Rate) 4398M(72%)->2246M(37%) 0.241s
+[2026-12-11T23:53:41.976+0000][33.517s] GC(20) Minor Collection (Allocation Rate)
+[2026-12-11T23:53:42.217+0000][33.758s] GC(20) Minor Collection (Allocation Rate) 4252M(69%)->2436M(40%) 0.241s
+[2026-12-11T23:53:42.819+0000][34.360s] GC(21) Minor Collection (Allocation Rate)
+[2026-12-11T23:53:42.904+0000][34.444s] GC(21) Minor Collection (Allocation Rate) 4322M(70%)->2074M(34%) 0.084s
+[2026-12-11T23:53:43.429+0000][34.970s] GC(22) Major Collection (Allocation Rate)
+[2026-12-11T23:53:43.790+0000][35.331s] GC(22) Major Collection (Allocation Rate) 3678M(60%)->3020M(49%) 0.361s
+[2026-12-11T23:53:43.893+0000][35.433s] GC(23) Minor Collection (Allocation Rate)
+[2026-12-11T23:53:44.065+0000][35.606s] GC(23) Minor Collection (Allocation Rate) 3352M(55%)->2540M(41%) 0.172s
+[2026-12-11T23:53:44.545+0000][36.086s] GC(24) Minor Collection (Allocation Rate)
+[2026-12-11T23:53:44.704+0000][36.245s] GC(24) Minor Collection (Allocation Rate) 4056M(66%)->2654M(43%) 0.159s
+[2026-12-11T23:53:45.274+0000][36.815s] GC(25) Minor Collection (Allocation Rate)
+[2026-12-11T23:53:45.528+0000][37.069s] GC(25) Minor Collection (Allocation Rate) 4412M(72%)->2954M(48%) 0.254s
+[2026-12-11T23:53:45.747+0000][37.288s] GC(26) Major Collection (Allocation Rate)
+[2026-12-11T23:53:46.058+0000][37.599s] GC(26) Major Collection (Allocation Rate) 3598M(59%)->3210M(52%) 0.311s
+[2026-12-11T23:53:46.337+0000][37.878s] GC(27) Minor Collection (Allocation Rate)
+[2026-12-11T23:53:46.524+0000][38.065s] GC(27) Minor Collection (Allocation Rate) 4060M(66%)->2920M(48%) 0.187s
+[2026-12-11T23:53:48.302+0000][39.842s] GC(28) Minor Collection (Allocation Rate)
+[2026-12-11T23:53:48.401+0000][39.942s] GC(28) Minor Collection (Allocation Rate) 4140M(67%)->2666M(43%) 0.099s
+[2026-12-11T23:53:48.916+0000][40.457s] GC(29) Minor Collection (Allocation Rate)
+[2026-12-11T23:53:48.994+0000][40.535s] GC(29) Minor Collection (Allocation Rate) 3186M(52%)->2796M(46%) 0.078s
+[2026-12-11T23:53:49.555+0000][41.096s] GC(30) Major Collection (Allocation Rate)
+[2026-12-11T23:53:49.807+0000][41.347s] GC(30) Major Collection (Allocation Rate) 3940M(64%)->3136M(51%) 0.251s
+[2026-12-11T23:53:53.332+0000][44.873s] GC(31) Minor Collection (Allocation Rate)
+[2026-12-11T23:53:53.426+0000][44.967s] GC(31) Minor Collection (Allocation Rate) 5518M(90%)->2682M(44%) 0.094s
+[2026-12-11T23:53:57.574+0000][49.115s] GC(32) Minor Collection (Allocation Rate)
+[2026-12-11T23:53:57.614+0000][49.154s] GC(32) Minor Collection (Allocation Rate) 5670M(92%)->2716M(44%) 0.040s
+[2026-12-11T23:54:00.985+0000][52.526s] GC(33) Minor Collection (High Usage)
+[2026-12-11T23:54:01.040+0000][52.581s] GC(33) Minor Collection (High Usage) 5804M(94%)->2696M(44%) 0.055s
+[2026-12-11T23:54:05.122+0000][56.663s] GC(34) Minor Collection (High Usage)
+[2026-12-11T23:54:05.192+0000][56.733s] GC(34) Minor Collection (High Usage) 5826M(95%)->2736M(45%) 0.069s
+[2026-12-11T23:54:08.463+0000][60.004s] GC(35) Minor Collection (High Usage)
+[2026-12-11T23:54:08.506+0000][60.046s] GC(35) Minor Collection (High Usage) 5854M(95%)->2722M(44%) 0.042s
+[2026-12-11T23:54:09.671+0000][61.212s] GC(36) Major Collection (Proactive)
+[2026-12-11T23:54:09.902+0000][61.443s] GC(36) Major Collection (Proactive) 4090M(67%)->2878M(47%) 0.231s
+[2026-12-11T23:54:13.553+0000][65.094s] GC(37) Minor Collection (High Usage)
+[2026-12-11T23:54:13.637+0000][65.178s] GC(37) Minor Collection (High Usage) 5848M(95%)->2652M(43%) 0.084s
+[2026-12-11T23:54:17.013+0000][68.554s] GC(38) Minor Collection (Allocation Rate)
+[2026-12-11T23:54:17.053+0000][68.594s] GC(38) Minor Collection (Allocation Rate) 5766M(94%)->2622M(43%) 0.041s
+[2026-12-11T23:54:20.538+0000][72.079s] GC(39) Minor Collection (Allocation Rate)
+[2026-12-11T23:54:20.578+0000][72.119s] GC(39) Minor Collection (Allocation Rate) 5840M(95%)->2622M(43%) 0.040s
+[2026-12-11T23:54:23.887+0000][75.428s] GC(40) Minor Collection (High Usage)
+[2026-12-11T23:54:23.931+0000][75.472s] GC(40) Minor Collection (High Usage) 5810M(95%)->2622M(43%) 0.044s
+[2026-12-11T23:54:26.482+0000][78.023s] GC(41) Major Collection (Proactive)
+[2026-12-11T23:54:26.678+0000][78.219s] GC(41) Major Collection (Proactive) 4570M(74%)->2632M(43%) 0.196s
+[2026-12-11T23:54:30.003+0000][81.544s] GC(42) Minor Collection (High Usage)
+[2026-12-11T23:54:30.101+0000][81.642s] GC(42) Minor Collection (High Usage) 5884M(96%)->2674M(44%) 0.098s
+[2026-12-11T23:54:33.194+0000][84.734s] GC(43) Minor Collection (Allocation Rate)
+[2026-12-11T23:54:33.250+0000][84.791s] GC(43) Minor Collection (Allocation Rate) 5718M(93%)->2700M(44%) 0.057s
+[2026-12-11T23:54:36.220+0000][87.761s] GC(44) Minor Collection (Allocation Rate)
+[2026-12-11T23:54:36.274+0000][87.815s] GC(44) Minor Collection (Allocation Rate) 5774M(94%)->2644M(43%) 0.054s
+[2026-12-11T23:54:39.891+0000][91.432s] GC(45) Minor Collection (Allocation Rate)
+[2026-12-11T23:54:39.934+0000][91.475s] GC(45) Minor Collection (Allocation Rate) 5882M(96%)->2672M(43%) 0.043s
+[2026-12-11T23:54:41.963+0000][93.504s] GC(46) Major Collection (Proactive)
+[2026-12-11T23:54:42.126+0000][93.667s] GC(46) Major Collection (Proactive) 5118M(83%)->2808M(46%) 0.163s
+[2026-12-11T23:54:45.651+0000][97.191s] GC(47) Minor Collection (High Usage)
+[2026-12-11T23:54:45.700+0000][97.241s] GC(47) Minor Collection (High Usage) 5830M(95%)->2694M(44%) 0.049s
+[2026-12-11T23:54:48.674+0000][100.215s] GC(48) Minor Collection (High Usage)
+[2026-12-11T23:54:48.723+0000][100.264s] GC(48) Minor Collection (High Usage) 5892M(96%)->2636M(43%) 0.049s
+[2026-12-11T23:54:51.695+0000][103.235s] GC(49) Minor Collection (High Usage)
+[2026-12-11T23:54:51.749+0000][103.290s] GC(49) Minor Collection (High Usage) 5820M(95%)->2694M(44%) 0.055s
+[2026-12-11T23:54:54.746+0000][106.287s] GC(50) Minor Collection (High Usage)
+[2026-12-11T23:54:54.785+0000][106.326s] GC(50) Minor Collection (High Usage) 5812M(95%)->2656M(43%) 0.039s
+[2026-12-11T23:54:55.827+0000][107.368s] GC(51) Major Collection (Proactive)
+[2026-12-11T23:54:56.006+0000][107.547s] GC(51) Major Collection (Proactive) 3624M(59%)->2512M(41%) 0.179s
+[2026-12-11T23:54:59.320+0000][110.861s] GC(52) Minor Collection (High Usage)
+[2026-12-11T23:54:59.374+0000][110.915s] GC(52) Minor Collection (High Usage) 5886M(96%)->2660M(43%) 0.054s
+[2026-12-11T23:55:02.511+0000][114.052s] GC(53) Minor Collection (High Usage)
+[2026-12-11T23:55:02.558+0000][114.099s] GC(53) Minor Collection (High Usage) 5874M(96%)->2680M(44%) 0.047s
+[2026-12-11T23:55:06.173+0000][117.713s] GC(54) Minor Collection (High Usage)
+[2026-12-11T23:55:06.221+0000][117.762s] GC(54) Minor Collection (High Usage) 5898M(96%)->2686M(44%) 0.049s
+[2026-12-11T23:55:08.003+0000][119.544s] GC(55) Major Collection (Proactive)
+[2026-12-11T23:55:08.195+0000][119.736s] GC(55) Major Collection (Proactive) 4522M(74%)->3004M(49%) 0.192s
+[2026-12-11T23:55:11.022+0000][122.563s] GC(56) Minor Collection (High Usage)
+[2026-12-11T23:55:11.059+0000][122.600s] GC(56) Minor Collection (High Usage) 5804M(94%)->2606M(42%) 0.037s
+[2026-12-11T23:55:13.911+0000][125.452s] GC(57) Minor Collection (High Usage)
+[2026-12-11T23:55:13.961+0000][125.502s] GC(57) Minor Collection (High Usage) 5848M(95%)->2640M(43%) 0.051s
+[2026-12-11T23:55:17.451+0000][128.992s] GC(58) Minor Collection (High Usage)
+[2026-12-11T23:55:17.491+0000][129.032s] GC(58) Minor Collection (High Usage) 5882M(96%)->2682M(44%) 0.040s
+[2026-12-11T23:55:19.144+0000][130.684s] GC(59) Major Collection (Proactive)
+[2026-12-11T23:55:19.326+0000][130.867s] GC(59) Major Collection (Proactive) 4394M(72%)->2764M(45%) 0.182s
+[2026-12-11T23:55:22.324+0000][133.865s] GC(60) Minor Collection (High Usage)
+[2026-12-11T23:55:22.367+0000][133.908s] GC(60) Minor Collection (High Usage) 5834M(95%)->2694M(44%) 0.043s
+[2026-12-11T23:55:25.408+0000][136.949s] GC(61) Minor Collection (High Usage)
+[2026-12-11T23:55:25.455+0000][136.996s] GC(61) Minor Collection (High Usage) 5820M(95%)->2692M(44%) 0.047s
+[2026-12-11T23:55:28.427+0000][139.968s] GC(62) Minor Collection (High Usage)
+[2026-12-11T23:55:28.462+0000][140.003s] GC(62) Minor Collection (High Usage) 5822M(95%)->2628M(43%) 0.035s
+[2026-12-11T23:55:30.010+0000][141.551s] GC(63) Major Collection (Proactive)
+[2026-12-11T23:55:30.171+0000][141.711s] GC(63) Major Collection (Proactive) 3728M(61%)->2902M(47%) 0.161s
+[2026-12-11T23:55:33.289+0000][144.830s] GC(64) Minor Collection (High Usage)
+[2026-12-11T23:55:33.333+0000][144.874s] GC(64) Minor Collection (High Usage) 5834M(95%)->2690M(44%) 0.044s
+[2026-12-11T23:55:36.242+0000][147.783s] GC(65) Minor Collection (High Usage)
+[2026-12-11T23:55:36.282+0000][147.823s] GC(65) Minor Collection (High Usage) 5804M(94%)->2684M(44%) 0.040s
+[2026-12-11T23:55:39.818+0000][151.359s] GC(66) Minor Collection (High Usage)
+[2026-12-11T23:55:39.857+0000][151.398s] GC(66) Minor Collection (High Usage) 5904M(96%)->2644M(43%) 0.039s
+[2026-12-11T23:55:40.591+0000][152.131s] GC(67) Major Collection (Proactive)
+[2026-12-11T23:55:40.756+0000][152.297s] GC(67) Major Collection (Proactive) 3574M(58%)->2570M(42%) 0.166s
+[2026-12-11T23:55:43.816+0000][155.357s] GC(68) Minor Collection (High Usage)
+[2026-12-11T23:55:43.857+0000][155.397s] GC(68) Minor Collection (High Usage) 5764M(94%)->2690M(44%) 0.041s
+[2026-12-11T23:55:46.684+0000][158.225s] GC(69) Minor Collection (High Usage)
+[2026-12-11T23:55:46.731+0000][158.272s] GC(69) Minor Collection (High Usage) 5830M(95%)->2676M(44%) 0.047s
+[2026-12-11T23:55:49.652+0000][161.193s] GC(70) Minor Collection (High Usage)
+[2026-12-11T23:55:49.688+0000][161.229s] GC(70) Minor Collection (High Usage) 5842M(95%)->2638M(43%) 0.036s
+[2026-12-11T23:55:50.917+0000][162.458s] GC(71) Major Collection (Proactive)
+[2026-12-11T23:55:51.078+0000][162.618s] GC(71) Major Collection (Proactive) 3672M(60%)->2508M(41%) 0.161s
+[2026-12-11T23:55:54.256+0000][165.797s] GC(72) Minor Collection (High Usage)
+[2026-12-11T23:55:54.290+0000][165.831s] GC(72) Minor Collection (High Usage) 5878M(96%)->2626M(43%) 0.034s
+[2026-12-11T23:55:57.087+0000][168.628s] GC(73) Minor Collection (High Usage)
+[2026-12-11T23:55:57.119+0000][168.660s] GC(73) Minor Collection (High Usage) 5816M(95%)->2624M(43%) 0.033s
+[2026-12-11T23:55:59.994+0000][171.535s] GC(74) Minor Collection (High Usage)
+[2026-12-11T23:56:00.031+0000][171.572s] GC(74) Minor Collection (High Usage) 5806M(94%)->2606M(42%) 0.037s
+[2026-12-11T23:56:00.909+0000][172.449s] GC(75) Major Collection (Proactive)
+[2026-12-11T23:56:01.084+0000][172.625s] GC(75) Major Collection (Proactive) 3458M(56%)->2652M(43%) 0.176s
+[2026-12-11T23:56:04.751+0000][176.292s] GC(76) Minor Collection (High Usage)
+[2026-12-11T23:56:04.791+0000][176.332s] GC(76) Minor Collection (High Usage) 5836M(95%)->2680M(44%) 0.040s
+[2026-12-11T23:56:07.646+0000][179.187s] GC(77) Minor Collection (High Usage)
+[2026-12-11T23:56:07.700+0000][179.241s] GC(77) Minor Collection (High Usage) 5828M(95%)->2692M(44%) 0.054s
+[2026-12-11T23:56:10.625+0000][182.166s] GC(78) Minor Collection (High Usage)
+[2026-12-11T23:56:10.663+0000][182.204s] GC(78) Minor Collection (High Usage) 5834M(95%)->2626M(43%) 0.038s
+[2026-12-11T23:56:12.286+0000][183.827s] GC(79) Major Collection (Proactive)
+[2026-12-11T23:56:12.462+0000][184.003s] GC(79) Major Collection (Proactive) 3832M(62%)->2978M(48%) 0.176s
+[2026-12-11T23:56:15.283+0000][186.824s] GC(80) Minor Collection (High Usage)
+[2026-12-11T23:56:15.319+0000][186.860s] GC(80) Minor Collection (High Usage) 5878M(96%)->2632M(43%) 0.036s
+[2026-12-11T23:56:18.273+0000][189.814s] GC(81) Minor Collection (High Usage)
+[2026-12-11T23:56:18.315+0000][189.856s] GC(81) Minor Collection (High Usage) 5816M(95%)->2640M(43%) 0.042s
+[2026-12-11T23:56:21.857+0000][193.398s] GC(82) Minor Collection (High Usage)
+[2026-12-11T23:56:21.897+0000][193.438s] GC(82) Minor Collection (High Usage) 5900M(96%)->2638M(43%) 0.040s
+[2026-12-11T23:56:22.795+0000][194.336s] GC(83) Major Collection (Proactive)
+[2026-12-11T23:56:22.967+0000][194.507s] GC(83) Major Collection (Proactive) 3620M(59%)->3048M(50%) 0.171s
+[2026-12-11T23:56:25.992+0000][197.533s] GC(84) Minor Collection (High Usage)
+[2026-12-11T23:56:26.029+0000][197.570s] GC(84) Minor Collection (High Usage) 5822M(95%)->2652M(43%) 0.037s
+[2026-12-11T23:56:28.944+0000][200.485s] GC(85) Minor Collection (High Usage)
+[2026-12-11T23:56:28.979+0000][200.520s] GC(85) Minor Collection (High Usage) 5896M(96%)->2630M(43%) 0.035s
+[2026-12-11T23:56:32.545+0000][204.086s] GC(86) Minor Collection (High Usage)
+[2026-12-11T23:56:32.580+0000][204.121s] GC(86) Minor Collection (High Usage) 5868M(96%)->2638M(43%) 0.035s
+[2026-12-11T23:56:32.580+0000][204.121s] GC(87) Major Collection (Proactive)
+[2026-12-11T23:56:32.737+0000][204.278s] GC(87) Major Collection (Proactive) 2638M(43%)->2922M(48%) 0.157s
+[2026-12-11T23:56:35.507+0000][207.048s] GC(88) Minor Collection (High Usage)
+[2026-12-11T23:56:35.549+0000][207.090s] GC(88) Minor Collection (High Usage) 5838M(95%)->2648M(43%) 0.042s
+[2026-12-11T23:56:38.561+0000][210.101s] GC(89) Minor Collection (High Usage)
+[2026-12-11T23:56:38.601+0000][210.142s] GC(89) Minor Collection (High Usage) 5820M(95%)->2654M(43%) 0.041s
+[2026-12-11T23:56:42.165+0000][213.706s] GC(90) Minor Collection (High Usage)
+[2026-12-11T23:56:42.197+0000][213.738s] GC(90) Minor Collection (High Usage) 5810M(95%)->2606M(42%) 0.031s
+[2026-12-11T23:56:43.117+0000][214.658s] GC(91) Major Collection (Proactive)
+[2026-12-11T23:56:43.260+0000][214.801s] GC(91) Major Collection (Proactive) 3548M(58%)->2896M(47%) 0.143s
+[2026-12-11T23:56:46.406+0000][217.947s] GC(92) Minor Collection (High Usage)
+[2026-12-11T23:56:46.436+0000][217.977s] GC(92) Minor Collection (High Usage) 5810M(95%)->2608M(42%) 0.030s
+[2026-12-11T23:56:49.355+0000][220.896s] GC(93) Minor Collection (High Usage)
+[2026-12-11T23:56:49.379+0000][220.920s] GC(93) Minor Collection (High Usage) 5862M(95%)->2606M(42%) 0.024s
+[2026-12-11T23:56:52.274+0000][223.814s] GC(94) Major Collection (Proactive)
+[2026-12-11T23:56:52.421+0000][223.962s] GC(94) Major Collection (Proactive) 5746M(94%)->2542M(41%) 0.148s
+[2026-12-11T23:56:55.955+0000][227.496s] GC(95) Minor Collection (High Usage)
+[2026-12-11T23:56:55.986+0000][227.527s] GC(95) Minor Collection (High Usage) 5822M(95%)->2612M(43%) 0.031s
+[2026-12-11T23:56:58.948+0000][230.488s] GC(96) Minor Collection (High Usage)
+[2026-12-11T23:56:58.978+0000][230.518s] GC(96) Minor Collection (High Usage) 5814M(95%)->2606M(42%) 0.030s
+[2026-12-11T23:57:00.774+0000][232.314s] GC(97) Major Collection (Proactive)
+[2026-12-11T23:57:00.934+0000][232.474s] GC(97) Major Collection (Proactive) 4630M(75%)->2662M(43%) 0.160s
+[2026-12-11T23:57:04.380+0000][235.920s] GC(98) Minor Collection (High Usage)
+[2026-12-11T23:57:04.411+0000][235.951s] GC(98) Minor Collection (High Usage) 5810M(95%)->2612M(43%) 0.031s
+[2026-12-11T23:57:07.396+0000][238.937s] GC(99) Minor Collection (High Usage)
+[2026-12-11T23:57:07.429+0000][238.969s] GC(99) Minor Collection (High Usage) 5838M(95%)->2628M(43%) 0.032s
+[2026-12-11T23:57:09.355+0000][240.896s] GC(100) Major Collection (Proactive)
+[2026-12-11T23:57:09.509+0000][241.050s] GC(100) Major Collection (Proactive) 4816M(78%)->2750M(45%) 0.154s
+[2026-12-11T23:57:13.238+0000][244.779s] GC(101) Minor Collection (High Usage)
+[2026-12-11T23:57:13.290+0000][244.831s] GC(101) Minor Collection (High Usage) 5810M(95%)->2676M(44%) 0.052s
+[2026-12-11T23:57:16.230+0000][247.771s] GC(102) Minor Collection (High Usage)
+[2026-12-11T23:57:16.271+0000][247.811s] GC(102) Minor Collection (High Usage) 5848M(95%)->2640M(43%) 0.040s
+[2026-12-11T23:57:19.150+0000][250.690s] GC(103) Minor Collection (High Usage)
+[2026-12-11T23:57:19.191+0000][250.732s] GC(103) Minor Collection (High Usage) 5820M(95%)->2678M(44%) 0.041s
+[2026-12-11T23:57:20.024+0000][251.565s] GC(104) Major Collection (Proactive)
+[2026-12-11T23:57:20.174+0000][251.714s] GC(104) Major Collection (Proactive) 3384M(55%)->2884M(47%) 0.150s
+[2026-12-11T23:57:23.122+0000][254.662s] GC(105) Minor Collection (High Usage)
+[2026-12-11T23:57:23.156+0000][254.697s] GC(105) Minor Collection (High Usage) 5882M(96%)->2616M(43%) 0.034s
+[2026-12-11T23:57:26.581+0000][258.122s] GC(106) Minor Collection (High Usage)
+[2026-12-11T23:57:26.609+0000][258.149s] GC(106) Minor Collection (High Usage) 5850M(95%)->2634M(43%) 0.027s
+[2026-12-11T23:57:28.821+0000][260.361s] GC(107) Major Collection (Proactive)
+[2026-12-11T23:57:28.961+0000][260.502s] GC(107) Major Collection (Proactive) 5330M(87%)->2508M(41%) 0.140s
+[2026-12-11T23:57:32.163+0000][263.704s] GC(108) Minor Collection (High Usage)
+[2026-12-11T23:57:32.204+0000][263.745s] GC(108) Minor Collection (High Usage) 5816M(95%)->2662M(43%) 0.041s
+[2026-12-11T23:57:35.019+0000][266.560s] GC(109) Minor Collection (High Usage)
+[2026-12-11T23:57:35.055+0000][266.596s] GC(109) Minor Collection (High Usage) 5876M(96%)->2668M(43%) 0.036s
+[2026-12-11T23:57:37.778+0000][269.319s] GC(110) Major Collection (Proactive)
+[2026-12-11T23:57:37.946+0000][269.487s] GC(110) Major Collection (Proactive) 5266M(86%)->2894M(47%) 0.168s
+[2026-12-11T23:57:40.969+0000][272.510s] GC(111) Minor Collection (High Usage)
+[2026-12-11T23:57:41.004+0000][272.545s] GC(111) Minor Collection (High Usage) 5808M(95%)->2604M(42%) 0.036s
+[2026-12-11T23:57:44.564+0000][276.105s] GC(112) Minor Collection (High Usage)
+[2026-12-11T23:57:44.601+0000][276.142s] GC(112) Minor Collection (High Usage) 5804M(94%)->2644M(43%) 0.037s
+[2026-12-11T23:57:47.389+0000][278.930s] GC(113) Minor Collection (High Usage)
+[2026-12-11T23:57:47.420+0000][278.961s] GC(113) Minor Collection (High Usage) 5830M(95%)->2632M(43%) 0.031s
+[2026-12-11T23:57:48.293+0000][279.833s] GC(114) Major Collection (Proactive)
+[2026-12-11T23:57:48.435+0000][279.976s] GC(114) Major Collection (Proactive) 3552M(58%)->2944M(48%) 0.143s
+[2026-12-11T23:57:51.340+0000][282.881s] GC(115) Minor Collection (High Usage)
+[2026-12-11T23:57:51.375+0000][282.916s] GC(115) Minor Collection (High Usage) 5854M(95%)->2620M(43%) 0.035s
+[2026-12-11T23:57:54.480+0000][286.021s] GC(116) Minor Collection (High Usage)
+[2026-12-11T23:57:54.516+0000][286.057s] GC(116) Minor Collection (High Usage) 5806M(94%)->2626M(43%) 0.037s
+[2026-12-11T23:57:57.749+0000][289.289s] GC(117) Major Collection (Proactive)
+[2026-12-11T23:57:57.893+0000][289.434s] GC(117) Major Collection (Proactive) 5532M(90%)->2508M(41%) 0.145s
+[2026-12-11T23:58:00.906+0000][292.446s] GC(118) Minor Collection (High Usage)
+[2026-12-11T23:58:00.935+0000][292.475s] GC(118) Minor Collection (High Usage) 5886M(96%)->2624M(43%) 0.029s
+[2026-12-11T23:58:03.956+0000][295.497s] GC(119) Minor Collection (High Usage)
+[2026-12-11T23:58:03.992+0000][295.532s] GC(119) Minor Collection (High Usage) 5814M(95%)->2624M(43%) 0.035s
+[2026-12-11T23:58:06.503+0000][298.044s] GC(120) Major Collection (Proactive)
+[2026-12-11T23:58:06.649+0000][298.190s] GC(120) Major Collection (Proactive) 4832M(79%)->2692M(44%) 0.146s
+[2026-12-11T23:58:09.578+0000][301.119s] GC(121) Minor Collection (High Usage)
+[2026-12-11T23:58:09.614+0000][301.155s] GC(121) Minor Collection (High Usage) 5816M(95%)->2632M(43%) 0.036s
+[2026-12-11T23:58:12.667+0000][304.208s] GC(122) Minor Collection (High Usage)
+[2026-12-11T23:58:12.708+0000][304.249s] GC(122) Minor Collection (High Usage) 5814M(95%)->2642M(43%) 0.041s
+[2026-12-11T23:58:15.329+0000][306.870s] GC(123) Major Collection (Proactive)
+[2026-12-11T23:58:15.487+0000][307.028s] GC(123) Major Collection (Proactive) 5152M(84%)->2944M(48%) 0.158s
+[2026-12-11T23:58:18.480+0000][310.020s] GC(124) Minor Collection (High Usage)
+[2026-12-11T23:58:18.517+0000][310.058s] GC(124) Minor Collection (High Usage) 5876M(96%)->2630M(43%) 0.038s
+[2026-12-11T23:58:21.462+0000][313.003s] GC(125) Minor Collection (High Usage)
+[2026-12-11T23:58:21.497+0000][313.037s] GC(125) Minor Collection (High Usage) 5824M(95%)->2594M(42%) 0.034s
+[2026-12-11T23:58:24.612+0000][316.153s] GC(126) Major Collection (Proactive)
+[2026-12-11T23:58:24.757+0000][316.298s] GC(126) Major Collection (Proactive) 5492M(89%)->2510M(41%) 0.145s
+[2026-12-11T23:58:27.827+0000][319.368s] GC(127) Minor Collection (High Usage)
+[2026-12-11T23:58:27.872+0000][319.413s] GC(127) Minor Collection (High Usage) 5820M(95%)->2678M(44%) 0.045s
+[2026-12-11T23:58:30.778+0000][322.319s] GC(128) Minor Collection (High Usage)
+[2026-12-11T23:58:30.813+0000][322.354s] GC(128) Minor Collection (High Usage) 5794M(94%)->2648M(43%) 0.035s
+[2026-12-11T23:58:33.809+0000][325.350s] GC(129) Minor Collection (High Usage)
+[2026-12-11T23:58:33.843+0000][325.384s] GC(129) Minor Collection (High Usage) 5808M(95%)->2618M(43%) 0.034s
+[2026-12-11T23:58:34.607+0000][326.148s] GC(130) Major Collection (Proactive)
+[2026-12-11T23:58:34.769+0000][326.310s] GC(130) Major Collection (Proactive) 3146M(51%)->2940M(48%) 0.162s
+[2026-12-11T23:58:37.523+0000][329.064s] GC(131) Minor Collection (High Usage)
+[2026-12-11T23:58:37.561+0000][329.102s] GC(131) Minor Collection (High Usage) 5810M(95%)->2646M(43%) 0.038s
+[2026-12-11T23:58:40.937+0000][332.478s] GC(132) Minor Collection (High Usage)
+[2026-12-11T23:58:40.977+0000][332.518s] GC(132) Minor Collection (High Usage) 5804M(94%)->2626M(43%) 0.039s
+[2026-12-11T23:58:43.676+0000][335.217s] GC(133) Minor Collection (High Usage)
+[2026-12-11T23:58:43.714+0000][335.255s] GC(133) Minor Collection (High Usage) 5812M(95%)->2624M(43%) 0.038s
+[2026-12-11T23:58:45.210+0000][336.751s] GC(134) Major Collection (Proactive)
+[2026-12-11T23:58:45.374+0000][336.915s] GC(134) Major Collection (Proactive) 4246M(69%)->2506M(41%) 0.164s
+[2026-12-11T23:58:49.307+0000][340.848s] GC(135) Minor Collection (High Usage)
+[2026-12-11T23:58:49.365+0000][340.906s] GC(135) Minor Collection (High Usage) 5884M(96%)->2660M(43%) 0.058s
+[2026-12-11T23:58:52.506+0000][344.046s] GC(136) Minor Collection (High Usage)
+[2026-12-11T23:58:52.542+0000][344.083s] GC(136) Minor Collection (High Usage) 5872M(96%)->2640M(43%) 0.037s
+[2026-12-11T23:58:55.801+0000][347.341s] GC(137) Major Collection (Proactive)
+[2026-12-11T23:58:55.934+0000][347.475s] GC(137) Major Collection (Proactive) 5780M(94%)->2506M(41%) 0.134s
+[2026-12-11T23:58:58.875+0000][350.416s] GC(138) Minor Collection (High Usage)
+[2026-12-11T23:58:58.907+0000][350.447s] GC(138) Minor Collection (High Usage) 5814M(95%)->2622M(43%) 0.032s
+[2026-12-11T23:59:01.869+0000][353.410s] GC(139) Minor Collection (High Usage)
+[2026-12-11T23:59:01.907+0000][353.447s] GC(139) Minor Collection (High Usage) 5806M(94%)->2670M(43%) 0.037s
+[2026-12-11T23:59:05.455+0000][356.995s] GC(140) Minor Collection (High Usage)
+[2026-12-11T23:59:05.493+0000][357.034s] GC(140) Minor Collection (High Usage) 5888M(96%)->2632M(43%) 0.038s
+[2026-12-11T23:59:05.653+0000][357.194s] GC(141) Major Collection (Proactive)
+[2026-12-11T23:59:05.818+0000][357.359s] GC(141) Major Collection (Proactive) 3162M(51%)->2952M(48%) 0.165s
+[2026-12-11T23:59:08.602+0000][360.143s] GC(142) Minor Collection (High Usage)
+[2026-12-11T23:59:08.646+0000][360.187s] GC(142) Minor Collection (High Usage) 5854M(95%)->2626M(43%) 0.044s
+[2026-12-11T23:59:12.146+0000][363.687s] GC(143) Minor Collection (High Usage)
+[2026-12-11T23:59:12.182+0000][363.723s] GC(143) Minor Collection (High Usage) 5834M(95%)->2602M(42%) 0.036s
+[2026-12-11T23:59:15.108+0000][366.649s] GC(144) Minor Collection (High Usage)
+[2026-12-11T23:59:15.138+0000][366.679s] GC(144) Minor Collection (High Usage) 5810M(95%)->2606M(42%) 0.030s
+[2026-12-11T23:59:16.190+0000][367.731s] GC(145) Major Collection (Proactive)
+[2026-12-11T23:59:16.324+0000][367.865s] GC(145) Major Collection (Proactive) 3920M(64%)->2580M(42%) 0.134s
+[2026-12-11T23:59:19.859+0000][371.399s] GC(146) Minor Collection (High Usage)
+[2026-12-11T23:59:19.887+0000][371.428s] GC(146) Minor Collection (High Usage) 5850M(95%)->2594M(42%) 0.029s
+[2026-12-11T23:59:22.829+0000][374.369s] GC(147) Minor Collection (High Usage)
+[2026-12-11T23:59:22.858+0000][374.399s] GC(147) Minor Collection (High Usage) 5806M(94%)->2604M(42%) 0.029s
+[2026-12-11T23:59:25.286+0000][376.827s] GC(148) Major Collection (Proactive)
+[2026-12-11T23:59:25.428+0000][376.968s] GC(148) Major Collection (Proactive) 4814M(78%)->2564M(42%) 0.141s
+[2026-12-11T23:59:28.557+0000][380.098s] GC(149) Minor Collection (High Usage)
+[2026-12-11T23:59:28.594+0000][380.135s] GC(149) Minor Collection (High Usage) 5870M(96%)->2614M(43%) 0.037s
+[2026-12-11T23:59:31.488+0000][383.029s] GC(150) Minor Collection (High Usage)
+[2026-12-11T23:59:31.526+0000][383.067s] GC(150) Minor Collection (High Usage) 5862M(95%)->2616M(43%) 0.038s
+[2026-12-11T23:59:34.282+0000][385.823s] GC(151) Major Collection (Proactive)
+[2026-12-11T23:59:34.450+0000][385.991s] GC(151) Major Collection (Proactive) 5182M(84%)->2926M(48%) 0.167s
+[2026-12-11T23:59:37.441+0000][388.982s] GC(152) Minor Collection (High Usage)
+[2026-12-11T23:59:37.482+0000][389.023s] GC(152) Minor Collection (High Usage) 5876M(96%)->2662M(43%) 0.042s
+[2026-12-11T23:59:41.091+0000][392.632s] GC(153) Minor Collection (High Usage)
+[2026-12-11T23:59:41.137+0000][392.677s] GC(153) Minor Collection (High Usage) 5852M(95%)->2676M(44%) 0.045s
+[2026-12-11T23:59:44.115+0000][395.656s] GC(154) Minor Collection (High Usage)
+[2026-12-11T23:59:44.150+0000][395.691s] GC(154) Minor Collection (High Usage) 5816M(95%)->2630M(43%) 0.035s
+[2026-12-11T23:59:45.057+0000][396.598s] GC(155) Major Collection (Proactive)
+[2026-12-11T23:59:45.206+0000][396.747s] GC(155) Major Collection (Proactive) 3558M(58%)->2926M(48%) 0.149s
+[2026-12-11T23:59:48.298+0000][399.839s] GC(156) Minor Collection (High Usage)
+[2026-12-11T23:59:48.335+0000][399.876s] GC(156) Minor Collection (High Usage) 5812M(95%)->2666M(43%) 0.037s
+[2026-12-11T23:59:51.385+0000][402.925s] GC(157) Minor Collection (High Usage)
+[2026-12-11T23:59:51.425+0000][402.966s] GC(157) Minor Collection (High Usage) 5804M(94%)->2618M(43%) 0.040s
+[2026-12-11T23:59:54.763+0000][406.304s] GC(158) Major Collection (Proactive)
+[2026-12-11T23:59:54.909+0000][406.450s] GC(158) Major Collection (Proactive) 5600M(91%)->2578M(42%) 0.146s
+[2026-12-11T23:59:57.814+0000][409.355s] GC(159) Minor Collection (High Usage)
+[2026-12-11T23:59:57.852+0000][409.392s] GC(159) Minor Collection (High Usage) 5828M(95%)->2634M(43%) 0.037s
+[2026-12-12T00:00:00.795+0000][412.335s] GC(160) Minor Collection (High Usage)
+[2026-12-12T00:00:00.840+0000][412.381s] GC(160) Minor Collection (High Usage) 5884M(96%)->2672M(43%) 0.046s
+[2026-12-12T00:00:03.874+0000][415.415s] GC(161) Minor Collection (High Usage)
+[2026-12-12T00:00:03.910+0000][415.451s] GC(161) Minor Collection (High Usage) 5810M(95%)->2622M(43%) 0.036s
+[2026-12-12T00:00:04.708+0000][416.248s] GC(162) Major Collection (Proactive)
+[2026-12-12T00:00:04.859+0000][416.399s] GC(162) Major Collection (Proactive) 3196M(52%)->2844M(46%) 0.151s
+[2026-12-12T00:00:07.924+0000][419.465s] GC(163) Minor Collection (High Usage)
+[2026-12-12T00:00:07.957+0000][419.498s] GC(163) Minor Collection (High Usage) 5806M(94%)->2560M(42%) 0.033s
+[2026-12-12T00:00:11.443+0000][422.984s] GC(164) Minor Collection (High Usage)
+[2026-12-12T00:00:11.479+0000][423.020s] GC(164) Minor Collection (High Usage) 5888M(96%)->2634M(43%) 0.036s
+[2026-12-12T00:00:13.681+0000][425.222s] GC(165) Major Collection (Proactive)
+[2026-12-12T00:00:13.822+0000][425.363s] GC(165) Major Collection (Proactive) 5138M(84%)->2508M(41%) 0.141s
+[2026-12-12T00:00:17.026+0000][428.567s] GC(166) Minor Collection (High Usage)
+[2026-12-12T00:00:17.059+0000][428.600s] GC(166) Minor Collection (High Usage) 5816M(95%)->2624M(43%) 0.033s
+[2026-12-12T00:00:19.980+0000][431.521s] GC(167) Minor Collection (High Usage)
+[2026-12-12T00:00:20.019+0000][431.560s] GC(167) Minor Collection (High Usage) 5838M(95%)->2634M(43%) 0.039s
+[2026-12-12T00:00:22.592+0000][434.133s] GC(168) Major Collection (Proactive)
+[2026-12-12T00:00:22.721+0000][434.261s] GC(168) Major Collection (Proactive) 4884M(79%)->2872M(47%) 0.128s
+[2026-12-12T00:00:25.409+0000][436.950s] GC(169) Minor Collection (High Usage)
+[2026-12-12T00:00:25.445+0000][436.986s] GC(169) Minor Collection (High Usage) 5806M(94%)->2628M(43%) 0.036s
+[2026-12-12T00:00:28.506+0000][440.047s] GC(170) Minor Collection (High Usage)
+[2026-12-12T00:00:28.537+0000][440.078s] GC(170) Minor Collection (High Usage) 5816M(95%)->2618M(43%) 0.030s
+[2026-12-12T00:00:31.014+0000][442.555s] GC(171) Major Collection (Proactive)
+[2026-12-12T00:00:31.152+0000][442.693s] GC(171) Major Collection (Proactive) 4954M(81%)->2620M(43%) 0.138s
+[2026-12-12T00:00:34.092+0000][445.633s] GC(172) Minor Collection (High Usage)
+[2026-12-12T00:00:34.124+0000][445.665s] GC(172) Minor Collection (High Usage) 5856M(95%)->2602M(42%) 0.032s
+[2026-12-12T00:00:37.144+0000][448.685s] GC(173) Minor Collection (High Usage)
+[2026-12-12T00:00:37.180+0000][448.721s] GC(173) Minor Collection (High Usage) 5810M(95%)->2592M(42%) 0.035s
+[2026-12-12T00:00:39.287+0000][450.827s] GC(174) Major Collection (Proactive)
+[2026-12-12T00:00:39.427+0000][450.968s] GC(174) Major Collection (Proactive) 4732M(77%)->2510M(41%) 0.141s
+[2026-12-12T00:00:42.658+0000][454.199s] GC(175) Minor Collection (High Usage)
+[2026-12-12T00:00:42.701+0000][454.242s] GC(175) Minor Collection (High Usage) 5888M(96%)->2664M(43%) 0.043s
+[2026-12-12T00:00:45.661+0000][457.202s] GC(176) Minor Collection (High Usage)
+[2026-12-12T00:00:45.700+0000][457.241s] GC(176) Minor Collection (High Usage) 5838M(95%)->2686M(44%) 0.038s
+[2026-12-12T00:00:47.564+0000][459.105s] GC(177) Major Collection (Proactive)
+[2026-12-12T00:00:47.713+0000][459.253s] GC(177) Major Collection (Proactive) 4726M(77%)->2650M(43%) 0.148s
+[2026-12-12T00:00:51.223+0000][462.764s] GC(178) Minor Collection (High Usage)
+[2026-12-12T00:00:51.265+0000][462.806s] GC(178) Minor Collection (High Usage) 5804M(94%)->2666M(43%) 0.042s
+[2026-12-12T00:00:54.078+0000][465.618s] GC(179) Minor Collection (High Usage)
+[2026-12-12T00:00:54.112+0000][465.653s] GC(179) Minor Collection (High Usage) 5816M(95%)->2622M(43%) 0.034s
+[2026-12-12T00:00:55.844+0000][467.385s] GC(180) Major Collection (Proactive)
+[2026-12-12T00:00:55.993+0000][467.534s] GC(180) Major Collection (Proactive) 4194M(68%)->2924M(48%) 0.149s
+[2026-12-12T00:00:58.940+0000][470.480s] GC(181) Minor Collection (High Usage)
+[2026-12-12T00:00:58.971+0000][470.511s] GC(181) Minor Collection (High Usage) 5882M(96%)->2620M(43%) 0.031s
+[2026-12-12T00:01:01.996+0000][473.537s] GC(182) Minor Collection (High Usage)
+[2026-12-12T00:01:02.032+0000][473.573s] GC(182) Minor Collection (High Usage) 5806M(94%)->2628M(43%) 0.036s
+[2026-12-12T00:01:04.396+0000][475.937s] GC(183) Major Collection (Proactive)
+[2026-12-12T00:01:04.531+0000][476.071s] GC(183) Major Collection (Proactive) 4774M(78%)->2510M(41%) 0.134s
+[2026-12-12T00:01:07.553+0000][479.094s] GC(184) Minor Collection (High Usage)
+[2026-12-12T00:01:07.584+0000][479.125s] GC(184) Minor Collection (High Usage) 5820M(95%)->2620M(43%) 0.031s
+[2026-12-12T00:01:10.529+0000][482.070s] GC(185) Minor Collection (High Usage)
+[2026-12-12T00:01:10.567+0000][482.107s] GC(185) Minor Collection (High Usage) 5876M(96%)->2626M(43%) 0.038s
+[2026-12-12T00:01:13.079+0000][484.620s] GC(186) Major Collection (Proactive)
+[2026-12-12T00:01:13.232+0000][484.773s] GC(186) Major Collection (Proactive) 4828M(79%)->2920M(48%) 0.153s
+[2026-12-12T00:01:16.120+0000][487.660s] GC(187) Minor Collection (High Usage)
+[2026-12-12T00:01:16.156+0000][487.697s] GC(187) Minor Collection (High Usage) 5882M(96%)->2662M(43%) 0.037s
+[2026-12-12T00:01:19.113+0000][490.654s] GC(188) Minor Collection (High Usage)
+[2026-12-12T00:01:19.153+0000][490.694s] GC(188) Minor Collection (High Usage) 5812M(95%)->2682M(44%) 0.040s
+[2026-12-12T00:01:22.133+0000][493.673s] GC(189) Major Collection (Proactive)
+[2026-12-12T00:01:22.293+0000][493.834s] GC(189) Major Collection (Proactive) 5576M(91%)->2812M(46%) 0.161s
+[2026-12-12T00:01:25.853+0000][497.394s] GC(190) Minor Collection (High Usage)
+[2026-12-12T00:01:25.882+0000][497.423s] GC(190) Minor Collection (High Usage) 5822M(95%)->2638M(43%) 0.029s
+[2026-12-12T00:01:28.619+0000][500.160s] GC(191) Minor Collection (High Usage)
+[2026-12-12T00:01:28.649+0000][500.189s] GC(191) Minor Collection (High Usage) 5860M(95%)->2628M(43%) 0.029s
+[2026-12-12T00:01:31.029+0000][502.570s] GC(192) Major Collection (Proactive)
+[2026-12-12T00:01:31.179+0000][502.719s] GC(192) Major Collection (Proactive) 5140M(84%)->2510M(41%) 0.150s

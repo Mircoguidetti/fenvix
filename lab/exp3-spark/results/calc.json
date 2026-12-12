@@ -1,0 +1,206 @@
+{
+ "rdd10": {
+  "vivo_MB": 2773,
+  "freddo_MB_A": 2456,
+  "quota_fredda_vivo": 0.8858,
+  "zram_used_MB": 1179.7,
+  "rapporto_zram": 2.082,
+  "liberati_MB_A": 1276,
+  "freddo_MB_B_spark": 2671,
+  "cache_MB_spark": 2968,
+  "rapporto_lz4": 2.136,
+  "liberati_MB_B": 1421,
+  "RSS_media_MB": 5394,
+  "RSS_min_max": [
+   4019,
+   6516
+  ],
+  "campioni": 80,
+  "heap_RSS_media_MB": 4627,
+  "fuori_heap_MB": 766,
+  "pct_RSS_A": 23.7,
+  "pct_RSS_B": 26.3,
+  "pct_vivo_A": 46.0,
+  "pct_vivo_B": 51.2,
+  "margine_ZGC_MB": 1854,
+  "margine_su_vivo": 0.67
+ },
+ "rdd40": {
+  "vivo_MB": 2773,
+  "freddo_MB_A": 1637,
+  "quota_fredda_vivo": 0.5904,
+  "zram_used_MB": 787.4,
+  "rapporto_zram": 2.079,
+  "liberati_MB_A": 850,
+  "freddo_MB_B_spark": 1781,
+  "cache_MB_spark": 2968,
+  "rapporto_lz4": 2.135,
+  "liberati_MB_B": 947,
+  "RSS_media_MB": 6060,
+  "RSS_min_max": [
+   4340,
+   6551
+  ],
+  "campioni": 80,
+  "heap_RSS_media_MB": 5296,
+  "fuori_heap_MB": 763,
+  "pct_RSS_A": 14.0,
+  "pct_RSS_B": 15.6,
+  "pct_vivo_A": 30.6,
+  "pct_vivo_B": 34.1,
+  "margine_ZGC_MB": 2523,
+  "margine_su_vivo": 0.91
+ },
+ "df10": {
+  "vivo_MB": 2177,
+  "freddo_MB_A": 1911,
+  "quota_fredda_vivo": 0.8781,
+  "zram_used_MB": 1274.3,
+  "rapporto_zram": 1.5,
+  "liberati_MB_A": 637,
+  "freddo_MB_B_spark": 1915,
+  "cache_MB_spark": 2129,
+  "rapporto_lz4": 1.486,
+  "liberati_MB_B": 626,
+  "RSS_media_MB": 6168,
+  "RSS_min_max": [
+   4682,
+   6600
+  ],
+  "campioni": 80,
+  "heap_RSS_media_MB": 5457,
+  "fuori_heap_MB": 710,
+  "pct_RSS_A": 10.3,
+  "pct_RSS_B": 10.2,
+  "pct_vivo_A": 29.3,
+  "pct_vivo_B": 28.8,
+  "margine_ZGC_MB": 3281,
+  "margine_su_vivo": 1.51
+ },
+ "df40": {
+  "vivo_MB": 2371,
+  "freddo_MB_A": 1267,
+  "quota_fredda_vivo": 0.5342,
+  "zram_used_MB": 852.5,
+  "rapporto_zram": 1.486,
+  "liberati_MB_A": 414,
+  "freddo_MB_B_spark": 1269,
+  "cache_MB_spark": 2129,
+  "rapporto_lz4": 1.486,
+  "liberati_MB_B": 415,
+  "RSS_media_MB": 6242,
+  "RSS_min_max": [
+   4779,
+   6637
+  ],
+  "campioni": 80,
+  "heap_RSS_media_MB": 5544,
+  "fuori_heap_MB": 697,
+  "pct_RSS_A": 6.6,
+  "pct_RSS_B": 6.7,
+  "pct_vivo_A": 17.5,
+  "pct_vivo_B": 17.5,
+  "margine_ZGC_MB": 3172,
+  "margine_su_vivo": 1.34
+ },
+ "off_df10": {
+  "RSS_media_MB": 3529,
+  "RSS_min_max": [
+   3056,
+   3653
+  ],
+  "heap_RSS_media_MB": 1806,
+  "fuori_heap_MB": 1722,
+  "campioni": 80
+ },
+ "off_df10_b": {
+  "RSS_media_MB": 3499,
+  "RSS_min_max": [
+   3356,
+   3616
+  ],
+  "heap_RSS_media_MB": 1824,
+  "fuori_heap_MB": 1674,
+  "campioni": 80
+ },
+ "off_rdd10": {
+  "RSS_media_MB": 2943,
+  "RSS_min_max": [
+   2234,
+   3067
+  ],
+  "heap_RSS_media_MB": 1902,
+  "fuori_heap_MB": 1040,
+  "campioni": 80
+ },
+ "off_rdd10_b": {
+  "RSS_media_MB": 2937,
+  "RSS_min_max": [
+   2364,
+   3025
+  ],
+  "heap_RSS_media_MB": 1931,
+  "fuori_heap_MB": 1004,
+  "campioni": 80
+ },
+ "soft_df10_2900m": {
+  "RSS_media_MB": 3423,
+  "RSS_min_max": [
+   3367,
+   3501
+  ],
+  "heap_RSS_media_MB": 2839,
+  "fuori_heap_MB": 582,
+  "campioni": 80
+ },
+ "soft_df10_2900m_b": {
+  "RSS_media_MB": 3460,
+  "RSS_min_max": [
+   3417,
+   3504
+  ],
+  "heap_RSS_media_MB": 2853,
+  "fuori_heap_MB": 606,
+  "campioni": 80
+ },
+ "soft_df10_3500m": {
+  "RSS_media_MB": 3973,
+  "RSS_min_max": [
+   3928,
+   4017
+  ],
+  "heap_RSS_media_MB": 3384,
+  "fuori_heap_MB": 588,
+  "campioni": 80
+ },
+ "soft_rdd10_3700m": {
+  "RSS_media_MB": 4061,
+  "RSS_min_max": [
+   3844,
+   4171
+  ],
+  "heap_RSS_media_MB": 3383,
+  "fuori_heap_MB": 677,
+  "campioni": 80
+ },
+ "soft_rdd10_3700m_b": {
+  "RSS_media_MB": 4079,
+  "RSS_min_max": [
+   3763,
+   4167
+  ],
+  "heap_RSS_media_MB": 3406,
+  "fuori_heap_MB": 672,
+  "campioni": 80
+ },
+ "soft_rdd10_4500m": {
+  "RSS_media_MB": 4508,
+  "RSS_min_max": [
+   3879,
+   4909
+  ],
+  "heap_RSS_media_MB": 3814,
+  "fuori_heap_MB": 692,
+  "campioni": 80
+ }
+}

@@ -1,0 +1,6 @@
+pagine presenti all'istantanea 861265, non espulse dal pageout 233355: escluse dal conteggio
+solo freddi                    pagine   457504 (  1787.1 MB)  tornate in RAM     3700 (0.81%)  byte freddi 1782.1 MB
+misti                          pagine        1 (     0.0 MB)  tornate in RAM        0 (0.00%)  byte freddi 0.0 MB
+solo caldi                     pagine    57246 (   223.6 MB)  tornate in RAM     1617 (2.82%)  byte freddi 0.0 MB
+vuote (nessun oggetto vivo)    pagine   113159 (   442.0 MB)  tornate in RAM    12352 (10.92%)  byte freddi 0.0 MB
+pagine miste: quota fredda media 0.695 mediana 0.707

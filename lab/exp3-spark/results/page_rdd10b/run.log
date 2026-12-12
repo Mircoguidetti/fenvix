@@ -1,0 +1,10 @@
+22:47:22 READY rows=2432000 rddId=10 loadMs=31072 appId=app-20261211224646-0019 hotFromPart=180
+22:47:22 executor pid 23409
+22:47:24 cache rdd 10 events-rdd partizioni 200 / 200 memMB 2967 offheapMB 
+22:47:24 riscaldamento 60 s
+22:48:35 SNAPSHOT regioni=1080 MBmappati=3390 MBcopiati=3310 dump_s=7.2 fermo_s=3.9 
+22:48:46 PAGEOUT ranges=1246 mappedMB=3954 advisedMB=3949 
+22:48:49 dopo pageout {'VmRSS': 2206, 'RssAnon': 754, 'RssFile': 25, 'RssShmem': 1426, 'VmSwap': 0} {'origMB': 2836, 'comprMB': 1272, 'usedMB': 1306}
+22:48:49 subito dopo pageout: PAGEMAP pagine=867840 in_RAM=72903 regioni_cambiate=8 
+22:58:49 PAGEMAP pagine=867840 in_RAM=211221 regioni_cambiate=104 
+22:58:50 fine

@@ -1,0 +1,1 @@
+LZ4 paginaMB=1858.9 compressoMB=1251.0 rapporto=1.486 pagine=475878 pagine_zero=0

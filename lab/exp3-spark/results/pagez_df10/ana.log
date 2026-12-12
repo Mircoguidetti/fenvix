@@ -1,0 +1,38 @@
+letti: 629128 oggetti, 1150375 riferimenti, 19516 radici, 14115 classi, 2 s
+riferimenti a oggetti non presenti nel dump: 0
+blocchi per rdd: {11=200} -> uso rdd 11
+oggetti 629128 riferimenti 1150375 radici 19516
+blocchi rdd 11: freddi 180 caldi 20 (blocchi per rdd {11=200})
+byte freddi 1992681568 caldi 490571304 totale 2483252872 quota_fredda 0.8024
+controllo parola di classe: coerenti 614881 non coerenti 132 fuori copia 132 sovrapposti 0 parole condivise da piu' classi 0
+riferimenti freddo->caldo 1054 caldo->freddo 180
+--- freddo per classe (MB)
+    1900.2  byte[]
+       0.1  [[B
+       0.0  org.apache.spark.sql.execution.columnar.DefaultCachedBatch
+       0.0  org.apache.spark.storage.memory.DeserializedMemoryEntry
+       0.0  [Lorg.apache.spark.sql.columnar.CachedBatch;
+--- caldo per classe (MB)
+     248.5  byte[]
+     192.6  long[]
+       2.9  java.lang.String
+       2.6  [Ljava.lang.Object;
+       2.5  int[]
+       2.3  java.lang.reflect.Method
+       2.0  java.util.concurrent.ConcurrentHashMap$Node
+       1.2  org.apache.spark.unsafe.types.UTF8String
+       0.9  [Ljava.util.concurrent.ConcurrentHashMap$Node;
+       0.6  java.util.HashMap$Node
+       0.5  [Ljava.lang.Class;
+       0.5  java.lang.Long
+       0.4  [Ljava.util.HashMap$Node;
+       0.4  java.lang.invoke.MemberName
+       0.4  java.lang.ThreadLocal$ThreadLocalMap$Entry
+--- freddo->caldo per campo
+         693  org.apache.spark.sql.execution.columnar.DefaultCachedBatch.stats -> org.apache.spark.sql.catalyst.expressions.GenericInternalRow
+         180  org.apache.spark.storage.memory.DeserializedMemoryEntry.classTag -> scala.reflect.ClassTag$GenericClassTag
+         180  org.apache.spark.storage.memory.DeserializedMemoryEntry.memoryMode -> org.apache.spark.memory.MemoryMode
+           1  org.apache.spark.storage.memory.DeserializedMemoryEntry.value -> [Lorg.apache.spark.sql.columnar.CachedBatch;
+--- caldo->freddo per campo
+         180  java.util.LinkedHashMap$Entry.value -> org.apache.spark.storage.memory.DeserializedMemoryEntry
+

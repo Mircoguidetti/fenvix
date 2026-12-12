@@ -1,0 +1,7 @@
+23:53:52 READY rows=6400000 loadMs=37891 appId=app-20261211235308-0025 hotDates=[2026-11-22, 2026-11-23]
+23:53:52 executor pid 29750
+23:53:53 cache rdd 11 AdaptiveSparkPlan isFinalPlan=false
++- E partizioni 200 / 200 memMB 2128 offheapMB 
+23:53:53 riscaldamento 60 s
+00:01:33 RSS campionata
+00:01:34 fine

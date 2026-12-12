@@ -1,0 +1,5 @@
+solo freddi                    pagine   418799 (  1635.9 MB)  tornate in RAM      523 (0.12%)  byte freddi 1635.1 MB
+misti                          pagine      840 (     3.3 MB)  tornate in RAM      732 (87.14%)  byte freddi 1.9 MB
+solo caldi                     pagine   293431 (  1146.2 MB)  tornate in RAM   285153 (97.18%)  byte freddi 0.0 MB
+vuote (nessun oggetto vivo)    pagine   250613 (   979.0 MB)  tornate in RAM   219832 (87.72%)  byte freddi 0.0 MB
+pagine miste: quota fredda media 0.616 mediana 0.690

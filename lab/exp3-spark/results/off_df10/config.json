@@ -1,0 +1,40 @@
+{
+ "cmd": [
+  "/opt/dl/spark/spark-4.3.0-bin-hadoop3/bin/spark-submit",
+  "--master",
+  "spark://127.0.0.1:7077",
+  "--driver-memory",
+  "2g",
+  "--conf",
+  "spark.executor.memory=2g",
+  "--conf",
+  "spark.executor.cores=3",
+  "--conf",
+  "spark.executor.extraJavaOptions=-XX:+UseZGC -XX:+ZGenerational -Xms256m -XX:ZUncommitDelay=1 -Xlog:gc:file=/opt/exp3/runs/off_df10/gc.log:time,uptime",
+  "--conf",
+  "spark.ui.showConsoleProgress=false",
+  "--conf",
+  "spark.memory.offHeap.enabled=true",
+  "--conf",
+  "spark.memory.offHeap.size=3g",
+  "--conf",
+  "spark.executor.memory=2g",
+  "--class",
+  "Exp3",
+  "/opt/exp3/exp3.jar",
+  "run",
+  "df",
+  "/opt/exp3/data/df",
+  "0.1",
+  "/opt/exp3/runs/off_df10/ctl",
+  "OFF_HEAP"
+ ],
+ "jvm": [
+  "-XX:+UseZGC",
+  "-XX:+ZGenerational",
+  "-Xms256m",
+  "-XX:ZUncommitDelay=1",
+  "-Xlog:gc:file=/opt/exp3/runs/off_df10/gc.log:time,uptime"
+ ],
+ "level": "OFF_HEAP"
+}

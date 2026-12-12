@@ -1,0 +1,11 @@
+21:09:47 READY rows=6400000 loadMs=39999 appId=app-20261211210902-0008 hotDates=[2026-11-16, 2026-11-17, 2026-11-18, 2026-11-19, 2026-11-20, 2026-11-21, 2026-11-22, 2026-11-23]
+21:09:47 executor pid 8393
+21:09:49 cache rdd 11 AdaptiveSparkPlan isFinalPlan=false
++- E partizioni 200 / 200 memMB 2128 offheapMB 
+21:09:49 riscaldamento 60 s
+21:10:55 SNAPSHOT regioni=782 MBmappati=3156 MBcopiati=3148 dump_s=2.7 fermo_s=3.5 
+21:11:18 PAGEOUT ranges=1423 mappedMB=5602 advisedMB=5596 
+21:11:21 dopo pageout {'VmRSS': 2775, 'RssAnon': 687, 'RssFile': 25, 'RssShmem': 2062, 'VmSwap': 0} {'origMB': 2226, 'comprMB': 1462, 'usedMB': 1547}
+21:11:22 subito dopo pageout: PAGEMAP pagine=807936 in_RAM=159296 regioni_cambiate=43 
+21:21:22 PAGEMAP pagine=807936 in_RAM=178479 regioni_cambiate=80 
+21:21:22 fine

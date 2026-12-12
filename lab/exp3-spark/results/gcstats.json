@@ -1,0 +1,126 @@
+{
+ "base_df10": {
+  "minuti": 6.6,
+  "GC_minori": 103,
+  "GC_maggiori": 35,
+  "query": 401,
+  "query_s_media": 0.484
+ },
+ "base_df10_b": {
+  "minuti": 6.6,
+  "GC_minori": 101,
+  "GC_maggiori": 41,
+  "query": 411,
+  "query_s_media": 0.461,
+  "CPU_core_medi": 1.052,
+  "CPU_s_per_query": 1.011
+ },
+ "base_df40": {
+  "minuti": 6.6,
+  "GC_minori": 118,
+  "GC_maggiori": 40,
+  "query": 315,
+  "query_s_media": 0.752
+ },
+ "base_rdd10": {
+  "minuti": 6.6,
+  "GC_minori": 23,
+  "GC_maggiori": 1,
+  "query": 654,
+  "query_s_media": 0.103
+ },
+ "base_rdd10_b": {
+  "minuti": 6.6,
+  "GC_minori": 23,
+  "GC_maggiori": 1,
+  "query": 655,
+  "query_s_media": 0.103,
+  "CPU_core_medi": 0.355,
+  "CPU_s_per_query": 0.214
+ },
+ "base_rdd40": {
+  "minuti": 6.6,
+  "GC_minori": 71,
+  "GC_maggiori": 1,
+  "query": 491,
+  "query_s_media": 0.303
+ },
+ "off_df10": {
+  "minuti": 6.6,
+  "GC_minori": 515,
+  "GC_maggiori": 38,
+  "query": 258,
+  "query_s_media": 1.029
+ },
+ "off_df10_b": {
+  "minuti": 6.6,
+  "GC_minori": 501,
+  "GC_maggiori": 41,
+  "query": 255,
+  "query_s_media": 1.054,
+  "CPU_core_medi": 1.788,
+  "CPU_s_per_query": 2.769
+ },
+ "off_rdd10": {
+  "minuti": 6.6,
+  "GC_minori": 184,
+  "GC_maggiori": 56,
+  "query": 529,
+  "query_s_media": 0.245
+ },
+ "off_rdd10_b": {
+  "minuti": 6.6,
+  "GC_minori": 187,
+  "GC_maggiori": 61,
+  "query": 537,
+  "query_s_media": 0.236,
+  "CPU_core_medi": 0.817,
+  "CPU_s_per_query": 0.601
+ },
+ "soft_df10_2900m": {
+  "minuti": 6.6,
+  "GC_minori": 1938,
+  "GC_maggiori": 206,
+  "query": 398,
+  "query_s_media": 0.492
+ },
+ "soft_df10_2900m_b": {
+  "minuti": 6.6,
+  "GC_minori": 1931,
+  "GC_maggiori": 199,
+  "query": 396,
+  "query_s_media": 0.497,
+  "CPU_core_medi": 1.118,
+  "CPU_s_per_query": 1.115
+ },
+ "soft_df10_3500m": {
+  "minuti": 6.6,
+  "GC_minori": 515,
+  "GC_maggiori": 39,
+  "query": 410,
+  "query_s_media": 0.465
+ },
+ "soft_rdd10_3700m": {
+  "minuti": 6.6,
+  "GC_minori": 137,
+  "GC_maggiori": 1,
+  "query": 664,
+  "query_s_media": 0.094
+ },
+ "soft_rdd10_3700m_b": {
+  "minuti": 6.6,
+  "GC_minori": 145,
+  "GC_maggiori": 1,
+  "query": 661,
+  "query_s_media": 0.097,
+  "CPU_core_medi": 0.33,
+  "CPU_s_per_query": 0.197
+ },
+ "soft_rdd10_4500m": {
+  "minuti": 6.6,
+  "GC_minori": 52,
+  "GC_maggiori": 2,
+  "query": 656,
+  "query_s_media": 0.102
+ }
+}

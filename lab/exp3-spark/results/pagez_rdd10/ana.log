@@ -1,0 +1,36 @@
+letti: 66475562 oggetti, 66881177 riferimenti, 18631 radici, 13313 classi, 7 s
+riferimenti a oggetti non presenti nel dump: 0
+blocchi per rdd: {10=200} -> uso rdd 10
+oggetti 66475562 riferimenti 66881177 radici 18631
+blocchi rdd 10: freddi 180 caldi 20 (blocchi per rdd {10=200})
+byte freddi 2575352576 caldi 332034880 totale 2907387456 quota_fredda 0.8858
+controllo parola di classe: coerenti 66462249 non coerenti 0 fuori copia 0 sovrapposti 0 parole condivise da piu' classi 0
+riferimenti freddo->caldo 360 caldo->freddo 180
+--- freddo per classe (MB)
+    1215.5  byte[]
+     873.1  java.lang.String
+     350.7  Exp3$Event
+      16.7  [Ljava.lang.Object;
+       0.0  org.apache.spark.storage.memory.DeserializedMemoryEntry
+--- caldo per classe (MB)
+     157.5  byte[]
+      99.6  java.lang.String
+      38.9  Exp3$Event
+       3.8  [Ljava.lang.Object;
+       2.5  int[]
+       1.8  java.lang.reflect.Method
+       1.8  java.util.concurrent.ConcurrentHashMap$Node
+       0.9  [Ljava.util.concurrent.ConcurrentHashMap$Node;
+       0.6  java.util.HashMap$Node
+       0.4  [Ljava.util.HashMap$Node;
+       0.4  [Ljava.lang.Class;
+       0.4  java.lang.invoke.MemberName
+       0.4  java.util.LinkedHashMap
+       0.3  java.lang.invoke.MethodType
+       0.3  java.lang.reflect.Field
+--- freddo->caldo per campo
+         180  org.apache.spark.storage.memory.DeserializedMemoryEntry.classTag -> scala.reflect.ManifestFactory$ObjectManifest
+         180  org.apache.spark.storage.memory.DeserializedMemoryEntry.memoryMode -> org.apache.spark.memory.MemoryMode
+--- caldo->freddo per campo
+         180  java.util.LinkedHashMap$Entry.value -> org.apache.spark.storage.memory.DeserializedMemoryEntry
+

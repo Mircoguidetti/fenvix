@@ -1,0 +1,1 @@
+ZCOMP fileMB=1637.1 origMB=1637.1 comprMB=769.0 usedMB=787.4 residentMB=0.0 ratio_used=2.079

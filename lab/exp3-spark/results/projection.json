@@ -1,0 +1,42 @@
+{
+ "rdd10_32g": {
+  "A_pct_RSS": 26.7,
+  "B_pct_RSS": 29.8,
+  "A_pct_RSS_con_SoftMax": 36.4,
+  "B_pct_RSS_con_SoftMax": 40.5
+ },
+ "rdd10_64g": {
+  "A_pct_RSS": 27.2,
+  "B_pct_RSS": 30.2,
+  "A_pct_RSS_con_SoftMax": 37.0,
+  "B_pct_RSS_con_SoftMax": 41.2
+ },
+ "rdd40_32g": {
+  "A_pct_RSS": 15.6,
+  "B_pct_RSS": 17.4
+ },
+ "rdd40_64g": {
+  "A_pct_RSS": 15.8,
+  "B_pct_RSS": 17.6
+ },
+ "df10_32g": {
+  "A_pct_RSS": 11.4,
+  "B_pct_RSS": 11.2,
+  "A_pct_RSS_con_SoftMax": 21.6,
+  "B_pct_RSS_con_SoftMax": 21.2
+ },
+ "df10_64g": {
+  "A_pct_RSS": 11.5,
+  "B_pct_RSS": 11.3,
+  "A_pct_RSS_con_SoftMax": 22.0,
+  "B_pct_RSS_con_SoftMax": 21.6
+ },
+ "df40_32g": {
+  "A_pct_RSS": 7.3,
+  "B_pct_RSS": 7.3
+ },
+ "df40_64g": {
+  "A_pct_RSS": 7.4,
+  "B_pct_RSS": 7.4
+ }
+}

@@ -1,0 +1,30 @@
+{
+ "solo freddi": {
+  "pagine": 318588,
+  "MB": 1244.5,
+  "tornate_in_RAM": 12333,
+  "quota_tornata": 0.0387,
+  "byte_freddi_MB": 1241.0
+ },
+ "misti": {
+  "pagine": 129,
+  "MB": 0.5,
+  "tornate_in_RAM": 129,
+  "quota_tornata": 1.0,
+  "byte_freddi_MB": 0.4
+ },
+ "solo caldi": {
+  "pagine": 213512,
+  "MB": 834.0,
+  "tornate_in_RAM": 11202,
+  "quota_tornata": 0.0525,
+  "byte_freddi_MB": 0.0
+ },
+ "vuote (nessun oggetto vivo)": {
+  "pagine": 114599,
+  "MB": 447.7,
+  "tornate_in_RAM": 28680,
+  "quota_tornata": 0.2503,
+  "byte_freddi_MB": 0.0
+ }
+}

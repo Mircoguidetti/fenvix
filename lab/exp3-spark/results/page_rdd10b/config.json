@@ -1,0 +1,35 @@
+{
+ "cmd": [
+  "/opt/dl/spark/spark-4.3.0-bin-hadoop3/bin/spark-submit",
+  "--master",
+  "spark://127.0.0.1:7077",
+  "--driver-memory",
+  "2g",
+  "--conf",
+  "spark.executor.memory=6g",
+  "--conf",
+  "spark.executor.cores=3",
+  "--conf",
+  "spark.executor.extraJavaOptions=-XX:+UseZGC -XX:+ZGenerational -Xms256m -XX:ZUncommitDelay=1 -Xlog:gc:file=/opt/exp3/runs/page_rdd10b/gc.log:time,uptime -XX:-ZProactive",
+  "--conf",
+  "spark.ui.showConsoleProgress=false",
+  "--class",
+  "Exp3",
+  "/opt/exp3/exp3.jar",
+  "run",
+  "rdd",
+  "/opt/exp3/data/rdd",
+  "0.1",
+  "/opt/exp3/runs/page_rdd10b/ctl",
+  "MEMORY_ONLY"
+ ],
+ "jvm": [
+  "-XX:+UseZGC",
+  "-XX:+ZGenerational",
+  "-Xms256m",
+  "-XX:ZUncommitDelay=1",
+  "-Xlog:gc:file=/opt/exp3/runs/page_rdd10b/gc.log:time,uptime",
+  "-XX:-ZProactive"
+ ],
+ "level": "MEMORY_ONLY"
+}

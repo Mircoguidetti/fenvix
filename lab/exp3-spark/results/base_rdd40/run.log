@@ -1,0 +1,6 @@
+21:39:44 READY rows=2432000 rddId=10 loadMs=30772 appId=app-20261211213909-0011 hotFromPart=120
+21:39:44 executor pid 13235
+21:39:46 cache rdd 10 events-rdd partizioni 200 / 200 memMB 2967 offheapMB 
+21:39:46 riscaldamento 60 s
+21:47:26 RSS campionata
+21:47:27 fine

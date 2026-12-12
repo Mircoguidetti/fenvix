@@ -1,0 +1,182 @@
+[2026-12-11T20:27:10.890+0000][0.031s] Using The Z Garbage Collector
+[2026-12-11T20:27:12.366+0000][1.508s] GC(0) Major Collection (Metadata GC Threshold)
+[2026-12-11T20:27:12.455+0000][1.597s] GC(0) Major Collection (Metadata GC Threshold) 132M(2%)->66M(1%) 0.089s
+[2026-12-11T20:27:13.395+0000][2.537s] GC(1) Major Collection (Metadata GC Threshold)
+[2026-12-11T20:27:13.505+0000][2.647s] GC(1) Major Collection (Metadata GC Threshold) 134M(2%)->80M(1%) 0.111s
+[2026-12-11T20:27:16.925+0000][6.067s] GC(2) Major Collection (Metadata GC Threshold)
+[2026-12-11T20:27:17.063+0000][6.205s] GC(2) Major Collection (Metadata GC Threshold) 266M(4%)->140M(2%) 0.138s
+[2026-12-11T20:27:18.120+0000][7.262s] GC(3) Major Collection (Warmup)
+[2026-12-11T20:27:18.468+0000][7.610s] GC(3) Major Collection (Warmup) 632M(10%)->610M(10%) 0.348s
+[2026-12-11T20:27:19.047+0000][8.188s] GC(4) Major Collection (Warmup)
+[2026-12-11T20:27:19.312+0000][8.454s] GC(4) Major Collection (Warmup) 1234M(20%)->598M(10%) 0.266s
+[2026-12-11T20:27:20.330+0000][9.472s] GC(5) Major Collection (Warmup)
+[2026-12-11T20:27:20.587+0000][9.729s] GC(5) Major Collection (Warmup) 1846M(30%)->578M(9%) 0.257s
+[2026-12-11T20:27:23.768+0000][12.910s] GC(6) Minor Collection (Allocation Rate)
+[2026-12-11T20:27:23.973+0000][13.115s] GC(6) Minor Collection (Allocation Rate) 4194M(68%)->628M(10%) 0.205s
+[2026-12-11T20:27:29.246+0000][18.388s] GC(7) Minor Collection (Allocation Rate)
+[2026-12-11T20:27:29.436+0000][18.578s] GC(7) Minor Collection (Allocation Rate) 5322M(87%)->556M(9%) 0.190s
+[2026-12-11T20:27:31.945+0000][21.086s] GC(8) Minor Collection (Allocation Rate)
+[2026-12-11T20:27:32.911+0000][22.053s] Relocation Stall (Executor task launch worker for task 39.0 in stage 2.0 (TID 46)) 0.373ms
+[2026-12-11T20:27:33.713+0000][22.855s] GC(8) Minor Collection (Allocation Rate) 4988M(81%)->3280M(53%) 1.769s
+[2026-12-11T20:27:33.713+0000][22.855s] GC(9) Major Collection (Allocation Rate)
+[2026-12-11T20:27:35.631+0000][24.773s] GC(10) Minor Collection (Allocation Rate)
+[2026-12-11T20:27:36.898+0000][26.040s] Allocation Stall (Executor task launch worker for task 77.0 in stage 2.0 (TID 84)) 182.097ms
+[2026-12-11T20:27:36.898+0000][26.040s] Allocation Stall (Executor task launch worker for task 76.0 in stage 2.0 (TID 83)) 183.524ms
+[2026-12-11T20:27:36.898+0000][26.040s] Allocation Stall (Executor task launch worker for task 78.0 in stage 2.0 (TID 85)) 182.923ms
+[2026-12-11T20:27:37.168+0000][26.310s] Allocation Stall (Executor task launch worker for task 79.0 in stage 2.0 (TID 86)) 206.792ms
+[2026-12-11T20:27:37.168+0000][26.310s] Allocation Stall (Executor task launch worker for task 78.0 in stage 2.0 (TID 85)) 204.808ms
+[2026-12-11T20:27:37.173+0000][26.314s] Allocation Stall (Executor task launch worker for task 80.0 in stage 2.0 (TID 87)) 205.818ms
+[2026-12-11T20:27:37.880+0000][27.021s] GC(10) Minor Collection (Allocation Rate) 4222M(69%)->4510M(73%) 2.248s
+[2026-12-11T20:27:37.911+0000][27.053s] GC(11) Minor Collection (Allocation Rate)
+[2026-12-11T20:27:38.937+0000][28.078s] Allocation Stall (Executor task launch worker for task 96.0 in stage 2.0 (TID 103)) 250.786ms
+[2026-12-11T20:27:38.937+0000][28.078s] Allocation Stall (Executor task launch worker for task 98.0 in stage 2.0 (TID 105)) 250.176ms
+[2026-12-11T20:27:38.937+0000][28.078s] Allocation Stall (Executor task launch worker for task 97.0 in stage 2.0 (TID 104)) 248.876ms
+[2026-12-11T20:27:39.068+0000][28.209s] Allocation Stall (Executor task launch worker for task 98.0 in stage 2.0 (TID 105)) 97.750ms
+[2026-12-11T20:27:39.068+0000][28.209s] Allocation Stall (Executor task launch worker for task 97.0 in stage 2.0 (TID 104)) 95.762ms
+[2026-12-11T20:27:39.068+0000][28.210s] Relocation Stall (Executor task launch worker for task 96.0 in stage 2.0 (TID 103)) 0.138ms
+[2026-12-11T20:27:39.068+0000][28.210s] Allocation Stall (Executor task launch worker for task 96.0 in stage 2.0 (TID 103)) 97.081ms
+[2026-12-11T20:27:39.699+0000][28.841s] GC(11) Minor Collection (Allocation Rate) 4594M(75%)->4396M(72%) 1.788s
+[2026-12-11T20:27:39.699+0000][28.841s] GC(9) Major Collection (Allocation Rate) 3280M(53%)->4396M(72%) 5.986s
+[2026-12-11T20:27:39.709+0000][28.851s] GC(12) Minor Collection (Allocation Rate)
+[2026-12-11T20:27:40.638+0000][29.780s] Allocation Stall (Executor task launch worker for task 115.0 in stage 2.0 (TID 122)) 160.257ms
+[2026-12-11T20:27:40.638+0000][29.780s] Allocation Stall (Executor task launch worker for task 116.0 in stage 2.0 (TID 123)) 161.400ms
+[2026-12-11T20:27:40.638+0000][29.780s] Allocation Stall (Executor task launch worker for task 114.0 in stage 2.0 (TID 121)) 160.112ms
+[2026-12-11T20:27:40.768+0000][29.910s] Allocation Stall (Executor task launch worker for task 118.0 in stage 2.0 (TID 125)) 83.820ms
+[2026-12-11T20:27:40.768+0000][29.910s] Allocation Stall (Executor task launch worker for task 116.0 in stage 2.0 (TID 123)) 83.856ms
+[2026-12-11T20:27:40.768+0000][29.910s] Allocation Stall (Executor task launch worker for task 117.0 in stage 2.0 (TID 124)) 83.564ms
+[2026-12-11T20:27:41.270+0000][30.412s] GC(12) Minor Collection (Allocation Rate) 4418M(72%)->4502M(73%) 1.561s
+[2026-12-11T20:27:41.270+0000][30.412s] GC(13) Minor Collection (Allocation Rate)
+[2026-12-11T20:27:42.099+0000][31.241s] Allocation Stall (Executor task launch worker for task 132.0 in stage 2.0 (TID 139)) 113.259ms
+[2026-12-11T20:27:42.099+0000][31.241s] Allocation Stall (Executor task launch worker for task 133.0 in stage 2.0 (TID 140)) 115.149ms
+[2026-12-11T20:27:42.099+0000][31.241s] Allocation Stall (Executor task launch worker for task 134.0 in stage 2.0 (TID 141)) 102.823ms
+[2026-12-11T20:27:42.199+0000][31.341s] Allocation Stall (Executor task launch worker for task 133.0 in stage 2.0 (TID 140)) 66.919ms
+[2026-12-11T20:27:42.199+0000][31.341s] Allocation Stall (Executor task launch worker for task 132.0 in stage 2.0 (TID 139)) 66.814ms
+[2026-12-11T20:27:42.199+0000][31.341s] Allocation Stall (Executor task launch worker for task 134.0 in stage 2.0 (TID 141)) 65.868ms
+[2026-12-11T20:27:42.684+0000][31.826s] GC(13) Minor Collection (Allocation Rate) 4502M(73%)->4620M(75%) 1.414s
+[2026-12-11T20:27:42.684+0000][31.826s] GC(14) Minor Collection (Allocation Rate)
+[2026-12-11T20:27:43.482+0000][32.623s] Allocation Stall (Executor task launch worker for task 148.0 in stage 2.0 (TID 155)) 126.874ms
+[2026-12-11T20:27:43.482+0000][32.623s] Allocation Stall (Executor task launch worker for task 149.0 in stage 2.0 (TID 156)) 125.042ms
+[2026-12-11T20:27:43.482+0000][32.623s] Allocation Stall (Executor task launch worker for task 147.0 in stage 2.0 (TID 154)) 127.112ms
+[2026-12-11T20:27:43.581+0000][32.723s] Allocation Stall (Executor task launch worker for task 147.0 in stage 2.0 (TID 154)) 69.404ms
+[2026-12-11T20:27:43.581+0000][32.723s] Allocation Stall (Executor task launch worker for task 149.0 in stage 2.0 (TID 156)) 70.297ms
+[2026-12-11T20:27:43.581+0000][32.723s] Allocation Stall (Executor task launch worker for task 148.0 in stage 2.0 (TID 155)) 68.800ms
+[2026-12-11T20:27:43.585+0000][32.726s] Allocation Stall (executor-kill-mark-cleanup) 14.568ms
+[2026-12-11T20:27:44.046+0000][33.188s] GC(14) Minor Collection (Allocation Rate) 4620M(75%)->4714M(77%) 1.362s
+[2026-12-11T20:27:44.046+0000][33.188s] GC(15) Major Collection (Allocation Rate)
+[2026-12-11T20:27:44.796+0000][33.938s] Allocation Stall (Executor task launch worker for task 162.0 in stage 2.0 (TID 169)) 163.354ms
+[2026-12-11T20:27:44.796+0000][33.938s] Allocation Stall (Executor task launch worker for task 163.0 in stage 2.0 (TID 170)) 164.183ms
+[2026-12-11T20:27:44.796+0000][33.938s] Allocation Stall (Executor task launch worker for task 164.0 in stage 2.0 (TID 171)) 163.386ms
+[2026-12-11T20:27:44.890+0000][34.032s] Allocation Stall (Executor task launch worker for task 165.0 in stage 2.0 (TID 172)) 59.468ms
+[2026-12-11T20:27:44.890+0000][34.032s] Allocation Stall (Executor task launch worker for task 164.0 in stage 2.0 (TID 171)) 58.199ms
+[2026-12-11T20:27:44.890+0000][34.032s] Allocation Stall (Executor task launch worker for task 163.0 in stage 2.0 (TID 170)) 58.787ms
+[2026-12-11T20:27:45.353+0000][34.495s] GC(16) Minor Collection (Allocation Stall)
+[2026-12-11T20:27:46.181+0000][35.323s] Allocation Stall (Executor task launch worker for task 178.0 in stage 2.0 (TID 185)) 140.054ms
+[2026-12-11T20:27:46.181+0000][35.323s] Allocation Stall (Executor task launch worker for task 179.0 in stage 2.0 (TID 186)) 139.076ms
+[2026-12-11T20:27:46.181+0000][35.323s] Allocation Stall (Executor task launch worker for task 180.0 in stage 2.0 (TID 187)) 141.718ms
+[2026-12-11T20:27:46.267+0000][35.409s] Allocation Stall (Executor task launch worker for task 179.0 in stage 2.0 (TID 186)) 38.220ms
+[2026-12-11T20:27:46.267+0000][35.409s] Allocation Stall (Executor task launch worker for task 180.0 in stage 2.0 (TID 187)) 38.747ms
+[2026-12-11T20:27:46.269+0000][35.410s] Allocation Stall (Executor task launch worker for task 178.0 in stage 2.0 (TID 185)) 39.274ms
+[2026-12-11T20:27:46.674+0000][35.816s] GC(16) Minor Collection (Allocation Stall) 4804M(78%)->4650M(76%) 1.321s
+[2026-12-11T20:27:46.674+0000][35.816s] GC(17) Minor Collection (Allocation Rate)
+[2026-12-11T20:27:47.437+0000][36.579s] Allocation Stall (Executor task launch worker for task 190.0 in stage 2.0 (TID 197)) 65.970ms
+[2026-12-11T20:27:47.437+0000][36.579s] Allocation Stall (Executor task launch worker for task 191.0 in stage 2.0 (TID 198)) 66.477ms
+[2026-12-11T20:27:47.437+0000][36.579s] Allocation Stall (Executor task launch worker for task 192.0 in stage 2.0 (TID 199)) 64.861ms
+[2026-12-11T20:27:47.528+0000][36.670s] Allocation Stall (Executor task launch worker for task 193.0 in stage 2.0 (TID 200)) 55.409ms
+[2026-12-11T20:27:47.528+0000][36.670s] Allocation Stall (Executor task launch worker for task 192.0 in stage 2.0 (TID 199)) 52.943ms
+[2026-12-11T20:27:47.528+0000][36.670s] Allocation Stall (Executor task launch worker for task 194.0 in stage 2.0 (TID 201)) 49.452ms
+[2026-12-11T20:27:47.903+0000][37.045s] GC(17) Minor Collection (Allocation Rate) 4650M(76%)->5006M(81%) 1.229s
+[2026-12-11T20:27:47.939+0000][37.081s] GC(18) Minor Collection (Allocation Rate)
+[2026-12-11T20:27:49.120+0000][38.261s] GC(18) Minor Collection (Allocation Rate) 5106M(83%)->3248M(53%) 1.181s
+[2026-12-11T20:27:49.120+0000][38.262s] GC(15) Major Collection (Allocation Rate) 4714M(77%)->3248M(53%) 5.073s
+[2026-12-11T20:27:49.120+0000][38.262s] GC(19) Minor Collection (Allocation Rate)
+[2026-12-11T20:27:50.068+0000][39.210s] GC(19) Minor Collection (Allocation Rate) 3248M(53%)->2976M(48%) 0.948s
+[2026-12-11T20:27:50.786+0000][39.928s] GC(20) Minor Collection (Allocation Rate)
+[2026-12-11T20:27:50.924+0000][40.065s] GC(20) Minor Collection (Allocation Rate) 3128M(51%)->2896M(47%) 0.138s
+[2026-12-11T20:27:52.861+0000][42.003s] GC(21) Major Collection (Allocation Rate)
+[2026-12-11T20:27:54.362+0000][43.504s] GC(22) Minor Collection (Allocation Rate)
+[2026-12-11T20:27:54.388+0000][43.530s] GC(22) Minor Collection (Allocation Rate) 3142M(51%)->2876M(47%) 0.026s
+[2026-12-11T20:27:55.050+0000][44.192s] GC(21) Major Collection (Allocation Rate) 3142M(51%)->2922M(48%) 2.189s
+[2026-12-11T20:27:56.350+0000][45.492s] GC(23) Minor Collection (Allocation Rate)
+[2026-12-11T20:27:56.388+0000][45.530s] GC(23) Minor Collection (Allocation Rate) 3132M(51%)->2880M(47%) 0.038s
+[2026-12-11T20:28:01.548+0000][50.690s] GC(24) Minor Collection (Allocation Rate)
+[2026-12-11T20:28:01.588+0000][50.730s] GC(24) Minor Collection (Allocation Rate) 3704M(60%)->2930M(48%) 0.040s
+[2026-12-11T20:28:12.407+0000][61.548s] GC(25) Minor Collection (Allocation Rate)
+[2026-12-11T20:28:12.470+0000][61.612s] GC(25) Minor Collection (Allocation Rate) 4698M(76%)->2890M(47%) 0.064s
+[2026-12-11T20:28:30.280+0000][79.422s] GC(26) Minor Collection (High Usage)
+[2026-12-11T20:28:30.328+0000][79.470s] GC(26) Minor Collection (High Usage) 5806M(94%)->2874M(47%) 0.048s
+[2026-12-11T20:28:47.811+0000][96.953s] GC(27) Minor Collection (High Usage)
+[2026-12-11T20:28:47.855+0000][96.997s] GC(27) Minor Collection (High Usage) 5838M(95%)->2906M(47%) 0.044s
+[2026-12-11T20:28:50.069+0000][99.211s] GC(28) Major Collection (Heap Dump Initiated GC)
+[2026-12-11T20:28:52.252+0000][101.393s] GC(28) Major Collection (Heap Dump Initiated GC) 3220M(52%)->3274M(53%) 2.183s
+[2026-12-11T20:29:20.908+0000][130.050s] GC(29) Minor Collection (High Usage)
+[2026-12-11T20:29:20.968+0000][130.109s] GC(29) Minor Collection (High Usage) 5806M(94%)->2862M(47%) 0.060s
+[2026-12-11T20:29:38.926+0000][148.068s] GC(30) Minor Collection (High Usage)
+[2026-12-11T20:29:38.976+0000][148.117s] GC(30) Minor Collection (High Usage) 5854M(95%)->2916M(47%) 0.050s
+[2026-12-11T20:29:56.372+0000][165.514s] GC(31) Minor Collection (High Usage)
+[2026-12-11T20:29:56.415+0000][165.557s] GC(31) Minor Collection (High Usage) 5820M(95%)->2922M(48%) 0.043s
+[2026-12-11T20:30:13.388+0000][182.529s] GC(32) Minor Collection (High Usage)
+[2026-12-11T20:30:13.433+0000][182.575s] GC(32) Minor Collection (High Usage) 5824M(95%)->2910M(47%) 0.045s
+[2026-12-11T20:30:30.407+0000][199.548s] GC(33) Minor Collection (High Usage)
+[2026-12-11T20:30:30.450+0000][199.591s] GC(33) Minor Collection (High Usage) 5818M(95%)->2930M(48%) 0.043s
+[2026-12-11T20:30:47.284+0000][216.426s] GC(34) Minor Collection (High Usage)
+[2026-12-11T20:30:47.341+0000][216.483s] GC(34) Minor Collection (High Usage) 5810M(95%)->2912M(47%) 0.056s
+[2026-12-11T20:31:04.314+0000][233.456s] GC(35) Minor Collection (High Usage)
+[2026-12-11T20:31:04.368+0000][233.510s] GC(35) Minor Collection (High Usage) 5808M(95%)->2898M(47%) 0.054s
+[2026-12-11T20:31:21.620+0000][250.762s] GC(36) Minor Collection (High Usage)
+[2026-12-11T20:31:21.684+0000][250.826s] GC(36) Minor Collection (High Usage) 5806M(94%)->2962M(48%) 0.064s
+[2026-12-11T20:31:37.797+0000][266.939s] GC(37) Minor Collection (High Usage)
+[2026-12-11T20:31:37.853+0000][266.995s] GC(37) Minor Collection (High Usage) 5806M(94%)->2954M(48%) 0.057s
+[2026-12-11T20:31:54.012+0000][283.154s] GC(38) Minor Collection (High Usage)
+[2026-12-11T20:31:54.068+0000][283.209s] GC(38) Minor Collection (High Usage) 5814M(95%)->2946M(48%) 0.055s
+[2026-12-11T20:32:10.355+0000][299.497s] GC(39) Minor Collection (High Usage)
+[2026-12-11T20:32:10.407+0000][299.549s] GC(39) Minor Collection (High Usage) 5806M(94%)->2922M(48%) 0.052s
+[2026-12-11T20:32:27.139+0000][316.281s] GC(40) Minor Collection (High Usage)
+[2026-12-11T20:32:27.198+0000][316.339s] GC(40) Minor Collection (High Usage) 5842M(95%)->2924M(48%) 0.058s
+[2026-12-11T20:32:44.037+0000][333.179s] GC(41) Minor Collection (High Usage)
+[2026-12-11T20:32:44.089+0000][333.230s] GC(41) Minor Collection (High Usage) 5812M(95%)->2924M(48%) 0.052s
+[2026-12-11T20:33:01.010+0000][350.151s] GC(42) Minor Collection (High Usage)
+[2026-12-11T20:33:01.067+0000][350.209s] GC(42) Minor Collection (High Usage) 5810M(95%)->2940M(48%) 0.057s
+[2026-12-11T20:33:17.615+0000][366.756s] GC(43) Minor Collection (High Usage)
+[2026-12-11T20:33:17.675+0000][366.817s] GC(43) Minor Collection (High Usage) 5816M(95%)->2958M(48%) 0.061s
+[2026-12-11T20:33:34.503+0000][383.645s] GC(44) Minor Collection (High Usage)
+[2026-12-11T20:33:34.566+0000][383.707s] GC(44) Minor Collection (High Usage) 5860M(95%)->2966M(48%) 0.062s
+[2026-12-11T20:33:50.969+0000][400.110s] GC(45) Minor Collection (High Usage)
+[2026-12-11T20:33:51.034+0000][400.176s] GC(45) Minor Collection (High Usage) 5862M(95%)->2980M(49%) 0.066s
+[2026-12-11T20:34:07.176+0000][416.318s] GC(46) Minor Collection (High Usage)
+[2026-12-11T20:34:07.233+0000][416.375s] GC(46) Minor Collection (High Usage) 5808M(95%)->2960M(48%) 0.057s
+[2026-12-11T20:34:23.482+0000][432.624s] GC(47) Minor Collection (High Usage)
+[2026-12-11T20:34:23.539+0000][432.681s] GC(47) Minor Collection (High Usage) 5820M(95%)->2934M(48%) 0.057s
+[2026-12-11T20:34:40.239+0000][449.381s] GC(48) Minor Collection (High Usage)
+[2026-12-11T20:34:40.300+0000][449.441s] GC(48) Minor Collection (High Usage) 5890M(96%)->2936M(48%) 0.060s
+[2026-12-11T20:34:56.921+0000][466.063s] GC(49) Minor Collection (High Usage)
+[2026-12-11T20:34:56.975+0000][466.117s] GC(49) Minor Collection (High Usage) 5890M(96%)->2936M(48%) 0.054s
+[2026-12-11T20:35:13.535+0000][482.677s] GC(50) Minor Collection (High Usage)
+[2026-12-11T20:35:13.589+0000][482.731s] GC(50) Minor Collection (High Usage) 5826M(95%)->2942M(48%) 0.053s
+[2026-12-11T20:35:29.720+0000][498.862s] GC(51) Minor Collection (High Usage)
+[2026-12-11T20:35:29.778+0000][498.920s] GC(51) Minor Collection (High Usage) 5806M(94%)->2938M(48%) 0.058s
+[2026-12-11T20:35:46.585+0000][515.726s] GC(52) Minor Collection (High Usage)
+[2026-12-11T20:35:46.641+0000][515.782s] GC(52) Minor Collection (High Usage) 5896M(96%)->2940M(48%) 0.056s
+[2026-12-11T20:36:02.695+0000][531.837s] GC(53) Minor Collection (High Usage)
+[2026-12-11T20:36:02.740+0000][531.882s] GC(53) Minor Collection (High Usage) 5810M(95%)->2940M(48%) 0.046s
+[2026-12-11T20:36:19.302+0000][548.444s] GC(54) Minor Collection (High Usage)
+[2026-12-11T20:36:19.358+0000][548.500s] GC(54) Minor Collection (High Usage) 5818M(95%)->2988M(49%) 0.056s
+[2026-12-11T20:36:35.625+0000][564.767s] GC(55) Minor Collection (High Usage)
+[2026-12-11T20:36:35.682+0000][564.824s] GC(55) Minor Collection (High Usage) 5808M(95%)->2912M(47%) 0.057s
+[2026-12-11T20:36:52.282+0000][581.424s] GC(56) Minor Collection (High Usage)
+[2026-12-11T20:36:52.336+0000][581.477s] GC(56) Minor Collection (High Usage) 5872M(96%)->2946M(48%) 0.053s
+[2026-12-11T20:37:08.660+0000][597.801s] GC(57) Minor Collection (High Usage)
+[2026-12-11T20:37:08.723+0000][597.865s] GC(57) Minor Collection (High Usage) 5824M(95%)->3000M(49%) 0.064s
+[2026-12-11T20:37:24.956+0000][614.098s] GC(58) Minor Collection (High Usage)
+[2026-12-11T20:37:25.012+0000][614.154s] GC(58) Minor Collection (High Usage) 5808M(95%)->2924M(48%) 0.056s
+[2026-12-11T20:37:41.705+0000][630.847s] GC(59) Minor Collection (High Usage)
+[2026-12-11T20:37:41.759+0000][630.901s] GC(59) Minor Collection (High Usage) 5842M(95%)->2968M(48%) 0.054s
+[2026-12-11T20:37:57.884+0000][647.026s] GC(60) Minor Collection (High Usage)
+[2026-12-11T20:37:57.948+0000][647.090s] GC(60) Minor Collection (High Usage) 5834M(95%)->2954M(48%) 0.064s
+[2026-12-11T20:38:14.088+0000][663.230s] GC(61) Minor Collection (High Usage)
+[2026-12-11T20:38:14.143+0000][663.285s] GC(61) Minor Collection (High Usage) 5824M(95%)->2956M(48%) 0.055s
+[2026-12-11T20:38:30.771+0000][679.912s] GC(62) Minor Collection (High Usage)
+[2026-12-11T20:38:30.828+0000][679.969s] GC(62) Minor Collection (High Usage) 5808M(95%)->2936M(48%) 0.057s
+[2026-12-11T20:38:47.587+0000][696.729s] GC(63) Minor Collection (High Usage)
+[2026-12-11T20:38:47.645+0000][696.787s] GC(63) Minor Collection (High Usage) 5844M(95%)->2990M(49%) 0.058s
+[2026-12-11T20:39:03.731+0000][712.873s] GC(64) Minor Collection (High Usage)
+[2026-12-11T20:39:03.781+0000][712.922s] GC(64) Minor Collection (High Usage) 5786M(94%)->2964M(48%) 0.050s
