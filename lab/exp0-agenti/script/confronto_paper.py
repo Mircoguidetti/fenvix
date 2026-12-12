@@ -8,3 +8,8 @@ for nome, fattore in [("AgentZip (fino a)", 8.7), ("AgentZip config Linux", 2.1)
 print(f"SpecBox: risparmio 45.9% = fattore {1/(1-0.459):.2f}x (picco, misura diversa)")
 lavoro_base, lavoro_sq = 8462, 9702   # ms per turno, exp0
 print(f"exp0 rallentamento lavoro: +{100*(lavoro_sq/lavoro_base-1):.1f}% (+{lavoro_sq-lavoro_base} ms/turno)")
+
+# Soglia per la "pulizia prima di comprimere" (memo agenti-pulizia-runtime.md):
+# almeno il 20% di memoria in meno rispetto alla sola compressione dell'esperimento 0.
+soglia = dopo * (1 - 0.20)
+print(f"soglia pulizia: <= {soglia:.1f} MB (oggi {dopo} MB), risparmio totale {100*(1-soglia/prima):.1f}%")

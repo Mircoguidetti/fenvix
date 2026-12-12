@@ -73,6 +73,8 @@ Ambar misura su agenti veri 72% e 81% [fonte]. Il nostro −66% "durante le atte
 - **B) Condividere invece di comprimere.** Molte sandbox dello stesso cliente partono dalla stessa immagine (stesso Node,
   stesso language server, stesse librerie): le pagine uguali si potrebbero tenere una volta sola. Se i 4 paper lo fanno
   già: **non l'ho verificato** (ho letto solo gli abstract di AgentZip, SpecBox e TenonAgent). Si somma ad A.
+  **Aggiornamento 12/12 (lettura completa):** B è già fatta da AgentZip (copy-on-write + compressione per differenza,
+  76-96% di pagine uguali o quasi). Il modo diverso trovato è un altro: `agenti-pulizia-runtime.md`.
 - **C) Lasciare gli agenti dentro "pagine" e tornare a Java.** Le pagine restano in panchina come nel memo
   `confronto-java-pagine.md`; gli agenti diventano un mercato possibile per la parte C (modulo pagine nel prodotto Java).
 
