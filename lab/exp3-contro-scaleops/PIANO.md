@@ -103,3 +103,18 @@ Condizioni finali (attesa 12 s): N, S-zram-lz4, S-zram-lzo-rle, S-disco, S-disco
   oltre 0,5 s.
 - **Contro S-disco:** la RAM è pari per costruzione; R vince solo se torna pronto prima (p95) **o** se evita molti
   byte di swap per attesa a parità di tempo. Altrimenti vince S-disco.
+
+## Correzioni dopo le prove di funzionamento e la revisione del programma (gstack /review + revisore esterno)
+
+Scritte prima delle prove vere. Deciso da Claude, da rivedere.
+
+1. Swap su disco: le pagine scritte restavano in RAM come swap cache (SwapCached 412 MiB, MemAvailable fermo). Come ScaleOps abbassa la memoria del container, S abbassa il limite del cgroup dopo l'uscita in swap (`stringi`). In più la misura principale toglie la swap cache, che il kernel butta senza costo: è a favore di S.
+2. Misura principale della RAM: memoria del cgroup − cache dei file − swap cache + RAM della zram. Prima di ogni prova si svuota la cache (`drop_caches`). La RAM con la cache resta come riferimento.
+3. Uscita in swap: se process_madvise fa solo una parte di un blocco, si rifà area per area. Si salva la memoria anonima prima e dopo (smaps_rollup); l'analisi segnala se a S restano più di 32 MiB anonimi.
+4. Tempo per tornare pronti, sempre dalla fine dell'attesa. R fa perdere a Vite il collegamento col browser e la scheda ricarica: per R il tempo è la ricarica completa in un browser vero (Playwright, app disegnata in #root). Per N e S la scheda resta viva: il tempo è quello per servire tutti i file dell'anteprima. È la scelta più severa per R.
+5. "Riaccendere pre-scaldato", come nel memo: R riaccende e chiede subito tutti i file, così Vite li prepara prima.
+6. 20 ripetizioni per le 4 condizioni delle regole (S-zram-lz4, S-zram-lzo-rle, S-disco, R-anticipato), 10 per le altre. Per il tempo si usa il massimo (più severo del p95, che con 20 prove è il 19° valore).
+7. R-anticipato3 (riaccensione 3 s prima) è aggiunto dopo le prove di funzionamento: è esplorativo e non entra nelle regole. Serve a vedere quanto preavviso servirebbe.
+8. Regola contro S-disco, fissata ora con numeri: R vince se ha RAM non più alta di 5% di N, tempo massimo non peggiore di 0,5 s, e evita almeno 100 MiB di swap per risveglio.
+9. Prove fallite: riprovate fino a 3 volte, contate per condizione e mostrate nell'analisi.
+10. Limiti dichiarati: una sola app (Lovable, Vite); disco virtuale /dev/vda; il `docker exec` (circa 0,1 s) entra nel tempo di R; le pagine anonime dentro mappe di file scrivibili (.data di node, pochi MiB) restano a carico di S.

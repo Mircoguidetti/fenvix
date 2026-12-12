@@ -22,6 +22,7 @@ NOME = "sb"
 PORTA = 8080
 URLS = []
 CATTURA = "/home/user/fenvix/lab/exp3-contro-scaleops/script/cattura_url.cjs"
+RICARICA = "/home/user/fenvix/lab/exp3-contro-scaleops/script/ricarica.cjs"
 SWAPFILE = "/home/user/exp3/swapfile"
 ANTICIPO = 1.5
 MADV_PAGEOUT = 21
@@ -63,7 +64,9 @@ def prepara_swap(tipo):
         if not os.path.exists(SWAPFILE):
             sh(f"dd if=/dev/zero of={SWAPFILE} bs=1M count=2048 status=none && chmod 600 {SWAPFILE}")
         sh(f"mkswap {SWAPFILE} >/dev/null && swapon {SWAPFILE}")
-    assert "0\n" in sh("swapon --show=USED --bytes --noheadings") or True
+    attivi = sh("swapon --show=NAME,USED --bytes --noheadings").split()
+    atteso = "/dev/zram0" if tipo.startswith("zram") else SWAPFILE
+    assert attivi[:1] == [atteso] and attivi[1] == "0" and len(attivi) == 2, attivi
 
 
 def zram_ram():
@@ -82,7 +85,7 @@ def avvia_container():
 
 
 def avvia_dev():
-    sh(f"docker exec -d {NOME} bash -c 'cd /app && exec npm run dev -- --host 127.0.0.1 --port {PORTA} >/tmp/vite.log 2>&1'")
+    sh(f"docker exec -d {NOME} bash -c 'cd /app && exec npm run dev -- --host 127.0.0.1 --port {PORTA} --strictPort >/tmp/vite.log 2>&1'")
 
 
 def pids(cg):
@@ -115,7 +118,10 @@ def spegni_dev(cg):
             os.kill(p, signal.SIGKILL)
         except ProcessLookupError:
             pass
+    t = time.time()
     while pid_dev(cg):
+        if time.time() - t > 5:
+            raise RuntimeError("dev server non spento")
         time.sleep(0.02)
     return len(v)
 
@@ -149,14 +155,31 @@ def pageout(cg):
                 pezzo = aree[i:i + 512]
                 arr = (Iovec * len(pezzo))(*[Iovec(a, s) for a, s in pezzo])
                 r = libc.syscall(SYS_process_madvise, fd, arr, len(pezzo), MADV_PAGEOUT, 0)
-                if r < 0:  # area per area, se il blocco fallisce
+                if r != sum(x[1] for x in pezzo):  # blocco fallito o fatto a metà: si rifà area per area
                     for a, s in pezzo:
                         one = (Iovec * 1)(Iovec(a, s))
-                        libc.syscall(SYS_process_madvise, fd, one, 1, MADV_PAGEOUT, 0)
-                n += len(pezzo)
+                        if libc.syscall(SYS_process_madvise, fd, one, 1, MADV_PAGEOUT, 0) == s:
+                            n += 1
+                else:
+                    n += len(pezzo)
         finally:
             os.close(fd)
     return n
+
+
+def anon_proc(cg):
+    """Somma di Anonymous e Swap (KiB) da smaps_rollup di tutti i processi del cgroup."""
+    a = sw = 0
+    for p in pids(cg):
+        try:
+            for l in open(f"/proc/{p}/smaps_rollup"):
+                if l.startswith("Anonymous:"):
+                    a += int(l.split()[1])
+                elif l.startswith("Swap:"):
+                    sw += int(l.split()[1])
+        except OSError:
+            pass
+    return a, sw
 
 
 def richiama(cg):
@@ -193,14 +216,16 @@ def richiama(cg):
     return pagine
 
 
-def stringi(cg):
+def stringi(cg, altro):
     """Come ScaleOps abbassa la memoria data al container: si abbassa il limite del cgroup fino a quello che resta
     davvero in uso (anon + cache + 16 MiB). Serve perché con lo swap su disco le pagine scritte restano in RAM
     come 'swap cache' finché il kernel non è costretto a liberarle."""
     fine = time.time() + 2.0
+    lim = 0
     while True:  # le pagine ancora in scrittura sul disco non si possono liberare subito: si riprova per 2 s
         m = memstat(cg)
-        lim = m["total_rss"] + m["total_cache"] + (16 << 20)
+        # altro = usage - rss - cache misurato prima dell'uscita in swap (memoria del kernel; swap cache ancora 0)
+        lim = m["total_rss"] + m["total_cache"] + altro + (8 << 20)
         try:
             scrivi(f"{cg}/memory.limit_in_bytes", str(lim))
             if memstat(cg)["usage"] <= lim or time.time() > fine:
@@ -301,6 +326,7 @@ def main():
     for k in ("http_proxy", "https_proxy", "HTTP_PROXY", "HTTPS_PROXY"):
         os.environ.pop(k, None)
     prepara_swap(swap)
+    sh("sync; echo 3 > /proc/sys/vm/drop_caches")
     cg = avvia_container()
     avvia_dev()
     scarica(f"http://127.0.0.1:{PORTA}/", time.time() + 60)
@@ -311,10 +337,21 @@ def main():
                        check=True, capture_output=True)
     URLS[:] = sorted({u.split("?v=")[0] for u in open("/tmp/exp3_urls.txt").read().split()})
     pronto()          # anteprima usata, a caldo
+    br = subprocess.Popen(["node", RICARICA, f"http://127.0.0.1:{PORTA}/"], env=env, stdin=subprocess.PIPE,
+                          stdout=subprocess.PIPE, text=True)
+    assert br.stdout.readline().strip() == "pronto"
+
+    def ricarica():
+        br.stdin.write("go\n"); br.stdin.flush()
+        return int(br.stdout.readline().split()[1]) / 1000
+    ricarica()        # una visita col browser che resta aperto (cache del browser calda come per un utente)
     time.sleep(5)
     ris = {"n_url": len(URLS), "condizione": cond, "ripetizione": rep, "attesa_s": W, "swap": swap, "eventi": {}}
     v0 = vmstat()
     t0 = time.time()
+    m0 = memstat(cg)
+    altro = max(0, m0["usage"] - m0["total_rss"] - m0["total_cache"])
+    ris["altro_mib"] = round(altro / 2**20, 1)
     cam = Campionatore(cg, t0)
     cam.start()
     ev = ris["eventi"]
@@ -322,9 +359,11 @@ def main():
         ev["spenti"] = spegni_dev(cg)
         ev["spento_s"] = round(time.time() - t0, 3)
     if cond != "N":
+        ev["anon_prima_kib"] = anon_proc(cg)
         ev["aree_pageout"] = pageout(cg)
         ev["pageout_fine_s"] = round(time.time() - t0, 3)
-        ev["limite_mib"] = round(stringi(cg) / 2**20, 1)
+        ev["anon_swap_dopo_kib"] = anon_proc(cg)
+        ev["limite_mib"] = round(stringi(cg, altro) / 2**20, 1)
         ev["limite_fine_s"] = round(time.time() - t0, 3)
     richiamo = {}
     if cond in ("S-zram-lz4", "S-zram-lzo-rle", "S-disco", "R-anticipato", "R-anticipato3"):
@@ -348,8 +387,21 @@ def main():
         allarga(cg)
     if cond == "R-tardi":
         avvia_dev()
-    ris["pronto_s"] = round(pronto(), 4)  # se il prescaldo non è finito, questa visita lo aspetta (conta nel tempo)
-    ev["pronto_fine_s"] = round(time.time() - t0, 3)
+    # R: il browser perde il collegamento con Vite e ricarica la pagina, quindi il tempo vero è la ricarica completa.
+    # N e S: la scheda resta viva, quindi basta che il server serva tutti i file. Si salvano entrambe le misure.
+    tW = t0 + ev["fine_attesa_s"]
+    if cond.startswith("R"):
+        ris["ricarica_s"] = round(ricarica(), 4)
+        ris["ricarica_dopo_w_s"] = round(time.time() - tW, 4)
+        ev["pronto_fine_s"] = round(time.time() - t0, 3)
+        ris["pronto_file_s"] = round(pronto(), 4)
+        ris["pronto_s"] = ris["ricarica_dopo_w_s"]
+    else:
+        ris["pronto_file_s"] = round(pronto(), 4)
+        ev["pronto_fine_s"] = round(time.time() - t0, 3)
+        ris["pronto_s"] = round(time.time() - tW, 4)
+        time.sleep(0.5)
+        ris["ricarica_s"] = round(ricarica(), 4)  # solo riferimento: quanto costerebbe una ricarica a S/N
     if richiamo or cond in ("S-zram-lz4", "S-zram-lzo-rle", "S-disco"):
         th.join()
         ev["richiamo_pagine"] = richiamo.get("pagine")
@@ -364,6 +416,8 @@ def main():
     ris["pswpout"] = v1["pswpout"] - v0["pswpout"]
     ris["campioni"] = cam.c  # [t, anon, cache, swap_cgroup, zram_ram, cpu_jiffies, usage_cgroup, MemAvailable, SwapCached, MemFree]
     ris["dev_attivi_fine"] = len(pid_dev(cg))
+    br.stdin.close()
+    br.wait(timeout=30)
     sh(f"docker rm -f {NOME} >/dev/null", check=False)
     os.makedirs(out, exist_ok=True)
     with open(f"{out}/{cond}_{rep:02d}.json", "w") as f:
