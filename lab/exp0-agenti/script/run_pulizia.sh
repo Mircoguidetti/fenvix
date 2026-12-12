@@ -5,6 +5,7 @@
 #   n_clm = pulizia leggera (solo oggetti giovani), poi compressione
 # Stessi parametri dell'esperimento 0: 20 turni, attese 5-20 s, seme 7.
 H=$(cd "$(dirname "$0")" && pwd); LAB=$(dirname "$H")
+mkdir -p "$LAB/runs"   # run.sh writes here; the saved results were then copied to risultati_*/
 for i in 1 2 3; do
   for m in n_sq n_clf n_clm; do
     case $m in

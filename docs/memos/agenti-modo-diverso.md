@@ -1,5 +1,10 @@
 # Pagine per gli agenti AI: c'è un modo diverso da MEXT? (12 dicembre 2026)
 
+> **Superato in parte (sera del 12 dicembre).** L'analisi dei concorrenti resta valida. Le azioni proposte qui (lettura
+> dei paper entro il 19 dicembre, prefetch, attese reali) sono state sostituite: la lettura è fatta, la "condivisione
+> delle pagine" (alternativa B) è già fatta da AgentZip, la "pulizia" non ha dato guadagno su Node, e il metodo attuale è
+> in `docs/memos/agenti-ricalcolo.md`.
+
 Sessione office-hours (gstack), lavoro autonomo autorizzato da Mirko: "sì, cerca il modo diverso per gli agenti con gstack".
 Le decisioni marcate "deciso da Claude, da rivedere" sono di Claude e vanno riviste da Mirko.
 

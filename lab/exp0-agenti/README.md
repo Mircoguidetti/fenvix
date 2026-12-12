@@ -108,7 +108,11 @@ senza `GRUPPI` per la versione 1; rifatto con awk: stessi valori):
 | Nessun prodotto (v2) | 377,6 MB | 12.529 ms | 44,5 s | 5 ms |
 | Solo compressione (v2) | 181,3 MB (−52,0%) | 12.070 ms (−3,7%) | 44,9 s (+1,0%) | 27 ms |
 | **Ricalcolo + compressione (v2)** | **81,2 MB (−78,5%)** | 12.502 ms (−0,2%) | 60,4 s (+35,7%) | 2 ms |
+| Nessun prodotto (v1, suo giro) | 384,7 MB | 12.276 ms | 43,3 s | 6 ms |
+| Solo compressione (v1) | 180,9 MB (−53,0%) | 12.748 ms (+3,8%) | 46,8 s (+8,1%) | 28 ms |
 | Ricalcolo + compressione (v1) | 120,7 MB (−68,6%) | 12.924 ms (+5,3%) | 106,8 s (+146,8%) | 569 ms |
+
+Le percentuali di ogni giro sono rispetto al "nessun prodotto" dello stesso giro.
 
 - Versione 2 rispetto alla sola compressione: **−55,2% di memoria** nelle attese (v1: −33,3%).
 - Il tempo di lavoro non cambia oltre il rumore tra prove dello stesso gruppo (nessun prodotto: da 11.837 a 12.891 ms).
@@ -131,3 +135,36 @@ Cosa **non** dimostra (da fare, sono mesi di lavoro):
 - Nelle prove senza prodotto la prima richiesta al language server lo trova freddo (circa 600 ms), perché nessuno lo
   scalda all'avvio: il confronto sui tempi di risposta ci favorisce.
 - L'annuncio del tool 1,5 s prima è un'ipotesi.
+- L'annuncio è sempre giusto: l'agente simulato sceglie il tool prima dell'attesa, quindi la previsione è esatta per
+  costruzione. Con un modello vero può sbagliare.
+- La riaccensione "di emergenza" (programma chiamato mentre è spento) non è mai scattata: 9 riaccensioni all'annuncio e
+  0 all'inizio del tool in ogni prova. Non è provata.
+- Il tempo di lavoro non contiene l'attesa del language server: il tool `lsp` dell'agente manda la richiesta e non
+  aspetta la risposta. Il tempo di risposta è misurato a parte (colonna "Risposta language server"), su sole 3 richieste
+  per prova.
+- La versione 2 cambia due cose insieme (language server scaldato e watcher `--standalone`): il guadagno non si può
+  dividere tra le due.
+
+Attenzione ai confronti tra giorni diversi:
+- La "memoria durante le attese" è `memory.usage` del cgroup, che comprende la cache dei file. Nell'esperimento 0 del
+  10-11 dicembre la cache dei file pesava circa 164 MB nelle attese (`risultati/base1/mem.tsv`); nelle prove del 12
+  dicembre circa 1 MB (`risultati_ricalcolo/r2_base1/mem.tsv`). Per questo "nessun prodotto" vale 566 MB allora e
+  378-385 MB oggi. Il motivo non è verificato: ipotesi, la cache viene addebitata al primo cgroup che legge i file, e il
+  12 dicembre i file erano già stati letti dalle prove di controllo. **Si confrontano solo prove dello stesso giro.**
+- Unità: in tutti gli script di questo esperimento "MB" vuol dire MiB (divisione per 1048576).
+
+## Come rifare le misure da zero
+
+Serve una macchina Linux con root, cgroup **v1** con i controller `memory` e `cpuacct` montati in `/sys/fs/cgroup/`, e
+il modulo zram. Usati il 12 dicembre: kernel 6.18.44, 4 CPU, 15 GB di RAM, Node 22.23.5, Python 3.13.18, pnpm 9.15.0.
+
+1. Progetto di prova in `lab/exp0-agenti/repo/` (non nel repo, 595 MB con le dipendenze):
+   `git clone https://github.com/date-fns/date-fns.git lab/exp0-agenti/repo`,
+   `git -C lab/exp0-agenti/repo checkout a9739fb3e5384a810e90d7376446f6d84ecc5029`, poi `pnpm install` nella cartella.
+   date-fns a quel commit dipende già da TypeScript 7.0.2 (il language server `tsc --lsp`) e da vitest 5.0.1.
+   Il comando `pnpm install` è ricostruito, non copiato dalla sessione che ha preparato il progetto [non verificato].
+2. `npm install` in `lab/exp0-agenti/script/` (installa `typescript`, usato dall'agente simulato).
+3. zram come scritto sopra in "Come" (da rifare dopo ogni riavvio).
+4. Un giro: `bash lab/exp0-agenti/script/run_ricalcolo2.sh` (circa 43 minuti). Le prove finiscono in
+   `lab/exp0-agenti/runs/`; per l'analisi copiarle in una cartella e passarla ad `analyze_ricalcolo.py`.
+5. Controllo in un secondo modo: `bash lab/exp0-agenti/script/verifica_awk.sh`.

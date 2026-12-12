@@ -2,7 +2,7 @@
 
 Una JVM che separa i dati caldi da quelli freddi: far girare applicazioni Java che usano molta memoria con meno DRAM fisica, senza cambiare il codice dell'applicazione.
 
-Stato: pre-prodotto. Traguardo 2 misurato (12 dicembre 2026). Nessun codice del prodotto senza il "sì" del fondatore.
+Stato: pre-prodotto. Due linee: Java (traguardo 2 misurato il 12 dicembre 2026) e agenti AI (metodo "ricalcolo", prime misure il 12 dicembre). Nessun codice del prodotto senza il "sì" del fondatore.
 
 **Per riprendere il lavoro: leggi prima `docs/handoff.md`, poi `CLAUDE.md`.**
 
@@ -13,3 +13,6 @@ Stato: pre-prodotto. Traguardo 2 misurato (12 dicembre 2026). Nessun codice del 
 - `lab/exp1-pageout/`: esperimento 1, Linux comprime davvero la memoria di ZGC? Risultati in `RISULTATI.md`.
 - `lab/exp2b-namenode-20/`: esperimento 2b, NameNode di HDFS 3.5.0 (traguardo 2). Report in `README.md`, dati in `risultati/`, programmi in `script/`.
 - `lab/exp3-spark/`: esperimento 3, executor Spark con cache nell'heap.
+- Linea agenti AI (dal 12 dicembre 2026): memo `docs/memos/agenti-ricalcolo.md` (metodo attuale), prima
+  `docs/memos/confronto-java-pagine.md`, `docs/memos/agenti-modo-diverso.md`, `docs/memos/agenti-pulizia-runtime.md`.
+  Misure in `lab/exp0-agenti/` (README con esperimento 0, pulizia e ricalcolo); prezzo di MEXT in `lab/confronto-pagine/`.

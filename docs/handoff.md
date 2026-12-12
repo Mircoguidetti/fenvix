@@ -1,9 +1,14 @@
 # Passaggio di consegne (12 dicembre 2026, aggiornato la sera)
 
 Ci sono **due linee di lavoro**, tutte e due aperte:
-1. **Java**: una JVM che separa gli oggetti caldi dai freddi (sezioni 1-6). Prossimo passo: traguardo 2, passo 0.
+1. **Java**: una JVM che separa gli oggetti caldi dai freddi (sezioni 1-6). Il traguardo 2 è misurato; il prossimo
+   passo è il passo 0 dell'ordine dei lavori R7 (sezione 6).
 2. **Agenti AI**: liberare la RAM delle sandbox degli agenti mentre aspettano il modello, con il metodo "ricalcolare
    invece di conservare" (sezione 9). È l'ultima direzione chiesta da Mirko il 12 dicembre.
+
+**Priorità e autorizzazioni:** Mirko non ha detto quale linea viene prima. La riga "Idea attiva: Java" di `CLAUDE.md`
+è stata scritta prima della sera del 12 dicembre. Nessun passo nuovo è autorizzato: il passo 0 Java e la prova 1 agenti
+aspettano tutti e due un suo "sì". La prima cosa da fare è chiedergli, con una sola domanda, da quale dei due partire.
 
 Il repository è stato rinominato in `Mircoguidetti/fenvix`. Il vecchio nome `Mircoguidetti/fenvix-java` viene ancora
 inoltrato da GitHub.
@@ -20,7 +25,8 @@ Etichette usate su ogni numero o affermazione:
 
 Percorsi: tutti relativi alla radice del repo `Mircoguidetti/fenvix` (prima `fenvix-java`), ramo `claude/memo-e-laboratorio`.
 
-Unità: le RSS sono in MiB nel testo e in MB (milioni di byte) negli script: 5018 MiB = 5262 MB.
+Unità: per la NameNode le RSS sono in MiB nel testo e in MB (milioni di byte) negli script: 5018 MiB = 5262 MB. Per gli
+agenti (`lab/exp0-agenti/`) gli script dividono per 1048576: lì "MB" vuol dire MiB.
 
 Glossario:
 - **traguardo 2**: misurare sulla NameNode quanta RAM si libera (soglia 20%);
@@ -30,7 +36,14 @@ Glossario:
 - **R1-R7**: decisioni del piano, nel memo `docs/memos/idee-stile-olix.md`, sezione "Registro delle decisioni"; "R3-A" vuol dire decisione R3, opzione A;
 - **freddo chiuso / aperto**: oggetto freddo che punta solo ad altri freddi (chiuso) o anche a oggetti non freddi (aperto);
 - **lista dei riferimenti uscenti** (o lista fuori pagina): per ogni pagina fredda, l'elenco, tenuto in RAM, degli oggetti fuori dalla pagina a cui punta; serve alla marcatura per non entrare nella pagina;
-- **L1 / L2 / L3**: quanto freddo si mette via: solo i nomi dei file (L1), più gli INodeFile (L2), tutto il freddo (L3).
+- **L1 / L2 / L3**: quanto freddo si mette via: solo i nomi dei file (L1), più gli INodeFile (L2), tutto il freddo (L3);
+- **Olix**: startup di Londra che costruisce un chip per l'inferenza senza memoria HBM; Mirko la usa come modello ("stile
+  Olix": un mercato già validato, attaccato in un modo diverso da quello dei grandi, come Olix rispetto a Nvidia). Fonte
+  nel memo `docs/memos/idee-stile-olix-2026-12-10.md`;
+- **MEXT**: software comprato da AMD che sposta le pagine fredde della RAM su disco NVMe (`docs/memos/confronto-java-pagine.md`);
+- **seconda opinione del 12 dicembre**: revisione fatta da un'altra istanza di Claude dentro gstack;
+- i termini degli agenti (sandbox, harness, app builder, language server, zram, cgroup) sono nel glossario in fondo a
+  `docs/memos/agenti-ricalcolo.md`.
 
 ## 1. Cosa costruiamo e per chi
 
@@ -134,7 +147,7 @@ Fatto nel Project, **non è su GitHub**. Il numero viene dal testo incollato dal
 
 ## 6. Prossimo passo
 
-Il piano è stato rivisto con gstack `plan-eng-review` il 12 dicembre. Decisioni e prove: `docs/memos/idee-stile-olix.md`, sezioni "Registro delle decisioni" (R1-R7) e "Revisione del 12 dicembre".
+Il piano è stato rivisto con gstack `plan-eng-review` il 12 dicembre. Decisioni e prove: `docs/memos/idee-stile-olix.md`, sezioni "Registro delle decisioni" (R1-R7) e "Revisione del 12 dicembre". Le versioni valide di R6 e R7 sono quelle sotto "Revisione del 12 dicembre", con i titoli "R6 (versione valida dopo la seconda opinione...)" e "R7 (versione valida dopo la seconda opinione...)"; quelle nel registro sono superate.
 
 - **R1-R4:** approvate dal fondatore l'11 dicembre (ZGC; verifica a tre livelli; due tipi di pagina fredda; rilettura per pagina).
 - **R5:** DaCapo come test su applicazioni vere. *Deciso da Claude, da rivedere.*
@@ -193,11 +206,12 @@ Le regole sono in `CLAUDE.md` e valgono sempre. In breve:
   - spiegazioni semplici, con i nomi chiari delle cose (Spark, NameNode);
   - niente tono "positivo all'inizio e in ginocchio alla fine": la difficoltà fa parte del lavoro, non è un limite;
   - lavori lunghi (come questo passaggio di consegne) si fanno con gstack, non a mano.
-- Cose che Mirko ha chiesto la sera del 12 dicembre (molto arrabbiato quando non le ha viste):
+- Cose che Mirko ha chiesto la sera del 12 dicembre (con molta forza: per lui sono regole, non preferenze):
   - **Mai ritirarsi.** Prima di mollare qualsiasi cosa, chiedersi: "ho davvero finito tutte le strade, o sto prendendo
     la via facile?". Si molla solo quando non c'è più niente da provare, e lo si mostra con i dati.
-  - **Una prova non basta per chiudere niente.** Il 12 dicembre Claude ha messo in panchina gli agenti dopo un solo test
-    su Node e un solo modo di pulire. Mirko l'ha chiamata "la via più facile". Più strade, più ambienti, poi si decide.
+  - **Una prova non basta per chiudere niente.** Il 12 dicembre Claude ha messo in panchina gli agenti dopo una sola
+    prova della "pulizia" (garbage collector, solo su Node, memo `docs/memos/agenti-pulizia-runtime.md`). Mirko l'ha
+    chiamata "la via più facile". Più strade, più ambienti, poi si decide.
   - **Non dargli ragione senza verificare.** Mirko si definisce incompetente: anche quando insiste o si arrabbia, quello
     che dice si controlla con codice, misure o fonti prima di accettarlo. "Hai ragione" solo con il dato in mano.
   - **Un risultato "wow" dopo poche misure va sospettato.** I risultati seri richiedono mesi. Ogni risultato grande va
@@ -245,14 +259,21 @@ Vale per qualsiasi linguaggio.
 contro i concorrenti migliori o lo spegnimento a timer, annuncio del tool 1,5 s prima solo ipotizzato. Le prove da fare
 sono nel memo `docs/memos/agenti-ricalcolo.md`, sezione "Le prove da fare".
 
-**Prossimo passo agenti** (serve il "sì" di Mirko): prova 1 del memo. Misurare in almeno 3 sandbox vere open source
-(OpenHands, SWE-agent, un template di app builder con dev server) quanta memoria durante le attese sta in programmi
-ricostruibili. Soglia per continuare: almeno il 25%.
+**Prossimo passo agenti** (serve il "sì" di Mirko, non ancora dato): prova 1 del memo, descritta lì per intero.
+Misurare in 3 sandbox vere open source (OpenHands, SWE-agent, un template di app builder con dev server) quanta memoria
+durante le attese sta in programmi ricostruibili. Serve un modello vero (chiave API e budget) o tracce registrate: da
+chiedere a Mirko.
 
-**Come rifare le misure:** `lab/exp0-agenti/script/run.sh` vuole un progetto TypeScript in `lab/exp0-agenti/repo/`
-(usato: date-fns, 595 MB con le dipendenze, non nel repo), un cgroup v1 e una zram con lz4. In questa sessione la
-macchina si è riavviata due volte e la zram andava ricreata, con il comando nella sezione "Come" del README
-dell'esperimento.
+**KILL/CONTINUE agenti** (memo, sezione "KILL/CONTINUE"): entro il 31 gennaio 2027 si continua se la parte
+ricostruibile è almeno il 25% della memoria nelle attese e il metodo usa almeno il 20% di memoria in meno (in relativo)
+sia della sola compressione sia dello spegnimento a timer, senza rallentare il lavoro più del 5%. Se la parte
+ricostruibile è piccola, si prova l'idea del language server condiviso tra agenti prima di decidere.
+
+**Come rifare le misure:** `lab/exp0-agenti/README.md`, sezione "Come rifare le misure da zero" (progetto date-fns non
+nel repo, cgroup v1, zram; il giro si lancia con `lab/exp0-agenti/script/run_ricalcolo2.sh`). Il secondo modo di fare i
+conti è `lab/exp0-agenti/script/verifica_awk.sh`. Le misure di giorni diversi non si confrontano: la cache dei file
+cambia (stesso README, "Attenzione ai confronti tra giorni diversi"). Il 12 dicembre la macchina si è riavviata due
+volte e la zram andava ricreata.
 
 ## 10. Testo da incollare nel Project
 
