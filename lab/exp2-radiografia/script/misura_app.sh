@@ -7,9 +7,13 @@ APP="$1"; NOME="$2"; OUT="$3"; mkdir -p "$OUT"
 S="$(cd "$(dirname "$0")" && pwd)"
 C="lov_$NOME"
 docker rm -f "$C" >/dev/null 2>&1
-docker run -d --name "$C" -v "$APP":/src:ro -w /app mirror.gcr.io/library/node:20 \
+# rete: in questa macchina i container escono solo dal proxy dell'host (vedi ~/.ccr/README.md)
+CA=/root/.ccr/ca-bundle.crt
+docker run -d --name "$C" --network host -e HTTPS_PROXY -e HTTP_PROXY -e NO_PROXY -e https_proxy -e http_proxy -e no_proxy \
+  -v "$CA":/ca.crt:ro -e NODE_EXTRA_CA_CERTS=/ca.crt -e npm_config_cafile=/ca.crt \
+  -v "$APP":/src:ro -w /app mirror.gcr.io/library/node:20 \
   bash -c 'cp -r /src/. /app && rm -rf node_modules && npm install --no-audit --no-fund >/tmp/npm.log 2>&1 && npm run dev -- --host 0.0.0.0 --port 8080 >/tmp/vite.log 2>&1' >/dev/null
-IP=$(docker inspect -f '{{range .NetworkSettings.Networks}}{{.IPAddress}}{{end}}' "$C")
+IP=127.0.0.1
 ID=$(docker inspect -f '{{.Id}}' "$C")
 ok=0
 for i in $(seq 1 600); do
