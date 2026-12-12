@@ -1,0 +1,721 @@
+{
+ "rss": {
+  "C0_base": 3710.0930559999997,
+  "C1_soft3000": 3190.6897919999997,
+  "C2_soft2750": 2982.1940394666667,
+  "C3_soft2500": 2881.184836266667,
+  "C4_arena2": 3516.6925482666666,
+  "C5_nmt": 3612.0932693333334,
+  "C6_soft2500_arena2": 2695.5470848
+ },
+ "coldA": {
+  "file": 687435320,
+  "file+cartelle": 734091320
+ },
+ "coldB": {
+  "file": 687435320.0,
+  "file+cartelle": 734091320.0
+ },
+ "righe": [
+  {
+   "freddi": "file",
+   "compressione": "zram lz4 (misurato nel kernel)",
+   "config": "C0_base",
+   "liberati_A_MB": 443,
+   "liberati_B_MB": 443,
+   "pct_stessa_config_A": 11.9,
+   "pct_stessa_config_B": 11.9,
+   "pct_vs_C0_base": 11.9
+  },
+  {
+   "freddi": "file",
+   "compressione": "zram lz4 (misurato nel kernel)",
+   "config": "C1_soft3000",
+   "liberati_A_MB": 443,
+   "liberati_B_MB": 443,
+   "pct_stessa_config_A": 13.9,
+   "pct_stessa_config_B": 13.9,
+   "pct_vs_C0_base": 25.9
+  },
+  {
+   "freddi": "file",
+   "compressione": "zram lz4 (misurato nel kernel)",
+   "config": "C2_soft2750",
+   "liberati_A_MB": 443,
+   "liberati_B_MB": 443,
+   "pct_stessa_config_A": 14.9,
+   "pct_stessa_config_B": 14.9,
+   "pct_vs_C0_base": 31.6
+  },
+  {
+   "freddi": "file",
+   "compressione": "zram lz4 (misurato nel kernel)",
+   "config": "C3_soft2500",
+   "liberati_A_MB": 443,
+   "liberati_B_MB": 443,
+   "pct_stessa_config_A": 15.4,
+   "pct_stessa_config_B": 15.4,
+   "pct_vs_C0_base": 34.3
+  },
+  {
+   "freddi": "file",
+   "compressione": "zram lz4 (misurato nel kernel)",
+   "config": "C4_arena2",
+   "liberati_A_MB": 443,
+   "liberati_B_MB": 443,
+   "pct_stessa_config_A": 12.6,
+   "pct_stessa_config_B": 12.6,
+   "pct_vs_C0_base": 17.2
+  },
+  {
+   "freddi": "file",
+   "compressione": "zram lz4 (misurato nel kernel)",
+   "config": "C5_nmt",
+   "liberati_A_MB": 443,
+   "liberati_B_MB": 443,
+   "pct_stessa_config_A": 12.3,
+   "pct_stessa_config_B": 12.3,
+   "pct_vs_C0_base": 14.6
+  },
+  {
+   "freddi": "file",
+   "compressione": "zram lz4 (misurato nel kernel)",
+   "config": "C6_soft2500_arena2",
+   "liberati_A_MB": 443,
+   "liberati_B_MB": 443,
+   "pct_stessa_config_A": 16.4,
+   "pct_stessa_config_B": 16.4,
+   "pct_vs_C0_base": 39.3
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd1 4KB (+spesa zram)",
+   "config": "C0_base",
+   "liberati_A_MB": 531,
+   "liberati_B_MB": 531,
+   "pct_stessa_config_A": 14.3,
+   "pct_stessa_config_B": 14.3,
+   "pct_vs_C0_base": 14.3
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd1 4KB (+spesa zram)",
+   "config": "C1_soft3000",
+   "liberati_A_MB": 531,
+   "liberati_B_MB": 531,
+   "pct_stessa_config_A": 16.6,
+   "pct_stessa_config_B": 16.6,
+   "pct_vs_C0_base": 28.3
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd1 4KB (+spesa zram)",
+   "config": "C2_soft2750",
+   "liberati_A_MB": 531,
+   "liberati_B_MB": 531,
+   "pct_stessa_config_A": 17.8,
+   "pct_stessa_config_B": 17.8,
+   "pct_vs_C0_base": 33.9
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd1 4KB (+spesa zram)",
+   "config": "C3_soft2500",
+   "liberati_A_MB": 531,
+   "liberati_B_MB": 531,
+   "pct_stessa_config_A": 18.4,
+   "pct_stessa_config_B": 18.4,
+   "pct_vs_C0_base": 36.6
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd1 4KB (+spesa zram)",
+   "config": "C4_arena2",
+   "liberati_A_MB": 531,
+   "liberati_B_MB": 531,
+   "pct_stessa_config_A": 15.1,
+   "pct_stessa_config_B": 15.1,
+   "pct_vs_C0_base": 19.5
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd1 4KB (+spesa zram)",
+   "config": "C5_nmt",
+   "liberati_A_MB": 531,
+   "liberati_B_MB": 531,
+   "pct_stessa_config_A": 14.7,
+   "pct_stessa_config_B": 14.7,
+   "pct_vs_C0_base": 16.9
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd1 4KB (+spesa zram)",
+   "config": "C6_soft2500_arena2",
+   "liberati_A_MB": 531,
+   "liberati_B_MB": 531,
+   "pct_stessa_config_A": 19.7,
+   "pct_stessa_config_B": 19.7,
+   "pct_vs_C0_base": 41.6
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd3 4KB (+spesa zram)",
+   "config": "C0_base",
+   "liberati_A_MB": 541,
+   "liberati_B_MB": 541,
+   "pct_stessa_config_A": 14.6,
+   "pct_stessa_config_B": 14.6,
+   "pct_vs_C0_base": 14.6
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd3 4KB (+spesa zram)",
+   "config": "C1_soft3000",
+   "liberati_A_MB": 541,
+   "liberati_B_MB": 541,
+   "pct_stessa_config_A": 17.0,
+   "pct_stessa_config_B": 17.0,
+   "pct_vs_C0_base": 28.6
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd3 4KB (+spesa zram)",
+   "config": "C2_soft2750",
+   "liberati_A_MB": 541,
+   "liberati_B_MB": 541,
+   "pct_stessa_config_A": 18.2,
+   "pct_stessa_config_B": 18.2,
+   "pct_vs_C0_base": 34.2
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd3 4KB (+spesa zram)",
+   "config": "C3_soft2500",
+   "liberati_A_MB": 541,
+   "liberati_B_MB": 541,
+   "pct_stessa_config_A": 18.8,
+   "pct_stessa_config_B": 18.8,
+   "pct_vs_C0_base": 36.9
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd3 4KB (+spesa zram)",
+   "config": "C4_arena2",
+   "liberati_A_MB": 541,
+   "liberati_B_MB": 541,
+   "pct_stessa_config_A": 15.4,
+   "pct_stessa_config_B": 15.4,
+   "pct_vs_C0_base": 19.8
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd3 4KB (+spesa zram)",
+   "config": "C5_nmt",
+   "liberati_A_MB": 541,
+   "liberati_B_MB": 541,
+   "pct_stessa_config_A": 15.0,
+   "pct_stessa_config_B": 15.0,
+   "pct_vs_C0_base": 17.2
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd3 4KB (+spesa zram)",
+   "config": "C6_soft2500_arena2",
+   "liberati_A_MB": 541,
+   "liberati_B_MB": 541,
+   "pct_stessa_config_A": 20.1,
+   "pct_stessa_config_B": 20.1,
+   "pct_vs_C0_base": 41.9
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd3 4KB dizionario (+spesa zram)",
+   "config": "C0_base",
+   "liberati_A_MB": 570,
+   "liberati_B_MB": 570,
+   "pct_stessa_config_A": 15.4,
+   "pct_stessa_config_B": 15.4,
+   "pct_vs_C0_base": 15.4
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd3 4KB dizionario (+spesa zram)",
+   "config": "C1_soft3000",
+   "liberati_A_MB": 570,
+   "liberati_B_MB": 570,
+   "pct_stessa_config_A": 17.9,
+   "pct_stessa_config_B": 17.9,
+   "pct_vs_C0_base": 29.4
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd3 4KB dizionario (+spesa zram)",
+   "config": "C2_soft2750",
+   "liberati_A_MB": 570,
+   "liberati_B_MB": 570,
+   "pct_stessa_config_A": 19.1,
+   "pct_stessa_config_B": 19.1,
+   "pct_vs_C0_base": 35.0
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd3 4KB dizionario (+spesa zram)",
+   "config": "C3_soft2500",
+   "liberati_A_MB": 570,
+   "liberati_B_MB": 570,
+   "pct_stessa_config_A": 19.8,
+   "pct_stessa_config_B": 19.8,
+   "pct_vs_C0_base": 37.7
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd3 4KB dizionario (+spesa zram)",
+   "config": "C4_arena2",
+   "liberati_A_MB": 570,
+   "liberati_B_MB": 570,
+   "pct_stessa_config_A": 16.2,
+   "pct_stessa_config_B": 16.2,
+   "pct_vs_C0_base": 20.6
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd3 4KB dizionario (+spesa zram)",
+   "config": "C5_nmt",
+   "liberati_A_MB": 570,
+   "liberati_B_MB": 570,
+   "pct_stessa_config_A": 15.8,
+   "pct_stessa_config_B": 15.8,
+   "pct_vs_C0_base": 18.0
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd3 4KB dizionario (+spesa zram)",
+   "config": "C6_soft2500_arena2",
+   "liberati_A_MB": 570,
+   "liberati_B_MB": 570,
+   "pct_stessa_config_A": 21.2,
+   "pct_stessa_config_B": 21.2,
+   "pct_vs_C0_base": 42.7
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd3 64KB nel prodotto (+spesa zram)",
+   "config": "C0_base",
+   "liberati_A_MB": 582,
+   "liberati_B_MB": 582,
+   "pct_stessa_config_A": 15.7,
+   "pct_stessa_config_B": 15.7,
+   "pct_vs_C0_base": 15.7
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd3 64KB nel prodotto (+spesa zram)",
+   "config": "C1_soft3000",
+   "liberati_A_MB": 582,
+   "liberati_B_MB": 582,
+   "pct_stessa_config_A": 18.2,
+   "pct_stessa_config_B": 18.2,
+   "pct_vs_C0_base": 29.7
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd3 64KB nel prodotto (+spesa zram)",
+   "config": "C2_soft2750",
+   "liberati_A_MB": 582,
+   "liberati_B_MB": 582,
+   "pct_stessa_config_A": 19.5,
+   "pct_stessa_config_B": 19.5,
+   "pct_vs_C0_base": 35.3
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd3 64KB nel prodotto (+spesa zram)",
+   "config": "C3_soft2500",
+   "liberati_A_MB": 582,
+   "liberati_B_MB": 582,
+   "pct_stessa_config_A": 20.2,
+   "pct_stessa_config_B": 20.2,
+   "pct_vs_C0_base": 38.0
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd3 64KB nel prodotto (+spesa zram)",
+   "config": "C4_arena2",
+   "liberati_A_MB": 582,
+   "liberati_B_MB": 582,
+   "pct_stessa_config_A": 16.6,
+   "pct_stessa_config_B": 16.6,
+   "pct_vs_C0_base": 20.9
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd3 64KB nel prodotto (+spesa zram)",
+   "config": "C5_nmt",
+   "liberati_A_MB": 582,
+   "liberati_B_MB": 582,
+   "pct_stessa_config_A": 16.1,
+   "pct_stessa_config_B": 16.1,
+   "pct_vs_C0_base": 18.3
+  },
+  {
+   "freddi": "file",
+   "compressione": "zstd3 64KB nel prodotto (+spesa zram)",
+   "config": "C6_soft2500_arena2",
+   "liberati_A_MB": 582,
+   "liberati_B_MB": 582,
+   "pct_stessa_config_A": 21.6,
+   "pct_stessa_config_B": 21.6,
+   "pct_vs_C0_base": 43.0
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zram lz4 (misurato nel kernel)",
+   "config": "C0_base",
+   "liberati_A_MB": 472,
+   "liberati_B_MB": 472,
+   "pct_stessa_config_A": 12.7,
+   "pct_stessa_config_B": 12.7,
+   "pct_vs_C0_base": 12.7
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zram lz4 (misurato nel kernel)",
+   "config": "C1_soft3000",
+   "liberati_A_MB": 472,
+   "liberati_B_MB": 472,
+   "pct_stessa_config_A": 14.8,
+   "pct_stessa_config_B": 14.8,
+   "pct_vs_C0_base": 26.7
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zram lz4 (misurato nel kernel)",
+   "config": "C2_soft2750",
+   "liberati_A_MB": 472,
+   "liberati_B_MB": 472,
+   "pct_stessa_config_A": 15.8,
+   "pct_stessa_config_B": 15.8,
+   "pct_vs_C0_base": 32.3
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zram lz4 (misurato nel kernel)",
+   "config": "C3_soft2500",
+   "liberati_A_MB": 472,
+   "liberati_B_MB": 472,
+   "pct_stessa_config_A": 16.4,
+   "pct_stessa_config_B": 16.4,
+   "pct_vs_C0_base": 35.1
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zram lz4 (misurato nel kernel)",
+   "config": "C4_arena2",
+   "liberati_A_MB": 472,
+   "liberati_B_MB": 472,
+   "pct_stessa_config_A": 13.4,
+   "pct_stessa_config_B": 13.4,
+   "pct_vs_C0_base": 17.9
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zram lz4 (misurato nel kernel)",
+   "config": "C5_nmt",
+   "liberati_A_MB": 472,
+   "liberati_B_MB": 472,
+   "pct_stessa_config_A": 13.1,
+   "pct_stessa_config_B": 13.1,
+   "pct_vs_C0_base": 15.4
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zram lz4 (misurato nel kernel)",
+   "config": "C6_soft2500_arena2",
+   "liberati_A_MB": 472,
+   "liberati_B_MB": 472,
+   "pct_stessa_config_A": 17.5,
+   "pct_stessa_config_B": 17.5,
+   "pct_vs_C0_base": 40.1
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd1 4KB (+spesa zram)",
+   "config": "C0_base",
+   "liberati_A_MB": 568,
+   "liberati_B_MB": 568,
+   "pct_stessa_config_A": 15.3,
+   "pct_stessa_config_B": 15.3,
+   "pct_vs_C0_base": 15.3
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd1 4KB (+spesa zram)",
+   "config": "C1_soft3000",
+   "liberati_A_MB": 568,
+   "liberati_B_MB": 568,
+   "pct_stessa_config_A": 17.8,
+   "pct_stessa_config_B": 17.8,
+   "pct_vs_C0_base": 29.3
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd1 4KB (+spesa zram)",
+   "config": "C2_soft2750",
+   "liberati_A_MB": 568,
+   "liberati_B_MB": 568,
+   "pct_stessa_config_A": 19.0,
+   "pct_stessa_config_B": 19.0,
+   "pct_vs_C0_base": 34.9
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd1 4KB (+spesa zram)",
+   "config": "C3_soft2500",
+   "liberati_A_MB": 568,
+   "liberati_B_MB": 568,
+   "pct_stessa_config_A": 19.7,
+   "pct_stessa_config_B": 19.7,
+   "pct_vs_C0_base": 37.6
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd1 4KB (+spesa zram)",
+   "config": "C4_arena2",
+   "liberati_A_MB": 568,
+   "liberati_B_MB": 568,
+   "pct_stessa_config_A": 16.1,
+   "pct_stessa_config_B": 16.1,
+   "pct_vs_C0_base": 20.5
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd1 4KB (+spesa zram)",
+   "config": "C5_nmt",
+   "liberati_A_MB": 568,
+   "liberati_B_MB": 568,
+   "pct_stessa_config_A": 15.7,
+   "pct_stessa_config_B": 15.7,
+   "pct_vs_C0_base": 17.9
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd1 4KB (+spesa zram)",
+   "config": "C6_soft2500_arena2",
+   "liberati_A_MB": 568,
+   "liberati_B_MB": 568,
+   "pct_stessa_config_A": 21.1,
+   "pct_stessa_config_B": 21.1,
+   "pct_vs_C0_base": 42.7
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd3 4KB (+spesa zram)",
+   "config": "C0_base",
+   "liberati_A_MB": 578,
+   "liberati_B_MB": 578,
+   "pct_stessa_config_A": 15.6,
+   "pct_stessa_config_B": 15.6,
+   "pct_vs_C0_base": 15.6
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd3 4KB (+spesa zram)",
+   "config": "C1_soft3000",
+   "liberati_A_MB": 578,
+   "liberati_B_MB": 578,
+   "pct_stessa_config_A": 18.1,
+   "pct_stessa_config_B": 18.1,
+   "pct_vs_C0_base": 29.6
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd3 4KB (+spesa zram)",
+   "config": "C2_soft2750",
+   "liberati_A_MB": 578,
+   "liberati_B_MB": 578,
+   "pct_stessa_config_A": 19.4,
+   "pct_stessa_config_B": 19.4,
+   "pct_vs_C0_base": 35.2
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd3 4KB (+spesa zram)",
+   "config": "C3_soft2500",
+   "liberati_A_MB": 578,
+   "liberati_B_MB": 578,
+   "pct_stessa_config_A": 20.1,
+   "pct_stessa_config_B": 20.1,
+   "pct_vs_C0_base": 37.9
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd3 4KB (+spesa zram)",
+   "config": "C4_arena2",
+   "liberati_A_MB": 578,
+   "liberati_B_MB": 578,
+   "pct_stessa_config_A": 16.4,
+   "pct_stessa_config_B": 16.4,
+   "pct_vs_C0_base": 20.8
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd3 4KB (+spesa zram)",
+   "config": "C5_nmt",
+   "liberati_A_MB": 578,
+   "liberati_B_MB": 578,
+   "pct_stessa_config_A": 16.0,
+   "pct_stessa_config_B": 16.0,
+   "pct_vs_C0_base": 18.2
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd3 4KB (+spesa zram)",
+   "config": "C6_soft2500_arena2",
+   "liberati_A_MB": 578,
+   "liberati_B_MB": 578,
+   "pct_stessa_config_A": 21.5,
+   "pct_stessa_config_B": 21.5,
+   "pct_vs_C0_base": 42.9
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd3 4KB dizionario (+spesa zram)",
+   "config": "C0_base",
+   "liberati_A_MB": 601,
+   "liberati_B_MB": 601,
+   "pct_stessa_config_A": 16.2,
+   "pct_stessa_config_B": 16.2,
+   "pct_vs_C0_base": 16.2
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd3 4KB dizionario (+spesa zram)",
+   "config": "C1_soft3000",
+   "liberati_A_MB": 601,
+   "liberati_B_MB": 601,
+   "pct_stessa_config_A": 18.8,
+   "pct_stessa_config_B": 18.8,
+   "pct_vs_C0_base": 30.2
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd3 4KB dizionario (+spesa zram)",
+   "config": "C2_soft2750",
+   "liberati_A_MB": 601,
+   "liberati_B_MB": 601,
+   "pct_stessa_config_A": 20.2,
+   "pct_stessa_config_B": 20.2,
+   "pct_vs_C0_base": 35.8
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd3 4KB dizionario (+spesa zram)",
+   "config": "C3_soft2500",
+   "liberati_A_MB": 601,
+   "liberati_B_MB": 601,
+   "pct_stessa_config_A": 20.9,
+   "pct_stessa_config_B": 20.9,
+   "pct_vs_C0_base": 38.5
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd3 4KB dizionario (+spesa zram)",
+   "config": "C4_arena2",
+   "liberati_A_MB": 601,
+   "liberati_B_MB": 601,
+   "pct_stessa_config_A": 17.1,
+   "pct_stessa_config_B": 17.1,
+   "pct_vs_C0_base": 21.4
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd3 4KB dizionario (+spesa zram)",
+   "config": "C5_nmt",
+   "liberati_A_MB": 601,
+   "liberati_B_MB": 601,
+   "pct_stessa_config_A": 16.6,
+   "pct_stessa_config_B": 16.6,
+   "pct_vs_C0_base": 18.8
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd3 4KB dizionario (+spesa zram)",
+   "config": "C6_soft2500_arena2",
+   "liberati_A_MB": 601,
+   "liberati_B_MB": 601,
+   "pct_stessa_config_A": 22.3,
+   "pct_stessa_config_B": 22.3,
+   "pct_vs_C0_base": 43.5
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd3 64KB nel prodotto (+spesa zram)",
+   "config": "C0_base",
+   "liberati_A_MB": 620,
+   "liberati_B_MB": 620,
+   "pct_stessa_config_A": 16.7,
+   "pct_stessa_config_B": 16.7,
+   "pct_vs_C0_base": 16.7
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd3 64KB nel prodotto (+spesa zram)",
+   "config": "C1_soft3000",
+   "liberati_A_MB": 620,
+   "liberati_B_MB": 620,
+   "pct_stessa_config_A": 19.4,
+   "pct_stessa_config_B": 19.4,
+   "pct_vs_C0_base": 30.7
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd3 64KB nel prodotto (+spesa zram)",
+   "config": "C2_soft2750",
+   "liberati_A_MB": 620,
+   "liberati_B_MB": 620,
+   "pct_stessa_config_A": 20.8,
+   "pct_stessa_config_B": 20.8,
+   "pct_vs_C0_base": 36.3
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd3 64KB nel prodotto (+spesa zram)",
+   "config": "C3_soft2500",
+   "liberati_A_MB": 620,
+   "liberati_B_MB": 620,
+   "pct_stessa_config_A": 21.5,
+   "pct_stessa_config_B": 21.5,
+   "pct_vs_C0_base": 39.1
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd3 64KB nel prodotto (+spesa zram)",
+   "config": "C4_arena2",
+   "liberati_A_MB": 620,
+   "liberati_B_MB": 620,
+   "pct_stessa_config_A": 17.6,
+   "pct_stessa_config_B": 17.6,
+   "pct_vs_C0_base": 21.9
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd3 64KB nel prodotto (+spesa zram)",
+   "config": "C5_nmt",
+   "liberati_A_MB": 620,
+   "liberati_B_MB": 620,
+   "pct_stessa_config_A": 17.2,
+   "pct_stessa_config_B": 17.2,
+   "pct_vs_C0_base": 19.4
+  },
+  {
+   "freddi": "file+cartelle",
+   "compressione": "zstd3 64KB nel prodotto (+spesa zram)",
+   "config": "C6_soft2500_arena2",
+   "liberati_A_MB": 620,
+   "liberati_B_MB": 620,
+   "pct_stessa_config_A": 23.0,
+   "pct_stessa_config_B": 23.0,
+   "pct_vs_C0_base": 44.1
+  }
+ ]
+}

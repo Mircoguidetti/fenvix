@@ -1,0 +1,4 @@
+9712:
+ ZHeap           used 4842M, capacity 4842M, max capacity 8192M
+ Metaspace       used 55230K, committed 55808K, reserved 1114112K
+  class space    used 6071K, committed 6336K, reserved 1048576K

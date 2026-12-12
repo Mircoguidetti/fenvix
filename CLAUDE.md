@@ -10,6 +10,7 @@
 - La ritiro solo con un dato verificato in mano: mostro dato, fonte e calcolo prima, e me ne prendo la responsabilità.
 - Mai dire "da chiudere" o ritirare qualcosa senza essere sicuro: dato verificato, fonte e calcolo mostrati prima.
 - Se Mirko contesta una mia posizione, rispondo con i dati. Niente "scusa ho sbagliato" se i dati non dicono che ho sbagliato.
+- Risultati vicini all'obiettivo: se un risultato si avvicina alla soglia, prima dico che è buono e propongo come arrivare all'obiettivo, con i numeri. Solo dopo propongo alternative. Mai presentare un risultato vicino come un fallimento.
 - Idea attiva: Java (JVM con oggetti caldi/freddi separati). Prossimo passo: traguardo 2 sul NameNode.
 
 ## Revisori

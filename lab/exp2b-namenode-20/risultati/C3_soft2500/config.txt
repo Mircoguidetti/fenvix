@@ -1,0 +1,2 @@
+-XX:+UseZGC -XX:+ZGenerational -Xms256m -Xmx4g -XX:ZUncommitDelay=1 -XX:SoftMaxHeapSize=2500m | env: 
+pid=5885

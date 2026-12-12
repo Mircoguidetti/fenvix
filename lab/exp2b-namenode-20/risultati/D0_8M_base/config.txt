@@ -1,0 +1,2 @@
+-XX:+UseZGC -XX:+ZGenerational -Xms256m -Xmx8g -XX:ZUncommitDelay=1 | env: 
+pid=9712

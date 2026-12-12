@@ -1,0 +1,4 @@
+<?xml version="1.0"?><configuration>
+<property><name>fs.defaultFS</name><value>hdfs://localhost:9000</value></property>
+<property><name>hadoop.tmp.dir</name><value>/tmp/claude-0/s/867835953231/scratchpad/g2/tmp</value></property>
+</configuration>

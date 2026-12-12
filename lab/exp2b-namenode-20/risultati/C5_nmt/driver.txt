@@ -1,0 +1,46 @@
+initial_report dn=0 ms=1142
+initial_report dn=1 ms=1104
+initial_report dn=2 ms=814
+initial_report dn=3 ms=980
+initial_report dn=4 ms=834
+initial_report dn=5 ms=753
+initial_report dn=6 ms=976
+initial_report dn=7 ms=896
+initial_report dn=8 ms=904
+initial_report dn=9 ms=839
+initial_report dn=10 ms=988
+initial_report dn=11 ms=1091
+initial_report dn=12 ms=936
+initial_report dn=13 ms=836
+initial_report dn=14 ms=714
+initial_report dn=15 ms=699
+initial_report dn=16 ms=736
+initial_report dn=17 ms=811
+initial_report dn=18 ms=712
+initial_report dn=19 ms=698
+READY 1797024286985
+t=1797024297365 reads=5000 readErr=0 reports=0 avgReportMs=0
+t=1797024307365 reads=9852 readErr=0 reports=0 avgReportMs=0
+t=1797024317365 reads=15000 readErr=0 reports=1 avgReportMs=512
+t=1797024327365 reads=19852 readErr=0 reports=1 avgReportMs=512
+t=1797024337365 reads=25001 readErr=0 reports=2 avgReportMs=528
+t=1797024347365 reads=29848 readErr=0 reports=2 avgReportMs=528
+t=1797024357365 reads=35000 readErr=0 reports=3 avgReportMs=518
+t=1797024367365 reads=39848 readErr=0 reports=3 avgReportMs=518
+t=1797024377365 reads=45002 readErr=0 reports=4 avgReportMs=510
+t=1797024387365 reads=49844 readErr=0 reports=4 avgReportMs=510
+t=1797024397365 reads=55000 readErr=0 reports=5 avgReportMs=494
+t=1797024407365 reads=59848 readErr=0 reports=5 avgReportMs=494
+t=1797024417365 reads=65002 readErr=0 reports=6 avgReportMs=493
+t=1797024427365 reads=69844 readErr=0 reports=6 avgReportMs=493
+t=1797024437365 reads=75003 readErr=0 reports=7 avgReportMs=495
+t=1797024447365 reads=79852 readErr=0 reports=7 avgReportMs=495
+t=1797024457365 reads=85003 readErr=0 reports=8 avgReportMs=504
+t=1797024467365 reads=89844 readErr=0 reports=8 avgReportMs=504
+t=1797024477365 reads=95001 readErr=0 reports=9 avgReportMs=509
+t=1797024487365 reads=99848 readErr=0 reports=9 avgReportMs=509
+t=1797024497365 reads=105000 readErr=0 reports=10 avgReportMs=516
+t=1797024507365 reads=109848 readErr=0 reports=10 avgReportMs=516
+t=1797024517365 reads=115002 readErr=0 reports=11 avgReportMs=515
+t=1797024527365 reads=119844 readErr=0 reports=11 avgReportMs=515
+DONE reads=119848 readErr=0 reports=12

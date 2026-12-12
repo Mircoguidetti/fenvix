@@ -1,0 +1,8 @@
+D0_8M_base: RSS 6332 MB | per oggetti K=1024 L=19 rapporto 16.35 -> liberati 1046 MB = 16.5% | + remembered set (stima) 17.1%
+D6_8M_soft5000_arena2: RSS 5262 MB | per oggetti K=1024 L=19 rapporto 16.35 -> liberati 1046 MB = 19.9% | + remembered set (stima) 20.6%
+D0_8M_base: RSS 6332 MB | per oggetti K=1024 L=3 rapporto 13.365 -> liberati 1031 MB = 16.3% | + remembered set (stima) 16.8%
+D6_8M_soft5000_arena2: RSS 5262 MB | per oggetti K=1024 L=3 rapporto 13.365 -> liberati 1031 MB = 19.6% | + remembered set (stima) 20.3%
+D0_8M_base: RSS 6332 MB | per oggetti K=4096 L=19 rapporto 19.043 -> liberati 1056 MB = 16.7% | + remembered set (stima) 17.2%
+D6_8M_soft5000_arena2: RSS 5262 MB | per oggetti K=4096 L=19 rapporto 19.043 -> liberati 1056 MB = 20.1% | + remembered set (stima) 20.7%
+D0_8M_base: RSS 6332 MB | per oggetti K=4096 L=3 rapporto 15.183 -> liberati 1041 MB = 16.4% | + remembered set (stima) 17.0%
+D6_8M_soft5000_arena2: RSS 5262 MB | per oggetti K=4096 L=3 rapporto 15.183 -> liberati 1041 MB = 19.8% | + remembered set (stima) 20.5%

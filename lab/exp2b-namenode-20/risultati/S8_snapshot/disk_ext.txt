@@ -1,0 +1,5 @@
+PAGED rssanon_before_kB=1095148 rssanon_after_kB=116 swap_after_kB=1095032
+cache 20480 rss 118784 swap 564523008 swapcached 556789760 inactive_anon 556756992 active_anon 8192  <- cgroup prima del recupero
+limite rifiutato
+cache 8192 rss 16384 swap 1121390592 swapcached 28672 inactive_anon 45056 active_anon 0  <- cgroup dopo il recupero (usage prima=559546368 dopo=2322432)
+bytes=1121310856 rssanon_before_kB=1095148 rssanon_after_kB=116 swap_before_kB=0 swap_after_kB=1095032 freed_kB=1095032 reread_pages=4277 us_median=19.6 us_p99=121.8 us_max=2510.5
