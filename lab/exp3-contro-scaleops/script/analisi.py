@@ -1,6 +1,8 @@
 """Metodo 1 (Python). Cosa si conta, per ogni prova:
 - ram_mib (misura principale, dopo la revisione esterna): media, nei campioni con 0 <= t < fine attesa, di
-  usage_in_bytes del cgroup - total_cache - SwapCached + RAM della zram = memoria anonima + memoria del kernel + zram.
+  usage_in_bytes del cgroup - total_cache - swap cache inutile + RAM della zram, dove
+  swap cache inutile = min(SwapCached, usage - rss - cache - altro) e altro = memoria del kernel misurata prima
+  (revisione esterna dei risultati: SwapCached conta anche pagine tornate in RAM e in uso, che stanno già in rss).
   Esclusi: la cache dei file (cambia da prova a prova per motivi esterni al metodo) e la swap cache (pagine già
   scritte su disco che il kernel butta senza costo appena serve RAM; SwapCached è della macchina, ma solo il
   container di prova va in swap). Entrambe sono RAM che si libera gratis, quindi toglierle è a favore di S.
@@ -27,14 +29,16 @@ for f in sorted(glob.glob(f"{cart}/*.json")):
         controlli.append(f"{f}: rilettura finita dopo la fine dell'attesa ({ev['richiamo_fine_s']})")
     if "anon_swap_dopo_kib" in ev and k.startswith("S") and ev["anon_swap_dopo_kib"][0] > 32 * 1024:
         controlli.append(f"{f}: dopo l'uscita in swap restano {ev['anon_swap_dopo_kib'][0] // 1024} MiB anonimi")
-    ram = st.mean(x[6] - x[2] - x[8] + x[4] for x in att) / 2**20
+    A = d["altro_mib"] * 2**20
+    sc = lambda x: max(0, min(x[8], x[6] - x[1] - x[2] - A))
+    ram = st.mean(x[6] - x[2] - sc(x) + x[4] for x in att) / 2**20
     ramt = st.mean(x[6] + x[4] for x in att) / 2**20
     cpu = (c[-1][5] - c[0][5]) / 100
     sw = (d["pswpin"] + d["pswpout"]) * 4096 / 2**20
     per.setdefault(k, []).append(dict(ram=ram, ramt=ramt, t=d["pronto_s"], cpu=cpu, sw=sw,
                                        file=d["pronto_file_s"], ric=d["ricarica_s"]))
     for x in att:
-        csv.write(f"{k},{d['ripetizione']},{x[0]},{x[6]},{x[2]},{x[8]},{x[4]}\n")
+        csv.write(f"{k},{d['ripetizione']},{x[0]},{x[6]},{x[2]},{x[8]},{x[4]},{x[1]},{A}\n")
     pcsv.write(f"{k},{d['ripetizione']},{d['pronto_s']}\n")
 csv.close(); pcsv.close()
 

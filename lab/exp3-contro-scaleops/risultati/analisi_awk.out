@@ -1,0 +1,8 @@
+N               n=10 RAM_MiB=  354.3 tempo_mediana=0.086 tempo_max=0.103
+R-anticipato    n=20 RAM_MiB=   25.0 tempo_mediana=0.896 tempo_max=1.293
+R-anticipato3   n=10 RAM_MiB=   43.8 tempo_mediana=0.222 tempo_max=0.242
+R-tardi         n=10 RAM_MiB=   15.5 tempo_mediana=2.451 tempo_max=2.582
+S-disco         n=20 RAM_MiB=   79.9 tempo_mediana=0.103 tempo_max=0.117
+S-disco-pigro   n=10 RAM_MiB=   55.6 tempo_mediana=0.125 tempo_max=0.156
+S-zram-lz4      n=20 RAM_MiB=  181.3 tempo_mediana=0.093 tempo_max=0.112
+S-zram-lzo-rle  n=20 RAM_MiB=  177.3 tempo_mediana=0.089 tempo_max=0.107
