@@ -282,7 +282,7 @@ volte e la zram andava ricreata.
 ## 10. Testo da incollare nel Project
 
 > Leggi prima `docs/handoff.md` sul ramo `claude/memo-e-laboratorio` di `Mircoguidetti/fenvix`, poi `CLAUDE.md`.
-> Le linee aperte sono due: Java (sezione 6, passo 0 del traguardo 2) e agenti (sezione 9, prova 1 del memo
+> Le linee aperte sono due: Java (sezione 6, passo 0 dell'ordine dei lavori R7) e agenti (sezione 9, prova 1 del memo
 > `docs/memos/agenti-ricalcolo.md`). L'ultima direzione che ho dato è sugli agenti.
 > La riga "Idea attiva: Java" di `CLAUDE.md` è di prima: vale la sezione "Priorità e autorizzazioni" in testa al
 > passaggio. Chiedimi da quale linea partire.
