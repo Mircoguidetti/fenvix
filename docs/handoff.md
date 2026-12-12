@@ -18,6 +18,7 @@ Glossario:
 - **traguardo 2**: misurare sulla NameNode quanta RAM si libera (soglia 20%);
 - **il Project**: il thread di Claude dove il fondatore porta avanti il lavoro;
 - **C0-C6**: configurazioni della NameNode a 4M file; **D0, D6**: a 8M file; C6 e D6 sono quelle regolate (SoftMaxHeapSize + MALLOC_ARENA_MAX=2);
+- **premesse v5**: le premesse del memo aggiornate il 12 dicembre (sezione "Premesse v5" di `docs/memos/idee-stile-olix.md`);
 - **R1-R7**: decisioni del piano, nel memo `docs/memos/idee-stile-olix.md`, sezione "Registro delle decisioni"; "R3-A" vuol dire decisione R3, opzione A;
 - **freddo chiuso / aperto**: oggetto freddo che punta solo ad altri freddi (chiuso) o anche a oggetti non freddi (aperto);
 - **lista dei riferimenti uscenti** (o lista fuori pagina): per ogni pagina fredda, l'elenco, tenuto in RAM, degli oggetti fuori dalla pagina a cui punta; serve alla marcatura per non entrare nella pagina;
@@ -56,7 +57,7 @@ Banco di prova [misurato]: Hadoop 3.5.0 vera, JDK 21, ZGC generazionale, 20 Data
 
 ### Spark (esperimento 3) — `lab/exp3-spark/README.md`
 
-Numeri del thread del Project; i programmi sono in `lab/exp3-spark/` (`calc.py` e altri). Io (questa sessione) non li ho rifatti.
+Numeri del thread del Project; i programmi sono in `lab/exp3-spark/` (`calc.py` e altri). L'etichetta [calcolo] è quella del Project: in questa sessione non li ho rifatti in un secondo modo.
 - RDD con il 10% dei dati letti: 23,7-26,3%; con SoftMax in più: 31,4% [calcolo].
 - RDD con il 40% letti: 14,0-15,6% [calcolo]. Vicino alla soglia: leve da provare SoftMax e compressione per oggetti.
 - DataFrame: 10,3% e 6,6% [calcolo]. Linux tiene già fuori il freddo da solo: qui il prodotto non serve.
@@ -93,12 +94,12 @@ Fatto nel Project, **non è su GitHub**. Il numero viene dal testo incollato dal
 4. **Compressione per oggetti: 19×** sul freddo della NameNode contro 6,4× di zstd normale, stessi blocchi da 255 KB [misurato, `lab/exp2b-namenode-20/README.md`].
 5. **In Spark le pagine miste (caldo e freddo insieme) quasi non esistono** (1-6 MB su 2-3 GB) [misurato, `lab/exp3-spark/README.md`]. Nella NameNode sarebbero il 67% dell'heap: il numero viene dall'esperimento 2, che non è su GitHub [non verificato].
 6. **Freddi "aperti":** quasi tutto il freddo della NameNode punta anche a oggetti non freddi [codice, jar 3.5.0]:
-   - INodeFile → `next` (catena della tabella degli INode, `INodeWithAdditionalFields.java` riga 121) e `features` (array statico condiviso, stesso file, riga 124);
+   - INodeFile → `next` (catena della tabella degli INode, `hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/namenode/INodeWithAdditionalFields.java` riga 121) e `features` (array statico condiviso, stesso file, riga 124);
    - INodeFile → `blocks` (BlockInfo caldi);
-   - cartelle vecchie → genitore caldo (`INode.java` riga 64);
+   - cartelle vecchie → genitore caldo (`hadoop-hdfs-project/hadoop-hdfs/src/main/java/org/apache/hadoop/hdfs/server/namenode/INode.java` riga 64);
    - una **cancellazione** di file scrive nel vicino della catena, che può essere freddo (`LightWeightGSet.remove`, `setNext` a offset 133 di `hadoop-common-3.5.0.jar`).
 7. **I colori dei puntatori di ZGC generazionale** per lo stato "rimappato" sono 2 bit che si alternano (`src/hotspot/share/gc/z/zAddress.hpp`) [codice]. Rimandare la correzione di un riferimento per più cicli non è sicuro senza un meccanismo in più.
-8. **ZGC sa già escludere una pagina dallo spostamento** (`zGeneration.cpp:196`) e ha un percorso lento sulle scritture (`zBarrier.cpp:266`) [codice]. Sono i punti di aggancio per R6.
+8. **ZGC sa già escludere una pagina dallo spostamento** (`src/hotspot/share/gc/z/zGeneration.cpp:196`) e ha un percorso lento sulle scritture (`src/hotspot/share/gc/z/zBarrier.cpp:266`) [codice]. Sono i punti di aggancio per R6.
 9. **Saltare la marcatura di una pagina non basta** (seconda opinione del 12 dicembre, verificata nel codice) [codice]. Tre motivi:
    - i campi delle pagine saltate tengono colori vecchi, che dopo alcuni cicli sembrano di nuovo buoni; allora una scrittura salta il percorso lento (`zBarrier.inline.hpp:385`);
    - anche il GC scrive nei campi, per ripararli (`zBarrier.inline.hpp:97`);
@@ -111,8 +112,8 @@ Fatto nel Project, **non è su GitHub**. Il numero viene dal testo incollato dal
 ## 5. Concorrenti e rischi
 
 **Concorrenti** (dettagli nel memo, sezione "Concorrenza"):
-- Azul Platform Prime: vende una JVM sostitutiva ("cambiare JAVA_HOME") [fonte] (materiale di Azul).
-- Strumenti a pagine (TMO di Meta, zswap, VMware): con Java non bastano perché caldo e freddo stanno nelle stesse pagine e il GC le riscalda [misurato] (esperimento 1, solo per zram).
+- Azul Platform Prime: vende una JVM sostitutiva ("cambiare JAVA_HOME") [fonte: materiale di Azul, citato nel memo `docs/memos/idee-stile-olix.md`, sezione "Domande del fondatore"].
+- Strumenti a pagine (TMO di Meta, zswap, VMware): con Java non bastano perché caldo e freddo stanno nelle stesse pagine e il GC le riscalda. Misurato solo con zram [misurato, `lab/exp1-pageout/RISULTATI.md`]; TMO e VMware non li abbiamo provati [non verificato].
 - Ricerca: HCSGC (PLDI 2020), TeraHeap. Non sono prodotti [fonte].
 - Rischio: Oracle, Azul, Google o Amazon potrebbero farlo; se lo fanno in segreto non è verificabile.
 
@@ -155,7 +156,7 @@ Il piano è stato rivisto con gstack `plan-eng-review` il 12 dicembre. Decisioni
 
 **Sorgenti da riscaricare** (non sono nel repo; in questa sessione stavano in una cartella temporanea che sparisce):
 - JDK 21: repository OpenJDK `openjdk/jdk21u` su GitHub; i file di ZGC sono in `src/hotspot/share/gc/z/`. I numeri di riga citati vengono dalla copia letta l'11-12 dicembre; su un'altra versione possono spostarsi di poco.
-- Hadoop 3.5.0: la distribuzione binaria ufficiale di Apache Hadoop (per i jar `hadoop-hdfs-3.5.0.jar` e `hadoop-common-3.5.0.jar`, leggibili con `javap -c -l`) e il sorgente del tag 3.5.0 (il trunk ha righe diverse: la chiamata a `moveBlockToHead` è alla riga 3400 invece di 3381).
+- Hadoop 3.5.0: la distribuzione binaria ufficiale di Apache Hadoop (per i jar `hadoop-hdfs-3.5.0.jar` e `hadoop-common-3.5.0.jar`, leggibili con `javap -c -l`) e il sorgente del tag 3.5.0 (il trunk ha righe diverse: la chiamata a `moveBlockToHead` è alla riga 3400 invece di 3381 [codice, trunk 3.6.0-SNAPSHOT letto il 12 dicembre]).
 
 **Testo da incollare nel Project:**
 
