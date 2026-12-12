@@ -1,0 +1,53 @@
+{
+  "app": "/home/claude/fenvix/lab/exp1-devserver/app",
+  "data": "2026-12-12T15:10:22.405Z",
+  "freddo": true,
+  "avvio_ms": 301,
+  "prima_pagina_ms": 324,
+  "ram_dev_server": {
+    "tot_kib": 246772,
+    "pss_kib": 190674,
+    "per": [
+      {
+        "pid": 2433,
+        "name": "npm",
+        "rss_kib": 54524,
+        "pss_kib": 27994
+      },
+      {
+        "pid": 2444,
+        "name": "sh",
+        "rss_kib": 1952,
+        "pss_kib": 286
+      },
+      {
+        "pid": 2445,
+        "name": "node",
+        "rss_kib": 147452,
+        "pss_kib": 119554
+      },
+      {
+        "pid": 2452,
+        "name": "esbuild",
+        "rss_kib": 42844,
+        "pss_kib": 42840
+      }
+    ]
+  },
+  "spento": true,
+  "A_titolo_visibile": true,
+  "A_click_funziona": true,
+  "riavvio_ms": 380,
+  "A_pagina_ricaricata_da_sola": true,
+  "A_contatore_dopo_riavvio": "Cliccato 0",
+  "A_pagina_extra_dopo_riavvio": true,
+  "B_pagina_extra_da_spento": false,
+  "B_app_in_piedi_dopo_fallimento": false,
+  "C_ricarica_da_spento_ok": false,
+  "prima_pagina_dopo_riavvio_ms": 193,
+  "errori_pagina": [
+    "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5173/src/Extra.jsx",
+    "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5173/src/Extra.jsx",
+    "TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5173/src/Extra.jsx"
+  ]
+}
