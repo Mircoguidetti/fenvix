@@ -6,6 +6,8 @@ Version 2. Rules:
    quiet (CPU almost zero) for QUIET_S seconds.
 3. Safety valve: if a background program starts working while memory is compressed,
    the limit is removed at once.
+4. Optional "pulizia" (env CLEAN=1): when a wait starts, signal every Node program that
+   loaded gc_hook.cjs (SIGUSR2 -> full garbage collection) before any compression.
 Usage: python3 -I squeeze.py <cgroup_dir> <phases.log> <out.tsv> <zram_dev_number>
 """
 import os, sys, time
@@ -60,6 +62,64 @@ def cpu_ticks():
             pass
     return total
 
+CLEAN = os.environ.get("CLEAN") == "1"
+import signal
+
+def hooked_pids():
+    out = []
+    for pid in rd("cgroup.procs").split():
+        try:
+            if os.path.basename(os.readlink(f"/proc/{pid}/exe")) != "node":
+                continue                      # only real Node programs: other programs would die on SIGUSR2
+            with open(f"/proc/{pid}/environ", "rb") as f:
+                if b"gc_hook.cjs" in f.read():
+                    out.append(int(pid))
+        except (FileNotFoundError, ProcessLookupError, PermissionError):
+            pass
+    return out
+
+def rss_mb(pids):
+    tot = 0
+    for pid in pids:
+        try:
+            with open(f"/proc/{pid}/status") as f:
+                for l in f:
+                    if l.startswith("VmRSS:"):
+                        tot += int(l.split()[1])
+        except (FileNotFoundError, ProcessLookupError):
+            pass
+    return tot // 1024
+
+def pid_ticks(pid):
+    try:
+        with open(f"/proc/{pid}/stat") as f:
+            x = f.read().rsplit(")", 1)[1].split()
+        return int(x[11]) + int(x[12])
+    except (FileNotFoundError, ProcessLookupError):
+        return None
+
+CLEAN_MIN_TICKS = int(os.environ.get("CLEAN_MIN_TICKS", "20"))   # 0.2 s of CPU since last cleaning
+last_ticks = {}
+clean_mark = None
+def clean():
+    """Clean only the Node programs that worked since their last cleaning (they made new garbage).
+    Programs that stayed idle are left alone: cleaning them would only read back compressed pages."""
+    global clean_mark
+    pids = []
+    for pid in hooked_pids():
+        t = pid_ticks(pid)
+        if t is None:
+            continue
+        if pid not in last_ticks or t - last_ticks[pid] >= CLEAN_MIN_TICKS:
+            pids.append(pid)
+        last_ticks[pid] = t
+    clean_mark = (usage(), rss_mb(pids), pids)
+    for pid in pids:
+        try:
+            os.kill(pid, signal.SIGUSR2)
+        except ProcessLookupError:
+            pass
+
 phase_f = open(phases)
 pending = ""
 def new_events():
@@ -102,6 +162,8 @@ while not done:
             work_mark = (pswpin(), majfaults())
         elif kind == "wait":
             state = "wait"; wait_since = time.time(); quiet_since = None
+            if CLEAN:
+                clean()
             if work_mark:
                 L("work_cost", turn, "- - - - - -", pswpin() - work_mark[0], majfaults() - work_mark[1])
         elif kind == "done":
@@ -119,6 +181,10 @@ while not done:
                 quiet_since = None
             if quiet_since and now - quiet_since >= QUIET_S:
                 before = usage(); t0 = time.time(); target = before
+                if CLEAN and clean_mark:
+                    u0, r0, pids = clean_mark
+                    L("clean_effect", turn, "-", u0 // MB, before // MB, (u0 - before) // MB, r0, rss_mb(pids), len(pids), "-")
+                    clean_mark = None
                 while target - STEP > FLOOR:
                     if os.path.getsize(phases) > phase_f.tell():
                         break                       # agent changed phase: stop squeezing

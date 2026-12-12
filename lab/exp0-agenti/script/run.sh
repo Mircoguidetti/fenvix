@@ -12,6 +12,9 @@ mkdir -p "$CG"
 FIFO=$OUT/lsp.fifo; rm -f "$FIFO"; mkfifo "$FIFO"
 : > "$OUT/phases.log"
 
+# Optional: load the "pulizia" hook into every Node program (GC on SIGUSR2). Does nothing until signalled.
+if [ "${CLEANHOOK:-}" = "1" ]; then export NODE_OPTIONS="--expose-gc --require $H/gc_hook.cjs"; fi
+
 incg() { sh -c 'echo $$ > '"$CG"'/cgroup.procs; exec "$@"' sh "$@"; }
 
 incg node "$H/lsp_keeper.mjs" "$REPO/node_modules/.bin/tsc" "$REPO/pkgs/core" "$FIFO" "$OUT/lsp.log" > "$OUT/lsp.out" 2>&1 &

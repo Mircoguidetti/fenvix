@@ -41,7 +41,7 @@ Programma: `lab/exp0-agenti/script/confronto_paper.py`, rifatto con awk, stessi 
 
 | | Memoria liberata | Costo in tempo |
 |---|---|---|
-| Noi, esperimento 0 (agente simulato, senza prefetch) | 566 → 193 MB = 2,93x, −65,9% [misurato] | lavoro +14,7% (+1.240 ms/turno) [misurato]* |
+| Noi, esperimento 0 (agente simulato, senza prefetch) | 566 → 193 MB = 2,93x, −65,9% [misurato] | lavoro +14,7% (+1.240 ms su 20 turni, circa 62 ms a turno) [misurato]* |
 | AgentZip | fino a 8,7x (−88,5%); Linux normale 2,1x [fonte] | da 3,1x a 1,40x dopo prefetch [fonte] |
 | Ambar | 5,9x agenti per server [fonte] | P99 fino a +6,3% [fonte] |
 | SpecBox | picco −45,9% (misura diversa: sandbox avviate al volo) [fonte] | — |
@@ -50,7 +50,7 @@ Programma: `lab/exp0-agenti/script/confronto_paper.py`, rifatto con awk, stessi 
 \* Il README dell'esperimento dice +14,6%: la differenza viene dall'arrotondamento delle medie; da sistemare nel README.
 
 Il nostro −66% è buono ed è ottenuto senza prefetch. Per arrivare al livello di Ambar sul tempo (+6,3%) bisogna togliere
-circa metà dei 1.240 ms: a ogni turno tornano dalla zram solo 13-15 MB (massimo ~60 MB) [misurato, `analisi_ritorno.py`].
+circa metà dei 1.240 ms (somma dei 20 turni, non per turno: correzione del 12/12): a ogni turno tornano dalla zram solo 13-15 MB (massimo ~60 MB) [misurato, `analisi_ritorno.py`].
 Riportarli prima della chiamata al tool, invece che a colpi di page fault, è il prefetch che ci manca [stima, non misurato].
 
 Attenzione onesta: nella nostra simulazione l'agente aspetta il 96% del tempo perché i tempi d'attesa li abbiamo scelti noi.

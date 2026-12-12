@@ -9,6 +9,20 @@ Etichette: [fonte] = letto sul testo originale e ricontrollato con grep sul file
 tramite il riassunto di uno strumento; [misurato] = nostro esperimento; [calcolo] = programma salvato e rifatto con awk;
 [non verificato].
 
+## Risultato della misura (12 dicembre 2026, dopo il "sì" di Mirko)
+
+Sull'esperimento 0 la pulizia **non** riduce la memoria. Solo compressione: 188,0 MB. Pulizia completa: 190,7 MB.
+Pulizia leggera: 187,6 MB. L'obiettivo era 154,4 MB o meno [misurato, 3 prove per tipo, rifatto con awk; dettagli e
+dati in `lab/exp0-agenti/README.md`, sezione "Misura della pulizia"].
+
+- Il motivo misurato: all'inizio dell'attesa la spazzatura nei programmi Node è poca (circa 4 MB per pulizia), perché
+  Node la toglie già mentre lavora. La pulizia completa in più riporta dalla zram le pagine degli oggetti vivi.
+- Il programma più grande (il language server di TypeScript 7, circa 270 MB) è in Go e qui non è stato pulito.
+- Cosa vale e cosa no: vale per questo ambiente simulato con programmi Node. Non dice niente su agenti in Python
+  (Ambar misura che lì l'heap è l'81% delle pagine usate) né su runtime con spazzatura "congelata" come in Desiccant.
+- Come dice il KILL/CONTINUE qui sotto, su Node la "pulizia" esce dalla lista delle differenze. L'idea "pagine per
+  agenti" resta, e resta aperta la prova su Python.
+
 ## Cosa vendiamo e a chi (una riga)
 
 Un componente software per chi fa girare sandbox di agenti AI (piattaforme come E2B, Daytona, Modal, Blaxel e aziende
