@@ -1,0 +1,17 @@
+E2B (GiB-s)                              0.01620 $/unit-h
+Modal Sandbox (GiB-s)                    0.02401 $/unit-h
+Modal Function (GiB-s)                   0.00799 $/unit-h
+Cloudflare Containers (GiB-s)            0.00900 $/unit-h
+Fly Machines extra RAM (GB-s)            0.00834 $/unit-h
+Blaxel sandbox (GB-s, CPU incluso)       0.04140 $/unit-h
+Runloop (GB-s)                           0.02520 $/unit-h
+Lambda MicroVMs (GB-s)                   0.01320 $/unit-h
+GitHub Copilot cloud sandbox (GiB-s)     0.01080 $/unit-h
+--- controllo indipendente ---
+Daytona dichiarato 0.0162 vs E2B calcolato 0.0162
+Fly 6.00/720 = 0.00833 vs 0.00834
+Lambda: 99.00/(13.5e6*2) = 3.6666666666666666e-06 per GB-s
+Runloop dichiarato 0.0252 vs 0.0252
+Modal sandbox/function ratio 3.0
+Vercel check 4*5/60*0.0212 = 0.0071
+DO check 0.078
