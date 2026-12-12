@@ -58,3 +58,29 @@ C prima di tutto, perché decide se A o B valgono qualcosa. Una prova di densit�
 - nostro metodo.
 
 Misura: quante sandbox entrano prima che peggiori il tempo di risposta.
+
+## Aggiornamento (sera del 12/12, dopo la revisione CEO e le prove 2 e C0)
+
+Revisione CEO (gstack, revisore esterno). Correzioni accettate:
+- La strada A (segnali dal modello) è già pubblicata e open source: TideSand (proxy davanti al modello, prefetch quando arriva il nome del tool), Ambar, SpecBox. Non è una differenza.
+- Il numero "200 pod invece di 130" viene dalla pagina gke-swap di Agent Sandbox, non dal blog di Kubernetes. Quella pagina si contraddice (120/130/140) e mostra latenze p99 alte a 200 pod (268 s).
+- Lo swap di Kubernetes vale solo per i pod Burstable ed è passivo (agisce sotto pressione).
+- La premessa di B era sbagliata: lo swap dell'host lavora a pagine anche sulla memoria delle VM.
+
+Risultati nuovi (provato):
+- **Prova 2** (`lab/exp4-ripartenza/RISULTATI.md`, 120 prove): congelare tutto il container (F) sulle attese di 12 s libera solo il 3-5% di N più dello swap. Lo swap su disco senza rilettura fa meglio di F. R non vince di nuovo: prova 1 replicata.
+- **C0** (`lab/exp5-densita/RISULTATI.md`, stima rivista): contando anche la CPU, R perde sulle attese del modello in ogni caso. Riaccendere Vite costa circa 3-4 s di CPU per risveglio. Sulle attese di minuti R batte lo swap solo con meno di circa 0,15 core in lavoro, e lì i concorrenti veri sono la pausa dell'intera sandbox e F.
+
+Verificato dopo (fonti lette):
+- In molte architetture l'agente gira **dentro** la sandbox: Devin, Cursor Cloud Agents, Gemini, OpenAI Agents API (pagina "coding agents" di Cloudflare Sandbox) e OpenHands V1 (agent server nel container Docker). LangChain li descrive come uno dei due schemi principali.
+- In questa architettura, durante l'attesa del modello non si può mettere in pausa tutta la sandbox, perché l'agente deve ricevere lo stream.
+
+In corso:
+- **Prova 3**: attese di 5 minuti, N / swap senza limite / F / R, con la CPU del container.
+- **Prova 4** (piano rivisto): ibernazione selettiva, cioè congelare e mandare in swap solo dev server e language server, con l'agente vivo dentro la sandbox. Confronto con lo swap degli stessi processi. Controlli: stream dell'agente, modifica durante l'attesa, anteprima a metà attesa.
+
+Lettura onesta a oggi:
+- Il meccanismo "ricalcolare" (R) è battuto dallo swap sulle attese brevi e da pausa o congelamento su quelle lunghe.
+- Le varianti di congelamento danno pochi punti di N in più dello swap.
+- Non è ancora un motivo per chiudere: mancano le prove 3 e 4 e i carichi da agente di codice (language server).
+- Ma il vantaggio, se c'è, sarà piccolo in RAM. Andrà cercato nella granularità (agente vivo) e nei casi dove lo swap non arriva.
