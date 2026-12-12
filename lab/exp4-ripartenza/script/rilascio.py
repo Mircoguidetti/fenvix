@@ -4,7 +4,7 @@ non torna subito'). Per ogni prova: MemAvailable della macchina all'inizio dell'
 dopo l'uscita in swap restavano più di 32 MiB anonimi (controllo dell'analisi) per vedere se cambiano la RAM."""
 import glob, json, statistics as st, sys
 cart = sys.argv[1]
-for c in ["N", "S-zram-lz4", "S-disco", "F-zram-lz4", "F-disco", "R-anticipato"]:
+for c in ["N", "S-zram-lz4", "S-disco", "S-disco-pigro", "F-zram-lz4", "F-disco", "R-anticipato"]:
     gruppi = {"tutte": [], "con residuo": []}
     for f in glob.glob(f"{cart}/{c}_*.json"):
         d = json.load(open(f)); W = d["eventi"]["fine_attesa_s"]

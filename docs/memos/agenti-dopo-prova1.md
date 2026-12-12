@@ -1,0 +1,60 @@
+# Agenti: dove siamo dopo la prova 1 e cosa fare (memo di strada)
+
+Deciso da Claude, da rivedere. Stato: bozza per la revisione CEO di gstack.
+
+## Cosa vendiamo e a chi (una riga)
+
+Software che libera la RAM delle sandbox degli agenti AI mentre aspettano il modello, venduto alle aziende che fanno girare quelle sandbox sui propri server o sul proprio Kubernetes.
+
+## Cosa è provato (con link ai dati)
+
+1. Prova 1 (`lab/exp3-contro-scaleops/RISULTATI.md`, 120 prove, due revisioni esterne). Su una sandbox vera di app builder (Vite):
+   - il nostro metodo (spegnere e riaccendere) libera il 93% della RAM;
+   - lo swap compresso in RAM (zram) libera il 49-50%;
+   - lo swap su disco libera il 77-84%.
+   - Ma riparte in 0,9 s (fino a 1,3 s) contro 0,1 s, e la pagina si ricarica.
+   - Con le regole fissate prima non vince.
+2. Dove va il tempo di ripartenza (`lab/exp4-ripartenza`):
+   - avvio di Node e Vite circa 0,55-0,9 s;
+   - Tailwind/PostCSS circa 1 s;
+   - anche mettendo tutto in cache resta 1,4-1,7 s (misura del revisore esterno).
+   - La strada "ripartire più in fretta" è sospesa.
+3. Concorrente standard (fonti lette): Kubernetes ha lo swap dei nodi in GA dalla 1.34. Il blog ufficiale del 5/10/2026 e la guida GKE Agent Sandbox lo consigliano su SSD NVMe per sandbox inattive, con 200 pod per nodo invece di 130 (Chromium). È gratis.
+4. In corso: variante F, cioè swap più congelamento dei processi durante l'attesa (prova 2, 110 prove). Prima prova: RAM come il nostro metodo, ripartenza come lo swap. Ma il revisore esterno ha mostrato che l'idea esiste già (Android cached apps freezer, `docker pause`, GKE Pod snapshots) e che rompe gli agenti che girano dentro la sandbox.
+
+5. E2B (letto sulla documentazione): ha la pausa con memoria e anche il "reboot on resume" e le snapshot "filesystem-only". La sandbox riparte dal disco, buttando tutta la memoria: niente processi, niente cache, niente connessioni. È il nostro "ricalcolare" applicato a tutta la sandbox, agente compreso. La nostra differenza possibile è solo la granularità: buttare solo i processi ricostruibili e tenere vivo l'agente.
+6. Mirco ha fatto rivedere la prova 1 a un agente esterno. Soglie proposte, che adotto (deciso da Claude, da rivedere):
+   - RAM almeno -80%;
+   - ripartenza p95 sotto 500 ms;
+   - nessuna modifica al codice dell'agente;
+   - nessun cambio nel risultato dell'agente;
+   - risparmio misurabile per sandbox, cioè densità con 10, 50 e 100 sandbox.
+
+   Domanda strategica aperta: strato sopra sandbox esistenti, oppure controllo del runtime?
+
+## Lettura onesta
+
+- Il "ricalcolare invece di conservare" batte lo swap compresso sulla RAM, ma non batte lo swap su SSD. E perde sul tempo.
+- I meccanismi di base (swap, congelamento, snapshot) sono gratuiti o già nei prodotti dei grandi.
+- ScaleOps vende l'orchestrazione sopra questi meccanismi: quando, a chi, quanto, con quale rischio.
+- Un vantaggio, se c'è, non è nel meccanismo. È nel sapere esattamente quando l'agente aspetta e quando riprende, e nel ripagare un costo misurato.
+
+## Strade possibili
+
+A. **Orchestrazione consapevole dell'agente.** Un piccolo agente sul nodo riceve dal framework dell'agente (OpenHands, LangGraph, SDK) i segnali "inizio attesa / fine attesa / strumento in arrivo". Con questi segnali sceglie per ogni sandbox swap, congelamento o spegnimento, e riporta la memoria prima del risveglio. Concorrente diretto: ScaleOps (dice di farlo senza segnali). Da verificare: se i segnali danno un vantaggio misurabile (RAM e ritardo) contro la stima basata sull'osservazione.
+
+B. **Dove lo swap dei nodi non arriva.** Sandbox in microVM (Kata, Firecracker) su Kubernetes. Lo swap del nodo vede la memoria della VM come un blocco unico e non sa cosa c'è dentro. Da verificare con una misura: swap del processo VMM contro balloon o free page reporting. Contro: le piattaforme di microVM grandi lo fanno in casa (verdetto del memo di mercato).
+
+C. **Misurare prima il valore in soldi.** Quante sandbox in più entrano per nodo, con swap su SSD contro swap più F contro nostro metodo, con molte sandbox insieme e attese vere (mediana 2,7 s). Se la differenza in soldi è piccola, nessuna variante si vende.
+
+D. **Fermarsi sull'idea agenti.** Solo con dati completi al 100% (regola di CLAUDE.md). Oggi non ci sono: la prova 2 è in corso, e C non è fatta.
+
+## Raccomandazione
+
+C prima di tutto, perché decide se A o B valgono qualcosa. Una prova di densità: N sandbox per macchina, con le attese vere, in quattro modi:
+- niente;
+- swap su SSD di Kubernetes ("pigro");
+- swap + F;
+- nostro metodo.
+
+Misura: quante sandbox entrano prima che peggiori il tempo di risposta.

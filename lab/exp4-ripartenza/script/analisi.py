@@ -42,7 +42,7 @@ for f in sorted(glob.glob(f"{cart}/*.json")):
     pcsv.write(f"{k},{d['ripetizione']},{d['pronto_s']}\n")
 csv.close(); pcsv.close()
 
-ord_ = ["N", "S-zram-lz4", "S-disco", "F-zram-lz4", "F-disco", "R-anticipato"]
+ord_ = ["N", "S-zram-lz4", "S-disco", "S-disco-pigro", "F-zram-lz4", "F-disco", "R-anticipato"]
 fallite = {}
 if os.path.exists(f"{cart}/fallite.txt"):
     for l in open(f"{cart}/fallite.txt"):
@@ -87,13 +87,22 @@ if "N" in M:
             ok = dram <= 5 and dt <= 0.5 and dsw >= 100
             print(f"  {r} contro {s}: RAM in più = {dram:+.1f}% di N (max +5%); tempo massimo {dt:+.3f} s (max +0.5); "
                   f"swap evitato {dsw:.0f} MiB per risveglio (serve >= 100) -> {'VINCE' if ok else 'NON VINCE'}")
-    print("\nRegole della prova 2 (PIANO.md di exp4, fissate prima):")
-    for f, s in (("F-disco", "S-disco"), ("F-zram-lz4", "S-zram-lz4")):
+    import random
+    def boot(a, b, n=5000):  # intervallo 95% della differenza delle medie di RAM (a - b), in % di N
+        rng = random.Random(1); va = [x["ram"] for x in per[a]]; vb = [x["ram"] for x in per[b]]; d = []
+        for _ in range(n):
+            d.append(100 * (st.mean(rng.choices(va, k=len(va))) - st.mean(rng.choices(vb, k=len(vb)))) / N)
+        d.sort(); return d[int(0.025 * n)], d[int(0.975 * n)]
+    print("\nRegole della prova 2 (PIANO.md di exp4, fissate prima; aggiunto dopo la revisione: intervallo bootstrap 95%,"
+          " 'non deciso' se contiene la soglia):")
+    for f, s in (("F-disco", "S-disco"), ("F-disco", "S-disco-pigro"), ("F-zram-lz4", "S-zram-lz4")):
         if f in M and s in M:
             g = 100 * (M[s]["ram"] - M[f]["ram"]) / N
             dt = M[f]["max"] - M[s]["max"]
-            print(f"  {f} contro {s}: RAM in meno = {g:.1f}% di N (serve >= 10%); tempo massimo {dt:+.3f} s (max +0.2) "
-                  f"-> {'MIGLIORA' if g >= 10 and dt <= 0.2 else 'NON MIGLIORA'}")
+            lo, hi = boot(s, f)
+            v = "NON MIGLIORA" if dt > 0.2 or hi < 10 else ("MIGLIORA" if lo >= 10 else "NON DECISO")
+            print(f"  {f} contro {s}: RAM in meno = {g:.1f}% di N [IC95 {lo:.1f}..{hi:.1f}] (serve >= 10%); "
+                  f"tempo massimo {dt:+.3f} s (max +0.2) -> {v}")
     r = "R-anticipato"
     if r in M:
         for f in ("F-zram-lz4", "F-disco"):

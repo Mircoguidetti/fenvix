@@ -1,6 +1,9 @@
 """Prova 2: tutte le prove in ordine casuale (seme fisso 4). Riprende da dove si è fermato."""
 import os, random, subprocess, sys, time
 REP = {"N": 10, "S-zram-lz4": 20, "S-disco": 20, "F-zram-lz4": 20, "F-disco": 20, "R-anticipato": 20}
+REP2 = {"S-disco-pigro": 10}  # aggiunto dopo la revisione esterna: lo swap di Kubernetes non rilegge prima
+if len(sys.argv) > 2 and sys.argv[2] == "pigro":
+    REP = REP2
 OUT = sys.argv[1]
 os.makedirs(OUT, exist_ok=True)
 ordine = [(c, r) for c, n in REP.items() for r in range(n)]
