@@ -168,6 +168,7 @@ Il piano è stato rivisto con gstack `plan-eng-review` il 12 dicembre. Decisioni
 - Spark RDD 40% (14,0-15,6%): vicino al 20%; leve da provare SoftMax e compressione per oggetti.
 - DaCapo: non ancora scaricato né provato [non verificato].
 - Report dell'esperimento 2 non su GitHub.
+- Confronto con l'idea "pagine" (tipo MEXT): `docs/memos/confronto-java-pagine.md`. Java resta prima; "pagine" in panchina con un piano di misura su Redis e PostgreSQL (deciso da Claude, da rivedere).
 - Le decisioni R5, R6, R7 e le premesse v5 sono "decise da Claude, da rivedere" con il fondatore.
 
 ## 8. Come lavorare con Mirko
