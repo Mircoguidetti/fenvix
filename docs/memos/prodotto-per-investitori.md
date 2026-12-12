@@ -1,5 +1,5 @@
 # Una JVM che separa i dati caldi da quelli freddi
-### Spiegazione del prodotto per investitori — versione 3, 11 dicembre 2026. Stato: pre-prodotto, nessuna riga del prodotto scritta
+### Spiegazione del prodotto per investitori — versione 4, 12 dicembre 2026. Stato: pre-prodotto, nessuna riga del prodotto scritta; misure su programmi veri (NameNode di HDFS, Spark)
 
 Ogni numero è marcato: **[misurato]** = misurato da noi in laboratorio; **[verificato]** = fonte pubblica citata; **[codice]** = letto nel codice sorgente; **[stima]** = ipotesi nostra; **[non verificato]** = da controllare.
 
@@ -11,6 +11,12 @@ Dopo la versione 2 abbiamo trovato due errori nelle nostre prove di laboratorio.
 2. **Memoria di zram non conteggiata.** Il limite di RAM delle prove (cgroup v1) non includeva la memoria usata da zram per tenere i dati compressi. La "RAM al 70%" era quindi un po' più del 70%.
 
 **Conseguenza:** il risparmio di memoria e i tempi di rilettura dei dati freddi (30-60 µs) misurati finora sono **ottimistici**. Le prove si rifanno con dati realistici e misurando la RAM fisica netta, zram compresa, prima del primo traguardo. I risultati sotto restano solo come prova del meccanismo, non come misura del risparmio.
+
+## Cosa è cambiato dalla versione 3
+
+- **Misurato il traguardo chiesto dal revisore (20% di DRAM fisica netta).** Abbiamo usato la NameNode vera di Hadoop 3.5.0 e un executor Spark 4.3.0, con i byte freddi presi dalla memoria viva. Risultati qui sotto, in "Traguardo 2".
+- **Errori della versione 3 rimediati:** dati realistici (nomi di file e dati Spark verosimili, non zeri) e RAM misurata come RSS totale del processo, zram compresa.
+- **Nuovo punto tecnico dichiarato:** i dati freddi della NameNode puntano quasi tutti anche a dati caldi. Il prototipo deve gestirli, altrimenti il risparmio scende molto (sezione "Rischi").
 
 ## Cosa è cambiato dalla versione 2
 
@@ -85,6 +91,26 @@ Modifichiamo ZGC, il garbage collector generazionale di OpenJDK (HotSpot JDK 21)
 - **Quanto si risparmia davvero:** dati troppo comprimibili, zram non conteggiato.
 - **Se la classificazione automatica funziona:** in questa prova i dati freddi erano noti in anticipo. È il rischio tecnico principale.
 - **Come si comporta ZGC:** la prova è stata fatta con G1; il prodotto usa ZGC.
+
+## Traguardo 2: risultati (11-12 dicembre)
+
+Come sono fatti i numeri:
+- sono calcoli da misure: byte freddi veri × compressione misurata ÷ RAM totale misurata; il Java modificato non esiste ancora;
+- la JVM è regolata nello stesso modo dai due lati, quindi la regolazione non è contata come nostro risparmio [misurato];
+- report: `lab/exp2b-namenode-20/README.md` e `lab/exp3-spark/README.md`.
+
+| Programma | Caso | RAM liberata |
+|---|---|---|
+| NameNode HDFS | 4 milioni di file, 10% letti | 23,0% compresso, 27,2% su disco [misurato] |
+| NameNode HDFS | 8 milioni di file, 30% letti (studio Yahoo [verificato]) | 20,1% con compressione per oggetti, 21,3% su disco [misurato] |
+| Spark, cache RDD | 10% dei dati letti | 23,7-26,3% [misurato] |
+| Spark, cache RDD | 40% dei dati letti | 14,0-15,6% [misurato] |
+| Spark, DataFrame | — | 6,6-10,3%: Linux lo fa già da solo, non è un nostro mercato [misurato] |
+
+Altri risultati e condizioni:
+- **Compressione fatta dal prodotto:** comprime 19 volte il freddo della NameNode, contro 2,8 di zram lz4 [misurato, ricostruzione verificata byte per byte].
+- **Condizione:** i numeri della NameNode richiedono di mettere via anche i dati freddi che puntano a dati caldi. Senza questa soluzione si scende al 17-22% (solo i file) o al 7-9% (solo i nomi) [misurato]. È il primo problema del prototipo.
+- **Concorrente gratuito su Spark:** la cache off-heap toglie il 43-45% della RAM, ma rende le query 2,1-2,4 volte più lente, con 2,8 volte la CPU [misurato].
 
 ## Traguardi tecnici
 
@@ -171,7 +197,7 @@ Una ricerca approfondita non ha trovato aziende che vendano la separazione caldo
 ## Squadra
 
 - Il fondatore guida le decisioni; il prototipo lo costruisce Claude, un agente AI di programmazione.
-- **Esperto di garbage collector: dopo il primo traguardo.** Riceverà codice e misure da controllare, non un'idea su carta. Per la produzione è necessario.
+- **Esperto di garbage collector:** non previsto prima del pilot, perché non c'è budget. I rischi tecnici si verificano nel codice e con test: tre livelli di verifica, test ufficiali di Java (TCK), applicazioni reali. Un esperto si valuta con i primi ricavi.
 
 ## Contatti con i clienti
 
@@ -181,14 +207,15 @@ Una ricerca approfondita non ha trovato aziende che vendano la separazione caldo
 ## Rischi principali
 
 1. **Classificazione automatica:** non dimostrata. È il rischio tecnico maggiore.
-2. **Risparmio netto reale:** con dati realistici e zram conteggiata potrebbe scendere molto. Si misura prima del primo traguardo.
+2. **Risparmio netto reale:** misurato sopra il 20% sulla NameNode (dati realistici, RAM totale), ma solo se il prototipo mette via anche i dati freddi che puntano a dati caldi. Le soluzioni sono in studio; nel codice di ZGC una delle tre è già esclusa [codice].
 3. **Disponibilità a pagare:** non verificata. È il rischio commerciale maggiore.
 4. **Passaggi periodici su tutta la memoria,** come i rapporti dei blocchi e i salvataggi del catalogo in HDFS: possono riscaldare tutto. Il classificatore deve resistere.
-5. **Correttezza:** saltare le pagine fredde senza perdere riferimenti; scritture negli oggetti freddi; oggetti morti trattenuti.
+5. **Correttezza:** saltare le pagine fredde senza perdere riferimenti; scritture negli oggetti freddi; oggetti morti trattenuti. Revisione del 12 dicembre: i campi delle pagine saltate tengono colori vecchi, e dopo alcuni cicli ZGC li scambia per buoni [codice]. Bisogna quindi intercettare ogni scrittura nelle pagine chiuse. La difesa proposta è tenerle in sola lettura (`mprotect`), ma non è ancora verificata.
 6. **Fine della carenza dal 2028:** il dolore del cliente si riduce. Il prodotto deve reggere con il solo risparmio normale.
 7. **Grandi concorrenti:** potrebbero arrivare prima.
 8. **Licenza:** da confermare con un avvocato.
-9. **Prova tecnica da fare:** verificare che il sistema operativo comprima davvero la memoria di ZGC (`MADV_PAGEOUT` sulla memoria condivisa).
+9. **Prova tecnica fatta:** il sistema operativo comprime la memoria di ZGC (`MADV_PAGEOUT` sulla memoria condivisa, esperimento 1) [misurato].
+10. **Compressione nel kernel:** zstd misurato in Python; la macchina di prova ha solo lz4. La documentazione del kernel riporta zram con zstd e dizionari [verificato], ma non l'abbiamo provato.
 
 ## Risposte alla seconda valutazione
 

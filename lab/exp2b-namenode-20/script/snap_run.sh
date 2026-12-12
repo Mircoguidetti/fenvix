@@ -1,7 +1,7 @@
 #!/bin/bash
 # NameNode base (come C0) sotto carico; dopo il riscaldamento: istantanea coerente + analisi + compressione.
 set -u
-G=/tmp/claude-0/s/867835953231/scratchpad/g2; H=$G/hadoop/hadoop-3.5.0; OUT=$G/results/${SNAP:-S0_snapshot}
+G=${G:-/tmp/claude-0/s/867835953231/scratchpad/g2}; H=$G/hadoop/hadoop-3.5.0; OUT=$G/results/${SNAP:-S0_snapshot}
 IMG=${IMG:-$G/big}; NBLK=${NBLK:-6000000}
 mkdir -p $OUT; rm -rf $OUT/*
 export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 HADOOP_CONF_DIR=$G/conf; unset JAVA_TOOL_OPTIONS _JAVA_OPTIONS

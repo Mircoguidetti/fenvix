@@ -10,7 +10,7 @@ Compressione (stesso cold.bin): zram lz4 vero (kernel, mem_used), lz4/zstd in py
 Per i metodi in python si aggiunge la stessa spesa di zram misurata con lz4 (mem_used/compr).
 Uso: calc20.py  (legge results/; env SNAP, BJSON, PREFIX, BASE per la prova a 8 milioni di file)"""
 import json, os, statistics as st
-G = "/tmp/claude-0/s/867835953231/scratchpad/g2/results"
+G = (os.environ.get("RES") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "risultati"))
 E = os.environ.get; SNAP = E("SNAP", "S0_snapshot"); BJ = E("BJSON", "big_xml_B.json"); PRE = E("PREFIX", "C"); BASE = E("BASE", "C0_base")
 MB = 1e6 / 1  # byte -> MB decimali (1e6); RSS da kB -> MB con /1024 (MiB)
 def rss(name):

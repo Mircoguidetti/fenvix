@@ -3,7 +3,7 @@
 # Uso: run_cfg.sh <nome> <secondi_misura> <report_sec> <reads> "<opzioni JVM>" ["<env extra>"]
 set -u
 NAME=$1; MEAS=$2; RSEC=$3; READS=$4; JOPTS=$5; EXTRA_ENV=${6:-}
-G=/tmp/claude-0/s/867835953231/scratchpad/g2; H=$G/hadoop/hadoop-3.5.0
+G=${G:-/tmp/claude-0/s/867835953231/scratchpad/g2}; H=$G/hadoop/hadoop-3.5.0
 IMG=${IMG:-$G/big}; NBLK=${NBLK:-6000000}
 OUT=$G/results/$NAME; mkdir -p $OUT; rm -f $OUT/*
 export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 HADOOP_CONF_DIR=$G/conf

@@ -7,8 +7,9 @@ Cosa si conta (stessa configurazione da entrambi i lati, RSS misurata):
   mappe del GC (STIMA dal codice di ZGC 21, NON misurata): remembered set 2 bit ogni 8 B = 3,125% delle pagine fredde
   %  = liberati / RSS media misurata
 Uso: calc_obj.py <objcomp.json>"""
+import os
 import json, statistics as st, sys
-G = "/tmp/claude-0/s/867835953231/scratchpad/g2/results"
+G = (os.environ.get("RES") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "risultati"))
 o = json.load(open(sys.argv[1])); ce = json.load(open(f"{G}/S8_snapshot/cold_ext.bin.compress.json"))
 c = json.load(open(f"{G}/S8_snapshot/cold.bin.compress.json"))
 ovh = c["zram_lz4_mem_used"] / c["zram_lz4_compr"]

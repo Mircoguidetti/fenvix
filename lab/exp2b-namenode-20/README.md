@@ -11,6 +11,8 @@
 
 ## Come (tutto in `script/`)
 
+Rifare i conti (aggiunto il 12 dicembre): `calc20.py`, `calc_obj.py`, `calc_open.py` e `summ.py` leggono `risultati/` (o la cartella nella variabile `RES`). Esempio: `python3 script/calc_open.py`. Rieseguiti dal repo il 12 dicembre: stesso risultato. Gli script di misura in shell (`run_cfg2.sh`, `snap_run.sh`, `queue*.sh`, `pageout_disk.sh`) vogliono `G` = cartella di lavoro con Hadoop 3.5.0 scaricata in `$G/hadoop/hadoop-3.5.0`.
+
 1. **Catalogo realistico:** 4.000.000 di file, 6.000.000 di blocchi, 42.021 cartelle.
    - Struttura: `/data/teamTT/<tabella>/dt=2026-11-DD/`, con 20 date.
    - Nomi veri: 50% Spark parquet, 25% Hive/MR, 25% log (`gen_fsimage_xml.py`).

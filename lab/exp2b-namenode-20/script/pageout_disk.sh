@@ -2,7 +2,7 @@
 # Livello disco: byte freddi veri -> swap su file di disco (priorita' 200 > zram 100), DRAM liberata e latenza di rilettura.
 # Uso: pageout_disk.sh <file_freddi>
 set -u
-G=/tmp/claude-0/s/867835953231/scratchpad/g2; IN=$1
+G=${G:-/tmp/claude-0/s/867835953231/scratchpad/g2}; IN=$1
 C=/sys/fs/cgroup/memory/process_api/01a266bd-a97e-75fd-99fb-6145b2b39ae4/claude-code-bash/pgtest
 mkdir -p $G/swap $C
 SZ=$(( $(stat -c %s $IN) / 1048576 + 512 ))

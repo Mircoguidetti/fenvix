@@ -1,7 +1,7 @@
 #!/bin/bash
 # Scala: NameNode con 8 milioni di file, 30% caldi (ultime 6 date su 20, come il 70% freddo dello studio Yahoo).
 set -u
-G=/tmp/claude-0/s/867835953231/scratchpad/g2; H=$G/hadoop/hadoop-3.5.0
+G=${G:-/tmp/claude-0/s/867835953231/scratchpad/g2}; H=$G/hadoop/hadoop-3.5.0
 export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 HADOOP_CONF_DIR=$G/conf
 mkdir -p $G/big8; cd $G/big8
 if [ ! -f fsimage_0000000000000000000 ]; then

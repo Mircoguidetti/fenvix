@@ -1,5 +1,5 @@
 import statistics as st,re,os,sys
-G="/tmp/claude-0/s/867835953231/scratchpad/g2/results/"
+G = (os.environ.get("RES") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "risultati")) + "/"
 for c in sorted(os.listdir(G)):
     if not c.startswith("C") or not os.path.exists(G+c+"/rss.txt"): continue
     rows=[list(map(int,l.split())) for l in open(G+c+"/rss.txt") if len(l.split())==5]
