@@ -1,0 +1,23 @@
+{
+ "blocchi_ricostruiti_identici": 3760,
+ "file": "/tmp/g2/out/cold_dedup.bin",
+ "bytes": 1030140856,
+ "K": 4096,
+ "livello": 19,
+ "oggetti": 15400800,
+ "per_tipo": {
+  "F": 5600000,
+  "B": 4200800,
+  "A": 5600000
+ },
+ "klass": {
+  "0x1365150": "F",
+  "0x2318": "B",
+  "0x14aad98": "A"
+ },
+ "zstd3_blocco_grezzo": 166332350,
+ "zstd3_blocco_grezzo_ratio": 6.193,
+ "per_oggetti": 56107356,
+ "per_oggetti_ratio": 18.36,
+ "blocco_medio_KB": 267.6
+}

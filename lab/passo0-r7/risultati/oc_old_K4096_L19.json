@@ -1,0 +1,23 @@
+{
+ "blocchi_ricostruiti_identici": 4102,
+ "file": "/tmp/g2/results/S8_snapshot/cold.bin",
+ "bytes": 1069342856,
+ "K": 4096,
+ "livello": 19,
+ "oggetti": 16800000,
+ "per_tipo": {
+  "F": 5600000,
+  "B": 5600000,
+  "A": 5600000
+ },
+ "klass": {
+  "0x1365150": "F",
+  "0x2318": "B",
+  "0x14aad98": "A"
+ },
+ "zstd3_blocco_grezzo": 166353577,
+ "zstd3_blocco_grezzo_ratio": 6.428,
+ "per_oggetti": 56156771,
+ "per_oggetti_ratio": 19.042,
+ "blocco_medio_KB": 254.6
+}

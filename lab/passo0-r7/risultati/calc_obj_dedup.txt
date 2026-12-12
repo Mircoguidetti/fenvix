@@ -1,0 +1,5 @@
+RSS D6 5261.8 MB, soglia 1052.4 MB
+K=4096 L=19 rapporto 18.36: liberati 1016.6 MB = 19.32% | con lista 1008.1 MB = 19.16% (margine -44.2 MB) | + remembered set (stima) 19.80% (margine -10.4 MB)
+K=4096 L=3 rapporto 14.606: liberati 1001.9 MB = 19.04% | con lista 993.5 MB = 18.88% (margine -58.9 MB) | + remembered set (stima) 19.52% (margine -25.1 MB)
+K=1024 L=19 rapporto 15.794: liberati 1007.3 MB = 19.14% | con lista 998.9 MB = 18.98% (margine -53.5 MB) | + remembered set (stima) 19.63% (margine -19.7 MB)
+K=1024 L=3 rapporto 12.899: liberati 992.4 MB = 18.86% | con lista 984.0 MB = 18.70% (margine -68.4 MB) | + remembered set (stima) 19.34% (margine -34.5 MB)
