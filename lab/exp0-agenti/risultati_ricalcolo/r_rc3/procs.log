@@ -1,0 +1,29 @@
+== 1797080820
+33 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/lsp_keeper.mjs
+81 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/agent.mjs
+263 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.bin/../vitest/vitest.mjs
+20 MB esbuild /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@esbuild+linux-x64@0.25.12/node_modules/@esbuild/linu
+106 MB node /opt/node22/bin/node --experimental-import-meta-resolve
+108 MB node /opt/node22/bin/node --experimental-import-meta-resolve
+== 1797080860
+33 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/lsp_keeper.mjs
+82 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/agent.mjs
+== 1797080880
+33 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/lsp_keeper.mjs
+82 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/agent.mjs
+== 1797080920
+33 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/lsp_keeper.mjs
+82 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/agent.mjs
+== 1797080940
+40 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/lsp_keeper.mjs
+82 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/agent.mjs
+264 MB tsc /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typ
+== 1797080960
+40 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/lsp_keeper.mjs
+82 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/agent.mjs
+== 1797080980
+40 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/lsp_keeper.mjs
+82 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/agent.mjs
+== 1797081020
+40 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/lsp_keeper.mjs
+82 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/agent.mjs

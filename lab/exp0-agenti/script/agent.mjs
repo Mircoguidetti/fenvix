@@ -33,29 +33,41 @@ const run = (cmd) => {
 };
 
 const tools = [
-  () => { const f = pick(fns); return ["read", readFileSync(`${core}/src/${f}/index.ts`, "utf8")]; },
-  () => ["grep", run(`grep -rn "${pick(["toDate", "constructFrom", "options", "Interval"])}" src | head -200`)],
-  () => { const f = pick(fns); writeFileSync(fifo, `open ${core}/src/${f}/index.ts\n`); return ["lsp", f]; },
-  () => ["test", run(`${bin}/vitest run src/${pick(fns)} 2>&1 | tail -40`)],
-  () => ["typecheck", run(`${bin}/tsc --build --pretty false 2>&1 | tail -40`)],
-  () => {
+  ["read", () => { const f = pick(fns); return ["read", readFileSync(`${core}/src/${f}/index.ts`, "utf8")]; }],
+  ["grep", () => ["grep", run(`grep -rn "${pick(["toDate", "constructFrom", "options", "Interval"])}" src | head -200`)]],
+  ["lsp", () => { const f = pick(fns); writeFileSync(fifo, `open ${core}/src/${f}/index.ts\n`); return ["lsp", f]; }],
+  ["test", () => ["test", run(`${bin}/vitest run src/${pick(fns)} 2>&1 | tail -40`)]],
+  ["typecheck", () => ["typecheck", run(`${bin}/tsc --build --pretty false 2>&1 | tail -40`)]],
+  ["edit+test", () => {
     const f = `${core}/src/${pick(fns)}/index.ts`; const orig = readFileSync(f, "utf8");
     writeFileSync(f, orig + "\n// agent edit\n");
     const out = run(`${bin}/vitest run ${f.replace(/index\.ts$/, "")} 2>&1 | tail -20`);
     writeFileSync(f, orig);
     return ["edit+test", out];
-  },
+  }],
 ];
 
 const phase = (p, info = "") => appendFileSync(phaseLog, `${Date.now()} ${p} ${info}\n`);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// "soon": the model's answer starts naming the next tool LEAD ms before the wait ends
+// (stands in for the tool-call signal read from the model's token stream). Assumption, not measured.
+const LEAD = Number(process.env.SOON_LEAD_MS ?? 1500);
+let next = pick(tools);
 for (let t = 1; t <= turns; t++) {
-  phase("work", `turn=${t}`);
-  const [name, out] = pick(tools)();
+  phase("work", `turn=${t} tool=${next[0]}`);
+  const [name, out] = next[1]();
   transcript.push({ t, name, out });
   const wait = Math.round((waitMin + rand() * (waitMax - waitMin)) * 1000);
+  const following = t < turns ? pick(tools) : null;
   phase("wait", `turn=${t} tool=${name} wait_ms=${wait}`);
-  await sleep(wait);
+  if (following && LEAD > 0 && wait > LEAD) {
+    await sleep(wait - LEAD);
+    phase("soon", `turn=${t + 1} tool=${following[0]}`);
+    await sleep(LEAD);
+  } else {
+    await sleep(wait);
+  }
+  next = following;
 }
 phase("done", `transcript_items=${transcript.length}`);

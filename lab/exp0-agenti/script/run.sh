@@ -9,14 +9,18 @@ NAME=$1; TURNS=$2; WMIN=$3; WMAX=$4
 OUT=$LAB/runs/$NAME; mkdir -p "$OUT"
 CG=/sys/fs/cgroup/memory/$NAME
 mkdir -p "$CG"
+# CPU used by everything in the sandbox (to count the cost of rebuilding programs)
+CA=/sys/fs/cgroup/cpuacct/$NAME
+mkdir -p "$CA"
 FIFO=$OUT/lsp.fifo; rm -f "$FIFO"; mkfifo "$FIFO"
 : > "$OUT/phases.log"
 
 # Optional: load the "pulizia" hook into every Node program (GC on SIGUSR2). Does nothing until signalled.
 if [ "${CLEANHOOK:-}" = "1" ]; then export NODE_OPTIONS="--expose-gc --require $H/gc_hook.cjs"; fi
 
-incg() { sh -c 'echo $$ > '"$CG"'/cgroup.procs; exec "$@"' sh "$@"; }
+incg() { sh -c 'echo $$ > '"$CG"'/cgroup.procs; echo $$ > '"$CA"'/cgroup.procs; exec "$@"' sh "$@"; }
 
+export LSP_WARM_FILE=${LSP_WARM_FILE:-$(ls -d "$REPO"/pkgs/core/src/*/index.ts | head -1)}
 incg node "$H/lsp_keeper.mjs" "$REPO/node_modules/.bin/tsc" "$REPO/pkgs/core" "$FIFO" "$OUT/lsp.log" > "$OUT/lsp.out" 2>&1 &
 # Dev server: test watcher kept running for the whole session, reruns tests on each edit.
 (cd "$REPO/pkgs/core" && incg "$REPO/node_modules/.bin/vitest" watch > "$OUT/watch.out" 2>&1) &
@@ -25,6 +29,7 @@ incg node "$H/agent.mjs" "$REPO" "$FIFO" "$OUT/phases.log" "$TURNS" "$WMIN" "$WM
 AGENT=$!
 # Optional: run the product imitation that compresses memory during waits.
 if [ "${MODE:-}" = "squeeze" ]; then
+  LSP_FIFO="$FIFO" CORE_DIR="$REPO/pkgs/core" VITEST_BIN="$REPO/node_modules/.bin/vitest" WATCH_OUT="$OUT/watch.out" \
   python3 -I "$H/squeeze.py" "$CG" "$OUT/phases.log" "$OUT/squeeze.tsv" "$(cat $LAB/zram.dev)" > "$OUT/squeeze.out" 2>&1 &
   SQ=$!
 fi
@@ -45,6 +50,7 @@ while kill -0 $AGENT 2>/dev/null; do
 done
 [ -n "${SQ:-}" ] && { sleep 1; kill $SQ 2>/dev/null; }
 echo -1 > $CG/memory.limit_in_bytes
+echo "cpu_ms $(( $(cat $CA/cpuacct.usage) / 1000000 ))" > "$OUT/cpu.txt"
 # Stop everything this run started: every process in its own cgroup.
 for p in $(cat $CG/cgroup.procs); do kill $p 2>/dev/null; done
 sleep 2

@@ -8,9 +8,14 @@ Version 2. Rules:
    the limit is removed at once.
 4. Optional "pulizia" (env CLEAN=1): when a wait starts, signal every Node program that
    loaded gc_hook.cjs (SIGUSR2 -> full garbage collection) before any compression.
+5. Optional "ricalcolo" (env RECOMPUTE=1): programs whose memory can be rebuilt from the files on
+   disk (the language server and the test watcher) are stopped when the agent waits, instead of
+   being compressed, and started again when the model announces a tool that needs them ("soon"
+   event), or at the latest when that tool starts.
+6. Optional early wake (env SOON_WAKE=1): the memory limit is removed at the "soon" event.
 Usage: python3 -I squeeze.py <cgroup_dir> <phases.log> <out.tsv> <zram_dev_number>
 """
-import os, sys, time
+import os, sys, time, signal
 
 cg, phases, out, zdev = sys.argv[1:5]
 MB = 1 << 20
@@ -120,6 +125,78 @@ def clean():
         except ProcessLookupError:
             pass
 
+RECOMPUTE = os.environ.get("RECOMPUTE") == "1"
+SOON_WAKE = os.environ.get("SOON_WAKE") == "1"
+LSP_FIFO = os.environ.get("LSP_FIFO", "")
+CORE = os.environ.get("CORE_DIR", "")
+VITEST = os.environ.get("VITEST_BIN", "")
+WATCH_OUT = os.environ.get("WATCH_OUT", "/dev/null")
+NEEDS = {"lsp": {"lsp"}, "edit+test": {"watch"}}     # which rebuildable program each tool uses
+import subprocess
+
+def watch_pids():
+    out = []
+    for pid in rd("cgroup.procs").split():
+        try:
+            with open(f"/proc/{pid}/cmdline", "rb") as f:
+                c = f.read()
+            if b"vitest" in c and b"watch" in c:
+                out.append(int(pid))
+        except (FileNotFoundError, ProcessLookupError):
+            pass
+    return out
+
+def join_cg():
+    with open(os.path.join(cg, "cgroup.procs"), "w") as f:
+        f.write(str(os.getpid()))
+    ca = cg.replace("/memory/", "/cpuacct/")
+    if os.path.isdir(ca):
+        with open(os.path.join(ca, "cgroup.procs"), "w") as f:
+            f.write(str(os.getpid()))
+
+running = {"lsp": True, "watch": True}
+def lsp_cmd(c):
+    with open(LSP_FIFO, "w") as f:
+        f.write(c + "\n")
+
+def stop_all():
+    stopped = []
+    if running["lsp"]:
+        lsp_cmd("stop"); running["lsp"] = False; stopped.append("lsp")
+    if running["watch"]:
+        # kill the watcher and its children (esbuild), never the whole process group:
+        # the first watcher shares its group with run.sh
+        kill = set(watch_pids())
+        for _ in range(3):
+            for pid in rd("cgroup.procs").split():
+                try:
+                    with open(f"/proc/{pid}/stat") as f:
+                        ppid = int(f.read().rsplit(")", 1)[1].split()[1])
+                    if ppid in kill:
+                        kill.add(int(pid))
+                except (FileNotFoundError, ProcessLookupError):
+                    pass
+        for pid in kill:
+            try:
+                os.kill(pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        running["watch"] = False; stopped.append("watch")
+    return stopped
+
+def start(names):
+    started = []
+    for n in sorted(names):
+        if running[n]:
+            continue
+        if n == "lsp":
+            lsp_cmd("start")
+        else:
+            subprocess.Popen([VITEST, "watch"] + (["--standalone"] if os.environ.get("WATCH_STANDALONE") == "1" else []), cwd=CORE, stdout=open(WATCH_OUT, "a"), stderr=subprocess.STDOUT,
+                             stdin=subprocess.DEVNULL, preexec_fn=join_cg, start_new_session=True)
+        running[n] = True; started.append(n)
+    return started
+
 phase_f = open(phases)
 pending = ""
 def new_events():
@@ -154,11 +231,25 @@ done = False
 while not done:
     for ev in new_events():
         kind = ev[1]
-        if kind == "work":
+        if kind == "soon":
+            state = "soon"          # the next tool is announced: no more stopping or squeezing in this wait
+            tool = ev[3].split("=")[1]
+            if SOON_WAKE and squeezed:
+                unlimit("wake_soon")
+            if RECOMPUTE:
+                st_ = start(NEEDS.get(tool, set()))
+                if st_:
+                    L("start_soon", turn, "-", "+".join(st_), tool, "- - - - -")
+        elif kind == "work":
             turn = ev[2]
             state = "work"
             if squeezed:
                 unlimit("wake")
+            if RECOMPUTE:
+                tool = ev[3].split("=")[1]
+                st_ = start(NEEDS.get(tool, set()))
+                if st_:
+                    L("start_late", turn, "-", "+".join(st_), tool, "- - - - -")
             work_mark = (pswpin(), majfaults())
         elif kind == "wait":
             state = "wait"; wait_since = time.time(); quiet_since = None
@@ -180,6 +271,10 @@ while not done:
             else:
                 quiet_since = None
             if quiet_since and now - quiet_since >= QUIET_S:
+                if RECOMPUTE:
+                    u0 = usage(); sp = stop_all(); time.sleep(0.3)
+                    if sp:
+                        L("stop", turn, "-", u0 // MB, usage() // MB, (u0 - usage()) // MB, "+".join(sp), "- - -")
                 before = usage(); t0 = time.time(); target = before
                 if CLEAN and clean_mark:
                     u0, r0, pids = clean_mark

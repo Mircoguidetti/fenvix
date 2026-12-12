@@ -42,7 +42,7 @@ Come:
   (`full`) o solo degli oggetti giovani (`minor`) e scrive in `gchook.log` memoria e heap prima e dopo.
 - `script/squeeze.py` con `CLEAN=1` manda il segnale all'inizio dell'attesa, solo ai programmi Node che hanno lavorato
   (almeno 0,3 s di CPU) dall'ultima pulizia, poi comprime come prima.
-- `script/run_pulizia.sh`: 9 prove alternate (3 solo compressione `n_sq`, 3 pulizia completa `n_clf`, 3 pulizia leggera
+- `script/run_pulizia.sh` (fatto con `script/agent_v1.mjs`, `script/lsp_keeper_v1.mjs` e `script/squeeze_pulizia.py`; per rifarlo uguale rimettere quelle versioni al posto di `agent.mjs`, `lsp_keeper.mjs` e `squeeze.py`): 9 prove alternate (3 solo compressione `n_sq`, 3 pulizia completa `n_clf`, 3 pulizia leggera
   `n_clm`), stessi parametri dell'esperimento 0 (20 turni, attese 5-20 s, seme 7). Dati in `risultati_pulizia/`.
 
 Risultati (`python3 -I lab/exp0-agenti/script/analyze_pulizia.py lab/exp0-agenti/risultati_pulizia`, rifatto con awk:
@@ -69,3 +69,60 @@ Note:
 - I tempi di lavoro di oggi (circa 13,7 s) sono più alti di quelli del 10-11 dicembre (9,7 s): la macchina è stata
   riavviata (zram ricreata). Si confrontano solo prove dello stesso giorno.
 - Correzione: nella tabella in alto il tempo di lavoro è la somma dei 20 turni di una prova, non il tempo di un turno.
+
+## Misura del "ricalcolo" (12 dicembre 2026)
+
+Idea (memo `docs/memos/agenti-ricalcolo.md`): invece di conservare la memoria dei programmi che si possono ricostruire
+dai file su disco (language server e test watcher), comprimendola come fanno i concorrenti, si spengono durante l'attesa
+del modello e si riaccendono quando il modello annuncia un tool che li usa. Si paga con CPU, che sui server degli agenti
+è quasi tutta ferma (Ambar, arXiv 2611.35212: "more than 90% of CPU cores remain idle").
+
+Come:
+- `script/agent.mjs` (nuova versione; la vecchia è `script/agent_v1.mjs`, usata dall'esperimento 0 e dalla misura della
+  pulizia): sceglie il tool del turno successivo prima dell'attesa e scrive l'evento `soon` 1,5 s prima della fine
+  dell'attesa (`SOON_LEAD_MS`). Sta al posto del segnale che arriva leggendo la risposta del modello mentre viene scritta.
+  **Il valore di 1,5 s è un'ipotesi, non misurata su un modello vero.**
+- `script/lsp_keeper.mjs` (nuova versione; la vecchia è `script/lsp_keeper_v1.mjs`): il language server si può spegnere
+  (`stop`) e riaccendere (`start`); alla riaccensione apre subito un file (`LSP_WARM_FILE`) per caricare il progetto.
+  Se l'agente lo chiama da spento, si riaccende da solo.
+- `script/squeeze.py` con `RECOMPUTE=1`: quando l'agente aspetta e i programmi sono quieti, spegne language server e
+  watcher, poi comprime il resto come prima. All'evento `soon` riaccende solo quello che serve al tool annunciato
+  (`lsp` → language server, `edit+test` → watcher). Con `WATCH_STANDALONE=1` il watcher riparte senza rifare tutti i
+  test (`vitest watch --standalone`). `SOON_WAKE=1` toglie il limite di memoria all'evento `soon` (usato in tutte le
+  prove compresse, per confrontare alla pari).
+- `script/run.sh` misura anche la CPU di tutta la sandbox (cgroup cpuacct, `cpu.txt`).
+- Due giri da 9 prove alternate (3 per tipo), stessi parametri dell'esperimento 0 (20 turni, attese 5-20 s, seme 7):
+  `script/run_ricalcolo.sh` (versione 1: language server riacceso freddo, watcher che rifà tutti i test) e
+  `script/run_ricalcolo2.sh` (versione 2: language server scaldato, watcher `--standalone`). Dati in `risultati_ricalcolo/`.
+
+Risultati (`GRUPPI="r2_base r2_sq r2_rc" python3 -I lab/exp0-agenti/script/analyze_ricalcolo.py lab/exp0-agenti/risultati_ricalcolo`,
+senza `GRUPPI` per la versione 1; rifatto con awk: stessi valori):
+
+| | Memoria durante le attese (RAM + zram) | Lavoro (20 turni) | CPU della sandbox | Risposta language server (mediana) |
+|---|---|---|---|---|
+| Nessun prodotto (v2) | 377,6 MB | 12.529 ms | 44,5 s | 5 ms |
+| Solo compressione (v2) | 181,3 MB (−52,0%) | 12.070 ms (−3,7%) | 44,9 s (+1,0%) | 27 ms |
+| **Ricalcolo + compressione (v2)** | **81,2 MB (−78,5%)** | 12.502 ms (−0,2%) | 60,4 s (+35,7%) | 2 ms |
+| Ricalcolo + compressione (v1) | 120,7 MB (−68,6%) | 12.924 ms (+5,3%) | 106,8 s (+146,8%) | 569 ms |
+
+- Versione 2 rispetto alla sola compressione: **−55,2% di memoria** nelle attese (v1: −33,3%).
+- Il tempo di lavoro non cambia oltre il rumore tra prove dello stesso gruppo (nessun prodotto: da 11.837 a 12.891 ms).
+- Il costo è CPU: +15,9 s in una prova di circa 260 s (60,4 − 44,5), cioè in media circa 0,06 core in più.
+
+Controlli fatti perché il risultato è grande:
+- Le risposte del language server sono abbinate alla loro richiesta (`lsp.log`: `want` → `response` con id successivo
+  allo scaldamento): 1-2 ms sono veri.
+- Nessun programma è morto per errore: in `lsp.log` le uscite (`server exit null`) seguono tutte uno `stopped` voluto.
+
+Cosa **non** dimostra (da fare, sono mesi di lavoro):
+- L'ambiente l'abbiamo costruito noi: agente simulato, progetto piccolo (date-fns), e i programmi da spegnere li abbiamo
+  scelti noi. In sandbox vere la parte ricostruibile può essere molto più piccola: Ambar misura che nei container "the
+  task's own processes hold only 2.5–6% of the memory" e il resto è ambiente (40-46%), harness dell'agente (28%),
+  piattaforma (24-27%).
+- Ricostruire costa poco perché il progetto è piccolo (language server pronto in circa 0,6 s, watcher `--standalone` in
+  circa 0,9 s). Su un monorepo grande può costare molto di più.
+- Il confronto è con la compressione semplice, non con la versione migliore dei concorrenti (previsione delle pagine di
+  Ambar, codec di AgentZip), né con lo spegnimento a timer dei language server già usato da strumenti come aft.
+- Nelle prove senza prodotto la prima richiesta al language server lo trova freddo (circa 600 ms), perché nessuno lo
+  scalda all'avvio: il confronto sui tempi di risposta ci favorisce.
+- L'annuncio del tool 1,5 s prima è un'ipotesi.
