@@ -19,12 +19,25 @@ Dati: `risultati/` (120 prove, 0 fallite).
 
 ## Verdetti con le regole fissate prima
 
-- F contro S, su disco e su zram: il congelamento libera solo il 3-5% di N in più (intervallo 95%: 1-6%). La soglia era 10%: **non migliora**, sulle attese di 12 s.
+- F contro S, su disco e su zram: il congelamento libera solo il 2,9-4,5% di N in più (intervallo 95%: da 1,1 a 6,4%). La soglia era 10%: **non migliora**, sulle attese di 12 s.
+- F contro S disco pigro: F tiene il 2,6% di N in più (intervallo da 0,1 a 5,2%). Lo swap su disco senza rilettura, il più vicino a quello di Kubernetes, fa meglio di F sulla RAM.
+  - Questa condizione è stata aggiunta dopo la revisione del piano, e le sue 10 prove sono state girate a parte (19:56-20:00), non mescolate a caso con le altre.
 - R contro S: **non vince**, come nella prova 1. Stesso ritardo (mediana 0,81 s, massimo 1,49 s): la prova 1 è replicata.
+- R contro F (chiesto dal piano):
+  - contro F zram la RAM passa (38,3% di N, soglia 37%), ma il tempo no (+1,38 s);
+  - contro F disco R tiene il 9,7% di N in meno ed evita 621 MiB di swap, ma è più lento di 1,36 s.
+  - **Non vince** in nessuno dei due.
+- Previsioni scritte prima:
+  - F disco era previsto a 25-40 MiB, misurato 60,8: **previsione sbagliata**.
+  - F zram era previsto a 140-170 MiB, misurato 165,9: giusta.
+- L'intervallo bootstrap e il caso "non deciso" sono stati aggiunti dopo la revisione del piano. Qui non cambiano i verdetti.
 
 ## Cosa vuol dire
 
-- Sulle attese brevi il dev server non ritocca molta memoria: il congelamento non serve.
-- Il secondo passaggio di uscita in swap ha preso le pagine che il primo saltava. Quindi nella prova 1 una parte del "residuo di S" era uscita in swap incompleta, non ritocco.
-- Il limite di F per gli agenti dentro la sandbox (li ferma) resta, ma conta poco quando l'utente è via e l'agente è fermo.
-- La prova di funzionamento a 60 s mostra che F tiene la RAM bassa (22 MiB contro 58 di S senza limite) quando l'attesa è lunga. È la domanda della prova 3 (attese di 5 minuti), in corso.
+- Il dev server fermo ritocca memoria anche nelle attese brevi. In S disco la memoria anonima passa da 2 MiB subito dopo l'uscita in swap a circa 22 MiB dopo 1 s e a 38-40 MiB prima della rilettura; con F resta a circa 7 MiB.
+- Sulla media dei 12 s, però, quel ritocco vale solo circa 17 MiB (4,5% di N): troppo poco per la soglia.
+- Nella prima versione avevo scritto che il residuo di S nella prova 1 era soprattutto uscita in swap incompleta. Il revisore ha mostrato che non è così: le prove incomplete non avevano RAM più alta, e il ritocco di circa 40 MiB si vede anche qui. Frase corretta.
+- Limiti di F:
+  - congelare ferma gli agenti che girano dentro la sandbox;
+  - durante l'attesa l'anteprima aperta dall'utente non risponde.
+  - Contano poco quando l'utente è via e l'agente è fermo, cioè nel caso della prova 3 (attese di 5 minuti, in corso, con F, swap senza limite e R).
