@@ -22,4 +22,12 @@ fonte o stimati (da dichiarare come stima).
    - hash: `python3 -I -c "import json;[print(f['lfs']['oid']+'  '+f['path'][5:]) for f in json.load(open('/tmp/tree.json')) if f['type']=='file' and f['path'].split('/')[1] in('openhands','sweagent')]" > /tmp/sha.txt`
      poi `cd <cartella> && sha256sum -c --quiet /tmp/sha.txt` (tutti e 240 corretti il 12 dicembre).
 
+## Dove stanno (aggiornato 12 dicembre 2026, sera)
+La cartella condivisa del progetto si è riempita a 12,0 GiB ("No space left on device"; non ho verificato se è un limite fisso).
+In `/mnt/project-files/agenti/tracce/` restano **104 file su 240**, tutti con sha256 controllato (`sha256_240.txt`).
+Gli altri 136 si scaricano sul disco della sessione quando servono: 173 file hanno richiesto meno di 10 minuti.
+- Tracce: `scarica.py <cartella_locale> /tmp/tree.json`, poi `cd <cartella_locale> && sha256sum -c --ignore-missing sha256_240.txt`.
+- Metadati SWE-rebench-V2 (32.079 compiti, colonna `image_name` con l'immagine Docker di ogni compito, revisione d7608f0):
+  `./metadati.sh <cartella_locale>` (409 MiB, controlla lo sha256).
+
 Nota: copiare 6 file grandi insieme sulla cartella condivisa del progetto l'ha fatta staccare. Copiare un file alla volta.
