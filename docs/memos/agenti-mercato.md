@@ -102,12 +102,12 @@ la fanno in casa.**
 |---|---|---|---|
 | Pausa dell'intera sandbox | Blaxel (Baseten) dopo ~15 s, ripresa in 25 ms; Fly Sprites ~30 s; Lambda MicroVMs ≥60 s; DigitalOcean 5 min; Azure Sandboxes; Tensorlake; Freestyle; Morph; Unikraft (ms); CodeSandbox (5 min, compressa lz4); E2B (4 s per GiB, solo a timeout); Koyeb | Fotografano tutta la VM e la tolgono dalla RAM | Simile per attese lunghe. Per attese di pochi secondi, con l'agente dentro la sandbox, non è provato che funzionino [non verificato] |
 | Recupero delle pagine libere | AWS AgentCore V2 (minuti), Firecracker / Cloud Hypervisor / Kata (balloon), DeepSeek DSec (−21%), Sailboxes | Restituiscono solo la memoria che i programmi hanno già liberato | Non toccano un dev server vivo |
-| Open source dei grandi | Google Agent Substrate (CNCF: "When the turn finishes, Substrate snapshots the Actor's state"), GKE Agent Sandbox + Pod snapshots ("up to 75% lower per-agent cost") | Pausa a fine turno, gratis | Il concorrente più pericoloso: gratis e di Google |
+| Open source e servizi dei grandi | Google Agent Substrate (CNCF: "Because agents spend most of their lives waiting on models, tools, or humans, Substrate snapshots idle actors out of memory"), Google Agent Compute Engine (ott. 2026: checkpoint quando l'agente "pensa"), GKE Agent Sandbox + Pod snapshots ("up to 75% lower per-agent cost") | Pausa a fine turno, gratis | Il concorrente più pericoloso: gratis e di Google |
 | Ricerca (2026) | Ambar (Meta), TideSand (Berkeley, codice Apache-2.0), Tide (SJTU), AgentZip (HKUST, fino a 8,7x), TenonAgent, SpecBox, Uvac (Stanford), Yucca, Crab, AgentCgroup, MemMux, SandWeaver, BunshinRL, TimeTravelContainer (NVIDIA), Sandman (Amazon), Aries | Pagine, compressione, previsione, sandbox intere | Nessuno spegne i programmi ricostruibili; TideSand usa già l'annuncio del tool |
 | Strumenti che spengono programmi | aft (language server dopo 60 min, attivo di default), lspmux (5 min), Serena #2250 (proposta), drey (condivide), devsnooze (dev server dopo 20 min, risveglio 12 s), wakeman, herdr-sleep, agentbox | Spengono a timer, sul computer dello sviluppatore | Stesso "cosa", tempi di minuti, non nelle sandbox |
-| Dev server più leggeri | Lovable OJ (Rust, MIT, 6,5x meno memoria, riavvio 39 ms) | Riducono la memoria da liberare | Tolgono risparmio; rendono però quasi gratis spegnere e riaccendere |
+| Dev server più leggeri | Lovable OJ (Rust, licenza MIT secondo il README, 6,5x meno memoria, riavvio 39 ms) | Riducono la memoria da liberare | Tolgono risparmio; rendono però quasi gratis spegnere e riaccendere |
 | Ambienti di sviluppo aziendali | Coder ("Automatically stop idle workspaces"), Ona (ex Gitpod), Codespaces | Spengono l'ambiente quando nessuno lo usa | Tempi di minuti o ore |
-| Ottimizzazione infrastruttura | ScaleOps (130 M$ raccolti), Cast AI (migrazione live dei container), MEXT (AMD), Zesty, Sedai | Rightsizing, migrazione, tiering | Possono entrare; oggi non vendono nulla per le sandbox degli agenti |
+| Ottimizzazione infrastruttura | **ScaleOps** (130 M$ raccolti, clienti paganti): dal 26/11/2026 "Agentic Workload Optimization", sposta in swap la memoria inutilizzata degli agenti e delle sandbox ferme e abbassa la richiesta di memoria; Cast AI (migrazione live dei container), MEXT (AMD), Zesty, Sedai | ScaleOps fa già la metà "comprimi il resto" per agenti e sandbox | **Concorrente diretto sulla metà "comprimi"**, con i clienti già in mano (trovato dalla seconda revisione) |
 
 Elenco completo, con circa 40 piattaforme e tutte le fonti: `docs/mercato/ricerca/piattaforme.md` e
 `ricerca_opensource.md`. Ho cercato anche le piattaforme nuove del 2025-2026 (sandbox.watch, engine.build, YC, Show
@@ -200,3 +200,16 @@ ho cercato di difendere il memo; ho dato ragione solo con il dato in mano.
   quartiere è piccolo e i clienti grandi cucinano da soli.
 - "Non voglio partire senza una convinzione reale": per questo la risposta è no adesso, con la condizione precisa per
   cambiarla.
+
+## 9. Seconda revisione indipendente (chiesta da Mirco, 12/12 sera)
+
+Un revisore nuovo ha ricontrollato da zero, sulle pagine originali, i tre fatti su cui si regge il "No".
+Risultato: **CONCLUSION: HOLDS.**
+- Fatto 1 (chi paga la RAM riservata non risparmia): confermato su Vercel, Daytona, Cloudflare, Blaxel. Per E2B la
+  pagina non dice in modo esplicito se fattura la RAM allocata o usata.
+- Fatto 2 (i grandi lo fanno in casa o lo regalano): confermato, e più forte: Google Agent Substrate agisce anche
+  durante le attese del modello; Google Agent Compute Engine (ottobre 2026) fa checkpoint quando l'agente "pensa".
+- Fatto 3 (nessun compratore di un fornitore esterno): in parte sbagliato in senso peggiore per noi. ScaleOps vende
+  dal 26/11/2026 la liberazione della memoria degli agenti e delle sandbox ferme, a clienti che già pagano.
+- Tetto: stima del revisore 10-25 M$ l'anno con il 100% del mercato, dentro la forchetta del memo (1-20).
+- La frase AgentCore "after 120 seconds" è sulla pagina prezzi AWS (riletta da me il 12/12).
