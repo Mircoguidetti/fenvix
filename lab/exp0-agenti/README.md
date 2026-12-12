@@ -101,7 +101,8 @@ Come:
   `script/run_ricalcolo2.sh` (versione 2: language server scaldato, watcher `--standalone`). Dati in `risultati_ricalcolo/`.
 
 Risultati (`GRUPPI="r2_base r2_sq r2_rc" python3 -I lab/exp0-agenti/script/analyze_ricalcolo.py lab/exp0-agenti/risultati_ricalcolo`,
-senza `GRUPPI` per la versione 1; rifatto con awk: stessi valori):
+senza `GRUPPI` per la versione 1; memoria, lavoro e CPU rifatti con `script/verifica_awk.sh`: stessi valori. La colonna
+"Risposta language server" viene solo da `analyze_ricalcolo.py`, senza secondo modo):
 
 | | Memoria durante le attese (RAM + zram) | Lavoro (20 turni) | CPU della sandbox | Risposta language server (mediana) |
 |---|---|---|---|---|
@@ -128,8 +129,8 @@ Cosa **non** dimostra (da fare, sono mesi di lavoro):
   scelti noi. In sandbox vere la parte ricostruibile può essere molto più piccola: Ambar misura che nei container "the
   task's own processes hold only 2.5–6% of the memory" e il resto è ambiente (40-46%), harness dell'agente (28%),
   piattaforma (24-27%).
-- Ricostruire costa poco perché il progetto è piccolo (language server pronto in circa 0,6 s, watcher `--standalone` in
-  circa 0,9 s). Su un monorepo grande può costare molto di più.
+- Ricostruire costa poco perché il progetto è piccolo (language server inizializzato in circa 0,5 s secondo `lsp.log`,
+  prima risposta a freddo in circa 0,6 s nelle prove senza prodotto, watcher `--standalone` in circa 0,9 s). Su un monorepo grande può costare molto di più.
 - Il confronto è con la compressione semplice, non con la versione migliore dei concorrenti (previsione delle pagine di
   Ambar, codec di AgentZip), né con lo spegnimento a timer dei language server già usato da strumenti come aft.
 - Nelle prove senza prodotto la prima richiesta al language server lo trova freddo (circa 600 ms), perché nessuno lo
@@ -137,8 +138,8 @@ Cosa **non** dimostra (da fare, sono mesi di lavoro):
 - L'annuncio del tool 1,5 s prima è un'ipotesi.
 - L'annuncio è sempre giusto: l'agente simulato sceglie il tool prima dell'attesa, quindi la previsione è esatta per
   costruzione. Con un modello vero può sbagliare.
-- La riaccensione "di emergenza" (programma chiamato mentre è spento) non è mai scattata: 9 riaccensioni all'annuncio e
-  0 all'inizio del tool in ogni prova. Non è provata.
+- La riaccensione "di emergenza" (programma chiamato mentre è spento) non è mai scattata: riaccensioni all'annuncio 9 per
+  prova in v2 e 8 in v1, all'inizio del tool 0 in ogni prova. Non è provata.
 - Il tempo di lavoro non contiene l'attesa del language server: il tool `lsp` dell'agente manda la richiesta e non
   aspetta la risposta. Il tempo di risposta è misurato a parte (colonna "Risposta language server"), su sole 3 richieste
   per prova.
@@ -165,6 +166,11 @@ il modulo zram. Usati il 12 dicembre: kernel 6.18.44, 4 CPU, 15 GB di RAM, Node 
    Il comando `pnpm install` è ricostruito, non copiato dalla sessione che ha preparato il progetto [non verificato].
 2. `npm install` in `lab/exp0-agenti/script/` (installa `typescript`, usato dall'agente simulato).
 3. zram come scritto sopra in "Come" (da rifare dopo ogni riavvio).
-4. Un giro: `bash lab/exp0-agenti/script/run_ricalcolo2.sh` (circa 43 minuti). Le prove finiscono in
+4. Prima del giro, una prova di controllo corta che legga tutti i file del progetto (per esempio
+   `MODE=squeeze bash lab/exp0-agenti/script/run.sh controllo 3 6 8`), così la cache dei file non viene addebitata alla
+   prima prova vera (vedi "Attenzione ai confronti"). Versioni non bloccate: `script/package.json` chiede
+   `typescript ^5.9.3` senza lockfile; TypeScript 7.0.2 e vitest 5.0.1 vengono da date-fns al commit indicato
+   [non verificato su una macchina pulita].
+5. Un giro: `bash lab/exp0-agenti/script/run_ricalcolo2.sh` (circa 43 minuti). Le prove finiscono in
    `lab/exp0-agenti/runs/`; per l'analisi copiarle in una cartella e passarla ad `analyze_ricalcolo.py`.
-5. Controllo in un secondo modo: `bash lab/exp0-agenti/script/verifica_awk.sh`.
+6. Controllo in un secondo modo: `bash lab/exp0-agenti/script/verifica_awk.sh`.

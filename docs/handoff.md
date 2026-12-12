@@ -222,6 +222,8 @@ Le regole sono in `CLAUDE.md` e valgono sempre. In breve:
     tutti i programmi.
   - **Non girare in tondo e non fare troppe domande.** Portare una direzione decisa e spingerla fino in fondo. Quando dà
     un mandato preciso ("trova il modo diverso"), si lavora fino alla risposta con i numeri, dando aggiornamenti brevi.
+    Il mandato vale per il lavoro che ha chiesto; un passo nuovo (come la prova 1 agenti o il passo 0 Java) vuole
+    comunque il suo "sì".
   - **Non proporre di scrivere regole in CLAUDE.md al posto di lavorare.** Le regole nuove stanno qui.
   - Spiegazioni con esempi semplici (la "cantina" per la memoria spostata su disco) e nomi chiari dei concorrenti.
 
@@ -266,8 +268,10 @@ chiedere a Mirko.
 
 **KILL/CONTINUE agenti** (memo, sezione "KILL/CONTINUE"): entro il 31 gennaio 2027 si continua se la parte
 ricostruibile è almeno il 25% della memoria nelle attese e il metodo usa almeno il 20% di memoria in meno (in relativo)
-sia della sola compressione sia dello spegnimento a timer, senza rallentare il lavoro più del 5%. Se la parte
-ricostruibile è piccola, si prova l'idea del language server condiviso tra agenti prima di decidere.
+sia della sola compressione sia dello spegnimento a timer, senza rallentare il lavoro più del 5%. Il tempo di lavoro
+deve comprendere l'attesa delle risposte dei programmi riaccesi: quello misurato oggi (−0,2%) non la comprende, quindi
+non vale come prova. Se la parte ricostruibile è piccola, si prova l'idea del language server condiviso tra agenti prima
+di decidere.
 
 **Come rifare le misure:** `lab/exp0-agenti/README.md`, sezione "Come rifare le misure da zero" (progetto date-fns non
 nel repo, cgroup v1, zram; il giro si lancia con `lab/exp0-agenti/script/run_ricalcolo2.sh`). Il secondo modo di fare i
@@ -280,4 +284,6 @@ volte e la zram andava ricreata.
 > Leggi prima `docs/handoff.md` sul ramo `claude/memo-e-laboratorio` di `Mircoguidetti/fenvix`, poi `CLAUDE.md`.
 > Le linee aperte sono due: Java (sezione 6, passo 0 del traguardo 2) e agenti (sezione 9, prova 1 del memo
 > `docs/memos/agenti-ricalcolo.md`). L'ultima direzione che ho dato è sugli agenti.
+> La riga "Idea attiva: Java" di `CLAUDE.md` è di prima: vale la sezione "Priorità e autorizzazioni" in testa al
+> passaggio. Chiedimi da quale linea partire.
 > Rispetta le regole della sezione 8, comprese quelle della sera del 12 dicembre. Usa gstack per ogni passo.

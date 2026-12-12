@@ -77,9 +77,9 @@ La versione 1 (language server riacceso freddo, watcher che rifaceva tutti i tes
 sempre rispetto al "nessun prodotto" dello stesso giro.
 
 Lettura dei numeri:
-- La versione 2 toglie il 55,2% di memoria in più della sola compressione.
+- La versione 2 usa il 55,2% di memoria in meno della sola compressione, in relativo: 81,2 MB invece di 181,3 MB.
 - Il tempo di lavoro non cambia oltre il rumore tra una prova e l'altra.
-- Il language server risponde in 2 ms (mediana).
+- Il language server risponde in 2 ms (mediana, su 9 richieste per gruppo; numero senza secondo modo di calcolo).
 - Il costo è la CPU: circa 0,06 core in più in media.
 
 ## Cosa non è dimostrato
@@ -106,8 +106,9 @@ Un risultato così grande dopo poche misure va sospettato. Mirko lo ha detto chi
 
 **Si lavora su questo metodo** (deciso da Claude, da rivedere).
 
-Diventerà un risultato serio solo con mesi di prove fuori dal nostro laboratorio. Il passo dopo è "un language server
-caldo per progetto, condiviso da tanti agenti" invece di uno per agente: per agenti che modificano i file in modo
+Diventerà un risultato serio solo con mesi di prove fuori dal nostro laboratorio. Il primo passo è la prova 1 qui
+sotto. Un'estensione possibile, da provare se la parte ricostruibile della singola sandbox risulta piccola: "un language
+server caldo per progetto, condiviso da tanti agenti" invece di uno per agente. Per agenti che modificano i file in modo
 diverso non l'abbiamo trovato fatto da nessuno [non verificato oltre le ricerche del 12 dicembre].
 
 L'idea Java resta aperta, con il suo piano: `docs/handoff.md`, sezione 6.
