@@ -1,0 +1,84 @@
+== 1797074360
+34 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/lsp_keeper.mjs
+43 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.bin/../vitest/vitest.mjs
+10 MB tsc /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@type
+6 MB esbuild /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@esbuild+linux-x64@0.25.12/node_modules/@esbuild/linux
+80 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/agent.mjs
+== 1797074380
+33 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/lsp_keeper.mjs
+68 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.bin/../vitest/vitest.mjs
+10 MB tsc /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@type
+6 MB esbuild /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@esbuild+linux-x64@0.25.12/node_modules/@esbuild/linux
+47 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/agent.mjs
+== 1797074400
+33 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/lsp_keeper.mjs
+77 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.bin/../vitest/vitest.mjs
+10 MB tsc /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@type
+3 MB esbuild /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@esbuild+linux-x64@0.25.12/node_modules/@esbuild/linux
+37 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/agent.mjs
+== 1797074420
+33 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/lsp_keeper.mjs
+91 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.bin/../vitest/vitest.mjs
+10 MB tsc /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@type
+3 MB esbuild /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@esbuild+linux-x64@0.25.12/node_modules/@esbuild/linux
+40 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/agent.mjs
+== 1797074440
+33 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/lsp_keeper.mjs
+91 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.bin/../vitest/vitest.mjs
+10 MB tsc /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@type
+3 MB esbuild /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@esbuild+linux-x64@0.25.12/node_modules/@esbuild/linux
+40 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/agent.mjs
+== 1797074460
+33 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/lsp_keeper.mjs
+68 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.bin/../vitest/vitest.mjs
+10 MB tsc /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@type
+3 MB esbuild /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@esbuild+linux-x64@0.25.12/node_modules/@esbuild/linux
+40 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/agent.mjs
+== 1797074480
+33 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/lsp_keeper.mjs
+57 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.bin/../vitest/vitest.mjs
+10 MB tsc /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@type
+5 MB esbuild /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@esbuild+linux-x64@0.25.12/node_modules/@esbuild/linux
+41 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/agent.mjs
+== 1797074500
+33 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/lsp_keeper.mjs
+62 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.bin/../vitest/vitest.mjs
+10 MB tsc /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@type
+3 MB esbuild /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@esbuild+linux-x64@0.25.12/node_modules/@esbuild/linux
+40 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/agent.mjs
+== 1797074520
+33 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/lsp_keeper.mjs
+46 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.bin/../vitest/vitest.mjs
+56 MB tsc /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@type
+3 MB esbuild /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@esbuild+linux-x64@0.25.12/node_modules/@esbuild/linux
+40 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/agent.mjs
+== 1797074540
+40 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/lsp_keeper.mjs
+47 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.bin/../vitest/vitest.mjs
+52 MB tsc /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@type
+3 MB esbuild /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@esbuild+linux-x64@0.25.12/node_modules/@esbuild/linux
+40 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/agent.mjs
+== 1797074560
+35 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/lsp_keeper.mjs
+46 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.bin/../vitest/vitest.mjs
+180 MB tsc /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@typ
+3 MB esbuild /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@esbuild+linux-x64@0.25.12/node_modules/@esbuild/linux
+40 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/agent.mjs
+== 1797074580
+36 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/lsp_keeper.mjs
+46 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.bin/../vitest/vitest.mjs
+53 MB tsc /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@type
+3 MB esbuild /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@esbuild+linux-x64@0.25.12/node_modules/@esbuild/linux
+40 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/agent.mjs
+== 1797074600
+35 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/lsp_keeper.mjs
+44 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.bin/../vitest/vitest.mjs
+48 MB tsc /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@type
+5 MB esbuild /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@esbuild+linux-x64@0.25.12/node_modules/@esbuild/linux
+40 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/agent.mjs
+== 1797074620
+34 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/lsp_keeper.mjs
+43 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.bin/../vitest/vitest.mjs
+52 MB tsc /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@typescript+typescript-linux-x64@7.0.2/node_modules/@type
+3 MB esbuild /tmp/claude-0/s/867835953231/scratchpad/agentlab/repo/node_modules/.pnpm/@esbuild+linux-x64@0.25.12/node_modules/@esbuild/linux
+40 MB node node /tmp/claude-0/s/867835953231/scratchpad/agentlab/harness/agent.mjs

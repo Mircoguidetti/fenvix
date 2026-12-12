@@ -1,0 +1,42 @@
+1797074641670 ready files=245 rss_mb=121
+1797074641670 work turn=1
+1797074643138 wait turn=1 tool=test wait_ms=13134
+1797074656277 work turn=2
+1797074657676 wait turn=2 tool=edit+test wait_ms=12938
+1797074670624 work turn=3
+1797074672050 wait turn=3 tool=edit+test wait_ms=6118
+1797074678178 work turn=4
+1797074679733 wait turn=4 tool=edit+test wait_ms=7900
+1797074687641 work turn=5
+1797074688973 wait turn=5 tool=edit+test wait_ms=10761
+1797074699750 work turn=6
+1797074699752 wait turn=6 tool=read wait_ms=15105
+1797074714873 work turn=7
+1797074716311 wait turn=7 tool=edit+test wait_ms=16118
+1797074732445 work turn=8
+1797074732446 wait turn=8 tool=read wait_ms=12439
+1797074744896 work turn=9
+1797074744941 wait turn=9 tool=grep wait_ms=6034
+1797074750981 work turn=10
+1797074751217 wait turn=10 tool=typecheck wait_ms=7195
+1797074758420 work turn=11
+1797074758421 wait turn=11 tool=read wait_ms=16082
+1797074774517 work turn=12
+1797074776085 wait turn=12 tool=edit+test wait_ms=17538
+1797074793641 work turn=13
+1797074793850 wait turn=13 tool=typecheck wait_ms=5543
+1797074799399 work turn=14
+1797074799399 wait turn=14 tool=lsp wait_ms=14883
+1797074814297 work turn=15
+1797074814298 wait turn=15 tool=lsp wait_ms=16853
+1797074831168 work turn=16
+1797074831209 wait turn=16 tool=grep wait_ms=13371
+1797074844594 work turn=17
+1797074844669 wait turn=17 tool=grep wait_ms=13611
+1797074858294 work turn=18
+1797074858296 wait turn=18 tool=lsp wait_ms=17604
+1797074875919 work turn=19
+1797074877204 wait turn=19 tool=test wait_ms=15762
+1797074892985 work turn=20
+1797074894328 wait turn=20 tool=test wait_ms=13606
+1797074907939 done transcript_items=20
