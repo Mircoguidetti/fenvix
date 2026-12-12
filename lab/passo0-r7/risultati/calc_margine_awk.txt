@@ -1,0 +1,4 @@
+RSS 5261.8 MB
+disco corretto, lista varint: 20.41% margine +21.3 MB
+disco corretto, lista 4 B:    19.93% margine -3.9 MB
+per oggetti corretto, varint:  19.20% margine -42.2 MB

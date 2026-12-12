@@ -1,0 +1,9 @@
+{
+ "cold_files": 5600000,
+ "cold_dtdirs": 28000,
+ "L2_parent_out": 5600000,
+ "L2_blocks_out": 8400000,
+ "L3_dir_parent_out": 28000,
+ "L2_predicted_out": 14000000,
+ "L3_predicted_out": 8428000
+}

@@ -1,0 +1,65 @@
+{
+ "histo_INodeFile_size": 96,
+ "hot_dirs": 12000,
+ "cold_date_dirs": 28000,
+ "pages_with_objects": 1692,
+ "page_bytes": 2097152,
+ "L2": {
+  "label": "L2",
+  "cold_objects": 15400800,
+  "cold_bytes": 1030140856,
+  "cold_pages": 492,
+  "out_refs": 19600000,
+  "out_refs_by_field": {
+   "BlockInfo[][i]": 8400000,
+   "INodeFile.features": 5600000,
+   "INodeFile.parent": 5600000
+  },
+  "in_cold_refs_by_field": {
+   "INodeFile.blocks": 5600000,
+   "INodeFile.name": 5600000
+  },
+  "null_refs": 5600000,
+  "per_page_unique_sum": 8438760,
+  "global_unique_targets": 8428001,
+  "targets_by_class": {
+   "org.apache.hadoop.hdfs.server.blockmanagement.BlockInfoContiguous": 8400000,
+   "org.apache.hadoop.hdfs.server.namenode.INodeDirectory": 28000,
+   "[Lorg.apache.hadoop.hdfs.server.namenode.INode$Feature;": 1
+  },
+  "heap_pages_with_target": 1626,
+  "heap_pages_with_target_share": 0.9609929078014184
+ },
+ "L3": {
+  "label": "L3",
+  "cold_objects": 15512800,
+  "cold_bytes": 1082108856,
+  "cold_pages": 517,
+  "out_refs": 14056000,
+  "out_refs_by_field": {
+   "BlockInfo[][i]": 8400000,
+   "INodeFile.features": 5600000,
+   "INodeDirectory.features": 28000,
+   "INodeDirectory.parent": 28000
+  },
+  "in_cold_refs_by_field": {
+   "INodeFile.blocks": 5600000,
+   "INodeFile.name": 5600000,
+   "INodeFile.parent": 5600000,
+   "Object[] figli[i]": 5600000,
+   "ArrayList.elementData": 28000,
+   "INodeDirectory.children": 28000,
+   "INodeDirectory.name": 28000
+  },
+  "null_refs": 5936000,
+  "per_page_unique_sum": 8402539,
+  "global_unique_targets": 8402001,
+  "targets_by_class": {
+   "org.apache.hadoop.hdfs.server.blockmanagement.BlockInfoContiguous": 8400000,
+   "org.apache.hadoop.hdfs.server.namenode.INodeDirectory": 2000,
+   "[Lorg.apache.hadoop.hdfs.server.namenode.INode$Feature;": 1
+  },
+  "heap_pages_with_target": 1626,
+  "heap_pages_with_target_share": 0.9609929078014184
+ }
+}

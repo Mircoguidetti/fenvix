@@ -1,0 +1,18 @@
+{
+ "cold_file_name_refs": 5600000,
+ "cold_distinct_names": 4200800,
+ "bytes_counted_per_file": 374942856,
+ "bytes_distinct_names": 335740856,
+ "bytes_double_counted": 39202000,
+ "names_used_by_cold_and_hot": 750,
+ "bytes_names_used_by_cold_and_hot": 20800,
+ "bytes_names_only_cold": 335720056,
+ "names_shared_by_2plus_cold_files": 800,
+ "examples_shared": [
+  "part-m-00196",
+  "part-m-00192",
+  "part-m-00188",
+  "part-m-00184",
+  "part-m-00180"
+ ]
+}

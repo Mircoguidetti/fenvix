@@ -1,0 +1,17 @@
+RSS D6 5261.8 MB, soglia 20% = 1052.4 MB
+disco vecchio                  senza lista  liberati   1121.3 MB = 21.31%  margine   +69.0 MB
+disco vecchio                  lista varint liberati   1112.9 MB = 21.15%  margine   +60.5 MB
+disco vecchio                  lista 4 B    liberati   1087.7 MB = 20.67%  margine   +35.4 MB
+disco vecchio                  lista 8 B    liberati   1054.1 MB = 20.03%  margine    +1.7 MB
+disco corretto                 senza lista  liberati   1082.1 MB = 20.57%  margine   +29.7 MB
+disco corretto                 lista varint liberati   1073.7 MB = 20.41%  margine   +21.3 MB
+disco corretto                 lista 4 B    liberati   1048.5 MB = 19.93%  margine    -3.9 MB
+disco corretto                 lista 8 B    liberati   1014.9 MB = 19.29%  margine   -37.5 MB
+per oggetti vecchio            senza lista  liberati   1055.7 MB = 20.06%  margine    +3.4 MB
+per oggetti vecchio            lista varint liberati   1047.3 MB = 19.90%  margine    -5.0 MB
+per oggetti vecchio            lista 4 B    liberati   1022.1 MB = 19.43%  margine   -30.2 MB
+per oggetti vecchio            lista 8 B    liberati    988.5 MB = 18.79%  margine   -63.8 MB
+per oggetti corretto (stima)   senza lista  liberati   1018.6 MB = 19.36%  margine   -33.7 MB
+per oggetti corretto (stima)   lista varint liberati   1010.2 MB = 19.20%  margine   -42.2 MB
+per oggetti corretto (stima)   lista 4 B    liberati    985.0 MB = 18.72%  margine   -67.3 MB
+per oggetti corretto (stima)   lista 8 B    liberati    951.4 MB = 18.08%  margine  -101.0 MB
