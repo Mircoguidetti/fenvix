@@ -1,4 +1,12 @@
-# Passaggio di consegne: traguardo 2 (12 dicembre 2026)
+# Passaggio di consegne (12 dicembre 2026, aggiornato la sera)
+
+Ci sono **due linee di lavoro**, tutte e due aperte:
+1. **Java**: una JVM che separa gli oggetti caldi dai freddi (sezioni 1-6). Prossimo passo: traguardo 2, passo 0.
+2. **Agenti AI**: liberare la RAM delle sandbox degli agenti mentre aspettano il modello, con il metodo "ricalcolare
+   invece di conservare" (sezione 9). È l'ultima direzione chiesta da Mirko il 12 dicembre.
+
+Il repository è stato rinominato in `Mircoguidetti/fenvix`. Il vecchio nome `Mircoguidetti/fenvix-java` viene ancora
+inoltrato da GitHub.
 
 Per chi riprende il lavoro (il Project o una nuova sessione di Claude). Leggi tutto prima di fare qualsiasi cosa. Poi leggi `CLAUDE.md` (regole del fondatore, valgono sempre).
 
@@ -10,7 +18,7 @@ Etichette usate su ogni numero o affermazione:
 - **[stima]**: conto a mano da numeri noti, senza programma; da misurare.
 - **[non verificato]**: detto così, senza prova. Lo stesso vale per "non misurato".
 
-Percorsi: tutti relativi alla radice del repo `Mircoguidetti/fenvix-java`, ramo `claude/memo-e-laboratorio`.
+Percorsi: tutti relativi alla radice del repo `Mircoguidetti/fenvix` (prima `fenvix-java`), ramo `claude/memo-e-laboratorio`.
 
 Unità: le RSS sono in MiB nel testo e in MB (milioni di byte) negli script: 5018 MiB = 5262 MB.
 
@@ -158,9 +166,7 @@ Il piano è stato rivisto con gstack `plan-eng-review` il 12 dicembre. Decisioni
 - JDK 21: repository OpenJDK `openjdk/jdk21u` su GitHub; i file di ZGC sono in `src/hotspot/share/gc/z/`. I numeri di riga citati vengono dalla copia letta l'11-12 dicembre; su un'altra versione possono spostarsi di poco.
 - Hadoop 3.5.0: la distribuzione binaria ufficiale di Apache Hadoop (per i jar `hadoop-hdfs-3.5.0.jar` e `hadoop-common-3.5.0.jar`, leggibili con `javap -c -l`) e il sorgente del tag 3.5.0 (il trunk ha righe diverse: la chiamata a `moveBlockToHead` è alla riga 3400 invece di 3381 [codice, trunk 3.6.0-SNAPSHOT letto il 12 dicembre]).
 
-**Testo da incollare nel Project:**
-
-> Leggi prima `docs/handoff.md` sul ramo `claude/memo-e-laboratorio` di `Mircoguidetti/fenvix-java`, poi `CLAUDE.md`. Riprendi dal passo 0 dell'ordine dei lavori (R7): verifica nel codice della protezione in scrittura e misura della lista dei riferimenti uscenti. Usa gstack per ogni passo. Fermati dopo ogni passo e mostrami i risultati.
+Il testo da incollare nel Project è alla fine di questo file (sezione 10).
 
 ## 7. Cose aperte
 
@@ -168,7 +174,9 @@ Il piano è stato rivisto con gstack `plan-eng-review` il 12 dicembre. Decisioni
 - Spark RDD 40% (14,0-15,6%): vicino al 20%; leve da provare SoftMax e compressione per oggetti.
 - DaCapo: non ancora scaricato né provato [non verificato].
 - Report dell'esperimento 2 non su GitHub.
-- Confronto con l'idea "pagine" (tipo MEXT): `docs/memos/confronto-java-pagine.md`. Java resta prima; "pagine" in panchina con un piano di misura su Redis e PostgreSQL (deciso da Claude, da rivedere).
+- Confronto con l'idea "pagine" (tipo MEXT): `docs/memos/confronto-java-pagine.md`. Quel memo metteva Java prima e
+  "pagine" in panchina, con un piano di misura su Redis e PostgreSQL (deciso da Claude, da rivedere). Dopo, Mirko ha
+  chiesto di cercare il modo diverso sugli agenti: vedi la sezione 9.
 - Le decisioni R5, R6, R7 e le premesse v5 sono "decise da Claude, da rivedere" con il fondatore.
 
 ## 8. Come lavorare con Mirko
@@ -185,3 +193,70 @@ Le regole sono in `CLAUDE.md` e valgono sempre. In breve:
   - spiegazioni semplici, con i nomi chiari delle cose (Spark, NameNode);
   - niente tono "positivo all'inizio e in ginocchio alla fine": la difficoltà fa parte del lavoro, non è un limite;
   - lavori lunghi (come questo passaggio di consegne) si fanno con gstack, non a mano.
+- Cose che Mirko ha chiesto la sera del 12 dicembre (molto arrabbiato quando non le ha viste):
+  - **Mai ritirarsi.** Prima di mollare qualsiasi cosa, chiedersi: "ho davvero finito tutte le strade, o sto prendendo
+    la via facile?". Si molla solo quando non c'è più niente da provare, e lo si mostra con i dati.
+  - **Una prova non basta per chiudere niente.** Il 12 dicembre Claude ha messo in panchina gli agenti dopo un solo test
+    su Node e un solo modo di pulire. Mirko l'ha chiamata "la via più facile". Più strade, più ambienti, poi si decide.
+  - **Non dargli ragione senza verificare.** Mirko si definisce incompetente: anche quando insiste o si arrabbia, quello
+    che dice si controlla con codice, misure o fonti prima di accettarlo. "Hai ragione" solo con il dato in mano.
+  - **Un risultato "wow" dopo poche misure va sospettato.** I risultati seri richiedono mesi. Ogni risultato grande va
+    presentato con l'elenco concreto di cosa potrebbe essere sbagliato.
+  - **I concorrenti sono un buon segno.** Vuole un mercato già validato e un modo diverso, più furbo, di fare la stessa
+    cosa (il suo esempio: Olix rispetto a Nvidia). Un campo vuoto lo insospettisce.
+  - **Teme le idee legate a un solo linguaggio di programmazione.** Per gli agenti preferisce metodi che valgano per
+    tutti i programmi.
+  - **Non girare in tondo e non fare troppe domande.** Portare una direzione decisa e spingerla fino in fondo. Quando dà
+    un mandato preciso ("trova il modo diverso"), si lavora fino alla risposta con i numeri, dando aggiornamenti brevi.
+  - **Non proporre di scrivere regole in CLAUDE.md al posto di lavorare.** Le regole nuove stanno qui.
+  - Spiegazioni con esempi semplici (la "cantina" per la memoria spostata su disco) e nomi chiari dei concorrenti.
+
+## 9. Agenti AI: il metodo "ricalcolare invece di conservare"
+
+**Cosa vendiamo e a chi:** un componente software che libera la RAM delle sandbox degli agenti AI mentre l'agente
+aspetta il modello. Primo cliente: app builder e agenti di codice, perché le loro sandbox tengono accesi dev server,
+language server e watcher. Secondo: le piattaforme che li ospitano (E2B, Daytona, Modal). Niente licenze: pilot a
+prezzo fisso, poi percentuale. Non è per le app web con un assistente che chiama solo API (non hanno sandbox), né per
+gli agenti che analizzano dati in Jupyter (i dati caricati non si ricostruiscono dai file).
+
+**Il percorso del 12 dicembre** (per non rifarlo):
+1. `docs/memos/confronto-java-pagine.md`: idea "pagine" (tipo MEXT di AMD) contro Java.
+2. `docs/memos/agenti-modo-diverso.md`: i concorrenti (TideSand, Ambar, AgentZip, TenonAgent, SpecBox, Blaxel, E2B...).
+   Il segnale del modello e la condivisione delle pagine li fanno già.
+3. `docs/memos/agenti-pulizia-runtime.md`: "pulire prima di comprimere" con il garbage collector. Misurato su Node:
+   nessun guadagno (0-1%). Tolta per Node, Python non provato.
+4. `docs/memos/agenti-ricalcolo.md`: **il metodo attuale.** È il memo da leggere per intero.
+
+**Il metodo:** i programmi della sandbox che si ricostruiscono dai file (language server, test watcher, dev server) si
+spengono mentre l'agente aspetta il modello. Si riaccendono, già scaldati, quando il modello annuncia il tool che li
+usa. Il resto si comprime come fanno i concorrenti. Si paga con la CPU, che sui server degli agenti è quasi tutta ferma.
+Vale per qualsiasi linguaggio.
+
+**Misure** (esperimento 0, agente simulato, 3 prove per tipo [misurato, rifatto con awk];
+`lab/exp0-agenti/README.md`, sezione "Misura del ricalcolo"):
+
+| | Memoria nelle attese | Lavoro | CPU |
+|---|---|---|---|
+| Nessun prodotto | 377,6 MB | — | — |
+| Solo compressione | 181,3 MB (−52%) | −3,7% | +1% |
+| Ricalcolo + compressione (versione 2) | 81,2 MB (−78,5%; −55% rispetto alla sola compressione) | −0,2% | +36% |
+
+**Cosa non è dimostrato:** ambiente costruito da noi, progetto piccolo, confronto contro la compressione semplice e non
+contro i concorrenti migliori o lo spegnimento a timer, annuncio del tool 1,5 s prima solo ipotizzato. Le prove da fare
+sono nel memo `docs/memos/agenti-ricalcolo.md`, sezione "Le prove da fare".
+
+**Prossimo passo agenti** (serve il "sì" di Mirko): prova 1 del memo. Misurare in almeno 3 sandbox vere open source
+(OpenHands, SWE-agent, un template di app builder con dev server) quanta memoria durante le attese sta in programmi
+ricostruibili. Soglia per continuare: almeno il 25%.
+
+**Come rifare le misure:** `lab/exp0-agenti/script/run.sh` vuole un progetto TypeScript in `lab/exp0-agenti/repo/`
+(usato: date-fns, 595 MB con le dipendenze, non nel repo), un cgroup v1 e una zram con lz4. In questa sessione la
+macchina si è riavviata due volte e la zram andava ricreata, con il comando nella sezione "Come" del README
+dell'esperimento.
+
+## 10. Testo da incollare nel Project
+
+> Leggi prima `docs/handoff.md` sul ramo `claude/memo-e-laboratorio` di `Mircoguidetti/fenvix`, poi `CLAUDE.md`.
+> Le linee aperte sono due: Java (sezione 6, passo 0 del traguardo 2) e agenti (sezione 9, prova 1 del memo
+> `docs/memos/agenti-ricalcolo.md`). L'ultima direzione che ho dato è sugli agenti.
+> Rispetta le regole della sezione 8, comprese quelle della sera del 12 dicembre. Usa gstack per ogni passo.

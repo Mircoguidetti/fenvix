@@ -13,7 +13,12 @@ Un ambiente dove gira un agente di programmazione aspetta quasi sempre il modell
 - `script/run.sh`: tutto dentro un cgroup v1; memoria campionata ogni secondo (`mem.tsv`).
 - `script/squeeze.py` (solo nelle prove `sq*`): imitazione del prodotto. Durante le attese spinge la memoria del cgroup in zram (lz4) e la lascia tornare quando il lavoro riprende.
 - 3 prove normali (`base1-3`) e 3 compresse (`sq1-3`), circa 260 s ciascuna.
-- Il progetto TypeScript usato (`repo/`, 595 MB) non è copiato qui.
+- Il progetto TypeScript usato (`repo/`, 595 MB) non è copiato qui: è date-fns 4.4.0
+  (`https://github.com/date-fns/date-fns.git`, commit `a9739fb3e5384a810e90d7376446f6d84ecc5029`), con le dipendenze
+  installate (pnpm); il language server è TypeScript 7.0.2 (`tsc --lsp`, scritto in Go).
+- Preparare la zram (da rifare dopo ogni riavvio della macchina), da root:
+  `D=$(cat /sys/class/zram-control/hot_add); echo lz4 > /sys/block/zram$D/comp_algorithm; echo 4G > /sys/block/zram$D/disksize; mkswap /dev/zram$D; swapon -p 100 /dev/zram$D; echo $D > lab/exp0-agenti/zram.dev`
+  (`run.sh` legge il numero del dispositivo da `zram.dev` nella cartella dell'esperimento).
 
 ## Risultati (`python3 lab/exp0-agenti/script/analyze.py lab/exp0-agenti/risultati`)
 
