@@ -123,6 +123,19 @@ Le righe P sono il minimo (P1-P8: tutto quello che la pagina di ScaleOps del 26/
       il nodo fuori dalla pressione di memoria. Il risparmio arriva lo stesso (lo scheduler mette più pod per nodo),
       senza ridimensionamento. Il rischio di sfratto per uso sopra la richiesta è nella sezione 5. Quando
       `WorkloadControlledSwap` arriva su GKE, si torna alla strada principale.
+      **Due effetti della richiesta bassa su GKE, con la loro strada:**
+      - *Swap piccolo.* Con LimitedSwap lo swap di un container è richiesta / memoria del nodo × swap dei pod
+        (`swap-memory-management.md`): con 1 GiB di richiesta su un nodo da 16 GiB e 8 GiB di swap, circa 0,5 GiB.
+        Strada: fenvixd scrive lui il `memory.swap.max` del container dopo che il kubelet lo ha creato. Il kubelet
+        scrive lo swap del container solo quando lo crea o ne aggiorna le risorse (`configureContainerSwapResources`
+        in `kuberuntime_container_linux.go`, chiamata da `generateLinuxContainerResources`); su GKE non c'è
+        ridimensionamento, e fenvixd riscrive il valore se vede un aggiornamento. Prova in T5 su GKE: il valore
+        scritto da fenvixd resta dopo 24 ore e dopo un aggiornamento della CPU del pod.
+      - *Classe del pod.* Un pod Guaranteed con la sola richiesta di memoria abbassata diventa Burstable: cambia il
+        punteggio OOM e l'ordine di sfratto. Strada: il webhook tocca solo i pod con l'etichetta sandbox scelta dal
+        cliente; la modalità osserva elenca prima quali pod cambierebbero classe; la coda dei risvegli tiene il nodo
+        sotto la soglia di pressione, così l'ordine di sfratto non entra in gioco (misura in M5 su GKE: zero
+        sfratti e zero OOM).
 - Coda dei risvegli: se il nodo non ha RAM per tutti i risvegli, li mette in fila e avvisa; il margine per i picchi
   si impara dai picchi visti (come "Spiky policy" di ScaleOps).
 - Modalità osserva: legge, stima e mostra il risparmio, non tocca niente. È così che parte ogni pilot.
@@ -139,19 +152,21 @@ tipo di evento e orario.
 | T1 | fenvixd nodo in Go: dormi/sveglia S e F su v1 e v2, `MADV_WILLNEED`, cane da guardia, metriche; prove portate dal prototipo e dal banco della prova 6 | 1,5-2,5 settimane |
 | T2 | Chi è fermo senza codice (comportamento + traffico) e segnali (aggancio SDK di Claude) | 1-1,5 settimane |
 | T3 | fenvix-controller: richieste più basse, coda dei risvegli, posizionamento dei pod a picchi (P5b), guasti legati alle risorse (P8 v1), modalità osserva | 1,5-2 settimane |
-| T4 | Chart Helm, swap dei nodi (zram/NVMe, cifrato), script di installazione che prepara il gruppo di nodi delle sandbox per EKS, AKS e GKE (swap e modo del kubelet), `kubectl fenvix stima`, air-gapped, immagini firmate, elenco dei permessi | 1 settimana |
-| T5 | Misure M1-M5 e M8 su due cluster (k3s sul nodo di T0 e un cluster GKE Standard zonale), più la prova della strada A su Kata (M7a) su un gruppo di nodi GKE con virtualizzazione annidata. **Spesa: circa 45-90 $ + IVA per 1-2 settimane, `lab/exp16-costo-cluster`; serve il sì di Mirco** | 1-2 settimane |
+| T4a | Chart Helm, swap dei nodi (zram/NVMe, cifrato), script di installazione che prepara il gruppo di nodi delle sandbox per EKS, AKS e GKE (swap e modo del kubelet), air-gapped, immagini firmate, elenco dei permessi. In parallelo a T3, con una seconda sessione di Claude sulla seconda macchina | 1,5-2,5 settimane |
+| T4b | `kubectl fenvix stima`: usa la modalità osserva di T3, quindi viene dopo T3 | 0,5 settimane |
+| T5 | Misure M1-M5 e M8 su due cluster (k3s sul nodo di T0 e un cluster GKE Standard zonale in us-central1, 2 nodi e2-standard-4), più la prova della strada A su Kata (M7a) su un nodo n2-standard-4 con virtualizzazione annidata (E2 non la ammette). In parallelo la Demo (1-2 settimane). **Spesa: 85-203 $ + IVA per 1-2 settimane, `lab/exp16-costo-cluster`; serve il sì di Mirco** | 1-2 settimane |
 | T6 | v1.1: gVisor (M6) | 1-2 settimane |
-| T7 | v2: microVM (M7) da prodotto (Kata, Firecracker, Cloud Hypervisor; strade A, B, C), dopo la prova M7a di T5 | 3-5 settimane |
+| T7 | v2: microVM (M7) da prodotto (Kata, Firecracker, Cloud Hypervisor; strade A, B, C), dopo la prova M7a di T5, su un server dedicato Hetzner AX42 con KVM vero (Firecracker vuole `/dev/kvm`). **Spesa: 129-165 € + IVA, `lab/exp16-costo-cluster`; serve il sì di Mirco** | 3-5 settimane |
 | T8 | v1.1: scelta automatica per sandbox tra swap, congelamento e pausa in base all'attesa prevista (dai dati di M3) | 1-2 settimane |
 
 Le prove di caos (M8) e il pannello con gli allarmi sono dentro T1-T5, non dopo.
 
-Totale fino al pilot (T0-T5): **circa 6-10 settimane con due macchine in parallelo** [stima]; fino al prodotto finito
-con le microVM (T7, con T6 e T8 in parallelo): **9-15 settimane**. Calcolo fatto da un programma in due modi
-(`lab/exp15-tempi/stima.py`) e spiegato in `v1-difesa-tempi.md`, sezione 2: T0 prima di tutto (1-2); T1 1,5-2,5;
-T2 1-1,5; T3 1,5-2; T4 in parallelo a T3; T5 1-2. **La stima si rifà alla fine di T0.** La versione di prima diceva
-8-12 settimane: era la somma delle tappe una dopo l'altra.
+Totale fino al pilot (T0-T5 e Demo): **circa 6,5-10,5 settimane con due macchine e due sessioni di Claude in
+parallelo** [stima]; fino al prodotto finito con le microVM (T7, con T6 e T8 in parallelo): **9,5-15,5 settimane**.
+Calcolo fatto da un programma in due modi (`lab/exp15-tempi/stima.py`, risultato in `stima.txt`) e spiegato in
+`v1-difesa-tempi.md`, sezione 2: T0 prima di tutto (1-2); T1 1,5-2,5; T2 1-1,5; T3 1,5-2 e poi T4b 0,5, in
+parallelo a T4a 1,5-2,5; T5 1-2 in parallelo alla Demo 1-2. **La stima si rifà alla fine di T0.** La versione di
+prima diceva 8-12 settimane: era la somma delle tappe una dopo l'altra.
 
 ## 4. microVM: la strada (obiettivo, non opzione)
 
@@ -172,7 +187,12 @@ ScaleOps non arriva.
   Da misurare: con virtio-fs la RAM dell'ospite è memoria condivisa, che va in swap per un'altra strada (shmem).
 - Dove: questa macchina non ha `/dev/kvm`, e Hetzner Cloud non ammette VM dentro i server cloud (FAQ ufficiale).
   GKE Standard ammette i gruppi di nodi con virtualizzazione annidata (documentazione GKE "nested virtualization"),
-  quindi M7a gira sullo stesso cluster di T5, con un gruppo di nodi in più (dentro la spesa di T5).
+  quindi M7a gira sullo stesso cluster di T5, con un gruppo di nodi in più: un nodo n2-standard-4, perché le VM E2
+  non ammettono la virtualizzazione annidata (documentazione Compute Engine "About nested virtualization"). Il suo
+  costo è già nei 85-203 $ di T5 (`lab/exp16-costo-cluster`).
+- Per T7 (prodotto) serve KVM vero, senza annidamento: un server dedicato Hetzner AX42 (99 € al mese, 0,1586 €
+  all'ora, 49 € di attivazione, nessuna durata minima), 129-165 € + IVA per 3-5 settimane. Primo controllo appena
+  acceso: `/dev/kvm` presente.
 
 ## 5. Rischi, ognuno con la strada per superarlo
 
@@ -193,7 +213,8 @@ ScaleOps non arriva.
 | Sonde di salute su container congelati | F spento di default; con F, sonde con margine o sveglia prima della sonda |
 | fenvixd usa troppa CPU (prototipo Python: 0,43 vCPU a 28 sandbox nel giro 1, superato: si rimisura nel giro 2) | Go e `memory.reclaim` in un colpo solo invece di pagina per pagina; misurato in M2 e contato nel risparmio |
 | gVisor: la memoria della sandbox è un solo processo (Sentry) | dall'esterno si comporta come una VM: stessa strada A; misura in M6 |
-| Con LimitedSwap lo swap di un pod è **proporzionale alla sua richiesta** (formula ufficiale: richiesta / memoria del nodo × swap dei pod): abbassare la richiesta abbasserebbe lo swap proprio mentre serve | con la strada principale (NoSwap + `memory.swap.max` scritto da fenvixd) la formula non si applica; lo swap per sandbox lo decide fenvixd, con un tetto per nodo |
+| Con LimitedSwap lo swap di un pod è **proporzionale alla sua richiesta** (formula ufficiale: richiesta / memoria del nodo × swap dei pod): abbassare la richiesta abbasserebbe lo swap proprio mentre serve | con la strada principale (NoSwap + `memory.swap.max` scritto da fenvixd) la formula non si applica. Su GKE, dove resta LimitedSwap e le richieste sono basse dalla nascita, fenvixd riscrive il `memory.swap.max` del container dopo la creazione (sezione 2); prova in T5 che il kubelet non lo rimette. Lo swap per sandbox lo decide fenvixd, con un tetto per nodo |
+| **Pod gestiti dalle politiche statiche del CPU manager o del Memory manager** non si possono ridimensionare a pod acceso (documentazione ufficiale del ridimensionamento, "Node Policies"); è comune per sandbox Guaranteed con CPU intere | la modalità osserva legge le politiche del kubelet (`/configz`) e lo dice prima di attivare; su quei nodi si usa la strada di GKE (richieste basse dalla nascita con il webhook, nessun ridimensionamento). Se il cliente vuole tenere le CPU esclusive, che richiedono la classe Guaranteed, su quei pod fenvixd fa solo swap e svuotamento: la RAM liberata resta margine del nodo (meno OOM), e il guadagno di densità viene dagli altri nodi. M1 conta quanti pod del cliente sono in questo caso |
 | Al risveglio la richiesta non si può rialzare perché il nodo è pieno (ridimensionamento "rimandato") | il controller rialza la richiesta **prima** di svegliare; se il nodo è pieno: il nodo non riceve pod nuovi (taint temporaneo), sveglia prima chi ha il segnale "riparte", gli altri aspettano in coda qualche secondo invece di morire; metrica e allarme. Niente sfratto delle sandbox che dormono: perderebbero lo stato. In v1.1, da misurare: spostamento con checkpoint e ripristino (`ContainerCheckpoint`, beta e acceso di default dalla 1.30) |
 | Altri programmi cambiano le richieste (VPA, ScaleOps stesso, Argo CD che riporta lo stato scritto in git) | il controller riconosce chi altro gestisce il pod e non lo tocca (si fa da parte e lo dice nelle metriche); per Argo CD il chart documenta l'eccezione da aggiungere |
 | fenvixd o il controller si riavviano (aggiornamento del chart) mentre alcune sandbox dormono | lo stato di ogni sandbox (dorme, richiesta originale) sta in un'annotazione del pod e nel cgroup, non in memoria: al riavvio si riparte da lì |
@@ -218,7 +239,7 @@ revisore esterno, calcolo fatto da un programma e rifatto in un secondo modo.
 - **M5 Picchi**: tutte le sandbox si svegliano insieme, e picchi sovrapposti dei pod a picchi; zero OOM, zero
   sfratti per pressione di memoria, p99 entro la regola della prova 6.
 - **M6 gVisor**, **M7 microVM**: come M2, su gVisor e su Firecracker/Kata. **M7a** (dentro T5): strada A su Kata su un
-  gruppo di nodi GKE con virtualizzazione annidata; soglia: RAM dell'host liberata da una VM ferma e risveglio entro
+  nodo GKE n2-standard-4 con virtualizzazione annidata; soglia: RAM dell'host liberata da una VM ferma e risveglio entro
   la regola della prova 6.
 - **M8 Guasti** (prove di caos): fenvixd ucciso a metà di un "dormi" e di una "sveglia"; controller fermo; nodo pieno
   al risveglio; aggiornamento del chart con sandbox che dormono; disinstallazione; consolidamento di Karpenter con
@@ -232,11 +253,15 @@ del nodo quasi pieno, fenvixd fermo. Non è la web app: quella resta "dopo" come
 
 ## 7. Cosa chiedo a Mirco (uno alla volta, quando serve)
 1. Sì al piano (poi parte T1, che è codice gratis su questa macchina, con v1 e il banco della prova 6).
-2. Sì alla spesa per T0 (circa 20 € a settimana, Hetzner; due macchine in parallelo: circa 40 € a settimana).
-3. Sì alla spesa per T5: cluster GKE Standard zonale con 2 nodi e un gruppo di nodi con virtualizzazione annidata
-   per M7a, circa 45-90 $ + IVA per 1-2 settimane (`lab/exp16-costo-cluster`; il gruppo annidato si aggiunge al
-   conto quando si sceglie la macchina).
-4. Più avanti: eventuale prova gratuita di ScaleOps per M3 (account e dati che escono).
+2. Sì alla spesa per T0-T5: due server Hetzner CCX23 (circa 20 € a settimana ciascuno) per tutte le settimane fino
+   al pilot: **259-418 € + IVA in tutto** (6,5-10,5 settimane).
+3. Sì alla spesa per T5: cluster GKE Standard zonale in us-central1 con 2 nodi e2-standard-4 e un nodo
+   n2-standard-4 con virtualizzazione annidata per M7a, dischi di avvio compresi: **85-203 $ + IVA** per 1-2
+   settimane (il minimo vale se il credito gratuito di gestione dell'account non è già usato da un altro cluster).
+4. Sì alla spesa per T7: un server dedicato Hetzner AX42 con KVM, **129-165 € + IVA** per 3-5 settimane.
+   **Totale delle macchine fino al prodotto finito: 388-583 € più 85-203 $, IVA esclusa** (`lab/exp16-costo-cluster`,
+   calcolato in due modi).
+5. Più avanti: eventuale prova gratuita di ScaleOps per M3 (account e dati che escono).
 
 ## 8. Da dove viene
 Prova 6 (`lab/exp9-densita-vera/RISULTATI.md`, giro 2 in corso: i numeri possono cambiare), prova 5
@@ -266,7 +291,7 @@ API di GKE e AKS, documentazione di Kata e Karpenter), poi deciso.
 | 3 | Lo sfratto guidato perde lo stato; Karpenter consolida | **Accettato** | documentazione Karpenter (`karpenter.sh/do-not-disrupt`) | Niente sfratto: taint temporaneo + coda; annotazione e PDB; checkpoint in v1.1 |
 | 4 | Parità incompleta (guasti, picchi) | **Accettato** | pagina ScaleOps del 26/11 riletta | P5b (posizionamento) e P8 (guasti legati alle risorse), in T3 |
 | 5 | cgroup v1 in Kubernetes è finito | **Accettato** | `cgroups.md`: v1 deprecato nella 1.35, `failCgroupV1` | v1 solo fuori da Kubernetes |
-| 6 | Stima senza margine; spesa del cluster gestito mancante | **Accettato in parte** | calcolo in `v1-difesa-tempi.md`; prezzi GKE ed EKS letti oggi (`lab/exp16-costo-cluster`, due modi) | 6-10 settimane con due macchine (dopo il secondo giro del revisore del memo sui tempi) e stima rifatta dopo T0 (il margine fisso del 30% non lo metto: il punto di rischio vero è T0, e lì si ricalcola); spesa di T5 tra le domande |
+| 6 | Stima senza margine; spesa del cluster gestito mancante | **Accettato in parte** | calcolo in `v1-difesa-tempi.md`; prezzi GKE ed EKS letti oggi (`lab/exp16-costo-cluster`, due modi) | 6,5-10,5 settimane con due macchine (dopo il revisore finale) e stima rifatta dopo T0 (il margine fisso del 30% non lo metto: il punto di rischio vero è T0, e lì si ricalcola); spesa di T5 tra le domande |
 | 7 | Non esiste un timer del kernel sul congelamento | **Accettato** | `lab/exp13-freeze-v2/RISULTATI.md` (timer nello script + guardia) | Guardia separata `fenvix-guardia` con scadenza |
 | 8 | GKE e AKS "non verificato" ma verificabile | **Accettato** | pagina GKE dello swap dei nodi; API AKS `KubeletConfig` | Fatti scritti per ogni cloud; trovato in più che GKE non permette di scegliere NoSwap |
 | 9 | `memory.reclaim swappiness=`: verificare la versione | **Accettato** | `cgroup-v2.rst` nei tag: assente in 6.10, presente in 6.11; `swappiness=max` dal 6.16 | Versioni scritte nel piano |
@@ -299,7 +324,7 @@ REALITY: premise-table finding unverified=2 (modo di swap effettivo dei nodi AKS
 REALITY: already-done pass nessun altro piano v1 su origin dopo b2b78c4; questo giro aggiorna lo stesso file docs/memos/fenvixd-v1-piano.md:1
 REALITY: surface-check finding NoSwap/LimitedSwap, failCgroupV1, swapConfig, swapFileSizeMB, failSwapOn, memory.reclaim swappiness, sandbox_cgroup_only, karpenter.sh/do-not-disrupt, ContainerCheckpoint verificati sulle fonti; WorkloadControlledSwap alfa 1.38 (kube_features.go) docs/memos/fenvixd-v1-piano.md:184
 REALITY: binding-decisions pass niente web app ora, codice dopo il sì al piano, spese col sì, CEO giro 1 SCOPE_EXPANSION rispettato CLAUDE.md:25
-REALITY: numbers pass 45-90 $ [measured: lab/exp16-costo-cluster/costo_cluster.py e verifica.sh], 6-10 settimane [estimated: lab/exp15-tempi/stima.py], 19,91 € [measured: lab/exp11-costo-macchina/risultato.txt:1], 1.34.1-gke.1341000 [measured: pagina GKE], 6.11/6.16 [measured: cgroup-v2.rst nei tag], 28/19 superato [re-measure before gate] lab/exp16-costo-cluster/costo_cluster.py:1
+REALITY: numbers pass 85-203 $, 259-418 €, 129-165 € [measured: lab/exp16-costo-cluster/costo_cluster.py e verifica.sh], 6,5-10,5 settimane [estimated: lab/exp15-tempi/stima.py], 19,91 € [measured: lab/exp11-costo-macchina/risultato.txt:1], 1.34.1-gke.1341000 [measured: pagina GKE], 6.11/6.16 [measured: cgroup-v2.rst nei tag], 28/19 superato [re-measure before gate] lab/exp16-costo-cluster/costo_cluster.py:1
 REALITY: deferred-asks pass nessuna issue collegata docs/memos/fenvixd-v1-piano.md:1
 REALITY: pr-count pass nessuna PR prevista per questo piano (ramo claude/*; aprirle richiede il sì di Mirco) CLAUDE.md:25
 
@@ -421,7 +446,7 @@ subagenti. **Il secondo giro del revisore esterno va lanciato dalla sessione pri
 | R3 Claude | niente sfratto | taint + coda + do-not-disrupt | checkpoint v1.1 | approvato / rimandato | come R1 |
 | R4 Claude | parità ScaleOps | P5b, P8 | eBPF v1.1 | approvato | come R1 |
 | R5 Claude | cgroup v1 | solo fuori da Kubernetes | — | approvato | come R1 |
-| R6 Claude | stima | 6-10 settimane al pilot (9-15 al prodotto finito), ricalcolo dopo T0 | — | approvato | come R1; spesa T5 = domanda a Mirco (caso 1) |
+| R6 Claude | stima | 6,5-10,5 settimane al pilot (9,5-15,5 al prodotto finito), ricalcolo dopo T0 | — | approvato | come R1; spesa T5 = domanda a Mirco (caso 1) |
 | R7 Claude | guardia | DaemonSet `fenvix-guardia` | — | approvato | come R1 |
 | R8 Claude | M7a in T5 | Kata su GKE annidato | — | approvato | come R1; spesa dentro la domanda di T5 |
 | R9 Claude | GKE senza NoSwap | richieste basse dalla nascita | — | approvato | deciso da Claude, da rivedere |
@@ -500,3 +525,26 @@ spostamento con checkpoint (v1.1); mappa delle dipendenze con eBPF (v1.1).
 - Revisore esterno, giro 2 sulle correzioni: da lanciare dalla sessione principale (CLAUDE.md)
 - Sì di Mirco al piano, dopo il revisore esterno e la `plan-eng-review` (caso 5)
 - Sì di Mirco alle spese di T0 e T5 (caso 1)
+
+## Revisore esterno finale e correzioni (13/12/2026, sera)
+
+- **Revisore esterno** (istanza di Claude tipo Plan, solo file e domanda; Codex non installato): 9 rilievi, nessuno
+  critico, 2 alti. Controllati uno per uno sulle fonti prima di accettarli; tutti confermati e applicati:
+  1. GKE: con LimitedSwap lo swap è proporzionale alla richiesta (formula in `swap-memory-management.md`), e un pod
+     Guaranteed con la richiesta abbassata diventa Burstable → strada in sezione 2 (fenvixd scrive lo swap dopo la
+     creazione; il kubelet lo scrive solo a creazione e aggiornamento, `kuberuntime_container_linux.go`).
+  2. M7a: le VM E2 non ammettono la virtualizzazione annidata (documentazione Compute Engine) → nodo n2-standard-4,
+     costo dentro T5 (85-203 $), una sola cifra in tutti i file.
+  3. Politiche statiche di CPU e Memory manager: niente ridimensionamento a pod acceso (documentazione del
+     ridimensionamento) → nuova riga di rischio con la sua strada.
+  5. Stima: T4 diviso in T4a e T4b (T4b dopo T3), Demo nel grafo, T4 allargato, due sessioni di Claude in parallelo
+     scritte → 6,5-10,5 settimane al pilot, 9,5-15,5 al prodotto finito (`lab/exp15-tempi/stima.py`, due modi).
+  6. T7 senza macchina con KVM → server dedicato Hetzner AX42, 129-165 € + IVA.
+  7-8. Dischi, regione, credito di gestione e un vero secondo metodo in `lab/exp16-costo-cluster` (README).
+  9. Spesa totale scritta nelle domande: 388-583 € più 85-203 $, IVA esclusa.
+- **Skill gstack:** `review` in modalità completa con `--all-specialists` sui file cambiati. Fatta da un fork, che
+  non può lanciare subagenti: gli specialisti (calcoli, coerenza tra file, fonti, casi limite) sono stati fatti in
+  linea, non da istanze separate. Trovati e corretti 2 punti informativi: il disco di default dell'API GKE è
+  pd-standard (il calcolo con pd-balanced è un tetto) e il confronto tra i due metodi ora è scritto nel README.
+  Revisore esterno della skill: Codex non installato; il secondo giro del revisore esterno su queste correzioni va
+  lanciato dalla sessione principale.

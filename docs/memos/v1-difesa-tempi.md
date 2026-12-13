@@ -14,8 +14,8 @@ agenti AI mentre aspettano. Lo vendiamo alle aziende che fanno girare quelle san
   cluster, un solo runtime), ma deve trovare da solo i casi che si rompono.
 - **Un segnale debole ma vero: le aziende comprano questo tipo di software anche quando l'open source c'è.**
   ScaleOps ha clienti come Adobe e Salesforce anche se esistono strumenti gratuiti (sezione 3).
-- **La stima va stretta, ma non di molto:** con due macchine in parallelo, circa **6-10 settimane fino al pilot**
-  e **9-15 settimane fino al prodotto finito con le microVM**, invece di 8-12 più 5-9 una dopo l'altra. È una stima,
+- **La stima va stretta, ma non di molto:** con due macchine in parallelo, circa **6,5-10,5 settimane fino al pilot**
+  e **9,5-15,5 settimane fino al prodotto finito con le microVM**, invece di 8-12 più 5-9 una dopo l'altra. È una stima,
   con il calcolo nella sezione 2, da rifare dopo la prima tappa (T0).
 - **La difesa non sono le settimane.** Sono le microVM, i segnali degli agenti e le misure (sezione 3).
 
@@ -28,7 +28,7 @@ thread della prova 6, non su questa, e dovrebbe finire stanotte, verso l'1-2 ita
 (`lab/exp14-fatta-in-casa/PIANO.md:100`). I risultati arriveranno in `lab/exp9-densita-vera/RISULTATI.md`. Il numero da usare sarà quello del giro 2.
 Il "28 contro 19" non si cita finché il giro 2 non lo conferma o lo corregge.
 
-## 2. Dove va il tempo nella stima (8-12 settimane fino al pilot)
+## 2. Dove va il tempo nella stima (6,5-10,5 settimane fino al pilot)
 
 Il codice si scrive in fretta. L'ho misurato dalla cronologia git (`lab/exp15-tempi/tempi.py`, dati in `tempi.json`;
 seconda verifica con `git log`):
@@ -57,7 +57,8 @@ quattro cose:
 **La stima va ridotta?** Sì, ma poco. Il codice si scrive in giorni; il tempo va nelle prove e nelle misure, e
 dipende da quante macchine abbiamo in parallelo. Il calcolo è fatto da un programma in due modi indipendenti
 (`lab/exp15-tempi/stima.py`, risultato in `stima.txt`: somma della fila più lunga, e cammino più lungo sul grafo
-delle dipendenze; danno lo stesso numero). Con due macchine:
+delle dipendenze; danno lo stesso numero). Con due macchine e due sessioni di Claude che lavorano insieme (come oggi,
+gratis):
 
 | Tappa | Settimane | Perché |
 |---|---|---|
@@ -65,15 +66,21 @@ delle dipendenze; danno lo stesso numero). Con due macchine:
 | T1 demone in Go | 1,5-2,5 | più grande del prototipo (cgroup v1 e v2, cane da guardia, metriche): qualche giorno di codice, poi 1-2 settimane di prove portate dal banco della prova 6 |
 | T2 chi è fermo e segnali | 1-1,5 | |
 | T3 controller della memoria riservata, picchi, guasti | 1,5-2 | |
-| T4 Helm e installazione | 1 | sulla seconda macchina, in parallelo a T3 |
-| T5 misure finali su due cluster, prima prova microVM | 1-2 | |
-| **Fino al pilot** | **6-10** | |
+| T4a Helm, installazione per EKS/AKS/GKE, air-gapped, immagini firmate | 1,5-2,5 | sulla seconda macchina, in parallelo a T3 |
+| T4b `kubectl fenvix stima` | 0,5 | usa la modalità osserva di T3, quindi dopo T3 |
+| T5 misure finali su due cluster, prima prova microVM | 1-2 | in parallelo la Demo (1-2) |
+| **Fino al pilot** | **6,5-10,5** | |
 | T7 microVM da prodotto | 3-5 | T6 (gVisor) e T8 (scelta automatica) in parallelo sulla seconda macchina |
-| **Fino al prodotto finito** | **9-15** | |
+| **Fino al prodotto finito** | **9,5-15,5** | |
 
-La stima si rifà dopo T0, quando sapremo cosa fa davvero un nodo vero. Costi: le due macchine (circa 20 € a
-settimana ciascuna, `lab/exp11-costo-macchina`) e il cluster GKE di T5 (circa 45-90 $ + IVA,
-`lab/exp16-costo-cluster`). Sono spese: serve il sì di Mirco.
+La stima si rifà dopo T0, quando sapremo cosa fa davvero un nodo vero. Costi, IVA esclusa
+(`lab/exp16-costo-cluster`, calcolati in due modi):
+- due server Hetzner fino al pilot: 259-418 €;
+- cluster GKE di T5, con il nodo per le microVM e i dischi: 85-203 $;
+- server dedicato con KVM per T7: 129-165 €;
+- **totale fino al prodotto finito: 388-583 € più 85-203 $.**
+
+Sono spese: serve il sì di Mirco.
 
 ## 3. Un'azienda se la rifà in casa?
 
@@ -147,7 +154,7 @@ parallelo. Penso che i pilot accorcino la stima della sezione 2, perché dicono 
   - la risposta breve in cima;
   - Google Agent Substrate come pezzo open source da cui partirebbe un team in casa, con la sua strada (misurarlo, con il
     sì di Mirco);
-  - la spesa per le due macchine dietro la stima (ora 6-10 settimane al pilot, vedi sotto);
+  - la spesa per le due macchine dietro la stima (ora 6,5-10,5 settimane al pilot, vedi sezione 2);
   - la fonte del Vertical Pod Autoscaler, verificata.
 - **Decisioni prese da me, da rivedere:** la modalità HOLD SCOPE, e Substrate scritto come proposta, non come
   lavoro accettato.
