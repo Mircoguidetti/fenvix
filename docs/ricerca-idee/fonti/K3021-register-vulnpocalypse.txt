@@ -1,0 +1,267 @@
+URL: https://www.theregister.com/patches/2026/05/14/welcome-to-the-vulnpocalypse-as-vendors-use-ai-to-find-bugs-and-patches-multiply-like-rabbits/5240027
+Scaricata: 2026-12-13 20:08 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Welcome to the vulnpocalypse, as vendors use AI to find bugs and patches multiply like rabbits
+Jump to main content
+Search
+TOPICS
+Security
+All Security
+Cyber-crime
+Patches
+Research
+CSO
+Off-Prem
+All Off-Prem
+Edge and IoT
+Channel
+PaaS and IaaS
+SaaS
+On-Prem
+All On-Prem
+Systems
+Storage
+Networks
+HPC
+Personal Tech
+Cx0
+Public Sector
+Software
+All Software
+AI and ML
+Applications
+Databases
+DevOps
+OS Platforms
+Virtualization
+Offbeat
+All Offbeat
+Columnists
+BOFH
+Legal
+Site News
+About Us
+Special Features
+All Special Features
+SC 26
+Supercomputing Month 2026
+Nvidia GTC Berlin 2026
+Cybersecurity Month 2026
+VMware Explore 2026
+Cloud Infrastructure Month 2026
+HPE: AI Explainers
+Agentic AI
+The Future of the Datacenter
+Nvidia GTC
+Computex 2026
+AI Infrastructure Month 2026
+The State of Storage 2026
+RSA Conference
+Vendor Voice
+All Vendor Voice
+Modernizing Financial Services with FIS and AWS
+Barco
+Infinidat
+Everpure
+Rubrik
+Make it real with Capgemini and AWS
+Money Movement Hub
+ZTE
+Nutanix: Scale Kubernetes. Not Chaos.
+AWS New Horizon
+Digicert
+Netscout
+Resources
+Intelligence
+Webinars & Events
+Newsletters
+Search
+Sign in
+AI
+Security
+Software
+Microsoft
+DevOps
+Open Source
+BOFH
+Who, Me?
+On Call
+Podcasts
+REG AD
+patches
+Welcome to the vulnpocalypse, as vendors use AI to find bugs and patches multiply like rabbits
+Palo Alto Networks found and fixed 75 flaws this month, up from its usual five
+Jessica Lyons
+Jessica
+Lyons
+Published
+thu 14 May 2026 // 00:27 UTC
+Make us preferred on Google
+The vulnpocalypse has begun.
+Palo Alto Networks usually finds five vulnerabilities a month, but on Wednesday said it scanned its entire codecase using the latest frontier models, including Anthropic’s Mythos, and found 75 security holes, covered in 26 CVEs.
+This comes a day after
+Microsoft said it used its new agentic bug hunting system
+called MDASH to find 16 vulnerabilities across its products - on a record-setting Patch Tuesday that saw Redmond disclose a whopping 30 critical CVEs.
+REG AD
+Plus, last week
+Mozilla said it fixed 423 Firefox bugs
+in April, which is more than five times higher than the 76 fixes issued in March and almost 20 times higher than its 21.5 monthly average last year. The browser maker previously said Mythos found
+271 flaws
+in Firefox 150.
+REG AD
+MORE CONTEXT
+Google says criminals used AI-built zero-day in planned mass hack spree
+Doozy of a Patch Tuesday includes 30 critical Microsoft CVEs
+Anthropic's super-scary bug hunting model Mythos is shaping up to be a nothingburger
+Mozilla boasts Mythos boosted Firefox bug cull
+It shouldn’t be all that shocking. Security vendors have long
+warned about attackers using AI
+, and how this means defenders need to
+operate at AI speed
+to protect their own networks and systems (aka buying their AI-infused products).
+Triage, disclosure, building patches that do not break production, and getting customers to deploy them is the expensive end, and nobody has funded it for this volume
+Now that models have become really good at finding bugs in code, security shops are using AI to scan their own software, hopefully to uncover and fix flaws before the baddies do. And this trickles down to two things: more patches, and more work for admins.
+Zero Day Initiative’s chief vuln finder Dustin Childs agrees with this assessment.
+“At first, yes, this means more patches and thus more work for admins,” he told
+The Register
+. “The goal over time would be to eliminate as many as possible, and, over time, that monthly number goes down.”
+What will make this whole AI bug hunting season “really painful,” he continued, is if the patches don’t work or - worse yet - break things.
+“Many customers don’t trust patches as it is, so if AI-related patches break things, they are less likely to apply as time goes on,” Childs added. “This will be true even if AI only finds the bugs and doesn’t make the patches.”
+Bug hunting on steroids
+This isn’t to say security companies should avoid AI to find and fix flaws. “All vendors should use what tools they have to find and remediate bugs before they are exploited in the wild,” Childs said. “Ideally, they would find the bugs before they even ship, but I’m not holding my breath for that to happen.”
+REG AD
+Both Microsoft and Palo Alto Networks (PAN) are part of
+Anthropic’s Project Glasswing
+, which means they are among the select group of entities allowed to test Mythos, the
+much-hyped LLM
+, to find security holes in their own products.
+Palo Alto Networks began testing Mythos on April 7, and has since continued using the LLM and other frontier models, including Claude Opus 4.7 and OpenAI’s GPT-5.5-Cyber, according to Chief Product and Technology Officer Lee Klarich.
+“Today, we released our May ‘Patch Wednesday’ security advisories,” Klarich
+said
+in a Wednesday blog, adding that “this is the first time where the majority of findings were the result of frontier AI models scanning our code.”
+The LLMs scanned over 130 Palo Alto Networks products and platforms  platforms, and as noted above found 75 issues, covered in 26 CVEs.
+None of these bugs are under exploitation, and as of Wednesday the company has fixed all bugs in its SaaS-delivered products and coded patches for all customer-operated products.
+Maybe 5 months before 'AI-driven exploits the new norm'
+“We intend to fix every vulnerability we find before advanced AI capabilities become widely available to adversaries,” Klarich said in his blog, adding that his company expects “a narrow three-to-five-month window for organizations to outpace the adversary before AI-driven exploits start to become the new norm.”
+A day earlier, Microsoft said its new multi-model agentic scanning harness (codename MDASH) helped researchers find 16 new vulnerabilities across the Windows networking and authentication stack, as disclosed in May’s Patch Tuesday event. This included four critical remote code execution flaws in components such as the Windows kernel TCP/IP stack and the IKEv2 service.
+REG AD
+“Unlike single-model approaches, the harness orchestrates more than 100 specialized AI agents across an ensemble of frontier and distilled models to discover, debate, and prove exploitable bugs end-to-end,” Microsoft VP of agentic security Taesoo Kim
+said
+in a Tuesday blog.
+Tom Gallagher, VP of engineering at Microsoft Security Response Center,
+admitted
+that “this month's release sits on the larger side of a hotpatch month.” Gallagher said he expects AI-assisted bug hunting to increase Patch Tuesday releases as both Microsoft and third-party researchers use these tools to boost vulnerability discovery.
+And yes, all of this ultimately means more patches and more work.
+More patches = more work
+“Finding bugs has always been the cheap end of the pipeline,” Luta CEO Katie Moussouris told
+The Register
+. “Triage, disclosure, building patches that do not break production, and getting customers to deploy them is the expensive end, and nobody has funded it for this volume.”
+Moussouris helped
+convince Redmond's top brass
+that Microsoft needed a bug bounty program in 2013, and three years later started her own bug bounty consultancy.
+She noted Palo Alto Networks’ staggering jump in CVEs this month. “Multiply that across every vendor and the bottleneck becomes admins and vulnerability management teams,” Moussouris said.
+And she also stressed that people should be using these new models to find vulnerabilities. “It is exactly what defenders should be doing,” Moussouris said.
+“Both PAN and Microsoft landed on the same answer: no single model catches everything. PAN ran Claude Mythos, Claude Opus 4.7, and GPT-5.5-Cyber because each finds bugs the others miss,” she added.
+“Microsoft orchestrates over 100 specialized agents across multiple models. Add threat intel and codebase context, and Microsoft rediscovered 96 percent of five years of confirmed bugs in a critical Windows component. The asymmetry is temporary, PAN puts adversary parity at three to five months, so any vendor not scanning their own code now is letting someone else find their bugs first.”®
+patches
+palo alto networks
+security
+mythos
+anthropic
+ai
+patch tuesday
+Make us preferred on Google
+REG AD
+Rustifarians or cRustacean? Rust grows ever more important in Linux
+Rust in peace – Linux completely replaces its C Binder driver with a safer Rust version
+Meta, Nvidia team up to juice PyTorch training performance for Muse
+Tech titans claim up to 2x uplift in performance through software optimization alone. Up to 4x the perf on latest gen Vera Rubin GPUs
+AWS European Sovereign Cloud: architecture, assurance, and compliance
+PARTNER CONTENT: How to evaluate sovereign cloud infrastructure beyond certifications
+Crypto-wizards beg OpenAI and Anthropic for access to latest super-models
+New limits on AI-assisted cryptanalysis hinder legitimate security research, signatories say in open letter
+Claude and chums' math-mangling antics will change, not kill encryption and mathematics itself
+It might sting a bit. Let's pray they nobble the blockchain, though. Worth a trillion of anyone's capex
+Another critical Microsoft IIS zero-day under attack as crims keep hammering NemesIIS
+'One of the most dangerous vulnerabilities I’ve seen in my career,' ThreatLocker CEO tells The Reg
+TOP STORIES
+Pour one out for TensorFlow as Google stops working on its groundbreaking ML library
+Google doubles API prices for Gemini coding models
+Updated
+Critical Microsoft NemesIIS bug under widespread attack just hours after disclosure
+Newly approved P802.3dj standard spins Ethernet to 1.6 terabits per second
+Claude likes to silently change your contracts
+Cloudflare to ditch Belgian DNS service rather than play copyright cop
+AI
+Meta, Nvidia team up to juice PyTorch training performance for Muse
+Tech titans claim up to 2x uplift in performance through software optimization alone. Up to 4x the perf on latest gen Vera Rubin GPUs
+1 day ago
+Disgruntled Claude user gins up benchmark to nab nerfing AIs
+Biotech CEO tries to prove Claude is sabotaging his code, a charge Anthropic denies
+4 days ago
+AI companies are trying to avoid scrutiny by banning benchmark tests
+Academic researchers say the prevalence of benchmark gag clauses has surged
+5 days ago
+UPDATED
+Now we’re starting to see AI bots fake sign-in credentials after learning from past attacks
+AI agent helps intruder raid a logistics firm and two insurers in 5 days
+5 days ago
+AI giants try to solve problem of too many agent standards by creating yet another standards group
+Another competing standard? More like the IEEE of agentic AI
+5 days ago
+Infosec
+Crypto-wizards beg OpenAI and Anthropic for access to latest super-models
+New limits on AI-assisted cryptanalysis hinder legitimate security research, signatories say in open letter
+1 day ago
+Another critical Microsoft IIS zero-day under attack as crims keep hammering NemesIIS
+'One of the most dangerous vulnerabilities I’ve seen in my career,' ThreatLocker CEO tells The Reg
+1 day ago
+GitLab caught prompt-injecting its users with instructions to use its tools, follow rules
+Repo slinger softens prompt language but leaves admins without an opt-out
+1 day ago
+ShinyHunters FBI data raid affected 100,000+ people, congressman reveals
+Jamie Raskin tears into director Kash Patel for litany of failures related to cybersecurity and broader conduct
+2 days ago
+VIP passports exposed by Swiss cheese border security
+Researcher accessed millions of records from 6 countries, including docs of world leaders, tech bosses, and royals
+2 days ago
+FOSS
+LibreOffice downloads and donations surge as Europe grows wary of US tech
+Maybe threats, tariffs, and capricious policies aren't great for business
+4 days ago
+SQLite 3.55.0 ends the database's entirely human-written run
+Creator turns to coding assistants as AI-generated bug reports swamp small team
+5 days ago
+LLMs are driving Lisp OS experimentation
+Claude and kin lend a hand to computing's more unconventional projects
+5 days ago
+Alpine Linux gives the all clear for AI-assisted code
+New contribution policy bars chatbot credits in commits, while downstream Nura maintains its ban
+5 days ago
+Good news, everyone! Fortnite on Linux is in beta
+Commercial reality pushes for signed, sealed kernels and more
+9 days ago
+Microsoft techie recreates 365 companion apps destined for the Redmond scrapheap
+Scott Hanselman's open source Calendar and People alternatives offer somewhere to go after December 16 retirement
+9 days ago
+Biting the hand that feeds IT
+About Us
+Contact us
+Advertise with us
+Who we are
+Newsletter
+Our Websites
+The Next Platform
+DevClass
+Blocks and Files
+Situation Publishing
+Your Privacy
+Cookies Policy
+Privacy Policy
+Ts & Cs
+Do not share my personal information
+Your Consent Options
+Archives
+27 years of articles
+Copyright. All rights reserved © 1998-2026.

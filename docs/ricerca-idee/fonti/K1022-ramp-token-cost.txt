@@ -1,0 +1,583 @@
+URL: https://ramp.com/blog/ai-token-cost-for-businesses
+Scaricata: 2026-12-13 20:08 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+How Much Do AI Tokens Cost Businesses? 2026 Spending Benchmarks
+Products
+Customers
+Partners
+Resources
+Pricing
+Sign in
+See a demo
+Get started
+Back
+Blog
+Spend management
+Updated
+:
+December 1, 2026
+How much do AI tokens cost businesses?
+Rafael Hajjar
+Economist
+In this article
+What AI tokens actually cost: A business benchmark
+The spend distribution: Median vs. the top 10%
+Per-employee-per-month (PEPM): The right unit for benchmarking
+What drives AI token spend up
+What drives AI token spend down
+What is your business actually spending on AI?
+2,000
++
+5
+star reviews
+Spending made smarter
+Easy-to-use cards, funds, approval flows, vendor payments —plus an average savings of
+7.5%
+.
+1
+Email
+Get started for free
+AI spend per employee varied widely in October 2026, depending on company size, model selection, and how many workflows run on AI. The median business spent $16.22 per employee per month on AI. The top 10% started at $361, and the top 1% at $4,467. That gap reflects how AI spend actually distributes: most companies are in early or moderate adoption, but a single team or automated workflow running unchecked can move you from the median into the top tier.
+Ramp processes AI vendor payments on behalf of thousands of businesses, giving us direct visibility into what companies actually paid to Anthropic, OpenAI, and other providers. Unlike most benchmarks, which are built from vendor pricing pages, the figures below reflect observed effective rates from our most recent data, across real usage patterns, model mixes, and volume.
+Per-employee-per-month (PEPM) AI spend is the most useful benchmark for budgeting and comparison. Model choice matters just as much: among the most-used models, effective rates ranged from $0.20 per million tokens (Claude Sonnet 5.5) to $1.39 (GPT-6 Astra), a 7× difference. Model selection is now one of the biggest procurement decisions you'll make.
+What AI tokens actually cost: A business benchmark
+Every time an AI model processes a request and generates a response (a query to ChatGPT, a Claude task, an automated workflow step), that's inference. Inference is what you're paying for, and it's billed in tokens.
+What you pay depends on two things: which model handled the request, and how much it generated. Providers charge separately for input (what you send) and output (what the model returns). Output costs 5× more than input on current list prices from Anthropic and OpenAI (December 2026), because it takes more computation to produce. In October 2026, output made up just 1.1% of the tokens businesses processed but 14% of their token cost.
+The bigger variable is model tier: lightweight models are fast and cheap. Premium models are the most capable and most expensive.
+Across the businesses Ramp tracks, token costs in October 2026 averaged $0.52 per million tokens (weighted average across model tiers and usage patterns). But that average obscures the real range:
+Model
+Ramp observed cost per million tokens (October 2026)†
+Claude Sonnet 5.5
+(Anthropic)
+$0.20
+Claude Opus 5.5
+(Anthropic)
+$0.33
+GPT-6.1 Sol
+(OpenAI)
+$0.35
+Claude Fable 5.1
+(Anthropic)
+$0.60
+GPT-6 Astra
+(OpenAI)
+$1.39
+†Ramp-observed effective rates:
+what businesses actually paid across a typical mix of input and output tokens, including caching benefits. Effective rates are significantly lower than public list prices due to caching and volume.
+Source:
+Ramp AI Index
+token data, October 2026, aggregated and anonymized.
+What $1,000 buys in tokens:
+about 5,018 million Claude Sonnet 5.5 tokens, vs. 722 million GPT-6 Astra tokens.
+Think of it like company travel. The same trip costs economy or business class, except the price difference here is 7×, not 2×. Engineering books the tickets, and finance gets the bill. Model tier is now a finance decision.
+The spend distribution: Median vs. the top 10%
+Token unit costs tell you what AI could cost. What you're actually spending looks different. The distribution is wider than most finance teams expect.
+AI spend has the same distribution as household income: the median is what's typical, the average gets pulled up by a small number of heavy spenders. You should benchmark against the median, not the top of the range:
+AI spend per employee per month
+October 2026
+Median business
+$16.22
+Top 10% starts at
+$361
+Top 1% starts at
+$4,467
+Source:
+Ramp AI Index
+, October 2026, aggregated and anonymized.
+What this means for budgeting:
+If your AI spend is near the median (about $16 per employee per month), you're in early-adoption territory, and AI is likely a productivity tool for some teams, but not yet a
+COGS line item
+. If you're approaching $361 per employee per month (the top 10%),
+AI is a material budget line
+that warrants monthly review. At $4,467 per employee (the top 1%) and above, AI spend management is a full-time finance function.
+Per-employee-per-month (PEPM): The right unit for benchmarking
+Total company spend is hard to compare across companies of different sizes. PEPM normalizes for headcount. The median business's AI spend per employee roughly tripled in a year, from $5.29 in October 2025 to $16.22 in October 2026, according to the Ramp AI Index.
+Loading published Ramp AI Index benchmarks…
+The calculator shows the typical spend within the top 10% and top 1%, so its figures run higher than the entry points above.
+Month-over-month AI spend swings of 40%+ are common even with stable headcount, so build in buffer when planning.
+What drives AI token spend up
+Model tier migration.
+The single biggest driver of unexpected cost increases. Your teams upgrade from a lightweight model to a frontier model for quality reasons, often without your visibility. The cost change can be 10–100×.
+In October 2026, Claude Opus 5.5 alone accounted for 29% of API model spend on Ramp, and the top three models took 49%. Spend concentrates in the most capable models fast.
+Vendor proliferation.
+The median business with AI spend used 2 AI vendors from August to October 2026, while the average used 3.5. Complexity is expensive.
+Agentic usage.
+AI agents run like a meter. Each step the agent takes to complete a task generates a separate charge, and the agent decides how many steps to take. You approved the task, but the agent determines the bill.
+Automated usage doesn't feel like "using AI" until the invoice arrives. Ask your engineering team: which workflows run on automated agents, and is there a per-run cost ceiling in place?
+Volume growth.
+From October 2025 to October 2026, token volume among businesses with connected AI providers grew about 10.7×. Spend growth tends to lag usage growth as per-token prices fall, but token spend still grew about 5× in that period.
+What drives AI token spend down
+Every inference request involves choices your engineering team is already making: which model, how much context, how fast. You don't need to do anything exotic to reduce spend. It's about making those choices deliberately instead of defaulting to the most capable or convenient option.
+Caching.
+How much caching helps depends entirely on your workflow. Think of it like a photocopy machine: you pay once to set up the document, then copies are cheap. Workflows that reuse the same context (system prompts, static reference docs) achieve high cache hit rates. Workflows processing unique inputs each time (new documents, images, fresh conversations) see far less benefit.
+The cost difference can be 10× for the same model. In practice: businesses paid about $0.20 per million tokens for Claude Sonnet 5.5 in October 2026, versus a $2.00 list price for input tokens. That gap is mostly caching.
+Model tier discipline.
+Ask your engineering team to test your top 3 AI use cases on a lightweight model before defaulting to a premium one. The cost difference, often 10–20×, justifies a one-week test. Make model selection a finance-visible decision for any workflow expected to exceed $500/month.
+From Ramp:
+One team on Ramp spent more than $3,000 running Anthropic's Opus model on work the cheaper Sonnet model could handle. Once they saw it, the company made Sonnet the default.
+Automated routing.
+Manually re-testing model tiers for every workflow doesn't scale past a handful of use cases.
+Ramp Router
+applies that same discipline automatically, routing each request to the most cost-effective model, without an engineer manually reassigning tiers every time pricing or use cases change.
+Context management.
+Large conversation histories, oversized system prompts, and redundant document chunks all cost tokens whether or not the model needs them. Caching softens this, since 83% of API input tokens were served from cache in October 2026, but uncached context still bills at the full rate.
+The question isn't whether to use long context. It's whether you're choosing it deliberately for each workflow, or just passing everything forward by default.
+What is your business actually spending on AI?
+Benchmarks tell you what's normal. They don't tell you where your money is going.
+You find out about AI spend after the invoice arrives, often from multiple providers, with no way to attribute costs to your teams, systems, or projects.
+Ramp's AI Spend Management
+connects to your AI providers' billing APIs and shows you exactly what you're spending: by vendor, by model, by team, and by month. If your spend looks nothing like the median, you'll know why.
+See your AI spend breakdown
+Try Ramp for free
+Email
+Get started for free
+About this data:
+This data comes from the Ramp AI Index, built from aggregated and anonymized spend and token data across businesses on Ramp, including those using
+Ramp's AI Spend Management
+. It excludes businesses that opted out of aggregated insights.
+Share with
+Rafael Hajjar
+•
+Economist
+Computer science and Robotics student at the University of Pennsylvania with a background in Quantitative Research at Point 72.
+Ramp is dedicated to helping businesses of all sizes make informed decisions. We adhere to strict
+editorial guidelines
+to ensure that our content meets and maintains our high standards.
+FAQs
+What's a typical AI budget for a 100-person company?
+It depends heavily on how many AI workflows you're running. Build in a 40–50% volatility buffer, because AI spend swings significantly month-to-month even with stable usage patterns. Enter your spend and headcount in the calculator above to see where you land.
+For a step-by-step approach, see
+how to set an AI budget for 2027
+.
+Why is the top 10% so far above the median?
+Most companies still spend relatively little on AI per employee, while a small number of heavy users spend far more. The median ($16.22 per employee per month) is the better benchmark for most companies. If you spend $4,467 per employee per month or more, you're in the top 1%.
+How fast is AI spend growing?
+Among businesses tracking AI spend, token volume grew about 10.7× from October 2025 to October 2026. Per-token prices fell over the same period, so token spend grew more slowly, about 5×. But total AI budgets are still climbing, so plan for AI spend to keep growing faster than headcount.
+Is PEPM a useful metric for SaaS subscriptions or only API usage?
+PEPM covers all AI spend, subscriptions and usage alike. For seat-based subscriptions (Cursor, GitHub Copilot, ChatGPT Team), the per-seat cost is fixed, so PEPM moves with headcount. For API usage it moves with consumption, so the drivers are different.
+Don't miss these
+Ramp news
+The trillion-dollar blindspot you’re missing
+Spend management
+What drives unexpected AI token cost for businesses?
+Spend management
+How to reduce AI token costs
+“
+We piloted three other AI tools, and Stack was far and away the best. It made it easy to bring in data from our clients' existing systems. We could build skills centrally and share them across Graphite, while our accountants still review and approve every entry before it’s posted.
+”
+Chris Mossa
+CEO, Graphite Financial
+Read customer story
+“
+Claude could help me prepare an entry, but switching clients meant resetting the QuickBooks connection and giving it context all over again. The skills I’d built didn’t carry over easily, and I still had to post the entry myself.
+”
+— Jay Wilmouth
+Senior Finance and Accounting Associate, Sandbox
+Read customer story
+“
+We want it to be simple for employees to use, but we also need the right people to review each purchase. Ramp gives us a way to do both. The request moves through the process, and nothing goes through without somebody looking at it and signing off on it.
+”
+Gayle Seguin
+Law Clerk & Legal Operations, Assent
+Read customer story
+“
+Our cupcakes are handmade. Our back office doesn’t need to be. Ramp gives us the automation to run a big business without losing the personal touch that made us who we are.
+”
+Amanda Tedeschi
+Controller, Baked by Melissa
+Read customer story
+“
+I want to trust the people at our sites to buy what they need, when they need it. With everything in Ramp, they have one place to go and one set of rules to follow. And I can see how all of their spending ties back to the contracts that fund their work.
+”
+Marina Peterson
+CFO, Wu Yee Children’s Services
+Read customer story
+“
+Finance isn’t just there to keep a record of the past. Are we negotiating with a retail partner? We have a seat at that table. Looking at a brand partnership? We have a seat at that table too. That’s really the big unlock: finance can be a strategic partner across the business, while Ramp keeps day-to-day work from pulling us away.
+”
+Rachel Prescott
+CFO, Caraway
+Read customer story
+“
+I assumed I would have to choose between speed and control. What I found is that you can have both. A well-designed system takes friction out, for the finance function and for everyone else.
+”
+Justin Webster
+CFO, Denver Broncos
+Read customer story
+“
+A well-run district should not have to choose between getting work done at the school site and keeping control of the dollars behind it. We're not hiring more people to do more jobs, so we have to be smarter about the process. With Ramp, the purchase, the receipt, and the record stay together from the start.
+”
+Nick Brizeno
+Director of Purchasing, San Marcos Unified School District
+Read customer story
+Previous slide
+Next slide
+About us
+Careers
+Emerging talent
+Customers
+Help center
+Product releases
+Ramp for Agents
+Ramp Labs
+API documentation
+Versus
+Products
+Products
+Corporate cards
+Expense management
+Spend management
+Budgets
+Banking
+Travel
+Reimbursements
+Procurement
+Accounts payable
+Vendor management
+Approvals
+Security
+Trust
+Mobile app
+Ramp Sheets
+Partners
+Partners
+Accounting firms
+Private equity
+Venture capital
+System integrators
+Technology partners
+Spend and payroll partners
+Reseller partners
+Franchise partners
+Products
+Products
+Corporate cards
+Expense management
+Spend management
+Budgets
+Banking
+Travel
+Reimbursements
+Procurement
+Accounts payable
+Vendor management
+Approvals
+Security
+Trust
+Mobile app
+Ramp Sheets
+Solutions
+Solutions
+Startups
+Small business
+Mid market
+Enterprise
+Platform
+Platform
+Platform overview
+Accounting automation
+Intelligence
+Reporting
+Savings
+Integrations
+Multi-entity
+Global
+AI Spend Management
+Router
+Partners
+Partners
+Accounting firms
+Private equity
+Venture capital
+System integrators
+Technology partners
+Spend and payroll partners
+Reseller partners
+Franchise partners
+Platform
+Platform
+Platform overview
+Accounting automation
+Intelligence
+Reporting
+Savings
+Integrations
+Multi-entity
+Global
+AI Spend Management
+Router
+Free tools and resources
+Free tools and resources
+Perks and rewards
+Find an accountant
+Find a services partner
+Savings calculator
+Mission statement generator
+Charge finder
+Per diem calculator
+Mileage reimbursement calculator
+Card comparison tool
+Investor database
+Expense categorization
+Expense policy builder
+Vendor directory
+Virtual cards
+Answers Hub
+Solutions
+Solutions
+Startups
+Small business
+Mid market
+Enterprise
+Free tools and resources
+Free tools and resources
+Perks and rewards
+Find an accountant
+Find a services partner
+Savings calculator
+Mission statement generator
+Charge finder
+Per diem calculator
+Mileage reimbursement calculator
+Card comparison tool
+Investor database
+Expense categorization
+Expense policy builder
+Vendor directory
+Virtual cards
+Answers Hub
+Join the
+85,000
++ businesses
+simplifying their finances with Ramp.
+Email
+Get started for free
+LinkedIn
+X
+Facebook
+Ramp Business Corporation
+28 West 23rd Street, Floor 2
+New York, NY 10010
+Terms of Service
+Editorial Guidelines
+Privacy Policy
+Your Privacy Choices
+©
+2026
+Ramp Business Corporation. "Ramp" and the Ramp logo are registered trademarks of the company.
+Ramp Support:
++1-855-206-7283
+The Ramp Visa Corporate Card is issued in the U.S. by Celtic Bank, and to U.S. corporations operating globally by Column N.A., Member FDIC, and is subject to credit approval. The Ramp Visa Commercial Card is issued by Sutton Bank, Member FDIC. The Ramp Visa Business Card is issued by Lead Bank, Member FDIC. Each card is issued pursuant to a license from Visa USA Inc.
+Ramp Visa Business Cards are issued in Canada by Peoples Trust Company, pursuant to license by Visa* International. Visa Int./Peoples Trust Company, Licensed User. Card Balance not insured by the Canada Deposit Insurance Corporation. Ramp Business Corporation is registered as a Payment Service Provider with the Bank of Canada.
+Ramp cards are issued in the UK by Stripe Payments UK Limited, an electronic money institution authorized by the Financial Conduct Authority (firm reference number: 900461). Ramp cards are issued in the EEA by Stripe Technology Europe Limited, an electronic money institution authorized by the Central Bank of Ireland (firm reference number: C187865). Cards are issued under the Visa card scheme pursuant to a license from Visa Europe Limited.
+Visa is a registered trademark of Visa International Service Association. All other trademarks and service marks belong to their respective owners.
+Ramp Payments Corporation - NMLS 2371465
+Disclosures
+, Ramp Financing Corporation - NMLS 2431387
+Join the
+85,000
++ businesses
+simplifying their finances with Ramp.
+Email
+Get started for free
+Ramp Business Corporation
+28 West 23rd Street, Floor 2
+New York, NY 10010
+LinkedIn
+X
+Facebook
+Products
+Customers
+Partners
+Resources
+Pricing
+Sign in
+See a demo
+Get started
+Back
+Sign in
+Email
+Get started for free
+About us
+Careers
+Emerging talent
+Customers
+Help center
+Product releases
+Ramp for Agents
+Ramp Labs
+API documentation
+Versus
+Products
+Products
+Corporate cards
+Expense management
+Spend management
+Budgets
+Banking
+Travel
+Reimbursements
+Procurement
+Accounts payable
+Vendor management
+Approvals
+Security
+Trust
+Mobile app
+Ramp Sheets
+Partners
+Partners
+Accounting firms
+Private equity
+Venture capital
+System integrators
+Technology partners
+Spend and payroll partners
+Reseller partners
+Franchise partners
+Products
+Products
+Corporate cards
+Expense management
+Spend management
+Budgets
+Banking
+Travel
+Reimbursements
+Procurement
+Accounts payable
+Vendor management
+Approvals
+Security
+Trust
+Mobile app
+Ramp Sheets
+Solutions
+Solutions
+Startups
+Small business
+Mid market
+Enterprise
+Platform
+Platform
+Platform overview
+Accounting automation
+Intelligence
+Reporting
+Savings
+Integrations
+Multi-entity
+Global
+AI Spend Management
+Router
+Partners
+Partners
+Accounting firms
+Private equity
+Venture capital
+System integrators
+Technology partners
+Spend and payroll partners
+Reseller partners
+Franchise partners
+Platform
+Platform
+Platform overview
+Accounting automation
+Intelligence
+Reporting
+Savings
+Integrations
+Multi-entity
+Global
+AI Spend Management
+Router
+Free tools and resources
+Free tools and resources
+Perks and rewards
+Find an accountant
+Find a services partner
+Savings calculator
+Mission statement generator
+Charge finder
+Per diem calculator
+Mileage reimbursement calculator
+Card comparison tool
+Investor database
+Expense categorization
+Expense policy builder
+Vendor directory
+Virtual cards
+Answers Hub
+Solutions
+Solutions
+Startups
+Small business
+Mid market
+Enterprise
+Free tools and resources
+Free tools and resources
+Perks and rewards
+Find an accountant
+Find a services partner
+Savings calculator
+Mission statement generator
+Charge finder
+Per diem calculator
+Mileage reimbursement calculator
+Card comparison tool
+Investor database
+Expense categorization
+Expense policy builder
+Vendor directory
+Virtual cards
+Answers Hub
+Join the
+85,000
++ businesses
+simplifying their finances with Ramp.
+Email
+Get started for free
+LinkedIn
+X
+Facebook
+Ramp Business Corporation
+28 West 23rd Street, Floor 2
+New York, NY 10010
+Terms of Service
+Editorial Guidelines
+Privacy Policy
+Your Privacy Choices
+Manage Preferences
+©
+2026
+Ramp Business Corporation. "Ramp" and the Ramp logo are registered trademarks of the company.
+Ramp Support:
++1-855-206-7283
+The Ramp Visa Corporate Card is issued in the U.S. by Celtic Bank, and to U.S. corporations operating globally by Column N.A., Member FDIC, and is subject to credit approval. The Ramp Visa Commercial Card is issued by Sutton Bank, Member FDIC. The Ramp Visa Business Card is issued by Lead Bank, Member FDIC. Each card is issued pursuant to a license from Visa USA Inc.
+Ramp Visa Business Cards are issued in Canada by Peoples Trust Company, pursuant to license by Visa* International. Visa Int./Peoples Trust Company, Licensed User. Card Balance not insured by the Canada Deposit Insurance Corporation. Ramp Business Corporation is registered as a Payment Service Provider with the Bank of Canada.
+Ramp cards are issued in the UK by Stripe Payments UK Limited, an electronic money institution authorized by the Financial Conduct Authority (firm reference number: 900461). Ramp cards are issued in the EEA by Stripe Technology Europe Limited, an electronic money institution authorized by the Central Bank of Ireland (firm reference number: C187865). Cards are issued under the Visa card scheme pursuant to a license from Visa Europe Limited.
+Visa is a registered trademark of Visa International Service Association. All other trademarks and service marks belong to their respective owners.
+*Ramp Business Corporation is a financial technology company and is not a bank. Bank deposit services provided by First Internet Bank of Indiana, Member FDIC.
+†Investment account with portfolios managed by Moment Advisors, LLC. Investing involves risk, including possible loss of principal. Asset allocation does not guarantee profit or protect against loss. Past performance does not guarantee future results. Additional information can be found
+here
+. Securities products offered by Apex Clearing Corporation, member FINRA, SIPC. The Investment Account is not insured by the FDIC, not a deposit product, and may lose value.
+Ramp Payments Corporation - NMLS 2371465
+Disclosures
+, Ramp Financing Corporation - NMLS 2431387
+Join the
+85,000
++ businesses
+simplifying their finances with Ramp.
+Email
+Get started for free
+Ramp Business Corporation
+28 West 23rd Street, Floor 2
+New York, NY 10010
+LinkedIn
+X
+Facebook
+Sign in
+Email
+Get started for free

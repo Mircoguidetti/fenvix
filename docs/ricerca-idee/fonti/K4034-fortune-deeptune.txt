@@ -1,0 +1,171 @@
+URL: https://fortune.com/2026/03/19/andreessen-horowitz-ai-startups-deeptune-series-a/
+Scaricata: 2026-12-13 20:10 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Exclusive: Andreessen Horowitz backs Deeptune’s $43M Series A to build ‘training gyms’ for AI agents | Fortune
+Search
+Subscribe
+Home
+Latest
+Fortune 500
+Finance
+Tech
+Leadership
+Lifestyle
+Rankings
+Multimedia
+For Subscribers
+Trending
+now
+1
+Texas Gov. Greg Abbott lost his job over $4 trillion of unbuilt data centers. His new audit exposes a lot more than missing customers
+2
+Mike Rowe met data center electricians under 30 earning up to $290,000. His advice for college grads: ‘Learn to weld’
+3
+Anthropic, OpenAI employees want to build family compounds with their newfound wealth, often with $10M–$20M budgets, real estate agents say
+1
+Texas Gov. Greg Abbott lost his job over $4 trillion of unbuilt data centers. His new audit exposes a lot more than missing customers
+2
+Mike Rowe met data center electricians under 30 earning up to $290,000. His advice for college grads: ‘Learn to weld’
+3
+Anthropic, OpenAI employees want to build family compounds with their newfound wealth, often with $10M–$20M budgets, real estate agents say
+Startups & Venture
+Venture Capital
+Exclusive: Andreessen Horowitz backs Deeptune’s $43M Series A to build ‘training gyms’ for AI agents
+By
+Lily Mae Lazarus
+Lily Mae Lazarus
+Former Reporter
+By
+Lily Mae Lazarus
+Lily Mae Lazarus
+Former Reporter
+March 19, 2026, 8:00 AM ET
+Deeptune is at the forefront of the roughly $11.6 billion global reinforcement learning market.
+Courtesy of Deeptune
+Add Fortune on Google for similar content.
+Add us on Google
+Add us on Google
+AI startup Deeptune has raised a $43 million Series A to build what it calls “training gyms” for AI agents,
+Fortune
+has learned exclusively. Andreessen Horowitz led the round, joined by 776, Abstract Ventures, and Inspired Capital, with angels including OpenAI researcher Noam Brown, Mercor CEO Brendan Foody, and Applied Compute CEO Yash Patil.​
+Recommended Video
+Deeptune creates high‑fidelity
+reinforcement learning
+(RL) environments that simulate the day‑to‑day workflows of roles like accountants, customer support reps, and DevOps engineers, so AI agents can learn to navigate multi‑step tasks across popular workplace software such as Slack,
+Salesforce
+, and other ticketing, finance, and monitoring tools. “We essentially build simulations of digital work that look like the workspace of an accountant or a lawyer or a software engineer,” cofounder and CEO Tim Lupo told
+Fortune
+.
+Lupo likens today’s models to pilots who have “only ever read books or watched tutorials.” “You wouldn’t have a pilot who has only ever read books or watched tutorials fly a plane. You would put them in a flight simulator,” he said. “What we build are essentially the flight simulators for AI doing work across the economy.”​
+Deeptune’s bet reflects a
+broader shift
+in AI from training on static web‑scale data to running large‑scale reinforcement learning in synthetic and interactive environments—a direction seen in recent agentic RL work on
+tool‑use agents at Microsoft
+, and OpenAI’s
+computer‑using agent
+. The global reinforcement learning market, including tools and environments, is
+projected
+to grow from roughly $11.6 billion in 2025 to more than $90 billion by 2034, according to ResearchAndMarkets.
+“Instead of depending primarily on human-annotated data, models are learning through interaction, running rollouts, taking actions, and receiving rewards in dynamic environments that function like a playground,” Marco Mascorro, partner at Andreessen Horowitz, told
+Fortune
+. “Deeptune has built a platform that enables this shift, allowing top labs to train and evaluate these behaviors in a reliable and scalable way. Tim and the team have a deep understanding and experience working with frontier AI research labs on these problems.”
+The company says it has built hundreds of these training gyms for leading AI labs, and that its environments have already contributed to recent advances in agents’ ‘computer use’ capabilities—moving beyond simple question answering to multi‑step workflows on real software. “We were the first company to build an environment a bit over a year ago, and no one really knew if it was going to work,” Lupo told
+Fortune
+. “We now know that they work insanely well.” According to him, anything that can be distilled into an environment—“from editing a video to building an LBO in Excel”—is something AI can learn.
+That need is turning RL environments into a
+hot new infrastructure category
+, with major labs reportedly considering spending more than a billion dollars on such environments and data-labeling incumbents racing to build out their own offerings. The global reinforcement learning market, including tools and environments, is
+projected
+to grow from roughly $11.6 billion in 2025 to more than $90 billion by 2034, according to ResearchAndMarkets.
+As investors, including Marc Andreessen,
+warn
+that AI companies are ‘running out’ of high‑quality human data and studies project that public web data for training could be exhausted within the next decade. Deeptune pitches its simulated workspaces as a way to create rich, task‑specific experience for models—by having them practice inside realistic enterprise environments rather than simply scraping more of the public internet. “I think this will become the core focus of data in general: how can we create really realistic environments that look like the enterprises that [models] might be deployed into,” Lupo said.​
+The roughly 20‑person, in‑person team is based in New York and includes engineers and operators from Anthropic, Scale AI, Palantir, Hebbia, Glean, and Retool, according to the company. Lupo frames New York as a deliberate choice and a recruiting edge: “If you want to be in New York and you want to work on frontier AI or AGI, Deeptune is one of only a couple places you could join, and probably the only early stage place you could join,” he said. “The defining problem of the next five years is, how can you make models work not just in fixed exams, but in the messy, real world…that’s what we work on here.”
+Fortune Daily
+breaks the traditional barrier between audience and newsroom. The show transforms
+Fortune
+’s trusted reporting into actionable, conversational, and entertaining insights for an emerging class of business leaders.
+Watch here.
+About the Author
+By
+Lily Mae Lazarus
+Former Reporter
+Lily Mae Lazarus is a former
+Fortune
+reporter.
+See full bio
+Add Fortune on Google for similar content.
+Add us on Google
+Latest in Startups & Venture
+Most Popular
+Rankings
+100 Best Companies
+Fortune 500
+Global 500
+Fortune 500 Europe
+Most Powerful Women
+World's Most Admired Companies
+See All Rankings
+Lists Calendar
+Sections
+Finance
+Fortune Crypto
+Features
+Leadership
+Health
+Commentary
+Success
+Retail
+Mpw
+Tech
+Lifestyle
+CEO Initiative
+Asia
+Politics
+Conferences
+Europe
+Newsletters
+Personal Finance
+Environment
+Magazine
+Education
+Customer Support
+Frequently Asked Questions
+Customer Service Portal
+Privacy Policy
+Terms Of Use
+Single Issues For Purchase
+International Print
+Commercial Services
+Advertising
+Fortune Brand Studio
+Fortune Analytics
+Fortune Conferences
+Business Development
+Group Subscriptions
+About Us
+About Us
+Press Center
+Work At Fortune
+Terms And Conditions
+Site Map
+Rankings
+Sections
+Customer Support
+Commercial Services
+About Us
+Press Center
+Work At Fortune
+Terms And Conditions
+Site Map
+Recommended For You
+© 2026 Fortune Media IP Limited. All Rights Reserved. Use of this site constitutes acceptance of our
+Terms of Use
+and
+Privacy Policy
+|
+CA Notice at Collection and Privacy Notice
+|
+Do Not Sell/Share My Personal Information
+FORTUNE is a trademark of Fortune Media IP Limited, registered in the U.S. and other countries. FORTUNE may receive compensation for some links to products and services on this website. Offers may be subject to change without notice.

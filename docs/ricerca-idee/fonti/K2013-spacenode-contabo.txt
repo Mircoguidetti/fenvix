@@ -1,0 +1,240 @@
+URL: https://space-node.net/blog/contabo-vps-review-2026
+Scaricata: 2026-12-13 20:08 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Contabo VPS Review 2026: Cheap Specs, Real Tradeoffs
+Minecraft
+Discord Bots
+Rust
+Streaming
+Streaming VPS
+Playlist Hosting
+VPS
+VPS hosting
+AI agent VPS
+VPS for Minecraft bots
+Locations
+Netherlands
+Standard
+EU
+Premium
+Singapore
+New
+Roblox
+New
+Other Hosting
+Game servers
+FiveM
+Valheim
+Palworld
+Project Zomboid
+Satisfactory
+Enshrouded
+Sons of the Forest
+7 Days to Die
+DayZ
+Terraria
+Garry's Mod
+Arma Reforger
+Hytale
+Squad
+Assetto Corsa
+Windrose
+Dragonwilds
+ECO
+All hosting services
+Blog
+Contact
+Client Area
+Open main menu
+Home
+/
+Blog
+/
+Contabo VPS Review 2026: Cheap Specs, Real Tradeoffs
+Contabo VPS Review 2026: Cheap Specs, Real Tradeoffs
+Published on
+2026-04-07
+Contabo sells VPS plans with impressive numbers at low prices. We review what is real, what is not, and who should actually use them in 2026.
+Contabo is a German VPS provider with some of the most aggressively priced plans in the market. In late September 2026 their Cloud VPS 8 listed 8 vCPU cores and 24 GB RAM for €11.20 a month on a 24-month subscription, before VAT, which looks too good to pass up on paper. The question is what you are actually getting.
+Premium VPS hosting
+From
+€4.20
+/mo
+,
+Premium VPS-XS, 2GB
+·
+AMD Ryzen 9 9950X, DDR5
+See Premium VPS plans
+The Contabo Model
+Contabo runs a high-density infrastructure model. They fit as many virtual machines onto physical hardware as possible by overselling CPU and RAM allocations. The specs advertised are theoretical limits, not a guarantee of consistent access.
+This is legal and disclosed, but it means your "8 vCPU" server is sharing those cores with a dense cluster of neighbors. During peak hours, CPU contention is real and documented extensively in user communities.
+Storage is another common complaint. Despite the NVMe label on their current plans, real-world disk I/O benchmarks from Contabo servers consistently fall below what you would expect from a dedicated NVMe drive. The performance difference is noticeable in I/O-heavy workloads.
+Where Contabo Makes Sense
+For non-critical workloads where price matters more than consistency, Contabo can work:
+Staging environments and personal projects that do not need reliability guarantees
+Long-running processes that are CPU-light and I/O-light
+Bootstrapped projects testing on a minimal budget before committing to better infrastructure
+If your workload can tolerate performance variance and the occasional slow period, the pricing is genuinely attractive.
+Where Contabo Fails
+Contabo's overselling model creates problems in two areas specifically:
+Game hosting
+: Games need CPU time now, not whenever the scheduler gets around to it. Minecraft, Rust, and FiveM all tick continuously. CPU contention on a Contabo node translates directly into TPS drops, rubber-banding, and timed-out connections for players. This is reported consistently in every major game server community.
+Anything latency-sensitive
+: If your database query needs to run in under 100ms or your API needs consistent response times, Contabo's noisy-neighbor environment makes that difficult to guarantee.
+Contabo vs Actual Game Server Hosting
+The math people run when comparing Contabo to managed game hosting is usually wrong because they compare raw specs. The relevant comparison is:
+8 GB RAM reserved for your server on a shared game node at Space-Node: €7.20 a month for MC Diamond on Standard, or €13.99 for the Premium version on a Ryzen 9 9950X or 7950X
+8 vCPUs and 24 GB RAM on Contabo's Cloud VPS 8, subject to contention on an oversold node: €11.20 a month on a 24-month subscription, before VAT
+The Contabo server sounds better on paper. In practice the Contabo server tends to spike and stutter, because on an oversold node the CPU time behind those vCPUs drops at busy hours, and game workloads are particularly sensitive to that.
+Specific Use Case: Modpacks
+ATM10 and similar heavy modpacks generate consistent CPU load across ticks. This is exactly the kind of workload that suffers most on overprovisioned hardware. Users running modpacks on Contabo regularly end up either paying for their most expensive tier or abandoning the platform after a frustrating experience.
+The Bottom Line on Contabo
+Contabo is not a bad company and the pricing is real. They serve a market that needs cheap infrastructure without demanding reliability. For web apps, personal tools, and test environments: fine.
+For game servers specifically, the tradeoff is not worth it. You end up buying more Contabo to compensate for the contention, at which point you have spent more and still do not have the hardware quality you need. A dedicated game server host gives you better hardware performance and everything already configured.
+View Minecraft hosting plans
+|
+View VPS hosting
+Legal Notice
+Legal Notice & Disclaimer:
+This article constitutes an independent, factual comparative review and critical analysis for educational purposes only. Space-Node is not affiliated with, endorsed by, or sponsored by any hosting provider mentioned herein. All brand names, logos, and trademarks referenced are the registered intellectual property of their respective owners and are used solely for identification and factual reference.
+Fair Use & Review Rights:
+This review is protected commentary, comparison, and criticism. It is based on publicly available information, official pages where available, published documentation, and general hosting engineering analysis. Where hands-on testing is not explicitly stated in the article, no private benchmark or internal infrastructure access is implied. This constitutes lawful comparative review and criticism protected under fair use doctrine.
+Factual Accuracy:
+Specific plan claims are based on public information available at the time of writing. Specifications, pricing, and service features can change, so readers should verify current details on the provider's official website before purchasing. We make no false or defamatory statements; criticism is limited to documented facts, clearly labeled opinion, or general hosting guidance.
+No Consumer Confusion:
+This article makes clear that Space-Node offers distinct, independently-developed hosting infrastructure. We explicitly differentiate our services, pricing, and technical specifications. No reader could reasonably be confused about service provider identity.
+Right to Comparative Advertising:
+Space-Node reserves the right to publish factual comparative information about competing services. This is a recognized right in consumer protection law and advertising standards. Accurate comparative reviews cannot constitute trademark violation, defamation, or unfair competition.
+Limitation of Liability:
+Space-Node makes no warranty regarding third-party services reviewed. Readers are responsible for verifying information independently before purchasing. Space-Node disclaims liability for third-party service changes, outages, or policy modifications.
+Space-Node Services:
+For Space-Node's own managed hosting solutions, visit
+Minecraft hosting
+or
+VPS hosting
+.
+Premium VPS hosting
+From
+€4.20
+/mo
+,
+Premium VPS-XS, 2GB
+AMD Ryzen 9 9950X, DDR5
+Dedicated RAM, shared vCores, KVM root
+DDoS protection included
+Order in
+EU data center
+See Premium VPS plans
+Related articles
+AWS VPS Review 2026: Is EC2 Worth It for Game Servers?
+Apr 7, 2026
+DigitalOcean VPS Review 2026: Developer-First Cloud, Not a Game Server
+Apr 7, 2026
+Hetzner VPS Review 2026: Good Infrastructure, Wrong Tool for Games
+Apr 7, 2026
+Oracle Always Free VPS Review 2026: Specs, Limits, Costs
+Apr 7, 2026
+OVH VPS Review 2026: European Infrastructure at a Price
+Apr 7, 2026
+Vultr VPS Review 2026: Pricing, Specs and Alternatives
+Apr 7, 2026
+More in this topic
+Netherlands VPS With Crypto Payment: Bitcoin, Monero, Privacy
+Mar 30, 2026
+VPS Hosting Netherlands 2026: Amsterdam VPS, Routes, Prices
+Jul 24, 2026
+Root Access Freedom: What You Can Do With a VPS That Shared Hosting
+Jul 18, 2025
+Environmental Impact: What Green VPS Hosting Means in Practice
+Nov 15, 2025
+Space-Node
+Game servers in Europe (the Netherlands, Germany and France), Canada, the USA (San Jose, California), Singapore and Australia (Sydney), with NVMe storage and DDoS protection.
+Contact
+E-mail
+info@space-node.net
+KvK
+42164898
+VAT
+NL005549399B06
+Hosting Services
+Minecraft Hosting
+FiveM Hosting
+Streaming VPS
+VPS Hosting
+Singapore VPS
+AI Agent VPS
+Roblox VPS
+Web Hosting
+Rust Hosting
+Palworld Hosting
+ARK Hosting
+Valheim Hosting
+DayZ Hosting
+Discord Bot Hosting
+Garry's Mod Hosting
+Assetto Corsa Hosting
+Project Zomboid Hosting
+7 Days to Die Hosting
+Satisfactory Hosting
+The Isle Hosting
+BeamMP Hosting
+ETS2 Hosting
+Barotrauma Hosting
+Unturned Hosting
+TF2 Hosting
+SCP:SL Hosting
+CS2 Hosting
+V Rising Hosting
+Space Engineers Hosting
+Abiotic Factor Hosting
+Factorio Hosting
+Terraria Hosting
+ECO Hosting
+Squad Hosting
+Hytale Hosting
+Windrose Hosting
+Arma Reforger Hosting
+Enshrouded Hosting
+Sons of the Forest Hosting
+Dragonwilds Hosting
+All Hosting Services
+Resources
+Blog
+Modpack Hosting
+ATM10
+·
+Create
+·
+Cobblemon
+·
+Prominence 2
+·
+StoneBlock 4
+·
+RLCraft
+·
+Pixelmon
+·
+SkyFactory 5
+PaperMC Hosting
+Performance Minecraft
+BungeeCord Networks
+Backups
+About Space-Node
+Contact
+Client Area
+Company
+Terms of Service
+Privacy Policy
+Imprint
+Status
+Accepted Payment Methods
+©
+2026
+Space-Node ·
+KvK
+42164898
+·
+VAT
+NL005549399B06

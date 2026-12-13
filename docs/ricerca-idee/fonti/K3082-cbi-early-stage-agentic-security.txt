@@ -1,0 +1,377 @@
+URL: https://www.cbinsights.com/research/report/early-stage-trends-report-agentic-security-and-more-2026
+Scaricata: 2026-12-13 20:12 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Early-Stage Trends Report: Agentic Security, AI Scientists, and more - CB Insights Research
+AI tools & agents
+Apps
+Strategy Terminal
+Powerful AI-driven discovery, research and insight tools
+Browser Analyst
+Personal AI-powered insights on any web page
+Mobile app
+Instant insights, in the moment
+Agents
+Team of agents
+Put our agents to work and turn insights into action
+Features
+ChatCBI™
+Unique insight and data, plus the creativity of generative AI
+10M+ companies
+Data and insight on 10M+ companies
+1,500+ markets
+Data and insight on 1,500+ markets
+Personal briefing
+Like a team of researchers working 24/7 — just for you
+Predictive data science
+National science-backed data science on private companies
+Personalized research library
+Concise, precise visual research that drives decisions
+Integrations
+API & data feeds
+Double-verified, continually refreshed
+Snowflake
+Market intelligence accessible to AI and agents in real time
+Microsoft 365 Copilot
+Insights that live where you works
+Salesforce CRM
+Append or add CB Insights data right into Salesforce
+Developer Portal
+Rare data, real edge, right now
+A2A & MCP support
+Make your AI smarter with our data and tools
+Data
+The Business Graph
+Firmographics, revenue, funding & more
+Predictive data science
+10M+ companies
+1,500+ markets
+API & data solutions
+Developers
+API & data feeds
+Developer Portal
+A2A & MCP support
+Use cases
+Corporate strategy
+M&A
+GenAI strategy
+Innovation
+Market research & intelligence
+Venture capital
+Corporate venture capital
+Sales & biz dev
+Product strategy
+Digital & IT strategy
+Resources
+Knowledge Center
+About us
+Customer success stories
+Webinars
+New this month
+Recent product updates
+Recent research
+AI Research Hub
+Pricing
+Search
+Contact sales
+Log in
+Start free trial
+Toggle mobile menu
+AI tools & agents
+Apps
+Strategy Terminal
+Powerful AI-driven discovery, research and insight tools
+Browser Analyst
+Personal AI-powered insights on any web page
+Mobile app
+Instant insights, in the moment
+Agents
+Team of agents
+Put our agents to work and turn insights into action
+Features
+ChatCBI™
+Unique insight and data, plus the creativity of generative AI
+10M+ companies
+Data and insight on 10M+ companies
+1,500+ markets
+Data and insight on 1,500+ markets
+Personal briefing
+Like a team of researchers working 24/7 — just for you
+Predictive data science
+National science-backed data science on private companies
+Personalized research library
+Concise, precise visual research that drives decisions
+Integrations
+API & data feeds
+Double-verified, continually refreshed
+Snowflake
+Market intelligence accessible to AI and agents in real time
+Microsoft 365 Copilot
+Insights that live where you works
+Salesforce CRM
+Append or add CB Insights data right into Salesforce
+Developer Portal
+Rare data, real edge, right now
+A2A & MCP support
+Make your AI smarter with our data and tools
+Data
+The Business Graph
+Firmographics, revenue, funding & more
+Predictive data science
+10M+ companies
+1,500+ markets
+API & data solutions
+Developers
+API & data feeds
+Developer Portal
+A2A & MCP support
+Use cases
+Corporate strategy
+M&A
+GenAI strategy
+Innovation
+Market research & intelligence
+Venture capital
+Corporate venture capital
+Sales & biz dev
+Product strategy
+Digital & IT strategy
+Resources
+Learn
+Knowledge Center
+About us
+Customer success stories
+Webinars
+What's new
+New this month
+Recent product updates
+Recent research
+AI Research Hub
+Pricing
+Start free trial
+Contact sales
+Log in
+Research library
+/
+Report
+Early-Stage Trends Report: Agentic Security, AI Scientists, and more
+We used CB Insights’ proprietary data to identify the highest-potential early-stage companies that raised in the last two months, and then leveraged our predictive signals on those companies to uncover the trends shaping their momentum.
+February 23, 2026
+Already a CB Insights customer?
+Sign in
+.
+February 23, 2026
+Already a CB Insights customer?
+Sign in
+.
+Share
+Copy link
+Email
+LinkedIn
+X
+Facebook
+Early-Stage Trends Report: Agentic Security, AI Scientists, and more
+Get the full report to access comprehensive CB Insights data on early-stage activity.
+First Name
+Last Name
+Email
+Company Name
+Job Title
+Phone Number
+A new class of early-stage companies are revealing a shift in the AI landscape: as AI scales, the highest-potential startups aren’t just building more AI, they are solving the bottlenecks AI creates.
+These dynamics are most evident across 4 themes:
+Agentic AI security platforms tackling cyber threats
+AI “scientists” compressing drug-discovery timelines
+Startups pushing security and cost controls upstream in the software development process as AI coding agents scale
+Neuromorphic architectures targeting AI’s energy bottleneck
+We started with
+2,500+ early-stage deals
+in December 2025 and January 2026 and applied 3 signal-based screens to isolate
+400+ high-potential companies
+, from which we uncovered the key trends. The criteria of the cohort includes the following:
+A
+Mosaic score
+, our proprietary score for overall company health and success potential, of
+above 510
+Commercial Maturity
+between 1 (Validating) and 3 (Deploying) narrowed to companies still in the earliest stages of commercialization, from initial product development through early distribution
+The founding year of 2023 at the earliest ensured we captured only the newest entrants. The result: a shortlist of high-potential companies worth watching and the emerging trends their activity reveals.
+Download the full report to explore the early-stage themes gaining traction, surfaced through predictive signals including Mosaic (company health and success potential), Commercial Maturity (commercial readiness), and hiring insights.
+Early-Stage Trends Report: Agentic Security, AI Scientists, and more
+Get the full report to access comprehensive CB Insights data on early-stage activity.
+First Name
+Last Name
+Email
+Company Name
+Job Title
+Phone Number
+Review the full deal dataset
+Emerging tech trends to watch
+Proven founders are moving early to define agentic AI security before incumbents react
+Agentic AI security is emerging as a distinct early-stage category to address new AI-driven cyber threats and proven founders are moving to own it early. CB Insights tracked 21 startups in this space,
+10 of which are in the top 100
+(472+) by
+Mosaic management score
+, signalling company leadership’s ability to successfully execute and raise funds.
+The highest-ranked such company,
+7AI
+(799), deploys swarms of autonomous AI agents to support security operations, reflecting growing interest in applying agentic systems directly to cyber defense.
+CB Insights’ People data
+shows that founder
+Lior Div
+(previously Chairperson at
+Cybereason
+, acquired October 2025) has assembled an experienced team with operational security experience, in a category where technical complexity and operational risk are high.
+CB Insight’s hiring data on these companies reveal their strategic priorities going forward. 7AI is executing
+an aggressive nationwide enterprise sales push
+while
+Zynap
+is moving from
+product development to commercialization
+, with 44% of open positions in sales and marketing. These companies are racing to commercialize before cybersecurity markets like
+AI agent security and risk management
+(average commercial maturity score: 2.4) mature, locking in enterprise relationships and setting pricing benchmarks before incumbents build or buy their way in.
+8 of these companies also rank in the top 100 for overall Mosaic score
+, indicating strong overall company health and exit potential. Expect M&A interest from incumbent security platforms and hyperscalers as agentic security capabilities become table stakes for defending AI-driven environments.
+18 of the 21 startups
+in this cohort have M&A probability scores above an average of 21.6%, with the cohort averaging 55%.
+M&A probability scores
+reflects which companies are most likely to be acquired over the next 2 years.
+AI “scientists” emerge to compress drug discovery timelines
+AI platforms and models that automate and scale pharmaceutical and biotech R&D represent a high-potential early-stage category, with
+5 of the top 100 early-stage companies by Mosaic score
+(684+) focused on using AI to accelerate scientific discovery.
+Driving demand for these solutions is the fact that drug discovery remains constrained by long, sequential design cycles, research bottlenecks, and limited lab throughput, often stretching timelines into years before commercial impact. Startups like
+Boltz
+are addressing this bottleneck by developing foundation models for molecular structure design and optimization to accelerate drug discovery.
+Edison Scientific
+raised the largest round in the category, a $70M Seed VC at a $250M valuation, for a platform that automates research workflows from hypothesis generation to validation, targeting throughput constraints across R&D pipelines.
+While
+Commercial Maturity
+scores
+of these 8 startups remain low on average at 1.7, signaling early pilots and validation, CB Insights’ Business Relationships data suggests enterprise traction is already forming:
+Pfizer and Boltz partnered to leverage AI for drug discovery
+, providing Boltz access to proprietary data to build predictive models for chemical structures and improve small-molecule design.
+Early commercial traction in this category will surface through partnerships rather than standalone revenue, as adoption hinges on integration into real-world pharma R&D pipelines.
+Hiring is also indicative of where the space is moving.
+Outsee’s
+hiring patterns reveal strategic priorities:
+the company is recruiting target-discovery scientists
+to bridge computational and biological expertise, a sign it is moving beyond pure AI predictions into wet-lab validation of drug targets. Track these companies through
+CB Insights’ Watchlists
+to anticipate the next wave of pharma data-access partnerships.
+Startups push security and cost upstream as AI coding agents scale
+Startups offering cost, security, and reliability tooling earlier in the
+software development process
+are emerging as a high-potential early-stage category, with
+4 of the top 100 early-stage companies by management Mosaic score
+(472+) focused on managing risks AI coding agents are creating.
+As AI
+coding agents take off
+, they are accelerating code output, but also generating cost overruns and security vulnerabilities. CB Insights tracked
+10 software companies offering cost, reliability, and security management
+in development workflows. The average Mosaic score for this cohort is 666, compared to 588 for
+coding AI agents and copilots
+, suggesting that as the coding agent market becomes crowded, companies cleaning up agentic code may be positioned to capture more value in the future.
+Resolve AI
+raised the largest round in the category, a $125M Series A, for AI-driven tools that autonomously resolve incidents, perform root cause analysis, and assist coding with production context.
+Adaptive6
+raised a $28M Series A to shift FinOps responsibilities earlier into the engineering workflow, flagging potential cost waste before code is deployed to production.
+Agentic AI is collapsing the software development stack
+, merging different phases like coding and testing into unified platforms. Security, cost, and reliability tooling will be absorbed next. That makes standalone players in this category prime acquisition targets for coding agent platforms looking to fill gaps. Their average M&A probability of 33% is higher than the 21.6% baseline across all companies tracked by CB Insights
+.
+Neuromorphic computing companies emerge to address AI’s energy constraint
+Neuromorphic computing
+, which uses brain-inspired architectures to run AI more efficiently, is gaining traction as a response to AI’s escalating power requirements that strain data center capacity and electricity grids, as detailed in our
+Tech Trends 2026 report
+.
+Investor conviction is running ahead of commercial proof. The companies that raised in December —
+Unconventional AI
+($465M seed, $4.5B valuation) and
+Brain-CA Technologies
+— immediately shot to the top of the neuromorphic computing market by Mosaic score, yet neither has customer traction. The market’s average
+Commercial Maturity score
+is 3.1, ranking it in the bottom 16% of all markets tracked by CB Insights. Valuations here reflect founder pedigree and potential efficiency gains, not revenue.
+Founder signal is driving valuations. Unconventional AI’s Mosaic score of 739 was driven largely by management strength — founder
+Naveen Rao (formerly led AI at Databricks)
+ranked in the
+top 10 by Mosaic management score
+(684+) in early-stage deals over the last 2 months. CB Insights partnership data also shows
+Unconventional AI already using GPUs on Oracle’s cloud infrastructure
+, signaling early vendor dependencies that will surface in our
+Business Relationships data
+as commercialization progresses.
+As AI workloads strain power availability and data center capacity,
+large early-stage bets signal growing investor conviction
+that architectures making AI scalable within real-world energy limits will command premium valuations.
+If you aren’t already a client,
+sign
+up for a free trial
+to learn more about our platform.
+Related reports
+Research areas:
+AI
+AI Agents
+Annual Trends & Predictions
+Artificial Intelligence
+Business Relationships
+Commercial Maturity
+Company List
+Cybersecurity
+Early-stage Trends
+Enterprise Tech
+ESP
+ESP
+Funding
+GenAI
+Horizontal
+M&A Probability
+Mosaic Score
+Revenue
+Valuation
+Related research
+Related research articles
+Research Brief
+Executive Interview: Mindgard
+Research Brief
+Nvidia’s rivals are on nearly half its startup cap tables. Here’s where each one is betting.
+Research Brief
+What Amazon’s open-weight release means for AI model developers and buyers
+You might also like
+Additional recommended articles:
+Research Brief
+Executive Interview: Mindgard
+“This is like saying if I just buy a web application firewall, all my problems go away in my business.”
+Peter Garraghan, Founder and Chief Scientist, Mindgard
+Research Brief
+Nvidia’s rivals are on nearly half its startup cap tables. Here’s where each one is betting.
+AMD, Google, Qualcomm, and Samsung are each backing different parts of Nvidia's 2026 startup portfolio, and AMD has already bought one of the companies they share.
+Research Brief
+What Amazon’s open-weight release means for AI model developers and buyers
+Using CB Insights Analyst Ratings and interviews with executives, we break down the implications of Amazon's trillion-parameter Ergo launch.
+www.cbinsights.com
+info@cbinsights.com
+212 292 3148
+498 Seventh Avenue 12th floor
+New York, NY 10018
+Facebook
+Twitter
+Linkedin
+MOST POPULAR RESEARCH
+Financial Services
+Fintech 100
+State of Fintech
+State of Insurtech
+Healthcare
+Digital Health 50
+State of Digital Health
+Generative AI in Healthcare
+Industrials
+AI in the Auto Industry
+Climate Tech in 8 Charts
+Big Tech in Humanoids
+Emerging Tech
+AI 100
+Generative AI Predictions
+2024 Tech Trends
+Copyright 2026 CB Information Services, Inc. All rights reserved.

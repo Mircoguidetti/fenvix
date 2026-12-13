@@ -1,0 +1,643 @@
+URL: https://fin.ai/cx-models
+Scaricata: 2026-12-13 20:07 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Fin Apex 2.0 — The best-performing model for customer service
+Intercom
+Log in
+Contact sales
+Start free trial
+View demo
+Contact sales
+Product
+Customer Agent overview
+→
+One agent for every role
+Fin for Service
+The #1 AI agent for service
+Fin for Ecommerce
+Convert and retain shoppers
+Fin for Success
+Onboard and retain customers
+Product updates
+→
+See our recent product updates
+How Fin works
+→
+Features and capabilities
+Improves through the Fin Flywheel:
+Train
+,
+Test
+,
+Deploy
+,
+Analyze
+Operator
+Agent for your customer operations
+Channels
+→
+How your customers reach Fin
+Supports:
+Voice
+,
+Chat
+,
+Email
+,
+Social
+,
+Slack
+, and more
+Fin 4 is here
+A major step toward a fully agentic customer experience
+→
+AI Technology
+AI engine
+→
+The technology behind Fin
+Apex AI models
+Purpose-built for customer service
+API Platform
+Build on Fin's AI infrastructure
+Trust & security
+→
+Security, compliance, and privacy
+AI research blog
+→
+Inside our AI research
+Integrations
+Fin works best on Intercom
+↗
+Built natively into the Intercom Helpdesk
+Fin works on any helpdesk
+→
+Add Fin to your existing setup
+Including:
+Salesforce
+,
+Freshdesk
+,
+HubSpot
+,
+Zendesk
+, and more
+API, MCP & data integrations
+→
+Connect Fin to your tools and data
+Customers
+Meet our customers
+→
+The world's most AI forward companies run on Fin
+Fin for industries:
+Gaming
+,
+Ecommerce
+,
+Financial Services
+,
+Technology
+Fin for scale:
+Enterprise
+,
+Startups
+Resources
+Learn
+Pioneer
+↗
+Catch up on our Fin 4 announcement and all the sessions from Pioneer 2026
+Blueprint
+Guide to launching & scaling AI in customer service and sales
+Fin Academy
+↗
+Free courses and certifications
+Webinars
+↗
+Live and on-demand sessions
+Fin ideas
+Perspectives on building with AI
+AI Sentiment Report 2026
+How end users feel about AI Agents
+Support
+Help center
+↗
+Developer hub
+↗
+Deployment services
+Company
+About us
+Blog
+Careers
+Pricing
+Intercom
+↗
+The only helpdesk
+designed for the AI Agent era
+Intercom has every feature your team needs to resolve queries faster, deliver personalized service, engage proactively, and continuously improve your customer experience.
+Log in
+Contact sales
+Start free trial
+View demo
+Fin's CX Model Suite: Purpose-built for customer service
+Meet Fin Apex 2.0
+The best-performing model
+for customer service
+Try Fin Live
+Start free trial
+THE BEST-PERFORMING MODEL FOR CX
+Most
+models
+are
+built
+to
+be
+good
+at
+everything.
+Fin Apex
+is
+built
+to
+be
+exceptional
+at
+one
+thing:
+customer
+service.
+Built
+by
+our
+AI
+team
+and
+trained
+on
+millions
+of
+support
+interactions,
+Fin
+Apex
+is
+optimized
+for
+customer
+service:
+providing
+accurate
+answers,
+following
+your
+policies
+reliably,
+and
+knowing
+when
+not
+to
+answer.
+Apex 2.0
+is
+our
+most
+capable
+answer
+generation
+model
+to
+date.
+Apex
+1.0
+already
+outperformed frontier models
+on
+resolution
+rate
+and
+speed.
+Apex
+2.0
+builds
+on
+that,
+with
+8.6%
+more
+confirmed
+resolutions
+and
+16.5%
+fewer
+hallucinations
+than
+Apex
+1.0.
+Fin model suite
+Introducing the
+Fin model suite
+[
+1
+]
+Fin Apex 2.0
+[
+new
+]
+Apex 2.0 is the generative core of Fin. It takes the most relevant content retrieved and ranked by the Fin model suite, applies your configured policies, and produces a direct answer or decides the question needs a human.
+It builds on what we learned from Apex 1.0 in production, combining a stronger base model with new post-training data. The result is 8.6% more confirmed resolutions and higher answer accuracy.
+Specification
+1
+.
+1
+Grounded in your knowledge base, not general data
+1
+.
+2
+Answers directly, escalates honestly when it can't
+1
+.
+3
+Asks for clarification instead of guessing
+1
+.
+4
+Built on learnings from Apex 1.0 in production
+1
+.
+5
+8.6% more confirmed resolutions vs. Apex 1.0
+1
+.
+6
+16.5% fewer hallucinations vs. Apex 1.0
+[
+2
+]
+Fin Apex Flash 2.0
+[
+new
+]
+Apex Flash 2.0 is the next generation of Apex Flash, our lightweight version of Apex for latency-sensitive channels like Voice. It answers 24% faster and has 46% fewer hallucinations than the previous version.
+Specification
+2
+.
+1
+Built for latency-sensitive customer interactions
+2
+.
+2
+Grounded in your knowledge base, not general data
+2
+.
+3
+24% faster answers vs. Apex Flash 1.0
+2
+.
+4
+Shorter answers that suit spoken conversation
+[
+3
+]
+Fin Apex for Procedures
+[
+new
+]
+Apex for Procedures is the model behind Fin Procedures. It reasons through complex, multi-step queries, follows your business rules at each step, and decides what Fin should do next. It outperforms Sonnet 5, the best-performing frontier model we tested for this work.
+Specification
+3
+.
+1
+Reasons through complex, multi-step queries
+3
+.
+2
+Follows your rules and guidance at each step
+3
+.
+3
+15% more confirmed resolutions vs. Sonnet 5
+3
+.
+4
+37% fewer hallucinations vs. Sonnet 5
+[
+4
+]
+Fin Retrieval
+The Fin Retrieval model scans all available knowledge sources and pulls out a small set of useful information.
+Specification
+4
+.
+1
+Understand intent behind the question
+4
+.
+2
+Search across all available content sources
+4
+.
+3
+Match on semantics, not just keywords
+4
+.
+4
+Select top N most likely candidates
+[
+5
+]
+Fin Reranker
+The Fin Reranker model takes the retrieved content and scores each piece for relevance, accuracy, and usefulness in context. It then selects the final piece(s) for the LLM to use.
+Specification
+5
+.
+1
+Score relevance with respect to query
+5
+.
+2
+Evaluate context match and resolution fit
+5
+.
+3
+Downrank outdated or low-confidence sources
+5
+.
+4
+Output: final selected content for generation
+[
+6
+]
+Fin Issue Summarizer
+The Fin Issue Summarizer model detects and extracts the user's issue from conversation history. It transforms unstructured chat exchanges into clear, actionable issue summaries for downstream retrieval.
+Specification
+6
+.
+1
+Detect whether conversation contains an addressable issue
+6
+.
+2
+Extract summarized issue from multi-turn exchanges
+6
+.
+3
+Handle edge cases: greetings, feedback, and noise
+6
+.
+4
+12.5% cost reduction vs frontier LLMs
+[
+7
+]
+Fin Feedback Parser
+The Fin Feedback Parser model uses a multi-task ModernBERT architecture to interpret user responses. It classifies feedback sentiment, detects follow-up questions, and identifies conversation endings with state-of-the-art accuracy.
+Specification
+7
+.
+1
+Classify feedback type: positive, negative, or none
+7
+.
+2
+Detect follow-up questions in user messages
+7
+.
+3
+Identify when conversations have ended
+7
+.
+4
+Match LLM accuracy at a fraction of the cost
+[
+8
+]
+Fin Language Detector
+The Fin Language Detector model uses XLM RoBERTa to accurately identify the user's language across 45 supported languages. It handles real-world challenges like typos, short messages, and script mismatches.
+Specification
+8
+.
+1
+Support 45 languages with high accuracy
+8
+.
+2
+Handle spelling mistakes and short context
+8
+.
+3
+Process script mismatches (e.g., Romanized Hindi)
+8
+.
+4
+Enable intelligent language fallback logic
+[
+9
+]
+Fin Escalation Router
+The Fin Escalation Router model uses a multi-task ModernBERT architecture to decide when conversations should be handed off to human agents. It provides reasoning and cites matching business guidelines with over 98% accuracy.
+Specification
+9
+.
+1
+Decide: escalate, offer to escalate, or continue
+9
+.
+2
+Cite matching business escalation guidelines
+9
+.
+3
+Provide reasoning for escalation decisions
+9
+.
+4
+0.5s faster than LLM-based routing
+AI Team
+Built by a world-class
+team of AI experts
+02
+Building models of this quality is only possible thanks to our 50-person, world-class AI team, led by Fergal Reid, and our decade-long experience building customer service software.
+AI Group Leadership
+Fergal Reid
+Chief AI Officer
+Brian McDonnell
+Senior Director, Engineering
+Mario Kostelac
+Principal Machine Learning Engineer
+Alexey Tarasov
+Director, ML Engineering
+Fedor Parfenov
+Principal Machine Learning Scientist
+Pedro Tabacof
+Principal Machine Learning Scientist
+Molly Mahar
+Principal AI Product Designer
+Pratik Bothra
+Principal Machine Learning Engineer
+Rati Zvirawa
+Senior Director, AI Product Management
+Rob Clancy
+Principal Machine Learning Engineer
+Security
+Customer-first approach
+to data privacy and security
+Customer-first approach to data privacy and security
+05
+We have invested heavily in data privacy and security. These models are trained on deidentified data from past Fin interactions.
+The following existing customers are automatically excluded from our training process:
+Customers that have a BAA in place with us
+Customer using an EU/AU regionally hosted workspace
+Any customer that was previously granted an opt-out
+Learn more
+FAQs
+FAQs
+What is Fin Apex 2.0?
+Fin Apex 2.0 is our most capable model for customer service yet.
+Apex 2.0 is our most capable answer generation model to date. Apex 1.0 already outperformed frontier models on resolution rate and speed. Apex 2.0 builds on that, with 8.6% more confirmed resolutions and 16.5% fewer hallucinations than Apex 1.0.
+Apex Flash 2.0 is a lightweight version of Apex for latency-sensitive channels like the phone. It answers 24% faster and has 46% fewer hallucinations than the previous version.
+Apex for Procedures is a new model trained to reason through complex, multi-step queries. It outperforms Sonnet 5, the best-performing frontier model we tested for this work, on all the metrics that matter most for complex queries, including 15% more confirmed resolutions and 37% fewer major hallucinations.
+What is the Fin CX Model Suite?
+The Fin CX Model Suite is a system of nine purpose-built AI models, each handling a discrete stage of resolving a customer support query: detecting language, summarizing the issue, retrieving knowledge, reranking results, generating the final answer, reasoning through multi-step procedures, parsing feedback, and routing escalations. Unlike general-purpose LLMs, every model in the suite is trained specifically for customer service rather than broad capability.
+How does Fin decide when to answer versus escalate to a human?
+The Fin Escalation Router model uses a multi-task ModernBERT architecture to choose whether to continue, offer escalation, or escalate the conversation. It cites matching business guidelines, provides reasoning for each decision, and is 0.5 seconds faster than LLM-based routing, with over 98% accuracy.
+Is my customer data used to train Fin's models?
+Fin's models are trained on de-identified data from past Fin interactions. Customers with a BAA in place, those using an EU or AU regionally hosted workspace, or any customer previously granted an opt-out are automatically excluded from the training process.
+Who built the Fin CX Model Suite?
+The suite was built by a 50-person AI team at Fin, led by Chief AI Officer Fergal Reid, combining over a decade of customer service software experience with specialized ML expertise. The team trains purpose-built models at each stage of the pipeline, including fine-tuned smaller models like the 14B Issue Summarizer and transformer architectures like ModernBERT for feedback parsing and escalation routing.
+Get purpose built models
+for industry-leading performance
+Try Fin Live
+Start free trial
+Product
+Home
+Fin Overview
+Customer Agent
+Service role
+Ecommerce role
+Success role
+Channels
+Trust and Reliability
+Integrations
+Voice
+Procedures
+Analyze
+Train
+Testing
+Intercom helpdesk
+Fin for any helpdesk
+Fin for Salesforce
+Fin for Freshdesk
+Fin for HubSpot
+Fin for Zendesk
+Pricing
+AI Technology
+AI Engine
+Models
+API Platform
+AI Research
+Solutions
+Financial Services
+Retail and ecommerce
+Technology
+Enterprise
+Gaming
+Resources
+Customers
+Startups
+Pioneer
+Building frontier AI products
+Webinars
+Fin 4
+Built For You
+Product Updates
+Help Center
+Safety and Security
+Deployment Services
+Ideas Blog
+AI Agent Blueprint
+Learn Blog
+2026 Transformation Report
+Customer Service Glossary
+Fin in action
+View demo
+Free trial
+Contact sales
+Sign in
+Company
+About
+Careers
+Select your language
+Select your language
+English
+Français
+Español (Latinoamérica)
+Deutsch
+Português (Brasil)
+Select your language
+Select your language
+English
+Français
+Español (Latinoamérica)
+Deutsch
+Português (Brasil)
+Product
+Home
+Fin Overview
+Customer Agent
+Service role
+Ecommerce role
+Success role
+Channels
+Trust and Reliability
+Integrations
+Voice
+Procedures
+Analyze
+Testing
+Intercom helpdesk
+Fin for any helpdesk
+Fin for Salesforce
+Fin for Freshdesk
+Fin for HubSpot
+Fin for Zendesk
+Pricing
+AI Technology
+AI Engine
+Models
+API Platform
+AI Research
+Solutions
+Financial Services
+Retail and ecommerce
+Technology
+Enterprise
+Gaming
+Resources
+Customers
+Startups
+Pioneer
+Building frontier AI products
+Webinars
+Fin 4
+Built For You
+Product Updates
+Help Center
+Safety and Security
+Deployment Services
+Ideas Blog
+AI Agent Blueprint
+Learn Blog
+2026 Transformation Report
+Customer Service Glossary
+Fin in action
+View demo
+Free trial
+Contact sales
+Sign in
+Company
+About
+Careers
+Terms
+Privacy
+Security
+Your Privacy Choices

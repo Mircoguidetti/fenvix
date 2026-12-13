@@ -1,0 +1,93 @@
+URL: https://www.helpnetsecurity.com/2026/03/05/reclaim-security-26-million-funding/
+Scaricata: 2026-12-13 20:09 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Reclaim Security secures $26 million to automate cybersecurity remediation - Help Net Security
+Help Net Security newsletters
+: Daily and weekly news, cybersecurity jobs, open source projects, breaking news –
+subscribe here!
+News
+Features
+CISO
+AI
+Videos
+Product showcase
+Industry news
+Reviews
+Whitepapers
+Events
+Newsletters
+Please turn on your JavaScript for this page to function normally.
+Industry News
+March 5, 2026
+Share
+Reclaim Security secures $26 million to automate cybersecurity remediation
+Reclaim Security
+has raised $26 million in total funding, including a recent $20 million Series A round led by Acrew Capital, with participation from QP Ventures and Ibex Investors. The funding will accelerate the company’s mission to eliminate what many security leaders consider cybersecurity’s most persistent gap: remediation.
+As attacker breakout times have fallen to as little as 27 seconds, enterprises still require an average of 27 days to remediate critical exposures. Over the past decade, organizations have invested heavily in detection tools to identify vulnerabilities and misconfigurations, yet resolving them remains largely manual, slow, and operationally risky. The result is an expanding backlog of exposures that
+security teams
+identify but struggle to safely close.
+“There is a massive ‘Remediation Mirage’ in the market right now. Vendors are slapping an AI label on what is essentially just Prioritization 2.0 or faster ticket management,” says
+Barak Klinghofer
+, CEO of Reclaim Security.
+“The recent launch of Claude Code, which wiped billions from the market value of traditional security giants, is a massive wake-up call. While such tools can identify hundreds of vulnerabilities in seconds, they also hand attackers an autonomous, high-speed engine for exploit generation. We’ve seen reports of AI-orchestrated espionage campaigns where 80-90% of tactical operations were executed autonomously. In this new reality, if your ‘remediation’ strategy still ends with a human reviewing a manual Jira ticket, you aren’t just slow, you’ve lost the race.
+Reclaim is the only platform providing true Agentic Remediation. Through our PIPE engine, we’ve removed the fear of ‘breaking the business,’ allowing our AI to move from discovery to resolution in seconds. While others are perfecting the recommendation, we are perfecting the execution,” Klinghofer continued.
+Automating cybersecurity’s “last mile”
+Reclaim’s platform introduces the AI Security Engineer, an autonomous system designed not only to identify exposures but to resolve them safely and at scale.
+At the core of the platform is PIPE (Productivity Impact Prediction Engine), a simulation engine that predicts the operational and business impact of a proposed security change before it is deployed. By accurately modeling how changes impact applications, workloads, user productivity and business processes, organizations can implement remediation without risking downtime or operational disruption.
+This simulation-first approach enables organizations to:
+Prioritize exposures most likely to be exploited by attackers
+Deploy automated or semi-automated remediations safely
+Reduce remediation timelines from weeks to minutes
+Eliminate manual configuration and ticket-driven workflows, allowing security teams to focus on strategic initiatives
+Reclaim analyzes how attack techniques would traverse a specific environment, evaluates how existing defenses would respond, and predicts the operational impact of remediation before changes are deployed. By combining advanced attack path modeling with business-aware remediation, the company eliminates exploitable pathways safely and at scale. This approach enables a shift away from reactive “assume breach” strategies toward proactively removing exposure without disrupting critical business operations.
+Early enterprise customers across financial services, healthcare, government, and critical infrastructure sectors report measurable results, including 80% increase in overall threat resilience, 75% increase in ROI from existing security stack and 90% reduction in manual effort when resolving critical exposures
+“Security tools are excellent at explaining why something is risky,” said
+Mark Kraynak
+, Founding Partner at Acrew Capital. “What they don’t do is make remediation safe and practical. The real breakthrough isn’t more prioritization, it’s removing risk without breaking the business. Reclaim does exactly that, and that’s why it matters.”
+With the new funding, Reclaim plans to expand its engineering organization, deepen enterprise integrations, and accelerate go-to-market initiatives across North America and Europe.
+Share
+Featured
+news
+Microsoft rushes out emergency patch for new exploited IIS vulnerability (CVE-2026-105519)
+AI cyberattacks are getting cheaper, and security spending has to change
+Fortinet, F5 and Palo Alto Networks confirm attacks on their products
+Why CISSP matters: See the career impact
+Resources
+Download: The IT and security field guide to AI adoption
+Webinar: Closing the accountability gap in AI-assisted delivery
+Download: The IT leader’s guide to AI code sprawl
+Don't
+miss
+Microsoft rushes out emergency patch for new exploited IIS vulnerability (CVE-2026-105519)
+AI cyberattacks are getting cheaper, and security spending has to change
+Fortinet, F5 and Palo Alto Networks confirm attacks on their products
+HCP Terraform breached, HashiCorp suspends service to contain intrusion
+Attackers hit IIS servers via NemesIIS, steal keys that outlast the patch (CVE-2026-142748)
+Cybersecurity news
+HNS Daily
+Daily newsletter sent Monday-Friday
+HNS Newsletter
+Weekly newsletter sent on Mondays
+InSecure Newsletter
+Editor's choice newsletter sent twice a month
+Cybersecurity news alerts
+Periodical newsletter released for important security events and breaking news
+Cybersecurity jobs
+Weekly newsletter listing new cybersecurity job positions
+Open source
+Monthly newsletter focusing on open source cybersecurity tools
+Subscribe
+I have read and agree to the
+terms & conditions
+© Copyright 1998-2026 by
+Help Net Security
+Privacy policy
+|
+About us
+|
+Follow us
+|
+Advertise
+Follow us
+×

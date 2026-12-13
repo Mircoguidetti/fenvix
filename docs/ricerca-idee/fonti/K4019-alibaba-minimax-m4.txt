@@ -1,0 +1,131 @@
+URL: https://www.alibabacloud.com/blog/from-verifiable-interactions-to-post-training-at-scale-how-minimax-m4-scales-agentic-rl-to-millions-of-sandboxes_603853
+Scaricata: 2026-12-13 20:09 UTC
+HTTP: 200 text/html;charset=UTF-8 
+---
+From Verifiable Interactions to Post-Training at Scale: How MiniMax M4 Scales Agentic RL to Millions of Sandboxes - Alibaba Cloud Community
+Community
+Blog
+Events
+Webinars
+Tutorials
+Forum
+Blog
+Events
+Webinars
+Tutorials
+Forum
+Create Account
+Log In
+Community
+Blog
+From Verifiable Interactions to Post-Training at Scale: How MiniMax M4 Scales Agentic RL to Millions of Sandboxes
+From Verifiable Interactions to Post-Training at Scale: How MiniMax M4 Scales Agentic RL to Millions of Sandboxes
+Alibaba Cloud Community
+December 7, 2026
+1,979
+0
+This article introduces MiniMax and Alibaba Cloud's massive sandbox infrastructure for training the M4 model.
+On December 3, MiniMax released M4, a natively multimodal model with 2.74 trillion total parameters, 66 billion active parameters per token, and a context window of one million tokens.
+Large-scale reinforcement learning (RL) plays an important role in improving M4’s capabilities. According to MiniMax, this effort used compute equivalent to 20% of its pre-training compute budget. MiniMax trained specialist models across 28 domains and scenarios, then combined their capabilities into a single model to further improve coding, tool use, and long-horizon task execution.
+In coding tasks, for example, the model needs to run code, execute tests, and adjust its actions based on the feedback. Sandboxes provide isolated environments for these operations and return the results to the training system, where they are used to assess task completion and calculate rewards. As training scales up, sandbox startup speed, environment consistency, and runtime stability also have a direct impact on training efficiency.
+To address these needs, MiniMax and Alibaba Cloud worked closely together to build a task execution platform capable of supporting millions of sandboxes. MiniMax is responsible for task design and model training, while Alibaba Cloud provides sandbox environments and resource management. The collaboration focuses on secure isolation, consistent environments, and elastic resource provisioning for highly concurrent, large-scale task execution.
+The Execution Challenges of Agentic RL at Scale
+Secure isolation.
+At scale, training rewards must accurately reflect how well the model completes a task. For coding tasks, the model needs permission to modify workspace files and run commands, but it should not have access to the final scoring rules or reference answers. Otherwise, it could earn rewards without actually completing the task—a form of reward hacking. Task execution and final scoring therefore need clearly separated access permissions.
+Environment consistency and runtime stability.
+Protecting scoring rules is only part of the challenge. The execution environment must also introduce as little noise as possible into task results. Differences in dependency versions, competition for resources, or files and processes left behind by previous tasks can all cause execution errors. These issues make it difficult for the training system to determine whether a failure came from the model’s actions or the environment itself. Tasks of the same type should start from consistent conditions wherever possible, with records retained for troubleshooting.
+Low-latency startup and high-concurrency provisioning.
+Task volume also puts pressure on environment provisioning. When large numbers of rollouts—tasks that collect sequences of model actions and environmental feedback—are submitted concurrently, the platform must continuously create, allocate, and reclaim sandboxes. Even with enough total compute capacity, tasks can still queue up because of image preparation, environment initialization, file mounting, or rate limits on management APIs. Both sandbox startup speed and scheduling throughput must keep pace with the demands of Agentic RL.
+MiniMax’s Architecture for Millions of Sandboxes
+MiniMax built Vela, its sandbox management platform for training tasks, on Alibaba Cloud Container Service for Kubernetes (ACK) and Alibaba Cloud Agent Sandbox.
+Vela uses ACK to manage the sandbox lifecycle, from creation and allocation to execution and reclamation. It also centralizes permissions, networking, storage, and day-to-day operations. On top of this foundation, MiniMax developed a custom sandbox SDK based on the Sandbox Kubernetes custom resource (CR). The SDK gives Forge, MiniMax’s reinforcement learning framework, the ability to create sandboxes, execute commands, and read and write files.
+Secure Isolation: Restricting Task Permissions and Protecting Final Scoring
+Coding tasks require the model to execute commands, read and write files, and access external services. The platform must preserve these essential capabilities while restricting access to the host machine, other sandboxes, and evaluation data.
+Alibaba Cloud Agent Sandbox uses lightweight MicroVM virtualization to give MiniMax’s post-training sandboxes their own operating system kernels. This helps contain the impact of task execution on the host and other sandboxes.
+At the network layer, Alibaba Cloud Agent Sandbox provides Layer 4 and Layer 7 access controls. Allowlist and blocklist policies can be configured by IP address, port, or domain name, and selected groups of sandboxes can communicate with one another. For example, dependency installation can be limited to approved package repositories, while external network access can be restricted during offline evaluation.
+At the storage layer, isolation boundaries cover access permissions, capacity, and performance. These controls limit the data each sandbox can access and reduce the risk of unauthorized reads and writes or resource exhaustion caused by abnormal tasks.
+Alibaba Cloud’s sandboxes restrict what tasks can access. Separately, MiniMax’s training system protects the final scoring rules and reference answers, keeping them outside the task workspace. Separating execution permissions from scoring permissions reduces the risk of models earning rewards by altering scoring criteria or obtaining reference answers. This makes rewards a more reliable reflection of actual task results.
+Environment Templates: Consistent Starting Conditions and Reusable Environments
+Code compilation, command-line tasks, and desktop interaction each require different operating systems and tools. Rebuilding an environment for every task takes time and can introduce differences in dependencies and configuration, making results harder to reproduce. The platform therefore needs to support different task types while standardizing the starting conditions for tasks of the same type.
+Alibaba Cloud Agent Sandbox supports operating systems including Linux, Windows, and Android. MiniMax uses environment templates to define system images, development tools, CPU and memory allocations, and pre-start setup steps for each task type.
+For example, compilation tasks can start with a preinstalled toolchain, while desktop tasks can start with the required applications and graphical interface. Tasks of the same type then launch with the same configuration, reducing repeated setup work and environmental variation.
+Once an environment is configured, MiniMax can use the image commit capability to save filesystem changes as a new image for subsequent tasks. This reduces the overhead of repeated installation and configuration while helping keep dependency versions and software settings consistent.
+For tasks that require a full virtual machine environment or need to run Docker inside a container, Alibaba Cloud Agent Sandbox also provides KVM virtualization and Docker-in-Docker (DinD), respectively. These capabilities support execution requirements beyond standard system and software configurations.
+Environment and Storage Management: Resuming Tasks and Retaining Data
+Long-running tasks involve multiple rounds of tool calls, code execution, and result verification. Along the way, they generate dependency files, build artifacts, and logs. Whether a paused task can resume, storage can expand when needed, and files can survive instance reclamation all affect the task’s ability to continue and the reuse of work already completed.
+Resuming a paused task requires more than retaining its files. The working environment and relevant execution state must also be restored.
+Alibaba Cloud Agent Sandbox provides pause and resume capabilities, allowing MiniMax to reuse an existing working environment rather than recreate and reconfigure it. MiniMax’s training system separately retains the model context, tool-call history, and task progress. Once the sandbox resumes, the task can continue from where it left off.
+As tasks run longer, dependency installation, compilation, and accumulated logs consume more storage. Using the online expansion capabilities of Alibaba Cloud Elastic Block Storage (EBS), Alibaba Cloud Agent Sandbox automatically expands temporary storage when usage reaches a predefined threshold. This reduces the risk of tasks being interrupted by insufficient disk space.
+For files that need to be retained over the longer term, persistent storage separates data retention from the lifecycle of the compute instance. Even after an instance is reclaimed, its files remain available for result analysis or task retries. Compute resources no longer need to stay running simply to preserve data.
+High-Concurrency Provisioning: Faster Startup and Compute That Scales on Demand
+During Agentic RL training, large numbers of tasks may request sandboxes at the same time. Even when total compute capacity is sufficient, low creation throughput or slow startup can leave tasks waiting in a queue. The wide variety of images and dependencies used in RL tasks makes startup optimization more difficult.
+The platform therefore needs to support highly concurrent sandbox creation, reduce end-to-end startup latency, and scale compute supply with training demand.
+Alibaba Cloud Agent Sandbox enables MiniMax to create tens of thousands of sandbox runtimes concurrently, with end-to-end cold starts measured in seconds. Combined with multi-region deployment and ACK One’s multi-cluster management capabilities, the platform provides elastic compute capacity spanning millions of CPU cores to meet M4’s large-scale RL requirements.
+For image preparation, Alibaba Cloud Container Registry (ACR) and ACS Image Cache provide image caching at a scale of tens of millions, with any cached image mountable in under one second. Layered caching and on-demand loading reduce repeated distribution of complete images.
+At the storage layer, EBS snapshot prewarming, lazy loading, and disk performance bursting accelerate image reads and reduce preparation overhead during large-scale startup.
+Mounting an image is not the final step: the operating system and applications still need to initialize before a sandbox can execute tasks. To further reduce waiting time, Alibaba Cloud Agent Sandbox uses SandboxSet, an application-level warm pool, to prepare ready-to-use sandbox instances in advance. These instances can be allocated directly when tasks arrive.
+For environments with longer initialization times, such as Windows desktops with graphical interfaces, the platform configures warm-pool sizes and startup timeouts separately by environment type.
+Monitoring and Resilience: Diagnosing Interruptions and Scheduling Across Regions
+A task interruption does not necessarily mean the model failed.
+For example, model-generated code that keeps consuming memory until it exceeds a task’s resource limit must be treated differently from an interruption caused by a compute-node failure or a storage access error. The former can be scored according to the task rules; the latter should not be used to judge model performance solely because execution stopped. The platform therefore needs not only to detect problems, but also to provide evidence of their causes.
+Alibaba Cloud Agent Sandbox gives MiniMax visibility into sandbox status, resource consumption, and storage usage. MiniMax combines this information with tool-call records and execution logs to determine whether an interruption is related to the model’s actions, environment configuration, or an infrastructure failure.
+When an interruption is confirmed to have been caused by infrastructure, its cause should be recorded. The training rules can then determine whether the affected trajectory should be included in training and whether the task should be retried. This avoids treating platform failures as examples of model failure.
+Beyond handling interrupted tasks, the platform must also ensure that subsequent tasks can continue. Alibaba Cloud Agent Sandbox supports multi-cluster, multi-region deployment for MiniMax. If the current region cannot accept more tasks because of insufficient capacity or an infrastructure failure, the task scheduler can route new tasks to a backup region.
+Runtime monitoring supports diagnosis, decisions about how to handle collected trajectories, and task retries. Cross-region scheduling provides backup capacity for continued sampling. Together, they reduce both the distortion infrastructure failures can introduce into training signals and the disruption local failures can cause to ongoing sampling.
+Further Optimization for More Complex Tasks
+To support MiniMax’s large-scale Agentic RL workloads, Alibaba Cloud combines sandbox isolation, environment management, storage, and elastic compute into an infrastructure foundation for multi-step task execution.
+As MiniMax moves toward longer tasks, more complex environments, and larger-scale sampling, Alibaba Cloud will continue improving sandbox startup, support for heterogeneous hardware, environment reuse, elastic scheduling, and operating-system-level controls for the agent harness.
+These improvements will build on secure execution isolation and reliable environments to further increase sampling efficiency, supporting MiniMax’s ongoing model development and the expansion of its agent capabilities.
+Container Service
+Container Service for Kubernetes
+Kubernetes
+Reinforcement Learning
+ACK
+AI Training
+AI Agents
+MiniMax
+Agent Sandbox
+M4 Model
+0
+0
+0
+Share on
+Read previous post:
+Alibaba Cloud and Emaar Properties Announce Strategic Collaboration at GITEX GLOBAL 2026 to Accelerate Cloud, AI and Workplace Transformation
+Read next post:
+Alibaba's New Video Model Can Generate Up to 50% Longer Outputs
+Alibaba Cloud Community
+1,625 posts | 526 followers
+Follow
+Comments
+Post
+Alibaba Cloud Community
+1,625 posts |
+526
+followers
+Follow
+Related Products
+Container Service for Kubernetes
+Alibaba Cloud Container Service for Kubernetes is a fully managed cloud container management service that supports native Kubernetes and integrates with other Alibaba Cloud products.
+Learn More
+Container Compute Service (ACS)
+A cloud computing service that provides container compute resources that comply with the container specifications of Kubernetes
+Learn More
+ACK One
+Provides a control plane to allow users to manage Kubernetes clusters that run based on different infrastructure resources
+Learn More
+Cloud-Native Applications Management Solution
+Accelerate and secure the development, deployment, and management of containerized applications cost-effectively.
+Learn More
+More Posts
+by Alibaba Cloud Community
+See All
+Qwen-SVG: Unified Vision-Language-Audio Generation via Pure Code Representation
+From SuperAgent Design Exploration to Digital Employee Architecture in Practice
+From Architecture Diagrams to Exploded Views: Qoder Brings a Designer's Touch
+Alibaba's New Video Model Can Generate Up to 50% Longer Outputs
+Alibaba Cloud and Emaar Properties Announce Strategic Collaboration at GITEX GLOBAL 2026 to Accelerate Cloud, AI and Workplace Transformation
+AI Analysts Deployed Across 200+ Stores: Leveraging Data to Drive Better Business in the Sleep Sector
+Introducing QBot: An AI Team That Keeps Your Next Task Moving
+Qoder Forge: From Requirements to a Deliverable You Can Verify
+Qoder 0.6.1: Focus on Your Work Without Switching Modes

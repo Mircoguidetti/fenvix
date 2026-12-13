@@ -1,0 +1,190 @@
+URL: https://www.codethink.co.uk/articles/2024/cve-blog/
+Scaricata: 2026-12-13 20:10 UTC
+HTTP: 200 text/html 
+---
+The Linux kernel is a CNA - so what?
+About Us
+About Codethink
+The Software Commandments
+Environmental Policy
+Careers
+Codethink Partnerships
+Our Services
+Bare Metal Programming
+Build Engineering
+DevOps
+Embedded Systems
+Linux Kernel and BSP Services
+Long-Term Maintainability
+Delivering Trustable Software
+Our Solutions
+Codethink Trustable Reproducible Linux (CTRL OS)
+The Trustable Software Framework
+Sectors
+Heavy Equipment & Agriculture Technology
+Automotive
+Financial Services
+Medical Devices
+Content Hub
+News & Announcements
+Blog
+Case Studies
+Reports & White Papers
+Events
+Event Calendar
+CES 2026
+Contact
+About Us
+About Codethink
+The Software Commandments
+Environmental Policy
+Careers
+Codethink Partnerships
+Our Services
+Bare Metal Programming
+Build Engineering
+DevOps
+Embedded Systems
+Linux Kernel and BSP Services
+Long-Term Maintainability
+Delivering Trustable Software
+Our Solutions
+Codethink Trustable Reproducible Linux (CTRL OS)
+The Trustable Software Framework
+Sectors
+Heavy Equipment & Agriculture Technology
+Automotive
+Financial Services
+Medical Devices
+Content Hub
+News & Announcements
+Blog
+Case Studies
+Reports & White Papers
+Events
+Event Calendar
+CES 2026
+Contact
+Thu 16 May 2024
+The Linux kernel is a CNA - so what?
+By
+Laurence Urhegyi
+Linux
+Kernel
+Long Term Maintainability
+CVE
+What’s happened?
+The Linux kernel project has become its own
+CVE Numbering Authority
+(CNA) with two very notable features:
+CVE identifiers will only be assigned
+after
+a fix is already available and in a release; and
+the project will err on the side of caution, and assign CVEs to
+all fixes
+.
+This means each new kernel release will contain
+a lot
+of CVE fixes.
+So what?
+This could contribute to a significant change in behaviour for commercial software vendors.
+The kernel project has long advocated updating to the latest stable release in order to benefit from fixes, including security patches. They’re not the only ones: Google has
+analysed
+this topic and Codethink talks extensively about creating software with
+Long Term Maintainability
+baked in.
+But alas, a general shift to this mentality appears to elude us: the prevalent attitude amongst the majority of commercial software products is still very much
+“ship and forget”
+.
+Consider the typical pattern: SoC vendors base their BSP on an old and stable Linux distribution. Bespoke development occurs on top of this, and some time later, a product is released to market. By this point, the Linux version is out of date, quite likely unsupported and almost certainly vulnerable from a security perspective.
+Now, fair enough, upgrading your kernel is non-trivial: it needs to be carefully thought through, requires extensive testing, and often careful planning to ensure collaboration between different parties, especially if you have dependencies on vendor blobs or other proprietary components. Clearly, this kind of thing needs to be thought about from day one of a new project. Sadly, in practice, in a lot of cases,
+upgrading simply isn’t even planned for
+.
+And now?
+With the Linux kernel project becoming a CNA, we’ll now have a situation where every new kernel release highlights the scale of how far behind mainline these products are, and by implication how exposed to security vulnerabilities the software is.
+The result should be increased pressure on vendors to upgrade.
+With this, plus the recent surge in regulations around keeping software up to date (see the
+CRA
+, UNECE
+R155
+and
+R156
+), we may start to see a genuine movement towards software being designed to be properly maintained and updated, ie, "ship and remember" or
+Long Term Maintainability
+. Let's hope so.
+What else?
+Well, the Linux kernel is just one project. There are countless other FOSS projects which are depended on by almost all commercial projects, and they may also be interested in becoming their own CNA.
+This would further increase the visibility of the problem, and apply a renewed focus on the criticality of releasing software products with plans to upgrade built in from the start.
+If you would like to learn more about CNAs or Codethink’s Long Term Maintainability approach, reach out via
+sales@codethink.co.uk
+.
+Other Content
+What is Deadline Scheduling in Linux?
+Real-Time Performance Optimisations for Multi-Axis Robotic Systems using copper-rs
+Instantaneous CI: Reducing Development Lag Through Cicada with Local-ﬁrst Design and Caching
+Assessing the reproducibility workflow in freedesktop-sdk
+Deep Dive into Upstream RISC-V Boot Chain
+Porting an Automotive Operating System to RISC-V
+Understanding Codethink's IEC 61508 Mapping for the Eclipse Trustable Software Framework
+Resisting Hyrum's Law with Private Constructors in Python
+FOSDEM 2026
+Building on STPA: How TSF and RAFIA can uncover misbehaviours in complex software integration
+Adding big‑endian support to CVA6 RISC‑V FPGA processor
+Bringing up a new distro for the CVA6 RISC‑V FPGA processor
+Externally verifying Linux deadline scheduling with reproducible embedded Rust
+Engineering Trust: Formulating Continuous Compliance for Open Source
+Why Renting Software Is a Dangerous Game
+Linux vs. QNX in Safety-Critical Systems: A Pragmatic View
+Is Rust ready for safety related applications?
+The open projects rethinking safety culture
+RISC-V Summit Europe 2025: What to Expect from Codethink
+Cyber Resilience Act (CRA): What You Need to Know
+Podcast: Embedded Insiders with John Ellis
+To boldly big-endian where no one has big-endianded before
+How Continuous Testing Helps OEMs Navigate UNECE R155/156
+Codethink’s Insights and Highlights from FOSDEM 2025
+CES 2025 Roundup: Codethink's Highlights from Las Vegas
+FOSDEM 2025: What to Expect from Codethink
+Codethink/Arm White Paper: Arm STLs at Runtime on Linux
+Speed Up Embedded Software Testing with QEMU
+Open Source Summit Europe (OSSEU) 2024
+Watch: Real-time Scheduling Fault Simulation
+Improving systemd’s integration testing infrastructure (part 2)
+Meet the Team: Laurence Urhegyi
+A new way to develop on Linux - Part II
+Shaping the future of GNOME: GUADEC 2024
+Developing a cryptographically secure bootloader for RISC-V in Rust
+Meet the Team: Philip Martin
+Improving systemd’s integration testing infrastructure (part 1)
+A new way to develop on Linux
+RISC-V Summit Europe 2024
+Safety Frontier: A Retrospective on ELISA
+Codethink sponsors Outreachy
+GNOME OS + systemd-sysupdate
+Codethink has achieved ISO 9001:2015 accreditation
+Outreachy internship: Improving end-to-end testing for GNOME
+Lessons learnt from building a distributed system in Rust
+FOSDEM 2024
+QAnvas and QAD: Streamlining UI Testing for Embedded Systems
+Outreachy: Supporting the open source community through mentorship programmes
+Using Git LFS and fast-import together
+Testing in a Box: Streamlining Embedded Systems Testing
+SDV Europe: What Codethink has planned
+Full archive
+Get in touch to find out how Codethink can help you
+connect@codethink.co.uk
++44 161 660 9930
+Contact us
+About Us
+Our Services
+Careers
+Environmental Policy
+Privacy Policy
+Contact Us
+Certificate Number 23899-QMS-001
+ISO 9001
+Certificate Number 23899-ISMS-001
+ISO 27001
+© Codethink Ltd. 2007-2026 All rights reserved.
+Codethink Ltd. Registered in England and Wales No. 06061216.
+VAT No. GB 903 8156 33.

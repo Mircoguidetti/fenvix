@@ -1,0 +1,111 @@
+URL: https://www.databricks.com/dataaisummit/session/cache-smarter-not-harder-building-semantic-cache-gateway-lakebase-and
+Scaricata: 2026-12-13 20:13 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Cache Smarter, Not Harder: Building a Semantic Cache Gateway with Lakebase and MLflow | Databricks
+Skip to main content
+June 21–24, 2027
+/
+San Francisco + Virtual
+On Demand
+Speakers
++
+Experience
+Sponsors
+Log In
+On Demand
+Speakers
++
+Experience
+Sponsors
+June 21–24, 2027
+/
+San Francisco + Virtual
+Session
+Cache Smarter, Not Harder: Building a Semantic Cache Gateway with Lakebase and MLflow
+Overview
+Experience
+In Person
+Track
+Artificial Intelligence & Agents
+Industry
+Enterprise Technology
+Technologies
+Databricks Agents, Lakebase
+Skill Level
+Intermediate
+DOWNLOAD SESSION SLIDES
+As LLM applications move into production, redundant calls quietly drive up latency, cost, and complexity. Traditional caching falls short — exact string matches miss the majority of real-world queries where users ask the same question in different ways.In this session, we introduce semantic caching: a smarter approach that retrieves responses based on intent, not syntax. You'll learn how to build a production-ready semantic cache gateway using Lakebase and MLflow to capture paraphrased and context-aware queries. We'll walk through why exact-match caching breaks down at scale, how to design a low-latency caching layer with a FastAPI gateway on Databricks Apps, and how to incorporate conversational context for multi-turn accuracy — plus the observability and governance patterns that make it production-safe.Walk away with a deployable architecture and proven patterns to cut LLM costs by up to 80% while improving response speed and reliability.
+Talk to an expert
+Session Speakers
+IMAGE COMING SOON
+Ananya Roy
+/
+Snr Specialist Solution Architect
+Databricks
+Brian Law
+/
+Sr. Specialist Solutions Architect
+Databricks
+Full Summary
+Cutting LLM costs with semantic caching on Databricks
+Enterprises deploying AI agents at scale often see token bills spike as users repeat similar questions in many forms. Reducing redundant LLM calls yields immediate savings and faster responses, without rewriting prompts or re-architecting agents. Semantic caching addresses this by matching on meaning, not just text, and returning trusted answers directly from a cache. Teams building on the Databricks Platform can implement this pattern with Lakebase, Databricks Apps, and MLflow without adding separate infrastructure.
+The session outlines where semantic caching works, how to build it on the Databricks Platform with Lakebase, Databricks Apps, and MLflow, and the design choices that determine quality, safety, and savings.
+Why meaning-based matches outperform exact-text caches
+Exact-match caches only hit when users phrase prompts identically. Real traffic includes typos, fragments, and many ways of expressing the same intent, so exact caches miss most repeats and add infrastructure without reducing LLM spend.
+Semantic caching uses embeddings and similarity search to find prior answers that match the user's intent. New requests first check a cache, then fall back to an LLM only if no close semantic match is found. Teams see lower latency, lower cost, and more consistent answers for common intents, with no changes to agent logic.
+Implementing the cache layer with Lakebase, Databricks Apps, and MLflow
+Lakebase serves as the cache store and semantic index. It is Postgres with native pgvector support, HNSW indexing for fast approximate nearest neighbor search, OAuth integration, and Unity Catalog governance. One system therefore handles structured cache metadata, semantic search, and access control without a separate vector database.
+A Databricks Apps instance hosts a FastAPI middleware that proxies traffic:
+Exact-hash lookup runs first for the fastest path.
+Semantic similarity lookup in Lakebase runs second.
+If both miss, the request falls through to a Databricks Foundation Model API call.
+New answers and their embeddings are written back to the cache for reuse.
+Embeddings are generated with Qwen, and MLflow provides observability for evaluation, monitoring, and responsible AI workflows. In the demo, a first-time query took roughly 20,000 milliseconds, while a repeated query returned from cache in 225 milliseconds. A semantically similar reformulation hit the cache at an 84 percent match against a 0.82 threshold. A load test reported a 57 percent hit rate, translating into material savings and scale benefits.
+Design choices that determine quality, safety, and savings
+Similarity threshold. Too low increases hit rate at the risk of wrong answers, too high limits reuse. The speakers cite 0.9 to 0.92 as a common sweet spot, though use cases vary.
+Partitioning and isolation. Use a shared cache for generic questions and private, user-scoped partitions for context-specific prompts, such as account or order status, to avoid leaking answers across tenants.
+Freshness policy. Time to live matters as much as correctness. Shorter TTLs suit private, fast-changing data, while shared, non-sensitive entries can live longer. The demo used 24 hours for private entries and seven days for shared.
+Fit for purpose. Strong candidates include repetitive support bots, agentic RAG with stable answers, predictable tool routing, and text-to-SQL where outputs are deterministic. Avoid caching for highly personalized agents, time-sensitive queries, and creative generation where novelty or change is expected. If the same question should yield different answers, do not cache it.
+Building confidence into the workflow, not just the cache
+Operational rigor is essential. Track and alert on hit rates, cache misses, and failures. Consider cache warming for frequent queries. Enforce tenant isolation and governance with Unity Catalog, monitor performance with MLflow, and revisit thresholds and TTLs as usage evolves.
+A practical lever for cost and latency, when applied deliberately
+Semantic caching can be one of the fastest levers to control LLM costs and speed up responses. Using Lakebase for both structured cache data and vector search, managed by Unity Catalog and observed with MLflow, teams can implement a production-grade cache quickly and realize immediate gains, provided thresholds, isolation, and freshness are designed with care.
+Read More +
+FAQ
+[
++ expand
+this section]
+What happens if the cache returns a slightly wrong answer because the similarity threshold was too loose?
++
+x
+Lower thresholds boost hit rates but risk mismatches. Careful tuning is required, and the speakers note that 0.9 to 0.92 often balances accuracy with reuse. Monitor outcomes and adjust.
+Do I need a separate vector database to implement this pattern?
++
+x
+No. Lakebase is Postgres with native pgvector and HNSW indexing, so it handles structured cache metadata and semantic similarity search in one governed system.
+How do you prevent one user's cached answer from being served to another user?
++
+x
+Maintain a shared cache for generic questions and private, user-scoped partitions for context-specific prompts. An intelligence layer routes read and write operations to the correct partition.
+What kinds of applications should avoid semantic caching?
++
+x
+Avoid personalized agents, time-sensitive or frequently changing data queries, and creative or novelty-seeking generation. If identical inputs can legitimately yield different outputs, caching introduces risk.
+How is the cache kept fresh so users do not get stale answers?
++
+x
+Apply time-to-live policies tailored to the domain. The demo used 24 hours for private entries and seven days for shared entries, but values depend on how quickly information changes.
+Follow
+Home
+Databricks.com
+Event Terms
+Code of Conduct
+Privacy Notice
+Terms of Use
+Modern Slavery Statement
+California Privacy
+Your Privacy Choices
+© Databricks 2026. All rights reserved. Apache, Apache Spark, Spark, the Spark Logo, Apache Iceberg, Iceberg, and the Apache Iceberg logo are trademarks of the
+Apache Software Foundation
+.

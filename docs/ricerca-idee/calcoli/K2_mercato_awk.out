@@ -1,0 +1,9 @@
+A. per host: 691 GB aggiunti/host; DRAM 38372 $/host; MEXT 6988 $/host; DRAM 55.56 $/GB; MEXT 10.12 $/GB
+B. server 50% dram 60% taglio 20.0%: 2140 server/anno, 20.5 M EUR = 2.2x utile netto
+B. server 50% dram 60% taglio 37.5%: 2140 server/anno, 38.5 M EUR = 4.1x utile netto
+B. server 50% dram 75% taglio 20.0%: 2675 server/anno, 25.7 M EUR = 2.7x utile netto
+B. server 50% dram 75% taglio 37.5%: 2675 server/anno, 48.1 M EUR = 5.1x utile netto
+B. server 70% dram 60% taglio 20.0%: 2996 server/anno, 28.8 M EUR = 3.1x utile netto
+B. server 70% dram 60% taglio 37.5%: 2996 server/anno, 53.9 M EUR = 5.7x utile netto
+B. server 70% dram 75% taglio 20.0%: 3745 server/anno, 36.0 M EUR = 3.8x utile netto
+B. server 70% dram 75% taglio 37.5%: 3745 server/anno, 67.4 M EUR = 7.2x utile netto

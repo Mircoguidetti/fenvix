@@ -1,0 +1,113 @@
+URL: https://www.ertas.ai/endpoints
+Scaricata: 2026-12-13 20:09 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Trained Models for AI Agents - Ertas AI
+Skip to content
+Introducing MedErtas: open models for medical AI.
+See the release
+MedErtas
+Research
+Platform
+Enterprise
+Pricing
+Docs
+English
+Español
+简体中文
+繁體中文
+Log in
+Book a call
+MedErtas
+EN
+Log in
+Book a call
+Menu
+Custom models
+for your AI agents.
+Models trained for your production AI agents on one API, improved by continual learning.
+By invitation
+Book a call
+How the engagement works
+From agent workload
+to specialist model.
+Scope the agent workload
+We review the steps your agents repeat, their inputs and expected outputs, and your current quality, latency and cost.
+You receive:
+A defined agent workload and agreed quality bar.
+Build and evaluate
+We turn representative agent requests and expected responses into training and test sets, then evaluate the specialist against your current model.
+You receive:
+Your specialist model and workload evaluation results.
+Deploy and keep learning
+We agree how the specialist connects to your agents, where it runs and who operates it. Once live, it learns continually from your agents’ traffic: each new version trains in the background and is scored against your evaluations.
+You receive:
+A live specialist that improves with every release you approve.
+Talk to us
+Evidence from
+a defined task.
+One model, measured on one meeting-summarisation benchmark (QMSum). Your agent workloads get their own evaluation.
+99%
+lower cost than Claude Opus 5
+and 96% lower than GPT-5.6 Luna
++18%
+better after training
+ROUGE-1, same model before and after
+23×
+faster than Claude Opus 5
+and 6× faster than GPT-5.6 Luna
+Method and limitations:
+Read the paper
+Your model,
+under your control.
+Your specialist learns continually from your agents’ traffic, and you decide what it learns. You approve the training examples and every release. If a new version falls short, the current model stays in service.
+Deployment
+Ertas-managed, in your cloud or on-premise.
+Ownership
+Runs on Ertas by default. Ownership and handover come with a minimum commitment.
+Explore the trust framework
+Deployment options for enterprise teams
+The endpoint is currently invitation only, and we are developing a more streamlined version for wider access.
+Start with one
+agent workload.
+Bring one agent workflow, a few example requests and your current costs. We’ll show where a specialist model fits.
+Book a call
+How endpoint pricing works
+Applied AI research lab · Brunswick, Melbourne
+©
+2026
+Ertas AI.
+Product
+Platform
+Pricing
+On-device AI
+Use Cases
+Integrations
+Templates
+Compliance
+Resources
+Blog
+Glossary
+Base models
+Formats
+Tools
+All resources
+Compare
+Comparisons
+Company
+About
+Research
+MedErtas
+Endpoints
+Enterprise
+Contact
+Legal
+Terms
+Privacy
+Docs
+Quickstart
+Studio
+Ship on-device
+Reference
+All docs →
+Explore Ertas in AI tools

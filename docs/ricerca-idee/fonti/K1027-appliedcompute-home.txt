@@ -1,0 +1,205 @@
+URL: https://www.appliedcompute.com/
+Scaricata: 2026-12-13 20:09 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Applied Compute | The AI Cloud for Open Models: Training and Inference
+AC2 is now in private beta.
+Join the waitlist
+Book a demo
+Customers
+Platform
+Training
+Build your model factory.
+Inference
+Dedicated inference that enables continuous improvement.
+Routing
+Route every request to the right model.
+How We Partner
+News & Research
+Docs
+Join us
+Book a demo
+THE AI SUPERCLOUD FOR OPEN MODELS
+The Best AI is Built, Not Bought
+Train, inference, and continuously improve any model.
+|
+·
+Learn more
+·
+|
+"AI has long been core to how DoorDash helps merchants succeed. By encoding our quality standards directly into model training, we scaled our internal expertise and raised the bar on menu accuracy on the platform."
+Andy Fang
+Co-Founder, CTO at DoorDash
+"The training recipe was precisely tailored to our product and use case. Applied Compute's approach to dataset, environment, and harness construction gave us confidence that the model would perform well in the production setting with real users."
+Moritz Stephan
+Engineering Lead, Cognition
+"We need to know that the data we’re creating actually makes models better. Applied Compute gives our engineers everything they need for post-training and inference, with the flexibility to use our own harnesses and configurations. It’s powerful infrastructure that is developer friendly."
+Garrett Lord
+Co-Founder, CEO at Handshake
+"Applied Compute cut our Claygent inference costs by up to 47% while maintaining quality. Their team built evals, trained the router, and served it in production on AC2. Collaborating with them felt like working with a world class research and infrastructure team, and AC2 gave us the tooling to move from experiment to production in weeks."
+Jeff Barg
+Head of AI, Clay
+"Applied Compute achieving frontier capabilities on APEX Agents with just 2,000 tasks is incredible."
+Brendan Foody
+Co-Founder, Co-CEO at Mercor
+"Applied Compute's platform gives us the high-performance training infrastructure we need to run large-scale RL inside a custom legal-agent harness. Their research team brought deep expertise across training, evaluation, and task design, helping us turn our legal data into a state-of-the-art model on our Legal Agent Benchmark."
+Gabe Pereyra
+Co-Founder, President at Harvey
+"Our AI agents handle live customer conversations, so inference has to be fast and dependable. We are excited to partner with Applied Compute as we scale our own trained models in production."
+Cyrus Asgari
+Research Engineer, Decagon
+"With AC2, we’re using years of our labeled security findings to post-train models. The result is agents that understand our internal vulnerability-tracing tools, higher accuracy at a fraction of the cost, and a  sovereign model that keeps improving as our data and tools evolve."
+Drew Dennison
+Co-Founder, CTO at Semgrep
+"Scientifically reliable agents require robust benchmarks. Applied Compute helped us better understand how well our benchmarks map to practical tasks, allowing us to further improve agents on biology."
+Kenny Workman
+Co-Founder, CTO at Latch Bio
+"AI has long been core to how DoorDash helps merchants succeed. By encoding our quality standards directly into model training, we scaled our internal expertise and raised the bar on menu accuracy on the platform."
+Andy Fang
+Co-Founder, CTO at DoorDash
+"The training recipe was precisely tailored to our product and use case. Applied Compute's approach to dataset, environment, and harness construction gave us confidence that the model would perform well in the production setting with real users."
+Moritz Stephan
+Engineering Lead, Cognition
+"The training recipe was precisely tailored to our product and use case. Applied Compute's approach to dataset, environment, and harness construction gave us confidence that the model would perform well in the production setting with real users."
+Moritz Stephan
+Engineering Lead, Cognition
+“There should be as many models in the world as there are firms.”
+Satya Nadella, Chairman and CEO of Microsoft, discusses the future of enterprise AI and model ownership with our CEO, Yash Patil.
+Watch now
+|
+·
+Applied Compute Agent Cloud
+·
+|
+Built and used every day by frontier researchers
+AC2 is one unified platform to train, serve, and continuously improve models you own, with our researchers working beside your engineers.
+Route every request to the right model
+Train, serve, and improve a router for your workload. One endpoint that picks the best model for each request, at a fraction of the cost.
+Explore routers
+Decision model router
+running
+custom-router
+rtr_5c1e9a47b2d0
+astra
+Deployment
+running
+gpt-6-astra
+gpt-6-astra
+glm
+Deployment
+running
+glm-5.3-custom
+glm-5.3-custom
+nemotron
+Deployment
+running
+nemotron-3.5-lightning
+nemotron-3.5-lightning
+Train it. Serve it.
+Improve it.
+Our team of frontier lab veterans and applied research engineers help you train custom models on your data, deploy them at scale, and improve them continuously.
+|
+·
+Train
+·
+|
+Scalable
+infrastructure for better, faster, cheaper models.
+Build your model factory
+Post-train tool-using, long-horizon agents.
+Train across text, images, code, and structured data on a state-of-the-art stack using your own harness and graders.
+Optimize your models towards your evals.
+Calibrate rewards to your product KPIs and domain expertise. Inspect what your model is learning with rollout-level observability.
+Stay model-flexible.
+Train from the best available base models, then upgrade as stronger ones ship without changing your harness, data pipeline, or deployment stack.
+|
+·
+Serve
+·
+|
+Flexible,
+production grade inference in seconds
+Run inference
+Serve in the harness you trained in.
+Move from training to production with zero train-to-deployment mismatch.
+Optimize for any production workload.
+Configure deployments around the throughput, latency, and concurrency your product needs, from asynchronous agents to real-time user experiences.
+Promote checkpoints to production instantly.
+Deploy your latest model as soon as it is ready, with replicas that spin up in seconds.
+|
+·
+Improve
+·
+|
+Models
+that get better the more they are used
+Explore the AC2 platform
+Transform real usage into training data.
+Mine training data and reward signals directly from production traces to continually improve your model.
+Improve deployments with real-time training.
+Attach your production inference endpoints to a training runtime. Update deployments online as real user feedback comes in using online RL and self-distillation.
+Fearlessly roll out deployments with monitoring and observability.
+Directly run A/B tests with release candidates, and roll out production model updates frequently and with confidence.
+|
+·
+How we partner
+·
+|
+Deployed with you from day one
+Our team has pioneered RL post-training, long-horizon agents, and continual learning at frontier labs.
+Embedded
+We sit with your engineers, from co-designing the first eval, to deploying the model and beyond.
+Managed
+Your team designs and runs experiments. We manage the training, serving, and infrastructure load.
+Your data. Your model. Your edge.
+Built for the most security-conscious customers in AI, enterprise, and the public sector.
+SOC 2 Certified
+ISO 42001 Certified
+Data never leaves your perimeter
+Choose serverless or a VPC deployment based on the control you need.
+Full access and audit
+Role-based access control, audit logs on every dispatch, lifecycle automation for checkpoints, datasets, and artifacts.
+You own the intelligence
+The model is yours. You decide what trains, what deploys, and what memory is retained. Opt out of training any time.
+News and Research
+Platform
+Shift-X Router: Choose Your Own Target Models
+December 11, 2026
+ALEX NOVIELLO
+Platform
+AC2 Monitors
+December 8, 2026
+ALEXANDER WEERS, BENJI XU, SAM DENTON
+Case study
+Training a Wet Lab Protocol Reasoning Model with Benchling
+November 23, 2026
+Platform
+Shift-X Router: Choose Your Own Target Models
+December 11, 2026
+ALEX NOVIELLO
+Platform
+AC2 Monitors
+December 8, 2026
+ALEXANDER WEERS, BENJI XU, SAM DENTON
+Case study
+Training a Wet Lab Protocol Reasoning Model with Benchling
+November 23, 2026
+See all
+Company
+Careers
+Blog
+Connect
+LinkedIn
+X (Twitter)
+Company
+Careers
+Blog
+Connect
+LinkedIn
+X (Twitter)
+All rights reserved. Copyright ©
+2026
+Applied Compute
+SOC 2 Certified
+Terms of service
+Privacy policy

@@ -83,3 +83,14 @@ Schede in `temi/J1-*.md` ... `temi/J5-*.md`. Non ancora passate da gstack né da
 | J3 | rimborsi dazi USA | **cade** (decisione a Mirko) | CAPE è un CSV che l'importatore carica da solo; preparare drawback/rimborsi è riservato ai broker con licenza (19 CFR 111.1, CBP HQ H350722 del 2026 su uno strumento AI); Caspian, Flexport, Trava, Pax già lo fanno |
 | J4 | aiuti energia PMI italiane | micro imprese: **cade** sui numeri; PMI 50-1.000 MWh: regge con condizioni | art. 83 non ancora legge; micro da 10 MWh riceve ~327 €/anno; rischio sconto automatico in bolletta |
 | J5 | Fenvix contro ScaleOps | regge con condizioni (debole) | i clienti che ScaleOps non serve (piattaforme fuori da Kubernetes) se lo fanno in casa; Nitro non recuperabile da nessuno; spazio: attese corte del modello dentro il turno (15-26% del tempo acceso) |
+
+## Giro 6 (13/12, 21:06-21:20 ora italiana)
+
+Schede in `temi/K1-*.md` ... `temi/K5-*.md`. Non ancora passate da gstack né dal revisore esterno.
+| # | Candidato | Verdetto del ricercatore | Perché (in breve; prove nella scheda) |
+|---|---|---|---|
+| K1 | modelli piccoli: addestrare sugli esiti in un verticale | il "metodo diverso" **cade** (decisione a Mirko); il mercato I2 resta | Intercom, Decagon, Rossum, Shift, Musubi già addestrano sugli esiti; Palo Alto compra Applied Compute (4,5 mld $); "perché noi" non trovato |
+| K2 | memoria a livelli per hosting/KVM | regge con condizioni più strette | Google E2 e AWS T fanno overcommit con software loro (domanda provata); MEXT solo su AMD e via OEM; modo diverso: "più VM sulla RAM che hai" a provider che non trovano server (Hostinger ~30 settimane); da battere: memtierd di Intel e il kernel |
+| K3 | mercati mancanti (Atomico, PitchBook, CB Insights, Sequoia) | nuovo candidato forte da testare: provare le patch su copia del server con traffico vero, per banche | >100.000 CVE nel 2026 contro 48.000 nel 2025; nessuno prova la patch sul vero (Reclaim, Cogent, CyDeploy) |
+| K4 | Fenvix nei rollout RL dei laboratori | il segmento **cade** come mercato principale (decisione a Mirko) | RAM delle sandbox = 3,3-3,7% del costo GPU (dati Amazon Sandman); DeepSeek e Moonshot lo fanno in casa e in open source |
+| K5 | CRA: dal triage al backport delle correzioni del kernel | triage debole; backport regge con condizioni | Finite State già fa triage+VEX con agenti; il lavoro caro è il backport sui kernel dei BSP, venduto a mano (CIP 20.000 $/scheda/anno, Lynx, Wind River) |

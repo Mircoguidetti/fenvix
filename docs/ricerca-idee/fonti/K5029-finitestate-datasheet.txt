@@ -1,0 +1,208 @@
+URL: https://info.finitestate.io/hubfs/Collateral/FS-Platform-Datasheet.pdf
+Scaricata: 2026-12-13 20:09 UTC
+HTTP: 200 application/pdf 
+---
+The Finite State
+Next Generation
+Platform
+Comprehensive Software
+Risk Management for the
+Connected World
+OVERVIEW
+
+
+
+
+The Finite State Next Generation platform
+provides product security teams and artifact owners
+a comprehensive view of their risk profile at every link
+in the software supply chain. Built on a strong foundation of
+best-in-class firmware binary analysis, the Next Generation platform
+unifies data from over 120 vulnerability scanners on the market,
+correlating the analysis and distilling it into an intuitive risk score and
+easy-to-read remediation guidance for the most seamless supply chain
+risk management experience on the market.
+
+
+
+
+Connected devices comprise society’s invisible engine, powering operations
+in the world’s most critical industries, like energy, automotive manufacturing,
+and medical technology. The complexity of connected device security,
+especially in highly industrialized verticals like these, makes it impossible
+to ensure a complete understanding of risk, let alone take action on all of
+the vulnerabilities.
+
+
+This leads to numerous issues, like:
+
+• Vulnerabilities going unaddressed, either unidentified or underestimated
+
+• Vulnerabilities becoming exploits and then breaches, costing significant
+ outlays of money and time — and eroding trust
+
+• Fines for non-compliance with regulatory requirements
+
+• Derailed resource and growth plans as the business is forced to react
+       Where the Next Gen Platform Comes In
+
+       The Next Gen platform manages this complexity, arming the teams responsible
+       for product and artifact security with the key intelligence they need to take action
+       on vulnerabilities and manage the risks in their supply chain at every level, from
+       the firmware up.
+
+       The Next Gen platform looks both wide and deep for vulnerabilities —
+       correlating risk data across a breadth of scanning tools, and breaking down the
+       risk level and remediation guidance from the product view all the way down to
+       each individual artifact.
+
+
+
+
+                                                             Key Capabilities
+
+                                                         • Oview
+                                                               ur platform provides a comprehensive
+                                                                   for Product Security teams to
+                                                             organize and learn from the mountain
+                                                             of data available to them
+
+
+
+                                                         • Sthehiftbuild
+                                                                     security testing to the right of
+                                                                          cycle with flagship firmware
+                                                             binary analysis; make vulnerability
+                                                             and risk management a part of your
+Get the key intelligence needed to take                      operational cadence
+
+action on vulnerabilities and manage the
+risks at every level of your supply chain—               • Gfirmware
+                                                               ain unprecedented visibility with
+                                                                       binary analysis and
+from the firmware up.                                        vulnerability correlation with over
+                                                             120 third-party scanners
+
+
+
+                                                         • Ptherioritize remediation efforts without
+                                                                   headaches, using rigorously defined
+                                                             risk scores and dead-simple remediation
+                                                             guidance on every product and artifact
+
+
+
+                                                         • Sments
+                                                              atisfy regulatory compliance require-
+                                                                    with thorough Bill of Materials
+                                                             generation for deeper component
+                                                             documentation in software, hardware,
+                                                             and production BOMs
+Our Differentiators
+
+Firmware Binary Composition Analysis                      Software Bill of Materials
+
+Within the landscape of products providing                With our unparalleled visibility into the
+software composition analysis, we have                    components and vulnerabilities at every
+established ourselves as a leader through our             link in the supply chain, now complemented
+focus on firmware binaries. Our proprietary               by the ability to upload scans from scores of
+technology enables the owners and makers                  other providers, we are equipped to produce
+of connected devices to understand every                  the most thorough, detailed Bill of Materials
+component in the supply chain and its level               documentation for all of your assets, enabling
+of risk, down to the metal.                               easy compliance with regulatory frameworks
+                                                          for cybersecurity.
+
+Vulnerability Management
+                                                          White-Glove Service and Support
+We are the only product on the market that,
+along with our leading binary SCA capability,             We are a leading software supply chain security
+offers the ability to load in scans from over             company, a collective of security experts, and
+120 scanners, creating a comprehensive risk               a group of folks who have been in your shoes,
+profile — synthesized into an intuitive score —           working to manage supply chain risk with
+that empowers teams to prioritize and act on              inadequate tools and information overload.
+vulnerabilities quickly, building resilience and          We are here to bring that experience to bear
+stewardship into their security operations.               to support you whenever needed. You’re
+                                                          never on your own.
+
+
+
+
+An end-to-end SBOM solution, Finite State is the most comprehensive solution for generating, collecting,
+visualizing, and distributing SBOMs in your supply chain
+Key Features
+
+World-class Binary Software Composition Analysis
+Enhanced SBOM capabilities help you decompose products or assets into their many
+components for a laser-focused risk assessment.
+
+Our Next Generation platform addresses the needs of software producers and consumers
+to drive down software supply chain risk with the peace of mind they need to ship or deploy
+connected products securely.
+
+
+
+
+Intuitive Risk Score That Takes
+All Data into Account and Reflects
+Trend Over Time
+Finite State’s Next Generation Platform
+delivers an intituve, robust scoring system
+that conveys risk levels of products and
+assets at any point in time and over time
+through a straightforward numerical scale,
+backed by sophisicated risk prioritization.
+KEY FEATURES CONTINUED
+
+
+Remediation Guidance to Support Decisive Action
+The Next Generation Platform delivers advanced remediation guidance that aggregates
+and reconciles results across all scans, generated or ingested, for context-aware
+recommendations.
+
+
+
+
+Rigorous Correlation and Analysis with Third-party Scan Uploads
+Ingesting data from over 120 scanners and feeds, the Next Generation platform unifies
+all of your tooling and intelligence to help you secure your products and systems, within
+the full context of your AppSec or Product Security environment.
+                Pricing
+
+                The Next Gen platform is priced to allow flexibility and correspond closely with the value
+                we provide to each business. We offer several plan levels that, for a flat annual fee, allow
+                use of features relevant to the business, with unlimited document uploads and integrations
+                and no per-seat limits. Ensure all the important team members in your security team can
+                do their jobs with no extra investment.
+
+                We also offer a number of add-ons that can be purchased a la carte. This gives us the
+                building blocks we need to create a just-right package for every business.
+
+                For more information about our pricing, please contact us.
+
+
+
+
+                                                           About Finite State
+
+                                                           Finite State enables the teams responsible for the most
+                                                           critical connected infrastructures to protect the devices
+                                                           we rely on every day through market-leading software
+                                                           threat, vulnerability, and risk management.
+
+                                                           By analyzing every piece of information in device firmware,
+                                                           from third-party code to configuration settings, Finite State
+                                                           enables secure device manufacturing at scale. Our products
+                                                           and services integrate seamlessly into existing development
+                                                           and SecOps processes and provide actionable security metrics
+                                                           to address product and supply chain risk.
+
+
+
+
+                                                         finitestate.io
+
+
+
+
+© 2023 Finite State, Inc.
+

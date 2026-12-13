@@ -1,0 +1,164 @@
+URL: https://www.exein.io/blog/introducing-exein-ray-the-ai-agent-that-makes-firmware-security-easier
+Scaricata: 2026-12-13 20:07 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Exein Ray: the AI agent for firmware security | Exein
+Home
+Platform
+Platform
+The Exein Platform
+Exein Analyzer
+Exein Runtime
+Industries
+Industries
+Manufacturing
+Healthcare
+Industrial IoT
+Energy
+Automotive
+Semiconductor
+Robotics
+Critical Infrastructure
+Resources
+Resources
+Blog
+The Cyber Resilience Act
+Company
+Company
+About us
+Partners
+Sustainability
+Careers
+Login
+Login
+Analyzer
+Runtime
+Book a demo
+Tech
+Nov 24, 2026
+·
+3
+min read
+Introducing Exein Ray: the AI agent that makes firmware security easier
+TL;DR
+Exein Ray
+is a new AI agent inside Exein Analyzer.
+Instead of working through a long list of scan findings, teams
+ask Ray
+and get the context behind each finding, to decide what to investigate and fix first.
+Ray
+never acts on its own
+: any change waits for your approval, and people stay responsible for the decisions.
+The devices we rely on are becoming more connected, more powerful, and more essential to how the physical world works, especially in the age of AI. From industrial equipment to connected products, the software inside of them remains essential to how they operate. As a result, the people that build and maintain these devices need confidence in the security of that software.
+But knowing where to begin isn’t easy, especially when it comes to scale. The starting point is often a firmware scan, which can reveal a long list of vulnerabilities, components and potential issues. Security and product teams still need to isolate which findings matter to a particular product, what to prioritize, and how to fix them quickly.
+At Exein, our mission is to secure the connected products and intelligent systems that shape the physical world, empowering the builders to make security decisions with speed, clarity, and confidence. Securing physical AI starts with the device, and that starts with its firmware.
+Meet Exein Ray:
+a new AI agent in Exein Analyzer that helps teams turn security findings into clearer decisions about what to investigate and prioritize.
+01
+Getting started with Ray
+Ray lets teams dig into questions about their Analyzer data. Instead of working through a long list of findings, an engineer can start with the question they need answered:
+Ray brings the context behind a finding into the conversation, so it is easier to see what deserves your attention first. You remain responsible for reviewing findings and deciding what to fix; Ray helps you focus on the ones most likely to matter for your product.
+02
+Context is critical
+A severity score is useful, but it is only part of the picture. Imagine two different products, each containing the same vulnerability but different build properties. For one product that vulnerability may be critical; for the other it may be classified as low risk.
+Exein Analyzer surfaces the vulnerabilities, and Ray brings in the context behind them, grounded in the data a team already has. An engineer can ask a broad question across products, follow up on a particular finding and review the relevant results in Analyzer. The aim is to spend less effort navigating information and more attention on deciding what to do with it.
+This does not remove the need for human judgment. Ray's answers depend on the data available, and teams remain responsible for reviewing findings and deciding how to respond. When you ask Ray to change something, like renaming an object or cancelling a scan, it waits for your approval. It never acts on its own.
+03
+Supporting the teams behind secure products
+The work of securing a connected product involves different teams. Firmware engineers need to understand what a finding means for a build. Product security teams need context for prioritization. Compliance teams need evidence they can review and share.
+Ray is intended to facilitate that work by answering questions that matter to those respective teams. A major driver we’re hearing from customers is the EU Cyber Resilience Act; Ray can help by locating compliance information and relevant reports. It supports preparation; it does not establish compliance on its own. For each team, the goal is the same: make security information easier to find, understand and act on.
+04
+A practical first step
+Ray is in Beta and included in Analyzer at no extra cost. It is one step toward making security a more natural part of the way connected products are built and maintained, with an agent that removes low-value work from the engineers and security teams behind those products.
+For a closer look at how Ray works, including an example of investigating findings across products,
+read the technical blog
+.
+Turn security findings into
+clearer decisions.
+Discover Exein Ray →
+Share this resource
+EMAIL *
+First name *
+LAST name *
+Company *
+By subscribing, you agree to Exein’s
+Privacy Policy
+.
+Submit & Download
+Thank you for your interest.
+Download
+Your download will begin automatically. If it doesn’t,
+click here to download it manually
+.
+Oops! Something went wrong while submitting the form.
+Subscribe to our newsletter
+First name *
+LAST name *
+EMAIL *
+By subscribing, you agree to Exein’s
+Privacy Policy
+.
+Send
+You’re subscribed
+We’ll keep you updated with the latest from Exein.
+Oops! Something went wrong while submitting the form.
+Explore More
+Insights
+December 3, 2026
+·
+9
+min read
+The NSA's Post-Quantum Cryptography Advisory: Is Your Firmware Ready?
+Read more
+Insights
+Read more
+News & Partnerships
+December 2, 2026
+·
+4
+min read
+Exein and Marubun partner to bring Physical AI security to Japanese manufacturers
+Read more
+News & Partnerships
+Read more
+Tech
+November 24, 2026
+·
+3
+min read
+Triage Firmware Vulnerabilities Faster with  with Exein Ray
+Read more
+Tech
+Read more
+Built by you, trusted by your customers, secured by Exein
+Request a demo
+Platform
+The Exein Platform
+Exein Analyzer
+Exein Runtime
+Technology
+Pulsar
+Photon
+Company
+About us
+Partners
+Sustainability
+Careers
+Resources
+Blog
+The Cyber Resilience Act
+LinkedIn
+Instagram
+Facebook
+X/Twitter
+YouTube
+GitHub
+Code of Ethics
+Privacy Policy
+Cookie Policy
+EULA
+Service Level Agreement
+© Exein SpA · VAT IT14881441001
+No items found.
+No items found.
+No items found.

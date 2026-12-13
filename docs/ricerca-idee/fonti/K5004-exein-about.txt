@@ -1,0 +1,129 @@
+URL: https://www.exein.io/about
+Scaricata: 2026-12-13 20:07 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Our Story | Exein
+Home
+Platform
+Platform
+The Exein Platform
+Exein Analyzer
+Exein Runtime
+Industries
+Industries
+Manufacturing
+Healthcare
+Industrial IoT
+Energy
+Automotive
+Semiconductor
+Robotics
+Critical Infrastructure
+Resources
+Resources
+Blog
+The Cyber Resilience Act
+Company
+Company
+About us
+Partners
+Sustainability
+Careers
+Login
+Login
+Analyzer
+Runtime
+Book a demo
+Security for the connected world
+Discover our story, meet the people behind the work, and see how we’re shaping the future of cybersecurity.
+Learn more
+OuR MISSION
+Exein secures the AI that runs the physical world, from sensor to humanoid, with protection that lives on-device, watching and adapting without pause.
+Leaders in cybersecurity
+2018
+Founded in
+40+
+People
+450%
+YoY Growth
+1B+
+Devices protected
+at runtime
+Our story
+Building the
+immune system of digital life
+Exein is a global leader in Physical AI cybersecurity, headquartered in Rome with offices in Germany, Taiwan, and the US. Founded in 2018 by CEO Gianni Cuozzo, Exein was born from a mission to secure the rapidly expanding connected systems, where over 90% of firmware was vulnerable.
+‍
+Today, our solutions brings advanced security directly into data systems, AI agents, cloud workloads, Linux-based environments, ensuring preemptive security at runtime. Protecting over 1.5 billion devices daily across industries like industrial, automotive, and aerospace, Exein is setting the global standard for Physical AI security—building the digital immune system for a connected world.
+"Devices are no longer just connected; they're becoming intelligent. They run models, make decisions, and act in the physical world. When these systems fail or get compromised, the consequence isn't data loss, it's physical harm. As the only global player offering dedicated runtime security for Physical AI, we bridge the gap between the virtual and the material."
+Gianni Cuozzo, CEO & Founder
+Combining decades of industry
+knowledge and experience
+Meet the team
+Chief Executive OffiCer
+Gianni Cuozzo
+Chief TECHNOLOGY OffiCer
+Giovanni Alberto Falcione
+Chief FINANCIAL OffiCer
+Gerardo Gagliardo
+Chief Commercial Officer
+Gary Walshe
+Proudly backed by
+We’re backed by top-tier VCs who believe in our revolutionary vision for the future of security.
+Recognition from the Industry
+Great Place to Work (Italy)
+Certified
+Exein is certified as a Great Place to Work in Italy, based on positive employee feedback regarding credibility, respect, equity, pride,
+and cohesion.
+Embedded World Awards
+Best in Show - Security, 2023
+Received at Embedded World 2023 by Embedded Computing Design, recognizing Exein's innovation in embedded security.
+﻿Embedded Award Nominee, 2024
+Received two nominations in 2024, continuing their recognition in safety
+and security.
+Embedded Award Nominee, 2023
+Nominated for the Embedded Award in the Safety & Security category.
+Embedded Award Winner, 2026
+Exein won the Safety & Security award for its AI Compliance Tool, which automates the compliance process for the EU Cyber Resilience Act.
+VivaTech 2025 (Paris)
+Short-listed Finalist
+Innovation of the Year Award. Selected among the top 30 startups for innovation, creativity, market disruption, and scalability.
+Sifted Leaderboards
+Sifted 100 (2025)
+#22 in France and Southern Europe
+Sifted 250 (2024)
+Included in the list of Europe’s fastest-growing startups for strong
+revenue CAGR.
+Sifted 50 Southern Europe (2024)
+Recognized as one of the top 50 fastest-growing startups in
+Southern Europe.
+Interested in working with us?
+Explore our open positions, competitive benefits and work culture today.
+Explore careers
+Platform
+The Exein Platform
+Exein Analyzer
+Exein Runtime
+Technology
+Pulsar
+Photon
+Company
+About us
+Partners
+Sustainability
+Careers
+Resources
+Blog
+The Cyber Resilience Act
+LinkedIn
+Instagram
+Facebook
+X/Twitter
+YouTube
+GitHub
+Code of Ethics
+Privacy Policy
+Cookie Policy
+EULA
+Service Level Agreement
+© Exein SpA · VAT IT14881441001

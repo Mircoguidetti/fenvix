@@ -1,0 +1,136 @@
+URL: https://dealroom.co/news/133368-refibuy-raises-13-6m-to-make-product-catalogues-ai-agent-ready/
+Scaricata: 2026-12-13 20:10 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+ReFiBuy raises $13.6M to make product catalogues AI-agent ready | Dealroom News
+Product
+Reports
+Resources
+Pricing
+Login
+Book a demo
+Demo
+News
+›
+ReFiBuy raises $13.6M to make product catalogues AI-agent re…
+Fundraise
+Jun 3, 2026, 21:43 UTC
+ReFiBuy raises $13.6M to make product catalogues AI-agent ready
+What's the deal?
+ReFiBuy, a startup building what it calls an "Agentic Commerce Optimisation" platform, has raised $13.6M in an oversubscribed seed round led by NewRoad Capital Partners. Ridge Ventures, Silicon Road Ventures, Incubate Fund, and VELA Partners joined as new investors, alongside existing backers G20 Ventures, Commerce Ventures, and Knoll Ventures.
+The Raleigh, North Carolina-based company helps brands and retailers optimise their product catalogues so AI shopping agents can better interpret, recommend, and surface their products. The capital will go toward scaling its Commerce Intelligence Engine and accelerating go-to-market efforts.
+Why now?
+AI shopping agents are fast becoming a new way consumers discover and buy products. Bain & Company projects agentic commerce could reach $300B to $500B in US sales by 2030 — representing 15% to 25% of total online retail.
+The problem: most product catalogues were built for human browsing and keyword-driven search, not for how AI agents parse and rank products. As traffic from traditional search declines, brands face a double bind — a new discovery channel is rising while the old one erodes.
+ReFiBuy's platform evaluates how shopping agents interpret each SKU, generates expanded product context for conversational discovery, enriches catalogues with optimised data, syncs updates across commerce endpoints, and monitors performance over time.
+"This Seed round represents both the strong interest from the investment community in Agentic Commerce and solidifies our leadership position in the space," said Scot Wingo, chief executive officer and co-founder of ReFiBuy.
+What could go wrong?
+Agentic commerce is still nascent. The Bain projections are ambitious, and how quickly consumers actually shift purchasing behaviour toward AI agents remains uncertain. ReFiBuy is also entering a space where larger players — from e-commerce platforms to search giants — could build competing optimisation tools as the market matures.
+There's also an inherent chicken-and-egg challenge: brands need to invest in catalogue optimisation before agentic commerce reaches scale, betting that the payoff will come.
+The signal:
+Product data is becoming critical infrastructure in commerce. Just as SEO spawned an entire industry around making content visible to search engines, agentic commerce optimisation could create a parallel ecosystem for AI-driven discovery.
+"Product data is becoming the most important infrastructure layer in commerce, and ReFiBuy is building it," said Stefan Sterns, partner at NewRoad Capital Partners.
+The oversubscribed round suggests investors see this shift as inevitable, even if the timeline is uncertain. For brands and retailers, the message is clear: optimise for AI agents now or risk invisibility in the next era of online shopping.
+Read more:
+pr-inside.com
+Knowledge graph
+Companies and investors this story names, and Dealroom research on the same subject.
+In this story
+ReFiBuy
+$15M raised
+·
+Signal 57
+→
+Marketing
+→
+Funding, companies and investors in this sector.
+Go deeper
+Generative engine optimization startups: funding and exits in 2026
+Seven AI search visibility (GEO/AEO) startups mapped by job — optimise, measure, serve — with funding, announ…
+Agentic Payments Market Map 2026
+A living market map of 30 companies that let AI agents pay, organized as Upshift listed them: wallets the age…
+Deal multiples
+→
+EV/revenue on comparable rounds, by sector, region and year.
+Intelligence for tech ecosystems
+Want direct live access?
+The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+Explore Platform
+Premium Access
+Source deals, spot trends, measure an ecosystem.
+API
+The same graph, inside your own systems.
+MCP server
+Dealroom in Claude, Cursor and VS Code.
+Live
+defence tech · Europe
+HQ Europe
+Series A+
+H
+Helsing
+Munich
+95
+Q
+Quantum Systems
+Munich
+91
+T
+Tekever
+Lisbon
+88
+2,431 companies
+Export CSV ↓
+just founded · AI agents
+Founded <30d
+Has team
+S
+Stealth
+ex-DeepMind
+Day 6
+S
+Stealth
+ex-Stripe
+Day 11
+S
+Stealth
+ex-Revolut
+Day 19
+184 this week
+Set alert ⚡
+climate tech · Series B+
+Stage B+
+Europe
+1
+1KOMMA5°
+Hamburg
+93
+E
+Enpal
+Berlin
+90
+A
+Aira
+Stockholm
+87
+1,908 companies
+Export CSV ↓
+More top stories
+15h ago
+Chart of the day: UK startups raised $33.2B in 2026, more than France and Germany combined
+2d ago
+Avere lands $820M to back once-weekly oral psoriasis drug
+Yesterday
+OpenAI opens Shanghai unit to build AI hardware supply chain
+We use cookies for analytics and marketing, only with your consent. You can choose per category. See our
+cookie policy
+.
+Strictly necessary
+Security and remembering your choice. Always on.
+Analytics
+Google Analytics, to see how the site is used.
+Marketing
+HubSpot, to recognise returning visitors and link visits to our contact records.
+Save choices
+Reject all
+Choose
+Accept all

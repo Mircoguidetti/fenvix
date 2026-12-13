@@ -1,0 +1,20 @@
+URL: https://ffnews.com/news/new-data-europe-has-more-tech-founders-than-ever-but-fewer-early-stage-rounds-142b6289
+Scaricata: 2026-12-13 20:07 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+FF News - The Fintech News Network
+Published Wednesday 18th November 2026 · Press release and insight approved by
+Lauren Towner
+State of European Tech 2026: Record 40,000 New Founders Amidst Shrinking Early-Stage Funding
+At a Glance
+Atomico's 2026 report shows a record 40,000 new European startups and $81B in total investment, but warns that early-stage funding has dropped 30% as capital concentrates in larger rounds.
+New Founders 2026:
+40,000
+Total Investment:
+$81 billion
+Early Funding Change:
+30% decrease since 2021
+AI Investment:
+$20 billion
+Ecosystem Value:
+$4.4 trillion

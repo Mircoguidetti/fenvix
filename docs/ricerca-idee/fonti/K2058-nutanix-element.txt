@@ -1,0 +1,325 @@
+URL: https://www.nutanix.com/press-releases/2026/nutanix-element-enterprise-grade-virtualization
+Scaricata: 2026-12-13 20:10 UTC
+HTTP: 200 text/html;charset=utf-8 
+---
+Nutanix Unveils Nutanix Element to Make Enterprise-Grade Virtualization Accessible to Every Small Business
+Support
+Services
+Contact Us
+English
+Deutschland (Deutsch)
+España (Español)
+France (Français)
+Italia (Italiano)
+English
+日本 (日本語)
+Latinoamérica (Español)
+Brasil (Português)
+台灣 (繁體中文)
+United Kingdom (English)
+Australia (English)
+Asia Pacific (English)
+대한민국(KR)
+Go to Section
+What We Do
+Agentic AI
+Products
+Products
+Nutanix Cloud Platform
+Nutanix Central
+Nutanix Central
+Prism
+Nutanix Cloud Infrastructure
+Nutanix Cloud Infrastructure
+AOS Storage
+AHV Virtualization
+Nutanix Disaster Recovery
+Nutanix Flow
+Nutanix Cloud Clusters (NC2)
+Nutanix Government Cloud Clusters (GC2)
+NCI with External Storage
+Nutanix Database Service
+Nutanix Database Service
+Nutanix Database Service (NDB) on Public Cloud
+Nutanix Enterprise AI
+Nutanix Kubernetes® Platform
+Nutanix Kubernetes® Platform
+Nutanix Data Services for Kubernetes
+Cloud Native AOS
+Multicloud Kubernetes
+Nutanix Cloud Manager
+Nutanix Cloud Manager
+Intelligent Operations
+Self-Service
+Cost Governance
+Security Central
+Nutanix Unified Storage
+Nutanix Unified Storage
+Files Storage
+Objects Storage
+Volumes Block Storage
+Nutanix Data Lens
+For Deployment Success
+Nutanix Move
+Hardware Platforms
+Software Options
+Community Edition
+Sizer Configuration Estimator
+X-Ray Performance & Reliability Tests
+LCM Full-stack Update Manager
+Insights Support Automation
+A Leader: Highest in Execution
+A Leader: Highest in Execution
+2026 Gartner® Magic Quadrant™ for Server Virtualization Platforms
+Read the Report
+Solutions
+Solutions
+Key Solutions
+Agentic AI
+Unified Platform
+VMware Alternative
+Kubernetes Platform
+Supply Chain Resilience
+Cloud
+Business Continuity & Disaster Recovery
+Business-Critical Apps
+Cloud Native
+Sovereign Cloud
+Edge (& ROBO)
+Hybrid Multicloud
+Migrate Applications to Cloud
+Private Cloud
+Security
+Sustainability & IT
+Databases
+Database-as-a-Service
+End-User Computing (VDI and DaaS)
+Citrix
+End-User Computing
+Applications
+AI / ML
+Solutions Architecture Documentation
+3x a Leader
+3x a Leader
+2026 Gartner® Magic Quadrant™ for Distributed Hybrid Infrastructure
+Get the Report
+Industries
+Industries
+Featured Industries
+Financial Services
+Government and Education
+Healthcare
+Retail
+All Industries
+Automotive
+Education
+Federal Government
+Financial Services
+Healthcare
+Legal
+Manufacturing
+Media and Entertainment
+Pharmaceuticals and Life Sciences
+Retail
+Service Providers
+State and Local Government
+3x a Leader
+3x a Leader
+2026 Gartner® Magic Quadrant™ for Distributed Hybrid Infrastructure
+Get the Report
+Partners
+Partners
+Partner Network
+Find a Partner
+Technology Alliances
+System Integrators
+OEM Partnerships
+Consulting Partners
+Training Providers
+Reseller Partners
+Service Providers
+Not Yet a Partner?
+Become a Partner
+Already a Partner?
+Login
+Request Portal Access
+XPAND Demand Center
+Uncertain about virtualization vendors? Partner with us.
+December 30, 2024
+Get Started Now
+Resources
+Resources
+Read
+Blog
+Business Value
+Resources Library
+Analyst Reports
+Customer Stories
+Glossary
+How to
+The Forecast
+Executive Focus
+Newsroom
+Tech Center
+Hybrid Multicloud Hub
+Watch
+On-Demand Webinars
+Videos
+Attend
+Events and Webinars
+Training
+Certifications
+Bootcamp
+Connect
+Support & Services
+Partner Portal
+Community
+Developer Portal
+Executive Briefing Experience
+Nutanix User Group
+Contact Us
+Get Started
+Community Edition
+Test Drive
+Get a Demo
+Get instant hands-on experience with no set-up or downloads
+November 12, 2024
+Take a Test Drive
+Test Drive
+Search
+Press Releases
+Nutanix Unveils Nutanix Element to Make Enterprise-Grade Virtualization Accessible to Every Small Business
+Solution designed to enable companies with smaller tech footprints to modernize IT with simplified deployment and management, greater flexibility, and more predictable costs.
+December 3, 2026 6:00 am
+NEWS SUMMARY
+Nutanix today announced Nutanix Element, a solution engineered specifically for customers with smaller technology environments. The solution brings enterprise-grade Nutanix Cloud Infrastructure (NCI) and AHV virtualization to smaller IT environments with local management, scaling up to four physical nodes, with flexible licensing for one to a maximum of 200 cores -– allowing customers to pay only for the exact capacity they need.
+The solution is expected to be available globally in early calendar 2027 for both hyperconverged and compute only with external storage deployment choices.
+WHY IT MATTERS
+Eliminates Compromises:
+Provides an alternative to business owners from oversized infrastructure stacks or less-established providers with limited support capabilities.
+Protects Storage Investments:
+Modernizes IT and minimizes unnecessary replacement, cost, and disruption by allowing organizations to continue using existing infrastructure spend.
+Right-Sized Simplicity:
+Designed to deliver enterprise-class reliability that’s easy to manage and deploy, with greater flexibility and predictable costs for smaller environments.
+Simplified IT Operations:
+Reduces operational complexity and supports more cost-effective IT operations for businesses with lean IT teams by providing simpler infrastructure management.
+Partner Business Growth:
+Expected to create new partner opportunities to deliver migration, implementation, and support services.
+Nutanix:
+Press Releases, Years
+December 3, 2026
+San Jose, Calif. – Dec. 3, 2026
+–
+Nutanix
+(NASDAQ:
+NTNX
+), a hybrid cloud leader and AI platform company, today announced Nutanix Element, which brings the mature Nutanix AHV hypervisor and award winning Nutanix Cloud Infrastructure (NCI) to businesses with smaller technology environments with enterprise-class quality and reliability.
+Business owners running critical applications need reliable, high-performance infrastructure without the complexity or cost of platforms designed for much larger environments. Yet these customers have often been left to choose between broader infrastructure stacks that exceed their requirements, hard to purchase fixed-size solutions, and less-established virtualization providers with limited track records, support capabilities, and ecosystem maturity. Nutanix Element is designed to offer organizations a right-sized solution that combines enterprise-class virtualization and infrastructure flexibility with the simplicity and economics smaller environments require.
+Nutanix Element is designed to support deployment choice and help business owners simplify their IT infrastructure. Nutanix Element will be available in two options – customers can choose the hyperconverged infrastructure option for greater simplicity, or the compute-only option for use alongside external storage. Either way, businesses will get the power of the AHV hypervisor for secure, resilient, enterprise-class virtualization. The two options are designed to provide customers greater flexibility to leverage existing investments and minimize unnecessary infrastructure replacement, cost, and disruption.
+For Nutanix partners, this offering creates new opportunities to grow their virtualization business with a wider range of customers, while leveraging their expertise and trusted customer relationships to deliver value throughout the customer lifecycle. By helping customers modernize while retaining the choice to simplify their infrastructure and operations through adoption of hyperconverged architectures, or continuing to use existing storage arrays, Nutanix partners can deliver greater customer value while creating opportunities for migration, implementation, and support services.
+“Companies with smaller tech footprints shouldn’t have to choose between infrastructure that is more complex than they need, or options that require compromises in reliability, support or flexibility,” said
+Luke Congdon, vice president, Product Management, Nutanix.
+“With Nutanix Element, we’re offering these customers a proven, enterprise-grade virtualization option that fits their needs today.”
+Enterprise-Class Virtualization for Business Owners
+Features Nutanix Element customers will benefit from include:
+VM Operations:
+Live migration for virtual machine (VM) mobility without downtime, GPU support, extensive APIs for automation, and a robust back-up ecosystem.
+Resource Management:
+Acropolis Dynamic Scheduler (ADS) for automated hotspot remediation, High Availability (HA) for VM restarts, and memory overcommit.
+Platform Security:
+TPM and vTPM 2.0, encryption, industry STIGs and standards including ISO, SOC 2 and 3, CSA STAR, Common Criteria, FIPS, and more.
+Networking:
+vSwitch for multilayer virtual switch to connect and manage network traffic between VMs.
+External Storage:
+Support for enterprise storage arrays from Dell, Everpure, Lenovo, and NetApp.
+Nutanix Element is expected to be available as full-stack NCI SKUs and compute only NCI-C SKUs.
+Nutanix Element is expected to be available in a hyperconverged HCI format to offer customers a simple way to deploy and manage compute and storage together in a single platform. Additionally, the solution is expected to be available to support disaggregated storage with AHV-virtualized x86 servers and supported external storage arrays.
+Nutanix Element is planned to support external storage systems supported by Nutanix. These include enterprise storage array systems from Dell, Everpure, Lenovo, and NetApp, plus more as they are added by Nutanix.
+Nutanix Element will provide customers with flexible  licensing for one to a maximum of 200 cores – allowing customers to pay only for the exact capacity they need. The solution is expected to be able to be managed locally and scale up to four physical nodes.
+Deployment and first line of support for Nutanix Element are expected to be available through Nutanix partners, helping business owners to continue working with the trusted advisors they already rely on for technology guidance and support. Nutanix plans to provide support to the partners in addressing complex situations.
+Ecosystem Commentary
+SMB customers want enterprise-class reliability, but they also need solutions that align with the scale and economics of their businesses. Nutanix Element brings those priorities together while enabling trusted channel partners to remain closely involved throughout the customer lifecycle.
+Sebastian Skock
+Director Data Center & Software at Bechtle, one of Europe’s leading IT system integrators and service providers and a Nutanix Premier Partner
+Nutanix Element gives mid-market and SMB business owners a proven enterprise hypervisor with local management and predictable costs. The ability for customers to reuse existing hardware investment in conjunction with the market leading AHV hypervisor is game changing. This enables us to build long-term trusted relationships while supporting migration, implementation, and support for our customers.
+Rob Sims
+Chief Technologist, CDW UK, a leading Solutions and Services Provider in the UK and Nutanix Premier Partner
+Modernizing infrastructure shouldn’t mean investing in more technology than you need or walking away from investments you’ve already made. Cisco and Nutanix share a commitment to giving customers greater choice in how they modernize their IT environments without unnecessary cost, complexity or disruption. Nutanix Element extends that opportunity to businesses with smaller IT environments, where the economics and simplicity of infrastructure are particularly important. Through Cisco’s extensive channel ecosystem, we can bring the benefits of our collaboration with Nutanix to customers of all sizes.
+Jeremy Foster
+Senior Vice President and General Manager, Compute and AI Solutions, Cisco
+Infrastructure modernization is no longer a challenge exclusive to large enterprises. Korean businesses of all sizes are increasingly seeking simpler and more flexible alternatives to their existing virtualization environments. With Nutanix Element, KOLON BENIT and its partners are better positioned to respond quickly to this demand by offering solutions that align with customers’ current operating models while providing the flexibility to scale with their future plans. KOLON BENIT views Nutanix Element as a key growth driver for expanding its SMB and broad channel business in Korea, and we are committed to working closely with Nutanix to expand our market reach.
+Sang-moon Choi
+Vice President, Head of ITD Business Division, KOLON BENIT
+As Europe’s longest-standing Nutanix partner, we have seen first-hand how licensing and partner network changes have reshaped our business. Many SMB customers were suddenly left without a trusted advisor or a predictable path forward. Resellers are a critical component of the value chain for SMBs worldwide, and customers still expect enterprise-grade data center solutions from them. Nutanix Element is the answer we’ve needed. It lets us deliver first-class solutions with transparent, predictable economics. It also lets us remain the trusted partner our customers rely on, whatever changes in the market.
+Nils Herbig
+Strategic Alliance Manager at Kramer & Crew, Nutanix Premier Partner in Germany
+Customers need simpler, more flexible paths to modernize infrastructure and maximize the value of every technology investment. Lenovo ThinkSystem servers and storage and ThinkAgile HCI Series with Nutanix deliver customer choice, predictable economics, and enterprise-class capabilities at the pace and scale that is right for their business.
+Stuart McRae
+Executive Director, Lenovo’s Enterprise Storage, Software, and Solutions Offering Group
+Our clients are looking for a simpler, more practical path to modernize virtualization without unnecessary complexity or expense. This new Nutanix Element offering gives us another compelling, enterprise-grade solution optimized for smaller data center environments, combining affordability, external storage flexibility, and the reliability they expect from Nutanix.
+Dan Molina
+President & CTO, Nth Generation
+As a Nutanix Authorized Distributor, Savex plays a critical role in helping more businesses access enterprise technology. Nutanix Element gives our reseller partners a focused way to deliver enterprise-grade virtualization to smaller environments, with packaging and deployment choices aligned to each customer’s needs. This combination of enterprise capability and practical flexibility can help more of India’s growing businesses modernize with confidence.
+Raunak Jagasia
+President, Business Development & Corporate Strategy, Savex Technologies
+Nutanix continues to demonstrate its commitment to innovation. The introduction of Nutanix Element is a welcome development, enabling us to bring the benefits of modern infrastructure to a broader range of customers, with solutions tailored to their individual needs and ambitions.
+Rhys Lawson
+Solution Sales Director, Softcat (UK)
+For me, technology choice is ultimately about customer choice. Nutanix Element gives us another strong option for building flexible, economically viable data center architectures. Its proven capabilities across AHV, Prism, and AOS, combined with its recognition as a Leader by Gartner, give our customers the confidence to evolve their infrastructure without compromising on reliability or operational continuity.
+Joachim Schmitz
+Field CTO, SVA System Vertrieb Alexander GmbH
+Small- and mid-sized companies also run business-critical applications, and today many of them are rethinking their virtualization strategy. Nutanix Element gives them access to enterprise-grade virtualization tailored to their actual needs, while preserving their existing storage investments. As a Nutanix Premier Partner, WeAreProject serves as a trusted advisor to its customers, assessing their needs and existing infrastructure to identify the right modernization path and supporting them throughout the entire journey, from assessment and migration through to ongoing support and managed services. This end-to-end approach provides long-term operational continuity, predictable costs, and the reassurance of working with a trusted local partner.
+Emilio Mazzucconi
+Presales Director at WeAreProject, one of Italy’s leading systems integrators
+Analyst Commentary
+Not every virtualization customer needs a private cloud. Smaller organizations need reliable infrastructure without the operational and economic commitments of a larger platform. Nutanix Element recognizes that distinction by supporting existing storage investments and offering licensing flexibility beyond annual subscriptions. For customers evaluating their virtualization strategy, the ability to align infrastructure, commercial terms, and their existing operating model is a meaningful consideration.
+Keith Townsend
+Founder, The CTO Advisor
+Availability
+Nutanix Element is expected to be available globally in early calendar 2027.
+Frequently Asked Questions
+What is Nutanix Element?
+Nutanix Element is a new Nutanix solution engineered specifically for customers with smaller technology environments. The solution is expected to bring enterprise-grade Nutanix Cloud Infrastructure and AHV virtualization to smaller IT environments with local management, scaling up to four physical nodes with flexible licensing for one to a maximum of 200 cores -– allowing customers to pay only for the exact capacity they need.
+When will the solution be available?
+Nutanix Element is expected to be available globally in early calendar 2027.
+About Nutanix
+Nutanix is a hybrid cloud leader and AI platform company, offering organizations a unified infrastructure software platform to safely run applications, data, and AI anywhere. Trusted by customers worldwide, Nutanix empowers more than 50% of the Global 2000 to innovate faster with AI, while modernizing infrastructure, simplifying operations, and controlling costs. Learn more at
+www.nutanix.com
+or follow us on social media.
+©2026 Nutanix, Inc. All rights reserved. Nutanix, the Nutanix logo and all Nutanix product and service names mentioned are registered trademarks or trademarks of Nutanix, Inc. in the United States and other countries. All other brand names mentioned are for identification purposes only and may be the trademarks of their respective holder(s).This content may contain express and implied forward-looking statements, including but not limited to statements regarding our plans and expectations relating to new product features and technology under development, the capabilities of such product features and technology, and our plans to release product features and technology. Such statements are not historical facts and are instead based on our current expectations, estimates and beliefs, including statements about Nutanix Element, such as our expectations regarding its global availability in early calendar 2027, technical capabilities, deployment formats, compatibility with external enterprise storage systems like Dell, Everpure, Lenovo and NetApp, and partner-led deployment and first-line support. The accuracy of such statements involves risks and uncertainties and depends upon future events, including those that may be beyond our control, and actual results may differ materially and adversely from those anticipated or implied by such statements, including, among others: failure to develop, or unexpected difficulties, delays or disruptions in developing, releasing or distributing, new products, services, product features or technology in a timely or cost-effective basis. Any forward-looking statements included speak only as of the date hereof and, except as required by law, we assume no obligation to update or otherwise revise any such forward-looking statements to reflect subsequent events or circumstances. Certain products and features or functionalities described herein remain in varying stages of development and will be offered on a when-and-if-available basis. The development, release, and timing of any such products, features or functionalities are subject to change. Nutanix will not have any liability for any failure to deliver or delay in the delivery of any such products, features or functionalities. Any future product or product feature information is intended to outline general product directions, and is not a commitment, promise, or legal obligation for Nutanix to deliver any functionality. This information should not be used when making a purchasing decision. Certain collaborations, offerings, and related activities described herein remain subject to ongoing development efforts and, where applicable, related commercial arrangements among the parties.
+Media Contact:
+Ken Lotich
+pr@nutanix.com
+What We Do
+Solutions
+Products
+Resources
+Our Customers
+Tech Terms
+Company
+Careers
+Global Offices
+Leadership
+Newsroom
+Investor Relations
+Social Responsibility
+Trust
+Support
+Support Portal Login
+Contact Support
+Product Support
+Contact Us
+Partner Login
+Blog
+The Forecast
+Developer Portal
+Executive Focus
+Events
+Webinars on Demand
+© Nutanix 2026
+Terms of Use
+Privacy Statement
+Do Not Sell or Share My Personal Information
+Terms of Use
+Privacy Statement
+Do Not Sell or Share My Personal Information

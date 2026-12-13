@@ -1,0 +1,18 @@
+conto                                                                             modo1 (div) modo2 (frazione) fonte
+Palo Alto: vulnerabilita' trovate in un mese (maggio 2026) vs mese tipico               15.00            15.00 K3021
+Mozilla: bug Firefox corretti ad aprile 2026 vs media mensile 2025                      19.67            19.67 K3021
+Mozilla: aprile vs marzo 2026                                                            5.57             5.57 K3021
+Bank of America: persone sulle patch (3000 interne + 1000 contractor) vs 3000            1.33             1.33 K3054/K3055
+CVE pubblicati: 2026 (fino a nov) vs 2025 intero                                         2.08             2.08 K3038 (Bressers) / K3035 (Cogent, 'more than 48,000')
+MotherDuck: query agenti vs umani (mese)                                                29.00            29.00 K3024
+MotherDuck: righe lette mediana umano vs agente                                         28.57            28.57 K3024
+MotherDuck: pausa tra query umano vs agente (s)                                         15.00            15.00 K3024
+Revefi: dashboard Cortex prima settimana produzione vs test ($/settimana)               20.00            20.00 K3030
+BCG (via PYMNTS): costo migrazione crittografica affrettata vs ordinata (mld $)          2.08             2.08 K3060
+Tunguz: affitto GPU B200 set 2026 vs set 2025 ($/ora)                                    1.84             1.84 K3016
+Atomico: investimenti Europa 2026 vs 2025 (mld $)                                        1.62             1.62 K3002
+
+NVD ottobre 2025 implicito da 'about four times' (K3023): 4375.0 | modo2: 4375
+Microsoft nov 2025 implicito da 1200/20 (K3038): 60.0 | modo2: 60.0
+BofA quota contractor sul totale: 25.0 % | modo2: 25.0 %
+BCG: costo evitabile con migrazione ordinata (mld $): 13 | modo2: 13

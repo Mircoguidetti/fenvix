@@ -1,0 +1,290 @@
+URL: https://www.assolombarda.it/servizi/industria-innovazione-e-qualita/informazioni/cyber-resilience-act-un-anno-alla-piena-applicazione-cosa-cambia-per-i-prodotti-digitali-e-quale-procedura-scegliere
+Scaricata: 2026-12-13 20:08 UTC
+HTTP: 200 text/html;charset=utf-8 
+---
+Cyber Resilience Act: un anno alla piena applicazione. Cosa cambia per i prodotti digitali e quale procedura scegliere —
+close
+Fai una ricerca e premi invio
+Puoi perfezionare la ricerca usando questi criteri:
+Cercare una corrispondenza esatta
+Metti una parola o una frase tra virgolette. Ad esempio: "progetti di ricerca".
+Forzare la presenza di tutti i termini cercati
+Metti il simbolo + tra ciascun termine della ricerca. Ad esempio: bando + innovazione.
+Escludere parole dalla ricerca
+Usa il simbolo - davanti a una parola da escludere. Ad esempio: bandi -pnrr.
+Operatore jolly: *
+Verranno identificate tutte le parole che iniziano con la parola indicata prima dell'operatore asterisco. Ad esempio: band* PNRR
+EN
+Lavora
+con noi
+Accedi
+Chi siamo
+Le imprese
+Servizi
+Media
+Contatti
+Come Associarsi
+×
+Chi siamo
+in evidenza
+Convenzioni
+Startup Desk
+Tutti i servizi
+L'Associazione siamo Noi
+Aziende familiari
+Scopri Assolombarda
+La Storia
+Imprese associate
+Statuto e regolamenti
+Bilancio
+Assemblee
+Dove siamo
+Il palazzo Assolombarda
+Governance
+Organi
+Sede di Lodi
+Sede di Monza e Brianza
+Sede di Pavia
+Gruppi e Sezioni
+Zone
+Piccola Industria
+Gruppo Giovani Imprenditori
+Gruppi Tecnici
+Cerca imprese
+Che impresa sei?
+Start up
+Piccola impresa
+Media impresa
+Grande impresa
+Le filiere
+Agroalimentare
+Attrattività
+Automotive
+Difesa e Space Economy
+Largo consumo
+Longevity e Silver economy
+Energy Sustainable Global Chain
+Spazio costruito
+Servizi
+Dedicato a te
+Scopri l'Associazione
+Scopri i tool su misura per te
+Scopri le opportunità di Bancopass
+Scopri Assolombarda Servizi
+Per le imprese
+Servizi
+Desk
+Newsletter
+Tutte le convenzioni
+Appuntamenti
+Scadenze
+Multimedia
+Video
+Video incontri informativi
+Social
+Centro studi
+Cosa fa il centro studi
+Produce e diffonde informazioni e dati volti a supportare la competitività delle imprese.
+Analisi Periodiche
+Osservatorio Assolombarda Agenzie per il Lavoro...
+Smart working in numeri (edizione 2026)
+Indagine retributiva Assolombarda - 2026
+I numeri per le Risorse Umane - 2026...
+La domanda di lavoro e di competenze a Monza nel...
+La domanda di lavoro e di competenze nel...
+Ricerche e Approfondimenti
+Scelti per voi
+La Commissione Europea prevede una crescita di...
+Previsioni 2024 a confronto: crescita di PIL...
+Global Risk Report 2024 (World Economic Forum)...
+Media
+Ultimi aggiornamenti
+Emirati Arabi Uniti, Assolombarda porta il modello italiano dell’Intelligenza Artificiale industriale a GITEX Global a Dubai con il progetto forgIA
+Assolombarda apre la propria sede negli EAU: è la prima associazione imprenditoriale italiana riconosciuta nel Golfo
+Cambiano le regole della competizione: le imprese brianzole alla prova dell’intelligenza artificiale, mercati internazionali e demografia
+Area Stampa
+Comunicati Stampa
+Dichiarazioni
+Interviste
+Presidente
+Notizie dall'associazione
+Video
+Genio & Impresa
+Salta ai contenuti.
+|
+Salta alla navigazione
+Info
+Chi siamo
+Le imprese
+Servizi
+Media
+Contatti
+Come Associarsi
+Lavora con noi
+English
+Cyber Resilience Act: un anno alla piena applicazione. Cosa cambia per i prodotti digitali e quale procedura scegliere
+Home
+Servizi
+Industria, innovazione e qualità
+Informazioni
+Cyber Resilience Act: un anno alla piena applicazione. Cosa cambia per i prodotti digitali e quale procedura scegliere
+Industria, innovazione e qualità
+Industria Innovazione e Qualità
+Informazioni
+Documenti
+Monografie
+Appuntamenti
+Direttiva NIS2
+Scomplicalo - Podcast
+Dall'11 dicembre 2027 i prodotti con elementi digitali dovranno rispettare i requisiti di cibersicurezza del CRA: alle imprese resta un anno per prepararsi e scegliere la procedura di conformità.
+Manca un anno alla piena applicazione del Regolamento (UE) 2024/2847 – Cyber Resilience Act (CRA). Dall'
+11 dicembre 2027
+tutti i prodotti hardware e software con elementi digitali immessi sul mercato europeo dovranno rispettarne i requisiti di cibersicurezza: dai dispositivi IoT ai sistemi operativi, fino al software venduto come prodotto. Fanno parte del prodotto anche i servizi cloud senza i quali non potrebbe svolgere le sue funzioni. Il regolamento è in vigore dal 10 dicembre 2024 e alcune sue parti si applicano già.
+Il fabbricante è responsabile della sicurezza del prodotto lungo tutto il ciclo di vita. Deve progettarlo e svilupparlo in base ai rischi, gestirne le vulnerabilità per l'intero periodo di assistenza (di norma almeno 5 anni) e dimostrarne la conformità prima di apporre la marcatura CE.
+Le scadenze
+11 giugno 2026
+–
+già applicabile
+: norme sulla notifica degli organismi di valutazione della conformità.
+11 settembre 2026
+–
+già applicabile
+: obblighi di segnalazione delle vulnerabilità attivamente sfruttate e degli incidenti gravi (art. 14).
+11 dicembre 2026
+–
+oggi
+: termine entro cui gli Stati membri si adoperano per avere nell'Unione un numero sufficiente di organismi notificati (art. 35).
+11 dicembre 2027
+–
+tra un anno
+: piena applicazione del regolamento, con marcatura CE e dichiarazione di conformità obbligatorie.
+Quale procedura per quale prodotto
+La procedura per dimostrare la conformità dipende dalla classe del prodotto (art. 32). La maggior parte dei prodotti è “ordinaria” e può essere valutata direttamente dal fabbricante. Per le categorie a rischio più elevato, elencate negli Allegati III e IV, serve in genere una valutazione di terza parte.
+Prodotti ordinari
+: autovalutazione del fabbricante (Modulo A).
+Prodotti importanti di Classe I
+(es. sistemi operativi, router, gestori di password): Modulo A solo se si applicano integralmente le norme armonizzate o strumenti equivalenti. Altrimenti serve un organismo notificato, con i Moduli B + C o il Modulo H.
+Prodotti importanti di Classe II
+(es. firewall, ipervisori): valutazione sempre di terza parte, con i Moduli B + C, il Modulo H o una certificazione europea di livello almeno «sostanziale».
+Prodotti critici
+(es. smart card, elementi sicuri, moduli di sicurezza hardware): certificazione europea se imposta da un atto delegato della Commissione. In mancanza dell'atto si segue la procedura della Classe II.
+Il software libero e open source di Classe I o II può usare il Modulo A, se rende pubblica la documentazione tecnica.
+Cosa cambia per le imprese
+Valutazione dei rischi di cibersicurezza obbligatoria e documentata.
+Requisiti essenziali di prodotto (Allegato I, Parte I): ad esempio nessuna vulnerabilità sfruttabile nota, configurazione sicura di default, aggiornamenti di sicurezza, protezione e minimizzazione dei dati.
+Processi di gestione delle vulnerabilità (Allegato I, Parte II): distinta base del software (SBOM), politica di divulgazione coordinata, aggiornamenti di sicurezza gratuiti.
+Documentazione tecnica (Allegato VII) e dichiarazione di conformità UE, da conservare per almeno 10 anni.
+Informazioni e istruzioni di sicurezza per l'utilizzatore (Allegato II).
+Cosa fare
+Verificare quali prodotti dell'azienda rientrano nel campo di applicazione e in quale classe.
+Avviare la valutazione dei rischi e il confronto con i requisiti dell'Allegato I.
+Organizzare la gestione delle vulnerabilità e la segnalazione degli incidenti, già obbligatoria.
+Impostare la documentazione tecnica.
+Se il prodotto richiede un organismo notificato, contattarlo nei prossimi mesi: i tempi di valutazione vanno inseriti nell'anno che resta prima dell'11 dicembre 2027.
+Riferimenti
+Regolamento (UE) 2024/2847 – Cyber Resilience Act, GU L del 20.11.2024
+Regolamento di esecuzione (UE) 2025/2392 sulle descrizioni tecniche dei prodotti importanti e critici
+Commissione europea – Attuazione del Cyber Resilience Act
+Contatti
+Area Industria, Innovazione e Qualità
+Non sei associato e ti servono informazioni?
+Contattaci
+Azioni sul documento
+Stampa
+altre informazioni su
+Industria, innovazione e qualità
+University Contest - forgIA: proponi una challenge aziendale agli studenti universitari
+Fino al 31 gennaio 2027 le imprese associate possono candidare una sfida aziendale reale da affidare a team di studenti di nove atenei del territorio, che svilupperanno proposte progettuali basate sull’Intelligenza Artificiale. La partecipazione è gratuita.
+Bando SECURE - Call 2: contributi a fondo perduto alle MPMI per la conformità al Cyber Resilience Act
+Fino a 30.000 euro a fondo perduto, con cofinanziamento del 50%, per le micro, piccole e medie imprese che investono in attività, beni e servizi per adeguarsi al Cyber Resilience Act. Domande entro l’11 dicembre 2026.
+Webinar "Governare l’AI in azienda: ne parliamo con il Prof. Oreste Pollicino". 20 novembre
+Il webinar intende offrire ai partecipanti i primi strumenti per comprendere sfide e opportunità dell’IA e stimolare una riflessione sul valore di una governance matura, a partire dal quadro delineato dall’AI Act.
+Intelligenza Artificiale - D. Lgs. 7 ottobre 2026, n. 179
+Autorità competenti, controlli, sanzioni, lavoro, sicurezza e tutela degli asset tecnologici.
+Bandi Brevetti+, Disegni+ e Marchi+  contributi a fondo perduto per le PMI
+Pubblicate le date degli sportelli per i tre bandi per la valorizzazione e tutela della proprietà intellettuale.
+Argomenti
+Catena del valore
+Digitale e Cybersecurity
+Manifattura e Industria 4.0
+Qualità e Conformità
+Ricerca e Innovazione
+Appuntamenti
+16
+Dic
+La qualità conviene. Le imprese alla prova della ISO 9001:2026
+hh 14:00 - 17:30
+Scadenze
+Non ci sono scadenze.
+Incontri informativi
+Governare l’AI in azienda: ne parliamo con il Prof. Oreste Pollicino. Webinar, 20 novembre 2026 - VIDEOREGISTRAZIONE E DOCUMENTAZIONE
+L’Architettura della Resilienza. Governance e Prodotto: interdipendenze tra NIS2 e CRA. Convegno. Milano, 28 ottobre 2026
+Nis 2, i prossimi passi: aggiornamento annuale e nuove determine. Webinar, 30 aprile 2026
+Cyber Resilience Act (CRA). Webinar, 12 marzo 2026
+Chi Siamo
+La storia
+Imprese associate
+Statuto e regolamenti
+Bilancio
+Assemblee
+Dove siamo
+Il palazzo Assolombarda
+Organi
+Sede di Lodi
+Sede di Monza e Brianza
+Sede di Pavia
+Gruppi e Sezioni
+Zone
+Piccola Industria
+Gruppo Giovani Imprenditori
+Gruppi Tecnici
+Seguici sui social:
+Le imprese
+Start up
+Piccole imprese
+Medie imprese
+Grandi imprese
+Filiera Agroalimentare
+Filiera
+Attrattività
+Filiera Automotive
+Filiera Difesa e Space Economy
+Filiera Largo consumo
+Filiera Longevity e Silver economy
+Filiera Energy Sustainable
+Global Chain
+Filiera Spazio costruito
+Come Associarsi
+5 buoni motivi
+Servizi
+Desk
+Tutte le convenzioni
+Appuntamenti
+Scadenze
+Video
+Video incontri informativi
+Tutti i contatti
+Assolombarda Servizi
+Centro Studi
+Media
+Comunicati stampa
+Dichiarazioni
+Interviste
+Presidente
+Genio & Impresa
+Lavora con noi
+Documenti legali
+Privacy policy
+Informative privacy
+Cookie policy
+Disclaimer
+Copyright
+Policy Antitrust
+Policy di Approvvigionamento Sostenibile
+Modello
+ex D.Lgs.231/2001
+Whistleblowing
+Trasparenza
+Erogazioni Pubbliche - Legge n.124/2017
+© 2000 - 2026 Assolombarda - Codice Fiscale: 80040750152
+360

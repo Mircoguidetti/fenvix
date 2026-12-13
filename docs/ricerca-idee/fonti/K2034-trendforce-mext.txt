@@ -1,0 +1,190 @@
+URL: https://www.trendforce.com/news/2026/06/16/news-amd-acquires-mext-to-address-ai-memory-bottlenecks-with-tech-that-makes-nand-act-like-dram/
+Scaricata: 2026-12-13 20:09 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+[News] AMD Acquires MEXT to Address AI Memory Bottlenecks with Tech That Makes NAND Act Like DRAM
+Popular Keywords
+#DRAM
+#Foundry
+#AI Server
+#HBM
+#FOPLP
+#CoWoS
+#NAND Flash
+#Automotive
+#MLCC
+#Server
+#Micro LED
+#IC Design
+About Us
+Research Report
+Research Directory
+Semiconductor Research
+Display Research
+Optoelectronics Research
+Green Energy Research
+ICT Applications Research
+Semiconductors
+AI/HBM/Server
+DRAM
+NAND Flash
+Wafer Foundries
+MLCC
+Compound Semiconductor
+Display
+LCD
+OLED
+Upstream Components
+Panel Industry
+Display Supply Chain
+Display Technologies
+LED
+LED Demand / Supply Database
+Micro/Mini LED
+Near-Eye Display
+LED Video Wall
+Automotive LED - Lighting and Display
+General / Agricultural Lighting
+UV LED
+Infrared Sensing - IR LED / VCSEL / EEL
+Sapphire Market
+Energy
+Solar PV
+Lithium Battery and Energy Storage
+Consumer Electronics
+Notebook Computers
+TVs
+Smartphones
+Tablets
+Monitors / AIO
+Emerging Technologies
+Cloud / Edge Computing
+Artificial Intelligence
+Automotive Technologies
+Robot
+Selected Topics
+Semiconductors
+Telecommunications
+Computer System
+Consumer Electronics
+Automotive & EV
+Green Energy & Storage
+Display Panel & LED
+Economics
+Selected Topics
+Membership
+Semiconductor Research
+Display Research
+Optoelectronics Research
+Green Energy Research
+ICT Applications Research
+Selected Topics
+Price Trends
+DRAM (Index)
+DRAM Spot Price
+DRAM Contract Price
+Module Spot Price
+GDDR Spot Price
+LPDDR Spot Price
+Mobile DRAM Contract Price
+NAND Flash
+NAND Flash Spot Price
+NAND Flash Contract Price
+Wafer Spot Price
+Memory Card Spot Price
+PC-Client OEM SSD Contract Price
+SSD Street Price
+NAND Flash Wafer Contract Price
+eMMC Spot Price
+eMMC/UFS Contract Price
+TFT-LCD (Index)
+Large Size Panel Price
+LCD Smartphone Panel Price
+Street Price
+Large Size Panel Shipment
+PV
+Polysilicon
+Wafer
+Cell
+Module
+PV Glass
+Li-Ion Battery
+Battery Cell & Pack
+Precursor and Cathode Material
+Anode Material
+Separator
+Electrolyte
+Li & Co & Ni
+Other
+Press Center
+News
+Events
+Contact Us
+AI Agent
+Q&A Assistant
+Beta
+DataTrack
+About TrendForce News
+TrendForce News operates independently from our research team, curating key semiconductor and tech updates to support timely, informed decisions.
+Home
+News
+[News] AMD Acquires MEXT to Address AI Memory Bottlenecks with Tech That Makes NAND Act Like DRAM
+2026-06-16
+Semiconductors
+editor
+AMD has acquired MEXT, a startup developing memory optimization technology aimed at easing data center memory bottlenecks. According to
+Tom’s Hardware
+,
+AMD
+announced on June 15 that it had acquired MEXT, whose memory tiering technology allows NAND flash to function as DRAM from the operating system’s perspective, helping data center operators reduce DRAM costs.
+Tom’s Hardware notes that memory resources, rather than CPUs or GPUs, are increasingly becoming the primary performance bottleneck, while DRAM is often underutilized. As the report explains, MEXT addresses this challenge with an AI-driven memory tiering technology that moves infrequently accessed data from expensive DRAM to lower-cost NAND storage.
+Its Predictive Memory Engine continuously monitors memory access patterns and uses AI models to predict which data stored in flash will be required next. The system then preemptively moves those memory pages back into DRAM before applications request them, enabling software to access the data as if it were stored in main memory while maintaining performance, the report notes. By increasing the amount of usable memory available to applications, MEXT’s technology can improve infrastructure utilization and reduce dependence on costly DRAM.
+Beyond adding new technology capabilities, the acquisition also gives AMD access to a team with specialized expertise in memory architectures, infrastructure software, and large-scale computing systems, Tom’s Hardware notes.
+The Next Challenge: Integration and Validation
+As a leading supplier of CPUs and GPUs, AMD remains one of NVIDIA’s key challengers in the AI semiconductor market. As noted by
+Solution News
+, the acquisition is intended to combine MEXT’s memory optimization technology with AMD’s compute portfolio, enabling the company to offer a more comprehensive data center solution. Meanwhile, validation remains the next major hurdle. Solution News notes that integrating a startup’s technology into a large-scale semiconductor ecosystem and demonstrating the promised performance gains in commercial deployments could prove challenging.
+Read more
+[News] AMD Zen 7 Reportedly Built on TSMC A14 Node as Powertech’s FOPLP Packaging Said to Be Under Evaluation
+[News] AMD Lifts Server CPU Outlook to 35%+ CAGR, $120B by 2030; Warns on Memory-Driven PC, Gaming Weakness
+(Photo credit: AMD)
+Please note that this article cites information from
+Tom’s Hardware
+,
+AMD
+, and
+Solution News
+.
+AMD
+Previous Article
+[News] JX Advanced Metals to Invest JPY 120B Through FY2030, Expand InP Capacity Up to 10x on CPO Demand
+Next Article
+[News] Samsung Reportedly Plans MPW Expansion to 2nm in 2027, Unveils 18-Run Program Across Nodes
+Subject
+Latest
+Semiconductors
+Display
+Optical Semiconductors
+Energy
+Consumer Electronics
+Telecommunications
+Emerging Technologies
+Related Articles
+[News] World’s First Silicon Carbide Superjunction MOSFET Made its Debut
+2026.09.10
+[News] NVIDIA’s DLSS 5 Could Boost Graphics DRAM Demand, With GDDR6 Prices Reportedly Already Triple
+2026.09.10
+[News] OpenAI Says It Is Working with Samsung on Next-Gen Chips; Ties Could Expand Beyond Memory
+2026.09.09
+About US
+Research Report
+Terms of Use
+Privacy Policy
+Membership Terms & Conditions
+Contact Us
+© 2026 TrendForce Corp. All rights reserved
+Get in touch with us
+Your Email
+Message
+Send
+Cancel

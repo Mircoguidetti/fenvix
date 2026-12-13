@@ -1,0 +1,508 @@
+URL: https://www.amd.com/en/resources/case-studies/amd-it-avoids-82-of-dram-expansion-costs.html
+Scaricata: 2026-12-13 20:09 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+AMD IT Avoids 82% of DRAM Expansion Costs with AMD MEXT™ Software
+Skip to main content
+AMD Website Accessibility Statement
+Products
+Processors
+Accelerators
+Graphics
+Adaptive SoCs, FPGAs, & SOMs
+Software, Tools, & Apps
+Processors
+Server CPUs
+EPYC CPU Portfolio
+Data Center, Cloud & AI
+Network & Edge
+Small Business & Hosting
+Server CPU Specifications
+Business Systems
+Ryzen PRO Laptops
+Ryzen PRO Desktops
+Workstations
+PRO Technologies
+Ryzen AI for Business
+Personal & Gaming
+Ryzen Laptops
+Ryzen Desktops
+Advantage Gaming Laptops
+Advantage Gaming Desktops
+Ryzen Z Series Handhelds
+Ryzen AI for Consumer
+Embedded
+EPYC and Ryzen
+Partner Directory
+Resources
+Product Specifications
+Enterprise Blogs & Insights
+Accelerators
+GPU Accelerators
+Instinct GPUs
+Documentation
+Cloud Graphics
+Adaptive Accelerators
+Alveo Data Center Accelerator Cards
+Telco Accelerator Cards
+DPU Accelerators
+Pensando Salina
+Ethernet Adapters
+Pensando AI NICs
+Alveo X3 Series
+Solarflare Adapters
+Graphics
+Workstations
+Radeon PRO
+Desktops
+AMD Advantage Premium
+Radeon RX
+Laptops
+AMD Advantage Premium
+Radeon Mobile Graphics
+Resources
+Product Specifications
+Documentation
+Adaptive SoCs, FPGAs, & SOMs
+Adaptive SoCs & FPGAs
+Versal Portfolio
+SoC Portfolio
+FPGA Portfolio
+System-on-Modules (SOMs)
+Kria SOMs
+Kria AI Solutions
+Kria K24 SOM
+Kria K26 SOM
+Technologies
+AI Engine
+Design Security
+Digital Signal Processing
+Functional Safety
+High Speed Serial
+Memory Solutions
+Power Efficiency
+Resources
+Intellectual Property
+Design Hubs
+Developer Hub
+Customer Training
+Evaluation Boards & Kits
+Evaluation Boards
+Boards & Kits Accessories
+Software, Tools, & Apps
+Processor Tools
+MEXT Predictive Memory Software
+PRO Technologies
+Ryzen AI Software
+Ryzen Master Overclocking Utility
+StoreMI
+Zen Software Studio
+Graphics Tools & Apps
+AMD Software: Adrenalin Edition
+AMD Software: PRO Edition
+FidelityFX
+Radeon ProRender
+Adaptive SoC & FPGA Tools
+Design Tools
+AMD Ross
+Vivado Software
+Vitis Software
+Vitis Model Composer
+Vitis HLS
+Vitis AI
+Embedded Software
+Power Design Manager
+Intellectual Property & Apps
+Pre-Built IP Cores
+Alveo Accelerator App Store
+Kria SOM App Store
+GPU Accelerator Tools & Apps
+ROCm Open Software
+Infinity Hub Software Containers
+Enterprise AI Reference Stack
+Ethernet Adapter Tools
+Solarflare Onload Software
+Solutions
+AI
+Industries
+Workloads
+Gaming
+AI
+Overview
+AI Solutions
+Advancing Science
+AMD Silo AI
+Physical AI
+Sovereign AI
+For Data Center & Cloud
+GPU Accelerators
+Helios Rackscale Solutions
+Server Processors
+For Edge & Endpoints
+Ryzen AI for Business
+Ryzen AI for Consumer
+Ryzen AI for Embedded
+Radeon Graphics Cards
+Adaptive SoCs for Edge
+Adaptive SoCs for Embedded
+System-on-Modules (SOMs)
+For Developers
+ROCm AI Developer Hub
+Vitis AI Developer Hub
+ZenDNN Inference Libraries
+Ryzen AI Software
+AI Developer Program
+AI Academy
+Ryzen AI Halo
+Industries
+Industries
+Industries
+Aerospace & Defense
+Architecture, Engineering, & Construction
+Automotive
+Broadcast & Pro AV
+Data Center
+Energy
+Industries
+Emulation & Prototyping
+Financial Services
+Healthcare
+High-Performance Computing
+Home & Lifestyle
+Industries
+Industrial
+Manufacturing
+Media & Entertainment
+Product Design
+Public Sector
+Industries
+Retail & E-Commerce
+Robotics
+Semiconductor
+Telco & Networking
+Test & Measurement
+Workloads
+Workloads
+AI
+Cloud Computing
+Database & Analytics
+Embedded Computing
+HCI & Virtualization
+Infrastructure Acceleration
+Networking Solutions
+Quantum Computing
+Gaming
+Gaming
+Gaming with AMD
+Featured Games
+Systems
+Advantage Gaming Systems
+Gaming Desktops
+Gaming Laptops
+Gaming Handhelds
+Technologies
+Smart Technologies
+AMD FSR
+FreeSync
+HYPR-RX
+Resources
+AMD Gaming Community
+AMD Software: Adrenalin Edition
+Resources & Support
+Downloads
+Developer Resources
+Partner Resources
+Support
+Downloads
+EPYC Processors
+Client & Data Center Tech Docs
+EPYC White Papers & Briefs
+EPYC Tuning Guides
+Radeon Graphics & AMD Chipsets
+Drivers
+Radeon ProRender Plug-ins
+PRO Certified ISV Applications
+Adaptive SoCs & FPGAs
+AMD Ross
+Vivado Design Suite
+Vitis Software Platform
+Vitis Accelerated Libraries
+Vitis Embedded Platforms
+Embedded Software
+Device Models
+Package Pinout Files
+Power Design Manager
+Alveo Accelerators & Kria SOMs
+Alveo Package Files
+Alveo App Store
+Kria App Store
+Ryzen Processors
+Ryzen Master Overclocking Utility
+StoreMI
+PRO Manageability Tools for IT Administrators
+Ethernet Adapters
+Solarflare Software & Downloads
+Developer Resources
+Overview
+Developer Central
+AI Developer Program
+AI Academy
+AI Playbooks
+Processors
+Zen Software Studio
+EPYC Tuning Guides
+EPYC Whitepapers & Briefs
+Ryzen AI Software
+Accelerators
+ROCm AI Developer Hub
+ROCm Documentation
+Enterprise AI Reference Stack
+Infinity Hub Software Containers
+Pensando DPUs
+Embedded Products
+Vivado Design Suite
+Vitis Software Developer Tools
+Vitis AI Developer Hub
+Documentation
+Product Training
+Embedded Partner Solutions
+Graphics
+GPUOpen Open Source Tools
+Documentation
+Partner Resources
+Overview
+Partner Hub Home
+AMD Partner Network
+Resources by Product
+AMD Instinct
+EPYC
+Ryzen PRO
+Ryzen
+Ryzen Threadripper
+Radeon PRO
+Radeon
+Resources by Type
+Partner Insights Articles
+AMD Arena Training
+Meet the Experts Webinars
+Marketing Materials
+Partner FAQs
+About Our Partners
+Partner Ecosystems & Solutions
+Authorized Distributors
+Support
+AMD Global Support
+Support Home
+Technical Information Portal
+Warranty Services
+Product Specifications
+Product Security (PSIRT)
+Processors & Graphics
+Product Support
+Knowledge Base
+Technical & Warranty Help
+PC & Processors Community
+Drivers & Software Downloads
+Accelerators
+Alveo Product Support
+Pensando Product Support
+Solarflare Product Support
+Adaptive SoCs & FPGAs
+Product Support
+Knowledge Base
+Community Forums
+Design Hubs
+Product Return
+Shop
+Shop AMD
+Shop AMD
+Gaming & Personal Computing
+Ryzen Processors
+Promotions & Bundles
+Shop All
+Adaptive & Embedded Computing
+System-on-Modules (SOMs)
+Data Center Accelerator Cards
+Adaptive SoC & FPGA Evaluation Kits
+Get AMD Fan Gear
+Visit the Store
+Shop Our Retail Partners
+Ryzen Processors
+Radeon Graphics Cards
+Advantage Laptops
+Advantage Desktops
+Gaming Handhelds
+My Account
+Create Account
+EN
+English
+简体中文
+繁體中文
+Français
+Deutsch
+日本語
+한국어
+Português
+Español
+Resources
+Case Studies
+AMD IT / MEXT
+AMD IT / MEXT Case Study
+AMD IT Avoids 82% of DRAM Expansion Costs With AMD MEXT™ Software
+AMD IT deployed AI-powered AMD MEXT™ software to add 20% more usable server memory at 18% of the cost of equivalent DRAM capacity.
+Download PDF
+Contact Sales
+AMD IT Avoids 82% of DRAM Expansion Costs with AMD MEXT™ Software
+AMD IT deployed AI-powered AMD MEXT technology to add 20% more usable server memory at 18% of the cost of equivalent DRAM capacity
+As enterprises scale AI and other memory-intensive workloads, infrastructure decisions must balance performance, cost, deployment requirements, and the flexibility to address what comes next. Server memory has become an increasingly expensive part of that equation. Demand from AI data centers is putting pressure on DRAM supplies, raising costs for businesses that need more memory for their own workloads. In September 2026, TrendForce forecasted another 10–15% quarterly increase in conventional DRAM contract prices for the fourth quarter. For IT teams managing hundreds of servers, even a modest capacity upgrade can now require a substantial investment. AMD IT is addressing this challenge with AMD MEXT™ software, expanding memory capacity without the full cost of physical DRAM.
+Rising memory prices are a real challenge for every IT organization.
+Hasmukh Ranjan, Chief Information Officer, AMD
+AMD announced its acquisition of MEXT in June 2026, bringing the latter's predictive memory technology and expertise into the AMD data center portfolio. The company developed an AI-based approach to making flash behave more like DRAM, helping organizations expand usable memory while managing infrastructure costs. AMD is now applying that technology to its own production computing environment.
+“Rising memory prices are a real challenge for every IT organization,” says Hasmukh Ranjan, Chief Information Officer, AMD. For AMD IT, the challenge was to increase the memory available to engineers without committing the budget that an equivalent expansion using physical DRAM would require. Its production compute infrastructure includes servers based on 4
+th
+and 5
+th
+Gen AMD EPYC™ Server processors. Adding memory across this fleet represents a significant purchasing decision, with costs multiplying as more systems are upgraded.
+AMD IT is deploying AMD MEXT™ software across its engineering infrastructure to address growing memory demands and rising DRAM costs.
+Optimizing Memory Resources to Meet Growing Demands with MEXT Software
+Memory spending also competes with other infrastructure priorities. Every dollar committed to additional DIMMs is a dollar unavailable for internal GPU deployments or other IT hardware investments. AMD IT needed a way to satisfy growing memory requirements while retaining the flexibility to fund those projects.
+The question was how to expand usable capacity more economically across infrastructure already supporting AMD engineers. A solution that worked on a few systems also needed to offer a practical route to wider deployment, including both existing production servers and new additions to the fleet. This would be particularly important when many more servers need additional memory at the same time. A small increase per server becomes a much larger purchase across the estate. Reducing the cost of that increment would allow IT teams to consider broader upgrades within the available budget.
+MEXT's AI-driven approach gives us a viable way to address cost challenges by expanding usable memory without simply buying more DRAM.
+Hasmukh Ranjan, Chief Information Officer, AMD
+“MEXT's AI-driven approach gives us a viable way to address cost challenges by expanding usable memory without simply buying more DRAM,” says Ranjan. AMD MEXT software makes NVMe flash storage appear as an extension of DRAM to the operating system and applications. It moves infrequently accessed memory pages to flash, then uses its AI engine to predict which pages an application will need next. Those pages are brought back into DRAM ahead of the request, helping maintain performance.
+The approach gives DRAM and flash different roles within the same memory system. DRAM serves the data needed immediately by the application, while flash provides additional capacity. Predicting demand with the help of advanced AI techniques helps bridge the difference in access speed between the two resources, allowing existing DRAM to support a larger usable memory footprint. The result is a more optimized memory architecture in which each resource is applied according to the workload’s performance, capacity, and cost requirements. Rather than treating every memory need the same, AMD IT can use DRAM where its speed is most valuable and flash where additional capacity can be delivered more economically.
+AMD MEXT™ software uses AI-powered prediction and NVMe flash to expand usable memory capacity while helping maintain application performance.
+Using AI-Powered MEXT Software to Optimize Memory Economics at Scale
+AMD IT began rolling out MEXT software in September 2026 across production compute infrastructure used by its engineers. This provided an internal test of the technology in the environment it is intended to support, alongside a financial comparison with buying additional DRAM. The deployment reflects AMD's “customer zero” philosophy: using its own IT operations to evaluate emerging technology and develop experience that can inform customers.
+The success of this approach must be measured against the cost of adding sufficient physical DRAM to achieve the same memory expansion. AMD IT deployed MEXT software on 86 hosts. Across these systems, the software supplied approximately 58TB of additional capacity. AMD IT calculated that purchasing equivalent capacity as DRAM would have cost approximately $3.3 million. In comparison, the MEXT software deployment cost approximately $601,000.
+“AMD IT calculated savings of nearly $2.78 million, or 82%, from its initial MEXT software deployment,” says MinQi Bao, Sr. Director, Systems Design Engineering, AMD. In practical terms, the organization could obtain the additional usable capacity for less than a third of the estimated DRAM expenditure.
+AMD IT's initial MEXT deployment across 86 production servers added approximately 58TB of usable memory capacity, with estimated savings of $2.78 million.
+Expanding the Deployment Across AMD
+“We have already deployed MEXT significantly in our engineering grid and continue to expand the deployment,” says Ranjan. AMD IT plans to install MEXT software by default on new servers while continuing to upgrade existing production systems. Its internal plan anticipates approximately 700 servers by March 2027, with projected cumulative savings of around $21 million. With a full deployment of 2,000 servers expected by the end of 2027, AMD IT projects savings exceeding $60 million.
+We have already deployed MEXT significantly in our engineering grid and continue to expand the deployment.
+Hasmukh Ranjan, Chief Information Officer, AMD
+Those projections show just how much savings are available from a large fleet. Spending less on memory expansion can free budget for additional IT investments, helping AMD meet engineering infrastructure requirements while supporting further development. The rollout also gives AMD more operational experience to draw on as it evaluates the technology at greater scale.
+The current situation in the wider computing market makes that experience increasingly relevant. TrendForce expects DRAM prices to continue to rise and server supply to remain constrained. Businesses cannot assume that waiting will make their next memory expansion affordable.
+For organizations running demanding engineering, analytics, AI, and other memory-intensive workloads, using expensive DRAM more strategically is becoming essential. AMD IT’s deployment shows how enterprises can expand capacity on their terms, aligning infrastructure resources with workload needs while preserving budget and flexibility for what comes next.
+For organizations running memory-intensive workloads, AMD MEXT™ software offers a more economical way to expand usable memory while preserving budget for other IT investments.
+Discover the Value of AMD MEXT
+About the Customer
+For more than 50 years AMD has driven innovation in high-performance computing, graphics, and visualization technologies. Billions of people, leading Fortune 500 businesses, and cutting-edge scientific research institutions around the world rely on AMD technology daily to improve how they live, work and play. AMD employees are focused on building leadership high-performance and adaptive products that push the boundaries of what is possible. For more information about how AMD is enabling today and inspiring tomorrow, visit the AMD (NASDAQ: AMD)
+website
+,
+blog
+,
+LinkedIn
+,
+Facebook
+and
+X
+pages.
+Case Study Profile
+Industry:
+Semiconductor design and manufacturing
+Challenges
+:
+Expand usable memory across AMD engineering servers while controlling rising DRAM costs and preserving budget for other IT investments.
+Solution:
+Deploy AMD MEXT™ software on AMD EPYC™ processor-based servers, using NVMe flash to extend usable memory capacity at lower cost than equivalent DRAM.
+Results:
+20% more usable memory at 82% lower expansion cost than equivalent DRAM; estimated savings of $2.78 million across ~90 servers.
+AMD Technology at a Glance:
+AMD MEXT™ software
+AMD EPYC™ Server CPUs
+Want to learn more about what AMD can do for your data center?
+Stay Informed
+Contact Sales
+Related Case Studies
+More Case Studies
+Tinu.ai Propels Academic Research with AMD EPYC™ Server CPUs
+Tinu.ai Propels Academic Research with AMD EPYC™ Server CPUs
+Tinu.ai delivers available, cost-efficient compute and AI infrastructure to academic researchers with AMD EPYC™ Server CPUs.
+December 08, 2026
+Naver Cloud Lowers TCO with AMD EPYC™ Server CPUs
+Naver Cloud Lowers TCO with AMD EPYC™ Server CPUs
+Naver Cloud expands search and public-cloud capacity with AMD EPYC Server CPUs while cutting rack-space needs by up to 25%.
+November 19, 2026
+Neysa Lowers Per Token AI Cost for Its Customers with AMD
+Neysa Lowers Per Token AI Cost for Its Customers with AMD
+Neysa improves performance per dollar and per megawatt by running AI training, fine-tuning, and inference on AMD Instinct™ MI300 Series GPUs.
+October 21, 2026
+Scaleway Expands Sovereign Cloud Reach with AMD EPYC™ Server CPUs
+Scaleway Expands Sovereign Cloud Reach with AMD EPYC™ Server CPUs
+Scaleway expands cloud services using 5th Gen AMD EPYC Server CPUs, delivering flexible, efficient, and cost-effective solutions for diverse workloads…
+October 15, 2026
+IBM Sovereign Core Keeps AI Under Customer Control with AMD
+IBM Sovereign Core Keeps AI Under Customer Control with AMD
+IBM Sovereign Core with AMD accelerated computing keeps AI workloads secure, compliant, and under customer control.
+October 15, 2026
+Nutanix Advances Legacy and AI app Management with AMD
+Nutanix Advances Legacy and AI app Management with AMD
+Nutanix delivers better outcomes for enterprise customers’ legacy, modern, and AI use cases with AMD EPYC™ Server CPUs and AMD Instinct™ GPUs.
+October 05, 2026
+VDURA Advances AI data Infrastructure Performance with AMD
+VDURA Advances AI data Infrastructure Performance with AMD
+VDURA optimizes AI data infrastructure performance efficiency with AMD EPYC™ Server CPUs, AMD Instinct™ GPUs, and AMD Pensando™ DPUs.
+September 30, 2026
+ePlus Builds Smarter AI Infrastructure with AMD CPUs
+ePlus Builds Smarter AI Infrastructure with AMD CPUs
+ePlus uses AMD EPYC™ and Ryzen PRO™ CPUs to build efficient AI and cloud infrastructure with fewer servers, lower energy use and greater performance.
+September 03, 2026
+Footnotes
+© 2026 Advanced Micro Devices, Inc. All rights reserved. AMD, the AMD Arrow logo, Radeon, Ryzen, and combinations thereof are trademarks of Advanced Micro Devices, Inc. Other product names contained herein are for identification purposes only and may be trademarks of their respective owners. Certain AMD technologies may require third-party enablement or activation. Supported features may vary by operating system. Please confirm with the system manufacturer for specific features. No technology or product can be completely secure.
+All performance and/or cost savings claims are provided by the 3rd party organization featured herein and have not been independently verified by AMD. Performance and cost benefits are impacted by a variety of variables. Results herein are specific to such 3rd party organization and may not be typical. GD-181a.
+The information contained herein is for informational purposes only and is subject to change without notice. While every precaution has been taken in the preparation of this document, it may contain technical inaccuracies, omissions, and/or typographical errors, and AMD is under no obligation to update or otherwise correct this information. Advanced Micro Devices, Inc. makes no representations or warranties with respect to the accuracy or completeness of the contents of this document, and assumes no liability of any kind, including the implied warranties of noninfringement, merchantability or fitness for particular purposes, with respect to the operation or use of AMD hardware, software or other products described herein. No license, including implied or arising by estoppel, to any intellectual property rights is granted by this document. Terms and limitations applicable to the purchase or use of AMD products are set forth in a signed agreement between the parties or in AMD's Standard Terms and Conditions of Sale. GD-18u.
+Feedback
+AMD.com Feedback
+Subscribe to the latest news from AMD
+Linkedin
+AMD
+AI
+Server
+Ryzen
+Radeon
+Embedded
+Gaming
+Instagram
+AMD
+Developers
+Gaming
+Facebook
+Developers
+Gaming
+Subscriptions
+Company
+About AMD
+Management Team
+Corporate Responsibility
+Careers
+Contact Us
+News & Events
+Newsroom
+Events
+Media Library
+Resources
+Developer Central
+Blogs
+Case Studies
+Webinars
+Explore Resources
+Partners
+AMD Partner Hub
+Authorized Distributors
+AMD University Program
+Investors
+Investor Relations
+Financial Information
+Board of Directors
+Governance Documents
+SEC Filings
+Terms and Conditions
+Privacy
+Trademarks
+Supply Chain Transparency
+Fair & Open Competition
+UK Tax Strategy
+Cookies Policy
+Cookie Settings
+© 2026 Advanced Micro Devices, Inc.

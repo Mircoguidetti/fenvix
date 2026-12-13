@@ -1,0 +1,258 @@
+URL: https://siliconangle.com/2026/07/09/qiz-security-raises-17m-seed-round-post-quantum-readiness-platform/
+Scaricata: 2026-12-13 20:13 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+QIZ Security raises $17M seed round for post-quantum readiness platform - SiliconANGLE
+Skip to content
+[the voice of enterprise and emerging tech]
+OUR NETWORK
+search
+Search SiliconANGLE
+search
+Submit search
+THE SILICONANGLE 120
+Market Data Provided by
+Search SiliconANGLE
+search
+Submit search
+Home
+TechForward
+Cloud
+Cloud Native
+AI
+Security
+Infra
+Blockchain
+Big Data
+Emerging Tech
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+More
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+Sign In
+THE SILICONANGLE 120
+Market Data Provided by
+SHARE
+UPDATED 18:55 EDT / JULY 09 2026
+SECURITY
+QIZ Security raises $17M seed round for post-quantum readiness platform
+by
+Duncan Riley
+Cybersecurity startup
+QIZ Security Ltd.
+today announced it has raised $17 million in seed funding to expand a platform that discovers and governs the encryption buried across enterprise systems ahead of the migration to quantum-safe algorithms.
+Founded in 2025, the company offers a platform that connects to enterprise systems over application programming interfaces rather than the agents or network probes such tools usually require.
+The platform works by building an inventory of every cryptographic asset it finds, whether on-premises, in the cloud or somewhere in between, and then ties each one to the applications and business processes that use it. Outdated protocols, weak cipher suites and unencrypted data get flagged, scored for severity and business impact and handed to security teams as a fix list in priority order.
+Most large enterprises cannot answer basic questions about their own cryptography. Which algorithms run where? Who owns the keys? What breaks when any of it changes? Sorting that out takes years and organizations that start late may find sensitive data has already been harvested by attackers waiting on quantum hardware capable of decrypting it.
+Regulators have set the clock. Under an executive order signed by President Donald Trump
+on June 22
+, federal agencies must move high-value assets to post-quantum key establishment by the end of 2030 and to post-quantum digital signatures by the end of 2031, pulling forward a previous target of 2035. Google LLC
+in March
+committed to its own 2029 migration deadline.
+Ben Volkow, co-founder and chief executive of QIZ Security, said post-quantum readiness has become a board-level priority rather than a technical one and that one-time assessments cannot keep pace with cryptographic risk. “Enterprises cannot migrate what they cannot see,” he said.
+Volkow is a serial founder whose prior companies include
+Otonomo Technologies Ltd.
+, which went public on Nasdaq via SPAC before merging into Urgent.ly in 2023, along with Traffix, acquired by F5 Inc. and Sedona Networks. His co-founders are Lenny Ridel and Itan Barmes. Barmes ran the global quantum cyber readiness team at Deloitte Touche Tohmatsu Ltd. before leaving to start QIZ and is now its chief strategy officer.
+QIZ says it has customers in financial services, telecommunications, healthcare and critical infrastructure and that it is building partnerships with Cisco Systems Inc., Amazon Web Services Inc., Google, CrowdStrike Holdings Inc., Deloitte, Ernst & Young Global Ltd. and IBM Corp. to feed discovery and migration planning work. The company claims more than six years of collective field experience on post-quantum projects covering over 100 organizations.
+Bessemer Venture Partners and Merlin Ventures co-led the round. Evolution Equity Partners, Qbeat Ventures, Singtel Innov8 Pte. Ltd. and Qino Cyber Capital Ltd. also participated.
+Merlin Managing Partner Seth Spergel said regulated organizations need a practical path to crypto-agility rather than awareness of the threat. Qbeat co-founder Dorit Dor, formerly chief technology officer at Check Point Software Technologies Ltd., said the company’s technical depth and market timing position it as a leader in the emerging PQC management category.
+Image: Qiz Security
+A message from John Furrier, co-founder of SiliconANGLE:
+Support our mission to keep content open and free by engaging with theCUBE community.
+Join theCUBE’s Alumni Trust Network
+, where technology leaders connect, share intelligence and create opportunities.
+15M+ viewers of theCUBE videos
+, powering conversations across AI, cloud, cybersecurity and more
+11.4k+ theCUBE alumni
+— Connect with more than 11,400 tech and business leaders shaping the future through a unique trusted-based network
+Are you an AWS customer?
+Support SiliconANGLE financially by buying your AWS services from our
+Marketplace portal page and links:
+https://siliconangle.com/aws-marketplace/
+About SiliconANGLE Media
+SiliconANGLE Media is a recognized leader in digital media innovation, uniting breakthrough technology, strategic insights and real-time audience engagement. As the parent company of
+SiliconANGLE
+,
+theCUBE Network
+,
+theCUBE Research
+,
+CUBE365
+,
+theCUBE AI
+and theCUBE SuperStudios — with flagship locations in Silicon Valley and the New York Stock Exchange — SiliconANGLE Media operates at the intersection of media, technology and AI.
+Founded by tech visionaries John Furrier and Dave Vellante, SiliconANGLE Media has built a dynamic ecosystem of industry-leading digital media brands that reach 15+ million elite tech professionals. Our new proprietary theCUBE AI Video Cloud is breaking ground in audience interaction, leveraging theCUBEai.com neural network to help technology companies make data-driven decisions and stay at the forefront of industry conversations.
+LATEST STORIES
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+LATEST STORIES
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+EMERGING TECH
+- BY
+DAVE VELLANTE
+.
+23 HOURS AGO
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+AI
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+AI
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+INFRA
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+AI
+- BY
+SAM WESTON
+.
+2 DAYS AGO
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+CLOUD
+- BY
+VICTORIA GAYTON
+.
+2 DAYS AGO
+CUBE EVENT COVERAGE
+help_outline
+LATEST FROM THECUBE
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+Oracle wants the database, not the model, to be the trust layer for agentic AI
+What to expect during the GSA Awards Celebration: Join theCUBE Dec. 15 for post-event coverage
+As telecom connectivity becomes a commodity, GPU rentals offer a new revenue stream
+DIVE INTO DAVE VELLANTE’S BREAKING ANALYSIS SERIES
+help_outline
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+AWS and the economics of expertise
+Predictions 2027 and beyond: Amazon's Werner Vogels on the human advantage in AI
+Sovereign AI: Where control becomes an architectural requirement
+Sovereign or not? The 2026 Hyperscaler Buyer’s Guide
+Sign Up for Our Weekly Newsletter
+SUBSCRIBE
+UPCOMING CUBE EVENTS
+SEE MORE
+RECENT CUBE EVENTS
+AWS re:Invent 2026
+SC26
+Dell at SC26
+KubeCon + CloudNativeCon NA 2026
+Oracle AI World 2026
+PRIVACY POLICY
+TERMS
+ABOUT US
+CONTACT US
+BRAND GUIDELINES
+Send us a News tip
+Join our community
+theCUBE
+theCUBE Research
+© 2026 SiliconANGLE Media Inc. All rights reserved.
+×
+Send us a news tip
+Send us a News Tip
+URL
+This field is for validation purposes and should be left unchanged.
+Name
+*
+First
+Last
+Type of Pitch
+*
+Consumer or Enterprise?
+Enterprise
+Startup News
+Emerging Technology
+Email
+*
+What's your story?
+*
+File
+Max. file size: 244 MB.
+CAPTCHA
+×
+Sign in
+SIGN IN
+...
+Remember me
+LOGIN
+Forgot Password?
+×
+Bio
+Ethics statement
+×
+Extract the signal from the noise
+Get SiliconANGLE updates and analysis.
+×
+Contact us
+Inquire about guest posts
+All other inquiries
+×
+Partner with us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+×
+Contact us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+×
+Guest inquiry
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+We use cookies for analytics and measurement. You can accept or reject tracking cookies. See our
+Privacy Policy
+.
+Accept
+Reject

@@ -1,0 +1,183 @@
+URL: https://www.salesforce.com/news/stories/agentforce-ai-models-announcement/
+Scaricata: 2026-12-13 20:09 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Next-Generation AI Models to Power Agentforce - Salesforce
+Skip to Content
+Skip to Footer
+0%
+Artificial Intelligence
+Salesforce Delivers Next-Generation AI Models to Power Agentforce
+September 6, 2024
+5 min read
+Salesforce AI Research releases xGen-Sales and xLAM AI models to bring humans and autonomous agents together with data and actions
+Salesforce today announced new AI models, including xGen-Sales, a proprietary model trained and designed to power autonomous sales tasks with
+Agentforce
+, and xLAM, a new family of Large Action Models designed to handle complex tasks and generate actionable outputs. Together, these models developed by
+Salesforce AI Research
+will allow Salesforce customers to quickly set up and deploy
+autonomous AI agents
+that take action, driving unprecedented scale.
+By fine-tuning xGen-Sales to increase accuracy for relevant industry tasks, it is able to deliver more precise and rapid responses, automating sales tasks such as generating customer insights, enriching contact lists, summarizing calls, and tracking the sales pipeline. This model enhances the capabilities of Agentforce sales agents, allowing them to autonomously nurture pipeline and coach reps with greater accuracy and speed. xGen-Sales’ abilities have already eclipsed other much larger models, according to Salesforce’s own evaluations.
+Humans with Agents Drive Customer Success Together.
+AGENTFORCE IS COMING
+xGen-Sales is a step toward the next generation of language models called
+Large Action Models
+(LAMs). In contrast to
+LLMs (Large Language Models)
+that require frequent human involvement and are mostly used for generating content, LAMs specialize in function-calling, which is the ability to execute capabilities within other systems and applications. In other words, they’re able to trigger the actions needed for AI agents to independently perform tasks for people.
+In addition to xGen-Sales, Salesforce AI Research has delivered a new LAM family called xLAM. xLAM models offer lower costs, faster performance, and greater accuracy than many of the larger and more complex models that are available today. For example, the xLAM-1B model has
+outperformed
+larger and more expensive models despite consisting of just 1 billion parameters, which are the variables that models learn to generate results and insights. xLAM-1B, specifically, is a non-commercial, open-source model to help advance the science with the research community, while Salesforce uses a much more performant model for Agentforce.
+Why it matters:
+Organizations need AI agents that can take action for employees, augmenting their work so they can focus on more strategic priorities. These models not only understand the jobs they’re intended to handle but also know their own limitations, so agents using them will recognize when it’s time to hand a task over to a human being for quality assurance and completion. Salesforce recently launched its
+LLM Benchmark for CRM
+, providing organizations the opportunity to navigate the many models on the market and compare LLMs for CRM use cases.
+“Building and training your own AI models can be time-consuming, costly, and incredibly frustrating,” said Salesforce Chief Scientist
+Silvio Savarese
+. “With Agentforce, we’re able to deliver appropriately sized models, built specifically for your business with your data to drive outcomes.”
+Building and training your own AI models can be time-consuming, costly, and incredibly frustrating. With Agentforce, we’re able to deliver appropriately sized models, built specifically for your business with your data to drive outcomes.
+Silvio Savarese, Chief Scientist of Salesforce AI Research
+Behind the news:
+To train the xLAM models,
+Salesforce AI Research created
+APIGen
+, a robust, proprietary pipeline for generating high-quality synthetic data. Positive results were almost immediate, with xLAM 8x22b capturing a No. 1 ranking  on the Berkeley Leaderboards for function calling, surpassing GPT-4, according to
+Salesforce’s own evaluation
+. The xLAM-8x7b model is ranked sixth. Both beat models that are many times their size
+.
+The four language models in the xLAM family include:
+Tiny (xLAM-1B):
+The “Tiny Giant” features 1B parameters. Given the model’s compact size, it is most suitable for on-device applications where larger models are more impractical. The xLAM-1B can be used to create powerful and responsive AI assistants that can run locally on smartphones or other devices with limited computing resources.
+Small (xLAM-7B):
+The 7B model is designed for swift academic exploration with limited GPU resources. It can be used to perform planning and reasoning tasks for agentic applications in a light-weight environment.
+Medium (xLAM-8x7B):
+An 8x7B
+mixture-of-experts model
+, the 8x7B is ideal for industrial applications striving for a balanced combination of latency, resource consumption, and performance.
+Large (xLAM-8x22B):
+The 8x22B
+is a large mixture-of-experts model that allows organizations with a certain level of computational resources to achieve optimal performance.
+The analyst perspective:
+“Open-sourcing of LAM models is a game-changer,” said Rena Bhattacharyya, Chief Analyst and Practice Lead, Enterprise Technology & Services at GlobalData. “Salesforce’s ‘Tiny Giant’ xLAM-1B exemplifies how advanced, small, action-oriented AI can revolutionize business efficiency and innovation, making high-performance AI accessible to a broader range of companies. Salesforce continues to be a leader in accelerating AI adoption across sectors.”
+Salesforce continues to be a leader in accelerating AI adoption across sectors.
+Rena Bhattacharyya, Chief Analyst and Practice Lead, Enterprise Technology & Services at GlobalData
+The Salesforce perspective:
+“We envision a future in which sellers are augmented by AI to help them drive selling efficiency, freeing up precious time to focus on their customers,” said MaryAnn Patel, SVP, Product Management, SVP, Product Management at Salesforce. “The xGen-Sales model is purpose built to help companies build generative AI solutions that will augment the work of their sales teams with Agentforce.”
+Salesforce AI Research
+is Salesforce’s artificial intelligence research lab, which develops new technological breakthroughs in the field. The team comprises researchers, engineers, and product managers working to shape the future of AI for businesses via foundational research that directly informs product development.
+Availability:
+The non-commercial, open-source version of the xLAM suite of LAMs is available on
+Hugging Face
+for community review and benchmark testing. A significantly more advanced, proprietary version is powering Agentforce.
+xGen-Sales recently completed a pilot and will be generally available soon.
+Related
+The ‘SaaSpocalypse’ is over. How Salesforce now plans to thrive in an AI world
+Honda Sales Operations Japan Adopts Agentforce to Accelerate Customer Experience Innovation and Sales Efficiency
+4 min read
+More information:
+Get more details in the story
+Tiny Titans: How Small Language Models Outperform LLMs for Less
+Find more in
+Actions Speak Louder Than Words: Introducing xLAM, Salesforce’s In-House Family of Large Action Models
+Go deeper in this blog:
+The Rise of Large Action Models Heralds the Next Wave of Autonomous AI
+Explore the
+xLAM Webpage
+Read
+How AI Agents Will Revolutionize the AI Enterprise
+Dive into the
+Large Action Model Explainer
+Check out the
+Hugging Face dashboard
+Share article
+Add to Preferred Sources
+Get the latest Salesforce News & Insights, straight to your inbox
+Subscribe now
+Just For You
+Salesforce Advances Agent Fabric: New Guided Determinism and Governance Controls to Scale Multi-Vendor AI Faster
+4 min read
+Salesforce Announces Support for Google’s Universal Commerce Protocol to Bring Product Discovery and Checkout into Conversational AI
+3 min read
+Build and customize autonomous AI agents to support your employees and customers 24/7.
+Discover Agentforce
+Share article
+Add to Preferred Sources
+Get the latest Salesforce News & Insights, straight to your inbox
+Subscribe now
+Just For You
+Salesforce Advances Agent Fabric: New Guided Determinism and Governance Controls to Scale Multi-Vendor AI Faster
+4 min read
+Salesforce Announces Support for Google’s Universal Commerce Protocol to Bring Product Discovery and Checkout into Conversational AI
+3 min read
+Build and customize autonomous AI agents to support your employees and customers 24/7.
+Discover Agentforce
+Explore related content by topic
+Artificial Intelligence
+Automation
+Digital Transformation
+Enterprise AI
+Related Articles
+The Future of AI Agents: Top Predictions and Trends to Watch in 2026
+15 min read
+Slack Expands Platform to Power Secure, Context-Aware AI Apps and Agents Built on Conversational Data
+11 min read
+From Burnout to Breakthroughs: Agentforce Redefines Life Sciences Customer Engagement; Fidia, Pfizer Sign On as Early Adopters
+9 min read
+In the Agentic Enterprise Era, How Much of Your Business Should Run on Its Own?
+6 min read
+Get the latest Salesforce News
+Subscribe
+Close
+Insight, Opinion, News, and Data
+Sign up for Salesforce News & Insights, direct to your inbox.
+Footer Logo
+News
+Stories
+Press Releases
+Follow us
+Share article
+Add to Preferred Sources
+Worldwide
+Americas
+América Latina (Español)
+Brasil (Português)
+Canada (English)
+Canada (Français)
+United States (English)
+Europe, Middle East, and Africa
+España (Español)
+Deutschland (Deutsch)
+France (Français)
+Italia (Italiano)
+Nederland (Nederlands)
+Sverige (Svenska)
+United Kingdom (English)
+All other countries (English)
+Asia Pacific
+Australia (English)
+India (English)
+日本 (日本語)
+中国 (简体中文)
+香港 (繁體中文)
+台灣 (繁體中文)
+한국 (한국어)
+Malaysia (English)
+ประเทศไทย (ไทย)
+All other countries (English)
+© Copyright 2026 Salesforce, inc.
+All rights reserved.
+Various trademarks held by their respective owners. Salesforce, inc. Salesforce Tower, 415 Mission Street, 3rd Floor, San Francisco, CA 94105, United States
+Legal
+Terms of Service
+Privacy Information
+Responsible Disclosure
+Trust
+Contact
+Cookie Preferences
+Your Privacy Choices
+Skip to Content
+Skip to Header
+Insight, Opinion, News, and Data
+Sign up for Salesforce News & Insights, direct to your inbox.
+Copied

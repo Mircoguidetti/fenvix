@@ -1,0 +1,602 @@
+URL: https://www.virtualizor.com/?p=2919
+Scaricata: 2026-12-13 20:07 UTC
+HTTP: 200 text/html 
+---
+Docs | Admin
+Admin Portal
+Panel
+API
+Dashboard
+Virtual Server
+List All
+Create VPS
+Manage VPS
+Rebuild VPS
+Migrate VPS
+Clone VPS
+Launch VPS VNC
+Domain Forwarding
+High Availability
+Migrate Disk
+VirtAI Settings
+MicroVM (Firecracker)
+Baremetal
+List Baremetal
+Add Baremetal
+Edit Baremetal
+Manage Baremetal
+List Datacenters
+Add Datacenter
+Edit Datacenter
+List Floors
+Add Floor
+Edit DC Floor
+List Racks
+Add Rack
+Proxy Servers
+Edit DC Rack
+Hypervisors
+List Hypervisors
+Add Hypervisor
+Edit Hypervisor
+Manage Hypervisor
+Hypervisor Groups / Regions
+Add Hypervisor Group / Region
+Edit Hypervisor Group
+Hypervisor Terminal
+List Backup Servers
+Add Backup Server
+Edit Backup Server
+Storage
+List Storage
+Add Storage
+Edit Storage
+Orphaned Disks
+Volumes
+VPS Disks
+Disk Overview
+Disk health
+Raid Health
+Plans
+List Plans
+Add Plan
+Edit Plan
+List User Plans
+Add User Plan
+Edit User Plan
+List DNS Plans
+Add DNS Plan
+Edit DNS Plan
+List Backup Plans
+Add Backup Plan
+Edit Backup Plan
+Users
+List Users
+Add User
+Edit User
+Administrator ACL
+Edit Admin ACL
+Add Admin ACL
+Mail to User
+User Sessions
+User Notice
+Add User Notice
+Edit User Notice
+IP Pool
+List IP Pools
+Add IP Pool
+Edit IP Pool
+List IPs
+Add IP
+Edit IP
+List IPv6 Subnets
+Add IPv6 Subnet
+Edit IPv6 Subnet
+Media
+OS Templates
+Media Manager
+Template Browser
+Add Template
+Edit Template
+Create Template
+List ISO
+Add ISO
+Download ISO
+Edit ISO
+Media Groups
+Add Media Group
+Edit Media Group
+List Distros
+Add Distro
+Enduser ISOs
+Security
+Security Center
+Security Advisories
+VPC
+List VPC
+Add VPC
+Edit VPC
+Security Groups
+Add Security Group
+Edit Security Group
+NAT Gateways
+Add NAT Gateway
+Edit NAT Gateway
+Network Monitor
+VPC Peering
+Add VPC Peering
+Edit VPC Peering
+Tasks
+Backup
+Backup Dashboard
+Manual Backup
+Database Backup
+Restore VPS Backups
+List Backup Plans
+Backup History
+Settings
+Master Settings
+Slave Settings
+Webuzo Settings
+Restart Services
+Single Sign-On
+Email Settings
+Server Info
+Multi Virtualization
+License Info
+Change Hostname
+Maintenance
+Kernel Config
+Updates
+Email Templates
+Edit Email Template
+Two Factor Authentication
+phpMyAdmin
+Notice
+Cloud Resources
+VPS Statistics
+VPS Server Loads
+VPS Utilization
+Server Statistics
+Server Monitoring
+List Services
+VPS Firewall
+VPS Firewall Plans
+Add Firewall Plan
+Edit Firewall Plan
+Apply Firewall
+Server Firewall
+View Firewall Rules
+Server Firewall Status
+ConfigServer (CSF)
+Cloud Setup
+Recipes
+List Recipes
+Add Recipe
+Edit Recipe
+Load Balancer
+List Load Balancer
+Add Load Balancer
+Manage Load Balancer
+Passthrough
+List devices
+Add passthrough device
+Edit Passthrough Device
+Billing
+Billing Settings
+Resource Pricing
+Tax Rules
+Invoices
+Create Invoice
+Edit Invoice
+Transactions
+Add Transaction
+Edit Transaction
+KYC
+List KYC
+Edit KYC
+KYC Setting
+Power DNS
+List DNS Servers
+Add DNS Server
+Edit PDNS Server
+DNS Records
+Add DNS Record
+Domains
+Add Reverse DNS Zone
+Import
+From OpenVZ 6
+From SolusVM
+From XenServer
+From Proxmox
+From OpenVZ 7
+From KVM
+From Xen
+From VMware
+SSL Settings
+SSL Files
+Create Certificate
+Install SSL
+API Credentials
+List API Pair
+Create API Pair
+MCP Configuration
+Edit API Pair
+Logs
+Admin Logs
+VPS and Users
+Login Logs
+IP Logs
+Archived Notes
+Show API logs
+Log Rotation
+Support Access
+Tools & Utilities
+SSH Terminal
+User Feedback
+Guides
+Networking
+KVM Bridge
+VLAN
+Internal Network
+NAT IP Pool
+Hetzner Network
+Hetzner Additional IPs
+Setup OVH
+PPP
+Tun Tap
+Standard Web Ports
+DNS
+PowerDNS
+Configure PowerDNS
+Configure Reverse DNS
+Migration & Import
+Live Migration
+GUI Migration (offline migration)
+VPS migration
+QCOW2 Migration
+Migrating OpenVZ Container
+Migrate from Parallels Virtuozzo
+Importing into Virtualizor XenServer
+Import VPS Backups
+VPS Features
+Add Secondary CD ROM
+Changing Boot Order
+Console KeyMaps
+NoVNC
+Memory Overcommit
+Disable DD Flags
+Delete backup on VPS delete
+Storage & Templates
+Volume Groups
+Ready Made OS Templates
+Convert MBR partition to GPT partition of VPS OS template or VPS OS disk
+Libguestfs CentOS 7.3 Fix
+Licensing
+Change License IP
+License Sync
+Refresh License
+Upgrade VPS License
+Private License
+Lifetime License
+Panel & Maintenance
+Securing Virtualizor Panel
+Security Keys (WebAuthn)
+Server Clustering
+Virtualizor CLI
+Universal Search
+Reset API Keys
+Repair Database
+Restore Database
+Tweaking EMPS
+Customisation
+Customizing the Theme
+How to make a Language Pack
+Adding custom control panel
+How-To Guides
+Set Up Your First VPS
+Set Up VPS Backups
+Set Up a VPC (Private Network)
+How to Create Private Networking Using VPC
+Set Up VPS Firewall Plans
+Set Up PowerDNS and Reverse DNS
+Set Up Cloud Users
+Set Up Built-in Billing
+Set Up a Load Balancer
+Set Up High Availability
+Set Up KYC Verification
+Add More Hypervisors (Clustering)
+Move VPSs into Virtualizor (Imports)
+Set Up SSL for the Panel
+Set Up Baremetal Provisioning
+Add Your Own Docker Apps
+Authentication
+Dashboard
+Virtual Server
+List Virtual Servers
+Create VPS
+Edit VPS
+Start / Stop / Restart / Power Off
+Get VPS Status
+Suspend / Unsuspend
+Reset Bandwidth
+Update Network Rules
+Generate Keys
+Lock / Unlock
+Delete VPS
+Manage VPS
+Rebuild VPS
+Migrate VPS
+Clone VPS
+Migrate Disk
+Launch VNC
+High Availability
+Domain Forwarding
+MicroVM API
+VirtAI API
+Baremetal
+List Baremetal
+Add Baremetal
+Edit Baremetal
+Manage Baremetal
+List Datacenters
+Add Datacenter
+Edit Datacenter
+List Floors
+Add Floor
+Edit Floor
+List Racks
+Add Rack
+Edit Rack
+Proxy Servers
+Hypervisors
+List Hypervisors
+Add Hypervisor
+Get Hypervisor Details
+Edit Hypervisor
+Delete Hypervisor
+Lock / Unlock Hypervisors
+Hypervisor SSO
+Reset Hypervisor Keys
+Sync / Update Hypervisors
+Rebuild DHCP
+Terminal Sessions
+Hypervisor Groups
+List Hypervisor Groups
+Create Hypervisor Group
+Edit Hypervisor Group
+Delete Hypervisor Group
+Backup Servers
+Add Backup Server
+Edit Backup Server
+List Hypervisor SSH Keys
+Add SSH Key
+Delete SSH Key
+Storage
+List Storage
+Add Storage
+Get Storage Details
+Edit Storage
+Delete Storage
+Orphaned Disks
+Volumes
+VPS Disks
+Disk Health
+RAID Health
+Plans
+List Plans
+Create Plan
+Get Plan Details
+Edit Plan
+Delete Plan
+List User Plans
+Create User Plan
+Edit User Plan
+Delete User Plan
+List DNS Plans
+Create DNS Plan
+Edit DNS Plan
+Delete DNS Plan
+List Backup Plans
+Create Backup Plan
+Edit Backup Plan
+Delete Backup Plan
+Users
+List Users
+Create User
+Get User Details
+Edit User
+Delete User
+User Sessions
+Administrator ACL
+Add Admin ACL
+Edit Admin ACL
+Send Mail
+User Notices
+Add User Notice
+Edit User Notice
+IP Pool
+List IP Pools
+Create IP Pool
+Get IP Pool Details
+Edit IP Pool
+Delete IP Pool
+List IPs
+Create IP
+Edit IP
+List IPv6 Subnets
+Create IPv6 Subnet
+Edit IPv6 Subnet
+Media
+List OS Templates
+OS Template Browser
+Add Template
+Edit Template
+Create Template
+List ISOs
+Add ISO
+Delete ISO
+Edit ISO
+Download ISO
+Media Groups
+Add Media Group
+Edit Media Group
+List Distributions
+Add/Edit Distribution
+Enduser ISOs
+Security
+Security Center
+VPC
+List VPCs
+Create VPC
+Get VPC Details
+Edit VPC
+Add Subnet
+Delete Subnet
+Delete VPC
+List Security Groups
+Create Security Group
+Get Security Group Details
+Edit Security Group
+Assign SG to VPS
+Remove SG from VPS
+Delete Security Group
+List NAT Gateways
+Enable NAT Gateway
+Get NAT Gateway Details
+Edit NAT Gateway
+Poll Counters
+Disable NAT Gateway
+List Peerings
+Check Dependencies
+Create Peering
+Get Peering Details
+Edit Peering
+Activate Peering
+Deactivate Peering
+Delete Peering
+Repair Peering
+Tasks
+Backup
+Backup Dashboard
+Create Single VPS Backup
+Database Backup
+Restore VPS Backups
+Backup History
+Settings
+Master Settings
+Default VPS Configuration
+Slave Settings
+Webuzo Settings
+Email Settings
+Server Info
+Multi Virtualization
+License Info
+Change Hostname
+Maintenance
+Kernel Config
+Updates
+Email Templates
+Edit Email Template
+Two Factor Authentication
+Notice
+Cloud Resources
+VPS Statistics
+VPS Server Loads
+VPS Utilization
+Server Statistics
+Server Bandwidth
+Server Monitoring
+List Services
+Server CPU / RAM / Disk
+VPS Firewall
+VPS Firewall Plans
+Add Firewall Plan
+Edit Firewall Plan
+Apply Firewall
+Server Firewall
+View Firewall Rules
+Server Firewall Status
+Cloud Setup
+Recipes
+List Recipes
+Add Recipe
+Edit Recipe
+Load Balancer
+List Load Balancer
+Add Load Balancer
+Manage Load Balancer
+Passthrough
+List devices
+Add passthrough device
+Edit Passthrough Device
+Billing
+Billing Settings
+Resource Pricing
+Tax Rules
+Invoices
+Create Invoice
+Edit Invoice
+Transactions
+Add Transaction
+Edit Transaction
+KYC
+List KYC
+Edit KYC
+KYC Setting
+Power DNS
+List DNS Servers
+Add DNS Server
+Edit PDNS Server
+Add Reverse DNS Zone
+Add DNS Record
+Import
+From OpenVZ 6
+From SolusVM
+From XenServer
+From Proxmox
+From OpenVZ 7
+From KVM
+From Xen
+From VMware
+SSL Settings
+SSL Files
+Create Certificate
+Install SSL
+API Credentials
+List API Pair
+Create API Pair
+Edit API Pair
+MCP Configuration
+Logs
+Admin Logs
+VPS and User Logs
+Login Logs
+IP Logs
+Archived Notes
+Show API logs
+Log Rotation
+Support Access
+Docs
+/
+Admin Panel
+/
+API
+/
+Overview
+Search all docs
+Ctrl K
+All Docs
+virtualizor.com
+Sections
+Install Virtualizor
+Admin Panel
+End User Panel
+Cloud Panel
+Reseller Panel
+Billing
+Professional Features
+Backuply
+Developers
+FAQ
+Light

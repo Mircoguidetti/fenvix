@@ -1,0 +1,328 @@
+URL: https://openrouter.ai/apps
+Scaricata: 2026-12-13 20:09 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+App & Agent Rankings | OpenRouter
+Skip to content
+Alpha
+Search
+⌘
+K
+Models
+Rankings
+Ori
+Docs
+Chat
+Chat
+Pricing
+Dashboard
+Talk to sales
+Sign in
+Sign up
+Sign Up
+App & Agent Rankings
+Most Popular
+Largest public apps and agents
+opting into
+usage tracking on OpenRouter.
+View more →
+Claude Code
+Claude Code is Anthropic's agentic coding tool that reads your entire codebase, plans and executes changes across files, runs tests, and iterates on failures, all from natural language prompts.
+58.8T tokens
+Hermes Agent
+Hermes Agent is an open-source, self-improving AI agent by Nous Research that runs persistently with memory across sessions, and builds reusable skills from experience. It comes with 40+ built-in tools, including web search, browser automation, and vision, plus scheduled automations and subagents.
+55.7T tokens
+Kilo Code
+Kilo Code is an open-source AI coding agent that works across VS Code, JetBrains, and CLI to help developers ship code faster with agentic workflows.
+33.2T tokens
+pi
+There are many coding agents, but this one is yours.
+29.6T tokens
+Trending
+Fastest growing this week
+Claude Code
+19.5T
++49%
+pi
+9.15T
++34%
+Codex
+4.09T
++25%
+Toloka MLHub Reasoning Test
+438B
+>999%
+omp
+2.79T
++17%
+Celestix
+333B
++472%
+DeepSeek Harness
+2.81T
++7%
+RunAI Coder
+235B
++181%
+Top Coding Agents
+View all
+App
+Tokens
+Claude Code
+Claude Code is Anthropic's agentic coding tool that reads your entire codebase, plans and executes changes across files, runs tests, and iterates on failures, all from natural language prompts.
+2.91T
+Hermes Agent
+Hermes Agent is an open-source, self-improving AI agent by Nous Research that runs persistently with memory across sessions, and builds reusable skills from experience. It comes with 40+ built-in tools, including web search, browser automation, and vision, plus scheduled automations and subagents.
+1.62T
+pi
+There are many coding agents, but this one is yours.
+1.13T
+Codex
+A coding agent that helps you build and ship with AI
+837B
+Kilo Code
+Kilo Code is an open-source AI coding agent that works across VS Code, JetBrains, and CLI to help developers ship code faster with agentic workflows.
+812B
+Top Productivity
+View all
+App
+Tokens
+Hermes Agent
+Hermes Agent is an open-source, self-improving AI agent by Nous Research that runs persistently with memory across sessions, and builds reusable skills from experience. It comes with 40+ built-in tools, including web search, browser automation, and vision, plus scheduled automations and subagents.
+1.62T
+OpenClaw
+OpenClaw is an open-source AI agent that connects to your messaging apps and takes real actions on your behalf, from running commands and browsing the web to managing files and sending emails.
+233B
+Hello Minds, powered by Ethoswarm
+www.hellominds.ai
+85.8B
+Nous Research API
+Nous Research is an AI research team focused on advancing open-source AI.
+38B
+Mira
+Mira is a Telegram-native AI assistant.
+25B
+Top Creative
+View all
+App
+Tokens
+Hello Minds, powered by Ethoswarm
+www.hellominds.ai
+85.8B
+Descript
+AI Video & Podcast Editor
+38.8B
+Mira
+Mira is a Telegram-native AI assistant.
+25B
+Craft
+Build and play AI RPGs
+20.9B
+Digen AI
+agent.digen.ai
+9.57B
+Top Entertainment
+View all
+App
+Tokens
+ISEKAI ZERO
+AI adventures. Travel with your favorite characters
+141B
+Hello Minds, powered by Ethoswarm
+www.hellominds.ai
+85.8B
+Janitor AI
+Janitor AI is a chatbot platform where users create and chat with custom AI characters for interactive roleplay, storytelling, and immersive fiction.
+32.4B
+Craft
+Build and play AI RPGs
+20.9B
+SillyTavern
+SillyTavern is the LLM frontend for power users, a chat interface that connects to any model and gives deep control through character creation, roleplay, and prompt customization.
+13.7B
+Global Ranking
+Today
+1
+.
+Claude Code
+Claude Code is Anthropic's agentic coding tool that reads your entire codebase, plans and executes changes across files, runs tests, and iterates on failures, all from natural language prompts.
+CLI Agents
+2.91T
+tokens
+2
+.
+Hermes Agent
+Hermes Agent is an open-source, self-improving AI agent by Nous Research that runs persistently with memory across sessions, and builds reusable skills from experience. It comes with 40+ built-in tools, including web search, browser automation, and vision, plus scheduled automations and subagents.
+Personal Agents
+CLI Agents
+1.62T
+tokens
+3
+.
+pi
+There are many coding agents, but this one is yours.
+CLI Agents
+1.13T
+tokens
+4
+.
+Codex
+A coding agent that helps you build and ship with AI
+CLI Agents
+837B
+tokens
+5
+.
+Kilo Code
+Kilo Code is an open-source AI coding agent that works across VS Code, JetBrains, and CLI to help developers ship code faster with agentic workflows.
+CLI Agents
+IDE Extensions
+812B
+tokens
+6
+.
+DeepSeek Harness
+github.com
+402B
+tokens
+7
+.
+omp
+omp.sh
+CLI Agents
+354B
+tokens
+8
+.
+Strix
+Open-source AI hackers that find and validate vulnerabilities in your code, APIs, and infrastructure, and open fix PRs.
+CLI Agents
+239B
+tokens
+9
+.
+OpenClaw
+OpenClaw is an open-source AI agent that connects to your messaging apps and takes real actions on your behalf, from running commands and browsing the web to managing files and sending emails.
+Personal Agents
+CLI Agents
+233B
+tokens
+10
+.
+OpenHands
+AI coding agent that can run commands, browse the web, call APIs
+CLI Agents
+141B
+tokens
+11
+.
+ISEKAI ZERO
+AI adventures. Travel with your favorite characters
+Game
+141B
+tokens
+12
+.
+Portkey AI
+Control panel for AI apps
+Programming App
+120B
+tokens
+13
+.
+Toloka MLHub Reasoning Test
+toloka.ai
+103B
+tokens
+14
+.
+Hello Minds, powered by Ethoswarm
+www.hellominds.ai
+Roleplay
+Personal Agents
+Creative Writing
+85.8B
+tokens
+15
+.
+HighLevel
+www.gohighlevel.com
+78.1B
+tokens
+16
+.
+Orbio
+orbio.so
+62.7B
+tokens
+17
+.
+Project Babel Zig Olympics VI
+github.com
+62.3B
+tokens
+18
+.
+ZCode
+ZCode combines the best AI agents with your existing tools so you can plan, code, review, and deploy without friction.
+Programming App
+61.3B
+tokens
+19
+.
+Freebuff
+Powerful coding models, funded by ads
+57.9B
+tokens
+20
+.
+LangChain
+docs.langchain.com
+50.7B
+tokens
+1–20 of 60
+Footer
+© 2026 OpenRouter, Inc
+Product
+Chat
+Ori
+Labs
+Pricing
+Business
+Enterprise
+Explore
+Rankings
+Models
+Apps
+Providers
+Benchmarks
+Tools
+Discover
+Collections
+Compare
+Works With OR
+Company
+About
+Blog
+Customers
+Careers
+Hiring
+Privacy
+Terms of Service
+Trust Center
+Support
+Data
+Brand
+AI for Progress
+Developer
+Documentation
+API Reference
+Developer Platform
+Status
+AI Site Map
+Connect
+Discord
+GitHub
+LinkedIn
+X
+YouTube

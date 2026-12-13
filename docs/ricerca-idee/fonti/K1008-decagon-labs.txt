@@ -1,0 +1,209 @@
+URL: https://decagon.ai/blog/introducing-decagon-labs
+Scaricata: 2026-12-13 20:07 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Introducing Decagon Labs | Decagon
+Introducing Voice 3, our most advanced voice agent yet.
+Hear it for yourself.
+Product
+Product overview
+Channels
+Voice
+Human-like conversation
+Chat
+Safe, on-brand replies
+Emails
+Contextual resolutions
+Duet
+AI partner to build self-improving agents
+Build
+AOPs
+Workflows for AI agents
+Integrations
+Pre-built connectors
+Missions
+Long-horizon execution
+Optimize
+Experiments
+Live A/B testing
+Testing & QA
+Simulations at scale
+Scale
+Insights & reporting
+Voice of the customer
+Watchtower
+Always on QA
+Suggestions
+AI powered knowledge
+Personal agents are here. Meet them on your terms.
+Detection of personal agents and a dedicated channel to serve them, with permissions you control.
+See what it can do
+Industries
+Financial services
+Trust in every interaction
+Travel & hospitality
+Smoother trips and stays
+Healthcare
+Simpler access to care
+Technology
+Better experiences at scale
+Retail
+Personalized shopping journeys
+Telecommunications
+Effortless service and connection
+Insurance
+Claims without the complexity
+Customers
+Resources
+Resource Hub
+Blog
+Product news and research
+Decagon University
+Platform courses and training
+Videos
+Conversations with AI leaders
+Glossary
+AI and CX terms
+Guides
+Insights and best practices
+Explore launches at Dialogues
+Voice 3, Modules, and Duet Apprentice.
+Company
+About
+Our mission and team
+Trust Center
+Security and compliance
+Careers
+Open roles
+Partnerships
+Who we’re working with
+LinkedIn
+X
+Sign in
+Get a demo
+Sign in
+Get a demo
+Research & Technology
+Introducing Decagon Labs
+Posted on
+March 24, 2026
+Max Lu
+Member of Technical Staff, Research
+Article
+Table of contents
+Introduction
+What is an Agent Engineer?
+Subscribe to our Newsletter
+Get monthly updates with our latest articles, podcasts, videos, and more.
+Must be a valid company email (i.e. example@companydomain.com)
+Submit
+Done!
+Oops! Something went wrong while submitting the form.
+Today, over 80% of all model traffic at Decagon runs on models we trained ourselves. They outperform the best foundation models on our real-world use cases.
+The team behind that work is Decagon Labs.
+Why we built our own models
+When we started Decagon, we relied on the same foundation models as everyone else. They are very powerful, but they aren’t specifically built for what we do.
+Enterprise customer experience (CX) demands precision, speed, and reliability at a level that general-purpose models aren't optimized for. As the major labs push toward broader reasoning capabilities, the gap between what they prioritize and what enterprise CX actually requires has only widened.
+Our answer was to build a different architecture entirely: a network of specialized models, each responsible for a distinct function—identifying the end of user speech, executing workflows, detecting hallucinations, and more. Post-training models specifically for each role lets us hit the low latency customers expect and the high accuracy they depend on. We wrote about this in depth in our post on
+fine-tuning AI agents
+.
+That architecture demanded a team capable of building it.
+Meet Decagon Labs
+Decagon Labs is the research and agent orchestration arm of our engineering team. We focus on frontier AI research with a singular goal: make the Decagon product better
+That means developing state-of-the-art training techniques, new model architectures, and rigorous evaluation methods, all in direct service of the agents our customers deploy. We've built the infrastructure to support it: human annotators, end-to-end evaluation pipelines, training and inference platforms, and a research team that ships to production.
+We're publishing four deep dives alongside this post that give a window into our current work:
+Why off-policy training isn't enough: SFT, RL, and the limits of imitation
+Optimizing GEPA for production: A test-driven approach to prompt engineering
+Bayesian VAD: Fixing turn detection in production voice pipelines
+Designing low-latency AI agents through reranker optimization
+Research that ships
+Our thesis is that the future of enterprise CX isn't a bigger general-purpose model, but a system of smarter, more specialized models.
+The major foundation labs are solving massive, important problems: general reasoning, coding, scientific discovery. Our focus is narrower and more applied: building the best models for delivering concierge customer experiences. That specialization lets us move faster and build deeper in the areas that matter most.
+Every member of the Decagon Labs team has a direct line from their work to production impact. The models they build power millions of customer interactions. The architectures they design get deployed to the largest brands in the world. Research here is operational rather than theoretical.
+What's next
+Our current focus is building frontier post-training techniques and agent architectures that push the boundaries of what our real-world agents can do. We're also prioritizing our voice agents, an area where we believe there's enormous room to improve on the off-the-shelf components available today.
+As we scale, we're expanding the scope of our proprietary model stack and deepening our investments in evaluation, training infrastructure, and the research team itself. You'll be hearing a lot more from us through technical blog posts, conference talks, and more.
+If you're an engineer or researcher who wants to do frontier work that ships to production and impacts real customers at scale, we're hiring.
+Come build with us
+.
+Max Lu
+—
+Member of Technical Staff, Research
+“With Decagon Voice, we’re able to combine high performance and seamless brand customization with cross-channel memory, ensuring every interaction is connected and true to Chime’s member-first values.”
+Janelle Sallenave
+Chief Operating Officer
+Start improving your workflow with Decagon
+With Decagon, CX teams don’t have to guess whether a change will improve CSAT or deflection. They can move quickly, measure what matters, and act on what works.
+Get a demo
+Your browser does not support the video tag.
+Join us
+There are very few places where you can prototype with frontier LLMs, ship to production in days, and watch users engage with the systems you built—all while owning the entire stack, from intent parsing and tool usage to API integration and observability. This role at Decagon is one of those places.
+From my own experience working across both agent development and broader engineering initiatives at Decagon, I’ve seen firsthand how uniquely impactful this work can be. Whether I’m building intelligent workflows for customers or designing infrastructure that supports our agent platform, it’s rare to find an environment where the work transitions from concept to production within days, actively powering user experiences and transforming how businesses operate.
+If you’re looking for a role where you can:
+Build at the frontier of LLMs, automation, and user interaction
+Deploy AI agents that solve high-value business use cases across industries including retail, travel and hospitality, fintech, edtech, and more
+Work directly with customers on high-impact use cases
+Ship fast, iterate constantly, and own your work from idea to production
+Join a fast-moving, collaborative team solving real-world challenges with AI
+We’d love to hear from you!
+Explore careers
+Related posts
+Research & Technology
+How we built adherence-bench
+Posted on
+December 11, 2026
+Research & Technology
+How we built Arcus: Scaling RL for production customer agents
+Posted on
+December 3, 2026
+Research & Technology
+AudioDecisionBench and Decibel: An open benchmark and open decision model for audio decisions
+Posted on
+November 24, 2026
+Explore more topics
+AI agent building
+Test & experimentation
+Analytics & Voice of Customer
+Voice & omnichannel support
+Guardrails, security, & governance
+Use cases & experiences
+Workplace
+The AI concierge for every customer.
+Get a demo
+Footer
+Product
+Overview
+AOPs
+Chat
+Email
+Voice
+Integrations
+Experiments
+Insights & Reporting
+Testing & QA
+Watchtower
+Suggestions
+Trust Center
+Industries
+Retail
+Travel & Hospitality
+Technology
+Financial Services
+Healthcare
+Telecommunications
+Insurance
+Resources
+Customers
+Resources Hub
+Glossary
+Company
+About
+Careers
+Partnerships
+Privacy Policy
+Security
+Contact Sales
+Contact Support
+©
+0000
+Decagon. All rights reserved.

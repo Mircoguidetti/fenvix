@@ -1,0 +1,21 @@
+A. AMD IT (86 host, dati AMD non verificati) [K2028]
+   DRAM equivalente:  55.56 $/GB
+   costo MEXT (software+flash, non separato):  10.12 $/GB = 18.2% della DRAM
+   listino pre-AMD 3,99 $/GB/anno x 3 anni = 11.97 $/GB (21.5% della DRAM equivalente)
+
+B. OVHcloud FY2026: capex di crescita stimato 342 M EUR (29,9% dei ricavi H1 applicato all'anno) [K2043]
+   ipotesi (NON verificate): server_share = quota server nel capex di crescita;
+   dram_share = quota DRAM nel costo server (Next Platform: 60-90%, media ~75% [J1024]);
+   cut = quota di DRAM tolta dal tiering (37,5% = 1:1 su host da 1 TB logico, scheda J1)
+   server 50% dram 60% taglio 20.0%:   20.5 M EUR/anno =  2.2x utile netto
+   server 50% dram 60% taglio 37.5%:   38.5 M EUR/anno =  4.1x utile netto
+   server 50% dram 75% taglio 20.0%:   25.7 M EUR/anno =  2.7x utile netto
+   server 50% dram 75% taglio 37.5%:   48.1 M EUR/anno =  5.1x utile netto
+   server 70% dram 60% taglio 20.0%:   28.8 M EUR/anno =  3.1x utile netto
+   server 70% dram 60% taglio 37.5%:   53.9 M EUR/anno =  5.7x utile netto
+   server 70% dram 75% taglio 20.0%:   36.0 M EUR/anno =  3.8x utile netto
+   server 70% dram 75% taglio 37.5%:   67.4 M EUR/anno =  7.2x utile netto
+
+C. Hostinger: 64 GB DDR5 > 3.000 EUR -> > 46.9 EUR/GB (prima 4.7-6.2) [K2062]
+
+D. Proxmox: 1.5 M host (2025) -> 2.3 M server attivi (9/2026): +53% [K2024][K2025] (definizioni 'host' e 'active servers' forse diverse)

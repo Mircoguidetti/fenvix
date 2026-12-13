@@ -1,0 +1,156 @@
+URL: https://www.storagenewsletter.com/?p=306160
+Scaricata: 2026-12-13 20:09 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+OVHcloud: Fiscal 4Q26 and FY26 Financial Results - StorageNewsletter
+-- Categories --
+M&As
+Start-Ups
+Systems (RAID, NAS, SAN, Appliance)
+Financial Results, Investments and IPOs
+Market Reports/Research & Certifications
+Solid State (flash, SSD...), Memory...
+Hard Disk Drives
+Tapes
+Optical, DNA
+Software
+People
+Cloud, Online Backup, SSPs, MSPs
+Networking and Connectivity
+Security
+Partnership (OEM, Channel, Dist. & Alliance)
+Customer Wins, Awards
+Business & Corporate
+Exhibitions & Conferences
+History
+Miscellaneous
+-- More resources --
+Complete List of 235 SSD Makers
+All Financial Rounds of Funding of Storage Start-Ups Since 2000
+All M&As in 2023
+All Companies in All-Flash Subsystems
+Storage Dictionary (SNIA)
+History of Storage Industry
+Storage Abbreviations
+Top Fastest Growing Storage Companies in 2022
+Top Storage Companies in 2023
+Total Enterprise Storage Systems Installed Base Expected to Grow at 30.9% CAGR between 2020–2025
+What Do Represent All These Bytes?
+About Us
+Editorial Policy
+Submit News
+Advertise with Us
+Conf. Dir
+Awards
+Contact Us
+What are you looking for ?
+Search for:
+About Us
+Editorial Policy
+Submit News
+Advertise with Us
+Conf. Dir
+Awards
+Contact Us
+Search for:
+Categories
+-- Navigate --
+M&As
+Start-Ups
+Systems (RAID, NAS, SAN, Appliance)
+Financial Results, Investments and IPOs
+Market Reports/Research & Certifications
+Solid State (flash, SSD...), Memory...
+Hard Disk Drives
+Tapes
+Optical, DNA
+Software
+People
+Cloud, Online Backup, SSPs, MSPs
+Networking and Connectivity
+Security
+Partnership (OEM, Channel, Dist. & Alliance)
+Customer Wins, Awards
+Business & Corporate
+Exhibitions & Conferences
+History
+Miscellaneous
+More Resources
+Complete List of 235 SSD Makers
+All Financial Rounds of Funding of Storage Start-Ups Since 2000
+All M&As in 2023
+All Companies in All-Flash Subsystems
+Storage Dictionary (SNIA)
+History of Storage Industry
+Storage Abbreviations
+Top Fastest Growing Storage Companies in 2022
+Top Storage Companies in 2023
+Total Enterprise Storage Systems Installed Base Expected to Grow at 30.9% CAGR between 2020–2025
+What Do Represent All These Bytes?
+Home
+»
+Financial Results, Investments and IPOs
+»
+OVHcloud: Fiscal 4Q26 and FY26 Financial Results
+OVHcloud: Fiscal 4Q26 and FY26 Financial Results
+Generating €1145.1 million, up 5.6% YoY
+This is a Press Release edited by StorageNewsletter.com on October 28, 2026 at 2:01 pm
+Summary:
+Revenue +7.2% like-for-like, adjusted EBITDA margin at 42%
+Levered Free Cash Flow positive for the first time since IPO
+FY2027 targets: accelerating value-creating growth
+“Twelve months after my return, we have delivered on all of the targets we announced. Fourth-quarter revenue grew 10.5% on a like-for-like basis, and monthly revenue surpassed the €100 million milestone by the end of the fiscal year.
+FY 2026 was a year of discipline. We managed our inventory and capex very closely while keeping operating costs under control. Customer acquisition and sales volumes were very strong across domain names, VPS and Bare Metal. Public Cloud revenue grew 20% in the fourth quarter. In response to rising RAM and storage prices, we made measured adjustments to our pricing. Our new sales organization, put in place during the year, will deliver its full impact from 2027.
+We have redefined our AI strategy, and in 2027 we are moving into the deployment phase. In AI, our customers do not all have the same needs: our solutions serve several customer profiles, which limits the risk on our investments. We will continue to become more efficient. Simplifying the customer experience and regionalizing our Public Cloud offerings should allow us to accelerate our growth even further.
+The Group has now returned to its fundamentals and is ready to shift into a higher gears,”
+said Octave Klaba, chairman and CEO,
+OVHcloud
+.
+Click to enlarge
+Read also :
+OVHcloud and Plakar Integrate Backup Natively into Public Cloud
+Continuing its open source journey with on-premise and cloud strategy
+September 7, 2026 | Press Release
+OVHcloud US Celebrates 10 Years of US Growth and Innovation
+Founder's Day marks a decade since the formation of OVH US LLC and begins a two-year celebration of company milestones
+August 31, 2026 | Press Release
+Scality and OVHcloud Accelerate European Digital Sovereignty with New Cloud Storage Offering
+Partners unveil a sovereign, cyber-resilient storage platform designed for the most demanding AI workloads, combining high-performance object storage, cloud-native infrastructure, and full data control, with no dependence on third-party hyperscalers
+July 10, 2026 | Press Release
+Share this news :
+With all the daily news on the worldwide storage industry, StorageNewsletter is updated every day at 9AM in Chicago.
+Subscribe to our free daily newsletter
+CATEGORIES
+M&As
+Start-Ups
+Systems (RAID, NAS, SAN, Appliance)
+Financial Results, Investments and IPOs
+Market Reports/Research & Certifications
+Solid State (flash, SSD...), Memory...
+Hard Disk Drives
+Tapes
+Optical, DNA
+Software
+People
+Cloud, Online Backup, SSPs, MSPs
+Networking and Connectivity
+Security
+Partnership (OEM, Channel, Dist. & Alliance)
+Customer Wins, Awards
+Business & Corporate
+Exhibitions & Conferences
+History
+Miscellaneous
+MENU
+About Us
+Editorial Policy
+Submit News
+Advertise with Us
+Conference Directory
+Awards
+Contact Us
+Copyright © 2026 StorageNewsletter is published by Voxyter
+•
+Privacy Policy
+•
+RSS Feed

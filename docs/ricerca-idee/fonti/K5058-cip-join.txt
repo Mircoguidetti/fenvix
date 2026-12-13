@@ -1,0 +1,123 @@
+URL: https://cip-project.org/about/join
+Scaricata: 2026-12-13 20:10 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Join | Civil Infrastructure Platform
+Skip to main content
+Search
+Close Search
+search
+Menu
+About
+About
+FAQ
+Blog
+Blog
+Press Releases
+Newsletter Sign Up
+News & Events
+News
+Events
+Technical Resources
+Documentation
+GitLab
+Wiki
+Membership
+Current Members
+Learn About Membership
+Join Now
+Meeting Calendar
+Member Support
+twitter
+linkedin
+github
+search
+Join Civil Infrastructure Platform
+Industry-leading organizations have joined The Linux Foundation’s Civil Infrastructure Platform to establish an open source base layer of industrial grade software.
+Join your industry peers in helping build and shape the ecosystem for industrial grade software, its use cases and applications.
+Unite with other global leaders in power generation, oil and gas, communications and many other industries to establish the software building blocks for civil infrastructure.
+Of course, as an open source project, we welcome anyone to get involved in the development community, regardless of membership status.  Please visit the
+Wiki
+page for the technical details, the latest development status, and more.  If you are interested in learning more about corporate membership, please see the details below.
+Participation Level
+Board Seat
+TSC Seat
+Reference Boards
+Notes
+Fees (Not Yet LF Member)
+Fees (LF Member)
+Platinum
+Yes
+Two voting representatives for each Platinum
+Up to four different approved reference boards to be deployed and hosted for automated testing process
+Additional Membership Benefits May Apply
+$220,000
+$200,000
+Gold
+Minimum of 1. 1 for every 3.
+One voting representative for each Gold
+Up to two different approved reference boards to be deployed and hosted for automated testing process.
+Limited to 3 Board seats maximum. Additional Membership Benefits May Apply
+$120,000
+$100,000
+Silver
+1 Per 10
+One voting representative as a class.
+Approved Reference Boards may be accepted for an annual fee of $20,000 per board per year.
+Limited to 3 Board seats maximum. Additional Membership Benefits May Apply.
+See Sliding Scale
+Associate
+No
+By Merit
+Non-Profits, Open Source Projects
+Free
+* CIP will be setup as a Collaborative Project under The Linux Foundation legal entity. All participants will have to be members of The Linux Foundation to participate. Please visit
+https://www.linuxfoundation.org/about/join
+to learn more about Linux Foundation membership.
+Sliding Scale
+Consolidated Employees
+Fees (LF Member)
+Fees (Not Yet LF Member)
+3000+
+$20,000
+$40,000
+1,000-2,999
+$15,000
+$30,000
+1 - 999
+$5,000
+$20,000
+Read Charter
+Download Platform Agreement + Charter
+© 2022 Civil Infrastructure Platform is a Linux Foundation Project. All Rights Reserved.
+Linux Foundation is a registered
+trademark
+of The Linux Foundation. Linux is a registered trademark of Linus Torvalds.
+Please see our
+privacy policy
+and
+terms of use.
+Close Menu
+About
+About
+FAQ
+Blog
+Blog
+Press Releases
+Newsletter Sign Up
+News & Events
+News
+Events
+Technical Resources
+Documentation
+GitLab
+Wiki
+Membership
+Current Members
+Learn About Membership
+Join Now
+Meeting Calendar
+Member Support
+twitter
+linkedin
+github

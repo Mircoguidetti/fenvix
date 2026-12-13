@@ -1,0 +1,112 @@
+URL: https://ir.amd.com/news-events/press-releases/detail/1308/amd-and-hpe-accelerate-ai-deployment-and-enterprise-modernization-for-customers
+Scaricata: 2026-12-13 20:09 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+AMD and HPE Accelerate AI Deployment and Enterprise Modernization for Customers :: Advanced Micro Devices, Inc. (AMD)
+Skip to main content
+Skip to section navigation
+Skip to footer
+Investor Relations
+IR Overview
+News & Events
+Press Releases
+IR Calendar
+Financial Analyst Day
+Annual Meeting of Stockholders
+Stock Data
+Stock Data
+Price History
+Stock Split History
+Analyst Coverage
+Transfer Agent
+Financial Information
+Financial Results
+SEC Filings
+Governance
+Board of Directors
+Leadership
+Board Committees
+Governance Documents
+Corporate Responsibility
+Contacts & FAQ
+Contacts
+Email Alerts
+FAQ
+Press Release
+News & Events
+News & Events
+Press Releases
+IR Calendar
+Financial Analyst Day
+Annual Meeting of Stockholders
+AMD and HPE Accelerate AI Deployment and Enterprise Modernization for Customers
+December 02, 2026 4:00 am EST
+Download as PDF
+News Highlights:
+AMD and HPE expand their rack-scale collaboration, with HPE becoming the latest OEM to ship the AMD Helios™ rackscale solution to scale AI training and inference.
+AMD and HPE are working together on the new AMD Helion™ Agentic AI Rack by HPE for agentic AI workloads.
+Four new HPE ProLiant Gen13 servers powered by 6th Gen AMD EPYC™ processors extend the partnership across enterprise and agentic workloads.
+AMD MEXT Predictive Memory™ software on HPE systems gives customers another way to address growing memory demands.
+SANTA CLARA, Calif., Dec.  02, 2026  (GLOBE NEWSWIRE) -- AMD (NASDAQ: AMD) and HPE today announced an expanded collaboration to help cloud providers and enterprises deploy AI infrastructure at scale and modernize the critical applications that run their businesses. The companies are extending the AMD Helios™ AI Rack by HPE with new software, storage and networking capabilities while expanding HPE’s ProLiant Gen13 portfolio with servers powered by 6
+th
+Gen AMD EPYC™ server processors.
+“AMD and HPE have spent decades building some of the world’s most powerful supercomputers and bringing high-performance computing to enterprises around the world,” said Dr. Lisa Su, chair and CEO, AMD. “Today, we’re extending that partnership from EPYC-powered enterprise servers to rack-scale AI systems, with HPE becoming one of the first OEMs to ship Helios. Together, we are combining our leadership compute and open software with HPE’s systems expertise to give customers the performance and flexibility to modernize and scale their infrastructure for the era of superintelligence.”
+“Success will belong to those who build deliberately. Enterprises need an architecture that can advance AI and modernize the workloads that run their business, without sacrificing choice or flexibility,” said Antonio Neri, president and CEO, HPE. “With AMD, we’re bringing compute, networking, storage and software together to give customers an open, full-stack foundation that can move their businesses faster today and scale for what comes next.”
+AMD and HPE Advance AI Infrastructure from Servers to Rack Scale
+AMD and HPE are extending their history of codesign to deliver open AI infrastructure from enterprise servers to
+full rack-scale systems
+. AMD brings the compute, networking and AMD ROCm™ software; HPE brings expertise in systems, networking, storage and operations. Together the companies help customers match infrastructure to their workloads and scale as their needs grow.
+Built on the AMD “Zen 6” architecture,
+6th Gen AMD EPYC processors
+extend AMD server CPU leadership. These processors execute AI agents, keep accelerators productive and power critical enterprise applications. Four new HPE ProLiant Gen13 servers expand the HPE server portfolio and put AMD EPYC CPUs into more enterprise deployments, including virtualization, hybrid cloud and analytics.
+HPE and AMD are working together to enable HPE Alletra Storage MP X10000 for AMD Helios to help organizations deliver data to AI workloads faster. AMD and HPE are developing a validated reference design with Schneider Electric for liquid-cooled, high-density Helios deployments.
+AMD and HPE are also collaborating on the new AMD Helion™ Agentic AI Rack from HPE. Built on an open architecture and using 6
+th
+Gen AMD EPYC processors, Helion provides flexible CPU and GPU configurations giving enterprises and hyperscale customers the ability to match agent execution and model inference to each workload’s performance, power and cost requirements.
+Expanding Memory Capacity with AMD MEXT
+AMD MEXT Predictive Memory™ software addresses another constraint on enterprise computing: the capacity and cost of memory. The AMD MEXT AI engine moves less-active memory pages to NVMe flash storage, predicts which pages the application will need next and brings those pages back into DRAM before they are requested. This software-only approach can expand effective memory capacity with MEXT-plus-flash appearing as DRAM or reduce dependence on additional DRAM without requiring changes to applications.
+For workloads such as electronic design automation, analytics and agentic AI, AMD MEXT gives customers another way to increase capacity and manage infrastructure costs as data requirements grow. HPE’s planned support on selected AMD EPYC CPU-powered HPE ProLiant systems extends that option to more enterprise customers.
+Read more about the AMD and HPE collaboration at “
+HPE and AMD accelerate open, at-scale AI infrastructure solutions
+.”
+Supporting Resources:
+Learn more about
+AMD Helios rackscale solution
+Learn more about
+AMD Helion agentic AI rack
+Learn more about
+AMD MEXT
+About AMD
+AMD (NASDAQ: AMD) drives innovation in high-performance and AI computing to solve the world’s most important challenges. Today, AMD technology powers billions of experiences across cloud and AI infrastructure, embedded systems, AI PCs and gaming. With a broad portfolio of AI-optimized CPUs, GPUs, networking and software, AMD delivers full-stack AI solutions that provide the performance and scalability needed for a new era of intelligent computing. Learn more at www.amd.com.
+Contact:
+Aaron Grabein
+AMD Communications
+aaron.grabein@amd.com
+Liz Stine
+AMD Investor Relations
+liz.stine@amd.com
+Source: Advanced Micro Devices, Inc.
+Released December 2, 2026
+Investor Relations
+AMD
+AI
+Server
+Ryzen
+Radeon
+Embedded
+Gaming
+AMD
+Developers
+Gaming
+Terms and Conditions
+Privacy
+Trademarks
+Supply Chain Transparency
+Fair & Open Competition
+UK Tax Strategy
+Accessibility Statement
+Cookies Policy
+Cookies Settings
+©
+2026
+Advanced Micro Devices, Inc.

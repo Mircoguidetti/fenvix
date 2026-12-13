@@ -1,0 +1,185 @@
+URL: https://www.exein.io/
+Scaricata: 2026-12-13 20:07 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Physical AI Security | Exein
+Exein Ray is here: ask your firmware data a question, get an answer you can trust
+Meet Ray
+Home
+Platform
+Platform
+The Exein Platform
+Exein Analyzer
+Exein Runtime
+Industries
+Industries
+Manufacturing
+Healthcare
+Industrial IoT
+Energy
+Automotive
+Semiconductor
+Robotics
+Critical Infrastructure
+Resources
+Resources
+Blog
+The Cyber Resilience Act
+Company
+Company
+About us
+Partners
+Sustainability
+Careers
+Login
+Login
+Analyzer
+Runtime
+Book a demo
+Next-generation
+Physical AI cybersecurity
+Exein provides advanced runtime security across Physical AI, data systems, AI agents, cloud workloads, Linux-based environments, and Kubernetes.
+Book a demo
+EXEIN SECURED
+Our Customers
+Keeping industry leaders threat-free
+Introducing Exein
+Exein is building a healthier future for digital life by protecting your Physical AI Systems with self-sustaining cybersecurity solutions
+The Exein Platform
+Exein’s all-in-one runtime security platform provides
+highly customizable,
+AI-powered cybersecurity solutions directly into
+your firmware.
+Explore
+Exein Runtime
+Exein Runtime is a real-time security platform protecting Physical AI Systems, Linux-based environments, and RTOS-based devices.
+It enables continuous on-device threat detection and response, and is optimized for resource-constrained environments, making it faster, lighter, and more proactive than others on the market.
+Explore
+Exein Analyzer
+Exein Analyzer is an AI-powered firmware security solution that finds and fixes vulnerabilities without leaving your build environment.
+It combines binary analysis and SBOM ingestion with reachability scoring to prioritize what's actually exploitable, mapping findings to CRA compliance requirements with automated remediation guidance.
+Explore
+Stop
+‍
+critical attacks
+in real-time
+Fortify your fleet with Physical AI security that can neutralize all threats, both known and unknown.
+Book a demo
+1B+
+Devices protected at runtime in the field
+1M+
+High-severity vulnerabilities uncovered
+100K+
+Attacks blocked in a fraction of a second
+A future-proof answer to compliance
+Easily integrate security solutions that keep you forever up to date with government regulation, such as the EU’s Cyber Resilience Act and the U.S. Cyber Trust Mark.
+ETSI EN 303-645
+IEC 62443
+EU Cyber Resilience Act (CRA)
+Radio Equipment Directive (RED) 3.3
+US Cyber Trust Mark
+Trusted by Industry Leaders
+“As part of critical infrastructure, rail traffic is particularly vulnerable to cyber threats. Protecting the vast number of connected devices within trains is a major challenge, and our partner Exein plays a crucial role in helping us overcome it.”
+JAN EICHHORN
+Head of IT Process Data Connection, Vehicles, Telematics, IoT & Edge Computing,
+DB Systemtechnik
+“We have chosen Exein for its seamless integration and exceptional protection, particularly optimized for Embedded Systems. Additionally, Exein ensures compliance with stringent international security standards, offering our Customer's confidence in the reliability of our products.”
+DANIELE CLERI
+Senior Engineering Manager,
+AAEON Europe
+“Exein represents a new paradigm in IoT security with its innovative, AI-powered solution for real-time threat detection and response in on-field devices. Integrated with our Clea IoT platform, it enables us to provide customers with a secure-by-design solution with a flexible SaaS model to optimize their cybersecurity investments.”
+VINCENZO DIFRONZO
+Chief Sales Officer,
+SECO spa
+"Customers want to have the utmost confidence that their products are safe and secure using MediaTek Genio chipsets. To achieve this, we began working together with Exein, a leader in IoT security solutions, to ensure that Genio provides our partners with the peace of mind needed for optimal security and protection."
+CK WANG
+General Manager,
+Internet of Things Business Group
+Industries
+Unmatched cybersecurity
+across industries
+Manufacturing
+From mining, to utilities, to agriculture, and beyond—Exein keeps your connected machinery safe so you can stop worrying and start focusing on what matters to your business.
+Explore
+Industrial IoT
+From mining, to utilities, to agriculture, and beyond—Exein keeps your connected machinery safe so you can stop worrying and start focusing on what matters to your business.
+Explore
+Energy
+Damage to critical energy infrastructure is too costly to gamble on an IoT security solution that isn’t future-proof. Defend the essential systems that power modern society by securing firmware at its core while maintaining compliance with industry regulations.
+Explore
+Healthcare
+There are more cybersecurity threats in healthcare than ever before. Prioritize the health of your devices by giving them their own Immune System, ensuring sensitive patient data stays safe while keeping compliant with strict healthcare regulations.
+Explore
+Semiconductor
+Secure semiconductor manufacturing means stage-by-stage protection at the device level. Automate your development process and explore airtight go-to-market solutions like on-device chipset integration.
+Explore
+Robotics
+We’ve leveraged our Immune System to build robots with soul. Merging the worlds of cybersecurity and robotics, we’ve discovered a path to a safer future while focusing on solutions that make real industry impact.
+Explore
+Critical Infrastructure
+Exein secures the critical systems that power modern life—from energy grids to railways and water treatment. By protecting firmware at the core, we defend against cyber threats and ensure regulatory compliance.
+Explore
+Automotive
+Modern vehicles are major targets for cyberattacks that can greatly endanger your customers. Fortify your automotive cybersecurity with an IoT security solution that secures in-vehicle firmware and ensures compliance with evolving safety standards.
+Explore
+From the blog
+The NSA's Post-Quantum Cryptography Advisory: Is Your Firmware Ready?
+Read more
+Read more
+Exein and Marubun partner to bring Physical AI security to Japanese manufacturers
+Read more
+Read more
+Introducing Exein Ray: the AI agent that makes firmware security easier
+Meet Exein Ray, the new AI agent in Exein Analyzer that turns firmware security findings into clearer decisions.
+Read more
+Read more
+Visit blog
+Our Offices
+Rome
+Piazzale Flaminio 19,
+00196,
+Italy
+Contact
+San Francisco
+535 Mission St 14th floor,
+94105,
+USA
+Contact
+Karlsruhe
+Ludwig-Erhard-Allee 10,
+76131,
+Germany
+Contact
+Taipei
+4F-2, No267, Lequn 2nd RD, Zhongshan Dist.
+Taipei, Taiwan
+Contact
+Built by you, trusted by your customers, secured by Exein
+Request a demo
+Platform
+The Exein Platform
+Exein Analyzer
+Exein Runtime
+Technology
+Pulsar
+Photon
+Company
+About us
+Partners
+Sustainability
+Careers
+Resources
+Blog
+The Cyber Resilience Act
+LinkedIn
+Instagram
+Facebook
+X/Twitter
+YouTube
+GitHub
+Code of Ethics
+Privacy Policy
+Cookie Policy
+EULA
+Service Level Agreement
+© Exein SpA · VAT IT14881441001

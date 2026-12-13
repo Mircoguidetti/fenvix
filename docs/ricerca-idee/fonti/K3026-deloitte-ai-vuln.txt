@@ -1,0 +1,486 @@
+URL: https://www.deloitte.com/us/en/services/consulting/articles/enterprise-cyber-age-of-ai-vulnerability-discovery.html
+Scaricata: 2026-12-13 20:08 UTC
+HTTP: 200 text/html;charset=utf-8 
+---
+Enterprise Cyber in the Age of AI Vulnerability Discovery | Deloitte US
+Link opens in a new tab
+opens in new window
+Skip to main content
+Who we are
+Overview
+Governance
+Recognition
+Newsroom
+Contact Us
+About Deloitte
+Our shared values
+Facts & figures
+Network, brands & alliances
+Transparency report
+What we do
+Case studies
+Services
+Industries
+Alliances
+Blockchain & Digital Assets
+Service
+AI & Engineering
+Assurance
+Audit
+Business Process Solutions
+Customer
+Cyber
+Deloitte Private
+Direct Tax
+Enterprise Performance
+Finance
+Global Employer Services
+Human Capital
+Indirect Tax
+Infrastructure
+Legal Business Services
+Merger & Acquisition Services
+Operate
+Regulatory, Risk & Forensic
+Strategy & Transactions
+Sustainability
+Tax Transformation Consulting
+Trade and Tariffs
+Blockchain & Digital Assets
+Service
+IndustryAdvantageᵀᴹ
+Consumer
+Energy, Resources & Industrials
+Financial Services
+Government & Public Services
+Life Sciences & Health Care
+Private Equity
+Space
+Sports
+Technology, Media & Telecommunications
+Blockchain & Digital Assets
+Service
+AWS
+Google
+Oracle
+Salesforce
+SAP
+ServiceNow
+Workday
+All Alliances
+Blockchain & Digital Assets
+Service
+Our Thinking
+Overview
+Industry thinking
+Deloitte Insights
+Dbriefs
+Automotive
+Banking & Capital Markets
+Consumer Products
+Energy & Chemicals
+Government & Public Services
+Health Care
+Industrial Products & Construction
+Insurance
+Interactive Gaming
+Investment Management & Private Equity
+Life Sciences
+Media & Entertainment
+Mining & Metals
+Power, Utilities & Renewables
+Real Estate
+Retail, Wholesale & Distribution
+Semiconductor
+Sports
+Technology
+Telecommunications
+Transportation, Hospitality & Services
+Home
+Explore by Topic
+Research Centers
+Top 10 Reading Guide
+Weekly Economic Update
+Careers
+Careers home
+Job search
+Early careers and students
+Experienced professionals
+Life at Deloitte
+Alumni
+Who we are
+Main menu
+Who we are
+Overview
+Who we are
+Overview
+About Deloitte
+Our shared values
+Facts & figures
+Governance
+Who we are
+Governance
+Network, brands & alliances
+Transparency report
+Recognition
+Newsroom
+Contact Us
+What we do
+Main menu
+What we do
+Case studies
+Services
+What we do
+Services
+AI & Engineering
+Services
+AI & Engineering
+AI & Data
+Cloud Services
+Engineering
+Industry Solutions
+Assurance
+Services
+Assurance
+Accounting Advisory Services
+Internal Audit
+Controls
+Specialized Assurance
+Audit
+Business Process Solutions
+Customer
+Services
+Customer
+Overview
+Customer Strategy & Design
+Customer as a Service / Operate
+Marketing, Commerce & Product
+Sales & Service
+Cyber
+Services
+Cyber
+Cyber Defense & Resilience
+Cyber Operate
+Cyber Strategy & Transformation
+Digital Trust & Privacy
+Enterprise Security
+Cyber AI
+Platformization
+Deloitte Private
+Direct Tax
+Services
+Direct Tax
+Business Tax Services
+Washington National Tax
+Multistate Tax
+National Federal Tax Services
+International Tax
+Transfer Pricing
+Mergers & Acquisitions (Tax)
+Enterprise Performance
+Services
+Enterprise Performance
+Emerging ERP Solutions
+Enterprise Operations as a Service
+Oracle
+SAP
+ServiceNow
+Supply Chain & Network Operations
+Finance
+Global Employer Services
+Services
+Global Employer Services
+GES Mobility
+GES Reward
+Human Capital
+Services
+Human Capital
+HR Strategy & Technology
+Insights, Innovation & Operate
+Organization, Workforce & Change
+Indirect Tax
+Infrastructure
+Legal Business Services
+Services
+Legal Business Services
+Contract Lifecycle Mangement
+Legal Entity Management
+Legal Management Consulting
+Merger & Acquisition Services
+Services
+Merger & Acquisition Services
+M&A for Private Equity
+M&A Sustainable Infrastructure
+Operate
+Regulatory, Risk & Forensic
+Services
+Regulatory, Risk & Forensic
+Forensic, Discovery, & Financial Crime
+Regulatory & Financial Risk
+Strategy & Transactions
+Services
+Strategy & Transactions
+Infrastructure & Real Estate
+Mergers & Acquisitions
+Performance Improvement & Restructuring
+Strategy
+Sustainability Strategy
+Valuation & Modeling
+Sustainability
+Tax Transformation Consulting
+Trade and Tariffs
+Industries
+What we do
+Industries
+IndustryAdvantageᵀᴹ
+Consumer
+Industries
+Consumer
+Automotive
+Consumer Products
+Retail, Wholesale & Distribution
+Transportation, Hospitality & Services
+Energy, Resources & Industrials
+Industries
+Energy, Resources & Industrials
+Energy & Chemicals
+Industrial Products & Construction
+Mining & Metals
+Power, Utilities & Renewables
+Financial Services
+Industries
+Financial Services
+Banking & Capital Markets
+Insurance
+Investment Management & Private Equity
+Real Estate
+Government & Public Services
+Life Sciences & Health Care
+Industries
+Life Sciences & Health Care
+Health Care
+Life Sciences
+Private Equity
+Space
+Sports
+Technology, Media & Telecommunications
+Industries
+Technology, Media & Telecommunications
+Technology
+Media & Entertainment
+Semiconductor
+Sports
+Telecommunications
+Interactive Gaming
+Alliances
+What we do
+Alliances
+AWS
+Google
+Oracle
+Salesforce
+SAP
+ServiceNow
+Workday
+All Alliances
+Our Thinking
+Main menu
+Our Thinking
+Overview
+Industry thinking
+Our Thinking
+Industry thinking
+Automotive
+Banking & Capital Markets
+Consumer Products
+Energy & Chemicals
+Government & Public Services
+Health Care
+Industrial Products & Construction
+Insurance
+Interactive Gaming
+Investment Management & Private Equity
+Life Sciences
+Media & Entertainment
+Mining & Metals
+Power, Utilities & Renewables
+Real Estate
+Retail, Wholesale & Distribution
+Semiconductor
+Sports
+Technology
+Telecommunications
+Transportation, Hospitality & Services
+Deloitte Insights
+Our Thinking
+Deloitte Insights
+Home
+Explore by Topic
+Research Centers
+Top 10 Reading Guide
+Weekly Economic Update
+Dbriefs
+Careers
+Main menu
+Careers
+Careers home
+Job search
+Early careers and students
+Experienced professionals
+Life at Deloitte
+Alumni
+GLOBAL - EN
+Let's Connect
+GLOBAL - EN
+Dashboard
+Content feed
+Subscriptions
+Profile/Interests
+Account settings
+Log out
+Main Menu
+Select your location
+Clear
+No results found
+Welcome to Deloitte
+If we have selected the wrong experience for you, please change it above.
+Jump to:
+AI finds the flaw. Can you fix it in time?
+The three forces driving change
+The new imperative for security teams facing AI threats
+Six ways to build readiness now
+The bottom line
+Respond with confidence
+Get in touch with us
+Our thinking
+Contact Us
+Submit RFP
+What we do
+Services
+Cyber
+Cyber AI
+Perspective:
+Print
+Share
+Perspective
+24 Apr 2026
+Machine speed, human decisions
+How AI vulnerability discovery is changing cybersecurity
+The news on AI-led vulnerability is not a moment for panic. It is a moment for honest assessment: Does your organization have the people, processes, and technology infrastructure to operate at the speed AI-accelerated discovery demands?
+Authors:
+Adnan Amjad
+Mehdi Houdaigui
+Sharon Chand
+Print
+Share
+AI finds the flaw. Can you fix it in time?
+AI is fundamentally altering cyber vulnerability discovery. What was once a slow, labor-intensive process requiring scarce, specialized expertise is now being performed by advanced AI models at machine speed.
+Unprecedented discovery speed
+Frontier AI models can now identify zero-day vulnerabilities faster than most enterprises can triage them, let alone remediate identifying vulnerabilities at machine speed is the easier problem. The harder problem is closing the gap between what your AI-augmented tools can find and what your organization can actually fix.
+It’s impacting organizations today
+The question is no longer whether this happens—it’s whether your organization is ready to operate at the speed AI threats demand. This is not a future scenario but an ongoing reality, with AI capabilities expected to sharpen as adversaries continue to experiment.
+Larger organizations are at a disadvantage
+Larger organizations struggle to keep up because their systems are incredibly complex—filled with old software, custom code, and technology that is difficult to update. Even when a fix is ready, the internal work of testing and installing it across a global company takes valuable time.
+The three forces driving change
+The distinct challenge posed by AI-accelerated discovery stems from the simultaneous impact of three converging forces:
+Discovery speed:
+AI finds critical flaws in hours, leading to an exponential increase in the volume and velocity of findings.
+Organizational readiness:
+Existing enterprise vulnerability management programs, built for a world of scarce findings with monthly patch cycles and multi-week approvals, can’t keep up with new demands.
+Regulatory expectations:
+Regulators and boards are increasingly scrutinizing the organization’s response regarding what was known, when it was known, and how quickly action was taken.
+The new imperative for security teams facing AI threats
+Responding to AI-accelerated vulnerability discovery requires more than just new tools; it demands a fundamental transformation of the entire cyber operating model across people, processes, and technology.
+People
+From finding to deciding
+Chief information security officers (CISOs) should evaluate whether their teams are structured for decision velocity, not just detection coverage. Security teams need analysts who can rapidly contextualize risk, triage thousands of findings to the critical few, assess business impact, and effectively communicate priorities to leadership. This necessitates rethinking talent models, upskilling, and organizational design.
+Processes
+From quarterly cycles to continuous response
+Organizations must pressure-test their processes to achieve a rapid response capability—ideally moving from new critical findings to risk accepted or remediated within 48 hours. This requires clear escalation paths, explicit risk acceptance criteria, software bill of materials (SBOMs), and agile third-party coordination that operate at the speed of disclosure—not the speed of procurement.
+Technology
+From scanning to orchestration
+The technological challenge is no longer merely finding vulnerabilities but building an orchestration layer that transforms a deluge of findings into prioritized, actionable remediation. This includes near real-time asset intelligence, exploitability validation, automated correlation with threat intelligence, and remediation routing that accounts for operational constraints.
+Six ways to build readiness now
+Visibility and inventory:
+Create a comprehensive understanding of software assets, their components, and ownership.
+Remediation velocity:
+Shrink mean time to remediate critical vulnerabilities and prioritize service level agreements (SLAs) and change controls to support high volume and speed.
+Decision velocity:
+Establish clear authority and escalation paths to enable 48-hour decisions on critical findings.
+Segmentation and hardening:
+Implement robust compensating controls for systems that cannot be patched quickly to contain the blast radius.
+Board and regulatory readiness:
+Articulate the organization’s vulnerability posture, remediation strategies, and risk decisions clearly to stakeholders.
+Pipeline integration:
+Embed AI-driven security assessments natively into continuous integration and continuous deployment (CI/CD) pipelines.
+The bottom line
+AI-accelerated vulnerability discovery is not a future scenario. It is happening now, across multiple AI developers and security research organizations. The capabilities will only sharpen, and they will inevitably reach adversaries as well as defenders.
+The organizations that assess their readiness across people, processes, and technology today will navigate this shift from a position of strength. The ones that wait will face an accelerating curve of disclosed vulnerabilities, mounting remediation backlogs, and increasing regulatory scrutiny without the infrastructure to respond.
+Respond with confidence
+Navigating the rapid shift to AI-accelerated vulnerability discovery requires a fundamental transformation of your cyber operating model. Reach out to learn how we can help you close the critical gap between machine-speed detection and remediation.
+Explore services
+Did you find this useful?
+Yes
+No
+Thanks for your feedback
+Your feedback is important to us
+To tell us what you think, please update your settings to accept analytics and performance cookies.
+Update analytics and performance
+Need help updating cookies?
+Get in touch with us
+Adnan Amjad
+Partner | US Cyber Leader
+aamjad@deloitte.com
++1 713 982 4825
+Mehdi Houdaigui
+Principal | Cyber AI Leader
+mhoudaigui@deloitte.com
++1 713 982 3187
+Sharon Chand
+Principal | Cyber Defense & Resilience Leader
+shchand@deloitte.com
++1 773 294 6430
+Our thinking
+The New Economics of Cyber Risk
+Machine speed is rapidly changing the threat landscape, but human decisions still shape the response; here are some actions for driving resilience as AI accelerates cyber risk.
+The Patching Paradox
+As the window for vulnerability discovery and exploitation collapses, the durable advantage comes from shrinking exposure at scale, not chasing patch velocity.
+Decision latency: The new cyber exposure window
+This article is designed to help organizations tackle "decision latency"—the critical delay between AI cyber threat detection and action.
+The CISO Brief: AI Threat Landscape & Security Controls
+The CISO Brief explores the AI threat landscape with actionable insights on deepfake security, identity controls, and AI governance for security leaders.
+Research
+Let's connect
+About Deloitte
+Contact us
+Submit RFP
+Newsroom
+View locations
+What we do
+Case studies
+Services
+Industries
+Alliances
+Our thinking
+Overview
+Deloitte Insights
+Dbriefs
+Careers
+Careers home
+Job Search
+Alumni
+Follow us
+Terms of Use
+Privacy
+Data Privacy Framework
+Cookie Notice
+Cookie Settings
+Legal information for Job Seekers
+Labor Condition Applications
+Do Not Sell or Share My Personal Information
+© 2026. See
+Terms of Use
+for more information.
+Deloitte refers to one or more of Deloitte Touche Tohmatsu Limited, a UK private company limited by guarantee ("DTTL"), its network of member firms, and their related entities. DTTL and each of its member firms are legally separate and independent entities. DTTL (also referred to as "Deloitte Global") does not provide services to clients. In the United States, Deloitte refers to one or more of the US member firms of DTTL, their related entities that operate using the "Deloitte" name in the United States and their respective affiliates. Certain services may not be available to attest clients under the rules and regulations of public accounting. Please see
+www.deloitte.com/about
+to learn more about our global network of member firms.

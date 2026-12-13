@@ -1,0 +1,158 @@
+URL: https://www.ibtimes.com.au/ai-software-bugs-cybersecurity-spending-stock-gains-1878958
+Scaricata: 2026-12-13 20:08 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+'Patchpocalypse': Record Software Flaws Found by AI Send CrowdStrike, Palo Alto Stocks Soaring Since April
+INTERNATIONAL BUSINESS TIMES
+au
+NEWSLETTER
+SIGNUP
+My account
+Log Out
+Dec 14, 7:08 AM AEDT
+Business
+News
+Sports
+Technology
+Entertainment
+Health
+NEWSLETTER
+My account
+Log Out
+Australia edition
+Business
+News
+Sports
+Technology
+Entertainment
+Health
+Editions
+Australia
+India
+International
+Singapore
+United Kingdom
+United States
+NEWSLETTER
+Follow Us
+Editions
+Australia
+India
+International
+Singapore
+United Kingdom
+United States
+Technology
+'Patchpocalypse': Record Software Flaws Found by AI Send CrowdStrike, Palo Alto Stocks Soaring Since April
+Record vulnerability reports are increasing demand for security tools and staff, while investors reward companies focused on finding and fixing flaws.
+By
+George Anton
+Published
+11/20/26 AT 3:05 AM AEDT
+Share on Facebook
+Share on Twitter
+Share on LinkedIn
+Share on Reddit
+Share on Flipboard
+Share on Pocket
+'Patchpocalypse': Record Software Flaws Found by AI Send CrowdStrike, Palo Alto Stocks Soaring Since April
+BoliviaInteligente / Unsplash
+Artificial intelligence is finding software bugs faster than companies can fix them. That is driving a surge in spending on cybersecurity and pushing shares of security companies to big gains this year.
+The number of newly reported software security flaws in the U.S. National Vulnerability Database hit a record of nearly 17,500 in October, according to Yahoo Finance calculations. That is about four times the level of a year earlier.
+More than 100,000 flaws have been reported so far in 2026, already more than in 2024 and 2025 combined.
+A flood of fixes
+Ben Emons of research firm FedWatch Advisors has given the trend a name: the "Patchpocalypse."
+"A flood of AI-found bugs means a flood of patches, and every patch is a chance for something to break," Emons wrote Wednesday.
+The warning comes after weeks of high-profile outages at major companies, including Microsoft, JPMorgan Chase and Apple. Each was blamed on internal problems rather than hackers.
+AI models uncover old bugs
+According to Yahoo Finance, the surge in discovered flaws took off after April 7, when Anthropic unveiled Claude Mythos Preview, an AI model so effective at finding vulnerabilities that the company limited its release to a small group of partners.
+Other tech giants are reporting similar results. Mustafa Suleyman, who runs Microsoft's AI unit, said the company's models are finding flaws "which humans haven't found for years or even decades."
+Each discovered flaw must be patched, which forces companies to spend more on security tools and staff.
+Cybersecurity stocks soar
+Investors have rewarded the companies that help find and fix vulnerabilities. Since April 7:
+CrowdStrike:
+up about 124%.
+Palo Alto Networks:
+up about 100%.
+First Trust Nasdaq Cybersecurity ETF:
+up nearly 50%, more than twice the gain of the broader technology sector.
+The cybersecurity fund has also held up better during the recent tech sell-off. Since the Oct. 6 peak for tech stocks, it has fallen about 11%, compared with nearly 20% for the tech sector.
+Palo Alto points to patching risks
+Palo Alto Networks rose sharply Thursday after raising its full-year outlook, lifting other cybersecurity stocks. CEO Nikesh Arora told analysts that "unintended consequences of patching and configuration changes" were partly behind recent outages.
+Echoes of Y2K
+The trend has drawn comparisons with Y2K, the late-1990s scramble to fix computer systems that stored years as two digits. A 1999 Commerce Department estimate put the cost of that effort for U.S. companies and governments at more than $100 billion.
+There is a key difference: Y2K spending ended when the year 2000 arrived. The current bug hunt has no deadline, because AI models keep getting better at finding flaws.
+Security operations in focus
+Investors see security operations centers, the teams that monitor networks around the clock for attacks, as a growing area of spending. Somesh Dash, a general partner at venture firm IVP, which is an Anthropic investor, sees this year's race in that area.
+Anthropic debut
+The trend comes as Anthropic makes its Nasdaq debut after raising $81.3 billion in the largest IPO on record. While cybersecurity companies have already benefited from the AI bug boom, Anthropic's new shareholders are still waiting to see how its stock performs.
+Disclosure: This article was produced with the help of Claude, an AI model developed by Anthropic, a company mentioned in this article.
+This article is for informational purposes only and does not constitute financial advice.
+© Copyright 2026 IBTimes AU. All rights reserved.
+MEET IBT NEWS FROM BELOW CHANNELS
+Request a Correction
+Editorial Guidelines
+Latest in Technology
+1
+NASA Ends Mars Odyssey Mission After 25 Record-Breaking Years As Longest-Serving Spacecraft At Another Planet
+2
+Samsung Galaxy S27 Display Leaks: Ultra Tipped For Brighter Privacy Display 2.0 And 3,000-Nit Screen Upgrade
+3
+Google Rolls Out Major Android Auto Redesign In Beta With Light Mode And Full-Screen Maps, But No Widgets Yet
+4
+NASA Roman Space Telescope Unveils First Images, Capturing 300 Million Stars and Billion-Pixel Cosmic Views
+5
+Elon Musk Building 64-Foot Wall Around Mississippi Data Center Power Plant as Neighbors Fight Over Noise
+Promoted in Technology
+1
+The New Game Discovery Economy: How Search, Creators and Editorial Content Shape Digital Entertainment
+2
+AI Safety for Business: Why Human Oversight Is the Real Protection
+3
+Building Fast and Storing Smart
+4
+X-VPN Review 2026: How Does Its Free Plan Compare With Proton VPN and Windscribe?
+5
+Understanding the Convergence: The Economic and Technological Evolution of Global Digital Leisure Markets
+MOST POPULAR IN Technology
+1
+Microsoft Rushes Emergency Patch for Actively Exploited IIS Flaw as NemesIIS Attacks Hit Thousands of Servers
+2
+Google Rolls Out Major Android Auto Redesign In Beta With Light Mode And Full-Screen Maps, But No Widgets Yet
+3
+NASA Roman Space Telescope Unveils First Images, Capturing 300 Million Stars and Billion-Pixel Cosmic Views
+4
+Samsung Galaxy S27 Display Leaks: Ultra Tipped For Brighter Privacy Display 2.0 And 3,000-Nit Screen Upgrade
+5
+Elon Musk Building 64-Foot Wall Around Mississippi Data Center Power Plant as Neighbors Fight Over Noise
+6
+Google Launches Gemini-Powered Intelligent Eyewear Smart Glasses in Direct Challenge to Meta Ray-Ban Glasses
+7
+Jensen Huang Affair Scandal and Zuckerberg Baby News Put Billionaire Private Lives Back in the Spotlight
+IBT VIDEO
+NEWS
+Business
+News
+Sports
+Technology
+Entertainment
+Health
+ABOUT
+About Us
+Contact us
+Terms & Conditions
+Privacy Policy
+Cookie Policy
+Corrections
+Editorial Guidelines
+Editions
+Australia
+India
+Singapore
+United Kingdom
+United States
+FOLLOW US
+Facebook
+Twitter
+LinkedIn
+© Copyright 2026 IBTimes LLC. All Rights Reserved.

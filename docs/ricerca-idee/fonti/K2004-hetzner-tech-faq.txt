@@ -1,0 +1,95 @@
+URL: https://docs.hetzner.com/cloud/technical-details/faq
+Scaricata: 2026-12-13 20:07 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+FAQ - Hetzner Docs
+Docs
+English
+Choose platform
+Ask AI
+AI
+Docs
+Cloud
+FAQ
+Last change on 2024-06-25 •
+Created on 2020-07-02
+• ID: CL-7B205
+What hardware/CPU do my servers run on?
+CAX
+CX
+CPX
+CCX
+EU
+EU
+EU
+SIN
+US
+EU
+SIN
+US
+Ampere® Altra®
+✓
+Intel® Xeon® Scalable
+1st Gen
+✓
+2nd Gen
+✓
+AMD EPYC™
+2nd Gen
+✓
+3rd Gen
+✓
+✓
+✓
+4th Gen (Genoa)
+✓
+✓
+✓
+✓
+5th Gen (Turin)
+✓
+✓
+For local storage, we use NVMe SSDs. All Hetzner Cloud servers use ECC RAM.
+What hypervisor and NIC/disk drivers do you use?
+We are running KVM as a hypervisor. We use virtio for both virtual NICs and disks.
+Is there any way to get a custom configuration?
+Customized virtual servers are not currently available. However, you can mount additional disks, called Volumes, which are flexible block storage drives with up to 10 TB storage. And you can add RAM and CPU resources with the Rescale feature.
+How are your images set up?
+The images we provide use cloud-init to set up networking and other options.
+They come with QEMU guest agent preinstalled. It is used for:
+Resetting the root password upon your request
+If you do not want to have QEMU guest agent running, feel free to uninstall it. However, you will lose the functionality mentioned above.
+Can I install Windows?
+Right now, we are focusing on support for Linux as an operating system. You can install
+Windows Server editions
+manually on your own using an ISO image. For more information, please see
+here
+.
+Important note: We do not provide any support for Windows.
+How and when are you patching vulnerabilities like Zenbleed or Downfall?
+We apply all currently released stable patches and microcode updates. Depending on the update the mitigation becomes either active immediately or is activated as part of the continuous maintenance and update cycle of our platform. If the update provides additional CPU flags or features (e.g. IBRS or SSBD), a stop and start of the instance is required to make these available.
+also applies to: Meltdown Spectre, Foreshadow, Fallout, Zombieload, RIDL
+For your Debian and Centos images — What is the minor version?
+We automatically update our images to be the latest minor version within two weeks after the release. This means that our existing Debian 9 image will always contain the latest Debian 9.X version within two weeks after its release.
+More details:
+For Debian and Centos, the versioning scheme is MAJOR.MINOR, e.g. Debian 9.1 is Debian with major version 9 and minor version 1.
+For both Debian and Centos, updating a minor version (e.g. Debian 9.3 -> 9.4) is done implicitly when updating your software packages. Therefore, the minor version will change during the lifetime of your server. To avoid confusion, our image descriptions do not contain the minor version, only the major one (e.g. "Debian 9" instead of "Debian 9.1").
+What kind of connection do the instances have?
+The host systems for our Cloud instances all have a redundant 10 Gbit connection. This connection is shared by all instances on the host. We do not offer bandwidth guarantees for our Cloud servers, but you can expect about 300-500 Mbits.
+What is the MTU setting for Cloud server network interfaces?
+The following values are the maximum supported values for the maximum transmission unit (MTU) configuration for Cloud server interfaces:
+Network interface
+MTU (Maximum Transmission Unit)
+Public
+1500 bytes
+Private
+1450 bytes
+For private network interfaces, the value cannot be configured higher than 1450 already; for public interface, we intend to enforce the hard limit of 1500 in the future.
+Technical background:
+To separate the private networks from other public and private networks, we encapsulate each private network packet with additional headers (VXLAN Encapsulation) before transporting it over our infrastructure. To make room for these additional headers, the MTU size for private network interfaces is set to 1450 bytes.
+Table of Contents
+Legal notice
+Data privacy
+System policies
+Terms and conditions
+© 2026. Hetzner Online GmbH. All Rights Reserved.

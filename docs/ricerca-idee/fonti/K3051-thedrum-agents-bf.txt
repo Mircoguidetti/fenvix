@@ -1,0 +1,4 @@
+URL: https://www.thedrum.com/news/ai-agents-flooded-black-friday-but-some-shopped-far-better-than-others
+Scaricata: 2026-12-13 20:10 UTC
+HTTP: 202 text/html; charset=UTF-8 
+---

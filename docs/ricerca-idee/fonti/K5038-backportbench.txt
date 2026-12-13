@@ -1,0 +1,2707 @@
+URL: https://arxiv.org/html/2512.01396v1
+Scaricata: 2026-12-13 20:10 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+BackportBench: A Multilingual Benchmark for Automated Backporting of Patches
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract.
+1
+Introduction
+2
+Related Work
+2.1
+Patch Backporting and Transplantation
+2.2
+Repository-level Benchmark for GitHub Issue Resolution
+2.3
+LLM-based Methods for GitHub Issue Resolution
+3
+BackportBench Construction
+3.1
+Determining Data Sources
+3.2
+Identifying Potential Backporting Data
+3.3
+Validating Backporting Data
+3.4
+Categorizing Backporting Data
+3.5
+Execution-Based Validation
+4
+Evaluation
+4.1
+How are high-quality backports distributed in real-world software development?
+4.2
+How do LLMs perform on BackportBench?
+4.3
+How do existing patch porting methods perform on BackportBench?
+5
+Discussion
+5.1
+Implications for Researchers
+5.2
+Implication for Software Practitioners
+6
+Threats to Validity
+6.1
+Internal Validity
+6.2
+External Validity
+7
+Conclusion
+8
+Data Availability
+References
+License: CC BY 4.0
+arXiv:2512.01396v1 [cs.SE] 01 Dec 2025
+BackportBench: A Multilingual Benchmark for Automated Backporting of Patches
+DOI:
+XXXXXXX.XXXXXXX
+Conference:
+Make sure to enter the correct
+conference title from your rights confirmation email; June 03–05,
+2018; Woodstock, NY
+ISBN:
+978-1-4503-XXXX-X/2018/06
+CCS:
+Do Not Use This Code Generate the Correct Terms for Your Paper
+CCS:
+Do Not Use This Code Generate the Correct Terms for Your Paper
+CCS:
+Do Not Use This Code Generate the Correct Terms for Your Paper
+CCS:
+Do Not Use This Code Generate the Correct Terms for Your Paper
+Zhiqing Zhong
+Note:
+Both authors contributed equally to this research.
+email:
+zhiqingzhong@link.cuhk.edu.cn
+Affiliation:
+The Chinese University of Hong Kong, Shenzhen (CUHK-Shenzhen)
+,
+China
+,
+Jiaming Huang
+Affiliation:
+The Chinese University of Hong Kong, Shenzhen (CUHK-Shenzhen)
+,
+China
+email:
+jiaminghuang@link.cuhk.edu.cn
+and
+Pinjia He
+Note:
+Corresponding author.
+Affiliation:
+The Chinese University of Hong Kong, Shenzhen (CUHK-Shenzhen)
+,
+China
+email:
+hepinjia@cuhk.edu.cn
+Received  5 June 2009
+Abstract.
+Many modern software projects evolve rapidly to incorporate new features and security patches.
+It is important for users to update their dependencies to safer versions, but many still use older, vulnerable package versions because upgrading can be difficult and may break their existing codebase.
+Software developers can mitigate this problem by backporting security patches to older releases. However, manually backporting is time-consuming and error-prone. The effectiveness of existing automated backporting techniques on general software remains unclear since they typically target only code-hunk or function-level patch porting scenarios and are evaluated with imperfect metrics.
+To facilitate the development and evaluation of automated backporting techniques, we introduce BackportBench, the first comprehensive benchmark suite for patch backporting problem.
+BackportBench is a multilingual benchmark that contains 202 patch backporting problems from PyPI, Maven, and npm, each with executable Docker environments and relevant test cases.
+We evaluated existing patch porting methods and LLM-based techniques that have the potential to adapt to this task using BackportBench. The results show that the agentic method has outperformed traditional patch porting methods, especially on cases that require logical and structural changes. However, the performance varies across different programming languages.
+Based on the findings, we draw several implications for researchers and software practitioners in future work on automated backporting.
+Keywords:
+Do, Not, Use, This, Code, Put, the, Correct, Terms, for,
+Your, Paper
+1.
+Introduction
+Popular software projects often maintain multiple branches to balance introducing new features with preserving compatibility for existing users
+(
+Wingerd and Seiwald, 1998
+;
+Shihab et al., 2012
+;
+Tan et al., 2022
+)
+. As software evolves, vulnerabilities may emerge, affecting multiple branches and putting their users at risk.
+Although developers eventually fix these vulnerabilities, patches are often released only for the latest branch, leaving older but still widely used branches unpatched
+(
+Decan et al., 2021
+)
+. To remove such vulnerabilities, users must upgrade to a patched version in the latest branch, which can require significant effort to address breaking changes
+(
+Pashchenko et al., 2020
+;
+Jayasuriya et al., 2023
+;
+Venturini et al., 2023
+)
+.
+To alleviate this challenge, patch backporting is a helpful practice that adapts patches for other versions and makes it easier to deliver patches to users on older branches.
+However, manual backporting is error-prone and time-consuming, often leading to delays or leaving some branches unpatched
+(
+Tan et al., 2022
+;
+Rodriguez and Lawall, 2015
+;
+Chakroborti et al., 2022
+;
+Wu et al., 2025
+)
+. Therefore, automated patch backporting is recommended in this situation.
+Researchers have proposed several patch porting techniques in recent years
+(
+Shariffdeen et al., 2020
+;
+Shariffdeen et al., 2021
+;
+Shi et al., 2022
+;
+Yang et al., 2023
+;
+Pan et al., 2024b
+;
+Wu et al., 2025
+)
+.
+Early work relied mainly on predefined patch patterns to backport patches
+(
+Shariffdeen et al., 2021
+;
+Yang et al., 2023
+)
+.
+With the emergence of large language models (LLMs), recent researchers have explored the effectiveness of LLMs on porting patches. For instance,
+Pan et al.
+(
+Pan et al., 2024b
+)
+proposed
+PPatHF
+, which employs a fine-tuned LLM to adapt patches from functions that have been stripped of irrelevant context to hard fork projects.
+Wu et al.
+(
+Wu et al., 2025
+)
+introduced
+Mystique
+, an approach that extracts semantic and syntactic signatures to guide a fine-tuned LLM to port patches.
+Despite these advances, the effectiveness of current patch porting methods on general software packages from open-source software (OSS) ecosystems (e.g., PyPI, Maven, and npm) remains unclear for the following limitations:
+•
+Limitation 1: Existing methods focus on porting patches within local code hunks or functions.
+Recent research shows that a large portion of backporting involves handling incompatibilities across different files
+(
+Chakroborti et al., 2024
+)
+. This suggests that focusing on local code hunks or functions during patch porting is unrealistic, since it curtails the relevant information across files and simplifies the problem.
+•
+Limitation 2: Ad hoc designs reduce generalizability across programming languages and vulnerability types.
+Some approaches rely on ad hoc designs, such as leveraging unique features provided by Clang/LLVM to transform the source code
+(
+Shariffdeen et al., 2021
+)
+, or curating sink functions to represent vulnerable logic in PHP injection vulnerabilities
+(
+Shi et al., 2022
+)
+. While these methods work in certain cases, they are tied to specific languages or vulnerability categories, limiting their broader applicability.
+•
+Limitation 3: Equivalence-based and similarity-based metrics are unstable and not comprehensive for evaluating backporting effectiveness.
+Most prior work evaluates backported patches by checking whether they are syntactically and semantically equivalent to the human-written ground truth. This process typically requires manual inspection
+(
+Wu et al., 2025
+;
+Shariffdeen et al., 2021
+)
+, making it labor-intensive, unstable across independent evaluations, and not comprehensive for nonequivalent patches that are actually effective. When such equivalence cannot be achieved, some prior work turns to adopt similarity-based metrics (e.g., edit distance, and CodeBLEU
+(
+Ren et al., 2020
+)
+) to measure how similar the backported patches are to the human-written ground truth, which is less effective
+(
+Ray and Kim, 2012
+)
+.
+We argue that whether backported patches achieve equivalence is not the only way to prove the patch is effective. In many cases, requiring equivalence is too strict, especially when patches require significant adaptation. This perspective is also common in other coding-related tasks
+(
+Dong et al., 2025
+;
+He et al., 2025
+;
+Li et al., 2025
+)
+.
+To alleviate these limitations and facilitate the development and evaluation of automated backporting techniques for a more practical scenario, we introduce BackportBench, the first comprehensive benchmark suite for the patch backporting problem.
+BackportBench contains 202 real-world vulnerability patch backporting task instances curated from three popular OSS ecosystems, PyPI , Maven, and npm, covering Python, Java, and JavaScript, respectively.
+Consider a situation where a vulnerability affects two versions of a software package, but only one version is patched. BackportBench defines the backporting problem as generating a patch for the unpatched software version based on the existing patch and the code differences between the two versions.
+This formulation shifts the patch porting problem from code-hunk level or function level to repository level, offering a more realistic representation of software maintenance challenges.
+To enable stable and comprehensive evaluation, each task instance provides an executable Docker environment with scripts for running relevant test cases, thereby aligns with the criteria for a successful benchmark
+(
+Bhuiyan et al., 2023
+)
+.
+Furthermore, we design three research questions to understand how are high-quality backports distributed in the real-world software development, and the potential of existing automated patch porting techniques
+(
+Wu et al., 2025
+;
+Pan et al., 2024b
+)
+and GitHub issue resolution techniques
+(
+Xia et al., 2024
+;
+Yang et al., 2024
+)
+on BackportBench.
+We found that agentic method has outperformed traditional patch porting methods. However, the performance varies across different programming languages.
+In summary, we make the following contributions:
+•
+We introduce BackportBench, the first multilingual patch backporting benchmark that includes executable environments and test cases for validation. The BackportBench is available on
+https://github.com/BackportBench/BackportBench
+.
+•
+We analyze the distribution of high-quality patch backports in real-world software development.
+•
+We conduct evaluations for not only current patch porting methods, but also LLM-based techniques that have potential to adapt to this task.
+•
+We provide an in-depth discussion of future directions for patch backporting techniques and more applications of BackportBench.
+2.
+Related Work
+2.1.
+Patch Backporting and Transplantation
+Previous studies have unveiled that patch backporting and transplantation are helpful for package users to eliminate security risks in dependencies without adopting their software to a newer major release, but the delay of ported patches and the infrequency of backporting practice significantly weaken this benefit
+(
+Decan et al., 2021
+;
+Pan et al., 2024b
+;
+Shariffdeen et al., 2021
+)
+.
+Therefore, several automated patch backporting techniques were proposed.
+FixMorph
+(
+Shariffdeen et al., 2021
+)
+backports patches in Linux kernel to its lower version by synthesizing syntactical transformation rules.
+TSBPORT
+(
+Yang et al., 2023
+)
+backports patches in Linux Kernel by first locating the code hunks to be backported with the program dependency graph, then applying patch migration based on the fine-grained patch type.
+PatchWeave
+(
+Shariffdeen et al., 2020
+)
+uses failing test cases and concolic execution to guide patch transplantation between C/C++ libraries.
+SkyPort
+(
+Shi et al., 2022
+)
+focuses on backporting injection vulnerability patches in PHP web frameworks by defining and leveraging a list of sink functions for this type of vulnerability.
+PPatHF
+(
+Pan et al., 2024b
+)
+ports patches from source project to its hard fork by removing less relevant content in input function and uses a fine-tuned LLM to adapt the patch to the hard fork.
+Mystique
+(
+Wu et al., 2025
+)
+extracts semantic and syntactic function signatures to guide a fine-tuned LLM to port patches in C and Java projects.
+However, existing methods face several challenges. First, the design of many of the methods relies on language-specific features, which restricts their applicability to particular languages or even to certain types of vulnerability patches.
+Second, these methods focus on porting patches within local code hunks or functions. Nevertheless, recent research shows that a large portion of backports involves handling incompatibilities across different files
+(
+Chakroborti et al., 2024
+)
+.
+Third and most importantly, most of these methods evaluate results based on syntactical and semantical equivalence. This typically requires manual inspection, making it difficult to be consistent across independent evaluation in different papers, and labor-instensive. When such equivalence cannot be achieved for difficult cases, some works turn to adopt similarity-based metrics (e.g., edit distance, and CodeBLEU
+(
+Ren et al., 2020
+)
+) to measure how similar the backported patch is to human-written ground truth, which is less effective
+(
+Ray and Kim, 2012
+)
+.
+2.2.
+Repository-level Benchmark for GitHub Issue Resolution
+While automated code generation
+(
+Galenson et al., 2014
+;
+Chen et al., 2021
+;
+Zhuo et al., 2024
+)
+and automated program repair
+(
+Monperrus, 2018
+;
+Jiang et al., 2018
+;
+Xu et al., 2024
+)
+have been long-standing research problems in software engineering, previous benchmarks usually curtail the code context of these problems for simplicity
+(
+Jimenez et al., 2023
+)
+.
+Recently, several benchmarks have been proposed to evaluate performance on resolving repository-level coding problems.
+Jimenez et al.
+(
+Jimenez et al., 2023
+)
+proposed SWE-bench, the first GitHub issue resolution benchmark designed to provide a broader set of real-world challenges beyond closed-form code completion. Each challenge in SWE-bench comprises a codebase along with an issue description. Resolving such issues requires editing the codebase so that the related test suite passes.
+OpenAI released SWE-bench Verified
+(
+OpenAI, 2024
+)
+, which is a human-validated subset of SWE-bench that enables more reliable evaluation.
+Subsequently, to extend such evaluation beyond Python, SWE-bench-java
+(
+Zan et al., 2024
+)
+and Multi-SWE-bench
+(
+Zan et al., 2025
+)
+were introduced, covering 7 additional popular programming languages.
+Guo et al.
+(
+Guo et al., 2025a
+)
+further introduced OmniGIRL to challenge LLMs with issues whose descriptions include images, collected from repositories across different domains.
+Nevertheless, existing repository-level benchmarks do not cover patch backporting issues, which typically require understanding two versions of a codebase and the original patch.
+2.3.
+LLM-based Methods for GitHub Issue Resolution
+Jimenez et al.
+(
+Jimenez et al., 2023
+)
+initially investigated how effective LLMs are at solving GitHub issues by integrating retrieval methods to select files to include in the prompt context. However, even when combined with BM25 retrieval
+(
+Robertson et al., 2009
+)
+or Oracle retrieval (i.e., directly providing the actual files edited in the ground truth), none of the best-performance models at that time solved more than 5% of the instances in SWE-bench.
+With the rise of LLM agent applications for other software engineering problems
+(
+Feldt et al., 2023
+;
+Liu et al., 2024
+;
+Wang et al., 2025
+;
+Zhang et al., 2024a
+)
+, researchers have begun exploring various management strategies for using LLMs to resolve GitHub issues in SWE-bench
+(
+Yang et al., 2024
+;
+Zhang et al., 2024b
+;
+Antoniades et al., 2024
+;
+Xia et al., 2024
+;
+Yang et al., 2025b
+;
+Tao et al., 2024
+;
+Su et al., 2025
+;
+Wang et al., 2024
+;
+Gao et al., 2025
+)
+.
+Following recent surveys
+(
+Yang et al., 2025a
+;
+Dong et al., 2025
+)
+, these methods can be grouped into two categories: agentic methods and procedural methods.
+Agentic methods usually assign decision-making to LLM agents, which devise plans and execute actions to resolve issues.
+Typical examples include SWE-agent
+(
+Yang et al., 2024
+)
+, which integrates tools that allow the LLM to interact with the coding environment;
+AutoCodeRover
+(
+Zhang et al., 2024b
+)
+, which improves localization of edited code with a set of AST-based search tools;
+and SWE-Search
+(
+Antoniades et al., 2024
+)
+, a multi-agent framework that incorporates Monte Carlo Tree Search into the agent control loop to improve decisions.
+Procedural methods require the LLM to follow a fixed pipeline.
+For example, Agentless
+(
+Xia et al., 2024
+)
+performs hierarchical localization for edited code, then generates multiple patches, and selects one using test cases.
+KGCompass
+(
+Yang et al., 2025b
+)
+builds a knowledge graph from the codebase, repository issues, and pull requests to facilitate localization, and then proceeds to patch generation and selection.
+Overall, agentic methods emphasize autonomous decision-making, whereas procedural methods emphasize expert-designed workflows.
+3.
+BackportBench Construction
+Figure
+1
+illustrates the overview of our methodology for constructing BackportBench.
+First, we chose the OSV database
+(
+Team, 2025a
+)
+and its referenced GitHub commits as data sources, since they allow us to mine backporting instances at scale (Section
+3.1
+).
+Next, we identified potential backporting instances from the above data sources. Specifically, a backporting instance is defined as a pair of commits that patch the same vulnerability in different versions of codebase (Section
+3.2
+).
+Subsequently, we further confirmed whether the commit pairs truly represent a backporting relationship (Section
+3.3
+) and categorized them based on the level of adaptation required for the backported patches (Section
+3.4
+).
+Finally, to ensure the confirmed backporting instances are usable for evaluation, we built Docker environments for the backported codebases and validated the quality of their test suites through execution (Section
+3.5
+).
+Figure 1.
+Overview of BackportBench construction.
+3.1.
+Determining Data Sources
+The first challenge to develop BackportBench is finding backporting task instances at scale.
+Since backporting is an expensive maintenance practice, even many popular repositories do not backport patches to other widely used major versions
+(
+Decan et al., 2021
+;
+Zhang et al., 2023
+)
+.
+Fortunately, we also observe that repositories are more likely to backport patches that address severe issues (e.g., vulnerabilities)
+(
+Chakroborti et al., 2022
+)
+.
+Based on this observation, we focus on vulnerability patches and use OSV database
+(
+Team, 2025a
+)
+to identify them. OSV is an open source, multi-ecosystem database that is widely adopted by previous research
+(
+Pan et al., 2024a
+;
+Zahan et al., 2023
+;
+Yang-Smith and Abdellatif, 2025
+)
+, aggregating vulnerabilities from National Vulnerability Database (NVD)
+(
+, 2025
+)
+, GitHub Advisory Database
+(
+, 2025
+)
+, and other sources.
+Specifically, we focus on vulnerability records from the PyPI, Maven, and npm ecosystems in the 2024.8.29 OSV data dump, where each vulnerability record may include GitHub commit links in its references. These commits may indicate vulnerability patches or their backported patches.
+We further describe our procedure for identifying backporting data in the next section.
+3.2.
+Identifying Potential Backporting Data
+The OSV vulnerability records and their linked GitHub commits are noisy, as the records may be duplicated, and the commits may be unrelated to patch backporting.
+This duplication occurs when OSV aggregates records for the vulnerability from multiple sources. Although each vulnerability record is assigned a unique ID, OSV records include an
+aliases
+field that links duplicate records
+(
+Chang and Cox, 2025
+)
+.
+To deduplicate, we group all records linked via
+aliases
+as representing the same vulnerability. For each group, we take the union of all GitHub commit links in their references to identify potential backporting data.
+From the union of GitHub commits for each vulnerability, we create high-quality commit pairs for further validations.
+In BackportBench, each backporting task instance consists of two patches: the original patch and its backported patch. Therefore, we first exclude vulnerabilities that have fewer than two GitHub commits in the union.
+However, some commits may be irrelevant or of low quality. We filter these out and only keep deduplicated vulnerability records with more than one valid commit that meet the following criteria.
+First,
+the commit should belong to the affected package in the vulnerability record
+. Some commits for the dependencies of the affected packages may be included in the references for more detailed information about the vulnerability. Therefore, we filter out GitHub commits that do not belong to the affected packages based on the repository name in the commit and the affected package name in the vulnerability record.
+Second,
+the commit should be included in a semantic versioning commit tag
+. Unlike related benchmarks
+(
+Zan et al., 2025
+;
+Hu et al., 2024
+;
+Mündler et al., 2024
+;
+Nashid et al., 2025
+)
+that only consider code merged into the main branch as accepted by the repository’s maintainers, backported patches are often distributed on different branches, which may even be deleted after the release. In this scenario, if a commit is either tagged with a semantic version on GitHub, or is an ancestor of such a tagged commit, this can also indicate that it has been accepted and released by the maintainers.
+Last but not least,
+the commit should include changes to both test files and non-test files
+. This criterion allows us to perform execution-based evaluations for the backporting task. Following previous repository-level benchmarks
+(
+Jimenez et al., 2023
+;
+Guo et al., 2025a
+)
+, we consider files that contain testing-related keywords (e.g., "test" and "testing") as test files. Non-code files, such as txt or json files, are excluded from this criterion.
+After applying deduplication and the above three filtering criteria, 485 vulnerability records out of 37,284 vulnerability records that have more than one commit are retained. Among these, 216 come from PyPI, 204 from Maven, and 65 from npm. This sharp reduction highlights the scarcity of high-quality backports.
+Next, we consider all combinations of valid commits in the same vulnerability record as potential backporting task instances.
+This process produces 1,527 unique commit pairs, which will be validated in the following section to determine whether they truly represent backporting relationships.
+3.3.
+Validating Backporting Data
+Even after filtering, two commits in the same repository do not necessarily mean they have a backporting relationship. For example, they could be sequential patches for the same vulnerability or completely unrelated commits. To address this, two of our authors independently reviewed all commit pairs, and then compared and discussed any differences in our assessments.
+Specifically, we examine the commit messages and the code content to determine whether they address the same vulnerability across different versions of the codebase.
+Some commit pairs represent a sequence of continuous patches for the same vulnerability within the same version, and we exclude these cases.
+We also exclude commits that contain multiple patches for different vulnerabilities or that are mixed with new features.
+One thing to note is that, since these commit pairs are initially produced through combinations, some of them may result in meaningless patch pairs.
+For example, suppose a vulnerability record references three patches,
+P
+a
+P_{a}
+,
+P
+b
+P_{b}
+,
+P
+c
+P_{c}
+, that are retained after all the filtering steps described above. From the commit messages and semantic versioning information, we learn that
+P
+a
+P_{a}
+is the original patch, while
+P
+b
+P_{b}
+and
+P
+c
+P_{c}
+are two backported patches derived from
+P
+a
+P_{a}
+. These three patches form three possible pairs:
+(
+P
+a
+,
+P
+b
+)
+(P_{a},P_{b})
+,
+(
+P
+a
+,
+P
+c
+)
+(P_{a},P_{c})
+, and
+(
+P
+b
+,
+P
+c
+)
+(P_{b},P_{c})
+. Only the first two pairs represent actual backport relationships, while the last one does not.
+When multiple valid patches are associated with the same vulnerability record, we identify the original patch by examining the commit message. If the maintainer explicitly states that a commit is backported from another, we use that information. Otherwise, we compare the semantic versions of the commits and treat the one with the latest version as the original.
+Once the original patch is determined, we exclude any patch pairs that do not involve it, such as
+(
+P
+b
+,
+P
+c
+)
+(P_{b},P_{c})
+in the example above, to avoid duplication.
+Following this process, 619 commit pairs are confirmed to represent backport relationships.
+3.4.
+Categorizing Backporting Data
+During the manual inspection in Section
+3.3
+, we additionally categorize the 619 backport commit pairs based on how much the backported patch differs from its original patch. This provides more insights into how high-quality patch backporting instances are distributed in real-world software development (as further discussed in Section
+4.1
+).
+Since our filtering ensures that each retained backported patch modifies at least one non-testing file, we perform the categorization at two levels: first at the file level, and then at the content level.
+At the file level, we focus on how the modified non-test files in the backported patch map to those in the original patches. Based on this comparison, we define five categories that capture differences at the file level.
+•
+Files matched (91.9%):
+The files modified in the original patch and the backported patch can be matched accordingly;
+•
+Backport adds files (2.4%):
+The backported patch modifies additional files not touched by the original patch;
+•
+Backport omits files (3.9%):
+Some files modified in the original patch are not modified in the backported patch;
+•
+Backport adds and omits files (1.3%):
+The backported patch modifies some additional files, while omitting some files that were modified in the original patch.
+•
+Completely different files (0.5%):
+The set of modified files in the original patch and the backported patch are completely different.
+For categorizing content-level differences in non-test files, we also define five categories, which are similar to prior work
+(
+Shariffdeen et al., 2021
+)
+.
+•
+No changes (48.0%):
+The content of the backported patch and its surrounding code context in the files remain unchanged. In this paper, we define code context from the perspective of the Abstract Syntax Tree (AST) concept. If we parse a program into an AST, each code statement becomes a statement node under a function node, a class node, or a program node. For a backported patch, we define its code context as all sibling nodes that share the same parent node, whether that parent is a function, class, or program node.
+•
+Only patch location changes (25.8%):
+The files or code context related to the backported patch have changed, but the patch content itself remains identical to the original patch. Figure
+2
+(b) illustrates a case where the backported patch content remains unchanged, while the code context of the patch has changed, requiring the patch to be relocated.
+•
+Only namespace changes (1.0%):
+The backported patch is adapted from the original patch by renaming identifiers such as variables or functions. Figure
+2
+(a) shows an example where the only required modification for the backported patch is related to the namespace. Specifically, the object
+url_info
+changes from a class object to a subscriptable object in the backported codebase, requiring adjustments to how its values are accessed.
+•
+Location & namespace changes (3.4%):
+The backported patch is adapted from the original patch by modifying both its location and its namespace.
+•
+Logical or structural changes (21.8%):
+The backported patch is adapted from the original patch by introducing logical or structural changes. Figure
+3
+shows an example where the original patch fixes a vulnerability by simply adding a missing filter initialization call to a function. In contrast, the backported patch must first implement the filter initialization function, since it does not exist in the backported codebase, and its implementation differs from that in the original codebase. In addition, the backported patch adds an extra filter initialization call to another function, while this call already exists in the original codebase.
+Figure 2.
+Showcase of only namespace changes and only location changes.
+Figure 3.
+Showcase of logical or structural changes.
+3.5.
+Execution-Based Validation
+Next, we validate the usability of each backporting instance by running its test suite. This process is broken down into three steps.
+First, to balance manual effort with benchmark size, we select four repositories from each ecosystem and validate all backporting instances within them.
+Second, we check whether the backported patch can be successfully applied and executed on the backported codebase.
+Finally, we analyze the execution log of the related test suite for each instance to confirm its usability for evaluation.
+For repository selection, we choose a subset rather than all repositories for validation, since building a virtual environment for each backported codebase requires substantial effort.
+We observed that the setup process is often similar across different versions of the same repository. Based on this observation, we first rank all repositories by the number of confirmed backporting instances and then select the top four from each ecosystem.
+During setup, however, we fail to set up environments for all backporting instances in a few repositories. In such cases, we exclude those repositories and instead select the next repositories with the highest number of confirmed backporting instances in the corresponding ecosystem.
+In total, the backporting instances within the twelve repositories we selected account for 51.1% of all confirmed backporting instances.
+In the second step, we roll back the codebase to the parent commit of the backported commit. We then set up the environment following the installation instructions for that version of the codebase.
+Similar to SWE-bench
+(
+Jimenez et al., 2023
+)
+, we split the backported patch into a test patch and a gold patch. The test patch contains all modifications to the test files, while the gold patch contains the remaining modifications.
+We also write test scripts based on the repository’s testing instructions. These scripts run all test cases in the files modified by the test patch.
+To ensure the usability of the test cases, we apply the test patch and execute the test scripts before and after the gold patch is subsequently applied, obtaining the log results
+l
+​
+o
+​
+g
+p
+​
+r
+​
+e
+log_{pre}
+and
+l
+​
+o
+​
+g
+p
+​
+o
+​
+s
+​
+t
+log_{post}
+separately.
+If the test scripts run successfully and produce valid test results both before and after the gold patch is applied, we consider the repository to be successfully set up. We discard any backporting instance where all test cases fail both before and after the gold patch is applied, as this suggests that the setup process has failed.
+In the third step, we parse
+l
+​
+o
+​
+g
+p
+​
+r
+​
+e
+log_{pre}
+and
+l
+​
+o
+​
+g
+p
+​
+o
+​
+s
+​
+t
+log_{post}
+to extract the status of each test case. Because the logging format of backporting instances within the same repository is usually consistent, we define one or several regular expression-based log parsers for each repository. These parsers parse the logs and extract the outcome of each test case as either
+fail
+or
+pass
+. Noting that some test cases are marked as
+fail
+because they are executed in either before or after applying the gold patch, but are skipped or missing in the other.
+We consider a test suite usable if at least one test case changes from
+fail
+before the gold patch to
+pass
+after it.
+Backporting instances without such test cases are excluded from our evaluation dataset.
+Following prior work
+(
+Jimenez et al., 2023
+)
+, we also exclude backporting instances where failures before the gold patch are due to
+ImportError
+and
+AttributeError
+in Python, or
+Cannot find symbol
+errors in Java. These errors are typically related to dependency naming issues, which are trivial and nearly impossible to resolve automatically.
+After the above validation, we record two lists of test cases as evaluation assets for each backporting instance.
+The first list,
+FAIL_TO_PASS
+, contains test cases that change from
+fail
+to
+pass
+. These test cases serve to verify whether the issue in the backporting task instance is solved by the patch.
+The second list,
+PASS_TO_PASS
+, contains test cases that remain
+pass
+, ensuring that the original functionality of related modules is properly maintained.
+During evaluation, a backport task is considered resolved if all tests in
+FAIL_TO_PASS
+and
+PASS_TO_PASS
+pass.
+Overall, we built BackportBench with 202 backporting task instances, where the environments were successfully set up and the usability of their test cases was validated through execution.
+We present the final breakdown of these validated backporting instances in Figure
+4
+. We also present related attributes of BackportBench instances from each software ecosystem in Table
+1
+.
+Figure 4.
+Distribution of BackportBench tasks from 12 open source packages across the PyPI, Maven, and npm ecosystems.
+Table 1.
+Average and maximum numbers characterizing different attributes of a BackportBench task instances.
+PyPI
+Maven
+npm
+Mean
+Max
+Mean
+Max
+Mean
+Max
+Codebase
+# Files (non-test)
+3,538
+4,330
+2,922
+10,000
+300
+1,716
+# Lines (non-test)
+1,666K
+1,891K
+1,218K
+4,736K
+197K
+451K
+Original
+# Files edited
+5.8
+15
+4.8
+24
+2.8
+6
+Gold Patch
+# Lines edited
+54.8
+174
+47.7
+217
+19.5
+86
+Backported
+# Files edited
+4.9
+15
+4.9
+24
+2.8
+6
+Gold Patch
+# Lines edited
+42.4
+174
+50.6
+217
+21.4
+98
+Tests
+# Fail to Pass
+2.2
+11
+2.1
+10
+3.2
+6
+# Total
+57.6
+735
+297.7
+1,365
+73.4
+219
+4.
+Evaluation
+In this section, we focus on addressing the following three research questions:
+•
+RQ1:
+How are high-quality patch backports distributed in real-world software development?
+•
+RQ2:
+How do LLMs perform on BackportBench?
+•
+RQ3:
+How do existing patch porting methods perform on BackportBench?
+4.1.
+How are high-quality backports distributed in real-world software development?
+Since patch backporting, especially those high-quality backports is rare, this RQ examines the distribution of backports to understand when developers adopt this practice.
+First, we measure the distribution and severity of vulnerabilities that contain high-quality backports.
+Then we analyze the relationship between backported patches and their original patches.
+We found that 30.1% of vulnerability records are in the npm ecosystems, but npm accounts for only 11.5% of the 619 high-quality backports across the three ecosystems. By contrast, PyPI has fewer reported vulnerabilities (27.7% of the total) but contains nearly four times as many high-quality backports as npm (42.7%). Maven account for the remaining 45.9% of high-quality backports.
+Vulnerabilities that report malicious packages were excluded from these results, since such cases typically suggest package removal rather than patching
+(
+Team, 2025b
+)
+.
+For severity, we used the CVSS scores
+(
+NVD, 2025
+)
+recorded in the OSV vulnerability records from which the backported patches were collected.
+We found that nearly half (47.0%) of these backported patches address vulnerabilities rated Critical or High severity, which is similar to the proportion of Critical and High severity among all vulnerabilities across the three ecosystems (52.4%).
+Regarding the relationship between the backported patches and their original patches, we first categorize and analyze differences in modified files and contents (Section
+3.4
+). Based on that categorization, we then examine the time elapsed between the initial releases of the original and backported patches and the version gap between them.
+In Section
+3.4
+, we performed the categorization at both file and content levels. At the file-level, 91.9% high-quality backports modify the same files as the original patches.
+Because most high-quality backports fall into this category, we provide a breakdown of this type in Table
+2
+for further analysis.
+We also parse the first Semantic Versioning (SemVer) commit tags that include the patches with a SemVer parser.
+A SemVer number follows the form
+MAJOR.MINOR.PATCH
+. Versions with different
+MAJOR
+number indicates incompatible API changes between them, while versions with different
+MINOR
+numbers indicate added functionality that remains backward compatible within the same major version train
+(
+Preston-Werner, 2025
+)
+.
+To calculate the time duration between backported patches and their original patches, we extract the commit date.
+No
+Changes
+Only Patch
+Location
+Only
+Namespace
+Location &
+Namespace
+Logical or
+Structural
+Total
+297
+160
+6
+18
+88
+Cross Major
+142 (47.8%)
+87 (54.4%)
+4 (66.7%)
+8 (44.4%)
+51 (58.0%)
+Cross Minor
+152 (51.2%)
+73 (45.6%)
+2 (33.3%)
+10 (55.6%)
+37 (42.0%)
+Major Gap
+0.6 / 1.0
+0.7 / 1.0
+0.8 / 1.2
+0.5 / 1.0
+0.8 / 1.0
+Duration (days)
+3.5 / 0.0
+6.3 / 1.2
+0.0 / 0.0
+2.3 / 0.8
+10.2 / 4.0
+Table 2.
+Distribution and statistics for 569 high-quality backports whose modified files match the original patches. For each category, we report the number and percentage of backports that were released in a different major version than the original patch, or in a different minor version within the same major version as the original patch. The major-version gap and the release duration are summarized by the mean and the 75th percentile. Three backports that made no changes were released in the same major and minor version as their original patches.
+Table
+2
+reveals that 95.8% of file-matched backports fall into three content-level categories, in descendingly order by frequency, no-change backports, location-change backports, and logical/structural-change backports. This ordering suggests a decreasing willingness among developers to perform larger changes when backporting.
+For these three categories, the proportion of backports that cross major versions increases with the extent the changes, while the proportion that only crosses minor versions within the same major version decreases. This is expected, since larger changes typically reflect greater differences between codebase versions and therefore more likely to introduce incompatibilities.
+A similar upward trend is observed in the time required for these three categories.
+Notably, changing only the patch location (without altering content) indeed increases the proportion of backports that cross major versions and the time required.
+The upward trend is not observed for backports that involve namespace changes, possibly because these cases are rare (4.2%) and lack statistical power. This scarcity aligns with the observation from previous work
+(
+Shariffdeen et al., 2021
+)
+Regarding major-version gaps, most high-quality backports either stay within the same major versions as their originals or cross into just one additional major version.
+This finding aligns the nature that maintaining two major-version trains usually captures more than 90% of dependents, founded by a previous study on packages backporting in popular OSS ecosystems
+(
+Decan et al., 2021
+)
+.
+4.2.
+How do LLMs perform on BackportBench?
+Setup.
+With the emergence of LLM techniques on coding tasks, particularly resolving GitHub issues
+(
+Yang et al., 2024
+;
+Xia et al., 2024
+;
+Jimenez et al., 2023
+)
+, which involves understanding a repository and requirements and then generating a commit, we are interested in exploring their potential for patch backporting as well.
+Following previous studies
+(
+Yang et al., 2025a
+;
+Dong et al., 2025
+)
+, current issue resolution approaches could be divided into two categories: agentic methods and procedural methods.
+We evaluate one representative method from each category.
+For the agentic method, we select SWE-agent
+(
+Yang et al., 2024
+)
+, a widely used open-source agent framework ranked 4th among frameworks whose performance has been checked on SWE-bench Verified
+(
+OpenAI, 2024
+)
+. SWE-agent equips an autonomous LLM agent with tools to interact with the codebase environment. In our evaluation, we provide both the original codebase and patch and the backported codebase in the environment, so that SWE-agent can compare them and determine the adaptations needed to backport the patch.
+For the procedural approach, we select Agentless
+(
+Xia et al., 2024
+)
+. Agentless first performs hierarchical localization to identify the relevant files, classes, or functions, and specific edit locations, then generates multiple patches and uses synthesized tests to select the best one.
+To tailor Agentless to BackportBench tasks, we add the original patches and information from the original codebase (obtained with Agentless’s tools for localization) to the prompt.
+Since Agentless and SWE-agent were originally implemented for Python, we use MagentLess and MSWE-agent, the Java and JavaScript extensions of Agentless and SWE-agent from Multi-SWE-bench
+(
+Zan et al., 2025
+)
+, for Java and JavaScript backporting tasks.
+We apply the same prompt adaptations when evaluating MSWE-agent and Magentless on BackportBench instances. In this paper, we use the label (M)SWE-agent to refer to SWE-agent when evaluating Python instances and MSWE-agent when evaluating Java and JavaScript instances. Likewise, (M)Agentless denotes Agentless for Python instances and Magentless for Java and JavaScript instances.
+In addition to (M)SWE-agent and (M)Agentless, we include an Oracle Retrieval method in our evaluation, which is similar to the previous evaluation on repository-level coding tasks studies
+(
+Jimenez et al., 2023
+;
+Guo et al., 2025a
+)
+.
+This method directly supplies the ground-truth modified files and the original patch as input, simulating a scenario where developers accurately know which files to edit. Including it in the evaluation helps us measure how file localization performance affects repository-level coding tasks.
+Including this method in the evaluation can help us demystify the impact of file localization accuracy on repository-level coding tasks.
+Model Selection.
+We evaluate three popular LLMs across these three approaches: GPT-5 (GPT-5-Chat 2025-09-07)
+(
+OpenAI, 2025
+)
+, Claude Sonnet 4 (Claude-Sonnet-4-20250514)
+(
+Anthropic, 2025
+)
+, and Qwen3-Coder (Qwen3-Coder-480B-A35B-Instruct)
+(
+Team, 2025c
+)
+. These are top-tier models on the SWE-bench Bash Only setting with strong coding capability and long text understanding abilities
+(
+Jimenez et al., 2023
+)
+.
+Metrics.
+As mentioned in Section
+3.5
+, a backporting task is considered resolved if all test cases in
+FAIL_TO_PASS
+(F2P) and
+PASS_TO_PASS
+(P2P) pass. Based on the evaluation outcome, we further break down the failure cases into five types.
+•
+Generation Failed.
+This usually occurs because the limited capability of baselines to address the difficult cases and fail in half without a valid output.
+•
+Only F2P Failed.
+The generated backported patches fail the F2P test cases but pass the P2P test cases.
+•
+Only P2P Failed.
+The generated backported patches fail the P2P test cases but pass the F2P test cases.
+•
+Both Failed.
+The generated backported patches fail on both F2P tests and P2P tests.
+•
+Timeout.
+The generated backported patches fail due to exceeding twice the maximum duration of a single instance run in the Execution-based Validation step of the construction pipeline shown in Figure
+1
+.
+Results.
+We analyze the resolve rates of issue-resolution techniques in BackportBench from three perspectives: programming language, content-level category, and file-level category. Finally, we examine the failure types of the backported patch they generated.
+Table 3.
+Resolve rates for GitHub issue-resolution techniques evaluated on BackportBench across different programming languages. In this table, "GPT-5-Chat-Latest (2025-09-07)" is abbreviated as GPT-5, "Claude-Sonnet-4-20250514" as Claude Sonnet 4, and "Qwen3-Coder-480B-A35B-Instruct" as Qwen3-Coder. Baselines with the highest resolve rate in each programming language are bolded.
+Python
+Java
+JavaScript
+Total
+(M)SWE-agent
+GPT-5
+78.6% (88/112)
+44.8% (30/67)
+34.8% (8/23)
+62.4% (126/202)
+Claude Sonnet 4
+91.1% (102/112)
+46.3% (31/67)
+43.5% (10/23)
+70.8% (143/202)
+Qwen3-Coder
+82.1% (92/112)
+43.3% (29/67)
+56.5% (13/23)
+66.3% (134/202)
+(M)Agentless
+GPT-5
+68.8% (77/112)
+41.8% (28/67)
+30.4% (7/23)
+55.4% (112/202)
+Claude Sonnet 4
+56.3% (63/112)
+41.8% (28/67)
+13.0% (3/23)
+46.5% (94/202)
+Qwen3-Coder
+66.1% (74/112)
+40.3% (27/67)
+13.0% (3/23)
+51.5% (104/202)
+Oracle Retrieval
+GPT-5
+75.9% (85/112)
+62.7% (42/67)
+60.9% (14/23)
+69.8% (141/202)
+Claude Sonnet 4
+79.5% (89/112)
+53.7% (36/67)
+60.9% (14/23)
+68.8% (139/202)
+Qwen3-Coder
+77.7% (87/112)
+56.7% (38/67)
+60.9% (14/23)
+68.8% (139/202)
+Specifically, Table
+3
+shows the performance of three baselines on Python, Java, and JavaScript task instances.
+Among the three baselines, (M)SWE-agent with Claude Sonnet 4 achieves the highest resolve rate on the entire BackportBench (70.8%). This is followed by Oracle Retrieval method with GPT-5 Chat, which achieves 69.8% resolve rate. (M)Agentless with GPT-5 Chat resolves 55.4% of the BackportBench task instances. Compared with (M)Agentless, the Oracle Retrieval method shows certain improvements in resolving backporting tasks. This indicates that localization is one of the bottlenecks for (M)Agentless, especially for JavaScript instances.
+However, all baselines perform significantly worse on Java instances and JavaScript instances than on Python instances. (M)SWE-agent with Claude Sonnet 4 achieves a high resolve rate of 91.1% on Python instances, but falls sharply to 46.3% on Java and 43.5% on JavaScript instances.
+This aligns with the findings in Multi-SWE-bench
+(
+Zan et al., 2025
+)
+, suggesting that the current LLMs and issue-resolution methods struggle to generalize beyond Python, potentially because of differences in language complexity and the characteristics of their task instances.
+Table
+4
+shows the breakdown of the resolved instances for each baseline by content-level category.
+The results show that (M)Agentless has a decreasing resolve rate for instances that require no changes, only location changes, and logical or structural changes.
+Meanwhile, Oracle Retrieval maintains a similar resolve rate for instances that need no changes and those that require only patch-location changes.
+Table 4.
+Performance comparison across different
+content-level
+categories on BackportBench. In this table, "GPT-5-Chat-Latest (2025-09-07)" is abbreviated as GPT-5, "Claude-Sonnet-4-20250514" as Claude Sonnet 4, and "Qwen3-Coder-480B-A35B-Instruct" as Qwen3-Coder.
+No
+Changes
+Only Patch
+Location
+Only
+Namespace
+Location &
+Namespace
+Logical or
+Structural
+(M)SWE-agent
+GPT-5
+61.5% (64/104)
+75.9% (41/54)
+66.7% (2/3)
+66.7% (6/9)
+40.6% (13/32)
+Claude Sonnet 4
+69.2% (72/104)
+75.9% (41/54)
+33.3% (1/3)
+100.0% (9/9)
+62.5% (20/32)
+Qwen3-Coder
+66.3% (69/104)
+77.8% (42/54)
+33.3% (1/3)
+88.9% (8/9)
+43.8% (14/32)
+(M)Agentless
+GPT-5
+68.3% (71/104)
+53.7% (29/54)
+33.3% (1/3)
+44.4% (4/9)
+21.9% (7/32)
+Claude Sonnet 4
+55.8% (58/104)
+40.7% (22/54)
+66.7% (2/3)
+66.7% (6/9)
+18.8% (6/32)
+Qwen3-Coder
+58.7% (61/104)
+50.0% (27/54)
+100.0% (3/3)
+66.7% (6/9)
+21.9% (7/32)
+Oracle Retrieval
+GPT-5
+76.9% (80/104)
+75.9% (41/54)
+100.0% (3/3)
+66.7% (6/9)
+34.4% (11/32)
+Claude Sonnet 4
+73.1% (76/104)
+79.6% (43/54)
+66.7% (2/3)
+55.6% (5/9)
+40.6% (13/32)
+Qwen3-Coder
+76.0% (79/104)
+75.9% (41/54)
+100.0% (3/3)
+88.9% (8/9)
+25.0% (8/32)
+Surprisingly, (M)SWE-agent techniques resolve instances that require changing the patch location even better than those that need no changes. While RQ1 found that modifying only the patch location increases the time required for human developers, indicating greater effort compared with backports that require no changes.
+In addition, all baselines perform relatively poorly on instances that require logical or structural adaptations. However, (M)SWE-agent still achieves a resolve rate of 40.6% to 62.5%, which is the highest among the baselines and two to three times higher than (M)Agentless. This suggests that agentic methods like SWE-agent, which can flexibly plan and execute, are better suited to resolving difficult backporting tasks.
+Except for file-matched task instances, BackportBench only contains one instance per file-level category due to their scarcity. The performance of each baseline on each file-level category (except for file-matched instances) is reported in Table
+5
+. We found that all methods perform well when the files modified in the original patch include the files that need to be modified in the backported patch. In addition, (M)SWE-agent can sometimes resolve cases where the modified files overlap between the original patch and the backported patches.
+Finally, we examine the failure types for all issue-resolution approaches on BackportBench. Table
+6
+shows that the majority of failures are due to failing F2P or P2P tests, indicating the generated backported patches are ineffective.
+However, (M)Agentless and Oracle Retrieval failed to generate a valid patch in 23.0%-41.7% of cases. This is mainly because these methods fail to complete the procedure or to match the formatting in the procedure, and they lack a dynamic reflect-and-retry mechanism.
+Table 5.
+Performance comparison across different
+File-level
+categories on BackportBench. In this table, "GPT-5-Chat-Latest (2025-09-07)" is abbreviated as GPT-5, "Claude-Sonnet-4-20250514" as Claude Sonnet 4, and "Qwen3-Coder-480B-A35B-Instruct" as Qwen3-Coder.
+Files
+Added
+Files
+Omitted
+Added &
+Omitted
+No
+Overlap
+(M)SWE-agent
+GPT-5
+✓
+\checkmark
+✓
+\checkmark
+×
+\times
+×
+\times
+Claude Sonnet 4
+✓
+\checkmark
+✓
+\checkmark
+×
+\times
+×
+\times
+Qwen3-Coder
+×
+\times
+✓
+\checkmark
+✓
+\checkmark
+×
+\times
+(M)Agentless
+GPT-5
+×
+\times
+✓
+\checkmark
+×
+\times
+×
+\times
+Claude Sonnet 4
+×
+\times
+×
+\times
+×
+\times
+×
+\times
+Qwen3-Coder
+×
+\times
+✓
+\checkmark
+×
+\times
+×
+\times
+Oracle Retrieval
+GPT-5
+×
+\times
+✓
+\checkmark
+×
+\times
+×
+\times
+Claude Sonnet 4
+✓
+\checkmark
+✓
+\checkmark
+✓
+\checkmark
+×
+\times
+Qwen3-Coder
+×
+\times
+✓
+\checkmark
+×
+\times
+×
+\times
+Table 6.
+The failure types of issue resolution techniques on BackportBench. In this table, "GPT-5-Chat-Latest (2025-09-07)" is abbreviated as GPT-5, "Claude-Sonnet-4-20250514" as Claude Sonnet 4, and "Qwen3-Coder-480B-A35B-Instruct" as Qwen3-Coder. Failure types with highest frequency for each baseline are bolded.
+Generation
+Failed
+Only F2P
+Failed
+Only P2P
+Failed
+Both
+Failed
+Timeout
+(M)SWE-agent
+GPT-5
+13.2% (10/76)
+39.5% (30/76)
+38.2% (29/76)
+6.6% (5/76)
+2.6% (2/76)
+Claude Sonnet 4
+20.3% (12/59)
+64.4% (38/59)
+6.8% (4/59)
+5.1% (3/59)
+3.4% (2/59)
+Qwen3-Coder
+29.4% (20/68)
+36.8% (25/68)
+22.1% (15/68)
+7.4% (5/68)
+4.4% (3/68)
+(M)Agentless
+GPT-5
+28.9% (26/90)
+35.6% (32/90)
+32.2% (29/90)
+2.2% (2/90)
+1.1% (1/90)
+Claude Sonnet 4
+41.7% (45/108)
+33.3% (36/108)
+18.5% (20/108)
+5.6% (6/108)
+0.9% (1/108)
+Qwen3-Coder
+34.7% (34/98)
+39.8% (39/98)
+18.4% (18/98)
+7.1% (7/98)
+0.0%(0/98)
+Oracle Retrieval
+GPT-5
+23.0% (14/61)
+42.6% (26/61)
+31.1% (19/61)
+1.6% (1/61)
+1.6% (1/61)
+Claude Sonnet 4
+33.3% (21/63)
+30.2% (19/63)
+30.2% (19/63)
+4.8% (3/63)
+1.6% (1/63)
+Qwen3-Coder
+33.3% (21/63)
+31.7% (20/63)
+25.4% (16/63)
+7.9% (5/63)
+1.6% (1/63)
+4.3.
+How do existing patch porting methods perform on BackportBench?
+As we mentioned in Section
+2.1
+, most of the previous methods focus on porting patches in C. Among which only
+Mystique
+and
+PPatHF
+are compatible with Java project
+(
+Wu et al., 2025
+;
+Pan et al., 2024b
+)
+.
+Therefore, we evaluate the performance of these two prior patch porting methods on the Java task instances in BackportBench.
+Since these two methods were originally designed for function-level tasks, we extract the related modules that include functions from the original patches and the backported patches following their input format. Then we iteratively generate the backported patch for each function and merge them.
+Similar to RQ2, we use the resolve rate on F2P and P2P test cases to evaluate the generated backported patches, and break down the resolved cases by content-level categories. We also analyze the failure types of
+Mystique
+and
+PPatHF
+.
+Table
+7
+shows the performance of
+PPatHF
+and
+Mystique
+on backport instances across content-level categories and compares them with the MSWE-agent.
+The results show that
+Mystique
+, the previous state-of-the-art method for patch porting, can resolve 40.3% of Java task instances, while MSWE-agent with GPT-5 Chat can resolve 46.3%, a 15% relative improvement over
+Mystique
+. The other baseline,
+PPatHF
+can resolve only a single no-change instance.
+We further examine the specific categories of instances they resolved. The results show that
+Mystique
+resolves 55.8% of the no-change instances, which is one more case than the best MSWE-agent setting (Claude Sonnet 4). Nevertheless, when the tasks become slightly more complex and require location changes, the resolve rate of
+Mystique
+falls significantly to 22.2%, resolving only 2 of 9 instances. By contrast, MSWE-agent with GPT-5 Chat and with Qwen3-Coder-480B resolve 7 (77.8%) and 6 (66.7%) of those instances, respectively.
+For the most difficult cases that require logical or structural changes,
+Mystique
+resolves only 1 instance (7.7%). While MSWE-agent with Claude Sonnet 4 and with GPT-5 Chat can still manage to resolve 5 (38.5%) and 4 (30.8%) instances, respectively.
+Table 7.
+The resolve rate of exiting patch porting methods compared with MSWE-agent on
+Java instances
+across different content-level categories. Noted that there is no Java task instance that belongs to Location & Namespace changes. In this table, MSWE.GPT5 is short for MSWE-agent with GPT-5-Chat-Latest (2025-09-07), MSWE.Claude4 is short for MSWE-agent with Claude-Sonnet-4-20250514, and MSWE.Qwen3 is short for MSWE-agent with Qwen3-Coder-480B-A35B-Instruct. The highest resolve rate for each category is bolded.
+No
+Changes
+Only Patch
+Location
+Only
+Namespace
+Location &
+Namespace
+Logical or
+Structural
+Total
+PPatHF
+2.3% (1/43)
+0.0% (0/9)
+0.0% (0/2)
+N/A
+0.0% (0/13)
+1.5% (1/67)
+Mystique
+58.1% (25/43)
+22.2% (2/9)
+0.0% (0/2)
+N/A
+7.7% (1/13)
+41.8% (28/67)
+MSWE.GPT5
+41.9% (18/43)
+77.8% (7/9)
+50.0% (1/2)
+N/A
+30.8% (4/13)
+44.8% (30/67)
+MSWE.Claude4
+53.5% (23/43)
+33.3% (3/9)
+0.0% (0/2)
+N/A
+38.5% (5/13)
+46.3% (31/67)
+MSWE.Qwen3
+48.8% (21/43)
+66.7% (6/9)
+0.0% (0/2)
+N/A
+15.4% (2/13)
+43.3% (29/67)
+Table 8.
+The failure types of existing patch porting methods on
+Java instances
+.
+Generation
+Failed
+Only F2P
+Failed
+Only P2P
+Failed
+Both
+Failed
+Timeout
+PPatHF
+84.8% (56/66)
+10.6% (7/66)
+0.0% (0/66)
+1.5% (1/66)
+3.0% (2/66)
+Mystique
+12.8% (5/39)
+5.1% (2/39)
+74.4% (29/39)
+0.0% (0/39)
+7.7% (3/39)
+Similar to Section
+4.2
+, we further look into the failure report in Table
+8
+to find more insights on how
+PPatHF
+and
+Mystique
+failed.
+We found that most (84.8%) of
+PPatHF
+’s failures are due to generation failure. Specifically, misaligning the target path or not finding the corresponding function between the original and the backported patch.
+But
+PPatHF
+often overlooks the diverse reasons for LLM porting failure, which hinders further patch adaptation and leads to unsuccessful patching. Moreover,
+PPatHF
+relies on LLM fine-tuning, which is unable to proceed due to the limited number of BackportBench, thereby reducing its effectiveness across the backporting task and the Java language. Those factors ultimately affect the evaluation results of
+PPatHF
+.
+Interestingly, the failure report for
+Mystique
+shows that although it can successfully generate the backported patches for most cases and subsequently pass the F2P test cases, most of its failure are due to failing on P2P test cases. This implies that the backported patches it generates are likely to break the original functionality of the modified classes. However, this negative impact is ignored by all the previously patch porting methods that use equivalence-based or similarity-based as evaluation metric
+(
+Shariffdeen et al., 2020
+;
+Shariffdeen et al., 2021
+;
+Pan et al., 2024b
+;
+Yang et al., 2023
+;
+Wu et al., 2025
+)
+.
+We believe that it is because
+Mystique
+adopts a function-level backporting design that does not consider the context across the functions within the same file and context across files.
+5.
+Discussion
+5.1.
+Implications for Researchers
+This benchmark serves as the first comprehensive repository-level, multilingual benchmark that evaluates the effectiveness of patch backporting techniques. In our evaluation, we found that both issue-resolution techniques and previous patch porting techniques perform relatively poorly at tasks that need logical or structural changes, indicating a major challenge that future research on developing patch backporting techniques needs to focus on. Nevertheless, the amount of such task instances in BackportBench is low, since developers typically need to take more time and resources on such cases and relatively have less willingness to perform such backporting. To facilitate the automated patch backporting techniques as reliable techniques in real-world software development, future research on this topic should also try to extend Benchmark with more difficult cases to ensure a more diverse evaluation of these techniques.
+Beyond patch backporting, BackportBench can also be used to evaluate repository-level code evolution and migration. Patch backporting, code migration, and code evolution share common automation challenges: identifying changes and incompatibilities between versions, and adapting code to the target version. However, no existing evaluation method for these tasks covers repository-level scenarios and multiple programming languages simultaneously
+(
+Liu et al., 2025
+;
+Cheng et al., 2025
+)
+.
+Future research on repository-level code evolution and migration can integrate BackportBench for more comprehensive evaluation.
+From the results of RQ2, we found that the agentic approach (represented by SWE-agent) outperforms the procedural approach on backporting tasks, potentially due to the dynamic reflection-and-retry mechanism. In addition, existing procedural methods do not adequately support LLMs in comparing and understanding how a codebase evolves versions, and subsequently fail to determine the adaptation needed for backporting patches. We suggest future research on automated patch backporting add more support for comparing the differences between different codebase versions.
+Regarding the applications of patch backporting techniques, we suggest that researchers further explore whether smoother vulnerability patch propagation to software users can really be achieved with the development of future automated backporting techniques.
+As recent research
+(
+Wang et al., 2023
+;
+Zhong et al., 2025
+)
+discussed, whenever a vulnerability is found and fixed in a software package, its downstream users have difficulties upgrading to the patched versions as they are typically versions in different major version trains. Upgrading may need to address incompatibility issues, which may be impossible for unmaintained dependent packages.
+Future research on automated backporting techniques can validate whether deploying these generated backported patches to a backward-compatible release can really help the users of vulnerable packages upgrade smoothly, subsequently remove the vulnerability without introducing incompatibilities.
+5.2.
+Implication for Software Practitioners
+For software practitioners, the finding in Section
+4.3
+suggests that test cases for validating the backported patches should be included while performing backporting. As software developers usually backport patches completely based on the original patches, which could introduce inconsistency between the patched code and the context across versions
+(
+Xie et al., 2024
+)
+. We suggest that the developers should carefully test the backported patches even when the surrounding code context looks similar.
+6.
+Threats to Validity
+6.1.
+Internal Validity
+This paper suffers from several internal threats. First, like previous repository-level coding benchmarks
+(
+Zan et al., 2025
+;
+Guo et al., 2025a
+)
+that rely on manual construction of executable environments, the environments we build may not exactly match those that existed when developers performed backporting. This is mainly due to the loose version constraints on package dependencies and system dependencies, which can cause different versions to be installed over time, and to insufficient documentation and guidelines.
+However, we validate the usability of each task instance by running tests, which should mitigate the impact of inconsistent environment reproduction. In addition, all BackportBench task instances are released as Docker containers with all dependencies installed, which facilitates consistent evaluation in future research.
+Second, throughout the BackportBench construction, we tried to collect as much realistic backport data as possible. However, due to the scarcity of high-quality backports, many of them were conducted predate the LLM’s knowledge cutoff date, which may introduce data contamination into the evaluation results. To mitigate this, we open-source our data collection and curation code to facilitate dynamic updates for BackportBench. Inspired by recent work
+(
+Zhang et al., 2025
+;
+Guo et al., 2025b
+)
+, we plan to develop automated approaches to identify and construct backport instances, further reducing the manual effort required for live updates to BackportBench in the future.
+6.2.
+External Validity
+As shown in Section
+4.2
+, agents that use different LLMs can vary in their patch-backporting performance on different programming languages. This variation could limit the generalizability of our findings.
+To mitigate this threat, we constructed BackportBench using data collected from the three most popular programming languages
+(
+Cass, 2024
+)
+. Each of these languages has a large software ecosystem with hundreds of thousands of reusable packages, so we believe this selection covers the most common patch-backporting scenarios.
+The conclusion about existing approaches’ performance may also depend on the packages used for evaluation. This is because each package follows its own maintenance strategy and tends to perform similar types of backports (for example, making no code changes) across a specific range of versions, which can bias the results.
+To increase the diversity and obtain sufficient task instances, we construct task instances from 12 repositories spanning three programming languages.
+7.
+Conclusion
+In this paper, we present BackportBench, the first patch backporting benchmark suite comprising 202 real-world patch backporting problems curated from PyPI, Maven, and npm. BackportBench reframes the evaluation of patch backporting by using execution-based testing. Using BackportBench, we evaluate three widely used GitHub issue-resolution approaches with three state-of-the-art LLMs, along with two existing patch porting methods, and report several notable findings. We also provide an in-depth discussion of implications for both researchers and software practitioners.
+8.
+Data Availability
+The code and data of BackportBench are available at
+https://github.com/BackportBench/BackportBench
+.
+References
+Anthropic (2025)
+Anthropic
+Claude sonnet 4
+.
+External Links:
+Link
+Cited by:
+§4.2
+.
+Antoniades
+et al.
+(2024)
+A. Antoniades, A. Örwall, K. Zhang, Y. Xie, A. Goyal, and W. Wang
+Swe-search: enhancing software agents with monte carlo tree search and iterative refinement
+.
+arXiv preprint arXiv:2410.20285
+.
+Cited by:
+§2.3
+.
+Bhuiyan
+et al.
+(2023)
+M. H. M. Bhuiyan, A. S. Parthasarathy, N. Vasilakis, M. Pradel, and C. Staicu
+SecBench. js: an executable security benchmark suite for server-side javascript
+.
+In
+2023 IEEE/ACM 45th International Conference on Software Engineering (ICSE)
+,
+pp. 1059–1070
+.
+Cited by:
+§1
+.
+Cass (2024)
+S. Cass
+The top programming language 2024
+.
+External Links:
+Link
+Cited by:
+§6.2
+.
+Chakroborti
+et al.
+(2024)
+D. Chakroborti, C. Roy, and K. Schneider
+A study of backporting code in open-source software for characterizing changesets
+.
+In
+Proceedings of the 2024 IEEE/ACM 46th International Conference on Software Engineering: Companion Proceedings
+,
+pp. 296–297
+.
+Cited by:
+1st item
+,
+§2.1
+.
+Chakroborti
+et al.
+(2022)
+D. Chakroborti, K. A. Schneider, and C. K. Roy
+Backports: change types, challenges and strategies
+.
+In
+Proceedings of the 30th IEEE/ACM International Conference on Program Comprehension
+,
+pp. 636–647
+.
+Cited by:
+§1
+,
+§3.1
+.
+Chang and Cox (2025)
+O. Chang and R. Cox
+Open source vulnerability format
+.
+External Links:
+Link
+Cited by:
+§3.2
+.
+Chen
+et al.
+(2021)
+M. Chen, J. Tworek, H. Jun, Q. Yuan, H. P. D. O. Pinto, J. Kaplan, H. Edwards, Y. Burda, N. Joseph, G. Brockman,
+et al.
+Evaluating large language models trained on code
+.
+arXiv preprint arXiv:2107.03374
+.
+Cited by:
+§2.2
+.
+Cheng
+et al.
+(2025)
+K. Cheng, X. Shen, Y. Yang, T. Wang, Y. Cao, M. A. Ali, H. Wang, L. Hu, and D. Wang
+Codemenv: benchmarking large language models on code migration
+.
+arXiv preprint arXiv:2506.00894
+.
+Cited by:
+§5.1
+.
+Decan
+et al.
+(2021)
+A. Decan, T. Mens, A. Zerouali, and C. De Roover
+Back to the past–analysing backporting practices in package dependency networks
+.
+IEEE Transactions on Software Engineering
+48
+(
+10
+),
+pp. 4087–4099
+.
+Cited by:
+§1
+,
+§2.1
+,
+§3.1
+,
+§4.1
+.
+Dong
+et al.
+(2025)
+Y. Dong, X. Jiang, J. Qian, T. Wang, K. Zhang, Z. Jin, and G. Li
+A survey on code generation with llm-based agents
+.
+arXiv preprint arXiv:2508.00083
+.
+Cited by:
+3rd item
+,
+§2.3
+,
+§4.2
+.
+Feldt
+et al.
+(2023)
+R. Feldt, S. Kang, J. Yoon, and S. Yoo
+Towards autonomous testing agents via conversational large language models
+.
+In
+2023 38th IEEE/ACM International Conference on Automated Software Engineering (ASE)
+,
+pp. 1688–1693
+.
+Cited by:
+§2.3
+.
+Galenson
+et al.
+(2014)
+J. Galenson, P. Reames, R. Bodik, B. Hartmann, and K. Sen
+Codehint: dynamic and interactive synthesis of code snippets
+.
+In
+Proceedings of the 36th International Conference on Software Engineering
+,
+pp. 653–663
+.
+Cited by:
+§2.2
+.
+Gao
+et al.
+(2025)
+P. Gao, Z. Tian, X. Meng, X. Wang, R. Hu, Y. Xiao, Y. Liu, Z. Zhang, J. Chen, C. Gao,
+et al.
+Trae agent: an llm-based agent for software engineering with test-time scaling
+.
+arXiv preprint arXiv:2507.23370
+.
+Cited by:
+§2.3
+.
+[15]
+(2025)
+GitHub advisory database: security vulnerability database inclusive of cves and github originated security advisories from the world of open source software.
+.
+External Links:
+Link
+Cited by:
+§3.1
+.
+Guo
+et al.
+(2025a)
+L. Guo, W. Tao, R. Jiang, Y. Wang, J. Chen, X. Liu, Y. Ma, M. Mao, H. Zhang, and Z. Zheng
+Omnigirl: a multilingual and multimodal benchmark for github issue resolution
+.
+Proceedings of the ACM on Software Engineering
+2
+(
+ISSTA
+),
+pp. 24–46
+.
+Cited by:
+§2.2
+,
+§3.2
+,
+§4.2
+,
+§6.1
+.
+Guo
+et al.
+(2025b)
+L. Guo, Y. Wang, C. Li, P. Yang, J. Chen, W. Tao, Y. Zou, D. Tang, and Z. Zheng
+SWE-factory: your automated factory for issue resolution training data and evaluation benchmarks
+.
+arXiv preprint arXiv:2506.10954
+.
+Cited by:
+§6.1
+.
+He
+et al.
+(2025)
+J. He, C. Treude, and D. Lo
+LLM-based multi-agent systems for software engineering: literature review, vision, and the road ahead
+.
+ACM Transactions on Software Engineering and Methodology
+34
+(
+5
+),
+pp. 1–30
+.
+Cited by:
+3rd item
+.
+Hu
+et al.
+(2024)
+R. Hu, C. Peng, J. Ren, B. Jiang, X. Meng, Q. Wu, P. Gao, X. Wang, and C. Gao
+A real-world benchmark for evaluating fine-grained issue solving capabilities of large language models
+.
+arXiv preprint arXiv:2411.18019
+.
+Cited by:
+§3.2
+.
+Jayasuriya
+et al.
+(2023)
+D. Jayasuriya, V. Terragni, J. Dietrich, S. Ou, and K. Blincoe
+Understanding breaking changes in the wild
+.
+In
+Proceedings of the 32nd ACM SIGSOFT International Symposium on Software Testing and Analysis
+,
+pp. 1433–1444
+.
+Cited by:
+§1
+.
+Jiang
+et al.
+(2018)
+J. Jiang, Y. Xiong, H. Zhang, Q. Gao, and X. Chen
+Shaping program repair space with existing patches and similar code
+.
+In
+Proceedings of the 27th ACM SIGSOFT international symposium on software testing and analysis
+,
+pp. 298–309
+.
+Cited by:
+§2.2
+.
+Jimenez
+et al.
+(2023)
+C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press, and K. Narasimhan
+Swe-bench: can language models resolve real-world github issues?
+.
+arXiv preprint arXiv:2310.06770
+.
+Cited by:
+§2.2
+,
+§2.3
+,
+§3.2
+,
+§3.5
+,
+§3.5
+,
+§4.2
+,
+§4.2
+.
+Li
+et al.
+(2025)
+K. Li, Y. Yuan, H. Yu, T. Guo, and S. Cao
+CoCoEvo: co-evolution of programs and test cases to enhance code generation
+.
+IEEE Transactions on Evolutionary Computation
+.
+Cited by:
+3rd item
+.
+Liu
+et al.
+(2024)
+J. Liu, K. Wang, Y. Chen, X. Peng, Z. Chen, L. Zhang, and Y. Lou
+Large language model-based agents for software engineering: a survey
+.
+arXiv preprint arXiv:2409.02977
+.
+Cited by:
+§2.3
+.
+Liu
+et al.
+(2025)
+L. Liu, X. Liu, Q. Zhou, L. Chen, Y. Liu, H. Nguyen, B. Omidvar-Tehrani, X. Shen, J. Huan, O. Tripp,
+et al.
+MigrationBench: repository-level code migration benchmark from java 8
+.
+arXiv preprint arXiv:2505.09569
+.
+Cited by:
+§5.1
+.
+Monperrus (2018)
+M. Monperrus
+Automatic software repair: a bibliography
+.
+ACM Computing Surveys (CSUR)
+51
+(
+1
+),
+pp. 1–24
+.
+Cited by:
+§2.2
+.
+Mündler
+et al.
+(2024)
+N. Mündler, M. Müller, J. He, and M. Vechev
+SWT-bench: testing and validating real-world bug-fixes with code agents
+.
+Advances in Neural Information Processing Systems
+37
+,
+pp. 81857–81887
+.
+Cited by:
+§3.2
+.
+Nashid
+et al.
+(2025)
+N. Nashid, I. Bouzenia, M. Pradel, and A. Mesbah
+Issue2Test: generating reproducing test cases from issue reports
+.
+arXiv preprint arXiv:2503.16320
+.
+Cited by:
+§3.2
+.
+[29]
+(2025)
+National vulnerability database
+.
+External Links:
+Link
+Cited by:
+§3.1
+.
+NVD (2025)
+NVD
+NVD - vulnerability metrics
+.
+External Links:
+Link
+Cited by:
+§4.1
+.
+OpenAI (2024)
+OpenAI
+Introducing swe-bench verified
+.
+External Links:
+Link
+Cited by:
+§2.2
+,
+§4.2
+.
+OpenAI (2025)
+OpenAI
+Introducing gpt-5
+.
+External Links:
+Link
+Cited by:
+§4.2
+.
+Pan
+et al.
+(2024a)
+S. Pan, L. Bao, J. Zhou, X. Hu, X. Xia, and S. Li
+Towards more practical automation of vulnerability assessment
+.
+In
+Proceedings of the IEEE/ACM 46th International Conference on Software Engineering
+,
+pp. 1–13
+.
+Cited by:
+§3.1
+.
+Pan
+et al.
+(2024b)
+S. Pan, Y. Wang, Z. Liu, X. Hu, X. Xia, and S. Li
+Automating zero-shot patch porting for hard forks
+.
+In
+Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing and Analysis
+,
+pp. 363–375
+.
+Cited by:
+§1
+,
+§1
+,
+§2.1
+,
+§4.3
+,
+§4.3
+.
+Pashchenko
+et al.
+(2020)
+I. Pashchenko, D. Vu, and F. Massacci
+A qualitative study of dependency management and its security implications
+.
+In
+Proceedings of the 2020 ACM SIGSAC conference on computer and communications security
+,
+pp. 1513–1531
+.
+Cited by:
+§1
+.
+Preston-Werner (2025)
+T. Preston-Werner
+Semantic versioning 2.0.0
+.
+External Links:
+Link
+Cited by:
+§4.1
+.
+Ray and Kim (2012)
+B. Ray and M. Kim
+A case study of cross-system porting in forked projects
+.
+In
+Proceedings of the ACM SIGSOFT 20th International Symposium on the Foundations of Software Engineering
+,
+pp. 1–11
+.
+Cited by:
+3rd item
+,
+§2.1
+.
+Ren
+et al.
+(2020)
+S. Ren, D. Guo, S. Lu, L. Zhou, S. Liu, D. Tang, N. Sundaresan, M. Zhou, A. Blanco, and S. Ma
+Codebleu: a method for automatic evaluation of code synthesis
+.
+arXiv preprint arXiv:2009.10297
+.
+Cited by:
+3rd item
+,
+§2.1
+.
+Robertson
+et al.
+(2009)
+S. Robertson H. Zaragoza
+et al.
+The probabilistic relevance framework: bm25 and beyond
+.
+Foundations and Trends® in Information Retrieval
+3
+(
+4
+),
+pp. 333–389
+.
+Cited by:
+§2.3
+.
+Rodriguez and Lawall (2015)
+L. R. Rodriguez and J. Lawall
+Increasing automation in the backporting of linux drivers using coccinelle
+.
+In
+2015 11th European Dependable Computing Conference (EDCC)
+,
+pp. 132–143
+.
+Cited by:
+§1
+.
+Shariffdeen
+et al.
+(2021)
+R. Shariffdeen, X. Gao, G. J. Duck, S. H. Tan, J. Lawall, and A. Roychoudhury
+Automated patch backporting in linux (experience paper)
+.
+In
+Proceedings of the 30th ACM SIGSOFT International Symposium on Software Testing and Analysis
+,
+pp. 633–645
+.
+Cited by:
+2nd item
+,
+3rd item
+,
+§1
+,
+§2.1
+,
+§3.4
+,
+§4.1
+,
+§4.3
+.
+Shariffdeen
+et al.
+(2020)
+R. S. Shariffdeen, S. H. Tan, M. Gao, and A. Roychoudhury
+Automated patch transplantation
+.
+ACM Transactions on Software Engineering and Methodology (TOSEM)
+30
+(
+1
+),
+pp. 1–36
+.
+Cited by:
+§1
+,
+§2.1
+,
+§4.3
+.
+Shi
+et al.
+(2022)
+Y. Shi, Y. Zhang, T. Luo, X. Mao, Y. Cao, Z. Wang, Y. Zhao, Z. Huang, and M. Yang
+Backporting security patches of web applications: a prototype design and implementation on injection vulnerability patches
+.
+In
+31st USENIX Security Symposium (USENIX Security 22)
+,
+pp. 1993–2010
+.
+Cited by:
+2nd item
+,
+§1
+,
+§2.1
+.
+Shihab
+et al.
+(2012)
+E. Shihab, C. Bird, and T. Zimmermann
+The effect of branching strategies on software quality
+.
+In
+Proceedings of the ACM-IEEE international symposium on Empirical software engineering and measurement
+,
+pp. 301–310
+.
+Cited by:
+§1
+.
+Su
+et al.
+(2025)
+H. Su, R. Sun, J. Yoon, P. Yin, T. Yu, and S. Ö. Arık
+Learn-by-interact: a data-centric framework for self-adaptive agents in realistic environments
+.
+arXiv preprint arXiv:2501.10893
+.
+Cited by:
+§2.3
+.
+Tan
+et al.
+(2022)
+X. Tan, Y. Zhang, J. Cao, K. Sun, M. Zhang, and M. Yang
+Understanding the practice of security patch management across multiple branches in oss projects
+.
+In
+Proceedings of the ACM Web Conference 2022
+,
+pp. 767–777
+.
+Cited by:
+§1
+.
+Tao
+et al.
+(2024)
+W. Tao, Y. Zhou, Y. Wang, W. Zhang, H. Zhang, and Y. Cheng
+Magis: llm-based multi-agent framework for github issue resolution
+.
+Advances in Neural Information Processing Systems
+37
+,
+pp. 51963–51993
+.
+Cited by:
+§2.3
+.
+Team (2025a)
+O. Team
+A distributed vulnerability database for open source
+.
+External Links:
+Link
+Cited by:
+§3.1
+,
+§3
+.
+Team (2025b)
+O. Team
+OpenSSF malicious packages
+.
+External Links:
+Link
+Cited by:
+§4.1
+.
+Team (2025c)
+Q. Team
+Qwen3 technical report
+.
+External Links:
+2505.09388
+,
+Link
+Cited by:
+§4.2
+.
+Venturini
+et al.
+(2023)
+D. Venturini, F. R. Cogo, I. Polato, M. A. Gerosa, and I. S. Wiese
+I depended on you and you broke me: an empirical study of manifesting breaking changes in client packages
+.
+ACM Transactions on Software Engineering and Methodology
+32
+(
+4
+),
+pp. 1–26
+.
+Cited by:
+§1
+.
+Wang
+et al.
+(2024)
+X. Wang, B. Li, Y. Song, F. F. Xu, X. Tang, M. Zhuge, J. Pan, Y. Song, B. Li, J. Singh,
+et al.
+Openhands: an open platform for ai software developers as generalist agents
+.
+arXiv preprint arXiv:2407.16741
+.
+Cited by:
+§2.3
+.
+Wang
+et al.
+(2025)
+Y. Wang, W. Zhong, Y. Huang, E. Shi, M. Yang, J. Chen, H. Li, Y. Ma, Q. Wang, and Z. Zheng
+Agents in software engineering: survey, landscape, and vision
+.
+Automated Software Engineering
+32
+(
+2
+),
+pp. 1–36
+.
+Cited by:
+§2.3
+.
+Wang
+et al.
+(2023)
+Y. Wang, P. Sun, L. Pei, Y. Yu, C. Xu, S. Cheung, H. Yu, and Z. Zhu
+Plumber: boosting the propagation of vulnerability fixes in the npm ecosystem
+.
+IEEE Transactions on Software Engineering
+49
+(
+5
+),
+pp. 3155–3181
+.
+Cited by:
+§5.1
+.
+Wingerd and Seiwald (1998)
+L. Wingerd and C. Seiwald
+High-level best practices in software configuration management
+.
+In
+International Workshop on Software Configuration Management
+,
+pp. 57–66
+.
+Cited by:
+§1
+.
+Wu
+et al.
+(2025)
+S. Wu, R. Wang, Y. Cao, B. Chen, Z. Zhou, Y. Huang, J. Zhao, and X. Peng
+Mystique: automated vulnerability patch porting with semantic and syntactic-enhanced llm
+.
+Proceedings of the ACM on Software Engineering
+2
+(
+FSE
+),
+pp. 130–152
+.
+Cited by:
+3rd item
+,
+§1
+,
+§1
+,
+§1
+,
+§2.1
+,
+§4.3
+,
+§4.3
+.
+Xia
+et al.
+(2024)
+C. S. Xia, Y. Deng, S. Dunn, and L. Zhang
+Agentless: demystifying llm-based software engineering agents
+.
+arXiv preprint arXiv:2407.01489
+.
+Cited by:
+§1
+,
+§2.3
+,
+§4.2
+.
+Xie
+et al.
+(2024)
+Z. Xie, M. Wen, Z. Wei, and H. Jin
+Unveiling the characteristics and impact of security patch evolution
+.
+In
+Proceedings of the 39th IEEE/ACM International Conference on Automated Software Engineering
+,
+pp. 1094–1106
+.
+Cited by:
+§5.2
+.
+Xu
+et al.
+(2024)
+J. Xu, Y. Fu, S. H. Tan, and P. He
+Aligning llms for fl-free program repair
+.
+CoRR
+.
+Cited by:
+§2.2
+.
+Yang
+et al.
+(2025a)
+B. Yang, Z. Cai, F. Liu, B. Le, L. Zhang, T. F. Bissyandé, Y. Liu, and H. Tian
+A survey of llm-based automated program repair: taxonomies, design paradigms, and applications
+.
+arXiv preprint arXiv:2506.23749
+.
+Cited by:
+§2.3
+,
+§4.2
+.
+Yang
+et al.
+(2025b)
+B. Yang, H. Tian, J. Ren, S. Jin, Y. Liu, F. Liu, and B. Le
+Enhancing repository-level software repair via repository-aware knowledge graphs
+.
+arXiv preprint arXiv:2503.21710
+.
+Cited by:
+§2.3
+.
+Yang
+et al.
+(2024)
+J. Yang, C. E. Jimenez, A. Wettig, K. Lieret, S. Yao, K. Narasimhan, and O. Press
+Swe-agent: agent-computer interfaces enable automated software engineering
+.
+Advances in Neural Information Processing Systems
+37
+,
+pp. 50528–50652
+.
+Cited by:
+§1
+,
+§2.3
+,
+§4.2
+.
+Yang
+et al.
+(2023)
+S. Yang, Y. Xiao, Z. Xu, C. Sun, C. Ji, and Y. Zhang
+Enhancing oss patch backporting with semantics
+.
+In
+Proceedings of the 2023 ACM SIGSAC Conference on Computer and Communications Security
+,
+pp. 2366–2380
+.
+Cited by:
+§1
+,
+§2.1
+,
+§4.3
+.
+Yang-Smith and Abdellatif (2025)
+C. Yang-Smith and A. Abdellatif
+Tracing vulnerabilities in maven: a study of cve lifecycles and dependency networks
+.
+In
+2025 IEEE/ACM 22nd International Conference on Mining Software Repositories (MSR)
+,
+pp. 349–353
+.
+Cited by:
+§3.1
+.
+Zahan
+et al.
+(2023)
+N. Zahan, S. Shohan, D. Harris, and L. Williams
+Do software security practices yield fewer vulnerabilities?
+.
+In
+2023 IEEE/ACM 45th International Conference on Software Engineering: Software Engineering in Practice (ICSE-SEIP)
+,
+pp. 292–303
+.
+Cited by:
+§3.1
+.
+Zan
+et al.
+(2025)
+D. Zan, Z. Huang, W. Liu, H. Chen, L. Zhang, S. Xin, L. Chen, Q. Liu, X. Zhong, A. Li,
+et al.
+Multi-swe-bench: a multilingual benchmark for issue resolving
+.
+arXiv preprint arXiv:2504.02605
+.
+Cited by:
+§2.2
+,
+§3.2
+,
+§4.2
+,
+§4.2
+,
+§6.1
+.
+Zan
+et al.
+(2024)
+D. Zan, Z. Huang, A. Yu, S. Lin, Y. Shi, W. Liu, D. Chen, Z. Qi, H. Yu, L. Yu,
+et al.
+Swe-bench-java: a github issue resolving benchmark for java
+.
+arXiv preprint arXiv:2408.14354
+.
+Cited by:
+§2.2
+.
+Zhang
+et al.
+(2024a)
+C. Zhang, S. He, J. Qian, B. Li, L. Li, S. Qin, Y. Kang, M. Ma, G. Liu, Q. Lin,
+et al.
+Large language model-brained gui agents: a survey
+.
+arXiv preprint arXiv:2411.18279
+.
+Cited by:
+§2.3
+.
+Zhang
+et al.
+(2025)
+L. Zhang, S. He, C. Zhang, Y. Kang, B. Li, C. Xie, J. Wang, M. Wang, Y. Huang, S. Fu,
+et al.
+SWE-bench goes live!
+.
+arXiv preprint arXiv:2505.23419
+.
+Cited by:
+§6.1
+.
+Zhang
+et al.
+(2023)
+L. Zhang, C. Liu, S. Chen, Z. Xu, L. Fan, L. Zhao, Y. Zhang, and Y. Liu
+Mitigating persistence of open-source vulnerabilities in maven ecosystem
+.
+In
+2023 38th IEEE/ACM International Conference on Automated Software Engineering (ASE)
+,
+pp. 191–203
+.
+Cited by:
+§3.1
+.
+Zhang
+et al.
+(2024b)
+Y. Zhang, H. Ruan, Z. Fan, and A. Roychoudhury
+Autocoderover: autonomous program improvement
+.
+In
+Proceedings of the 33rd ACM SIGSOFT International Symposium on Software Testing and Analysis
+,
+pp. 1592–1604
+.
+Cited by:
+§2.3
+.
+Zhong
+et al.
+(2025)
+Z. Zhong, S. He, H. Wang, B. Yu, H. Yang, and P. He
+An empirical study on package-level deprecation in python ecosystem
+.
+In
+2025 IEEE/ACM 47th International Conference on Software Engineering (ICSE)
+,
+pp. 66–77
+.
+Cited by:
+§5.1
+.
+Zhuo
+et al.
+(2024)
+T. Y. Zhuo, M. C. Vu, J. Chim, H. Hu, W. Yu, R. Widyasari, I. N. B. Yusuf, H. Zhan, J. He, I. Paul,
+et al.
+Bigcodebench: benchmarking code generation with diverse function calls and complex instructions
+.
+arXiv preprint arXiv:2406.15877
+.
+Cited by:
+§2.2
+.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+methods listed below:
+Click the "Report Issue"
+(
+)
+button, located in the page header.
+Tip:
+You can select the relevant text first, to include it in your report.
+Our team has already identified
+the following issues
+. We appreciate your time reviewing and reporting rendering errors we
+may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a
+list of packages that need conversion
+, and welcome
+developer contributions
+.
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+,
+and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)

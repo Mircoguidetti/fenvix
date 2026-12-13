@@ -1,0 +1,168 @@
+URL: https://techcrunch.com/?p=3066810
+Scaricata: 2026-12-13 20:07 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+The global race for the AI app layer is still on | TechCrunch
+TechCrunch Desktop Logo
+TechCrunch Mobile Logo
+Latest
+Startups
+Venture
+Apple
+Security
+AI
+Apps
+Disrupt
+Events
+Podcasts
+Newsletters
+Search
+Submit
+Site Search Toggle
+Mega Menu Toggle
+Topics
+Latest
+AI
+Amazon
+Apps
+Biotech & Health
+Climate
+Cloud Computing
+Commerce
+Crypto
+Enterprise
+EVs
+Fintech
+Fundraising
+Gadgets
+Gaming
+Google
+Government & Policy
+Hardware
+Instagram
+Layoffs
+Media & Entertainment
+Meta
+Microsoft
+Privacy
+Robotics
+Security
+Social
+Space
+Startups
+TikTok
+Transportation
+Venture
+More from TechCrunch
+Staff
+Events
+Startup Battlefield
+StrictlyVC
+Newsletters
+Podcasts
+Videos
+Partner Content
+TechCrunch Brand Studio
+Contact Us
+AI
+The global race for the AI app layer is still on
+Anna Heim
+11:01 PM PST · November 11, 2025
+The U.S. is far ahead of Europe in the race for large AI models — but the picture is different for the application layer, with emerging category leaders such as
+Lovable
+, the vibe-coding startup, and
+Synthesia
+, which makes AI-generated video for the enterprise.
+That’s the conclusion made by global VC firm Accel in its
+2025 Globalscape
+report, which focuses on the AI and cloud market. Worth noting: Accel is an investor in both Lovable and Synthesia.
+According to Accel, European and Israeli cloud and AI applications have raised 66 cents for every dollar raised by their American counterparts in 2025 so far. “When we started this report 10 years ago, Europe was one tenth of the U.S.,” Accel partner Philippe Botteri told TechCrunch.
+Image Credits:
+Courtesy of Accel
+Botteri says the ratio has increased because the region has developed an ecosystem of founders and investors “who really understand how to build great software companies, and that flywheel has been running for 10 years.”
+It’s also a reminder that Europeans and Israelis can do more than just staff Big Tech AI labs — an observation also shared by Jonathan Userovici, a Paris-based general partner at Headline. “Across every vertical, from legal and healthcare to manufacturing and marketing, we’re seeing founders who combine world-class technical talent with deep market expertise,” Userovici told TechCrunch.
+This aligns with the findings of the
+AI Europe 100 report
+published by Headline earlier this year, which curated AI-native application startups around Europe that the firm sees as having “the potential to become tomorrow’s winners in Europe” thanks to a combination of growth velocity, team, and tech advancement.
+That growth velocity is one of the key differences that Accel sees between this AI wave and previous ones. A new breed of AI-native applications has reached $100 million in annual recurring revenue in a matter of years, a feat that used to take decades.
+“They’re growing faster than anything we’ve seen in the past, and they’re doing this with an incredible level of efficiency, meaning that revenue per headcount is the highest we’ve ever seen for software companies,” Botteri said. “And that’s happening on both sides of the [Atlantic] ocean.”
+However, he noted that “existing cloud software companies are not going away.” Accel’s Public Cloud Index is up 25% year-over-year, and these players are “all adding agentic capabilities to their products.” As for private companies, some are integrating AI so deeply that they can be considered AI-native, he argued, naming Accel portfolio company Doctolib as an example.
+While Europe has kept high hopes for homegrown foundation model companies like
+Mistral AI
+, Accel’s outlook for European model companies is less sunny. But Botteri didn’t dismiss it entirely as a space for future leaders to emerge. It could still happen for smaller models but “it is not a very target-rich environment,” he added.
+In contrast, VCs are actively competing for investment opportunities in the AI application layer, despite recurring questions about defensibility. According to Botteri, there is still defensibility in building a product-centric offering with fast adoption.
+Another false dichotomy is the thought that there is no space outside of models and applications. “We see that most of the market today is chasing models, compute, and applications, and we think that data is undervalued at the moment,” said Lotan Levkowitz, a managing partner at Israeli VC firm Grove Ventures. “We strongly believe that companies focused on proprietary data and data flywheels are indeed very lucrative.”
+Topics
+Accel
+,
+AI
+,
+Europe
+,
+Grove Ventures
+,
+Headline
+,
+Israel
+,
+Venture
+When you purchase through links in our articles,
+we may earn a small commission
+. This doesn’t affect our editorial independence.
+Anna Heim
+Freelance Reporter
+Anna Heim is a writer and editorial consultant.
+You can contact or verify outreach from Anna by emailing annatechcrunch [at] gmail.com.
+As a freelance reporter at TechCrunch since 2021, she has covered a large range of startup-related topics including AI, fintech & insurtech, SaaS & pricing, and global venture capital trends.
+As of May 2025, her reporting for TechCrunch focuses on Europe’s most interesting startup stories.
+Anna has moderated panels and conducted onstage interviews at industry events of all sizes, including major tech conferences such as TechCrunch Disrupt, 4YFN, South Summit, TNW Conference, VivaTech, and many more.
+A former LATAM & Media Editor at The Next Web, startup founder and Sciences Po Paris alum, she’s fluent in multiple languages, including French, English, Spanish and Brazilian Portuguese.
+View Bio
+2027
+San Francisco
+Get an Early Peek at the Next TechCrunch Disrupt
+Disrupt, Startup Battlefield, and more will return next year, and you can be at the front of the line.
+Sign up for our waitlist
+Register Now
+Most Popular
+AI agent Instinct rolls out its own app ahead of WhatsApp removal
+Ivan Mehta
+Nvidia has reduced CEO Jensen Huang’s salary to $1
+Russell Brandom
+Google launches Gemini minis, cute assistants like Dots and Muse meant to help you with work
+Lucas Ropek
+Microsoft calls for AI laws, warning that agents are slipping out of human control
+Julie Bort
+The Commodore Callback is the coolest and most functional flip phone
+Amanda Silberling
+Allstate CEO says widespread tech outage was ‘necessary’ and done ‘intentionally’
+Sarah Perez
+Nvidia’s secret deal with Beijing regulators helped Chinese AI labs catch up
+Tim Fernholz
+Loading the next article
+Error loading the next article
+X
+LinkedIn
+Facebook
+Instagram
+youTube
+Mastodon
+Threads
+Bluesky
+TechCrunch
+Staff
+Contact Us
+Advertise
+Site Map
+Terms of Service
+Privacy Policy
+RSS Terms of Use
+Code of Conduct
+Jensen Huang
+Nvidia
+Trump
+Crowdstrike
+Anthropic
+Tech Layoffs
+ChatGPT
+© 2026 TechCrunch Media LLC.

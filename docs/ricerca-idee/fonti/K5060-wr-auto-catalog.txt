@@ -1,0 +1,50 @@
+URL: https://www.windriver.com/sites/default/files/2026-02/Auto%20Services%20Catalog%20-%20Linux%20Platform%20Maintenance.pdf
+Scaricata: 2026-12-13 20:11 UTC
+HTTP: 200 application/pdf 
+---
+SOLUTION BRIEF
+
+
+
+
+Wind River Automotive Services Catalog:
+Linux Platform Maintenance
+
+STAY AHEAD OF CVES AND KEEP LINUX INSTALLATIONS PRODUCTION READY
+Automotive software platforms are under constant pressure from cybersecurity threats and the pace of technology
+change. Keeping Linux up to date and compliant is essential for safety and reliability. However, sustaining that effort
+strains engineering teams and resources. Many OEMs and suppliers struggle to balance security, stability, and long-
+term support across complex Linux platforms. Common Vulnerabilities and Exposures (CVEs) accumulate daily, which
+can compromise safety and compliance without proactive patching. At the same time, updating kernels, drivers, and
+middleware can disrupt integrations and regress performance.
+To address these challenges, Wind River provides comprehensive Linux lifecycle management services to keep platforms
+secure, compliant, and stable throughout their lifespan:
+
+                   SECURITY AND COMPLIANCE MANAGEMENT
+                   • Ongoing scanning and reporting via a customer-accessible portal, including automated and on-demand
+                     scans, generation of software bills of materials (SBOMs), and reports in both human-readable and
+                     machine-readable formats (CycloneDX VEX)
+
+                   CVE MONITORING AND MITIGATION
+                   • Regular patching and emergency fixes for critical vulnerabilities, with collaborative prioritization that aligns
+                     with customer release plans
+
+                   DEFECT REMEDIATION AND QUALITY CHECKS
+                   • Skilled engineering support to identify and fix kernel, driver, board support package (BSP), and open source
+                     package defects, with emergency patches for critical issues and quarterly updates for prioritized fixes
+
+                   Business Outcomes
+                   • Reduced security risk through continuous monitoring, patching, and compliance management
+                   • Stable, production-ready Linux systems that minimize downtime and rework
+                   • Extended platform lifecycle with proven support for legacy environments
+
+
+WHY WIND RIVER
+With decades of embedded expertise and proven success in delivering production-grade software, Wind River enables
+OEMs, Tier 1s, and suppliers to meet performance, safety, and lifecycle requirements in the software-defined vehicle era.
+
+To discuss how Wind River can help strengthen security, reduce risk, and extend the lifecycle of your automotive software,
+visit us at www.windriver.com/contact.
+
+© 2025 Wind River Systems, Inc. The Wind River logo is a trademark of Wind River Systems, Inc., and Wind River and VxWorks are registered trademarks of Wind River Systems, Inc. Rev. 10/2025
+

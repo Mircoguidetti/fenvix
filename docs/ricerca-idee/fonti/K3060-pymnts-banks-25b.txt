@@ -1,0 +1,309 @@
+URL: https://pymnts.com/cybersecurity/2026/banks-face-up-to-25-billion-bill-as-ai-speeds-threat-to-encryption
+Scaricata: 2026-12-13 20:11 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+PYMNTS | Banks Face Up to $25 Billion Bill as AI Speeds Threat to Encryption
+Partner with us
+Newswire
+Subscribe
+Today
+AI: The Prompt Economy
+News & analysis
+Daily AI coverage
+All AI news
+Agentic AI & agentic commerce
+Enterprise AI
+AI policy & regulation
+AI data
+From Trendscapes and Data Dashboards
+AI & Agentic Adoption studies
+Enterprise AI Benchmark
+See all AI charts in Data Dashboards
+Featured
+The flagship AI products
+The Prompt Economy home
+The AI Prediction Market
+AI events & PYMNTS TV
+Digital Assets
+News & analysis
+Daily digital assets coverage
+Latest digital assets news
+Stablecoins
+Tokenization
+Crypto
+Policy & regulation
+Featured
+Where AI and digital assets meet
+The AI Prediction Market, with Crypto.com
+Latest analysis
+Goldman Sachs Scraps Bitcoin ETF
+B2B
+Retail
+Fintech
+All Topics
+News beats
+Folded here to make room in the bar
+Fintech
+Retail
+B2B
+Payments
+Banking
+Buy Now Pay Later
+Cross-Border Payments
+Real-Time Payments
+Working Capital & Liquidity
+Industries
+Grocery & Pharmacy
+Healthcare Payments
+Insurtech
+Restaurants
+Travel
+Small & Medium Businesses
+More beats
+TechREG
+Cloud
+Gig Economy
+Social Platforms
+Subscription Commerce
+EMEA
+Opinion & more
+Editor's Picks
+Opinion
+CE100 Index
+Competition Policy International
+Newswire
+TV & Events
+Watch
+Video from tv.pymnts.com
+Latest videos
+Executive interviews
+PYMNTS On Air
+Event replays
+Latest video
+How Tokenized Deposits Could Streamline Corporate Treasury and Liquidity Management
+Series
+Recurring shows
+What's Next in Payments
+The Digital Shift
+Need to Know
+Go to PYMNTS TV
+Events
+In person and online
+Upcoming events
+Next event
+The State of AI and the Prompt Economy
+Nov 19 – Dec 17, 2026
+See the events calendar
+Research & Data
+Explore by topic
+What you want to learn
+Consumer Sentiment & Financial Resilience
+Business Conditions & Working Capital
+AI & Agentic Adoption
+Fraud, Financial Crime & Identity
+Retail, Digital Commerce & Consumer Spending
+Payments Infrastructure and Money Movement
+Browse all research
+Explore by product
+How you want to use it
+Trendscapes
+Proprietary studies and recurring trackers
+Data Dashboards
+Interactive charts and data exploration
+Flagship Indexes
+Signature research and measurements
+AI Disruption Index
+Consumer Expectation Index
+Search PYMNTS
+Today
+AI: The Prompt Economy
+All AI: The Prompt Economy
+News & analysis
+Daily AI coverage
+All AI news
+Agentic AI & agentic commerce
+Enterprise AI
+AI policy & regulation
+AI data
+From Trendscapes and Data Dashboards
+AI & Agentic Adoption studies
+Enterprise AI Benchmark
+See all AI charts in Data Dashboards
+Featured
+The flagship AI products
+The Prompt Economy home
+The AI Prediction Market
+AI events & PYMNTS TV
+Digital Assets
+All Digital Assets
+News & analysis
+Daily digital assets coverage
+Latest digital assets news
+Stablecoins
+Tokenization
+Crypto
+Policy & regulation
+Featured
+Where AI and digital assets meet
+The AI Prediction Market, with Crypto.com
+Latest analysis
+Goldman Sachs Scraps Bitcoin ETF
+B2B
+Retail
+Fintech
+All Topics
+All All Topics
+Payments
+Banking
+Buy Now Pay Later
+Cross-Border Payments
+Real-Time Payments
+Working Capital & Liquidity
+Industries
+Grocery & Pharmacy
+Healthcare Payments
+Insurtech
+Restaurants
+Travel
+Small & Medium Businesses
+More beats
+TechREG
+Cloud
+Gig Economy
+Social Platforms
+Subscription Commerce
+EMEA
+Opinion & more
+Editor's Picks
+Opinion
+CE100 Index
+Competition Policy International
+Newswire
+TV & Events
+All TV & Events
+Watch
+Video from tv.pymnts.com
+Latest videos
+Executive interviews
+PYMNTS On Air
+Event replays
+Latest video
+How Tokenized Deposits Could Streamline Corporate Treasury and Liquidity Management
+Series
+Recurring shows
+What's Next in Payments
+The Digital Shift
+Need to Know
+Go to PYMNTS TV
+Events
+In person and online
+Upcoming events
+Next event
+The State of AI and the Prompt Economy
+Nov 19 – Dec 17, 2026
+See the events calendar
+Research & Data
+All Research & Data
+Explore by topic
+What you want to learn
+Consumer Sentiment & Financial Resilience
+Business Conditions & Working Capital
+AI & Agentic Adoption
+Fraud, Financial Crime & Identity
+Retail, Digital Commerce & Consumer Spending
+Payments Infrastructure and Money Movement
+Browse all research
+Explore by product
+How you want to use it
+Trendscapes
+Proprietary studies and recurring trackers
+Data Dashboards
+Interactive charts and data exploration
+Flagship Indexes
+Signature research and measurements
+AI Disruption Index
+Consumer Expectation Index
+Partner with us
+Newswire
+Subscribe
+Banks Face Up to $25 Billion Bill as AI Speeds Threat to Encryption
+By
+PYMNTS
+|
+December 4, 2026
+|
+Listen to Article
+Listen
+Global banks may have to spend billions of dollars sooner than planned to protect the codes that secure payments and customer data. Regulators in Europe, the U.K. and the U.S. are pushing lenders to move faster. They warn that advances in artificial intelligence could break today’s encryption well before the quantum computers once seen as the main danger arrive, the
+Financial Times
+reported.
+Get the Full Story
+Complete the form to unlock this article and enjoy unlimited free access to all PYMNTS content — no additional logins required.
+yes
+Subscribe to our daily newsletter, PYMNTS Today.
+By completing this form, you agree to receive marketing communications from PYMNTS and to the sharing of your information with our sponsor, if applicable, in accordance with our
+Privacy Policy
+and
+Terms and Conditions
+.
+Δ
+The European Central Bank is preparing to write to the heads of the eurozone’s biggest banks. It’ll ask them to speed up work on stronger encryption and report on their progress, according to the FT. Concern grew on Wednesday when the U.S. National Security Agency said leading AI labs had disclosed new discoveries that pose a serious threat to the systems protecting sensitive data. The NSA and the U.K.’s
+National Cyber Security Centre
+urged organizations to act quickly.
+Get more PYMNTS in your Google feed
+Google News:
+PYMNTS headlines in your news feed.
+Follow PYMNTS
+Google Search:
+more PYMNTS in your results.
+Add as preferred source
+But both agencies said there’s no immediate threat. Regulators had already set 2035 as the deadline for banks to adopt “post-quantum” encryption, which is built to resist future quantum computers. The most critical systems are due by 2031. Boston Consulting Group estimates a rushed switch could cost the industry $25 billion over a shorter period. A more orderly shift could keep the total closer to $12 billion.
+Katharine Braddick heads the Bank of England’s Prudential Regulation Authority. She told lawmakers this week that the technology risk facing banks has changed sharply. “We had thought that was a risk arising from quantum computing,” she said. “It now seems it may be a risk arising from frontier AI.”
+Several U.K. and European bank executives told the FT they’ll need to speed up their upgrades. Some said it could take months to fully understand the threat. Many lenders are far behind. Hong Kong’s regulator gave its banks a readiness score of 2.3 out of 10. A European Banking Authority survey found that only 8% of 85 EU banks had a working migration plan. Central banks also worry that moving deadlines forward could cause panic. One investor warned the new spending could wipe out the cost savings banks expect from AI. The NCSC’s chief technology officer said the U.K.’s
+current timelines
+are still enough, but he urged firms to move sooner if they can.
+Recommended
+Santa’s Adult Wish List Requires a Bigger Sleigh
+Rent the Runway Boosts Engagement With AI-Powered Personalization and Virtual Try-ons
+Goldman Sachs Scraps Bitcoin ETF
+SharkNinja Uses AI to Track Social Chatter
+See More In:
+AI
+,
+artificial intelligence
+,
+banking
+,
+Banks
+,
+Cybersecurity
+,
+encryption
+,
+News
+,
+PYMNTS News
+,
+What's Hot
+Trending News
+Santa’s Adult Wish List Requires a Bigger Sleigh
+Rent the Runway Boosts Engagement With AI-Powered Personalization and Virtual Try-ons
+Goldman Sachs Scraps Bitcoin ETF
+The Big Story
+Santa’s Adult Wish List Requires a Bigger Sleigh
+Featured News
+AI Agents Point Financial Crime Teams Toward Criminal Networks
+Gen X Sticks With Cards, Giving Payments Providers a Lesson in Changing Habits
+How Tokenized Deposits Could Streamline Corporate Treasury and Liquidity Management
+35% of Firms With Limited Business Identity Checks Report Excessive False Positives
+AI’s Latest Releases Target the Cost of Getting Work Done
+New Inflation Data Shows Uneven Relief for Holiday Spending
+FIS Sees Digital Money Helping Banks Hold On to Customers
+Subscribe
+Get PYMNTS Today, AI, B2B and more.
+CONTINUE
+View all newsletters.
+Strategic B2B Partnerships
+Partner With PYMNTS
+Own the conversation. Drive demand.
+Start a Conversation →

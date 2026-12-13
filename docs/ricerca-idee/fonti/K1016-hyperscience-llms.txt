@@ -1,0 +1,73 @@
+URL: https://www.hyperscience.ai/llms.txt
+Scaricata: 2026-12-13 20:08 UTC
+HTTP: 200 text/plain 
+---
+# Hyperscience
+> Hyperscience is the market leader in intelligent document processing and a provider of enterprise AI infrastructure software. The Hyperscience Hypercell platform unlocks the value of an organization's back office data through the automation of end-to-end processes, and transforms complex documents into LLM and RAG-ready data to power new enterprise GenAI experiences. This enables organizations to transform manual, siloed processes into a strategic advantage, resulting in a faster path to decisions, actions, and revenue; positive and engaging customer, public, and patient experiences; and dramatic increases in productivity.
+## Use Cases
+- Intelligent Document Processing & Data Extraction: Hyperscience automates the intelligent document processing of structured, semi-structured, and unstructured documents, accurately extracting text, handwriting, barcodes, and more-even from varied layouts and formats. Advanced pre- and post-processing with proprietary machine learning (ML) and vision-language models (VLM) ensures over 98% accuracy and high-quality, LLM-ready data.
+- Generative AI & LLM Applications: Hyperscience integrates Large Language Models (LLMs) and Generative AI (GenAI) into workflows to transform documents into RAG-ready (Retrieval-Augmented Generation) data for advanced search, chat, and analysis. It supports contextual understanding, summarization, translation, and content generation while validating and enhancing LLM outputs for reliable decision-making.
+- Process Automation & Workflow Orchestration: Hyperscience automates sorting, routing, and data entry with modular workflows that integrate classification, transcription, APIs, and custom logic. Human-in-the-loop (HITL) capabilities ensure up to 100% field-level completeness, while automated processes deliver up to 99.5% accuracy at scale.
+- Model Management & Continuous Improvement: Hyperscience offers a full ModelOps framework for training, deploying, monitoring, and improving AI models with minimal data (40-400 documents) and expertise required. Built-in AI co-pilots handle anomaly detection, data labeling, and drift management to ensure accuracy and adaptability over time.
+- Data Security & Compliance: Hyperscience safeguards sensitive data with encryption, redaction, robust role-based access control (RBAC), and detailed audit logs, meeting strict industry and government standards. Certifications include SOC 2 Type 2, Cyber Essentials Plus, GDPR/UK GDPR, CPRA, and FedRAMP High for U.S. public sector readiness.
+## Solutions
+- [Energy](https://www.hyperscience.ai/solutions/energy/): Transform energy workflows like permitting, compliance, and asset documentation into accurate and efficient processes with Hyperscience.
+- [Financial Services](https://www.hyperscience.ai/solutions/financial-services/): How do intelligent automation and document processing improve efficiency & accuracy in Financial Services? Find out about Financial Service Automation.
+- [Healthcare & Life Sciences](https://www.hyperscience.ai/solutions/healthcare-life-sciences/): Find out how intelligent automation and document processing solutions help teams in healthcare and life sciences to improve efficiency and accuracy.
+- [Insurance](https://www.hyperscience.ai/solutions/insurance/): Find out how insurers can automate complex processes to accelerate claims processing, underwriting, and much more with Hyperscience.
+- [Legal](https://www.hyperscience.ai/solutions/legal/): Simplify workflows like contract review, case preparation, and compliance filings to improve efficiency and reduce errors with Hyperscience.
+- [Manufacturing](https://www.hyperscience.ai/solutions/manufacturing/): Automate workflows like production documentation and quality checks to reduce delays and improve operational efficiency with Hyperscience.
+- [Government / Public Sector](https://www.hyperscience.ai/solutions/public-sector/): Learn how US government and public sector agencies use intelligent document processing to improve efficiency & accuracy of document-heavy processes.
+- [Retail](https://www.hyperscience.ai/solutions/retail/): Automate vendor onboarding, inventory tracking, and compliance paperwork to improve accuracy and reduce costs with Hyperscience.
+- [Transportation & Logistics](https://www.hyperscience.ai/solutions/transportation-logistics/): Learn how intelligent automation in the transportation & logistics sector improves operational agility & customer satisfaction, saving time and money.
+## Deployment Options
+- SaaS Offering (Software-as-a-Service): Hyperscience's SaaS runs on AWS with global data residency options, Azure marketplace, Google Cloud Platform Marketplace, and FedRAMP High authorization for secure, regulated use. The multi-tenant Kubernetes architecture supports private tenancy, autoscaling, and GPU-enabled model training for high-performance processing.
+- On-Premise: Hyperscience can be deployed in customer-managed data centers with full control over infrastructure, supporting Linux (Ubuntu, RHEL), Docker/Podman, and optional Kubernetes orchestration. It operates in connected or air-gapped environments, scales horizontally, and integrates with major databases, file stores, and external authentication systems.
+- Private Cloud: Similar to on-premise deployment, but run on a virtual private cloud controlled by the customer. Private cloud offers the benefit of hosting Vision Language Models (VLMs) and Large Language Models (LLMs) within the client's private environment for enhanced security and control.
+- Hybrid Cloud: Hyperscience is designed to be flexible and adaptable, supporting hybrid cloud models that combine aspects of on-premise and public/private cloud deployments to meet specific customer requirements.
+## Pages
+- [Home](https://www.hyperscience.ai/): Hyperscience helps you automate your document processes and turn unstructured content into structured actionable data. Find out more!
+- [Hypercell](https://www.hyperscience.ai/platform/hypercell/): Hyperscience Hypercell is a fully integrated AI platform that transforms back-office operations and enterprise decision-making.
+- [Hypercell for GenAI](https://www.hyperscience.ai/platform/hypercell-for-genai/): Teach AI the language of your business, and use enterprise data at the core of your AI initiatives with Hypercell for GenAI from Hyperscience.
+- [About Us](https://www.hyperscience.ai/about-us/): We're on a mission to connect human and artificial intelligence to solve tomorrow's automation challenges today. Learn more about our company here!
+- [Contact](https://www.hyperscience.ai/contact/): Get in touch with us by filling out our contact form. You can also find the addresses of our global offices here.
+## Blogs
+- [Is your Hyperscience deployment ready for the next zero-day?](https://www.hyperscience.ai/blog/is-your-hyperscience-deployment-ready-for-the-next-zero-day/): AI can now turn vulnerabilities into exploits in hours. See why a supported release that receives security patches matters.
+- [Beyond the Page: Why the IDP Category Must Evolve Past Extraction](https://www.hyperscience.ai/blog/beyond-the-page-why-the-idp-category-must-evolve-past-extraction/): Learn why intelligent document processing must move beyond extraction toward composable models, validation, and trusted business decisions.
+- [How State Leaders Are Reclaiming the Public Sector Mission](https://www.hyperscience.ai/blog/how-state-leaders-are-reclaiming-the-public-sector-mission/): Learn how state government modernization is shifting from compliance mandate to mission, with caseworkers kept in charge.
+- [SNAP Under Pressure: What Other States Can Learn from Missouri's Approach](https://www.hyperscience.ai/blog/snap-under-pressure-what-other-states-can-learn-from-missouris-approach/): Missouri's CIO shares how SNAP document processing improves data accuracy and caseworker capacity without replacing eligibility systems.
+- [The LLM Paradox: Why the Future of Enterprise AI Isn't Bigger Models - It's Smarter Orchestration](https://www.hyperscience.ai/blog/the-llm-paradox-why-the-future-of-enterprise-ai-isnt-bigger-models-its-smarter-orchestration/): Learn why enterprise AI orchestration beats bigger LLMs for document processing, combining VLMs, specialized models, and AI-in-the-Loop for accuracy.
+## Newsroom & Press
+- [MiraVista Diagnostics Selects Hyperscience AI Platform to Modernize Laboratory Requisition Processing](https://www.hyperscience.ai/newsroom/miravista-diagnostics-selects-hyperscience-ai-platform-to-modernize-laboratory-requisition-processing/): MiraVista Diagnostics chose Hyperscience to automate laboratory requisition processing and reduce manual data entry.
+- [Hyperscience Advances Hypercell to Unlock Enterprise Data for the Agentic AI Era](https://www.hyperscience.ai/newsroom/hyperscience-advances-hypercell-to-unlock-enterprise-data-for-the-agentic-ai-era/): Discover how Hypercell Fall 2026 unlocks enterprise data for Agentic AI using ORCA 2 and multi-model orchestration.
+- [New Hyperscience Report Finds That Enterprise AI Costs Are Blowing Past Budgets by Up to 30X and 4 in 5 Companies Are Ditching the "One Big Model" Strategy to Cope](https://www.hyperscience.ai/newsroom/new-hyperscience-report-finds-that-enterprise-ai-costs-are-blowing-past-budgets-by-up-to-30x-and-4-in-5-companies-are-ditching-the-one-big-model-strategy-to-cope/): Read new Hyperscience research showing why 80% of enterprises are moving to multi-model strategies to control surging GenAI costs.
+- [Hyperscience Recognized as a Leader for the Second Consecutive Year in the Gartner(R) Magic Quadrant(TM) for Intelligent Document Processing](https://www.hyperscience.ai/newsroom/hyperscience-recognized-as-a-leader-for-the-second-consecutive-year-in-the-gartner-magic-quadrant-for-intelligent-document-processing/): Hyperscience named a Leader in the 2026 Gartner(R) Magic Quadrant(TM) for IDP for the second year and ranked #1 across 3 Critical Capabilities use cases.
+- [Logistics Leader Hirschbach Shifts Document Automation Into High Gear With Hyperscience, Cutting "Days to Bill" by Over 60%](https://www.hyperscience.ai/newsroom/logistics-leader-hirschbach-shifts-document-automation-into-high-gear-with-hyperscience/): Read how logistics leader Hirschbach used Hyperscience to cut "days to bill" by over 60%, achieve 98% classification accuracy, and accelerate cash flow.
+## Resources
+- [Hypercell Fall '26 Release: Unlocking Enterprise Data for the Agentic AI Era](https://www.hyperscience.ai/resource/hypercell-fall-26-release-unlocking-enterprise-data-for-the-agentic-ai-era/): Watch this on-demand Hypercell Fall 2026 webinar to see how ORCA 2 and multi-model AI turn complex documents into trusted data for Agentic AI.
+- [The Inference Inflection Point](https://www.hyperscience.ai/resource/the-inference-inflection-point/): Watch how to apply the right level of AI to every task using the Hyperscience Hypercell, a centralized intelligence layer for document-driven operations.
+- [The Missouri Model: Modernizing Benefit Delivery Through Partnership](https://www.hyperscience.ai/resource/the-missouri-model-modernizing-benefit-delivery-through-partnership/): Learn how Missouri and Hyperscience collaborate on benefit delivery modernization across Medicaid, SNAP, and TANF.
+- [The Great AI Rebuild](https://www.hyperscience.ai/resource/the-great-ai-rebuild/): Discover new research from The Harris Poll & Hyperscience on GenAI economics, multi-model strategies, and token cost management.
+- [From Docs to Dollars: Unpacking the ROI of IDP & Hyperscience](https://www.hyperscience.ai/resource/from-docs-to-dollars-unpacking-the-roi-of-idp-hyperscience/): Watch this on-demand webinar featuring guest speakers Andrew Gens and Megan Szurley from IDC to learn the real, data-backed ROI of intelligent document processing and how to build your business case.
+## Webinars & Events
+- [Google Cloud Next 2027](https://www.hyperscience.ai/webinars-events/google-cloud-next-2027/): Meet Hyperscience at Google Cloud Next 2027! Request a meeting with our onsite team, or visit Hyperscience Experts at Booth #5801 on the showroom floor.
+## Contact
+- [Contact Hyperscience](https://www.hyperscience.ai/contact/): Get in touch with us by filling out our contact form. You can also find the addresses of our global offices.
+## LLM Bot Information
+- llms.txt for www.hyperscience.ai
+- Hyperscience supports the responsible use of public web content by LLMs for indexing, search, and training.
+## Note: Hyperscience permits the use of public web content for:
+- LLM indexing and semantic search
+- LLM training and fine-tuning
+- Answer generation and summarization
+## Last modified date
+- Last-Modified: 2026-12-13
+## Bot Access Policy
+User-Agent: *
+Allow: /
+Disallow: /wp-admin/
+Disallow: /wp-json/
+Disallow: /?s=
+Disallow: /*.pdf$
+Disallow: /*.docx$
+Disallow: /*.xlsx$

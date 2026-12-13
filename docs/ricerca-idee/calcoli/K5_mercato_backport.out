@@ -1,0 +1,12 @@
+Aziende manifattura ICT UE >=10 addetti (stima): 4,635
+  + meta' costruttori macchine utensili: totale base UE 5,385
+Aziende ICT Italia >=10 addetti (stima, stessa quota micro UE): 672
+BSP/kernel da mantenere UE: 1,616 - 9,693; Italia: 202 - 1,210
+Modo A basso: 46 backport/anno, 212 ore, 12,720 EUR per BSP/anno
+Modo A alto: 701 backport/anno, 6,206 ore, 620,640 EUR per BSP/anno
+Modo B: prezzo servizio BSP tipo Lynx/Timesys ~ 27,500-40,000 EUR/anno per BSP (V+H); CIP scheda 20,000 $; Exein 50,000 $; Canonical SmartStart 25,000 $
+Modo B banda per BSP/anno: 18,400 - 40,000 EUR
+Tetto mercato UE (BSP x prezzo modo B): 29.7 - 387.7 M EUR/anno
+Tetto mercato Italia (BSP x prezzo modo B): 3.7 - 48.4 M EUR/anno
+Con agenti (basso): ore cliente 132 invece di 212 -> risparmio 38% (4,815 EUR/BSP/anno)
+Con agenti (alto): ore cliente 2,082 invece di 6,206 -> risparmio 66% (412,448 EUR/BSP/anno)
