@@ -114,3 +114,26 @@ Direzione (deciso da Claude, da rivedere): il prodotto unisce due tecniche.
 - Con l'agente fuori dalla sandbox: congelamento + swap + svuotamento, guidati dai segnali dell'agente.
 - Con l'agente dentro: lo stesso, ma solo sui processi di contorno (prova 4, in corso).
 - R (spegnere e ricostruire) resta un'opzione solo per processi che si ricostruiscono a costo quasi zero, non come tecnica principale.
+
+## Aggiornamento (13/12 mattina): prova 4 e 4b finite, tre revisioni esterne
+
+**Prova 4** (`lab/exp7-ibernazione-selettiva/RISULTATI.md`, 183 prove valide): agente vivo dentro la sandbox, con dev server Vite e tsserver. Si congela solo il contorno (H).
+
+Cosa regge dopo le revisioni:
+- **RAM:** H tiene la sandbox a 196 MiB contro 787 di N. Lo swap fatto una volta sola risale a 394 MiB. Lo swap ripetuto ogni 5 s (S2) arriva a 212 MiB, cioè quasi pari a H.
+- **Costo:** per arrivare lì, S2 spende 1,5 s di CPU in più per minuto di attesa per sandbox e circa 570 MiB di swap in più, soprattutto all'inizio di ogni attesa. H no, perché i processi congelati non ritoccano le pagine.
+- **Agente intatto:**
+  - memoria;
+  - stream: 120 pezzi su 120;
+  - lavoro dopo il ritorno uguale a N.
+- **Ritorno:**
+  - con 1,5 s di preavviso: 0,24 s;
+  - senza preavviso: 0,77 s di mediana, che scende a 0,44 s se nessun file viene modificato durante l'attesa. La soglia di 0,5 s è superata.
+
+Cosa non regge (ritirato con dati):
+- "H libera 158 MiB in più dello swap": era contro uno swap fatto una volta sola.
+
+Domande aperte per la direzione:
+1. Il preavviso dallo stream è realistico? Cioè quanto dura lo streaming degli argomenti di una chiamata a strumento: se più di circa 1 s, il ritorno è a 0,24 s.
+2. Il risparmio di CPU e disco contro lo swap ripetuto vale soldi con molte sandbox? Serve una prova di densità vera (molte sandbox su un server).
+3. Strato indipendente sopra le sandbox esistenti, oppure dentro il runtime (Kubernetes / Agent Sandbox)?
