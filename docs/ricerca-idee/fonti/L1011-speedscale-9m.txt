@@ -1,0 +1,255 @@
+URL: https://siliconangle.com/2023/03/07/kubernetes-traffic-replication-startup-speedscale-raises-9m/
+Scaricata: 2026-12-13 20:19 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Kubernetes traffic replication startup Speedscale raises $9M - SiliconANGLE
+Skip to content
+[the voice of enterprise and emerging tech]
+OUR NETWORK
+search
+Search SiliconANGLE
+search
+Submit search
+THE SILICONANGLE 120
+Market Data Provided by
+Search SiliconANGLE
+search
+Submit search
+Home
+TechForward
+Cloud
+Cloud Native
+AI
+Security
+Infra
+Blockchain
+Big Data
+Emerging Tech
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+More
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+Sign In
+THE SILICONANGLE 120
+Market Data Provided by
+SHARE
+UPDATED 09:00 EST / MARCH 07 2023
+CLOUD
+Kubernetes traffic replication startup Speedscale raises $9M
+by
+Mike Wheatley
+Kubernetes traffic replication startup
+Speedscale Inc.
+said today it’s ready for primetime after raising $9 million via its pre-seed and seed funding rounds.
+The funding was led by Grotech Ventures and saw participation from Sierra Ventures, Tech Square Ventures, Correlation Ventures, CreativeCo, Tom Noonan, Wally Wang and TIE Atlanta.
+Although relatively unheard of, Speedscale claims to be a leading player in the nascent “production traffic replication” business, providing tools that help Kubernetes engineers looking to stress-test their application programming interfaces with real-world scenarios.
+Speedscale caters to software-as-a-service providers and other companies that make applications accessible through APIs. One of the problems these teams face is that as they constantly push out new updates to their software, they need to be sure it won’t break anything.
+That’s where
+Speedscale’s PTR tools
+help, enabling developers to replicate the real-world API traffic their applications are likely to experience, before they push out new updates and features in production. It’s a simpler way of testing the resiliency and scalability of Kubernetes apps, Speedscale says, since there’s no need for any scripting, meaning developers can reduce their cloud costs.
+Engineering teams can get started with Speedscale’s free developer offering, which allows them to record local interactions with their APIs and auto-generate load, K6 or Postman tests, and also auto-generate mock servers. For more comprehensive testing, Speedscale offers professional and enterprise-grade plans with flexible monthly replay and data limits.
+Chief Executive Ken Ahrens said that for all of the strides made in DevOps and monitoring, production incidents and outages are still commonplace among SaaS providers and other organizations. “Validating code changes in complex cloud apps is daunting,” he said. “With Speedscale, development teams can easily replay production traffic,
+shift left
+and find major performance problems before a release.”
+Prior to today’s funding round, Speedscale said, it had gained significant traction with a number of well-known SaaS firms and Fortune 2000 companies, with its platform being used by the likes of Sephora USA Inc., Vistaprint Netherlands B.V. and Zenni Optical Inc. The startup hopes to use the capital raised today to expand its go-to-market operations and boost adoption further, introducing its platform to Fortune 500 companies.
+Grotech Partners General Partner Steve Fredrick said he believes Speedscale has “big potential,” something that’s underscored by its rapid market adoption and the clear return on investment its product provides. “We’ve been impressed with the enthusiasm surrounding the company’s Kubernetes traffic replay platform,” he said. “Speedscale provides an entirely new automated approach that’s changing how developers validate new code and flag and resolve problems ahead of a release.”
+Image: Speedscale
+A message from John Furrier, co-founder of SiliconANGLE:
+Support our mission to keep content open and free by engaging with theCUBE community.
+Join theCUBE’s Alumni Trust Network
+, where technology leaders connect, share intelligence and create opportunities.
+15M+ viewers of theCUBE videos
+, powering conversations across AI, cloud, cybersecurity and more
+11.4k+ theCUBE alumni
+— Connect with more than 11,400 tech and business leaders shaping the future through a unique trusted-based network
+Are you an AWS customer?
+Support SiliconANGLE financially by buying your AWS services from our
+Marketplace portal page and links:
+https://siliconangle.com/aws-marketplace/
+About SiliconANGLE Media
+SiliconANGLE Media is a recognized leader in digital media innovation, uniting breakthrough technology, strategic insights and real-time audience engagement. As the parent company of
+SiliconANGLE
+,
+theCUBE Network
+,
+theCUBE Research
+,
+CUBE365
+,
+theCUBE AI
+and theCUBE SuperStudios — with flagship locations in Silicon Valley and the New York Stock Exchange — SiliconANGLE Media operates at the intersection of media, technology and AI.
+Founded by tech visionaries John Furrier and Dave Vellante, SiliconANGLE Media has built a dynamic ecosystem of industry-leading digital media brands that reach 15+ million elite tech professionals. Our new proprietary theCUBE AI Video Cloud is breaking ground in audience interaction, leveraging theCUBEai.com neural network to help technology companies make data-driven decisions and stay at the forefront of industry conversations.
+LATEST STORIES
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+LATEST STORIES
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+EMERGING TECH
+- BY
+DAVE VELLANTE
+.
+24 HOURS AGO
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+AI
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+AI
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+INFRA
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+AI
+- BY
+SAM WESTON
+.
+2 DAYS AGO
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+CLOUD
+- BY
+VICTORIA GAYTON
+.
+2 DAYS AGO
+CUBE EVENT COVERAGE
+help_outline
+LATEST FROM THECUBE
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+Oracle wants the database, not the model, to be the trust layer for agentic AI
+What to expect during the GSA Awards Celebration: Join theCUBE Dec. 15 for post-event coverage
+As telecom connectivity becomes a commodity, GPU rentals offer a new revenue stream
+DIVE INTO DAVE VELLANTE’S BREAKING ANALYSIS SERIES
+help_outline
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+AWS and the economics of expertise
+Predictions 2027 and beyond: Amazon's Werner Vogels on the human advantage in AI
+Sovereign AI: Where control becomes an architectural requirement
+Sovereign or not? The 2026 Hyperscaler Buyer’s Guide
+Sign Up for Our Weekly Newsletter
+SUBSCRIBE
+UPCOMING CUBE EVENTS
+SEE MORE
+RECENT CUBE EVENTS
+AWS re:Invent 2026
+SC26
+Dell at SC26
+KubeCon + CloudNativeCon NA 2026
+Oracle AI World 2026
+PRIVACY POLICY
+TERMS
+ABOUT US
+CONTACT US
+BRAND GUIDELINES
+Send us a News tip
+Join our community
+theCUBE
+theCUBE Research
+© 2026 SiliconANGLE Media Inc. All rights reserved.
+×
+Send us a news tip
+Send us a News Tip
+Instagram
+This field is for validation purposes and should be left unchanged.
+Name
+*
+First
+Last
+Type of Pitch
+*
+Consumer or Enterprise?
+Enterprise
+Startup News
+Emerging Technology
+Email
+*
+What's your story?
+*
+File
+Max. file size: 244 MB.
+CAPTCHA
+×
+Sign in
+SIGN IN
+...
+Remember me
+LOGIN
+Forgot Password?
+×
+Bio
+Ethics statement
+×
+Extract the signal from the noise
+Get SiliconANGLE updates and analysis.
+×
+Contact us
+Inquire about guest posts
+All other inquiries
+×
+Partner with us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+×
+Contact us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+×
+Guest inquiry
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+We use cookies for analytics and measurement. You can accept or reject tracking cookies. See our
+Privacy Policy
+.
+Accept
+Reject

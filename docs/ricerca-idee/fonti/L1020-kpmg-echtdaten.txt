@@ -1,0 +1,393 @@
+URL: https://kpmg.com/de/de/themen/daten-und-technologie/warum-testen-mit-echtdaten-fuer-finanzinstitute-heute-keine-option-mehr-ist.html
+Scaricata: 2026-12-13 20:20 UTC
+HTTP: 200 text/html;charset=utf-8 
+---
+Warum Testen mit Echtdaten für Finanzinstitute heute keine Option mehr ist | KPMG in Deutschland
+Zurück zur Inhaltsseite
+contact_mail
+Kontakt
+description
+Angebotsanfrage (RFP)
+language
+Germany (DE)
+expand_more
+close
+Suche
+close
+menu
+close
+Themen
+Hauptmenü
+Themen
+Mehr
+Themen
+Business Performance & Resilienz
+Cloud Transformation
+KI & Digitale Transformation
+Cyber Security
+Geopolitics & Defence
+Data & Analytics
+Corporate Governance & Compliance
+Digital Finance
+Sustainable Transformation
+SAP S/4HANA
+Featured
+KPMG. Make the Difference.
+Unsere Expert:innen für Ihre Transformationsprojekte
+Erlebe den Unterschied
+KPMG Client Cases
+Viele Kunden haben wir bereits erfolgreich bei ihrer digitalen Transformation begleitet.
+Verändern wir Ihre Zukunft
+expand_less
+Branchen
+Hauptmenü
+Branchen
+Mehr
+Branchen
+Automobilindustrie
+Handel
+Life Sciences & Chemie
+Bauwirtschaft
+Industrielle Produktion
+Öffentlicher Sektor
+Energie und Rohstoffe
+Infrastruktur
+Private Equity
+Familienunternehmen
+International Business
+Real Estate
+Finanzbranche
+Kirchliche Organisationen
+Technologie, Medien & Telekommunikation
+Gesundheitswirtschaft
+Konsumgüter
+Transport & Logistik
+expand_less
+Dienstleistungen
+Hauptmenü
+Dienstleistungen
+Mehr
+Dienstleistungen
+Audit
+Hauptmenü
+Dienstleistungen
+Audit
+- Übersicht
+Abschlussprüfung
+Regulatory Advisory
+Digital Process Compliance
+Forensic
+Sustainability Reporting & Governance
+Audit Technology
+Capital Markets & Accounting Assurance
+Tax
+Hauptmenü
+Dienstleistungen
+Tax
+- Übersicht
+Steuerberatung für German Corporates und Familienunternehmen
+Global Mobility Services
+Global Transfer Pricing Services
+Indirect Tax Services
+International Business & Transaction Tax
+Public Sector Tax
+Tax Technology & Operations
+Advisory
+Hauptmenü
+Dienstleistungen
+Advisory
+- Übersicht
+Consulting
+Deals & Performance
+Financial Services
+Hauptmenü
+Dienstleistungen
+Financial Services
+- Übersicht
+Kreditinstitute
+Versicherungen
+Asset Management
+Real Estate
+KPMG & Alliances
+KPMG Atlas
+Featured
+KPMG. Make the Difference.
+Unsere Expert:innen für Ihre Transformationsprojekte
+Erleben Sie den Unterschied.
+KPMG Digital Gateway
+Die cloudbasierte Plattform bietet Ihnen einen zentralen Zugang zu Ihren Tax-Lösungen.
+Mehr zu Ihrer Tax-Schaltzentrale
+expand_less
+Events
+Hauptmenü
+Events
+Mehr
+Events
+Finanzen intelligent steuern mit KI
+2027: Was bringt das neue Steuerjahr?
+Steuern, Recht, Bilanzen - bereit für 2027?
+Vom Risiko zur Resilienz
+Perspektiven 2027
+ESG-Reporting im DAX-40
+Featured Event
+KPMG Real Talk
+Klare Analysen und neue Perspektiven zu den Themen, die Unternehmen heute bewegen.
+Talkshow
+KPMG auf der Hannover Messe
+KPMG mit branchenrelevanten Themen auf der Hannover Messe
+KPMG auf der Hannover Messe
+expand_less
+Karriere
+Hauptmenü
+Karriere
+Mehr
+Karriere
+Dein Einstieg
+Hauptmenü
+Karriere
+Dein Einstieg
+- Übersicht
+Absolvent:innen
+Studierende
+Schüler:innen
+Ausgebildete Fachkräfte
+Berufserfahrene
+Quereinstieg
+Arbeitsbereiche bei KPMG
+Hauptmenü
+Karriere
+Arbeitsbereiche bei KPMG
+- Übersicht
+Wirtschaftsprüfung
+Steuerberatung
+Consulting
+Central Services
+MINT Jobs
+ESG Jobs
+Deine Bewerbung bei KPMG
+Hauptmenü
+Karriere
+Deine Bewerbung bei KPMG
+- Übersicht
+Bewerbungsprozess
+Onboarding
+Lerne KPMG kennen
+Hauptmenü
+Karriere
+Lerne KPMG kennen
+- Übersicht
+Unternehmenskultur & Werte
+New Work @KPMG
+Weiterentwicklung
+Inclusion, Diversity & Equity
+Benefits
+Nachhaltigkeit
+Frauen @KPMG
+Featured
+Stellenbörse
+Entdecke Deine Einstiegsmöglichkeiten bei KPMG.
+Jetzt Jobs finden
+Bewerbungsablauf und Tipps
+Du willst den nächsten Schritt wagen? Erfahre mehr zu unserem Bewerbungsprozess
+Mehr erfahren
+expand_less
+Über uns
+Hauptmenü
+Über KPMG
+Mehr
+Über KPMG
+Wer wir sind
+Wie wir Verantwortung übernehmen
+KPMG Nachhaltigkeitsbericht
+Standorte
+Wie wir den Unterschied machen
+KPMG Transparenzbericht
+Leadership
+Wofür wir stehen
+KPMG Alumni Community
+Medien / Presse
+Wie wir Vielfalt leben
+Kontakt
+expand_less
+contact_mail
+Kontakt
+description
+Angebotsanfrage (RFP)
+language
+Germany (DE)
+expand_more
+search
+Suche
+search
+Ihr Suchbegriff ist zu kurz.
+Suchbegriffe müssen mindestens 3 Zeichen enthalten.
+Vorherige Suchbegriffe
+close
+Abbrechen
+Warum Testen mit Echtdaten für Finanzinstitute heute keine Option mehr ist
+Testen unter DORA: So kann der Umstieg auf sichere Datenmodelle gelingen
+event
+23-04-2026
+Share
+KPMG
+Themen
+Daten & Technologie
+Warum Testen mit Echtdaten für Finanzinstitute heute keine Option mehr ist
+Key Facts
+Nichtproduktive Umgebungen sind oft weniger geschützt. Werden darin Tests mit Echtdaten durchgeführt, steigt das Risiko für einen Datenmissbrauch.
+Komplexe IT-Landschaften und Fehlerreproduktionen erschweren die Einführung von regelkonformen Datenschutztechniken – wie etwa Anonymisierung, Pseudonymisierung oder der Nutzung synthetischer Daten.
+Finanzinstitute benötigen einen ganzheitlichen, strategischen Ansatz, der Fachbereiche, IT- und Compliance-Verantwortliche einbezieht und Transparenz über Datensätze herstellt.
+Stellen Sie sich vor, Sie verwahren Ihre Wertsachen im Gartenhaus, während Haus und Wohnung bestens gesichert sind. Genau so arbeiten viele Finanzinstitute heute noch mit Testdaten: Die produktiven Systeme sind stark geschützt, doch in den weniger abgesicherten Testumgebungen liegen oft echte Kundendaten. Trotz hoher Sicherheitsinvestitionen entsteht ausgerechnet dort das größte Risiko, wo es am wenigsten erwartet wird.
+Ein Datenleck kostet deutsche Unternehmen laut IBM durchschnittlich 3,87 Mio. Euro. Unternehmen investieren daher viel, um produktive Umgebungen ausreichend zu schützen. Diese Investition lohnt sich jedoch nicht, wenn produktive Daten zum Testen auf weniger gut gesicherte Entwicklungs- und Testumgebungen kopiert werden. Abseits des Informationssicherheitsrisikos machen sich Finanzinstitute gegenüber Behörden verletzlich. Eine fehlende Anonymisierung ist ein Compliance-Risiko, denn das Speichern und Verarbeiten von Echtdaten auf nichtproduktiven Umgebungen ist für Finanzinstitute explizit verboten.
+Regulatorik: Was DORA und DSGVO vorschreiben und erlauben
+DORA schreibt klar vor: In nichtproduktiven Umgebungen dürfen nur anonymisierte, pseudonymisierte oder randomisierte Produktionsdaten gespeichert und verarbeitet werden. Die Nutzung echter Kundendaten wird nur in eng definierten Ausnahmen, für begrenzte Zeiträume und nach interner Genehmigung erlaubt.
+Dies spiegelt die Logik der DSGVO wider, die gemäß EuGH-Urteil (C-77/21) die parallele Speicherung von Echtdaten in Test-Datenbanken als Weiterverarbeitung ansieht. Eine solche Weiterverarbeitung ist im Sinne der Kompatibilitätsprüfung nur zulässig, wenn eine „konkrete, kohärente und ausreichend enge Verbindung“ zum Erhebungszweck besteht, beispielsweise bei der Fehlerbehebung.
+Der EuGH macht klar: Echtdaten dürfen nur genutzt werden, wenn die Erforderlichkeit nachgewiesen ist und strenge Regeln eingehalten werden.
+Welche Risiken entstehen durch das Testen mit Echtdaten?
+Laut Erhebung von Perforce Software, eines bekannten Toolherstellers zur Datenanonymisierung, hat mehr als die Hälfte befragter Unternehmen schon Angriffe auf nichtproduktive Umgebungen erlebt. Das liegt daran, dass nichtproduktive Umgebungen oft weniger gut abgesichert sind. Obendrauf haben Entwickler:innen und Tester:innen häufig ausgiebige Berechtigungen auf Entwicklungs- und Testumgebungen. Dadurch entsteht ein Risiko des Datenmissbrauchs.
+Abgesehen davon, dass es für Finanzdienstleister regulatorisch nicht zugelassen ist, Echtdaten auf nichtproduktiven Umgebungen zu speichern und zu verarbeiten, verbietet die DSGVO das pauschale Testen und Entwickeln mit Kundendaten. Wenn hier zusätzlich noch veraltete Stände der produktiven Daten abliegen, entsteht das Risiko, dass Daten ehemaliger Kunden rechtswidrig gespeichert und weiterverarbeitet werden. Eine Auskunft nach Art. 15 Abs. 1 DSGVO zu geben, ist in diesem Szenario nahezu unmöglich.
+Was ist der Unterschied zwischen „Anonymisierung“, „Pseudonymisierung“ und „synthetischen Daten“?
+Der Unterschied zwischen den Techniken ist fundamental und betrifft die Re-Identifizierbarkeit und damit die Anwendbarkeit der DSGVO:
+Anonymisierung
+Bei der Anonymisierung werden personenbezogene Daten irreversibel so verändert oder entfernt, dass der Personenbezug vollständig aufgehoben ist; diese Daten gelten nicht mehr als personenbezogen und fallen damit nicht unter die DSGVO.
+Pseudonymisierung
+Die Pseudonymisierung ersetzt direkte Identifikatoren (wie Namen) durch ein Pseudonym, wobei die Möglichkeit der Re-Identifizierung durch die getrennt gesicherte Zusatzinformation (z.B. Schlüssel) bestehen bleibt; pseudonymisierte Daten sind daher weiterhin personenbezogene Daten.
+Synthetische Daten
+Synthetische Daten sind künstlich generiert und bilden lediglich die statistischen Eigenschaften der Originaldaten ab, ohne jedoch einen direkten Bezug zu realen Personen aufzuweisen. Aussagekräftige, realitätsnahe synthetische Datensätze zu kreieren und pflegen ist eine Herausforderung für sich.
+Reicht es, wenn Echtdaten pseudonymisiert sind?
+Während die Theorie eine simple Differenzierung von Pseudonymisierung und Anonymisierung bietet, verschwimmt diese Grenze in der Praxis.
+Von einem schlecht anonymisierten Datensatz können durch Re-Identifizierungsangriffe die ursprünglichen Daten rekonstruiert werden. Methoden wie K-Anonymität schützen vor direkter Identifikation, indem jede Kombination identifizierender Merkmale mindestens k-mal im Datensatz vorkommt. Verknüpfungs- und Inferenzangriffe können dadurch jedoch nicht verhindert werden. Methoden wie l-Diversität und T-Geschlossenheit adressieren diese Schwäche, indem sie eine ausreichende Vielfalt bzw. eine an die Gesamtdaten angenäherte Verteilung sensibler Attribute innerhalb von Gruppen sicherstellen, bleiben jedoch weiterhin anfällig für Verknüpfungsangriffe.
+Einfaches Pseudonymisieren bleibt im Kontext von DORA unklar. Die DSGVO stuft pseudonymisierte Daten weiterhin als personenbezogene Daten ein, denn Tester:innen könnten mit wenig Aufwand solche Datensätze de-pseudonymisieren.
+In der Praxis gibt es keine klare Antwort: Die Wahl der passenden Datenschutztechnik hängt vom jeweiligen Kontext ab.
+Herausforderungen bei der Umsetzung von Datenschutztechniken
+Datenschutztechniken (wie Anonymisierung, Pseudonymisierung und Datenmaskierung) für Test- und Entwicklungsumgebungen zu implementieren, entpuppt sich schnell als Herausforderung. Die größte technische Hürde stellt die häufig komplexe, stark vernetzte IT-Landschaft innerhalb eines Finanzinstituts dar. Ein Umsetzungsprojekt für Datenschutztechniken umfasst schnell über hundert Anwendungen, die über diverse Fachbereiche und Prozesse verteilt sind. Das erschwert Pilotumsetzungen.
+Organisatorisch fehlen teilweise ausgeprägte Datenkulturen und testende Mitarbeitende sind den Luxus gewohnt, Testfälle mit der Produktionsumgebung abgleichen zu können. Gleichzeitig darf das Einführen von Datenschutztechniken die Testqualität nicht verringern.
+Die Umsetzung erfordert eine korrekte und vollständige Erfassung und Kategorisierung aller sensiblen Datenfelder auf Datenbankebene, auch in unstrukturierten Freitextfeldern. Das verursacht zu Beginn einen hohen Aufwand.
+Für eine erfolgreiche Umsetzung der späteren Datenanonymisierung, empfehlen wir folgende grundlegende organisatorische und technische Schritte:
+1. Transparenz als Ausgangspunkt
+Der erste und entscheidende Schritt ist die Schaffung voller Transparenz. Je besser ein Unternehmen den Kontext (hier: Anwendungen, Datenbanken, Testfälle und -häufigkeit, Teststrecken, automatisiertes Testen, Batch-Verarbeitungen, etc.) kennt, desto besser kann eine maßgeschneiderte Lösung entwickelt werden, die Sicherheit und Praktikabilität vereint.
+Erfahrungsgemäß muss ein Kompromiss zwischen Zielbild und Umsetzung getroffen werden. Während technische und fachliche Anwendungsverantwortliche ein klares Verständnis ihrer Anwendung(en) haben, ist für die Konzeptentwicklung eine zentrale Aufarbeitung über alle Anwendungen hinweg zu empfehlen. Das ist aufwendig, erleichtert die nachfolgende Arbeit aber insgemein.
+2. Gezieltes Stakeholdermanagement
+Zwingend notwendig ist eine strategische Einbindung aller Verantwortlichen, insbesondere Bereichsleitenden und technischen und fachlichen Anwendungsverantwortlichen. Nur wenn die Fachbereiche die Notwendigkeit von Datenschutztechniken akzeptieren und technische Teams ihr Wissen über granulare Datenfelder und Datenflüsse einbringen, kann eine tragfähige Lösung zwischen voller Anonymisierung und sinnvoller Testvorgehensweise gefunden werden.
+Es ist wichtig, früh darzulegen, warum Datenschutztechniken nötig sind und mögliche Probleme offen anzusprechen. Wenn Mitarbeitende verstehen, weshalb Anonymisierung oder Pseudonymisierung unverzichtbar sind, steigt auch ihre Bereitschaft, den zusätzlichen Aufwand mitzutragen und gemeinsam auf das Ziel hinzuarbeiten.
+3. Identifizierung von sensitiven Datenfeldern
+Eine große Herausforderung, zugleich methodisch als auch aufwandstechnisch, ist das Erfassen sensitiver Datenfelder. Felder, die anonymisiert werden sollen, müssen auf Tabellen- bzw. Feldebene identifiziert werden, damit für den entsprechenden Datentypen anschließend eine Pseudonymisierung bzw. Anonymisierung erfolgen kann. Über alle Anwendungen hinweg sind das potenziell mehr als eine Million Felder. Während moderne Anonymisierungstools automatisierte Lösungen anpreisen, ermöglichen diese meist nur die regelbasierte Identifizierung von Feldern. Bei Freitextfeldern und unscheinbaren, jedoch sensitiven Feldern stoßen sie an Ihre Grenzen.
+Unternehmen fürchten hier falsche Negative, also Felder, die als nicht schützenswert bewertet und nicht anonymisiert werden, jedoch sensitive Daten enthalten. Es ist kaum möglich nachzuweisen, dass es keine falschen Negativen gibt. In der Praxis bleibt nur ein Vergleich mit den bereits geprüften Feldern – und daraus abzuleiten, wie vollständig die gesamte Datenbasis abgedeckt ist.
+4. Berücksichtigung von Teststrecken
+Testen spielt eine wesentliche Rolle im Qualitätsmanagement für Anwendungen. Unternehmen können Tests nicht reduzieren, nur weil anonymisierte Daten die Tests erschweren. Vor der Einführung von Datenschutztechniken muss deshalb sichergestellt werden, dass das neue Datenmodell Tests weiterhin zuverlässig ermöglicht.
+Es ist zu beachten, dass Anwendungen häufig im Verbund getestet werden, – ein Konzept zur Anonymisierung ist daher nicht auf Anwendungsebene möglich, sondern muss über eine gesamte Teststrecke konzipiert werden. Da sich aus vielen Teststrecken schnell ein Netzwerk bildet, empfehlen wir die Abbildung von Schnittstellen beim Testen als Netzwerkgraph, von dem eine Distanzmatrix abgeleitet werden kann. Anforderungen an Datenbestände können innerhalb des Netzwerkgraphs repräsentiert werden. Diese Bearbeitung stellt sicher, dass notwendige Daten innerhalb der Teststrecke weder verloren gehen noch, dass ihre referenzielle Integrität gebrochen wird.
+5. Genehmigungsprozess für vollständige Testabbildung
+DORA erlaubt das Speichern von Echtdaten auf nichtproduktiven Umgebungen
+nur für bestimmte Testanlässe (siehe Regulatory Technical Standard
+C(2024) 1532 final Art 16 Abs. 5) – etwa
+für begrenzte Zeiträume und nach Genehmigung durch die betreffende Funktion sowie nach Meldung solcher Anlässe an die IKT-Risikomanagement-Funktion
+. Dieser Genehmigungsprozess ermöglicht das Testen im Abgleich mit der produktiven Umgebung, beispielsweise für Bugfixing. Hier ist zu beachten, dass die DSGVO für das Testen mit Echtdaten nach Rechtsprechung eine Kompatibilitätsprüfung (nach Art. 6 (4) DSGVO) erfordert.
+Diesen Genehmigungsprozess sehen wir insbesondere für das schnelle Bugfixing im Falle von aktiven Fehlern auf der Produktion als essenziell. Für diesen Fall muss ein Genehmigungsprozess schnell durchlaufen werden können, da es keine Zeit zu verlieren gibt. Eine Implementierung aller automatisierbaren Aspekte (beispielsweise der Meldung an die IKT-Risikomanagement-Funktion, LLM-unterstützte Darlegung der Notwendigkeit, schlanke Kompatibilitätsprüfungen) ist hier sinnvoll, damit ein Insitut im Notfall compliant und handlungsfähig bleibt.
+Welches ist der beste Ansatz im Umgang mit Testdaten für Ihr Unternehmen?
+Es gibt keine pauschal beste Lösung, diese ist immer abhängig von der Komplexität der Anwendungslandschaft, dem Ambitionsniveau und der Kapazitäten zur Umsetzung. Nichtsdestotrotz ergeben sich zwei lokale Optima.
+Zum einen kann statt einer komplizierten Pseudonymisierung und Anonymisierung von Daten ein
+synthetischer Datenhaushalt
+aufgebaut und gepflegt werden. Hierbei ist es allerdings schwierig, zu gewährleisten, dass die synthetischen Daten repräsentativ sind.
+Zum anderen kann ein
+Konzept zur Pseudonymisierung und Anonymisierung inkl. Genehmigungsprozess für Ausnahmen
+erstellt und implementiert werden. Die Herausforderung dabei: Die Umstellung darf bestehende Testfälle nicht unbrauchbar machen. Eine umfassende Absicherung nichtproduktiver Umgebungen ermöglicht dabei in Ausnahmefällen ein umfassenderes Testen mit Echtdaten.
+Überblick zu Echtdaten auf nichtproduktiven Umgebungen
+Finanzinstitute stehen wegen DORA und DSGVO klar in der Pflicht: In Test- und Entwicklungsumgebungen dürfen nur pseudonymisierte, anonymisierte oder synthetische Daten genutzt werden. Der Einsatz echter Daten birgt ein hohes Risiko für Datenlecks und Compliance-Verstöße – zumal Testumgebungen deutlich schlechter geschützt sind.
+Die größte Herausforderung liegt in der Komplexität vernetzter IT-Landschaften, die die technische Umsetzung von Datenschutztechniken sowie die Fehlerreproduktion erschwert. Weil einfaches Pseudonymisieren rechtlich unsicher bleibt, braucht es einen ganzheitlichen, strategischen Ansatz. Dieser muss eine zentrale Transparenz über Datenbestände und Teststrecken schaffen, alle Fachbereiche, IT und Compliance einbinden und einen effizienten Genehmigungsprozess für die streng limitierten Ausnahmen beim Einsatz von Echtdaten etablieren.
+Welche Lösung am besten passt, hängt stets vom jeweiligen Kontext ab. Entscheidend ist, Sicherheit und eine praxistaugliche Testqualität in Einklang zu bringen – sei es durch synthetische Datensätze oder durch ein belastbares Konzept für Anonymisierung und Pseudonymisierung.
+Dieser Artikel ist unter Mitwirkung von Yannik Glatthaar und Tjard Hellmich entstanden.
+Julian Alexis  Wolff
+Partner, Financial Services
+KPMG AG Wirtschaftsprüfungsgesellschaft
+mail
+call
+Pascal Leyerle
+Senior Manager, Financial Services
+KPMG AG Wirtschaftsprüfungsgesellschaft
+mail
+call
+Bereit für ein Gespräch?
+Kontaktieren Sie uns
+auto_stories
+Digital Operational Resilience Act (Dora): Das kommt auf die Finanzbranche zu
+Unternehmen müssen auch während eines IKT-Vorfalls stabil weiterarbeiten. Wie Sie die Anforderungen umsetzen und KPMG dabei unterstützen kann.
+Mehr erfahren
+Alle Artikel des Financial Services Hub
+Wählen Sie den Artikeltypen aus (Financial Services Hub) und dazu das Thema, welches Sie interessiert (z. B. Digital Transformation). Wir zeigen Ihnen eine Sammlung der Artikel an, die von unseren Expertinnen und Experten verfasst wurden.
+Themen
+Filter löschen
+close
+Themen
+chevron_right
+Filter löschen
+Anzeigen
+tune
+Filter
+11-12-2026
+MaComp: Bafin konsultiert Neufassung des Rundschreibens
+Die Bafin konsultiert den Entwurf des aktualisierten Rundschreibens zu den Mindestanforderungen an die Compliance-Funktion und weitere Pflichten nach §§ 63 ff. des Gesetzes über den Wertpapierhandel für Wertpapierdienstleistungsunternehmen (MaComp).
+Mehr erfahren
+09-12-2026
+Versicherungswirtschaft 2027: Das sind die Prioritäten für Versicherer im neuen Jahr
+KI, Regulierung und neue Kundenanforderungen stellen Versicherer vor eine neue Frage: Welchen messbaren Nutzen bringt die Transformation?
+Mehr erfahren
+09-12-2026
+EBA-Leitlinien zum Drittparteienmanagement: Was Banken jetzt beachten sollten
+Vom regulatorischen Pflichtprogramm zur integrierten Steuerung von Drittparteirisiken
+Mehr erfahren
+03-12-2026
+Best Execution im Wertpapierhandel: Verschärfung der Anforderungen an die Orderausführung
+Von 2028 an verlangt die Aufsicht Konkretisierungen zu Venue-Auswahl, Monitoring und Nachweisführung.
+Mehr erfahren
+30-11-2026
+Finanzwirtschaftliche Verbände fordern Rückzug bei der Retail Investment Strategy (RIS)
+Positionspapier: Regulierung neu bewerten
+Mehr erfahren
+20-11-2026
+Bafin gibt nationalen Prüfungsschwerpunkt für Abschlüsse 2026 bekannt
+Die Bafin hat ihren Schwerpunkt für die Prüfungen der Abschlüsse 2026 im kommenden Jahr 2027 veröffentlicht.
+Mehr erfahren
+Mehr laden
+error_outline
+Keine Inhalte verfügbar
+Keine Ergebnisse für Ihre Filter
+error_outline
+Server-Fehler
+Aufgrund eines Server-Fehlers wurde Ihre Suche nicht abgeschlossen. Bitte versuchen Sie es später erneut.
+Kontakt
+Standorte
+Angebotsanfrage (RfP) einreichen
+Kontaktformular
+Alumni
+Kontakt
+Standorte
+Angebotsanfrage (RfP) einreichen
+Kontaktformular
+Alumni
+Medien
+KPMG Newsroom
+Pressemitteilungen
+Social Media
+Medien
+KPMG Newsroom
+Pressemitteilungen
+Social Media
+Unternehmen
+Über KPMG
+Karriere
+Events
+Unternehmen
+Über KPMG
+Karriere
+Events
+Rechtliche Hinweise
+Datenschutz
+Barrierefreiheit
+Hilfe
+Unternehmensangaben
+© 2026 KPMG AG Wirtschaftsprüfungsgesellschaft, eine Aktiengesellschaft nach deutschem Recht und ein Mitglied der globalen KPMG-Organisation unabhängiger Mitgliedsfirmen, die KPMG International Limited, einer Private English Company Limited by Guarantee, angeschlossen sind. Alle Rechte vorbehalten.
+Für weitere Einzelheiten über die Struktur der globalen Organisation von KPMG besuchen Sie bitte
+https://kpmg.com/governance
+.
+north
+Zurück zum Anfang

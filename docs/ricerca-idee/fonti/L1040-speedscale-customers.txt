@@ -1,0 +1,113 @@
+URL: https://speedscale.com/customers/
+Scaricata: 2026-12-13 20:20 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Customer Success Stories | Speedscale
+Features
+Pricing
+Docs
+Blog
+Company
+Search
+⌘ K
+Get Started
+Features
+Pricing
+Docs
+Blog
+Company
+Get Started
+Trusted by Engineering Leaders
+See how leading companies use Speedscale to improve API testing, performance, and reliability in production environments.
+Learn How It Works
+Tour the Product
+Customer Success Stories
+Discover how organizations across industries use Speedscale to transform testing and performance validation.
+Travel & Hospitality
+IHG Hotels & Resorts selects Speedscale as their 'one-stop-shop' for test environments and data
+IHG Hotels & Resorts is a multinational hospitality company that manages over 6,000 hotels in 100 countries.
+Read case study →
+Travel & Hospitality
+Navitaire's Journey to Better Performance and Scale with Speedscale
+Navitaire is a leading provider of eCommerce solutions for the low-cost airline industry
+Read case study →
+eCommerce
+Cimpress reduces dependency risk for upgrades
+Cimpress validates catalog upgrades locally by replaying production traffic against recorded dependencies.
+Read case study →
+Retail & eCommerce
+Cosmetics Retailer cuts troubleshooting time down 2 weeks with Speedscale
+The cosmetics retailer is a multinational brand with over 750 retail locations in 21 countries.
+Read case study →
+DevOps Consultancy
+GooseOps prevents silent outages and cuts cloud costs with Speedscale
+GooseOps is a DevOps consultancy that used Speedscale's traffic replay to right-size Kubernetes resources during a major enterprise migration from Docker Swarm.
+Read case study →
+Quick Service Restaurants
+National Restaurant Chain Gains Confidence in App Performance During Peak Hour Traffic
+As one of the largest quick service restaurant chains in the United States, this fast food enterprise holds its dedication to quality food and top customer service in high regard.
+Read case study →
+Sports & Entertainment
+How Underdog Ensures Performance at Scale for the Biggest Event of the Year
+Underdog offers fantasy sports games, licensed sports betting, and a growing media network featuring former professional athletes, coaches, analysts, and the fastest breaking news.
+Read case study →
+SaaS
+Nylas improves account synchronization performance 30x with Speedscale
+Nylas is a fast-growing SaaS technology vendor that helps companies synchronize email, calendar, contacts and other productivity data across thousands of accounts.
+Read case study →
+SaaS
+Digibee maximizes development velocity with Speedscale
+Digibee is a fast-growing SaaS technology vendor that helps companies integrate their APIs and boost their digital business.
+Read case study →
+DevOps & Monitoring
+ContainIQ finds defects faster with traffic-based service mocks
+ContainIQ was a Kubernetes-native monitoring and tracing platform. The team has since been acquired by daydream. This case study reflects their experience with Speedscale.
+Read case study →
+What Our Customers Say
+"We liked Speedscale's approach of capturing traffic, redacting sensitive data, and then replaying it in a dev environment. We instantly saw how it could make our lives easier, plus save a lot of time and money."
+Darin Stromberg
+Architect
+Navitaire
+"With the exponential increase of microservices and capability focused development, a platform like Speedscale is the only way to certify and confidently deploy these features to our customers at scale and speed."
+Sree Sreedhararaj
+CTO
+Cosmetics Retailer
+"Whenever we have any concerns about how new code will impact users, we tell our engineers to 'just Speedscale it.' Speedscale catches configuration issues and potential showstoppers that we can't replicate through conventional means."
+Jeff Kwan
+Principal Architect
+Cimpress
+"The Speedscale team very quickly made me feel like a member of their team and helped me troubleshoot anything that I brought to them. They even helped identify a problem on my end when it wasn't a Speedscale problem."
+Steven
+Founder
+GooseOps
+Ready to Transform Your API Testing?
+Join leading companies who trust Speedscale to improve their development velocity and production confidence. Connect with our growing community of developers.
+Discuss a proof of concept
+Join Our Community
+Features
+Load Testing
+Service Virtualization
+API Observability
+proxymock
+Speedscale Platform
+Company
+About Us
+Pricing
+Customers
+Careers
+Contact
+Resources
+Blog
+Answers
+Documentation
+Integrations
+Agent resources
+Glossary
+GitHub
+Community
+Legal
+Privacy Policy
+Terms of Service
+Security Trust Center
+SOC2 Certified
+© 2026 Speedscale, Inc. All rights reserved.

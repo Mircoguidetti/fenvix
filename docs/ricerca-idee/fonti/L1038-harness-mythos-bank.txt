@@ -1,0 +1,313 @@
+URL: https://www.harness.io/case-studies/outrunning-mythos-a-leading-bank-neutralizes-day-0-threats-at-machine-speed
+Scaricata: 2026-12-13 20:20 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Achieving Near-Instant Security Remediation with Harness
+For the complete documentation index, see
+llms.txt
+. A Markdown version of this page is available by requesting this URL with the header "Accept: text/markdown".
+Platform
+Harness Autonomous SDLC Platform
+Deliver at machine speed.
+Explore the platform
+Explore
+Overview
+Documentation
+Knowledge Graph
+Trust Center
+Popular Use Cases
+AI DLC
+Agent DLC
+Mythos Readiness
+AI Cost Management
+Software Delivery Agent
+Get code and agents from commit to production in minutes.
+Deployments
+Builds
+Artifacts
++ more
+Security Testing Agent
+Discover bugs and resilience weaknesses before your users do.
+SAST
+SCA
+Supply Chain Security
++ more
+Runtime Protection Agent
+Catch vulnerabilities before they ship and protect your runtime.
+API Posture
+AI Posture
+API Adv. Protection
++ more
+Cost Management Agent
+Own production and manage costs without surprises.
+AI Costs
+Cloud Costs
+Engineering Efficiency
++ more
+Cosmos Software Factory Agent
+NEW
+Take engineering work from ticket to code.
+More products
+Incidents
+Developer Portal
+Resilience Testing
+AI Evals
+Feature Flags
+Why Harness
+Pricing
+Customers
+Resources
+Build
+Documentation
+API Reference
+Community
+Training
+Learn
+Resources Hub
+Blog
+Comparison Guide
+Customer Stories
+DevOps Academy
+Events
+Events
+Harness Summits
+Webinars
+Company
+About Us
+Careers
+Security
+Press
+&
+News
+Legal
+Partners
+Government
+Contact Us
+EN
+English (United States)
+EN
+English (United States)
+JP
+Japanese (Japan)
+Sign in
+See a Demo
+Start for Free
+Platform
+Explore
+Overview
+Documentation
+Knowledge Graph
+Trust Center
+Popular Use Cases
+AI DLC
+Agent DLC
+Mythos Readiness
+AI Cost Management
+AGENTS
+Software Delivery Agent
+Get code and agents from commit to production in minutes.
+Deployments
+Builds
+Artifacts
++ more
+Security Testing Agent
+Discover bugs and resilience weaknesses before your users do.
+SAST
+SCA
+Supply Chain Security
++ more
+Runtime Protection Agent
+Catch vulnerabilities before they ship and protect your runtime.
+API Posture
+AI Posture
+API Adv. Protection
++ more
+Cost Management Agent
+Own production and manage costs without surprises.
+AI Costs
+Cloud Costs
+Engineering Efficiency
++ more
+Cosmos Software Factory Agent
+NEW
+Take engineering work from ticket to code.
+More products
+Incidents
+AI Evals
+Developer Portal
+Feature Flags
+Resilience Testing
+Why Harness
+Pricing
+Customers
+Resources
+Build
+Documentation
+API Reference
+Community
+Training
+Learn
+Resources Hub
+Blog
+Comparison Guide
+Customer Stories
+DevOps Academy
+Events
+Events
+Harness Summits
+Webinars
+Company
+About Us
+Careers
+Security
+Press
+&
+News
+Legal
+Partners
+Contact Us
+Sign in
+See a Demo
+Start for Free
+Customers
+→
+Client Name
+Outrunning Mythos: A Leading Bank Neutralizes Day-0 Threats at Machine Speed
+| Harness Case Study
+98% faster patching with Harness
+Industry:
+Financial Services
+Products:
+CI
+,
+CD
+,
+Executive Summary
+For a Leading Financial Institution, maintaining a fleet of over 1,000 microservices wasn't just a technical challenge; it was a massive operational tax. Routine updates and security patching imposed a crushing maintenance tax: five days of effort per service, every two weeks. Valuable engineering time was taken away from innovation.
+To solve this, the institution partnered with Harness to develop
+"AutoPatch"
+an intelligent delivery workflow that completely automates the security lifecycle. The result? An acceleration in lead time from five days to under two hours, a fortified security posture, and a wave of voluntary modernization across the institution.
+The institution tackled this challenge holistically, bringing this automation not just to internal and marketing applications, but also to mission-critical services. This hard work has prepared them not just for the zero-day exploits of the recent past, but also to better respond to the security challenges posed by advanced AI models like Mythos.
+The Challenge: The High Cost of "Keeping the Lights On"
+Their engineering teams standardized on a robust internal microservices framework. While this ensured consistency, it came with a significant maintenance burden: the framework required updates every two weeks to patch libraries and address vulnerabilities.
+The manual process for applying these updates was extremely labor-intensive. For every single service, engineers had to manually update code, trigger CI builds, deploy to non-production environments, and shepherd the release through a complex change management process. All told, patching a single service consumed
+five business days
+and around 25 engineering hours.
+When you multiply that effort by 1,000 services updated every two weeks, the math is brutal -
+over 500,000 hours a year spent on toil
+. In a "Day Zero" scenario, such as the Log4Shell vulnerability in Log4j, this latency posed a critical risk. Organizations like the institution faced an impossible race against time to patch the fleet. Today, that panic is replaced by a pipeline.
+As AI powers threat actors' abilities to find and exploit vulnerabilities, this ability to patch quickly and efficiently is more valuable than ever.
+The Solution: "AutoPatch" – Zero Touch, High Trust
+The platform engineering team realized they couldn't just tweak this process; they had to eliminate the human element entirely. Using the
+Harness Platform
+, they built
+"AutoPatch,"
+an end-to-end orchestration engine that handles the entire lifecycle without human intervention.
+1. Intelligent Pipeline Orchestration
+AutoPatch isn't just a script; it's a comprehensive workflow. Harness detects available updates, automatically updates the codebase, triggers the necessary builds, and deploys across environments. It turns a manual chore into a background process.
+2. Safety via AI Verification & Rollback
+Trusting a robot to deploy updates in a regulated bank requires more than just automation; it requires intelligence. To create an automated safety net, the institution leverages
+Harness AI Verification & Rollback
+to act as an automated SRE. By analyzing observability data from
+AppDynamics
+and
+OpenSearch,
+the pipeline automatically verifies the health of every deployment in real-time. If Harness detects an anomaly, it triggers an immediate rollback, ensuring stability without requiring an engineer to stare at a dashboard.
+The institution combines AI Verification & Rollback with Harness’s out-of-the-box canary deployment strategy to further minimize risk. The update is only partially applied, and its impact is evaluated before it is fully rolled out.
+3. Automated Governance
+The biggest bottleneck was often the approval process. They integrated Harness with
+ServiceNow
+to automate governance. The system assesses the risk of the change: if it’s a standard patch with a healthy deployment history, Harness auto-approves the Change Request. This compresses a multi-day paper trail into minutes while keeping auditors happy. If there are other changes or there is a track record of troubled deployments, the change reverts to a standard CAB process.
+The Results: An Active, AI-Ready Immune System
+The implementation of AutoPatch has fundamentally redefined the institution’s security posture:
+98% Faster Threat Mitigation:
+The time required to remediate critical security vulnerabilities dropped from
+5 days to under 2 hours
+.
+500,000 Hours of Exposure Reclaimed:
+Half a million hours of manual toil have been eradicated, shifting engineering talent away from firefighting and back toward core product innovation.
+Instant Day-0 Resilience:
+During a recent critical base-image vulnerability event, the institution patched its entire microservices fleet almost instantly, neutralizing the threat vector before external scans could exploit it.
+Velocity as a Culture:
+The security benefits of AutoPatch are so undeniable that application teams are voluntarily refactoring legacy codebases just to onboard to the Harness pipeline. CIOs are investing millions into modernization, driven not by compliance mandates, but by the desire for absolute operational velocity.
+More Customer Stories
+Tilting Point's Journey to Kubernetes with Harness and One Developer
+Tilting Point's Journey to Kubernetes with Harness and One Developer
+3x more frequent deployments
+1 developer manages Kubernetes
+Deluxe Reduces CI/CD Pipeline Setup Time with Harness
+Deluxe Reduces CI/CD Pipeline Setup Time with Harness
+Pipeline setup cut to 30 minutes
+Manual scripting greatly reduced
+Morningstar Accelerates Innovation and Reduces Developer Toil in a Compliant Way
+Morningstar Accelerates Innovation and Reduces Developer Toil in a Compliant Way
+5x faster build times
+36,000 pipelines cut to 50
+Get Started
+Get Started with Harness AI
+Try the full platform free. No module restrictions, no credit card.
+Try Harness AI Free
+See Harness AI Demo
+The Autonomous SDLC Platform.
+Platform
+Overview
+Why Harness
+Knowledge Graph
+Pricing
+Trust Center
+Documentation
+Products
+Software Delivery Agent
+Deployments
+Builds
+Infrastructure
+Databases
+Artifacts
+Repositories
+Code Review
+Security Testing Agent
+AI SAST
+AI SCA
+Supply Chain Security
+Security Testing Orchestration
+Cosmos Software Factory Agent
+Runtime Protection Agent
+API Posture
+API Advanced Protection
+AI Posture
+AI Firewall
+Cost Management Agent
+AI & Cloud Costs
+Engineering Efficiency
+More Products
+Incidents
+Developer Portal
+Resilience Testing
+AI Evals
+Feature Flags
+Resources
+Blog
+Resources Hub
+Customer Stories
+Comparison Guide
+DevOps Academy
+Events
+Community
+API Reference
+Company
+About Us
+Careers
+Press & News
+Partners
+Contact Us
+Harness for Government
+Legal
+© 2026 Harness, Inc. All rights reserved.
+Subscription Terms
+Website Terms of Use
+Privacy Statement
+Cookies Notice
+Opt Out
+Cookie Settings
+Continuous Integration
+Continuous Delivery & GitOps

@@ -1,0 +1,608 @@
+URL: https://neuronfeed.com/startups/keploy
+Scaricata: 2026-12-13 20:20 UTC
+HTTP: 200 text/html 
+---
+Keploy — AI Developer Tools Company | NeuronFeed
+NeuronFeed
+Startups
+Deals
+News
+Rankings
+Tools
+More
+Discover
+Interviews
+NEW
+Founder Series conversations
+Neuron Verdicts
+AI verdicts, ranked by score
+Categories
+All verticals
+Countries
+AI activity by geography
+People
+Founders & researchers
+Conferences
+AI events & summits 2026/27
+Reviews
+Hands-on verdicts
+Research
+AI Statistics
+NEW
+Live citable industry data
+Intelligence
+Market reports
+Funding
+Recent rounds
+Investors
+VCs + angels
+Market Pulse
+NEW
+Live funding analysis
+Compare
+Side-by-side comparison
+Alternatives
+Switch from expensive SaaS
+Tools & Play
+Free Tools
+NEW
+All 16 tools & games
+Visual TL;DR
+NEW
+Article → flow diagram
+Founder Test
+NEW
+What kind of founder are you?
+Agent-Ready
+MCP + API readiness
+Tech Stack
+Frameworks + infra
+Market Maps
+Competitive landscapes
+Build & Learn
+Guides
+NEW
+Get listed, agent-ready, API
+Docs
+NEW
+API, MCP & score reference
+Integrations
+NEW
+Make, Zapier, MCP recipes
+Startups API
+Free JSON feed of new startups
+Submit a startup
+Free listing, 48h review
+34
+upcoming events
+⌘K
+Sign in
++
+Submit
+Startup
+Add a company to the AI directory
+Investor
+VC fund, angel, or accelerator
+Person
+Founder, exec, or researcher
+Funding round
+Share a recent raise
+Conference
+AI event, summit, or workshop
+See all submission types →
+Menu
+Startups
+Deals
+News
+Rankings
+Tools
+Discover
+Interviews
+NEW
+Founder Series conversations
+Neuron Verdicts
+AI verdicts, ranked by score
+Categories
+All verticals
+Countries
+AI activity by geography
+People
+Founders & researchers
+Conferences
+AI events & summits 2026/27
+Reviews
+Hands-on verdicts
+Research
+AI Statistics
+NEW
+Live citable industry data
+Intelligence
+Market reports
+Funding
+Recent rounds
+Investors
+VCs + angels
+Market Pulse
+NEW
+Live funding analysis
+Compare
+Side-by-side comparison
+Alternatives
+Switch from expensive SaaS
+Tools & Play
+Free Tools
+NEW
+All 16 tools & games
+Visual TL;DR
+NEW
+Article → flow diagram
+Founder Test
+NEW
+What kind of founder are you?
+Agent-Ready
+MCP + API readiness
+Tech Stack
+Frameworks + infra
+Market Maps
+Competitive landscapes
+Build & Learn
+Guides
+NEW
+Get listed, agent-ready, API
+Docs
+NEW
+API, MCP & score reference
+Integrations
+NEW
+Make, Zapier, MCP recipes
+Startups API
+Free JSON feed of new startups
+Submit a startup
+Free listing, 48h review
++ Submit →
+Sign in
+Keploy
+43
+Overview
+Funding
+Visit website
+Startups
+›
+AI Developer Tools
+›
+Keploy
+Keploy
+Active
+Open-source AI testing agent that turns real API traffic into tests and mocks
+📍
+San Francisco
+📅 Founded
+2021
+🏷
+AI Developer Tools
+Visit website
+Claim this profile
+Claim Keploy
+Verify your work email to manage this profile.
+Work email
+We'll send a 6-digit code. If your email's domain matches the startup's website, your claim is approved instantly.
+Send code
+Enter your code
+We sent a 6-digit code to
+.
+6-digit code
+Verify
+Use a different email
+Claim approved
+You can now edit this profile. Visit your dashboard to manage it.
+Open dashboard
+Claim received
+Your claim is in our review queue. Decision within 24 hours.
+Got it
+Visit website
+Claim this profile
+Claim Keploy
+Verify your work email to manage this profile.
+Work email
+We'll send a 6-digit code. If your email's domain matches the startup's website, your claim is approved instantly.
+Send code
+Enter your code
+We sent a 6-digit code to
+.
+6-digit code
+Verify
+Use a different email
+Claim approved
+You can now edit this profile. Visit your dashboard to manage it.
+Open dashboard
+Claim received
+Your claim is in our review queue. Decision within 24 hours.
+Got it
+Total raised
+$1.3M
+1 round
+Stage
+Seed
+Team
+—
+Pricing
+Freemium
+from $24/mo
+Founded
+2021
+San Francisco
+Agent-ready
+—
+Overview
+Funding
+1
+Team
+2
+FAQ
+About Keploy
+Testing from real traffic, not hand-written scripts
+Keploy, founded in 2021 by Neha Gupta and Shubham Jain, attacks testing from an unusual angle: instead of asking developers to write tests, it records what actually happens in your application. Using eBPF instrumentation, Keploy captures real API calls — along with their database queries and downstream dependencies — and converts them into deterministic regression tests and auto-generated mocks that replay in CI with zero code changes.
+Open source and AI-powered
+The core platform is Apache 2.0 licensed with 17,000+ GitHub stars and over 1,000 contributors, making it one of the most popular open-source testing projects. It works across Go, Java, Python, Node.js, Rust, PHP, and Ruby. On top of the open core, Keploy layers AI agents for API testing, integration testing, and unit test generation, plus a VS Code extension with more than a million installs. The commercial tier adds AI test generation credits, contract testing, and enterprise features like SOC 2 compliance.
+Funding and model
+Keploy raised a $1.3M seed round in March 2022 from investors including Chiratae Ventures and Upsparks, and was part of Google for Startups Accelerator. Pricing is developer-friendly: a free playground tier, a Pro plan at $24/user/month, and the open-source core free to self-host indefinitely.
+Key capabilities
+7
+✓
+eBPF-based capture of real API traffic with zero code changes
+✓
+Automatic conversion of traffic into deterministic regression tests
+✓
+Auto-generated mocks for databases and downstream services
+✓
+AI-powered unit and API test generation
+✓
+Language-agnostic: Go, Java, Python, Node.js, Rust, PHP, Ruby
+✓
+CI/CD replay for production-like sandboxes
+✓
+VS Code extension with 1M+ installs
+Agent readiness
+10/100
+10
+/100
+Early
+✕
+MCP server
+✕
+Public API
+✕
+Webhooks
+✓
+OAuth 2.0
+✕
+SDKs
+Funding history
+1 · $1.3M
+—
+Seed
+$1.3M
+incl. British International Investment +2
+Capital network
+$1.3M raised
+·
+3 backers
+·
+7 network links
+Backers
+3
+C
+Chiratae Ventures
+1 round
+U
+Upsparks
+1 round
+B
+British International Investment
+1 round
+Shared portfolio
+companies these backers also fund
+P
+Pixis
+1
+S
+SquadStack
+1
+Extended network
+funds that co-invest alongside them
+G
+General Atlantic
+2
+B
+Blume Ventures
+2
+C
+Celesta Capital
+2
+S
+SoftBank Vision Fund 2
+1
+T
+Touring Capital
+1
+Key operators
+2
+NG
+Neha Gupta
+co-founder & ceo
+SJ
+Shubham Jain
+co-founder & cto
+Alternatives
+6
+All →
+Cursor
+The AI code editor built for productive engineers.
+AI Coding
+AI Agents
+85
+OpenAI
+Creator of ChatGPT, GPT-4, and the leading frontier AI lab.
+AI Chatbots
+AI Developer Tools
+84
+Harvey
+The AI platform for elite law firms.
+AI Productivity
+AI Legal
+79
+Hugging Face
+The AI community building the future of machine learning.
+AI Developer Tools
+Open Source AI
+78
+MiniMax
+Chinese AI lab behind Hailuo video and Talkie companions.
+AI Developer Tools
+Foundation Models
+78
+Thinking Machines Lab
+Frontier AI research lab building customizable, multimodal models
+AI Developer Tools
+Foundation Models
+78
+Frequently asked
+4
+Is Keploy open source?
+Yes. Keploy's core platform is Apache 2.0 licensed with over 17,000 GitHub stars and 1,000+ contributors, and it is free to self-host indefinitely.
+How does Keploy create tests without code changes?
+It uses eBPF to observe your application's real API calls and dependency interactions at the kernel level, then converts those recordings into replayable tests and mocks.
+Which languages does Keploy support?
+Because capture happens at the network/kernel level, Keploy works with Go, Java, Python, Node.js, Rust, PHP, Ruby, and most frameworks.
+What does Keploy cost?
+There is a free tier (30 test suites/month), a Pro plan at $24/user/month with AI test generation and contract testing, and custom enterprise pricing with SOC 2 compliance.
+Discussion
+Sign in to join the discussion.
+Sign in
+NeuronScore
+43
+out of 100
+Tracked
+Funding momentum
+15/30
+News
+2/12
+Traffic
+1/8
+Verified
+19/20
+Freshness
+7/10
+Quick facts
+Founded
+2021
+HQ
+San Francisco
+Industry
+AI Developer Tools
+Sub-sector
+AI Testing & QA
+Business model
+freemium
+Pricing
+Free · From $24/mo
+Free trial
+No
+Free plan
+Yes
+Latest funding
+$1.3M
+Seed
+Lead
+British International Investment
+Total raised
+$1.3M
+Tags & categories
+AI Developer Tools
+AI Testing & QA
+Contact
+keploy.io
+@https://x.com/keployio
+https://www.linkedin.com/company/keploy
+https://github.com/keploy/keploy
+Watching
+Get Keploy updates
+New funding, product launches, and team changes — to your inbox.
+Follow startup
+Watch
+Compare with
+vs Cursor
+vs OpenAI
+vs Harvey
+vs Hugging Face
+Compare
+Keploy
+vs
+Cursor
+Keploy
+vs
+OpenAI
+Keploy
+vs
+Harvey
+Keploy
+vs
+Hugging Face
+Claim ownership
+Verify with your work email to manage this listing.
+Claim this profile
+Claim Keploy
+Verify your work email to manage this profile.
+Work email
+We'll send a 6-digit code. If your email's domain matches the startup's website, your claim is approved instantly.
+Send code
+Enter your code
+We sent a 6-digit code to
+.
+6-digit code
+Verify
+Use a different email
+Claim approved
+You can now edit this profile. Visit your dashboard to manage it.
+Open dashboard
+Claim received
+Your claim is in our review queue. Decision within 24 hours.
+Got it
+Featured on NeuronFeed
+Featured on
+NeuronFeed
+Keploy
+Score
+43
+Embed on your site
+<a href="https://neuronfeed.com/startups/keploy"><img src="https://neuronfeed.com/api/badge/keploy.svg" alt="Featured on NeuronFeed: Keploy" width="320" height="80" /></a>
+Explore more around Keploy
+Contextual paths to related AI startups, deals and rankings.
+Similar to Keploy
+Cursor
+OpenAI
+Harvey
+Hugging Face
+MiniMax
+Thinking Machines Lab
+Categories
+🛠️
+AI Developer Tools
+🧪
+AI Testing & QA
+Compare
+Keploy vs Cursor
+Keploy vs OpenAI
+Keploy vs Harvey
+Keploy vs Hugging Face
+Alternatives
+All alternatives to Keploy
+Rankings
+Top AI Developer Tools startups
+Top funded AI startups
+NeuronFeed
+The AI startup intelligence platform — tracking startups, investors, deals, and events.
+Email address
+Subscribe
+Weekly AI startup briefing. Unsubscribe anytime.
+Browse
+Startups
+Investors
+Deals
+News
+Interviews
+Conferences
+Funding
+Compare
+AI Statistics
+Neuron Verdicts
+Compare
+Alternatives
+Rankings
+Categories
+Countries
+Free Tools
+Visual TL;DR
+AI Market Pulse
+Founder Test
+Agent Readiness
+Tech Stack Checker
+Market Map Maker
+All tools →
+About
+Why NeuronFeed
+Methodology
+Guides
+Submit a startup
+API
+Integrations
+Contact
+Browse
+Startups
+Investors
+Deals
+News
+Interviews
+Conferences
+Funding
+Compare
+AI Statistics
+Neuron Verdicts
+Compare
+Alternatives
+Rankings
+Categories
+Countries
+Free Tools
+Visual TL;DR
+AI Market Pulse
+Founder Test
+Agent Readiness
+Tech Stack Checker
+Market Map Maker
+All tools →
+About
+Why NeuronFeed
+Methodology
+Guides
+Submit a startup
+API
+Integrations
+Contact
+© 2026 NeuronFeed
+·
+Privacy
+·
+Terms
+Search NeuronFeed
+Esc
+↑↓
+navigate
+·
+↵
+open
+·
+esc
+close
+Full search →
+Home
+Startups
+News
+Search
+More
+More
+Neuron Verdicts
+Conferences
+Categories
+Countries
+Reviews
+Compare
+Alternatives
+Intelligence
+Funding
+Investors
+Agent-Ready
+Tech
+Market Maps
++ Submit →
+Account / Sign in

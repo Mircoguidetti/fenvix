@@ -1,0 +1,88 @@
+URL: https://platform.softwareone.com/product/juriba-app-readiness/PCP-2665-0381
+Scaricata: 2026-12-13 20:19 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Juriba App Readiness by Juriba | SoftwareOne Marketplace
+/
+Enquire now
+Sign in
+Home
+Vendors
+Products
+Categories
+Enquire now
+Sign in
+Home
+/
+Products
+/
+Juriba App Readiness
+Juriba App Readiness
+Juriba
+Juriba App Readiness automates Windows application packaging, testing, and deployment, enabling faster updates, enhanced security, and reduced manual IT workload for enterprises.
+Vendor
+Juriba
+Company Website
+https://www.juriba.com/juriba-app-readiness
+Product details
+Juriba App Readiness is a comprehensive solution designed to streamline and accelerate the management of Windows application updates and deployments across an enterprise. It addresses critical challenges such as the overwhelming manual workload associated with hundreds of constant application updates, the security risks posed by outdated software, and the strain on IT teams struggling to keep up with demand. By automating up to 80% of application packaging and testing, the platform dramatically reduces manual effort, allowing IT teams to focus on more complex applications that resist automation.
+The software ensures faster and more reliable delivery of application updates, minimizing errors and disruptions to business operations. Juriba App Readiness seamlessly integrates with existing endpoint management systems like Intune and MECM, and virtual environments such as VMWare vCenter and Microsoft Azure, enabling scalable application management without increasing workload. This automation empowers organizations to maintain full application coverage, enhance security by ensuring timely updates, and boost overall IT agility and productivity by simplifying workflows and improving accuracy for both experts and non-technical users.
+Features & Benefits
+Faster, Quality Updates
+Accelerates deployment times and improves the reliability of application updates across the enterprise.
+Enterprise-Scale Automation
+Enables automation across the entire application portfolio, efficiently handling a large volume of updates.
+Improved Security
+Reduces exposure to security vulnerabilities by ensuring applications are consistently updated and patched.
+Full Application Coverage
+Processes every application in the portfolio, quickly identifying those that can be automated and those requiring manual intervention, thereby minimizing the burden on packaging teams.
+Automated Repackaging & Smoke Testing
+Leverages advanced automation to package and test applications, simplifying the process for both technical and non-technical users and speeding up deployment times.
+Vendor Command Line Support
+Utilizes vendor command lines for fast installations and updates of applications while maintaining installation logic.
+Enhanced Testing Capabilities
+Conducts automated confidence testing at scale, running smoke tests in virtual environments to ensure application deployment packages function correctly before deployment, reducing risk and improving success rates.
+Simplified Package Creation & Deployment
+Equips teams to automate the entire application packaging, testing, and publishing process, supporting high-quality MSI, MSIX, PSADT, and App-V packages ready for deployment via Intune and/or MECM.
+Accelerates and improves MSIX success by automatically analyzing and remediating common MSIX package issues that require PSF fixups, avoiding manual technical processes.
+Automated Testing for Early Issue Detection
+Automates testing from installation to removal, ensuring every application package is deployment-ready by conducting batch tests across virtual machines to verify compatibility at scale and detect issues early.
+Advanced smoke testing runs applications in a controlled environment, providing real-time feedback on issues detected with installation, execution, or removal.
+Facilitates UAT testing or integrates with automated testing solutions for tailored functional tests to boost deployment confidence.
+Juriba KB tracks smoke test success rates, offering insights into command-line effectiveness and recommending reliable methods.
+Find more products by segment
+Large Business
+Enterprise
+View all
+Find more products by industry
+Information & Communication
+View all
+Find more products by category
+Application Development Software
+DevOps Software
+View all
+Contact Us
+SoftwareOne AG
+Riedenmatt 4
+CH-6370 Stans
+Switzerland
+©
+2026
+SoftwareOne. All rights reserved.
+Company
+Careers
+About SoftwareOne
+Investors
+Partner programs
+Media releases
+Useful Links
+Code of conduct
+Terms and conditions
+Privacy statement
+Imprint
+Contact us
+SoftwareOne is redefining how companies build, buy and manage everything in the cloud. By helping clients to migrate and modernise their workloads and applications – and in parallel, to navigate and optimise the resulting software and cloud changes – SoftwareOne unlocks the value of technology.
+Go to the SoftwareOne website
+©
+2026
+SoftwareOne. All rights reserved.
