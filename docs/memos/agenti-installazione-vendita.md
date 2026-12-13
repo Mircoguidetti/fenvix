@@ -1,5 +1,17 @@
 # Come si installa e si vende Fenvix (13/12/2026)
 
+## Cosa ha verificato / cosa NON ha verificato
+
+**Verificato:**
+- Come installano e vendono ScaleOps, Cast AI, StormForge, Kubecost, E2B, MEXT: lette le pagine ufficiali (fonti 1-16), con le etichette in tabella.
+- Che ScaleOps tiene accese le sandbox e vuole EKS con Karpenter (fonte 2, ricontrollata durante la revisione, sezione 6, F2).
+
+**NON verificato (o non trattato):**
+- Prezzi: solo listini pubblici o siti di terzi; i contratti veri non sono pubblici. La percentuale del risparmio non è stata trovata su nessuna pagina ufficiale.
+- La proposta "cervello in casa Fenvix" e la lista dei requisiti per il pilot sono ragionamenti, non provati su un cluster.
+- Che un cliente accetti un DaemonSet privilegiato di una startup, o mandi metadati fuori: non chiesto a nessun cliente.
+- Che MEXT non usi un cloud: deduzione.
+
 Ricerca chiesta da Mirko: come installano e vendono ScaleOps, Cast AI, StormForge, Kubecost, E2B, MEXT; e come
 installare Fenvix tenendo "il cervello" in casa. Etichette come in `docs/handoff.md`.
 

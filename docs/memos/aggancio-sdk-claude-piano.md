@@ -1,5 +1,16 @@
 # Lavoro A: aggancio all'SDK di Claude (piano)
 
+## Cosa ha verificato / cosa NON ha verificato
+
+**Verificato:**
+- Gli hook dell'SDK di Claude disponibili in Python: letti sulla documentazione ufficiale e nel codice della libreria (`claude-agent-sdk` 0.2.193, `types.py`).
+- Il protocollo del prototipo `fenvixd` (socket, una riga), letto nel codice.
+
+**NON verificato (o non trattato):**
+- **L'ordine vero degli eventi con un agente vero:** le prove usano un ordine supposto; serve la prova con una chiave API (non fatta).
+- Cosa fa Claude Code quando un hook scade o viene annullato; se arriva `PostToolUse` per uno strumento negato.
+- La stima di 1 settimana: stima, non misura.
+
 Sì di Mirko: 13/12/2026 ore 13:00. Deciso da Claude, da rivedere. Passa da gstack `plan-eng-review` + revisore esterno
 prima del codice. Etichette come in `docs/handoff.md`.
 

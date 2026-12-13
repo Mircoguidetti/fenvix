@@ -1,5 +1,17 @@
 # `fenvixd` sulle microVM: quante piattaforme le usano e si può liberare la RAM lì? (13/12/2026)
 
+## Cosa ha verificato / cosa NON ha verificato
+
+**Verificato:**
+- Quali piattaforme usano container o microVM: da una fonte di parte e dalle pagine delle piattaforme (vedi tabella).
+- Che liberare RAM nelle microVM si può: lo mostrano lavori pubblicati (Tide, AgentZip, swap delle VM, DSec).
+- Che questa macchina non ha `/dev/kvm` (controllato il 13/12).
+
+**NON verificato (o non trattato):**
+- Nessuna prova su una microVM vera: le strade A, B, C sono da provare.
+- Gli ostacoli (hugepage, swap sull'host, tipi di memoria): nessuno verificato come blocco o come risolto.
+- Cosa usa E2B oggi; l'elenco delle aziende con sandbox in container su Kubernetes; la proposta E2B #3823 non valutata con i conti.
+
 Passo chiesto da Mirco il 13/12 ("Sì" alla proposta 0 di `docs/memos/rischio-ai-rifare-software.md`): ricerca gratis.
 Il piano v1 (`docs/memos/fenvixd-v1-piano.md`, "Cosa non è nella versione 1") esclude microVM (Firecracker, Kata) e
 gVisor: `fenvixd` lavora sui cgroup dei container. Domande:

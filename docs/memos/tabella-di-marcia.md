@@ -1,5 +1,16 @@
 # Tabella di marcia Fenvix (13/12/2026, versione 4)
 
+## Cosa ha verificato / cosa NON ha verificato
+
+**Verificato:**
+- Quello che è stato fatto il 13/12: prova A (34 prove su 34), congelamento v2, costo della macchina, con i rimandi ai `lab/`.
+- La stima dei tempi e le spese: calcolate da programmi in due modi (vedi il piano v1).
+
+**NON verificato (o non trattato):**
+- Le durate delle tappe sono stime, da rifare dopo T0.
+- Il numero di S della prova 6: arriva dal giro 2, in corso.
+- Niente è ancora provato su Kubernetes vero (T0 aspetta il sì alla spesa).
+
 Versione 4, sera del 13/12: corregge la versione 3 dopo il revisore esterno (strada per swap e memoria riservata
 insieme, stima rifatta a 6,5-10,5 settimane al pilot e 9,5-15,5 al prodotto finito, prova delle microVM anticipata, pari a ScaleOps su picchi e guasti).
 La versione 3 sostituiva la versione 2 della mattina (commit 6c485a6), superata da due cose: i lavori

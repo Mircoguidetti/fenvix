@@ -1,5 +1,17 @@
 # L'AI rende facile rifare Fenvix? (13/12/2026)
 
+## Cosa ha verificato / cosa NON ha verificato
+
+**Verificato:**
+- Il contesto sui software (Sands Capital, riassunto McKinsey, Altman Solon): letto sulle pagine, segnato come numero del gestore, riassunto od opinione.
+- I modi in cui un cliente potrebbe non comprare: presi dai memo e dalle fonti citate in tabella.
+
+**NON verificato (o non trattato):**
+- Il rapporto McKinsey: letto solo il riassunto.
+- I requisiti di Google Agent Substrate (gVisor o microVM) e il suo "10x" di densità: da verificare.
+- Molti rischi in tabella sono deduzioni (segnate): durata della startup, "non fare niente", fiducia nel risparmio misurato, concentrazione degli agenti grandi.
+- Quanto vale il nostro vantaggio contro una versione fatta in casa: lo misura la prova 14, in corso.
+
 Domanda di Mirco (13/12, dopo una discussione con un amico): i software "a mese" stanno sparendo perché le aziende
 se li fanno con Claude. Vale anche per noi? Mirco ha chiesto di non fermarsi a quello che dice l'amico ("se cerchi
 banane e si vendono mele, non le trovi"): quindi qui guardo **tutti** i modi in cui un cliente potrebbe non comprare

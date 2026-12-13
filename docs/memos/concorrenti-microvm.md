@@ -1,5 +1,17 @@
 # Cosa fanno i concorrenti con la RAM delle microVM? (13/12/2026)
 
+## Cosa ha verificato / cosa NON ha verificato
+
+**Verificato:**
+- Cosa dichiarano ScaleOps, Cast AI, le piattaforme di sandbox e i grandi cloud sulla RAM delle microVM: pagine lette con uno strumento che riassume.
+- I "mattoni" gratis (balloon, free page reporting, swap dell'host) dalla documentazione di Firecracker, Cloud Hypervisor, Kata.
+
+**NON verificato (o non trattato):**
+- Nessuna prova su una microVM: questa macchina non ha `/dev/kvm`.
+- Se ScaleOps può mandare in swap una VM intera dall'esterno; se su Nitro il limite è la CPU e non la RAM: deduzioni.
+- I numeri dei venditori; Northflank, Beam e Namespace non cercati.
+- Che Google ACE usi davvero la stessa idea dei segnali; quanti clienti paghino questi servizi.
+
 Domande di Mirko del 13/12: "Cosa vuol dire? Cosa fanno i competitors?" e "Ma ScaleOps come gestisce questo
 problema?". Segue `docs/memos/microvm-fenvixd.md` (almeno 4 piattaforme medie su 7 usano microVM).
 

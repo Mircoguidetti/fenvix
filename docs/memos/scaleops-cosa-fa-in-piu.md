@@ -1,5 +1,16 @@
 # Cosa fa ScaleOps in più di noi? (13/12/2026)
 
+## Cosa ha verificato / cosa NON ha verificato
+
+**Verificato:**
+- Le funzioni della piattaforma ScaleOps: dalle sue pagine (scheda prodotto, Applications, blog del 26/11/2026, AWS Marketplace) e da G2.
+- Cosa abbiamo noi: dal codice e dalle prove del repo.
+
+**NON verificato (o non trattato):**
+- Le funzioni sono **dichiarate** da ScaleOps: il prodotto non è stato provato (la prova gratuita richiede un account, quindi il sì di Mirco).
+- cgroup v2 in ScaleOps, prezzi e piani: deduzioni o sito di terzi.
+- Se un cliente con ScaleOps comprerebbe anche noi.
+
 Domanda di Mirko del 13/12: "cosa fa ScaleOps che fa di più di noi? Cosa facciamo noi in meno di loro?"
 
 **Cosa vendiamo e a chi:** `fenvixd`, programma che libera la RAM delle sandbox degli agenti AI mentre aspettano, ad

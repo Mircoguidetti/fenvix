@@ -1,5 +1,17 @@
 # Pagine per gli agenti AI: c'è un modo diverso da MEXT? (12 dicembre 2026)
 
+## Cosa ha verificato / cosa NON ha verificato
+
+**Verificato:**
+- I paper TideSand, AgentZip, Ambar, SpecBox, TenonAgent: letti (alcune citazioni solo da riassunto, segnate).
+- Il confronto con l'esperimento 0 (−66% di memoria): misura nostra, calcolo rifatto con awk.
+
+**NON verificato (o non trattato):**
+- Il −66% viene da un agente simulato con attese scelte da noi (96% di attesa): non da agenti veri.
+- Quanto costa il problema in dollari per cliente; che le piattaforme non lo facciano da sole (P4).
+- Le pagine di CodeSandbox, Morph e Northflank: non aperte.
+- Il memo è superato in parte (vedi la nota in alto): le azioni proposte non valgono più.
+
 > **Superato in parte (sera del 12 dicembre).** L'analisi dei concorrenti resta valida. Le azioni proposte qui (lettura
 > dei paper entro il 19 dicembre, prefetch, attese reali) sono state sostituite: la lettura è fatta, la "condivisione
 > delle pagine" (alternativa B) è già fatta da AgentZip, la "pulizia" non ha dato guadagno su Node, e il metodo attuale è

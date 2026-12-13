@@ -1,5 +1,17 @@
 # La v1 finita è difendibile, o un'azienda se la rifà con open source e Claude? (13/12/2026)
 
+## Cosa ha verificato / cosa NON ha verificato
+
+**Verificato:**
+- Le fonti su ScaleOps (TechCrunch: 130 M$ a 800 M$, clienti nominati), Karpenter e VPA, lette e ricontrollate da due revisori.
+- La cronologia git usata per i tempi (`lab/exp15-tempi/tempi.py`) e la stima calcolata in due modi (`stima.py`).
+
+**NON verificato (o non trattato):**
+- Che le aziende comprerebbero da noi: ScaleOps è solo un segnale debole (piattaforma più ampia della nostra).
+- Le durate: stime, da rifare dopo T0.
+- Se Google Agent Substrate copre già le microVM: se sì, quella difesa si indebolisce.
+- Quanto vale il nostro vantaggio contro una versione fatta in casa: lo dirà la prova 14.
+
 Domanda di Mirco (18:16 e 18:18): se per la v1 servono 2-4 mesi, è una difesa contro chi usa open source e Claude?
 Oppure ci mettiamo mesi per un lavoro di pochi giorni? La domanda riguarda il prodotto finito, non il prototipo.
 

@@ -1,5 +1,20 @@
 # Decision memo: qualcuno pagherebbe Fenvix? (verifica di mercato, 12 dicembre 2026)
 
+## Cosa ha verificato / cosa NON ha verificato
+
+**Verificato:**
+- Il problema esiste: paper (Ambar, TideSand, AWS) e pagine di Vercel, Lovable e Cursor rilette sulla pagina (sezioni 1 e 6); DSec e i prezzi di Modal letti ma non riletti.
+- Chi paga la RAM riservata non risparmia: confermato dal secondo revisore su Vercel, Daytona, Cloudflare, Blaxel (sezione 9).
+- Il tetto di mercato: calcolato da due programmi (`docs/mercato/calcolo/`, Python e awk).
+
+**NON verificato (o non trattato):**
+- **Se i clienti della sezione 5 liberano già la RAM in casa:** il verdetto per cliente si basa su pagine pubbliche, non su chi lo fa davvero dentro (vedi `clienti-con-nomi.md` per i nomi controllati uno per uno).
+- I ricavi delle piattaforme (Modal, E2B, Daytona) e quindi il tetto di 1-20 M$: numeri dichiarati dalle aziende o da terzi.
+- La parte liberabile "in più" del 40%: ipotesi, da misurare (soglia 37% nel KILL/CONTINUE).
+- Che qualcuno paghi un fornitore esterno per questo componente: non trovata nessuna prova pubblica; poi trovata ScaleOps (sezione 9).
+- Il segmento "ambienti di sviluppo aziendali" e i browser per agenti: non verificati.
+- Il memo è del 12/12 e parla del metodo di allora (spegnere i programmi ricostruibili), poi superato.
+
 Generato con /office-hours (gstack), modalità Startup, sessione memo; rivisto con /plan-ceo-review (gstack) e con un
 revisore esterno indipendente (sezione 8). Ramo: claude/agenti. Stato: da rivedere con Mirko.
 Mandato di Mirko (12/12): "voglio che fai una verifica molto molto deep [...] il problema esiste, willingness to pay

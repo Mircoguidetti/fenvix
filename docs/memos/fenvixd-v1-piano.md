@@ -1,5 +1,19 @@
 # fenvixd versione 1 (Go): piano
 
+## Cosa ha verificato / cosa NON ha verificato
+
+**Verificato:**
+- La strada per swap e memoria riservata insieme: documentazione ufficiale di Kubernetes e codice del kubelet (resize con swap, LimitedSwap e classi QoS, cgroup v1 deprecato, politiche statiche).
+- Lo swap dei nodi su GKE e AKS dalle pagine e API ufficiali; il kernel per `memory.reclaim` con `swappiness`.
+- Le spese (Hetzner, GKE, server KVM) e la stima dei tempi: calcolate da programmi in due modi (`lab/exp11`, `lab/exp15-tempi`, `lab/exp16-costo-cluster`).
+
+**NON verificato (o non trattato):**
+- **Niente è ancora provato su un nodo Kubernetes vero:** la strada principale (NoSwap + `memory.swap.max` scritto da fenvixd) va provata in T0, che aspetta il sì alla spesa.
+- Due punti aperti: il modo di swap effettivo dei nodi AKS; se il kubelet riscrive `memory.swap.max` fuori dai ridimensionamenti.
+- Le durate delle tappe: stime, da rifare dopo T0.
+- Il confronto con ScaleOps: dalle sue pagine; il prodotto non è stato provato (serve un account, quindi il sì di Mirco).
+- Il numero di S della prova 6: arriva dal giro 2, in corso.
+
 Bozza del 13/12/2026, seconda versione. Sostituisce la bozza del 13/12 (commit fe8acd6), che metteva Kubernetes e le
 microVM in secondo piano. Direzione di Mirco del 13/12 alle 17:56: **il concorrente di riferimento è ScaleOps sugli
 agenti; la v1 fa almeno quello che fa ScaleOps e va oltre; le microVM sono un obiettivo; ogni rischio arriva con la

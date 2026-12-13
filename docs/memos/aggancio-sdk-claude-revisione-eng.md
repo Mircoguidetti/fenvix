@@ -1,5 +1,16 @@
 # Revisione gstack `plan-eng-review` del piano A (aggancio all'SDK di Claude), 13/12/2026
 
+## Cosa ha verificato / cosa NON ha verificato
+
+**Verificato:**
+- Nomi degli eventi, `on_failure`, `HookMatcher.timeout`: controllati nel codice della libreria (`types.py`).
+- Che non esisteva già un aggancio per `fenvixd` (`git log`).
+
+**NON verificato (o non trattato):**
+- Che `PreToolUse` arrivi prima che lo strumento giri con un agente vero: scritto nella documentazione, non provato (manca la chiave API).
+- L'ordine degli eventi in caso di permesso negato.
+- Le soglie di 50 ms e 2 s: scelte, misurate solo dalle prove del modulo, non da un agente vero.
+
 Skill: gstack `plan-eng-review` completa (Scope Challenge, sezioni 1-4 Architettura, Qualità, Test, Prestazioni,
 revisore esterno). Bersaglio: `docs/memos/aggancio-sdk-claude-piano.md` (nominato da Claude, che lo ha scritto).
 Le scelte ai punti di decisione sono "deciso da Claude, da rivedere" (`CLAUDE.md`, sezione gstack).

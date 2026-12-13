@@ -1,5 +1,16 @@
 # Prova B (cgroup v2 e Kubernetes) gratis su questa macchina? Verifica del 13/12/2026
 
+## Cosa ha verificato / cosa NON ha verificato
+
+**Verificato:**
+- Cosa c'è su questa macchina: microVM Firecracker, kernel 6.18, cgroup `memory` su v1, niente `/dev/kvm` (comandi eseguiti il 13/12).
+- Che la prova B completa (cgroup v2 con `memory`, Kubernetes con swap) qui non si può fare.
+
+**NON verificato (o non trattato):**
+- Le strade alternative (computer di Mirco, emulazione con QEMU, GitHub Actions): non provate; i tempi di k3s in emulazione sono stime.
+- Se GitHub Actions dà cgroup v2 con swap e quanti minuti servono.
+- Il congelamento v2 è stato provato dopo, in `lab/exp13-freeze-v2`, non in questo memo.
+
 Domanda di Mirco: "perché per fare il prototipo hai bisogno di AWS, non puoi farlo girare sulla tua macchina?".
 Nota: il calcolo `lab/exp11-costo-macchina/` consiglia Hetzner, non AWS (AWS costa 1,6-1,8 volte tanto, al cambio scritto nel `README.md` di quel calcolo).
 Solo verifica di fattibilità: nessuna prova lanciata, niente scaricato, niente installato. Due controlli hanno

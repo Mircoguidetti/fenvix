@@ -1,5 +1,17 @@
 # A chi vendiamo: nomi, controllati uno per uno (13/12/2026)
 
+## Cosa ha verificato / cosa NON ha verificato
+
+**Verificato:**
+- Per ogni nome, sulle pagine pubbliche lette il 13/12: se dichiara di liberare già la RAM, container o microVM, che cloud, se è tra i clienti dichiarati di ScaleOps, chi decide.
+- L'elenco dei clienti dichiarati di ScaleOps (pagina case study).
+
+**NON verificato (o non trattato):**
+- **Se lo fanno già in casa davvero:** "non trovato" vuol dire "non dichiarato pubblicamente"; il loro codice non è stato letto.
+- Se pagherebbero: nessuno è stato contattato.
+- Clienti di ScaleOps non dichiarati; chi decide per Beam e Coder; la base attuale di Daytona (container o microVM).
+- Pagine lette con uno strumento che riassume: le citazioni sono quelle del riassunto.
+
 Domanda di Mirko del 13/12: "quando andiamo a vendere, a chi vendiamo? Noi non abbiamo un nome ancora." E: "abbiamo
 già cercato che questi non ce l'hanno già fatto in casa?" (risposta data: no, solo per E2B).
 
