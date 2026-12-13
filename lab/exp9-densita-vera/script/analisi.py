@@ -9,6 +9,8 @@ Cosa conta, per ogni file COND_K.json:
 - regge = p99 lavoro <= p99 di N a 4 + 0,5 s, p99 anteprima < 1 s, zero errori (con meno di 200 campioni si usa p95).
 Scrive anche CARTELLA/lavori.csv (cond,K,tipo,ritardo,ok) per il controllo indipendente con awk."""
 import glob, json, math, os, re, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from regola import errori, regge as regge_r  # noqa: E402
 
 D = sys.argv[1]
 
@@ -25,8 +27,8 @@ def leggi(f):
     lat = [x[1] for x in r["lavori"]]
     ant = [x[0] for x in r["anteprima"]]
     m = re.search(r"oom_kill (\d+)", r["oom"])
-    oom = int(m.group(1)) if m else 0
-    err = sum(1 for x in r["lavori"] if not x[2]) + sum(1 for x in r["anteprima"] if not x[1]) + oom
+    oom = max(int(m.group(1)) if m else 0, r.get("oom_figli", 0), r.get("oom_docker", 0))
+    err = errori(r)
     c = [x for x in r["campioni"] if x[0] >= 0]
     dt = c[-1][0] - c[0][0]
     cpu = (c[-1][9] - c[0][9]) / max(1, c[-1][10] - c[0][10])
@@ -39,13 +41,13 @@ def leggi(f):
                 majf_s=(c[-1][8] - c[0][8]) / dt, cpu=cpu,
                 psi_cpu=sum(x[11] for x in c) / len(c), psi_mem=sum(x[12] for x in c) / len(c),
                 psi_io=sum(x[13] for x in c) / len(c), congelate=sum(x[14] for x in c) / len(c),
-                fx_cpu=r["fenvixd"].get("cpu_s"), r=r)
+                fx_cpu=r["fenvixd"].get("cpu_processo_s"), r=r)
 
 
-tutte = [leggi(f) for f in sorted(glob.glob(f"{D}/*.json"))]
+tutte = [leggi(f) for f in sorted(glob.glob(f"{D}/*.json")) if "_x1" not in f]  # i punti a 1x a parte
 righe = [x for x in tutte if "avvio" not in x]
 falliti = [x for x in tutte if "avvio" in x]
-rif = [x for x in righe if x["cond"] == "N" and x["K"] == 4]
+rif = [x for x in righe if x["cond"] == "Nlib" and x["K"] == 4]  # revisione esterna, punto 4
 soglia = (rif[0]["p99"] + 0.5) if rif else None
 with open(f"{D}/lavori.csv", "w") as out:
     for x in righe:
@@ -56,8 +58,7 @@ print("cond K   n   p50   p95   p99  ant_n ant_p99 err oom failcnt  RAM  swap sw
 regge = {}
 for x in sorted(righe, key=lambda x: (x["cond"], x["K"])):
     p = x["p99"] if x["n"] >= 200 else x["p95"]
-    ok = soglia is not None and p is not None and p <= soglia and (x["ant_p99"] is None or x["ant_p99"] < 1.0) \
-        and x["err"] == 0
+    ok = soglia is not None and regge_r(x["r"], soglia)
     regge.setdefault(x["cond"], []).append((x["K"], ok))
     print(f"{x['cond']:4} {x['K']:2} {x['n']:4} {x['p50']:.3f} {x['p95']:.3f} {x['p99']:.3f}{'' if x['n'] >= 200 else '*'} "
           f"{x['n_ant']:4} {x['ant_p99'] if x['ant_p99'] is None else round(x['ant_p99'], 3)} {x['err']:3} {x['oom']:2} "

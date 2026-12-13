@@ -1,61 +1,63 @@
-"""Prova 6: la griglia. Per ogni condizione K = 4, 8, 12, ... fino a 48; ci si ferma al primo K che non regge
-(la regola chiede che regga anche ogni K più piccolo). N va per primo: dà la soglia (p99 di N a 4 + 0,5 s).
-Nlib (nessun limite) si misura agli stessi K raggiunti da F, fino a 40 (oltre non sta nella RAM della macchina).
-Salta i punti già fatti. Uso: python3 esegui.py CARTELLA [DURATA_S]"""
-import json, os, subprocess, sys
+"""Prova 6: la griglia (corretta dopo la revisione esterna). Salta i punti già fatti.
+1. Nlib a 4 sandbox: la soglia è il suo p99 + 0,5 s (N a 4 lavora già sotto pressione: revisione, punto 4).
+2. N, K (swappiness 60 e 100), S, F: K = 4, 8, ... 48, fino al primo che non regge.
+3. Rifinitura a passo 1 sopra l'ultimo K che regge, per il migliore dei due K e per F e S (revisione, punto 3).
+4. F vale se il suo massimo è almeno ceil(1,3 x massimo di K).
+5. Punto decisivo rifatto a 1x (tempo reale): F a ceil(1,3 x Kmax) e K a Kmax.
+6. Nlib agli stessi K, ogni 8, fino a 40 (riferimento di CPU).
+Uso: python3 esegui.py CARTELLA [DURATA_S]"""
+import json, math, os, subprocess, sys
+
+QUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, QUI)
+from regola import q, regge  # noqa: E402
 
 D = sys.argv[1]
 DURATA = sys.argv[2] if len(sys.argv) > 2 else "300"
 L = "1024"
-QUI = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(D, exist_ok=True)
 
 
-def punto(cond, k, sw="60"):
-    nome = f"{D}/{cond}{sw if cond == 'K' else ''}_{k:02d}.json"
+def punto(cond, k, sw="60", comp="3"):
+    nome = f"{D}/{cond}{sw if cond == 'K' else ''}_{k:02d}{'_x1' if comp == '1' else ''}.json"
     if not os.path.exists(nome):
-        subprocess.run(["timeout", "3600", "python3", f"{QUI}/banco.py", cond, str(k), "3", DURATA, nome, L, sw],
+        subprocess.run(["timeout", "3600", "python3", f"{QUI}/banco.py", cond, str(k), comp, DURATA, nome, L, sw],
                        stdout=open(nome + ".log", "w"), stderr=subprocess.STDOUT)
-    return nome
+    return json.load(open(nome)) if os.path.exists(nome) else {"errore_avvio": "nessun risultato", "oom": ""}
 
 
-def q(v, p):
-    v = sorted(v)
-    import math
-    return v[max(0, math.ceil(p * len(v)) - 1)] if v else None
-
-
-def regge(nome, soglia):
-    if not os.path.exists(nome):
-        return False
-    r = json.load(open(nome))
-    if "errore_avvio" in r:
-        return False
-    lat = [x[1] for x in r["lavori"]]
-    p = q(lat, .99) if len(lat) >= 200 else q(lat, .95)
-    ant = [x[0] for x in r["anteprima"]]
-    pa = (q(ant, .99) if len(ant) >= 100 else max(ant)) if ant else 0
-    err = sum(1 for x in r["lavori"] if not x[2]) + sum(1 for x in r["anteprima"] if not x[1])
-    err += int(r["oom"].split("oom_kill ")[1].split()[0]) if "oom_kill " in r["oom"] else 0
-    return p is not None and p <= soglia and pa < 1.0 and err == 0
-
-
-n4 = punto("N", 4)
-soglia = q([x[1] for x in json.load(open(n4))["lavori"]], .99) + 0.5
+soglia = q([x[1] for x in punto("Nlib", 4)["lavori"]], .99) + 0.5
 print("soglia", soglia, flush=True)
-massimo = {}
-for cond, sw in (("N", "60"), ("K", "60"), ("K", "100"), ("S", "60"), ("F", "60")):
-    mx = 0
-    for k in range(4, 49, 4):
-        nome = punto(cond, k, sw)
-        ok = regge(nome, soglia)
+
+
+def cerca(cond, sw="60", da=4, passo=4, fino=48):
+    mx = da - passo
+    for k in range(da, fino + 1, passo):
+        ok = regge(punto(cond, k, sw), soglia)
         print(cond, sw, k, "regge" if ok else "NON regge", flush=True)
         if not ok:
             break
         mx = k
-    massimo[cond + (sw if cond == "K" else "")] = mx
-print(massimo, flush=True)
-for k in range(8, min(40, max(massimo.get("F", 8) + 4, 8)) + 1, 8):
+    return mx
+
+
+m = {}
+for cond, sw in (("N", "60"), ("K", "60"), ("K", "100"), ("S", "60"), ("F", "60")):
+    m[cond + (sw if cond == "K" else "")] = cerca(cond, sw)
+print("passo 4:", m, flush=True)
+swk = "100" if m["K100"] > m["K60"] else "60"
+for cond, sw, chiave in (("K", swk, "K" + swk), ("F", "60", "F"), ("S", "60", "S")):
+    if 4 <= m[chiave] < 48:
+        m[chiave] = max(m[chiave], cerca(cond, sw, m[chiave] + 1, 1, m[chiave] + 3))
+print("rifinito:", m, flush=True)
+kmax = m["K" + swk]
+obiettivo = math.ceil(1.3 * kmax)
+print(f"F vale se regge {obiettivo}: F regge fino a {m['F']} ->", "VALE" if m["F"] >= obiettivo else "NON VALE",
+      flush=True)
+if kmax >= 4:
+    for cond, sw, k in (("K", swk, kmax), ("F", "60", obiettivo)):
+        print("1x", cond, k, "regge" if regge(punto(cond, k, sw, "1"), soglia) else "NON regge", flush=True)
+for k in range(8, 41, 8):
     punto("Nlib", k)
     print("Nlib", k, "fatto", flush=True)
 print("FINE", flush=True)

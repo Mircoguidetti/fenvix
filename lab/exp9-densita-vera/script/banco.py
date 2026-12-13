@@ -14,7 +14,8 @@ import json, os, random, subprocess, sys, threading, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from fenvixd import Fenvixd  # noqa: E402
+from fenvixd import Cliente  # noqa: E402
+from regola import errori  # noqa: E402
 
 COND, K, COMP, DURATA, OUT = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4]), sys.argv[5]
 L_MIB = int(sys.argv[6]) if len(sys.argv) > 6 else 3072
@@ -181,7 +182,8 @@ def piano(i, t0):
             pre = min(s[2], d)
             ev.append((t, "attesa", dict(durata=d, preavviso=pre, chi=s[3])))
             if s[3] == "umano" and rng.random() < 0.3 and d > 2:
-                ev.append((t + rng.uniform(1.0, d - pre) if d - pre > 1.0 else t + d / 2, "anteprima", {}))
+                ev.append((t + rng.uniform(1.0, d - pre) if d - pre > 1.0 else t + d / 2, "anteprima",
+                           dict(sveglia=t + d - pre)))
             ev.append((t + d - pre, "sveglia", {}))
             t += d
         n += 1
@@ -204,7 +206,8 @@ def esegui(sb, ev, fx, t0, ris, URLS, SRC):
             ok = anteprima(sb)
             if conta:
                 ris["anteprima"].append((round(time.time() - orario, 4), ok))
-            fx.dormi(sb["nome"])  # l'utente ha guardato: si riaddormenta dopo 1 s, se l'attesa continua
+            if time.time() + fx.ritardo < d["sveglia"]:  # si riaddormenta solo se la sveglia dell'attesa non è passata
+                fx.dormi(sb["nome"])
         else:
             fx.sveglia(sb["nome"])  # sicurezza: il lavoro trova sempre la sandbox sveglia
             ok, nf = lavoro(sb, d["tipo"], d["n"], URLS, SRC)
@@ -251,7 +254,11 @@ def main():
     if COND == "N":
         scrivi(f"{m}/memory.memsw.limit_in_bytes", str(L_MIB << 20))
     modo = {"F": "F", "S": "S"}.get(COND, "nulla")
-    fx = Fenvixd(modo)
+    sock = f"/tmp/fenvixd_{os.getpid()}.sock"
+    srv = subprocess.Popen(["python3", f"{QUI}/fenvixd.py", modo, sock])
+    while not os.path.exists(sock):
+        time.sleep(0.05)
+    fx = Cliente(sock)
     sbs = []
     for i in range(K):
         try:
@@ -260,6 +267,7 @@ def main():
         except Exception as e:  # in N, oltre la RAM, l'avvio fallisce: è un "non regge", si registra
             json.dump(dict(cond=COND, K=K, compressione=COMP, durata=DURATA, L_mib=L_MIB, swappiness=SWAPPINESS,
                            errore_avvio=f"sandbox {i}: {e}", oom=leggi(f"{m}/memory.oom_control")), open(OUT, "w"))
+            srv.kill()
             sh("docker ps -aq --filter name=fx | xargs -r docker rm -f >/dev/null", check=False)
             print(COND, K, "avvio fallito alla sandbox", i, e)
             return
@@ -282,8 +290,12 @@ def main():
         th = threading.Thread(target=esegui, args=(sb, piano(i, t0), fx, t0, ris, URLS, SRC), daemon=True)
         th.start()
         ths.append(th)
+    fine = t0 + ASSESTAMENTO + DURATA
+    ris["previsti"] = sum(1 for i in range(K) for e in piano(i, t0)
+                          if e[1] == "lavoro" and t0 + ASSESTAMENTO <= e[0] < fine)
     for th in ths:
-        th.join(timeout=ASSESTAMENTO + DURATA + 600)
+        th.join(timeout=max(1.0, fine + 120 - time.time()))
+    ris["thread_vivi"] = sum(1 for th in ths if th.is_alive())
     stop.set()
     th_c.join()
     ris["campioni"] = campioni
@@ -291,16 +303,20 @@ def main():
     ris["falliti"] = FALLITI
     ris["eccezioni"] = ECCEZIONI
     ris["oom"] = leggi(f"{m}/memory.oom_control")
+    ris["oom_figli"] = sum(int(leggi(f"{sb['mem']}/memory.oom_control").split("oom_kill ")[1].split()[0]) for sb in sbs)
+    ris["oom_docker"] = sum(sh(f"docker inspect -f '{{{{.State.OOMKilled}}}}' {sb['nome']}", check=False).strip() == "true"
+                            for sb in sbs)
     ris["vite_errori"] = {}
     for sb in sbs:
         log = sh(f"docker exec {sb['nome']} cat /tmp/vite.log", check=False)
         ris["vite_errori"][sb["nome"]] = sum(1 for l in log.split("\n") if "rror" in l)
     for sb in sbs:
         fx.sveglia(sb["nome"])
+    srv.kill()
     sh("docker ps -aq --filter name=fx | xargs -r docker rm -f >/dev/null", check=False)
     json.dump(ris, open(OUT, "w"))
     lat = sorted(x[1] for x in ris["lavori"])
-    err = sum(1 for x in ris["lavori"] if not x[2]) + sum(1 for x in ris["anteprima"] if not x[1])
+    err = errori(ris)
     print(COND, K, "lavori", len(lat), "p50", lat[len(lat) // 2] if lat else None,
           "p99", lat[int(0.99 * len(lat))] if lat else None, "errori", err, "fenvixd", ris["fenvixd"])
 
