@@ -3,6 +3,7 @@
 const http = require('http'), { spawn } = require('child_process'), path = require('path');
 const MB = parseInt(process.env.AGENTE_MB || '150');
 const heap = []; for (let i = 0; i < MB * 16; i++) { const a = new Array(8192); for (let j = 0; j < 8192; j++) a[j] = i * 8192 + j + 0.5; heap.push(a); } // ~MB MiB di numeri (revisione: le stringhe con repeat non occupavano RAM)
+globalThis.heap = heap; // tenuto vivo: senza questo, finito il modulo, V8 lo raccoglieva dopo ~6 s (prima tornata della prova 4 scartata)
 // parte dopo 2 s di sonno: in quel tempo il banco lo mette nel suo cgroup di memoria (vedi prova.py)
 const ts = spawn('sh', ['-c', 'sleep 2; exec node /app/node_modules/typescript/lib/tsserver.js --disableAutomaticTypingAcquisition'],
                  { cwd: '/app', stdio: ['pipe', 'pipe', 'ignore'] });
@@ -29,6 +30,7 @@ async function completamento() {
 }
 http.createServer(async (q, s) => {
   const u = new URL(q.url, 'http://x');
+  if (u.pathname === '/heap') { let x = 0; for (let i = 0; i < heap.length; i += 64) x += heap[i][4096]; s.end(JSON.stringify({ n: heap.length, somma: x })); return; }
   if (u.pathname === '/ts') { s.end(JSON.stringify(await completamento())); return; }
   if (u.pathname === '/attesa') {
     const w = u.searchParams.get('w'); const t0 = Date.now(); let n = 0, last = t0, maxgap = 0;

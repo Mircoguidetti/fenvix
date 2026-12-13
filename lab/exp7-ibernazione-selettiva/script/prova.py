@@ -358,6 +358,14 @@ def chiedi(url, timeout=120):
         return json.loads(r.read())
 
 
+def mem_agente(cg):
+    for p in pids(cg):
+        if "agente.js" in cmdline(p):
+            st = {l.split(":")[0]: int(l.split()[1]) for l in open(f"/proc/{p}/status") if l.startswith(("VmRSS", "VmSwap"))}
+            return [st.get("VmRSS", -1), st.get("VmSwap", -1)]
+    return None
+
+
 def pid_selezionati(cg):
     """Processi da fermare: dev server (npm, sh, vite, esbuild) e language server (tsserver). Mai l'agente."""
     return [p for p in pids(cg) if any(k in cmdline(p) for k in ("npm run dev", "vite", "esbuild", "tsserver"))
@@ -441,6 +449,7 @@ def main():
     segno = f"segno{rep}x{int(t0)}"
     sh(f"docker exec {NOME} sh -c 'echo \"export const {segno} = 1;\" >> /app/src/main.tsx'")
     ev["modifica_s"] = round(time.time() - t0, 3)
+    ev["agente_mem_kib_meta"] = mem_agente(cg)  # [VmRSS, VmSwap] dell'agente a metà attesa: deve restare in RAM
     meta = {}
     def richiesta_meta():
         t = time.time()
@@ -469,6 +478,7 @@ def main():
     ris["pronto_s"] = round(time.time() - tW, 4)
     corpo = urllib.request.urlopen(f"http://127.0.0.1:{PORTA}/src/main.tsx", timeout=30).read().decode()
     ris["modifica_vista"] = segno in corpo
+    ris["heap_agente"] = chiedi("http://127.0.0.1:8099/heap")
     if cond in ("S", "H"):
         th.join()
         ev["richiamo_pagine"] = richiamo.get("pagine")
