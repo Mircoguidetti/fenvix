@@ -30,3 +30,18 @@ risultato finché non ci passano.
 | D risparmio a percentuale | 34 | 9 | tagliare la bolletta Datadog alle aziende medie, a percentuale |
 | E spesa token LLM | 38 | 9 | pilota automatico degli impegni di capacità AI (Bedrock/Azure) |
 | F oltre l'infrastruttura | 29 (+2 quasi intere) | 10 | valutazione delle CVE del kernel e VEX per il Cyber Resilience Act |
+
+## Giro 2 (13/12, 20:20-20:35 ora italiana): Fenvix contro ScaleOps
+
+Schede in `temi/G1-*.md` ... `temi/G4-*.md`. Non ancora passate da gstack né dal revisore esterno.
+Pagine lette intere (dichiarate dai ricercatori): G1 48, G2 41, G3 49, G4 27. Prima sintesi, da rivedere:
+- ScaleOps: swap degli agenti solo su EKS con Karpenter per motivi tecnici documentati (swap di Kubernetes legato alla
+  richiesta di memoria; resize vietato con swap; GKE e AKS senza la leva giusta). Prezzo AWS Marketplace 4.167 $/mese
+  fissi più 9 $ per unità. Nessun cliente nominato per la funzione agenti.
+- Ricerca Ambar: un recupero "stile ScaleOps" porta già 5,2 volte più agenti per server; i segnali del modello
+  aggiungono solo +3/+14% di densità (ma molto meno rallentamento). Quindi "segnali invece di comportamento" da solo
+  non batte ScaleOps sulla densità.
+- Metodo più forte trovato: togliere la memoria uguale tra sandbox (AgentZip -88,55% contro -51,24% di KSM+zswap),
+  che un operatore per pod come ScaleOps non fa. Da verificare.
+
+## Giro 3 (dalle 20:40): mappa dei mercati emergenti (richiesta di Mirco delle 20:16-20:18)
