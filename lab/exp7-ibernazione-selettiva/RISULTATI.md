@@ -119,7 +119,7 @@ Cosa dicono:
   - 1,5 s di CPU, cioè il 2,4% di un core per ogni sandbox in attesa;
   - circa 600 MiB di letture e scritture sul disco, perché le pagine salgono e scendono di continuo.
 
-  Calcolo, non misurato su molte sandbox: con 500 sandbox in attesa su un server sono circa 12 core e 5 GB al minuto di disco solo per tenerle giù. È il motivo per cui conviene congelare.
+  Calcolo, non misurato su molte sandbox: con 500 sandbox in attesa su un server sono circa 12 core e 4,6 GiB al secondo di disco (566 MiB × 500 / 60 s) solo per tenerle giù. Un disco non regge, quindi nella realtà lo swap ripetuto non arriva a quella RAM: con molte sandbox il vantaggio di H in RAM tornerebbe a crescere. Non l'ho misurato. È il motivo per cui conviene congelare.
 - **Il ritorno senza preavviso è il punto debole.**
   - Senza preavviso H torna in 0,77 s di mediana, sopra la soglia di 500 ms.
   - Circa metà del ritardo viene dal file modificato durante l'attesa: tsserver lo rielabora solo allo scongelamento. Senza modifica si scende a 0,44 s di mediana e 0,55 s di p95; S senza modifica torna in 0,19 s.
