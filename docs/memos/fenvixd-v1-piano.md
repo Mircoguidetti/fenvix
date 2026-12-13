@@ -26,14 +26,13 @@ Cosa fa ScaleOps oggi, con le fonti: `docs/memos/scaleops-agenti.md`.
 | P7 | Self-hosted, dati nel cluster | Sì (anche air-gapped) | Sì; air-gapped come opzione di Helm (nessuna chiamata esterna) | M1 senza rete esterna |
 | O1 | **Segnali dell'agente** (sa prima quando aspetta e quando riparte) | No (impara dal comportamento) | Sì, opzionale: aggancio SDK di Claude già scritto (`lab/exp12-aggancio-sdk`, 34 prove su 34), poi OpenHands, SDK OpenAI | M3: S con segnali contro "solo comportamento" |
 | O2 | **Risveglio anticipato** | Non dichiarato | Sì: dal messaggio dell'utente (preavviso mediano 9,5 s, prova 5) e dallo stream del modello | M3 |
-| O3 | **Svuotamento della cache** del cgroup, oltre allo swap | Non dichiarato | Sì (variante S: prova 6, 28 contro 19 dello swap del kernel al primo giro) | M2 |
+| O3 | **Svuotamento della cache** del cgroup, oltre allo swap | Non dichiarato | Sì (variante S della prova 6; il primo giro, 28 contro 19 dello swap del kernel, è superato dopo 6 errori critici: conta il giro 2, in corso) | M2 |
 | O4 | **Congelamento** come opzione per sandbox | No | Sì, spento di default (variante F; congelamento v2 provato: `lab/exp13-freeze-v2`) | M2 |
 | O5 | **gVisor** | Non nominato | v1.1 | M6 |
 | O6 | **microVM** (Firecracker, Kata, Cloud Hypervisor) | Non nominato | v2, già nella tabella di marcia, con il lavoro preparatorio dentro la v1 (sezione 4) | M7 |
 | O7 | **Swap su zram o NVMe, cifrato**, creato dal chart | Crea un gruppo di nodi con swap su EKS | Sì, su ogni cluster: il chart prepara lo swap dei nodi scelti | M2 |
 
-Le righe P sono il minimo. Le righe O sono il "meglio di ScaleOps". O1 e O3 sono quelle che i numeri dicono già
-(prova 6 e prova A); O2, O5, O6 vanno misurate.
+Le righe P sono il minimo. Le righe O sono il "meglio di ScaleOps". O1 ha già una prova (prova A); O3 aspetta il giro 2 della prova 6; O2, O5, O6 vanno misurate.
 
 ## 2. Come è fatto
 
@@ -134,7 +133,7 @@ ScaleOps non arriva.
 | Senza segnali siamo solo pari a ScaleOps | M3 misura quanto vale il segnale; se vale poco, si punta su svuotamento, microVM e cluster che ScaleOps non copre |
 | Programma privilegiato sul nodo | permessi elencati, immagini firmate, modalità osserva prima, nessuna lettura della memoria, codice ispezionabile dal cliente |
 | Sonde di salute su container congelati | F spento di default; con F, sonde con margine o sveglia prima della sonda |
-| fenvixd usa troppa CPU (prototipo Python: 0,43 vCPU a 28 sandbox) | Go e `memory.reclaim` in un colpo solo invece di pagina per pagina; misurato in M2 e contato nel risparmio |
+| fenvixd usa troppa CPU (prototipo Python: 0,43 vCPU a 28 sandbox nel giro 1, superato: da rimisurare) | Go e `memory.reclaim` in un colpo solo invece di pagina per pagina; misurato in M2 e contato nel risparmio |
 | gVisor: la memoria della sandbox è un solo processo (Sentry) | dall'esterno si comporta come una VM: stessa strada A; misura in M6 |
 | Con LimitedSwap il kubelet dà a ogni pod uno swap **proporzionale alla sua richiesta**: abbassare la richiesta potrebbe abbassare anche lo swap ammesso, proprio mentre serve [deduzione mia, non verificato] | ordine fisso: prima swap e svuotamento, poi richiesta più bassa; in T0 si misura se il kubelet ricalcola `memory.swap.max` al ridimensionamento. Se sì: fenvixd lo riscrive dopo il kubelet, oppure i nodi delle sandbox usano swap senza limite per pod |
 | Al risveglio la richiesta non si può rialzare perché il nodo è pieno (ridimensionamento "rimandato") | il controller rialza la richiesta **prima** di svegliare; se il nodo è pieno, sveglia prima chi ha il segnale "riparte", sposta su un altro nodo le sandbox addormentate con priorità più bassa (sfratto guidato), e lo segnala come metrica e allarme |
@@ -204,7 +203,7 @@ REALITY: premise-table finding unverified=5 (swap su GKE/AKS, ricalcolo LimitedS
 REALITY: already-done pass nessun altro piano v1 sul ramo dopo fe8acd6; questo lo sostituisce docs/memos/fenvixd-v1-piano.md:1
 REALITY: surface-check finding API Kubernetes (resize in place, LimitedSwap) non provate: vanno in T0 docs/memos/fenvixd-v1-piano.md:sezione 3
 REALITY: binding-decisions pass niente web app ora (Mirco), niente brevetti, pilot a prezzo fisso, codice dopo il sì CLAUDE.md:Autorizzazione punto 5
-REALITY: numbers pass 28/19 [measured: lab/exp9-densita-vera/RISULTATI.md:righe tabella, giro 1, re-measure before gate: giro 2], 9,5 s [measured: lab/exp8-tracce/RISULTATI.md:27], 0,43 vCPU [measured: lab/exp9-densita-vera/RISULTATI.md:38], 49-50% [measured: docs/memos/agenti-dopo-prova1.md:13], 19,91 € [measured: lab/exp11-costo-macchina/risultato.txt:1], durate [estimated]
+REALITY: numbers finding 28/19 del giro 1 è superato (lab/exp14-fatta-in-casa/PIANO.md:15): corretto nel testo, conta il giro 2 [re-measure before gate], 9,5 s [measured: lab/exp8-tracce/RISULTATI.md:27], 0,43 vCPU [measured: lab/exp9-densita-vera/RISULTATI.md:38], 49-50% [measured: docs/memos/agenti-dopo-prova1.md:13], 19,91 € [measured: lab/exp11-costo-macchina/risultato.txt:1], durate [estimated]
 REALITY: deferred-asks pass nessuna issue collegata docs/memos/fenvixd-v1-piano.md:1
 REALITY: pr-count n/a nessuna PR: lavoro su ramo claude/* senza PR (aprirle richiede il sì) CLAUDE.md:Autorizzazione punto 2
 

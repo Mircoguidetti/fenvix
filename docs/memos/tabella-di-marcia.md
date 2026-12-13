@@ -12,8 +12,9 @@ aspettano (il modello o l'utente), ad aziende che fanno girare o ospitano quelle
 propri. Pilot a prezzo fisso, poi percentuale del risparmio verificato.
 
 ## Fatto il 13/12
-- Prova 6, primo giro: swap del kernel 19 sandbox, **S 28** (1,47 volte), F 19 (`lab/exp9-densita-vera/RISULTATI.md`).
-  Secondo giro (3 semi) in corso, finisce nella notte: i numeri possono cambiare.
+- Prova 6: il primo giro (S 28 contro 19 dello swap del kernel) è **superato** dopo una revisione con 6 errori
+  critici (`lab/exp14-fatta-in-casa/PIANO.md`, riga 15). Il secondo giro (3 semi) è in corso e finisce nella notte:
+  solo quei numeri contano.
 - Prova A: aggancio all'SDK di Claude scritto e provato, 34 prove su 34 (`lab/exp12-aggancio-sdk`).
 - Congelamento cgroup v2: funziona, sotto il millisecondo (`lab/exp13-freeze-v2`).
 - Costo della macchina per la prova B: Hetzner circa 20 € a settimana (`lab/exp11-costo-macchina`).

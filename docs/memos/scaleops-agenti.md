@@ -10,7 +10,9 @@ piattaforme di sandbox), su Kubernetes o su server propri.
 
 Metodo: ricerca web gratuita del 13/12. Le pagine le ho lette con uno strumento che restituisce un riassunto: le
 citazioni sono quelle del riassunto. Questo memo riprende e aggiorna `concorrenti-microvm.md` (sezione 1) e
-`agenti-installazione-vendita.md` (fonte 2), che avevano già letto la stessa pagina di ScaleOps.
+`agenti-installazione-vendita.md` (fonte 2), che avevano già letto la stessa pagina di ScaleOps. Un altro memo dello
+stesso giorno, `scaleops-cosa-fa-in-piu.md`, elenca tutte le funzioni della piattaforma ScaleOps (non solo gli agenti):
+questo memo resta sugli agenti e su cosa deve fare la v1.
 
 ## 1. Cosa fa ScaleOps per gli agenti (dalla sua pagina, fonte 1)
 
@@ -49,7 +51,7 @@ Confronti che fa ScaleOps stessa (fonte 1):
      (`microvm-fenvixd.md`);
    - non svuota la cache dei file e non lo dichiara; noi sì (svuotamento del cgroup nella variante S).
 3. **Quanto vale il segnale contro "imparare dal comportamento"** non è misurato da nessuno. La prova 6 confronta S con
-   lo swap del kernel (28 contro 19 al primo giro, `lab/exp9-densita-vera/RISULTATI.md`, giro 2 in corso), non con
+   lo swap del kernel (il primo giro, 28 contro 19, è **superato** dopo una revisione con 6 errori critici, `lab/exp14-fatta-in-casa/PIANO.md` riga 15; il giro 2 è in corso), non con
    ScaleOps. La prova 1 aveva una variante "swap stile ScaleOps" (`lab/exp3-contro-scaleops/RISULTATI.md`), ma era una
    nostra imitazione, non il prodotto. Per dire "meglio di ScaleOps" serve una misura contro una sua imitazione
    fedele: è nel piano v1 (misura M3).
