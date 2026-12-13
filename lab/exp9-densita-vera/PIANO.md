@@ -153,3 +153,11 @@ REALITY: binding-decisions pass prodotto e cliente fissi (Mirco); nessuna decisi
 REALITY: numbers pass ogni numero dai JSON in /home/user/exp3/ris9 [measured], ricalcolato da analisi.py e analisi2.sh
 REALITY: deferred-asks pass nessuna richiesta collegata lasciata fuori
 REALITY: pr-count pass nessuna PR: lavoro sul ramo claude/agenti
+
+## Giro 2: scostamenti dal piano (13/12, dopo la quinta e la sesta revisione; deciso da Claude, da rivedere)
+- Solo le 49 sessioni che durano almeno quanto la prova (a 3x), senza ripartire da capo; 3 ordini (SEME 0, 1, 2), ognuno con la sua soglia da Nlib a 4.
+- K misurato con swappiness 60 e 100, si prende il migliore. S, F e Nlib solo a 60: questo va contro S, quindi il confronto è prudente.
+- K100 e S partono dal massimo di K60 (stessa partenza: il controllo "nessun fallimento sotto" vale solo per i punti misurati). Tetto 48.
+- F solo a Kmax (non a ceil(1,3×Kmax)): nel giro 1 F non reggeva oltre K, si guarda solo se resta pari.
+- Niente punto a 1x e niente ripetizioni a Kmax+1 in questo giro: le ripetizioni sono i 3 ordini. Da dichiarare nei risultati.
+- Thread del banco morti o ancora vivi a fine prova contano come errori; errori del demone non spariscono più; un punto di un'altra versione del codice ferma tutto.

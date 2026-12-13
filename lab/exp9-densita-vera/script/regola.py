@@ -7,7 +7,7 @@ def errori(r):
     oom = int(r["oom"].split("oom_kill ")[1].split()[0]) if "oom_kill " in r["oom"] else 0
     oom = max(oom, r.get("oom_figli", 0), r.get("oom_docker", 0))
     mancanti = max(0, r.get("previsti", 0) - len(r["lavori"]))
-    morti = len(r.get("thread_morti", []))  # thread del banco morti: errore, mai silenzio
+    morti = len(r.get("thread_morti", [])) + r.get("thread_vivi", 0)  # thread morti o bloccati: errore, mai silenzio
     return sum(1 for x in r["lavori"] if not x[2]) + sum(1 for x in r["anteprima"] if not x[1]) + mancanti + oom + morti
 
 

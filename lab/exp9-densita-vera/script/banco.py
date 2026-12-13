@@ -297,7 +297,7 @@ def main():
             sb = avvia(i)
             sb["urls"] = cattura_url(sb["porta"])
         except Exception as e:  # in N, oltre la RAM, l'avvio fallisce: è un "non regge", si registra
-            json.dump(dict(cond=COND, K=K, compressione=COMP, durata=DURATA, L_mib=L_MIB, swappiness=SWAPPINESS,
+            json.dump(dict(versione=VERSIONE, seme=SEME, cond=COND, K=K, compressione=COMP, durata=DURATA, L_mib=L_MIB, swappiness=SWAPPINESS,
                            errore_avvio=f"sandbox {i}: {e}", oom=leggi(f"{m}/memory.oom_control")), open(OUT, "w"))
             srv.kill()
             sh("docker ps -aq --filter name=fx | xargs -r docker rm -f >/dev/null", check=False)

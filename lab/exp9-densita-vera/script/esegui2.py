@@ -1,8 +1,8 @@
 """Prova 6, giro 2 (dopo due gstack review complete; deciso da Claude, da rivedere).
 Per ognuno di 3 ordini di sessioni (SEME 0, 1, 2), solo sessioni lunghe almeno quanto la prova:
 1. Nlib a 4 sandbox: la soglia di quell'ordine è il suo p99 + 0,5 s;
-2. massimo di K (swap del kernel) con swappiness 60 e con 100, si prende il più alto dei due (come dice il PIANO);
-   massimo di S (fenvixd senza congelare). Ricerca: da un punto di partenza si sale (o si scende) di 2 finché il
+2. massimo di K (swap del kernel) con swappiness 60 (partenza 16) e con 100, si prende il più alto dei due (come dice
+   il PIANO); massimo di S (fenvixd senza congelare). K100 e S partono dal massimo di K60 (stessa partenza, revisione). Ricerca: da un punto di partenza si sale (o si scende) di 2 finché il
    verdetto cambia, poi si rifinisce di 1. Il massimo vale solo se (a) regge, (b) regge anche massimo - 4 e
    (c) nessun punto già misurato sotto di lui è fallito; altrimenti si scende sotto il punto fallito più alto;
 3. F a un punto (il massimo di K), per vedere se il congelamento resta pari allo swap del kernel.
@@ -17,7 +17,7 @@ import hashlib  # noqa: E402
 
 D = sys.argv[1]
 L, DURATA = "1024", "300"
-MIN = 4
+MIN, TETTO = 4, 48  # tetto: 49 sessioni abbastanza lunghe; il PIANO dice 48
 VERSIONE = hashlib.sha256(b"".join(open(f"{QUI}/{f}", "rb").read()
                                    for f in ("banco.py", "fenvixd.py", "regola.py"))).hexdigest()[:12]
 os.makedirs(D, exist_ok=True)
@@ -50,9 +50,9 @@ def massimo(cond, seme, soglia, da, sw="60"):
         return fatti[k]
     k = max(da, MIN)
     if p(k):  # sale finché regge
-        while p(k + 2):
+        while k + 2 <= TETTO and p(k + 2):
             k += 2
-        if p(k + 1):
+        if k + 1 <= TETTO and p(k + 1):
             k += 1
     else:  # scende finché non regge
         while k - 2 >= MIN and not p(k - 2):
@@ -81,11 +81,11 @@ for seme in ("0", "1", "2"):
     k60 = massimo("K", seme, soglia, 16, "60")
     k100 = massimo("K", seme, soglia, max(k60, MIN), "100")
     mk = max(k60, k100)
-    ms = massimo("S", seme, soglia, 24)
+    ms = massimo("S", seme, soglia, max(mk, MIN))  # stessa partenza di K100: nessun vantaggio a S
     f = regge(carica("F", max(mk, MIN), seme), soglia)
     print(f"s{seme} F {max(mk, MIN)} {'regge' if f else 'NON regge'}", flush=True)
     ris[seme] = dict(soglia=round(soglia, 3), K60=k60, K100=k100, K=mk, S=ms, F_a_Kmax=f,
-                     rapporto=round(ms / mk, 2) if mk else None)
+                     rapporto=round(ms / mk, 2) if mk else None, nota="K non regge nemmeno 4" if not mk else "")
     print("ordine", seme, ris[seme], flush=True)
 json.dump(ris, open(f"{D}/riassunto.json", "w"), indent=1)
 print("FINE", ris, flush=True)
