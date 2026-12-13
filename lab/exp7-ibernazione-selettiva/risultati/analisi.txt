@@ -1,0 +1,12 @@
+cond   W n | RAM MiB prima delle sonde / attesa intera | ritorno s med/max | tsserver ms med | agente pezzi min / ritardo max ms | anteprima a metà ms med | modifica vista | CPU s
+N     12 10 |  833.7 /  817.4 | 0.208 / 0.234 |    19 |  24 /   507 |     14 | 10/10 |  1.61
+S     12 20 |  219.2 /  310.2 | 0.235 / 0.256 |    24 |  24 /   514 |    104 | 20/20 |  1.56
+H     12 20 |  214.0 /  273.2 | 0.233 / 0.268 |    24 |  24 /   515 |   4556 | 20/20 |  1.86
+N     60 10 |  802.4 /  796.6 | 0.214 / 0.229 |    19 | 120 /   505 |     15 | 10/10 |  2.01
+S     60 20 |  356.2 /  400.9 | 0.232 / 0.265 |    20 | 120 /   513 |     82 | 20/20 |  2.46
+H     60 20 |  198.3 /  210.8 | 0.235 / 0.263 |    22 | 120 /   512 |  28566 | 20/20 |  2.04
+
+Regole (PIANO.md, piano corretto):
+  W=12: H tiene 0.6% di N in meno di S [IC95 0.4..0.8] (serve >= 5%); agente ok: True; modifica vista: True; ritorno mediana -0.002 s (max +0.1)
+  W=60: H tiene 19.7% di N in meno di S [IC95 18.8..20.6] (serve >= 5%); agente ok: True; modifica vista: True; ritorno mediana +0.003 s (max +0.1)
+  -> verdetto a 60 s: VALE

@@ -1,0 +1,17 @@
+cond W   n | RAM prudente prima sonde / intera | ritorno mediana / p95 / max s | tsserver ms mediana / max | pezzi min | ritardo max ms | anteprima a metà ms mediana / max | modifica vista
+N     12 10 |  833.7 /  817.5 | 0.208 / 0.234 / 0.234 |    19 /    22 |  24 |   507 |     14 /     16 | 10/10
+S     12 20 |  219.6 /  333.5 | 0.235 / 0.256 / 0.256 |    24 /    32 |  24 |   514 |    104 /    137 | 20/20
+H     12 20 |  214.5 /  292.1 | 0.233 / 0.268 / 0.268 |    24 /    28 |  24 |   515 |   4556 /   4621 | 20/20
+N     60 10 |  802.3 /  796.5 | 0.214 / 0.229 / 0.229 |    19 /    21 | 120 |   505 |     15 /     16 | 10/10
+S     60 20 |  357.5 /  405.3 | 0.232 / 0.265 / 0.265 |    20 /    26 | 120 |   513 |     82 /    102 | 20/20
+H     60 20 |  198.4 /  213.9 | 0.235 / 0.263 / 0.263 |    22 /    25 | 120 |   512 |  28566 /  28600 | 20/20
+
+W=12: N 833.7 MiB; memoria anonima del contorno prima dello swap 635.9 MiB, il resto (agente e kernel) 197.8 MiB
+  S - H = 0.61% di N, p (permutazione) = 0.0000, coppie a caso 2,5-97,5%: -0.0 .. 1.4
+  S: RAM 219.6 MiB, -73.7% di N, contorno liberato 96.6%
+  H: RAM 214.5 MiB, -74.3% di N, contorno liberato 97.4%
+
+W=60: N 802.3 MiB; memoria anonima del contorno prima dello swap 638.2 MiB, il resto (agente e kernel) 164.1 MiB
+  S - H = 19.84% di N, p (permutazione) = 0.0000, coppie a caso 2,5-97,5%: 17.8 .. 24.2
+  S: RAM 357.5 MiB, -55.4% di N, contorno liberato 69.7%
+  H: RAM 198.4 MiB, -75.3% di N, contorno liberato 94.6%
