@@ -7,7 +7,7 @@ Deciso da Claude, da rivedere. Dati in `risultati/` (100 prove, nessuna fallita)
 - `script/analisi2.py`: indipendente, con media pesata sul tempo, swap cache contata e test di permutazione;
 - `script/analisi.awk`: controllo aritmetico.
 
-## In breve
+## In breve (prima tornata: superata, vedi "Seconda tornata" in fondo)
 
 Dentro la sandbox ci sono tre cose:
 - l'agente finto, vivo: 150 MiB di memoria, legge lo stream del modello;
@@ -30,7 +30,7 @@ Risultati con attesa di 60 s:
 | Modifica fatta durante l'attesa vista dopo | 10/10 | 20/20 | **20/20** |
 | Richiesta all'anteprima a metà attesa | 15 ms | 82 ms | **28,6 s** (aspetta lo scongelamento) |
 
-- **Regola fissata prima: H VALE.**
+- **Regola fissata prima: H VALE contro uno swap fatto una volta sola.** Contro uno swap ripetuto il vantaggio in RAM sparisce (seconda tornata).
   - H tiene il 19,7% di N in meno di S, cioè 158 MiB per sandbox.
   - L'intervallo di confidenza al 95% va da 18,8 a 20,6%; la soglia era il 5%.
   - L'agente non perde nulla e il ritorno è uguale (+0,003 s).
@@ -97,12 +97,12 @@ Il revisore ha trovato quattro problemi:
 4. Alcune frasi esageravano: "a 12 s niente", "cresce con l'attesa", "stile ScaleOps".
 
 Prove aggiunte (dati in `risultati/seconda/`, `risultati/senza_modifica/`, `risultati/parallela/`; calcolo in `script/analisi_b.py`, uscite in `risultati/analisi_b.txt` e `risultati/analisi_senza_modifica.txt`):
-- **S2**: swap ripetuto ogni 5 s, con svuotamento ogni volta (11 giri). È lo swap migliore che si possa fare senza congelare.
+- **S2**: swap ripetuto ogni 5 s, con svuotamento ogni volta (11 giri). Uno swap più furbo, fatto solo dopo i momenti in cui le pagine risalgono, potrebbe avere quasi la stessa RAM con meno CPU. Non l'ho provato.
 - **H-tardi e S-tardi**: nessun preavviso; si scongela e si rilegge quando lo stream finisce.
 - **H-tardi senza modifica e S-tardi senza modifica**: come sopra, ma nessun file viene modificato durante l'attesa.
 - **H-tardi-p**: rilettura in parallelo, 8 thread.
 
-| Condizione | RAM in attesa (fino a W−1,5 s) | CPU per prova | Swap letto + scritto per prova | Ritorno mediana / p95 |
+| Condizione | RAM in attesa (fino a W−1,5 s) | CPU per prova | Swap letto + scritto per prova | Ritorno mediana / max |
 |---|---|---|---|---|
 | N | 787 MiB | 1,95 s | 0 | 0,22 / 0,24 s |
 | S (swap una volta) | 394 MiB | 2,46 s | 1,2 GiB | 0,23 / 0,27 s |
@@ -111,20 +111,24 @@ Prove aggiunte (dati in `risultati/seconda/`, `risultati/senza_modifica/`, `risu
 | H-tardi (senza preavviso) | 196 MiB | 1,99 s | 1,2 GiB | 0,77 / 0,95 s |
 | H-tardi senza modifica | 196 MiB | 1,66 s | 1,2 GiB | 0,44 / 0,55 s |
 | S-tardi senza modifica | 395 MiB | 2,12 s | 1,2 GiB | 0,19 / 0,22 s |
-| H-tardi-p (in parallelo, 3 prove) | 196 MiB | 1,82 s | 1,2 GiB | 0,82 / 0,88 s |
+| H-tardi-p (in parallelo, solo 3 prove: indicativo) | 196 MiB | 1,82 s | 1,2 GiB | 0,82 / 0,88 s |
 
 Cosa dicono:
 - **Il revisore aveva ragione sulla RAM.** Contro lo swap ripetuto, H tiene solo 16 MiB in meno, cioè 2% di N. Il vantaggio di 158 MiB era contro uno swap fatto male.
-- **H fa lo stesso lavoro con meno CPU e meno disco.** Per una sandbox, in un minuto di attesa, S2 spende in più:
-  - 1,5 s di CPU, cioè il 2,4% di un core per ogni sandbox in attesa;
-  - circa 600 MiB di letture e scritture sul disco, perché le pagine salgono e scendono di continuo.
-
-  Calcolo, non misurato su molte sandbox: con 500 sandbox in attesa su un server sono circa 12 core e 4,6 GiB al secondo di disco (566 MiB × 500 / 60 s) solo per tenerle giù. Un disco non regge, quindi nella realtà lo swap ripetuto non arriva a quella RAM: con molte sandbox il vantaggio di H in RAM tornerebbe a crescere. Non l'ho misurato. È il motivo per cui conviene congelare.
+- **H fa lo stesso lavoro con meno CPU e meno disco, ma meno di quanto avevo scritto prima.**
+  - In un minuto di attesa S2 spende in più 1,5 s di CPU (quasi tutta del container, solo 0,24 s dell'host) e circa 570 MiB di swap: 435 MiB letti e 131 scritti.
+  - Gran parte di questo costo arriva in due momenti:
+    - tra 5 e 20 s, quando Node fa pulizia della memoria e riporta su le pagine;
+    - quando un file viene modificato.
+  - A riposo, tra 37 e 55 s, la differenza è circa la metà.
+  - Calcolo per 500 sandbox in attesa, non misurato (revisore): tra 6 e 12 core e tra 0,5 e 4,6 GiB al secondo di disco. Il valore dipende da quante attese iniziano al minuto, non da quanto durano. Se un disco regga o no non l'ho verificato.
+  - Le due tornate hanno N diversi di 16 MiB, ma il confronto nella stessa tornata (S2 contro H-tardi) dà lo stesso divario: 15,6 MiB.
 - **Il ritorno senza preavviso è il punto debole.**
   - Senza preavviso H torna in 0,77 s di mediana, sopra la soglia di 500 ms.
-  - Circa metà del ritardo viene dal file modificato durante l'attesa: tsserver lo rielabora solo allo scongelamento. Senza modifica si scende a 0,44 s di mediana e 0,55 s di p95; S senza modifica torna in 0,19 s.
-  - Il resto è tsserver che riprende le sue pagine: la prima risposta dopo lo scongelamento prende circa 300 ms, contro 50 ms con S.
-  - La rilettura in parallelo non aiuta (0,82 s), quindi il collo di bottiglia non è il disco.
+  - Circa 0,32 s del ritardo vengono dal file modificato durante l'attesa, ma 0,11 s li paga anche S. La parte propria di H è circa 0,21 s: tsserver rielabora la modifica solo allo scongelamento.
+  - Senza modifica si scende a 0,44 s di mediana e 0,55 s al massimo. S senza modifica torna in 0,19 s.
+  - Il resto è tsserver: la prima risposta dopo lo scongelamento prende circa 300 ms, contro 50 ms con S. Probabilmente sono le sue pagine che tornano dal disco, ma potrebbe essere anche lavoro accumulato: non l'ho separato.
+  - La rilettura in parallelo (solo 3 prove) finisce prima, ma tsserver risponde più lento (564 contro 459 ms). Quello che conta non è rileggere tutto in fretta, ma i singoli recuperi di pagine che tsserver aspetta. Sono anche loro accessi al disco.
   - Con 1,5 s di preavviso H torna in 0,24 s.
 - **Agente:**
   - la memoria dell'agente resta intatta in tutte le prove (RssAnon 165 MiB uguale a N);
@@ -133,8 +137,24 @@ Cosa dicono:
   - RssFile scende da 39 a 12 MiB con S, S2 e H. È page cache dei file condivisi con il contorno: l'agente la riprende quando serve. L'effetto sulla velocità dell'agente non è misurato oltre a questo.
 
 Cosa vuol dire per il prodotto (deciso da Claude, da rivedere):
-- Con l'agente dentro la sandbox, il valore di congelare il contorno non è "più RAM liberata". È **la stessa RAM dello swap migliore, con molto meno CPU e disco**, quindi regge quando le sandbox sono tante.
+- Con l'agente dentro la sandbox, il valore di congelare il contorno non è "più RAM liberata". È **la stessa RAM di uno swap ripetuto, con meno CPU e meno disco**, soprattutto quando le attese iniziano spesso. Se regga meglio con molte sandbox va misurato.
 - Due cose da costruire per tornare sotto i 500 ms senza preavviso:
   - **scongelare quando lo stream del modello inizia a scrivere una chiamata a uno strumento.** Gli argomenti di una chiamata (per esempio una modifica a un file) arrivano in più di un secondo. Quanto durino davvero non l'ho verificato.
   - **non congelare finché il language server sta ancora lavorando** su una modifica appena fatta.
 - Da misurare dopo: molte sandbox insieme sullo stesso server, per vedere CPU e disco di S2 contro H dal vero.
+
+## Terza revisione esterna (sulla seconda tornata)
+
+- Il revisore ha rifatto la tabella con un metodo suo (media a gradini): i numeri coincidono.
+- Si confermano tre cose:
+  - la RAM di H è pari a quella dello swap ripetuto;
+  - il ritorno è lento senza preavviso;
+  - l'agente resta intatto.
+- Correzioni applicate:
+  - il costo di S2 diviso in "inizio attesa" e "a riposo", con il calcolo per 500 sandbox come intervallo;
+  - tolto "un disco non regge" e "S2 è lo swap migliore";
+  - "max" al posto di "p95";
+  - "3 prove" accanto a H-tardi-p;
+  - la frase sul disco come collo di bottiglia;
+  - l'avviso sulle sezioni superate.
+- Verdetto del revisore: **in parte**. Il vantaggio in CPU e disco esiste, ma è più piccolo di come era scritto. Ora il testo lo dice.
