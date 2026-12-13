@@ -95,3 +95,26 @@ Correzioni accettate:
 9. **Anteprima:** le richieste durante l'attesa passano da `sveglia(sandbox)` e poi dallo scaricamento, uguale in tutte le condizioni (in N e K la sveglia non fa niente).
 
 Non accettata: niente. Un limite resta dichiarato: `force_empty` toglie anche page cache condivisa che le sandbox attive stanno usando. È un costo vero di F e S e si misura (pgmajfault, letture dal disco).
+
+## Scostamenti dopo il collaudo (deciso da Claude, da rivedere)
+- **L = 1 GiB invece di 3 GiB.** Al collaudo, sotto pressione ogni sandbox occupa circa 200 MiB e non 350: con 3 GiB la griglia andrebbe oltre 48 sandbox, più di quanto regge la CPU della macchina. Conta il rapporto tra condizioni, non il valore assoluto.
+- **N senza swap** (`memsw = L`): è il "niente" vero; oltre la RAM i processi vengono uccisi e si conta come errore.
+- Il limite vale già durante l'avvio; in F e S ogni sandbox si addormenta appena scaldata.
+- Durata 300 s (compressi 3x) + 60 s di assestamento non contati.
+- La lista dei file si cattura per ogni container: i nomi dei pezzi delle dipendenze di Vite cambiano da un container all'altro (al collaudo questo dava richieste fallite in tutte le condizioni).
+- `failcnt` non è un errore (sotto pressione lo tocca anche K per lavorare); sono errori i processi uccisi per memoria.
+- Corretto `segmenti.py`: il tipo di strumento si perdeva (quasi tutti i lavori risultavano "read").
+
+## Seconda revisione esterna (del codice del banco) e correzioni
+Accettate tutte, perché i difetti sono veri e li ho verificati sul codice:
+1. Dopo un'anteprima il banco riaddormentava la sandbox anche se la sveglia dell'attesa era già passata: ora si riaddormenta solo se la sveglia è ancora futura.
+2. Una sveglia non fermava lo svuotamento già partito: ora il pageout va a pezzi e controlla la sveglia tra un pezzo e l'altro, lo svuotamento gira in un processo figlio che si interrompe con un segnale, e la rilettura parte solo quando il dormi si è fermato.
+3. Con il passo 4 la soglia 1,3 diventava 1,5: si rifinisce a passo 1 sopra l'ultimo punto che regge (migliore dei due K, F e S); F vale se regge almeno ceil(1,3 x Kmax).
+4. La soglia ora viene da **Nlib a 4** (nessun limite), perché N a 4 lavora già sotto pressione. N a 4 si misura comunque e si confronta.
+5. I lavori previsti e mai finiti contano come errori.
+6. Le uccisioni per memoria si sommano anche dai cgroup dei container e da Docker.
+7. Pochi campioni di anteprima: con meno di 100 la regola usa il massimo. Dichiarato.
+8. Con meno di 200 lavori la regola usa il p95, la soglia sempre il p99 di Nlib a 4. Dichiarato.
+9. fenvixd ora è un processo a sé, su socket unix, usato da tutte le condizioni (in N e K non fa niente): stesso costo di chiamata per tutti.
+10. Il punto decisivo si rifà a 1x (F a ceil(1,3 x Kmax), K a Kmax).
+11. `segmenti.py`: il tempo tra due chiamate consecutive non si aggiunge al lavoro. Vale per tutte le condizioni; lasciato così e dichiarato.
