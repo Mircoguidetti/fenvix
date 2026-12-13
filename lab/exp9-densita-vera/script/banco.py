@@ -319,7 +319,12 @@ def main():
         for _ in range(2):  # riscaldamento: due giri completi
             lavoro(sb, "bash", 0, None, None)
         fx.dormi(sb["nome"])
-    assert len({len(sb["urls"]) for sb in sbs}) == 1, "liste di file diverse tra le sandbox"
+    if len({len(sb["urls"]) for sb in sbs}) != 1:  # come un avvio fallito: si registra, non uccide la misura
+        json.dump(dict(versione=VERSIONE, seme=SEME, cond=COND, K=K, errore_avvio="liste di file diverse tra le sandbox",
+                       oom=leggi(f"{m}/memory.oom_control")), open(OUT, "w"))
+        srv.kill()
+        sh("docker ps -aq --filter name=fx | xargs -r docker rm -f >/dev/null", check=False)
+        return
     URLS = sbs[0]["urls"]
     SRC = [u for u in URLS if "/src/" in u and u.endswith((".tsx", ".ts"))]
     ECCEZIONI.clear()  # da qui solo le eccezioni della misura, non quelle dell'avvio
@@ -355,12 +360,12 @@ def main():
     ris["oom_figli"] = sum(oom_figlio(sb) for sb in sbs)
     ris["oom_docker"] = sum(sh(f"docker inspect -f '{{{{.State.OOMKilled}}}}' {sb['nome']}", check=False).strip() == "true"
                             for sb in sbs)
+    for sb in sbs:  # prima si sveglia (in F una sandbox può essere ancora congelata), poi si leggono i log
+        fx.sveglia(sb["nome"])
     ris["vite_errori"] = {}
     for sb in sbs:
         log = sh(f"docker exec {sb['nome']} cat /tmp/vite.log", check=False)
         ris["vite_errori"][sb["nome"]] = sum(1 for l in log.split("\n") if "rror" in l)
-    for sb in sbs:
-        fx.sveglia(sb["nome"])
     srv.kill()
     sh("docker ps -aq --filter name=fx | xargs -r docker rm -f >/dev/null", check=False)
     with open(OUT + ".tmp", "w") as h:  # scrittura atomica
