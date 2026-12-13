@@ -1,0 +1,870 @@
+URL: https://climate.ec.europa.eu/eu-action/fluorinated-greenhouse-gases/faq_en
+Scaricata: 2026-12-13 21:38 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+FAQ - Fluorinated Greenhouse Gases – Climate Action
+Skip to main content
+en
+Select your language
+Close
+bg
+български
+es
+español
+cs
+čeština
+da
+dansk
+de
+Deutsch
+et
+eesti
+el
+ελληνικά
+en
+English
+fr
+français
+ga
+Gaeilge
+hr
+hrvatski
+it
+italiano
+lv
+latviešu
+lt
+lietuvių
+hu
+magyar
+mt
+Malti
+nl
+Nederlands
+pl
+polski
+pt
+português
+ro
+română
+sk
+slovenčina
+sl
+slovenščina
+fi
+suomi
+sv
+svenska
+Search
+Search
+Climate Action
+Menu
+Close
+Menu
+Back
+Previous items
+Next items
+Home
+About us
+What we do
+Our Director General
+See all
+Climate change explained
+Causes of climate change
+Consequences of climate change
+See all
+Areas of action
+European Climate Law
+Climate strategies & targets
+What is the European Green Deal?
+Clean Industrial Deal
+EU competences in the field of climate action
+Climate disinformation
+Carbon markets
+Effort Sharing: Member States' emission targets
+Transport decarbonisation
+Industrial Carbon Management
+Carbon Removals and Carbon Farming
+Land use sector
+Fluorinated greenhouse gases
+Ozone layer
+Adaptation and resilience to climate change
+Climate and nature
+EU funding for climate action
+Research and innovation for climate action
+International action on climate change
+Local and regional climate action
+EU Covenant of Mayors
+European Climate Pact
+See all
+Citizens & stakeholders
+Events
+Publications
+Consultations
+Funding opportunities
+EU Day for the Victims of the Global Climate Crisis
+Emission Impossible
+European Climate Pact
+Covenant of Mayors - Europe
+Citizen support for climate action
+Youth & climate
+Quiz
+See all
+News & other reads
+News
+Newsletters
+Stories
+5 things you should know
+See all
+Home
+…
+Areas of action
+Fluorinated greenhouse gases
+FAQ
+FAQ
+Find answers to common questions about fluorinated greenhouse gases (F-gases), their impact, and EU regulations. This section provides essential information for businesses and stakeholders on compliance, reporting, and environmental benefits.
+Page contents
+Page contents
+F-gases and the EU F-gas Regulation
+What are F-gases in bulk?
+In the context of the F-gas Portal, bulk gases refer to fluorinated gases that are stored in containers and cylinders, as opposed to being pre-charged in equipment, such as refrigerators, air-conditioning (incl. in automotives), heat pumps, or other products.
+How do F-gases contribute to climate change?
+F-gases
+contribute to climate change
+by trapping heat in the Earth's atmosphere. Their global warming potential (GWP) is often thousands of times higher than the one of carbon dioxide (CO
+2
+).
+What is the Global Warming Potential (GWP) of F-gases?
+GWP measures the impact of greenhouse gases relative to carbon dioxide (CO
+2
+) over 100 years. For example, SF
+6
+has a GWP of around 24 300, meaning it is 24 300 times more effective at trapping heat than CO
+2
+.
+How does the EU regulate F-gases?
+The
+EU regulates the use of F-gases through
+the
+F-gas Regulation (EU) 2024/573
+, which includes measures such as:
+a quota system to limit the amount of HFCs placed on the EU market
+leakage prevention systems
+certification and training
+proper recovery and disposal of F-gases
+What measures are in place to prevent F-gas emissions?
+Measures include
+regular leak checks, proper maintenance and servicing of equipment, recovery and destruction of F-gases at the end of the equipment's life, and stricter rules to prevent emissions during transportation and disposal.
+How has the EU reduced F-gas emissions?
+The EU has implemented the 2024 F-gas Regulation and its successor, which
+have significantly reduced F-gas emissions
+through a quota system, equipment bans, leakage prevention, and promoting greener alternatives.
+What are the environmental benefits of reducing F-gas emissions?
+Reducing F-gas emissions lowers their overall greenhouse gas impact, contributing to climate change mitigation. The transition to low-GWP alternatives and improved handling practices reduces the presence of these potent gases in the atmosphere​​​​ and, therefore, limits their climate impact.
+What are fluorinated greenhouse gases (F-gases)?
+Fluorinated greenhouse gases (F-gases)
+are human-made gases that trap heat in the atmosphere, significantly contributing to global warming. They include hydrofluorocarbons (HFCs), perfluorocarbons (PFCs), and sulphur hexafluoride (SF
+6
+), and nitrogen trifluoride (NF
+3
+). HFCs represent around 90% of all F-gases.
+What are hydrofluorocarbons?
+Hydrofluorocarbons (HFCs) are synthetic gases used in refrigeration, air conditioning, and other applications. They are potent F-gases that highly contribute to global warming, which is why they are being phased out gradually and eliminated in the EU via the EU F-gas Regulation’. Meanwhile, a global phase-down of HFCs is also occurring under the international agreement of the
+Kigali Amendment to the Montreal Protocol
+.
+Where are F-gases commonly used?
+F-gases
+have several uses
+, mostly  used in:
+refrigeration
+air conditioning
+heat pumps
+insulation
+fire protection
+power lines
+medical equipment
+aerosol propellants
+and various other industrial processes
+Today, it is often possible to mitigate climate warming by replacing F-gases with other F-gases with a significantly lower climate impact or with alternatives that are not F-gases.
+Registration in the F-gas Portal
+Who needs to register in the F-gas Portal?
+Entities that need to register in the
+F-gas Portal
+include:
+Importers
+Exporters
+Producers of bulk F-gases
+Importers and exporters of F-gases filled in equipment and products
+Companies receiving bulk HFCs for destruction, direct export, or other specific uses
+Managers of import authorisations for HFC-containing equipment​
+What is the process for registering on the F-gas Portal?
+To register in the
+F-gas Portal
+, entities must:
+Create an EU Login account
+Login to the F-gas Portal
+Complete the registration form with the necessary details
+Submit it for review by the European Commission
+The registration form must be kept updated to remain valid​.
+Where can I find the requirements for registering in the F-gas Portal?
+F-gas Registration rules are available under
+Commission Implementing Regulation (EU) 2024/2473
+How do I register as independent auditor?
+Please see our
+Guidelines for auditors on how to register in the F-gas Portal
+. This guide provides step-by-step instructions for auditors on how to register in the F-gas Portal, which is mandatory before they verify reports under Regulation (EU) 2024/573.
+Do you have guidelines on how to register in the F-gas Portal?
+Yes, please find them
+here
+.
+Where can I find the applicable ‘privacy statement’ and ‘security good practice’?
+Both documents are accessible through the starting page of the F-gas Portal. Alternatively, please use the links below:
+Security statement
+Privacy statement
+How long does it take to approve a registration request?
+The Commission aims to process registration requests within 10 working days. However, if the fields are not completed correctly or if the required documentation is incomplete or inaccurate, the procedure may take longer, as the Commission will return the registration request for corrections. At one point, the Commission may reject the registration request.
+Where can I find F-gas portal ID number and/ or my import/ export license?
+Please check whether your company's registration in the
+F-gas Portal
+is VALID. As soon as the status of your company’s registration in the F-gas Portal is VALID, you will be able to see the F-gas Portal ID number in the PROFILE menu, section "Organisation Details." For a PDF confirmation, please click on ‘import/ export license’ in the top right corner.
+If the status is REQUESTED, it means we will process your registration as soon as possible (in the order received), and if all information is complete and accurate, we will validate it. In case of discrepancies, incomplete information and/or if additional information is required, we will return the registration request to the registered account manager in the F-gas Portal with a corresponding comment. Even though the account manager will receive an email notification, we recommend checking the F-gas Portal regularly.
+If the status is DRAFT, the registration still needs to be completed by the undertaking and then submitted to us (click SUBMIT in the lower right corner).
+The status REVISION means that we have already returned the registration to the account manager because some information is missing, fields are not correctly filled in, and/or additional information is required. The account manager should follow our comment in the F-gas Portal and then click SUBMIT in the lower right corner. We will review the registration request as quickly as possible.
+I need to establish the required 2-Factor-Authentication. How can I do it?
+Please consult the following tutorial:
+EU Login Tutorial (europa.eu)
+For any issues regarding your EU login consult the
+EU Login FAQ page
+. In case you couldn’t find an answer
+EU-LOGIN-EXTERNAL-SUPPORT
+ec
+[dot]
+europa
+[dot]
+eu
+(subject: EU%20Login%20-%20DG%20CLIMA%20registries)
+(please contact the responsible EU login helpdesk)
+.
+I cannot log into the F-gas Portal anymore. Why?
+Please ensure that you login with the email address you had registered in the F-gas Portal. For any issues with your EU login please consult the following
+EU Login FAQ
+In case you couldn’t find an answer
+EU-LOGIN-EXTERNAL-SUPPORT
+ec
+[dot]
+europa
+[dot]
+eu
+(subject: EU%20Login%20-%20DG%20CLIMA%20registries)
+(please contact the responsible EU login helpdesk)
+.
+How do I change the main contact of my undertaking?
+First of all, if the new main contact is not yet a named user in the registration, the current main contact must add them. They will need an EU Login account to be able to access the F-gas Portal.
+The new main contact should then log in to the F-gas Portal and download a new registration form statement. The person logged in performing this action will be named on it as the contact person for the undertaking. Once the registration form statement has been signed and dated by a legal representative of the undertaking, the new main contact should upload it before re-submitting the registration. It is essential that this action is performed by the same person since whoever uploads the registration form statement is indicated as the main contact in the list of users.
+Our account manager has left the company. What can we do to access our registration?
+Please provide us with the details of the new main contact by email to
+CLIMA-HFC-Registry
+ec
+[dot]
+europa
+[dot]
+eu
+(CLIMA-HFC-Registry[at]ec[dot]europa[dot]eu)
+and we will add them as a user. then follow the instructions in the previous question. The main contact can also add additional users who may need to access the registration if necessary.
+Why do I have to submit a financial ID form? Why does the Commission need my bank details?
+Since the entering into force of
+Commission Implementing Regulation (EU) 2019/661 of 25 April 2019 ensuring the smooth functioning of the electronic registry for quotas for placing hydrofluorocarbons on the market
+,
+undertakings registering in the F-gas Portal are obliged to submit a financial identification form along with the registration statement. The financial identification form is a part of the verification of the legal existence of the organisation requesting registration to ensure the integrity of the information provided. There will be no further use of the data.
+How do I change my EU only representative?
+Please email us at
+CLIMA-HFC-REGISTRY
+ec
+[dot]
+europa
+[dot]
+eu
+(CLIMA-HFC-REGISTRY[at]ec[dot]europa[dot]eu)
+providing the contact details, including an e-mail address of the main contact. We will then add them as a user to the registration, so that they can update it.
+I don’t have an EORI number and I need one to register. How do I get one?
+You can find more information on this
+dedicated document
+, which explores the national implementation of EORI.
+My company has changed its name. How can I update my registration? I am not able to modify the ‘organisation name’ field.
+Please email us at
+CLIMA-HFC-REGISTRY
+ec
+[dot]
+europa
+[dot]
+eu
+(CLIMA-HFC-REGISTRY[at]ec[dot]europa[dot]eu)
+providing an official extract from the national trade register in support of the name change. We will then modify the name for you and put the registration into revision, so that you can provide a new registration form statement and financial ID form.
+Why does it say 'not applicable' in the 'my quotas' section?
+Only companies that have indicated that they are importers/producers of bulk HFCs in their business specifications have access to this section.
+Where can I find more information about the verification of my auditor request
+The available information on reporting and verification under the F-gas Regulation (Regulation (EU) 2024/573), including manuals and frequently asked questions, are currently being updated and will be available soon under the
+Data Repository (BDR) for F-gases'
+Help section
+.”
+Verification and reporting
+What are the reporting obligations?
+Reporting is required annually by 31 March if, in the preceding calendar year, an undertaking produced, imported, exported, destroyed, used as feedstock, placed on the market, reclaimed, received quota exempted HFCs or HFCs for producing metered-dose inhalers, or held quota for HFCs.
+In general, reporting concerns F-gases in bulk and pre-charged in equipment/products.
+The reporting requirement applies as of certain thresholds, which differ based on the type of activity. For more information, please consult table below.
+To consult the full legal requirements, please refer to Article 26 and Annex VIII to
+Regulation (EU) 2024/573
+.
+In some cases, undertakings may also be required to have their report verified by an independent auditor. Please see the next question and answer for further details.
+Overview of reporting obligations:
+For guidance only. Regulation (EU) 2024/573 prevails.
+(tCO₂e = tonne of carbon dioxide equivalent)
+Activity in the preceding year
+Threshold triggering reporting
+Production, import or export of F-gases
+HFCs: any amount
+Other F-gases: >1 metric tonne or ≥100 tCO
+2
+e
+Undertakings who were allocated quota
+or
+received a quota transfer
+and
+did not place any HFCs on the market
+NIL report required
+Destruction of F-gases
+HFCs: any amount
+Other F-gases: >1 metric tonne or ≥100 tCO
+2
+e
+Use of F-gases as feedstock
+F-gases listed
+in Annex I
+(which includes HFCs, PFCs and other (per)fluorinated compounds and fluorinated nitriles): ≥1 000 tCO
+2
+e
+Placed pre-charged equipment/products on the EU market
+HFCs: ≥10 tCO
+2
+e
+Other F-gases: ≥100 tCO
+2
+e
+Receipt of quota-exempt HFCs as referred to in Article 16(2) of the F-gas Regulation
+HFCs: any amount
+Uses exempted under Article 16(2) and for producing metered-dose inhalers for the delivery of pharmaceutical ingredients
+HFCs: any amount
+Receipt of HFCs for metered-dose inhaler production (manufacturers of metered-dose inhalers)
+HFCs: any amount
+Reclamation of F-gases
+F-gases: >1 metric tonne or ≥100 tCO
+2
+e
+What are the verification obligations?
+If an undertaking placed 1 000 t CO
+2
+e or more of HFCs (in bulk, pre-charged in equipment/ products) on the EU market in the preceding year, it must – in addition to its annual data report – submit a verification report by 30 April via the reporting tool.
+Verification only concerns HFCs, no other F-gases.
+Overview of verification obligations:
+For guidance only. Regulation (EU) 2024/573 prevails.
+(tCO
+2
+e = tonne of carbon dioxide equivalent)
+Bulk HFCs placed on the EU market
+HFCs pre-charged in equipment/ products placed on the EU market
+Legal basis
+Art. 26(8)
+Art 19(3) / Art 26(7)
+Threshold for obligatory verification
+≥1 000 t CO
+2
+e
+≥10 t CO
+2
+e of HFCs*
+Threshold for obligatory reporting on verification results
+≥1 000 t CO
+2
+e
+≥1 000 t CO
+2
+e
+Due date
+30 April
+30 April
+Objective of verification
+Confirmation of veracity of undertaking’s report pursuant to Art. 26(1) of the F-gas Regulation
+Confirmation of
+veracity of company’s report pursuant to Art. 26(4) of the F-gas Regulation
+declaration(s) of conformity (DoC) pursuant to Art.19(2) on how HFCs in imported pre-charged products/equipment are accounted for under the quota system
+accuracy of documentation pursuant to Art. 19(2)
+* For placing on the market HFCs pre-charged in equipment/products in the range of 10–999 t CO
+2
+e, reports must be verified by an independent auditor (Art. 19, Reg. (EU) 2024/573). Upload in the reporting tool is optional but recommended. If not uploaded, the verification report, supporting documents and declarations of conformity must be kept for at least 5 years and made available to the Commission or national competent authorities on request.
+What is the annual timeline for reporting and verification?
+Time
+Event
+Usually around
+mid-February
+Reporting tool opens → Invitation email is sent to undertakings registered in the F-gas Portal
+31 March
+Deadline
+for submitting the
+report
+for the preceding calendar year
+30 April
+Deadline
+for submitting the
+verification
+outcomes
+(if required)
+Where can I find more information about reporting and verification?
+The legal basis is Article 26 and Annex IX to
+Regulation (EU) 2024/573
+as well as the
+Reporting Implementing Act
+.
+Furthermore,
+user manuals and frequently asked questions on reporting/verification
+are available to assist undertakings and auditors.
+The
+guidance on the verification by independent auditors
+describes the scope and methodology of both bulk and equipment/products verification including how verification outcomes must be submitted.
+For a brief overview, please refer to the
+presentations from the reporting and verification webinar.
+What role do independent auditors play?
+Independent auditors verify the accuracy of companies' annual reports on HFC activities. They must be accredited pursuant to Directive 2003/87/EC or accredited to verify financial statements in accordance with the legislation of the Member State concerned. Furthermore, they must have a valid registration as auditors in the F-gas Portal.
+How to register in the F-gas Portal as an independent auditor?
+Please see our
+guidelines for auditors on how to register in the F-gas Portal
+. This guide provides step-by-step instructions for auditors on how to register in the F-gas Portal, which is mandatory before they verify reports under Regulation (EU) 2024/573.
+How can undertakings and auditors access the reporting tool (BDR)?
+The reporting tool, officially known as Business Data Repository (BDR), can be accessed by companies through their registration in the
+F-gas Portal
+by clicking on the orange button “Reporting”, located in the upper right corner.
+Verification also takes place in the same reporting tool and auditors should access undertakings’ reports, which have been assigned to them for verification, directly through the reporting tool. They cannot access the tool via the F-gas Portal. Please consult the
+guidance on the verification by independent auditors
+for more details.
+Under which circumstances should an undertaking submit a corrected data report in the BDR?
+An undertaking should submit a corrected data report in the BDR if the verification identifies material errors in the reported data that prevent the auditor from providing reasonable assurance. If the data are corrected, the verification opinion will refer to the corrected submission; if they are not corrected, the auditor cannot provide reasonable assurance for the affected parts of the report.
+Quota
+What is the HFC quota system?
+The
+HFC quota system
+limits the amount of HFCs that can be placed on the EU market each year, gradually reducing this amount until it reaches zero by 2050.
+What do I need quota for?
+Quota is required for placing HFCs in bulk on the EU market.
+How can I obtain quota?
+Quota can be obtained
+By submitting a declaration for quota needs to the European Commission through the F-gas Portal which is possible at least every three years (next time by 1 April 2027). The exact dates will be published on the message board of the F-gas Portal in advance. Note that only producers and importers with at least 3 years of experience in trading chemicals or servicing relevant equipment may submit a quota declaration and receive quota based on a quota declaration.
+By acquiring them from a quota holder with a reference value. The matchmaking tool in the F-gas Portal can help to contact them.
+Incumbent market players may receive quotas based on historical placings on the market.
+What are the conditions for receiving quota allocation?
+Quota allocation is limited to producers or importers with an establishment in the EU, or those with an only representative with an establishment within the Union that assumes the full responsibility for compliance with this Regulation and Title II of
+Regulation (EC) No 1907/2006
+. ‘Establishment within the Union’ means, in relation to a natural person, for that person to have his or her habitual residence in the Union and, in relation to a legal person, for that person to have a permanent business establishment as referred to in Article 5, point (32), of
+Regulation (EU) No 952/2013
+in the Union;
+Producers and importers with at least 3 years of experience in trading chemicals or servicing relevant equipment may submit a quota declaration under Article 17(3) of
+Regulation (EU) 2024/573
+or receive a quota based on such a declaration. The Commission may ask for proof.
+Entities with the same beneficial owner are treated as a single undertaking, and only the first registered entity is eligible for a reference value and quota allocation unless otherwise indicated by the owner. Usually, the Commission takes the historical placings on the market of the linked undertakings into account when calculating the reference value of the single undertaking.
+When does the Commission allocate quotas?
+The Commission allocates quotas annually, by 31 December, for the following year.
+How does the Commission determine reference values?
+By 31 October 2024 and at least every three years after that, the Commission calculates reference values for producers and importers of hydrofluorocarbons, who placed HFCs on the market in the last three years. The calculation details are available in Annex VII to
+Regulation (EU) 2024/573
+.
+How does the quota payment work?
+For quotas allocated from 2026 onwards,
+Regulation (EU) 2024/573
+introduces a mandatory price of €3 per tonne of CO
+2
+equivalent. Please consult the FAQ on quota payment for more information.
+How long is quota valid?
+Quota is valid in the calendar year (1 January 1 to 31 December) for which it has been allocated.
+What can I do with my quota?
+You can use your quota to place bulk HFCs on the EU market up to the available amount. You need to have sufficient quota at the time of import. Incumbent quota holders can transfer or authorise their quota to another company, which new entrants cannot. Quota cannot be used for imports of equipment or products.
+How can I authorise a company to use my quota for the import of equipment and products pre-charged with HFCs?
+Quotas can be authorised only through the
+F-gas portal
+. Both the transferring and receiving companies must be registered in the system. When engaging in the sale of quotas it is important to exercise due diligence as a registration in the F-gas Portal does not serve as a guarantee that the company will fulfil its contractual obligations in agreements between private parties.
+If a new entrant acquires quota via a quota transfer can this new entrant authorise this quota?
+No. Only importers or producers for whom a reference value has been determined can do so.
+Quota payment
+What does the Commission in particular advice based on previous quota payment exercises?
+Lessons learned during the payment period last year shows that there is a need to pay particular attention to the following:
+Include the correct payment reference number.
+Do not pay more than the calculated maximum payment amount.
+If you are uncertain whether the full amount will reach the Commission’s bank account due to fees or bank charges, please consult your bank before proceeding with the payment.
+Initiate the payment before the payment deadline. Do not wait until the last day to ensure that it is credited on the Commission’s account before the deadline. This is to take into account
+the Commission’s bank’s (ING Belgium) and general SEPA processing times:
+Payments received by the ING bank after approximately 14:30 CET may only be booked to the Commission’s bank account on the next business day.
+Payments entering the SEPA system after 16:00 CET are generally processed on the following business day. Even if debited from your account on the same date payments may take up to 24 hours to be credited to the Commission’s bank account.
+International transfers may take several days.
+Note, the
+payment deadline refers to the credit date on the Commission’s bank account,not the date on which the payment was initiated.
+No extension of the payment deadline is possible!
+For international payments, use ‘OUR’ as the payment instruction and not ‘SHA’ or ‘BEN’.
+Otherwise, any fees or bank charges charged to the Commission will be deducted from your payment and consequently reduce the amount considered for quota.
+What is the HFC quota payment and when will it apply?
+Regulation (EU) 2024/573
+on fluorinated greenhouse gases (F-gases) establishes a
+quota system for producers and importers placing hydrofluorocarbons (HFCs) on the EU market.
+Every year, the Commission calculates a quota amount for the placing on the market of HFCs and allocates it to each entitled importer and producer registered in the
+F-gas Portal
+. Starting in 2025, and concerning quota for 2026 onwards, importers and producers are required to pay EUR 3 per tonne of CO
+2
+equivalent for their allocated quota – see Article 17(5) of Regulation (EU) 2024/573.
+Who gets the opportunity to pay?
+Each producer and importer of HFCs who is entitled to a quota allocation for the following calendar year – see Article 17(4) and Annex VIII to
+Regulation (EU) 2024/573
+– and wishes to accept the opportunity to receive quota for that year.
+How is the quota payment amount calculated?
+The Commission first calculates the maximum quota allocation that each entitled undertaking may receive, in accordance with Article 17 and Annex VIII to
+Regulation (EU) 2024/573
+. That amount is in tonnes of CO
+2
+equivalent. Since the quota price is EUR 3 per tonne of CO
+2
+equivalent, the quota payment amount that each undertaking will be invited to pay is 3 times their calculated maximum quota allocation.
+Must I have to pay the full calculated payment amount, or can I pay partially or not at all?
+You decide based on the amount of quota that you wish to obtain. Therefore, you may choose to pay:
+the full amount for your calculated maximum quota,
+a partial amount of the calculated maximum quota, or
+nothing at all.
+After the payment deadline, the Commission will allocate your quota for the following calendar year considering the amount you paid by the set deadline. If you pay the full amount, you will get your calculated maximum quota plus a possible top-up. If you pay partially, you will get a quota amount corresponding to one third of the amount you paid – please ensure that the paid amount is divisible by EUR 3, otherwise your allocated quota amount will be rounded down. If you decide not to pay at all, or if you pay after the set deadline, your undertaking will not receive any quota for the following calendar year.
+Which payment method can I use to make the payment?
+The only payment method is by bank transfer. The bank transfer must be made to the Commission’s ING Belgium bank account – the official bank details will be published in the
+F-gas Portal
+.
+How can I prepare for the quota payment?
+Ensure that your undertaking’s registration in the
+F-gas Portal
+is valid and up-to-date, including the contact details, and review it on a regular basis.
+Regularly check the inboxes of the email addresses registered in the F-gas Portal, including the spam folder.
+Before transferring your quota payment to the Commission’s ING Belgium bank account in EUR, please consult your bank to:
+understand the general procedure
+find out the expected duration
+learn about any applicable charges or fees.
+Please note that any charges/fees must be borne by the sender.
+For general information on how the quota is calculated and who is eligible, you can refer to
+Regulation (EU) 2024/573
+, Article 17(4), Article 18 and Annex VIII. Specific
+FAQs on quota
+and information on
+main obligations of importers and producers of bulk HFCs
+are also available.
+My undertaking is entitled to a quota allocation for the next calendar year, but it is located outside the EU, as is our bank. Can we still make the quota payment?
+Yes, but ensure that the payment is initiated in EUR. Payments in other currencies would be converted into EUR, and any differences resulting from exchange rate conversions or bank charges may lead to underpayment and a reduced quota allocation. Payments made in CNY will be rejected and returned to the initiating party.
+Furthermore, choose the payment instruction ‘OUR’ and not ‘SHA’ or ‘BEN’. Otherwise, any fees or bank charges charged to the Commission will be deducted from your payment amount.
+Before transferring your quota payment to the Commission’s ING Belgium bank account in EUR, please consult your bank to:
+understand the general procedure
+find out the expected duration
+learn about any applicable charges or fees.
+My undertaking is entitled to a quota allocation for the next calendar year, but it is located outside the EU. Can our only representative transfer the quota payment?
+Yes. Ensure that the paying party indicates the correct payment reference number of your undertaking located outside the EU in the bank transfer. Otherwise, it won’t be possible to match the payment with your undertaking.
+When will I receive detailed information on my quota and the related payment?
+Undertakings entitled to a quota allocation for the following calendar year will receive the quota and payment details between mid-September and mid-October via the
+F-gas Portal
+. The Commission will inform registered users of these undertakings of the availability of those details.
+I have received an email notification that I can consult information related to my undertaking’s quota payment in the F-gas Portal, but I cannot access the relevant section. Why?
+The undertaking’s registration in the F-gas Portal must be in VALID status for registered users to access the relevant section “My Quotas”. If you have received the notification but are unable to access this section, please check the status of your undertaking’s registration in the F-gas Portal.
+If the registration status is anything other than VALID, this usually means that the registration does not comply with the applicable legal requirements and has been returned by the Commission for further input. Please go to the undertaking’s registration profile in the F-gas Portal and check the reason indicated under ‘Registration History’. Follow the instructions provided there and click SUBMIT to have the registration assessed and, if complete and accurate, re-validated as soon as possible. Please take into account that a first assessment by the Commission may take up to 10 working days.
+Please note that it is the undertaking’s responsibility to ensure that its registration remains VALID, i.e. complies with the applicable legislation, in order to access quota payment information in time to proceed with payment, should it wish to do so.
+Why is my quota lower than in previous years?
+This is due to the progressive phase-down of HFCs under the EU F-gas Regulation. The maximum amount of HFCs that may be placed on the EU market will be reduced to zero by 2050. As a result, the amount of quota available for allocation decreases over time. For more information, please consult
+Annex VII to the F-gas Regulation
+.
+What does “to be determined” in my quota summary for the following year mean?
+“To be determined” in the “allocated quota” column means that the Commission has not yet allocated the quota for the year concerned. The quota allocation of an undertaking depends on how much of its calculated maximum quota the undertaking pays for during the payment period. The final quota allocation will be determined after the payment period has closed and the Commission has calculated and uploaded the quota allocation.
+Companies can view their calculated maximum quota, once available, by clicking on the yellow square in the “quota summary” column.
+Why can the Commission not provide all the necessary information on my quota and the related payment further in advance?
+The calculation of quota and the related payment relies on data reported by undertakings for the previous calendar year. Quota allocations can only be determined once the verification and compliance checks of those data are completed, which typically takes until late summer.
+Which information related to the quota payment will be uploaded in the F-gas Portal?
+Between mid-September and mid-October, the Commission plans to upload the following information to the registration in the
+F-gas Portal
+of each undertaking entitled to a quota allocation for the subsequent year:
+The “calculated maximum quota in tonnes of CO
+2
+equivalent” for the following year that the undertaking would be eligible to have allocated.
+The “calculated maximum payment in EUR” corresponding to that “calculated maximum quota in tonnes of CO
+2
+equivalent” that the undertaking is invited to pay.
+The exact payment period (planned for 4 weeks in September/October).
+Other payment and bank details and instructions.
+Please note that if you are contacted in any other way regarding the payment details than through the F-gas Portal, it is not from the Commission. Please be vigilant.
+Between mid-September and mid-October nothing has been uploaded in my registration in the F-gas Portal regarding quota for the subsequent year while it has been for other undertakings. Why?
+Your undertaking must have been considered by the Commission to not be entitled to a quota allocation for the subsequent year in accordance with Articles 17, 18 and Annex VIII to
+Regulation (EU) 2024/573
+.
+When can I make the quota payment?
+The payment window for the following calendar year will typically remain open for approximately four weeks once the calculated maximum quota has been uploaded in the F-gas Portal (usually between mid-September and mid-October). Undertakings entitled to a quota allocation will be notified of the exact payment period via their
+F-gas Portal
+registration in advance. Please note that if you are contacted in any other way than through the F-gas Portal regarding payment details, it is not from the Commission. Please be vigilant.
+How do I make the quota payment?
+Within a period of approximately 4 weeks, you will have to transfer EUR 3 per tonne of CO
+2
+equivalent for the quota you would like to receive for the following calendar year to the Commission’s ING Belgium bank account, respecting the maximum quota you are entitled to.
+Between mid-September and mid-October, the following information will be uploaded to your registration in the
+F-gas Portal
+(for undertakings entitled to a quota allocation):
+The calculated maximum quota.
+The corresponding maximum payment.
+Your individual payment reference number.
+Bank details and instructions, including the exact dates of the payment period.
+Please ensure that all payment instructions are followed precisely to avoid delays or issues with your quota allocation.
+What should I pay special attention to when making the quota payment?
+Carefully read and follow the information that the Commission will upload to your undertaking’s registration in the
+F-gas Portal
+in September (only if your undertaking is entitled to a quota allocation for the following calendar year).
+Initiate the payment before the payment deadline. Do not wait until the last day to ensure that it is credited on the Commission’s account before the deadline. This is to take into account
+the Commission’s bank’s (ING Belgium) and general SEPA processing times:
+Payments received by the ING bank after approximately 14:30 CET may only be booked to the Commission’s bank account on the next business day.
+Payments entering the SEPA system after 16:00 CET are generally processed on the following business day. Even if debited from your account on the same date payments may take up to 24 hours to be credited to the Commission’s bank account.
+International transfers may take several days.
+Note, the
+payment deadline refers to the credit date on the Commission’s bank account,not the date on which the payment was initiated.
+No extension of the payment deadline is possible!
+Pay in one batch. Splitting the payment into multiple transfers may cause problems with matching all your transfers with your registration in the F-gas Portal.
+Verify that you have correctly indicated your individual payment reference number when making the bank transfer. This number will be provided in the F-gas Portal.
+Do not
+include anything else in the payment reference field.
+If the individual payment reference number is missing or incorrect in the bank transfer, the payment cannot be matched to your undertaking, and you risk not receiving any quota.
+Ensure that:
+The payment instruction is 'OUR' when initiating international transfers. This means that all charges are paid by the sender (i.e. you).
+The payment is made in EUR. The payment you make corresponds exactly to the quota amount you wish to receive, while not exceeding your calculated maximum quota.
+Do not pay more than the calculated maximum payment amount. If you are uncertain whether the full amount will reach the Commission’s bank account due to fees or bank charges, please consult your bank before proceeding with the payment.
+If you pay partially your calculated maximum quota, the amount paid is divisible by 3, as each quota unit (1 tonne of CO
+2
+equivalent) costs EUR 3.
+Undertakings that pay the full calculated maximum payment by the deadline may benefit from redistribution of unpaid quotas if they have a valid declaration (see
+Article 17(5) of Regulation (EU) 2024/573
+).
+Shall I pay a bit more than the calculated max payment to ensure that the Commission receives my full calculated maximum payment?
+No, don’t pay more than the calculated maximum payment. If you are uncertain whether the full amount will reach the Commission’s bank account due to fees or bank charges, please consult your bank before proceeding with the payment.
+Who bears the bank charges and fees related to the quota payment?
+All bank charges – including those of intermediary banks, if applicable – must be borne by the undertaking making the payment. No charges apply if the payment is made via SEPA in EUR.
+Payments initiated with the instruction 'BEN' (Beneficiary pays charges) result in deductions from the amount you transfer. Therefore, if you transfer your “corresponding maximum payment” amount you will not be paying for your full “calculated maximum quota”. Hence, you will get a lower quota than you could have obtained.
+To ensure that the beneficiary (the Commission) receives the full intended amount, use the payment instruction 'OUR' when initiating international transfers. This means that all charges are paid by the sender.
+For more details, please consult your bank.
+Why is it important that the amount I pay is divisible by 3?
+The quota price is EUR 3 per tonne of CO
+2
+equivalent, meaning 1 quota unit costs EUR 3. To calculate the quota to be allocated based on your payment, the Commission will divide the paid amount by 3. In case of fractions, the quota amount will be rounded down to the next whole tonne of CO
+2
+equivalent of quota.
+An example to illustrate the importance that the paid amount is divisible by 3:
+Given for an undertaking:
+calculated maximum quota allocation: 10 000 tonnes of CO
+2
+equivalent
+calculated maximum payment for full quota allocation: EUR 30 000 (=10 000 t CO
+2
+eq x EUR 3)
+Scenario 1:
+Full payment
+Scenario 2:
+Partial payment not divisible by 3
+Payment
+EUR 30 000
+EUR 17 456
+Payment divisible by 3 without fractions
+Yes
+No
+17 456÷3 = 5 818.666...
+Quota allocated
+10 000 t CO
+2
+eq
+(plus, potential top-up from unpaid quota)
+5 818 t CO
+2
+eq
+(rounded down to the whole figure)
+Can I pay in a currency other than EUR?
+No. Only payments in EUR are accepted. It is the responsibility of the paying undertaking to ensure that the payment is initiated in EUR. Any differences resulting from exchange rate conversions or bank fees may lead to an unintended underpayment, which can result in a reduced quota allocation.
+Payments in CNY will be rejected and sent back to the initiating party.
+What is the ‘individual payment reference number’ and where can I find it?
+The individual payment reference number is a unique identifier assigned to your undertaking by the Commission, used to match your quota payment with your undertaking’s registration in the
+F-gas Portal
+. It must be entered exactly as provided in the bank transfer’s reference field to ensure proper allocation of your quota. You can find it in the quota payment instructions in the F-gas Portal registration of your undertaking.
+I am responsible for several undertakings, which are entitled to a quota allocation for the following calendar year. Can I pay the entire amount for all these undertakings together?
+No, because each undertaking is registered separately in the
+F-gas Portal
+and has its own individual quota allocation and individual payment reference number. Payments must be made separately for each undertaking, using the respective payment reference number to ensure correct allocation.
+Can I ask another person or undertaking to pay for my quota amount?
+Yes, you can, provided that the bank transfer includes the correct individual payment reference number corresponding to your undertaking.
+Which date counts for the payment period – the date I initiated the payment through my bank or the date the payment was booked to the Commission’s bank account?
+The payment deadline refers to the credit date on the Commission’s bank account, not the date on which the payment was initiated.
+No extension of the payment deadline is possible!
+Payments made late in the day may not be processed until the next business day.
+Even if debited from your account on the same date payments may take up to 24 hours to be credited to the Commission’s bank account.
+In general
+payments received by the beneficiary’s bank after approximately 14:30 CET may only be booked to the Commission’s bank account on the next business day.
+Payments entering the SEPA system after 16:00 CET are generally processed on the following business day.
+What happens if I pay after the payment deadline?
+Payments received on the Commission’s ING Belgium bank account after the set deadline will not be considered when calculating the quota allocation. This means your undertaking will not receive any quota for the following calendar year.
+I have missed the quota payment period. Will there be another payment opportunity for the next calendar year?
+No. Only payments received within the announced payment period will be considered when calculating the quota allocation for the following calendar year.
+What happens to quota which no one pays for?
+Until 31 December 2027, unpaid quota will be redistributed to undertakings that:
+paid for their calculated maximum quota by the payment deadline in full and
+have a valid quota declaration (see
+Article 17(5) of Regulation (EU) 2024/573
+).
+From 1 January 2028, unpaid quota is cancelled.
+If you already know that you will not be paying for any quota in the future, please inform the Commission by email at
+CLIMA-HFC-Registry
+ec
+[dot]
+europa
+[dot]
+eu
+(
+CLIMA-HFC-Registry[at]ec[dot]europa[dot]eu
+)
+. This will help prevent quota from being redistributed or, from 2028, even cancelled.
+Do I have to pay for redistribution quota?
+No, redistribution quota is allocated free of charge.
+I have forgotten to include my individual payment reference number in the bank transfer. What now?
+It is crucial that you do not forget to include your individual payment reference number. If you do not include your number, or if there are any typos, the payment cannot be matched to your undertaking or the transaction, and you risk not receiving any quota.
+I have initiated the payment for my quota. What happens next?
+Please check whether the payment amount has been deducted from your bank account.
+During the payment period, the Commission regularly monitors incoming payments. Using the payment reference number, your payment will be matched to your undertaking’s registration in the
+F-gas Portal
+. After approximately one week after your payment, you should be able to see in your registration profile the amount received by the Commission from your undertaking. If not, please check with your bank first to see if there were any issues with the payment.
+Please note that this paid quota amount is not your allocated quota.
+Amounts that undertakings were invited to pay, and that eventually they did not pay by the deadline, will be redistributed to undertakings that:
+paid their calculated maximum payment by the deadline and
+have a valid declaration (see
+Article 17(5) of Regulation (EU) 2024/573
+).
+If applicable, considering the paid quota amount and a redistributed quota amount, the Commission allocates the final quota to each undertaking for the subsequent year (planned by the end of November; the legal deadline for quota allocation is 31 December).
+Will I receive a payment notice?
+Using the individual payment reference number indicated in the bank transfer, your payment will be matched to your undertaking’s registration in the
+F-gas Portal
+. Approximately, one week after your payment you should be able to see the amount received from your undertaking. The Commission will upload incoming payments regularly to the F-gas Portal. Therefore, we recommend to also check the registration of your undertaking in the F-gas Portal regularly. If the paid amount has not been recorded in the F-gas Portal within one week, please check with your bank first to see if there were any issues with the payment.
+Will the Commission issue a receipt or any other form of documentation, such as an invoice, for my payment?
+The Commission does not issue receipts or invoices. During the payment period, it regularly monitors incoming payments. Using the payment reference number, each payment is matched to the undertaking’s registration in the F-gas Portal. Approximately one week after a payment, the amount received from your undertaking should be visible in the registration profile.
+For supporting evidence of payments for the quota allocation pursuant to Article 17(5) of Regulation (EU) 2024/573, the Commission advises undertakings to retain the following:
+The F-gas Portal notification of payment details for the undertaking and the subsequent matched incoming payments received by the Commission.
+The proof of the bank transfer(s).
+What if I do not pay this time? Can I still receive a quota in the next quota allocation?
+If you have a valid quota declaration pursuant to Article 17(3) of
+Regulation (EU) 2024/573
+for that year and/or a reference value in accordance with Article 17(1), you are likely eligible for a quota allocation. Should you be eligible, the Commission will calculate your maximum quota allocation and invite you to pay again the following year.
+If you already know that you will not be paying for any quota in the future, please inform the Commission by email at
+CLIMA-HFC-Registry
+ec
+[dot]
+europa
+[dot]
+eu
+(
+CLIMA-HFC-Registry[at]ec[dot]europa[dot]eu
+)
+. This will help prevent quota from being redistributed or, from 2028, even cancelled.
+My undertaking has a reference value. What happens to it if I do not pay this time?
+Your undertaking will keep its reference value for the applicable years.
+If you have a reference value for the next allocation period, the Commission will calculate and determine the quota allocation next year, and you will be again invited to pay for it.
+I have not paid this time and therefore not received any quota. But now I realise that I need quota. Is there still a way to obtain it?
+The Commission only allocates quota once a year for the subsequent year. However, you can acquire quota through a transfer from another undertaking that holds quota. The matchmaking tool in the
+F-gas Portal
+can help to contact other undertakings that have quota and the right to transfer.
+I have paid more than my calculated maximum quota. What now?
+Any amount paid which is above than the calculated maximum payment will not be considered when determining your undertaking’s quota for the following calendar year.
+Excess funds will be refunded only if the overpaid amount exceeds EUR 12. Amounts below this threshold will not be reimbursed due to disproportionate administrative costs. Any bank fees incurred due to the repayment must be borne by the undertaking.
+Does the Commission have a VAT number?
+The Commission does not carry out economic activities and is therefore not considered a taxable person under Article 9 of Directive 2006/112/EC (the VAT Directive). Consequently, it does not have a VAT number. If you are unsure how to record EU institutions in your accounts, you should contact your accountant or the national tax authorities directly.
+Quota authorisations
+What do I need authorisations for?
+Quota authorisations are required for the import of equipment or product pre-charged with HFCs. Companies must have sufficient authorisations at the time of import.
+How can I obtain authorisations?
+You can acquire authorisations from a quota holder only. The matchmaking tool in the
+F-gas Portal
+can help you get in touch with them.
+Can new entrant quota holders authorise their quota?
+No, under the new F-gas Regulation, which entered into force in March 2024, new entrant quota holders cannot authorise their quota anymore. Only quota holders with a reference value can. They are listed in the relevant implementing act under
+Documentation
+.
+How long are authorisations valid?
+Authorisations (and delegations) are not time-bound but valid until used up.
+How can I delegate my authorisations to another company?
+Authorisations can only be delegated through the F-gas portal. Both the granting and receiving companies must be registered in the system. The grantor must be registered as authorisation manager in the F-gas Portal, the receiving company as importer of HFCs pre-charged in equipment or product. When engaging in such sale it is important to exercise due diligence as a registration in the F-gas Portal does not serve as a guarantee that the company will fulfil its contractual obligations in agreements between private parties.
+Is it possible to further delegate a delegation?
+No, this is not possible. Delegations can only be used for placing equipment/ product pre-charged with HFCs on the market.
+F-gas Regulation (Regulation (EU) 2024/573)
+What are the reporting obligations for companies dealing with F-gases?
+Companies must report annually by 31 March on the amount of F-gases they placed on the EU market, whether in bulk or pre-charged in equipment in the preceding year. They must also report on recovery, recycling, and destruction activities to ensure compliance and facilitate monitoring​. In some cases a verification report has to be uploaded in the reporting tool as well.  Article 26 and Annex IX to
+Regulation (EU) 2024/573
+provide the details.
+What role do independent auditors play regarding companies' reporting?
+Independent auditors verify the accuracy of companies' annual reports on F-gas activities. They must be accredited pursuant to Directive 2003/87/EC or accredited to verify financial statements in accordance with the legislation of the Member State concerned. Furthermore, they have to be registered in the F-gas Portal.
+Where can I find more information on the reporting requirements?
+In addition to the F-gas Regulation, please consult this related
+Implementing Act.
+Furthermore,
+dedicated guidelines
+are available for consultation.
+How can I access the reporting tool?
+The reporting tool can be accessed through the company’s profile in the
+F-gas Portal
+by clicking on the orange button “Reporting” in the upper right corner.
+How does the EU monitor compliance with the F-gas Regulation?
+The EU uses the
+F-gas Portal
+to monitor compliance, including digitalisation and customs control automation. This system helps enforce the regulations, track quota allocations, and prevent illegal trade​​.
+What are the penalties for non-compliance with the F-gas Regulation?
+Non-compliance with the F-gas Regulation can result in penalties varying by Member State. Companies must adhere to the reporting, quota, and handling requirements to avoid legal and financial consequences​​.
+What measures are in place for leakage prevention of F-gases?
+The F-gas Regulation
+includes rules to prevent and fix leaks from equipment using F-gases. Operators of equipment containing significant quantities of F-gases must ensure regular leak checks and proper maintenance to reduce accidental emissions.
+What are the certification and training requirements for handling F-gases?
+Individuals and companies working with F-gases must be properly trained and certified. This includes technicians and personnel involved in installing, servicing, and maintaining equipment that uses F-gases, ensuring safe and efficient handling.​
+How does the F-gas Regulation affect electrical switchgear?
+Please consult our dedicated
+FAQs on switchgear as regulated by the F-gas Regulation (EU) 2024/573
+.
+Metered dose inhalers (MDIs)
+Can I use my MDI quota only for importing bulk HFCs to be used in MDIs?
+No, the "MDI quota" calculation is just an intermediate step in final calculating your overall quota. It does not exist as a separate quota. You can use your total allocated quota to place HFC on the market in bulk listed in Annex I of
+Regulation (EU) 2024/573
+, regardless of the sector in which the gas is expected to be used.
+Do I need a quota for importing propellants (HFCs) used in MDIs manufactured in the EU?
+In general, yes, because it usually would imply that the HFCs are being placed on the market ("released for free circulation" in this case), and hence quota is needed. However, if the MDIs are subsequently going to be exported, it may be possible to import the HFCs and export them without releasing them for free circulation.  Please consult your customs authorities about using such special customs procedures.
+What are the requirements for importing MDIs into the EU for release into free circulation?
+A list of the main requirements is available on the
+F-gases in equipment and products
+page.
+What are the requirements for importing bulk HFCs for use in MDIs?
+A list of the main requirements is available on the
+F-gases in bulk
+page.
+Which obligations apply to manufacturers of MDIs that have bought the HFCs they use on the EU market?
+They must register in the F-gas Portal as an "undertaking in receipt of HFCs for MDI production" and report the type and quantities of HFCs used, by 31 March each year for the preceding calendar year, per Article 26 and Annex IX of the
+F-gas Regulation
+.
+This page was last updated on 22 June 2026
+Climate Action
+This site is managed by:
+Directorate-General for Climate Action
+LinkedIn
+Bluesky
+Facebook
+Youtube
+Instagram
+Follow the European Commission
+Mastodon
+LinkedIn
+Bluesky
+Facebook
+Youtube
+Other
+Contact us
+Report an IT vulnerability
+Languages on our websites
+Cookies
+Privacy policy
+Legal notice
+Accessibility

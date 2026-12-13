@@ -1,0 +1,195 @@
+URL: https://modoenergy.com/research/en/italy-buildout-report-bess-solar-macse-capacity-2026-2030
+Scaricata: 2026-12-13 21:39 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Italy Battery Buildout Report: Fleet Poised to Surpass 2 GW Milestone - Research | Modo Energy
+Products
+The Terminal
+Overview
+Benchmarks, forecasts and insights for wind, solar, storage and data centres, in one view.
+Ko
+The AI analyst designed for energy investment decisions.
+Product releases
+The latest updates, features, and improvements across Modo Energy.
+Intelligence
+Institutional Benchmarks
+Independent revenue benchmarks to measure asset performance, from a regulated benchmark administrator.
+Bankable Forecasts
+Revenue forecasts for wind, solar, storage and large loads, built for financing.
+Analyst insights
+Power market analysis from our experts you won't find anywhere else.
+Licensing and services
+Index Licensing
+License Modo Energy's institutional benchmarks for derivatives, contracts, and data.
+Advisory Services
+Expert support from market entry and due diligence to performance evaluation.
+See how Modo Energy helps
+Understand how Modo Energy can support your decisions.
+Solutions
+By asset
+Battery Energy Storage
+Revenue forecasts and performance benchmarks
+Data Centers
+Grid supply, tariffs and on-site power
+Solar
+Generation, capture prices and market exposure
+Wind
+Revenues and market exposure
+By role
+Asset Management
+Benchmark your portfolio, spot opportunities, and value assets with independent data.
+Lending & Investment
+Underwrite and monitor energy assets with bankable forecasts and benchmarks.
+Asset Development
+Assess sites, size projects, and understand risks before you commit capital.
+Optimisation & Trading
+Real-time dispatch and bidding decisions, powered by observed market outcomes.
+Source investment curves 50x faster
+How the UK's largest listed battery fund values its portfolio.
+Research
+Customers
+Resources
+Transmission: The Podcast
+Energy market conversations at the intersection of finance and infrastructure.
+Weekly Dispatch
+The week's global energy market news, straight to your inbox.
+Live Events
+Meet our analysts at events around the world, in person and virtual.
+AI Workflows for Energy Finance
+A practical guide to using AI in energy finance teams.
+Forecast Methodologies
+Explore how we build our long-term revenue forecasts.
+Index Methodologies
+Understand how our global market indices and benchmarks are calculated.
+API Documentation
+Integrate Modo Energy data directly into your own workflows.
+About
+Careers
+Join the team building the future of energy data.
+Book demo
+Log in
+Sign up
+Back
+12 February 2026
+Italy Battery Buildout Report: Fleet Poised to Surpass 2 GW Milestone
+Written by:
+Timothée Lauvergne
+Share
+Translate
+Open Markdown
+Italy Battery Buildout Report: Fleet Poised to Surpass 2 GW Milestone
+Italy is on track to exceed 2 GW of battery capacity by 2026.
+Free guide from Modo Energy
+How to Apply AI in Energy Investment and Asset Management
+Interested in solar capture rates and their impacts? This practical playbook shows how to use AI tools across your energy investment and operations teams, with actionable, timesaving tips you can implement right away.
+Download the guide →
+Just two years ago, Italy had less than 100 MW of utility-scale storage—just a fraction of what the UK or Germany had already built.
+Today, Italy boasts one of the most active development pipelines in Europe, with over 6 GW of battery projects ready to build.
+Capacity market auctions
+and the new
+MACSE mechanism
+are providing developers with strong investment signals.
+If you have any questions about this article, contact the author at
+timothee@modoenergy.com
+.
+Key takeaways
+Italy's operational battery fleet will reach 1.9 GW and 7.3 GWh by the end of 2025.
+Enel controls over 85% of operational capacity, having brought most of its portfolio online in 2024 and 2025.
+Sardinia hosts nearly half the fleet. Dedicated volumes in Capacity Market and Fast Reserve auctions drove this concentration.
+The development pipeline exceeds 6 GW of ready-to-build projects. MACSE eligibility is steering most new capacity to Southern Italy, especially Puglia and Sicily.
+We forecast Italy could reach up to 15 GW by 2030, backed by MACSE contracts and capacity market awards.
+Italy’s battery fleet has grown sixfold since 2023
+Italy started 2023 with less than 100 MW of operational battery capacity. By the end of 2025, installed capacity will have surpassed 1.9 GW. Energy capacity followed a similar trend, climbing from 1.1 GWh to over 7 GWh.
+Most of this growth is thanks to Enel’s capacity market portfolio. The utility commissioned over 1.1 GW between December 2023 and mid-2024, bringing online projects at former thermal plant sites in Sardinia, Lazio, and Northern Italy.
+These numbers cover only utility-scale storage. Italy also has a substantial residential battery market, driven by tax incentives for home solar-plus-storage systems.
+Enel dominates the operational battery market
+Enel holds more than 85% of Italy's operating battery capacity. This is due to its early-mover advantage: Enel secured 1.6 GW in the 2022
+capacity market auctions
+, when few rivals were bidding at scale.
+Enel repurposed decommissioned thermal sites in Sardinia, Lazio, and Northern Italy. These brownfield locations already had grid connections and permitting in place.
+The first
+MACSE auction results
+reinforced this trend. Enel won 6.7 GWh of the first 10 GWh awarded.
+Other developers are building their positions through grid connection applications and future auctions. How market shares evolve will depend on build-out rates and the results of the MACSE auctions scheduled for 2026 and 2027.
+Sardinia and Northern Italy host most operational battery capacity
+Sardinia accounts for nearly 800 MW of operational capacity, or almost half of the national total.
+This concentration is largely due to auction design: the Capacity Market auction for 2024 allocated about 500 MW of adequacy demand to the island (equivalent to roughly 750 MW of 4-hour BESS), while earlier Fast Reserve auctions also set aside specific volumes for Sardinia.
+The island also offers Italy's , due to limited interconnection with the mainland. Given the island's smaller market size, this concentration is even more significant compared to Northern regions.
+Sign up to read this article for free
+Unlimited access to our free articles
+Monthly access to 2 Global Research articles
+Benchmarks, Forecasts, Ko and more
+Sign up for free
+Already have an account?
+Log in
+Related articles
+9
+min
+In NSW LTESA Tenders 8 and 9, wind bids rose while BESS payment caps fell
+NSW LTESA Tender 8 wind averaged $85/MWh, a scheme high. Tender 9 ten-hour BESS bid caps were $120k/MW/year, about 20% below last round.
+2 days ago
+7
+min
+Track Australian renewable offtakes using Ko
+To help track the evolving PPA market, Ko can query 282 offtakes. This covers utility-scale solar, wind and batteries across the NEM and WEM.
+2 days ago
+Revenue Benchmark
+6
+min
+WEM battery revenues flat at $187k/MW/year in November 2026 after 3.7x October increase
+WEM battery revenues held at $186.5k/MW/year in November. Two-hour spreads widened 25% as Neoen and Alinta captured more of the merchant revenue gain.
+2 days ago
+Research
+8
+min
+Data center development friction is pushing AI energy efficiency
+Google’s monthly tokens rose 330x while its data center electricity rose 77%, as grid delays and tight capital push US AI toward efficiency.
+3 days ago
+Ask AI about Modo Energy
+Follow us
+Products
+Overview
+Ko
+Bankable Forecasts
+Analyst Insights
+Institutional Benchmarks
+Product Releases
+Advisory Services
+Solutions
+By asset
+Battery Energy Storage
+Data Centers
+Solar
+Wind
+By role
+Asset Management
+Structured Finance
+Asset Development
+Optimization & Trading
+Resources
+Help Center
+AI Academy
+AI Workflows for Energy Finance
+The Energy Academy
+Transmission: The Podcast
+Weekly Dispatch: Newsletter
+Live Events
+Forecast Methodologies
+Index Methodologies
+API Documentation
+Company
+Research
+Customers
+Careers
+Website Terms of Service
+Privacy Policy
+Conflict of Interest Policy
+IOSCO Compliance Statement
+Benchmark Complaints
+Open Source Notice
+Modo Energy (Benchmarking) Ltd. is registered in England and Wales and is authorised and regulated
+by the Financial Conduct Authority (Firm number 1042606) under Article 34 of the Regulation (EU)
+2016/1011/EU) – Benchmarks Regulation (UK BMR).
+Copyright©
+2026
+Modo Energy. All rights reserved

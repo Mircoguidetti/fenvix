@@ -1,0 +1,160 @@
+URL: https://www.achrnews.com/articles/160781-rising-costs-and-new-environmental-regulations-call-for-proactive-refrigerant-management-programs
+Scaricata: 2026-12-13 21:40 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Rising Costs and New Environmental Regulations Call for Proactive Refrigerant Management Programs | 2020-07-08  | ACHR News
+search
+Search
+search
+close search
+Ask ACHR NEWS AI
+cart
+facebook
+twitter
+instagram
+linkedin
+youtube
+Sign In
+Subscribe
+Sign Out
+My Account
+NEWS
+TECHNOLOGY
+Heating & Boilers
+Cooling & Chillers
+Pumps & Flow Controls
+SECTORS
+Commercial
+Health Care
+Data Center
+Educational Facilities
+DESIGN | CONSTRUCTION
+OTHER TOPICS
+High-Performance Buildings & Automation
+Ventilation and IAQ
+Commissioning
+HVAC Retrofits
+TODAY’S BOILER
+Today’s Boiler Archives
+Today’s Boiler Digital Edition
+MORE
+Case Studies
+Podcasts
+Videos
+Directory
+Webinars
+ES NEWS Store
+White Papers
+SIGN UP
+Back to The NEWS
+Engineered Systems NEWS
+HVAC Engineering Sectors
+Commercial HVAC
+Rising Costs and New Environmental Regulations Call for Proactive Refrigerant Management Programs
+By
+Jason Ayres
+Terry Rader, an HVAC technician at Arnold Air Force Base, removes oil from a small compressor. The refrigerant was previously removed from the compressors, and the oil is removed to render them unusable for future service. This is among a number of responsibilities of the HVAC crew at Arnold.
+(U.S. Air Force photo by Brad Hicks)
+.
+July 8, 2020
+As the cost of refrigerant has increased dramatically during the past several years, leak detection, prevention, and reducing refrigerant emissions have become a high priority for supermarkets, large chilling plants, food processing plants, cold storage facilities, and large air conditioning installations. In order to do this, refrigerant management through effective leak detection and refrigerant tracking is essential.
+Since 2017, the cost of hydrofluorocarbon (HFC) refrigerants has increased between 275%-700%, especially in Europe with the F-Gas regulations based on the global warming potential (GWP) of these gases. The older refrigerants with a high GWP are being gradually phased out in favor of newer compounds with a lower GWP. These newer compounds carry a CO2 equivalent much lower than the compounds they replace. As a result, refrigerant prices have skyrocketed over the past year with this upward trend expected to continue worldwide.
+With these ongoing price increases, the cost of replacing refrigerant far outweighs the cost of the technician’s time to locate and repair these leaks. That doesn’t even take into account the cost of lost inventory, increased utility consumption, damaged or overworked equipment, and potential fines from regulators.
+Dramatic price increases along with a heightened concern for the environment, has motivated a significant change in operations strategy. Today, the goal of a refrigerant leak detection program is to find small leaks before they become big and costly problems.
+Where do leaks typically occur?
+The first question is where do leaks typically occur in a commercial refrigeration system? Leaks often occur in mechanisms where there are changes in temperature, pressure, and vibration. Valves, pipe joints, and compressors are often the location where leaks can occur. Leaks can also be caused by poor installation or maintenance procedures that are aggravated by these changes. Any device that is poorly restrained or supported within the system can also cause leakage. In some instances, leaks can also be caused by unintentional damage by a third party, such as cleaning machines, trucks, or forklifts.
+It is important to note that the majority of refrigerant loss is due to a number of small leaks that often exist for a very long time, making them more difficult to detect. In a study of several million leak events, it was discovered that leakage from mechanical joints tends to be progressive, starting small and working their way up to full-blown events. Leakage of refrigerant is often caused by a breakdown or failure of the equipment due to aging resulting in failure of mechanical joints and seals. Aggravated by changes in temperature, pressure, and vibration, some leaks come and go, making them very difficult and time-consuming to find.
+Implementing a comprehensive leak detection program
+With revised EPA Section 608 rules now in effect, it is also more important than ever to use a permanent leak detection system that ensures compliance with the latest regulations or risk fines for failure to comply.
+Refrigerant leaks are not only costly, they can also be hazardous under certain conditions. ASHRAE Section 8.11.2.1 deals with safety of personnel who may be inadvertently exposed to harmful gases from a refrigerant leak. These developments have brought a new focus on a comprehensive refrigerant management strategy incorporating low-level leak detection to the top of the agenda.
+While most applications have some form of leak detection, the question now is whether the system is adequate. A proactive leak management program should include the correct type of leak detection technology coupled with a comprehensive remote monitoring and refrigerant tracking system in order to detect and notify you of leaks as early as possible. Each event is also weighted by its status: ‘Alert,’ ‘Alarm,’ or ‘Critical.’
+State-of-the-art systems include continuous monitoring with multiparty alerts that can be accessed from any location. The latest refrigerant management software can track events to determine patterns of which asset is typically the cause of the leak. The availability of this data can have a strong impact on the overall energy efficiency and effectiveness of the refrigeration system. The leak index acts as an early warning for a pending increased usage of refrigerant, while the leak rate defines the long-term performance of the system. The goal is to get and keep a low leak rate and to respond to leak events detected by the monitor quickly and effectively.
+With today’s high cost of refrigerant, a proactive leak detection program has a significant impact on the bottom line. The average refrigerant leak rate for a grocery store is estimated to be about 25% per year. A best practices implementation can reduce that rate to 7% per year. That means the return on investment (ROI) can now be realized in a matter of months rather than years.
+Selecting the right monitoring system
+With various types of monitors on the market today, selecting the right monitor for the installation is a critical first step. These include infrared, semiconductor, electrochemical, and catalytic bead options. The most sensitive and reliable type of monitor is infrared that can detect refrigerant gas leaks at 1 ppm. They can also be recalibrated to detect new gases as old ones are phased out and new refrigerants are introduced in the market.
+For permanent monitoring, aspirated multipoint leak detection systems can continuously monitor up to 16 different locations across the refrigeration system, and for larger installations, monitors can be networked together. Also available are smaller monitors for less complex installations
+As refrigerant prices continue to spiral upward and new environmental and safety regulations are introduced, the long-term success of the enterprise will no doubt call for a proactive refrigerant management program that can lower costs, reduce utility consumption, and help protect the environment.
+Share This Story
+Looking for a reprint of this article?
+From high-res PDFs to custom plaques,
+order your copy today
+!
+Jason Ayres is an application support engineer with Parasense Inc., a Bacharach company.
+Recommended Content
+JOIN TODAY
+To unlock your recommendations.
+Already have an account?
+Sign In
+The Trades Are Back: HVACR Programs See Nearly 30% Enrollment Spike
+A new wave of future technicians is entering the pipeline.
+Training and Education
+By:
+Matt Jachman
+2025 Top 40 Under 40 HVACR Professionals List
+The 11th annual Top 40 Under 40 list highlights those...
+HVAC Residential Market
+By:
+Hannah Belloli-Oster
+The 9 Types of Heat Pumps
+As the U.S. moves toward electrification, heat pumps are...
+Heat Pumps
+By:
+Joanna R. Turpin
+More Videos
+Today's Boiler
+Fall 2026 Issue
+Read More from Today's Boiler
+Related Articles
+Massachusetts Regulations Call For Renewable Energy
+See More
+Embedding Sustainability, Resilience and Equity into Asset Management Programs
+See More
+ServiceTitan Report Shows Revenue Gains but Rising Costs for HVAC Contractors
+See More
+Related Products
+See More Products
+ACHR NEWS June 29, 2026, Issue
+See More Products
+Related Directories
+High Rise HVAC
+HIGH RISE HVAC provides In-Slab Duct solutions enabling modern architectural and interior design aesthetics for tomorrow’s condominium and high-rise developments. While the name is new, we have been offering UL/ULC Listed components and assemblies to North American markets for over 25 years. Canadian Owned and Operated, our In-Slab Duct is expertly manufactured in North America, with North American raw materials, ensuring exceptional, reliable quality.
+×
+Sign Up. Stay Informed.
+The #1 trusted source for the HVACR industry since 1926
+SUBSCRIBE
+RESOURCES
+Advertise
+Contact Us
+Advisory Board
+Classifieds
+Submit a Letter
+Directories
+Store
+ACCOUNT CENTER
+Create an Account
+Start a Subscription
+Manage My Account
+Sign Up for Newsletters
+Visit Customer Service
+Update Preferences
+SERVICES
+Marketing Services
+Reprints
+Market Research
+List Rental
+Survey/Respondent Access
+STAY CONNECTED
+LinkedIn
+Facebook
+Instagram
+YouTube
+X (Twitter)
+PRIVACY
+PRIVACY POLICY
+TERMS & CONDITIONS
+DO NOT SELL MY PERSONAL INFORMATION
+PRIVACY REQUEST
+ACCESSIBILITY
+Copyright ©2026. All Rights Reserved BNP Media, Inc. and BNP Media II, LLC.
+Design, CMS, Hosting & Web Development ::
+ePublishing

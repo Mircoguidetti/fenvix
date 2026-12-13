@@ -105,3 +105,12 @@ Schede in `temi/M1-*.md` ... `temi/M5-*.md`. Revisione: nel giro del memo aggior
 | M3 | memoria a livelli KVM: perché non in casa | regge con condizioni | regola "mai overcommit"; Red Hat risolve la migrazione live (non è più un nostro vantaggio); manca la promozione dal disco nel kernel; usura NVMe; nessuna misura pubblica gratuito contro commerciale |
 | M4 | CRA: correzioni del kernel | regge con condizioni | nessuno scrive patch del kernel BSP con l'AI (Exein dà indicazioni); Root/Aikido lo fa sui container; NXP/Timesys 25.000 $ a scheda; studi LLM 62-80% |
 | M5 | candidati sfuggiti | CBAM acciaio Italia: regge con condizioni (nuovo); congestione rete NL: debole; EAA, EUDR, code USA: deboli o fuori vincoli; batterie in Italia (MACSE): non approfondito, il "cade" della scheda non era provato | vedi scheda |
+
+## Giro 9 (14/12 notte)
+
+Schede in `temi/N1-*.md` ... `temi/N3-*.md`. Revisione: nel giro del memo aggiornato.
+| # | Candidato | Verdetto del ricercatore | Perché (in breve; prove nella scheda) |
+|---|---|---|---|
+| N1 | CBAM acciaio per importatori italiani | debole, regge con condizioni strette | numeri confermati sul testo legale; scelta dei fornitori per costo CBAM già venduta (CarbonChain, kolum, Greenly, Deloitte); gran parte del risparmio arriva senza di noi; resta il lavoro sui fornitori piccoli |
+| N2 | batterie di accumulo in Italia | debole, regge con condizioni | MACSE la muove Terna; Enel oltre l'85% delle grandi; batterie aziendali piccole quasi assenti; 11 ottimizzatori al 3-10%; idea: misurare il ricavo perso dalle offerte pubbliche del GME |
+| N3 | scadenze 2027 | perdite F-gas: regge con condizioni; rimborso CONAI export: regge con condizioni (piccolo); ETS2, passaporto batterie, NIS2: deboli; iperammortamento: fuori vincoli (perizia di un ingegnere) | vedi scheda |

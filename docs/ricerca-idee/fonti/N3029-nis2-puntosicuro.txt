@@ -1,0 +1,296 @@
+URL: https://www.puntosicuro.it/security-C-125/nis2-2027-le-nuove-procedure-acn-tutte-le-scadenze-da-rispettare-AR-26931/
+Scaricata: 2026-12-13 21:40 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+NIS2 2027: procedure ACN e scadenze per i soggetti NIS -...
+Per visualizzare questo banner informativo è necessario
+accettare i cookie
+della categoria 'Marketing'
+Per visualizzare questo banner informativo è necessario
+accettare i cookie
+della categoria 'Marketing'
+Per visualizzare questo banner informativo è necessario
+accettare i cookie
+della categoria 'Marketing'
+NEWSLETTER
+GRATUITA
+Iscriviti
+BANCA DATI PRIME
+A PAGAMENTO
+Abbonati ora
+UTENTI
+REGISTRATI
+Accedi
+Il quotidiano sulla sicurezza
+Home
+Articoli
+Sicurezza sul lavoro
+Incendio, emergenza e primo soccorso
+Security
+Ambiente
+Sicurezza
+Tutti gli articoli
+Documenti
+Banca Dati
+Banca Dati PuntoSicuro
+Servizio di attestazione
+Servizio I tuoi preferiti
+Approfondimenti
+Normativa sicurezza sul lavoro: D. Lgs. 81/2008
+Normativa antincendio: D.M. 10 marzo 1998
+Normativa primo soccorso: D.M. 388/2003
+Protezione Dati Personali: GDPR 2016/679
+Normativa Accordi Stato Regioni
+Normativa Coronavirus
+FORUM
+PUBBLICITÀ
+Ricerca
+Area riservata:
+×
+Username
+Password
+Password dimenticata?
+Username dimenticato?
+LOGIN
+Chiudi
+Per utilizzare questa funzionalità di condivisione sui social network è necessario
+accettare i cookie
+della categoria 'Marketing'.
+Accetta i cookie
+NIS2 2027: le nuove procedure ACN e tutte le scadenze da rispettare
+Autore:
+Redazione
+Categoria:
+Security
+11/11/2026
+La Determinazione ACN n. 314287/2026 aggiorna registrazione, referenti, informazioni e categorizzazione dei soggetti NIS. Ecco le novità operative e il calendario degli adempimenti per il 2027.
+NIS2 2027: le nuove procedure ACN e tutte le scadenze da rispettare
+La Determinazione ACN n. 314287/2026 aggiorna registrazione, referenti, informazioni e categorizzazione dei soggetti NIS. Ecco le novità operative e il calendario degli adempimenti per il 2027.
+Con la Determinazione n. 314287 del 20 ottobre 2026, l’Agenzia per la Cybersicurezza Nazionale (ACN) aggiorna le modalità operative per la gestione degli adempimenti previsti dalla normativa NIS2. Le nuove disposizioni si applicano dal 25 ottobre 2026 e sostituiscono quelle contenute nella Determinazione n. 127437 del 13 aprile 2026.
+Il provvedimento disciplina le procedure di registrazione, la designazione dei referenti, l’aggiornamento delle informazioni e la categorizzazione delle attività e dei servizi. Di seguito le principali novità e le scadenze da tenere presenti per il 2027.
+Registrazione e dichiarazione annuale
+La registrazione sulla
+piattaforma ACN
+deve essere effettuata ogni anno dal
+1° gennaio al 28 febbraio
+. Gli aggiornamenti riguardano i dati relativi al soggetto, ai rapporti societari, ai codici ATECO, alla normativa settoriale europea applicabile e alla classe dimensionale, individuata secondo la Raccomandazione 2003/361/CE (micro, piccola, media o grande impresa).
+I soggetti già presenti nell’elenco non devono presentare una nuova dichiarazione se non sono intervenute variazioni rispetto alla precedente dichiarazione annuale o alle successive integrazioni: in questo caso mantengono la posizione e lo status già attribuiti e ricevono una comunicazione ricognitiva da ACN.
+La piattaforma effettua una valutazione preliminare automatizzata dei dati, che il soggetto è chiamato a confermare o motivatamente rettificare. Il punto di contatto conferma quindi la dichiarazione ai sensi del DPR 445/2000 e la trasmette; una copia viene inviata al domicilio digitale.
+In caso di incoerenze, la piattaforma segnala le anomalie. Di norma è sufficiente indicare la classe dimensionale; in presenza di incongruenze possono essere richiesti anche i valori puntuali relativi a dipendenti, fatturato e bilancio. Le pubbliche amministrazioni possono omettere i dati economici.
+Le dichiarazioni presentate oltre il termine sono considerate tardive, salvo comprovati problemi tecnici o operativi non imputabili al soggetto. Quelle trasmesse entro il
+1° settembre
+sono comunque prese in carico per l’anno di riferimento. Trascorsi dieci giorni solari dalla presentazione, la dichiarazione è definitivamente acquisita e non può più essere modificata; tale regola non si applica alle dichiarazioni tardive.
+La Determinazione disciplina inoltre le operazioni straordinarie: in caso di fusione, anche per incorporazione, che coinvolga almeno un soggetto NIS, il soggetto risultante deve registrarsi e le entità partecipanti devono comunicargliene i dati identificativi. In caso di cessione di una o più unità aziendali collegate alle attività che hanno determinato l’assoggettamento alla disciplina NIS, il cedente comunica i dati identificativi dell’acquirente.
+Pubblicità
+Punto di contatto, sostituto e referente CSIRT
+Il
+punto di contatto
+è la persona fisica incaricata di gestire gli adempimenti NIS. Può essere il legale rappresentante, un procuratore generale iscritto al Registro delle imprese oppure un dipendente delegato. Per gruppi e pubbliche amministrazioni sono previste specifiche modalità di individuazione. Il referente deve riportare direttamente ai vertici gerarchici e agli organi di gestione e direzione.
+È prevista anche la designazione di un
+sostituto del punto di contatto
+, persona distinta dal titolare, che può svolgere le medesime operazioni, fatta eccezione per la registrazione. La nomina deve avvenire entro il
+31 maggio
+dell’anno di inserimento del soggetto nell’elenco, salvo il caso in cui nell’organizzazione operi una sola persona fisica.
+I soggetti interessati devono inoltre designare il
+referente CSIRT
+tramite la piattaforma entro il
+31 dicembre
+dell’anno di inserimento nell’elenco. Possono essere nominati anche sostituti. Il referente deve possedere competenze di base in materia di cybersicurezza e gestione degli incidenti, oltre a una conoscenza approfondita dei sistemi e delle reti. Per i soggetti finanziari rientranti nel DORA gli obblighi dell’articolo 7 non si applicano, salvo adesione volontaria.
+La Determinazione disciplina anche il rappresentante NIS in Italia per le categorie di soggetti individuate dal provvedimento: la documentazione deve essere trasmessa o aggiornata ogni anno dal
+1° settembre al 30 novembre
+. ACN risponde entro 30 giorni e può richiedere integrazioni, da fornire entro 10 giorni.
+Accesso alla piattaforma e censimento degli utenti
+L’accesso alla piattaforma avviene tramite CIE, SPID, CNS o eIDAS. Nei casi in cui l’utente sia legalmente impossibilitato a utilizzare tali strumenti, possono essere rilasciate credenziali personali secondo le procedure ACN.
+La procedura prevede anche il censimento degli utenti e la loro associazione al soggetto NIS di riferimento.
+Aggiornamento annuale delle informazioni
+Dal
+15 aprile al 31 maggio
+di ogni anno i soggetti devono aggiornare le informazioni previste dall’articolo 16. Tra queste rientrano:
+dati identificativi e di contatto del soggetto;
+punto di contatto, sostituto e segreteria;
+componenti degli organi di amministrazione e direzione;
+servizi prestati nell’Unione europea e negli Stati interessati;
+spazio di indirizzamento IP pubblico e nomi a dominio utilizzati o disponibili;
+accordi di condivisione delle informazioni;
+referente CSIRT e relativi sostituti;
+fornitori rilevanti e informazioni già comunicate ai fini della registrazione.
+Per alcune categorie sono richiesti anche dati relativi alle sedi nell’Unione europea e al rappresentante NIS. L’indicazione della struttura organizzativa è facoltativa. Le informazioni già disponibili vengono precompilate sulla base dei dati acquisiti entro il 14 aprile; il punto di contatto ne conferma la correttezza ai sensi del DPR 445/2000. I soggetti inseriti nell’elenco in un momento successivo dispongono di 30 giorni dalla comunicazione di inclusione per completare l’aggiornamento.
+È inoltre previsto il censimento dei codici fiscali e degli indirizzi PEC delle persone fisiche che fanno parte degli organi di amministrazione e direzione. Le persone interessate devono accettare l’indicazione tramite la procedura disponibile sul portale. Anche in questo caso, i soggetti finanziari DORA sono esentati, salvo adesione volontaria.
+Fornitori rilevanti e aggiornamento continuo
+Per i
+fornitori rilevanti
+devono essere comunicati denominazione, codice fiscale, Paese della sede legale, codici CPV e criterio di rilevanza. La categoria comprende i fornitori ICT e quelli di beni o servizi non fungibili la cui interruzione o compromissione può incidere significativamente sull’erogazione dei servizi o sullo svolgimento delle attività del soggetto NIS.
+Accanto all’aggiornamento annuale, è previsto un servizio di aggiornamento continuo: le variazioni delle informazioni comunicate ai sensi dell’articolo 16 devono essere trasmesse tempestivamente e comunque entro
+14 giorni
+dalla modifica. Il servizio può essere utilizzato fino al 14 aprile dell’anno successivo a quello della comunicazione di inclusione o permanenza nell’elenco.
+Categorizzazione di attività e servizi
+Dal
+1° maggio al 30 giugno
+di ogni anno i soggetti devono trasmettere o aggiornare l’elenco delle attività e dei servizi, utilizzando il servizio “NIS/Categorizzazione”.
+La categorizzazione deve seguire il modello e i criteri definiti da ACN con separata determinazione, ai sensi dell’articolo 40, comma 5, lettera i), del D.Lgs. 138/2024. Alla scadenza, l’elenco diventa definitivo e non può essere modificato. Le trasmissioni tardive sono ammesse soltanto nei casi di comprovati problemi tecnici o operativi non imputabili al soggetto. Anche per questo adempimento è prevista l’esenzione dei soggetti finanziari DORA, salvo adesione volontaria.
+ACN effettua controlli a campione sulla conformità degli elenchi al modello e ai criteri applicabili, anche attraverso il confronto con soggetti NIS che svolgono attività analoghe. Per approfondire gli aspetti tecnici della
+sicurezza informatica e dell'implementazione NIS2
+, è disponibile anche una guida.
+In prima applicazione, fino al
+31 dicembre 2027
+, l’Agenzia comunica l’esito entro 150 giorni dalla trasmissione. Eventuali richieste di informazioni, modifiche o integrazioni devono essere soddisfatte entro 30 giorni; durante questo periodo i termini per ACN sono sospesi.
+L’esito, positivo o negativo, viene comunicato al domicilio digitale. In assenza di un esito positivo entro i termini applicabili, l’elenco si considera validato. Un esito negativo, tuttavia, non esonera il soggetto dall’obbligo di categorizzazione.
+Verifiche ACN e aggiornamento dell’elenco NIS
+ACN può effettuare d’ufficio verifiche di coerenza sui dati dichiarati, anche mediante controlli automatizzati e a campione. Può richiedere informazioni, modifiche o integrazioni, da fornire entro
+10 giorni
+. In caso di mancata risposta, l’Agenzia procede sulla base degli elementi disponibili e può modificare lo status NIS del soggetto.
+Entro il
+31 marzo
+di ogni anno ACN aggiorna l’elenco relativo all’anno precedente, recependo nuovi inserimenti, variazioni di status e cancellazioni. Ai soggetti inseriti per la prima volta viene attribuito un identificativo univoco.
+Il soggetto può chiedere la revisione della propria posizione entro 60 giorni dalla comunicazione. ACN risponde entro 60 giorni, termine prorogabile una volta per ulteriori 30 giorni; eventuali integrazioni richieste devono essere trasmesse entro 10 giorni. Il procedimento contribuisce al consolidamento dell’elenco entro il 31 dicembre.
+Le principali scadenze per il 2027
+Periodo o termine
+Adempimento
+Riferimento
+1° gennaio – 28 febbraio
+Registrazione e dichiarazione annuale, salvo i casi di esonero per assenza di variazioni
+Art. 11
+Entro 31 marzo
+Aggiornamento dell’elenco NIS relativo all’anno precedente
+Art. 15
+Entro 31 maggio
+Designazione del sostituto del punto di contatto per i soggetti inseriti nel 2027
+Art. 5
+15 aprile – 31 maggio
+Aggiornamento annuale delle informazioni
+Art. 16
+1° maggio – 30 giugno
+Trasmissione o aggiornamento dell’elenco delle attività e dei servizi categorizzati
+Art. 20
+Entro 31 dicembre
+Designazione del referente CSIRT per i soggetti inseriti nel 2027 e consolidamento dell’elenco
+Artt. 7 e 15
+La Determinazione n. 314287/2026 definisce quindi un calendario articolato di adempimenti, distinguendo la registrazione annuale dall’aggiornamento delle informazioni e dalla categorizzazione di attività e servizi. Per i soggetti NIS sarà importante rispettare le diverse finestre temporali e mantenere aggiornati i dati comunicati ad ACN anche in caso di variazioni intervenute nel corso dell’anno.
+ACN - Determinazione n. 314287 del 23 ottobre 2026 - Determinazione del Direttore generale dell’Agenzia per la cybersicurezza nazionale di cui all’articolo 7, comma 6, del decreto legislativo 4 settembre 2024, n. 138, adottata secondo le modalità di cui all’articolo 40, comma 5, recante termini, modalità e procedimenti di utilizzo e accesso alla piattaforma digitale nonché ulteriori informazioni che i soggetti devono fornire all’Autorità nazionale competente NIS e termini, modalità e procedimento di designazione dei rappresentanti NIS sul territorio nazionale.
+RXY
+Licenza
+Creative Commons
+I contenuti presenti sul sito PuntoSicuro non possono essere utilizzati al fine di addestrare sistemi di intelligenza artificiale.
+Per visualizzare questo banner informativo è necessario
+accettare i cookie
+della categoria 'Marketing'
+Ordina commenti
+Ordina commenti
+Prima i più recenti
+Prima i più vecchi
+Prima quelli con più like
+Pubblica un commento
+Ad oggi, nessun commento è ancora stato inserito.
+Pubblica un commento
+Utente
+E-Mail (solo per ricevere le risposte)
+Inserisci il tuo commento:
+Ho letto e approvo la
+policy dei commenti
+: il post che sto inserendo non contiene offese e volgarità, non è diffamante, non è pubblicitario e non viola le leggi italiane. Confermo inoltre di aver letto l'
+Informativa sulla Privacy
+, di accettarne le condizioni e di autorizzare Mega Italia Media al trattamento dei dati personali.
+Banca Dati
+di PuntoSicuro
+Altri articoli sullo stesso argomento:
+Cybercrime: hacker ucraino condannato a 70 mesi per attacchi ransomware
+Cybersicurezza dei macchinari: le linee guida della UNI/PdR 199
+Digital Fairness Act: più protezione online per i consumatori minori
+Arrestato il gestore della “bancarella della criminalità informatica”
+Entra
+FORUM
+di PuntoSicuro
+Quesiti
+o discussioni
+? Proponili nel FORUM!
+Per visualizzare questo banner informativo è necessario
+accettare i cookie
+della categoria 'Marketing'
+Notizie
+FLASH
+10
+DIC
+10 dicembre 2026
+Impronta urbana e percorsi di sostenibilità
+09
+DIC
+9 dicembre 2026
+L'ECHA estende i controlli da gennaio 2027
+02
+DIC
+2 dicembre 2026
+Geolocalizzazione dei lavoratori
+Consulta gli ultimi documenti della Banca Dati
+11/12/2026
+:
+Corte di Cassazione Penale, Sez. 4 - Sentenza n. 25753 del 02 luglio 2024 - Caduta dal tetto del container durante le operazioni di pulizia. Responsabilità del datore di lavoro e del preposto.
+11/12/2026
+:
+EDPB - Guidelines 1/2024 on processing of personal data based on Article 6(1)(f) GDPR - Version 2.0 - Adopted on 10 November 2026 - Versione 2.0 delle Linee guida 1/2024 sul trattamento dei dati personali basato sul legittimo interesse (art. 6, par. 1, lett. f del GDPR)
+10/12/2026
+:
+TESTO COORDINATO DEL DECRETO-LEGGE 8 ottobre 2026, n. 177 Testo del decreto-legge 8 ottobre 2026 n. 177 (in Gazzetta Ufficiale - Serie generale - n. 234 dell'8 ottobre 2026), coordinato con la legge di conversione 30 novembre 2026, n. 221 (in questa stessa Gazzetta Ufficiale alla pagina 1), recante: «Disposizioni urgenti per il rafforzamento delle istruttorie ambientali, la gestione dei problemi climatici, l'economia circolare e le bonifiche.».
+10/12/2026
+:
+Cgil, Cisl, Uil, Confindustria, Agci, Casartigiani, Claai, Cna, Confapi, Confartigianato, Confcooperative, Confesercenti, Confetra, Confservizi e Legacoop - Ipotesi di accordo quadro sulla rappresentanza, gli assetti contrattuali, i salari e i contenuti della contrattazione collettiva.
+ACCEDI
+ABBONATI ORA
+Per visualizzare questo banner informativo è necessario
+accettare i cookie
+della categoria 'Marketing'
+Articoli per categorie
+TRASPORTI E MAGAZZINAGGIO
+Sicurezza ferroviaria e dispositivo a “uomo morto”: criticità e proposte
+VIGILANZA E CONTROLLO
+Patente a crediti: le indicazioni e il modulo per il recupero dei crediti
+ALCOL E DROGHE
+Alcol e lavoro: costruzioni e trasporti tra i settori più a rischio
+DUVRI
+DUVRI Coordinato: quando le interferenze sono più di due
+TUTTE LE CATEGORIE
+Per visualizzare questo banner informativo è necessario
+accettare i cookie
+della categoria 'Marketing'
+PuntoSicuro
+Media Partner
+REDAZIONE DI PUNTOSICURO
+Direttore:
+Luigi Meroni
+Redazione:
+Federica Gozzini e Tiziano Menduto
+CONTATTI
+redazione@puntosicuro.it
+(+39) 030.5531825
+CHI SIAMO
+Cos'è PuntoSicuro
+Newsletter
+FAQ Newsletter
+Forum
+Video PuntoSicuro
+Fai pubblicità su PuntoSicuro
+PUNTOSICURO È UN SERVIZIO
+SEGUICI SUI SOCIAL
+PuntoSicuro è la testata giornalistica di
+Mega Italia Media
+. Registrazione presso il Tribunale di Brescia, n. 56/2000 del 14.11.2000 - Iscrizione al Registro degli operatori della comunicazione n. 16562. ISSN 2612-2804. È sito segnalato dal servizio di documentazione INAIL come fonte di informazioni di particolare interesse/attualità, è media partner della Agenzia Europea per la salute e sicurezza nei luoghi di lavoro EU-OSHA per le campagne di sensibilizzazione su salute e sicurezza.
+I contenuti presenti sul sito PuntoSicuro non possono essere utilizzati al fine di addestrare sistemi di intelligenza artificiale.
+I contenuti degli articoli possono contenere pareri personali degli autori. Non si risponde per interpretazioni che dovessero risultare inesatte o erronee.
+I documenti della Banca dati di PuntoSicuro non possono essere considerati testi ufficiali: una norma con valore di legge può essere ricavata solo da fonti ufficiali (es. Gazzetta Ufficiale). Per informazioni su copyright e modalità di consultazione:
+Condizioni di abbonamento
+.
+I prodotti e i servizi pubblicitari sono commercializzati da Punto Sicuro con queste
+Condizioni di vendita
+.
+Mega Italia Media S.p.A. | Via Roncadelle, 70A - 25030 Castel Mella (BS) - Italia
+Tel.
+(+39) 030.2650661
+| E-Mail:
+info@megaitaliamedia.it
+| PEC:
+megaitaliamedia@legalmail.it
+C.F./P.Iva 03556360174 | Numero REA BS-418630 | Capitale Sociale € 500.000 | Codice destinatario SUBM70N | Codice PEPPOL 0211:IT03556360174
+Privacy Policy
+|
+Cookie Policy
+|
+Dichiarazione di accessibilità

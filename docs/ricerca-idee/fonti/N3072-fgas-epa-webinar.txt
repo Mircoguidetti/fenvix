@@ -1,0 +1,721 @@
+URL: https://epa.gov/system/files/documents/2024-01/gc.webinar-leak-detection_2023.12.06.pdf
+Scaricata: 2026-12-13 21:43 UTC
+HTTP: 200 application/pdf 
+---
+Refrigerant Leak Detection Technologies
+
+
+                December 13, 2023
+
+
+
+     Call-in Details   1-978-806-0340   ID: 715 836 968#
+Today’s Host
+
+Annie Kee
+Environmental Protection Specialist
+U.S. Environmental Protection Agency (EPA)
+Stratospheric Protection Division
+Email: kee.annie@epa.gov
+
+
+Annie is an Environmental Protection Specialist in the Stratospheric Protection Division (SPD) in
+EPA’s Office of Atmospheric Protection, where she works on rulemakings under the American
+Innovation and Manufacturing (AIM) Act and partnership programs. Prior to SPD, she also
+worked on EPA’s SmartWay program, which helps companies advance supply chain
+sustainability by improving freight transportation efficiency.
+
+
+
+                                                                                                    2
+Questions
+
+
+Question and Answer (Q&A) Session
+ Participants are muted
+ Questions will be moderated at the end
+ To ask a question, enter your comment into
+  the chat box
+
+
+
+
+                  Call-in Details   1-978-806-0340   ID: 715 836 968#   3
+Webinar Feedback and Materials
+
+
+Feedback Form
+   We value your input!
+   The link to a feedback form will appear in the chat window
+
+Recording and Slides
+   Webinar is being recorded
+   Materials will be posted on the GreenChill website under Events and Webinars:
+    www.epa.gov/greenchill
+   To receive notification when materials are posted email:
+    EPA-GreenChill@abtassoc.com
+
+
+                                                                                    4
+Program Overview
+
+                          GreenChill is a voluntary partnership
+                          program that works collaboratively with the
+                          food retail industry to reduce refrigerant
+                          emissions and decrease stores’ impact on
+                          the ozone layer and climate system
+
+                          GreenChill works to help food retailers:
+                           Lower refrigerant charge sizes and eliminate
+                            leaks
+                           Transition to environmentally friendlier
+                            refrigerants
+                           Adopt green refrigeration technologies and
+ www.epa.gov/greenchill     best environmental practices
+
+                                                                           5
+Become a GreenChill Partner!
+
+
+
+   Join your
+Industry Peers!
+
+  GreenChill is
+actively recruiting
+ new Food Retail
+     Partners
+
+
+epa.gov/greenchill/about-greenchill-corporate-emissions-reduction-program
+                                                                            6
+Upcoming GreenChill Webinars
+
+
+    January 17, 1 pm Eastern – Preparing for Technology Transitions: Guidance
+     for Supermarkets with presenters from DC Engineering
+
+    We are planning GreenChill’s 2024 webinar series. Have ideas for a webinar or
+               would you like to present? Email GreenChill@epa.gov
+
+
+       To join our webinar invitation list, email EPA-GreenChill@abtassoc.com
+
+
+
+
+                                                                                    7
+Learn More
+
+
+
+
+                           
+             www.epa.gov/greenchill
+              GreenChill@epa.gov
+                    @EPAair
+                                      8
+Today’s Speakers…
+Gary Epright
+
+  Gary Epright
+  Title: US Technical Advisor
+  Phone: (303)-249-3781
+  Email: gepright@ext.matelex.dehon.com
+
+
+
+
+  Gary is an advisor leading technical aspects of Matelex US business including pilot installations
+  and return on investment (ROI) analysis. As the Walmart Senior Manager, his team attained over
+  twenty million dollars in savings using Building Automation and Refrigeration Systems remote
+  reporting to identify energy savings opportunities. His IMS-Evolve team using Internet of things
+  (IoT) solutions set the groundwork for significant energy savings, as well as tracking
+  equipment’s compliance to specifications. He is a firm believer in using data to make informed
+  decisions. Gary oversaw all facility maintenance at Wild Oats Markets and has 20 years of
+  experience working in the frozen food industry.                                                     10
+David Reitz
+
+  David Reitz
+  US Partnerships
+  Phone: (513)-284-9643
+  Email: dreitz@ext.matelex.dehon.com
+
+
+
+
+  David has worked with the Dehon Group for 10 years, as an employee, advisor, and partner. He
+  leads partnerships and business development for Matelex. Prior to Matelex, he was the Chief
+  Executive Officer and Subsidiary Director for Inventec Performance Chemicals USA, where he led
+  all aspects of the market's operations, including its effort to bring innovative sustainable
+  manufacturing products to market and developed distribution partnerships. He previously spent
+  a decade with Procter & Gamble in multiple senior general management, corporate finance, and
+  marketing positions.
+                                                                                                   11
+                                                 12
+
+
+
+
+Refrigerant
+Leak Detection
+Technologies
+Automatic Leak Detection
+(ALD) and remote
+supermarket refrigeration
+management
+
+David Reitz               Gary Epright
+Matelex US Partnerships   Technical Consultant
+                                                                                      13
+
+
+Matelex Introduction
+
+• 863 tons of refrigerants under supervision
+                                                        Refrigerant Bank
+• 1,649,274 tons of carbon dioxide (CO2) equivalent
+ monitored
+• 4000+ install base
+• 8% global leak rate (impacted by old equipment
+ that is no longer maintained)
+
+Matelex’s offer:
+• Equipment : leak detection & energy monitoring
+• Web application (app) for centralized remote        R448A   R404A   R449A   R134A
+ monitoring and maintenance                           CO2     R407F   R507A
+• 3 step approach : measure, analyze, optimize
+                                                                                       14
+
+
+Matelex: some details
+
+          • Dehon Family (150 yrs in           • Does not need to be customized;
+            refrigeration).                      utilizing own sensors and ensure
+                                                 data quality.
+          • Checking entire volume in the
+            system not point solution.         • Also can utilize current data from
+                                                 sensors or cloud based data.
+          • System agnostic can be
+            installed in any commercial        • Dedicated secure 4G does not need
+            refrigeration and any type of        to interact with internal systems.
+            refrigerant.                       • Online platform to coordinate both
+          • Ability to be installed and work     end user and maintenance.
+            on outside installations.          • Manager all facilities and apps for
+          • Start with leaks and also            both end user and maintenance.
+            experts on energy.
+             15
+
+
+
+
+Importance
+                                                                                               16
+
+
+Why is Leak Management Important?
+
+                  Sustainability Goals
+              •       A 90 Billion ton CO2 equivalent opportunity and the #1 climate
+                      change action that companies can take
+              •       Hydrofluorocarbon (HFC) phasedown slows global warming by 1.0°
+                      Fahrenheit
+              •       Single facility can contribute tons of CO2 a year (*variable dependent
+                      on leaks & refrigerant)
+                  AIM Impact in 2024
+                  •    Phase down decreases HFC supply by 40% in 2024 even as demand
+                       increases
+                  •    HFC price increase (x number of times)
+                  •    Availability issue of products & technicians
+                  •    Automatic leak detection requirements in proposed rule
+                                                                                 17
+
+
+Why is Leak Management Important?
+Safety, performance, financial impact
+Our Impact Calculator shows the financial and environmental impact of systems.
+www.matelex.com/us/home/impact-calculator/
+
+
+
+
+    *Have more detailed analysis
+    models available.
+                                                          18
+
+
+
+
+Leak Detection
+
+
+
+
+ CFC: Chlorofluorocarbon         HFO: Hydrofluoroolefin
+ HCFC: Hydrochlorofluorocarbon   NH3: Ammonia
+                                                                                                                                               19
+
+
+   Overview “Common” Leak Detection
+              Temp sensors             Manual                    Direct (ALD)            Indirect (ALD)
+                                                                                                                1. Evolution - Leak
+Description   Thermostat               Handheld leak             Detects gas             Utilizes IoT &
+              technology in the        detection requires        particulate in air in   algorithmic learning
+                                                                                                                   detection system has
+              storage area can be.     technician time to        specific areas.         to determine system       evolved over time from
+                                       check for point labels.                           leaks.
+                                                                                                                   simple temperature
+Best Use      Ok to have as last       Only way to check         Safety and simple       Commercial
+              resort and as a visual   complex system when       cold storage facility   refrigeration             gauges to powerful
+              check system is          an issue not practical    without long            installation.             indirect technologies
+              working.                 due to manual cost for    refrigerants lines.
+                                       daily checks.                                                            2. Best use – Each
+Issues or     If temp alarm then       Very costly to check,     False alarms and        Like all temp and         technology has it’s
+Challenges    most fluid has leaked.   takes hours, not          many spots can not      direct need manual        strengths
+                                       remote.                   be checked.             system to location
+                                                                                                                3. Other - Cost, sensitivity
+Costs         Relatively low cost,     Low cost devices, high    Highest cost of         Medium cost for set
+              can be local or          cost of checks due to     installation and        up.                       to leaks, real time data,
+              connected online.        tech labor.               maintenance.
+                                                                                                                   alerts, indication of
+Sensitivity   Lagging indicator.       Very good for location.   Very good for           Most sensitive to
+                                                                 location.               leaks for entire
+                                                                                                                   severity, reporting and
+                                                                                         system.                   coverage (range) are
+Range         In cold storage areas.   Where there is a pipe     Where sensors are       Entire system
+                                       and connection to         installed
+                                                                                                                   important
+                                       check                                                                       considerations
+Reporting     Not likely included.     Not included.             May be included.        Likely included.
+                                                                                                20
+
+
+Leak Detection Methods
+
+                     Locate the leak                                  Know if there is a leak
+
+            Direct Leak Detection                         Indirect Leak Detection (best)
+   Portable leak detector                                Expert systems, indirect technology
+
+   Room “sniffer” controllers                            Classic low level
+
+   Foaming and soaping solutions
+
+   Introduction of ultraviolet (UV) liquid or colorant
+
+   Pressurization
+                                                                                                                               21
+
+
+Leak Detection Methods
+          Direct Leak Detection                                          Indirect Leak Detection
+
+         Pros                      Cons                               Pros                                Cons
+   Locate the leak     A lot of sensors needed         Detect leaks 60 days before            No way of knowing where the
+                                                       traditional methods                    leak is
+                       Time consuming,                                                        False or missed alarms due to
+   Easy to use                                         Global visibility of the refrigerant
+                       expensive                                                              incorrect use of alarms
+                                                       and leak detection equipment
+                       Note precise enough, no                                                (recalculation vs. relearning,
+                                                       performance
+   For people safety   visibility of the refrigerant                                          low level, etc.)
+                       level                           Can have a web app for global
+                       No visibility of whether leak   monitoring with centralized
+                       has occurred                    dashboard and alerts
+                                                       Reduced maintenance costs due
+                                                       to fewer false alarms, easier
+                                                       calibration and a better response
+                                                       based on fact based decisions
+   Conclusion : indirect and direct
+                                                       Example: Detect leaks 60 days
+   detection are complementary.                        before traditional methods
+                                                       reducing refrigerant losses 80%
+                                                                                           22
+
+
+Indirect Leak Detection with Web Platform
+                   • Leak detection with global     • Have a real time view on
+                     remote monitoring of             installations = have a technician
+                     refrigeration units              onsite 24/7
+
+                   • Visibility into the leak       • Optimize planning by prioritizing
+                     detector’s performance (via      leak related maintenance according
+                     web app)                         to the criticality
+                                                    • Multiple teams can view the same
+                   • Better understand event and
+You can’t manage                                      data to discuss solutions with end
+                     leaks thanks to level curves
+ what you can’t                                       user
+                     (daily or trend curves)
+    measure.
+                                                    • Fact based decisions
+                   • Add additional and new data
+                     to improve the analysis
+                      23
+
+
+
+
+Application example
+                                                                                                    24
+
+
+Matelex & Auchan
+
+• 2014 : beginning of the partnership
+• Greenhouse gas emissions/F-gas (FG) can represent more than half
+                                                                              Auchon Key figures:
+ of carbon footprint of a shop                                                o Leader in Grocer,
+• Environmental approach                                                        supermarkets
+• Implementation of the European F-Gas regulation                             o 2,000+ locations
+• Wanted a precise follow-up of fluid quantities
+                                                                              o Across Europe
+                                                                              o $36B in sales
+• Need for reactivity in case of leaks
+                                                                              o 160k employees
+• Reduce unnecessary travel
+• Need to support operators in reducing the impact of installations
+• Direct detection was not sufficient (leak detection sensitivity, if there
+ are still leaks, what quantities are lost, to refill, lost time…)
+
+
+                      Global objective : evaluate what exists to improve
+                                                                                            25
+
+
+Matelex & Auchan
+    Why Indirect Detection?            Other Technologies Tested
+•   Make visible what is invisible    • Direct detection: requires
+                                        additional staff, a lot of time, no
+•   Control and monitoring of the       guarantees, no global vision
+    volume of fluid present in the
+    installations                     • Other indirect: expensive, with
+                                        dependence on the supplier,
+•   Knowing the ideal load to           some lacked global platform,
+    optimize the operation of the       lack of control, not enough
+    system and save energy              autonomy in management
+•   Control and monitoring of the
+    leakage rate + ENERGY
+
+•   Shared vision between
+    operators, store managers and
+    corporate social responsibility             Evaluation Criteria
+    (CSR) for common objectives                         Measurements
+                                                   OPEX                   learning period
+•   Real time monitoring and
+    evolution thanks to the history             CAPEX                       DATAS
+
+                                             Connectivity                 System…
+                                                            Flexibility
+
+
+
+        OPEX: Operating expenditure
+        CAPEX: Capital expenditure
+                                                                                       26
+
+
+Implementation of the Solution
+
+Overcoming challenges of deployment in stores and technicians
+Technicians :
+• Work with existing refrigeration companies
+• Setting up of a schedule of conditions, procedures
+• Framing the service with referenced prices
+• Validate installation and condition of equipment
+
+Store Managers:
+• Create an understanding of the environmental impact of leaks
+• Educate on compliance changes
+• Impact of production stoppages, loss of merchandise
+• Training on the tool (understanding the alert emails, triggering the intervention,
+  reading the curves)
+• Health risk and image linked to cold chain breakage
+                                                                                                                 27
+
+
+Earnings: Costs, Environment & Risks
+
+• 37% drop in refrigerant refills through 2017 (original 109)
+• Overall 18% in 2018
+• Improvement of the coefficients of performance
+• Better prepared interventions (information on the flow of the leak, access to the level curves)
+• Better coordination efficiencies/pressure with maintenance
+
+
+   Pilot:                          Validate:                              Scale Across Geographies:
+   “109 supermarkets               “Implemented Matelex on                “To anticipate future regulations
+   equipped with MATELEX           centralized refrigeration systems.     concerning fluids HFC, the
+   in 2016. 13,700 tons of         They consist to detect leaks thanks    Technical Department of Auchan
+   fluids refilled in 2016 = 28%   to an alert system when a lost fluid   Retail launched, in 2018, a vast
+   reduction.”                     threshold is reached. They were        project to decarbonize
+   Auchan, 2016                    deployed on approximately 5/6 of       refrigeration systems in all of its
+                                   French hypermarkets, with a return     host countries. This aims to install
+                                   on investment less than one year.”     Matelex on refrigeration plants.”
+                                   Auchan, 2017                           Auchan report, 2018
+                                                                                             28
+
+
+Implementation
+
+Set up a global strategy, to be coordinated with the refrigeration
+providers
+1. Select pilot stores requiring priority action, and involve refrigeration staff in the
+   process
+2. Set up a deployment plan, with writing of the process and dissemination +
+   training of refrigeration technicians (understanding of the objective and the
+   system, mastery)
+3. Reception and follow-up of the deployment, with: verification of the good
+   installation, the connection of the system and its good exploitation
+    •   Identify key contacts and require reports from technicians
+    •   Precise checklist with measurements
+    •   Report and photos
+    •   Improve & document
+4. Operation of the solution: require an intervention time in case of alert, verify after,
+   set up a regular follow-up and ask for rigor
+Matelex partners to build a program and will be able to tailor solution to needs.
+                29
+
+
+
+
+2024 Projects
+                                                                                                       30
+
+
+    2024 US Program
+
+Matelex technology program for operators and for facility owners to pilot in 3-5 facilities
+The overall goal of this program is to demonstrate the impact of Matelex technology for your company
+and for your maintenance partner to gain experience.
+
+•   Matelex to provide equipment, web technology, training
+    and support on installation
+
+•   Installer/Maintenance Company - We will work with your
+    maintenance provider on this project
+
+•   Duration from installation to reporting: 3-6 months
+
+•   Easy execution (identify locations)
+
+•   A final report will be provided to all parties, which will assess
+    the results of the pilot. Included will be summary
+    information and both an impact and ROI financial analysis
+                                                                  31
+
+
+Data Intelligence for Refrigeration
+Sustainable, Economical & Efficient
+
+
+
+
+                                      Analyze in Cloud or at
+                                           Installation
+
+
+
+    Measure at Installation
+                                                     Optimize &
+                                                    Communicate
+                                                                                                                  32
+
+
+How it Works: Indirect Leak Detection
+
+Leak Detection      • Achieved with various platforms, technology
+                      and with differing levels of sensitivity and
+                      features
+   Connectivity :
+                    • Leak detection by indirect measurement
+                      method with expert system
+                    • Utilize existing data, plus specific sensors and
+         4G
+                      outside data
+                    • Algorithmic analysis of refrigeration system
+                    • Reference level determined at the end of the
+                      learning process
+                                                                          All refrigerants - all types of tanks
+                    • Leak detections done at intervals during each
+                      day (24/7)
+                    • Email or other alert in case of refrigerant leaks
+                                                      33
+
+
+Measuring & Analyzing
+
+Refrigeration Expert Systems
+•   Measuring for learning
+•   Analyzing data to understand
+•   Identifying variations and alarm conditions
+•   Exception reporting that is intuitive
+
+For Real-time Remote Monitoring
+•   A global and shared vision between participants
+•   Complete leak detection every hour
+•   Continuous energy monitoring
+•   Web-based facility management platform
+•   History since ALD system commissioning
+                                                                     34
+
+
+How it Works – Energy Monitoring
+                            • Energy consumption monitoring
+ Energy curves
+                              with daily & trend curves
+                            • Alerts in case of energy drift
+                            • Monitoring of compressor
+                              operation: start-up frequency,
+                              operating time (short cycles)
+                            • Alerts in case of risk of compressor
+                              failure
+                            • Advice on improving settings
+                            • Technical and configuration alerts
+                            • Real time enthalpy diagram
+                                                                                              35
+
+
+Optimize & Reduce
+Intervene as quickly as          Monitoring and setting    Somethings to consider:
+  possible thanks to a            up your installation :
+                                                           • Does it work on all tanks
+    panel of alerts:
+                                 • Improved settings       • Will work with all
+•   Refrigerant leaks: email                                 refrigerants and
+                                 • Management                compressors
+    alert with estimates
+                                  dashboards               • Sensitivity
+•   Energy drift                                           • How is data shared and
+                                 • Reminders and
+•   Risk of compressor failure                               configured
+                                  regulatory information
+•   Technical alerts
+                                 • Technical support in       All tanks (High Pressure)
+
+                                  intervention                All refrigerants
+
+                                                              New or existing installations
+                                                                    36
+
+
+Measuring & Analyzing
+
+Power of web-applications
+
+•   Remote monitoring web platform, accessible 24/7
+•   Centralized tracking for continuous facility monitoring
+•   Summary dashboard with facilities map
+•   List of installations with leaks, energy and technical alerts
+•   Refrigerant level and energy monitoring curves
+•   Monitoring of fluid refills
+•   Summary scorecards, tips and reminders
+•   Help in prioritizing interventions
+•   Follow-up of performances in real time
+                                                                                              37
+
+
+Achievable Results                                                Visibility of system:
+                                                                  saves time & money
+  Responsive: saves up to        Lowers bills:               •   Online dashboard with
+    80% of refrigerant        20% energy savings                 facilities map and visual
+                                                                 alerts
+• Indirect measurement       • Real coefficient of
+  methods with a connected     performance (COP)             •   List of installations with
+  device                       calculation                       alarms : leak, energy,
+                                                                 technical
+• Algorithmic learning for   • Energy drifts &
+  automatic leakage email      compressors’ failure alerts   •   Refrigerant level curves
+  alerts
+                             • Settings tips for             •   Energy monitoring curves
+• Remote management via        optimization
+  web app                                                    •   Remote settings
+
+                                                             •   Recommendations and
+                                                                 reminders
+38
+                                                                                                                                                                           39
+
+
+    Case Study: Impact of Technology
+                                                                                                                                    Number of
+                                                                                                                                                 Number of
+                                                                                                              Refrigera                 days
+                                                                                                                                                    days
+•   6 systems monitored     Store
+                                    Instal
+                                              Sale
+                                             Surface
+                                                         Tank
+                                                                        Total
+                                                                      Refrigera
+                                                                                  Cooling Power   Leak Rate
+                                                                                                              nt which
+                                                                                                               could        (%)
+                                                                                                                                    needed for
+                                                                                                                                        the
+                                                                                                                                                 needed for
+                                                                                                                                                 the DNI to
+                                                                                                                                                              Number of
+                                    lation             Capacity (l)                    (kW)        (kg/day)     have      Savings   technician                Days Saved
+    on 4 stores                               (m²)                     nt (kg)
+                                                                                                                been
+                                                                                                               saved
+                                                                                                                                     to detect
+                                                                                                                                                 detect the
+                                                                                                                                                    leak
+                                                                                                                                      the leak
+
+•   6 months study
+•   Refrigerant: R404A       1        +      9000        400           850        404 (-12°)       41,7         208       83%           6            1            5
+
+•   During the 6 month, 1
+    of the 6 system had      2        +      9000       2*250          900        412 (-12°)        5,7         143        71%         35           10           25
+    no leak
+                             2        -      9000         145          225         36 (-38°)        0,2         24        79%          131          28          103
+Showed average of
+
+79%     leak                                                                                        No          No                    No           No
+                             3        -      9600         220          350         42 (-38°)
+                                                                                                   leak        leak                  leak         leak
+
+                             4        +      9600         145           210       100 (-12°)         2          97        83%          59           10           49
+& 60 days average                                                                                   No          No
+                             4        -      1400         145          350         20 (-38°)                                          164           45           119
+more responsive                                                                                    refill      refill
+                                                                                                                          79%                                  60.2
+                                                                                                           40
+
+
+Leadership Remote Management
+With 4,000+ installations and 10 years experience, Matelex is a world leader in IoT based advanced leak
+detection and energy management technology.
+
+
+
+
+Research
+Currently working a research with Yale Carbon Containment Lab to analyze Matelex’s 3.5 Terabytes of data
+to better understand leaks and leak-energy relationships in commercial installations.
+    Contacts
+
+Speakers
+▪   David Reitz, Matelex                                      Upcoming Webinar
+    dreitz@ext.matelex.dehon.com
+                                                                January 17, 2024
+▪   Gary Epright, Matelex                                       1:00 PM Eastern
+    gepright@ext.matelex.dehon.com                               DC Engineering
+
+                                                           Registration opening soon!
+GreenChill
+▪   Annie Kee, U.S. EPA
+    kee.annie@epa.gov
+
+
+
+      Join our webinar invitation list or request today’s slides | EPA-GreenChill@abtassoc.com
+     Access past webinar slides and recordings | www.epa.gov/greenchill/events-and-webinars
+
+                                                                                                 41
+

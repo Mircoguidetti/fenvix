@@ -1,0 +1,117 @@
+URL: https://www.ets.minambiente.it/CBAM
+Scaricata: 2026-12-13 21:41 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+EU ETS - Italia :: Home CBAM
+ver.1.3.9840.1
+CBAM
+Carbon Border Adjustment Mechanism
+CBAM
+Home CBAM
+Home CBAM
+Novità
+Delibere e Decreti dell'ANC
+Applicazione Nazionale del CBAM
+Richiesta dello status di Dichiarante CBAM Autorizzato
+Certificati CBAM
+Manuali e Guide
+Riferimenti normativi e modulistica
+Contatti e Siti Utili
+Portale EU ETS - Italia
+Seguici su
+Il
+Regolamento (UE) 2023/956
+del Parlamento europeo e del Consiglio, del 10 maggio 2023, che istituisce un meccanismo
+di adeguamento del carbonio alle frontiere, ha definito il funzionamento del meccanismo CBAM (Carbon Border Adjustment Mechanism).
+Si tratta di una misura economica identificata per affrontare il rischio di rilocalizzazione delle emissioni di carbonio
+dell'industria, che agisce sulle importazioni di prodotti a maggior intensità di carbonio da paesi extra UE per garantire
+che non siano vanificati gli sforzi di riduzione all'interno dell'UE, ottenuti dall'EU ETS.
+Ambito di applicazione.
+Il CBAM si applica inizialmente ad un ristretto numero di prodotti importati (cemento, ferro e acciaio, alluminio,
+fertilizzanti, elettricità ed idrogeno), classificati secondo la Nomenclatura Combinata
+(
+c.d. codici NC
+, corrispondenti
+a quelli del regolamento CEE n. 2658/87), comprendendo sia le merci che sono utilizzate nella loro produzione  sia,
+per evitare possibili pratiche elusive del meccanismo, determinate lavorazioni dei prodotti definite con differenti codici NC.
+L'elenco completo dei prodotti e dei relativi codici la cui importazione in territorio unionale
+prevede l'applicazione del regolamento è incluso nell'
+Allegato I
+del regolamento.
+Le
+emissioni incorporate
+nelle merci importate a cui è applicato il regolamento sono sia quelle
+dirette che quelle indirette, ad eccezione dei prodotti elencati nell'
+Allegato II
+per cui
+è richiesta la raccolta dei dati relativi alle sole emissioni dirette.
+Operativamente il meccanismo  è applicato in maniera progressiva secondo la seguente tempistica:
+una prima fase o
+fase di transizione
+(
+1° ottobre 2023 - 31 dicembre 2025
+) in cui la misura non
+è applicata interamente ai prodotti importati, ma sono solo acquisite informazioni sulle
+quantità dei prodotti in entrata, compresa la valutazione delle emissioni incorporate,
+e inizia l'attività di autorizzazione dei soggetti obbligati (
+i dichiaranti autorizzati CBAM
+);
+la seconda fase o
+regime definitivo
+(
+con avvio dal 1° gennaio 2026
+), in cui il meccanismo entra in funzione in maniera definitiva,
+sebbene attraverso un regime transitorio con la coesistenza con l'EU ETS che durerà fino al 31 dicembre 2033.
+Fase di transizione.
+Durante la prima fase, gli operatori devono condurre un'attività di reporting trimestrale delle emissioni incorporate delle merci importate,
+sulla base dei dati raccolti dai produttori extra UE,
+e seguendo le regole definite dalla Commissione nel
+Regolamento di esecuzione (UE) 1773/2023
+.
+Sono tenuti in particolare al reporting gli operatori individuati nell'articolo 2 del regolamento, ovvero:
+gli importatori;
+i soggetti autorizzati a presentare una dichiarazione in dogana sotto forma di iscrizione nelle scritture
+del dichiarante ai sensi dell'art. 182 del Regolamento (UE) 2013/952;
+in alcuni casi specifici, i rappresentanti doganali indiretti.
+Regime definitivo.
+Il periodo definitivo inizia a partire dal 1° gennaio 2026. L'importazione di merci CBAM nel territorio doganale dell'UE  è
+possibile solo per gli importatori che hanno ottenuto lo
+status di dichiaranti autorizzati
+. Tale status può essere richiesto all'Autorità
+Nazionale Competente a partire dal 1° gennaio 2025, fornendo la documentazione elencata all'art. 5 del Regolamento CBAM 2023/956
+e integrato dalla legislazione secondaria di prossima pubblicazione.
+Il
+Regolamento (UE) 2025/2083
+ha modificato il Regolamento originario apportando le seguenti principali novità normative:
+Soglia di "Esenzione de minimis" basata sulla massa
+È introdotta una soglia annuale di massa netta cumulativa delle merci CBAM importate (fissata in 50 tonnellate per anno civile)
+sotto la quale l'importatore è esentato dagli obblighi CBAM (dichiarazione annuale, acquisto e restituzione dei certificati ecc.);
+L'esenzione non si applica alle importazioni di energia elettrica o idrogeno;
+Gli importatori, anche se autorizzati, dovranno dichiarare l'esenzione nella dichiarazione doganale a partire dal 1° gennaio 2026;
+Qualora, entro il 30 aprile di ogni anno civile, la Commissione Europea accerti, secondo l'art. 2 bis co. 3 del Regolamento (UE) 2023/956,
+l'opportunità di cambiare la soglia unica basata sulla massa, il nuovo parametro, modificato attraverso atti delegati, si applica dal 1° gennaio dell'anno civile successivo.
+Semplificazioni procedurali e amministrative
+Modifica delle tempistiche per la dichiarazione annuale e restituzione dei certificati:
+la nuova scadenza fissata al 30 settembre dell'anno successivo all'importazione (in precedenza 31 maggio);
+Riduzione dell'obbligo di detenzione dei certificati da parte dei dichiaranti: dall'80% al 50% delle emissioni stimate;
+È introdotta la figura del "dichiarante CBAM autorizzato" per importatori e rappresentanti doganali indiretti;
+In deroga all'art. 4, se la domanda di autorizzazione è presentata entro il 31 marzo 2026,
+l'importatore può continuare a importare fino alla decisione dell'autorità competente, non oltre il 30 settembre 2026.
+Ambito di applicazione e criteri tecnici aggiornati
+Esclusione di alcune merci/settori, ad esempio le argille caoliniche non calcinate, non considerate ad alta intensità di carbonio;
+Chiarimenti sul calcolo delle emissioni indirette (legate all'elettricità) e rafforzamento della metodologia per i valori predefiniti, basata sui 10 principali Paesi esportatori;
+Maggiore flessibilità nella detrazione del prezzo del carbonio pagato in Paesi terzi: possibilità di utilizzare prezzi predefiniti annuali
+o un prezzo medio annuo certificato da soggetti indipendenti.
+Rafforzamento delle sanzioni e conformità
+Il regolamento introduce un regime sanzionatorio allineato a quello del sistema ETS (Emissions Trading System) per chi non rispetta
+l'obbligo della restituzione dei certificati CBAM;
+Possibilità di riduzione della sanzione se l'inadempimento è causato da informazioni inesatte fornite da terzi.
+© ECOCERVED s.c.a.r.l.
+CF: 03991350376   P.IVA: 04527551008
+Home
+|
+Validazione W3C
+|
+Policy Privacy
+|
+Cookie Policy

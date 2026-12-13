@@ -1,10 +1,10 @@
-# Ricerca di un prodotto da costruire: risultato del 13/12/2026 sera, aggiornato nella notte (giro 8)
+# Ricerca di un prodotto da costruire: risultato del 13/12/2026 sera, aggiornato nella notte (giri 8 e 9)
 
 ## Cosa ha verificato / cosa NON ha verificato
 
 **Verificato:**
-- 8 giri di ricerca con 35 ricercatori (il giro 8 nella notte: schede M1-M5) (istanze di Claude): ogni pagina usata è scaricata intera con
-  `docs/ricerca-idee/strumenti/prendi.py` e salvata in `docs/ricerca-idee/fonti/` (2.009 file dopo il giro 8, di cui 400 con risposta diversa da HTTP 200, cioè vuoti
+- 9 giri di ricerca con 38 ricercatori (giri 8 e 9 nella notte: schede M1-M5 e N1-N3) (istanze di Claude): ogni pagina usata è scaricata intera con
+  `docs/ricerca-idee/strumenti/prendi.py` e salvata in `docs/ricerca-idee/fonti/` (2.206 file dopo il giro 9, di cui 444 con risposta diversa da HTTP 200, cioè vuoti
   o bloccati). Ogni fatto qui sotto rimanda a una scheda in `docs/ricerca-idee/temi/`, dove c'è la fonte con l'ID.
 - I calcoli dei candidati sono in `docs/ricerca-idee/calcoli/`, ognuno rifatto in un secondo modo (Python e awk).
 - L'elenco di tutte le idee guardate, con l'esito, è in `docs/ricerca-idee/registro.md`.
@@ -14,7 +14,7 @@
   sì di Mirko.
 - Nessun cliente è stato contattato: se qualcuno paga una percentuale lo dice solo una conversazione (serve il sì).
 - I numeri dei venditori (risparmi, clienti, ricavi) restano numeri dei venditori.
-- Le pagine lette per intero sono circa 1.390 (1.150 nei giri 1-7 più 244 al giro 8, comprese 15 riletture): è la somma di quanto dichiarato dai ricercatori, comprese alcune
+- Le pagine lette per intero sono circa 1.520 (1.150 nei giri 1-7, 244 al giro 8 comprese 15 riletture, 125 al giro 9 comprese 3 riletture, più 7 riletture di fonti del giro 8 non contate): è la somma di quanto dichiarato dai ricercatori, comprese alcune
   riletture; non le ho ricontate una per una.
 
 **Cosa vendiamo e a chi:** cambia per candidato; ogni sezione ha la sua riga.
@@ -37,7 +37,8 @@ Nessun candidato è "da costruire domani": tutti reggono solo a condizioni che v
    corte dentro il turno; va misurato.
 
 Gli altri candidati sono più deboli o sono caduti con prove (sezione 5). Il giro 8 (notte) ha aggiunto un candidato
-nuovo da approfondire: il CBAM per gli importatori italiani di acciaio (sezione 5).
+nuovo, il CBAM per gli importatori italiani di acciaio, che il giro 9 ha indebolito; il giro 9 ha aggiunto tre candidati
+deboli o piccoli (batterie in Italia, perdite F-gas, rimborso CONAI): nessuno supera i candidati 1 e 2 (sezione 5).
 
 ## 2. Candidato 1: memoria a livelli DRAM+NVMe per host KVM (hosting e MSP)
 
@@ -221,7 +222,10 @@ sullo stesso banco (sezione 6).
 | Bolletta Datadog prima del rinnovo, a percentuale | debole | Datadog e Grafana regalano le leve; Tero, stessa idea, comprata da Cribl (I4) |
 | Freddo industriale in Italia (prodotto completo) | debole | 30-95 mila €/sito ma mercato italiano piccolo; lo spostamento puro vale il 2% della bolletta (J2) |
 | Aiuti energia per PMI 50-1.000 MWh | debole | la norma non è ancora legge e può diventare uno sconto automatico (J4) |
-| **Nuovo, giro 8:** CBAM per importatori italiani di acciaio e cemento (scegliere i fornitori e raccogliere i loro dati verificati invece dei valori predefiniti; pilot fisso, poi percentuale del risparmio) | regge con condizioni | Italia primo importatore UE di merci CBAM (23,02 Mt nel 2025, dato di un sito editoriale che prende commissioni dai fornitori); prima restituzione dei certificati il 30/9/2027, 100 € di multa per certificato mancante; barre turche 2027: 121,52 €/t con il valore predefinito, 88-105 €/t risparmiati con dati veri (calcolo in due modi); 39 software CBAM, di cui 9 pubblicano il prezzo: da 0 a 2.990 €/anno per gli importatori UE (i prezzi in sterline, fino a 999 GBP al mese, sono di strumenti pensati anche o solo per il CBAM del Regno Unito), gli altri su preventivo [M5056 r.198, M5058 r.53, 132], nessun prezzo a percentuale visto; condizione: una parte del risparmio arriva comunque se il fornitore fa verificare i suoi dati (M5) |
+| **Nuovo, giro 8:** CBAM per importatori italiani di acciaio e cemento (scegliere i fornitori e raccogliere i loro dati verificati invece dei valori predefiniti; pilot fisso, poi percentuale del risparmio) | regge con condizioni | Italia primo importatore UE di merci CBAM (23,02 Mt nel 2025, dato di un sito editoriale che prende commissioni dai fornitori); prima restituzione dei certificati il 30/9/2027, 100 € di multa per certificato mancante; barre turche 2027: 121,52 €/t con il valore predefinito, 88-105 €/t risparmiati con dati veri (calcolo in due modi); 39 software CBAM, di cui 9 pubblicano il prezzo: da 0 a 2.990 €/anno per gli importatori UE (i prezzi in sterline, fino a 999 GBP al mese, sono di strumenti pensati anche o solo per il CBAM del Regno Unito), gli altri su preventivo [M5056 r.198, M5058 r.53, 132], nessun prezzo a percentuale visto; condizione: una parte del risparmio arriva comunque se il fornitore fa verificare i suoi dati (M5); **giro 9** (`temi/N1-cbam-acciaio.md`): i numeri sono confermati sul testo legale (Reg. 2025/2620 e 2025/2621), ma la scelta dei fornitori per costo CBAM la vendono già CarbonChain, kolum, Greenly e Deloitte, e gran parte del risparmio arriva senza di noi (i produttori grandi verificano da soli): con l'80% che arriva comunque, a noi 16-21 k€ l'anno per un cliente da 5.000 t invece di 79-105 k€ (ipotesi). Verdetto aggiornato: **debole**, regge solo puntando sui fornitori piccoli che da soli non verificano |
+| **Nuovo, giro 9:** batterie di accumulo in Italia, software per ottimizzarne i ricavi | debole, regge con condizioni | le batterie delle aste MACSE le muove Terna; le batterie grandi in funzione sono per oltre l'85% di Enel; quelle delle aziende tra 100 kWh e 1 MWh sono 628 per 102 MWh; molti ottimizzatori sono già attivi o elencati per l'Italia, con commissioni tipiche del 3-10% del ricavo secondo uno di loro (Sympower); a noi 650-3.240 €/MW/anno (ipotesi). Idea più furba: le offerte pubblicate dal GME dopo 7 giorni per ogni impianto permettono di misurare il ricavo perso senza chiedere accesso (N2) |
+| **Nuovo, giro 9:** perdite di refrigerante (F-gas) in supermercati e magazzini frigoriferi, a percentuale dei kg non ricaricati | regge con condizioni | il risparmio si conta sulla Banca dati F-gas nazionale; Matelex: 28% di ricariche in meno su 109 supermercati Auchan; Axiom (solo software) ha raccolto oltre 12 M$; sul solo gas a noi 56-680 € a negozio l'anno, il valore vero sta in gas più visite del tecnico più energia (N3) |
+| **Nuovo, giro 9:** rimborso del contributo CONAI sugli imballaggi esportati, dalle fatture elettroniche | regge con condizioni (piccolo) | procedure per l'export facoltative e, per i piccoli, il tempo pesa rispetto al beneficio (quanti non le usano non è verificato); BDO vende già il servizio; a noi 0,8-8 k€ per PMI; regole facili da copiare (N3) |
 | **Nuovo, giro 8:** congestione di rete in Olanda | debole | 14.000 aziende in attesa, ma mercato affollato (Tibo, Eddy Grid, una piattaforma pubblica) e circa 35.000 €/anno di risparmio per sito da 1 MW (M5) |
 | **Cadute con prove** (decisione a Mirko) | | agenti vocali a percentuale: Vapi e Retell lo includono (I3); rimborsi dazi USA: riservato ai broker con licenza, 19 CFR 111.1 (J3); Fenvix nei rollout RL (K4); aiuti energia alle micro imprese: circa 327 €/anno (J4) |
 
@@ -237,8 +241,8 @@ sullo stesso banco (sezione 6).
 
 ## 7. Pagine e revisione
 
-- Pagine salvate intere: 2.009 file in `docs/ricerca-idee/fonti/` (400 con risposta diversa da HTTP 200, vuoti o bloccati, segnati nelle schede); erano 1.604 e 297 prima del giro 8.
-- Pagine lette per intero dichiarate dai ricercatori: circa 1.390 (1.150 prima del giro 8).
+- Pagine salvate intere: 2.206 file in `docs/ricerca-idee/fonti/` (444 con risposta diversa da HTTP 200, vuoti o bloccati, segnati nelle schede); erano 1.604 e 297 prima del giro 8, 2.009 e 400 prima del giro 9.
+- Pagine lette per intero dichiarate dai ricercatori: circa 1.520 (1.150 prima del giro 8, 1.394 prima del giro 9).
 - Revisione di questo memo: vedi la sezione "Revisione" in fondo (aggiunta dopo i giri).
 
 ## GSTACK REVIEW REPORT (plan-ceo-review, modalità HOLD SCOPE)
@@ -372,3 +376,33 @@ segmenti secondo IDC [M5036]. Sezione 11 saltata (nessuna interfaccia).
 
 **Esito dell'aggiornamento:** 5 giri. Rilievi per giro (critici/alti/medi/bassi): 1) 0/1/2/6; 2) 0/0/1/4; 3) 0/0/1/5;
 4) 0/0/0/3; 5) 0/0/0/1. Ultimi quattro giri puliti.
+
+## GSTACK REVIEW REPORT, aggiornamento del giro 9 (plan-ceo-review, HOLD SCOPE)
+
+Skill: gstack `plan-ceo-review` sull'aggiornamento (HOLD SCOPE, deciso da Claude, da rivedere; suggerimenti proattivi
+di gstack lasciati sui quattro di base, la raccomandazione). **0A Premessa:** continuare la sola ricerca fino alle 12:00
+(coordinatore per conto di Mirco); il giro 9 approfondisce il candidato nuovo (CBAM) e le batterie lasciate "non
+approfondite", e cerca scadenze del 2027. **Controllo a campione:** seconda asta MACSE 11.382 €/MWh-anno (N2032 r.18);
+Enel oltre l'85% delle batterie in funzione (N2027 r.97); Matelex 28% di ricariche in meno su 109 supermercati (N3072
+r.448-451); registrazione F-gas entro 30 giorni (N3053 r.80); ottimizzatori con ricavo minimo garantito (N2006 r.81,
+124); pagine CarbonChain, kolum e Deloitte sulla scelta dei fornitori (N1031, N1032, N1035). Confermati.
+**Rilievo della revisione CEO:** BASSO, la scheda N2 r.149 diceva "sopra 100 kWh sono 628" mentre r.85 dice 628 tra
+100 kWh e 1 MWh (693 sopra 100 kWh). Corretto nella scheda; il memo usava già il dato giusto.
+**Sezioni 1-10:** come nei report precedenti. Esito strategico: il giro 9 non cambia l'ordine dei candidati; il CBAM
+scende da "regge con condizioni" a "debole". Sezione 11 saltata (nessuna interfaccia).
+
+### Revisione dell'aggiornamento del giro 9
+
+- **Giro 1** (revisore esterno nuovo, 52 controlli, calcoli N1-N3 rilanciati): 0 critici, 0 alti, 4 medi, 3 bassi;
+  verdetto PULITO. MEDI: codici EORI della prima delibera 154, non 147 (N1); "da 1,6 a 5 volte meno" non veniva dal
+  calcolo (N2: da 1 a circa 17); "almeno 11 ottimizzatori al 3-10%" troppo forte (memo e N2); "poco usate" per le
+  procedure CONAI non verificato (memo). BASSI: differenza anche sulla Cina nel calcolo N1; titolo del memo; riletture
+  del giro 9. Tutti corretti; le correzioni vanno al giro 2.
+- **Giro 2** (revisore esterno nuovo, 29 controlli, rilettura delle correzioni): 0 critici, 0 alti, 1 medio, 0 bassi;
+  verdetto PULITO. MEDIO: in N2 r.150 (verdetto) era rimasto "1,6-5 volte meno". Corretto in "da 1 a circa 17 volte".
+- **Giro 3** (revisore esterno nuovo, 22 controlli, rilettura della correzione del giro 2): 0 rilievi; verdetto PULITO.
+  Osservazione non votata, lasciata com'è: "senza chiedere accesso" alle offerte GME vuol dire senza chiederle al
+  proprietario; le condizioni d'uso del GME sono già segnate come non verificate nella scheda N2.
+
+**Esito dell'aggiornamento del giro 9:** 3 giri. Rilievi per giro (critici/alti/medi/bassi): 1) 0/0/4/3; 2) 0/0/1/0;
+3) 0/0/0/0. Tutti i giri puliti.

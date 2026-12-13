@@ -1,0 +1,233 @@
+URL: https://cbamguide.com/news/2026-09-30-cbam-de-minimis-assessment-threshold-survives/
+Scaricata: 2026-12-13 21:41 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+CBAM De Minimis Assessment: 50-Tonne Threshold Survives at 0.87% | CBAM Guide
+CBAM Guide
+Independent reference on Regulation (EU) 2023/956
+CN code
+Look up
+EN
+DE
+FR
+IT
+PL
+ES
+More
+日本語
+한국어
+繁體中文
+简体中文
+Tiếng Việt
+Bahasa Indonesia
+ไทย
+Türkçe
+Menu
+Learn
+Compliance
+Importers
+Exporters
+Sectors
+Countries
+Software
+News
+Tools
+cbamguide.com
+›
+News
+›
+The 50-tonne threshold survives: Commission assessment finds…
+News
+The 50-tonne threshold survives: Commission assessment finds 0.87% of emissions exempted
+The Commission's CBAM de minimis assessment finds the 50-tonne threshold exempts 0.87% of embedded emissions, below the 1% ceiling.
+cbamguide.com editorial
+·
+Published
+30 September 2026
+·
+Updated
+23 October 2026
+·
+Regulation (EU) 2023/956
+·
+5
+min read
+Page contents
+Corrected October 23, 2026: the penalties are €100 per certificate not surrendered, increased by inflation indexation, and three to five times that for persons without authorised declarant status (Article 26(1) and (2)), not flat amounts per tonne of CO₂e.
+The CBAM de minimis threshold of 50 tonnes stays in place. The European Commission published its De Minimis Threshold Assessment on September 30, 2026, finding that the single mass-based threshold exempts
+0.87 percent of the emissions embedded in imported CBAM goods
+, below the 1 percent statutory ceiling.
+The result means the roughly 90 percent of former CBAM reporters who fall under the
+50-tonne de minimis rule
+keep their full exemption from authorization, certificates, and declarations, and no delegated act adjusting the threshold follows from this assessment.
+The assessment arrived 153 days after its legal deadline of April 30, 2026, and the Commission published the result as a notice without an accompanying report, methodology note, or dataset. Both points drew immediate criticism in the trade press.
+What the assessment found
+The Commission's assessment finds that the 50-tonne single mass-based threshold exempted 0.87 percent of embedded emissions in the period from April 1, 2025 to March 31, 2026, which keeps the exemption below the 1 percent limit and leaves the threshold unchanged.
+The legal basis is Article 2a(3) of Regulation (EU) 2023/956, inserted by the Omnibus amendment (Regulation (EU) 2025/2083), under which, in the wording of the Commission's notice, "the Commission shall assess whether the single mass-based threshold (currently 50 tonnes) applies to no more than 1% of the emissions embedded in the imported goods and processed products."
+The table below summarizes the published parameters of the assessment.
+Parameter
+Value
+Publication date
+September 30, 2026
+Statutory deadline
+April 30, 2026 (Article 2a(3), annual)
+Data period assessed
+April 1, 2025 to March 31, 2026
+Share of embedded emissions exempted
+0.87%
+Statutory ceiling
+1%
+Outcome
+50-tonne threshold unchanged
+Next assessment due
+By April 30, 2027
+One feature of the data period deserves attention. The 12-month window ends on March 31, 2026, which is exactly the import data the Commission would have used had it met the April 30 deadline.
+Nine of the window's twelve months fall within the transitional period and only the last three within the definitive phase, so the 0.87 percent figure rests largely on transitional-period reporting data rather than on verified definitive-phase declarations.
+Free service
+Need help with CBAM? Tell us what you need
+A verifier, a consultant, a declarant service, software, training or someone to collect your supplier data: we pass your request to one to three providers that fit, and they contact you directly.
+Free for you
+One to three providers that fit
+No mailing list
+What do you need?
+Pick one or more
+A verifier
+A pre-verification check
+A consultant
+A declarant service
+Software
+Supplier data collection
+Emissions calculation
+Training
+Not sure yet
+What would have happened above 1 percent
+A breach of the 1 percent ceiling would have sent the Commission back to the recalculation methodology in Annex VII, point 2 of the regulation, with a delegated act lowering the threshold required only where the recalculated value deviates from 50 tonnes by more than 15 tonnes.
+The Commission's notice confirms the mechanism: under Article 28, the Commission adopts delegated acts to amend the single mass-based threshold when the recalculated threshold deviates from the applicable one by more than 15 tonnes.
+The 15-tonne deviation band builds a buffer into the system. Even a result slightly above 1 percent would not automatically have moved the threshold, because the recalculated value must land below 35 tonnes before an adjustment is triggered from the current 50. At 0.87 percent, with headroom of 0.13 percentage points under the ceiling, neither condition comes close to being met.
+Importers who structured their 2026 sourcing around the 50-tonne line face no change for the current compliance year, and the next scheduled review point is the April 30, 2027 assessment.
+The stability matters because the de minimis is the only small-importer relief left standing in the EU's trade and carbon framework.
+Commissioner Šefčovič confirmed on September 1 that there will be
+no SME exemption from the Steel Regulation
+tariff, pointing SMEs to the 50-tonne CBAM threshold as their single form of relief. Had this assessment forced the threshold down, small importers would have lost ground on both fronts at once.
+Delivered 153 days late, without a published methodology
+The assessment was due by April 30, 2026 under Article 2a(3), which requires the Commission to assess the threshold by April 30 of each calendar year on the basis of import data for the preceding 12 months, and it arrived on September 30, 153 days late.
+Steel News, the trade publication of the Gerber Group, set out the criticism in an October 5 analysis: the notice came with "no report, no methodology note, no dataset," and neither the notice nor DG TAXUD's CBAM pages contain a working paper explaining which emissions values were applied or how many importers the underlying data cover.
+The publication's sharpest line targets the format rather than the delay: "A number without an explanation is not an assessment. It is a claim." The contrast with importer obligations is the recurring theme of the criticism.
+The same authority that publishes its own statutory assessment five months late demands day-precise compliance from declarants, under penalties of €100 per certificate not surrendered, increased by inflation indexation, for authorized declarants (Article 26(1)) and three to five times that, €300 to €500 before indexation, for importers without the status (Article 26(2)); an importer over 50 tonnes without the status that pays is released from declaration and surrender for those imports (Article 26(2a)).
+For importers, the missing methodology has one practical consequence: there is no published figure for the recalculated threshold under Annex VII, point 2. Whether the data would support a threshold of 48, 55, or 62 tonnes is unknowable from the notice, which makes it harder for near-threshold importers to anticipate the direction of the 2027 assessment.
+What importers near 50 tonnes should do now
+Importers whose annual CBAM imports run between 30 and 50 tonnes should keep monitoring their cumulative mass exactly as before, because the assessment changes nothing about how the threshold operates.
+The exemption survives, and so do all of its sharp edges.
+The 4 operating rules for near-threshold importers remain the ones that applied before the assessment.
+Count all four covered sectors together. The 50 tonnes apply cumulatively across iron and steel, aluminium, fertilisers, and cement, not per product category. You can confirm whether a product counts using the
+CN code lookup
+.
+Never count on a threshold for electricity or hydrogen. Both are outside the de minimis entirely, and any import volume triggers full obligations.
+Track the running annual net mass after every customs clearance. Crossing 50 tonnes activates obligations for the full calendar year, with no retroactive exemption for the first 50 tonnes.
+Apply for authorization before the crossing, not after. Processing takes up to 120 days, so an importer approaching the line in Q4 2026 is already late.
+The full obligation chain that activates above the threshold, from authorization through certificates to the September 30, 2027 declaration, is laid out in the
+CBAM guide for importers
+.
+What happens next
+The next de minimis assessment is due by April 30, 2027, based on import data covering April 2026 through March 2027, and it will be the first test of the threshold against a full year of definitive-phase import flows.
+That window falls entirely within the definitive phase, with none of the transitional-period reporting data that dominated this round.
+A result above 1 percent, combined with a recalculated threshold more than 15 tonnes below 50, would trigger a delegated act lowering the limit, with scrutiny rights for Parliament and Council before it takes effect.
+Until then, the 50-tonne rule stands as published, and the open question is not the number but whether the Commission will show its working next time.
+Free service
+Need help with CBAM? Tell us what you need
+A verifier, a consultant, a declarant service, software, training or someone to collect your supplier data: we pass your request to one to three providers that fit, and they contact you directly.
+Free for you
+One to three providers that fit
+No mailing list
+What do you need?
+Pick one or more
+A verifier
+A pre-verification check
+A consultant
+A declarant service
+Software
+Supplier data collection
+Emissions calculation
+Training
+Not sure yet
+The CBAM newsletter
+Certificate price alerts and the regulatory changes that matter. Get weekly updates on what happens regarding anything CBAM-related. No spam, unsubscribe anytime.
+Get alerts
+We store only your email address for these alerts.
+Privacy policy
+Data sources: Regulation (EU) 2023/956 · Regulation (EU) 2025/2083 (Omnibus) · IR 2025/2621 · EU ETS data via EEX. Not legal advice.
+Page contents
+What the assessment found
+What would have happened above 1 percent
+Delivered 153 days late, without a published methodology
+What importers near 50 tonnes should do now
+What happens next
+CBAM certificate price
+Q3 2026
+certificate price
+€
+82.32
+per tCO₂ · published
+5 October 2026
+Full price tracker + history
+Free tools
+Cost calculator
+CN code lookup
+Price tracker
+CBAM News
+All news updates
+CBAM help
+Need CBAM help? Tell us what you need. It's free
+A verifier, a consultant, a declarant service, software or someone to collect your supplier data: we pass your request to one to three providers that fit. Free for you.
+Find a provider
+CBAM Guide
+Free EU CBAM compliance resource for importers and exporters.
+Not legal advice. Data sourced from EU Commission, EEX, IR 2025/2621.
+CBAM newsletter
+Certificate price alerts and the regulatory changes that matter. Get weekly updates on what happens regarding anything CBAM-related. No spam, unsubscribe anytime.
+Get alerts
+We store only your email address for these alerts.
+Privacy policy
+Learn
+What is CBAM
+CBAM regulation
+CBAM timeline
+Omnibus 2025
+UK CBAM 2027
+Compliance
+Certificates
+Embedded emissions
+Default values
+Registry
+Declaration
+Audience
+EU importers
+Non-EU exporters
+All countries
+All sectors
+Find a provider
+CBAM verifier
+Pre-verification
+CBAM consultant
+Declarant service
+CBAM software
+Supplier data collection
+CBAM training
+Emissions calculation
+Tools
+Cost calculator
+CN code lookup
+Price tracker
+Supplier data request
+Deadline tracker
+Data explorer
+Templates & checklists
+Site
+About
+Contact
+Privacy
+CBAM Guide is a free, independent editorial resource.
+It is not part of the European Union, the European Commission or any customs authority, and nothing on it is legal advice.
+© 2026 cbamguide.com · Not legal advice · Data from EU Commission, EEX, IR 2025/2621
+EN
+DE

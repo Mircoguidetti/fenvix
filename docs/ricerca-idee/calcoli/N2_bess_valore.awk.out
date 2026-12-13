@@ -1,0 +1,18 @@
+(1) sistemi >=100 kWh = 693 (MWh 7113)
+    tra 100 kWh e 1 MWh = 628 sistemi (MWh 102)
+    media C&I ANIE = 29.8 kWh
+(2A) ricavo 95500: u=0.02 -> 1910 u=0.05 -> 4775 u=0.10 -> 9550
+(2A) ricavo 108000: u=0.02 -> 2160 u=0.05 -> 5400 u=0.10 -> 10800
+(2A) ricavo 149000: u=0.02 -> 2980 u=0.05 -> 7450 u=0.10 -> 14900
+(2B) dc=2 -> 2200
+(2B) dc=5 -> 5500
+(2B) dc=10 -> 11000
+(2B) MB Nord 5-10%: 300-600 ; Sardegna: 2750-5500
+(3) noi 30% di u=0.02: 648
+(3) noi 30% di u=0.05: 1620
+(3) noi 30% di u=0.10: 3240
+(3) commissione 3%: 3240 ; 10%: 10800
+(4) 0.285 GW: 3%=0.9 10%=3.1 noi=0.5 MEUR
+(4) 3.000 GW: 3%=9.7 10%=32.4 noi=4.9 MEUR
+(4) 6.750 GW: 3%=21.9 10%=72.9 noi=10.9 MEUR
+(4) C&I tetto lordo 1040400 EUR/anno; noi 31212 EUR/anno

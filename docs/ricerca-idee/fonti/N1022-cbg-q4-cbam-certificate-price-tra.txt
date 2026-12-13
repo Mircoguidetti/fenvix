@@ -1,0 +1,266 @@
+URL: https://cbamguide.com/news/2026-11-26-q4-cbam-certificate-price-tracking-above-q3/
+Scaricata: 2026-12-13 21:41 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Q4 2026 CBAM Price So Far: €86.37, About €4 Above Q3 | CBAM Guide
+CBAM Guide
+Independent reference on Regulation (EU) 2023/956
+CN code
+Look up
+EN
+DE
+FR
+IT
+PL
+ES
+More
+日本語
+한국어
+繁體中文
+简体中文
+Tiếng Việt
+Bahasa Indonesia
+ไทย
+Türkçe
+Menu
+Learn
+Compliance
+Importers
+Exporters
+Sectors
+Countries
+Software
+News
+Tools
+cbamguide.com
+›
+News
+›
+Q4 2026 CBAM certificate price so far: €86.37 after 36 aucti…
+News
+Q4 2026 CBAM certificate price so far: €86.37 after 36 auctions, €4 above Q3, with the latest auctions clearing lower
+The Q4 2026 CBAM certificate price is running at €86.37/tCO₂e after 36 EU ETS auctions to November 25, 2026, €4.05 above Q3.
+cbamguide.com editorial
+·
+Published
+26 November 2026
+·
+Regulation (EU) 2023/956
+·
+4
+min read
+Page contents
+The Q4 2026 CBAM certificate price is running at
+€86.37 per tonne of CO₂ equivalent
+after the first 36 EU ETS auctions of the quarter, a cbamguide.com calculation from EEX auction results up to November 25, 2026.
+That is €4.05 above the official Q3 price of €82.32/tCO₂e. The same calculation reproduces the Commission's Q1, Q2 and Q3 prices to the cent.
+The last four auctions cleared between €80.60 and €83.06, below the running average, so unless prices recover in December the final figure is likely to land a little under €86.37. The official Q4 price is due January 4, 2027, and it is the last quarterly CBAM price: from 2027 the price is weekly.
+How the running figure is calculated
+The figure is the average of the EU ETS auction clearing prices of the quarter so far, each auction weighted by the volume of allowances sold, which is the method the Commission uses for the official price.
+The legal basis is Article 21(1a) of Regulation (EU) 2023/956, inserted by Regulation (EU) 2025/2083, and the calculation rule is Article 1 of Implementing Regulation (EU) 2025/2548. It is not an official price.
+The 36 auctions between October 1 and November 25, 2026 sold 84,952,500 allowances: 23 on the common auction platform, 8 for Germany, 4 for Poland and 1 for Northern Ireland, with cancelled auctions excluded. The source is the EEX primary auction report, which our site reads every day.
+Quarter
+Auctions
+Our calculation
+Official price
+Published
+Q1 2026
+54
+€75.36
+€75.36
+April 7, 2026
+Q2 2026
+53
+€75.28
+€75.28
+July 6, 2026
+Q3 2026
+59
+€82.32
+€82.32
+October 5, 2026
+Q4 2026, to November 25
+36
+€86.37
+Pending
+Due January 4, 2027
+Free service
+Need help with CBAM? Tell us what you need
+A verifier, a consultant, a declarant service, software, training or someone to collect your supplier data: we pass your request to one to three providers that fit, and they contact you directly.
+Free for you
+One to three providers that fit
+No mailing list
+What do you need?
+Pick one or more
+A verifier
+A pre-verification check
+A consultant
+A declarant service
+Software
+Supplier data collection
+Emissions calculation
+Training
+Not sure yet
+From a November high to the lowest clearing price of the quarter
+Auction prices climbed to a quarter high of €90.16 on November 3, 2026, then fell back: the four auctions from November 19 to 25 averaged €81.96.
+The lowest clearing price of the quarter so far, €80.60, came at the German auction of November 20.
+Period
+Auctions
+Volume-weighted average
+Clearing price range
+October 1 to 30
+21
+€85.96
+€82.60 to €89.55
+November 2 to 13
+9
+€88.89
+€86.91 to €90.16
+November 16 to 25
+6
+€83.99
+€80.60 to €87.40
+Quarter to date
+36
+€86.37
+€80.60 to €90.16
+The early-November auctions lifted the running average, and the late-November ones are pulling it back. A common-platform auction sells 2,791,500 allowances, so one such auction clearing at €82 lowers the quarter's average by about €0.14.
+What the rest of the quarter can still do
+Auctions continue until the mid-December break, and most of the quarter's auctions are already held, so only a sharp move in December would take the final Q4 price far from €85 to €86.50.
+The table shows where the average would stand after ten more common-platform auctions at a flat price. It is an illustration, not a forecast: the real December calendar includes German, Polish and Northern Irish auctions of different sizes.
+Ten more common-platform auctions clearing at
+Q4 average afterwards
+€80
+€84.79
+€82
+€85.29
+€84
+€85.78
+€86
+€86.28
+Our
+CBAM certificate price tracker
+updates the running average after every auction and sends an email alert the day the official figure is published.
+What it means per tonne of imported steel
+Goods imported between October 1 and December 31, 2026 are priced at the Q4 average, so at today's running figure a tonne of Turkish semi-finished steel on default values costs €104.60 in certificates, €4.90 more than in Q3.
+The example is CN 7207 11 14 from Türkiye: the Annex I default value of 2.310 tCO₂e per tonne plus the 10% mark-up is 2.541, the free allocation adjustment is 0.975 × 1.364 = 1.3299, and 1.2111 certificates are owed per tonne.
+Certificate price
+Price per certificate
+Cost per tonne of CN 7207 11 14 from Türkiye
+Q3 2026, official
+€82.32
+€99.70
+Q4 2026, to November 25
+€86.37
+€104.60
+The certificates for all 2026 imports are bought from February 1, 2027, when sales open, and surrendered with the first
+CBAM declaration
+by September 30, 2027. Our
+CBAM cost calculator
+runs the same legal method for any CN code and origin.
+What importers should do now
+Budget Q4 2026 imports at around €85 to €86.50 per certificate for now and replace the figure on January 4, 2027, when the Commission publishes the official price.
+Companies that import steady volumes across the year can now see their 2026 bill taking shape: three quarters are fixed at €75.36, €75.28 and €82.32, and the fourth is closer to €86 than to €82.
+From January 1, 2027 the certificate price is the weekly average of auction clearing prices under Article 21(1) of Regulation (EU) 2023/956, so 2027 imports follow the market much more closely. Our
+EU ETS and CBAM page
+explains how the two prices are linked, and the
+2027 price outlook
+covers what analysts expect next year.
+Free service
+Need help with CBAM? Tell us what you need
+A verifier, a consultant, a declarant service, software, training or someone to collect your supplier data: we pass your request to one to three providers that fit, and they contact you directly.
+Free for you
+One to three providers that fit
+No mailing list
+What do you need?
+Pick one or more
+A verifier
+A pre-verification check
+A consultant
+A declarant service
+Software
+Supplier data collection
+Emissions calculation
+Training
+Not sure yet
+The CBAM newsletter
+Certificate price alerts and the regulatory changes that matter. Get weekly updates on what happens regarding anything CBAM-related. No spam, unsubscribe anytime.
+Get alerts
+We store only your email address for these alerts.
+Privacy policy
+Data sources: Regulation (EU) 2023/956 · Regulation (EU) 2025/2083 (Omnibus) · IR 2025/2621 · EU ETS data via EEX. Not legal advice.
+Page contents
+How the running figure is calculated
+From a November high to the lowest clearing price of the quarter
+What the rest of the quarter can still do
+What it means per tonne of imported steel
+What importers should do now
+CBAM certificate price
+Q3 2026
+certificate price
+€
+82.32
+per tCO₂ · published
+5 October 2026
+Full price tracker + history
+Free tools
+Cost calculator
+CN code lookup
+Price tracker
+CBAM News
+All news updates
+CBAM help
+Need CBAM help? Tell us what you need. It's free
+A verifier, a consultant, a declarant service, software or someone to collect your supplier data: we pass your request to one to three providers that fit. Free for you.
+Find a provider
+CBAM Guide
+Free EU CBAM compliance resource for importers and exporters.
+Not legal advice. Data sourced from EU Commission, EEX, IR 2025/2621.
+CBAM newsletter
+Certificate price alerts and the regulatory changes that matter. Get weekly updates on what happens regarding anything CBAM-related. No spam, unsubscribe anytime.
+Get alerts
+We store only your email address for these alerts.
+Privacy policy
+Learn
+What is CBAM
+CBAM regulation
+CBAM timeline
+Omnibus 2025
+UK CBAM 2027
+Compliance
+Certificates
+Embedded emissions
+Default values
+Registry
+Declaration
+Audience
+EU importers
+Non-EU exporters
+All countries
+All sectors
+Find a provider
+CBAM verifier
+Pre-verification
+CBAM consultant
+Declarant service
+CBAM software
+Supplier data collection
+CBAM training
+Emissions calculation
+Tools
+Cost calculator
+CN code lookup
+Price tracker
+Supplier data request
+Deadline tracker
+Data explorer
+Templates & checklists
+Site
+About
+Contact
+Privacy
+CBAM Guide is a free, independent editorial resource.
+It is not part of the European Union, the European Commission or any customs authority, and nothing on it is legal advice.
+© 2026 cbamguide.com · Not legal advice · Data from EU Commission, EEX, IR 2025/2621
+EN
+DE

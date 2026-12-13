@@ -1,0 +1,775 @@
+URL: https://www.lab-to.camcom.it/media/events/attachment/Slide_Mercurio_uQNSsmL.pdf
+Scaricata: 2026-12-13 21:41 UTC
+HTTP: 200 application/pdf 
+---
+CBAM
+Carbon Border Adjustment Mechanism
+
+
+Disciplina deﬁni-va e aggiornamen-
+Regime definitivo dal 1° gennaio 2026
+
+Reg. (UE) 2023/956 · Reg. (UE) 2025/2083
+a cura di
+Massimiliano Mercurio
+ECOF e Doganalista AEO
+1 aprile 2026
+Indice dei contenu+
+
+01   Il CBAM nel contesto del Green Deal europeo       07   Veriﬁca delle emissioni e veriﬁcatori accredita=
+
+
+
+02   Dal periodo transitorio al regime deﬁni=vo        08   Il conto CBAM e la ges=one dei cer=ﬁca=
+
+
+
+03   Ambito di applicazione oggeAvo e soggeAvo         09   Sanzioni, elusione e contenzioso
+
+
+
+04   Il Dichiarante CBAM Autorizzato: autorizzazione   10   PaccheIo Omnibus: le sempliﬁcazioni
+
+
+
+05   La Dichiarazione CBAM annuale                     11   Riepilogo, scadenze e prospeAve future
+
+
+
+06   Calcolo delle emissioni incorporate
+
+                                                                                                               2
+Il contesto: Green Deal e Fit for 55
+
+Green Deal Europeo (2019)                                      Pacchetto "Fit for 55" (2021)
+
+
+
+
+  •    Neutralità clima>ca entro il 2050 (Reg. UE 2021/1119)
+                                                                 •    15 misure legisla>ve adoEate che toccano traspor>,
+  •    Riduzione emissioni neEe di gas serra del 55% rispeEo
+                                                                      edilizia, energia, uso del suolo
+       al 1990 entro il 2030
+                                                                 •    Riforma EU ETS con riduzione delle quote gratuite
+  •    Accordo di Parigi: impegno vincolante nella
+                                                                 •    Nuovo ETS per ediﬁci e traspor> su strada
+       legislazione UE
+                                                                 •    Fondo Sociale per il Clima a sostegno dei ciEadini
+  •    Comitato consul>vo scien>ﬁco europeo indipendente
+                                                                 •    CBAM: strumento cardine per prevenire il carbon
+  •    Principio 'chi inquina paga' come pilastro delle
+                                                                      leakage
+       poli>che
+
+
+
+
+                                                                                                                           3
+Cos'è il CBAM e perché esiste
+
+
+  Il CBAM applica un prezzo del carbonio alle emissioni incorporate nei beni ad alta intensità energe9ca
+  importa9 nell'UE, garantendo parità compe99va con i produ?ori europei sogge@ all'EU ETS.
+
+
+
+
+Prevenire il Carbon Leakage             Parità di tra3amento                      Leva clima6ca globale
+
+
+
+
+Evita lo spostamento della produzione                                             Incentiva la riduzione delle emissioni a
+                                        Stesso costo del carbonio per prodotti
+verso Paesi con standard ambientali                                               livello mondiale sfruttando il peso del
+                                        UE (via ETS) e importati da Paesi terzi
+meno rigorosi                                                                     mercato UE
+
+
+
+
+                                                                                                                             4
+   Dal periodo transitorio al regime definitivo
+
+O" 2023                         Lug 2024                         Gen 2026                              Mar 2026                  Feb 2027
+
+
+
+
+   Avvio                       Fine utilizzo                      REGIME                               Scadenza                     Avvio
+  periodo                     valori default                     DEFINITIVO                            domanda                     vendita
+transitorio                     transitorio                          ★                               autorizzazione               certificati
+
+
+
+   Aspe/o                Periodo Transitorio (2023-2025)                      Regime Definitivo (dal 2026)
+
+   Obblighi principali   Rendicontazione trimestrale emissioni                Dichiarazione annuale + acquisto/restituzione certificati
+
+   Oneri finanziari      Nessuno                                              Acquisto certificati CBAM (1 cert. = 1 tCO₂e)
+
+   Cadenza               Trimestrale                                          Annuale (dichiarazione entro 30 set.)
+
+   Valori di default     Ammessi fino a luglio 2024                           Ammessi (con maggiorazione +10/20/30%)
+
+   Verificatori          Non richiesti                                        Obbligatori per emissioni effettive
+
+                                                                                                                                                5
+    Ambito di applicazione: merci in scope CBAM
+
+
+    🏗 Cemento                                                    ⚡ Energia elettrica                                          🌱 Concimi
+
+    Codice NC:                                                   Codice NC:                                                   Codice NC:
+
+    Cap. 25 (NC 2523)                                            NC 2716 00 00                                                Cap. 28 e 31
+
+
+
+
+    ⚙ Ghisa, Ferro e Acciaio                                     🔩 Alluminio                                                  💧 Idrogeno
+
+    Codice NC:                                                   Codice NC:                                                   Codice NC:
+
+    Cap. 72-73                                                   Cap. 76                                                      NC 2804 10 00
+
+
+
+
+     Dal 1° gennaio 2028 prevista l'estensione a 180 prodo6 a valle (downstream) ad alto contenuto di acciaio e alluminio (proposta Commissione del 17 dicembre 2025)   6
+
+ℹ
+Esenzioni: soglia de minimis e altri casi
+
+                                                           Come funziona la soglia de minimis (art. 2-bis Reg. UE 2023/956):
+
+
+
+                50                                           •
+                                                             •
+                                                             •
+                                                                    Applicata alla massa neIa totale di tuA i codici NC, per importatore e anno civile
+                                                                    Esenzione automa=ca se < 50 t neIe/anno (escluse energia eleIrica e idrogeno)
+                                                                    Se la soglia viene superata nel corso dell'anno: tuA gli obblighi scaIano
+                                                                    retroaAvamente
+              tonnellate/anno                                •      La Commissione rivaluta la soglia annualmente (entro 30 aprile) per garan=re che
+                                                                    copra ≤ 1% delle emissioni
+        Soglia unica basata sulla massa                      •      Esonera circa il 90% degli importatori mantenendo il 99% delle emissioni coperte
+
+
+
+
+Altre esenzioni previste dal Reg. (UE) 2023/956 e 2025/2083:
+
+ Paesi esentati                            Uso militare                              Elettricità offshore                     Idrogeno oﬀshore
+
+ Islanda, Liechtenstein, Norvegia,
+                                           Merci desMnate a trasporto o uMlizzo in   Energia generata su piaPaforma           Idrogeno originario da piaPaforma/ZEE
+ Svizzera, Büsingen, Helgoland, Livigno,
+                                           aNvità militari                           conMnentale/ZEE di SM o Paesi all. III   di SM o Paesi all. III, punto 1
+ Ceuta, Melilla (all. III)
+
+                                                                                                                                                                  7
+Il Dichiarante CBAM Autorizzato
+
+Chi può importare merci CBAM nel regime definitivo?
+
+
+Importatore stabilito in UE                                                   Rappresentante doganale indire3o
+
+Presenta domanda nello Stato membro di stabilimento tramite                   Se nominato dall'importatore e acceIa il ruolo di dichiarante
+CBAM Registry                                                                 CBAM
+
+
+
+Importatore NON-UE                                                            Importatori di energia ele3rica
+
+Deve necessariamente avvalersi di un rappresentante doganale                  Considerati automaticamente dichiaranti CBAM autorizzati senza
+indiretto                                                                     domanda
+
+
+
+
+⚠ Dal 1° gennaio 2026 solo i dichiaran= CBAM autorizza= (o chi ha presentato domanda entro il 31 marzo 2026) possono importare merci
+soggeIe al meccanismo. Chi supera la soglia de minimis senza autorizzazione è soggeIo a sanzioni da 3 a 5 volte l'importo ordinario.
+
+                                                                                                                                              8
+Requisi+ per l'autorizzazione (art. 17 Reg. CBAM)
+
+
+  1     Numero EORI                                                         2     Stabilimento in UE
+
+Il richiedente deve essere titolare di un numero EORI valido rilasciato   La domanda va presentata nello Stato membro di stabilimento del
+da uno Stato membro UE.                                                   richiedente.
+
+
+
+
+  3     Assenza di violazioni                                               4     Nessuna condanna penale
+
+Nessuna violazione grave/ripetuta di norma=va doganale, ﬁscale o
+                                                                          Assenza di condanne deﬁni=ve per rea= gravi in relazione all'aAvità
+abusi di mercato nei 5 anni preceden= la domanda. Il requisito si
+                                                                          economica nei 5 anni preceden=.
+estende anche a responsabili e controllori.
+
+
+
+  5     Capacità ﬁnanziaria                                                 6     Capacità opera6va
+
+Solidità finanziaria documentata: no procedure fallimentari, no           Organizzazione amministra=va adeguata: controlli interni per
+arretrati fiscali/doganali, adeguata capacità patrimoniale (bilanci,      prevenire errori nelle dichiarazioni CBAM e nella ges=one dei
+ecc.).                                                                    cer=ﬁca=.
+                                                                                                                                            9
+  Procedura di autorizzazione: iter e scadenze
+
+              Raccolta documentazione
+    1
+              Preparare autodichiarazioni MASE (11 allegati), bilanci, certificati fiscali, organigrammi
+
+
+              Compilazione domanda AMM
+    2
+              Accedere all'Authorisa=on Management Module su cbam.ec.europa.eu/authorised-declarant/
+
+
+              Invio tramite CBAM Registry
+    3
+              Unico canale valido. La PEC e altri canali NON sono accettati dall'autorità italiana (MASE)
+
+
+              Istruttoria dell'autorità
+    4
+              MASE ha 120 giorni per decidere (ﬁno a 180 giorni). Può richiedere integrazioni entro 30 gg
+
+
+              Rilascio autorizzazione
+    5
+              Concessione dello status di dichiarante CBAM autorizzato e apertura del conto CBAM
+                                                                                                                                                                                                       10
+⚡ SCADENZA CHIAVE: domanda avrebbe dovuto essere presentata entro il 31 marzo 2026 per conCnuare a importare provvisoriamente mentre l'istruEoria è in corso (e comunque non oltre il 27 seEembre 2026).
+ La modulis+ca del MASE per l'autorizzazione
+
+Il Ministero dell'Ambiente e della Sicurezza Energetica (MASE) ha pubblicato 11 allegati di supporto all'istruttoria (disponibili su www.ets.minambiente.it/CBAM/Normativa):
+
+  All. 1                                                                                         All. 2
+  Dichiarazione sosMtuMva sanzioni amministraMve                                                 Dichiarazione sostitutiva carichi pendenti e casellario giudiziale
+
+
+  All. 3                                                                                         All. 4
+  Dichiarazione sostitutiva assenza abusi di mercato                                             Dichiarazione sostitutiva certificazione antimafia
+
+
+  All. 5                                                                                         All. 6
+  Dichiarazione possesso autorizzazione AEO                                                      Dichiarazione sostitutiva certificato unico debiti tributari
+
+
+  All. 7                                                                                         All. 8
+  Dichiarazione assenza debiti fiscali o doganali                                                Dichiarazione assenza procedure concorsuali
+
+
+  All. 9                                                                                         All. 10
+  Fac simile lePera referenze bancarie                                                           Relazione descrittiva capacità finanziaria ed operativa
+
+                                                                                                🟠 DeclaraMon of Honour = All. 1, 2, 4 (sezione speciﬁca del CBAM Registry)
+  All. 11
+  Dichiarazione assenza collegamento esperti                                                    🔵 APached Documents = Sez. 2 del Registry                                      11
+La Dichiarazione CBAM annuale (art. 6)
+
+Prima dichiarazione: entro il 30 seGembre 2027 (per le importazioni del 2026)
+
+
+       Quantitativi importati
+ a)
+       Totale per =po di merce nell'anno civile precedente (MWh per eleIricità, tonnellate per le altre)
+
+
+       Emissioni incorporate totali
+ b)
+       In tCO₂e per MWh (elettricità) o per tonnellata (altre merci), calcolate ex art. 7
+
+
+       Numero cer6ﬁca6 da res6tuire
+ c)
+       Corrisponden= alle emissioni totali, ridoA per prezzo del carbonio pagato in paese terzo (art. 9) e per allocazioni gratuite ETS (art. 31)
+
+
+       Relazioni di veriﬁca
+ d)
+       Copie delle relazioni del verificatore accreditato (se emissioni effettive)
+
+                                                                                                                                                    12
+Dichiarazione CBAM: regimi doganali speciali
+
+Regime doganale                                        Trattamento in dichiarazione CBAM
+
+
+Immissione in libera pratica                           Emissioni dirette (+ indirette per cemento e concimi)
+
+
+Perfezionamento attivo → ILP                           Emissioni incorporate nelle merci CBAM vincolate al regime sospensivo, anche se i
+                                                       prodotti trasformati non sono in Allegato I
+
+Perfezionamento passivo → ILP                          Solo le emissioni dell'operazione di lavorazione effettuata fuori UE
+
+
+Reintroduzione in franchigia (art. 203 CDU)            Emissioni = ZERO (da indicare esplicitamente in dichiarazione)
+
+
+Deposito doganale → ILP                                Come immissione in libera pratica diretta
+
+
+
+
+    Novità deﬁni,vo: per il perfezionamento a5vo, il dichiarante indica le emissioni delle merci CBAM vincolate al regime anche quando i prodo5
+ℹ
+trasforma, risultan, NON sono in Allegato I del Regolamento.
+                                                                                                                                              13
+Il calcolo delle emissioni incorporate
+
+📊 Valori Effettivi                                                   📋 Valori Predefiniti
+
+                                                                      •   Fissa= dalla Commissione per Paese esportatore e =po di
+ •    Da= misura= dal gestore dell'impianto nel Paese terzo
+                                                                          merce (Reg. esec. UE 2025/2621)
+ •    Metodologia basata su calcoli o misurazioni con=nue
+                                                                      •   Includono una maggiorazione prudenziale:
+ •    Merci semplici: SEEg = AIrEmg / ALg
+                                                                          •     +10% nel 2026
+ •    Merci complesse: SEEg = (AIrEmg + EEInpMat) / ALg
+                                                                          •     +20% nel 2027
+ •    Richiedono veriﬁca da parte di veriﬁcatore accreditato
+                                                                          •     +30% dal 2028
+ •    PermeIono riduzione per prezzo carbonio pagato in paese
+                                                                      •   NON richiedono veriﬁca accreditata
+      terzo
+                                                                      •   Se usa=: la riduzione per carbonio pagato ammessa solo su
+ •    Consiglia= per evitare la maggiorazione dei valori predeﬁni=
+                                                                          base di prezzi predeﬁni=
+
+
+
+
+                                                                                                                                      14
+Emissioni direPe e indirePe: schema per categoria
+
+Categoria merceologica                                Emissioni dirette                                  Emissioni indirette
+
+Ghisa, ferro e acciaio                                ✅ Incluse (obbligatorie)                           ❌ Escluse (dal 1° gen 2026)
+
+Alluminio                                             ✅ Incluse (obbligatorie)                           ❌ Escluse (dal 1° gen 2026)
+
+Idrogeno                                              ✅ Incluse (obbligatorie)                           ❌ Escluse (dal 1° gen 2026)
+
+Cemento                                               ✅ Incluse (obbligatorie)                           ✅ Incluse (valori predefiniti, all. IV pt.
+                                                                                                         4.3)
+Concimi                                               ✅ Incluse (obbligatorie)                           ✅ Incluse (valori predefiniti, all. IV pt.
+                                                                                                         4.3)
+Energia elettrica                                     ✅ Incluse (effettive o default)                    N/A (non applicabile)
+
+
+
+⚠ ATTENZIONE: per cemento e concimi le emissioni indire6e (produzione energia ele6rica consumata nel processo) vengono calcolate
+obbligatoriamente secondo valori predeﬁni@ (all. IV pt. 4.3 del Regolamento). Il dichiarante può derogare usando valori predeﬁni@ alterna@vi o eﬀeIvi a
+determinate condizioni (art. 8 Reg. esec. 2025/2547).
+                                                                                                                                                      15
+Verifica delle emissioni e verificatori accreditati
+
+Obbligatoria quando le emissioni incorporate sono determinate sulla base di valori eﬀe6vi (art. 8)
+
+
+Chi è il Verificatore                                Principi di Verifica                                 Deroghe all'Ispezione
+
+
+
+                                                                                                           •      Circostanze gravi, straordinarie e
+                                                                                                                  imprevedibili fuori dal controllo del
+ •      SoggeIo accreditato da organismo              •      SceAcismo professionale: non deve
+                                                                                                                  gestore
+        nazionale (Reg. CE 765/2008)                         dare per sconta= i da=
+                                                                                                           •      Secondo anno soggeIo a veriﬁca
+ •      DeIagli accreditamento: Reg.                  •      Ispezione ﬁsica in loco obbligatoria
+                                                                                                                  (se non vi sono dubbi
+        delegato UE 2025/2551                                (con deroghe speciﬁche)
+                                                                                                                  sull'aﬃdabilità)
+ •      Chi ha già accreditamento ETS può             •      Soglia di materialità: inesaIezze
+                                                                                                           •      Reg. UE 2025/2546 disciplina le
+        richiedere estensione CBAM                           tollerate ≤ 5% emissioni totali
+                                                                                                                  condizioni speciﬁche
+ •      Il veriﬁcatore accede al Registro             •      Relazione su template eleIronico
+                                                                                                           •      La visita virtuale può sos=tuire
+        CBAM per operare                                     fornito dalla Commissione
+                                                                                                                  quella ﬁsica solo nei casi
+                                                                                                                  norma=vamente previs=
+
+
+
+                                                                                                                                                          16
+📅 Le relazioni di verifica devono essere allegate alla dichiarazione annuale entro il 30 settembre (prima scadenza: settembre 2027).
+Il prezzo del carbonio pagato in Paese terzo (art. 9)
+
+
+Obiettivo: evitare la doppia imposizione ambientale e incentivare la compliance dei fornitori extra-UE.
+
+
+
+      Richiesta di riduzione                                               CerSﬁcazione indipendente
+1     Può essere chiesta contestualmente alla dichiarazione CBAM       4   Le informazioni devono essere cer@ﬁcate da una persona
+                                                                           indipendente sia dal dichiarante che dalle autorità del Paese
+      annuale per il numero di cer@ﬁca@ dovu@
+                                                                           terzo
+
+
+      Condizione base                                                      Con valori predefiniti
+2     Le emissioni incorporate devono essere state soggette a un       5   La riduzione è ammessa solo sulla base di prezzi predeﬁni@
+      prezzo del carbonio effettivamente pagato nel Paese terzo            annuali del carbonio (determina@ dalla Commissione)
+
+
+
+      Documentazione obbligatoria
+3     Prove del pagamento eﬀeIvo; legislazione del Paese terzo;
+      eventuali riduzioni o compensazioni disponibili. Conservazione
+      ﬁno al 4° anno successivo alla dichiarazione
+
+                                                                                                                                           17
+Il conto CBAM e la ges+one opera+va
+
+🔒 Titolarità individuale                                                   📊 Funzione del conto
+
+Un conto per ogni dichiarante (EORI). No con= di gruppo, no                Traccia tutte le operazioni: acquisti, detenzioni, restituzioni,
+trasferimen= intergruppo                                                   riacquisti e cancellazioni
+
+
+
+🔗 Collegamento EORI                                                        🚫 Nessun mercato secondario
+
+Il conto è univocamente legato al numero EORI del dichiarante              I cer=ﬁca= NON sono negoziabili tra operatori e non hanno
+autorizzato                                                                natura ﬁnanziaria
+
+
+
+ Riconciliazione sistematica richiesta:
+
+
+  📄 Da= doganali: dichiarazioni di importazione, classiﬁcazione NC, masse neIe, Paese di origine
+  🌿 Da= ambientali: emissioni comunicate dal produIore, prezzo carbonio, evidenze di veriﬁca
+  🏦 Movimentazioni del conto: acquis=, detenzioni, res=tuzioni dei cer=ﬁca=
+
+                                                                                                                                              18
+Acquisto e gestione dei certificati CBAM
+
+
+      1 cert.                                50%                                Sett.                      31 mar
+         = 1 tCO₂e                  copertura minima trimestrale        aggiornamento prezzo da ETS     scadenza acquisto 2027
+
+
+
+
+Come avviene l'acquisto:
+
+
+
+ 📍 PiaIaforma comune centralizzata integrata nel Registro CBAM (ges=ta da Commissione e Sta= membri)
+ 📅 Avvio vendita cer=ﬁca=: 1° febbraio 2027 (per importazioni 2026)
+ 💰 Prezzo seAmanale: media aste EU ETS della seAmana precedente, in euro/tCO₂e
+ 📊 Copertura trimestrale minima: 50% delle emissioni importate dall'inizio anno (entro ﬁne trimestre)
+ 🔄 Nessun obbligo di acquisto in ﬁnestre speciﬁche: si può acquistare in qualsiasi momento dell'anno
+ 📋 Per s=mare il fabbisogno: valori predeﬁni= o da= storici (cer=ﬁca= res=tui= anno precedente)
+
+
+                                                                                                                                 19
+Ciclo di vita dei cer+ﬁca+: res+tuzione e cancellazione
+
+RESTITUZIONE                                  RIACQUISTO                                     CANCELLAZIONE
+30 se&embre                                   entro 31 ottobre                               dal 1° novembre
+
+
+
+
+                                              Se vi è eccedenza di cer=ﬁca=, il              I certificati non restituiti, non riacquistati
+Il dichiarante res=tuisce i cer=ﬁca=
+                                              dichiarante può chiedere alla                  o non utilizzati sono automaticamente
+corrisponden= alle emissioni incorporate
+                                              Commissione di riacquistarli al prezzo         cancellati dal Registro CBAM. Nessun
+dell'anno precedente, contestualmente
+                                              originale di acquisto. Non è consen=ta la      riporto al periodo successivo oltre il
+alla dichiarazione CBAM annuale.
+                                              cessione ad altri.                             limite.
+
+
+
+
+Formula cerSﬁcaS da resStuire: Emissioni incorporate − (Benchmark CBAM × Fa/ore CBAM anno t) − Riduzione per carbonio pagato in paese
+terzo
+                                                                                                                                              20
+ Coordinamento ETS–CBAM: il phase-in progressivo
+
+Il Benchmark CBAM e il FaEore CBAM decrescono di pari passo con la riduzione delle allocazioni gratuite ETS (2026–2034):
+
+ 120                                                                                                  Punti chiave
+                                                                                        100
+ 100
+                                                                               86
+                                                                                                        •     2026: solo 2,5% emissioni soggeIe a
+   80                                                                74                                       CBAM (faIore 97,5% di allocazioni
+                                                            61                                                gratuite ancora in vigore)
+   60                                             52
+                                                                                                        •     2030: circa 51,5% (punto di svolta)
+                                                                                                        •     2034: 100% – nessuna allocazione
+   40                                                                                                         gratuita residua
+                                                                                                        •     Prezzo cer=ﬁca= CBAM = media
+                                         23
+                                                                                                              seAmanale aste ETS
+   20
+                               10                                                                       •     CBAM non è strumento di geAto, ma di
+                      5
+            3                                                                                                 perequazione ambientale
+    0
+          2026     2027      2028      2029     2030      2031     2032      2033      2034
+
+Il prezzo CBAM è aggiornato settimanalmente dalla Commissione sulla base dei prezzi di chiusura delle aste ETS.
+                                                                                                                                                     21
+ Sanzioni nel regime deﬁni+vo (art. 26 Reg. CBAM)
+
+ ✅ Dichiarante CBAM Autorizzato                                                        ❌ Senza qualifica di dichiarante
+
+
+
+
+   Fattispecie: mancata restituzione entro 30 settembre di un                           Fattispecie: importazioni sopra soglia de minimis senza aver
+   numero sufficiente di certificati                                                    ottenuto (né richiesto) la qualifica
+
+   Sanzione: € 100 per ogni tonnellata di CO₂e non                                      Sanzione: da 3 a 5 volte l'importo ordinario (€ 300–500 per
+   compensata (art. 16 par. 3 Direttiva 2003/87/CE)                                     tCO₂e)
+
+   Riduzione possibile se la violazione è causata da errori di                          Il pagamento copre tutte le emissioni incorporate nelle
+   terzi (verificatori, certificatori del carbonio)                                     merci importate nell'intero anno civile
+
+
+
+
+                                                                                                                                                       22
+Il CBAM cos4tuisce risorsa propria UE: 75% al bilancio UE, 25% agli Sta4 membri per cos4 di ges4one.
+ Elusione CBAM: pra+che e conseguenze (art. 27)
+Deﬁnizione: modiﬁca della conﬁgurazione degli scambi priva di gius?ﬁcazione economica sostanziale, ﬁnalizzata ad eludere gli
+obblighi CBAM.
+
+ PraTche elusive Tpiche                                                           Conseguenze
+
+
+   •     Modifica leggera delle merci per farle rientrare in codici
+         NC non in Allegato I                                                       •     Sanzioni CBAM specifiche (da 3x a 5x l'importo ordinario)
+   •     Frazionamento artificioso delle importazioni per stare                     •     Riliquidazione diritti doganali da ADM (recupero dazi e
+         sotto la soglia de minimis                                                       IVA)
+   •     Riclassificazione doganale impropria (NC switching)                        •     Sanzioni amministrative o penali doganali nazionali
+   •     Manipolazione dell'origine non preferenziale                               •     Revoca qualifica di dichiarante CBAM autorizzato
+   •     Triangolazioni con Paesi dotati di ETS equivalente senza                   •     Sospensione autorizzazioni doganali e regimi agevolati
+         reale equivalenza                                                          •     Segnalazione all'autorità giudiziaria per profili penali
+   •     Dichiarazioni incomplete o non verificate delle emissioni
+
+
+
+Il MASE (Italia) coordina le funzioni di autorizzazione, vigilanza e irrogazione sanzioni con l'Agenzia delle Dogane e Monopoli.
+
+
+                                                                                                                                                  23
+ Il contenzioso CBAM: natura giuridica e procedura
+
+
+  Natura giuridica del CBAM: prelievo di natura NON ﬁscale (misura economica con ﬁnalità ambientale). Non qualiﬁcabile come imposta ai
+  sensi del TFUE. Giurisdizione civile ordinaria (non tributaria), con competenza del Tribunale in materia ambientale.
+
+
+
+
+          Avvio procedimento
+    1
+          Comitato ETS (MASE) può avviare procedura correttiva preventiva: 30 giorni per presentare/correggere relazione CBAM
+
+          Contestazione (L. 689/1981)
+    2
+          Contestazione immediata o notifica. Il trasgressore ha 30 giorni per presentare memorie e chiedere audizione
+
+          Ordinanza-ingiunzione
+    3
+          Se l'accertamento è fondato: emissione dell'ordinanza con indicazione dei mo=vi e dell'importo. Ha eﬃcacia esecu=va
+
+          Ricorso al Tribunale
+    4
+          Impugnazione entro 30 giorni (60 se residente estero). Rito del lavoro ex D.Lgs. 150/2011. Richiesta sospensiva contestuale
+                                                                                                                                          24
+Prescrizione: 5 anni dalla commissione della violazione (art. 28 L. 689/1981). NON si applica il ravvedimento operoso (is4tuto ﬁscale).
+ Il PacchePo Omnibus I: le sempliﬁcazioni CBAM
+
+ Reg. (UE) 2025/2083 – in vigore dal 20 oOobre 2025 – modiﬁca sostanzialmente il Reg. (UE) 2023/956
+
+
+
+  ⚖ Soglia de minimis                                    📅 Proroga al 31 mar 2026                                📊 Valori predeﬁni6
+ 50 t/anno: esenta ~90% importatori ma                   Chi presenta domanda entro tale data può               Ammessi per emissioni eﬀeAve con
+ copre 99% emissioni                                     continuare a importare                                 maggiorazione graduata
+
+
+
+
+  💰 Rinvio vendita certificati                           🔑 Semplif. autorizzazione                               ✂ Fine esenzione €150
+                                                         Recupero digitale info da autorità nazionali;          Sostituita dalla soglia de minimis basata sulla
+ Avvio 1° febbraio 2027 (non più 2026)
+                                                         tempi cer= di istruIoria                               massa (+ militare)
+
+
+
+
+                                                                                                                                                             25
+Origine: Dichiarazione di Budapest (nov. 2024) → Pacchetti Omnibus I & II (26 feb. 2025) → approvazione Parlamento e Consiglio UE (ott. 2025)
+ ProspeYve future: ampliamento e nuove misure
+
+  Proposta Commissione del 17 dicembre 2025: estensione CBAM a 180 prodotti a valle dal 1° gennaio 2028
+
+
+ Prodoa a valle propos6 (dal 2028)                                                                               Nuove misure an6elusione
+
+
+
+                                                                                                                   •      Obblighi di comunicazione più rigorosi
+   •      94% prodoA industriali ad alto tenore di acciaio/alluminio (media 79%)                                          per tracciabilità merci CBAM
+                                                                                                                   •      Corretta dichiarazione intensità emissioni
+   •      Macchinari: cap. 83 e 84 della Nomenclatura Combinata
+                                                                                                                   •      Fondo di sostegno per produttori UE
+   •      Autoveicoli per trasporto merci (voce 8704)
+                                                                                                                          esposti a rischio carbon leakage nei
+   •      AIrezzature medicali con acciaio/alluminio (cap. 9018)
+                                                                                                                          downstream
+   •      Sedili, mobili, prefabbrica= metallici (cap. 94)
+                                                                                                                   •      Rimborso parte costi ETS per merci
+   •      6% beni per uso domes=co (es. lavatrici, eleIrodomes=ci)
+                                                                                                                          ancora esposte a rischi di rilocalizzazione
+   •      Componen= per auto, guarnizioni, radiatori industriali
+                                                                                                                   •      Subordinato a sforzi di decarbonizzazione
+                                                                                                                          comprovati
+
+
+                                                                                                                                                                    26
+Il Regolamento CBAM prevede all'art. 30 che la Commissione valuti periodicamente l'inclusione di prodotti chimici organici, polimeri e altri upstream/downstream.
+RIEPILOGO — ConceY fondamentali del CBAM
+
+      Obieavo:             Parità di costo del carbonio tra produIori UE (EU ETS) e importazioni da Paesi terzi. Prevenire il
+ 01                        carbon leakage e promuovere la convergenza clima=ca globale.
+
+
+
+      Funzionamento:       Acquisto e restituzione di certificati CBAM pari alle emissioni incorporate (dirette, + indirette per
+ 02                        cemento/concimi). 1 certificato = 1 tCO₂e. Prezzo allineato alle aste ETS.
+
+
+
+      Chi è coinvolto:     Importatori UE e rappresentanti doganali indiretti di merci in Allegato I (cemento, energia elettrica,
+ 03                        concimi, ghisa/ferro/acciaio, alluminio, idrogeno) che superano 50 t/anno.
+
+
+      Meccanismo de
+      minimis:             Soglia unica basata sulla massa di 50 t neIe/anno (escluse eleIricità e idrogeno). Se superata
+ 04                        retroaAvamente → tuA gli obblighi scaIano per l'intero anno.
+
+
+
+      Phase-in progressivo:2026: solo 2,5% emissioni soggette a copertura CBAM. Crescita graduale fino al 100% nel 2034, in
+ 05                        parallelo con la riduzione delle allocazioni gratuite ETS.
+                                                                                                                                    27
+ Il Dichiarante CBAM Autorizzato: obblighi e incombenze
+
+Obbligo                       Descrizione sintetica                                                      Scadenza/Riferimento
+
+
+Ottenere autorizzazione       Presentare domanda tramite AMM nel CBAM Registry con tutta la              Entro 31 mar 2026 (per continuare a importare
+                              documentazione MASE                                                        provvisoriamente)
+
+Tenere conto CBAM             Gestire acquisti, detenzioni, restituzioni dei certificati. Riconciliare   Continuativo
+                              con dati doganali ed emissivi
+
+Raccogliere dati emissioni    Ottenere dal gestore del Paese terzo i dati effettivi o usare valori       Annuale (per l'anno precedente)
+                              predefiniti Commissione
+
+Dichiarazione CBAM annuale    Compilare e trasmettere via Registro CBAM: quantità, emissioni,            30 settembre ogni anno (prima: set. 2027)
+                              certificati, relazioni verifica
+
+Acquistare certificati        Almeno 50% copertura trimestrale. Acquisto tramite piattaforma             Fine ogni trimestre (dal 2027)
+                              centralizzata integrata nel Registro
+
+Restituire certificati        Numero pari alle emissioni incorporate dichiarate (al netto di ETS         30 settembre ogni anno (prima: set. 2027)
+                              free allocation e carbonio terzo)
+
+Gestire eventuale eccedenza   Richiedere riacquisto (entro 31 ott.) o subire cancellazione               Ottobre-novembre successivo
+                              automatica (1° nov.)
+
+Comunicare variazioni         Aggiornare il Registro CBAM per ogni variazione societaria, cambio         Senza indugio
+                              responsabili, solidità finanziaria                                                                                     28
+    Le prossime scadenze: calendario operativo 2026–2027
+
+                             Ultimo report trimestrale                                                                 SCADENZA AUTORIZZAZIONE
+       31 gen 2026                                                                               31 mar 2026
+                                                                                                                       Domanda via AMM per continuare a importare
+                             IV trimestre 2025 (periodo transitorio)
+                                                                                                                       provvisoriamente
+
+
+
+                             Fine importazione provvisoria                                                             Avvio vendita certificati
+       30 set 2026                                                                                1 feb 2027
+                             Senza decisione posiMva sulla domanda: stop alle                                          Prima data possibile per acquisto certificati CBAM
+                             importazioni CBAM (max 27 set. 2026)                                                      (emissioni 2026)
+
+
+
+                             Copertura trimestrale                                                                     PRIMA DICHIARAZIONE CBAM
+      31 mar 2027                                                                                 30 set 2027
+                             50% emissioni incorporate già importate da inizio 2027                                    Dichiarazione annuale 2026 + restituzione certificati +
+                             devono essere coperte da cerMﬁcaM                                                         allegato relazioni di verifica
+
+
+
+                             Richiesta riacquisto certificati                                                          Cancellazione automaSca
+       31 ott 2027                                                                                1 nov 2027
+                             Termine per chiedere alla Commissione il riacquisto dei
+                                                                                                                       Eliminazione certificati non utilizzati né riacquistati
+                             cerMﬁcaM in eccesso (anno 2026)
+
+                                                                                                                                                                                 29
+    Fonte: Reg. (UE) 2023/956, Reg. (UE) 2025/2083, Reg. esec. 2025/486, 2025/2547, 2025/2549, Circolare ADM 36/2025
+
+
+📋
+CBAM: disciplina definitiva e aggiornamenti
+Regime definitivo dal 1° gennaio 2026
+
+
+
+
+ ✅ Il CBAM è pienamente in vigore dal 1° gennaio 2026: gli obblighi ﬁnanziari scaEano da subito
+ ✅ Solo i Dichiaran> CBAM Autorizza> (o richieden> entro il 31/03/2026) possono importare merci CBAM
+ ✅ La soglia de minimis di 50 t/anno esonera ~90% importatori ma restano coper> il 99% delle emissioni
+ ✅ La prima dichiarazione annuale CBAM va presentata entro il 30 seEembre 2027 (anno di riferimento 2026)
+ ✅ I cer>ﬁca> si acquisteranno dal 1° febbraio 2027. Copertura trimestrale minima: 50%
+ ✅ Il phase-in ETS/CBAM porta alla copertura integrale nel 2034. Il prezzo CBAM segue le aste ETS
+
+
+
+
+Riferimenti normativi: Reg. (UE) 2023/956 · Reg. (UE) 2025/2083 · Reg. esec. 2025/486 · Reg. esec. 2025/2547 · Reg. esec. 2025/2549 · Reg. esec. 2025/2621
+· Reg. del. 2025/2551 · Reg. 2025/2546 · Circolare ADM n. 36/2025
+                                                                                                                                                             30
+CBAM
+Carbon Border Adjustment Mechanism
+
+
+Disciplina definitiva e aggiornamenti
+a cura di
+Massimiliano Mercurio
+ECOF e Doganalista AEO
+
+1 aprile 2026
+
+
+                         Grazie per l’attenzione.
+

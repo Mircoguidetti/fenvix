@@ -1,0 +1,256 @@
+URL: https://www.ess-news.com/2026/10/13/italys-battery-storage-market-slows-as-utility-scale-segment-grows-197/
+Scaricata: 2026-12-13 21:39 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Italy’s battery storage market slows as utility-scale segment grows 197% - Energy Storage
+Advertisement
+Search for
+News & Analysis
+Projects & Applications
+Distributed
+Grid-scale
+Offgrid
+Revenue streams
+Second-life batteries
+Markets
+Policy
+Supply chain
+Tenders
+Industry
+Finance
+Manufacturing
+Recycling
+Technologies
+Flow batteries
+R&D
+Sodium-ion batteries
+Products & Services
+Fire risk and safety
+Products
+Software
+Markets
+Policy
+Supply chain
+Tenders
+Magazine
+Global Events
+More
+Sponsored Content
+Press Releases
+Opinion & Analysis
+About Us
+Advertise
+Markets
+Policy
+Supply chain
+Tenders
+Terms & Conditions
+Privacy Policy
+Legal notice
+© pv magazine 2026
+Search for
+Search
+Newsletter
+News & Analysis
+Projects & Applications
+Distributed
+Grid-scale
+Offgrid
+Revenue streams
+Second-life batteries
+Markets
+Policy
+Supply chain
+Tenders
+Industry
+Finance
+Manufacturing
+Recycling
+Technologies
+Flow batteries
+R&D
+Sodium-ion batteries
+Products & Services
+Fire risk and safety
+Products
+Software
+Markets
+Policy
+Supply chain
+Tenders
+Magazine
+Global Events
+More
+Sponsored Content
+Press Releases
+Opinion & Analysis
+About Us
+Advertise
+Markets
+Policy
+Supply chain
+Tenders
+Advertisement
+Advertisement
+Markets
+Italy’s battery storage market slows as utility-scale segment grows 197%
+Italy’s battery energy storage market is contracting overall, but commercial and industrial (C&I) installations are holding up while utility-scale capacity additions rebounded in the first half of 2026, according to Sparq’s Stefano Percoco.
+By
+Sergio Matalucci
+Oct 13, 2026
+Markets
+Policy
+Image: Sig. Chiocciola, Wikimedia Commons
+Italy’s battery energy storage system (BESS) market is going through a slowdown, with residential installations declining, the C&I segment showing greater resilience and utility-scale installations recording a 197% increase quarter on quarter, driven in part by the country’s Macse storage procurement scheme.
+“According to research by Anie Rinnovabili’s Energy Storage Observatory, the positive trend in 2025 has reversed: over the past 12 months, newly installed capacity has fallen by 58%, while power capacity has declined by 42%,” said Stefano Percoco, industrial key account manager in Sparq’s Industrial Division, in a statement to
+pv magazine Italia
+.
+The slowdown follows a period of growth in 2025 and reflects a market undergoing a gradual shift in composition across residential, C&I and utility-scale applications.
+Market contraction
+The utility-scale segment, covering systems larger than 1 MW, is showing the strongest signs of renewed activity. It now accounts for about 28% of Italy’s total installed storage capacity, with more than 12.5 GW across nearly 2,850 operational installations.
+“In the first half of 2026, large-scale installations showed strong signs of recovery, increasing by 197% quarter on quarter, also driven by Macse auctions and the first standalone storage projects,” Percoco said.
+Developers still face lengthy permitting procedures, volatile battery prices and grid congestion. Capital expenditure for systems larger than 1 MW is estimated at €280/kWh to €450/kWh.
+“This situation means companies increasingly need strong project development expertise and integration capabilities,” Percoco said.
+Overall market figures, however, show a sharper downturn. As of June 30, 2026, Italy had nearly 942,000 installed storage systems, with a combined power capacity of 7,961 MW and energy capacity of 19.3 GWh.
+During the first half of 2026, 60,030 new systems were installed, adding 593 MW of power capacity and 1.35 GWh of energy capacity. The decline was more pronounced in the second quarter: between April and June, newly installed energy capacity fell by 82% year on year, while power capacity dropped by 68%.
+“The residential segment, which represents almost half of total capacity at around 9.5 GWh, recorded its 11th consecutive quarterly decline, with capacity falling by 36% in the second quarter of 2026 compared with the same period in 2025,” Percoco said.
+While residential storage continues to decline, the commercial and industrial segment, covering systems with capacities between 20 kWh and 1,000 kWh, is showing a more stable trend. Its installed energy capacity now exceeds 2.2 GWh.
+In the first quarter of 2026, the segment recorded 91 MWh of newly connected capacity, up from 54 MWh in the same period of 2025.
+However, the first-quarter figure was down from 130 MWh in the fourth quarter of 2025. Percoco said businesses continued to invest in storage to optimize energy consumption, stabilize electricity costs, participate in flexibility services and reduce exposure to volatile energy prices.
+At the end of June 2025, Italy had nearly 16.5 GWh of installed storage capacity and 6,750 MW of power capacity across more than 815,000 systems. Energy capacity has therefore increased by almost 3 GWh in a year, despite a marked slowdown in new installations.
+“This shift reflects a more mature sector, with more structured projects and business models based on ancillary services and energy arbitrage. At the same time, project development and permitting are becoming more complex,” Percoco said.
+Storage targets
+European and Italian policy frameworks set ambitious targets for renewable energy and storage development, but actual deployment is lagging behind planned trajectories, according to Percoco.
+At the end of 2025, Italy was approximately 1.6 GW ahead of the renewable energy deployment pathway set under its burden-sharing framework, reflecting installations in previous years. With 2.9 GW of new installations and 550 MW of repowering in the first half of 2026, cumulative progress has reached around 5 GW, Percoco said.
+This remains below the 8.3 GW target for 2026. With the target rising to 10 GW in 2027, installation rates will need to accelerate further.
+Terna estimates incorporated into Italy’s National Energy and Climate Plan (NECP) project total storage capacity of approximately 122 GWh by 2030, compared with around 18 GWh to 19 GWh today.
+Of the projected 122 GWh, about 50 GWh is expected to come from pumped hydro storage, largely through existing facilities, while battery energy storage systems are expected to provide most of the remainder.
+The NECP specifically identifies a need for approximately 50 GWh, equivalent to 6 GW to 8 GW, of new utility-scale storage capacity, primarily in southern Italy and the islands. A further 4 GW of distributed residential and C&I storage is also envisaged, Percoco said.
+Permitting delays, outstanding implementing decrees and differences between regional regulations remain obstacles to project development.
+“In this context, the ability to provide turnkey solutions, from design through operational management to participation in flexibility markets and Macse auctions, can become a competitive advantage,” Percoco said.
+From
+pv magazine Italia
+More about
+Battery Storage
+Written by
+Sergio Matalucci
+Sergio Matalucci is a journalist and writer specializing in energy, geopolitics, and international relations. He has worked for Reuters, served as Western Europe correspondent for Natural Gas Europe, and was a senior editor at Ruptly. In addition to his position at pv magazine, he collaborates with several Italian and international publications, including Staffetta Quotidiana and Arte.
+View author posts
+This content is protected by copyright and may not be reused. If you want to cooperate with us and would like to reuse some of our content, please contact:
+editors@pv-magazine.com
+.
+Advertisement
+Advertisement
+PV MAGAZINE
+Out now: Winter Issue
+Best and brightest
+The new issue of pv magazine Global is out now!
+Available in print and digital – get your copy today!
+VISIT WEBSHOP
+IN PERSON EVENT
+Battery Business & Development Forum 2027
+April 6-7, 2027
+Connect with Europe’s energy storage leaders at the Battery Business & Development Forum 2026 Frankfurt and gain insights into evolving business models, financing strategies, and market trends.
+Hotel Meliá Frankfurt City | Frankfurt am Main, Germany
+REGISTER NOW
+Popular Posts
+View article
+Grid-scale
+Terra One, Mirai Power, Greentech, and Aukera secure major slices of Germany’s 12.4 GW battery grid allocation
+6.45 GW is now public, leaving some nearly 5.95 GW still to be revealed.
+Tristan Rayner
+Dec 09, 2026
+View article
+Projects & Applications
+UK residential batteries are on a charge
+Monthly records continue to tumble for UK small-scale battery installations. Leading distributors, manufacturers and utilities all expect further growth for a segment that may finally be taking flight, amid volatile energy prices, planned government policy support and a growing range of products.
+Matthew Lynas
+Dec 08, 2026
+View article
+Markets
+Philippines adopts first energy storage rules, eyes 65 GWh by 2030
+The new rules eliminate double transmission charges, enable revenue stacking and restrict grid operator participation in commercial ancillary services markets.
+Vincent Shaw
+Dec 08, 2026
+View article
+Manufacturing
+South Korean battery maker ships first US-made LFP storage system
+Samsung SDI has started shipping its first US-made lithium iron phosphate (LFP) energy storage system from its Indiana joint venture with Stellantis, giving the South Korean battery maker US production of both LFP and nickel-based storage batteries.
+Brian Publicover
+Dec 03, 2026
+Newsletter
+Get the latest news about energy storage in your inbox
+Sign up to our daily free newsletter below by entering your email
+Email
+(Required)
+Sign Up
+Advertisement
+Advertisement
+Related articles
+View article
+Grid-scale
+Europe’s largest battery storage project secures approval
+Netherlands-based developer Giga Storage has obtained the irrevocable permit for the construction of a 600 MW/2,400 MWh battery energy storage system (BESS) project in Belgium.
+Marija Maisch
+Apr 19, 2024
+2
+View article
+Policy
+Netherlands allocates €100 million for battery storage subsidies
+The Dutch government has earmarked €100 million ($106.7 million) of subsidies for the deployment of battery storage alongside PV projects. The funds are part of a €416 million subsidy program announced last year to alleviate grid congestion.
+Marija Maisch
+Apr 18, 2024
+View article
+Policy
+US battery storage demand to surge within this decade, says SEIA
+US demand for battery energy storage systems will grow sixfold by 2030, according to a recent report by the Solar Energy Industries Association (SEIA), but only with serious investment, coordination with experienced manufacturers, and collaboration with allies.
+Anne Fischer
+Jan 03, 2024
+View article
+Software
+German startup Suena secures cash for its battery energy trading technolgy business
+The Hamburg-based battery energy trading software and services company has raised €3 million ($3.27 million) seed funding to expand its software-driven trading services across Europe. The capital will be used to introduce its software, dubbed Autopilot, and its trading services to new European markets.
+Valerie Thompson
+Jan 07, 2024
+View article
+Grid-scale
+Hawaiian utility to balance grid with 565 MWh battery
+A large grid-scale energy storage project in Hawaii, featuring Tesla Megapacks, could potentially minimize the curtailment of renewables output.
+Ryan Kennedy
+Jan 12, 2024
+View article
+Manufacturing
+Dutch solid-state battery maker acquires factory in Scotland
+Dutch startup LionVolt has acquired AMTE Power’s battery cell production line in Scotland. It says it will use the assets for pilot production of its 3D solid-state thin-film batteries.
+Marija Maisch
+Jan 31, 2024
+Advertisement
+Advertisement
+Back to top
+Newsletter
+Get the latest news about energy storage in your inbox
+Sign up to our daily free newsletter below by entering your email
+Email
+(Required)
+Sign Up
+News & Analysis
+Projects & Applications
+Markets
+Industry
+Technologies
+Products & Services
+Helpful Links
+Advertise
+The Team
+About us
+Advertise with us
+Terms & Conditions
+Privacy Policy
+Legal notice
+© pv magazine 2026
+Back to top
+This website uses cookies to anonymously count visitor numbers.
+View our privacy policy.
+x
+The cookie settings on this website are set to "allow cookies" to give you the best browsing experience possible. If you continue to use this website without changing your cookie settings or you click "Accept" below then you are consenting to this.
+Close

@@ -1,0 +1,179 @@
+URL: https://modoenergy.com/research/en/italy-key-expo-2026-bess-decreto-bollette-macse
+Scaricata: 2026-12-13 21:41 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+​Three takeaways from Italy's KEY Energy Transition Expo - Research | Modo Energy
+Products
+The Terminal
+Overview
+Benchmarks, forecasts and insights for wind, solar, storage and data centres, in one view.
+Ko
+The AI analyst designed for energy investment decisions.
+Product releases
+The latest updates, features, and improvements across Modo Energy.
+Intelligence
+Institutional Benchmarks
+Independent revenue benchmarks to measure asset performance, from a regulated benchmark administrator.
+Bankable Forecasts
+Revenue forecasts for wind, solar, storage and large loads, built for financing.
+Analyst insights
+Power market analysis from our experts you won't find anywhere else.
+Licensing and services
+Index Licensing
+License Modo Energy's institutional benchmarks for derivatives, contracts, and data.
+Advisory Services
+Expert support from market entry and due diligence to performance evaluation.
+See how Modo Energy helps
+Understand how Modo Energy can support your decisions.
+Solutions
+By asset
+Battery Energy Storage
+Revenue forecasts and performance benchmarks
+Data Centers
+Grid supply, tariffs and on-site power
+Solar
+Generation, capture prices and market exposure
+Wind
+Revenues and market exposure
+By role
+Asset Management
+Benchmark your portfolio, spot opportunities, and value assets with independent data.
+Lending & Investment
+Underwrite and monitor energy assets with bankable forecasts and benchmarks.
+Asset Development
+Assess sites, size projects, and understand risks before you commit capital.
+Optimisation & Trading
+Real-time dispatch and bidding decisions, powered by observed market outcomes.
+Source investment curves 50x faster
+How the UK's largest listed battery fund values its portfolio.
+Research
+Customers
+Resources
+Transmission: The Podcast
+Energy market conversations at the intersection of finance and infrastructure.
+Weekly Dispatch
+The week's global energy market news, straight to your inbox.
+Live Events
+Meet our analysts at events around the world, in person and virtual.
+AI Workflows for Energy Finance
+A practical guide to using AI in energy finance teams.
+Forecast Methodologies
+Explore how we build our long-term revenue forecasts.
+Index Methodologies
+Understand how our global market indices and benchmarks are calculated.
+API Documentation
+Integrate Modo Energy data directly into your own workflows.
+About
+Careers
+Join the team building the future of energy data.
+Book demo
+Log in
+Sign up
+Back
+11 March 2026
+​Three takeaways from Italy's KEY Energy Transition Expo
+Written by:
+Arthur Baltay
+Timothée Lauvergne
+Share
+Listen
+Translate
+Open Markdown
+​Three takeaways from Italy's KEY Energy Transition Expo
+Modo Energy attended the KEY Energy Transition Expo in Rimini (4-6 March). Developers, investors, and offtakers all pointed to the same constraint: regulatory uncertainty is the main barrier to Italian BESS investment. Three themes stood out:
+The Decreto Bollette and its implications for wholesale price spreads
+The growing number of stranded
+MACSE assets
+searching for tolling agreements
+The outlook for future MACSE rounds, where rising capex might raise bids but not returns
+1. Decreto Bollette threatens to compress spreads
+The
+Decreto Bollette
+entered into force on 21 February 2026 as a decree-law. The Italian Parliament has 60 days to convert it into permanent legislation.
+The headline measure reimburses gas-fired generators for EU ETS carbon costs. This component requires European Commission approval under state aid rules and would not take effect until 1 January 2027. Among BESS players, the uncertainty around implementation and its consequences is a major talking point.
+​At current ETS prices of 70 EUR/tonne, carbon costs represent 20 to 30% of a gas plant's spot-market bid, depending on thermal efficiency. Removing that cost from the bid compresses peak prices more than off-peak, narrowing the daily spread that batteries rely on.
+Peak prices are typically set by less-efficient gas peakers, which incur a higher ETS cost per MWh. Off-peak prices are more often set by renewables or efficient CCGTs, where the ETS component is smaller or zero.
+The effect is stronger in summer, when solar often sets midday prices with no ETS cost embedded and only peak hours are affected. In winter, compression is spread more evenly but still weighted towards peaks.
+​The Commission is more likely to reshape the mechanism than to fully reverse it, and until a decision is reached, the uncertainty alone is enough to slow investment.
+2. Stranded MACSE assets are looking for tolls, but supply is limited
+Multiple developers at KEY are now holding BESS assets that did not secure
+MACSE contracts
+and are searching for alternative routes to market. Most are targeting tolling agreements, but in the south, where these assets sit, demand for tolls far exceeds supply.
+In the north, offtakers are signing tolls despite tighter spreads. In the south, where spreads look wider on paper, few will commit. The risk that large volumes of MACSE-contracted capacity come online in the same zones outweighs the current market advantage.
+Some developers are structuring hybrid deals with partial merchant exposure to drive returns above what a pure toll offers. In a crowded market, offtakers are filtering on track record.
+Developers who factored in an alternative offtake solution during development, designing assets not purely optimised for MACSE, are better positioned to pivot. Though notably, building in that flexibility can make it harder to compete in the auction itself.
+3. MACSE is still competitive, and rising capex does not change that
+Lithium carbonate prices have partially recovered from their 2023 trough, feeding through to higher BESS capex. This is pushing up the headline price that developers need to bid in MACSE auctions.
+However, rising input costs do not translate into better returns. The competitive dynamics of MACSE mean that higher capex simply raises the floor price while compressing margins further. Developers are bidding what they need to, not what they want to.
+For investors evaluating Italian BESS, the takeaway is that MACSE provides revenue certainty but not outsized returns. The real question is whether the merchant and tolling alternatives offer anything better, and based on conversations at KEY, the answer is not straightforward.
+Related articles
+9
+min
+In NSW LTESA Tenders 8 and 9, wind bids rose while BESS payment caps fell
+NSW LTESA Tender 8 wind averaged $85/MWh, a scheme high. Tender 9 ten-hour BESS bid caps were $120k/MW/year, about 20% below last round.
+2 days ago
+7
+min
+Track Australian renewable offtakes using Ko
+To help track the evolving PPA market, Ko can query 282 offtakes. This covers utility-scale solar, wind and batteries across the NEM and WEM.
+2 days ago
+Revenue Benchmark
+6
+min
+WEM battery revenues flat at $187k/MW/year in November 2026 after 3.7x October increase
+WEM battery revenues held at $186.5k/MW/year in November. Two-hour spreads widened 25% as Neoen and Alinta captured more of the merchant revenue gain.
+2 days ago
+Research
+8
+min
+Data center development friction is pushing AI energy efficiency
+Google’s monthly tokens rose 330x while its data center electricity rose 77%, as grid delays and tight capital push US AI toward efficiency.
+3 days ago
+Ask AI about Modo Energy
+Follow us
+Products
+Overview
+Ko
+Bankable Forecasts
+Analyst Insights
+Institutional Benchmarks
+Product Releases
+Advisory Services
+Solutions
+By asset
+Battery Energy Storage
+Data Centers
+Solar
+Wind
+By role
+Asset Management
+Structured Finance
+Asset Development
+Optimization & Trading
+Resources
+Help Center
+AI Academy
+AI Workflows for Energy Finance
+The Energy Academy
+Transmission: The Podcast
+Weekly Dispatch: Newsletter
+Live Events
+Forecast Methodologies
+Index Methodologies
+API Documentation
+Company
+Research
+Customers
+Careers
+Website Terms of Service
+Privacy Policy
+Conflict of Interest Policy
+IOSCO Compliance Statement
+Benchmark Complaints
+Open Source Notice
+Modo Energy (Benchmarking) Ltd. is registered in England and Wales and is authorised and regulated
+by the Financial Conduct Authority (Firm number 1042606) under Article 34 of the Regulation (EU)
+2016/1011/EU) – Benchmarks Regulation (UK BMR).
+Copyright©
+2026
+Modo Energy. All rights reserved

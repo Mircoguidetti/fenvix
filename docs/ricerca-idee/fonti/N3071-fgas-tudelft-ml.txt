@@ -1,0 +1,535 @@
+URL: https://proceedings.open.tudelft.nl/clima2022/article/download/373/356/365
+Scaricata: 2026-12-13 21:43 UTC
+HTTP: 200 application/pdf 
+---
+Development of a remote refrigerant leakage detection
+system for chillers and VRFs
+Shunsuke KIMURA a, Michio MORIWAKI b, Manabu YOSHIMI c, Shohei YAMADA d, Takeshi HIKAWA e,
+Shinichi KASAHARA f
+a- f Technology and Innovation Centre, Daikin Industries, Ltd., Nishi-Hitotsuya, Settsu, Osaka, 566-8585, Japan
+
+a shunsuke.kimura@daikin.co.jp, b michio.moriwaki@daikin.co.jp, c manabu.yoshimi@daikin.co.jp
+
+d shouhei.yamada@daikin.co.jp, e takeshi.hikawa@daikin.co.jp, f shinichi.kasahara@daikin.co.jp
+
+
+
+
+            Abstract. In Europe and Japan, owners of large refrigeration and air-conditioning equipment,
+            such as chillers and VRFs, are required by law to carry out regular inspections for refrigerant
+            leaks. There are two methods of regular inspection: the direct method, which uses visual
+            inspection and leak detectors equipped with gas sensors; and the indirect method, which uses
+            equipment operating data to estimate leaks. However, large equipment requires many inspection
+            points and direct inspection is time-consuming and labor-intensive, placing a heavy burden on
+            both the equipment owner and the inspector. On the other hand, the European F-gas regulation
+            provides an incentive to halve the number of inspections if a permanent leakage detection system
+            is installed, and similar incentives are being considered for other countries regulations. The
+            authors developed a highly accurate refrigerant leakage detection system using machine learning
+            techniques that can be used to meet incentive requirements. The details of the technology and
+            the accuracy of the detection system tested on chillers and VRFs are discussed in this paper.
+
+            Keywords. refrigerant leakage detection, chiller, VRF, machine learning
+            DOI: https://doi.org/10.34641/clima.2022.373
+
+1. Introduction                                                  of these 10 papers on leakage detection, 6 papers are
+                                                                 on VRF. In Japan, Wakui et. al. [3] reported on the
+The F-Gas Regulation, which came into force in                   simulation of a leakage detection system for VRFs
+Europe in 2006, requires refrigeration and air-                  using machine learning.
+conditioning equipment with more than 3 kg of
+refrigerant to be tested for refrigerant leaks on a              However, most of these papers are validated using
+regular basis. However, it allows that the frequency             simulations or experimental data obtained in
+of inspections to be halved if the equipment is                  laboratories, and only few of them are validated
+provided with a leakage detection system. This led to            using actual on-site operating data. Therefore, a
+a flurry of development of leakage detection systems.            leakage detection system for VRF equipment during
+                                                                 cooling operation that uses machine learning
+A leakage detection system using remote monitoring
+                                                                 operated on a remote monitoring system was
+data for VRF was also developed by one of the
+                                                                 developed, and its detection accuracy was validated
+present authors and his colleagues [1]. However, the
+                                                                 using a large amount of on-site data [4-5]. Also, a
+demand for leakage detection systems didn't grow
+                                                                 leakage detection system for chillers was developed
+because there were no specific penalties for non-
+                                                                 applying this technology [6], which has been
+compliance with regular inspection requirements.
+                                                                 launched in Europe. Leakage detection function in
+The revision of the F-gas regulation in 2015, which              heating operation for VRFs has also been developed
+has led to the implementation of penalties in many               and validated using on-site data. In this paper, the
+countries, has once again energised the development              leakage detection system for chillers and for cooling
+of leakage detection systems. In recent years, the               and heating of VRFs are discussed.
+development of big data analysis technology has led
+to numerous proposals of machine learning based                  2. Methodology
+refrigerant leakage detection systems.
+                                                                 2.1 Overview of the detection sysytem
+According to Hosseini et. al. [2], 82 papers have been
+published worldwide on machine learning based air                The leakage detection system estimates the
+conditioner fault detection systems between 2016                 refrigerant charge amount from the operating data
+and 2020, 10 of which are on leakage detection. Out              acquired from chiller and VRF equipment, and
+
+
+Copyright ©2022 by the authors. This conference paper is published under a CC-BY-4.0 license.                     1 of 8
+                                      Fig. 1 – Overview of the leakage detection system
+
+automatically detects leakages. Fig. 1 shows an                 the RLI may drop due to the disturbances and the
+overview of the developed system.                               detection algorithm may misjudge it as a leak.
+
+2.2 Refrigerant leak index (RLI)
+The leakage detection system calculates the RLI
+(Refrigerant Leak Index), an index strongly
+correlated with the refrigerant charge amount, from
+the operating data and detects leakages based on
+changes in this value.
+The RLI used in chiller and VRF cooling operations is
+a dimensionless value defined as the ratio of the area
+of the liquid region to the area of the saturated region
+on the T-S diagram, as shown in Fig. 1. As the
+refrigerant charge amount decreases due to leaks,
+the RLI also decreases.                                         Fig. 2 – Example of VRF piping diagram
+During the heating operations of the VRF, the degree
+of superheat of the compressor discharge                        To prevent this, the disturbances from RLI is
+temperature (DSH) is used instead of the above RLI.             removed and the index ΔRLI, which represents only
+When the refrigerant amount decreases due to leaks,             the variation of the refrigerant charge amount, is
+the discharge temperature rises and so does the DSH.            calculated. As shown in Fig. 1, ΔRLI is the difference
+                                                                between the actual RLI calculated directly from the
+The reason why RLI is not used during heating is that           operating data and the predicted RLI under normal
+VRF operates multiple indoor units as condensers                conditions. This predicted RLI is calculated by a
+during heating, as shown in Fig. 2. The number and              prediction model created using machine learning
+types of connected indoor units vary from one to                (ML) from past normal operating data. The
+another, and a machine learning model using the RLI             disturbances for DSH, which is an index for heating,
+obtained for each of these indoor units would make              is removed in the same way as above, and ΔDSH is
+the logic very complicated. As a result, the amount of          calculated as an index of the changes in only the
+calculation increases, and implementation becomes               refrigerant charge amount.
+difficult. Therefore, this VRF-specific challenge was
+solved by using DSH as an index for heating.                    To create the RLI prediction model for the chillers
+                                                                and the RLI and the DSH prediction models for the
+2.3 Disturbance compensation for RLI                            VRFs, ML methods were used according to the
+                                                                characteristics of the respective training data. The
+The RLI changes not only due to the refrigerant                 specific ML methods and training data acquisition
+amount, but also due to external disturbances such              methods for each prediction model are described in
+as outside temperature and compressor speed.                    the next section.
+Therefore, even though there is no refrigerant leak,
+
+
+                                                                                                               2 of 8
+2.4 How to obtain training data for VRFs and              the explanatory variables in the case of the DSH
+create prediction models                                  prediction model were outdoor temperature,
+                                                          compressor speed, total capacity of indoor unit in
+Since VRFs have enough operating data stored in the       operation and opening of the expansion valve for
+data centre, it is possible to create an RLI prediction   subcooling heat exchanger control.
+model for normal conditions using these as training
+data. However, the stored data contain both normal        The leaks found in the first process and the data
+data and anomalous data. Normal data means that all       during the failure period were labelled according to
+functions are normal, and the refrigerant charge          the failure and used as the anomaly data for the
+amount is appropriate. Anomalous data may be due          validation of leakage detection accuracy.
+to malfunctioning components or sensors, or
+insufficient or excessive refrigerant charge amount.      2.5 How to obtain training data for chillers and
+                                                          create prediction models
+Therefore, in the process of data cleaning, only
+normal data were extracted from the stored data as        The prediction model for the chiller was created in a
+training data for the creation of RLI prediction          different way from that for the VRF. For chillers, the
+models. The extraction was carried out in the             stored data could not be used as training data
+following two stages.                                     because there was almost no data of models
+First, the data of equipment without failure records      equipped with a temperature sensor to measure the
+and equipment with completed failure repairs were         condenser outlet temperature used for RLI
+extracted.                                                calculation. Therefore, a chiller equipped with a
+                                                          sensor for measuring the condenser outlet
+Next, the mean value of RLI, an index of refrigerant      temperature was installed in a climate chamber, and
+charge amount, was then calculated for each               tests were carried out under various conditions
+extracted equipment. The relative frequency               simulating actual operating conditions to obtain
+distribution of these values is close to the black line   training data.
+of normal distribution curve shown in Fig. 3; the RLI
+value, in other words, the refrigerant charge amount,     The four test conditions to be varied were outdoor
+vary within the range not to be regarded as a failure     temperature, compressor load ratio, leaving water
+shown in Fig. 3. This variation is caused by the          temperature (LWT) and refrigerant charge amount
+refrigerant charging process during installation and      as leak condition. For each condition, the range of
+the refrigerant recovery and recharging process           variation and the test points within that range were
+before and after component replacement.                   investigated.
+
+The equipment with a value near the centre of the         If the conditions are set to cover the entire variation
+distribution curve (the red area in the figure) is the    range of all parameters uniformly, the number of test
+equipment charged with the appropriate amount of          man-hours will be huge. Therefore, to create an
+refrigerant, and its operating data is determined to      accurate prediction model while reducing the
+be available for training.                                number of test man-hours, the test conditions were
+                                                          chosen from the frequently occurring operating
+                                                          conditions from the on-site data stored in the data
+                                                          centre.
+                                                          First, the variation range of the outdoor temperature
+                                                          was set to be between 5 and 35°C, taking into account
+                                                          the European climate. The compressor load ratio was
+                                                          set to vary between 33% and 100%, in line with the
+                                                          specifications of the chiller to be tested. The
+                                                          frequency distributions of the outdoor temperature
+                                                          and the compressor load ratio in the chiller in
+Fig. 3 – Distribution of RLI
+                                                          operation on-site are shown in Fig. 4.
+
+Using the training data extracted in this way, a
+prediction model of normal RLI was created by
+LightGBM [7]. The explanatory variables used in the
+model were outdoor temperature, compressor speed,
+compressor current, and opening of the expansion
+valve for subcooling heat exchanger control (“EV2” in
+Fig. 2). For the training data, data obtained from
+several different units of the same type were used,
+instead of using only the data of the target VRF
+system itself. This is for reducing the operating cost.
+Therefore, the prediction model will be a common          Fig. 4 – Distribution of the combination of outdoor
+model for that type. The normal DSH prediction            temperature and compressor load ratio
+model for heating was also created in the same way:
+
+
+                                                                                                          3 of 8
+Fig. 4(1) shows the distribution for the air-              and a normal RLI prediction model was developed
+conditioning application. It shows a similar trend to      using random forest regression. The six explanatory
+the ESEER condition which the load ratio is                variables used in the prediction are outdoor
+proportional to the outdoor temperature. The centre        temperature, compressor load ratio, LWT, main
+of the distribution is slightly lower than that of the     expansion valve opening (“main” in Fig. 7),
+ESEER condition, which is thought to be due to the         economizer expansion valve opening (“ec” in Fig. 7)
+larger installed capacity compared to the actual load.     and compressor current.
+Fig. 4(2) shows the distribution for the process
+temperature control application in the factory, which
+is quite different from the distribution for the air-
+conditioning application: it operates more frequently
+around the maximum and minimum loads,
+regardless of the outdoor temperature.
+Considering both characteristics, the combinations
+of test conditions set within the variation range of
+outdoor temperature and compressor load ratio are
+shown in Fig. 5. In the 27 conditions set, priority is
+given to the ESEER condition and the area below the
+ESEER condition (1), which has a high frequency of
+occurrence in air-conditioning applications, and to
+the area (2), which has a high frequency of                Fig. 7 – Piping diagram of the tested chiller
+occurrence in process temperature control
+applications.                                              The training data for the prediction model are
+                                                           randomly selected from 70% of the data with 100%
+                                                           refrigerant charge amount. The remaining data with
+                                                           100% refrigerant charge amount and the data with
+                                                           120, 90, 85 and 80% refrigerant charge amount were
+                                                           used as the test data for the validation of leakage
+                                                           detection accuracy.
+                                                           2.6 Automatic leakage detection logic
+                                                           The automatic leakage detection logic outputs
+                                                           judgement results of leakage based on the decrease
+                                                           in ΔRLI. Fig. 8 shows an overview of the logic for the
+                                                           automatic judgement of refrigerant leakage based on
+                                                           the changes in ΔRLI time series data.
+                                                           The detection logic consists of a moving window with
+                                                           N terms, a planar mapping section, an anomaly
+Fig. 5 – Combination of outdoor temperature and            calculation section and a judgement section. The
+compressor load ratio set for the test                     planar mapping section maps the points whose
+                                                           coordinates are two adjacent points ΔRLI(t-1) and
+The relative frequency distribution of the stored          ΔRLI(t) onto the plane whose axes are ΔRLI(t-1) and
+LWT data is shown in Fig. 6. It is generally distributed   ΔRLI(t) at any given time.
+in the range of 2 to 20°C because it is adjusted
+according to the application and load ratio. The four
+conditions of 5, 7, 11 and 13°C were chosen to focus
+on the areas with the highest frequency of
+occurrence.
+
+
+
+
+Fig. 6 – Distribution of leaving water temperature
+
+The data obtained from the tests carried out based on      Fig. 8 – Overview of the automatic leakage detection
+                                                           logic
+the above test conditions were used as training data,
+
+
+                                                                                                           4 of 8
+The mapping plane is pre-classified into normal,             Fig. 10 shows the examples during heating operation,
+undercharged, and overcharged areas based on the             the upper plot for normal equipment and the lower
+decision boundaries plotted by machine learning. The         plot for leaking equipment. In both Fig. 9 and 10, the
+undercharged area is in the third quadrant and the           red line represents the actual RLI and DSH calculated
+overcharged area is in the first quadrant. The               directly from the operating data, the blue line
+anomaly calculation section calculates the anomaly           represents the RLI and DSH predicted by the normal
+score defined by the following equation (1) when the         prediction model and the grey line at the bottom
+N-1 points created from the N data in the moving             represents their differences ΔRLI and ΔDSH, the red
+window have been mapped to another plane.                    areas labelled "Leak" are the period during which the
+                                                             detection logic judged as a leak.
+    𝐴𝑛𝑜𝑟𝑚𝑎𝑙𝑦 𝑠𝑐𝑜𝑟𝑒
+
+    𝑁𝑢𝑚𝑏𝑒𝑟 𝑜𝑓 𝑝𝑜𝑖𝑛𝑡𝑠 𝑖𝑛 𝑢𝑛𝑑𝑒𝑟𝑐ℎ𝑎𝑟𝑔𝑒𝑑 𝑟𝑒𝑔𝑖𝑜𝑛
+=                                           (1)
+                     𝑁−1
+
+The anomaly score is the ratio of the number of N-1
+points mapped from the moving window to the
+number of points mapped in the undercharged area.
+When this value exceeds a certain threshold, it is
+judged that there is a leak. If the distribution of points
+is mapped in the undercharged area from the
+beginning of operation, it is judged to be
+undercharged initially. If the distribution of points is
+mapped in the overcharged area from the beginning
+of operation, it is judged to be overcharged initially.
+In the case of heating, the leakage index is ΔDSH,
+which increases opposite to ΔRLI during leakage,
+thus the undercharged area is distributed on the first
+quadrant.
+
+                                                             Fig. 10 – DSH and ΔDSH responses to normal and leak
+3. Results and discussion                                    data during heating operation
+3.1 VRF data validation results                              In normal equipment, the actual values for both
+The responses of ΔRLI and ΔDSH in VRF equipment              cooling and heating are close to the predicted values
+were evaluated. Fig. 9 shows the examples during             and the differences, ΔRLI and ΔDSH are almost 0. On
+cooling operation; the upper plot for normal                 the other hand, during the period when the
+equipment and the lower plot for equipment where             refrigerant charge decreases in leaking equipment,
+15% of the refrigerant charge amount was recovered           the actual values for both cooling and heating differ
+during operation to simulate a leak.                         significantly from the predicted values. Thus, the
+                                                             ΔRLI and ΔDSH values are sufficient for the automatic
+                                                             detection logic to detect the leak correctly.
+                                                             Next, the leakage detection was carried out for
+                                                             several test data obtained from the stored data and
+                                                             the accuracy of the detection was evaluated from the
+                                                             confusion matrix of the detection results. The
+                                                             confusion matrix is a combination of the correct and
+                                                             incorrect judgment results for the actual equipment
+                                                             state (normal or leaking), and its definition is given
+                                                             in Tab. 1. The judgment performance was evaluated
+                                                             by two indices, accuracy and false discovery rate
+                                                             (FDR), as shown below.
+                                                                                   𝑇𝑃 + 𝑇𝑁
+                                                                𝐴𝑐𝑐𝑢𝑟𝑎𝑐𝑦 =                               (2)
+                                                                              𝑇𝑃 + 𝑇𝑁 + 𝐹𝑃 + 𝐹𝑁
+                                                                                                     𝐹𝑃
+                                                                𝐹𝑎𝑙𝑠𝑒 𝑑𝑖𝑠𝑐𝑜𝑣𝑒𝑟𝑦 𝑟𝑎𝑡𝑒 (𝐹𝐷𝑅) =               (3)
+                                                                                                   𝑇𝑃 + 𝐹𝑃
+                                                             The accuracy is the ratio of correct predictions
+                                                             among the total number of test cases. The FDR is the
+Fig. 9 – RLI and ΔRLI responses to normal and leak data      proportion of normal equipment misclassified as
+during cooling operation                                     leaks among the equipment classified as leaks.
+
+
+
+                                                                                                               5 of 8
+Tab. 1 - Definition of confusion matrix                            eliminated.
+                     Predicted                                     Tab. 4 – Accuracy and FDR in cooling and heating
+                     Normal           Leak                         operation
+
+                     TN               FP                            Operation mode         Cooling         Heating
+           Normal
+                     (True Negative) (False Positive)
+Actual                                                              Accuracy               89.4%           88.7%
+                     FN               TP
+           Leak                                           1 of 8    FDR                    6.9%            1.5%
+                     (False Negative) (True Positive)
+
+                                                                   Finally, the sensitivity of leakage detection was
+When assuming the actual operation of a refrigerant
+                                                                   evaluated by obtaining estimates of the leakage
+leakage detection system, it is important to keep the
+                                                                   amount at the time when the automatic detection
+FDR as low as possible. This is because misjudgement
+                                                                   logic judged a leak for true positive (TP) equipment.
+of normal equipment as leaking equipment not only
+                                                                   In this paper, the definition of refrigerant leak rate is
+increases operating costs due to the unnecessary
+                                                                   the ratio of leaked refrigerant amount to the initial
+dispatch of service personnel, but also leads to a loss
+                                                                   charge amount, as commonly used in refrigerant
+of user confidence in the detection system.
+                                                                   regulations. To estimate the leakage amount at the
+Considering these factors, the target accuracy and
+                                                                   time of the detection, the conversion coefficient of
+FDR of the current fault diagnosis by remote
+                                                                   the changed refrigerant charge amount (% of total
+monitoring is set to be 80% or higher and 10% or
+                                                                   refrigerant amount) and RLI and DSH were
+lower, respectively. The detection sensitivity of the
+                                                                   determined first. To do this, the data of equipment
+automatic leakage detection logic was adjusted to
+                                                                   for which the leakage amount could be identified
+meet the above indices.
+                                                                   from the repair records and equipment with
+                                                                   intentionally adjusted refrigerant charge amount
+Tab. 2 - Confusion matrix of leakage detection
+                                                                   were used. The leakage amount at the time of the leak
+evaluation results during cooling
+                                                                   detection was calculated by multiplying the change
+                         Predicted                                 in RLI and DSH by the conversion coefficient. The
+ Cooling                                                           relative frequency distribution of the estimated
+                         Normal           Leak                     leakage amounts obtained for all the true positive
+                                                                   (TP) equipment is shown in Fig. 11. The distribution
+              Normal     93.7% (119)      6.3% (8)                 can be approximated by a normal distribution, and
+ Actual                                                            assuming that the mean value of the distribution is
+              Leak       14.9% (7)        85.1% (40)
+                                                                   defined as the mean detection sensitivity, it was
+                                                                   12.3% for cooling and 13.9% for heating. Assuming a
+Tab. 3 - Confusion matrix of leakage detection                     normal distribution as shown by the dotted line in
+evaluation results during heating                                  Fig. 11, the worst detection sensitivity is defined as
+                                                                   the value of μ+3σ, which is determined from the
+                         Predicted
+ Heating                                                           mean value μ and variance σ, and is estimated to be
+                         Normal           Leak                     19.3% for cooling and 20.3% for heating. Since the
+                                                                   current detection logic for VRF has a detection
+              Normal     98.8% (82)       1.2% (1)                 sensitivity of more than 50%, this method improves
+ Actual                                                            the detection sensitivity by 30% over the
+              Leak       21.5% (6)        78.5% (22)               conventional method.
+
+Tab. 2 and Tab. 3 show the confusion matrices for
+cooling and heating, respectively, that were
+calculated after adjusting the detection sensitivity.
+Each element of the confusion matrix in the table
+shows the incidence rate of normal and leakage
+detection against the actual number of normal and
+leak equipment. The number in () is the number of
+detections.
+
+Equations (2) and (3) were used to obtain the                      Fig. 11 – Sensitivity of leakage detection in cooling and
+accuracy and the FDR from the confusion matrices                   heating operation
+for cooling and heating, respectively. The accuracy of
+80% or higher and the FDR of 10% or lower were                     3.2 Chiller data validation results
+achieved in both cooling and heating. The incidence
+rates in the tables were used for the calculations. The            ΔRLI was calculated using the RLI prediction model
+reason is that if there is a large difference between              created with the training normal data obtained in the
+the number of normal equipment and the number of                   test chamber, and the responses of ΔRLI to normal
+leaking equipment, the judgment result is affected by              and leak data were evaluated. Fig.12 shows the
+it. By using the incidence rates, this effect can be               examples of measured RLI, predicted RLI and ΔRLI
+
+
+                                                                                                                     6 of 8
+responses to test data containing normal and leak           boundary of SC =5, whereas when the LWT is 13°C,
+cases. The test data was taken recovering the               the SC distributions for each refrigerant charge
+refrigerant from 100% to 80% in charge amount. The          overlap, making leakage detection difficult.
+ΔRLI, which was zero at the start of the test,              Furthermore, the accuracy and the false negative
+decreases as the refrigerant charge decreases, and          rate (FNR), where a leak is overlooked and judged
+the automatic leakage detection logic judges the            normal, were recalculated separately for cases with
+refrigerant to be leaking around the middle of the          LWT below 10°C and the other above 10°C. As a
+transition from 100% to 80%.                                result, the accuracy was 94.2% below 10°C and the
+                                                            FNR was 11.5%. On the contrary, for cases with LWT
+                                                            above 10°C, the accuracy was 78.8%, and the FNR
+                                                            was 42.3%.
+
+
+
+
+Fig. 12 – Response of RLI and ΔRLI to changes in
+refrigerant charge amount
+
+Tab. 5 shows a confusion matrix of the results              Fig. 13 – Effect of compressor load ratio on the
+obtained by performing the same evaluation as               correlation between refrigerant charge amount and
+above on test data for various operating conditions         ΔRLI
+varying outdoor temperature, compressor load ratio,
+LWT and refrigerant charge amount. The breakdown            Thus, it was found that the chiller operated under the
+of test conditions is 56 conditions of normal data          condition of low compressor load ratio and high LWT
+with 100% refrigerant charge amount, and 52                 may increase the number of false judgments due to
+conditions of leak data with 85% and 80%                    the decrease of leakage detection sensitivity. As a
+refrigerant charge amount. 86.5% of the accuracy            result of analysing the operating data of chillers in
+and 0% of the FDR are calculated by the same method         operation stored in the data centre, it was found that
+as VRF. However, all normal data are judged as              there are only a few chillers that are always operated
+normal, but 14 out of 52 leak data are judged as            at LWT of 10°C or higher. It was also found that even
+normal, which means that 26.9% of leak cases are            if the air-conditioning load decreases during the
+overlooked. This is the reason why the accuracy is          winter, the chiller operates at a high load and low
+lower.                                                      LWT during start-up, so the chiller operates under
+                                                            conditions with high detection sensitivity at least
+Tab. 5 - Confusion matrix of leakage detection results      once a day. Therefore, most of the chillers can be
+                             Predicted                      operated with this detection logic without any
+                                                            problems.
+                             Normal         Leak
+
+              Normal         56             0
+ Actual
+              Leak           14             38
+
+
+It was found that 12 out of 14 conditions where the
+leak was misjudged as normal had a compressor load
+ratio of 58% or less and a LWT of 10°C or more. Fig.
+13 shows the correlation between refrigerant charge
+amount and ΔRLI when the outdoor temperature and
+LWT are fixed, and the compressor load ratio is
+varied. As the compressor load ratio decreases, the
+change in ΔRLI for the same change in refrigerant
+charge amount also decreases, thus reducing the
+detection sensitivity. Next, to confirm the effect of the
+LWT on the changes in RLI and ΔRLI, the occurrence
+rate of subcooling (SC) at different LWT was checked.
+Fig. 14 shows the relative frequency distribution of
+SC for 100% and 85% refrigerant charge amount
+                                                            Fig. 14 – Effect of LWT on SC distribution for different
+under the conditions of 7°C and 13°C LWT. When the
+                                                            refrigerant charge amount
+LWT is 7°C, the SC distributions for 100% and 85% of
+the refrigerant charge amount are separated by a
+
+
+                                                                                                             7 of 8
+3.3 Consideration of the limit of detection              superheat at the evaporator outlet and subcooling
+sensitivity by indirect method                           HEX outlet for both model training and leakage
+                                                         detection, whereas this method uses non-steady-
+To clarify the theoretical detection sensitivity limit   state daily operating data for both. One possible
+and the feasible detection sensitivity of the indirect   countermeasure is to periodically set up operating
+method of refrigerant leakage detection, a               conditions which are fixed to obtain steady-state
+comparison was made between the simulation study         operating data while VRF is in operation.
+and the results obtained in this study.
+                                                         The second reason is that the simulation uses a
+Wakui et. al. [3] evaluated the refrigerant leakage      dedicated prediction model for detection, which is
+detection sensitivity of the VRF for several operating   created by learning the operating data of the target
+conditions using a steady-state refrigeration cycle      VRF system itself, while the present method uses a
+simulator and a support vector machine classifier.       common prediction model as mentioned in chapter
+They found that the leak from VRF becomes                2.4. If a dedicated model is used, sensitivity can be
+detectable under some conditions when the leakage        easily improved.
+amount exceeds 3% of the total charge amount, and
+when the leakage amount reaches 5%, the leak from
+VRF becomes detectable with a 100% positive
+                                                         4. Conclusions
+response rate. Therefore, the worst value of the
+theoretical detection sensitivity characteristics        An indirect refrigerant leakage detection system
+(μ'+3σ') is assumed to be 5%.                            based on machine learning was developed and its
+                                                         performance was validated on VRFs and chillers. The
+                                                         detection sensitivity was normally distributed
+On the other hand, as shown in Fig. 11,                  according to the operating conditions and equipment
+approximation of the estimated detection sensitivity     characteristics and was able to detect leaks of 15% of
+of VRF during cooling proposed in this study using a     the initial refrigerant charge amount on average and
+normal distribution, the average sensitivity is 12.3%    20% at worst. There is room for improvement in
+(μ) and the worst detection sensitivity (μ + 3σ) is      accuracy by modifying the machine learning model
+19.3%. Fig. 15 shows a schematic diagram comparing       and the training data. The next target is to improve
+these two leakage detection sensitivity distributions.   the accuracy to detect 10% of leaks in the future.
+
+                                                         5. References
+                                                         [1] Yoshimi M., Yonemori T., Suko K., Yamaguchi T.
+                                                             Proc. The International Symposium on New
+                                                             Refrigerants and Environmental Technology
+                                                             2010, (2010), pp. 169–172.
+
+                                                         [2] Hosseini Gourabpasi A, Nik-Bakht M. Knowledge
+                                                             Discovery by Analyzing the State of the Art of
+                                                             Data-Driven Fault Detection and Diagnostics of
+Fig. 15 – Comparison of theoretical and proposed             Building HVAC. CivilEng. 2021;2(4):986-1008.
+sensitivity of leakage detection in VRF cooling mode
+                                                         [3] Wakui T., Yokoyama R. Proc. of 2018 JSRAE
+The detection sensitivity distribution by this method        Annual Conference, 2018; C222. (in Japanese)
+has a large variance compared to the theoretical
+detection sensitivity distribution by the simulation.
+                                                         [4] Yoshimi M., Hikawa T., Kasahara S. Proc. of
+This is because the machine learning model has not
+                                                             2019 JSRAE Annual Conference, 2019; C342. (in
+yet properly eliminated the disturbances that affect
+                                                             Japanese)
+the detection sensitivity. As a result, when the
+decision threshold is adjusted so that the accuracy of
+                                                         [5] Yamada S., Yoshimi M., Hikawa T., Kasahara S.
+the leakage detection is 80% or more and the FDR is
+                                                             Proc. of 2020 JSRAE Annual Conference, 2020;
+10% or less as the required level for operation, the
+                                                             C323. (in Japanese)
+detection sensitivity is significantly lower than the
+theoretical value. However, there is room to improve
+sensitivity by about 15% by improving the                [6] Yamada S., Kojiyama K., Yoshimi M., Kasahara S.
+disturbance compensation.                                    Proc. of 2021 JSRAE Annual Conference, 2021;
+                                                             C312. (in Japanese)
+There are two possible reasons for the lower
+disturbance compensation capability of the machine         [7] https://lightgbm.readthedocs.io/en/latest/
+learning model used in this method compared to the
+simulation.                                              The datasets generated and analysed during the
+                                                         current study are not available due to commercial
+The first reason is that the simulation uses steady-     restrictions, but the authors will make every
+state data with fixed compressor inlet pressure and      reasonable effort to publish them in near future.
+
+
+
+                                                                                                        8 of 8
+

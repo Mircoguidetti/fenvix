@@ -1,0 +1,234 @@
+URL: https://www.umweltbundesamt.de/en/topics/climate-energy/fluorinated-greenhouse-gases-fully-halogenated-cfcs/application-domains-emission-reduction/supermarket-refrigeration
+Scaricata: 2026-12-13 21:38 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Supermarket refrigeration | Umweltbundesamt
+Skip to main content
+Skip to main menu
+Skip to footer
+DE
+Service & Contact
+Press
+Newsletter
+High contrast
+Topics
+Topics
+Agriculture
+Agriculture
+Ecological impact of farming
+Toward ecofriendly farming
+Air
+Air
+Air pollutants at a glance
+Reactive nitrogen
+Air Quality Control in Europe
+Chemicals
+Chemicals
+Information about chemicals in consumer products
+Pharmaceuticals
+Biocides
+Classification and labelling of chemicals
+Cleaning agents and laundry detergents
+Environmental Specimen Bank network
+International Chemicals management
+PARC – Partnership for the Assessment of Risks from Chemicals
+Plant protection products
+Water Monitoring of the Future
+REACH – What is it?
+Chemical research at UBA
+Substances hazardous to waters
+Dioxins
+Nanotechnology
+Climate | Energy
+Climate | Energy
+Climate change
+European Methane Regulation
+Climate Impacts and Adaptation
+Climate protection and energy policy in Germany
+Accelerating global climate action by 2030
+Fluorinated Greenhouse Gases and Fully Halogenated CFCs
+Renewable energies
+Ten country reports on ambitious climate policy
+Digitalisation
+Digitalisation
+Digital Sustainability
+European Earth Observation Programme Copernicus
+Green IT
+UBA application lab for AI and Big Data
+Economics | Consumption
+Economics | Consumption
+Green procurement
+GreenTech Atlas 2025
+Value factors for the Monetization of Environmental Impacts
+Products
+Climate-neutral lifestyle: Consumers lead the way
+Industrial sectors
+Innovative production processes
+Plant safety
+Electronical reporting data
+Health
+Health
+Environmental medicine
+Environmental impact on people
+Assessing environmentally-related health risks
+Commissions and Working Groups
+Environment and Health: newsletters and series
+WHO Collaborating Centre for Air Quality Management
+Noise
+Noise
+Traffic noise
+Noise effects
+Soil | Land
+Soil | Land
+Learning about and experiencing soil
+Pressures on soil
+Contaminated sites
+Soil protection
+Soil science
+Soil protection at international level
+Commissions and advisory boards
+Sustainability | Strategies | International
+Sustainability | Strategies | International
+Corona crisis & environmental and sustainability policy
+SDGs: A challenge for sustainability policy
+Consequences of Ukraine Crisis for Sustainability & Environment
+Environmental awareness in Germany
+Environmental law
+Information as an instrument
+International cooperation
+Recognition of environmental and nature protection associations
+Structural policy
+Spatial and Settlement Development
+International policy and knowledge transfer
+The UBA research agenda “Urban environmental protection”
+Transport
+Transport
+Sustainable mobility
+Economic aspects of transport
+Transport law
+Waste | Resources
+Waste | Resources
+Economic and legal dimensions of resource conservation
+Product stewardship and waste management
+Resource conservation and environmental policy
+Resource conservation in the manufacturing and consumption domain
+Resource use and its consequences
+Resources Commission at the Federal Environment Agency (KRU)
+Transfrontier shipment of wastes
+Waste disposal
+Waste management
+Water
+Water
+Rivers
+Water Resource Management
+Drinking water
+Seas
+Economic issues
+Digitalization water management
+Antarctic
+Extreme Events / Climate Change
+Data
+Publications
+The UBA
+The UBA
+About us
+Fachbibliothek Umwelt (Environmental Library)
+UBA offices
+Corona Sustainability Compass
+Service & Contact
+Press
+Newsletter
+High contrast
+Deutsch
+Search
+0
+Menu
+Home
+Topics
+Climate | Energy
+Fluorinated greenhouse gases and fully halogenated CFCs
+Application domains and emission reduction
+Supermarket refrigeration
+Supermarkets should cool climate friendly, energy-efficient and without fluorocarbon.
+Source: Bernard Bailly / Fotolia.com
+According to the VDMA, around 36,500 centralized refrigeration systems and over 540,000 plug-in refrigeration units were installed in German supermarkets, discounter, hypermarkets and other food retail stores in 2017. Fluorinated refrigerants are still the most common in existing systems.
+last update on
+30.06.2024
+News
+Regulation (EU) 2024/573
+on fluorinated greenhouse gases has been published and entered into force on 11 March 2024
+The new
+Kälte-Klima-Richtlinie
+national came into force on 1 March 2024. By the end of 2026, companies can apply for funding for energy-efficient stationary refrigeration and air conditioning systems using natural refrigerants.
+Climate-friendly cooling of food
+If you want to stop using HFC refrigerants, you have the option today. With various concepts, halogen-free substances such as hydrocarbons and CO
+2
+are used as refrigerants in refrigeration systems in the food retail trade. Such systems have been implemented worldwide and have reached the state of the art in industrialized countries.
+As energy costs rise, the industry is becoming increasingly willing to address the issue of energy efficiency. After all, there is considerable potential for energy savings that can be realized both technically and economically. When building new stores, it is already common practice to consider the supermarket as a single energy system that uses the heat generated by refrigeration as an energy source for heating and hot water. As for supermarket refurbishment projects, customized concepts are in demand that meet each store’s specific requirements. Numerous projects have shown that supermarket energy modernization can reduce energy costs by up to nearly 50 percent compared to supermarkets that use conventional solutions.
+Transcritical CO
+2
+refrigeration systems for the food retail sector are available for a wide performance range: from small organic supermarkets to discount stores and hypermarkets. Thanks to technical innovations such as parallel compression, ejector technology and flooded evaporators, the energy efficiency of CO
+2
+(R-744) systems has increased considerably in recent years, meaning that they can now be operated efficiently and in a climate-friendly manner in all climate zones. Other energy-efficient refrigeration systems for supermarkets use propane (R-290) as a refrigerant - often in an indirect version.
+Even though, strictly speaking, supermarket refrigeration is classified as commercial refrigeration, it is considered separately due to the different equipment and size of the refrigeration technology and the typically individual and customized refrigeration systems.
+In Germany, funding can be applied for within the framework of the
+Kälte-Klima-Richtlinie
+issued by the Federal Ministry of Economics and Climate Protection for newly constructed or newly installed stationary refrigeration and air conditioning systems that are operated with non-halogenated refrigerants. In addition to new systems, the efficiency conversion of existing small systems is also eligible for funding if they are converted to hydrocarbon refrigerants at the same time. It should be noted that refrigeration generators, including the associated components and systems, which are primarily used to cool refrigerated display cabinets, as well as plug-in refrigerated display cabinets, are no longer eligible for funding from 2024.
+Legal regulations and availability of HFC refrigerants
+Regulation (EU) 2024/573 on fluorinated greenhouse gases, which came into force on 11 March 2024, will gradually reduce the availability of HFC refrigerants and reduce it to zero by 2050. The shortage already means that frequently used HFC refrigerants are only available to a limited extent, including for the maintenance and repair of refrigeration and air conditioning systems. This also affects HFC refrigerant blends with a medium global warming potential (GWP) such as R-454C (GWP = 146), R-455A (GWP = 146) or R-513A (GWP = 629), which contain unsaturated HFCs such as R-1234yf and have only been available on the market for a few years. The phase-out process also leads to increased prices for HFC refrigerants. Natural refrigerants, on the other hand, are not subject to shortages and are therefore recommended as alternatives.
+The
+F-Gas Regulation
+also includes some bans that are relevant for supermarkets: For example, refrigerators and freezers for commercial use as well as self-contained refrigeration systems may no longer be placed on the market in the EU from 1 January 2025 if they contain fluorinated greenhouse gases with a GWP of 150 or more. There are also restrictions with regard to GWP when placing other, non-self-contained refrigeration systems and centralized refrigeration systems on the market.
+Associated content
+Links
+Blue Angel: Climate-Friendly Grocery Stores
+Energy labelling and ecodesign for fridges and freezers
+National funding of refrigeration and air conditioning systems
+EU Regulation on fluorinated greenhouse gases
+EU project SuperSmart
+Green Cooling summit 2022: Green Cooling in Supermarkets
+Publications
+Hydrofluorocarbon Emission Reduction: A Crucial Contribution to Climate Protection
+1987–2017: 30th Anniversary of the Montreal Protocol
+Comparative Assessment of the Climate Relevance of Supermarket Refrigeration Systems and Equipment
+Documents
+Supermarket Refrigeration: Environmentally Sound Alternatives
+(1.21 MB)
+Global Warming Potential (GWP) of certain substances and mixtures
+(353.86 kB)
+Tags
+F-gases
+refrigerant
+cooling
+Sidebar
+Topics
+Climate | Energy
+Fluorinated Greenhouse Gases and Fully Halogenated CFCs
+Application domains and emission reduction
+Supermarket refrigeration
+Commercial Refrigeration
+Heat pumps
+Building air conditioning
+Moble air conditioning in cars, buses and railway vehicles
+Eco-friendly transport refrigeration
+Switchgear
+Container fumigation with sulfuryl fluoride
+Short link:
+https://www.uba.de/n24525en
+Top
+Information for ...
+Consumer
+Science
+Companies
+Public authorities
+Education
+Kids & Teens
+Imprint
+Service & Contact
+Privacy policy
+Facebook
+YouTube
+Instagram
+LinkedIn
+Mastodon
+Bluesky

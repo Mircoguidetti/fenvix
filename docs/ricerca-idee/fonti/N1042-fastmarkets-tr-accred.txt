@@ -1,0 +1,218 @@
+URL: https://www.fastmarkets.com/insights/cross-border-accreditation-cooperation-could-ease-access-to-cbam-verification-for-turkish-steel-exporters-cop31/
+Scaricata: 2026-12-13 21:43 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Cross-border accreditation cooperation could ease access to CBAM verification for Turkish steel exporters: COP31 - Fastmarkets
+Industries
+Construction
+Food and beverage
+Aerospace and defense
+Automotive
+Pharmaceuticals
+Steel supply chain
+Animal feed and pet food
+Consumer electronics
+Aviation
+Consumer durables
+Scrap and recycling
+Retail
+Markets
+Metals and minerals
+Forest
+Agriculture
+Carbon
+Products
+Price data
+News and market analysis
+Forecasting analysis
+Exchange data
+Risk management
+Consulting
+Platform
+Events
+Events
+[ALL]
+Metals and minerals events
+Forest events
+Agriculture events
+Coal events
+Industry events
+Webinars
+Insights
+Methodology
+About us
+Who we are
+Contact us
+Careers
+Our people
+Newsroom
+Sustainability
+Menu
+Get started
+Get started
+Show Search
+Clear
+Search Query
+Submit Search
+Log in (opens in a new tab)
+Back
+Close
+Menu
+Industries
+Industries
+Construction
+Food and beverage
+Aerospace and defense
+Automotive
+Pharmaceuticals
+Steel supply chain
+Animal feed and pet food
+Consumer electronics
+Aviation
+Consumer durables
+Scrap and recycling
+Retail
+Markets
+Markets
+Metals and minerals
+Forest
+Agriculture
+Carbon
+Products
+Products
+Price data
+News and market analysis
+Forecasting analysis
+Exchange data
+Risk management
+Consulting
+Platform
+Events
+Events
+[ALL]
+Metals and minerals events
+Forest events
+Agriculture events
+Coal events
+Industry events
+Webinars
+Insights
+Methodology
+About us
+About us
+Who we are
+Contact us
+Careers
+Our people
+Newsroom
+Sustainability
+Cross-border accreditation cooperation could ease access to CBAM verification for Turkish steel exporters: COP31
+Turkish steel exporters could gain easier access to Carbon Border Adjustment Mechanism (CBAM) verification through cooperation between EU and third-country accreditation bodies. An agreement between the Netherlands’ accreditation body and its Turkish counterpart provides a framework for that cooperation.
+November 23, 2026
+By
+Cem Turken
+CBAM
+Europe
+Green Steel
+Steel
+Speaking during the 31st Conference of the Parties (COP31) on Thursday November 19,
+Anne Howard, senior director of the Validation and Verification Accreditation Program at the ANSI National Accreditation Board
+(ANAB), said recognition of competence across borders could allow an EU national accreditation body to work with an accreditation body in an exporting country rather than rebuilding the same assessment capacity from scratch, potentially helping “reduce the cost for that exporter.”
+Howard also chairs Technical Committee 3 on certification and validation and verification at Global Accreditation Cooperation Incorporated (Global ACI).
+The commercial stakes are especially significant for Turkish steel exporters. Under the EU’s default emissions values, iron and steel are expected to account for around 65% of
+Fastmarkets’ modeled 2026 CBAM bill for Turkey
+, making the cost and availability of accredited verification a material factor in exporters’ compliance planning.
+The Dutch Accreditation Council (Raad voor Accreditatie, RvA) and the Turkish Accreditation Agency (TÜRKAK) announced an agreement on June 25, 2026 covering cooperation on accreditation activities under CBAM.
+TÜRKAK said the agreement would support internationally recognized accreditation services through the sharing of knowledge, expertise and good practices.
+The cooperation has continued since then. RvA representatives visited TÜRKAK in Ankara on October 15-16 for discussions covering digitalization, artificial intelligence, green transition and joint work under CBAM.
+The European Commission’s latest state-of-play document, dated November 13, lists RvA among the national accreditation bodies accepting applications from third-country verifiers and specifically notes its agreement with TÜRKAK.
+The Commission’s framework showed that 24 national accreditation bodies had agreed to provide CBAM accreditation, 20 were ready to accept applications, seven had agreed to accredit third-country applicants and seven were already accepting applications from third-country verifiers.
+RvA said on November 10 that it had granted its first CBAM accreditation to Integrated Sustainability Solutions Company (ISSC), showing that the Dutch accreditation process has moved into the accreditation-award stage.
+The RvA announcement did not link that accreditation to its cooperation with TÜRKAK.
+But the bilateral agreement does not mean TÜRKAK can itself grant EU CBAM accreditation.
+Verification companies established outside the EU can apply for CBAM accreditation to an EU national accreditation body offering accreditation to third-country applicants.
+European co-operation for Accreditation (EA) published guidance in October specifically addressing cooperation between European national accreditation bodies and local accreditation bodies in third countries.
+The framework is intended to facilitate accreditation of verifiers established outside the EU while retaining the EU national accreditation body as the body granting CBAM accreditation.
+The precise operational division of work between RvA and TÜRKAK under their agreement has not been publicly detailed, including whether TÜRKAK will carry out local assessment work or whether the arrangement will reduce travel, assessment days or accreditation fees for Turkish applicants.
+Verified emissions can alter CBAM liability
+The cost of obtaining accredited verification is separate from the potentially much larger effect that verified emissions data can have on a declarant’s CBAM liability.
+Authorized CBAM declarants can use verified actual installation-level emissions instead of default emissions values when calculating their CBAM obligations.
+Fastmarkets’
+CBAM Certificate Index, €/tCO2e
+stood at €84.89 ($92.89) per tonne of CO2 equivalent on Friday November 20, compared with €85.13 per tonne on November 19.
+At those carbon-price levels, differences between default emissions and a producer’s actual verified emissions can translate into material differences in the CBAM cost attached to imported steel.
+Actual emissions do not necessarily result in a lower liability. Verified installation-level emissions could be below, close to or above the applicable default, but verification allows the calculation to reflect the individual producer’s emissions performance rather than the default value.
+That distinction means cross-border accreditation cooperation could affect exporters in two separate ways: potentially reducing the cost and complexity of gaining access to accredited verification, while verified emissions data can separately alter the CBAM liability attached to individual suppliers.
+Turkey already has substantial domestic monitoring, reporting and verification (MRV) infrastructure that could support this process.
+Kaan Moralı, representing Turkey’s Directorate of Climate Change and the COP31 Presidency, said during the same November 19 session, attended by Fastmarkets, that Turkey’s MRV system has operated since 2015 and covers major emissions-intensive installations in sectors including electricity, iron and steel, cement, aluminium, refining and chemicals.
+Around 800 installations are currently monitored under the system, representing roughly 50% of Turkey’s greenhouse-gas emissions, Moralı said.
+Turkish installations report emissions annually and undergo independent third-party verification, with domestic verification bodies accredited by TÜRKAK.
+That existing infrastructure does not automatically qualify Turkish verification bodies to perform CBAM verification, but it provides an established pool of emissions-accounting and verification competence that could potentially be used in cross-border accreditation arrangements.
+First declarations due in September 2027
+The accreditation process is becoming increasingly urgent ahead of the first annual CBAM compliance deadline.
+Under the amended CBAM Regulation, authorized CBAM declarants must submit their first annual declaration, covering imports during 2026, by September 30, 2027. Where actual emissions are used, those emissions must have been verified by an accredited verifier.
+The Commission has said accredited verifiers can begin issuing verification reports through the CBAM Registry from January 2027.
+For Turkish steel exporters, the next test is whether Turkey-based verification companies obtain CBAM accreditation from RvA through the cooperation with TÜRKAK. The cooperation’s commercial value will depend on whether it reduces the time and cost of building sufficient verification capacity before the first annual declarations are due.
+Trusted by over 14,000 global customers
+Get started
+What to read next
+Effective carbon price deductions could wipe out CBAM bills for some exporters
+Effective carbon prices sit well below headline rates, but combined with free allocation, they can clear CBAM obligations entirely for lower-emitting producers. That could improve the competitiveness of producers in higher-ECP origins such as Canada, boosting their exports to the EU and UK.
+December 11, 2026
+·
+By Matt Benke
+EU bans exports of black mass outside OECD; trading activity picks up ahead of deadline
+Trading activity for high-cobalt black mass from Europe picked up over the seven days ahead of the European Union’s move to ban exports of the recycling raw material to nations outside the Organisation for Economic Co-operation and Development (OECD), according to sources.
+December 11, 2026
+·
+By Lee Allen
+Late publication of titanium dioxide prices
+The following prices were affected: MB-TI-0009 Titanium dioxide pigment, sulfate grade, fob China, $ per tonne MB-TI-0010 Titanium dioxide pigment, chloride grade, DDP Europe, € per tonne MB-TI-0011 Titanium dioxide pigment, chloride grade, DDP North America, $ per tonne These prices are part of the Fastmarkets industrial minerals price package. For more information, or to […]
+December 10, 2026
+·
+By Fastmarkets pricing team
+Fastmarkets updates holiday pricing schedule for carbon credit assessments
+Fastmarkets will not publish its carbon credit price assessments on December 29 and 30, 2026, owing to the year-end holiday period and a lack of liquidity.
+December 10, 2026
+·
+By Fastmarkets pricing team
+Delayed publication of European soymeal prices on December 9, 2026
+The publication of Fastmarkets’ European soymeal assessments for Wednesday December 9, 2026, was delayed because of a procedural lapse. Fastmarkets’ pricing database has been updated.
+December 10, 2026
+·
+By Fastmarkets pricing team
+Why European sawn timber needs a benchmark, and why now?
+Europe's €50 billion sawn timber market lacks a widely used independent price benchmark. Explore how Nordic sawn timber assessments could improve transparency and support price negotiations.
+December 8, 2026
+·
+By Cat Vitale
+Help & information
+Markets we serve
+Industries
+Our products
+Why use a PRA?
+Platform support
+About
+Company
+Methodology
+Our insights
+Careers
+Stay in touch
+Events
+Webinars
+Contact us
+Benchmark Administration
+Terms of Use
+|
+Privacy Notice
+|
+Modern Slavery Act
+|
+Code of Business Conduct
+|
+Gender Pay Gap
+|
+IOSCO Assurance Report 2026
+|
+Whistleblowing
+© Fastmarkets Global Limited 2026, all rights reserved.

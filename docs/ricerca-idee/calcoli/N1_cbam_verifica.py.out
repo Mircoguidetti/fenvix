@@ -1,0 +1,43 @@
+1) Controllo dei numeri di M5 (tondo turco 7214 20 00, P=82,32)
+  2026: predefinito 1.2111 cert/t = 99.70 EUR/t
+  2027: predefinito 1.4762 cert/t = 121.52 EUR/t
+  2030: predefinito 2.3005 cert/t = 189.38 EUR/t
+2) Percorso effettivo, risparmio per t (P=82,32), m=1,00 e m=1,05
+  2026 e=0.10 m=1.00: effettivo   0.00 EUR/t, risparmio  99.70 EUR/t
+  2026 e=0.10 m=1.05: effettivo   0.00 EUR/t, risparmio  99.70 EUR/t
+  2026 e=0.30 m=1.00: effettivo  16.43 EUR/t, risparmio  83.27 EUR/t
+  2026 e=0.30 m=1.05: effettivo  16.17 EUR/t, risparmio  83.53 EUR/t
+  2026 e=0.50 m=1.00: effettivo  32.89 EUR/t, risparmio  66.80 EUR/t
+  2026 e=0.50 m=1.05: effettivo  32.63 EUR/t, risparmio  67.07 EUR/t
+  2027 e=0.10 m=1.00: effettivo   0.18 EUR/t, risparmio 121.34 EUR/t
+  2027 e=0.10 m=1.05: effettivo   0.00 EUR/t, risparmio 121.52 EUR/t
+  2027 e=0.30 m=1.00: effettivo  16.64 EUR/t, risparmio 104.88 EUR/t
+  2027 e=0.30 m=1.05: effettivo  16.39 EUR/t, risparmio 105.13 EUR/t
+  2027 e=0.50 m=1.00: effettivo  33.10 EUR/t, risparmio  88.42 EUR/t
+  2027 e=0.50 m=1.05: effettivo  32.85 EUR/t, risparmio  88.67 EUR/t
+  2030 e=0.10 m=1.00: effettivo   3.87 EUR/t, risparmio 185.52 EUR/t
+  2030 e=0.10 m=1.05: effettivo   3.73 EUR/t, risparmio 185.65 EUR/t
+  2030 e=0.30 m=1.00: effettivo  20.33 EUR/t, risparmio 169.05 EUR/t
+  2030 e=0.30 m=1.05: effettivo  20.19 EUR/t, risparmio 169.19 EUR/t
+  2030 e=0.50 m=1.00: effettivo  36.79 EUR/t, risparmio 152.59 EUR/t
+  2030 e=0.50 m=1.05: effettivo  36.66 EUR/t, risparmio 152.72 EUR/t
+3) 2030 con la proposta COM(2026)616 (fattore 0,59 invece di 0,515), e=0,30
+  fattore 0.515: predefinito 189.38, effettivo 20.33, risparmio 169.05 EUR/t
+  fattore 0.59: predefinito 180.96, effettivo 19.69, risparmio 161.27 EUR/t
+4) Altri paesi, tondo 7214 20 00, 2027, P=82,32 (predefinito, EUR/t)
+  Turchia: 121.52
+  Ucraina: 130.11
+  Cina: 206.38
+  India: 315.14
+5) Clinker grigio dalla Turchia (valore 'altri paesi'), EUR/t
+  2026: predefinito 74.22, effettivo(0,88) 18.99, risparmio 55.24
+  2027: predefinito 87.20, effettivo(0,88) 20.36, risparmio 66.84
+6) Sensibilita al prezzo, tondo turco 2027, e=0,30, m=1
+  P=70.00: risparmio 89.18 EUR/t
+  P=82.32: risparmio 104.88 EUR/t
+  P=86.37: risparmio 110.04 EUR/t
+  P=100.00: risparmio 127.40 EUR/t
+7) Cliente tipo 5.000 t/anno di tondo turco, 2027, e=0,30, P=82,32: quanto e' nostro
+  quota di dati verificati che arriva comunque 0%: risparmio nostro 524,399 EUR; quota 15% 78,660; 20% 104,880
+  quota di dati verificati che arriva comunque 50%: risparmio nostro 262,199 EUR; quota 15% 39,330; 20% 52,440
+  quota di dati verificati che arriva comunque 80%: risparmio nostro 104,880 EUR; quota 15% 15,732; 20% 20,976

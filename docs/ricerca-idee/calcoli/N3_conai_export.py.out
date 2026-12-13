@@ -1,0 +1,10 @@
+piccolo: CAC_pagato=10310 export=0.4 rimborsabile=4124 nostra_quota=825
+piccolo: CAC_pagato=10310 export=0.7 rimborsabile=7217 nostra_quota=1443
+medio: CAC_pagato=58680 export=0.4 rimborsabile=23472 nostra_quota=4694
+medio: CAC_pagato=58680 export=0.7 rimborsabile=41076 nostra_quota=8215
+grande: CAC_pagato=293400 export=0.4 rimborsabile=117360 nostra_quota=23472
+grande: CAC_pagato=293400 export=0.7 rimborsabile=205380 nostra_quota=41076
+pool s=0.10 u=0.3 non_recuperato=36.5M nostra_quota20=7.3M
+pool s=0.10 u=0.6 non_recuperato=73.0M nostra_quota20=14.6M
+pool s=0.20 u=0.3 non_recuperato=73.0M nostra_quota20=14.6M
+pool s=0.20 u=0.6 non_recuperato=145.9M nostra_quota20=29.2M

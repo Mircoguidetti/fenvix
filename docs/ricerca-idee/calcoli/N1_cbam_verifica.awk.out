@@ -1,0 +1,25 @@
+1) predefinito dalla tabella, EUR/t
+  2026: 1.2111 cert/t = 99.70 EUR/t
+  2027: 1.4762 cert/t = 121.52 EUR/t
+  2030: 2.3005 cert/t = 189.38 EUR/t
+2) risparmio per t, m=1
+  2026 e=0.10: effettivo 0.00, risparmio 99.70 EUR/t
+  2026 e=0.30: effettivo 16.43, risparmio 83.27 EUR/t
+  2026 e=0.50: effettivo 32.89, risparmio 66.80 EUR/t
+  2027 e=0.10: effettivo 0.18, risparmio 121.34 EUR/t
+  2027 e=0.30: effettivo 16.64, risparmio 104.88 EUR/t
+  2027 e=0.50: effettivo 33.10, risparmio 88.42 EUR/t
+  2030 e=0.10: effettivo 3.87, risparmio 185.52 EUR/t
+  2030 e=0.30: effettivo 20.33, risparmio 169.05 EUR/t
+  2030 e=0.50: effettivo 36.79, risparmio 152.59 EUR/t
+3) clinker 'altri paesi' dalla tabella (1,551 / 1,692), BM 0,666, e=0,88
+  2026: predefinito 74.22, effettivo 18.99, risparmio 55.24
+  2027: predefinito 87.20, effettivo 20.36, risparmio 66.84
+4) altri paesi 2027 (colonna 2027 della tabella: Ucraina 2,877; Cina 3,803; India 5,124)
+  Ucraina: 130.16 EUR/t
+  Cina: 206.39 EUR/t
+  India: 315.14 EUR/t
+5) cliente 5.000 t, 2027, e=0,30
+  arriva comunque 0%: nostro 524399 EUR; 15% 78660; 20% 104880
+  arriva comunque 50%: nostro 262199 EUR; 15% 39330; 20% 52440
+  arriva comunque 80%: nostro 104880 EUR; 15% 15732; 20% 20976

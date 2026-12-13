@@ -1,0 +1,148 @@
+URL: https://cbamguide.com/it/cbam-help/declarant-service/
+Scaricata: 2026-12-13 21:43 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Trovare un servizio di dichiarante CBAM o un rappresentante doganale indiretto | CBAM Guide
+CBAM Guide
+Independent reference on Regulation (EU) 2023/956
+CN code
+Look up
+EN
+DE
+FR
+IT
+PL
+ES
+More
+日本語
+한국어
+繁體中文
+简体中文
+Tiếng Việt
+Bahasa Indonesia
+ไทย
+Türkçe
+Menu
+Learn
+Compliance
+Importers
+Exporters
+Sectors
+Countries
+Software
+News
+Tools
+Trovare un servizio di dichiarante
+Trovare un servizio di dichiarante CBAM o un rappresentante doganale indiretto
+Affidi la domanda di autorizzazione, il lavoro nel Registro CBAM e la dichiarazione annuale. Indichi merci e volumi: trasmettiamo la richiesta a fornitori di servizi che se ne occupano. Gratuito per lei.
+Trova un servizio di dichiarante
+Chi può dichiarare per lei
+Un rappresentante doganale indiretto può chiedere al suo posto la qualifica di dichiarante CBAM autorizzato, se accetta di assumere questo ruolo.
+Che cosa le toglie di mano
+La domanda, il Registro CBAM, l'acquisto dei certificati CBAM da febbraio 2027 e la dichiarazione CBAM da presentare entro il 30 settembre di ogni anno.
+Che cosa resta a lei
+I dati sulle emissioni dei fornitori devono comunque arrivare dalla sua catena di approvvigionamento. Molti fornitori di servizi aiutano a raccoglierli.
+Richiesta di messa in contatto
+Più l’incarico è descritto con precisione, più la proposta è pertinente.
+Di quale supporto ha bisogno?
+Un verificatore accreditato per le emissioni effettive
+Un consulente CBAM
+Un servizio di dichiarante CBAM o un rappresentante doganale indiretto
+Un software CBAM
+Qualcuno che raccolga i dati presso i nostri fornitori
+Il calcolo delle emissioni del nostro impianto o dei nostri prodotti
+Una formazione per il nostro team
+Non lo so ancora
+Azienda
+Nome e cognome
+E-mail
+Telefono
+(facoltativo)
+Con l’invio accetta che cbamguide.com trasmetta questa richiesta, con i suoi dati di contatto, a un massimo di tre fornitori di servizi adatti.
+Invia la richiesta
+Gratuito per chi lo richiede.
+Come funziona
+1. Descrivere l'incarico
+Meno di un minuto: di che cosa ha bisogno, impresa, nome ed e-mail. Senza account.
+2. Il confronto
+Confrontiamo la richiesta con i fornitori di servizi che seguiamo: per settore, paese, lingua e, per i verificatori, per ambito di accreditamento.
+3. I fornitori di servizi la contattano
+Trasmettiamo la richiesta a fornitori di servizi adatti, da uno a tre, come concordato nel modulo. I fornitori di servizi la contattano direttamente.
+Domande frequenti
+Chi rilascia la qualifica in Italia?
+Il Comitato ETS, Sezione 2, autorità nazionale competente per il CBAM presso il Ministero dell'Ambiente e della Sicurezza Energetica (MASE), su domanda presentata solo tramite il Registro CBAM. L'Agenzia delle Dogane e dei Monopoli (ADM) controlla la qualifica allo sdoganamento. Secondo la circolare ADM n. 36/2025 del 24 dicembre 2025, il rappresentante doganale indiretto che accetta il ruolo deve avere la qualifica anche se l'importatore rappresentato è esente.
+Riguarda anche i piccoli importatori?
+L'importatore è esentato se la massa netta delle merci CBAM importate in un anno civile, sommata su tutti i codici NC, non supera 50 tonnellate (articolo 2 bis), ma deve dichiarare l'esenzione nella dichiarazione doganale. Energia elettrica e idrogeno non sono mai esenti. Sopra la soglia, le merci possono essere importate solo da un dichiarante CBAM autorizzato.
+Quanto costa?
+Per lei è gratuito. Se affida l'incarico a un fornitore di servizi a cui abbiamo trasmesso la richiesta, quel fornitore di servizi può riconoscere a cbamguide.com una commissione di segnalazione.
+La commissione decide quali nomi indicate?
+No. Indichiamo i fornitori di servizi adatti all'incarico, compresi quelli che non ci pagano nulla. I nostri elenchi e le nostre recensioni sono contenuti editoriali: nessuno paga per esservi incluso, per la posizione o per la descrizione.
+Chi vede la mia richiesta?
+cbamguide.com e i fornitori di servizi a cui la trasmettiamo, al massimo tre. Nessun altro. Non la iscriviamo ad alcuna mailing list.
+Offrite direttamente consulenza sul CBAM?
+No. cbamguide.com pubblica materiali di riferimento e strumenti. Consulenza, verifica, formazione e presentazione della dichiarazione CBAM sono svolte dal fornitore di servizi che sceglie.
+Cerca un altro tipo di supporto?
+Tutte le richieste
+Verificatore
+Consulente
+Software
+Dati dei fornitori
+Formazione
+Calcolo delle emissioni
+Preferisce cercare da sé?
+Gli elenchi e le guide sono gratuiti e liberamente consultabili:
+dichiarante CBAM autorizzato
+e
+dichiarazione doganale
+.
+CBAM Guide
+Free EU CBAM compliance resource for importers and exporters.
+Not legal advice. Data sourced from EU Commission, EEX, IR 2025/2621.
+CBAM newsletter
+Certificate price alerts and the regulatory changes that matter. Get weekly updates on what happens regarding anything CBAM-related. No spam, unsubscribe anytime.
+Get alerts
+We store only your email address for these alerts.
+Privacy policy
+Learn
+What is CBAM
+CBAM regulation
+CBAM timeline
+Omnibus 2025
+UK CBAM 2027
+Compliance
+Certificates
+Embedded emissions
+Default values
+Registry
+Declaration
+Audience
+EU importers
+Non-EU exporters
+All countries
+All sectors
+Find a provider
+CBAM verifier
+Pre-verification
+CBAM consultant
+Declarant service
+CBAM software
+Supplier data collection
+CBAM training
+Emissions calculation
+Tools
+Cost calculator
+CN code lookup
+Price tracker
+Supplier data request
+Deadline tracker
+Data explorer
+Templates & checklists
+Site
+About
+Contact
+Privacy
+CBAM Guide is a free, independent editorial resource.
+It is not part of the European Union, the European Commission or any customs authority, and nothing on it is legal advice.
+© 2026 cbamguide.com · Not legal advice · Data from EU Commission, EEX, IR 2025/2621
+EN
+DE

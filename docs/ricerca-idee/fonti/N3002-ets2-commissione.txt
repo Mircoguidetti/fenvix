@@ -1,0 +1,244 @@
+URL: https://climate.ec.europa.eu/eu-action/eu-emissions-trading-system-eu-ets/ets2-buildings-road-transport-and-additional-sectors_en
+Scaricata: 2026-12-13 21:38 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+ETS2: buildings, road transport and additional sectors - Climate Action
+Skip to main content
+en
+Select your language
+Close
+bg
+български
+es
+español
+cs
+čeština
+da
+dansk
+de
+Deutsch
+et
+eesti
+el
+ελληνικά
+en
+English
+fr
+français
+ga
+Gaeilge
+hr
+hrvatski
+it
+italiano
+lv
+latviešu
+lt
+lietuvių
+hu
+magyar
+mt
+Malti
+nl
+Nederlands
+pl
+polski
+pt
+português
+ro
+română
+sk
+slovenčina
+sl
+slovenščina
+fi
+suomi
+sv
+svenska
+Search
+Search
+Climate Action
+Menu
+Close
+Menu
+Back
+Previous items
+Next items
+Home
+About us
+What we do
+Our Director General
+See all
+Climate change explained
+Causes of climate change
+Consequences of climate change
+See all
+Areas of action
+European Climate Law
+Climate strategies & targets
+What is the European Green Deal?
+Clean Industrial Deal
+EU competences in the field of climate action
+Climate disinformation
+Carbon markets
+Effort Sharing: Member States' emission targets
+Transport decarbonisation
+Industrial Carbon Management
+Carbon Removals and Carbon Farming
+Land use sector
+Fluorinated greenhouse gases
+Ozone layer
+Adaptation and resilience to climate change
+Climate and nature
+EU funding for climate action
+Research and innovation for climate action
+International action on climate change
+Local and regional climate action
+EU Covenant of Mayors
+European Climate Pact
+See all
+Citizens & stakeholders
+Events
+Publications
+Consultations
+Funding opportunities
+EU Day for the Victims of the Global Climate Crisis
+Emission Impossible
+European Climate Pact
+Covenant of Mayors - Europe
+Citizen support for climate action
+Youth & climate
+Quiz
+See all
+News & other reads
+News
+Newsletters
+Stories
+5 things you should know
+See all
+Home
+…
+Areas of action
+Carbon markets
+ETS2: buildings, road transport and additional sectors
+ETS2: buildings, road transport and additional sectors
+ETS2
+Buildings, road transport and additional sectors
+Page contents
+Page contents
+Video explainer: What are the EU ETS, ETS2 and the Social Climate Fund?
+About the ETS2
+As part of the
+2023 revisions of the ETS Directive
+, a new emissions trading system named ETS2 was created.
+Separate from the existing EU Emissions Trading System (EU ETS)
+, this new system will cover and address the CO
+2
+emissions from fuel combustion in buildings, road transport and additional sectors (mainly small industry not covered by the existing EU ETS).
+The ETS2 will complement other policies of the
+European Green Deal
+in the covered sectors, helping Member States achieve their emission reduction targets under the
+Effort Sharing Regulation (ESR)
+. So far, emission reductions in those sectors have been insufficient to put the EU on a firm path towards its 2050 climate neutrality goal. The carbon price set by the ETS2 will provide a market incentive for investments in building renovations and low-emissions mobility.
+The ETS2 will become fully operational in 2028. Although it will be a ‘cap and trade’ system like the existing EU ETS, the ETS2 will cover emissions upstream. It will be fuel suppliers, rather than end consumers such as households or car users, that will be required to monitor and report their emissions. These entities will be regulated under the ETS2, which means they will be required to surrender sufficient allowances to cover their emissions. Regulated entities will purchase these allowances at auctions. The ETS2 cap will be set to bring emissions down by 42% by 2030 compared to 2005 levels.
+All emission allowances in the ETS2 will be auctioned. Member States will be required to use ETS2 revenues for climate action and social measures, and they will report on how this money is spent. A share of the revenues will be used to support vulnerable households and micro-enterprises through a dedicated
+Social Climate Fund (SCF)
+. The legislative framework of the ETS2 is spelled out in the
+ETS Directive
+.
+Social Climate Fund
+The
+Social Climate Fund
+(SCF) was established alongside the ETS2. Its main purpose is to ease the social and economic effects of ETS2 and ensure a fair transition to climate neutrality by supporting vulnerable groups, especially households and micro-enterprises facing energy or transport poverty.
+The SCF will help Member States fund measures such as energy efficiency improvements in buildings, clean heating and cooling, access to low- or zero-emission vehicles, or active mobility measures. A portion of the funds may also be used for temporary direct income support.
+To access funding, Member States prepare
+Social Climate Plans
+detailing their measures and investments, developed through consultations with local authorities, social partners and civil society. These plans are submitted to the European Commission, which assesses them and releases payments based on achieved milestones and targets.
+The SCF will be financed through revenues from ETS2 allowance auctions and 50 million
+allowances
+from the existing
+EU ETS
+. With an additional 25% co-financing from Member States, the Fund is expected to mobilise at least EUR 86.7 billion between 2026 and 2032.
+Learn more
+Good measures to decarbonise ETS2 sectors
+The Commission has published a
+study
+on measures which demonstrate how Member States can effectively promote targeted decarbonisation in ETS2 sectors, with a focus on lower income and middle income groups affected by the transition. The study showcases measures that have already been successfully tested and tried across the EU, and that have been selected based on their replicability, scalability, cost-effectiveness, and short-term decarbonisation potential. It complements an earlier study on support measures for the
+Social Climate Fund
+.
+On 12 November 2025 the Commission organised a webinar to discuss the
+outcome of the study
+with stakeholders.
+ETS2: a smooth start
+The ETS2, which will become fully operational in 2028, has been designed to start in an orderly, smooth and efficient manner.
+As a first step, the monitoring and reporting of emissions will begin in 2025. Regarding 2028 allowances, a 30% higher volume will be auctioned to provide market liquidity. As in the existing EU ETS, the ETS2 will operate with a dedicated, rule-based market stability reserve to mitigate insufficient or excessive supply of allowances to the market.
+During the first two years the ETS2 is operational, if the price of allowances exceeds €45 (in 2020 prices, i.e. adjusted for inflation), additional allowances may be released from the ETS2 market stability reserve to address excessive price increases. Allowances may also be released from this reserve if the price of allowances increases too rapidly. The rules and conditions for such a release are specified in the
+ETS Directive
+.
+Annual compliance cycle
+The annual procedure of monitoring, reporting and verification (MRV), together with all the associated processes, is known as the ETS compliance cycle.
+Regulated entities covered by the ETS2 are required to hold a greenhouse gas emissions permit by 1 January 2025, as well as an approved monitoring plan for the monitoring and reporting of their annual emissions. Monitoring plans form part of greenhouse gas emissions permits.
+Every year, regulated entities must submit an emissions report by 30 April for the emissions of the previous year. From 2026, the data for a given year will have to be verified by an accredited verifier.
+From 2028, once annual verified emissions are reported, regulated entities will have to surrender the equivalent number of allowances by 31 May of the next year.
+The rules related to the ETS compliance cycle are set out in two regulations:
+Monitoring and Reporting Regulation (MRR)
+Accreditation and Verification Regulation (AVR)
+Guidance and support
+To ensure the requirements of the regulations are correctly understood, as well as to promote administrative efficiency and harmonisation across involved countries, the European Commission provides guidance documents and templates (see the below Documentation section).
+Documentation
+Click on the + signs for more information.
+Legal framework
+10/05/2023 -
+Directive 2023/959 amending Directive 2003/87/EC establishing a system for greenhouse gas emission allowance trading within the Union and Decision (EU) 2015/1814 concerning the establishment and operation of a market stability reserve for the Union greenhouse gas emission trading system
+Implementation
+17/10/2023 -
+Commission Implementing Regulation (EU) 2023/2122 of 17 October 2023 amending Implementing Regulation (EU) 2018/2066 as regards updating the monitoring and reporting of greenhouse gas emissions pursuant to Directive 2003/87/EC of the European Parliament and of the Council
+08/05/2024 -
+Commission Implementing Regulation (EU) 2024/1321 of 8 May 2024 amending Implementing Regulation (EU) 2018/2067 as regards the verification of data and the accreditation of verifiers
+23/09/2024 -
+Commission Implementing Regulation (EU) 2024/2493 of 23 September 2024 amending Implementing Regulation (EU) 2018/2066 as regards updating the monitoring and reporting of greenhouse gas emissions pursuant to Directive 2003/87/EC of the European Parliament and of the Council
+18/06/2025 -
+Commission Implementing Regulation (EU) 2025/1192 of 18 June 2025 amending Implementing Regulation (EU) 2018/2067 as regards certain aspects on the verification of data and on the accreditation of verifiers
+Monitoring and Reporting Regulation: Guidance and templates
+15/06/2026 -
+ETS2 Quick Guide
+20/05/2026 -
+ETS2 Training for Competent Authorities - checking AER/VR and making conservative estimates
+02/09/2026 -
+Improvement report for regulated entities
+25/11/2025 -
+Annual Emissions Report template for regulated entities
+08/10/2025 -
+General guidance for ETS2 regulated entities
+Monitoring Plan template for regulated entities
+ETS2 Tool for Unreasonable costs
+14/11/2024 -
+Training event: Competent Authorities approving ETS2 Monitoring Plans
+Accreditation and Verification Regulation: Guidance and template
+Guidance on accreditation and verification for ETS2
+ETS2 verification report template
+25/03/2026 – Training event: Verification of Annual Emission Reports in ETS2
+09/09/2025 – Training event: Verification and Accreditation under the EU ETS2
+This page was last updated on 2 September 2026
+Climate Action
+This site is managed by:
+Directorate-General for Climate Action
+LinkedIn
+Bluesky
+Facebook
+Youtube
+Instagram
+Follow the European Commission
+Mastodon
+LinkedIn
+Bluesky
+Facebook
+Youtube
+Other
+Contact us
+Report an IT vulnerability
+Languages on our websites
+Cookies
+Privacy policy
+Legal notice
+Accessibility

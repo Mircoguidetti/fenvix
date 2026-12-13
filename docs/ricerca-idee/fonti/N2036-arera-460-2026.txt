@@ -1,0 +1,731 @@
+URL: https://www.arera.it/fileadmin/allegati/docs/26/460-2026-R-eel.pdf
+Scaricata: 2026-12-13 21:40 UTC
+HTTP: 200 application/pdf 
+---
+                                             BIAGIO DE FILPO                              NICOLA DELL'ACQUA
+                                             AUTORITÀ DI REGOLAZIONE PER ENERGIA RETI E   AUTORITÀ DI REGOLAZIONE PER ENERGIA RETI E
+                                             AMBIENTE                                     AMBIENTE
+                                             03.12.2026 08:35:20 UTC                      03.12.2026 09:18:42 UTC
+
+
+
+
+DELIBERAZIONE 1 DICEMBRE 2026
+460/2026/R/EEL
+
+DISPOSIZIONI INERENTI AL DISPACCIAMENTO IN ATTUAZIONE DEL DECRETO DEL
+MINISTRO DELL’AMBIENTE E DELLA SICUREZZA ENERGETICA 18 GIUGNO 2026 (CD.
+DECRETO FER X)
+
+
+
+                L’AUTORITÀ DI REGOLAZIONE PER ENERGIA
+                           RETI E AMBIENTE
+
+
+Nella 1410a riunione del 1° dicembre 2026
+
+VISTI:
+
+•   la Direttiva (UE) 2019/944 del Parlamento europeo e del Consiglio del 5 giugno 2019
+    (di seguito: direttiva 944/2019), come emendata dalla Direttiva 2024/1711 del
+    Parlamento europeo e del Consiglio del 13 giugno 2024 (di seguito: direttiva
+    1711/2024);
+•   il Regolamento (UE) 2019/943 del Parlamento europeo e del Consiglio del 5 giugno
+    2019 (di seguito: Regolamento 943/2019), come emendato dal Regolamento (UE) del
+    Parlamento europeo e del Consiglio del 13 giugno 2024 2024/1747 (di seguito:
+    Regolamento 1747/2024);
+•   il Regolamento (UE) 2015/1222 della Commissione del 24 luglio 2015 (di seguito:
+    Regolamento CACM), come emendato dal Regolamento di esecuzione (EU)
+    2021/280 della Commissione del 22 febbraio 2021 (di seguito: Regolamento
+    2021/280);
+•   il Regolamento (UE) 2016/631 della Commissione del 14 aprile 2016 (di seguito:
+    Regolamento RfG);
+•   il Regolamento (UE) 2017/1485 della Commissione del 2 agosto 2017 (di seguito:
+    Regolamento SO GL), come emendato dal Regolamento 2021/280;
+•   il Regolamento (UE) 2195/2017 della Commissione del 23 novembre 2017 (di
+    seguito: Regolamento Balancing), come emendato dal Regolamento 2021/280;
+•   la legge 14 novembre 1995, n. 481;
+•   il decreto legislativo 16 marzo 1999, n. 79;
+•   il decreto-legge 29 agosto 2003, n. 239/03, come convertito dalla legge 27 ottobre
+    2003, n. 290/03;
+•   il decreto legislativo 1° giugno 2011, n. 93;
+•   il decreto legislativo 8 novembre 2021, n. 199;
+•   il decreto legislativo 8 novembre 2021, n. 210;
+•   il decreto-legge 9 dicembre 2023, n. 181, come convertito dalla legge 2 febbraio 2024,
+    n. 11 (decreto-legge 181/23);
+
+                                                                                                                1
+•   il decreto del Presidente del Consiglio dei Ministri 11 maggio 2004 (di seguito:
+    DPCM 11 maggio 2004);
+•   il decreto del Ministro dello Sviluppo economico 4 luglio 2019 (di seguito: decreto
+    ministeriale 4 luglio 2019);
+•   il decreto del Ministro dell’Ambiente e della Sicurezza energetica 23 luglio 2024 (di
+    seguito: DM Energy Release);
+•   il decreto del Ministro dell’Ambiente e della Sicurezza energetica 30 dicembre 2024
+    (di seguito: DM FER X transitorio);
+•   il decreto del Ministro dell’Ambiente e della Sicurezza energetica 29 luglio 2025 (di
+    seguito: DM modifica Energy Release);
+•   il decreto del Ministro dell’Ambiente e della Sicurezza energetica 18 giugno 2026 (di
+    seguito: DM FER X);
+•   il decreto del direttore generale del Ministero dell’Ambiente e della Sicurezza
+    Energetica del 2 ottobre 2026 (di seguito: decreto direttoriale 2 ottobre 2026);
+•   la deliberazione dell’Autorità di Regolazione per Energia Reti e Ambiente (di seguito:
+    Autorità) 23 dicembre 2014, 649/2014/A e il relativo Allegato A (di seguito:
+    deliberazione 649/2014/A);
+•   il Testo Integrato del Dispacciamento Elettrico, Allegato A alla deliberazione
+    dell’Autorità 25 luglio 2023, 345/2023/R/eel (di seguito: TIDE), nella versione 4
+    approvata con la deliberazione dell’Autorità 3 giugno 2025, 227/2025/R/eel (di
+    seguito: deliberazione 227/2025/R/eel);
+•   la deliberazione dell’Autorità 3 giugno 2025, 228/2025/R/efr (di seguito:
+    deliberazione 228/2025/R/efr);
+•   il “Codice di Trasmissione, Dispacciamento, Sviluppo e Sicurezza della Rete”, di cui
+    all’articolo 1, comma 4, del DPCM 11 maggio 2004 (di seguito: Codice di Rete);
+•   il Testo Integrato della Disciplina del Mercato Elettrico, approvato con il decreto del
+    Ministro delle Attività Produttive, ora Ministro dell’Ambiente e della Sicurezza
+    Energetica, 19 dicembre 2003 (di seguito: TIDME);
+•   il documento “DM FER-X Definitivo – Regole Operative” approvato con il decreto
+    direttoriale 7 agosto 2026.
+
+CONSIDERATO CHE:
+
+•   in esito al terzo pacchetto energia, la Commissione Europea ha adottato una serie di
+    regolamenti specifici relativi a regole armonizzate per la gestione del sistema elettrico
+    e il funzionamento del mercato interno dell’energia; nel dettaglio, per quanto attiene
+    al presente provvedimento, il Regolamento SOGL ha ridefinito i servizi ancillari, con
+    particolare attenzione ai servizi per il bilanciamento, armonizzando i criteri per la
+    gestione del sistema nelle normali condizioni di esercizio e identificando, nello
+    specifico, i servizi di:
+    − Frequency Containment Reserve (di seguito: FCR), coincidente con la riserva
+         primaria di frequenza come storicamente identificata a livello nazionale;
+    − automatic Frequency Restoration Reserve (di seguito: aFRR) coincidente con la
+         riserva secondaria di frequenza come storicamente identificata a livello nazionale;
+                                                                                           2
+    − manual Frequency Restoration Reserve (di seguito: mFRR) e Replacement
+        Reserve (di seguito: RR), coincidenti, nel complesso, con la riserva terziaria di
+        frequenza come storicamente identificata a livello nazionale;
+•   i contenuti dei Regolamenti emanati dalla Commissione Europea sono stati
+    confermati nell’ambito del Clean Energy Package (di cui fanno parte la Direttiva
+    944/2019 e il Regolamento 943/2019) che ha abrogato, sostituendolo, il terzo
+    pacchetto energia;
+•   il combinato disposto del Regolamento 943/2019 e del Regolamento Balancing
+    definisce i ruoli del Balance Responsible Party (di seguito: BRP) e del Balancing
+    Service Provider (di seguito: BSP); segnatamente:
+     − il BRP è il soggetto responsabile della programmazione e della regolazione degli
+         sbilanciamenti del portafoglio di unità di produzione o di consumo di cui è
+         responsabile;
+     − il BSP è il soggetto che eroga i servizi ancillari per il bilanciamento del sistema.
+
+CONSIDERATO, ALTRESÌ, CHE:
+
+•   con la deliberazione 345/2023/R/eel, l’Autorità ha approvato il TIDE recante il nuovo
+    quadro regolatorio delle disposizioni in materia di articolazione dei mercati,
+    classificazione e approvvigionamento dei servizi ancillari nazionali globali,
+    partecipazione delle risorse al servizio di dispacciamento singolarmente e tramite
+    aggregato, separazione dei ruoli di BSP e BRP e settlement del servizio di
+    dispacciamento;
+•   il TIDE è entrato in vigore il 1° gennaio 2025, secondo un’implementazione per fasi,
+    articolata come segue:
+     − fase transitoria (di cui alla Sezione 4-30.3 “Fase transitoria di implementazione
+         del TIDE”) dal 1° gennaio 2025 fino al 31 gennaio 2026 con implementazione
+         del TIDE in modo semplificato al fine di assicurare una transizione graduale
+         rispetto a quanto previsto dal quadro regolatorio in essere fino al 31 dicembre
+         2024;
+     − fase di consolidamento (di cui alla Sezione 4-30.4 “Fase di implementazione del
+         TIDE di consolidamento”) dal 1° febbraio 2026 con implementazione quasi
+         completa del TIDE con alcune eccezioni relativamente alle modalità di
+         approvvigionamento della FCR e della separazione fra BSP e BRP per gli
+         impianti essenziali;
+     − fase di regime (di cui alla Sezione “4-30.5 “Fase di implementazione del TIDE
+         di regime”) da una data che verrà individuata da Terna in un successivo momento;
+•   per quanto attiene al presente provvedimento, il TIDE:
+     − classifica le unità di produzione in differenti tipologie, in funzione della fonte
+         primaria e in funzione dei regimi commerciali cui dette unità di produzione
+         aderiscono;
+     − prevede la possibilità per tutte le unità di produzione e le unità di consumo di
+         richiedere l’abilitazione all’erogazione dei servizi ancillari nazionali globali,
+         singolarmente come Unità Abilitate Singolarmente (di seguito: UAS) o in
+                                                                                         3
+    aggregato all’interno delle Unità Virtuali Abilitate Nodali (di seguito: UVAN) o
+    delle Unità Virtuali Abilitate Zonali (di seguito: UVAZ);
+−   prevede che le UVAN siano ripartite in Unità Virtuali Nodali (UVN) distinte per
+    immissione e prelievo, BRP e tipologia di unità; in particolare ciascuna UVN di
+    immissione contiene le unità di produzione di una data tipologia nella
+    responsabilità di un dato BRP incluse nella UVAN; le UAS e le UVN rilevano
+    anche ai fini della programmazione (diritto e impegno a immettere e prelevare);
+−   in aggiunta alle UAS e alle UVN istituisce, ai fini della programmazione, anche
+    le Unità non Abilitate da Programmare (di seguito: UnAP) e le Unità Virtuali
+    Zonali (di seguito: UVZ), anch’esse distinte per immissione e prelievo; in
+    particolare le UnAP di immissione sono singole unità di produzione significative
+    per la programmazione che non sono abilitate come UAS o all’interno di UVAN;
+    le UVZ di immissione, invece, includono tutte le unità di produzione di una data
+    tecnologia nella responsabilità di un dato BRP in una data zona d’offerta che non
+    sono abilitate come UAS, non sono incluse in una UVN o non sono classificate
+    come UnAP; per come sono costruite, le UVZ di immissione possono includere
+    sia unità di produzione non abilitate sia unità di produzione abilitate all’interno
+    di una UVAZ; i perimetri delle UVAZ e delle UVZ vengono, pertanto, a
+    intersecarsi;
+−   prevede che le transazioni sui mercati dell’energia siano effettuate con
+    riferimento ai portafogli zonali fisici; detti portafogli coincidono con ciascuna
+    UAS (unit bidding), mentre possono essere inserite nel medesimo portafoglio
+    zonale fisico UnAP, UVN e UVZ della stessa tipologia, gestite dal medesimo
+    BRP; allo stato attuale, tuttavia, il TIDME prevede l’attribuzione di un
+    portafoglio zonale fisico distinto per ciascuna UAS, UVN, UVZ e UnAP; le
+    forme di aggregazione per portafogli previste dal TIDE potranno essere introdotte
+    per il futuro;
+−   istituisce la piattaforma di nomina sulla quale sono registrati i programmi base
+    delle UAS, UVN, UVZ e UnAP; la somma dei programmi base relativi alle unità
+    nella responsabilità di ciascun BRP in ciascuna zona d’offerta deve essere,
+    separatamente per immissioni e per prelievi, pari alla posizione commerciale
+    registrata dal medesimo BRP nella medesima zona d’offerta in esito ai mercati
+    dell’energia (intesa come somma delle posizioni commerciali relative ai
+    portafogli zonali fisici nella propria responsabilità); le nomine in eccesso rispetto
+    alla posizione commerciale comportano una riduzione equivalente dei
+    programmi base, mentre le nomine in difetto sono imputate alle UVZ che
+    svolgono il ruolo di saldo; ne consegue che il programma base relativo a ciascuna
+    UAS potrebbe essere differente rispetto alla posizione commerciale in esito ai
+    mercati dell’energia relativa al portafoglio zonale fisico coincidente con la UAS;
+    analogamente la somma dei programmi base delle UnAP, UVN e UVZ potrebbe
+    essere differente dalla posizione commerciale in esito ai mercati dell’energia
+    relativa al portafoglio zonale fisico che contiene dette unità; fanno eccezione le
+    sole UAS e UnAP relative ad impianti essenziali per la sicurezza del sistema per
+    i quali il programma base è assunto automaticamente pari alla posizione
+                                                                                       4
+       commerciale in esito ai mercati dell’energia del corrispondente portafoglio
+       zonale fisico (in quanto per questi impianti gli obblighi di offerta previsti sui
+       mercati dell’energia hanno la finalità di assicurare la presenza in servizio di detti
+       impianti al verificarsi di determinate condizioni e, quindi, devono riflettersi nel
+       programma base);
+    − definisce il Mercato per il Bilanciamento e il Ridispacciamento (di seguito:
+       MBR) con il quale Terna provvede all’approvvigionamento dei servizi ancillari
+       per il bilanciamento del sistema (erogati dalle UAS, UVAN e UVAZ) e dispone
+       le modifiche ai programmi di immissione e prelievo delle UAS e delle UVAN al
+       fine di garantire la presenza in servizio delle risorse necessarie per garantire
+       l’esercizio in sicurezza del sistema;
+    − prevede che l’effettiva erogazione delle movimentazioni disposte da Terna sul
+       MBR sia valutata con riferimento ad una baseline che:
+      o per le UAS e le UVAN, è assunta pari al programma base come nominato dal
+          relativo BSP (nel caso delle UVAN si fa riferimento alla somma dei
+          programmi base delle UVN componenti);
+      o per le UVAZ, è comunicata dal BSP entro 3 minuti dal termine di
+          presentazione delle offerte sul mercato infragiornaliero (cosiddetta baseline
+          preliminare), come corretta da Terna in sede di settlement sulla base dei dati
+          di misura in quel momento disponibili; in questo caso non si può fare
+          riferimento al programma base delle UVZ, in quanto il loro perimetro si
+          interseca, ma non coincide, con quello delle UVAZ.
+
+CONSIDERATO CHE:
+
+•   il DM FER X transitorio ha confermato i meccanismi di supporto per gli impianti
+    alimentati a fonti rinnovabili di cui al decreto ministeriale 4 luglio 2019, basati su
+    contratti a due vie finalizzati a stabilizzare il prezzo percepito dai sopracitati impianti
+    indipendentemente dall’andamento del prezzo dell’energia sul Mercato del Giorno
+    Prima (di seguito: MGP);
+•   condizione necessaria per l’ammissione ai meccanismi di supporto di cui al DM FER
+    X transitorio per gli impianti di taglia superiore a 1 MW è l’abilitazione al MBR; per
+    gli impianti di taglia fino a 1 MW la partecipazione al MBR rimane, invece,
+    facoltativa;
+•   in coerenza con l’articolo 11, comma 1, del decreto FER X transitorio, la società
+    Gestore dei Servizi Energetici S.p.A. (di seguito anche: GSE) determina l’ammontare
+    dei pagamenti da corrispondere con riferimento a ciascuna UP ammessa al
+
+
+
+
+                                                                                             5
+    meccanismo di supporto (di seguito: UP FER X transitorio) sulla base, in generale,
+    dell’energia immessa in rete;
+•   in deroga al criterio generale di cui al punto precedente, ai sensi dell’articolo 11,
+    comma 6, del DM FER X transitorio, il GSE determina i pagamenti:
+     − sulla base dell’energia producibile nei casi di:
+        o taglio della produzione al fine della risoluzione di vincoli di rete locali o per
+            altre esigenze di sicurezza del sistema; tale eccezione si applica a tutte le UP
+            FER X transitorio;
+        o taglio della produzione in esito a movimentazioni disposte sul MBR tramite
+            accettazione di offerte a scendere presentate obbligatoriamente a prezzo nullo
+            dagli impianti ammessi al meccanismo di supporto negli Imbalance Settlement
+            Period (di seguito: ISP) caratterizzati da probabile esigenza di riduzione della
+            produzione incentivata, come comunicati in anticipo da Terna (di seguito: ISP
+            critici); tale eccezione si applica solamente alle UP FER X transitorio abilitate
+            al MBR, sia obbligatoriamente perché di taglia superiore a 1 MW che
+            facoltativamente se di taglia pari o inferiore a 1 MW;
+     − sulla base del minimo fra l’energia producibile e la somma del programma in
+         entrata alla fase MB dell’Integrated Scheduling Process (di seguito: fase MB) e
+         della potenza offerta a prezzo nullo o negativo su tale mercato nelle market time
+         unit (di seguito: MTU) con prezzi nulli o negativi sul MGP; tale eccezione si
+         applica solamente alle UP FER X transitorio abilitate;
+•   l’Autorità ha attuato le disposizioni di cui sopra nella versione 4 del TIDE approvata
+    con la deliberazione 227/2025/R/eel e con la deliberazione 228/2025/R/eel;
+•   nel dettaglio il TIDE prevede:
+     − in merito alla partecipazione al MBR, che:
+        o l’abilitazione delle UP FER X transitorio singolarmente come UAS o in
+            aggregato nelle UVAN o nelle UVAZ valga per tutti i servizi ancillari per i
+            quali l’unità rispetta i requisiti tecnici previsti nel Codice di Rete;
+        o le UP FER X transitorio abilitate non singolarmente come UAS siano incluse
+            in UVAN e UVAZ dedicate; a tal proposito sono state introdotte nuove
+            tipologie dedicate alle UP FER X transitorio abilitate al MBR salvaguardando
+            anche per esse la distinzione fra fonti rinnovabili programmabili e non
+            programmabili, già prevista per le altre unità di produzione nelle versioni
+            antecedenti del TIDE;
+     − in merito al servizio di modulazione straordinaria a scendere, che:
+        o le UP FER X transitorio siano obbligatoriamente qualificate per tale servizio
+            qualora rispettino i requisiti tecnici previsti dal Codice di Rete,
+            indipendentemente dall’abilitazione al MBR; a tali unità si applicano le
+            disposizioni generali previste per tutte le altre unità di produzione qualificate
+            per tale servizio (che già prevedono il calcolo dell’energia producibile a cura
+            del GSE e l’invio da parte di Terna dell’elenco delle unità di produzione
+
+
+
+                                                                                           6
+      alimentate da fonti rinnovabili non programmabili per le quali è stato attivato
+      il servizio in ciascun ISP), senza bisogno di alcuna ulteriore specificazione;
+− in merito all’attuazione dell’articolo 11, comma 6, del DM FER X transitorio,
+   che:
+  o Terna comunichi l’elenco degli ISP critici relativi al giorno successivo entro
+      30 minuti prima del termine di presentazione delle offerte per la fase MSD
+      dell’Integrated Scheduling Process (di seguito: fase MSD);
+  o le UAS e le UVAN relative ad UP FER X transitorio abilitate offrano negli
+      ISP critici un quantitativo di energia a scendere pari al programma base
+      dell’unità (per le UVAN si considera la somma dei programmi base delle UVN
+      componenti) come corretto per tenere conto delle movimentazioni disposte
+      sulla fase MSD dell’Integrated Scheduling Process (per le UAS e le UVAN);
+  o le UVAZ relative ad UP FER X transitorio abilitate offrano negli ISP critici
+      un quantitativo di energia a scendere pari alla baseline preliminare comunicata
+      dal BSP (per le UVAZ);
+  o al netto degli obblighi di offerta negli ISP critici, le UAS, le UVAN e le UVAZ
+      relative ad UP FER X transitorio abilitate siano soggette alla medesima
+      regolazione prevista dal TIDE per le altre unità abilitate, con applicazione dei
+      corrispettivi di mancata movimentazione e dei corrispettivi addizionali di
+      mancato rispetto degli ordini di dispacciamento;
+  o Terna trasmetta al GSE le informazioni rilevanti ai fini della regolazione dei
+      pagamenti nei confronti delle UP FER X transitorio, con particolare
+      attenzione:
+       a) all’elenco delle UAS, delle UVAN e delle UVAZ relative ad UP FER X
+           transitorio abilitate con indicazione delle unità di produzione incluse in
+           ciascuna di esse;
+       b) per gli ISP non critici, all’indicazione delle UAS, UVAN e UVAZ relative
+           ad UP FER X transitorio abilitate per le quali sono stati individuati
+           programmi di movimentazione a scendere; non è necessario specificare
+           l’invio dell’elenco delle UP FER X transitorio oggetto di modulazione
+           straordinaria a scendere, in quanto tale elenco è già incluso nell’elenco
+           che Terna deve inviare a GSE per la determinazione dell’energia
+           producibile rilevante per la remunerazione della mancata produzione;
+       c) per gli ISP critici, all’indicazione delle UAS, UVAN e UVAZ relative ad
+           UP FER X transitorio abilitate per le quali sono state accettate offerte a
+           scendere sul MBR e all’indicazione delle UAS, UVAN e UVAZ relative
+           ad UP FER X abilitate per le quali non sono stati rispettati gli obblighi di
+           offerta;
+       d) per le MTU con prezzi nulli o negativi sul MGP, alle informazioni sulle
+           offerte a salire presentate a prezzo nullo per la fase MB con riferimento
+           alle UAS, UVAN e UVAZ e alle informazioni necessarie per la
+           determinazione del programma in ingresso alla fase MB (per le UAS e
+           UVAN relative a UP FER X transitorio abilitate trattasi della somma del
+           relativo programma base e delle quantità movimentate sulla fase MSD
+                                                                                     7
+                 dell’Integrated Scheduling Process; per le UVAZ relative a UP FER X
+                 transitorio abilitate si considera la relativa baseline);
+•   la deliberazione 228/2025/R/efr:
+     − definisce le modalità di determinazione dell’energia producibile introducendo un
+         apposito indice IUP a correzione dell’energia producibile netta per tenere conto
+         delle prestazioni della singola UP FER X transitorio ai fini dell’erogazione dei
+         servizi ancillari; tale indice vale 1 per tutta la fase transitoria del TIDE, mentre è
+         determinato con modalità apposite a partire dalla fase di consolidamento del
+         TIDE;
+     − prevede che in caso di abilitazione al MBR in aggregato, ai fini della gestione dei
+         pagamenti nelle MTU con prezzi nulli o negativi sul MGP per ciascuna
+         UP FER X transitorio, il programma in ingresso alla fase MB e le offerte a salire
+         sulla fase MB presentate a prezzo nullo siano ripartite fra le varie unità in
+         funzione dell’energia producibile;
+     − prevede la non applicazione del meccanismo di supporto per tutto il periodo in
+         cui una UP FER X transitorio risulti sospesa dal MBR.
+
+CONSIDERATO, INOLTRE, CHE:
+
+•   il DM FER X ha mantenuto l’architettura dei meccanismi di supporto introdotta dal
+    DM FER X transitorio, confermando:
+     − l’abilitazione al MBR come condizione necessaria per la partecipazione al
+         meccanismo per gli impianti di taglia pari o superiore a 1 MW (articolo 3, comma
+         2, lettera d);
+     − la regolazione dei pagamenti con riferimento a ciascuna unità di produzione
+         ammessa al meccanismo di supporto (di seguito: UP FER X) sulla base, in
+         generale, dell’energia immessa in rete (articolo 12, comma 1);
+     − in deroga alla regola generale, la regolazione dei pagamenti con riferimento
+         all’energia producibile:
+        o per gli impianti oggetto di taglio della produzione al fine della risoluzione di
+             vincoli di rete locali o per altre esigenze di sicurezza del sistema; tale
+             eccezione è valida per tutte le UP FER X (articolo 12, comma 7, lettera a),
+             numero i);
+        o per gli impianti oggetto di movimentazioni disposte sul MBR negli ISP critici;
+             tale eccezione è valida per le UP FER X abilitate al MBR, sia
+             obbligatoriamente perché di taglia superiore a 1 MW che facoltativamente
+             perché di taglia pari o inferiore a 1 MW (articolo 12, comma 7, lettera a),
+             numero ii);
+     − in deroga alla regola generale, la regolazione dei pagamenti sulla base del minimo
+         fra l’energia producibile e la somma del programma in entrata alla fase MB e
+         della potenza offerta a prezzo nullo o negativo su tale mercato, nei casi di prezzo
+
+
+
+                                                                                             8
+          nullo o negativo su MGP; tale eccezione si applica alle UP FER X abilitate
+          (articolo 12, comma 7, lettera b);
+•   l’articolo 12 del DM FER X introduce, altresì, alcune ulteriori eccezioni alla regola
+    generale per la determinazione dei pagamenti:
+     − eccezione per prezzi MGP significativamente superiori ai prezzi MI (articolo 12,
+          comma 2): in tutte le market time unit (di seguito: MTU) in cui il prezzo zonale
+          sul MGP risulti superiore, di un valore pari al prezzo di esercizio inferiore
+          individuato per tecnologia, rispetto al prezzo zonale occorso in almeno una delle
+          aste implicite del Mercato Infragiornaliero (di seguito MI) caratterizzate da un
+          indice di liquidità, nel semestre precedente, almeno pari al 10%, ciascuna UP
+          FER X abilitata ha l’obbligo di offrire sulla fase MB, ad un prezzo pari al costo
+          variabile ammissibile determinato dall’Autorità per la sua tecnologia, quantità a
+          salire pari alla differenza tra:
+             o la migliore previsione di producibilità dell’impianto;
+             o il programma in uscita dal MI;
+          in tali casi il titolare dell’UP FER X abilitata è esentato, limitatamente ai volumi
+          accettati a salire sulla fase MB, dal corrispondere al GSE la differenza, se
+          positiva, fra il prezzo MGP e il prezzo di aggiudicazione del contratto; rimane,
+          invece, impregiudicato il diritto a ricevere l’eventuale conguaglio qualora il
+          prezzo di aggiudicazione fosse superiore al prezzo MGP;
+     − eccezione per periodi di manutenzione (articolo 12, comma 7, lettera a), numero
+          iii): per le UP FER X abilitate, il GSE determina i pagamenti sulla base
+          dell’energia producibile anche per gli impianti oggetto di manutenzione purché
+          tale manutenzione sia ritenuta efficiente secondo i criteri individuati dal GSE; in
+          questi casi i pagamenti sono determinati con riferimento al minor valore fra:
+             o il prezzo di aggiudicazione;
+             o il minor valore tra le medie dei prezzi occorsi sul MGP nell’anno
+                  precedente in periodi rilevanti consecutivi compatibili con le esigenze di
+                  manutenzione degli impianti (di seguito: prezzo storico di manutenzione);
+     − eccezione per prezzi MGP positivi e prezzi MI negativi o nulli (articolo 12,
+          comma 7, lettera c): nelle MTU in cui si verificano prezzi zonali positivi sul MGP
+          e prezzi zonali nulli o negativi sul MI, il GSE determina i pagamenti per le UP
+          FER X abilitate sulla base del minimo fra:
+             o la differenza tra la producibilità e il programma in ingresso sulla fase MB;
+             o i volumi oggetto di riacquisto a prezzo nullo o negativo sul MI;
+             o le quantità offerte sulla fase MB a prezzi non superiori al costo variabile
+                  ammissibile determinato dall’Autorità;
+•   il prezzo di esercizio inferiore individuato per tecnologia è riportato in allegato al DM
+    FER X ed è differenziato fra tecnologia fotovoltaica, tecnologia eolica, tecnologia
+    idraulica e tecnologia gas residuati dai processi di depurazione;
+•   l’indice di liquidità di ciascuna asta implicita del MI è espresso dal rapporto fra gli
+    acquisti registrati nella medesima asta implicita e gli acquisiti registrati nel MGP nella
+
+
+                                                                                            9
+    medesima MTU e deve essere determinato come media su un periodo di almeno sei
+    mesi;
+•   nei casi in cui è previsto un obbligo di offerta a un prezzo pari o inferiore al costo
+    variabile ammissibile, qualora l’offerta presentata si discosti dal valore di costo
+    variabile ammissibile determinato dall’Autorità devono essere presentate adeguate
+    giustificazioni;
+•   con il decreto direttoriale 2 ottobre 2026, sono state approvate le regole operative per
+    l’accesso ai meccanismi di supporto del DM FER X (di seguito: regole operative DM
+    FER X) predisposte dal GSE;
+•   nelle regole operative DM FER X il GSE, inter alia:
+     − specifica che l’indice di liquidità per ciascuna asta implicita del MI (rilevante ai
+         fini della gestione dell’eccezione per prezzi MGP significativamente superiori ai
+         prezzi MI) è calcolato su base semestrale per ciascuna asta implicita e ciascuna
+         zona d’offerta:
+          o per il primo semestre di ciascun anno (1° gennaio – 30 giugno) esso è
+               determinato sulla base dei dati relativi al periodo giugno – novembre
+               dell’anno precedente;
+          o per il secondo semestre di ciascun anno (1° luglio – 31 dicembre) esso è
+               determinato sulla base dei dati relativi al mese di dicembre dell’anno
+               precedente e al periodo gennaio – maggio dell’anno corrente;
+     − definisce gli intervalli standard di manutenzione efficiente per ciascuna
+         tecnologia (fotovoltaica, eolica, idraulica e gas residuati da processi di
+         depurazione) e le modalità di gestione dell’eccezione per periodi di
+         manutenzione; in particolare:
+          o il prezzo storico di manutenzione è differenziato per ciascuna tecnologia ed
+               è calcolato come minimo delle medie mobili dei prezzi occorsi sul MGP
+               sull’anno solare precedente valutate con riferimento all’intervallo standard
+               di manutenzione efficiente relativo alla tecnologia considerata;
+          o il soggetto beneficiario del meccanismo di supporto deve preventivamente
+               comunicare al GSE i periodi di manutenzione per i quali intende avvalersi
+               delle disposizioni di cui all’eccezione; il GSE che verifica che detti periodi
+               rientrino nei limiti della manutenzione efficiente e che l’impianto in detti
+               periodi abbia avuto una produzione nulla;
+•   l’Autorità è tenuta ad adottare entro 90 giorni dalla data di entrata in vigore del
+    DM FER X la regolazione tecnica e le modalità procedurali da applicare alla gestione
+    dei pagamenti con particolare riferimento a:
+     − le modalità di determinazione dell’energia elettrica producibile dall’impianto;
+     − le modalità di abilitazione al MBR, nonché le modalità di verifica
+         dell’assolvimento degli obblighi di offerta;
+     − i livelli di costo variabile ammissibili per ciascuna tecnologia.
+
+
+
+
+                                                                                          10
+CONSIDERATO, INFINE CHE:
+
+•   il DM modifica Energy Release ha modificato il DM Energy Release prevedendo
+    l’obbligo di restituzione dell’energia elettrica anticipata dal GSE nel rispetto, inter
+    alia, delle previsioni di cui all’articolo 3, comma 2, lettera d) (abilitazione obbligatoria
+    al MBR per gli impianti di taglia superiore a 1 MW), e all’articolo 11, commi 1 e 6
+    (gestione dei pagamenti con le relative eccezioni), del DM FER X transitorio.
+
+RITENUTO CHE:
+
+•   le modalità di abilitazione al MBR e di qualifica al servizio di modulazione
+    straordinaria a scendere previste dal TIDE per le UP FER X transitorio siano
+    applicabili anche alle UP FER X, in quanto su questi aspetti il DM FER X è identico
+    al DM FER X transitorio;
+•   il GSE sia autonomo nella gestione della regolazione dei pagamenti relativi
+    all’eccezione per periodi di manutenzione, in quanto tali pagamenti sono basati su
+    informazioni relative a ciascuna UP FER X abilitata (energia producibile, periodi di
+    manutenzione ed energia immessa) già a disposizione del GSE medesimo;
+•   ai fini della gestione dei pagamenti per l’eccezione per prezzi MGP significativamente
+    superiori ai prezzi MI e per l’eccezione per prezzi MGP positivi e prezzi MI negativi
+    o nulli, le UP FER X abilitate debbano essere incluse in UVAN e UVAZ (di seguito
+    UVA FER X) distinte dalle UVAN e dalle UVAZ relative alle UP FER transitorio
+    abilitate; in caso contrario, infatti, si dovrebbero individuare dei criteri discrezionali
+    per individuare la quota delle offerte presentate a salire sulla fase MB da confrontare
+    con il prezzo pari al costo variabile ammissibile definito dall’Autorità (rilevante per
+    la gestione dei pagamenti nelle eccezioni sopra citate); sia, pertanto, necessario
+    introdurre delle nuove tipologie di unità di produzione dedicate alle UP FER X
+    abilitate, distinte da quelle introdotte con la versione 4 del TIDE per le UP FER X
+    transitorio abilitate;
+•   in teoria, per un’efficace verifica delle offerte presentate dalle UP FER X abilitate,
+    sarebbe opportuno distinguere le UVA FER X anche per tecnologia (fotovoltaica,
+    eolica, idraulica e gas residuati dai processi di depurazione), in quanto:
+     − l’effettiva attivazione degli obblighi di offerta per l’eccezione per prezzi MGP
+          significativamente superiore ai prezzi MI dipende dal prezzo di esercizio
+          inferiore, che è differenziato per tecnologia;
+     − il costo variabile ammissibile rispetto a cui deve essere valutata l’offerta
+          presentata sulla fase MB è determinato dall’Autorità per ciascuna tecnologia;
+•   la differenziazione delle UVA FER X per tecnologia servirebbe, tuttavia, solamente
+    nelle MTU che rientrano nelle eccezioni per prezzi MGP significativamente superiori
+    ai prezzi MI e per prezzi MGP positivi e prezzi MI negativi o nulli; si tratta di un
+    numero esiguo di MTU in quanto:
+     − i prezzi MI sono usualmente prossimi, se non superiori ai prezzi MGP;
+     − i prezzi negativi su MI si sono verificati raramente e comunque spesso in
+          corrispondenza di prezzi nulli sul MGP; inoltre in questo caso la differenziazione
+                                                                                             11
+         rileverebbe solamente per le UVAN o UVAZ per le quali sono state presentate
+         offerte ad un prezzo che si colloca in posizione intermedia rispetto ai costi
+         variabili ammissibili di ciascuna tecnologia; tali offerte dovrebbero, infatti,
+         essere ripartite fra le varie tecnologie per valutarne la rilevanza ai fini della
+         gestione dei pagamenti dei meccanismi di supporto; le offerte presentate a un
+         prezzo inferiore al minore fra i costi variabili ammissibili di ciascuna tecnologia
+         sarebbero, invece, interamente rilevanti, mentre le offerte presentate ad un prezzo
+         superiore al maggiore fra i costi variabili ammissibili di ciascuna tecnologia
+         sarebbero interamente non considerate;
+•   la differenziazione delle UVA FER X per tecnologia porterebbe, quindi, ad un
+    vantaggio minimo, a fronte di un aggravio amministrativo legato all’incremento della
+    numerosità di tali aggregati;
+•   sia pertanto opportuno non prevedere tale differenziazione, procedendo, invece,
+    all’individuazione di parametri medi che consentano di tenere conto della
+    composizione tecnologica delle UVA FER X; siano, in particolare, definiti per
+    ciascuna unità:
+     − il prezzo medio di esercizio inferiore, pari alla media dei prezzi di esercizio
+         inferiore individuati per tecnologia ponderato per la potenza efficiente delle UP
+         FER X abilitate di ciascuna tecnologia incluse nell’unità considerata; tale prezzo
+         medio sia utilizzato per valutare, per una data UVA FER X, la presenza di prezzi
+         MGP significativamente superiori ai prezzi MI;
+     − il costo variabile ammissibile medio relativo all’unità, calcolato come media dei
+         costi variabili ammissibili relativi a ciascuna tecnologia, ponderati sulla potenza
+         efficiente delle UP FER X abilitate di ciascuna tecnologia incluse nell’unità
+         considerata; tale costo variabile ammissibile medio sia utilizzato per valutare, per
+         una data UVA FER X, la coerenza delle offerte presentate a salire sulla fase MB
+         ai fini dell’eccezione per prezzi MGP significativamente superiori ai prezzi MI e
+         dell’eccezione per prezzi MGP positivi e prezzi MI negativi o nulli;
+•   essendo, comunque, la composizione delle UVAN e delle UVAZ lasciata alla libera
+    iniziativa dei BSP, questi ultimi possano comunque richiedere UVAN e UVAZ
+    differenziate per tecnologia; in tale caso il prezzo medio di esercizio inferiore e il
+    costo variabile ammissibile medio sarebbero per costruzione pari ai medesimi
+    parametri relativi alla specifica tecnologia;
+•   ai fini della gestione dei pagamenti per l’eccezione per prezzi MGP positivi e prezzi
+    MI negativi o nulli, inoltre:
+     − il programma base delle UAS relative ad UP FER X dovrebbe essere assunto pari
+         alla posizione commerciale del relativo portafoglio zonale fisico;
+     − la somma dei programmi base delle UVN e delle UVZ relative ad UP FER X
+         nella responsabilità di un dato BRP dovrebbe essere pari alla posizione
+         commerciale del relativo portafoglio zonale fisico;
+    in caso contrario, infatti, per effetto delle regole della piattaforma di nomina, i volumi
+    di energia oggetto di riacquisto sul MI a prezzi negativi o nulli, rilevanti per la
+    gestione dei pagamenti per l’eccezione sopra citata, non sarebbero necessariamente
+    riflessi nel programma base di tali unità, rendendo quindi non immediato il confronto,
+                                                                                           12
+    previsto per la gestione dei pagamenti per l’eccezione sopra citata, fra il programma
+    in ingresso al MB (che dipende dal programma base almeno per le UAS e le UVAN),
+    detti volumi riacquistati sul MI e le offerte presentate sulla fase MB a prezzo non
+    superiore al costo variabile ammissibile per tecnologia;
+•   imporre per una unità un programma base pari alla posizione commerciale del relativo
+    portafoglio zonale fisico sia, tuttavia, una scelta accettabile per i soli impianti
+    essenziali per la sicurezza del sistema (per i quali la posizione commerciale deriva
+    dall’assolvimento di obblighi di offerta che hanno la finalità di assicurare la presenza
+    in servizio dell’impianto al verificarsi di determinate condizioni), mentre, per tutti gli
+    altri impianti, significherebbe impedire al BSP di poter ottimizzare, attraverso la
+    definizione di opportuni programmi base, le risorse nella sua responsabilità ai fini
+    dell’erogazione dei servizi ancillari; in altri termini, con la coincidenza fra posizione
+    commerciale del portafoglio zonale fisico e programma base dell’unità, quest’ultimo
+    programma sarebbe direttamente definito dal BRP come esito delle transazioni sui
+    mercati dell’energia, senza alcuna possibilità per il BSP (che dall’avvio della fase di
+    consolidamento del TIDE è un soggetto potenzialmente distinto dal BRP) di apportare
+    modifiche;
+•   sia pertanto opportuno non prevedere per le UAS, UVN e UVZ relative ad UP FER
+    X la coincidenza fra programma base dell’unità e posizione commerciale del
+    corrispondente portafoglio zonale fisico, anche tenuto conto che tale coincidenza
+    sarebbe utile solamente nell’esiguo numero di MTU caratterizzate da prezzi MGP
+    positivi e prezzi MI negativi o nulli;
+•   sia pertanto necessario chiarire come determinare i volumi di energia riacquistati su
+    MI a prezzo nullo o negativo rilevanti per la gestione dei pagamenti dei meccanismi
+    di supporto del DM FER X; a tal proposito:
+     − per ciascuna UP FER X abilitata singolarmente come UAS, si considerino i
+         volumi riacquistati sul MI a prezzo nullo o negativo con riferimento al portafoglio
+         zonale fisico corrispondente relativo alla medesima unità;
+     − per ciascuna UP FER X abilitata inclusa in una UVN o in una UVZ, si consideri
+         la parte dei volumi riacquistati sul MI a prezzo nullo o negativo con riferimento
+         al portafoglio zonale fisico che include l’unità proporzionalmente all’energia
+         producibile dall’UP FER X stessa, in coerenza con quanto disposto dalla
+         deliberazione 228/2025/R/efr;
+•   in aggiunta, sia necessario precisare che, ai fini del confronto fra programma in
+    ingresso al MB, offerte presentate a salire per la fase MB e volumi di energia
+    riacquistati sul MI previsto per l’eccezione per prezzi MGP positivi e prezzi MI nulli
+    o negativi:
+     − per le UVAN relative a UP FER X abilitate rilevano:
+            o la somma dei programmi base delle UVN componenti;
+            o la somma dei volumi riacquistati sul MI a prezzo nullo o negativo attribuiti
+                a ciascuna UP FER X abilitate inclusa nella UVAN; nel caso in cui
+                ciascuna UVN componente coincida con un portafoglio zonale fisico
+                (come attualmente previsto dal TIDME), tale somma coincide con la
+
+                                                                                           13
+                 somma dei volumi riacquistati su MI a prezzo nullo o negativo dei
+                 portafogli zonali fisici associati a ciascuna UVN componente;
+     − per le UVAZ relative ad UP FER X abilitate rilevano:
+            o la baseline comunicata dal BSP come programma in ingresso al MB (come
+                 già previsto per le UVAZ relative ad UP FER X transitorio abilitate);
+            o la somma dei volumi riacquistati sul MI a prezzo nullo o negativo attribuiti
+                 a ciascuna UP FER X abilitata inclusa nella UVAZ; tale somma non
+                 coincide in generale con la somma dei volumi riacquistati sul MI a prezzo
+                 nullo o negativo dei portafogli zonali fisici associati alle UVZ nel cui sono
+                 incluse le UP FER X abilitate, poiché ciascuna UVZ può includere unità
+                 di produzione appartenenti ad UVAZ differenti;
+•   ai fini degli obblighi di offerta negli ISP critici, per le UAS, UVAN e UVAZ relative
+    ad UP FER X siano applicabili i medesimi obblighi di offerta previsti dal TIDE per
+    le UAS, UVAN e UVAZ relative ad UP FER X transitorio;
+•   sia infine necessario integrare i flussi informativi necessari per la regolazione dei
+    pagamenti, prevedendo:
+     − l’estensione anche alle UAS, UVAN e UVAZ relative ad UP FER X abilitate dei
+         flussi informativi già in essere fra Terna e GSE relativamente alle UAS, UVAN
+         e UVAZ relative alle UP FER X transitorio abilitate;
+     − l’invio da parte di Terna al GSE dell’indicazione della UAS, UVN o UVZ in cui
+         ciascuna UP FER X è inclusa;
+     − l’invio da parte di Terna al GSE, nelle MTU con prezzi MGP significativamente
+         superiori ai prezzi MI e nelle MTU con prezzi MGP positivi e prezzi MI negativi
+         o nulli, con riferimento alle UAS, UVAN e UVAZ relative ad UP FER X
+         abilitate, delle informazioni sulle offerte a salire presentate e accettate per la fase
+         MB e delle informazioni per la determinazione del programma in ingresso alla
+         fase MB, secondo le modalità già previste dal TIDE per le UAS, UVAN e UVAZ
+         relative ad UP FER X transitorio abilitate per le MTU con prezzi nulli o negativi
+         sul MGP;
+     − l’invio da parte di Terna alla società Gestore dei Mercati Energetici S.p.A. (di
+         seguito anche: GME) dell’elenco delle UAS, delle UVN e delle UVZ relative ad
+         UP FER X abilitate;
+     − l’invio da parte del GME al GSE, nelle MTU con prezzi MGP positivi e prezzi
+         MI negativi o nulli, delle informazioni sui volumi riacquistati a prezzo nullo o
+         negativo sul MI relative a ciascun portafoglio zonale fisico con riferimento alle
+         UAS, UVN o UVZ relative ad UP FER X abilitate.
+
+RITENUTO, INOLTRE, CHE:
+
+•   ai fini dell’erogazione del servizio di dispacciamento, le unità di produzione che
+    rientrano nell’ambito del DM Energy Release possano essere assimilate alle UP FER
+    X transitorio in quanto per esse valgono le stesse disposizioni in materia di
+
+
+                                                                                             14
+     abilitazione al MBR e di gestione dei pagamenti dei meccanismi di supporto con le
+     relative eccezioni;
+•    sia pertanto opportuno attribuire alle unità di produzione abilitate che rientrano
+     nell’ambito del DM Energy Release le medesime tipologie previste per le UP FER X
+     transitorio abilitate, con applicazione delle disposizioni previste per tali unità di
+     produzione dal TIDE e dalla deliberazione 228/2025/R/efr;
+•    le disposizioni previste dalla deliberazione 228/2025/R/efr si possano estendere anche
+     alle UP FER X, in quanto per gli aspetti disciplinata dal sopracitato provvedimento il
+     DM FER X ha contenuti analoghi al DM FER X transitorio;
+•    si debba estendere, per analogia, la ripartizione in funzione dell’energia producibile
+     prevista dalla deliberazione 228/2025/R/efr per le offerte presentate sulla fase MB a
+     prezzo nullo anche alle offerte presentate sulla fase MB a prezzo pari o non superiore
+     al costo massimo ammissibile medio da parte delle UVAN e delle UVAZ relative ad
+     UP FER X.
+
+RITENUTO, INFINE, CHE:
+
+•    le disposizioni di cui al presente provvedimento debbano trovare immediata
+     applicazione al fine di completare il quadro regolatorio relativo ai meccanismi di
+     supporto di cui al DM Energy Release e al DM FER X; esse siano integrate nel TIDE
+     (per quanto di attinenza) al primo aggiornamento del medesimo successivo
+     all’adozione del presente provvedimento;
+•    il presente provvedimento non sia sottoposto a consultazione preventiva, nel rispetto
+     dell’articolo 1, comma 1.4, dell’Allegato A alla deliberazione 649/2014/A, poiché
+     incompatibile con l’urgenza con cui l’Autorità è tenuta a dare attuazione al DM FER
+     X; peraltro, la quasi totalità delle disposizioni di cui al presente provvedimento sono
+     analoghe a quelle derivanti dall’attuazione del DM FER X transitorio e già oggetto di
+     consultazione, ovvero vincolate dal contenuto del DM FER X
+•    sia, comunque, possibile riconoscere ai sensi dell’articolo 5, comma 5.2, dell’Allegato
+     A alla deliberazione 649/2014/A, la possibilità, per tutti i soggetti interessati, di
+     presentare osservazioni e proposte finalizzate a consentire eventuali adeguamenti
+     ovvero integrazioni al presente provvedimento;
+•    sia opportuno rinviare a un successivo provvedimento, previa consultazione, la
+     definizione del costo variabile ammissibile determinato per ciascuna tecnologia di cui
+     al DM FER X, ai sensi dell’articolo 12, commi 2 e 7, del medesimo
+
+
+                                       DELIBERA
+
+
+1.   di estendere anche alle unità di produzione che rientrano nell’ambito del DM Energy
+     Release le medesime disposizioni in materia di erogazione del servizio di
+     dispacciamento previste dal TIDE e dalla deliberazione 228/2025/R/efr per le
+     UP FER X transitorio;
+                                                                                         15
+2.   di prevedere, con riferimento alle UP FER X:
+     − l’applicazione delle medesime disposizioni in materia di abilitazione al MBR e
+          obblighi di offerta negli ISP critici già previste dal TIDE per le UP FER X
+          transitorio;
+     − l’introduzione di specifiche tipologie di unità di produzione dedicate alle
+          UP FER X abilitate, distinguendo fra fonti rinnovabili programmabili e non
+          programmabili;
+     − l’inserimento delle UP FER X, qualora abilitate in aggregato, all’interno di
+          UVAN o UVAZ dedicate distinte da quelle riservate alle UP FER X transitorio
+          abilitate;
+     − la definizione, per ciascuna UVAN e UVAZ relativa ad UP FER X abilitate, del
+          prezzo medio di esercizio inferiore e del costo variabile ammissibile medio nei
+          termini specificati in premessa;
+     − la determinazione, per ciascuna UP FER definitivo abilitata, dei volumi
+          riacquistati sul MI a prezzo nullo e negativo nei termini specificati in premessa;
+     − le modalità di esecuzione del confronto fra programma in ingresso al MB, offerte
+          presentate a salire per la fase MB e volumi di energia riacquistati sul MI previsto
+          per l’eccezione per prezzi MGP positivi e prezzi MI nulli o negativi nei termini
+          specificati in premessa;
+     − l’estensione, anche alle UAS, UVAN e UVAZ relative ad UP FER X abilitate,
+          dei flussi informativi già in essere fra Terna e GSE per le UAS, UVAN e UVAZ
+          relative alle UP FER X transitorio abilitate;
+     − l’integrazione dei flussi informativi fra Terna, GSE e GME nei termini specificati
+          in premessa;
+     − l’applicazione delle disposizioni di cui alla deliberazione 228/2025/R/efr;
+     − la ripartizione per ciascuna UVAN e UVAZ relativa ad UP FER X abilitate sulla
+          base dell’energia producibile delle offerte presentate a prezzo pari o non
+          superiore al costo ammissibile medio, in analogia a quanto previsto per le offerte
+          presentate a prezzo nullo dalla deliberazione 228/2025/R/efr;
+3.   di trasmettere copia del presente provvedimento alla società Terna S.p.A., alla società
+     Gestore dei Servizi Energetici S.p.A., alla società Gestore dei Mercati Energetici
+     S.p.A. e al Ministero dell’Ambiente e della Sicurezza energetica;
+4.   di riconoscere ai soggetti interessati la facoltà di presentare, entro il 1° febbraio 2027,
+     eventuali osservazioni e proposte motivate sulle previsioni adottate con il presente
+     provvedimento secondo i termini e le modalità di cui all’Appendice A, recante anche
+     l’informativa sul trattamento dei dati personali, che costituisce parte integrante e
+     sostanziale del presente provvedimento;
+5.   di pubblicare il presente provvedimento sul sito internet dell’Autorità www.arera.it.
+
+
+     1 dicembre 2026                                                       IL PRESIDENTE
+                                                                         Nicola Dell’Acqua
+
+
+                                                                                             16
+

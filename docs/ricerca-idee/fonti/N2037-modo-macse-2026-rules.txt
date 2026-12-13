@@ -1,0 +1,183 @@
+URL: https://modoenergy.com/research/en/italy-macse-2026-auction-bess-rules-terna
+Scaricata: 2026-12-13 21:40 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Italy's MACSE 2026: bigger volumes, same rules - Research | Modo Energy
+Products
+The Terminal
+Overview
+Benchmarks, forecasts and insights for wind, solar, storage and data centres, in one view.
+Ko
+The AI analyst designed for energy investment decisions.
+Product releases
+The latest updates, features, and improvements across Modo Energy.
+Intelligence
+Institutional Benchmarks
+Independent revenue benchmarks to measure asset performance, from a regulated benchmark administrator.
+Bankable Forecasts
+Revenue forecasts for wind, solar, storage and large loads, built for financing.
+Analyst insights
+Power market analysis from our experts you won't find anywhere else.
+Licensing and services
+Index Licensing
+License Modo Energy's institutional benchmarks for derivatives, contracts, and data.
+Advisory Services
+Expert support from market entry and due diligence to performance evaluation.
+See how Modo Energy helps
+Understand how Modo Energy can support your decisions.
+Solutions
+By asset
+Battery Energy Storage
+Revenue forecasts and performance benchmarks
+Data Centers
+Grid supply, tariffs and on-site power
+Solar
+Generation, capture prices and market exposure
+Wind
+Revenues and market exposure
+By role
+Asset Management
+Benchmark your portfolio, spot opportunities, and value assets with independent data.
+Lending & Investment
+Underwrite and monitor energy assets with bankable forecasts and benchmarks.
+Asset Development
+Assess sites, size projects, and understand risks before you commit capital.
+Optimisation & Trading
+Real-time dispatch and bidding decisions, powered by observed market outcomes.
+Source investment curves 50x faster
+How the UK's largest listed battery fund values its portfolio.
+Research
+Customers
+Resources
+Transmission: The Podcast
+Energy market conversations at the intersection of finance and infrastructure.
+Weekly Dispatch
+The week's global energy market news, straight to your inbox.
+Live Events
+Meet our analysts at events around the world, in person and virtual.
+AI Workflows for Energy Finance
+A practical guide to using AI in energy finance teams.
+Forecast Methodologies
+Explore how we build our long-term revenue forecasts.
+Index Methodologies
+Understand how our global market indices and benchmarks are calculated.
+API Documentation
+Integrate Modo Energy data directly into your own workflows.
+About
+Careers
+Join the team building the future of energy data.
+Book demo
+Log in
+Sign up
+Back
+29 May 2026
+Italy's MACSE 2026: bigger volumes, same rules
+Written by:
+Timothée Lauvergne
+Share
+Translate
+Open Markdown
+Italy's MACSE 2026: bigger volumes, same rules
+​On 28 May, Terna published the binding
+rules for Italy's second MACSE auction
+. It targets 16 GWh of awarded capacity, against the
+10 GWh awarded in the first round
+. The auction will take place on 24 November 2026.
+Free guide from Modo Energy
+Putting AI to work in energy investment and asset management
+Turning Italy market analysis into a repeatable process? A practical playbook for using AI tools across your energy investment and operations teams, featuring tangible, timesaving tips and tricks you can put to use immediately.
+Download the guide →
+The auction format is unchanged from 2025, so the 2026 round is a scale-up rather than a redesign.
+South and Calabria absorb the bulk of 2026 MACSE targeted volumes
+​South and Calabria, the aggregated southern zone, cleared its full 7 GWh cap in 2025. That reflects where most of
+Italy's battery project pipeline sits
+. The 2026 ceiling rises to 11.5 GWh.
+Battery development has been thinner in Sicily and Sardinia. Both cleared only the mandatory 0.5 GWh floor in 2025. For 2026, Sicily's floor doubles to 1 GWh.
+​Northern Italy stays outside the eligible perimeter.
+Four deadlines lead to the 24 November MACSE auction
+Four operational deadlines remain for bidders. Admission opens 7 July and the auction follows 140 days later.
+The reserve premium that caps bids and anchors the
+penalty structure
+has not yet been published for the 2026 round. ARERA will set it by separate resolution ahead of auction day, as it did for the 2025 round when it landed at €37,000/MWh-year.
+MACSE qualification coefficients carry over from 2025
+​The
+Relazione tecnica
+published on 28 May reaffirms the combined k-factors that Terna uses to compute qualified capacity, identical to the 2025 round.
+Sign up to read this article for free
+Unlimited access to our free articles
+Monthly access to 2 Global Research articles
+Benchmarks, Forecasts, Ko and more
+Sign up for free
+Already have an account?
+Log in
+Related articles
+9
+min
+In NSW LTESA Tenders 8 and 9, wind bids rose while BESS payment caps fell
+NSW LTESA Tender 8 wind averaged $85/MWh, a scheme high. Tender 9 ten-hour BESS bid caps were $120k/MW/year, about 20% below last round.
+2 days ago
+7
+min
+Track Australian renewable offtakes using Ko
+To help track the evolving PPA market, Ko can query 282 offtakes. This covers utility-scale solar, wind and batteries across the NEM and WEM.
+2 days ago
+Revenue Benchmark
+6
+min
+WEM battery revenues flat at $187k/MW/year in November 2026 after 3.7x October increase
+WEM battery revenues held at $186.5k/MW/year in November. Two-hour spreads widened 25% as Neoen and Alinta captured more of the merchant revenue gain.
+2 days ago
+Research
+8
+min
+Data center development friction is pushing AI energy efficiency
+Google’s monthly tokens rose 330x while its data center electricity rose 77%, as grid delays and tight capital push US AI toward efficiency.
+3 days ago
+Ask AI about Modo Energy
+Follow us
+Products
+Overview
+Ko
+Bankable Forecasts
+Analyst Insights
+Institutional Benchmarks
+Product Releases
+Advisory Services
+Solutions
+By asset
+Battery Energy Storage
+Data Centers
+Solar
+Wind
+By role
+Asset Management
+Structured Finance
+Asset Development
+Optimization & Trading
+Resources
+Help Center
+AI Academy
+AI Workflows for Energy Finance
+The Energy Academy
+Transmission: The Podcast
+Weekly Dispatch: Newsletter
+Live Events
+Forecast Methodologies
+Index Methodologies
+API Documentation
+Company
+Research
+Customers
+Careers
+Website Terms of Service
+Privacy Policy
+Conflict of Interest Policy
+IOSCO Compliance Statement
+Benchmark Complaints
+Open Source Notice
+Modo Energy (Benchmarking) Ltd. is registered in England and Wales and is authorised and regulated
+by the Financial Conduct Authority (Firm number 1042606) under Article 34 of the Regulation (EU)
+2016/1011/EU) – Benchmarks Regulation (UK BMR).
+Copyright©
+2026
+Modo Energy. All rights reserved

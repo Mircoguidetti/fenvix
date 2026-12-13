@@ -1,0 +1,672 @@
+URL: https://assets.danfoss.com/documents/571768/AD501638525468en-000201.pdf
+Scaricata: 2026-12-13 21:41 UTC
+HTTP: 200 application/pdf 
+---
+Food retail I Alsense e-brochure                                                  1/23
+
+
+
+
+Alsense®
+Food Retail                                                   Alsense
+
+Less waste.
+More sense.
+Optimize performance of your food retail operations with
+Alsense®. The IoT software enables cloud-based monitoring
+and management through data and insights. Built on the
+tried-and-trusted Microsoft Azure platform, Alsense® offers
+the security and scalability you need to stay ahead of the
+curve and helps you achieve:
+
+• Reduced food waste
+• Increased operational efficiency
+                                                                        Learn more >
+• Improved energy efficiency
+                        2/23
+
+
+
+
+Content
+03   What is Alsense®
+09   AlarmHub
+11   TempHub
+13   ServiceHub
+15   EcoHub
+18   Digital Tools
+19   ManagedHub
+22   Value Roadmap
+                                                                                                               3/23
+
+
+
+
+Improve                                                         Reduce
+Operational efficiency                                          Cost
+Typically, 5% - 8% opex savings on HVAC-R.                      Up to 30% food loss reduction and up to 15%
+                                                                energy savings in your refrigeration system.
+• Data transparency
+• Global commands                                               • Energy consumption
+• Diagnostic assistance                                         • Service calls
+• Improve asset performance                                     • Food loss
+                                                                • Refrigerant leaks
+
+                                                How Alsense®
+                                                creates value
+Achieve                                                         Maintain
+Peace-of-mind                                                   Compliance
+Guaranteed up to 99.95% up-time availability.                   Up to 3-years food safety audit-ready
+                                                                reports available on demand.
+• Access management
+• Business continuity / disaster recovery                       • Food safety
+• Event logs                                                    • Auditable reports
+• System Manager backups                                        • Temperature thresholds
+                                                                • Setpoint benchmarks
+                                                                                                                                                                               4/23
+
+
+
+
+One solution. Multiple stakeholders.
+Whether you are responsible for your supermarket’s operational efficiency, asset performance or
+energy efficiency, you probably sometimes wish you had a sixth sense for knowing exactly how to
+prioritize your efforts. Not to mention the ability to seamlessly view data and deliver precise reporting.
+
+
+
+
+   Store Manager                       Service Manager                     Technical Manager                  Technican                        Energy Manager
+   “Alsense® ensures the optimum       “Alsense® identifies my problem     “When looking after a chain of     “Before making the journey       “Although I can’t control the
+   temperatures are maintained for     stores and where I need to focus    over 400 stores, routine actions   to the store, I will check the   prices our store pays for energy,
+   all food types, and that I have     my attention.”                      that used to take the team days    real-time status of the alarms   I can for sure help them minimize
+   audit-ready food safety reports.”                                       to complete, we now do in          and see any can be resolved      energy waste”
+                                       Allie, Service manager              minutes.”                          remotely. Triaging alarms save
+   Helen, Store manager                                                                                       me time, the customer money,     Tom, Energy Manager
+                                                                           Jeffrey, Technical manager         and environment unnecessary
+                                                                                                              transport emissions.”
+
+                                                                                                              Todd, Technician
+                                                                                                                                                                                                                               5/23
+
+
+
+
+What does Alsense® deliver for me?
+
+
+
+ Helen, Store manager                       Allie, Service manager                        Jeffrey, Technical manager                    Todd, Technician                               Tom, Energy Manager
+ Jobs to be done                            Jobs to be done                               Jobs to be done                               Jobs to be done                                Jobs to be done
+ • Ensure comfortable shopping              • Ensure communication to all stores.         • Review the list of alarms that resulted     • Review work orders received from the         • Analyse energy consumption trends at
+   experience.                              • Capture and prioritise alarms.                in a service call.                            Monitoring center.                             main meter level and identify anomalies.
+ • React quickly to non-technical alarms.   • Triage alarms to recommend if action        • Identify alarm trends originating from      • Investigate issues remotely and decide       • Identify assets that are consuming more
+ • Ensure cabinets are operating at the       needs to be taken immediately.                different asset types.                        if site visit is required.                     than expected.
+   correct temperature.                     • Confirm proposed service visit with         • Act on non-curable temperature              • Attend site and resolve issue.               • Prepare business case for new
+ • Ensure minimal food loss.                  Supervisor before creating workorder.         exceptions.                                 • Conduct routine maintenance visits to site     capex initiatives.
+ • Improve efficiency of staff.             • Share insights with the business to         • Ensure in-store systems are setup             and complete standard checklist items.       • Keep up-to-date with energy efficiency
+ • Retain auditable Food safety report.       drive change.                                 correctly to reflect changes in operating   • Conduct adhoc analysis of asset                best practices in food retail.
+                                                                                            hour and/or lighting schedules.               performance as part of preventative          • Liaise with local Aggregators to evaluate
+ Key Alsense® features                      Key Alsense® features                         • Establish global broadcasting rules.          maintenance tasks.                             possible energy curtailment programs.
+ • Active alarm list.                       • Health Check notifies is any
+ • Cabinet temperature overview               connection to a store is lost.              Key Alsense® features                         Key Alsense® features                          Key Alsense® features
+   dashboard.                               • Alarms received in near-real-time and       • Alarm report showing the most               • Critical alarm notifications received        • Analysis of main and sub-meter energy
+ • Access Storeview Web for real-time         automatically assigned a severity level.      critical alarms.                              from Monitoring Center.                        trends.
+   alarm and temperature statuses.          • Agents can investigate critical alarms      • Alarm Analysis dashboard shows the          • Login to Alsense® using SSO to               • Establish realistic energy baselines
+ • Alarm Analysis dashboard and reports       by accessing in-store System Manager          alarm volume by asset type.                   authenticate secure access.                    at store and application level.
+   showing volume of behaviour-related        with one-click.                             • Daily HACCP Exception Report clearly        • Access Storeview Web via Alsense® to         • Identify best and worst performing
+   alarms (door open alarms).               • Analyse all aspects of alarms, by region,     shows me the exceptions that are likely       see the real-time status.                      stores compared to baseline.
+ • Daily HACCP Report review and              store, asset even duration.                   due to a faulty temperature sensor or       • Attempt to diagnose and resolve issue        • Use Data Explorer to compare
+   storage.                                                                                 asset.                                        remotely (when possible).                      performance across multiple stores and/
+                                                                                          • GCM allows for rules to be created          • Resolve issue and clear alarm in Alsense®.     or specific applications.
+                                                                                            centrally and pushed to multiple stores     • Use Data Explorer to view performance        • Activate Demand Response events
+                                                                                            in one action, to change schedules and        history and benchmark against other            to reduce energy consumption and
+                                                                                            setpoints.                                    stores.                                        maximize available incentives.
+                                                                                                                                                 6/23
+
+
+
+
+                                            Enterprise level
+
+
+
+
+Everything
+you need
+under one                                   Store level
+
+roof
+                                                                                      System manager          Storeview web
+Danfoss is your full-service provider
+of flexible solutions for all food retail
+applications. If you are in search of
+digital tools for remote setup and
+diagnostics, we’ve got you covered.
+Alsense® offers enterprise-wide             Application
+optimization, by connecting                 level
+electronic components, control
+systems, and energy meters in
+your store.
+
+
+
+                                                                 Case          Pack           Programmable          Gas       Energy   Gateway
+                                                               controllers   controllers        controllers       sensors     meters
+                                                                                                                                                          7/23
+
+
+
+
+Alsense® is
+Enterprise-ready
+and secure
+
+Alsense® is an enterprise suite, designed
+to provide analytics and management
+tools across all your sites. This enables
+you to compare sites to quickly identify
+outliers and where action is needed.
+However, to gain maximum benefit from
+Alsense®’s enterprise readiness, you also
+need to be ready.                           “Alsense® has enabled us to            Get a sixth sense with Alsense®      Enterprise features
+                                            implement a secure access point        Alsense® provides a secure,          • Secure, user federated access
+We understand your challenges               for both internal users and our        scalable and fully supported           (SSO).
+                                            external contractors so we can         platform. The platform is fully      • User permission management.
+• No standardised governance process.
+                                            control who has access to our sites    cloud-based and uses the services    • Unlimited number of sites and
+• Essential focus on minimizing risk of
+                                            controllers, which features they can   provided by our partner Microsoft,     users.
+  security breaches.
+                                            use whilst having an audit trail to    to ensure maximum uptime and         • System Manager access
+• Lack of visibility into your enterprise
+                                            track their actions.”                  business continuity in the case of     management.
+  controller landscape.
+• Multiple tools, multiple passwords.                                              unplanned downtime.                  • and more…
+                                            Christian, IT Department
+                                                                                                                                             8/23
+
+
+
+
+Less waste.
+More sense.
+In food retail, food safety is the                          AlarmHub                                     TempHub
+number one priority. However, as the
+need for decarbonization and energy                         Supports one of the core fundamentals        Reduces food loss, enhances
+optimization increases in step with the                     of food retail by ensuring critical assets   temperature quality, and supports
+green transition, smart solutions are key                   operate as expected, guaranteeing the        full adherence to food safety
+                                                            highest possible uptime.                     regulations.
+to success.
+
+Alsense® intelligent retail hubs offer a
+comprehensive approach to optimal             Alsense
+performance, energy efficiency, and
+operational savings. Empowering you           Less waste.
+with a sixth sense to identify issues         More sense.
+before they occur. Meeting compliance
+requirements and propelling you                             EcoHub                                       ServiceHub
+towards the future of retail.
+                                                            Provides full energy consumption             Equips technicians with
+Achieve optimal results by integrating                      transparency, whilst identifying             maintenance tools across the
+all four service hubs and assigning clear                   irregularities in energy performance.        enterprise, enhancing efficiency
+responsibilities to different stakeholders.                                                              and consistency of settings.
+                                                                                                                                                         9/23
+
+
+
+
+AlarmHub
+Get the basics right
+
+
+AlarmHub supports one of the
+core fundamentals of food retail by
+ensuring critical assets operate as
+expected, guaranteeing the highest
+possible uptime.
+                                        “Alsense® identies my problem      Get a sixth sense with Alsense®          AlarmHub features
+We understand your challenges           stores and where I need to focus   In food retail, ensuring the             • Enterprise-wide capture and
+                                        my attention.”                     reception, prioritization, resolution,     prioritization of alarms.
+• Increasing alarm counts.
+• Critical alarms not being                                                and analysis of alarms is business       • Performance tracking of alarm
+                                        Allie, Service manager             critical. Whether managed                  resolution.
+  acted upon.
+• Noise alarms causing a distraction.                                      internally or through an external        • Identification of outlier stores
+• Unnecessary truck rolls and                                              monitoring partner, a resilient            and assets.
+  associated costs.                                                        and user-friendly platform is            • Notification when action is
+                                                                           imperative. The Alsense® AlarmHub          required according to your
+                                                                           meets this need.                           process needs.
+                                                                                                            10/23
+
+
+
+
+                                               Active Alarm List
+
+AlarmHub                                       “The service center has a real-time view of all active
+                                               alarms from any store, sortable by severity, and viewable
+                                               by the agent’s preference in either list or map view.”
+
+
+
+
+                                               Alarm Management
+                                               “My service agents can manage the alarm directly from
+                                               Alsense®, without the need to log into the System Manager
+                                               remotely, enabling a more efficient, time-saving process.”
+
+
+
+       Allie,
+       Service manager
+
+                                               Alarm Analysis
+“I have a team of five monitoring agents
+per shift providing around-the-clock           “Alarm Analysis enables me to identify alarm trends and
+coverage. Alsense® enables my team to          see which of my stores and in-store assets consistently
+react to alarms and analyse trends to          have the most issues, and the root causes.”
+provide feedback and recommendations to
+the business on introducing initiatives that
+can help improve store efficiency.”
+                                                                                                                                                     11/23
+
+
+
+
+TempHub
+Less food waste,
+increased
+temperature control
+
+
+TempHub reduces food loss, enhances
+temperature quality, and supports full
+adherence to food safety regulations.    “Alsense® ensures the optimum         Get a sixth sense with Alsense®      TempHub features
+                                         temperatures are maintained for all   Securing food safety and reducing    • Comprehensive temperature data
+We understand your challenges            food types, and that I have           food waste are prerequisites for       capture across the enterprise.
+• Reliance on manual temperature         audit-ready food safety reports.”     success in the food retail sector.   • Exception identification based on
+  readings.                                                                    With Alsense® hubs, the entire         specific food types.
+• Data integrity.                        Warren, Store manager                 food safety process can be easily    • Generation and distribution of
+• Benchmark temperature quality.                                               automated, freeing up labor for        daily HACCP reports.
+• Documentation for food safety                                                more value-focused tasks.            • Recognition of exceptions
+  compliance.                                                                                                         affecting data integrity.
+                                                                                                                                          12/23
+
+
+
+
+                                                                  Cabinet temperature report
+                                                                  “Having an easy-to-understand report that shows me the average
+
+
+TempHub
+                                                                  hourly temperatures per cabinet is a great insight provider. Firstly,
+                                                                  it helps to identify whether a cabinet is undergoing too many
+                                                                  defrosts. Secondly, following a defrost, it shows how long it takes
+                                                                  the cabinet to return to normal, and thirdly, whether any cabinets
+                                                                  are being overcooled or undercooled.”
+
+
+
+
+        Allie,                            Helen,                  Temperature Exception Analysis
+        Service manager                   Store manager           “Without Alsense®, it would be impossible for me to investigate
+                                                                  all four hundred stores to see which ones had temperature
+“It is my team’s responsibility   “It is my responsibility        exceptions that required a site visit from a technician. Only
+to deliver cabinet                to review the report and        when we had food loss would we truly know. Alsense® saves me
+temperature reports to            investigate any issues in the   hundreds of hours of labor, and many thousands of dollars in food
+Store Managers daily and          cabinets and take action to     loss prevention.”
+highlight any exemptions.”        prevent food loss.”
+
+
+        Jeffrey,                        Tom,
+        Technical manager               Energy manager
+                                                                  Temperature Quality Index (TQI)
+“The temperature exception        “I will review the TQI and      “TQI enables me to compare all stores in a region over a specified
+report highlights potential       SPV dashboards monthly to       date range so I can see which stores are over/undercooling their
+issues so I can decide if a       identify any stores that are    cabinets, and which cabinets are causing the biggest impact.”
+service call is required.”        unnecessarily over-cooling
+                                  cabinets resulting in energy
+                                  waste.”
+                                                                                                                                                      13/23
+
+
+
+
+ServiceHub
+Optimize asset
+management
+
+
+ServiceHub equips technicians
+with maintenance tools across the
+enterprise, enhancing efficiency and
+consistency of settings.               “When looking after a chain of over   Get a sixth sense with Alsense®       ServiceHub features
+                                       400 stores, routine actions that      With a digital toolkit capable of     • Benchmark crucial setpoints for
+We understand your challenges          used to take the team days to         implementing changes across the         quick identification of deviations.
+• Contractors frequently change        complete, we now do in minutes.”      entire enterprise, your technicians   • Easily accept or revert local
+  settings.                                                                  save significant time during            setting adjustments.
+• Difficulties in preventing changes   Jeffrey, Maintenance manager          routine maintenance activities.       • Make changes in one location
+  in decentralized setups.                                                   Plus, it guarantees the optimum         and replicate them across the
+• Routine changes across multiple                                            setup is maintained to minimize         entire fleet.
+  sites are time-consuming.                                                  the risk of energy waste.             • Establish back-up schedule for
+• Ensuring up-to-date backups to                                                                                     ultimate peace of mind.
+  safeguard against loss.
+                                                                                                                                       14/23
+
+
+
+
+                                                                 Data Explorer
+                                                                 “Having all critical data points for all stores available to track
+
+ServiceHub                                                       trends allows me to select multiple points to find the root cause
+                                                                 of any issue. I’m often surprised by how seemingly identical assets
+                                                                 can perform very differently from one store to the next.”
+                                                                 Jeffrey, Technical manager
+
+
+
+
+                                                                 Setpoint benchmark
+                                                                 “With the assistance of Jeffrey, I’ve been able to assign
+                                                                 benchmark values to the most critical settings in our
+                                                                 Refrigeration and Air Conditioning systems, so that I get notified
+                                                                 when these change. Prior to Alsense®, a technician would
+        Jeffrey,                                                 regularly change these settings without any awareness of the
+        Technical manager                                        impact on energy costs. With the help of Alsense®, I am now back
+                                                                 in control of my energy spend.”
+“Alsense® has enabled me and my team to save countless           Tom, Energy manager
+hours by automating routine tasks and applying them to
+multiple stores at the same time.”
+                                                                 Schedule and setpoint broadcasts
+                                                                 “Even with the simplest of tasks, like changing the operating
+        Tom,                                                     hours of a store, or changing light schedules, when humans are
+        Energy manager                                           involved, mistakes can happen. Even more so, when the action
+                                                                 needs repeating multiple times across many stores. Alsense® has
+“Admittedly, I’m no refrigeration engineer, but with the help    delivered a success rate of over 95% on all schedule and setpoint
+of Alsense®, I can quickly identify when incorrect settings in   broadcasts – saving tens of man-hours every time.”
+the system are causing higher-than-expected consumption          Jeffrey, Technical manager
+compared to historical data or similar store setups.”
+                                                                                                                                                       15/23
+
+
+
+
+EcoHub
+Identify energy
+savings
+
+
+EcoHub provides full energy
+consumption transparency, whilst
+identifying irregularities in energy
+performance.
+
+We understand your challenges
+• Increasing energy costs.             “Although I can’t control the price    Get a sixth sense with Alsense®    EcoHub features
+• Lack of transparency into            our stores pay for energy, I can for   Managing energy should be          • Overview of main and sub-meter
+  sub-meter consumption.               sure help them minimize energy         straightforward. With the right      consumption trends.
+• Realization of energy waste when     waste.”                                tools, meters, and time, you can   • Energy profile display
+  it’s too late.                                                              uncover questions that pave the      (refrigeration, HVAC, lighting, etc.).
+• Inability to show the impact of      Tom, Energy manager                    way for energy-saving solutions.   • Estimation of energy costs
+  energy saving measures.                                                                                          based on consumption.
+                                                                                                                        16/23
+
+
+
+
+                                              Energy consumption
+
+EcoHub                                        “The first step is understanding what our stores are consuming, when
+                                              and how. We have an adequate level of sub-metering in place and so
+                                              Alsense® helps to see the as-is energy picture”
+
+
+
+
+                                              Energy baseline
+                                              ”The Alsense® baseline model has enabled us to compare energy
+                                              consumption against a dynamic baseline, that takes into account
+                                              historical consumption and key temperature variables allowing me to
+                                              accurately determine if my savings are real.”
+
+      Tom,
+      Energy manager
+
+
+“Spending capex on the latest energy
+efficient technologies is not something       Demand Response
+I can do across my four hundred stores. I     “Our Utility Suppliers are working with a consultant to inform me which
+am therefore responsible for monitoring       energy curtailment programmes are available to me, and which offer
+energy consumption across existing stores     the best incentives and lowest risks. The Alsense® demand response
+and trying to find ways in which we can be    feature minimizes the effort of preparing for these events, allowing us
+more energy efficient with what we have,      to maximize the rewards “
+and then drive these initiatives across the
+business to maximize savings.”
+                                                                                                                              17/23
+
+
+
+
+                                                            Alsense
+
+
+
+Digital
+service
+add-ons
+                  AlarmHub                     TempHub                   Secure access                 Access
+                                                                                                     Management
+Fine-tune
+your system
+              SMS alarm notification       HACCP Report Auto             Virtual Private Network    SSO (Single-Sign On)
+              Receive alarm                regeneration                  Connect all sites to the   Users will be federated
+              notifications by SMS         Regenerate and send HACCP     Alsense® cloud via a       against an approved
+              for specific alarm types     reports that contained        secure VPN. This allows    list managed by the
+              ensuring the most critical   curable exceptions for a      for a safe and secure      customer, allowing only
+              alarms are received and      period of 7-days, allowing    two-way communication      authorised users access
+              actioned without delay.      time for curable exceptions   from System manager to     into Alsense® and the
+                                           to be rectified.              cloud.                     System Manager.
+                                                                                     18/23
+
+
+
+
+Digital Tools
+Storeview Web
+
+Full web access and easy overview           • Direct integration with the Alsense®
+Storeview Web (SvW) is a software             platform for a seamless and
+platform that offers a secure and modern      connected user experience
+user interface for full web access to the   • Using industry best practice and
+AK-SM 800A and other selected legacy          technologies for IT security
+front-ends.                                 • Multiple deployment options –
+                                              browser, desktop or mobile
+Storeview Web is built on the same          • Single sign-on and role-based access
+software architecture as our Alsense®         for easy and secure authentication
+cloud services uses common elements         • Constant evolution of features and
+ensuring the same look-n-feel across          enhancements, based on customer
+application. This makes it possible           feedback and usage analytics
+for Storeview Web to benefit from
+common features, and as a user you will
+experience a seamless user experience
+across the two platforms.
+
+
+
+ Learn more >
+                                                                                                                                                 19/23
+
+
+
+
+ManagedHub
+Focus on what you
+do best, and let us
+do the rest
+
+
+ManagedHub provides expert resources
+to keep an eye on your stores and react
+quickly to notify or intervene to prevent
+issues escalating and resulting in food
+loss, energy waste or simply saving you     “Knowing we have 24/7 support      Get a sixth sense with Alsense®     ManagedHub features
+time.                                       from experienced staff who         Alsense® provides the digital       • 24/7/365 alarm monitoring.
+                                            manage thousands of stores every   tools platform that underpins       • Maintenance support (Database
+We understand your challenges               day, across multiple retailers,    our ManagedHub services. Our          backups, restore, firmware
+                                            delivers ‘peace-of-mind’ that we   customers can also have access        upgrades).
+• Lack of available, competent resources.
+                                            are in safe hands.”                to ensure full transparency and     • System Manager access
+• No robust monitoring infrastructure.
+• Need for out-of-hours support.                                               provides a close-loop system when     management.
+                                            David, Store Operations            local action is required.
+• Monitoring technician’s activities.
+                                                                                                                                                    20/23
+
+
+
+
+          Monitoring                                                                  Maintenance
+          Services                                                                    Services
+          Alarm and temperature                                                       Let Danfoss handle the
+          monitoring                                                                  less critical tasks
+
+
+
+
+Danfoss has invested in the alarm      Services offered                     Danfoss resources can help to add an   Services offered
+monitoring infrastructure comprising   • 24/7 or Outside office Hours.      extra level of service to complement   • Regular System Manager backups
+expert agents, call-monitoring         • Alarm call-out.                    what is covered under routine            and restore.
+software, processes and capacity       • Alarm triage.                      maintenance.                           • Remote assistance for ad-hoc
+to handle tens of thousands of         • Work order creation and dispatch                                            System Manager settings changes.
+supermarkets – so you don’t have to.                                                                               • Password lockdown to prevent
+                                                                                                                     unauthorised access.
+                                                                                                                   • Demand Response setup and event
+                                                                                                                     monitoring.
+                                                                                                                                                                                                                                             21/23
+
+
+
+
+Let’s take a look at the infrastructure
+                                                                                                                                                                         Helen,                                Danfoss Managed
+ In-Store gateways                                                                                                                                                       Store manager
+                                                                                   Alsense                                                                                                                     Services
+                                         Transferring data via the internet                                                                                              Allie,
+                                         on Public IP is an option,                                                                                                      Service manager
+                                         although to the most secure
+                                                                                 Environments
+                                                                                                                       Web dashboards
+                                         approach unless HTTPS is                                                                                                        Jeffrey,
+                                         enabled on SM800A series.                                                                                                       Technical manager
+ AK-SM 800            AK-SM 800A
+                                                                                                                                                                                                               For customers that don’t have
+                                                                                                                                                                         Todd,                                 the resources or capability to
+                                                                                                                                                                         Technician                            realize the maximum benefit
+                                                                                          Dev         Test
+                                                                                                                                                                                                               from Alsense®, Danfoss managed
+                                         A VPN is Danfoss’ recommended           Alsense® is hosted on Microsoft         Digital tools                                   Tom,                                  services can help support on
+                                         approach for connecting the             Azure, where Alsense® comprises                                                         Energy manager                        key day-to-day activities so the
+ AK-SC 255              AK-SC 355                                                                                                                                                                              customer can focus on other tass.
+                                         store to the Alsense® cloud.            three environments. Two of these
+                                                                                                                      Alsense® comprises a portfolio of
+                                         Alsense® uses the Microsoft Azure       are used for development and
+                                                                                                                      digital services and tools which           The digital service portfolio
+ Alsense® supports the XML range         VPN solution for a robust and           testing, so are for internal use
+                                                                                                                      will be extended and improved              provides a range of services
+ of Danfoss controllers from the         secure connection.                      only.
+                                                                                                                      over time ensuring our services            that supports the use cases of
+ AK-SC 255 2.173 up to the latest
+                                                                                                                      continue to add maximum value.             multiple stakeholders.
+ versions.
+
+                                                                                               PROD
+                                                                                 The third environment is for
+                                                                                 Production, and this is accessible
+ Business Continuity                                                             for customers. Updates to                   API                                                        3rd party system
+                                     Alsense                       Alsense       Production are typically made
+ To protect against downtime                                                                                                                For customers that have their               For customers that use existing
+                                    Availability                  Availability   every 4-6 weeks offering both user                         own tools and service partners,                                                    Alarm
+ or loss of data resulting                                                       and backend improvements.                                                                              service providers, Alsense® can
+ from an unforeseen outage,           zone 1                        zone 2                                                                  Alsense® can provide a range of             provide key data (e.g. alarms) for     monitoring
+ Danfoss can offer a range                                                                                                                  structured data at the required             use ingesting into their existing
+ of business continuity and                                                                                                                 frequency, enabling the customer            systems and provide Alsense®
+                                                    Alsense
+ disaster recovery services to                                                                                                              to collect and process data in              digital services to enhance their
+                                                   Availability                                                                             their in-house systems                                                             Technical
+ meet customer needs.                                                                                                                                                                   service delivery.
+                                                     zone 3                                                             Digital tools                                                                                          support services
+                                                                                                                                                                                            22/23
+
+
+
+
+Value Roadmap
+What could this mean to you?
+          Alsense® helps you...   by...                                                   when implementing...                          which could mean...
+                                                                                          Customer self-service   Danfoss can support   Based on Danfoss customer data
+
+
+
+                                  • reduce ‘noise’ alarms and alerts.                                                                   • €325 per store/month saved from non- standard
+                                  • reduce service call-outs.                                                                             call-outs per month.
+          reduce operating cost   • making setting changes once and                                                                     • 390 hours saved per year across a chain of 430
+                                    deploying across multiple sites.                                                                      stores using the Broadcast feature.
+
+
+                                  • maximizing uptime of your business-critical assets.                                                 • 30-minute notification if a System Manager goes
+          improve asset           • ensuring a consistent configuration in the System                                                     offline providing peace-of-mind.
+          performance               Manager, estate-wide.                                                                               • 26 settings in every System Manager are monitored
+                                  • identifying critical setting deviations.                                                              to trigger inconsistency alerts.
+
+
+VALUE
+                                  • preventing or reacting quickly to critical alarms.
+DRIVERS   reduce food waste       • traceability of all alarm actions from inception to
+                                                                                                                                        • €650 on average per store/month in
+                                                                                                                                          food waste prevention.
+                                    resolution.
+
+
+                                                                                                                                        • >5% energy reduction potential in refrigeration
+                                  • establishing benchmark values for critical data
+                                                                                                                                          requiring no capex investment.
+          reduce energy             points and being alerted of deviations.
+                                                                                                                                        • €1,635 per store /year potential from demand
+          consumption and cost    • identifying quickly and acting on problem sites.
+                                                                                                                                          response through curtailment and incentives
+                                  • systematic energy curtailment actions.
+                                                                                                                                          (based on local tariff rate).
+
+
+                                  • Automatic generation of daily food safety reports.                                                  • Up to 3 years of food safety reports
+          improve food
+                                  • Identification of reports that contain exceptions,                                                    accessible on-demand (more if required).
+          safety compliance         with option to regenerate.                                                                          • Audit-ready reports stored in PDF format.
+                                                                                                                                                                                                                                                                                                     23/23
+
+
+
+
+Ready to get started?
+To find out more about how Alsense® can help you increase efficiency and
+achieve operational savings in food retail, reach out to us.                                                                                            Learn more about Danfoss Digital Services
+       Contact us here
+
+
+
+
+                                                                                                                                                             Alsense® Food Retail                                                         Storeview web
+
+
+
+
+Any information, including, but not limited to information on selection of product, its application or use, product design, weight, dimensions, capacity or any other technical data in product manuals, catalogues descriptions, advertisements, etc. and whether made available in writing, orally,
+electronically, online or via download, shall be considered informative, and is only binding if and to the extent, explicit reference is made in a quotation or order confirmation. Danfoss cannot accept any responsibility for possible errors in catalogues, brochures, videos and other material. Danfoss
+reserves the right to alter its products without notice. This also applies to products ordered but not delivered provided that such alterations can be made without changes to form, fit or function of the product. All trademarks in this material are property of Danfoss A/S or Danfoss group
+companies. Danfoss and the Danfoss logo are trademarks of Danfoss A/S. All rights reserved.
+
+AD501638525468en-000201                                                                                                                                                                                                                   © Copyright Danfoss | Produced by Studio Signum | 2026.02
+

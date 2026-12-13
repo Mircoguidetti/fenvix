@@ -1,0 +1,167 @@
+URL: https://www.mercatoelettrico.org/Portals/0/Documents/it-IT/20250101DTF04rev10ME.pdf
+Scaricata: 2026-12-13 21:39 UTC
+HTTP: 200 application/pdf 
+---
+                                     Disposizione tecnica di funzionamento
+                                                                                   Pagina 1 di 5
+                                                n. 04 rev. 10 ME
+
+
+
+
+              Disposizione tecnica di funzionamento n. 04 rev. 10 ME
+(ai sensi dell’Articolo 4 del Testo Integrato della Disciplina del mercato elettrico, approvato con
+decreto del Ministro delle Attività Produttive 19 dicembre 2003 e ss.mm.ii)
+
+
+
+
+Titolo              Presentazione, adeguamento, ripartizione e restituzione
+                                       delle garanzie
+
+
+
+
+Riferimenti       Articolo 100, commi 100.3 e 100.4, Articolo 101, commi 101.9 e 101.10 del
+normativi         Testo Integrato della Disciplina del mercato elettrico
+
+
+
+
+                                   Pubblicata il 31 dicembre 2024
+                                                    Disposizione tecnica di funzionamento
+                                                                                                                        Pagina 2 di 5
+                                                               n. 04 rev. 10 ME
+
+
+
+Sommario
+1.   PREMESSA ............................................................................................................................... 3
+2.   PRESENTAZIONE DEL DEPOSITO ......................................................................................... 3
+3.   RIPARTIZIONE DELLE GARANZIE .......................................................................................... 3
+4.   RESTITUZIONE DELLE GARANZIE ......................................................................................... 5
+                                       Disposizione tecnica di funzionamento
+                                                                                        Pagina 3 di 5
+                                                  n. 04 rev. 10 ME
+
+
+
+
+1. PREMESSA
+
+L’Articolo 100, comma 100.3, della Disciplina ME prevede che in alternativa o cumulativamente
+alle garanzie prestate nella forma di fideiussione, gli operatori possono prestare garanzie nella
+forma di deposito infruttifero in contante da versare sul conto corrente bancario tenuto dal GME
+presso l’istituto tesoriere secondo le modalità definite nelle DTF. Gli operatori PA presentano
+garanzie esclusivamente nella forma di deposito infruttifero in contante da versare sul conto
+correte bancario tenuto dal GME presso l’istituto tesoriere di cui all’Articolo 99 della Disciplina ME
+secondo le modalità previste in DTF.
+L’Articolo 100, comma 100.4, della Disciplina ME prevede che l’operatore procede alla ripartizione
+dell’importo delle garanzie finanziarie presentate, nella forma di fideiussioni, ovvero nella forma di
+deposito infruttifero, secondo le modalità definite nelle DTF.
+
+L’Articolo 101, commi 101.9 e 101.10, della Disciplina ME prevedono che l’operatore può in ogni
+momento richiedere la restituzione, rispettivamente, delle fideiussioni ovvero del deposito
+infruttifero prestati come garanzia e che l’accettazione di tale richiesta sia subordinata alla positiva
+verifica da parte del GME sugli importi per i quali l’operatore richiedente risulti essere debitore.
+Inoltre, tali disposizioni prevedono che, qualora la verifica della richiesta di detta restituzione abbia
+esito positivo, la modifica dell’ammontare garantito avrà validità immediata ai fini delle verifiche di
+congruità ed il GME procederà alla restituzione della garanzia secondo le modalità previste in DTF.
+Nel caso di modifica in aumento del deposito, l’operatore versa, secondo le modalità previste in
+DTF, la relativa somma sul conto bancario tenuto dal GME presso l’istituto tesoriere.
+
+
+2. PRESENTAZIONE DEL DEPOSITO
+
+La presentazione ovvero la modifica in aumento del deposito dovrà essere effettuata dall’operatore
+mediante SEPA Credit Transfer con Priority o procedure equivalenti dal conto corrente le cui
+coordinate bancarie sono state previamente comunicate al GME ai sensi dell’Articolo 17, comma
+17.2 della Disciplina ME secondo le modalità individuate nella DTF 8 ME.
+
+
+3. RIPARTIZIONE DELLE GARANZIE
+
+L’operatore che abbia prestato garanzie al GME, sia nella forma di fideiussioni, che nella forma del
+deposito infruttifero dovrà procedere ai sensi dell’Articolo 100, comma 100.4, della Disciplina ME a
+ripartire gli importi delle medesime garanzie sui diversi mercati/piattaforme sui quali può ovvero
+intende operare, presentando al GME una dichiarazione, resa dal legale rappresentante, ovvero
+da altro soggetto munito dei necessari poteri, corredata dal documento d’identità dello stesso e
+                                        Disposizione tecnica di funzionamento
+                                                                                           Pagina 4 di 5
+                                                   n. 04 rev. 10 ME
+
+
+
+redatta in conformità al modello pubblicato sul sito Internet del GME. In tale dichiarazione
+l’operatore, a seconda della tipologia di garanzia prestata (fideiussione o deposito infruttifero),
+nonché del modello di fideiussione presentato, dovrà indicare l’ammontare della garanzia che
+intende destinare alla copertura della regolazione delle partite economiche che sorgono su:
+      a)    i mercati in netting 1;
+      b)    MPEG;
+      c)    MTE; 2
+      d)    MT-GAS 3;
+      e)    PCE 4.
+In mancanza di tale dichiarazione, l’importo delle garanzie verrà interamente destinato dal GME
+alla copertura delle partite economiche che sorgono sui mercati in netting.
+
+Le dichiarazioni possono essere ripresentate in qualsiasi momento qualora l’operatore voglia
+modificare la ripartizione dell’ammontare garantito a copertura delle diverse partite economiche.
+Salvo quanto previsto in caso di dichiarazioni che comportino una riduzione dell’ammontare
+precedentemente destinato, le dichiarazioni, ai fini della verifica di congruità delle offerte hanno
+valore entro il secondo giorno lavorativo successivo a quello di ricezione delle stesse da parte del
+GME, oppure dalla data specificata dall’operatore nella predetta dichiarazione, sempre che tale
+data sia successiva al secondo giorno lavorativo successivo a quello di ricezione da parte del GME
+di detta dichiarazione.
+
+
+
+Qualora la dichiarazione comporti una riduzione dell’ammontare precedentemente destinato a
+copertura delle partite economiche che possono sorgere sulla PCE, sul ME ovvero sul MGAS, il
+GME accoglierà la richiesta, previa verifica che gli importi sulla PCE, sul ME ovvero sul MGAS per
+i quali l’operatore richiedente risulti essere esposto siano adeguatamente garantiti, e la stessa, a
+seguito di verifica positiva, avrà immediata decorrenza ai fini delle verifiche di congruità.
+
+
+
+
+1
+  Qualora l’operatore sia ammesso anche al MGAS, la quota parte indicata in corrispondenza dei mercati in
+netting sarà automaticamente estesa anche alla copertura delle partite economiche che sorgono sui mercati
+in netting del MGAS.
+2
+  La destinazione della garanzia sul MTE è possibile solo qualora l’operatore abbia presentato garanzie sotto
+forma di deposito infruttifero ovvero sotto forma di fideiussione senza scadenza.
+3
+  La destinazione della garanzia sul MT-GAS è possibile solo qualora l’operatore del MGAS abbia presentato
+garanzie sotto forma di deposito infruttifero ovvero sotto forma di fideiussione senza scadenza.
+4
+  Qualora l’operatore sia ammesso anche alla PCE.
+                                       Disposizione tecnica di funzionamento
+                                                                                        Pagina 5 di 5
+                                                  n. 04 rev. 10 ME
+
+
+
+4. RESTITUZIONE DELLE GARANZIE
+
+Ai sensi dell’Articolo 101, commi 101.9 e 101.10 della Disciplina ME, l’operatore può in ogni
+momento richiedere:
+• la restituzione delle fideiussioni presentate ai sensi dell’Articolo 100, comma 100.1 della
+   Disciplina ME;
+• la restituzione, anche parziale, della somma depositata ai sensi dell’Articolo 100, comma 100.3
+   della Disciplina ME.
+
+
+L’accettazione di tali richieste è subordinata alla positiva verifica da parte del GME sugli importi per
+i quali l’operatore richiedente risulti essere debitore. Qualora la verifica abbia esito positivo, la
+modifica dell’ammontare garantito avrà validità immediata ai fini delle verifiche di congruità e il
+GME:
+• in caso di fideiussione, comunica all’operatore l’immediata decorrenza delle modifiche richieste
+   e richiede all’istituto tesoriere di provvedere alla restituzione della stessa all’indirizzo riportato
+   nel testo della fideiussione o alternativamente ai riferimenti indicati dall’operatore nella richiesta
+   di restituzione;
+• in caso di deposito infruttifero, provvede alla restituzione dello stesso accreditando tramite
+   SEPA Credit Transfer Urgente/Priority la somma sul conto corrente bancario indicato
+   dall’operatore ai sensi dell’Articolo 17, comma 17.2 della Disciplina ME secondo le modalità di
+   cui al precedente paragrafo 2.
+

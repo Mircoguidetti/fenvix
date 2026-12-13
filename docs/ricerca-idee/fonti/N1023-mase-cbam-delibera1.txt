@@ -1,0 +1,344 @@
+URL: https://www.ets.minambiente.it/Content/download/m_amte.MASE.CBAM_REGISTRO_DELIBERE_R_.0000001.25-05-2026.pdf
+Scaricata: 2026-12-13 21:41 UTC
+HTTP: 200 application/pdf 
+---
+                   m_amte.MASE.CBAM Registro Delibere.R.0000001.25-05-2026
+
+
+
+
+                                                Comitato ETS
+  Autorità nazionale competente per l’attuazione del meccanismo di adeguamento del carbonio
+                                     alle frontiere (CBAM)
+
+                                                   Sezione 2
+
+Deliberazione n. 1/2026 – CBAM
+RILASCIO QUALIFICA DI DICHIARANTE CBAM AUTORIZZATO
+
+
+Visto il regolamento (UE) 2023/956 del Parlamento Europeo e del Consiglio del 10/5/2023 che
+istituisce un meccanismo di adeguamento del carbonio alle frontiere (c.d. CBAM), come
+modificato dal regolamento (UE) 2025/2083 per quanto riguarda la semplificazione e il
+rafforzamento del medesimo meccanismo, ed in particolare:
+     - l’articolo 3, punto 15) che definisce “importatore”: la persona che presenta una dichiarazione
+         doganale di immissione in libera pratica di merci o un conto di appuramento ai sensi dell'articolo 175,
+         paragrafo 5, del regolamento delegato (UE) 2015/2446, a proprio nome e per proprio conto o, se la
+         dichiarazione doganale è presentata da un rappresentante doganale indiretto in conformità dell'articolo 18
+         del regolamento (UE) n. 952/2013, la persona per conto della quale tale dichiarazione è presentata;"”;
+     - l’articolo 4 secondo il quale “Le merci sono importate nel territorio doganale dell'Unione unicamente
+         da un dichiarante CBAM autorizzato”;
+     - l’articolo 5 che prescrive, al paragrafo 1: “Prima di importare le merci nel territorio doganale
+         dell'Unione, un importatore stabilito in uno Stato membro chiede la qualifica di dichiarante CBAM
+         autorizzato («domanda di autorizzazione»)”; al paragrafo 1bis: “Un rappresentante doganale
+         indiretto ottiene la qualifica di dichiarante CBAM autorizzato prima di importare le merci nel territorio
+         doganale dell'Unione.”; al paragrafo 3: “La domanda di autorizzazione è trasmessa attraverso il
+         registro CBAM istituito in conformità dell'articolo 14.”; eil paragrafo 5 in cui vengono dettagliate
+         le informazioni da fornire all’atto della domanda di autorizzazione;
+
+Visto altresì l’articolo 17 del citato regolamento UE 2023/956, paragrafi 1, 2, 4 e 5, il quale
+stabilisce i criteri per la concessione della qualifica di dichiarante CBAM autorizzato;
+
+Visto il regolamento d’esecuzione (UE) 2025/486 della Commissione “recante modalità di
+applicazione del regolamento (UE) 2023/956 del Parlamento europeo e del Consiglio per quanto riguarda le
+condizioni e le procedure relative alla qualifica di dichiarante CBAM autorizzato”;
+
+Visto il regolamento di esecuzione (UE) 2024/3210 della Commissione “recante modalità di
+applicazione del regolamento (UE) 2023/956 del Parlamento europeo e del Consiglio per quanto riguarda il
+registro CBAM”;
+
+Visto l’articolo 4 decreto legislativo n. 47/2020, comma 1, come modificato dal decreto legislativo
+147/2024, ed in particolare il comma 2 bis, che individua nel Comitato ETS l’Autorità Nazionale
+Competente per l’attuazione del regolamento (UE) 2023/956, con attribuzione delle relative
+funzioni alla "Sezione 2;
+
+Visto l’articolo 4, comma 6, del decreto legislativo n. 47/20, come modificato dal decreto
+legislativo 147/2024, secondo il quale la preliminare attività istruttoria, ai fini della stesura degli
+atti deliberativi del Comitato, è di competenza del Ministero dell'ambiente e della sicurezza
+energetica; a tal fine è istituita, presso la Direzione generale competente, un'apposita Segreteria
+tecnica.
+
+Visto il decreto ministeriale del 12/1/2024 n. 17, recante “Individuazione e definizione dei compiti degli
+Uffici di livello dirigenziale non generale del Ministero dell’ambiente e della sicurezza energetica” ed in
+particolare l’articolo 16 relativo alle competenze assegnate alla Direzione generale mercati e
+infrastrutture energetiche
+
+Visto il decreto del Ministro dell’Ambiente e della Sicurezza Energetica 4 novembre 2024, n. 385
+recante le “Modalità di funzionamento del Comitato ETS e della Segreteria Tecnica”, pubblicato sulla
+Gazzetta Ufficiale della Repubblica Italiana, Serie Generale n. 17 del 22 gennaio 2025;
+
+Visto il Decreto di nomina del Ministro dell’Ambiente e della Sicurezza Energetica n. 56 del 26
+febbraio 2026 dei componenti del Comitato ETS e della Segreteria Tecnica con competenze in
+materia di Meccanismo di adeguamento del carbonio alle frontiere (CBAM) ammesso alla
+registrazione della Corte dei Conti il 09/04/2026 n. 770;
+
+Viste le domande presentate attraverso il Registro CBAM dagli importatori e/o rappresentanti
+doganali indiretti;
+
+Viste l’integrazione della documentazione fornita a seguito di richiesta dell’Autorità Nazionale
+Competente;
+
+Considerati gli esiti della consultazione di cui all'articolo 17 paragrafo2, del Regolamento UE
+2023/956 e agli articoli 11 e seguenti del regolamento UE 2025/486 espletata presso gli altri Stati
+Membri con riferimento ai soggetti richiedenti con codice EORI IT00983810052, EORI
+IT00629440322, EORI IT01427010697, EORI IT10730100152, EORI IT00721120152, EORI
+IT00738110550, EORI IT02613130992, EORI IT04295800983, EORI IT00226350163;
+
+Vista la L. 241/90 e successive modifiche ed integrazioni recante “Nuove norme in materia di
+procedimento amministrativo e di diritto di accesso ai documenti amministrativi”;
+
+Accertato che, all’esito dell’istruttoria espletata dalla Segreteria Tecnica, sulla base della
+documentazione presentata, le domande di autorizzazione riferite ai soggetti indicati nell’allegato
+1 contengono gli elementi previsti dall’articolo 5 del regolamento (UE) 2023/956 e soddisfano i
+requisiti di cui all’articolo 17 del medesimo regolamento e del regolamento di esecuzione (UE)
+2025/486;
+
+Visti lo schema di deliberazione e la relativa relazione illustrativa proposti dalla Segreteria tecnica
+al Comitato in data 18 maggio 2026.
+
+                         Il Comitato ETS, nella seduta del 20 maggio 2026.
+
+                                             DELIBERA
+
+
+
+                                               Articolo 1
+
+1. Ai sensi degli articoli 5 e 17 del regolamento (UE) 2023/956, è concessa la qualifica di
+   dichiarante CBAM autorizzato ai soggetti indicati nell’allegato 1, con effetto a decorrere dalla
+   data di registrazione del presente provvedimento nel Registro CBAM di cui all’art 14 del
+   medesimo regolamento.
+
+
+
+                                                                                                              2
+2. Fatto salvo quanto previsto dall’articolo 2 bis, paragrafi 1 e 2 del regolamento (UE) 2023/956,
+   la registrazione di cui al comma 1 comporta l’obbligo di rispettare tutte le disposizioni previste
+   dal citato regolamento e dai relativi atti di esecuzione e delegati.
+
+
+
+                                             Articolo 2
+
+1. Il presente provvedimento è notificato ai richiedenti nel Registro CBAM di cui all’art 14
+   regolamento (UE) 2023/956.
+
+2. La presente delibera è pubblicata sul sito web del Ministero dell’Ambiente e della sicurezza
+   energetica e sul Portale ETS CBAM
+
+
+
+
+                                                                     IL PRESIDENTE
+
+                                                                     Ing. Mauro Mallone
+
+
+
+                                                              Mallone
+                                                              Mauro
+                                                              21.05.2026
+                                                              10:58:15
+                                                              UTC
+
+
+
+
+                                                                                                        3
+Allegato 1
+
+ CODICE EORI     RAGIONE SOCIALE
+ IT00983810052   ALPLAST S.R.L.
+ IT00831410154   BARCO SRL
+ IT03619311206   GAP CHEMICAL ITALIA SRLS
+ IT00171570245   STEFANI S.P.A.
+ IT00304890114   SER.NAV S.R.L. SERVIZI PER LA NAVIGAZIONE IN SIGLA SER.NAV S
+ IT01720400348   ZEC S.P.A.
+ IT01272990357   TERMOMECCANICA G.L. SRL
+ IT08529190152   KILTON SRL
+ IT05386150964   RONCONI S.P.A. CON SOCIO UNICO
+ IT00770590966   FAIRE
+ IT04214570659   SAL.MAR. S.R.L.
+ IT02683970236   MUNARI SRL
+ IT03032320248   BIALETTI INDUSTRIE S.P.A.
+ IT08135380965   INTERNATIONAL ALLUMINIUM COMPANY S.R.L.
+ IT00668140130   STAMPERIA CARCANO GIUSEPPE - SOCIETA' PER AZIONI
+ IT12147570159   A.D. TUBI INOSSIDABILI SPA
+ IT03563360175   LUMENFLON S.P.A.
+
+
+
+
+                                                                                4
+IT00217630169   GIUSEPPE & FRATELLI BONAITI S.R.L.
+IT00629440322   FINCANTIERI S.P.A.
+IT06642460155   NMB ITALIA S.R.L.
+IT09391140960   V.S.E. WIRE SRL
+IT00957910284   IVG COLBACHINI SPA
+IT01893120368   USCO SPA
+IT10227100152   TESMEC SPA
+IT01849290133   DEWALT INDUSTRIAL TOOLS S.P.A. CON SOCIO UNICO
+IT01427010697   I.M.M. HYDRAULICS S.P.A. IN SIGLA " I.M.M. S.P.A."
+IT04232250961   TEKNOMEGA S.R.L.
+IT01742290214   WATTS INDUSTRIES ITALIA SRL
+IT03622030611   ENERGY SOIL SRL
+IT04390850263   OM SIDERURGICA S.R.L.
+IT02494990100   SIDERARCO SPA
+IT01494460338   DVG AUTOMATION S.P.A.
+IT02241630165   AZOTAL S.P.A.
+IT00819130154   MASIDEF SRL
+IT01962750400   NAV-SYSTEM S.P.A.
+IT04147770988   FONDERMAT INDUSTRY SRL
+IT00756200325   FURLANI SPEDIZIONI E AUTOTRASPORTI SRL UNICO SOCIO
+
+
+
+                                                                     5
+IT03996910240   IWIRD SRL
+IT00956400410   RIVACOLD S.R.L.
+IT00639710102   WILHELMSEN SHIPS SERVICE S.P.A.
+IT04395400718   ERI S.R.L.
+IT03329160166   METAL GROUP 2008 SRL
+IT12207360012   COMSET S.R.L.
+IT01222200113   CONTREPAIR SRL
+IT00832950018   CUKI COFRESCO S.R.L.
+IT05162630874   ENERKLIMA SRL
+IT04824270963   GROUP SIX S.R.L.
+IT00177030996   I.L. INDUSTRIA DI LEIVI SRL
+
+IT02902690425   JKP ITALIA S.R.L.
+IT00180700650   LA DORIA SPA
+IT03534600162   LEONIX FASTENERS S.R.L.
+IT06828440963   MARTERNERI S.P.A.
+IT07835100962   MODO CUSTOMS SERVICES SRL A SOCIO UNICO
+IT01606570032   PHIFER EUROPE SRL
+IT01786910982   SABAF S.P.A.
+IT01822060271   TECNOSTRUTTURE SOCIETA' A RESPONSABILITA' LIMITATA
+IT01458580097   TRENCH ITALIA S.R.L.
+
+
+
+                                                                     6
+IT01939710263   TUBIMEC S.R.L. CON UNICO SOCIO
+IT01436140485   V. BABATO E C. SRL
+IT00951890896   AGRINDUSTRIA AMBIENTALE SRL
+IT05207091009   ARCHI.GIA S.R.L.
+IT00601250202   CISAPLAST S.P.A.
+IT03610660171   EB REBOSIO SRL
+IT02947570301   EFFIND S.R.L.
+IT02098830660   HCA S.R.L.
+IT03111240986   IDEAL CLIMA SRL
+IT04281470163   MBAU TECH SRL
+IT00091920801   NUOVA ELETTROMECCANICA SUD SPA
+IT00181270224   O.M.P. PICCINELLI S.R.L.
+IT10730100152   OPTOTEC SOCIETA' PER AZIONI O BREVEMENTE " OPT SPA "
+IT03452161205   PHOENIX SRL
+IT02894780655   RINALDI GROUP SPA SB
+IT02486650241   RO.ON. S.R.L.
+IT00781970439   S.E.M. SOCIETA' ELETTRODISTRIBUZIONE MARCHE S.R.L.
+IT03057190138   SIMON BUILDING S.R.L.
+IT02312140136   SOTAR S.R.L.
+IT00643660160   SVELT - S.P.A.
+
+
+
+
+                                                                       7
+IT02181590445   T&C INTERNATIONAL SRL
+IT01263300137   TENAX S.P.A.
+IT00275680288   UNICKA S.R.L.
+IT01802310183   VALVOINOX S.P.A.
+IT01508990056   WAY ASSAUTO SRL
+IT07623810723   ZAMMITEK S.R.L.
+IT00869570960   ARTAFAST S.R.L.
+IT01910110038   TRAVI E PROFILATI DI PALLANZENO S.P.A.
+IT02712821202   VS FLUID S.R.L.
+IT00721120152   BOSSARD ITALIA S.R.L.
+IT00660270778   B&B SYSTEMS SRL
+IT03238380962   NIDEC ASI S.P.A.
+IT02470320249   FARESIN FORMWORK S.P.A. UNIPERSONALE
+IT01471700029   S.C.A.I. - STAMPAGGIO - SRL
+IT02583260415   TVS S.P.A.
+IT01544220690   APTAR ITALIA SPA
+IT04193840156   VOESTALPINE BOHLER WELDING ITALIA S.R.L.
+IT07248411212   ENTALPIA M G S.R.L.
+IT01343880306   FRIULSIDER S.P.A.
+IT13195530152   FOUNDRY ECOCER S.R.L.
+
+
+
+
+                                                           8
+IT06070621005   JAGUAR LAND ROVER ITALIA SPA
+IT03503080610   EFFEZETA SYSTEM S.R.L.
+IT01686480201   CHIOR MECCANICA S.R.L.
+IT05860300150   INTALS SPA
+IT09150840156   K.C. ANTINCENDI S.R.L.
+IT00086110160   INOX-VITI DI CATTINORI BRUNO & C. S.N.C.
+IT01676650672   ECO.TEL.S.R.L.
+IT08265270010   DELTA PRESSE S.R.L.
+IT02029200975   CASTAGNOLI VITERIE S.R.L.
+IT03340080757   RUGGERI SERVICE S.P.A
+IT01951550472   VEZZANIGAS S.R.L. UNIPERSONALE
+IT01834600833   PLASTITALIA S.P.A
+IT09321470966   BETA UTENSILI SOCIETA' PER AZIONI O IN FORMA ABBREVIATA BETA
+IT02754710800   SCALI S.R.L.
+IT03665190363   DIERRE S.P.A.
+IT02647040233   RPS SPA
+IT02048760124   METALLURGICA MARCORA S.P.A.
+IT00705130987   CODAF SRL
+IT00859800146   VALLAND S.P.A.
+IT00558130241   FRANKLIN ELECTRIC S.R.L.
+
+
+
+
+                                                                               9
+IT04653910168   LURO INOX S.R.L.
+IT05165450015   BUORA D.P.U. S.R.L.
+IT00738110550   FAURECIA EMISSIONS CONTROL TECHNOLOGIES ITALY SRL
+IT02613130992   RONLY ITALY SRL
+IT02419050139   C.R.O. SRL
+IT01407790359   SAG TUBI SPA A SOCIO UNICO
+IT04295800983   ALUGLOBALBRO S.R.L.
+IT04234700989   J.P. PLUS SRL
+IT08609671212   SUPER PLASTIK S.R.L. UNIPERSONALE
+IT13742331005   TSK SRL
+IT09041920969   DISOTEC S.R.L.
+IT02096470238   FERROLI S.P.A.
+IT12304930154   CECCATO ARIA COMPRESSA S.R.L.
+IT00285030177   METRA - METALLURGICA TRAFILATI ALLUMINIO S.P.A.
+IT00792170961   MKF MOLLIFICIO SRL
+IT12797700965   BUNKER S.R.L.
+IT00296660178   VIRGILIO CENA E FIGLI S.P.A. ED IN ALTERNATIVA ABBREVIATA IN
+IT04109080137   STEEL SERVICE SRL
+IT02343920308   ROLLING CENTER SPA UNIPERSONALE
+IT03573480245   CONSORZIO THREE TRADING 2009
+
+
+
+
+                                                                               10
+IT00754800159   DHL GLOBAL FORWARDING (ITALY) SPA
+IT00226350163   FARMOL S.P.A.
+IT07211330159   PIRELLI TYRE SPA
+IT03148211208   ENERGY TECHNOLOGY S.R.L.
+IT06723920960   TOORA CASTING SPA
+IT04388370753   DEGHI SOCIETA' PER AZIONI
+IT11599230155   PIEMME BROKER SRL
+IT01211170319   K.F.L. EST S.R.L.
+IT02472441209   ALDO MACCAFERRI
+IT01779170487   SALERI AFTERMARKET S.P.A.
+IT05956630965   METINVEST TRAMETAL SPA
+IT00799590153   ACCIAITUBI SPA
+IT01600900698   ANGELO DE CESARIS S.P.A.
+IT07525101213   TECNOBELL S.R.L.
+IT00168400307   FABER INDUSTRIE S.P.A.
+IT02159300595   ICO S.R.L.
+IT02478160696   DI NICOLA INFINAM S.R.L.
+
+
+
+
+                                                    11
+

@@ -1,0 +1,323 @@
+URL: https://cbamguide.com/sectors/steel/calculation/
+Scaricata: 2026-12-13 21:43 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+CBAM Steel Calculation 2026: BF-BOF vs EAF Embedded Emissions | CBAM Guide
+CBAM Guide
+Independent reference on Regulation (EU) 2023/956
+CN code
+Look up
+EN
+DE
+FR
+IT
+PL
+ES
+More
+日本語
+한국어
+繁體中文
+简体中文
+Tiếng Việt
+Bahasa Indonesia
+ไทย
+Türkçe
+Menu
+Learn
+Compliance
+Importers
+Exporters
+Sectors
+Countries
+Software
+News
+Tools
+cbamguide.com
+›
+Sectors
+›
+How to Calculate Embedded Emissions for CBAM Steel: BF-BOF v…
+Sectors
+How to Calculate Embedded Emissions for CBAM Steel: BF-BOF vs EAF
+Calculate CBAM embedded emissions for steel imports in 2026: default values, the 1.364 BF-BOF and 0.066 scrap-EAF billet benchmarks and the net cost per tonne.
+cbamguide.com editorial
+·
+Updated
+21 November 2026
+·
+Regulation (EU) 2023/956
+·
+13 min read
+Page contents
+CBAM steel calculation determines the certificate obligation for every EU importer of steel goods, and the production route is the main driver of direct emissions.
+The benchmark table of Implementing Regulation (EU) 2025/2620 shows the scale: for semi-finished steel the default benchmark is 1.364 tCO₂e per tonne on the blast furnace route (BF-BOF) and 0.066 on the scrap-based electric arc furnace route (EAF), about 21 to 1. Benchmarks are deductions, not emission factors, and this site uses them only to illustrate the gap between the routes.
+Understanding which emissions figure you declare, a verified actual value or the Annex I default value, and which benchmark is deducted from it, is the single most consequential step in managing CBAM steel compliance from January 1, 2026 onward.
+The full
+EU CBAM guide
+sets out the certificate framework that governs these calculations. This article details the step-by-step method for quantifying embedded emissions in steel imports, comparing BF-BOF and EAF routes, applying official benchmark values, and understanding when actual emissions data reduces your financial obligation.
+What Are Embedded Emissions in CBAM Steel Calculations?
+Embedded emissions for CBAM steel are the direct CO₂ emissions released during steel production, measured in tonnes of CO₂ equivalent per tonne of the CBAM good imported (Article 3(22)), covering only direct process and fuel combustion emissions at the production installation.
+Steel is listed in Annex II of Regulation (EU) 2023/956, which means indirect emissions from electricity consumption are excluded from the CBAM calculation. Only direct emissions count.
+This contrasts with cement and fertilizers, where electricity-related indirect emissions are also priced. For steel, coke combustion in the blast furnace, oxygen lancing in the basic oxygen furnace, and the electric arc itself constitute the relevant emission boundary.
+The Commission's iron and steel sector guidance (Guidance No 5d), one of the
+ten guidance documents published on August 14, 2026
+for the definitive period, confirms this boundary: generally only direct emissions count for steel goods, with sintered ore as the exception where electricity-related indirect emissions must also be calculated.
+The guidance organises the sector into six aggregated goods categories: sintered ore, ferro-alloys, pig iron, direct reduced iron (DRI), crude steel, and iron or steel products.
+Free service
+Need help with CBAM? Tell us what you need
+A verifier, a consultant, a declarant service, software, training or someone to collect your supplier data: we pass your request to one to three providers that fit, and they contact you directly.
+Free for you
+One to three providers that fit
+No mailing list
+What do you need?
+Pick one or more
+A verifier
+A pre-verification check
+A consultant
+A declarant service
+Software
+Supplier data collection
+Emissions calculation
+Training
+Not sure yet
+Step-by-Step CBAM Steel Calculation
+The 4-step process for calculating CBAM embedded emissions for steel imports is outlined below.
+Step 1: Classify the Production Route
+The production route matters in two ways: it drives the installation's actual emissions, and it selects the CBAM benchmark used for the free allocation adjustment. The 3 carbon steel routes in the benchmark table of Implementing Regulation (EU) 2025/2620 are listed below, each with the route letter printed there.
+BF-BOF (Blast Furnace, Basic Oxygen Furnace), route (C):
+Crude steel made from blast furnace pig iron.
+Scrap-EAF (Electric Arc Furnace, scrap-based), route (E):
+Crude steel melted from recycled scrap.
+DRI-EAF (Direct Reduced Iron, Electric Arc Furnace), route (D):
+Crude steel made from direct reduced iron.
+Who identifies the route depends on the data path. With actual values, the operator reports the route of the installation in its emissions report and the verifier checks it.
+With default values, the importer classifies nothing: point 5.1 of the Annex to IR (EU) 2025/2620 requires the route indicated in the country's row of Annex I to IR (EU) 2025/2621.
+The tables of China, India and Türkiye, like most others, indicate route (C) for every carbon steel code. Only six tables indicate scrap/EAF: Azerbaijan, Myanmar, North Macedonia, the Philippines, Thailand and Uzbekistan.
+The calculation applies to every shipment under the steel CN codes of Annex I: Chapter 72 with its exceptions, 13 headings of Chapter 73 and CN 2601 12 00. Key codes include 7206, 7207, 7208 through 7212, 7213 through 7217, and 7301 through 7311.
+Step 2: Select Actual Emissions or CBAM Default Values
+Two emission data sources exist for CBAM steel declarations. Actual emissions are determined with the monitoring methodology in Implementing Regulation (EU) 2025/2547 and verified by an accredited verifier under Implementing Regulation (EU) 2025/2546.
+Default values from Implementing Regulation (EU) 2025/2621, as replaced by IR (EU) 2026/1740, apply when actual emissions are not verifiable or not provided. They are set per country of origin and CN code.
+The table below shows the default values for semi-finished steel and hot-rolled flat products from four origins, with the route printed in Annex I and the Column B benchmark that route selects.
+Origin
+Default, semi-finished steel, CN 7207 11 14 and 7207 12 10 (tCO₂e/t)
+Default, hot-rolled flat, CN 7208 (tCO₂e/t)
+Annex I route
+Column B benchmark, CN 7207 / CN 7208
+China
+3.169
+3.187
+(C) BF/BOF
+1.364 / 1.370
+India
+4.270
+4.280
+(C) BF/BOF
+1.364 / 1.370
+Türkiye
+2.310
+2.428
+(C) BF/BOF
+1.364 / 1.370
+North Macedonia
+1.530
+1.530
+(E) scrap/EAF
+0.066 / 0.072
+A default value and a benchmark are different quantities. The default is the emissions figure declared, and the benchmark sets the deduction in Step 4. China's slab default of 3.169 tCO₂e/t is more than twice its 1.364 benchmark, so a Chinese producer whose verified emissions are below the country default has a direct financial incentive to provide them.
+Default values carry a mark-up under Implementing Regulation (EU) 2025/2621: 10% on the total-emissions default in 2026, rising to 20% in 2027 and 30% from 2028 onward. Actual emissions do not carry this mark-up. The mark-up is added before the deduction, so it is charged at the full certificate price.
+Step 3: Apply the Embedded Emissions Formula
+Specific embedded emissions (SEE) are calculated using the formula below.
+The SEE calculation for direct emissions uses this structure:
+SEE = (Direct process emissions + Direct fuel combustion emissions attributed to the good) ÷ tonnes of that good produced
+For a BF-BOF facility that attributes 1,200,000 tCO₂ of monitored direct emissions to 600,000 tonnes of a good in a calendar-year reporting period (illustrative figures, not a default value):
+SEE = 1,200,000 ÷ 600,000 =
+2.0 tCO₂/t
+Precursor emissions flow through via mass-balance allocation. Hot-rolled coil (CN 7208) used as a precursor for cold-rolled products or coated steel carries its embedded emissions forward into the downstream product declaration. Importers receiving downstream steel products must account for the precursor's SEE, not re-calculate from raw material.
+Step 4: Calculate the Gross CBAM Obligation
+Once the specific embedded emissions figure is confirmed, the gross CBAM cost per tonne, the cost before the free allocation adjustment, is:
+Gross CBAM cost = SEE × CBAM certificate price
+The certificates actually surrendered are fewer, because the free allocation adjustment (SEFA) is deducted first:
+Certificates per tonne = max[0; SEE minus SEFA minus carbon price term], where SEFA = CBAM factor × cross-sectoral correction factor × CBAM benchmark
+The CBAM factor is the share of free allocation retained, 97.5% in 2026 (Article 10a(1a) of Directive 2003/87/EC), and the cross-sectoral correction factor is 100% for 2026 to 2030. At the official Q3 2026 certificate price of €82.32/tCO₂e, three default-value imports give the results below.
+Origin, good and CN code
+SEE: default plus 10% mark-up (tCO₂e/t)
+Gross Cost @ €82.32/tCO₂e
+SEFA: 0.975 × benchmark 1.364
+Net Cost in 2026
+India, billets, CN 7207 11 14
+4.697
+€386.66/t
+1.3299
+€277.18/t
+China, slab, CN 7207 12 10
+3.4859
+€286.96/t
+1.3299
+€177.48/t
+Türkiye, billets, CN 7207 11 14
+2.541
+€209.18/t
+1.3299
+€99.70/t
+The 2026 net cost is 48% to 72% of gross in these rows, not 2.5%. Only a good whose emissions equal its benchmark pays for 2.5% of them in 2026. Every tonne of CO₂e above the benchmark, the mark-up included, is charged in full.
+The cost keeps rising: for Turkish billets it is €189.38 per tonne for 2030 imports at the same price, when the CBAM factor is 51.5% and the mark-up 30%, on today's benchmark, which may be updated for goods imported from 2027 (recital 10 of IR (EU) 2025/2620). Compliance planning must account for the 2029–2030 free allocation cliff, not just 2026 obligations.
+Worked Example from the Commission's Steel Guidance
+The Commission's iron and steel sector guidance (Guidance No 5d of August 14, 2026) shows how these steps combine into a certificate obligation.
+In the guidance's worked example, a hypothetical import of 100 tonnes of stainless steel pipes in 2027 triggers the surrender of 95.9 CBAM certificates after the free-allocation adjustment, before any deduction for a foreign carbon price.
+That is just under one certificate per tonne of imported pipe. EUROMETAL, the European steel distributors federation, digested the sector guide on August 19, 2026; the package as a whole has
+drawn criticism for its 430-page volume
+, but the example remains the Commission's own illustration of the definitive-period arithmetic that importers of finished steel goods now face.
+The CBAM newsletter
+Certificate price alerts and the regulatory changes that matter. Get weekly updates on what happens regarding anything CBAM-related. No spam, unsubscribe anytime.
+Get alerts
+We store only your email address for these alerts.
+Privacy policy
+What Is the CBAM Certificate Obligation for Steel Importers?
+The CBAM certificate obligation is the financial step that follows the emissions calculation. For a full explanation of
+how embedded emissions are calculated
+across all CBAM sectors, including the interaction between actual and default values, see the dedicated compliance reference.
+Steel importers who are authorized declarants surrender certificates once a year, by September 30, for the preceding year's imports. The first CBAM declaration covering calendar year 2026 is due September 30, 2027.
+Certificate sales begin February 1, 2027, priced at the quarterly average EU ETS auction price for 2026 imports (Article 21(1a)) and at the weekly average for imports from 2027 onward (Article 21(1)).
+From 2027, importers must also hold certificates at the end of each quarter that correspond to at least 50% of the embedded emissions in goods imported since the start of the calendar year.
+Those emissions are determined on default values without the mark-up or on the previous year's surrendered certificates, with the free allocation adjustment taken into account (Article 22(2)). No quarterly holding applies to 2026 imports.
+How BF-BOF and EAF Differ in CBAM Calculation
+The core difference between BF-BOF and EAF in CBAM calculation lies in the emission source and measurement boundary. For BF-BOF, the dominant CO₂ source is the coke used in the blast furnace, with secondary contributions from limestone calcination in the BOF and fuel combustion in auxiliary processes.
+For scrap-EAF, the direct sources are electrode consumption and auxiliary fuel, with no blast furnace chemistry. The scrap/EAF default benchmarks of 0.066 to 0.072 tCO₂e per tonne give the order of magnitude.
+The
+CBAM steel sector guide
+covers the full range of CN codes and trade data relevant to EU importers.
+The practical implication for importers depends on the data path. On default values, a billet from India (CN 7207 11 14, default 4.270 tCO₂e/t) costs €277.18 per tonne for 2026 imports at €82.32/tCO₂e and a billet from Türkiye (default 2.310) costs €99.70, whichever furnace made it.
+The default value and the route both come from the country table. On actual values, the mill's own emissions replace the default, and an EAF mill pays on its real figure. That is why verified data is the most financially critical input for scrap-based producers.
+Scrap content lowers actual emissions; it does not change the benchmark on default values. A facility blending pig iron and scrap captures the benefit of its scrap share only in verified actual emissions. The benchmark also works in the opposite direction to what many expect.
+It is deducted, so the scrap/EAF value of 0.066 tCO₂e/t for billets gives a far smaller deduction than the BF/BOF value of 1.364. For a 10,000-tonne import position in 2026, the route (C) deduction is 13,299 tCO₂e and the route (E) deduction is 643.5 tCO₂e.
+Supplementary Reference: CBAM Steel Calculation FAQs
+Does scrap input reduce embedded emissions in CBAM declarations?
+Scrap carries zero embedded emissions as an input: ferrous scrap (heading 7204) is not a CBAM good, so it brings no precursor emissions into the steel made from it. A BF-BOF facility that charges 20% scrap into the basic oxygen furnace lowers its measured direct emissions per tonne, and this reduction is captured when actual emissions from verified monitoring are used. Default values do not adjust for the scrap rate of a mill. They are fixed per country of origin and CN code, together with the production route that selects the benchmark.
+What happens if a steel exporter does not provide actual emissions data?
+The country-specific default value from Implementing Regulation (EU) 2025/2621, as replaced by IR (EU) 2026/1740, applies with its mark-up: 10% on the total-emissions default in 2026. Where a country has no row for the code, the value of the "Other Countries and Territories" table applies. For Chinese slab (CN 7207 12 10), the default of 3.169 tCO₂e/t plus the 10% mark-up gives a declared SEE of 3.4859 tCO₂e/t. After the deduction of 0.975 × 1.364 = 1.3299, the importer surrenders 2.1560 certificates per tonne. That costs €177.48 per tonne at the official Q3 2026 price of €82.32/tCO₂e, against €286.96 before the free allocation adjustment.
+The financial incentive to provide verified data is the gap between 3.4859 and the mill's verified emissions, priced at the certificate price and adjusted for the different benchmark basis of the actual path. It grows as the default mark-up steps up to 20% in 2027 and 30% from 2028.
+Is DRI-EAF calculated differently from scrap-EAF under CBAM?
+The benchmark table prints separate values for the two routes. For hot-rolled flat products (CN 7208), Column B gives 0.481 tCO₂e/t for DRI/EAF, route (D), and 0.072 tCO₂e/t for scrap/EAF, route (E). For semi-finished steel the values are 0.475 and 0.066. The higher DRI-EAF values reflect natural gas consumption in the direct reduction shaft furnace, which does not occur in purely scrap-based EAF routes. No country table in Annex I indicates route (D), so a DRI-EAF mill is recognised as such only on actual values. When hydrogen DRI (green steel) replaces natural gas DRI, actual emissions approach 0.0–0.1 tCO₂/t.
+Are CBAM embedded emissions calculated on gross or net steel production?
+The calculation uses
+net production output
+, meaning the weight of the CBAM good actually produced at the installation in the reporting period, after accounting for in-process losses, so specific embedded emissions are per tonne of the good, not per tonne of crude steel. Importing declarations reference the tonne weight of the CBAM good as imported, not the total facility production. For complex goods such as pipes (CN 7303–7307) or structural sections (CN 7308), the embedded emissions of the upstream precursor steel carry through to the finished product declaration via mass-balance allocation rules.
+Do EU importers or exporters calculate CBAM embedded emissions?
+The calculation responsibility rests with the EU authorized declarant (the EU importer), who submits the CBAM declaration by September 30, 2027 for calendar year 2026. However, the embedded emissions data itself must come from the non-EU producer's installation. In practice, this means non-EU steel exporters must generate and have verified the actual emissions data at the production installation level, then communicate this to their EU buyers. Exporters that do not provide verified data force their EU importer partners to use the country default, which typically results in a higher CBAM cost and a price disadvantage for that exporter relative to lower-emission competitors.
+Can carbon costs paid in the country of production reduce CBAM obligations?
+Article 9 of Regulation (EU) 2023/956 allows a reduction for a carbon price effectively paid in the country of production, net of any rebate or compensation. Implementing Regulation (EU) 2026/2498 sets the rules from January 1, 2026, and South Korea's K-ETS is listed in its Annex II. ICAP reports that Korean steel keeps 100% free allocation in K-ETS Phase 4 (2026 to 2030), and Türkiye's emissions trading pilot also runs with 100% free allocation. Where default values are used, Article 9(4) allows a reduction only by reference to Commission default carbon prices, none of which had been published as of November 21, 2026. Importers should plan 2026 costs without more than a small Article 9 reduction.
+BF-BOF vs EAF: Which Production Route Faces Lower CBAM Costs?
+Scrap-EAF production faces lower CBAM costs where it is declared on verified actual values, because its direct emissions are far below a blast furnace's and every tonne of CO₂e above the deduction is charged at the full certificate price. On default values the route does not help. Turkish bars and billets are assigned the Türkiye default of 2.310 tCO₂e/t and route (C), and cost €99.70 per tonne for 2026 imports at €82.32/tCO₂e whatever furnace produced them. The scrap/EAF benchmark of 0.072 tCO₂e/t for CN 7208 is about 19 times lower than the BF/BOF benchmark of 1.370 tCO₂e/t, but a lower benchmark is a smaller deduction, not a lower cost.
+For detailed production-route profiles, visit
+BF-BOF steel and CBAM
+and
+EAF scrap steel and CBAM
+.
+Should importers use CBAM default values or request actual emissions from suppliers?
+Actual emissions data, calculated under Implementing Regulation (EU) 2025/2547 and verified under IR (EU) 2025/2546, produces a lower declared SEE than the marked-up country default for most steel producers. The financial case is already material for 2026: the mark-up alone adds €19.02 per tonne to Turkish billets and €26.09 per tonne to Chinese slab at €82.32/tCO₂e, and every further tonne of CO₂e between the default and the mill's real emissions is charged in full. The actual path deducts the Column A benchmark plus the free allocation embedded in precursors, not Column B, so importers should model both paths.
+From 2027, when the default mark-up reaches 20% and certificate sales begin, the argument for verified actual emissions strengthens further. The de minimis threshold is 50 tonnes of net mass per importer and calendar year across all CBAM goods (Article 2a). Importers at or below it are exempt from the declaration obligation and declare the exemption in the customs declaration.
+For the full CBAM compliance workflow, including default value tables by product and country, see
+CBAM default values
+. EU importers managing multiple CBAM-covered goods should also review
+CBAM compliance for steel importers
+for the authorization timeline and quarterly holding requirement details.
+Free service
+Need help with CBAM? Tell us what you need
+A verifier, a consultant, a declarant service, software, training or someone to collect your supplier data: we pass your request to one to three providers that fit, and they contact you directly.
+Free for you
+One to three providers that fit
+No mailing list
+What do you need?
+Pick one or more
+A verifier
+A pre-verification check
+A consultant
+A declarant service
+Software
+Supplier data collection
+Emissions calculation
+Training
+Not sure yet
+Data sources: Regulation (EU) 2023/956 · Regulation (EU) 2025/2083 (Omnibus) · IR 2025/2621 · EU ETS data via EEX. Not legal advice.
+Page contents
+What Are Embedded Emissions in CBAM Steel Calculations?
+Step-by-Step CBAM Steel Calculation
+What Is the CBAM Certificate Obligation for Steel Importers?
+How BF-BOF and EAF Differ in CBAM Calculation
+Supplementary Reference: CBAM Steel Calculation FAQs
+CBAM certificate price
+Q3 2026
+certificate price
+€
+82.32
+per tCO₂ · published
+5 October 2026
+Full price tracker + history
+Free tools
+Cost calculator
+CN code lookup
+Price tracker
+Related articles
+Sectors
+CBAM Aluminium 2026: Direct Emissions Only, PFCs, and the Indirect Loophole
+Sectors
+CBAM Cement 2026: Default Values, Process Emissions and What It Costs
+Sectors
+CBAM Electricity: The 5 Criteria for Using Actual Emissions Instead of Defaults
+Sectors
+CBAM Fertilizers 2026: Ammonia, Urea, N₂O, and How to Calculate
+CBAM help
+Need CBAM help? Tell us what you need. It's free
+A verifier, a consultant, a declarant service, software or someone to collect your supplier data: we pass your request to one to three providers that fit. Free for you.
+Find a provider
+CBAM Guide
+Free EU CBAM compliance resource for importers and exporters.
+Not legal advice. Data sourced from EU Commission, EEX, IR 2025/2621.
+CBAM newsletter
+Certificate price alerts and the regulatory changes that matter. Get weekly updates on what happens regarding anything CBAM-related. No spam, unsubscribe anytime.
+Get alerts
+We store only your email address for these alerts.
+Privacy policy
+Learn
+What is CBAM
+CBAM regulation
+CBAM timeline
+Omnibus 2025
+UK CBAM 2027
+Compliance
+Certificates
+Embedded emissions
+Default values
+Registry
+Declaration
+Audience
+EU importers
+Non-EU exporters
+All countries
+All sectors
+Find a provider
+CBAM verifier
+Pre-verification
+CBAM consultant
+Declarant service
+CBAM software
+Supplier data collection
+CBAM training
+Emissions calculation
+Tools
+Cost calculator
+CN code lookup
+Price tracker
+Supplier data request
+Deadline tracker
+Data explorer
+Templates & checklists
+Site
+About
+Contact
+Privacy
+CBAM Guide is a free, independent editorial resource.
+It is not part of the European Union, the European Commission or any customs authority, and nothing on it is legal advice.
+© 2026 cbamguide.com · Not legal advice · Data from EU Commission, EEX, IR 2025/2621
+EN
+DE

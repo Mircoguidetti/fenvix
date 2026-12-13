@@ -1,0 +1,197 @@
+URL: https://refindustry.com/news/sprouts-farmer-s-market-integrated-axiom-cloud-s-early-leak-detection-eld-model/
+Scaricata: 2026-12-13 21:40 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Sprouts Farmer’s Market integrated Axiom Cloud’s Early Leak Detection (ELD) Model - Refindustry
+Refrigeration
+Tech Hub
+News
+Insights
+Events
+Companies
+Cases
+News
+Insights
+Events
+Companies
+Cases
+Topics
+CO₂
+Ammonia
+Commercial Refrigeration
+Industrial Refrigeration
+Data Centers
+Heat Pumps
+Cold Chain
+All topics
+Magazine special editions
+Language
+EN · English
+ES · Spanish
+IT · Italian
+DE · German
+FR · French
+Search
+×
+EN
+EN
+English
+ES
+Spanish
+IT
+Italian
+DE
+German
+FR
+French
+Subscribe free
+Sign in
+Esta página solo está disponible en inglés.
+Ir a la portada en español
+×
+Questa pagina è disponibile solo in inglese.
+Home page in italiano
+×
+Diese Seite ist nur auf Englisch verfügbar.
+Zur deutschen Startseite
+×
+Cette page est disponible uniquement en anglais.
+Aller à la page d'accueil en français
+×
+Home
+›
+News
+›
+Sprouts Farmer’s Market integrated Axiom Cloud’s Early Leak Detection (ELD) Model
+Sprouts Farmer’s Market integrated Axiom Cloud’s Early Leak Detection (ELD) Model
+July 7, 2024
+Sprouts Farmer’s Market integrated Axiom Cloud’s Early Leak Detection (ELD) Model into operations, observing the performance of its real-time AI-driven software against the chain’s current sensor-based leak detection method.
+In a real-world deployment scenario at 115 Sprouts stores across California, Axiom’s ELD Module outperformed the industry-standard maintenance service (“the Alternative”) in a head-to-head test from April to December 2023.
+Results and Benefits for Sprouts’ Bottom Line
+Over those first nine months of operation, Axiom identified 21 leaks that the Alternative solution missed completely. For the 11 leaks that both companies identified, Axiom flagged leaks 47 days earlier, on average.
+Moreover, Axiom’s early detection capabilities potentially saved Sprouts from losing over 5,500 additional pounds of refrigerant, highlighting how its superior performance has significant cost-saving benefits.
+Axiom’s technology could enable Sprouts to save an estimated 11,071 lbs/yr of refrigerant, 7,397 lbs of which could have been prevented over the course of a year. Assuming a 24% baseline for leaks, that’s a 40% decrease in leaks in their California stores with Axiom vs. a 14% decrease with the Alternative solution.
+Axiom caught 11 of the 14 leaks caught by the Alternative solution (79%)
+Note: 2 of 3 “alternative solution only” leaks were caught AFTER receiver levels had already flatlined at 0%.
+The Alternative solution entirely missed 21 of the 32 leaks that Axiom caught (66%)
+For leaks caught by both Axiom and alternative solution, Axiom caught them 47 days earlier on average
+Axiom Cloud’s Early Leak Detection module has emerged as a vital tool for the grocery industry in addressing the challenges posed by refrigerant leaks. By combining advanced AI-driven technology with real-time monitoring and early detection capabilities, Axiom offers grocers a sustainable and cost-effective solution to mitigate environmental impact and safeguard operational efficiency. As the grocery industry continues to prioritize sustainability and cost optimization, Axiom’s ELD module stands out against the more common sensor-based alternatives as a more effective solution.
+Commercial Refrigeration
+Digital & AI
+Refrigerants
+North America
+Copied
+Get the daily refrigeration briefing
+One email a day. Trusted by 3,700+ RACHP professionals in 100+ countries.
+Name and surname
+Email
+Subscribe free
+Website
+By subscribing you create a free Refindustry account and agree to receive our daily briefing. You agree to our
+Terms of Service
+and
+Privacy Policy
+.
+No spam. Unsubscribe anytime.
+More on Commercial Refrigeration
+All on Commercial Refrigeration →
+News
+Commercial Refrigeration
+Daikin Wins Four Energy Conservation Awards in Japan, Including R290 Showcase
+Daikin will exhibit all four entries at ENEX2027, including a phased office retrofit that earned ZEB Ready certification.
+Today
+Commercial Refrigeration
+SYCLEF formalizes partnership with UNICOOL in Romania
+UNICOOL retains its operational autonomy and gains access to SYCLEF’s network to grow its refrigeration business in Romania.
+8 Dec 2026
+Commercial Refrigeration
+Walter Roller expands FHV/T air cooler range and upgrades SV evaporator
+Finer capacity increments enable more precise unit selection, while a standard stainless steel louvre improves corrosion resistance.
+3 Dec 2026
+Commercial Refrigeration
+SYCLEF expands refrigeration operations in Spain with SystemFrost
+SystemFrost brings industrial heat pump expertise, proprietary remote monitoring technology and a presence in the Canary Islands to SYCLEF Iberia.
+1 Dec 2026
+Commercial Refrigeration
+Tecumseh to Open New Compressor Manufacturing Facility in China
+The 30,000-square-meter site will produce AL and AXION compressors for food retail and food service and house engineering and laboratory operations.
+27 Nov 2026
+Commercial Refrigeration
+EIA calls for investment in resilient supermarket refrigeration
+Two retailers reported payback periods of about 4 to 10 years for natural refrigerant systems, but upfront costs remain a barrier.
+27 Nov 2026
+Insights
+Tech Guide
+Making commercial refrigeration compressors work smarter
+Fitting a variable speed drive to fixed-speed commercial refrigeration compressors saves energy and wear, and the retrofit takes about a day of preparation with no stop in cooling.
+Stefano Ghidella · 8 Dec 2026
+Article
+Refrigeration under attack: what operators still can’t see
+When a case starts to warm, is it a fault or an attack? How to judge with evidence that does not come from the compromised controller, and what to check in the first hour and after restore.
+Amir Samoiloff · 4 Dec 2026
+Tech Guide
+Using CFD to Improve Commercial Walk In Freezer Design
+Mechanical design decisions that can improve cooling coverage, reduce fan energy and avoid costly field modifications
+Ramez Naguib · 18 Nov 2026
+Everything on Commercial Refrigeration: 1,358 articles, 2 case studies, 102 insights
+→
+Most read this month
+All news →
+1
+Midea Introduces R290 Air Conditioning Technology with 40% Less Refrigerant
+2
+Daikin Introduces Mini VRV 5 Replacement Technology for R-410A Systems
+3
+ABB to Acquire EC Fan Maker Ziehl-Abegg for $2.65 Billion
+4
+Mitsubishi Electric Launches Compact R290 Heat Pump for UK New Homes
+5
+Absorption cooling prototype converts data center waste heat into cooling
+6
+Haier Renames Hungarian HVAC Business and Plans Heat Pump Production in 2027
+Refindustry
+Reach 350,000 RACHP professionals
+Banners, sponsored articles, case studies and webinars.
+See the media kit →
+Sections
+News
+Insights
+Events
+Companies
+Magazine
+Topics
+Authors
+For companies
+Advertise
+Event partners
+Add your company
+Refindustry
+About us
+Editorial policy
+Contacts
+Terms of Service
+Privacy Policy
+Follow
+LinkedIn
+LinkedIn Newsletter
+Facebook
+YouTube
+Newsletter
+Refindustry is published by Business Marketing OÜ, Estonia.
+Cookie settings
+We use cookies
+We use essential cookies to make the site work. With your permission, we also use analytics to understand how the site is used. You can change this anytime.
+Reject all
+Customize
+Accept all
+Cookie preferences
+Strictly necessary
+Always on
+Required for the site to work: login sessions, form protection, and remembering your cookie choice.
+Analytics
+Google Analytics, so we can see which content is read and improve the site.
+Marketing
+Not currently used. Reserved for future advertising or retargeting tools.
+Reject all
+Save preferences
+Ask Refindustry

@@ -1,0 +1,241 @@
+URL: https://www.ess-news.com/?p=6558
+Scaricata: 2026-12-13 21:42 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Operational issues hit returns in one in five battery storage projects, report finds - Energy Storage
+Advertisement
+Search for
+News & Analysis
+Projects & Applications
+Distributed
+Grid-scale
+Offgrid
+Revenue streams
+Second-life batteries
+Markets
+Policy
+Supply chain
+Tenders
+Industry
+Finance
+Manufacturing
+Recycling
+Technologies
+Flow batteries
+R&D
+Sodium-ion batteries
+Products & Services
+Fire risk and safety
+Products
+Software
+Products & Services
+Software
+Fire risk and safety
+Products
+Magazine
+Global Events
+More
+Sponsored Content
+Press Releases
+Opinion & Analysis
+About Us
+Advertise
+Products & Services
+Software
+Fire risk and safety
+Products
+Terms & Conditions
+Privacy Policy
+Legal notice
+© pv magazine 2026
+Search for
+Search
+Newsletter
+News & Analysis
+Projects & Applications
+Distributed
+Grid-scale
+Offgrid
+Revenue streams
+Second-life batteries
+Markets
+Policy
+Supply chain
+Tenders
+Industry
+Finance
+Manufacturing
+Recycling
+Technologies
+Flow batteries
+R&D
+Sodium-ion batteries
+Products & Services
+Fire risk and safety
+Products
+Software
+Products & Services
+Software
+Fire risk and safety
+Products
+Magazine
+Global Events
+More
+Sponsored Content
+Press Releases
+Opinion & Analysis
+About Us
+Advertise
+Products & Services
+Software
+Fire risk and safety
+Products
+Advertisement
+Advertisement
+Software
+Operational issues hit returns in one in five battery storage projects, report finds
+A recent report from battery intelligence firm Accure reveals that while most battery energy storage systems (BESS) operate reliably, nearly 19% of projects experience reduced returns due to technical issues and unplanned downtime.
+By
+Marija Maisch
+Oct 07, 2025
+Grid-scale
+Projects & Applications
+Revenue streams
+Software
+Technologies
+Image: Arevon
+BESS are fast becoming central to the global energy transition, but the sector still faces significant operational and financial risks that are reshaping how assets are deployed and managed at scale. As a result, real-world performance insights are becoming critical for investors, developers, and operators alike.
+The 2025 ACCURE Energy Storage System Health & Performance Report, released last month, offers what is described as the first large-scale analysis of operational BESS data. While the majority of systems are performing reliably, the report finds the industry still has significant room for improvement.
+Drawing on data from more than 100 grid-scale systems  – each with over 10 MWh of capacity  – the report analyzes a total of 18 GWh of operating battery storage assets globally. Time-series evaluations were conducted over the period from June 1 to September 1, 2025.
+Key findings
+The report found that 19% of BESS hardware components triggered operational issues that directly impacted revenue. These included automatic shutdowns (tripped events) to prevent damage, recurring safety alerts, and and rack- or module-level imbalances, which reduce usable capacity and potentially accelerate battery degradation.
+Best-in-class systems achieved round-trip efficiencies (RTE) above 88%, representing over a third of the systems studied. By contrast, RTEs below 85% indicate optimization opportunities, while anything under 83% at the beginning of life raises immediate red flags. According to Accure, even small efficiency losses of 1–2% can translate into millions of dollars in lost lifetime revenue.
+Most BESS projects oversized their systems by 15–25% to buffer against degradation and ensure performance. Smaller sites (<50 MWh) often exceeded that, sometimes reaching 30–35%, while larger facilities generally averaged around 20%. The report notes that oversizing below 10% offers insufficient protection, whereas anything above 30% risks stranding capital in underutilized assets.
+Only 83% of projects met or exceeded their nameplate capacity during Site Acceptance Testing (SAT), highlighting the critical need for best practices and independent oversight early in the design, procurement, and commissioning phases to ensure vendors are held accountable to agreed specifications.
+Commissioning delays are a common challenge in battery energy storage projects, with typical setbacks ranging from one to two months—and in some cases, stretching to eight months or more. These delays not only defer revenue generation and increase project costs, but can also impact battery health due to prolonged idling or incomplete system checks. In turn, they risk undermining investor confidence and straining relationships with offtakers relying on timely project delivery.
+Delays in BESS projects are rarely due to technical issues alone. Common drivers include permitting bottlenecks and supply chain disruptions that delay the delivery of critical components like switchgear or transformers, stalling commissioning. Workforce shortages or contractor constraints also contribute, with inexperienced staff occasionally making errors that set projects back. Additionally, lengthy negotiations around warranties, performance guarantees, or testing protocols can further delay commercial operation date sign-off.
+The report also finds that battery state of charge (SoC) estimation errors of ±15% are common in lithium iron phosphate (LFP) systems, with outliners above ±40%, but projects that use advanced analytics can reduce these errors to ±2%, unlocking greater trading flexibility and improved returns, according to Accure.
+Finally, the report found that 20% of battery energy storage systems collect only low-quality data, undermining long-term reliability and asset value. It emphasized that both the frequency of data logging and the method of transmission significantly impact accuracy – lower-resolution data can distort key performance metrics, obscure early signs of faults, and delay critical maintenance interventions.
+“Investors and operators deserve better than guesswork. Independent analytics turn hidden faults into actionable insights  – protecting revenues and building long-term confidence in storage,” said Accure CEO Kai-Philipp Kairies. “This report arms asset owners, operators, and investors with the insights they need to adopt best practices and technology, identify risks early, optimize operations, and hold vendors accountable.”
+Written by
+Marija Maisch
+Marija has years of experience in a news agency environment and writing for print and online publications. She took over as the editor of pv magazine Australia in 2018 and helped establish its online presence over a two-year period.
+View author posts
+This content is protected by copyright and may not be reused. If you want to cooperate with us and would like to reuse some of our content, please contact:
+editors@pv-magazine.com
+.
+Advertisement
+Advertisement
+PV MAGAZINE
+Out now: Winter Issue
+Best and brightest
+The new issue of pv magazine Global is out now!
+Available in print and digital – get your copy today!
+VISIT WEBSHOP
+IN PERSON EVENT
+Battery Business & Development Forum 2027
+April 6-7, 2027
+Connect with Europe’s energy storage leaders at the Battery Business & Development Forum 2026 Frankfurt and gain insights into evolving business models, financing strategies, and market trends.
+Hotel Meliá Frankfurt City | Frankfurt am Main, Germany
+REGISTER NOW
+Popular Posts
+View article
+Grid-scale
+Terra One, Mirai Power, Greentech, and Aukera secure major slices of Germany’s 12.4 GW battery grid allocation
+6.45 GW is now public, leaving some nearly 5.95 GW still to be revealed.
+Tristan Rayner
+Dec 09, 2026
+View article
+Projects & Applications
+UK residential batteries are on a charge
+Monthly records continue to tumble for UK small-scale battery installations. Leading distributors, manufacturers and utilities all expect further growth for a segment that may finally be taking flight, amid volatile energy prices, planned government policy support and a growing range of products.
+Matthew Lynas
+Dec 08, 2026
+View article
+Markets
+Philippines adopts first energy storage rules, eyes 65 GWh by 2030
+The new rules eliminate double transmission charges, enable revenue stacking and restrict grid operator participation in commercial ancillary services markets.
+Vincent Shaw
+Dec 08, 2026
+View article
+Manufacturing
+South Korean battery maker ships first US-made LFP storage system
+Samsung SDI has started shipping its first US-made lithium iron phosphate (LFP) energy storage system from its Indiana joint venture with Stellantis, giving the South Korean battery maker US production of both LFP and nickel-based storage batteries.
+Brian Publicover
+Dec 03, 2026
+Newsletter
+Get the latest news about energy storage in your inbox
+Sign up to our daily free newsletter below by entering your email
+Email
+(Required)
+Sign Up
+Advertisement
+Advertisement
+Related articles
+View article
+Industry
+Why India’s C&I sector is slow to embrace battery storage
+Battery storage economics vary considerably from one facility to another in India, unlike rooftop solar, where payback periods of three to five years are well understood.
+Rahul Das, AVP – Business Development, Oorjan Cleantech
+Jul 13, 2026
+1
+View article
+Flow batteries
+Energy security push highlights need for long-duration storage
+Energy storage is essential to ensuring grid stability as demand grows for intermittent renewables, like solar PV. Different options are gaining traction, supported by international standards.
+Adrian Pennington
+Jun 09, 2026
+View article
+Policy
+EU approves 45 GW energy storage target in bid to reduce gas exposure
+Tripartite agreement puts new energy storage obligations on 22 member states, while renewable and energy storage developers commit to robust deployment pipeline, and multinational investors prepare to assign more capital to segment. More funds for EU manufacturing anticipated plus significant C&I segment expansion.
+Matthew Lynas
+Jun 29, 2026
+View article
+Technologies
+Lithium-ion bankability may be holding back long-duration storage
+Financing and market structures favor established lithium-ion battery energy storage systems (BESS), potentially limiting investment in alternative technologies better suited to storing electricity for eight hours or longer, according to analysts discussing US procurement and grid planning.
+Michael Puttré
+Nov 02, 2026
+View article
+Press releases
+GIGA Storage advances 350 MW / 1.4 GWh Albatross project in Lower Saxony to construction-ready stage
+Project Albatross near Neuenkirchen will connect directly to Amprion’s 380 kV transmission network. It marks GIGA Storage’s first utility-scale battery storage project in Germany.
+GIGA STORAGE
+Oct 02, 2026
+View article
+Policy
+Global Battery Alliance launches Battery Passport pilots
+The Global Battery Alliance (GBA) has just launched the second wave of its Battery Passport pilots, which includes 11 pilot consortia. This second wave will establish the Minimum Viable Product of the GBA Battery Passport with a product-level ESG (Environment, Social, Governance) score.
+Carrie Hampel
+Jun 21, 2024
+Advertisement
+Advertisement
+Back to top
+Newsletter
+Get the latest news about energy storage in your inbox
+Sign up to our daily free newsletter below by entering your email
+Email
+(Required)
+Sign Up
+News & Analysis
+Projects & Applications
+Markets
+Industry
+Technologies
+Products & Services
+Helpful Links
+Advertise
+The Team
+About us
+Advertise with us
+Terms & Conditions
+Privacy Policy
+Legal notice
+© pv magazine 2026
+Back to top
+This website uses cookies to anonymously count visitor numbers.
+View our privacy policy.
+x
+The cookie settings on this website are set to "allow cookies" to give you the best browsing experience possible. If you continue to use this website without changing your cookie settings or you click "Accept" below then you are consenting to this.
+Close

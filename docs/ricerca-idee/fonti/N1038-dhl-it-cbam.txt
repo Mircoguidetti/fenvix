@@ -1,0 +1,4 @@
+URL: https://www.dhl.com/it-it/home/global-forwarding/ultime-notizie-e-webinar/carbon-border-adjustment-mechanism-cbam.html
+Scaricata: 2026-12-13 21:43 UTC
+HTTP: 000 curl: (92) HTTP/2 stream 1 was not closed cleanly: INTERNAL_ERROR (err 2)
+---

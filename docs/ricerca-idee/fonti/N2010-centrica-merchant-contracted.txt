@@ -1,0 +1,252 @@
+URL: https://centricaenergy.com/insights-cases/merchant-vs-contracted-bess-revenues-which-model-suits-investors-best/
+Scaricata: 2026-12-13 21:38 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Merchant vs Contracted BESS Revenues: Which Model Suits Investors Best?
+Skip to main content
+Trading
+Go back
+Power
+Gas
+LNG
+Want to stay updated?
+Linkedin
+Services
+Go back
+PPAs & CPPAs
+Go back
+Power Purchase Agreements
+Corporate Power Purchase Agreements
+Corporate PPAs (Italian)
+Power Purchase Agreements (Italian)
+Want to stay updated?
+Linkedin
+Optimisation & Flexibility
+Go back
+Battery Energy Storage System
+Heat & Power
+Kraftvarmeværker
+Renewable Flexibility
+Want to stay updated?
+Linkedin
+Biomethane
+Go back
+Biomethane for Consumers
+Biomethane for Producers
+Want to stay updated?
+Linkedin
+Certificates
+Go back
+Power Certificates
+Gas Certificates
+Want to stay updated?
+Linkedin
+Want to stay updated?
+Linkedin
+Career
+Go back
+Vacancies
+Why join us
+Meet Our Energy Movers
+Go back
+Meet Laurids Frank
+Meet Toon Hooyberghs
+Meet Oscar De Somer
+Meet Olivia Perez
+Meet Livia Anghel
+Meet Kathryn Fowler
+Meet Navi Sidhu
+Meet Amélie Têtu
+Meet Martin Munk Kristensen
+Meet Vera Rohdewald
+Meet Ragnar O'Connor
+Meet Ashleigh Pearce
+Want to stay updated?
+Linkedin
+Early Career
+Go back
+Graduate Programme
+Go back
+Meet Thais Lyra
+Meet Finlay White
+Meet Kate Frost Jensen
+Meet Frederik Nørgaard
+Meet Julie Lambertsen
+Meet David Frøkjær
+Meet Paco Gorieu--Petit-Pas
+Meet Amaury Rodriguez-Le Mazou
+Want to stay updated?
+Linkedin
+Want to stay updated?
+Linkedin
+Career FAQ
+Want to stay updated?
+Linkedin
+Insights & Cases
+About us
+Go back
+Leadership
+Financials
+Social Responsibility
+Diversity & Inclusion
+Want to stay updated?
+Linkedin
+Media Centre
+Contact
+Want to stay updated?
+Linkedin
+Trading
+Trading
+We connect producers, suppliers, and offtakers across global power, gas, and LNG markets.
+Explore trading
+Power
+Gas
+LNG
+Centrica Energy and Tourmaline Sign Long-Term Supply Agreement
+Services
+Services
+We deliver energy solutions designed to support your sustainability goals and maximise your market opportunities.
+Explore services
+PPAs & CPPAs
+Optimisation & Flexibility
+Biomethane
+Certificates
+Centrica Energy and Amarenco strengthen their partnership in the Las Naranjillas project
+Career
+Career
+Make your move today – be part of energising a greener, fairer future with Centrica Energy.
+Explore career
+Vacancies
+Why join us
+Meet Our Energy Movers
+Early Career
+Career FAQ
+Kitesurfers, footballers and water polo players – we are Centrica Energy
+Insights & Cases
+About us
+About
+Centrica Energy is a leading energy solutions provider, enabling the transition to a sustainable, secure, and affordable energy future.
+About us
+Leadership
+Financials
+Social Responsibility
+Diversity & Inclusion
+Centrica plc and Centrica Energy present Financial Results for 2025
+Media Centre
+Contact
+Insights
+18 September 2025 | 4 min read
+Merchant vs Contracted BESS Revenues: Which Model Suits Investors Best?
+Niels Van den Driessche
+Originator
+Author profile
+Niels Van den Driessche works as a BESS Originator at Centrica Energy, specialising in grid-scale battery storage. He helps investors and developers find the right balance between contracted revenues and merchant exposure. Niels has a long-standing interest in the electricity system and, through conversations with consultants, industrial customers, traders, and investors, stays connected to what is buzzing across European energy storage markets.
+Get in contact
+Niels.VandenDriessche@centrica.com
+Copy
+Email copied!
+Listen
+Share
+Battery energy storage systems (BESS) are central to Europe’s energy transition. They provide flexibility, support renewables, and are increasingly attractive to investors. In Belgium, Germany, the UK, and the Nordics, projects are scaling rapidly. But for investors, one question dominates: Merchant or contracted revenues – which model carries the right balance of risk and reward?
+It’s rarely black or white. While merchant and contracted revenues each have clear advantages, the most effective strategies often combine elements of both. That’s where we come in: we design solutions that bridge the two models, helping investors capture upsides while safeguarding stability.
+At Centrica Energy, we can help assist you through three different models including their upsides and risks:
+Merchant Exposed Revenues
+Contracted Revenues
+Hybrid models
+Let’s have a look at the first model.
+#1: Merchant Revenues Explained
+Merchant revenues come from direct exposure to wholesale, ancillary services, and imbalance markets. Batteries buy when prices are low and sell when high and deliver flexibility to stabilise the grid.
+Investor lens:
+Merchant models can potentially offer a higher upside, but they come with associated risks.
+Risks involved:
+Market volatility: An important part of the revenues depends on wholesale/imbalance price spreads, which can collapse when renewables, gas, or interconnectors shift.
+Regulatory changes: Ancillary service designs and imbalance price caps are subject to reform.
+Revenue concentration: Heavy reliance on one market (e.g. frequency control) exposes assets to saturation risk.
+Saturation of ancillary services: The supply of certain ancillary services meets or exceeds the system operator’s demand, often leading to reduced prices, lower revenues for providers, and limited opportunities for new entrants.
+Financing hurdles: Lenders may demand higher equity or guarantees to account for volatility.
+#2: Contracted Revenues Explained
+Contracted revenues stem from full/partial tolling agreements to floors plus revenue share. These structures help fix or maintain a minimum income stream, reducing exposure to market uncertainty. They are often referred to as “non-merchant exposed revenues”.
+Investor lens:
+Contracted models help deliver potentially stable cashflows and support financing, but returns can be limited since the market risk is outsourced to the Optimiser.
+Risks involved:
+Lower upside: Reduced exposure to price spikes or scarcity events.
+Counterparty risk: Long-term contracts depend on the financial stability of the buyer.
+Lock-in risk: Contracts can reduce strategic flexibility if market conditions shift.
+Opportunity cost: Fixed structures may underperform relative to merchant models over time.
+#3: Hybrid and Advanced Models
+The market increasingly favours hybrid strategies. Investors seek bankability with upside, combining tolling with merchant exposure.
+Hybrid Products at Centrica:
+Partial Tolling: Split your BESS – one part under toll, one part merchant exposed. This can help secure debt financing while keeping exposure to potential market upside.
+Financial Swaps: Add flexibility to merchant contracts, help maintain a minimum value in weak market conditions, while giving some exposure to the upside in stronger markets.
+Risks involved:
+Structuring complexity: Requires careful allocation of revenues, responsibilities, and optimisation rights.
+Operational coordination: Assets must be managed across both contracted and merchant layers without conflict.
+Legal clarity: Contracts must avoid ambiguity between tolling and merchant optimisation rights.
+Conclusion: Tailored Products for Investors
+There is no universal answer to the merchant vs contracted debate. Each model comes with its own risks and rewards. What matters is having access to flexible solutions that fit investor profiles and project financing needs.
+At Centrica, we offer:
+Merchant optimisation with audited track record since 2018. Full tolling agreements for stable returns.
+Partial tolling solutions allowing BESS to split between contracted and merchant exposure.
+Financial Swap products based on wholesale markets like the Day-ahead that help provide a minimum value under low market conditions, while still preserving some upside potential in stronger markets.
+With more than 500 MW optimised, externally audited and certified, we can assist investors choose the right model for their projects.
+Revenue Model
+Merchant exposed
+“Revenue share”
+Non-merchant exposed /Contracted
+“100% Tolling”
+Hybrid / Partially exposed
+“Partial Toll + revenue share”
+Advanced Merchant Options (e.g., FinancialSwaps)
+Upside
+Capture wholesale, ancillary services, imbalance spreads
+Flexibility to adapt to price spikes
+Predictable, stable cashflows
+Easier project financing & credit rating support
+Reduced exposure to market risk
+Split your BESS: one part under toll, one part merchant
+Bankable cashflows + merchant upside
+Attractive for project finance
+Add flexibility to merchant contracts
+Help lock in a minimum value in weak market conditions
+Stay exposed to upside when spreads improve
+Downside / Risks
+High volatility
+Sensitive to regulation & spreads
+Harder to finance with senior debt
+Lower returns
+Counterparty & lock-in risk
+Limited upside in high-price events
+Structuring complexity
+Operational coordination risk
+Centrica Energy
+London
+Marble Arch Park House, 116 Park St. London. UK.
+Tel: +44 (0)1753 494000
+Registered in England & Wales No 3033654 VAT registration number: GB 684 9667 62
+Aalborg
+Skelagervej 1. 9000 Aalborg, Denmark.
+Tel: +45 99 39 55 00
+Registered in Denmark under VAT (CVR) registration number: DK 20293195
+Centrica businesses
+Centrica plc
+British Gas
+Bord Gais Energy
+Centrica Business Solutions
+Centrica Hive
+Dyno Rod
+Local Heroes
+PH Jones
+Energy Trading & Services
+Services
+Trading
+About us
+About us
+Career
+Contact
+Media Centre
+Linkedin
+© 2026 Centrica Energy
+Privacy Policy
+Cookie Policy
+Disclaimer
+Annual Report 2025

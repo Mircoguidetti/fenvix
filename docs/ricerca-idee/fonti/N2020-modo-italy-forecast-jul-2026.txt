@@ -1,0 +1,195 @@
+URL: https://modoenergy.com/research/en/italy-bess-revenue-forecast-july-2026-market-fundamentals
+Scaricata: 2026-12-13 21:39 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+July 2026 Italy Forecast: market fundamentals and battery revenues - Research | Modo Energy
+Products
+The Terminal
+Overview
+Benchmarks, forecasts and insights for wind, solar, storage and data centres, in one view.
+Ko
+The AI analyst designed for energy investment decisions.
+Product releases
+The latest updates, features, and improvements across Modo Energy.
+Intelligence
+Institutional Benchmarks
+Independent revenue benchmarks to measure asset performance, from a regulated benchmark administrator.
+Bankable Forecasts
+Revenue forecasts for wind, solar, storage and large loads, built for financing.
+Analyst insights
+Power market analysis from our experts you won't find anywhere else.
+Licensing and services
+Index Licensing
+License Modo Energy's institutional benchmarks for derivatives, contracts, and data.
+Advisory Services
+Expert support from market entry and due diligence to performance evaluation.
+See how Modo Energy helps
+Understand how Modo Energy can support your decisions.
+Solutions
+By asset
+Battery Energy Storage
+Revenue forecasts and performance benchmarks
+Data Centers
+Grid supply, tariffs and on-site power
+Solar
+Generation, capture prices and market exposure
+Wind
+Revenues and market exposure
+By role
+Asset Management
+Benchmark your portfolio, spot opportunities, and value assets with independent data.
+Lending & Investment
+Underwrite and monitor energy assets with bankable forecasts and benchmarks.
+Asset Development
+Assess sites, size projects, and understand risks before you commit capital.
+Optimisation & Trading
+Real-time dispatch and bidding decisions, powered by observed market outcomes.
+Source investment curves 50x faster
+How the UK's largest listed battery fund values its portfolio.
+Research
+Customers
+Resources
+Transmission: The Podcast
+Energy market conversations at the intersection of finance and infrastructure.
+Weekly Dispatch
+The week's global energy market news, straight to your inbox.
+Live Events
+Meet our analysts at events around the world, in person and virtual.
+AI Workflows for Energy Finance
+A practical guide to using AI in energy finance teams.
+Forecast Methodologies
+Explore how we build our long-term revenue forecasts.
+Index Methodologies
+Understand how our global market indices and benchmarks are calculated.
+API Documentation
+Integrate Modo Energy data directly into your own workflows.
+About
+Careers
+Join the team building the future of energy data.
+Book demo
+Log in
+Sign up
+Back
+17 July 2026
+July 2026 Italy Forecast: market fundamentals and battery revenues
+Written by:
+Timothée Lauvergne
+Share
+Translate
+Open Markdown
+July 2026 Italy Forecast: market fundamentals and battery revenues
+​Modo Energy's Italy battery energy storage revenue forecast is live.
+Free guide from Modo Energy
+Putting AI to work in energy investment and asset management
+Building your Italy BESS outlook? A practical playbook for using AI tools across your energy investment and operations teams, featuring tangible, timesaving tips and tricks you can put to use immediately.
+Download the guide →
+The Italian case rests on two pillars: contracted revenue through MACSE and the capacity market, and merchant spreads that batteries top up with intraday volatility in the North and balancing in the South.
+Key takeaways
+Four-hour spreads open 2026 at 98 k€/MW/year in the North and 123 k€/MW/year on the southern mainland. Spreads ease back as gas softens toward 2030, then widen toward 110 k€/MW/year in the North by 2040, with the South and islands ahead throughout
+​Solar capacity more than doubles, from 50 GW in 2026 to 111 GW by 2040, while the CCGT fleet only edges down from 44 to 31 GW.
+The revenue mix shifts down the country: almost all wholesale in the North, but around 10% balancing in the South and close to 20% in Sardinia.
+Forecast any Italian zone to 2060
+Modo Energy's Italy BESS Revenue Forecast is now live on the terminal. It covers all seven Italian bidding zones, out to 2060.
+You can run
+two forecast for free
+to value a standalone battery, a solar farm, or a co-located project in any of the seven Italian zones.
+Read the
+methodology
+to see how the pan-European model works, or
+book a demo
+to walk through your results with our modelling team.
+​An air-conditioned summer peak, and demand up a third by 2050
+Italian demand rises by a third to 2050, following
+Terna’s decarbonisation path
+, with electric vehicles and heat pumps pulling most of the new load onto the system.
+​
+​Unlike most of Europe, Italy peaks in summer, not winter. Air conditioning is set to drive that increase, holding demand through the late afternoon and into the evening.
+Solar buildout more than doubles, but gas is here to stay
+Solar capacity climbs from 50 GW in 2026 to 111 GW by 2040. Onshore wind reaches 33 GW, and the first offshore projects arrive off the southern coast.
+Gas stays in the system. The CCGT fleet reshapes rather than retreats, moving from 44 to 31 GW as old plants retire and new ones connect, because winter peaks and windless, sunless spells still require dispatchable capacity to be available.
+By 2040, volume still pays for much of the fleet, but its marginal units increasingly lean on tight winter days and the capacity market to stay in the money.
+Solar floods midday, and batteries carry it into the evening
+Solar is projected to become the backbone of Italian generation. At midday in 2040, solar output climbs past 60 GW nationwide.
+Grid-scale batteries move that surplus across the day, drawing up to 18 GW at midday and releasing it into the evening peak.
+Solar erodes the midday price, and its own capture rate
+Price follows generation. With each year of solar buildout, the summer midday price falls further below the daily average.
+This effect is projected to show most clearly in the southern zones.
+​​
+Sign up to read this article for free
+Unlimited access to our free articles
+Monthly access to 2 Global Research articles
+Benchmarks, Forecasts, Ko and more
+Sign up for free
+Already have an account?
+Log in
+Related articles
+9
+min
+In NSW LTESA Tenders 8 and 9, wind bids rose while BESS payment caps fell
+NSW LTESA Tender 8 wind averaged $85/MWh, a scheme high. Tender 9 ten-hour BESS bid caps were $120k/MW/year, about 20% below last round.
+2 days ago
+7
+min
+Track Australian renewable offtakes using Ko
+To help track the evolving PPA market, Ko can query 282 offtakes. This covers utility-scale solar, wind and batteries across the NEM and WEM.
+2 days ago
+Revenue Benchmark
+6
+min
+WEM battery revenues flat at $187k/MW/year in November 2026 after 3.7x October increase
+WEM battery revenues held at $186.5k/MW/year in November. Two-hour spreads widened 25% as Neoen and Alinta captured more of the merchant revenue gain.
+2 days ago
+Research
+8
+min
+Data center development friction is pushing AI energy efficiency
+Google’s monthly tokens rose 330x while its data center electricity rose 77%, as grid delays and tight capital push US AI toward efficiency.
+3 days ago
+Ask AI about Modo Energy
+Follow us
+Products
+Overview
+Ko
+Bankable Forecasts
+Analyst Insights
+Institutional Benchmarks
+Product Releases
+Advisory Services
+Solutions
+By asset
+Battery Energy Storage
+Data Centers
+Solar
+Wind
+By role
+Asset Management
+Structured Finance
+Asset Development
+Optimization & Trading
+Resources
+Help Center
+AI Academy
+AI Workflows for Energy Finance
+The Energy Academy
+Transmission: The Podcast
+Weekly Dispatch: Newsletter
+Live Events
+Forecast Methodologies
+Index Methodologies
+API Documentation
+Company
+Research
+Customers
+Careers
+Website Terms of Service
+Privacy Policy
+Conflict of Interest Policy
+IOSCO Compliance Statement
+Benchmark Complaints
+Open Source Notice
+Modo Energy (Benchmarking) Ltd. is registered in England and Wales and is authorised and regulated
+by the Financial Conduct Authority (Firm number 1042606) under Article 34 of the Regulation (EU)
+2016/1011/EU) – Benchmarks Regulation (UK BMR).
+Copyright©
+2026
+Modo Energy. All rights reserved

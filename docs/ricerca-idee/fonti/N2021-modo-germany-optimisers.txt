@@ -1,0 +1,312 @@
+URL: https://modoenergy.com/research/en/germany-optimisers-optimierer-battery-batteriespeicher-tolls-tolling-offtaker-route-to-market-august-2026
+Scaricata: 2026-12-13 21:39 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+German optimisers and tolling providers - and where to find them - Research | Modo Energy
+Products
+The Terminal
+Overview
+Benchmarks, forecasts and insights for wind, solar, storage and data centres, in one view.
+Ko
+The AI analyst designed for energy investment decisions.
+Product releases
+The latest updates, features, and improvements across Modo Energy.
+Intelligence
+Institutional Benchmarks
+Independent revenue benchmarks to measure asset performance, from a regulated benchmark administrator.
+Bankable Forecasts
+Revenue forecasts for wind, solar, storage and large loads, built for financing.
+Analyst insights
+Power market analysis from our experts you won't find anywhere else.
+Licensing and services
+Index Licensing
+License Modo Energy's institutional benchmarks for derivatives, contracts, and data.
+Advisory Services
+Expert support from market entry and due diligence to performance evaluation.
+See how Modo Energy helps
+Understand how Modo Energy can support your decisions.
+Solutions
+By asset
+Battery Energy Storage
+Revenue forecasts and performance benchmarks
+Data Centers
+Grid supply, tariffs and on-site power
+Solar
+Generation, capture prices and market exposure
+Wind
+Revenues and market exposure
+By role
+Asset Management
+Benchmark your portfolio, spot opportunities, and value assets with independent data.
+Lending & Investment
+Underwrite and monitor energy assets with bankable forecasts and benchmarks.
+Asset Development
+Assess sites, size projects, and understand risks before you commit capital.
+Optimisation & Trading
+Real-time dispatch and bidding decisions, powered by observed market outcomes.
+Source investment curves 50x faster
+How the UK's largest listed battery fund values its portfolio.
+Research
+Customers
+Resources
+Transmission: The Podcast
+Energy market conversations at the intersection of finance and infrastructure.
+Weekly Dispatch
+The week's global energy market news, straight to your inbox.
+Live Events
+Meet our analysts at events around the world, in person and virtual.
+AI Workflows for Energy Finance
+A practical guide to using AI in energy finance teams.
+Forecast Methodologies
+Explore how we build our long-term revenue forecasts.
+Index Methodologies
+Understand how our global market indices and benchmarks are calculated.
+API Documentation
+Integrate Modo Energy data directly into your own workflows.
+About
+Careers
+Join the team building the future of energy data.
+Book demo
+Log in
+Sign up
+Back
+13 August 2026
+German optimisers and tolling providers - and where to find them
+Written by:
+Till Stehr
+Share
+Translate
+Open Markdown
+German optimisers and tolling providers - and where to find them
+​As an asset owner, you need to choose the right optimiser for your battery to perform in the market. Germany is one of Europe's most established battery storage markets, with a large and growing operational fleet and a well-developed set of revenue streams spanning frequency markets such as FCR and aFRR, the day-ahead energy market, and deep and liquid intraday trading. As competition in ancillaries has intensified and the revenue stack has evolved, the choice of optimiser - and the sophistication of their cross-market strategy - will shape how much of that value an asset actually captures.
+Free guide from Modo Energy
+Putting AI to work in energy investment and asset management
+Structuring Germany battery investment or offtake? A practical playbook for using AI tools across your energy investment and operations teams, featuring tangible, timesaving tips and tricks you can put to use immediately.
+Download the guide →
+At Modo Energy, we have prepared a list of market participants offering third-party representation and optimisation services for battery storage in Germany. Below, optimisers and toll offtakers are listed in two separate lists, both ordered alphabetically.
+​You offer battery trading and are not on the list? Please get in touch with
+till@modoenergy.com
+including the main point of contact at your company and a summary of your optimisation offering, and we’ll be happy to include you.
+Optimisers and Route-to-market providers
+e2m / Energy2market
+Website
+·
+https://e2m.energy/
+Contact
+· Julien Demoustier -
+julien.demoustier@e2m.energy
+e2m is a specialist in the optimisation and commercialisation of flexible energy assets, with a clear focus on transforming volatile market revenues into stable, bankable cash flows. Through its Virtual Power Plant, the company manages around 5,000 generation, storage, and consumption assets, representing a total installed capacity of 4.8 GW. This operational scale enables robust market integration and highly reliable processes that continue to perform as portfolios expand.
+With more than 16 years of market experience, a strong track record in storage optimisation since 2016, and proven project expertise in innovation tenders since 2022, the company combines deep technological expertise with structured, finance-ready contract models. As part of the EDF Group, e2m offers additional financial strength and the assurance of long-term partnership.
+enspired
+Website
+·
+enspired-trading.com
+Contact
+· Magda Fankhauser -
+magda.fankhauser@enspired-trading.com
+enspired maximises BESS revenues through an advanced in-house optimisation platform, with an unprecedented 1 GW live in a cross-market setup – more than any other optimiser in continental Europe. The company is the first and only optimizer publishing actual performance results. enspired creates more transparency for the industry by providing insight into real, independently certified revenues of live assets in Germany. enspired optimise batteries in 12 countries globally. (DE, AT, BE, NL, FR, PL, ES, PT, RO, GR, IT, JP).
+Entelios
+Website
+·
+https://www.entelios.de/
+Contact
+· Clarissa Irion -
+clarissa.irion@entelios.de
+For more than 15 years, Entelios has been a pioneer in the optimisation and marketing of flexibility, with a focus on demand response, battery storage and solar PV. We offer a modular route-to-market approach with all the relevant market access routes, KRITIS-certified aggregation, and data- and AI-based optimisation including hedging options - with maximum flexibility and transparency for our customers.
+Entrix
+Website
+·
+https://entrixenergy.com/
+Contact
+·
+hello@entrixenergy.com
+We are an energy trader and market leader for trading flexible energy systems in Europe with offices in Munich, Warsaw, Milan, and Madrid. Beyond AI-powered trading for stand-alone and co-located projects, Entrix provides innovative solutions for long-term revenue security and grid-supportive battery operation. With our full-service package, we support clients throughout every project phase – from technical design and integration, to continuous optimisation, all the way to 24/7 operational support. That includes adapting to changing market conditions and unlocking new revenue opportunities.
+ESFORIN
+Website
+·
+https://www.esforin.com/
+Contact
+· Alex Schwabbauer -
+alex.schwabbauer@esforin.com
+As an independent "one-stop shop", ESFORIN optimises more than 20 types of flexible assets - battery storage among them - from a SINGLE source and across ALL relevant markets (balancing energy, day-ahead, intraday). Its marketing is based on asset-specific algorithms, full transparency on every trade, and many years of experience, including green co-locations and aggregated residential and commercial storage.
+FlexPower
+Website
+·
+https://flex-power.energy/
+Contact
+·
+origination@flex-power.energy
+FlexPower, a Citadel Company, specialises in algorithmic trading of standalone and co-located (green and grey) BESS assets across wholesale and balancing markets. Offering simple, index-based revenue models, FlexPower leverages Citadel's backing (+60 bn EUR AUM) to provide financial security through tolling and floor agreements for all asset combinations.
+The Mobility House Energy
+Website
+·
+https://mobilityhouse-energy.com/de_de/produkte/batterievermarktung
+Contact
+·
+contact form
+The Mobility House Energy has been active in storage marketing since 2016 (portfolio of 1,225 MW by the end of 2026, across 40 installations, 30% co-located), with multi-market optimisation across day-ahead and intraday, its own balancing reserve pool for FCR and aFRR, and capacity markets in Germany, France, the Netherlands and Bulgaria/CEE. Pre-aggregation of small storage assets (from 0.5 MW, minimum pool size 10 MW). Its own tolling offer for BESS from 50 MW upwards.
+Quadra Energy
+Website
+·
+https://www.quadra-energy.com/qnect/batteriespeicher-optimierung/
+Suena
+Website
+·
+https://www.suena.energy/
+Contact
+· Jan Sieche -
+jan.sieche@suena.energy
+​Sunnic Lighthouse
+Website
+·
+https://www.sunnic.de/leistungen/stromhandel/bess-trading
+terralayr
+Website
+·
+trlyr.com
+Contact
+· Mikko Preuss -
+flex@trlyr.com
+At terralayr, our mission is to make flexible energy available in one click. We deliver this through LAYR, our flexibility platform that virtualises proprietary and third-party BESS assets. Our 'Enhanced Trading of Flexibility' (ETF) model enables multiple top-tier optimisers - Entrix, Suena Energy, and The Mobility House Energy - to trade in parallel on the same battery. Asset owners can reallocate capacity between optimisers with a single click, diversifying merchant risk and gaining access to tolling via investment-grade off-takers. Beyond maximising revenue for asset owners, LAYR delivers turnkey infrastructure for trading desks. Through a simple API, off-takers and partners can easily access, control, and optimise energy flexibility across markets.
+Tolling providers
+Alpiq
+Website
+·
+https://www.alpiq.com/de/energie/energy-solutions/energiemanagement
+​
+Centrica Energy
+Website
+·
+centricaenergy.com
+Contact
+· Jan Gibbert -
+jan.gibbert@centrica.com
+Centrica Energy is one of Europe's leading energy traders and flexibility optimisers, operating across 30 energy markets. The company provides route-to-market and multi-market optimisation services for battery storage, renewable generation and flexible assets, combining advanced algorithmic trading, forecasting and 24/7 market access. Centrica Energy has more than 1 GW of BESS under contract and over 20 GW of renewable and flexible capacity under management across Europe. Through tolling and revenue-sharing agreements, the company helps asset owners unlock value from increasingly dynamic power markets while supporting grid flexibility and renewable integration.
+EnBW
+Website
+·
+https://www.enbw.com/energiehandel/batterievermarktung
+ENGIE
+Website
+·
+https://www.engie-deutschland.de/de/batteriespeicher
+Contact
+· Martin Daronnat -
+martin.daronnat@engie.com
+ENGIE's goal is to be the best energy transition utility. We are both developing and operating assets, as well as offtaking and optimising third-party ones. Our end goal is to deliver carbon-free solutions (including 24/7) to our consumers, which requires both renewables and flexibility combined. In Germany, ENGIE offers its unique energy management skillset (trading, structuring and origination) at the service of BESS owners and investors who are looking to derisk their business cases. We are able to structure, onboard, and manage market risks matching the desired risk/reward appetite of each client. ENGIE has a proven track record worldwide but also in Germany to execute MT to LT Flexibility Purchase Agreement (physical, virtual or financial) as well as derivatives products (swaps).
+Next Kraftwerke
+Website
+·
+https://www.next-kraftwerke.de/virtuelles-kraftwerk/batteriespeicher-stand-alone
+Contact
+· Till Sonnen -
+sonnen@next-kraftwerke.de
+Next Kraftwerke operates one of Europe's largest virtual power plants with intelligently connected and optimised assets - like Batteries, Wind, Solar, Biogas, combined heat & power, emergency generators, and more assets - and offers more products along the power trading value chain. With great experience and its own developed end-to-end capabilities, Next maximses values and risks for partners.
+RWE
+Website
+·
+https://www.rwe.com/unser-portfolio-leistungen/produkte-und-dienstleistungen/flexibilitaetsbewirtschaftung
+SEFE
+Website
+·
+https://www.sefe.eu/en/portfolio-services/commodities/power/
+Contact
+· Mataza Golzari -
+Mataza.Golzari@sefe.eu
+Independent energy trader that provides market-leading offtake, trading, and optimization services to third-party energy assets including battery energy storage assets, gas peakers, and renewable generation.
+Statkraft
+Website
+·
+https://www.statkraft.de/kundenangebot/batterievermarktung/
+Steag Iqony
+Website
+·
+https://www.steag-iqony-group.com/produkte-leistungen/trading/produkte-leistungen
+Uniper
+Website
+·
+https://www.uniper.energy/green-power-origination
+Vattenfall
+Website
+·
+https://energysales.vattenfall.de/sustainable-energy-services/flexibilitaetsvermarktung
+​
+Contact
+· Chaoyi Zhou -
+Chaoyi.zhou@vattenfall.com
+​Vattenfall is one of Europe’s largest energy utility and marketers of renewables and flexible generation assets in Europe. Vattenfall has managed flexibility more than 100 years and has over 2.5 GW pumped storage plants in Germany. For BESS, Vattenfall has contracted more than 800MW BESS in Germany and the Netherlands. With our proven expertise and experiences, we help our (potential) partners to establish bankable and balanced deals while enabling renewables buildout and energy transition.
+Verbund
+Website
+·
+https://www.verbund.com/de/business/vermarktung-und-handel/speichervermarktung
+Related articles
+9
+min
+In NSW LTESA Tenders 8 and 9, wind bids rose while BESS payment caps fell
+NSW LTESA Tender 8 wind averaged $85/MWh, a scheme high. Tender 9 ten-hour BESS bid caps were $120k/MW/year, about 20% below last round.
+2 days ago
+7
+min
+Track Australian renewable offtakes using Ko
+To help track the evolving PPA market, Ko can query 282 offtakes. This covers utility-scale solar, wind and batteries across the NEM and WEM.
+2 days ago
+Revenue Benchmark
+6
+min
+WEM battery revenues flat at $187k/MW/year in November 2026 after 3.7x October increase
+WEM battery revenues held at $186.5k/MW/year in November. Two-hour spreads widened 25% as Neoen and Alinta captured more of the merchant revenue gain.
+2 days ago
+Research
+8
+min
+Data center development friction is pushing AI energy efficiency
+Google’s monthly tokens rose 330x while its data center electricity rose 77%, as grid delays and tight capital push US AI toward efficiency.
+3 days ago
+Ask AI about Modo Energy
+Follow us
+Products
+Overview
+Ko
+Bankable Forecasts
+Analyst Insights
+Institutional Benchmarks
+Product Releases
+Advisory Services
+Solutions
+By asset
+Battery Energy Storage
+Data Centers
+Solar
+Wind
+By role
+Asset Management
+Structured Finance
+Asset Development
+Optimization & Trading
+Resources
+Help Center
+AI Academy
+AI Workflows for Energy Finance
+The Energy Academy
+Transmission: The Podcast
+Weekly Dispatch: Newsletter
+Live Events
+Forecast Methodologies
+Index Methodologies
+API Documentation
+Company
+Research
+Customers
+Careers
+Website Terms of Service
+Privacy Policy
+Conflict of Interest Policy
+IOSCO Compliance Statement
+Benchmark Complaints
+Open Source Notice
+Modo Energy (Benchmarking) Ltd. is registered in England and Wales and is authorised and regulated
+by the Financial Conduct Authority (Firm number 1042606) under Article 34 of the Regulation (EU)
+2016/1011/EU) – Benchmarks Regulation (UK BMR).
+Copyright©
+2026
+Modo Energy. All rights reserved
