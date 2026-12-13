@@ -197,9 +197,12 @@ class Fenvixd:
             s.attivi += 1
             s.stato = "IN_DORMI"
             s.conta["dormi"] += 1
+            if self.modo == "F":  # dentro il lock: una sveglia non può passare tra il controllo e il congelamento
+                try:
+                    _scrivi(f"{s.fr}/freezer.state", "FROZEN")
+                except OSError:
+                    s.conta["errori"] = s.conta.get("errori", 0) + 1
         try:
-            if self.modo == "F":
-                _scrivi(f"{s.fr}/freezer.state", "FROZEN")
             t = time.time()
             pageout(s.pids(), lambda: self._ancora(s, g))
             s.conta["pageout_s"] += time.time() - t
@@ -270,7 +273,10 @@ class Cliente:
         with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as c:
             c.connect(self.percorso)
             c.sendall((" ".join(parti) + "\n").encode())
-            return json.loads(c.makefile().readline())
+            r = json.loads(c.makefile().readline())
+        if isinstance(r, dict) and "errore" in r:  # un errore del demone non deve sparire in silenzio
+            raise RuntimeError(f"fenvixd {parti[0]}: {r['errore']}")
+        return r
 
     def aggiungi(self, nome, mem_cg, freezer_cg):
         return self._chiedi("aggiungi", nome, mem_cg, freezer_cg)

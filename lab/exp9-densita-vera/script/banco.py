@@ -173,6 +173,7 @@ def anteprima(sb):
 DURATA_TOT = ASSESTAMENTO + DURATA
 LUNGHE = [k for k, s in enumerate(SESSIONI) if sum(g[1] for g in s["segmenti"]) / COMP >= DURATA_TOT]
 ORDINE = random.Random(SEME).sample(LUNGHE, len(LUNGHE))
+assert K <= len(LUNGHE), f"K={K} oltre le {len(LUNGHE)} sessioni abbastanza lunghe"
 
 
 def partenze(seg):
@@ -215,6 +216,13 @@ def piano(i, t0):
 
 
 def esegui(sb, ev, fx, t0, ris, URLS, SRC):
+    try:
+        _esegui(sb, ev, fx, t0, ris, URLS, SRC)
+    except Exception as e:  # un thread morto è un errore del banco: si registra, non sparisce (revisione giro 2)
+        ris.setdefault("thread_morti", []).append(f"{sb['nome']}: {type(e).__name__}: {e}")
+
+
+def _esegui(sb, ev, fx, t0, ris, URLS, SRC):
     for orario, tipo, d in ev:
         ora = time.time()
         if orario > ora:
