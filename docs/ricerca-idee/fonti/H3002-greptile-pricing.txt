@@ -1,0 +1,219 @@
+URL: https://www.greptile.com/pricing
+Scaricata: 2026-12-13 19:27 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Greptile Pricing - Free, Pro, and Enterprise Plans
+Introducing a new way to review your PRs.
+Read the announcement
+Examples
+Pricing
+Features
+Enterprise
+Blog
+Resources
+Contact sales
+Sign up
+Sign up
+TREX: Runtime Validation
+Beta
+Greptile Agent
+Independence
+Security Review
+Learning & Custom Context
+Greptile CLI
+Partners
+Knowledge Base
+Docs
+Comprehensive documentation and guides
+Greptile Examples
+See Greptile catching bugs in large OS repos.
+Contact sales
+Schedule a demo with our team
+Customers
+Success stories and case studies
+Benchmarks
+Performance metrics and comparisons
+Security
+Security practices and compliance
+Greptile Pricing
+Starter
+Best for individual developers
+Free
+Get started for free
+How it works
+1 active developer
+50 free credits per month
+What's included
+Unlimited repositories
+Recommended
+Pro
+Best for teams
+$1
+/credit
+Start 14 day free trial
+How it works
+Unlimited developers and agents, no seat fees
+Buy credits as you need them at $1 each
+What's included
+Unlimited repositories
+Learning & custom context
+Knowledge Base MCP
+Cross-repo context
+Team analytics dashboard
+Jira, Linear, Notion and coding agent integrations
+Enterprise
+Best for organizations at scale
+Custom pricing
+Talk to sales
+How it works
+Custom pricing for your organization,
+talk to sales
+for a quote
+Everything in Pro, plus
+Self-host in your own infrastructure
+SSO and SAML
+Role-based access control
+GitHub Enterprise Server and Enterprise Cloud with data residency
+GitLab Self-Managed, Bitbucket Data Center, and Gitea
+Perforce with P4 Code Review for on-premises deployments
+Security and compliance reviews
+Dedicated Slack support channel
+Custom invoicing and payment terms
+Custom DPA and terms of service
+Starter
+Best for individual developers
+Free
+Get started for free
+Recommended
+Pro
+Best for teams
+$1
+/credit
+Start 14 day free trial
+Enterprise
+Best for organizations at scale
+Custom pricing
+Talk to sales
+How it works
+1 active developer
+50 free credits per month
+What's included
+Unlimited repositories
+How it works
+Unlimited developers and agents, no seat fees
+Buy credits as you need them at $1 each
+What's included
+Unlimited repositories
+Learning & custom context
+Knowledge Base MCP
+Cross-repo context
+Team analytics dashboard
+Jira, Linear, Notion and coding agent integrations
+How it works
+Custom pricing for your organization,
+talk to sales
+for a quote
+Everything in Pro, plus
+Self-host in your own infrastructure
+SSO and SAML
+Role-based access control
+GitHub Enterprise Server and Enterprise Cloud with data residency
+GitLab Self-Managed, Bitbucket Data Center, and Gitea
+Perforce with P4 Code Review for on-premises deployments
+Security and compliance reviews
+Dedicated Slack support channel
+Custom invoicing and payment terms
+Custom DPA and terms of service
+[ OPEN SOURCE ]
+Free for OSS projects
+Greptile is free for qualified non-commercial projects with an OSI-approved license.
+Apply for OSS
+[ STARTUP DISCOUNT ]
+Free credits for early-stage startups
+Pre-Series A startups with 20 or fewer employees and under $2M revenue in the past 12 months get 500 free credits a month for 6 months.
+Apply for startup discount
+FAQ
+How does pricing work?
+Starter is free for one developer and includes 50 credits per month. Pro has no seat fees: you pay $1 per credit, and credits are shared across your whole organization.
+Base review: 1 credit
+Plus review: 3 credits
+Apex review: 10 credits
+TREX run: 3 credits
+Can I prepay for a discount?
+We offer custom pricing for annual and multi-year contracts.
+Let's chat
+.
+How do I cancel my subscription?
+You can cancel your subscription at any time through your account settings. If you have any questions, please contact us.
+Can't find your answer here?
+Get in touch
+.
+Product
+Enterprise
+Pricing
+Docs
+Zapier
+Status
+View status
+Company
+Examples
+Careers
+Blog
+Changelog
+Case Studies
+Brand
+Resources
+Grepository
+Content Library
+What is AI code review?
+Code review checklist
+Benchmarks
+Reports
+Greptile vs Coderabbit
+Greptile vs Bugbot
+Greptile vs Claude Code & Codex
+For YC Companies
+Support
+Contact us
+Security
+Privacy Policy
+DPA
+Terms of Service
+Report Bugs
+Socials
+Product
+Enterprise
+Pricing
+Docs
+Zapier
+Status
+View status
+Company
+Examples
+Careers
+Blog
+Changelog
+Case Studies
+Brand
+Resources
+Grepository
+Content Library
+What is AI code review?
+Code review checklist
+Benchmarks
+Reports
+Greptile vs Coderabbit
+Greptile vs Bugbot
+Greptile vs Claude Code & Codex
+For YC Companies
+Support
+Contact us
+Security
+Privacy Policy
+DPA
+Terms of Service
+Report Bugs
+Socials
+©
+2026
+Tabnam, Inc.

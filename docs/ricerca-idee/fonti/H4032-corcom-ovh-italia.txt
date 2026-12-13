@@ -1,0 +1,308 @@
+URL: https://www.corrierecomunicazioni.it/digital-economy/cloud/cloud-ovhcloud-celebra-un-anno-di-3-az-in-italia-oltre-mille-clienti-e-nuovi-servizi/
+Scaricata: 2026-12-13 19:29 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Cloud, OVHcloud celebra un anno di 3-AZ in Italia: oltre mille clienti e nuovi servizi - CorCom
+Vai al contenuto principale
+Vai al footer
+Aggiungi tra i preferiti su Google
+I nostri servizi
+Menu
+Cloud, OVHcloud celebra un anno di 3-AZ in Italia: oltre mille clienti e nuovi servizi
+Ultimi articoli
+Digital Economy
+Telco
+Industria 4.0
+SpacEconomy
+PA Digitale
+Green economy
+Intelligenza artificiale
+Videointerviste
+Le Guide di CorCom
+Podcast
+Privacy
+Seguici
+facebook
+X
+linkedin
+Newsletter
+Rss Feed
+AREA PREMIUM
+Whitepaper
+Eventi
+Webinar
+CANALI
+Ultimi articoli
+Digital Economy
+Cloud
+Ecommerce
+Smart city
+Telco
+5G
+Banda Ultralarga
+Frequenze
+Telecomunicazioni
+PA Digitale
+E-Health
+Industria 4.0
+IoT
+Lavoro e Carriere
+Competenze
+Smart Working
+Europa
+Over the Top
+Cyber Security
+Videointerviste
+Protagonisti
+Agenda
+Video
+Le Guide di CorCom
+Green economy
+Intelligenza Artificiale
+Podcast
+Ultimi articoli
+Digital Economy
+Telco
+Industria 4.0
+SpacEconomy
+PA Digitale
+Green economy
+Intelligenza artificiale
+Videointerviste
+Le Guide di CorCom
+Podcast
+Privacy
+INNOVAZIONE
+Cloud, OVHcloud celebra un anno di 3-AZ in Italia: oltre mille clienti e nuovi servizi
+Commenta l'articolo
+Indirizzo copiato
+Dall’inizio del 2026 sono quadruplicate le istanze di calcolo e il volume dei dati ospitati è aumentato di undici volte. Si amplia l’offerta con la gestione centralizzata delle chiavi crittografiche e il prossimo arrivo dei server dedicati. Resilienza, sovranità digitale e sostenibilità dei costi al centro delle strategie aziendali
+Pubblicato il 11 dic 2026
+Federica Meta
+Direttrice
+Riassumi questo articolo
+Approfondisci con altre fonti
+Aggiungi tra i preferiti su Google
+Punti chiave
+Oltre 1.000 clienti usano i servizi
+Public Cloud Infrastructure
+della
+Region 3-AZ
+a Milano; oltre 5.000 hanno attivato un
+Virtual Private Server
+; istanze x4, dati x11,
+Object Storage
+x15.
+Offerta ampliata con
+Key Management Service
+per la crittografia, l’arrivo dei server
+Bare Metal SCALE
+e tre
+Availability Zone
+con latenza inferiore a 5 ms.
+Progettazione focalizzata su
+resilienza
+e replica dati, test failover e calcolo dei costi per garantire
+business continuity
+; la prossimità supporta la
+sovranità digitale
+.
+Riassunto generato con AI
+Oltre mille clienti utilizzano i servizi Public Cloud Infrastructure della Region 3-AZ di OVHcloud a Milano, mentre sono più di cinquemila quelli che hanno attivato almeno un Virtual Private Server nel data center italiano del gruppo.
+A un anno dall’avvio della regione cloud multizona
+, il provider europeo traccia un primo bilancio dell’investimento nel nostro Paese e amplia l’offerta tecnologica.
+Dal monitoraggio industriale alla fatturazione elettronica, fino ai progetti legati all’euro digitale, le infrastrutture ospitano applicazioni per le quali la disponibilità dei servizi è essenziale. La crescita delle risorse utilizzate nel corso del 2026 testimonia il progressivo utilizzo della piattaforma per la gestione dei processi aziendali.
+Indice degli argomenti
+OVHcloud, i numeri del primo anno della Region 3-AZ
+Dalla crittografia ai server dedicati, si amplia l’offerta
+Continuità operativa, la resilienza si costruisce in fase di progettazione
+Sovranità digitale, il valore della prossimità delle infrastrutture
+Business continuity, la sfida della sostenibilità economica
+OVHcloud, i numeri del primo anno della Region 3-AZ
+Annunciato in occasione dell’
+OVHcloud Summit di Milano
+, il progetto infrastrutturale ha preso forma nell’ottobre 2025 con l’apertura del data center di Inverno, in provincia di Pavia, e la disponibilità dei Virtual Private Server. A novembre dello stesso anno è stata attivata la Region Public Cloud 3-AZ, articolata in tre Availability Zone distinte nell’area milanese.
+L’architettura permette alle aziende di distribuire applicazioni e dati su infrastrutture separate, con una
+latenza di riferimento tra le zone inferiore a cinque millisecondi
+, caratteristica rilevante per i sistemi che richiedono frequenti scambi di informazioni tra le diverse componenti applicative.
+I risultati del primo anno evidenziano una crescita su tutti i principali indicatori di utilizzo. Dall’inizio del 2026 è quadruplicato il numero delle istanze di calcolo attivate, mentre il volume dei dati ospitati è aumentato di undici volte. Oltre la metà di questi ultimi è protetta da snapshot, copie dello stato dei dati in un determinato momento che ne agevolano il ripristino.
+Sono quintuplicati i servizi esposti su Internet, così come i Load Balancer e i Gateway, indicatori della crescita delle applicazioni in produzione. Particolarmente significativo l’incremento del
+volume dei dati gestiti attraverso l’Object Storage, aumentato di quindici volte
+.
+Dalla crittografia ai server dedicati, si amplia l’offerta
+OVHcloud accompagna lo sviluppo della Region 3-AZ con l’introduzione di nuove soluzioni destinate ai carichi di lavoro aziendali. È già disponibile il
+Key Management Service (KMS)
+, che consente la gestione centralizzata delle chiavi crittografiche nell’ambito dell’offerta Public Cloud di Milano.
+Attraverso il servizio le organizzazioni possono amministrare le chiavi utilizzate per proteggere le informazioni e definire le relative politiche di accesso e utilizzo. Una funzionalità rilevante soprattutto per le imprese che gestiscono dati sensibili o operano in settori soggetti a stringenti requisiti di sicurezza.
+È inoltre previsto l’arrivo dei
+server dedicati Bare Metal SCALE
+, destinati alle aziende che necessitano di risorse hardware a uso esclusivo per l’esecuzione delle proprie applicazioni.
+Le novità ampliano un portafoglio che comprende istanze di calcolo, Block Storage, Object Storage, database gestiti e strumenti per il bilanciamento del traffico. Le imprese possono così scegliere tra diverse configurazioni infrastrutturali in funzione delle caratteristiche dei singoli carichi di lavoro, delle prestazioni richieste e delle esigenze di protezione delle informazioni.
+Continuità operativa, la resilienza si costruisce in fase di progettazione
+L’esperienza maturata nel primo anno di attività della Region 3-AZ offre indicazioni utili ai Cio impegnati nella progettazione di infrastrutture ad alta disponibilità.
+Un portale informativo, una piattaforma di pagamento e un sistema di monitoraggio industriale presentano esigenze differenti in termini di prestazioni, disponibilità e tempi di ripristino. La progettazione deve quindi partire dall’individuazione dei componenti che devono rimanere operativi durante un incidente e delle dipendenze che potrebbero comprometterne il funzionamento.
+La distribuzione delle risorse di calcolo tra più zone di disponibilità
+deve essere accompagnata da meccanismi di bilanciamento del traffico e monitoraggio dello stato delle istanze, affinché le richieste possano essere indirizzate verso le risorse funzionanti in caso di guasto.
+Particolare attenzione va riservata alla replica dei dati, che deve essere configurata tenendo conto dei requisiti di integrità delle informazioni e della quantità di dati che l’organizzazione può eventualmente permettersi di perdere durante un incidente.
+Un ulteriore elemento riguarda la capacità residua delle infrastrutture: in caso di indisponibilità di una zona, quelle rimanenti devono poter sostenere il carico di lavoro, anche attraverso meccanismi di adeguamento dinamico delle risorse.
+A queste scelte architetturali deve affiancarsi la
+verifica periodica delle procedure di failover e ripristino
+. Simulare condizioni di guasto permette di misurare i tempi di recupero effettivi, individuare eventuali dipendenze critiche e verificare che le configurazioni adottate rispondano agli obiettivi di disponibilità stabiliti dall’azienda.
+Sovranità digitale, il valore della prossimità delle infrastrutture
+L’investimento di OVHcloud in Italia si inserisce nel quadro delle strategie europee per la sovranità digitale, un tema che sta assumendo un peso crescente nelle decisioni tecnologiche delle imprese e delle pubbliche amministrazioni.
+La disponibilità di tre zone distinte sul territorio nazionale permette alle organizzazioni di progettare sistemi distribuiti mantenendo in Italia i dati e i carichi di lavoro per i quali è richiesta la residenza nazionale delle informazioni.
+La localizzazione delle risorse
+assume particolare rilevanza per le organizzazioni che devono rispondere a specifici requisiti normativi, contrattuali o di governance. La scelta del provider e dei servizi utilizzati deve quindi tenere conto anche delle modalità di trattamento delle informazioni, delle responsabilità nella gestione delle infrastrutture e delle condizioni di accesso ai dati.
+La prossimità geografica ha inoltre una valenza operativa. Per le applicazioni industriali, i sistemi di monitoraggio e le piattaforme che richiedono scambi frequenti di informazioni, la vicinanza delle risorse di elaborazione può contribuire a ridurre i tempi di risposta.
+La disponibilità di infrastrutture multizona in Italia amplia dunque le possibilità di conciliare i requisiti di localizzazione delle informazioni con quelli di prestazione delle applicazioni.
+Business continuity, la sfida della sostenibilità economica
+Quanto investire per garantire la disponibilità di un’applicazione? Per rispondere a questa domanda occorre considerare le conseguenze economiche di un’eventuale interruzione.
+Secondo l’Annual Outage Analysis 2026 dell’Uptime Institute, basata sull’indagine annuale 2025,
+il 57% dei rispondenti ha dichiarato costi superiori a 100mila dollari
+per l’ultima interruzione significativa, mentre uno su cinque ha indicato costi superiori al milione di dollari.
+Per un operatore dell’e-commerce un disservizio può tradursi in ordini interrotti e pagamenti non completati. Per un’impresa manifatturiera può compromettere la visibilità sui processi produttivi e richiedere attività supplementari di ripristino. A questi effetti si aggiungono le possibili ripercussioni sulla relazione con i clienti.
+Il livello di disponibilità delle applicazioni va quindi commisurato alla loro importanza per il business. In alcuni casi possono essere sufficienti procedure di backup e recovery con tempi di ripristino definiti; in altri è necessario prevedere livelli di ridondanza più elevati.
+La valutazione economica deve comprendere il costo complessivo delle risorse aggiuntive, dello storage, della replica dei dati, del traffico e della gestione operativa. Anche le condizioni tariffarie applicate agli scambi di informazioni tra le Availability Zone possono incidere sulla pianificazione della spesa.
+Per i CIO diventa quindi fondamentale coinvolgere nella definizione degli obiettivi di disponibilità anche le funzioni aziendali responsabili dei processi supportati dalle applicazioni. Quantificare l’impatto di un’interruzione, stabilire tempi di ripristino compatibili con le esigenze operative e stimare gli investimenti necessari permette di allocare il budget IT sulla base delle effettive priorità aziendali.
+È su questo terreno che si gioca la
+sostenibilità economica della resilienza
+: garantire livelli di protezione adeguati alla criticità dei servizi e mantenere prevedibile la spesa infrastrutturale nel tempo.
+@RIPRODUZIONE RISERVATA
+Valuta la qualità di questo articolo
+La tua opinione è importante per noi!
+INVIA
+Iscriviti alla newsletter per ricevere articoli di tuo interesse
+email
+Prendi visione dell’
+Informativa Privacy
+e, se vuoi, seleziona la casella di consenso.
+Acconsento al tracciamento delle azioni da me effettuate all'interno di tutte le comunicazioni da me ricevute tramite tracking pixel
+Acconsento all’invio di comunicazioni promozionali e commerciali per conto di
+terzi
+.
+ISCRIVITI ALLA NEWSLETTER
+Federica Meta
+Direttrice
+Federica Meta è direttrice di CorCom, testata italiana specializzata in Tlc, economia digitale, innovazione
+Seguimi su
+Leggi anche:
+Labriola: “Tim resta autonoma con o senza delisting”
+Connettività, Becker lancia il patto del Mediterraneo: “Partiamo dalla Sicilia”
+AI agentica, per le aziende italiane la sfida si sposta sull’infrastruttura
+Tim in utile nel secondo trimestre, torna la crescita sul mercato italiano. Labriola: “Percorso solido, in cinque anni Gruppo profondamente trasformato”
+Partecipa alla community
+Label
+Nome
+Email*
+Δ
+Label
+Nome
+Email*
+Δ
+0
+Commenti
+Più recenti
+Più votati
+Inline Feedback
+Vedi tutti i commenti
+Aziende
+O
+Ovhcloud
+Argomenti
+C
+Cloud
+D
+data center ai
+S
+sostenibilità
+S
+sovranità digitale
+Canali
+C
+Cloud
+Data Center
+Articoli correlati
+L'operazione
+Labriola: "Tim resta autonoma con o senza delisting"
+14 Ott 2026
+Condividi il post
+Condividi
+l'intervista
+Connettività, Becker lancia il patto del Mediterraneo: “Partiamo dalla Sicilia”
+30 Set 2026
+di
+Antonello Salerno
+Condividi il post
+Condividi
+l'intervento
+AI agentica, per le aziende italiane la sfida si sposta sull’infrastruttura
+28 Set 2026
+di
+Luca Catalano
+Condividi il post
+Condividi
+I RISULTATI
+Tim in utile nel secondo trimestre, torna la crescita sul mercato italiano. Labriola: "Percorso solido, in cinque anni Gruppo profondamente trasformato"
+30 Lug 2026
+Condividi il post
+Condividi
+Seguici
+About
+Autori
+Tags
+Rss Feed
+Privacy e Cookie Policy
+Terms&Conditions Contenuti Specialistici
+Cookie Center
+Nextwork360
+è il più grande network in Italia di testate e portali B2B dedicati ai temi della Trasformazione Digitale e dell’Innovazione Imprenditoriale. Ha la missione di diffondere la cultura digitale e imprenditoriale nelle imprese e pubbliche amministrazioni italiane.
+Indirizzo
+Via Luigi Russolo 9
+Milano - Italia
+CAP 20138
+Contatti
+Contatta il nostro team per maggiori informazioni
+Nextwork360 - Codice fiscale e Partita IVA 13868590962 - © 2026 Nextwork360. ALL RIGHTS RESERVED. ISP AWS
+Mappa del sito
+close
+Codice Rss
+Clicca sul pulsante per copiare il link RSS negli appunti.
+RSS link
+Copia link
+close
+Codice Rss
+Clicca sul pulsante per copiare il link RSS negli appunti.
+RSS link
+Copia link
+I tuoi contenuti, la tua privacy!
+Su questo sito utilizziamo cookie tecnici necessari alla navigazione e funzionali all’erogazione del servizio.
+Utilizziamo i cookie anche per fornirti un’esperienza di navigazione sempre migliore, per facilitare le interazioni con le nostre funzionalità social e per consentirti di ricevere comunicazioni di marketing aderenti alle tue abitudini di navigazione e ai tuoi interessi.
+Puoi esprimere il tuo consenso cliccando su ACCETTA TUTTI I COOKIE. Chiudendo questa informativa, continui senza accettare.
+Potrai sempre gestire le tue preferenze accedendo al nostro COOKIE CENTER e ottenere maggiori informazioni sui cookie utilizzati, visitando la nostra
+COOKIE POLICY
+.
+ACCETTA
+PIÙ OPZIONI
+Cookie Center
+ACCETTA TUTTO
+RIFIUTA TUTTO
+Tramite il nostro Cookie Center, l'utente ha la possibilità di selezionare/deselezionare le singole categorie di cookie che sono utilizzate sui siti web.
+Per ottenere maggiori informazioni sui cookie utilizzati, è comunque possibile visitare la nostra
+COOKIE POLICY
+.
+ACCETTA TUTTO
+RIFIUTA TUTTO
+COOKIE TECNICI
+Strettamente necessari
+I cookie tecnici sono necessari al funzionamento del sito web perché abilitano funzioni per facilitare la navigazione dell’utente, che per esempio potrà accedere al proprio profilo senza dover eseguire ogni volta il login oppure potrà selezionare la lingua con cui desidera navigare il sito senza doverla impostare ogni volta.
+COOKIE ANALITICI
+I cookie analitici, che possono essere di prima o di terza parte, sono installati per collezionare informazioni sull’uso del sito web. In particolare, sono utili per analizzare statisticamente gli accessi o le visite al sito stesso e per consentire al titolare di migliorarne la struttura, le logiche di navigazione e i contenuti.
+COOKIE DI PROFILAZIONE E SOCIAL PLUGIN
+I cookie di profilazione e i social plugin, che possono essere di prima o di terza parte, servono a tracciare la navigazione dell’utente, analizzare il suo comportamento ai fini marketing e creare profili in merito ai suoi gusti, abitudini, scelte, etc. In questo modo è possibile ad esempio trasmettere messaggi pubblicitari mirati in relazione agli interessi dell’utente ed in linea con le preferenze da questi manifestate nella navigazione online.
+SALVA ED ESCI
+wpDiscuz
+0
+0
+Lascia un commento, la tua opinione conta.
+x
+Insert

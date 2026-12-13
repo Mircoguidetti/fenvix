@@ -1,0 +1,1338 @@
+URL: https://en.wikipedia.org/wiki/Gaia-X
+Scaricata: 2026-12-13 19:27 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Gaia-X - Wikipedia
+Jump to content
+Main menu
+Main menu
+move to sidebar
+hide
+Navigation
+Main page
+Contents
+Current events
+Random article
+About Wikipedia
+Contact us
+Contribute
+Help
+Learn to edit
+Community portal
+Recent changes
+Upload file
+Special pages
+Search
+Search
+Appearance
+Donate
+Create account
+Log in
+Personal tools
+Donate
+Create account
+Log in
+Contents
+move to sidebar
+hide
+(Top)
+1
+Goals
+2
+Solutions
+3
+Deliverables
+Toggle Deliverables subsection
+3.1
+Specifications
+3.2
+Code
+4
+Policy rules, compliance framework and Labels
+Toggle Policy rules, compliance framework and Labels subsection
+4.1
+Policy Rules
+4.2
+Labelling framework
+4.3
+Evolution into the Compliance Document
+5
+Use cases
+Toggle Use cases subsection
+5.1
+Lighthouse Data Spaces
+5.2
+Lighthouse Projects
+5.3
+Use case testimonials
+6
+Gaia-X Digital Clearing Houses
+7
+Organisation
+Toggle Organisation subsection
+7.1
+The association: Gaia-X AISBL
+7.2
+Committees and Working Groups
+7.3
+Origin
+8
+Communities
+Toggle Communities subsection
+8.1
+Gaia-X Ecosystems
+8.2
+Gaia-X Hubs
+8.3
+Open Source Community
+9
+Implementation
+10
+Political support
+11
+Controversies
+12
+See also
+13
+References
+14
+External links
+Toggle the table of contents
+Gaia-X
+10 languages
+Български
+Deutsch
+Español
+Euskara
+Français
+Bahasa Indonesia
+Italiano
+Nederlands
+Polski
+中文
+Edit links
+Article
+Talk
+English
+Read
+Edit
+View history
+Save
+Tools
+Tools
+move to sidebar
+hide
+Actions
+Read
+Edit
+View history
+Save
+General
+What links here
+Related changes
+Upload file
+Permanent link
+Page information
+Cite this page
+Get shortened URL
+Switch to legacy parser
+Print/export
+Download as PDF
+Printable version
+In other projects
+Wikidata item
+Appearance
+move to sidebar
+hide
+From Wikipedia, the free encyclopedia
+Data infrastructure development project
+This article
+contains
+promotional content
+.
+Please help
+improve it
+by removing
+promotional language
+and inappropriate
+external links
+, and by adding encyclopedic text written from a
+neutral point of view
+.
+See our
+advice if the article is about you
+and read our
+scam warning
+in case someone asks for money to edit this article.
+(
+September 2021
+)
+(
+Learn how and when to remove this message
+)
+This article
+appears to incorporate text from a
+large language model
+, which is
+prohibited in Wikipedia articles
+.
+Any such material should be
+removed
+. The reason given is:
+these 2025 edits
+; note
+WP:AISIGNS
+in vocab distribution, promotionality (not the same as the 2021 stuff), etc
+(
+February 2026
+)
+(
+Learn how and when to remove this message
+)
+Gaia-X
+is a European initiative launched by the governments of Germany and France in 2019 to develop a federated framework for cloud services and data infrastructures based on common requirements for interoperability, transparency, data control and compliance. The initiative subsequently developed into Gaia-X AISBL, a Belgian international non-profit association bringing together cloud providers, technology companies, users and research organisations.
+It was developed to help ensure European digital sovereignty.
+[
+1
+]
+[
+2
+]
+It has moved past the development stage and is now being implemented. It promotes interoperability and data sovereignty across Europe and elsewhere.
+[
+3
+]
+It provides a framework and tools
+digital governance
+to ensure data can be shared securely while complying with European values of transparency, openness, data protection, and security,
+[
+4
+]
+which can be applied to cloud technologies to obtain transparency and controllability across data and services.
+[
+5
+]
+The project name is a reference to the Greek goddess
+Gaia
+.
+[
+6
+]
+Gaia-X started as an initiative by the former German Minister of Economic Affairs,
+Peter Altmaier
+, and his French counterpart,
+Bruno Le Maire
+, in 2019. Originally presented at the 2019 Digital Summit in
+Dortmund
+,
+Germany
+, the initiative is under the
+von der Leyen Commission
+of European
+strategic autonomy
+[
+7
+]
+and is under continuous development.
+[
+8
+]
+The initiative is based in
+Belgium
+and has the legal form of an international
+non-profit organization
+(
+AISBL
+).  It aims to develop a proposal for the next generation of data infrastructure for Europe, and promote the
+digital sovereignty
+of European users of
+cloud
+services.
+Goals
+[
+edit
+]
+The aim of Gaia-X is to foster
+digital sovereignty
+aligned with
+European values
+.
+[
+9
+]
+To do so, Gaia-X is supporting ecosystems where data can be exchanged in a trustworthy way and owners keep sovereignty over their data, thus easing the growth of data economy.
+[
+10
+]
+To do so, Gaia-X has released standards, rules and a verification framework to enable transparent environments to spread for data exchanges.
+According to the German
+Federal Ministry of Economics and Energy (BMWi)
+, openness, transparency and European connectivity are central to Gaia-X. The stated goal of this
+digital ecosystem
+is to ensure that companies and
+business models
+from Europe can be competitive, and share data within a trustworthy environment.
+[
+8
+]
+Gaia-X's objective is not to become a
+Cloud service provider
+or a
+Cloud management
+platform  or to compete with
+hyperscalers
+.
+Solutions
+[
+edit
+]
+The project combines existing central and decentralized infrastructures to form a "digital ecosystem" using secure, open technologies with clearly identifiable Gaia-X nodes.
+[
+11
+]
+The ecosystem includes software components from a common repository,
+[
+12
+]
+and standards based on relevant EU regulations.
+[
+13
+]
+Gaia-X intends to offer significant benefits from a data and infrastructure perspective, including innovative cross-sector data cooperation and more transparent business models.
+[
+13
+]
+Deliverables
+[
+edit
+]
+Gaia-X
+AISBL
+is responsible for the following deliverables:
+[
+14
+]
+Specifications
+describing Gaia-X functional and technical requirements
+Code,
+provided by the Gaia-X Open Source Software Community, translating the forementioned specifications
+Labels
+certifying compliance to the governance rules written in the specifications
+Specifications
+[
+edit
+]
+Gaia-X provides the following specifications to describe Gaia-X concepts:
+The
+Gaia-X Architecture Document
+[
+15
+]
+explains concepts and requirements for technical and syntaxical interoperability - no link with governance rules
+The
+Gaia-X Compliance Document
+[
+16
+]
+expresses all the rules to follow to enable organisational and semantical interoperability - no link with technical requirements
+The
+Gaia-X Identity, Credentials and Access Management Document
+[
+17
+]
+specifies how to deal with rights, authentication and access when interacting with a Gaia-X Ecosystem
+The
+Gaia-X Data Exchange Document
+[
+18
+]
+explains process and rules for data exchanges in the Gaia-X world.
+The Architecture Document outlines what needs to be built and how the pieces conceptually fit together.
+The Compliance Document defines the rules and criteria that govern the behaviour of those pieces and their participants.
+Code
+[
+edit
+]
+Gaia-X specifications are turned into code by the
+Gaia-X Open Source Software community
+.
+This code is an example of implementation of Gaia-X concepts and rules, creating
+software modules
+.
+[
+19
+]
+Two versions of these components are available so far:
+[
+20
+]
+Version 1 named
+TAGUS
+Version 2 named
+LOIRE
+- current version of Loire
+25.03
+Policy rules, compliance framework and Labels
+[
+edit
+]
+Policy Rules
+[
+edit
+]
+The Gaia-X Policy Rules turn the initiative's principles into requirements that participants and service offerings must meet. They cover contractual transparency, data protection, cybersecurity, portability, sustainibility and, at the higher levels of assurance, European control over data processing and access. Gaia-X did not set out to build a separate regulatory system: wherever existing legislation, standards, certifications or industry codes of conduct could already show that a requirement had been met, the rules point to them (named
+Permissible Standards
+).
+[
+21
+]
+. The first version of were published in June 2020, and did not yet include sustainability nor a separate section for European Sovereignty provisions.
+[
+22
+]
+The
+Policy Rules Committee
+oversee the drafting, and several versions went out to public consultation. At the consultation on version 21.04 in May 2021, the committee was represented by its chair, Ulrich Eichhorn, and its co-chair, Alban
+Schmutz.
+[
+23
+]
+Schmutz, who sat for the cloud providers' association CISPE, later chaired the
+committee.
+[
+24
+]
+The rules were gradually turned into criteria that could be verified in practice. The 2022 Policy Rules and Labelling Document grouped them under a contractual framework, data protection, cybersecurity, portability and European control, and mapped each requirement to existing schemes — depending on the criterion, ISO27001, France's
+SecNumCloud
+, German's C5, the CISPE Data Protection Code of Conduct, the EU Cloud Code of Conduct or the SWIPO codes on cloud portability or the Climate Neutral Data Centre Pact.
+[
+21
+]
+The
+EUCS (cloud computing)
+certification scheme in development under the Cybersecurity Act is also referenced since 2020 for cybersecurity provisions.
+[
+25
+]
+Compliance is compositional: a certification or code of conduct a provider already held could serve
+as evidence for a given Gaia-X criterion, rather than each requirement being assessed
+again through a separate Gaia-X mechanism.
+[
+21
+]
+Labelling framework
+[
+edit
+]
+Gaia-X then added a labelling framework to distinguish service offerings by level of assurance. Three levels were defined at the outset, each demanding more than the last on transparency, autonomy, data protection, security, interoperability, portability and European control.
+[
+21
+]
+Part of the criteria rested on self-assessment and part on evidence drawn from recognised standards; the more demanding requirements, and the higher levels, called for assessment by a conformity assessment body. Here too, existing certifications and codes of conduct could be
+reused rather than duplicated.
+[
+21
+]
+The labels were tied to the Gaia-X Trust Framework, which described participants and service offerings through machine-readable self-descriptions, signed cryptographically and expressed as W3C Verifiable Credentials, so that
+compliance claims could be checked automatically.
+[
+26
+]
+Evolution into the Compliance Document
+[
+edit
+]
+The documentation went through several rounds. The original Policy Rules Document gave way to the Policy Rules and Labelling Document, which sat alongside a separate Trust Framework. In 2024 the two were merged into a Policy Rules Conformity Document, soon renamed the Gaia-X Compliance Document.
+[
+27
+]
+According to Gaia-X, both earlier texts ceased to be normative deliverables in their own right once the Compliance Document appeared.
+[
+28
+]
+The framework now sets a baseline scheme,
+Gaia-X Standard Compliance
+, against three optional labels. Standard Compliance is the minimum for taking part in the ecosystem, while Labels 1 to 3 add successively stricter requirements and stronger assurance
+mechanisms. Labels 2 and 3 require manual verification by a conformity assessment body,
+and Label 3 also requires the provider's headquarters to be in the European Union.
+[
+28
+]
+A label is issued for a particular service offering once it has been validated against the relevant scheme. Technically it is a signed, machine-readable W3C Verifiable Credential naming the participant, the service offering, the assessment scheme applied,
+the issuer, the date of issue and the period of validity.
+[
+29
+]
+In November 2022, the first batch of 176 compliant service were released by CISPE members.
+[
+30
+]
+. In June 2025, the first suite for Gaia-X compliance has been released.
+[
+31
+]
+In November 2025, the CISPE-operated catalogue developed by CDE presented at the Gaia-X Summit in Porto contained more than 600 services from 15 providers. Five providers — Cloud Temple, Thésée DataCenter, Opiquad, OVHcloud and Seeweb — were the first to offer services with the Gaia-X Label Level 3.
+[
+32
+]
+[
+33
+]
+Use cases
+[
+edit
+]
+Live
+use cases
+[
+34
+]
+demonstrate how
+Gaia-X concepts
+ease data space management or data exchange. Gaia‑X is in its implementation phase, with more than 180 data spaces.
+[
+35
+]
+Lighthouse Data Spaces
+[
+edit
+]
+Some
+data spaces
+are recognised by the Gaia-X AISBL as the best examples to showcase how
+Gaia-X concepts can foster
+European data sovereignty and value creation
+.
+These data spaces span across diverse sectors such as the automotive, aeronautics and space or manufacturing industry, but also cloud services.
+Lighthouse Projects
+[
+edit
+]
+Lighthouse Projects
+aims to create
+data exchange platforms
+based on
+transparency, trust and openness
+. Many sectors are targeted, like agriculture, mobility, industry, health, energy or finance.
+This projects are the
+frontrunners
+towards setting up trust for data exchanges and data services thanks to use of the
+Gaia-X Trust Framework
+Use case testimonials
+[
+edit
+]
+Some testimonials
+[
+36
+]
+are also published by the Gaia-X AISBL to better understand how Gaia-X Concepts are enabling secure and trustworthy data exchanges, thanks to
+down-to-earth examples
+.
+These examples, spanning from road condition monitoring, to perfect component fit within the manufacturing industry, are the following ones:
+TAMIS in TEMS
+: basis for a data hub for the audiovisual industry
+MERLOT
+: smart tool for student career management
+X-ROAD
+: platform for data space creation
+Digital Road Condition monitoring
+: proactive tool for road maintenance
+Ideal Component Matching
+: ensuring components are matched accurately.
+French-Korean Professional Mobility Tool
+: career management tool for Korean professionals looking for opportunities in France.
+Gaia-X Digital Clearing Houses
+[
+edit
+]
+Gaia-X Digital Clearing Houses
+[
+37
+]
+are the entry point where participants or data services can be automatically scanned regarding
+Gaia-X conformity rules
+.
+They are organised in a
+network of nodes
+and are running the technical Gaia-X components linked to Gaia-X Conformity (Gaia-X Registry or Gaia-X Compliance engine for example), as expressed in the Gaia-X Specifications.
+Thus, calling one of the Gaia-X Digital Clearing House is the practical way to determine your
+eligibility to the Gaia-X Conformity rules
+.
+All the Gaia-X Digital Clearing Houses are
+interconnected
+, and can be reached independently.
+The list of active Gaia-X Digital Clearing Houses, including the version of code they are running for each component, is provided on a
+portal powered by Gaia-X AISBL
+.
+Organisation
+[
+edit
+]
+The association: Gaia-X AISBL
+[
+edit
+]
+Gaia-X AISBL
+was established early 2021
+[
+38
+]
+as an
+international private non-profit association
+under Belgian law (French:
+Association Internationale Sans But Lucratif
+, short:
+AISBL
+) and headquartered in
+Brussels
+.
+Gaia-X AISBL is funded by the
+annual fees from its 250 members
+(private companies, associations, or universities for example).
+Its
+General Assembly
+, where all the members of the association have a seat, has full authority to ensure that
+Gaia-X AISBL goals are reached
+.
+[
+39
+]
+A
+Board of Directors
+, elected
+every 2 years
+, decided on important matters on behalf of all members and for the Association.
+[
+39
+]
+The
+Management Team
+of the Association is composed of the Chief Executive Officer (CEO), the Chief Operating Officer (COO), the Chief Strategy Officer (CSO), the Chief Technical Officer (CTO), the
+Chief Innovation Officer
+(CINO), the Chief Financial Officer (CFO), and the Digital Communications Director.
+It runs the daily activities
+of the Association.
+[
+39
+]
+Committees and Working Groups
+[
+edit
+]
+To be able to work on the several subjects in Gaia-X AISBL scope, tasks has been dispatched between operational committees and working groups:
+[
+39
+]
+The
+Data and Services Business Committee
+aims to collect and share business information linked to Gaia-X in order to speed up
+market adoption
+. It is powered by the Sounding Boards dealing with local hubs, industrial domains or ITC service providers.
+The
+Policy Rules Committee
+aims to translate Gaia-X principles (transparency, data protection, cybersecurity, portability, openness) into
+rules and objectives
+in order to add value to the ecosystems using them. This committee is organised in sprints.
+The T
+echnical Committee
+designs and
+implements the technological vision
+about Gaia-X. Some working groups have been set up to deal with architecture, data exchange services, or identity, credentials and access management.
+The access to these committees and working groups are mainly dedicated to Gaia-X AISBL members, enabling them to shape the future of data exchange and data services.
+Origin
+[
+edit
+]
+The Gaia-X AISBL has been created at the beginning of 2021 by 11 French organisations and 11 German organisations.
+The founding members on the German side
+[
+40
+]
+included:
+Beckhoff Automation
+BMW
+Bosch
+DE-CIX
+Deutsche Telekom
+German Edge Cloud
+PlusServer
+SAP
+Siemens
+The
+Fraunhofer Gesellschaft
+, the International Data Spaces Association, and the European cloud provider association
+CISPE
+were co-founders of the Gaia-X Association.
+On the French side, founding members included:
+Amadeus
+Atos
+Docaposte
+Électricité de France
+(EDF)
+Institut Mines-Télécom
+(IMT)
+Orange
+Outscale
+OVHcloud
+Safran
+Scaleway
+Since then, the number of members grew constantly, enabling the association to cover all its costs thanks to the membership fees.
+The Association is also involved in a project founded by the
+European Commission
+. This project, the Data Space Support Center (DSSC) has been launched in 2022 for 42 months.
+[
+41
+]
+Communities
+[
+edit
+]
+Gaia-X Ecosystems
+[
+edit
+]
+Gaia-X Ecosystems
+[
+42
+]
+are portals to
+discover Gaia-X
+but also to
+get in touch with organisations and companies
+aiming to produce solution for data and interoperable data spaces. These ecosystems are gathering several profiles (business, industry, researchers, etc.) but all
+targeting one dedicated topic or domain
+, such as health or agriculture for example.
+Gaia-X Hubs
+[
+edit
+]
+Gaia-X Hubs
+[
+43
+]
+are a
+network of local entry point
+in each countries. They are not part of the Gaia-X AISBL, but work closely with it as a
+lab for Gaia-X Projects
+, sharing use cases, knowledge, skills and resources.
+Open Source Community
+[
+edit
+]
+The Gaia-X AISBL relies on its
+Open Source Software Community
+,
+[
+44
+]
+playing a key role in the development of the code released.
+This code can be used by everyone, but also contributions and ideas are welcome as well.
+Implementation
+[
+edit
+]
+The planned architecture was described in a June 2020 publication.
+[
+45
+]
+On 12 January 2021, the Laboratory for Machine Tools and Production Engineering (WZL) of
+RWTH Aachen University
+in Germany announced the implementation of a secure, decentralized,
+IoT
+data space based on the Gaia-X model.
+[
+46
+]
+A total of 4 locations were connected, one by Fraunhofer IPT.
+Senseering, WZL, Fraunhofer IPT, and Fraunhofer FIT were planning to establish a state-wide Gaia-X compliant IoT data space for the German federal state of
+North Rhine-Westphalia
+(NRW), the DataMarketPlace.NRW.
+[
+47
+]
+Political support
+[
+edit
+]
+The then German
+Federal Minister of Economic Affairs and Energy
+,
+Peter Altmaier
+, supported by the French
+Minister of Economy and Finance
+Bruno Le Maire
+, initiated Gaia-X as a project during the summer of 2019.
+[
+48
+]
+They issued a common press release in October 2019,
+[
+49
+]
+and a first Franco-German Position Paper followed on 18 February 2020.
+[
+50
+]
+A specific joined press conference took place, with both Altmaier and Le Maire, in June 2020 (source: programme), including the announcement, by the 22 Founding Members, of the Gaia-X Association AISBL. That announcement achieved broad press coverage:
+Reuters
+,
+[
+51
+]
+AFP
+,
+Politico
+,
+[
+52
+]
+El Pais
+,
+[
+53
+]
+Les Echos
+,
+[
+54
+]
+Business Insider
+,
+[
+55
+]
+TagesSpiegel
+,
+[
+56
+]
+and
+Europe1
+.
+[
+57
+]
+In September 2020,
+Ursula von der Leyen
+, the President of the
+European Commission
+, mentioned Gaia-X in her first State of the Union Address
+[
+58
+]
+in front of the
+European Parliament
+, as a key building block of the European Digital Strategy.
+Will Hutton
+, writing in
+The Guardian
+in October 2020, indicated Gaia
+‑
+X is part of a wider strategy to tackle the abuse of personal privacy and monopoly status by US
+‑
+based
+tech giants
+.
+[
+59
+]
+Controversies
+[
+edit
+]
+Early in the Gaia-X project,
+open source software
+advocates warned against corporate capture of Gaia-X by large companies. They referred to Gaia-X as a possible Trojan horse of
+big tech
+in Europe, and made comparisons to the French State-sponsored cloud project Andromeda that had been launched 10 years earlier and which resulted in public funds benefiting large non-European industry players.
+[
+60
+]
+In November 2021, the French cloud provider Scaleway, one of the founding members of Gaia-X, announced it was leaving the association. Other participants expressed doubts about the initiative's net benefits.
+[
+61
+]
+Gaia-X has registered delays in its implementation due to infighting between its corporate members. Participants from companies and government have expressed disappointment with the project.
+[
+1
+]
+See also
+[
+edit
+]
+Global Partnership on Artificial Intelligence
+Strategic autonomy
+References
+[
+edit
+]
+1
+2
+Goujard, Clothilde; Cerulus, Laurens (26 October 2021).
+"Inside Gaia-X: How chaos and infighting are killing Europe's grand cloud project"
+.
+Politico
+. Retrieved
+27 February
+2022
+.
+↑
+Adler‐Nissen, Rebecca; Eggeling, Kristin Anabel (2024).
+"The Discursive Struggle for Digital Sovereignty: Security, Economy, Rights and the Cloud Project Gaia‐X"
+.
+JCMS: Journal of Common Market Studies
+.
+62
+(4):
+993–
+1011.
+doi
+:
+10.1111/jcms.13594
+.
+ISSN
+0021-9886
+.
+↑
+New Gaia-X Hub Launched in Brazil
+, 28 October 2025.
+↑
+Bundesministerium für Wirtschaft und Energie.
+"Gaia-X vollzieht wichtigen Schritt hin zu einer souveränen europäischen digitalen Infrastruktur"
+(PDF)
+. Retrieved
+6 October
+2020
+.
+↑
+"Home - Gaia-X: A Federated Secure Data Infrastructure"
+. Retrieved
+21 June
+2023
+.
+↑
+"Frequently asked questions about the Gaia-X project: Common digital infrastructure for Europe"
+. eu2020.de. 2 October 2020
+. Retrieved
+28 February
+2022
+.
+The name Gaia-X comes from a goddess in Greek mythology; Gaia is the wife of the sky god Uranus. In addition to the personification of the Earth, Gaia also symbolises one of the primordial deities, in the sense of an original element of the universe.
+↑
+"Europe on a Power Trip"
+.
+EU Scream
+. 9 November 2020
+. Retrieved
+26 December
+2020
+.
+1
+2
+Bundesministerium für Wirtschaft und Energie.
+"Gaia-X - A Federated Data Infrastructure for Europe"
+. Retrieved
+6 October
+2020
+.
+↑
+"About - Gaia-X: A Federated Secure Data Infrastructure"
+. Retrieved
+9 July
+2025
+.
+↑
+"Gaia-X Introduces the Compliance Document to Enable and Increase Trust, Security, and European Sovereignty in Digital Ecosystems - Gaia-X: A Federated Secure Data Infrastructure"
+. 9 September 2024
+. Retrieved
+9 July
+2025
+.
+↑
+Bundesministerium für Wirtschaft und Energie.
+"FAQs on the Gaia-X project"
+. Retrieved
+6 October
+2020
+.
+↑
+Gaia-x for developers
+, 18 November 2025.
+1
+2
+"Gaia-X: The European project kicks off the next phase"
+(PDF)
+. June 2020. p.
+3
+. Retrieved
+6 October
+2020
+.
+↑
+"Deliverables & Gaia-X Standard - Gaia-X: A Federated Secure Data Infrastructure"
+. Retrieved
+3 July
+2025
+.
+↑
+"Editorial Information - Gaia-X Architecture Document - 25.05 Release"
+.
+docs.gaia-x.eu
+. Retrieved
+3 July
+2025
+.
+↑
+"Editorial Information - Gaia-X Compliance Document - 25.03 Release"
+.
+docs.gaia-x.eu
+. Retrieved
+3 July
+2025
+.
+↑
+"Identity, Credential and Access Management Document - 24.07 Release"
+.
+docs.gaia-x.eu
+. Retrieved
+3 July
+2025
+.
+↑
+"GXFSv2 - Data Exchange - 23.11 Release"
+.
+docs.gaia-x.eu
+. Retrieved
+3 July
+2025
+.
+↑
+"Developers - Gaia-X: A Federated Secure Data Infrastructure"
+. Retrieved
+3 July
+2025
+.
+↑
+docs.gaia-x.eu
+https://docs.gaia-x.eu/#/
+. Retrieved
+3 July
+2025
+.
+{{
+cite web
+}}
+:
+Missing or empty
+|
+title=
+(
+help
+)
+1
+2
+3
+4
+5
+"Gaia-X Policy Rules and Labelling Document"
+. Gaia-X European Association for Data and Cloud.
+↑
+"GAIA-X: Policy Rules and Architecture of Standards"
+. Federal Ministry for Economic Affairs and Energy. 4 June 2020
+. Retrieved
+24 August
+2026
+.
+↑
+"Consultation on the Gaia-X Policy Rules Document"
+. Gaia-X European Association for Data and Cloud. 7 May 2021.
+↑
+"Gaia-X Committees and Working Groups Structure 2024"
+(PDF)
+. Gaia-X European Association for Data and Cloud. 2024.
+↑
+GAIA-X: Policy Rules and Architecture of Standards
+(PDF)
+(Report). Federal Ministry for Economic Affairs and Energy. 4 June 2020.
+↑
+"Gaia-X Trust Framework – 22.10 Release"
+. Gaia-X European Association for Data and Cloud.
+↑
+"Gaia-X Compliance Document – Changelog"
+. Gaia-X European Association for Data and Cloud.
+1
+2
+"Gaia-X Compliance Document – Introduction and scope"
+. Gaia-X European Association for Data and Cloud.
+↑
+"Gaia-X Label format"
+. Gaia-X European Association for Data and Cloud.
+↑
+"First Gaia-X federated cloud services catalogue demonstrated"
+. CISPE. 17 November 2022
+. Retrieved
+24 August
+2026
+.
+↑
+"Cloud Data Engine joins Gaia-X and unveils first compliance suite for Gaia-X labeled cloud services at VivaTech"
+. Gaia-X European Association for Data and Cloud. 12 June 2025
+. Retrieved
+24 August
+2026
+.
+↑
+"Gaia-X Enters Season 2.0 of Data Spaces and Digital Ecosystems with Summit 2025"
+. Gaia-X European Association for Data and Cloud. 2025.
+↑
+"Gaia-X
+: un tournant décisif lors du sommet 2025 à Porto
+!"
+. Cigref. 2025.
+↑
+"Lighthouse Projects - Gaia-X: A Federated Secure Data Infrastructure"
+. Retrieved
+10 July
+2025
+.
+↑
+Francesca Musiani (CNRS Research Director),
+Gaia‑X: the bid for a sovereign European cloud
+, 18 June 2025.
+↑
+"Use Case Testimonials - Gaia-X: A Federated Secure Data Infrastructure"
+. Retrieved
+10 July
+2025
+.
+↑
+"Digital Clearing House - Gaia-X: A Federated Secure Data Infrastructure"
+. Retrieved
+7 July
+2025
+.
+↑
+"FAQ - Gaia-X: A Federated Secure Data Infrastructure"
+. Retrieved
+1 July
+2025
+.
+1
+2
+3
+4
+"About - Gaia-X: A Federated Secure Data Infrastructure"
+. Retrieved
+11 July
+2025
+.
+↑
+"Offizieller Start der Gaia-X AISBL"
+.
+www.it-business.de
+(in German). 16 September 2020
+. Retrieved
+4 February
+2021
+.
+↑
+"FAQ - Gaia-X: A Federated Secure Data Infrastructure"
+. Retrieved
+11 July
+2025
+.
+↑
+"Ecosystems - Gaia-X: A Federated Secure Data Infrastructure"
+. Retrieved
+10 July
+2025
+.
+↑
+"Hubs - Gaia-X: A Federated Secure Data Infrastructure"
+. Retrieved
+10 July
+2025
+.
+↑
+"Developers - Gaia-X: A Federated Secure Data Infrastructure"
+. Retrieved
+10 July
+2025
+.
+↑
+DE-CIX Management; Eggers, Günter; Fondermann, Bernd; Maier, Berthold; Ottradovetz, Klaus; Pfrommer, Julius; Reinhardt, Ronny; Wilfling, Sabine; Rollin, Hannes; Schmieg, Arne; Steinbuß, Sebastian; Trinius, Philipp; Weiss, Andreas; Weiss, Christian (June 2020).
+GAIA-X: technical architecture — Release June 2020
+(PDF)
+. Berlin, Germany: Federal Ministry for Economic Affairs and Energy (BMWi)
+. Retrieved
+7 July
+2021
+.
+↑
+WZL of RWTH Aachen University.
+"Press release - Using data sovereignly"
+. Retrieved
+7 February
+2021
+.
+↑
+WZL of RWTH Aachen University.
+"Press release - DataMarketPlace.NRW"
+. Retrieved
+7 February
+2021
+.
+↑
+"Peter Altmaier and Bruno Le Maire present the European data infrastructure project GAIA-X"
+.
+www.data-infrastructure.eu
+.
+↑
+"Press Release on Franco-German common work on a secure and trustworthy data infrastructure"
+.
+www.data-infrastructure.eu
+.
+↑
+"Franco-German Position on GAIA-X"
+(PDF)
+.
+bmwi.de
+. 18 February 2020
+. Retrieved
+27 June
+2023
+.
+↑
+"ACN
+|
+Noticias de Venezuela y el mundo"
+.
+www.reuters.com%2Farticle%2Fus-europe-tech%2Ffrance-germany-back-european-cloud-computing-moonshot-idUSKBN23B26B&usg=AOvVaw0jL3LEDEkefEfrPP9sEGLG
+. Archived from
+the original
+on 20 February 2017.
+↑
+"Germany, France launch Gaia-X platform in bid for 'tech sovereignty'
+"
+.
+POLITICO
+. 4 June 2020.
+↑
+Ayuso, Silvia (4 June 2020).
+"Europa lanza Gaia-X para disputar el control de la nube a Amazon, Microsoft o Google"
+.
+EL PAÍS
+.
+↑
+"La France et l'Allemagne défendent un cloud souverain européen"
+. Les Echos. Archived from
+the original
+on 9 June 2020.
+↑
+Aguiar, Alberto R. (4 June 2020).
+"Qué es GAIA-X, la respuesta europea para dejar de depender de la nube de Amazon, Google o Microsoft que ya prepara sus primeros prototipos para 2021"
+.
+Business Insider
+.
+↑
+Voß, Oliver (5 June 2020).
+"Wie das europäische Projekt die US-Dominanz bei Clouds beenden soll"
+.
+Der Tagesspiegel Online
+.
+↑
+"Gaia-X
+: le couple Franco-Allemand lance un "cloud" européen"
+.
+Europe 1
+. 5 June 2020.
+↑
+"Press corner"
+.
+↑
+Hutton, Will (18 October 2020).
+"Europe and America are taking on the tech giants. Britain needs to join the fight"
+.
+The Guardian
+. London, United Kingdom.
+ISSN
+0261-3077
+. Retrieved
+18 October
+2020
+.
+↑
+Fermigier, Stefane Oliver; Franck, Sven (23 November 2020).
+"Gaia-X: A trojan horse for Big Tech in Europe"
+.
+Euractiv
+. Retrieved
+27 February
+2022
+.
+↑
+Noyan, Oliver (19 November 2021).
+"Cracks appear as Gaia-X celebrates its progress"
+.
+Euractiv
+. Retrieved
+27 February
+2022
+.
+External links
+[
+edit
+]
+Gaia-X Website
+Retrieved from "
+https://en.wikipedia.org/w/index.php?title=Gaia-X&oldid=1380523667
+"
+Categories
+:
+Organisations based in Belgium
+Non-profit organisations based in Belgium
+2019 establishments in Europe
+2019 establishments in Belgium
+Hidden categories:
+Articles with short description
+Short description is different from Wikidata
+Articles with a promotional tone from September 2021
+All articles with a promotional tone
+Use dmy dates from July 2021
+Articles containing suspected AI-generated texts from February 2026
+CS1 errors: missing title
+CS1 errors: bare URL
+CS1 German-language sources (de)
+This page was last edited on 16 October 2026, at 06:48
+(UTC)
+.
+Page was rendered with
+Parsoid
+.
+Text is available under the
+Creative Commons Attribution-ShareAlike 4.0 License
+;
+additional terms may apply. By using this site, you agree to the
+Terms of Use
+and
+Privacy Policy
+. Wikipedia® is a registered trademark of the
+Wikimedia Foundation, Inc.
+, a non-profit organization.
+Privacy policy
+About Wikipedia
+Disclaimers
+Contact Wikipedia
+Legal & safety contacts
+Code of Conduct
+Developers
+Statistics
+Cookie statement
+Mobile view
+Search
+Search
+Toggle the table of contents
+Gaia-X
+10 languages
+Add topic

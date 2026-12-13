@@ -1,0 +1,119 @@
+URL: https://www.moderne.ai/
+Scaricata: 2026-12-13 19:29 UTC
+HTTP: 200 text/html 
+---
+Moderne: a deterministic layer between your agents and your code
+AI Software Factory Summit
+| Feb 22-24, 2027
+Register now
+→
+Solutions
+Reduce cost to operate software estate
+Accelerate cloud modernization
+Improve security and risk posture
+Increase AI development efficiency
+Product
+Editions
+Moderne Platform
+Moderne DX
+Managed Service
+Backpatch Alliance
+Features
+Code Search
+Prethink
+Recipes
+Resources
+Technology foundations
+Lossless Semantic Tree
+Recipes
+Learning
+Documentation
+On-demand webinars
+Community
+OpenRewrite
+Events
+Backpatch Alliance
+Code Genome Project
+AI Software Factory Summit
+Media
+Blog
+Newsroom
+Press kit
+Videos and podcasts
+Case studies
+All case studies
+Vulnerability remediation
+Spring Boot at scale
+Technical debt
+Secure modernization
+Partners
+Pricing
+The deterministic engine for agents to make estate-wide code changes.
+repositories
+6
+the change
+unpredictable
+to review
+6 diffs
+Self-paced evaluation
+Moderne is the missing deterministic layer.
+GitHub Copilot
+can now
+modernize
+your
+entire
+Java
+codebase.
+, choose a coding agent
+, choose a use case
+, choose a language
+$
+curl https://app.moderne.io/cli | bash
+$
+mod copilot chat ./work --org "Java Apps"
+\
+--prompt "
+Upgrade every repository on Java 17 to Java 21.
+"
+An agent armed with deterministic machinery is a “factory” per initiative.
+An agent driving deterministic tooling in this way does so efficiently on whole business units. Each factory is a self-improving loop. An agent drives a recipe, and sees its effect on the collective repository set on which it is operating.
+A compilation or test failure in one repository in the set is fed back to an improvement to the recipe, which makes the provably correct change even on other repositories whose test coverage was less than ideal. This is how we scale safely.
+Product
+Moderne Platform
+Moderne DX
+Managed Service
+Agent tools
+Pricing
+Try Moderne
+Language support
+Java
+Spring Boot
+C# and .NET
+Python
+Kotlin
+JavaScript and TypeScript
+Foundations
+Lossless Semantic Tree
+Recipes
+OpenRewrite
+Code Genome Project
+Backpatch Alliance
+Documentation
+Resources
+Blog
+Resource Hub
+Case studies
+Events
+Community
+Partners
+Company
+Meet Moderne
+Newsroom
+Press kit
+Careers
+Contact
+AI Software Factory Summit
+© Moderne, 2026
+Privacy
+Terms
+Cookie settings

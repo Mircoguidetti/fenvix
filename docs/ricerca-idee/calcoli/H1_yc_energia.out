@@ -1,0 +1,55 @@
+[H038] Voltair: Autonomous Drones for Earth Observation | tags=[] | team=5
+[H038] Ndea: Building AGI that can innovate. | tags=['Deep Learning', 'Hard Tech', 'Remote Work', 'AI', 'ML'] | team=15
+[H038] Standard Physics: Fast Physics Simulations for Rapid Design and Real Time Control | tags=['Reinforcement Learning', 'Manufacturing'] | team=2
+[H038] Axis: An AI Copilot for Trading Desks | tags=[] | team=2
+[H038] Beyond Reach Labs: Space solar arrays that grow to the size of a football field in orbit | tags=[] | team=15
+[H038] Terranox AI: The first AI-powered uranium discovery company | tags=[] | team=2
+[H038] Visibl Semiconductors: Custom silicon for power electronics | tags=['Hard Tech', 'Enterprise', 'Enterprise Software', 'Semiconductors', 'AI'] | team=3
+[H038] Voxel Energy: Energy independent data centers with solar and repurposed batteries.  | tags=['Hardware', 'Solar Power', 'Energy', 'Renewable Energy', 'AI'] | team=3
+[H038] Squid: AI agents for power grid planning  🦑  | tags=[] | team=5
+[H038] Condor Energy: Software for enterprise energy procurement. | tags=[] | team=3
+[H039] Discovered Materials: AI scientists to discover materials for the semiconductor industry. | tags=['Semiconductors', 'AI'] | team=4
+[H039] Interfaze: AI model built for high accuracy deterministic tasks | tags=[] | team=5
+[H039] Madrone: Hyper-efficient coolers for data centers | tags=[] | team=2
+[H040] OS3: Affordable, intelligent humanoid robots built to deploy at scale | tags=['Hardware', 'Robotics', 'B2B', 'AI'] | team=2
+[H040] Control Seat: AI that runs factories.  | tags=['Workflow Automation', 'Monitoring', 'Industrial'] | team=2
+[H040] Proprio Robotics: Robots to maintain and assemble data centers | tags=['Robotics', 'AI'] | team=1
+[H040] Torus: Superintelligence for Infrastructure | tags=['Construction', 'Energy', 'Enterprise Software', 'AI', 'Industrial'] | team=8
+[H040] HERA: Agents for Industrials | tags=['B2B', 'Design', 'Design Tools', 'Manufacturing', 'Industrial'] | team=2
+[H040] Kara: Making Diamond Semiconductors | tags=['Hardware', 'B2B', 'Manufacturing', 'Advanced Materials'] | team=2
+[H040] Maingen: Simulating Agents Running Industrial Companies | tags=['B2B', 'Energy', 'Big Data', 'AI'] | team=2
+[H040] IMPACT Drones: Air Defense as a Service for Civilian Infrastructure. | tags=['Hardware', 'Drones', 'Swarm Robotics', 'AI'] | team=2
+[H040] Rasyn: Making chemicals 100,000x faster | tags=['Deep Learning', 'Biotech', 'Manufacturing', 'AI'] | team=3
+[H040] Daqstra: AI-native test infrastructure layer for hardware companies | tags=['Hard Tech', 'AI'] | team=3
+[H040] Ultrasonium: Metal manufacturing, faster, cheaper, and more versatile. | tags=['Hard Tech', 'Hardware', 'Robotics', 'Manufacturing'] | team=5
+[H040] Pacific: Robotic factories to mass produce data centers | tags=['Fintech', 'Robotics', 'Space Exploration', 'Manufacturing', 'AI'] | team=6
+[H040] Marengo: AI-Native Engineering Firm designing Data Centers  | tags=['Construction', 'Design', 'Energy', 'AI'] | team=3
+[H040] Cosmic Robotics: Autonomous construction on Earth and beyond | tags=['Hard Tech', 'Robotics', 'Construction', 'Aerospace'] | team=8
+[H040] Lamb Labs: Lightning fast chips with hardcoded AI models | tags=['Hardware', 'B2B', 'Semiconductors', 'AI'] | team=0
+[H040] PRINCEPS: AI-native insurance company for the compute economy | tags=['Fintech', 'Machine Learning', 'Insurance', 'AI'] | team=2
+[H040] Ethos Space Resources: We make silicon on the Moon, to power everything in space. | tags=['Hard Tech', 'Exascale Computing', 'Energy', 'Aerospace', 'Industrial'] | team=2
+[H040] Autoresearch, Inc.: Scaling autoformalization to the entire world | tags=['Machine Learning', 'Reinforcement Learning', 'Infrastructure', 'AI'] | team=5
+[H040] Atomarine: Floating nuclear powered data centers at sea. | tags=['Hard Tech', 'Energy'] | team=2
+[H040] Caution: Hosting platform for software you can't afford to have hacked | tags=['Cybersecurity', 'Cloud Computing', 'Infrastructure'] | team=5
+[H040] Edviro: AI That Operates Energy Infrastructure | tags=['Deep Learning', 'B2B', 'Energy'] | team=2
+[H041] Ryhla: The Waze of the power grid for data centers and energy projects | tags=['Solar Power', 'Climate', 'Energy', 'Renewable Energy', 'Infrastructure'] | team=2
+[H041] Lyon: Foundation models on enterprise event data. | tags=['Machine Learning', 'Finance', 'Data Science', 'Big Data'] | team=2
+[H041] Liquid Energy: Self contained solar-powered AI inference modules: the NanoDC | tags=['Hard Tech', 'Solar Power', 'Energy', 'AI'] | team=5
+[H041] Viraj Aero: Gas turbines for data-centers | tags=['Hard Tech', 'Hardware', 'Energy', 'Aerospace', 'AI'] | team=None
+[H041] Applied Kinetics: AI-native manufacturing for data centers | tags=['B2B', 'Manufacturing', 'Energy', 'AI', 'Industrial'] | team=2
+[H041] Central Blue: The power grid for space: we build power-beaming satellites. | tags=['Space Exploration', 'Aerospace', 'Defense'] | team=2
+[H041] Talos: Predictive maintenance for critical grid infrastructure. | tags=['Deep Learning', 'Hardware', 'IoT', 'Energy', 'AI'] | team=3
+[H041] Micora: Terrestrial scale energy developer | tags=['Energy Storage', 'Robotics', 'Solar Power'] | team=3
+[H041] Invertix: AI agents that build and run power plants | tags=['Solar Power', 'Infrastructure', 'AI'] | team=8
+[H041] Shepherd Robotics: Robots for high skilled labor powering AI infrastructure | tags=['Hardware', 'Robotics', 'Manufacturing', 'Automation', 'AI'] | team=4
+[H041] Evardi: Automating outage engineering for the electric grid | tags=['Smart Grid', 'Energy', 'AI'] | team=4
+[H041] Verno: AI that executes engineering for chip fabs, energy, and power plants | tags=['Manufacturing', 'Energy', 'AI', 'Industrial'] | team=4
+[H041] Avout: Financing the physical buildout of the American frontier | tags=['Fintech', 'Hard Tech', 'Hardware', 'Data Science', 'Lending'] | team=2
+[H041] Archgen Labs: AI native chip design to stack transistors in 3D to build 40% faster… | tags=['Hardware', 'Semiconductors', 'AI'] | team=2
+[H041] Ailit: Electrifying North American freight rail with swappable batteries. | tags=['Hardware', 'Transportation', 'Energy', 'Electric Vehicles', 'AI'] | team=6
+[H041] Dualizer: Agentic physics simulation that debottlenecks manufacturing | tags=['Hard Tech', 'Machine Learning', 'SaaS', 'Manufacturing', 'Enterprise Software'] | team=3
+[H041] Acyclic Labs: Benchmarks, RL envs and infra for scaling agent swarms | tags=['Swarm AI', 'Open Source', 'Data Engineering', 'Infrastructure', 'AI'] | team=2
+[H041] Contour: AI-native permitting for America's Infrastructure | tags=['Energy', 'AI'] | team=4
+[H041] Nines: Robot pit crew for AI data centers | tags=['Robotics', 'AI'] | team=2
+[H041] Super Powers Mobility (SPM): Defense compliant modular battery packs and power systems | tags=['Energy Storage', 'Unmanned Vehicle', 'Manufacturing', 'Electric Vehicles', 'Electronics'] | team=4
+[H041] Aikido Technologies: Offshore datacenters, powered by the wind | tags=['Energy', 'Renewable Energy', 'Cloud Computing', 'AI'] | team=5

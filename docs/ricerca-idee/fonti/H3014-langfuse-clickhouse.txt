@@ -1,0 +1,302 @@
+URL: https://langfuse.com/blog/joining-clickhouse
+Scaricata: 2026-12-13 19:27 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Langfuse joins ClickHouse - Langfuse
+Langfuse launches AI Gateway
+→
+Learn more
+🦌🛷
+Hiring remotely
+Hiring
+Product
+Overview
+AI Observability
+Prompt & Skill Management
+Evaluation
+Metrics
+AI Gateway
+AI Observability
+Trace every prompt, tool call, latency, and cost.
+Learn more
+AI Gateway
+New
+Route model calls, control access, and track spend.
+Learn more
+Resources
+Academy
+Workshop
+Blog
+Changelog
+Roadmap
+Example Project
+Walkthroughs
+Support
+langfuse
+ClickHouse
+Langfuse joins ClickHouse
+Our goal continues to be building the best AI engineering platform
+Read story
+Solutions
+Use cases
+Chat agents
+Coding agents
+Workflow automation
+Industries
+Financial Services
+Healthcare and life sciences
+Customers
+Docs
+Changelog
+Pricing
+Launch App
+L
+Get Demo
+G
+Categories
++ All [
+96
+]
++
+agents
+[
+8
+]
++
+announcement
+[
+9
+]
++
+architecture
+[
+6
+]
++
+engineering
+[
+25
+]
++
+evaluation
+[
+8
+]
++
+example
+[
+2
+]
++
+guide
+[
+24
+]
++
+integration
+[
+6
+]
++
+launchweek
+[
+4
+]
++
+update
+[
+25
+]
+Receive Updates
+One email per month with our latest ships and product announcements.
+Subscribe
+Langfuse joins ClickHouse
+Our goal continues to be building the best AI engineering platform
+ClickHouse has acquired Langfuse.
+If you're reading this as a Langfuse user, your first question is probably:
+What does this mean for me?
+Our roadmap stays the same, our goal continues to be building the best AI engineering platform, and we remain committed to open source and self-hosting. There are no immediate changes to how you use Langfuse and how you can reach out to us.
+What
+does
+change is our ability to move faster. With ClickHouse behind us, we can invest more deeply into performance, reliability, and our roadmap that helps teams build and improve AI applications in production.
+What stays the same
+This is the section we would want to read first, too.
+Langfuse stays open source and self‑hostable.
+There are no planned changes to licensing. As you know, we leaned heavily into OSS over the last years.
+Langfuse Cloud keeps running as‑is.
+Same product, same endpoints, same experience.
+Support stays the same.
+Same channels, same SLAs for existing customers.
+What gets better now
+Joining Clickhouse compresses years of operational learning into immediate, real customer benefits.
+More engineering leverage on the hardest parts
+. Langfuse is a data‑intensive product. Working closely with the ClickHouse engineering team helps us push performance and reliability.
+Faster progress on enhanced enterprise-grade compliance and security
+, with the help of Clickhouse's resources.
+Learning from Clickhouse's customer success and support playbook
+. This puts us years ahead and allows us to spend more time on what we really care about: our users.
+A quick look back
+The longer version of how we got here is in our
+handbook
+.
+Langfuse started the same way many LLM products start: we were building agents ourselves. And we constantly ran into the same problems.
+Building LLM apps is easy to demo and hard to run in production. Debugging is different, quality is non‑deterministic, and the iteration loop is messy. When we did Y Combinator in early 2023, we saw this every week, both in our own projects and in what other founders in our cohort were working on.
+So we built a duct tape version of what we wished existed: tracing and evaluation primitives that are
+easy to add, easy to self‑host, and actually useful for iterating
+.
+The very first version was intentionally simple. It ran on
+Postgres
+, because speed of shipping mattered more than theoretical scaling. That got us to a real product and a real community fast.
+Then people actually started to use the product more than we could have imagined.
+As adoption grew, Postgres became the bottleneck for the workloads Langfuse needed to support (high‑throughput ingestion + fast analytical reads). With
+Langfuse v3
+, we switched the core data layer to
+ClickHouse
+to make Langfuse scale for production workloads, both in Cloud and self‑hosted deployments.
+And if you like infrastructure deep dives, here’s the
+v3 migration write‑up
+.
+Why join ClickHouse
+There are a lot of ways this could have gone. We didn’t plan to sell the company. Actually, we had Term Sheets for a great Series A and were looking forward to some days off over Christmas after an intense year.
+What changed wasn’t our conviction in Langfuse, it was realizing how much faster we can go together with ClickHouse, while staying true to what makes Langfuse work: open source, self-hosting, and a product that’s built for real production workloads.
+A shared history (before the acquisition)
+This dialogue didn’t start with a term sheet. Because Langfuse runs on ClickHouse, we naturally ended up collaborating early and often.
+We’ve always been closely in touch with many teams at ClickHouse: sharing feedback with the database team, and using new features to make Langfuse more reliable. For example, compute-compute separation helps us to reduce the risk of noisy-neighbours on Langfuse Cloud.
+Langfuse Cloud is a large customer of ClickHouse Cloud.
+Teams at ClickHouse use Langfuse to improve their agentic applications.
+We invested heavily in ClickHouse-backed self-hosting: documentation, templates, and deployment patterns, and collaborated closely with ClickHouse on improving that experience.
+As a result, Langfuse introduced thousands of teams to ClickHouse when upgrading from Langfuse v2 to v3.
+We’ve done community meetups together: a ClickHouse meetup at our Berlin office, another one in San Francisco, and an OpenHouse talk in Amsterdam.
+Langfuse runs on ClickHouse, ClickHouse uses Langfuse to optimize its agentic products, we share lots of customers and OSS deployments;
+that gives ClickHouse every incentive to keep Langfuse fast, reliable, and boringly dependable at scale.
+So in many ways, we operated like long-term partners. This acquisition is a way to make that partnership permanent — and invest aggressively together.
+Max shared on how we use ClickHouse to keep product performance ahead of demand at ClickHouse Open House (
+recording
+) in Amsterdam.
+Culture and engineering fit
+The first time we met Aaron, Yury, Alexey, Tanya, Ryadh, and Pete in-person ended up in a long lunch in Amsterdam. It became obvious we share a similar view on building great developer tooling, how that drives everything within our companies, and how fast analytics is increasingly foundational for building and optimizing agentic products.
+We already knew that ClickHouse is one of the best infrastructure engineering teams in the world. More importantly, the engineering culture feels like an instant match:
+open-source identity and stewardship
+developer-first product instincts
+performance and reliability as product features (not afterthoughts)
+The whole Langfuse team will join ClickHouse to continue building Langfuse. All of these aspects were important to us and we couldn’t be more excited.
+What we’re focused on next
+Our north star doesn’t change:
+help teams ship useful, reliable agents by closing the loop from production data to better prompts, evaluations, and product decisions.
+Concretely, we’re investing in:
+Production monitoring and analytics
+for real agent systems (not just offline evals).
+Workflows across tracing, labeling, and experiments
+so iteration loops get shorter.
+More performance and scale
+—especially for large self‑hosted and enterprise deployments.
+More polish
+(UI/UX, developer experience, and docs) so the product stays simple even as the space gets more complex.
+You can always follow along on the public
+roadmap
+.
+Thank you
+Langfuse exists because the community pushed it forward, through GitHub issues, PRs, feedback, and lots of Slack messages and spontaneous calls to dig into a product feature together.
+We’re grateful for the trust you’ve put in us. Joining ClickHouse is our way of honoring that trust by putting more resources behind the thing we care about most: building a product you can rely on.
+We’re excited for what’s next!
+Max, Clemens, and Marc
+FAQ
+Is Langfuse still open source?
++
+Yes. No licensing changes planned.
+Can I still self‑host Langfuse?
++
+Yes. Self‑hosting is a first‑class path.
+Does anything change for Langfuse Cloud customers today?
++
+No. Same product, same endpoints, same contracts.
+Where do I go for support?
++
+No changes:
+https://langfuse.com/support
+Will the Langfuse team stay on Langfuse?
++
+Yes. The team is joining ClickHouse and will keep building Langfuse. Also, we continue
+hiring
+in Berlin and SF.
+Your question
+Ask another question
+Ask
+Join the discussion
+If you have any other questions, let’s discuss together on
+GitHub Discussions
+.
+If you’re an enterprise customer and have additional questions, feel free to
+contact sales
+.
+Was this page helpful?
+Good
+Bad
+Support
+Start with Langfuse
+Sign up
+→
+Previous
+Building Langfuse's MCP Server: Code Reuse and Developer Experience
+Next
+Langfuse January Update
+Product
+AI Observability
+Prompt & Skill Management
+Evaluation
+Metrics
+AI Gateway
+Pricing
+Enterprise
+Solutions
+Langfuse for Agents
+Chat agents
+Coding agents
+Workflow automation
+Financial Services
+Healthcare and life sciences
+Developers
+Documentation
+Self-Hosting
+SDKs
+Integrations
+API Reference
+Status
+Talk to Us
+Resources
+Academy
+Blog
+Changelog
+Events
+Roadmap
+Example Project
+Customers
+Compare
+AI Engineering Library
+Workshop
+Walkthroughs
+Company
+About Us
+Partners
+Careers
+Handbook
+Press
+Security
+Support
+Open source
+Terms
+Privacy
+Imprint
+Cookie Policy
+Cookie Settings
+© 2022–
+2026
+ClickHouse, Inc.
+Design by
+Altalogy
+Get started today
+Interested in tracing and improving your AI agents? Get started with Langfuse in minutes.
+Sign up
+Ask AI
+A
+A

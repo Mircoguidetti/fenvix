@@ -1,0 +1,999 @@
+URL: https://superpenguin.ai/
+Scaricata: 2026-12-13 19:30 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+SuperPenguin: LLM and coding agent cost optimization
+Skip to content
+SuperPenguin
+Integrations
+Model providers
+OpenAI
+SDK
+Bill
+Anthropic
+SDK
+Bill
+Google Gemini
+SDK
+Cohere
+SDK
+Clouds
+AWS Bedrock
+SDK
+Bill
+Azure OpenAI
+SDK
+Bill
+Voice
+Deepgram
+SDK
+Bill
+ElevenLabs
+SDK
+Bill
+Coding agents
+Claude Code
+OTel
+Codex
+OTel
+Cursor
+OTel
+Bill
+Gateways
+OpenRouter
+SDK
+OTel
+Bill
+Vercel AI Gateway
+SDK
+Bill
+LiteLLM
+SDK
+Bill
+Hosts
+Fireworks AI
+SDK
+Together AI
+SDK
+Modal
+Bill
+Ways to connect
+SDK
+OpenTelemetry
+Billing API
+All integrations →
+Customers
+Pricing
+Docs
+Resources
+Blog
+Models
+Log in
+Start free
+Backed by
+Stop paying for AI waste.
+The cost optimization platform for AI products and coding agents.
+Start free, no card required
+Book a demo
+SuperPenguin
+Search or jump to
+⌘K
+Observability
+Usage
+AI coding
+Dashboards
+Reconciliation
+Alerts
+3
+SQL
+Optimization
+Tickets
+11
+Synced 4 min ago
+Observability
+Usage
+AI coding
+Dashboards
+Reconciliation
+Alerts
+SQL
+Optimization
+Tickets
+Usage
+Last 30 days
+Oct 22 to Nov 20
+Total usage
+$47,176
+Up 8.6%
+vs the previous 30 days
+Requests
+23.4M
+$0.0020 per request
+Month forecast
+$47,658
+Projected November spend
+Cost by feature
+Stacked bar
+Feature: All
+Project: All
+Customer: All
+Provider: All
+Break down by
+Feature
+7
+Project
+7
+Customer
+7
+Model
+7
+Provider
+4
+API key
+6
+User
+20
+$3k
+$1.5k
+$0
+Oct 22
+Oct 29
+Nov 5
+Nov 12
+Nov 20
+support-chat
+doc-summarize
+search-rerank
+email-draft
+voice-agent
+Other
+Project
+Cost
+Share
+vs previous
+support-bot
+$22,180
+47
+%
++$3,410 (+18%)
+search
+$9,860
+21
+%
+-$1,290 (-12%)
+checkout-api
+$6,610
+14
+%
++$620 (+10%)
+onboarding
+$4,250
+9
+%
++$1,180 (+38%)
+internal-tools
+$1,420
+3
+%
+-$95 (-6%)
+billing-sync
+$950
+2
+%
+Flat
+(no project tag)
+$1,906
+4
+%
+-$89 (-4%)
+Feature
+Cost
+Share
+support-chat
+$18,701
+40
+%
+doc-summarize
+$7,143
+15
+%
+voice-agent
+$6,080
+13
+%
+search-rerank
+$5,343
+11
+%
+email-draft
+$5,306
+11
+%
+eval-runs
+$3,230
+7
+%
+(no feature tag)
+$1,373
+3
+%
+Overview
+Users
+Sessions
+Accounts
+Usage value
+$38,138
+At API prices, 165 people
+Overage billed
+$2,792
+$1,917 exact, $875 estimated
+Limit hits
+31
+9 people hit a plan limit
+Seats in use
+205
+All 205 accounts used
+Overage by user
+$1k
+$500
+$0
+Wk of Oct 19
+Wk of Oct 26
+Wk of Nov 2
+Wk of Nov 9
+Wk of Nov 16
+Sam Whitaker
+Alex Chen
+Priya Raman
+Marco Silva
+Leo Martins
+Other
+Spend by task
+New features
+1,410 sessions
+·
+Up 18%
+$17,920
+47
+%
+Bug fixes
+1,980 sessions
+·
+Down 6%
+$9,150
+24
+%
+Tests
+730 sessions
+·
+Up 41%
+$4,960
+13
+%
+Refactors
+215 sessions
+·
+Down 22%
+$3,050
+8
+%
+Other
+640 sessions
+·
+Flat
+$3,058
+8
+%
+By person
+Person
+Usage
+Overage
+SW
+Sam Whitaker
+Product
+$6,840
+$1,105
+AC
+Alex Chen
+Data
+$4,120
+$540
+PR
+Priya Raman
+Platform
+$3,310
+$510
+MS
+Marco Silva
+Platform
+$2,050
+$345
+LM
+Leo Martins
+Data
+$1,180
+$165
+JO
+Jen Okafor
+Product
+$960
+$0
+Dashboards / AI spend overview
+AI spend overview
+Shared by Marco Silva · Updated Nov 19
+Share
+Spend by customer
+$1.5k
+$750
+$0
+Oct 22
+Oct 29
+Nov 5
+Nov 12
+Nov 20
+Acme Health
+Dunmore Bank
+Brightline Legal
+Cobalt Retail
+Other
+Requests by model
+100k
+50k
+0k
+Nov 14
+Nov 16
+Nov 18
+Nov 20
+gpt-5-mini
+gemini-3-flash
+gpt-5.1
+claude-haiku-5-5
+Production tokens by feature
+30B
+15B
+0
+Wk of Aug 23
+Wk of Sep 20
+Wk of Oct 17
+Wk of Nov 14
+doc-summarize
+search-rerank
+support-chat
+email-draft
+Other
+SDK-recorded API cost
+$44,375
+All providers, through Nov 18
+Provider-reported billing
+$45,570
+From provider cost reports
+Drift
+2.6%
+Tracked under · threshold 5%
+Billed vs tracked drift
+7%
+3.5%
+0%
+Oct 22
+Oct 29
+Nov 5
+Nov 12
+Nov 20
+All providers
+OpenAI
+Your 5% threshold
+Provider
+Tracked
+Billed
+Drift
+Status
+Anthropic
+$18,713
+$18,892
+-0.9%
+Within threshold
+OpenAI
+$18,259
+$19,271
+-5.2%
+Exceeds threshold
+Google Gemini
+$5,026
+$5,121
+-1.9%
+Within threshold
+ElevenLabs
+$2,377
+$2,286
++4.0%
+Within threshold
+Detected
+3 open
+Your rules 5
+Automatic detection
+Sensitivity
+Conservative
+$3k
+$1.5k
+$0
+Oct 22
+Nov 5
+Today
+Open
+Handled
+All alerts
+3 open
+doc-summarize
+Workflow
++$260 · 1.9x
+Automatic
+Nov 20 10:00
+gpt-5.1
+Model
++$920 · 3.2x
+Automatic
+Nov 19 03:00
+OpenAI
+Provider
+$2,640 today, over $2,500
+Your rule
+Nov 19 00:00
+support-chat
+Workflow
++$460 · 1.9x
+Automatic
+Nov 18 16:00
+gpt-5-mini
+Model
++$1,147 · 4.3x
+Automatic
+Nov 16 21:00
+eval-runs
+Workflow
++$770 · 3.0x
+Automatic
+Nov 16 02:00
+Fjord Travel
+Customer
+New customer passed $50
+Your rule
+Nov 12 11:00
+claude-haiku-5-5
+Model
++$180 · 4.0x
+Automatic
+Nov 12 09:00
+Production API
+API key
++$640 · 1.7x
+Automatic
+Nov 9 08:00
+AI
+Cost per request by customer, last 30 days
+Examples
+Run
+SELECT
+customer,
+SUM
+(requests)
+AS
+requests,
+SUM
+(cost_usd)
+AS
+cost,
+SUM
+(cost_usd) /
+SUM
+(requests)
+AS
+cost_per_request
+FROM
+usage_hourly
+WHERE
+hour
+>=
+TIMESTAMP_SUB
+(
+CURRENT_TIMESTAMP
+(),
+INTERVAL
+30
+DAY
+)
+GROUP BY
+customer
+ORDER BY
+cost_per_request
+DESC
+6 rows · 0.4 s
+Download CSV
+customer
+requests
+cost
+per request
+Brightline Legal
+1.6M
+$6,604
+$0.0041
+Fjord Travel
+0.4M
+$1,415
+$0.0035
+Acme Health
+8.9M
+$18,870
+$0.0021
+Dunmore Bank
+5.1M
+$9,435
+$0.0018
+Cobalt Retail
+2.8M
+$4,246
+$0.0015
+Evergreen Schools
+2.2M
+$2,359
+$0.0011
+cost_per_request by customer
+Brightline Legal
+$0.0041
+Fjord Travel
+$0.0035
+Acme Health
+$0.0021
+Dunmore Bank
+$0.0018
+Cobalt Retail
+$0.0015
+Evergreen Schools
+$0.0011
+Open
+11
+5 coding
+Possible savings
+$13,020
+/mo
+Estimates, not realized
+Done this month
+1
+Marked complete in November
+Open
+Todo
+In progress
+Complete
+All
+Coding
+In progress
+3
+OPT-44
+Stop coding agents reading whole lockfiles into context
+Coding
+PR
+Priya Raman
+$580
+31% of Priya Raman
+OPT-39
+Move the timestamp out of the doc-summarize system prompt
+MS
+Marco Silva
+$2,860
+33% of doc-summarize
+OPT-35
+Retry storm on gpt-5.1 timeouts in email-draft
+SW
+Sam Whitaker
+$610
+7.8% of email-draft
+Todo
+8
+OPT-46
+Stop coding agents re-reading large files after compaction
+Coding
+Unassigned
+$1,120
+15% of Platform team
+OPT-45
+Run only affected tests for one-line changes
+Coding
+JO
+Jen Okafor
+$640
+9.4% of Product team
+OPT-41
+Stop support-chat answers that run to the output limit
+PR
+Priya Raman
+$4,120
+34% of support-chat
+OPT-38
+Send nightly eval-runs through the Batch API
+Unassigned
+$1,340
+64% of eval-runs
+OPT-36
+Trim retrieved context in search-rerank to the top 8 chunks
+AC
+Alex Chen
+$980
+13% of search-rerank
+OPT-43
+Remove MCP tools coding agents never call
+Coding
+Unassigned
+$410
+1.1% of all AI coding
+OPT-42
+Stop helper agents re-exploring the repo
+Coding
+Unassigned
+$360
+3.9% of Data team
+Works with the AI providers and coding agents you already pay
+OpenAI
+Anthropic
+Gemini
+Cohere
+Deepgram
+ElevenLabs
+Vercel
+AWS Bedrock
+Azure
+Modal
+LiteLLM
+Together AI
+Fireworks AI
+OpenRouter
+Cursor
+Claude Code
+Codex
+Every prompt is a purchase.
+Tie each one to its business context. Reduce your AI spend.
+A chat in your product
+Support
+AI assistant
+Hi! How can I help?
+Can I change the billing contact on our account?
+Yes. An admin can change it under Settings, then Billing. Want the link?
+$0.0931
+1 model call
+·
+1.1
+s
+Ridgepoint
+·
+Support agent
+Yes please, and add Dana as an admin.
+Thinking
+Done. Dana is an admin now, and the link is in your inbox.
+$0.8340
+9 model calls
+·
+14.2
+s
+Ridgepoint
+·
+Support agent
+Message
+Yes please, and add Dana as an admin.
+What SuperPenguin’s AI agent does
+Reviewing each model call as it runs
+Needed
+Avoidable
+Route the request
+$0.0112
+Plan the steps
+$0.0931
+Look up Dana
+$0.1486
+Add the admin role
+$0.0962
+Retry 1
+$0.0962
+Retry 2
+$0.0962
+Retry 3
+$0.0974
+Send the link
+$0.0948
+Write the answer
+$0.1003
+9 model calls
+·
+14.2
+s ·
+$0.8340
+Avoidable
+$0.5464
+3
+tickets opened
+$0.5464
+of
+$0.8340
+was avoidable
+The whole member list went to the model to find one person.
+It stayed in the conversation, so every later call paid for it too.
+Fix:
+Return only the matching member.
+$534–$655
+/ mo
+A failed step was retried three times.
+Each retry re-sent the whole conversation.
+Fix:
+Retry once.
+$412–$506
+/ mo
+All nine calls paid full price to re-read the same instructions.
+A timestamp at the top changes on every call, so the cache never matches.
+Fix:
+Move it below the instructions.
+$236–$291
+/ mo
+Estimated saving
+$1,182
+–
+$1,452
+a month
+Calls
+Tickets
+Replay
+AI cost observability.
+See what each customer and feature costs.
+Your API spend this month
+API spend
+October 2026
+Split the spend by
+Customer
+Feature
+Team
+Token type
+Oct
+1
+Today,
+Oct
+21
+Forecast
+Oct
+31
+Ridgepoint
+56
+%
+$8,696
+Globex
+28
+%
+$4,460
+Initech
+16
+%
+$2,502
+Oct
+1
+Today,
+Oct
+21
+Forecast
+Oct
+31
+Support agent
+39
+%
+$6,130
+Doc search
+38
+%
+$5,878
+Summarizer
+23
+%
+$3,650
+Oct
+1
+Today,
+Oct
+21
+Forecast
+Oct
+31
+Customer Experience
+47
+%
+$7,404
+Growth
+32
+%
+$5,010
+Core
+21
+%
+$3,244
+Oct
+1
+Today,
+Oct
+21
+Forecast
+Oct
+31
+Output
+47
+%
+$7,318
+Input
+33
+%
+$5,112
+Cache write
+12
+%
+$1,892
+Cache read
+9
+%
+$1,336
+Month to date
+$15,658
+Forecast for the month
+$23,102
+What SuperPenguin offers
+Any split
+Customer, feature, team or token type
+Unit cost
+What each customer costs to serve
+Spike detection
+An alert when spend jumps, naming the customer or feature behind it
+Forecast
+Where the month will end, across every provider
+How AI cost observability works
+→
+Customer results.
+For companies running AI at scale.
+All customer stories
+→
+Billions of tokens a day
+20%
+of AI spend cut by fixing looping calls
+Over 50%
+lower average cost per AI request on selected workloads
+Read the
+Channel3
+story
+→
+Trillions of tokens a week
+10%
+more savings, on top of its own cost cuts
+Read the
+Freebuff
+story
+→
+Easy integration to get started.
+All integrations
+→
+SDK for APIs
+Add the highlighted lines where you create your AI client. Every call is then tracked, with its cost.
+your_app.py
+OpenAI
+Anthropic
+Gemini
+AWS Bedrock
+LiteLLM
+TypeScript
+Copy
+import
+superpenguin
+as
+sp
+from
+openai
+import
+OpenAI
+sp.init(
+api_key
+=
+"sp-..."
+)
+client
+=
+sp.wrap(
+OpenAI()
+,
+metadata
+=
+{
+"customer_id"
+:
+"ridgepoint"
+}
+)
+# Calls go directly to OpenAI. Cost is tracked automatically.
+response
+=
+client.chat.completions.create(
+model
+=
+"gpt-6.2-sol"
+,
+messages
+=
+[
+{
+"role"
+:
+"user"
+,
+"content"
+: prompt
+}
+]
+)
+One command for coding tools
+Run this in your terminal. It turns on usage tracking for each tool it finds; you sign in to SuperPenguin in your browser.
+Terminal
+$
+npx superpenguin
+Copy
+Cursor
+✓
+usage tracking on
+~/.cursor/hooks.json
+Claude Code
+✓
+usage tracking on
+~/.claude/settings.json
+Codex
+✓
+usage tracking on
+~/.codex/config.toml
+After that, your AI calls and coding sessions show in SuperPenguin with their cost.
+You choose what SuperPenguin sees.
+Usage data is enough to start. Share prompts when you want deeper findings.
+Security and data handling
+→
+Sent by default
+Model and provider
+Token counts
+Cost and timing
+Your tags, such as customer and feature
+Only when you turn it on
+Prompts and responses
+Coding session transcripts
+With them, the AI agents can say why a call or a session was expensive. Secrets are redacted before storage, and an owner can delete what was shared.
+Model traffic
+Not proxied
+In transit
+TLS
+At rest
+AES-256-GCM
+Find the first fix in your own spend.
+Free up to
+$2,000
+of managed AI spend a month, no card required.
+Start free
+SuperPenguin
+The cost optimization platform for AI products and coding agents.
+Powered by Carrot Labs
+Integrations
+All integrations
+OpenAI
+Anthropic
+AWS Bedrock
+Claude Code
+Cursor
+OpenRouter
+Resources
+Pricing
+Mac app
+Documentation
+Blog
+Models
+Company
+Customers
+Security
+Status
+Privacy Policy
+Terms of Service
+X / Twitter
+LinkedIn
+[email protected]
+© 2026 SuperPenguin by Carrot Labs. All rights reserved.

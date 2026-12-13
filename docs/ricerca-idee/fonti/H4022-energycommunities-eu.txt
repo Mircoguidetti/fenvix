@@ -1,0 +1,4 @@
+URL: https://energy-communities-repository.ec.europa.eu/
+Scaricata: 2026-12-13 19:28 UTC
+HTTP: 000 curl: (56) CONNECT tunnel failed, response 502
+---

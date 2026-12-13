@@ -1,0 +1,207 @@
+URL: https://www.promptfoo.dev/pricing/
+Scaricata: 2026-12-13 19:27 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Pricing | Promptfoo
+Skip to main content
+promptfoo
+Products
+Red Teaming
+Proactively identify and fix vulnerabilities in your AI applications
+Guardrails
+Real-time protection against jailbreaks and adversarial attacks
+Model Security
+Comprehensive security testing and monitoring for AI models
+MCP Proxy
+Secure proxy for Model Context Protocol communications
+Code Scanning
+Find LLM vulnerabilities in your IDE and CI/CD
+Evaluations
+Test and evaluate your prompts, models, and RAG pipelines
+Solutions
+By Industry
+Financial Services
+FINRA-aligned security testing
+Insurance
+Policyholder data & coverage accuracy
+Telecommunications
+Voice & text AI agent security
+Real Estate
+Fair housing compliance testing
+Company
+About
+Learn about our mission and team
+Press
+Media coverage and press releases
+Events
+Meet the team at conferences and events
+Swag
+Official Promptfoo merch and swag
+Docs
+Blog
+Pricing
+Book a Demo
+Log in
+28.3k
+Search
+LLM security and testing for teams of all sizes
+Choose the plan that's right for your team.
+Community
+Free Forever
+Our open-source tool, perfect for individual developers and small teams.
+All LLM evaluation features
+All model providers and integrations
+Red teaming (10k probes/month)
+Custom integration with your own app
+Run locally or self-host on your own infrastructure
+Vulnerability scanning
+Community support
+Get Started
+Enterprise
+Custom
+For teams that need advanced features.
+Learn more
+All Community features
+Custom red teaming limits
+Team sharing & collaboration
+Continuous monitoring
+Centralized security/compliance dashboard
+Customizable attack profiles and target settings
+SSO and granular permission profiles
+Promptfoo API access
+Managed cloud deployment
+Professional services support
+Priority support & SLA guarantees
+Schedule Demo
+On-Premise
+Custom
+For organizations that require full control over their infrastructure.
+All Enterprise features
+Deployment on your own infrastructure
+Complete data isolation
+Dedicated runner
+Assigned deployment engineer
+Contact Us
+Enterprise Features
+Reports & Continuous Monitoring
+Understand your LLM security status across all projects with real-time alerts and automated evaluations.
+Issue Tracking & Guided Remediation
+Track remediation progress and get suggested steps for each issue.
+Comprehensive Scanning & Compliance
+Verify compliance with industry frameworks and standards.
+Organization-Specific Configurations
+Create customizable plugin collections, scan configurations, and target settings that can be shared among colleagues.
+Teams-Based Controls
+Manage your LLM applications with teams-based access control and SSO, granular permission profiles, and customizable API access.
+Feature Comparison
+Feature
+Community
+Enterprise
+Enterprise On-Premise
+Security & Testing
+LLM evaluation capabilities
+Basic vulnerability scanning
+Advanced vulnerability detection
+—
+Remediation recommendations
+—
+Centralized guardrail dashboard
+—
+Customized red teaming plugins
+—
+Organization-specific attack profiles
+—
+Saved target configurations
+—
+Searchable scan history
+—
+Team & Collaboration
+Teams-based access control and SSO
+—
+Team sharing & collaboration
+—
+Custom roles & permissions
+—
+Centralized dashboard
+—
+Integrations
+CI/CD integration
+Promptfoo API integration
+—
+Webhooks
+—
+Infrastructure
+Cloud deployment
+—
+—
+On-premise deployment
+—
+—
+Complete data isolation
+—
+—
+Support & Services
+Community support
+Priority support & SLA guarantees
+—
+Dedicated support team
+—
+Dedicated deployment engineer
+—
+—
+Frequently Asked Questions
+What's included in the Community version?
+The Community version includes all core features for local testing, evaluation, and vulnerability scanning.
+What is a probe?
+A probe is a single request made to your target system during red team testing.
+Why are there usage limits on red teaming?
+Certain red teaming plugins require inference for dynamic test generation and grading. The open-source Community version includes up to 10k probes per month at no charge. Enterprise customers can purchase additional probes for larger scale testing.
+Who needs the Enterprise version?
+Larger teams and organizations that want to continuously monitor risk in development and production.
+How does Enterprise pricing work?
+Enterprise pricing is customized based on your team's size and needs. Contact us for a personalized quote.
+Can I upgrade from Community to Enterprise?
+Yes, you can easily upgrade to Enterprise at any time to access additional features and support.
+Ready to get started?
+Schedule a demo to see how Promptfoo can help secure your LLM applications.
+Schedule a Demo
+Product
+Red Teaming
+Guardrails
+Model Security
+Evaluations
+Enterprise
+MCP Proxy
+Status
+Solutions
+Financial Services
+Insurance
+Telecommunications
+Real Estate
+Resources
+API Reference
+LLM Red Teaming
+Foundation Model Reports
+Running Benchmarks
+Evaluating Factuality
+Evaluating RAGs
+Minimizing Hallucinations
+Config Validator
+Company
+About
+Blog
+Release Notes
+Press
+Events
+Contact
+Swag
+Log in
+Legal & Social
+GitHub
+Discord
+LinkedIn
+Privacy Policy
+Terms of Service
+Trust Center
+Cookie Settings
+© 2026 Promptfoo, Inc.

@@ -1,0 +1,1929 @@
+URL: https://en.wikipedia.org/wiki/Wiz_(company)
+Scaricata: 2026-12-13 19:28 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Wiz, Inc. - Wikipedia
+Jump to content
+Main menu
+Main menu
+move to sidebar
+hide
+Navigation
+Main page
+Contents
+Current events
+Random article
+About Wikipedia
+Contact us
+Contribute
+Help
+Learn to edit
+Community portal
+Recent changes
+Upload file
+Special pages
+Search
+Search
+Appearance
+Donate
+Create account
+Log in
+Personal tools
+Donate
+Create account
+Log in
+Contents
+move to sidebar
+hide
+(Top)
+1
+History
+Toggle History subsection
+1.1
+Acquisition by Alphabet Inc.
+1.2
+Funding
+2
+Research
+3
+Project Atlas
+4
+References
+5
+External links
+Toggle the table of contents
+Wiz, Inc.
+10 languages
+العربية
+Català
+Čeština
+Français
+עברית
+Italiano
+Русский
+Simple English
+Українська
+中文
+Edit links
+Article
+Talk
+English
+Read
+Edit
+View history
+Save
+Tools
+Tools
+move to sidebar
+hide
+Actions
+Read
+Edit
+View history
+Save
+General
+What links here
+Related changes
+Upload file
+Permanent link
+Page information
+Cite this page
+Get shortened URL
+Switch to legacy parser
+Print/export
+Download as PDF
+Printable version
+In other projects
+Wikidata item
+Appearance
+move to sidebar
+hide
+From Wikipedia, the free encyclopedia
+(Redirected from
+Wiz (company)
+)
+Israeli-American cloud information security company
+For the former Japanese company WiZ, see
+Bandai
+which acquired WiZ.
+Wiz, Inc.
+Type
+Subsidiary
+Industry
+Cybersecurity
+Founded
+January 2020
+;
+6 years ago
+(
+January 2020
+)
+Founders
+Assaf Rappaport
+Yinon Costica
+Roy Reznik
+Ami Luttwak
+Headquarters
+New York City
+, US
+Key
+people
+Assaf Rappaport (
+CEO
+)
+Dali Rajic (
+COO
+)
+[
+1
+]
+Revenue
+US$500 million
+[
+2
+]
+(2024)
+Owners
+Alphabet Inc.
+(2026–present)
+Number of employees
+c.
+1800
+(2025)
+[
+3
+]
+Website
+wiz
+.io
+Wiz, Inc.
+is an Israeli-American
+cloud security
+company, headquartered in
+New York City
+, that has been part of
+Google Cloud
+since March 2026.
+[
+1
+]
+The company was founded in January 2020 by
+Assaf Rappaport
+, Yinon Costica, Roy Reznik, and Ami Luttwak, all of whom previously founded
+Adallom
+.
+[
+4
+]
+[
+5
+]
+The company's platform analyzes
+computing infrastructure
+hosted in
+Amazon Web Services
+,
+Microsoft Azure
+,
+Google Cloud Platform
+,
+Oracle Cloud Infrastructure
+, and
+Kubernetes
+for combinations of risk factors that could allow malicious actors to gain control of cloud resources and/or exfiltrate valuable data.
+As of March
+2026
+[
+update
+]
+, Wiz employed about 1,800 people,
+[
+6
+]
+with most sales and marketing personnel scattered across
+North America
+and
+Europe
+while most engineering personnel are based in
+Tel Aviv
+,
+Israel
+.
+[
+7
+]
+[
+8
+]
+In August 2022, Wiz claimed to be the fastest
+startup
+ever to scale from $1 million to $100 million in
+annual recurring revenue
+(ARR), from February 2021 to approximately July 2022.
+[
+9
+]
+In February 2024, the company claimed to have reached $350M in ARR, with a 45% market share of Fortune 100 companies.
+[
+1
+]
+[
+10
+]
+On 11 March 2026,
+Alphabet Inc.
+acquired Wiz in a $32 billion deal.
+[
+11
+]
+History
+[
+edit
+]
+Wiz was founded in January 2020 by
+Assaf Rappaport
+, Yinon Costica, Roy Reznik, and Ami Luttwak, all of whom previously founded
+Adallom
+.
+[
+4
+]
+[
+5
+]
+Rappaport is CEO, Costica is VP of Product, Reznik is VP of Engineering, and Luttwak is CTO.
+Wiz agreed to acquire Tel Aviv-based Raftt, a cloud-based developer collaboration platform, for $50
+million in December 2023.
+[
+12
+]
+In April 2024, the company acquired cloud detection and response startup, Gem Security, for around $350
+million.
+[
+13
+]
+Also that month, reports indicated that Wiz intended to purchase Lacework, but in May the deal fell through during the due diligence process.
+[
+14
+]
+In November 2024, the company acquired security remediation and risk management startup Dazz for a cash-and-share deal valued at $450 million.
+[
+15
+]
+Acquisition by Alphabet Inc.
+[
+edit
+]
+In March 2024,
+Google
+and
+Alphabet
+CEO
+Sundar Pichai
+reached out to Rappaport via email to express interest in a potential bid to acquire the company. Rappaport initially missed the email until May, when he met with Pichai and
+Google Cloud
+CEO
+Thomas Kurian
+at the
+Googleplex
+in
+Mountain View, California
+. Less than a month later,
+[
+16
+]
+Google made an offer to acquire the company at a valuation of $23
+billion. Initially, Wiz turned down the offer in favor of
+going public
+.
+[
+17
+]
+[
+18
+]
+However, the deal was revived due to weakness in the IPO market and a more
+mergers and acquisitions
+–friendly
+Trump administration
+, and on March 18, 2025, Google announced an all-cash acquisition of Wiz for $32
+billion.
+[
+19
+]
+[
+20
+]
+[
+16
+]
+Once closed, Wiz will join Google Cloud.
+[
+21
+]
+The deal "represent[ed] the largest cybersecurity acquisition of all time [and] the most expensive acquisition Google has ever made in any sector".
+[
+16
+]
+In February 2026, the acquisition received unconditional approval from the European Union’s antitrust authorities, removing the final major regulatory hurdle for the deal. The European Commission concluded that the transaction would not substantially lessen competition in the cybersecurity and cloud computing markets. The clearance allowed the acquisition to proceed without any conditions in the European Economic Area, paving the way for Wiz to fully integrate into Google Cloud. It is the largest technology acquisition involving an Israeli-founded company.
+[
+22
+]
+[
+23
+]
+On March 11, 2026, the acquisition was completed.
+Funding
+[
+edit
+]
+Wiz has raised a total of $1.9 billion from a combination of venture capital funds and private investors:
+Series A
+— In December 2020, Wiz emerged from
+stealth
+by raising $100 million from
+Index Ventures
+,
+Sequoia Capital
+,
+Insight Partners
+and Cyberstarts.
+[
+24
+]
+Series B — In April and May 2021, Wiz raised $130 million and $120 million (respectively) on a $1.7 billion valuation from
+Greenoaks
+[
+wd
+]
+, Index Ventures, Sequoia Capital, Insight Partners, and Cyberstarts.
+[
+25
+]
+Series C — In October 2021, Wiz raised $250 million on a $6 billion valuation
+[
+26
+]
+[
+27
+]
+led by Greenoaks, and with participation from Insight Partners, Capital, Sequoia Capital, Salesforce Ventures, and CyberStarts, and individual investors
+Bernard Arnault
+and
+Howard Schultz
+.
+[
+28
+]
+Series D — In February 2023, Wiz raised $300 million on a $10 billion valuation
+[
+29
+]
+led by venture capital fund Greenoaks Capital, with participation from
+Lightspeed Venture Partners
+, along with individual investors including Bernard Arnault and Howard Schultz.
+Series E — In May 2024, Wiz raised $1 billion on a $12 billion valuation
+[
+30
+]
+from Andreessen Horowitz, Lightspeed Venture Partners, Thrive Capital, Greylock Partners, Wellington Management, Cyberstarts, Greenoaks, Index Ventures, Salesforce Ventures, Sequoia Capital and Howard Schultz.
+Research
+[
+edit
+]
+Wiz researchers have discovered and publicly disclosed the following cloud vulnerabilities:
+ChaosDB – A series of flaws in
+Microsoft Azure
+'s
+Cosmos DB
+that made it possible to download, delete, or manipulate databases belonging to thousands of Azure customers.
+[
+31
+]
+[
+32
+]
+OMIGOD – Bugs in
+Open Management Infrastructure
+(OMI), a ubiquitous but poorly documented agent embedded in many popular Azure services, that allowed for unauthenticated remote code execution and privilege escalation.
+[
+33
+]
+NotLegit – Insecure default behavior in the Azure App Service that exposed the source code of some customer applications.
+[
+34
+]
+ExtraReplica –  A chain of critical vulnerabilities found in the Azure Database for
+PostgreSQL
+Flexible Server that could let malicious users escalate privileges and gain access to other customers' databases after bypassing authentication.
+[
+35
+]
+[
+36
+]
+AttachMe – A cloud isolation vulnerability that, before it was patched by Oracle Cloud Infrastructure, could have allowed attackers to access and modify other users' OCI storage volumes without authorization.
+[
+37
+]
+Hell's Keychain – A first-of-its-kind cloud service provider supply-chain vulnerability in IBM Cloud Databases for PostgreSQL that, before it was patched, could have allowed malicious actors to remotely execute code in victims' environments.
+[
+38
+]
+BingBang – A misconfiguration in Azure Active Directory (AAD) that allowed Wiz researchers to modify Bing.com search results in a way that malicious actors could use to steal Office 365 credentials granting access to countless users' private emails and documents.
+[
+39
+]
+DeepSeek
+– Wiz said it had found a trove of sensitive information in a key database from the
+artificial intelligence
+startup
+DeepSeek
+which was inadvertently exposed to the open internet.
+[
+40
+]
+[
+41
+]
+[
+42
+]
+Project Atlas
+[
+edit
+]
+Wiz launched Project Atlas in 2026 to help identify security vulnerabilities using and choosing between multiple AI models.
+[
+43
+]
+Wiz used their Atlas platform to help discover the
+PHP2Shell
+vulnerability in
+PHP
+in August 2026.
+[
+44
+]
+References
+[
+edit
+]
+1
+2
+3
+Levingston, Ivan; Hammond, George (2024-03-08).
+"Israeli cyber start-up in talks to raise funds valuing it at over $10bn"
+.
+Financial Times
+.
+↑
+"The Wiz Playbook — How They Dominated"
+.
+Software Analyst
+. 22 October 2024.
+↑
+"Wiz eyes $20 billion valuation in potential $500-$700 million share sale"
+.
+CTech
+. Calcalist. 25 September 2024
+. Retrieved
+26 September
+2024
+.
+1
+2
+Novet, Jordan (2021-03-22).
+"A tiny security start-up founded by engineers who sold their last company to Microsoft is already worth $1.7 billion"
+.
+CNBC
+. Retrieved
+2021-12-26
+.
+1
+2
+Roof, Katie; Benmeleh, Yaacov (2021-10-11).
+"Cyber Startup Wiz Raises Funds at $6 Billion Valuation"
+.
+Bloomberg News
+.
+↑
+Kovacs, Eduard (11 March 2026).
+"Wiz Joins Google Cloud as Landmark Acquisition Closes"
+.
+SecurityWeek
+. Retrieved
+26 November
+2026
+.
+↑
+Ben-David, Ricky.
+"Israeli cybersecurity firm Wiz raises $250m, soaring to $6b valuation"
+.
+The Times of Israel
+.
+ISSN
+0040-7909
+. Retrieved
+2021-12-27
+.
+↑
+"Cybersecurity has 53 unicorns. Here are 10 to watch"
+.
+VentureBeat
+. 2022-03-17
+. Retrieved
+2022-05-22
+.
+↑
+"Cloud security startup Wiz reaches $100M ARR in just 18 months"
+.
+TechCrunch
+. 2022-08-10
+. Retrieved
+2022-08-14
+.
+↑
+"Wiz reports $350m revenue in 2023, hiring 400 in 2024"
+.
+Globes
+. 2024-05-02
+. Retrieved
+2024-02-11
+.
+↑
+"Google completes acquisition of Wiz"
+.
+Google
+. 11 March 2026.
+↑
+Martin, Andrew (2023-12-04).
+"Cyber Firm Wiz Buys Cloud-Based Developer Raftt in Roughly $50 Million Deal"
+. Bloomberg News.
+↑
+Garfinkle, Allie (2024-04-10).
+"Wiz acquires Gem Security"
+.
+Fortune
+.
+↑
+Orbach, Meir (2024-05-02).
+"Wiz deal to acquire Lacework collapses"
+.
+Calcalist
+. Retrieved
+2024-05-16
+.
+↑
+Lunden, Ingrid (2024-11-21).
+"Wiz acquires Dazz for $450M to expand its cybersecurity platform"
+.
+TechCrunch
+. Retrieved
+2024-11-21
+.
+1
+2
+3
+Lev-Ram, Michal (October 21, 2025). "How Wiz Won Big".
+Fortune
+. Vol.
+192, no.
+2. pp.
+93–
+97.
+ISSN
+0015-8259
+.
+↑
+Grant, Nico; Hirsch, Lauren (2024-07-14).
+"Google Close to Its Biggest Acquisition Ever, Despite Antitrust Scrutiny"
+.
+The New York Times
+.
+ISSN
+0362-4331
+. Retrieved
+2024-07-16
+.
+↑
+Doan, Lynn; Love, Julia (July 23, 2024).
+"Wiz Rejects Google's $23 Billion Offer, Seeks IPO Instead"
+.
+Bloomberg News
+. Retrieved
+July 23,
+2024
+.
+↑
+"Google announces agreement to acquire Wiz"
+.
+Google
+. March 18, 2025.
+↑
+Jin, Lauren Thomas and Berber.
+"Google Strikes $32 Billion Deal for Cybersecurity Startup Wiz"
+.
+WSJ
+. Retrieved
+2025-03-18
+.
+↑
+Sophia, Deborah; Hu, Krystal (March 18, 2025).
+"Alphabet to buy Wiz for $32 billion in its biggest deal to boost cloud security"
+.
+Reuters
+. Retrieved
+March 31,
+2025
+.
+↑
+Chee, F. Y. (2026, February 10).
+Google secures EU antitrust approval for $32 billion Wiz acquisition
+. Reuters.
+↑
+"EU clears Google's $32 billion bid for Wiz cybersecurity company"
+.
+The Economic Times
+. 2026-02-10.
+ISSN
+0013-0389
+. Retrieved
+2026-02-10
+.
+↑
+"Israeli cloud security co Wiz raises $100m"
+.
+Globes
+. 2020-09-12
+. Retrieved
+2021-12-26
+.
+↑
+"Cloud security co Wiz raises $250m at $6b valuation"
+.
+Globes
+. 2021-11-10
+. Retrieved
+2021-12-26
+.
+↑
+Shulman, Sophie (2021-10-13).
+"Six reasons for Wiz's $6 billion valuation"
+.
+CTECH - www.calcalistech.com
+. Retrieved
+2021-12-26
+.
+↑
+"Wiz unveils new security tool to protect code in development pipeline"
+.
+TechCrunch
+. 8 December 2021
+. Retrieved
+2021-12-27
+.
+↑
+"Wiz raises $250 mln, values Israeli cyber firm at $6 bln"
+.
+Reuters
+. 2021-10-11
+. Retrieved
+2021-12-26
+.
+↑
+Wiggers, Kyle (2023-02-27).
+"Cloud security startup Wiz, now valued at $10B, raises $300M"
+.
+TechCrunch
+. Retrieved
+2023-04-16
+.
+↑
+Rosenbush, Steven (2024-05-07).
+"Cyber Startup Wiz Raises $1 Billion on Path to IPO"
+.
+Wall Street Journal
+. Retrieved
+2024-05-16
+.
+↑
+"ChaosDB Vulnerability Exposes Thousands of Microsoft Azure Databases"
+.
+PCMAG
+. Retrieved
+2021-12-26
+.
+↑
+"ChaosDB vulns saw Wiz researchers utterly pwn Azure Cosmos"
+.
+www.theregister.com
+. Retrieved
+2021-12-26
+.
+↑
+"OMIGOD: Microsoft Azure VMs exploited to drop Mirai, miners"
+.
+BleepingComputer
+. Retrieved
+2021-12-26
+.
+↑
+"Microsoft notifies customers of Azure bug that exposed their source code"
+.
+The Record by Recorded Future
+. 2021-12-22
+. Retrieved
+2021-12-26
+.
+↑
+"Microsoft fixes ExtraReplica Azure bugs that exposed user databases"
+.
+BleepingComputer
+. Retrieved
+2022-05-20
+.
+↑
+msrc.
+"Azure Database for PostgreSQL Flexible Server Privilege Escalation and Remote Code Execution – Microsoft Security Response Center"
+. Retrieved
+2022-05-20
+.
+↑
+"Oracle Cloud at one point would let you access any other customer's data"
+.
+The Register
+. Retrieved
+2022-11-02
+.
+↑
+Montalbano, Elizabeth (2022-12-01).
+"IBM Cloud Supply Chain Vulnerability Showcases New Threat Class"
+.
+Dark Reading
+. Retrieved
+2023-04-16
+.
+↑
+Weatherbed, Jess (2023-03-30).
+"Microsoft exploit allowed access to private Office 365 data"
+.
+The Verge
+. Retrieved
+2023-04-16
+.
+↑
+"Wiz finds serious information leak at DeepSeek"
+. January 30, 2025
+–
+via Globes.
+↑
+Satter, Raphael.
+"Sensitive DeepSeek data exposed to web, cyber firm says"
+.
+Reuters
+. Retrieved
+2025-03-19
+.
+↑
+"Wiz Research Uncovers Exposed DeepSeek Database Leaking Sensitive Information, Including Chat History"
+.
+Wiz Blog
+. 2025-01-29
+. Retrieved
+2025-03-20
+.
+↑
+Lyons, Jessica (2026-07-28).
+"Microsoft and Wiz mind-meld agents catch more than 90% of bugs"
+.
+theregister
+. Retrieved
+2026-09-16
+.
+↑
+Satter, Raphael; Marchandon, Leo; Ghosh, Kanjyik; Pardesi, Rajveer (21 October 2026).
+"Government websites go dark after AI-discovered flaw sparks security scramble"
+.
+Reuters
+.
+Archived
+from the original on 21 October 2026
+. Retrieved
+21 October
+2026
+.
+External links
+[
+edit
+]
+Official website
+v
+t
+e
+Google
+a subsidiary of
+Alphabet
+Company
+Divisions
+AI
+Area 120
+ATAP
+Brain
+China
+Cloud Platform
+Energy
+Google.org
+Crisis Response
+Registry
+Subsidiaries
+DeepMind
+Fitbit
+ITA Software
+Jigsaw
+Looker
+Mandiant
+Security Operations
+Wiz
+Defunct
+Aardvark
+Actifio
+Adscape
+Akwan Information Technologies
+Anvato
+Apigee
+Apture
+BandPage
+BeatThatQuote.com
+Bitium
+BufferBox
+Bump
+BumpTop
+Crashlytics
+Dodgeball
+DoubleClick
+Dropcam
+Endoxon
+fflick
+Flutter
+Gizmo5
+Global IP Solutions
+GreenBorder
+Gridcentric
+ImageAmerica
+Impermium
+Invite Media
+Kaltix
+Marratech
+Meebo
+Metaweb
+Neotonic Software
+Neverware
+Next New Networks
+Nik Software
+Orbitera
+Oyster
+PaperofRecord.com
+Picnik
+PostRank
+Pyra Labs
+Quest Visual
+Word Lens
+Reqwireless
+RightsFlow
+Sidewalk Labs
+SlickLogin
+Softcard
+Songza
+Titan Aerospace
+Typhoon Studios
+Urban Engines
+Vicarious
+Viewdle
+Wavii
+Wildfire Interactive
+Programs
+Business Groups
+Computing University Initiative
+Contact Lens
+Content ID
+CrossCheck
+Data Liberation Front
+Data Transfer Project
+DigiKavach
+DigiPivot
+Digital Garage
+Digital News Initiative
+Digital Unlocked
+Dragonfly
+Founders' Award
+Free Zone
+Get Your Business Online
+Google for Education
+Google for Health
+Google for Startups
+Living Stories
+Made with Code
+News Lab
+PowerMeter
+Privacy Sandbox
+Project Nightingale
+Project Nimbus
+Project Sunroof
+Project Zero
+Quantum Artificial Intelligence Lab
+RechargeIT
+Sensorvault
+Silicon Initiative
+Solve for X
+Street View Trusted
+Student Ambassador Program
+Vevo
+Year in Search
+YouTube
+BrandConnect
+Creator Awards
+Select
+Original Channel Initiative
+Rewind
+2018
+2019
+Events
+AlphaGo versus Fan Hui
+AlphaGo versus Lee Sedol
+AlphaGo versus Ke Jie
+Android Developer Challenge
+Android Developer Day
+Android Developer Lab
+CNN/YouTube presidential debates
+Code-in
+Code Jam
+Developer Day
+Developers Live
+Doodle4Google
+Future of Go Summit
+G-Day
+Hash Code
+I/O
+Lunar X Prize
+Mapathon
+Science Fair
+Summer of Code
+World Chess Championship 2024
+YouTube
+Awards
+Comedy Week
+Live
+Music Awards
+2013
+2015
+Space Lab
+Symphony Orchestra
+Infrastructure
+111 Eighth Avenue
+Androidland
+Barges
+Binoculars Building
+Central Saint Giles
+Chelsea Market
+Chrome Zone
+Data centers
+GeoEye-1
+Googleplex
+Android lawn statues
+Ivanpah Solar Power Facility
+James R. Thompson Center
+Mayfield Mall
+Pier 57
+Platform 37
+Sidewalk Toronto
+St. John's Terminal
+Submarine cables
+Dunant
+Grace Hopper
+Unity
+WiFi
+YouTube Space
+YouTube Theater
+People
+Current
+Krishna Bharat
+Sergey Brin
+(co-founder)
+John Doerr
+John L. Hennessy
+Urs Hölzle
+Salar Kamangar
+Ray Kurzweil
+Neal Mohan
+Rick Osterloh
+Larry Page
+(co-founder)
+Sundar Pichai
+(CEO)
+Ruth Porat
+(CIO)
+Ram Shriram
+Former
+Andy Bechtolsheim
+Vint Cerf
+David Cheriton
+Matt Cutts
+Jeff Dean
+David Drummond
+Alan Eustace
+Timnit Gebru
+Sanjay Ghemawat
+Al Gore
+Omid Kordestani
+Ann Mather
+Alan Mulally
+Paul Otellini
+Patrick Pichette
+Eric Schmidt
+Rajen Sheth
+Amit Singhal
+Shirley M. Tilghman
+Hal Varian
+Rachel Whetstone
+Susan Wojcicki
+Criticism
+General
+Censorship
+DeGoogle
+FairSearch
+"
+Google's Ideological Echo Chamber
+"
+No Tech for Apartheid
+Privacy concerns
+Street View
+YouTube
+Trade unions
+Alphabet Workers Union
+YouTube copyright issues
+Incidents
+Backdoor advertisement controversy
+Blocking of YouTube videos in Germany
+Data breach
+Elsagate
+Fantastic Adventures scandal
+Kohistan honour killing
+Reactions to
+Innocence of Muslims
+San Francisco tech bus protests
+Services outages
+Slovenian government incident
+Walkouts
+YouTube headquarters shooting
+Other
+Android apps
+April Fools' Day jokes
+Doodles
+Doodle Champion Island Games
+Magic Cat Academy
+Pac-Man
+Easter eggs
+History
+Gmail
+Search
+YouTube
+Logo
+Material Design
+Mergers and acquisitions
+Development
+Software
+A–C
+Accelerated Linear Algebra
+AMP
+Actions on Google
+ALTS
+American Fuzzy Lop
+Android Cloud to Device Messaging
+Android Debug Bridge
+Android NDK
+Android Runtime
+Android SDK
+Android Studio
+Angular
+AngularJS
+Antigravity
+Apache Beam
+APIs
+App Engine
+App Inventor
+App Maker
+App Runtime for Chrome
+Apps Script
+AppSheet
+ARCore
+Base
+Bazel
+BeyondCorp
+Bigtable
+BigQuery
+Bionic
+Blockly
+Borg
+Caja
+Cameyo
+Chart API
+Charts
+Chrome Frame
+Chromium
+Blink
+Closure Tools
+Cloud Connect
+Cloud Dataflow
+Cloud Datastore
+Cloud Messaging
+Cloud Shell
+Cloud Storage
+Code Search
+Compute Engine
+Cpplint
+D–N
+Dalvik
+Data Protocol
+Data Studio
+Dialogflow
+Exposure Notification
+Fast Pair
+Fastboot
+Federated Learning of Cohorts
+File System
+Firebase
+Firebase Studio
+Firebase Cloud Messaging
+FlatBuffers
+Flutter
+Freebase
+Gadgets
+Ganeti
+Gears
+Gerrit
+GLOP
+gRPC
+Gson
+Guava
+Guetzli
+Guice
+gVisor
+GYP
+JAX
+Jetpack Compose
+Keyhole Markup Language
+Kubernetes
+Kythe
+LevelDB
+Lighthouse
+lmctfy
+MapReduce
+Mashup Editor
+Matter
+Mobile Services
+Namebench
+Native Client
+Neatx
+Neural Machine Translation
+Nomulus
+O–Z
+Open Location Code
+OpenRefine
+OpenSocial
+Optimize
+OR-Tools
+Pack
+PageSpeed
+Piper
+Play Integrity API
+Plugin for Eclipse
+Polymer
+Programmable Search Engine
+Project Shield
+Public DNS
+reCAPTCHA
+RenderScript
+SageTV
+Schema.org
+Search Console
+Shell
+Sitemaps
+Skia Graphics Engine
+Spanner
+Sputnik
+Stackdriver
+Swiffy
+Tango
+TensorFlow
+Tesseract
+Test
+Translator Toolkit
+Urchin
+UTM parameters
+V8
+VirusTotal
+VisBug
+Wave Federation Protocol
+Weave
+Web Accelerator
+Web Designer
+Web Server
+Web Toolkit
+Webdriver Torso
+WebRTC
+Widevine
+Operating
+systems
+Android
+Automotive
+Go
+devices
+Smartphones
+Things
+TV
+devices
+Versions
+Cupcake
+Donut
+Eclair
+Froyo
+Gingerbread
+Honeycomb
+Ice Cream Sandwich
+Jelly Bean
+KitKat
+Lollipop
+Marshmallow
+Nougat
+Oreo
+Pie
+10
+11
+12
+13
+14
+15
+16
+XR
+Wear OS
+ChromeOS
+ChromiumOS
+Fuchsia
+Glass OS
+Google TV
+(operating system)
+Googlebook OS
+gLinux
+Goobuntu
+AI
+BERT
+Chinchilla
+DreamBooth
+Gemini
+Gemini Robotics
+Gemma
+Imagen
+LaMDA
+MediaPipe
+PaLM
+T5
+Veo
+VideoPoet
+XLNet
+Neural networks
+EfficientNet
+Gato
+Inception
+MobileNet
+Transformer
+WaveNet
+Programs
+AlphaDev
+AlphaFold
+AlphaGeometry
+AlphaGo
+AlphaGo Zero
+AlphaStar
+AlphaZero
+Master
+MuZero
+Domains
+.app
+.dev
+.google
+.zip
+g.co
+google.by
+Formats
+AAB
+APK
+AV1
+iLBC
+iSAC
+libvpx
+Lyra
+Protocol Buffers
+Ultra HDR
+VP3
+VP6
+VP8
+VP9
+WebM
+WebP
+WOFF2
+Search
+Googlebot
+Hummingbird
+Mobilegeddon
+PageRank
+matrix
+Panda
+Penguin
+Pigeon
+RankBrain
+Other
+Programming languages
+Carbon
+Dart
+Go
+Sawzall
+Typefaces
+Croscore
+Merriweather
+Noto
+Product Sans
+Roboto
+Software
+A–C
+Account
+Dashboard
+Takeout
+Ad Manager
+AdMob
+Ads
+AdSense
+Affiliate Network
+Alerts
+Allo
+Analytics
+Android Auto
+Android Beam
+Answers
+Arts & Culture
+Assistant
+Attribution
+Authenticator
+BebaPay
+Beam
+Blog Search
+Blogger
+Body
+Bookmarks
+Books
+Ngram Viewer
+Browser Sync
+Building Maker
+Buzz
+Calendar
+Cast
+Catalogs
+Chat
+Checkout
+Chrome
+Apps
+Experiments
+Dino
+Remote Desktop
+Web Store
+Classroom
+Cloud Print
+Cloud Search
+Contacts
+Contributor
+Crowdsource
+Currents
+(social app)
+Currents
+(news app)
+D–L
+Data Commons
+Dataset Search
+Desktop
+Dictionary
+Directory
+Docs Editors
+Docs
+Drawings
+Forms
+Sheets
+Sites
+Slides
+Vids
+Domains
+Drive
+Duo
+Earth
+Etherpad
+Expeditions
+Express
+Family Link
+Fast Flip
+FeedBurner
+Fi Wireless
+Finance
+Files
+Find Hub
+Fit
+Flights
+Flu Trends
+Fonts
+Friend Connect
+Fusion Tables
+Gboard
+Gemini
+Notebook
+Gesture Search
+Google+
+Gmail
+Goggles
+GOOG-411
+Grasshopper
+Groups
+Hangouts
+Helpouts
+Home
+iGoogle
+Images
+Image Labeler
+Image Swirl
+Inbox by Gmail
+Input Tools
+Japanese Input
+Pinyin
+Insights for Search
+Jaiku
+Jamboard
+Kaggle
+Keep
+Knol
+Labs
+Latitude
+Lens
+Like.com
+Live Transcribe
+Lively
+M–R
+Map Maker
+Maps
+Maps Navigation
+Marketing Platform
+Meet
+Messages
+Moderator
+My Tracks
+Nearby Share
+News
+News & Weather
+News Archive
+Notebook
+Now
+Offers
+One
+One Pass
+Opinion Rewards
+Orkut
+Panoramio
+Patents
+Page Creator
+Pay
+(mobile app)
+Pay
+(payment method)
+Pay Send
+People Cards
+Person Finder
+Personalized Search
+Photomath
+Photos
+Picasa
+Web Albums
+Pixel Camera
+Play
+Books
+Games
+Music
+Newsstand
+Pass
+Services
+Podcasts
+Poly
+Postini
+Primer
+Public Alerts
+Public Data Explorer
+Question Hub
+Quick, Draw!
+Quick Search Box
+Quick Share
+Quickoffice
+Read Along
+Reader
+Reply
+S–Z
+Safe Browsing
+Santa Tracker
+Schemer
+Scholar
+Search
+AI Mode
+AI Overviews
+Knowledge Graph
+SafeSearch
+Searchwiki
+Shoploop
+Shopping
+Sidewiki
+Snapseed
+Socratic
+Sound Amplifier
+Spaces
+Sparrow
+(chatbot)
+Sparrow
+(email client)
+Speech Recognition & Synthesis
+Squared
+Stadia
+Station
+Store
+Street View
+Surveys
+Sync
+Tables
+Talk
+TalkBack
+Tasks
+Tenor
+Tez
+Tilt Brush
+Toolbar
+Toontastic 3D
+Translate
+Travel
+Trendalyzer
+Trends
+TV
+URL Shortener
+Video
+Voice
+Voice Access
+Voice Search
+Wallet
+Wave
+Waze
+WDYL
+Web Light
+Where Is My Train
+Workspace
+Marketplace
+YouTube
+Kids
+Music
+Premium
+Shorts
+Studio
+TV
+VR
+Hardware
+Pixel
+Phones
+Pixel
+2
+3
+3a
+4
+4a
+5
+5a
+6
+6a
+7
+7a
+Fold
+8
+8a
+9
+9 Pro Fold
+9a
+10
+Pro
+10 Pro Fold
+11
+Pro
+11 Pro Fold
+Watches
+Watch
+2
+3
+4
+Tablets
+C
+Slate
+Tablet
+Laptops
+Chromebook Pixel
+Pixelbook
+Pixelbook Go
+Buds
+Nexus
+Phones
+One
+S
+Galaxy
+4
+5
+6
+5X
+6P
+Tablets
+7
+(2012)
+10
+7
+(2013)
+9
+Q
+Player
+Other
+Android Dev Phone
+Android One
+Cardboard
+Chromebit
+Chromebook
+Chromebox
+Chromecast
+Clips
+Daydream
+Fitbit
+Glass
+Googlebook
+Liftware
+Liquid Galaxy
+Nest
+smart speakers
+Thermostat
+Wifi
+Play Edition
+Project Ara
+OnHub
+Pixel Visual Core
+Project Iris
+Search Appliance
+Sycamore
+Tensor
+Tensor Processing Unit
+Titan Security Key
+v
+t
+e
+Litigation
+Advertising
+Feldman v. Google, Inc.
+(2007)
+Rescuecom Corp. v. Google Inc.
+(2009)
+Goddard v. Google, Inc.
+(2009)
+Rosetta Stone Ltd. v. Google, Inc.
+(2012)
+Google, Inc. v. American Blind & Wallpaper Factory, Inc.
+(2017)
+Jedi Blue
+Antitrust
+European Union
+(2010–present)
+United States v. Adobe Systems, Inc., Apple Inc., Google Inc., Intel Corporation, Intuit, Inc., and Pixar
+(2011)
+Umar Javeed, Sukarma Thapar, Aaqib Javeed vs. Google LLC and Ors.
+(2019)
+United States v. Google LLC
+(2020)
+Epic Games v. Google
+(2021)
+United States v. Google LLC
+(2023)
+Intellectual
+property
+Perfect 10, Inc. v. Amazon.com, Inc.
+(2007)
+Viacom International, Inc. v. YouTube, Inc.
+(2010)
+Lenz v. Universal Music Corp.
+(2015)
+Authors Guild, Inc. v. Google, Inc.
+(2015)
+Field v. Google, Inc.
+(2016)
+Google LLC v. Oracle America, Inc.
+(2021)
+Smartphone patent wars
+Privacy
+Rocky Mountain Bank v. Google, Inc.
+(2009)
+Hibnick v. Google, Inc.
+(2010)
+United States v. Google Inc.
+(2012)
+Judgement of the German Federal Court of Justice on Google's autocomplete function
+(2013)
+Joffe v. Google, Inc.
+(2013)
+Mosley v SARL Google
+(2013)
+Google Spain v AEPD and Mario Costeja González
+(2014)
+Frank v. Gaos
+(2019)
+Other
+Garcia v. Google, Inc.
+(2015)
+Google LLC v Defteros
+(2020)
+Gonzalez v. Google LLC
+(2022)
+Related
+Concepts
+"
+Don't be evil
+"
+Gayglers
+Google
+as a verb
+Google bombing
+2004 U.S. presidential election
+Google effect
+Googlefight
+Google hacking
+Google tax
+Googlewhack
+Googlization
+Illegal flower tribute
+Objectives and key results
+Rooting
+Search engine manipulation effect
+Side project time
+Sitelink
+Site reliability engineering
+YouTube
+BookTube
+BreadTube
+StudyTube
+YouTube Poop
+YouTuber
+list
+Beauty YouTuber
+VTuber
+Products
+Android
+Booting process
+Custom distributions
+Features
+Recovery mode
+Software development
+Street View
+Africa
+Antarctica
+Asia
+Israel
+Europe
+North America
+Canada
+United States
+Oceania
+South America
+Argentina
+Chile
+Colombia
+YouTube
+Channels
+Most-subscribed
+Most-viewed
+Copyright strike
+Education
+Features
+Moderation
+Official channel
+Original programming
+Social impact
+Videos
+Most-disliked
+Most-liked
+Most-viewed
+Other
+Maps pin
+Most downloaded Google Play applications
+Stadia games
+Documentaries
+AlphaGo
+Google: Behind the Screen
+Google Maps Road Trip
+Google and the World Brain
+The Creepy Line
+Books
+Google Hacks
+The Google Story
+Googled: The End of the World as We Know It
+How Google Works
+I'm Feeling Lucky
+In the Plex
+The MANIAC
+Popular culture
+Google Feud
+Google Me
+(film)
+"
+Google Me
+" (Kim Zolciak song)
+"
+Google Me
+" (Teyana Taylor song)
+Is Google Making Us Stupid?
+Proceratium google
+Matt Nathanson: Live at Google
+The Billion Dollar Code
+The Internship
+Where on Google Earth is Carmen Sandiego?
+Other
+"
+Attention Is All You Need
+"
+elgooG
+Generative pre-trained transformer
+"
+Me at the zoo
+"
+Predictions of the end
+Relationship with Wikipedia
+"
+Reunion
+"
+Italics
+denote
+discontinued products
+.
+Category
+Outline
+Retrieved from "
+https://en.wikipedia.org/w/index.php?title=Wiz,_Inc.&oldid=1390987147
+"
+Categories
+:
+American companies established in 2020
+Computer security companies
+Security companies of Israel
+Technology companies of Israel
+2026 mergers and acquisitions
+2020 establishments in New York City
+Software companies of Israel
+Google acquisitions
+Hidden categories:
+Articles with short description
+Short description is different from Wikidata
+Pages with non-numeric formatnum arguments
+Articles containing potentially dated statements from March 2026
+All articles containing potentially dated statements
+Pages using interlanguage link with the wikidata parameter
+Official website different in Wikidata and Wikipedia
+This page was last edited on 11 December 2026, at 20:16
+(UTC)
+.
+Page was rendered with
+Parsoid
+.
+Text is available under the
+Creative Commons Attribution-ShareAlike 4.0 License
+;
+additional terms may apply. By using this site, you agree to the
+Terms of Use
+and
+Privacy Policy
+. Wikipedia® is a registered trademark of the
+Wikimedia Foundation, Inc.
+, a non-profit organization.
+Privacy policy
+About Wikipedia
+Disclaimers
+Contact Wikipedia
+Legal & safety contacts
+Code of Conduct
+Developers
+Statistics
+Cookie statement
+Mobile view
+Search
+Search
+Toggle the table of contents
+Wiz, Inc.
+10 languages
+Add topic

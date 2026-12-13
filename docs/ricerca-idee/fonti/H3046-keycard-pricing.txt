@@ -1,0 +1,441 @@
+URL: https://www.keycard.sh/pricing
+Scaricata: 2026-12-13 19:28 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Keycard — Runtime auth for agents
+Skip to content
+Keycard
+Blog
+Docs
+Pricing
+Events
+Copy logo SVG
+Download logos
+Get started
+Book a demo
+Blog
+Docs
+Pricing
+Events
+Get started
+Book a demo
+Runtime auth for agents
+Give each agent its own identity, authority to act, and access to resources under your policy.
+Book a demo
+Start a free trial
+Your agent wants
+credentials
+to access resources
+Running as
+Verified Workload
+On behalf of
+Team member
+Your agent gets
+just-in-time, scoped
+access
+Identity confirmed
+Policy evaluated
+Credential issued
+Runtime auth
+“We wanted our engineers deploying agents and tools into production without needing to be security or identity experts. Keycard’s platform made that possible.
+We had agents running against production systems in days.”
+Dennis Yang, Principal Product Manager, Generative AI at Chime
+The Challenge
+The better your agents get, the more access they need.
+Agents accumulate privilege, and most teams have no way to narrow it back down.
+Put a human in front of every action?
+Manual approvals don’t scale.
+Let an agent inherit a human or workload identity?
+There’s no way to tell who took what action.
+Provision for everything it might need?
+That’s also everything it could do.
+How Keycard works
+Keycard verifies each request, evaluates it against policy, and makes authorization decisions for your agents and whatever they need to access.
+Capture the full context
+Keycard verifies the agent making the request and where it’s running.
+When it acts for a user, the request also carries that user’s identity. The full picture is used to make authorization decisions at runtime.
+Request Context
+Application
+Research agent
+Verified
+Production runtime
+Trusted issuer config
+Workload Identity
+summarize project docs
+What the agent is doing
+Task
+Alex Lee
+On behalf of a user
+Human Identity
+Make resources available
+Connect a resource once and make it available to whoever needs it.
+Resources can be data stores, MCP servers, APIs, or agents. Configure the resource’s credential provider and Keycard will handle all authorization requests against it.
+Configure Resources
+Knowledge MCP
+GitHub API
+PagerDuty MCP
+Sentry MCP
+Neon MCP
+Linear MCP
+Slack API
+Custom resource
+Knowledge MCP
+Identifier
+https://kb.internal
+/mcp
+Credential provider
+Keycard
+Credential type
+Scoped access token
+Connect custom resource
+(Keycard docs, opens in a new tab)
+API
+GitHub API
+Identifier
+https://api.github.com
+Credential provider
+GitHub
+Credential type
+Delegated OAuth token
+Connect GitHub API
+(Keycard docs, opens in a new tab)
+MCP server
+PagerDuty MCP
+Identifier
+https://mcp.pagerduty.com
+/mcp
+Credential provider
+Keycard Vault
+Credential type
+Stored API token
+Connect PagerDuty MCP
+(Keycard docs, opens in a new tab)
+MCP server
+Sentry MCP
+Identifier
+https://mcp.sentry.dev
+/mcp
+Credential provider
+Sentry
+Credential type
+Delegated OAuth token
+Connect Sentry MCP
+(Keycard docs, opens in a new tab)
+MCP server
+Neon MCP
+Identifier
+https://mcp.neon.tech
+/mcp
+Credential provider
+Neon
+Credential type
+Delegated OAuth token
+Connect Neon MCP
+(Keycard docs, opens in a new tab)
+MCP server
+Linear MCP
+Identifier
+https://mcp.linear.app
+/mcp
+Credential provider
+Linear
+Credential type
+Delegated OAuth token
+Connect Linear MCP
+(Keycard docs, opens in a new tab)
+API
+Slack API
+Identifier
+https://slack.com
+/api
+Credential provider
+Slack
+Credential type
+Delegated OAuth token
+Connect Slack API
+(Keycard docs, opens in a new tab)
+Grant access dynamically
+At runtime, each request is evaluated against policy.
+If approved, Keycard’s secure token server issues a short-lived authorization token scoped to the task at hand.
+If denied, no credentials are created but the decision is logged for visibility.
+Application
+Research agent
+Requesting a credential for
+Knowledge MCP
+with scope
+knowledge:
+read
+On behalf of
+Alex Lee
+Identity confirmed
+Allow Agents
+to use
+Knowledge MCP
+Policy evaluated
+Credential valid for
+1 hour
+Credential issued
+Short-lived token issued to
+Research Agent
+for
+knowledge:
+read
+access to
+Knowledge MCP
+See real-time activity
+Inspect sessions by application, user, or resource and export audit logs to your SIEM.
+Each authorization event includes full attribution, including denials. Revoke a credential instantly and subsequent events are denied wherever it applies.
+Research agent
+Approved event:
+13:14:48
+credentials:issue
+GitHub API
+On behalf of
+Alex Lee
+Resource
+GitHub API
+Credential issued
+Delegated OAuth token
+Scope
+repo
+Approved event:
+13:14:53
+credentials:issue
+Slack API
+On behalf of
+Alex Lee
+Resource
+Slack API
+Credential issued
+Delegated OAuth token
+Scope
+channels:read
+Approved event:
+13:14:59
+credentials:issue
+Knowledge MCP
+On behalf of
+Alex Lee
+Resource
+Knowledge MCP
+Credential issued
+Scoped access token
+Scope
+knowledge:read
+Denied event:
+13:15:02
+credentials:issue
+PII Database
+On behalf of
+Alex Lee
+Outcome
+Denied
+Reason
+Policy denied the credential request.
+Alex Lee doesn’t have PII access, so neither does this agent. Rule:
+agents-inherit-user-scope
+agents-inherit-user-scope.cedar
+Visual
+Cedar
+Rule effect
+Permit
+Forbid
+principal
+any
+action
+any
+resource
+is
+Resource
+pii-db
+unless
+context.subject
+in
+Group
+pii-access
+No agent or user gets PII Database unless the request is on behalf of someone in pii-access.
+@id(
+"agents-inherit-user-scope"
+)
+forbid
+(
+principal
+,
+action
+,
+resource
+== Keycard::Resource::
+"pii-db"
+)
+unless
+{
+// the user this agent acts for
+context
+has subject &&
+context
+.subject
+in Keycard::Group::
+"pii-access"
+};
+If the user can’t access a resource, their agents can’t either
+Policy as Code
+Write the rules.
+Apply them at runtime.
+Define access in Cedar and manage changes using Terraform. Validate and test new policies, then
+activate the version you want Keycard to use for credential requests.
+Explore Policy as Code
+(opens in a new tab)
+Policy enforcement points
+Integrate Keycard where it’s needed
+Use the request path you already have. Choose where authorization should happen to protect the resources your agents use.
+01 / Application
+In your application
+Add authentication, authorization, and delegated API access to any agent or MCP server with a few lines of code.
+Keycard handles everything—no token plumbing, no auth middleware, no security footguns.
+SDK
+Secure Token Exchange
+02 / Gateway
+Through a gateway
+A gateway brokers authentication and authorization across agents, clients, and resources.
+Each request gets secure, policy-checked access from Keycard with no code changes.
+Gateway
+Secure Token Exchange
+03 / Infrastructure
+In your infrastructure
+A sidecar proxy intercepts the agent’s outbound traffic and swaps placeholder secrets for real, user-scoped tokens from Keycard.
+The agent stays unchanged and never holds a real credential.
+Agent sandbox
+Secure Token Exchange
+Enterprise Ready
+Built on open standards.
+Helping write the new ones.
+Keycard speaks the protocols your stack already uses, ships drop-in SDKs for the services you build, and
+federates the identity providers you run today. Policy is written in Cedar and applied through Terraform,
+the same way you manage the rest of your infrastructure.
+SOC 2 Type II
+Visit Trust center
+Identity
+Federate users and workloads with your existing identity providers.
+Build
+Add auth to agents and MCP servers with drop-in SDKs
+Policy
+Write policy as code and manage changes programmatically.
+Audit export
+Export events to any SIEM that reads OCSF, or send them to S3.
+Agent Baseline
+White Paper
+A shared framework for deploying enterprise AI agents, developed in partnership with Docker and Snyk.
+Six outcomes and the capabilities, implementation requirements, and evidence associated with each one.
+Bring it to your next security review to evaluate your agentic security posture.
+Developed with Snyk, Docker and Keycard
+Read Agent Baseline
+(opens in a new tab)
+On the record
+What practitioners are running into.
+Conversations about building and securing AI agents from our podcast,
+Insecure Agents
+.
+Explore episodes
+of Insecure Agents (opens in a new tab)
+“What is this actual thing? Is it a person? Is it a bot? Is it somewhere in between? Is it a bot on behalf of me? … We’re going to want to get that right for logs. We’re also going to want to get that right for the authorization of what it can do. A lot of systems we’re dealing with just were not built that way — you have not enough granularity in the AuthZ model itself.”
+Travis McPeak
+Security Lead, Cursor
+Episode 56
+↗
+with Travis McPeak on Insecure Agents (opens in a new tab)
+“We want our ecosystem to be a place where there’s zero standing credentials. We ironically call it the death of long-lived credentials. They have to go away.”
+Malte Ubl
+CTO, Vercel
+Episode 37
+↗
+with Malte Ubl on Insecure Agents (opens in a new tab)
+“You cannot treat an agent or any part of AI as you would treat a person… When you think about granting authority just in time, it means something completely different from an AI perspective.”
+Alissa Abdullah
+Deputy Chief Security Officer, Mastercard
+Episode 55
+↗
+with Alissa Abdullah on Insecure Agents (opens in a new tab)
+“We need to start looking at cybersecurity, especially within AI security, about the actions — not just the permissions, or what I am entitled to do, but actually what is the action that it’s done, what actions has it already done?”
+Michael Davis
+Global Chief Security Architect, J.P. Morgan
+Episode 58
+↗
+with Michael Davis on Insecure Agents (opens in a new tab)
+More about Keycard
+Frequently asked questions
+What is Keycard and what does it do?
+Keycard is runtime authorization infrastructure for AI agents. It gives applications their own identity, evaluates credential requests against policy, and issues credentials when access is allowed. Register applications and resources once, then reuse them as you build.
+Who is Keycard for?
+Developers building agents and internal tools, alongside platform, security, and AI operations teams bringing them into production. Use Keycard with your agents, MCP servers, APIs, and other services.
+When should a company use Keycard?
+When agents need to act on production systems at scale. If you’re managing dozens of MCP servers, using multiple human and workload identity providers, or considering refactoring existing applications one-by-one, that’s a sign you need Keycard.
+How does Keycard work with my existing stack?
+Keycard federates the identity provider you already run, whether that’s Okta, Entra, Google, or Auth0, and adds policy and token issuance on top rather than replacing it. SDKs for Python, TypeScript, Ruby, and Go cover services your developers build. Policy is defined in Cedar and ships as code through Terraform. Supported audit events export to your Amazon S3 bucket for ingestion by compatible SIEM tools. If you already run an AI gateway, talk to us about how it can act as the enforcement point for authorization decisions.
+What is runtime authorization for AI agents?
+Runtime authorization for AI agents means the access decision is made when the agent acts, not when access was set up or when the agent was deployed. Each request carries context on which agent is asking, where it’s running, who it’s acting for, and what it wants to reach. Policy is evaluated against the full composite identity, and if approved, a credential is issued for the approved access.
+The alternatives are to let the agent inherit a human identity or a shared service account with standing permissions; to pre-authorize the agent with its own fixed set of permissions, sized in advance to cover everything it might need; or to gate progressive privilege by human-in-the-loop approvals. Each gives something up. Inherited access is sized to someone else’s job and attributed to them rather than to the agent. A pre-authorized grant is written before anyone knows what the agent will do, so it covers everything it might do. Approvals fit a small set of sensitive operations, but they don’t scale to every request.
+How is Keycard’s approach to agent access different from other solutions?
+Most solutions inspect traffic after a credential already exists. Keycard evaluates each request against policy and issues credentials only if access is approved. If the request is denied, Keycard issues no new credential. Keycard records policy decisions and credential requests in audit logs. Keycard mints the tokens, but your traffic doesn’t have to go through it. With the SDK in your app or a proxy in your infrastructure, your agent talks to the resource directly. Calls pass through Keycard only if you route them through its gateway, which is optional.
+Give every agent a Keycard
+Start a free trial
+© 2026 Keycard Labs, Inc. All rights reserved.
+Product
+Docs
+Blog
+Pricing
+Sign in
+Company
+About
+Careers
+Events
+Brand assets
+Contact
+Social
+X
+GitHub
+LinkedIn
+Insecure Agents
+Legal
+Privacy Policy
+Cookie Policy
+Consent Preferences
+Report Vulnerability
+Contact Sales
+Tell us about your use case and we'll follow up with a custom proposal.
+Leave this field empty
+Full name
+Work email
+Job title
+Company
+Phone number (optional)
+What are you interested in?
+Select one
+Product demo
+Enterprise capabilities
+Technical support
+Custom pricing
+Partnership opportunity
+Other
+How did you hear about us?
+Select one
+Friend or colleague
+Event
+Podcast
+Article
+AI agent
+Google
+LinkedIn
+X
+Other
+Other (please specify)
+How can we help?
+Email me product and marketing updates from Keycard.
+Keycard Labs, Inc., 103 Foulk Road, Suite 202, Wilmington, DE 19808 ·
+[email protected]
+. You can unsubscribe at any time.
+We'll use these details to respond to your request. See our
+Privacy Policy
+for how we handle your data and your rights.
+Submit
+Request received – We'll be in touch
+Ask Kai

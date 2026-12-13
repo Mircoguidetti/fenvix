@@ -1,0 +1,239 @@
+URL: https://www.retellai.com/blog/retell-100m-revenue-run-rate
+Scaricata: 2026-12-13 19:28 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Retell Hits $100M in Annualized Run Rate | Retell AI
+Retell crosses $100M in revenue run rate.
+Read our story
+Product
+Build
+Tell-1
+Retell's LLM, the #1 model for contact centers
+Call Transfer
+Switch between human and AI
+Book Appointments
+Check availability and book
+Knowledge Base
+AI uses existing knowledge
+Navigate IVR
+Handle keypad menus
+Deploy
+Dialer
+Run high volume campaigns
+Branded Call ID
+Your business name as a caller ID
+Verified Phone Numbers
+Prevent spam flags
+Monitor
+Post Call Analysis
+Uncover what's working
+AI Quality Assurance
+Improve reliability at scale
+Simulation Testing Suite
+End to end test coverage
+Updated Simulation Testing Suite: audio simulations and ASR transcription tests
+See release notes
+Solutions
+Industries
+Healthcare
+Financial Services
+Insurance
+Logistics
+Retail & Consumer Goods
+Travel & Hospitality
+Debt Collection
+Use cases
+Overview
+AI Dispatch Service
+Lead Qualification
+AI Receptionist
+AI Customer Service
+AI Answering Service
+Hire a certified Retell solution partner
+See Customer Stories
+Hear from our customers
+See customer stories
+Developers
+Resources
+Documentation
+Status
+Glossary
+Learn
+Integrations
+Overview
+Make
+Twilio
+Vonage
+Go High Level
+n8n
+Hubspot
+Resources
+News
+Blog
+Changelog
+Community
+Events
+Customer Stories
+Company
+About Us
+Careers
+We’re hiring
+Newsroom
+Brand Assets
+Trust Center
+Partners
+Solution Partner Program
+Solution Partner Directory
+App Partner Directory
+Creator Partners
+Pricing
+Contact sales
+Login
+Contact sales
+Try for free
+Product
+Solutions
+Developers
+Resources
+Pricing
+Try for free
+Contact sales
+Build, deploy, and manage next-generation AI voice agents that sound human, execute tasks, and scale effortlessly.
+Product
+Solutions
+Developers
+Resources
+Blogs
+/
+Retell Hits $100M in Annualized Run Rate
+Retell Hits $100M in Annualized Run Rate
+2
+min read
+November 12, 2026
+About this article
+Learn how Retell hit $100 million in revenue run rate with $4.6 million raised, and why a product-driven approach got us there.
+Back to blogs
+Last updated:
+November 12, 2026
+Share article
+Summarize with:
+On this page
+Back to top
+‍
+Retell just reached $100 million in annualized run rate, with $4.6 million raised. We got here in under three years, powered by 4,000+ customers running 100 million-plus calls a month on Retell.
+How we got here
+From day one, we’ve taken a product-first approach. While much of our industry relies on large teams of forward-deployed engineers (FDEs), we’ve optimized our entire company to solve deployment complexities in the product itself.
+Our goal is to democratize the agent-building process. Retell has always allowed builders to describe their agents in simple natural language, test them on real calls, and improve them on their own. Right now, anyone reading this can create a Retell account and immediately begin building their first agent.
+As more enterprise organizations have adopted Retell, they’ve discovered that the process is more like building a workforce than installing a software solution. Our FDEs help organizations get a large first implementation into production quickly, and they then help train and develop an in-house team of internal deployed engineers, a term our customers came up with that we’ve adopted. The skills and experience internal deployed engineers gain with the platform enable them to continue iterating on it after launch.
+Asbury Automotive Group built exactly this kind of team. Asbury’s own developers manage Retell agents that answer service calls for its 157 dealerships. Over the past year, their agents handled more than 3.1 million minutes of guest calls. “One of the best things about the platform is the ability to go in and make changes ourselves,” said Charlie Agrinsoni, Asbury’s vice president of development and innovation. “It’s about controlling our own destiny. The Retell platform allows our developers to become voice AI developers.”
+What we believe
+We believe that the teams who know your customers best should be the ones shaping the AI that works for them. Retell is the AI agent platform that’s reshaping what a contact center can be. Our platform gives your team one place to build agents, test every conversation, monitor quality, and make them better every single day.
+Every customer should be able to review voice agent conversations, decide what needs to change, test it, and deploy it themselves. Their judgment should shape their agents. Each improvement they make builds lasting capability inside their businesses.
+Cheers to the builders
+To our customers, partners and team: thank you for building with us. $100 million is a big milestone for us, but our larger vision is to reimagine the contact center from first principles. And we’re just getting started.
+About Retell
+Retell AI is an AI voice agent platform for contact centers. The company was founded in 2023, went through Y Combinator's Winter 2024 batch, and is based in Redwood City, California. Read more in
+Forbes' coverage of the milestone
+and on
+Retell AI's Wikipedia page
+.
+Live Demo
+Try Our Live Demo
+A Demo Phone Number From Retell Clinic Office
+Thank you! Your submission has been received!
+Oops! Something went wrong while submitting the form.
+Read Other Blogs
+3
+min read
+Seed Announcement
+Bing Wu
+Co-founder & CEO
+August 27, 2024
+Revolutionize your call operation with Retell
+Start building smarter conversations today.
+Try For Free
+Contact Sales
+Products
+Build
+Call Transfer
+Book Appointments
+Knowledge Base
+Navigate IVR
+Deploy
+Batch Call
+Branded Call ID
+Verified Phone Numbers
+Monitor
+Post Call Analysis
+AI Quality Assurance
+Solutions
+Industries
+Overview
+Healthcare
+Financial Services
+Insurance
+Logistics
+Retail & Consumer Goods
+Travel & Hospitality
+Debt Collection
+Use Cases
+Overview
+AI Receptionist
+Lead Qualification
+AI Dispatch Service
+AI Auto Dialer
+AI Answering Service
+AI IVR
+AI Appointment Setter
+AI Telemarketing
+Resources
+Product & Support
+Documentation
+Model Benchmark
+Pricing
+Changelog
+Blog
+Customer Stories
+Events
+Area Code
+Glossary
+Learn
+Retell University
+Status Page
+AI Instructions
+Compare Products
+Competitors Overview
+VS
+Sierra
+VS
+Decagon
+VS
+Bland
+VS
+Vapi
+VS
+Synthflow
+VS
+Thoughtly
+Partners
+Solution Partner Program
+Solution Partner Directory
+App Partner Directory
+Creator Partners
+Company
+About Us
+Careers
+Newsroom
+Social Media
+LinkedIn
+X
+Youtube
+Community
+Discord
+© 2026 Retell AI
+Trust Center
+Privacy Policy
+HIPAA
+Terms Of Service
+Add Retell AI as a preferred source on Google
+Retell

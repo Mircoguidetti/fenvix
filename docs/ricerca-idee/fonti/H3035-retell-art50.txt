@@ -1,0 +1,427 @@
+URL: https://www.retellai.com/blog/eu-ai-act-audio-watermark-article-50
+Scaricata: 2026-12-13 19:28 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+EU AI Act Audio Watermark Rule (Article 50) | Retell AI
+Retell crosses $100M in revenue run rate.
+Read our story
+Product
+Build
+Tell-1
+Retell's LLM, the #1 model for contact centers
+Call Transfer
+Switch between human and AI
+Book Appointments
+Check availability and book
+Knowledge Base
+AI uses existing knowledge
+Navigate IVR
+Handle keypad menus
+Deploy
+Dialer
+Run high volume campaigns
+Branded Call ID
+Your business name as a caller ID
+Verified Phone Numbers
+Prevent spam flags
+Monitor
+Post Call Analysis
+Uncover what's working
+AI Quality Assurance
+Improve reliability at scale
+Simulation Testing Suite
+End to end test coverage
+Updated Simulation Testing Suite: audio simulations and ASR transcription tests
+See release notes
+Solutions
+Industries
+Healthcare
+Financial Services
+Insurance
+Logistics
+Retail & Consumer Goods
+Travel & Hospitality
+Debt Collection
+Use cases
+Overview
+AI Dispatch Service
+Lead Qualification
+AI Receptionist
+AI Customer Service
+AI Answering Service
+Hire a certified Retell solution partner
+See Customer Stories
+Hear from our customers
+See customer stories
+Developers
+Resources
+Documentation
+Status
+Glossary
+Learn
+Integrations
+Overview
+Make
+Twilio
+Vonage
+Go High Level
+n8n
+Hubspot
+Resources
+News
+Blog
+Changelog
+Community
+Events
+Customer Stories
+Company
+About Us
+Careers
+We’re hiring
+Newsroom
+Brand Assets
+Trust Center
+Partners
+Solution Partner Program
+Solution Partner Directory
+App Partner Directory
+Creator Partners
+Pricing
+Contact sales
+Login
+Contact sales
+Try for free
+Product
+Solutions
+Developers
+Resources
+Pricing
+Try for free
+Contact sales
+Build, deploy, and manage next-generation AI voice agents that sound human, execute tasks, and scale effortlessly.
+Product
+Solutions
+Developers
+Resources
+Blogs
+/
+EU AI Act Audio Watermarking: What Article 50 Requires From AI Voice Agents by December 2, 2026
+EU AI Act Audio Watermarking: What Article 50 Requires From AI Voice Agents by December 2, 2026
+16
+min read
+November 25, 2026
+About this article
+The EU AI Act requires AI-generated audio to carry a machine-readable mark. See what Article 50 asks of AI voice agents before December 2, 2026.
+Back to blogs
+Last updated:
+November 25, 2026
+Share article
+Summarize with:
+On this page
+Back to top
+Article 50(2) of the EU AI Act requires providers of AI systems that generate synthetic audio to mark that audio "in a machine-readable format" so it is "detectable as artificially generated or manipulated." For AI systems that were already on the market before August 2, 2026, the deadline to comply is December 2, 2026. In practice, the mark most vendors use for speech is an inaudible audio watermark.
+A second duty is already in force. Under Article 50(1), people must be told they are talking to an AI system. That has applied since August 2, 2026, and the December date does not extend it.
+This article covers both duties for AI voice agents on phone calls: what the text says, what the European Commission's guidelines add, which text-to-speech vendors say they watermark, and why a phone line is the hardest place to prove a watermark is still there.
+This article summarizes the regulation for planning purposes and is accurate as of November 2026. It is not legal advice, and Retell AI is not a law firm. Confirm how the rules apply to your calls with your own counsel.
+Key takeaways
+Two duties, two audiences:
+Article 50(1) is a spoken disclosure for the caller. Article 50(2) is a machine-readable mark for detection software. One does not replace the other.
+Two dates:
+disclosure has applied since August 2, 2026. Marking applies from the same date for new systems, and from December 2, 2026 for systems placed on the market before August 2, 2026.
+Who is bound:
+both duties fall on providers of AI systems, not on the businesses that deploy them. Which company is the provider in a voice AI setup is a question for counsel.
+A watermark alone is not the full answer:
+the Commission's Code of Practice describes at least two layers for audio, signed metadata plus an imperceptible watermark, and the guidelines expect a way to detect the mark.
+Phone calls are the open question:
+no official text says whether a mark has to survive a phone network, and published research on call-quality audio is thin and mixed.
+Fines:
+up to EUR 15 million or 3% of worldwide annual turnover, whichever is higher. For small and medium-sized companies, whichever is lower.
+What Article 50 of the EU AI Act says about AI-generated audio
+Article 50 is the transparency article of
+Regulation (EU) 2024/1689
+, the EU AI Act. Two of its paragraphs apply to an AI voice agent.
+Article 50(1) covers the conversation. Providers must make sure that AI systems "intended to interact directly with natural persons" are designed so that people "are informed that they are interacting with an AI system," unless that is obvious to a reasonably well-informed person in the context.
+Article 50(2) covers the audio. It reads:
+Providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text content, shall ensure that the outputs of the AI system are marked in a machine-readable format and detectable as artificially generated or manipulated.
+The same paragraph sets the quality bar. Technical solutions must be "effective, interoperable, robust and reliable as far as this is technically feasible, taking into account the specificities and limitations of various types of content, the costs of implementation and the generally acknowledged state of the art."
+Article 50(5) adds timing for the information given to people: it must be provided "in a clear and distinguishable manner at the latest at the time of the first interaction or exposure."
+The two Article 50 duties that apply to an AI voice agent. Diagram by Retell AI, November 2026, from Regulation (EU) 2024/1689 and the Commission's Article 50 guidelines. Not legal advice.
+The December 2, 2026 deadline and where it comes from
+Article 50 began to apply on August 2, 2026. The December date comes from a later law,
+Regulation (EU) 2026/1744
+, known as the Digital Omnibus on AI. It was published in the Official Journal on July 24, 2026 and entered into force three days later. It added a new paragraph 4 to
+Article 111 of the AI Act
+:
+Providers of AI systems, including general-purpose AI systems, generating synthetic audio, image, video or text content, that have been placed on the market before 2 August 2026 shall take the necessary steps in order to comply with Article 50(2) by 2 December 2026.
+Three limits are easy to miss:
+The extra four months cover marking under Article 50(2) only. The Commission's guidelines say that systems which are "partly interactive and partly generative" get the transition for marking, "while compliance with the disclosure obligation for AI systems directly interacting with natural persons must be ensured as of 2 August 2026."
+The transition is for systems placed on the market before August 2, 2026. A system launched on or after that date had to mark its output from day one.
+Audio generated before August 2, 2026 does not have to be marked after the fact. The guidelines say such outputs "do not need to be marked or labelled retroactively."
+The EU's
+AI Act Service Desk timeline
+lists December 2, 2026 as the "transitional deadline for certain providers of AI systems, including GPAI systems, generating synthetic content, that were already placed on the market before 02 Aug 2026, to comply with Article 50(2)."
+How the Article 50(2) marking deadline reached December 2, 2026. Diagram by Retell AI, November 2026, from Regulation (EU) 2026/1744 and European Commission publications. Not legal advice.
+Disclosure and marking are separate duties
+It is tempting to treat a watermark as the disclosure, or a spoken disclosure as the mark. The Commission's
+guidelines on Article 50
+, first published on July 20, 2026, rule out both shortcuts. The guidelines are non-binding, but they are the closest thing to an official reading.
+For phone calls, the guidelines give this example of an adequate disclosure: "In voice-based or telephony contexts, explicit spoken statements at the beginning of the interaction (e.g. 'This is an AI-powered assistant') combined, as appropriate, with periodic reminders in longer interactions." Tones and other audio cues can help, but "are not considered sufficient by themselves." For the US rules, see
+state AI disclosure laws for voice agents
+.
+The guidelines also list what is not enough to inform a caller. The list includes "machine-readable markings (e.g. metadata or watermarks) that are not perceivable by users at the point of interaction" and "unclear or ambiguous signals," such as a generic reference to an "assistant."
+So a compliant call needs both layers: a sentence the caller hears at the start, and a mark in the audio that software can find later.
+What counts as a machine-readable mark for audio
+The regulation does not name a technique. The Commission's
+Code of Practice on Transparency of AI-Generated Content
+, published on June 10, 2026, does. The Code is voluntary, and the Commission describes it as an adequate way to demonstrate compliance. Providers that choose other means have to show that those means are adequate.
+For audio, the Code describes a multi-layered approach with "at least two layers of machine-readable marking":
+Layer
+What the Code of Practice says
+Status in the Code
+Signed metadata
+Record in the file's metadata whether the content is AI-generated, "digitally signed and time-stamped"
+Expected where the data format supports metadata
+Imperceptible watermark
+AI-generated content is "marked with an imperceptible watermark"
+Expected, except for very short text
+Fingerprinting or logging
+"Fingerprinting approaches may be preferable for audio and visual content"
+Optional, and not sufficient alone
+Marking is only half of the duty. The guidelines say that fulfilling one element, such as marking outputs "without the means for their detection being available," will not suffice. A watermark with no detector that anyone can run does not meet the bar the guidelines describe.
+On durability, the Code expects marking and detection to hold up "under varying conditions, covering both common alterations and adversarial attacks, to the extent technically feasible." Its examples of common alterations include recompression, voice enhancement, format changes, and "audio playback and recording."
+Why a phone call is the hard case for an audio watermark
+Most public discussion of Article 50 is about images, video, and text that end up as files online. A voice agent produces something different: a live audio stream that crosses a telephone network.
+That path is rough on a mark. On a standard phone call the audio is carried as G.711 at an 8 kHz sample rate, so everything above roughly 4 kHz is removed. Carriers can transcode it again between networks. Packets get lost. If the call is recorded, the recording is made from that degraded stream, not from the clean output of the speech model.
+Signed metadata faces a simpler problem. Metadata lives in a file. A live call is a stream of audio packets with no file to attach it to, so on the call itself the watermark is the only layer that travels with the sound.
+Where a machine-readable mark can be weakened between the speech model and a call recording. Illustrative diagram by Retell AI, November 2026.
+Neither the regulation, the guidelines, nor the Code mentions telephony, phone calls, or narrowband audio in the context of marking. The nearest official material is the general "as far as this is technically feasible" qualifier and one passage in the guidelines on real-time content, covered below.
+What published research shows about watermarks on call-quality audio
+We looked for published results on telephone-quality audio. There are few, and none of the sources below ran a watermark through G.711, the codec most phone calls use.
+Source
+Condition
+Result reported
+Pindrop
+, October 2023
+Classical watermarks with "call-path signal modifications (downsampling, codec at 8 kbps and noise gating)"
+An imperceptible watermark was detected with a 15% to 30% equal error rate, against close to 0% with added noise and resampling alone
+AWARE preprint
+, October 2025
+Simulated internet call: Opus at 16 kbps with 2% packet loss
+Meta's AudioSeal watermark missed every message. The other methods missed 16% to 44%
+CRAW preprint
+, September 2026
+Resampling to 8 kHz, with no phone codec
+Five of six watermarks kept a detection F1 of 0.99 or higher. Low-bitrate and neural codecs caused much larger losses
+European Commission study
+on marking AI-generated audio, 2026
+Review of marking techniques for Article 50(2)
+"No single technology currently fulfils all requirements"
+The reading we take from this: losing the upper frequencies does not by itself erase a modern watermark, but heavy compression and packet loss can. Whether a specific vendor's mark survives a specific call path is something you measure, not assume.
+The real-time exception is narrow
+The guidelines say that real-time content that is "ephemeral and consumed immediately, without being recorded, stored or disseminated further (e.g. in video games, virtual reality applications), may also be exempted when marking is not technically feasible" and the people exposed to it know it is AI-generated.
+The examples are games and virtual reality. Phone calls are not named. The passage also excludes content that is recorded or stored, and many business calls are recorded. Treat it as a point to raise with counsel, not as a carve-out for voice agents.
+Which text-to-speech vendors say they watermark their audio
+A voice agent's audio comes from a text-to-speech (TTS) model, so marking usually starts with the TTS vendor. This is what the TTS vendors behind most voice agents state publicly as of November 2026. Check each vendor's page for the exact model you use, because coverage differs by model.
+Vendor
+What the vendor states
+Detector
+Cartesia
+Sonic-3.6 and sonic-preview are watermarked. "Watermarking is always on and can't be disabled at any level." Earlier Sonic models are not on the list
+Public web detector for clips of 5 seconds to 5 minutes, plus an API on paid plans
+ElevenLabs
+"All audio generated with ElevenLabs carries a watermark." Its
+detector documentation
+adds that third-party models offered through ElevenLabs are "generally not watermarked unless explicitly stated otherwise"
+Audio Detector for signed-in users, plus an API in beta
+OpenAI
+"Audio generated by ChatGPT or the OpenAI API includes an inaudible watermark." Coverage "may vary by product, model, export path, file type"
+Web verification tool and an API, for audio of 60 seconds or less
+Google
+"Every audio clip generated by our Gemini Audio models is watermarked with SynthID"
+Not covered on the page we read
+MiniMax
+No watermarking statement in its public documentation
+None found
+Fish Audio
+No watermarking statement in its public documentation
+None found
+Inworld
+No watermarking statement in its public documentation
+None found
+Two details matter for phone use. First, the durability claims are general. Cartesia says its watermark holds up through "compression, resampling, and conversion." OpenAI says that "file compression" is among the changes that "can make a watermark undetectable." None of the vendor pages mentions telephone audio. Second, every detector reports a probability, not a proof. Cartesia's documentation says a negative result means no Cartesia watermark was found, and that the audio "could still be AI-generated by another provider, or heavily edited."
+For MiniMax, Fish Audio, and Inworld, we searched the public documentation in November 2026 and found no statement either way. That is not evidence that they do not mark audio. It means you have to ask the vendor, or measure it yourself.
+Provider or deployer: who has to mark the audio
+The AI Act assigns Article 50(1) and 50(2) to providers. A provider is the party that develops an AI system, or has one developed, and "places it on the market or puts the AI system into service under its own name or trademark." A deployer is a party "using an AI system under its authority." Deployers have their own duties under Article 50(3) and 50(4), which cover emotion recognition, biometric categorization, and deep fakes.
+A voice agent usually involves three companies: the maker of the speech model, the platform that runs the agent, and the business whose name is on the call. The guidelines say three things about how duties flow between them:
+Article 50 "does not explicitly apply" to AI models on their own. Model makers are "encouraged" to mark at the model level because it helps the companies downstream.
+A system provider "may rely on the marking solution implemented by an upstream model provider," but that reliance is "without prejudice to the responsibility of the provider of the AI system to demonstrate compliance."
+One company can hold more than one role at the same time.
+How Article 50 duties fall across the model maker, the AI system provider and the deployer. Diagram by Retell AI, November 2026, from the Commission's Article 50 guidelines. Not legal advice.
+The guidelines do not give a worked example for a voice agent built on a third-party speech model. Which company counts as the provider in your setup depends on your contracts and on who puts the system into service under its own name. This is the part to take to counsel.
+The Act also reaches outside the EU. Under Article 2(1), it applies to providers and deployers located in a third country "where the output produced by the AI system is used in the Union."
+Penalties for breaching Article 50
+Article 99(4) sets the ceiling for transparency breaches at "EUR 15 000 000 or, if the offender is an undertaking, up to 3 % of its total worldwide annual turnover for the preceding financial year, whichever is higher." For small and medium-sized companies, including start-ups, the ceiling is whichever of the two is lower.
+The EUR 35 million or 7% figure that appears in some summaries belongs to a different tier, the prohibited practices in Article 5. It does not apply to Article 50.
+Enforcement sits mainly with national market surveillance authorities. The guidelines note that authorities may treat commitments made under an adequate code of practice as a mitigating factor when they set a fine.
+Questions to ask a voice AI vendor before December 2, 2026
+Which speech models and voices mark their output, and is the mark on by default?
+Can the mark be turned off, by us or by you?
+Is there a detector we can run ourselves, and what clip length does it need?
+Has the mark been measured on phone audio, including G.711 at 8 kHz and on call recordings, or only on the model's direct output?
+If the agent switches to a fallback voice from another vendor during a call, is that audio marked too?
+How does the agent tell callers it is an AI at the start of the call, and where is that logged?
+For a voice that is not marked today, what is the date?
+Setting up an EU-facing AI voice agent on Retell AI
+This section describes what Retell's documentation covers as of November 2026. It is setup guidance, not a compliance statement about any voice or call.
+Say it at the start of the call.
+In the agent's
+welcome message settings
+, choose "AI speaks first" with a custom message, and put the disclosure in that message, in the caller's language. For example: "Hi, this is Ana, an AI assistant for Clinica Sol." A fixed message plays the same words on every call, which makes it easy to show what callers heard.
+Know what the default preset does.
+New agents created in the Retell dashboard have a preset called
+AI Disclosure When Asked
+turned on. With it, the agent acknowledges that it is a virtual assistant when a caller asks. Agents created through the API have no presets unless you set them. The preset answers a question. It does not open the call, so add the spoken statement to the welcome message as well.
+Check the voice model, not just the vendor.
+A Retell agent can use voices from ElevenLabs, Cartesia, OpenAI, MiniMax, Fish Audio, Inworld, and xAI, along with Retell's own platform voices. Marking is stated per model. Cartesia, for example, lists Sonic-3.6 as watermarked and does not list Sonic-3 or Sonic-3.5, and all three are available as voice models on Retell. Match the model your agent runs to the vendor's published list.
+Platform voices follow the same rule.
+Retell's platform voices are built on Cartesia models, so the check is the same: confirm which model the voice runs on, then measure a recording.
+For vendors with no published statement, measure before you rely on them.
+MiniMax, Fish Audio, and Inworld voices are available on Retell, and none of the three documents a watermark publicly. If marking matters for your EU calls, pick a voice whose vendor documents it, or ask the vendor in writing.
+Check the fallback voice.
+Retell's fallback voices must come from a different TTS provider than the main voice. If the main provider has an outage, the call continues on the fallback, so apply the same check to that vendor.
+Measure on a real call.
+Place a call to your agent, download the recording, and run it through the TTS vendor's detector. Use a clip that is long enough for the detector and contains mostly agent speech. A result from the model's direct output tells you about the model. A result from the recording tells you about your calls.
+For related rules in the United States, see our guides to
+California AB 1609
+, the
+FCC's 2026 TCPA opt-out rule
+, and
+recording phone calls legally
+.
+Frequently asked questions
+Does the EU AI Act require AI voice agents to watermark their audio?
+Article 50(2) requires providers of AI systems that generate synthetic audio to mark the output in a machine-readable format so that it is detectable as artificially generated. The regulation does not name a technique. The Commission's voluntary Code of Practice describes two layers for audio: signed metadata and an imperceptible watermark.
+What is the December 2, 2026 deadline in the EU AI Act?
+It is the date by which providers of generative AI systems placed on the market before August 2, 2026 must comply with the marking duty in Article 50(2). It was added as Article 111(4) by Regulation (EU) 2026/1744. Systems placed on the market on or after August 2, 2026 had no transition period.
+Is an audio watermark enough to tell callers they are talking to an AI?
+No. The Commission's guidelines say machine-readable markings that people cannot perceive are not sufficient to inform them under Article 50(1). For phone calls, the guidelines' example is an explicit spoken statement at the beginning of the interaction.
+Does the watermark have to survive a phone call?
+No official text answers this directly. Article 50(2) asks for solutions that are effective and reliable "as far as this is technically feasible," and neither the guidelines nor the Code of Practice mentions telephony. Published research on call-quality audio is limited, so the practical step is to run a detector on your own call recordings.
+Who has to comply with Article 50(2): the TTS vendor, the platform, or the business?
+The duty falls on the provider of the AI system. The guidelines say Article 50 does not explicitly apply to models on their own, and that a system provider may rely on a mark applied by an upstream model maker but stays responsible for demonstrating compliance. Which company is the provider in a given setup is a legal question.
+Does the EU AI Act apply to companies outside the EU?
+Yes, in many cases. Article 2(1) covers providers that place AI systems on the EU market wherever they are established, and providers and deployers in a third country where the system's output is used in the EU.
+What are the fines for breaching Article 50?
+Up to EUR 15 million or 3% of total worldwide annual turnover for the preceding financial year, whichever is higher. For small and medium-sized companies, including start-ups, the lower of the two applies.
+Live Demo
+Try Our Live Demo
+A Demo Phone Number From Retell Clinic Office
+Thank you! Your submission has been received!
+Oops! Something went wrong while submitting the form.
+Read Other Blogs
+15
+min read
+State AI Disclosure Laws for Voice Agents
+Retell
+AI Voice Agent Platform
+December 9, 2026
+17
+min read
+The FCC's New TCPA Opt-Out Rule (FCC 26-67): What Changes for Calls, Texts, and AI Voice Agents
+Retell
+AI Voice Agent Platform
+November 24, 2026
+7
+min read
+Is Google Voice HIPAA Compliant?
+Retell
+AI Voice Agent Platform
+November 17, 2026
+Revolutionize your call operation with Retell
+Start building smarter conversations today.
+Try For Free
+Contact Sales
+Products
+Build
+Call Transfer
+Book Appointments
+Knowledge Base
+Navigate IVR
+Deploy
+Batch Call
+Branded Call ID
+Verified Phone Numbers
+Monitor
+Post Call Analysis
+AI Quality Assurance
+Solutions
+Industries
+Overview
+Healthcare
+Financial Services
+Insurance
+Logistics
+Retail & Consumer Goods
+Travel & Hospitality
+Debt Collection
+Use Cases
+Overview
+AI Receptionist
+Lead Qualification
+AI Dispatch Service
+AI Auto Dialer
+AI Answering Service
+AI IVR
+AI Appointment Setter
+AI Telemarketing
+Resources
+Product & Support
+Documentation
+Model Benchmark
+Pricing
+Changelog
+Blog
+Customer Stories
+Events
+Area Code
+Glossary
+Learn
+Retell University
+Status Page
+AI Instructions
+Compare Products
+Competitors Overview
+VS
+Sierra
+VS
+Decagon
+VS
+Bland
+VS
+Vapi
+VS
+Synthflow
+VS
+Thoughtly
+Partners
+Solution Partner Program
+Solution Partner Directory
+App Partner Directory
+Creator Partners
+Company
+About Us
+Careers
+Newsroom
+Social Media
+LinkedIn
+X
+Youtube
+Community
+Discord
+© 2026 Retell AI
+Trust Center
+Privacy Policy
+HIPAA
+Terms Of Service
+Add Retell AI as a preferred source on Google
+Retell

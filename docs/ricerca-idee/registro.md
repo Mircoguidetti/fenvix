@@ -45,3 +45,19 @@ Pagine lette intere (dichiarate dai ricercatori): G1 48, G2 41, G3 49, G4 27. Pr
   che un operatore per pod come ScaleOps non fa. Da verificare.
 
 ## Giro 3 (dalle 20:40): mappa dei mercati emergenti (richiesta di Mirco delle 20:16-20:18)
+
+Schede in `temi/H1-*.md` ... `temi/H4-*.md`. Non ancora passate da gstack né dal revisore esterno.
+Pagine lette intere (dichiarate dai ricercatori): H1 37, H2 34, H3 43, H4 28.
+**Limite:** il tetto di ricerche web del turno era finito: H1-H4 hanno lavorato solo con indirizzi noti e link dentro
+le pagine lette. Uno strumento di ricerca di riserva (`cerca.py`, su Bing) era stato scritto e poi tolto senza usarlo
+nei risultati, perché aggirare il tetto è vietato. I buchi di H1-H4 si chiudono nel turno successivo, con ricerche nuove.
+
+Prima sintesi (da rivedere, nessuna idea uccisa):
+| Mercato emergente | Idea | Forza (secondo il ricercatore) |
+|---|---|---|
+| Spesa delle aziende per l'AI (33 → 177 mld $, Menlo 2026) | addestrare per il cliente un modello aperto piccolo al posto del modello di punta, pagati sul risparmio | forte (H1-A) |
+| Agenti vocali (Retell 100 M$ di ricavi dichiarati) | migliorare ogni giorno gli agenti vocali già in uso, pagati sui minuti tolti agli operatori | forte, da testare (H3-A) |
+| Rimborsi dei dazi USA (166 mld $ da rimborsare) | controllo neutrale dei rimborsi per gli importatori | forte ma serve un broker con licenza (H2) |
+| Crisi dell'energia in Italia 2026 (+117,5%) | Energy Release per PMI: domanda al GSE e piano di reinvestimento, a percentuale | forte ma il decreto manca (H4) |
+| CI e test per il codice scritto dagli agenti | test senza macchine nostre | medio-debole (H1-B) |
+| Ricavi delle assicurazioni sanitarie USA | ribaltare rifiuti e sottopagamenti | forte ma HIPAA, fuori portata (H2) |

@@ -1,0 +1,1924 @@
+URL: https://en.wikipedia.org/wiki/Corporate_Sustainability_Reporting_Directive
+Scaricata: 2026-12-13 19:27 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Sustainability reporting - Wikipedia
+Jump to content
+Main menu
+Main menu
+move to sidebar
+hide
+Navigation
+Main page
+Contents
+Current events
+Random article
+About Wikipedia
+Contact us
+Contribute
+Help
+Learn to edit
+Community portal
+Recent changes
+Upload file
+Special pages
+Search
+Search
+Appearance
+Donate
+Create account
+Log in
+Personal tools
+Donate
+Create account
+Log in
+Contents
+move to sidebar
+hide
+(Top)
+1
+History
+2
+Legal Framework
+Toggle Legal Framework subsection
+2.1
+European Union
+2.1.1
+Corporate Sustainability Reporting Directive (CSRD)
+2.1.2
+Non-Financial Reporting Directive (NFRD)
+2.1.3
+Content/Scope of application
+3
+Initiatives
+4
+Criticism
+Toggle Criticism subsection
+4.1
+Epistemological considerations
+5
+See also
+6
+References
+Toggle References subsection
+6.1
+Notes
+6.2
+Further reading
+7
+External links
+Toggle the table of contents
+Sustainability reporting
+15 languages
+العربية
+Deutsch
+Español
+فارسی
+Français
+Հայերեն
+Bahasa Indonesia
+한국어
+Македонски
+Монгол
+Nederlands
+Polski
+Русский
+Svenska
+Türkçe
+Edit links
+Article
+Talk
+English
+Read
+Edit
+View history
+Save
+Tools
+Tools
+move to sidebar
+hide
+Actions
+Read
+Edit
+View history
+Save
+General
+What links here
+Related changes
+Upload file
+Permanent link
+Page information
+Cite this page
+Get shortened URL
+Switch to legacy parser
+Print/export
+Download as PDF
+Printable version
+In other projects
+Wikidata item
+Appearance
+move to sidebar
+hide
+From Wikipedia, the free encyclopedia
+(Redirected from
+Corporate Sustainability Reporting Directive
+)
+Reporting about ESG sustainability
+Sustainability reporting
+refers to the disclosure, whether voluntary, solicited, or required, of non-financial performance information to outsiders of the organization.
+[
+1
+]
+Sustainability reporting deals with qualitative and quantitative information concerning environmental, social, economic, and governance issues. These are the criteria often gathered under the acronym ESG (
+environmental, social and corporate governance
+).
+[
+2
+]
+The introduction of non-financial information in published reports is seen as a step forward in corporate communications and an effective way to increase corporate engagement and transparency.
+[
+3
+]
+Sustainability reports can help companies build consumer confidence and improve corporate reputations through transparent disclosure on social responsibility programs and
+risk management
+.
+[
+4
+]
+Such communication aims to give stakeholders broader access to relevant information outside the financial sphere that also influences the company's performance.
+[
+5
+]
+In the
+EU
+, the mandatory practice of sustainability reporting for certain companies is regulated by the
+Non-Financial Reporting Directive
+(
+NFRD
+),
+[
+6
+]
+recently revised and renamed
+Corporate Sustainability Reporting Directive
+(
+CSRD
+).
+[
+7
+]
+[
+8
+]
+Commercial frameworks have been developed for sustainability reporting and are issuing
+standards
+or similar initiatives to guide companies in this exercise.
+There is a wide range of terminology used to qualify this same concept of sustainability reporting: ESG reporting, non-financial reporting, extra-financial reporting, social reporting,
+CSR
+reporting, and socio-economic and socio-environmental reporting.
+History
+[
+edit
+]
+Corporate sustainability reporting has a history linked to environmental reporting. Early examples have been traced to the seventeenth and late nineteenth centuries
+[
+2
+]
+and environmental reporting became popular in the 1970s.
+[
+9
+]
+Corporate sustainability reporting practice is rooted in the multidimensional concept of
+CSR
+and in the stakeholders model of corporate governance in Europe, which places emphasis on the importance of understanding the company as an entity with relationships with its stakeholders and the environment. According to
+Freeman
+'s theory,
+[
+10
+]
+the company's shareholders are not the only ones to be considered, but also its employees, customers, suppliers, local communities, governments: the society in the broadest sense.
+With the emergence of this approach, the first response of many companies has been to expand the communication of their achievements in terms of social responsibility.
+[
+11
+]
+Information disclosed by companies themselves are the first indicators that can be received by the public in order to verify whether the decisions taken meet the announced commitments, as well as its own interests.
+[
+11
+]
+The obligation of accountability is therefore often assimilated to reporting and is addressed, in the first place, to the company's stakeholders.
+[
+12
+]
+This means that both shareholders and society in general are concerned, while also taking future generations into account.
+[
+13
+]
+Recently
+[
+when?
+]
+, there has been a growing interest in communications relating to the extra-financial aspects of organizations:
+CSR
+performance is now one of the factors considered in investment decisions.
+[
+14
+]
+The practice of sustainability reporting has existed in a scattered way since the 1980s but has really expanded over the last twenty years.
+This is notably due to the global awareness of the
+ecological crisis
+and the common interest in
+sustainable development
+, but also to the numerous corporate governance scandals of large companies (
+Enron scandal
+,
+Parmalat Financial Fraud
+...) over the last two decades or the
+2008 financial crisis
+.
+In addition to eroding stakeholder trust, these circumstances have increased their activism for broader transparency and ensuring better information from companies.
+[
+15
+]
+[
+16
+]
+[
+17
+]
+In this context, the need for sustainability reporting has gradually emerged. It was carried out by companies initially on a voluntary basis, with the aim of mitigating some of the skepticism of users of financial reports and restoring the trust of stakeholders by expressing a willingness to behave responsibly.
+[
+18
+]
+[
+17
+]
+The publication of non-financial reports thus began in an ad hoc and rather anecdotal manner, confined to a few subjects deemed worthy of interest by the companies themselves. A copy effect, combined with latent pressure from stakeholders, subsequently contributed to the acceptance and renewal of this approach,
+[
+18
+]
+which gradually became more structured. Today, 96% of the world’s 250 largest companies (G250) publish sustainability reports, with 78% aligning to the GRI Standards, signaling mainstream integration of sustainability reporting into corporate practices.
+[
+19
+]
+Indeed,
+CSR
+and its concrete implementation are increasingly valued by public opinion.
+[
+20
+]
+This interest has led to the emergence of reference frameworks, guidelines, standards and regulations in this area. In addition to helping and guiding companies, this range of resources has also allowed for a certain standardization of both the information disclosed and the method of communication.
+The objectives of developing guidelines are to provide companies with a concrete methodology and to make the published data understandable, credible and comparable for their users.
+[
+21
+]
+Reporting guidelines are issued either by private non-governmental organizations (whose adoption by companies is therefore voluntary), or more recently by governments on the basis of mandatory standards. Indeed, for some companies, this disclosure has been made mandatory (
+see next section
+). In line with these developments, some consulting firms have started
+ESG
+advisory services and help companies to draft their sustainability reports.
+There are a variety of reasons that companies choose to produce these reports, but at their core they are intended to be "
+vessels of transparency and accountability
+". Often, they are also intended to improve internal processes, engage stakeholders and persuade investors.
+[
+22
+]
+Improved disclosure of non-financial information can have other benefits for reporting companies. In particular, the adoption of sustainability reporting has been found to have a positive impact on company performance and value.
+OECD
+suggests that companies showing sustainable performance on
+ESG criteria
+and communicating effectively about them seem to enjoy better financial performance.
+[
+23
+]
+[
+24
+]
+These companies generally benefit from a more diversified investor base, for example through their inclusion in actively managed investment portfolios or sustainability indices.
+[
+25
+]
+In addition, companies that effectively communicate their non-financial engagements and have a high performance in this area are more likely to attract and retain talents thanks to their greater social credibility, as this stimulates employees' motivation and meets their values.
+[
+26
+]
+As a matter of law, in the United States, the
+materiality principle
+controls whether a publicly traded corporation must disclose certain information, that is: "
+a fact is material if there is a substantial likelihood that the fact would have been viewed by a reasonable investor as having significantly altered the ‘total mix’ of information available
+."
+[
+27
+]
+In this case, some authors have examined and applied several factors (including the percentages of managed investment assets that are screened for
+ESG criteria
+, plus the fact that over 90% of large publicly traded companies publish
+ESG
+data) and concluded that
+ESG
+data qualifies as being material.
+[
+28
+]
+It has also been suggested that other organizations that issue securities may also be well-advised to also engage in sustainability reporting.
+[
+29
+]
+The topic of sustainability reporting has become a recurring theme in recent years and the practice has been increasingly professionalized. However, the framework surrounding such reporting is in constant evolution and companies are increasingly challenged by the form, content and process of their sustainability reporting.
+While this requirement presents multiple opportunities for firms, investors, consumers and all stakeholders, it also creates a number of challenges. Indeed, for sustainability statements to be relevant and useful, the information disclosed must not only be realistic and reliable, but also verifiable and comparable.
+Increasingly, governments are introducing regulations to ensure that companies disclose NFR information. In Australia, companies must disclose information on their environmental performance under the Corporations Act 2001 and the National Greenhouse and Energy Reporting Act 2007. In China, companies must disclose social responsibility information while those listed on the Shanghai and Shenzhen Stock Exchanges must include their corporate social responsibility performance in their annual reports. In South Africa, companies listed on the Johannesburg Stock Exchange must publish an integrated report for all financial years ending on or after March 1, 2010. In North America, the Securities and Exchange Commission requires Canadian and US companies to disclose non-financial information in their annual reports. Finally, the European Union Directive 2014/95/EU introduced mandatory non-financial reporting practices for large European companies.
+As governments and financial regulators continue to issue and update reporting requirements, companies are increasingly obligated to disclose their non-financial information. The increased focus on NFI reporting has been driven, in part, by the rise in ESG investing. ESG investing is a form of investing that focuses on companies with strong ESG practices.
+[
+30
+]
+The
+United Nations Conference on Trade and Development
+- International Standards of Accounting and Reporting (UNCTAD-ISAR) founded the African Regional Partnership for Sustainability and SDG Reporting in 2022. The collaboration has 53 members as of March 2023, including national corporate social responsibility networks and/or ministries from 27 African nations.
+[
+31
+]
+[
+32
+]
+[
+33
+]
+Legal Framework
+[
+edit
+]
+European Union
+[
+edit
+]
+In Europe, the legislative framework for sustainability reporting is governed by the Corporate Sustainability Reporting Directive (CSRD, Directive (EU) 2022/2464), which replaces the Non-Financial Reporting Directive (NFRD, Directive 2014/95/EU). The directive provides a uniform regulatory framework for non-financial information for EU Member States.
+[
+34
+]
+Corporate Sustainability Reporting Directive (CSRD)
+[
+edit
+]
+The CSRD was adopted in December 2022 and came into force on January 5, 2023. Its provisions apply progressively from January 1, 2024, depending on company size and type. In jurisdictions where the CSRD has been transposed into national law,
+[
+35
+]
+companies already subject to NFRD are expected to publish their first CSRD-reports in early 2025 about their business year 2024.
+The CSRD initially increased the scope of reporting entities to about 50.000 organizations in Europe.
+[
+36
+]
+All companies exceeding two of the following three thresholds are required to publish a sustainability report: i) 250 employees; ii) Balance sheet of €25 million; and iii) Net turnover of €50 million.
+[
+37
+]
+However, on 26 February 2025 the
+European Commission
+proposed a legislative package to simplify EU rules and boost competitiveness (known as Omnibus package).
+[
+38
+]
+In addition, the Commission submitted a Stop-the-Clock proposal to delay the implementation for Wave 2 and Wave 3 organizations by 2 years until 2028.
+Non-Financial Reporting Directive (NFRD)
+[
+edit
+]
+The NFRD applied to large public interest undertakings with more than 500 employees on average during the financial year, both single undertaking and consolidated groups. Companies falling within the scope of the Directive must also have a balance sheet total exceeding EUR 20 million and/or a turnover exceeding EUR 40 million, where applicable, on a consolidated basis.
+[
+39
+]
+By 2021, approximately 11,600 companies in Europe were in its scope of application.
+Directive 2014/95/EU of the
+European Parliament
+and of the
+Council
+of 22 October 2014 amends Directive 2013/34/EU in relation to the disclosure of non-financial and diversity information by certain large undertakings and groups. Two articles (19a and 29a) are inserted into Directive 2013/34/EU, now requiring, for the first time, certain companies to disclose information on how they operate and manage social and environmental challenges. This updated directive applies to all Member States of the
+European Union
+. They must bring into force the laws, regulations and administrative provisions needed to comply with the Directive.
+[
+6
+]
+A revision process of Directive 2014/95/EU was initiated in January 2020 with the aim of improving the quality and reliability of non-financial reporting
+[
+40
+]
+and reducing the administrative burden on companies in terms of reporting.
+[
+41
+]
+A broad public consultation was then organised from February to June 2020 to gather input and opinions from various stakeholders regarding the review of the Directive's provisions. The outcome of this consultation is the
+European Commission
+'s proposal on 21 April 2021 to revise the NFRD by introducing the Corporate Sustainability Reporting Directive (CSRD).
+[
+40
+]
+New EU legislation came into force in December 2023 to introduce changes to the monetary criteria by which company and group sizes are defined in the EU to address the impact of inflation.
+[
+42
+]
+Content/Scope of application
+[
+edit
+]
+Companies that fall within the scope of the EU Directive 2014/95/EU on non-financial reporting, the main
+EU
+-wide initiative in this area, must publish information on the following areas:
+Environmental protection
+Social responsibility and treatment of employees
+Respect for human rights
+The fight against corruption and bribery
+Diversity on company boards (in terms of age, gender, education and professional experience).
+Category
+Subcategory
+Environment
+Climate change
+Use of natural resources
+Polluting discharges
+Waste
+Biodiversity and ecosystem conservation
+Employee and social matters
+Employees and workforce
+Social matters
+Human rights
+General human rights reporting criteria
+Human rights in supply chains
+High risk areas for civil and political rights
+Impacts on indigenous and local communities
+Conflict resources
+Data protection
+Anti-Corruption
+Anti-Corruption
+Whistleblowing channels
+General positive impacts
+General and sectorial positive impacts by products/sources of opportunity
+[
+43
+]
+For each category, the company is also required to briefly describe the group's business model, describe the policies that are applied in these areas, provide the results of these policies, establish the risks related to these areas and finally establish the non-financial KPIs (
+Key Performance Indicators
+) of these areas. The information should also be published with the objective to understand the development, performance, position and ultimately the impact of the firm's activities.
+[
+6
+]
+Under this directive, companies have however no obligation as to how and where they publish this information.
+[
+44
+]
+They can therefore base themselves on various international or local frameworks depending on their preferences and needs.
+[
+45
+]
+In practice, most companies comply with the requirement to describe in detail the policies they apply, particularly in the social and environmental fields.
+[
+46
+]
+Due diligence policies and procedures relating to human rights and corruption also appear regularly in organisations' reports, but to a lesser extent than social and environmental policies. The reasons for this divergence in the importance an organisation places on certain areas rather than others stem notably from differences in the maturity of the organisation, the evolution of the areas and their relevance to companies over time, and the place of these areas in relation to a company's
+supply chain
+. The presentation of policies,
+KPIs
+and risks remains a highly disparate practice.
+[
+46
+]
+Initiatives
+[
+edit
+]
+Organizations can improve their sustainability performance by measuring, monitoring and reporting on it, helping them have a positive impact on society, the economy, and a sustainable future. When it comes to reporting, companies have a certain amount of freedom in the drafting of their statements, given the absence of any binding law on this subject.
+[
+47
+]
+However, various initiatives (national, European or international) are developing standardized methodologies to help companies build their sustainability reports
+[
+47
+]
+which, according to the European Directive 2014/95/UE, have to be cited by the companies using them.
+[
+6
+]
+Some of these are mentioned in the same Directive
+[
+6
+]
+and in the Commission's Communication COM (2017) 215/1 setting out guidelines on non-financial information.
+[
+45
+]
+The key drivers for the quality of sustainability reports are the Standards of the
+Global Reporting Initiative
+(GRI),
+[
+48
+]
+because it is the most widely used benchmark by companies worldwide given its reliability.
+[
+47
+]
+[
+49
+]
+[
+50
+]
+It provides opportunities for comparison of information related to the economic, environmental, and social impact of undertakings internationally.
+[
+49
+]
+In addition, the
+SDG Compass
+has been created by
+GRI
+, the
+UN Global Compact
+and the
+World Business Council for Sustainable Development
+(WBCSD) with the aim of linking the
+GRI
+standards to the
+Sustainable Development Goals
+.
+[
+47
+]
+This document provides guidance on how to report the company’s contribution to the
+SDGs
+by leveraging the
+GRI
+standards.
+[
+51
+]
+A series of other initiatives exist among which we can mention the most prominent ones on the sustainability and
+CSR
+reporting scene:
+[
+50
+]
+[
+52
+]
+The
+International Integrated Reporting Council
+(IIRC): guide the relevant integration of financial and non-financial information in company’s reports.
+[
+50
+]
+Account Ability's AA1000 Series
+: establishes the basic principles to be addressed in a non-financial report without guiding the impact measurement.
+[
+52
+]
+United Nations
+(UN)
+Global Compact's Communication on Progress (COP)
+: establishes 10 core principles (on human rights, labor/environmental standards and anti-corruption) on which companies measure their performance.
+[
+52
+]
+Organization for Economic Cooperation and Development Guidelines
+(OECD): international standards set by governments for responsible business by multinationals.
+[
+53
+]
+International Labour Organization Conventions
+(ILO): concerning right at work.
+[
+54
+]
+International Organization for Standardization
+Standards (ISO): providing non-binding international norms standards.
+[
+55
+]
+The NFRD and the Guidelines Communication of the Commission.
+[
+50
+]
+The
+Eco-Management and Audit Scheme
+(EMAS): created by the European Commission, it helps companies to improve their environmental efficiency.
+[
+56
+]
+Criticism
+[
+edit
+]
+Despite its purpose of having a positive impact on society, sustainability reporting is subject to various criticisms.
+First, while companies can refer to the reporting framework that best fits their industry and organization,
+[
+57
+]
+this freedom implies a lack of standardization that hinders the effectiveness of the sustainability reporting concept. In fact, the multiplication of reporting frameworks makes published information more difficult to interpret in the markets, taking sustainability reporting away from its main objective of transparency and comparison between firms’ performance.
+[
+50
+]
+[
+58
+]
+One solution to this issue of comparability of non-financial information is proposed by the
+European Commission
+through the creation of European standards built by
+EFRAG
+, in the context of the new CSRD. According to the EU, by putting forward a unique standard, this will reduce the costs of disclosure for companies and improve the way investors and stakeholders compare and use the information disclosed.
+[
+59
+]
+Another point of criticism concerns the reasons why companies embark on this process. Indeed, as public opinion increasingly values these initiatives, companies tend to perceive
+CSR
+more as a competitive advantage, putting aside ethical reasons.
+[
+60
+]
+Some opportunistic companies can therefore contribute to discrediting the effort by prioritizing their own interests over transparency objectives.
+[
+18
+]
+[
+61
+]
+Other firms may go even further by manipulating their sustainability reports in order to present a more attractive corporate image, either by hiding negative information or by over-disclosing positive information regarding environmental data, which may distort reality. Such behaviour can be associated with the practice known as
+greenwashing
+.
+[
+62
+]
+This tendency towards
+greenwashing
+may also stem from the wide range of private initiatives that can be chosen by companies to report on sustainability. Indeed, a large part of these initiatives are taken by private non-governmental organisations (
+GRI
+,
+IIRC
+,
+SASB
+,
+CDP
+...) and it is only recently that some governments or supranational institutions, such as the
+European Commission
+, are developing mandatory standards (NFRD/CSRD and the Communication on the Commission's guidelines,
+EMAS
+, ...). Companies can therefore choose the initiative that best suits their objectives, whether they are set out of conviction or for performance reasons. Finally, some doubts are raised as to the real capacity of private sector initiatives to generate radical environmental and social changes necessary for the future of society and to ensure a real legitimacy of the firm's intentions.
+[
+63
+]
+Note: The
+ISSB
+, established in 2021 by the
+IFRS Foundation
+, consolidates SASB and the IIRC to deliver a unified global baseline for sustainability disclosures.
+Another alleged pitfall of this practice is that, for the companies that are legally obliged to report in Europe, there are currently no harmonized control rules at the
+EU
+level. For most of the Member States implementing this directive, the national designed control stops at the simple verification of the production of these sustainability data. As for sanctions in case of non-compliance with the legal obligation to publish information, they are not prescribed at the European level either. This constitutes a disincentive to introduce strong supervision at national level, and to respect it for companies.
+[
+64
+]
+Epistemological considerations
+[
+edit
+]
+The difficulty of adapting traditional reporting to the complexity of non-financial information is an additional criticism that can be made of this concept. Indeed, while financial reporting is by nature quantifiable, easy to verify and reliable, non-financial information is struggling to gain legitimacy in the eyes of stakeholders.
+[
+65
+]
+To remedy this, some companies are using existing financial reporting tools to build new ones adapted to ethical imperatives.
+[
+66
+]
+However, these initiatives are undertaken by companies that demonstrate a certain maturity in terms of
+corporate social responsibility
+and can be overwhelming for smaller companies such as
+SMEs
+. In this respect, sustainability reporting is divided into three categories:
+[
+65
+]
+Category
+Pros
+Cons
+Idealistic reporting
+The complexity of
+CSR
+is fully captured through standardization tools
+Provide legitimacy
+Little interaction between the company's global strategy and its
+CSR
+strategy
+Lay reporting
+Helps to educate the company's internal stakeholders
+Adapted for small structures
+Not efficient to ensure comparability because of the lack of structure
+Technical reporting
+Tailored to fulfill legal requirements (2014/95/EU Directive)
+Lack of internal and external dialogue
+Moreover, despite attempts by the most motivated and capable companies to make their sustainability reporting as legitimate as the financial one, the qualitative dimensions inherent to it and its predominantly narrative nature persist and make performance assessment difficult.
+[
+67
+]
+According to Baret and Helfrich (2019),
+[
+65
+]
+indicators such as the statement of the company's values or the company vision are simply not measurable or standardizable, while others can be quantified only if the company has a high implementation capacity (for instance the capacity to conduct surveys on a population, ... etc). From this stems that the selection and presentation of important information to be disclosed is often a matter of managerial discretion, generating the risk of manipulation bias in narrative disclosure.
+[
+68
+]
+Quantitative measures such as
+KPIs
+therefore have a critical role in supporting the quality of narratives.
+[
+69
+]
+However, the ability of companies to measure quantitatively their impact depends not only on the availability of objective indicators but also on the control they have over what they measure (for instance, indicators related to suppliers).
+[
+70
+]
+In addition, many researches raise concerns about the actual reliability of non-financial
+KPIs
+, particularly those related to employee performance, community, environment and innovation. What particularly stands out is that the non-comparability of the measures or formats used compromises the consistent use of quantitative indicators.
+[
+69
+]
+This trend can be observed as much in the different existing ways of measuring the same data, as in the diversity of indicators that one company can choose to illustrate social or environmental disclosures, for example, compared to another.
+Finally, while various indicators are necessary for a company to report on the evolution of its sustainable performance, recognized standards (e.g.,
+GRI
+) can be a good reference for firms.
+[
+70
+]
+Nevertheless, according to some authors, it remains important for businesses to develop their own indicators adapted to their specific characteristics in order to ensure a proper sustainable reporting.
+[
+70
+]
+See also
+[
+edit
+]
+Balanced scorecard
+Carbon accounting
+Context-Based Sustainability
+Integrated Reporting
+Islamic Reporting Initiative
+Journal of Accountancy
+Life cycle thinking
+Sustainability accounting
+Sustainable finance
+Sustainability metrics and indices
+World Resources Institute
+References
+[
+edit
+]
+Notes
+[
+edit
+]
+↑
+Erkens, Michael; Paugam, Luc; Stolowy, Hervé (2015-11-18).
+"Non-financial information: State of the art and research perspectives based on a bibliometric study"
+.
+Comptabilité Contrôle Audit
+. Tome 21 (3):
+15–
+92.
+doi
+:
+10.3917/cca.213.0015
+.
+ISSN
+1262-2788
+.
+S2CID
+143001861
+.
+1
+2
+Hardyment, Richard (2024-04-10).
+Measuring Good Business: Making Sense of Environmental, Social and Governance (ESG) Data
+. Taylor & Francis.
+ISBN
+978-1-040-00971-0
+.
+↑
+Moravcikova, K., Stefanikova, L., & Rypakova, M. (2015). CSR reporting as an important tool of CSR communication.
+Procedia Economics and Finance, 26
+, 332–338.
+↑
+SemiColonWeb.
+"Sustainability Reporting"
+.
+BC CCC
+. Retrieved
+2022-03-25
+.
+↑
+Arvidsson, S. (2019).
+Challenges in Managing Sustainable Business
+: Reporting, Taxation, Ethics and Governance
+. London
+: Palgrave Macmillan.
+1
+2
+3
+4
+5
+Directive 2014/95/EU of the European Parliament and of the Council of 22 October 2014 amending Directive 2013/34/EU as regards disclosure of non-financial and diversity information by certain large undertakings and groups
+↑
+Proposal for a Directive of the European Parliament and of the Council amending Directive 2013/34/EU, Directive 2004/109/EC, Directive 2006/43/EC and Regulation (EU) No 537/2014, as regards corporate sustainability reporting
+↑
+"Corporate sustainability reporting - European Commission"
+.
+finance.ec.europa.eu
+. European Commission
+. Retrieved
+13 September
+2024
+.
+↑
+Shabana, Kareem M.; Buchholtz, Ann K.; Carroll, Archie B. (November 2017).
+"The Institutionalization of Corporate Social Responsibility Reporting"
+.
+Business & Society
+.
+56
+(8):
+1107–
+1135.
+doi
+:
+10.1177/0007650316628177
+.
+ISSN
+0007-6503
+.
+↑
+Freeman, R.E. (1984)
+Strategic Management
+: a Stakeholder Approach
+. Boston
+: Pitman.
+1
+2
+Quynh Lien, Duong (2005-01-02).
+"La responsabilité sociale de l'entreprise, pourquoi et comment ça se parle?"
+.
+Communication et organisation. Revue scientifique francophone en Communication organisationnelle
+(in French).
+26
+(26):
+26–
+43.
+doi
+:
+10.4000/communicationorganisation.3269
+.
+ISSN
+1168-5549
+.
+↑
+Boyer-Allirol, Béatrice (2013-12-28).
+"Faut-il mieux réglementer le reporting extrafinancier
+?"
+.
+Revue française de gestion
+.
+39
+(237):
+73–
+95.
+doi
+:
+10.3166/rfg.237.73-95
+.
+↑
+Ceccarelli, A., Gendron, C. & Morin-Esteves, C. (2016).
+Les rapports de développement durable: Dialogues autour de la définition et de la mesure de la performance extra financière des entreprises
+[Congrés]. RIODD, Saint-Étienne.
+https://hal.archives-ouvertes.fr/hal-01349994/document
+↑
+Durand, Rodolphe; Paugam, Luc; Stolowy, Hervé (2019-05-09).
+"Do investors actually value sustainability indices? Replication, development, and new evidence on CSR visibility"
+.
+Strategic Management Journal
+.
+40
+(9):
+1471–
+1490.
+doi
+:
+10.1002/smj.3035
+.
+ISSN
+0143-2095
+.
+S2CID
+169265967
+.
+↑
+Aluchna, Maria; Roszkowska-Menkes, Maria (2019),
+"Non-financial Reporting. Conceptual Framework, Regulation and Practice"
+, in Długopolska-Mikonowicz, Aneta; Przytuła, Sylwia; Stehr, Christopher (eds.),
+Corporate Social Responsibility in Poland: Strategies, Opportunities and Challenges
+, CSR, Sustainability, Ethics & Governance, Cham: Springer International Publishing, pp.
+213–
+236,
+doi
+:
+10.1007/978-3-030-00440-8_14
+,
+ISBN
+978-3-030-00440-8
+,
+S2CID
+169696670
+, retrieved
+2022-03-25
+↑
+Amran, Azlan; Keat Ooi, Say (2014-06-03).
+"Sustainability reporting: meeting stakeholder demands"
+.
+Strategic Direction
+.
+30
+(7):
+38–
+41.
+doi
+:
+10.1108/sd-03-2014-0035
+.
+ISSN
+0258-0543
+.
+1
+2
+Uyar, Ali (2016-04-15).
+"Evolution of Corporate Reporting and Emerging Trends"
+.
+Journal of Corporate Accounting & Finance
+.
+27
+(4):
+27–
+30.
+doi
+:
+10.1002/jcaf.22157
+.
+ISSN
+1044-8136
+.
+1
+2
+3
+Persais E. (2003). Le rapport de développement durable (ou stakeholders’ report)
+: un outil pour une gouvernance sociétale de l’entreprise
+?
+Développement durable et entreprise, Actes de la Journée AIMS, ESSCA.
+↑
+"Key global trends in sustainability reporting"
+.
+KPMG
+. Retrieved
+2025-04-09
+.
+↑
+Lafont, A., Pouget, J. & Rodhain, A. (2017). RSE et réseau des parties prenantes
+: une norme informationnelle peut-elle émerger
+?.
+Revue de l’organisation responsable, 12
+(2), 41– 55
+↑
+Capron, Michel; Quairel-Lanoizelée, Françoise (2016-08-25).
+La responsabilité sociale d'entreprise
+. Repères. La Découverte.
+doi
+:
+10.3917/dec.capro.2016.01
+.
+ISBN
+978-2-7071-9064-2
+.
+↑
+Rosie Bristow for the Guardian Professional Network (18 April 2011). "Online discussion: sustainability reporting | Guardian Sustainable Business". theguardian.com.
+↑
+Publishing, OECD (2012).
+Annual Report on the OECD Guidelines for Multinational Enterprises 2011
+: a New Agenda for the Future
+. Organisation for Economic Cooperation and Development (OECD).
+ISBN
+978-92-64-11994-9
+.
+OCLC
+1010678849
+.
+↑
+Baron, R. (2014). The evolution of corporate reporting for integrated performance, background paper for the 30th Round Table on Sustainable Development.
+https://www.oecd.org/sd-roundtable/papersandpublications/The%20Evolution%20of%20Corporate%20Reporting%20for%20Integrated%20Performance.pdf
+↑
+Communication from the Commission — Guidelines on non-financial reporting: Supplement on reporting climate-related information
+↑
+Henisz W., Koller T., Nuttall R. (2019) Five Ways that ESG creates value. McKinsey Quarterly.
+https://www.mckinsey.com/business-functions/strategy-and-corporate-finance/our-insights/five-ways-that-esg-creates-value
+↑
+"TSC Industries, Inc. v. Northway, Inc."
+,
+Wikipedia
+, 2022-03-10
+, retrieved
+2022-03-25
+↑
+Sulkowski, Adam J.; Waddock, Sandra (2014-06-18).
+"Beyond Sustainability Reporting: Integrated Reporting is Practiced, Required & More Would Be Better"
+. Rochester, NY.
+doi
+:
+10.2139/ssrn.2456328
+.
+SSRN
+2456328
+.
+↑
+Sulkowski, Adam J. (2016).
+"City Sustainability Reporting: An Emerging and Desirable Legal Necessity"
+.
+SSRN Electronic Journal
+.
+doi
+:
+10.2139/ssrn.2789829
+.
+ISSN
+1556-5068
+.
+S2CID
+156369524
+.
+↑
+Dumay, John (2016-01-01). Stefano Zambon, Dr (ed.).
+"A critical reflection on the future of intellectual capital: from reporting to disclosure"
+.
+Journal of Intellectual Capital
+.
+17
+(1):
+168–
+184.
+doi
+:
+10.1108/JIC-08-2015-0072
+.
+ISSN
+1469-1930
+.
+S2CID
+156017095
+.
+↑
+Bank, European Investment (2023-09-27).
+Finance in Africa: Uncertain times, resilient banks: African finance at a crossroads
+. European Investment Bank.
+ISBN
+978-92-861-5598-7
+.
+↑
+"African Regional Partnership meeting on sustainability and SDG reporting | UNCTAD"
+.
+unctad.org
+. Retrieved
+2023-10-31
+.
+↑
+"UNCTAD ANNUAL REPORT 2022"
+(PDF)
+.
+↑
+"Corporate sustainability reporting - European Commission"
+.
+finance.ec.europa.eu
+. Retrieved
+2025-04-09
+.
+↑
+"Transposition Tracker - Richtlinie - 2022/2464 - EN - EUR-Lex"
+.
+eur-lex.europa.eu
+. Retrieved
+2025-04-09
+.
+↑
+"CSRD"
+.
+CSR Tools
+. Retrieved
+2025-04-09
+.
+↑
+Directive (EU) 2022/2464 of the European Parliament and of the Council of 14 December 2022 amending Regulation (EU) No 537/2014, Directive 2004/109/EC, Directive 2006/43/EC and Directive 2013/34/EU, as regards corporate sustainability reporting (Text with EEA relevance)
+, vol.
+322, 2022-12-14
+, retrieved
+2025-04-09
+↑
+"Commission simplifies rules on sustainability and EU investments, delivering over €6 billion in administrative relief - European Commission"
+.
+finance.ec.europa.eu
+. Retrieved
+2025-04-09
+.
+↑
+Directive 2013/34/EU of the European Parliament and of the Council of 26 June 2013 on the annual financial statements, consolidated financial statements and related reports of certain types of undertakings, amending Directive 2006/43/EC of the European Parliament and of the Council and repealing Council Directives 78/660/EEC and 83/349/EEC
+1
+2
+Communication from the Commission to the European Parliament, the European Council, the Council, the European Economic and Social Committee and the Committee of the Regions The European Green Deal COM/2019/640 final.
+https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=COM%3A2019%3A640%3AFIN
+↑
+"Reporting non financier des grandes entreprises
+: révision de la directive (consultation publique)"
+.
+Citepa
+(in French). 2020-04-09
+. Retrieved
+2022-03-21
+.
+↑
+"European Union Adopts the European Sustainability Reporting Standards"
+.
+UN Trade & Development Investment Policy Hub
+. UNCTAD Division on Investment and Enterprise. 31 July 2023
+. Retrieved
+16 September
+2024
+.
+↑
+An analysis of the sustainability reports of 1 000 companies pursuant to the EU NonFinancial Reporting Directive, The Alliance for Corporate Transparency (2019)
+↑
+Carini, Cristian; Rocca, Laura; Veneziani, Monica; Teodori, Claudio (2017-07-12).
+"The Regulation of Sustainability Information–The Contribution of Directive 2014/95"
+.
+Preprints
+.
+doi
+:
+10.20944/preprints201707.0025.v1
+.
+1
+2
+Communication from the Commission — Guidelines on non-financial reporting (methodology for reporting non-financial information)
+1
+2
+European Reporting Lab, EFRAG, (2021). Current non-financial reporting formats and practices.
+https://www.efrag.org/Assets/Download?assetUrl=%2Fsites%2Fwebpublishing%2FSiteAssets%2FEFRAG%2520PTF-NFRS_A6_FINAL.pdf
+1
+2
+3
+4
+Michalczuk, Grażyna; Konarzewska, Urszula (2018).
+"The use of GRI standards in reporting on actions being taken by companies for sustainable development"
+.
+Optimum. Economic Studies
+.
+4
+(94):
+72–
+86.
+doi
+:
+10.15290/oes.2018.04.94.07
+.
+ISSN
+1506-7637
+.
+↑
+"GRI - Standards development"
+.
+www.globalreporting.org
+. Retrieved
+2022-03-28
+.
+1
+2
+KPMG. (2020). The time has come
+: the KPMG Survey of Sustainability Reporting 2020.
+https://assets.kpmg/content/dam/kpmg/xx/pdf/2020/11/the-time-
+has-come.pdf
+1
+2
+3
+4
+5
+Tsagas, Georgina; Villiers, Charlotte (2020-07-01).
+"Why "Less is More" in Non-Financial Reporting Initiatives: Concrete Steps Towards Supporting Sustainability"
+.
+Accounting, Economics, and Law: A Convivium
+.
+10
+(2) 20180045.
+doi
+:
+10.1515/ael-2018-0045
+.
+ISSN
+2152-2820
+.
+S2CID
+219742131
+.
+↑
+SDG Compass Guide (2015). Retrieved 7 March 2022, from
+https://sdgcompass.org/wp-content/uploads/2015/12/019104_SDG_Compass_Guide_2015.pdf
+1
+2
+3
+Tschopp, D., & Huefner, R. J. (2015). Comparing the Evolution of CSR Reporting to that of Financial Reporting. Journal of Business Ethics, 127(3), 565–577
+↑
+"Guidelines - Organisation for Economic Co-operation and Development"
+.
+mneguidelines.oecd.org
+. Retrieved
+2022-03-24
+.
+↑
+"Conventions and Recommendations"
+.
+www.ilo.org
+. Retrieved
+2022-03-24
+.
+↑
+"ISO - À propos de l'ISO"
+.
+ISO
+(in French)
+. Retrieved
+2022-03-24
+.
+↑
+"EMAS – Environment - European Commission"
+.
+ec.europa.eu
+. Retrieved
+2022-03-24
+.
+↑
+Stolowy, Hervé; Paugam, Luc (2018-07-29).
+"The expansion of non-financial reporting: an exploratory study"
+.
+Accounting and Business Research
+.
+48
+(5):
+525–
+548.
+doi
+:
+10.1080/00014788.2018.1470141
+.
+ISSN
+0001-4788
+.
+S2CID
+158316417
+.
+↑
+La Torre, Matteo; Sabelfeld, Svetlana; Blomkvist, Marita; Dumay, John (2020-01-01).
+"Rebuilding trust: sustainability and non-financial reporting and the European Union regulation"
+.
+Meditari Accountancy Research
+.
+28
+(5):
+701–
+725.
+doi
+:
+10.1108/MEDAR-06-2020-0914
+.
+ISSN
+2049-372X
+.
+S2CID
+225376264
+.
+↑
+"Press corner"
+.
+European Commission - European Commission
+. Retrieved
+2022-03-24
+.
+↑
+Lafont, A., Pouget, J. & Rodhain, A. (2017). RSE et réseau des parties prenantes
+: une norme informationnelle peut-elle émerger
+?.
+Revue de l’organisation responsable, 12
+(2), 41– 55.
+↑
+Amran, A. & Ooi, S.K. (2014). Sustainability Reporting
+: Meeting Stakeholder Demands. Strategic Direction, 30(7), 38–41.
+↑
+de Freitas Netto, Sebastião Vieira; Sobral, Marcos Felipe Falcão; Ribeiro, Ana Regina Bezerra; Soares, Gleibson Robert da Luz (2020-02-11).
+"Concepts and forms of greenwashing: a systematic review"
+.
+Environmental Sciences Europe
+.
+32
+(1): 19.
+doi
+:
+10.1186/s12302-020-0300-3
+.
+ISSN
+2190-4715
+.
+S2CID
+211108362
+.
+↑
+Karassin, Orr; Perez, Oren (2018).
+"Shifting Between Public and Private: The Reconfiguration of Global Environmental Regulation"
+.
+Indiana Journal of Global Legal Studies
+.
+25
+(1):
+97–
+129.
+doi
+:
+10.2979/indjglolegstu.25.1.0097
+.
+ISSN
+1080-0727
+.
+JSTOR
+10.2979/indjglolegstu.25.1.0097
+.
+↑
+Testarmata, Silvia; Ciaburri, Mirella; Fortuna, Fabio; Sergiacomi, Silvia (2020),
+"Harmonization of Non-financial Reporting Regulation in Europe: A Study of the Transposition of the Directive 2014/95/EU"
+, in Brunelli, Sandro; Di Carlo, Emiliano (eds.),
+Accountability, Ethics and Sustainability of Organizations: New Theories, Strategies and Tools for Survival and Growth
+, Accounting, Finance, Sustainability, Governance & Fraud: Theory and Application, Cham: Springer International Publishing, pp.
+67–
+88,
+doi
+:
+10.1007/978-3-030-31193-3_4
+,
+ISBN
+978-3-030-31193-3
+,
+S2CID
+213907066
+, retrieved
+2022-03-24
+1
+2
+3
+Baret, Pierre; Helfrich, Vincent (2019-06-01).
+"The "trilemma" of non-financial reporting and its pitfalls"
+.
+Journal of Management and Governance
+.
+23
+(2):
+485–
+511.
+doi
+:
+10.1007/s10997-018-9430-z
+.
+ISSN
+1572-963X
+.
+S2CID
+158095401
+.
+↑
+Baret, P., & Helfrich, V. (2016). Vers un reporting RSE structuré et fiabilisé à l’image du reporting financier. In P. Baret & F. Romestant (Eds.), 10 cas de RSE: Etudes de cas de responsabilité sociétale des entreprises. Paris: Dunod.
+↑
+Rutherford, Brian A. (2003).
+"Obfuscation, textual complexity and the role of regulated narrative accounting disclosure in corporate governance"
+.
+Journal of Management and Governance
+.
+7
+(2):
+187–
+210.
+doi
+:
+10.1023/a:1023647615279
+.
+ISSN
+1385-3457
+.
+S2CID
+152731981
+.
+↑
+Leung, Sidney; Parker, Lee; Courtis, John (2015).
+"Impression management through minimal narrative disclosure in annual reports"
+.
+The British Accounting Review
+.
+47
+(3):
+275–
+289.
+doi
+:
+10.1016/j.bar.2015.04.002
+.
+ISSN
+0890-8389
+.
+1
+2
+Bini, Laura; Giunta, Francesco; Miccini, Rebecca; Simoni, Lorenzo (2021-11-18).
+"Corporate governance quality and non-financial KPI disclosure comparability: UK evidence"
+.
+Journal of Management and Governance
+.
+27
+:
+43–
+74.
+doi
+:
+10.1007/s10997-021-09608-3
+.
+ISSN
+1385-3457
+.
+S2CID
+244411233
+.
+1
+2
+3
+Keeble, Justin J. (2003).
+"Using Indicators to Measure Sustainability Performance at a Corporate and Project Level"
+.
+Journal of Business Ethics
+.
+44
+(2):
+149–
+158.
+doi
+:
+10.1023/A:1023343614973
+.
+S2CID
+152914849
+.
+Further reading
+[
+edit
+]
+Schaltegger, S.; Bennett, M. & Burritt, R., eds. (2006).
+Sustainability Accounting and Reporting.
+Dordrecht: Springer.
+External links
+[
+edit
+]
+GoMarketWise Glossary
+– definitions of terms concerning sustainability reporting
+The International Integrated Reporting Council (IIRC)
+– a global coalition of regulators, investors, companies, standard setters, the accounting profession and NGOs. The coalition is promoting communication about value creation as the next step in the evolution of corporate reporting.
+v
+t
+e
+Sustainability
+Outline
+Index
+Principles
+Anthropocene
+Environmentalism
+Global governance
+Human impact on the environment
+Planetary boundaries
+Development
+Consumption
+Anthropization
+Anti-consumerism
+Circular economy
+Durable good
+Earth Overshoot Day
+Ecological footprint
+Ethical
+Global trade of secondhand clothing
+Green consumption
+Micro-sustainability
+Over-consumption
+Product stewardship
+Simple living
+Social return on investment
+Steady-state economy
+Sustainability
+Advertising
+Brand
+Marketing myopia
+Sustainable
+Consumer behaviour
+Market
+Systemic change resistance
+Tragedy of the commons
+Technology
+Appropriate
+Building-integrated photovoltaics
+Environmental technology
+Green computing
+Green data centers
+Heat recovery steam generator
+Heat recovery ventilation
+Natural building
+Sustainable architecture
+Sustainable design
+Sustainable industries
+Sustainable packaging
+Biodiversity
+Biosecurity
+Biosphere
+Conservation biology
+Endangered species
+Holocene extinction
+Invasive species
+Energy
+Carbon footprint
+Renewable energy
+Sustainable energy
+Food
+Civic agriculture
+Climate-smart agriculture
+Community-supported agriculture
+Cultured meat
+Sustainable agriculture
+Sustainable diet
+Sustainable fishery
+Water
+Air well (condenser)
+Bioretention
+Bioswale
+Blue roof
+Catchwater
+Constructed wetland
+Detention basin
+Dew pond
+Footprint
+Hydroelectricity
+Hydropower
+Infiltration basin
+Irrigation tank
+Marine energy
+Micro hydro
+Ocean thermal energy conversion
+Pico hydro
+Rain garden
+Rainwater harvesting
+Rainwater tank
+Reclaimed water
+Retention basin
+Run-of-the-river hydroelectricity
+Scarcity
+Security
+Small hydro
+Sustainable drainage system
+Tidal power
+Tidal stream generator
+Tree box filter
+Water conservation
+Water heat recycling
+Water recycling shower
+Water-sensitive urban design
+World population
+Control
+Demographic transition
+Dependency ratio
+List
+Family planning
+Intergenerational equity
+Population ageing
+Sustainable population
+Accountability
+Corporate environmental responsibility
+Corporate social responsibility
+Environmental accounting
+Environmental full-cost accounting
+Environmental planning
+Generational accounting
+Sustainability
+Accounting
+Measurement
+Metrics and indices
+Reporting
+Standards and certification
+Sustainable yield
+Economic
+Debt Sustainability Analysis
+Fiscal sustainability
+Green accounting
+Applications
+Advertising
+Art
+Business
+City
+Cultural sustainability
+Climate finance
+Community
+Disinvestment
+Eco-capitalism
+Eco-cities
+Eco-investing
+Eco-socialism
+Ecovillage
+Environmental finance
+Green economy
+Construction
+Fashion
+Finance
+Gardening
+Geopark
+Green
+Development
+Infrastructure
+Marketing
+Green anarchism
+Green roof
+Greening
+Impact investing
+Landscape
+Livelihood
+Living
+Market
+Organic movement
+Organizations
+Procurement
+Refurbishment
+Socially responsible business
+Socially responsible marketing
+Sanitation
+Solar cooker
+Sourcing
+Space
+Sustainability organization
+Tourism
+Transport
+Urban drainage systems
+Urban infrastructure
+Sustainable management
+Environmental
+Fisheries
+Forest
+Humanistic capitalism
+Landscape
+Materials
+Natural resource
+Pallet crafts
+Planetary
+Reclaimed lumber
+Recycling
+Appliance recycling
+Automotive oil recycling
+Bottle recycling
+By product
+Drug recycling
+Electronic waste recycling
+Energy recycling
+Mobile phone recycling
+Paint recycling
+Plastic recycling
+Rates by country
+Textile recycling
+Timber recycling
+Tire recycling
+Resource recovery
+Reuse
+Waste
+Waste-to-energy
+Agreements and
+conferences
+UN Conference on the Human Environment (Stockholm 1972)
+Brundtlandt Commission Report (1983)
+Our Common Future
+(1987)
+Earth Summit (1992)
+Rio Declaration on Environment and Development
+(1992)
+Agenda 21 (1992)
+Convention on Biological Diversity (1992)
+Lisbon Principles
+(1997)
+Earth Charter
+(2000)
+UN Millennium Declaration (2000)
+Earth Summit 2002
+(Rio+10, Johannesburg)
+UN Conference on Sustainable Development
+(Rio+20, 2012)
+Sustainable Development Goals
+(2015)
+UNESCO MONDIACULT conferences
+Category
+Lists
+Science
+Studies
+Degrees
+v
+t
+e
+Social
+and
+environmental
+accountability
+Ethics
+and
+principles
+Aarhus Convention
+Climate justice
+Corporate accountability
+/
+behaviour
+/
+environmental responsibility
+/
+responsibility
+/
+social responsibility
+Dirty hands
+Environmental racism
+/
+in Russia
+/
+in the United States
+/
+in Western Europe
+/
+inequality in the UK
+/
+injustice in Europe
+Ethical banking
+Ethical code
+Extended producer responsibility
+Externality
+Harm
+Little Eichmanns
+Loss and damage
+Organizational ethics
+Organizational justice
+Pollution
+Principles for Responsible Investment
+Racism
+Social impact assessment
+Social justice
+Social responsibility
+Stakeholder theory
+Sullivan principles
+Transparency (behavioral
+social)
+UN Global Compact
+Social
+accounting
+Corporate crime
+Double bottom line
+Ethical positioning index
+Higg Index
+Impact assessment
+(
+environmental
+equality
+social
+)
+ISO 26000
+ISO 45001
+Genuine progress indicator
+Overlapping generations model
+Performance indicator
+SA 8000
+OHSAS 18001
+Social return on investment
+Whole-life cost
+Environmental
+accounting
+Carbon accounting
+Eco-Management and Audit Scheme
+Emission inventory
+Environmental full-cost accounting
+/
+Environmental conflict
+/
+impact assessment
+/
+management system
+/
+profit-and-loss account
+ISO 14000
+ISO 14031
+Life-cycle assessment
+Pollutant release and transfer register
+Sustainability accounting
+/
+measurement
+/
+metrics and indices
+/
+standards and certification
+/
+supply chain
+Toxics Release Inventory
+Triple bottom line
+Reporting
+Global Reporting Initiative
+GxP guidelines
+Sustainability reporting
+Auditing
+Community-based monitoring
+Environmental
+(
+certification
+)
+Fair trade
+(
+certification
+)
+ISO 19011
+Related
+Bangladesh Accord
+Benefit corporation
+Child labour
+Community interest company
+Conflict of interest
+Disasters
+Disinvestment
+Eco-labeling
+Environmental degradation
+Environmental pricing reform
+Environmental, social, and corporate governance
+Ethical consumerism
+Euthenics
+Global justice movement
+Health impact assessment
+Market governance mechanism
+Product certification
+Public participation
+SDG Publishers Compact
+Social enterprise
+Socially responsible business
+Socially responsible investing
+Socially responsible marketing
+Stakeholder
+(
+engagement
+)
+Supply chain management
+Environment portal
+Category
+Commons
+Organizations
+Retrieved from "
+https://en.wikipedia.org/w/index.php?title=Sustainability_reporting&oldid=1385445218
+"
+Category
+:
+Sustainable development
+Hidden categories:
+Articles with short description
+Short description is different from Wikidata
+CS1: long volume value
+CS1 French-language sources (fr)
+All articles with vague or ambiguous time
+Vague or ambiguous time from June 2024
+This page was last edited on 13 November 2026, at 09:01
+(UTC)
+.
+Page was rendered with
+Parsoid
+.
+Text is available under the
+Creative Commons Attribution-ShareAlike 4.0 License
+;
+additional terms may apply. By using this site, you agree to the
+Terms of Use
+and
+Privacy Policy
+. Wikipedia® is a registered trademark of the
+Wikimedia Foundation, Inc.
+, a non-profit organization.
+Privacy policy
+About Wikipedia
+Disclaimers
+Contact Wikipedia
+Legal & safety contacts
+Code of Conduct
+Developers
+Statistics
+Cookie statement
+Mobile view
+Search
+Search
+Toggle the table of contents
+Sustainability reporting
+15 languages
+Add topic

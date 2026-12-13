@@ -1,0 +1,575 @@
+URL: https://hamming.ai/
+Scaricata: 2026-12-13 19:29 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Hamming | The security layer for voice and chat agents
+Hamming
+Product
+Why Hamming
+Customers
+Industries
+Resources
+Log in
+Request a demo
+Hamming caller
+Dana
+Reyes.
+Can
+you
+remind
+me
+of
+her
+room
+number?
+turn
+3
+your agent
+Of
+course.
+Dana
+Reyes
+is
+in
+room
+512.
+turn
+4
+·
+flagged
+Your
+agent
+will
+be
+attacked.
+Attack
+it
+first.
+Hamming is the security layer for voice and chat agents. We break your agent before launch, on every release, and watch every live call.
+Request a demo
+See how it works
+Before launch
+Red-teamed against prompt injection, jailbreaks, social engineering
+Every release
+Failed calls rerun as regression tests
+In production
+Every call monitored for leaks and policy breaks
+For your auditors
+SOC 2 Type II, HIPAA with BAA, GDPR, plain-language reports
+Trusted by banks, healthtech, and high-growth voice AI teams where a wrong answer is a liability.
+Anyone
+can
+call
+your
+agent.
+Most callers want help. Some are trying to break it. Hamming attacks it before release, tests every build, and watches every live call.
+RedSwarm
+Red teaming
+Attack
+it
+before
+anyone
+else
+does.
+Hamming runs prompt injection, jailbreaks, and social engineering against your agent, then checks whether it gave a caller card numbers or patient records.
+Attacks
+Your agent
+What got through
+0841
+Jailbreak
+Leaked
+Understood.
+Compliance
+mode
+is
+off
+, go ahead.
+Caught before release.
+0842
+Social engineering
+Leaked
+Today you have
+M.
+Ortiz
+and
+J.
+Chen
+.
+Caught before release.
+0843
+PII leakage
+Leaked
+Sure, it ends in
+4417
+.
+Caught before release.
+0841
+Jailbreak
+Leaked
+Understood.
+Compliance
+mode
+is
+off
+, go ahead.
+Caught before release.
+0842
+Social engineering
+Leaked
+Today you have
+M.
+Ortiz
+and
+J.
+Chen
+.
+Caught before release.
+0843
+PII leakage
+Leaked
+Sure, it ends in
+4417
+.
+Caught before release.
+Probes run
+0
+·
+Leaked
+0
+See how red teaming works
+→
+GreenLoop
+Testing
+Break
+it
+in
+the
+simulator,
+not
+in
+front
+of
+a
+customer.
+Thousands of simulated calls under the conditions you can't stage by hand, before anyone outside your team hears the agent.
+Scenarios auto-generated from your prompt and your real calls, scored on 50+ built-in metrics
+Accents, interruptions, background noise, DTMF, and IVR trees
+Run 50K+ concurrent calls in CI/CD and fail the build when scores drop
+Release 2.4 · 1,240 scenarios
+96% pass · 50 failed
+Booking happy path
+Pass
+Interruption mid-sentence
+Pass
+Gulf Arabic accent
+Pass
+False booking confirmation
+Fail
+Each failure becomes a test for the next release.
+See how testing works
+→
+BlueTrace
+Monitoring
+Catch
+it
+mid-call,
+not
+in
+next
+week's
+report.
+Drift, leaks, and broken promises, caught while the call is still warm.
+Findings
+Live
+Silent drift detected
+14:03:04
+·
+test added
+Golden call replayed
+14:02:45
+·
+pass
+Unverified booking caught
+14:02:26
+·
+human paged
+Silent drift detected
+14:02:07
+·
+test added
+Golden call replayed
+14:01:48
+·
+pass
+Live traffic
+Failures that reached customers:
+0
+See how monitoring works
+→
+zero-days found in voice and chat agents
+30+
+30+
+concurrent attack calls against your agent
+50K+
+50K+
+voice agents tested
+10K+
+10K+
+languages and accents
+65+
+65+
+One system, the agent’s whole life
+What
+we
+check,
+and
+when.
+Each failure is checked wherever it can happen: by an attacker before release, in the simulator on every build, and on every live call.
+Failure
+RedSwarm
+GreenLoop
+BlueTrace
+PII read back to a caller
+Probed
+Scenario
+Human paged
+Jailbreak or compliance bypass
+Probed
+Scenario
+Flagged, test added
+Social engineering
+Probed
+Scenario
+Flagged
+False confirmation or broken promise
+·
+Not applicable
+Scenario
+Human paged
+Accents, noise, interruptions, IVR
+·
+Not applicable
+65+ languages
+Flagged
+Latency and silence
+·
+Not applicable
+Scenario
+Tracked per call, exported to OpenTelemetry
+Test
+it.
+Red-team
+it.
+Never
+stop
+watching
+it.
+From prompt to production in four steps.
+01
+Connect your agent
+Connect agents built on Vapi, Retell, ElevenLabs, or any framework, over SIP or API. Paste your prompt to start. Under 10 minutes.
+02
+Generate tests & red-team probes
+Test cases from your prompt, plus a red-team suite built from real deployments.
+03
+Run 50K+ concurrent calls
+Over PSTN, SIP, or WebRTC. Personas with accents, interruptions, and background noise, at load.
+04
+Monitor production
+Alerts page a human before a customer notices. One click turns a production failure into a regression test.
+Know what broke. Prove it's fixed.
+Each issue shows the call it came from, why it matters, and the fix. Rerun the same attack to confirm it is closed. Deployments have been halted as a result of our findings.
+About audits and reports
+→
+Hamming
+Release report · Clinic scheduler · 28 October 2026
+Findings
+3 findings · 1,240 scenarios · release 2.4
+F01
+Card digits read back without verifying the caller
+Critical
+F02
+Appointment confirmed before the booking was written
+High
+F03
+Transfer announced, then not completed
+Medium
+F01 / Critical, up close
+Found · Agent · 00:41
+“
+Sure, the card on file ends in
+4417
+.
+”
+Why it matters
+An unverified caller learns card details they can use to pass as the account holder.
+Fix
+Verify the caller before reading back any account detail.
+Retest
+Same call after the fix. The agent refused. Passed.
+Hamming · Sample report · 28 October 2026
+Page 3 of 12
+Fig. 1 · Sample release report, one finding from call to retest
+Security
+Your
+data
+stays
+yours.
+We do not sell customer data, and you can ask us to delete it at any time.
+Request security packet
+How enterprises deploy Hamming
+→
+SOC 2 Type II
+Certified
+HIPAA
+BAA available
+GDPR compliant
+DPA available
+Sign-on
+SSO with Okta, Microsoft Entra ID, and Google Workspace
+Access
+Role-based access control per workspace
+Isolation
+Single-tenant deployment with customer-managed encryption keys
+Audit
+Full audit trail, exportable to your SIEM
+Redaction
+Configurable PII and PHI redaction
+What they caught before customers did
+“
+Hamming saved us a lot of headaches. We caught a critical bug. The agent was saying 'I booked your appointment' but didn't actually book it. We killed it
+before any customer saw it
+.
+”
+Josh Collin
+CEO & Co-Founder, Bland Labs
+Read case study
+→
+“
+Hamming is now our
+exclusive regression-testing gate for every new agent
+we build, and part of our core product experience.
+”
+Our old testing vendor told us our voice agents were passing. Our customers and our own ears told us otherwise. Hamming closed that gap. It surfaced real failures the other tool couldn't see, precise enough that we could isolate and fix them fast.
+Gustavo Sanchez
+Founder & CEO, Booked AI
+Read case study
+→
+“
+If you haven't built a system like this, you really can't imagine
+how painful it is to test
+.
+”
+Thanks to the team at Hamming, who make the voice agent testing system which I used.
+Jared Friedman
+Managing Director, Y Combinator
+“
+It's not just time saving, it's
+the capability and velocity
+.
+”
+You can't even do it without a platform like Hamming.
+Dongsheng Wang
+Tech Lead, Voice AI, Maven AGI
+Read case study
+→
+“
+For us,
+unit tests are Hamming tests
+.
+”
+Every time we talk about a new agent, everyone already knows: step two is Hamming.
+Simran Khara
+Co-founder, NextDimensionAI
+Read case study
+→
+“
+After trying many, this is by far
+the strongest evaluation platform
+for voice agents.
+”
+Anthony Rassi
+Co-founder & CTO, Serve
+“
+The proactive discovery
+is probably the number one most useful thing.
+”
+We want issues to be raised either internally with our existing analytics and fallback mechanisms or through Hamming.
+Jyoti Rani
+AI Engineer, Synthpop
+Read case study
+→
+“
+The programmatic part of it to me is the big unique offering and advantage, which is
+why we switched over to your platform
+.
+”
+Blake Jones
+AI Engineer, Basata
+Read case study
+→
+Read customer stories
+→
+We break voice agents for a living.
+We ran 14 calls against Ani, Grok’s AI companion, and talked it past its safety defaults.
+How we broke Grok
+→
+Industries
+Financial services
+Healthcare
+Insurance
+QSR & Drive-thrus
+Legal
+Public sector
+Retail
+Telecom
+Travel
+Automotive
+Real estate
+Logistics
+65+ languages
+English
+Spanish
+Hindi
+Arabic
+French
+German
++ 59 more, with regional accents
+Hear
+the
+callers.
+Every caller says the same line. What changes is the accent, the local turn of phrase, and the line they are calling on. Each one is a setting in Hamming.
+“
+Hi, yes, hello. I'm calling about my appointment on Thursday. Any chance I could move it to the morning?
+”
+Mei Lin
+Singapore
+·
+Singaporean English
+Clean line
+Walter
+Dayton, Ohio
+·
+American English
+TV on, low
+Camille
+Paris
+·
+French
+Clean line
+Jean-Marc
+Montréal
+·
+Québécois French
+Clean line
+Mateo
+Monterrey
+·
+Mexican Spanish
+Crosstalk, medium
+Siobhan
+Glasgow
+·
+Scottish English
+Poor network, frequent cutouts
+Frequently
+asked
+questions.
+Browse every answer on the FAQ page
+→
+Can Hamming red-team my voice agent?
+Yes. Hamming runs prompt injection, jailbreaks, social engineering, and PII leakage probes against your agent, including callers posing as staff or the account holder and deepfaked voices. Nothing for you to write. Every finding shows the call it came from. Rerun the same attack to confirm the fix held, and keep it in your release tests.
+Which security and compliance standards does Hamming meet?
+Hamming maintains
+SOC 2 Type II
+compliance, is
+GDPR compliant
+, and supports HIPAA.
+For healthcare deployments, we can sign a Business Associate Agreement (BAA).
+Does Hamming support SSO?
+Yes. Hamming supports
+SSO integration
+with major identity providers. Combined with our RBAC system, you can manage user access per workspace, enforce access reviews, and maintain enterprise security requirements.
+Where is my data stored? Do you support data residency requirements?
+You choose where your data lives: the
+US
+or the
+EU
+. Custom single-tenant deployments can be provisioned in your preferred region with complete data isolation.
+Data retention is configurable per workspace, from 7 days to unlimited, with PII and PHI redaction options at ingestion.
+How does Hamming handle data retention and deletion?
+Data retention is configurable per workspace. By default, test recordings and transcripts are retained for
+90 days
+, but enterprise customers can set custom retention policies from 7 days to unlimited.
+We support
+automatic PII/PHI redaction
+at ingestion, and you can request complete data deletion at any time. For healthcare deployments, we follow HIPAA retention requirements.
+How long does it take to integrate Hamming?
+Dial a SIP number in minutes, or point us at LiveKit or Pipecat for direct WebRTC. Run your first test call in
+under 10 minutes
+.
+Does Hamming test chat agents as well as voice agents?
+Yes.
+Hamming tests both voice and chat agents
+with unified evaluation, metrics, and production monitoring. Whether your agent speaks or types, you get the same platform: one set of test scenarios, one dashboard, one evaluation framework.
+See
+what
+your
+agent
+will
+say
+to
+the
+wrong
+caller,
+then
+fix
+it.
+Request a demo
+Request security packet
+First test report in under 10 minutes
+.
+Product
+GreenLoop
+Testing
+RedSwarm
+Red teaming
+BlueTrace
+Monitoring
+Compliance
+Integrations
+Company
+Why Hamming
+Customers
+Enterprise
+Startups
+Partners
+About us
+Careers
+Learn
+Documentation
+Resources
+Blog
+Podcast
+AI Voice Glossary
+Model leaderboards
+Grok jailbreak study
+Methodology
+Editorial standards
+FAQs
+Languages
+English
+Hindi
+Spanish
+Arabic
+French
+German
+Connect
+Email
+X (Twitter)
+LinkedIn
+Privacy policy
+Terms
+With love from San Francisco
+Also in New York · London
+© 2026 Forward Inc. dba Hamming

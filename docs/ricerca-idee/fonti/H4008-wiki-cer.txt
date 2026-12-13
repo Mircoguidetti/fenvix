@@ -1,0 +1,1186 @@
+URL: https://it.wikipedia.org/wiki/Comunit%C3%A0_energetica_rinnovabile
+Scaricata: 2026-12-13 19:27 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Comunità di energia rinnovabile - Wikipedia
+Vai al contenuto
+Menu principale
+Menu principale
+sposta nella barra laterale
+nascondi
+Navigazione
+Pagina principale
+Ultime modifiche
+Una voce a caso
+Nelle vicinanze
+Vetrina
+Aiuto
+Sportello informazioni
+Pagine speciali
+Comunità
+Portale Comunità
+Bar
+Il Wikipediano
+Contatti
+Ricerca
+Ricerca
+Aspetto
+Fai una donazione
+registrati
+entra
+Strumenti personali
+Fai una donazione
+registrati
+entra
+Indice
+sposta nella barra laterale
+nascondi
+Inizio
+1
+Evoluzione
+2
+Contesto
+3
+Definizioni
+4
+Diritti e doveri delle comunità energetiche
+5
+A chi si riferiscono
+Attiva/disattiva la sottosezione A chi si riferiscono
+5.1
+Utenti
+5.2
+Configurazioni
+6
+Le comunità energetiche in Italia
+Attiva/disattiva la sottosezione Le comunità energetiche in Italia
+6.1
+CER e transizione energetica
+6.2
+CERS: le comunità di energia rinnovabile solidali
+7
+Normativa
+Attiva/disattiva la sottosezione Normativa
+7.1
+Recepimento della direttiva europea
+7.1.1
+Fase transitoria
+7.1.2
+Legge di recepimento
+8
+Progetti e piattaforme digitali
+Attiva/disattiva la sottosezione Progetti e piattaforme digitali
+8.1
+Progetti in Italia
+9
+Riferimenti normativi
+10
+Note
+11
+Bibliografia
+12
+Voci correlate
+13
+Altri progetti
+Mostra/Nascondi l'indice
+Comunità di energia rinnovabile
+Aggiungi lingue
+Aggiungi collegamenti
+Voce
+Discussione
+italiano
+Leggi
+Modifica
+Modifica wikitesto
+Cronologia
+Salva
+Strumenti
+Strumenti
+sposta nella barra laterale
+nascondi
+Azioni
+Leggi
+Modifica
+Modifica wikitesto
+Cronologia
+Salva
+Generale
+Puntano qui
+Modifiche correlate
+Link permanente
+Informazioni pagina
+Cita questa voce
+Ottieni URL breve
+Passa al parser legacy
+Stampa/esporta
+Crea un libro
+Scarica come PDF
+Versione stampabile
+In altri progetti
+Wikiquote
+Elemento Wikidata
+Aspetto
+sposta nella barra laterale
+nascondi
+Da Wikipedia, l'enciclopedia libera.
+(Reindirizzamento da
+Comunità energetica rinnovabile
+)
+Energy Communities
+Una
+comunità di energia rinnovabile
+(
+CER;
+in
+inglese
+Renewable Energy Community,
+abbreviato
+REC
+), anche detta
+comunità energetica rinnovabile
+o, in maniera semplificata,
+comunità energetica
+[
+1
+]
+, è un gruppo di soggetti che si organizzano per produrre e condividere localmente l'energia prodotta da
+fonti rinnovabili
+.
+Evoluzione
+[
+modifica
+|
+modifica wikitesto
+]
+Dal 2018, nell'
+Unione Europea
+ne è stata introdotta una prima definizione comunitaria con la direttiva sulla promozione delle fonti rinnovabili, la Direttiva UE 2018/2001
+[
+2
+]
+. Questa direttiva, conosciuta anche come direttiva
+RED II
+(dall'inglese
+Renewable Energy Directive II
+), introduce la CER come nuovo schema di autoapprovvigionamento (o autoconsumo) locale da fonti rinnovabili. Nella realizzazione di questa prospettiva, i consumatori (o
+consumers
+) divengono auto-consumatori (o
+prosumers
+) e agiscono collettivamente
+[
+2
+]
+. La definizione delle CER rientra nelle
+strategie
+di
+transizione energetica
+europea: si propone un'adozione diffusa di
+fonti di energia rinnovabile
+sul territorio comunitario a stabilire un nuovo assetto del sistema energetico, dov'è fortemente incentivata la produzione di energia a livello locale
+[
+2
+]
+[
+3
+]
+[
+4
+]
+.
+La direttiva ha richiesto che entro il 2021 tutti gli
+stati membri
+si dotassero di misure di incentivazione per gli schemi di
+autoconsumo
+, quali le comunità di energia rinnovabile e i gruppi di autoconsumo collettivo, al fine di raggiungere gli obiettivi di
+decarbonizzazione
+previsti dal
+Green Deal
+[
+5
+]
+[
+6
+]
+.
+È necessario precisare che il concetto di comunità di energia rinnovabile differisce da quello di "comunità energetica dei cittadini" (in inglese
+citizens energy community
+, o
+CEC
+), introdotto dalla Direttiva UE 2019/944 (c.d. IEMD)
+[
+7
+]
+.
+Contesto
+[
+modifica
+|
+modifica wikitesto
+]
+A partire dall'emanazione delle direttive (2018, RED II e 2019, IEMD), il concetto di comunità di energia rinnovabile nell'
+UE
+è stato univocamente definito. Prima di questa definizione, ove previsto dalla normativa dei singoli stati, esistevano già esperienze di autosufficienza energetica e schemi di condivisione di energia a livello locale, sia in
+Europa
+che in altri paesi non-
+UE
+[
+8
+]
+. Una delle prime descrizioni di cosa fosse e come dovesse operare una comunità energetica si deve ad uno studio in UK del 2007
+[
+9
+]
+.
+Tuttora, nel resto del mondo, sono presenti progetti assimilabili agli schemi CER
+[
+10
+]
+. In questi casi si parla di
+energy communities (
+o
+EC
+, o anche, in riferimento al concetto di energia di comunità,
+community energy)
+, non sempre con un riferimento diretto alle
+fonti rinnovabili
+[
+11
+]
+. Quando associate al tema delle energie rinnovabili, le
+EC,
+sono annoverate tra gli strumenti per contrastare la crisi climatica e la povertà energetica
+[
+11
+]
+[
+12
+]
+.
+Definizioni
+[
+modifica
+|
+modifica wikitesto
+]
+L
+'
+auto-consumatore
+di energia rinnovabile è definito, a livello europeo, come un cliente finale che produce energia elettrica da
+fonti di energia rinnovabile
+(abbr. FER) per il proprio consumo e che può immagazzinare o vendere questa energia autoprodotta purché questa attività non costituisca l’attività commerciale o professionale principale del soggetto
+[
+2
+]
+.
+L
+'
+auto-consumo collettivo
+, secondo l'Art. 2, punto 15 della Direttiva UE 2018/2001 (RED II), è l’estensione del concetto di auto-consumatore a livello di edificio/condominio: “un gruppo di almeno due auto-consumatori di energia rinnovabile che agiscono collettivamente e abitano nello stesso edificio o condominio”
+[
+2
+]
+.
+La
+comunità di energia rinnovabile
+è, a sua volta, un’estensione dell’autoconsumo collettivo a livello di distretto/vicinato. Prevede la partecipazione su base volontaria di soggetti molteplici, che attraverso la sottoscrizione di un contratto collettivo costituiscono un soggetto giuridico diventando azionisti o membri della comunità costituita
+[
+2
+]
+.
+«comunità di energia rinnovabile: soggetto giuridico:
+a) che, conformemente al diritto nazionale applicabile, si basa sulla partecipazione aperta e volontaria, è autonomo ed è effettivamente controllato da azionisti o membri che sono situati nelle vicinanze degli impianti di produzione di energia da fonti rinnovabili che appartengono e sono sviluppati dal soggetto giuridico in questione;
+b) i cui azionisti o membri sono persone fisiche,
+PMI
+o autorità locali, comprese le amministrazioni comunali;
+c) il cui obiettivo è fornire benefici ambientali, economici o sociali a livello di comunità ai suoi azionisti o membri o alle aree locali in cui opera, piuttosto che profitti finanziari
+(
+Parlamento europeo e Consiglio europeo, DIRETTIVA (UE) 2018/2001, su eur-lex.europa.eu, 11 dicembre 2018.
+)»
+Sono previste, inoltre, le
+comunità energetiche dei cittadini
+(CEC) che costituiscono un'estensione del concetto comunità di energia. Diversamente dalle CER, le CEC, secondo la normativa comunitaria, sono sempre entità legali la cui partecipazione è a base volontaria, a prescindere dalle declinazioni delle direttive nei singoli stati membri, non devono necessariamente prevedere l'uso di fonti di energia rinnovabile e non sono soggette a vincoli di prossimità presso le fonti dell'energia condivisa
+[
+7
+]
+[
+13
+]
+[
+14
+]
+.
+Diritti e doveri delle comunità energetiche
+[
+modifica
+|
+modifica wikitesto
+]
+La direttiva RED II specifica i diritti e doveri delle CER come entità giuridiche riconosciute, ma anche il ruolo che queste sono chiamate a svolgere all’interno della visione europea di transizione energetica.
+In particolare, l’Articolo 22, stabilisce che le CER
+[
+2
+]
+:
+hanno diritto di produrre, consumare, immagazzinare e vendere l’energia rinnovabile;
+possono scambiare l’energia rinnovabile prodotta e accedere a tutti i mercati dell’energia elettrica, direttamente o come aggregazione;
+sono aperte a tutti i consumatori, comprese famiglie a basso reddito o soggetti vulnerabili;
+beneficiano di procedure eque (proporzionate e trasparenti) e gli oneri di rete debbono tener conto dei costi sostenuti e garantiti sulla base di un'attenta
+analisi costi-benefici
+a cura delle autorità nazionali competenti.
+Inoltre, gli
+stati membri
+sono chiamati a fornire sostegno e promozione alle CER, per il loro sviluppo e la loro diffusione, garantendo anche una competizione alla pari con altri partecipanti nei mercati energetici
+[
+2
+]
+[
+7
+]
+.
+A chi si riferiscono
+[
+modifica
+|
+modifica wikitesto
+]
+Le possibilità di configurazione di una CER sono determinate dalla legislazione dei singoli stati membri, nel rispetto della direttiva europea. Sebbene sussistano delle differenze nelle varie declinazioni della direttiva tra gli stati membri, è riconosciuto l'accesso alla partecipazione ad una CER a tutti consumatori di energia
+[
+2
+]
+.
+Utenti
+[
+modifica
+|
+modifica wikitesto
+]
+I membri di una comunità energetica rinnovabile sono differenti dai soggetti che possono genericamente configurarsi come autoconsumatori di energia rinnovabile o autoconsumatori collettivi. Questo perché lo schema di una CER è indirizzato alla dimensione di vicinato: si riferisce a cittadini che abitano nello stesso quartiere o in quartieri limitrofi. I soggetti, per costituire una comunità energetica possono consociarsi tra loro e/o insieme ad altri utenti della rete elettrica (ad esempio, negozi, scuole ed ospedali) presenti nell’area, per produrre e consumare energia rinnovabile
+[
+2
+]
+.
+In generale, le condizioni essenziali per essere membri di una comunità energetica sono tre:
+- la vicinanza dei soggetti agli impianti
+FER
+;
+- i membri devono essere persone fisiche,
+PMI
+o autorità locali;
+- gli obiettivi della CER sono di carattere ambientale e/o sociale.
+Inoltre, i soggetti membri devono garantire ai clienti finali il diritto di partecipare alla CER, ma al contempo la possibilità di svincolarsi in qualsiasi momento.
+Le motivazioni per costituire o partecipare ad una CER possono riferirsi a differenti livelli di beneficio: ambientale, sociale o anche esclusivamente economico. Da un punto di vista economico la comunità può produrre benefici per i membri, purché le attività svolte dalla comunità non costituiscano la principale attività commerciale dei partecipanti.
+In alcuni stati, come l'
+Italia
+, possono essere membri della comunità, quindi avere accesso ai meccanismi di incentivazione dell'energia, soltanto alcune categorie di
+utenti
+. Ciò, tuttavia, non esclude una partecipazione indiretta alle attività di produzione, vendita e condivisione dell'energia da parte di quegli attori che non possono essere membri della CER
+[
+15
+]
+.
+Nelle prime esperienze di comunità energetiche i promotori di queste iniziative sono stati gli stessi privati cittadini, le associazioni di quartiere, gli amministratori di condominio, le pubbliche amministrazioni locali, ma anche le università e le associazioni socio-culturali presenti sul territorio
+[
+10
+]
+[
+16
+]
+.
+Configurazioni
+[
+modifica
+|
+modifica wikitesto
+]
+Le configurazioni prevalenti prevedono l'utilizzo dell'infrastruttura esistente (ad esempio, la rete elettrica pubblica), conformemente a quanto suggerito dalle direttive
+[
+2
+]
+[
+7
+]
+. Alcuni esempi di infrastrutture di rete private sono presenti in Europa, ove concesso dalla legislazione locale
+[
+17
+]
+. In questi casi, l'intera infrastruttura è gestita dalla comunità e, spesso, è concessa da sandbox regolamentari (ad esempio, grandi impianti industriali, progetti sperimentali)
+[
+18
+]
+.
+Le comunità energetiche in Italia
+[
+modifica
+|
+modifica wikitesto
+]
+In
+Italia
+, le comunità energetiche rinnovabili costituiscono uno dei possibili meccanismi di autoproduzione e condivisione di energia da fonti rinnovabili a livello locale e sono disciplinate dalle leggi di recepimento delle direttive europee
+[
+19
+]
+. In Italia peraltro esiste già storicamente un concetto di organizzazione locale per la produzione e la distribuzione dell'energia elettrica
+[
+20
+]
+. I meccanismi di incentivazione dello schema delle CER, insieme a quello dell'autoconsumo collettivo, sono regolati sulla base di provvedimenti attuativi redatti dal
+Ministero dell'Ambiente e della Sicurezza Energetica
+(MASE) e dall'
+Autorità di regolazione per energia reti e ambiente
+(ARERA), ed erogati dal
+Gestore dei Servizi Energetici
+(GSE)
+[
+15
+]
+attraverso apposite regole tecniche. Esse rappresentano una delle possibili configurazioni per l'autoconsumo diffuso definite dal Testo Integrato dell'Autoconsumo Diffuso (TIAD), Allegato A alla deliberazione 727/2022/Reel
+[
+21
+]
+, ovvero:
+Auto-consumo Individuale
+Auto-consumatore individuale di energia rinnovabile “a distanza” con linea diretta che sceglie il trattamento previsto per l’autoconsumo a distanza su rete di distribuzione
+Auto-consumatore individuale di energia rinnovabile “a distanza” che utilizza la rete di distribuzione
+Cliente attivo “a distanza” che utilizza la rete di distribuzione
+Auto-consumo Collettivo
+Gruppo di auto-consumatori di energia rinnovabile che agiscono collettivamente
+Gruppo di clienti attivi che agiscono collettivamente
+Comunità Energetica
+Comunità energetica rinnovabile o comunità di energia rinnovabile
+Comunità energetica dei cittadini
+CER e transizione energetica
+[
+modifica
+|
+modifica wikitesto
+]
+Le CER si inseriscono in un quadro di
+transizione energetica
+, definito attraverso piani strategici nazionali (vd.
+PNIEC
+,
+PNRR
+), al fine di allinearsi agli altri stati europei nel raggiungimento degli obiettivi comunitari in materia di energia, emissioni e
+sviluppo sostenibile
+[
+22
+]
+[
+23
+]
+.
+In particolare, iI
+Piano Nazionale Integrato Energia e Clima
+(PNIEC) del 2020 cita le CER tra gli strumenti che l'
+Italia
+vuole mettere in campo per portare avanti una
+transizione energetica
+verso la decarbonizzazione e la decentralizzazione del sistema energetico
+[
+24
+]
+. In particolare, nel PNIEC è espressa l’intenzione di esplorare le modalità con cui gli impianti
+FER
+in schemi di autoconsumo e CER possano essere uno strumento valido per contrastare la povertà energetica, per sostenere le economie dei piccoli comuni sfruttando le risorse locali, per evitare inefficienze nell'implementazione della rete nazionale e valorizzare la rete elettrica esistente
+[
+22
+]
+.
+CERS: le comunità di energia rinnovabile solidali
+[
+modifica
+|
+modifica wikitesto
+]
+Una Comunità Energetica Rinnovabile e Solidale (CERS) è un modello di organizzazione collettiva che permette a cittadini, imprese e enti locali di produrre, condividere e utilizzare energia da fonti rinnovabili attraverso la gestione partecipata di impianti comuni. Tale comunità promuove la sostenibilità energetica, la riduzione delle emissioni di CO₂ e il contrasto alla povertà energetica, favorendo al contempo l'autonomia energetica territoriale e l'inclusione sociale.
+[
+25
+]
+Le CERS possono essere costituite sotto diverse forme giuridiche, tipicamente associazioni, cooperative o enti del
+terzo settore
+, e operano sulla base della normativa europea e nazionale in materia di energia e autoconsumo collettivo.
+[
+26
+]
+La gestione partecipata della comunità prevede generalmente un processo democratico di decisione, garantendo a ogni membro la possibilità di contribuire alle scelte strategiche e operative. Inoltre, molte CERS sviluppano progetti di solidarietà, destinando parte dell'energia prodotta a sostegno di fasce sociali vulnerabili o di iniziative locali di rilevanza sociale e ambientale.
+[
+26
+]
+Normativa
+[
+modifica
+|
+modifica wikitesto
+]
+Recepimento della direttiva europea
+[
+modifica
+|
+modifica wikitesto
+]
+Il recepimento delle direttive europee RED II e IEMD nei diversi stati membri è stato previsto per il 2021. In alcuni casi, tra cui quello dell’
+Italia
+, l’implementazione delle azioni proposte dalla direttiva è avvenuta in due fasi: una prima fase preliminare in cui sono stati emanati provvedimenti transitori al fine di avviare una fase di sperimentazione e, successivamente, quella in cui sono state emanate le leggi di recepimento della direttiva.
+Fase transitoria
+[
+modifica
+|
+modifica wikitesto
+]
+L’Italia ha introdotto nel proprio quadro normativo i concetti di comunità di energia rinnovabile e di autoconsumo collettivo, prima del recepimento effettivo delle direttive, avviando una fase di sperimentazione (anche detta "transitoria").
+Il Decreto-legge 162/19 (c.d. DL Milleproroghe)
+[
+27
+]
+, convertito in Legge nel 2020
+[
+28
+]
+, ha anticipato il recepimento degli articoli 21 e 22 della direttiva RED II, disciplinando e rendendo possibili le configurazioni di autoconsumo collettivo e CER entro specifiche condizioni.
+L’attuazione del DL Milleproroghe è avvenuta nello stesso anno con la delibera ARERA 318/2020/R/ee
+[
+29
+]
+, relativa alla regolazione economica delle comunità energetiche, e il
+Decreto Ministeriale
+del
+Ministero dello Sviluppo Economico
+(MiSE) del 16 settembre 2020
+[
+30
+]
+, che ha definito tariffe incentivanti per gli schemi di autoconsumo da
+fonti rinnovabili
+.
+Legge di recepimento
+[
+modifica
+|
+modifica wikitesto
+]
+Il
+Decreto legislativo
+8 novembre 2021, n.199
+[
+31
+]
+è entrato in vigore a partire dal 15 dicembre 2021 e recepisce a livello italiano la Direttiva RED II.
+Le principali novità, rispetto alla fase transitoria, riguardano l'innalzamento della soglia di potenza massima ammissibile per ciascun impianto della CER e l’ampliamento del perimetro delle configurazioni:
+è stato stabilito che possono accedere all’incentivo gli impianti a fonti rinnovabili che hanno singolarmente una potenza fino a 1 MW, la cui entrata in esercizio è in data successiva a quella di entrata in vigore del decreto RED II; precedentemente tale limite era di 200kW
+[
+32
+]
+.
+il perimetro di aggregazione è riferito alle utenze di consumo connesse sotto la stessa
+cabina primaria
+.
+Infine, il D.Lgs. 199/2021 ha previsto che la disciplina stabilita per la fase di transizione dalla legge n.8/2020 continui ad applicarsi fino alla data di entrata in vigore dei provvedimenti, da adottare da parte del MASE e di ARERA, ai sensi di quanto stabilito agli articoli 8 e 32 del predetto decreto. Attualmente tali provvedimenti sono ancora in fase di approvazione da parte dell'Unione Europea
+[
+33
+]
+[
+34
+]
+.
+Progetti e piattaforme digitali
+[
+modifica
+|
+modifica wikitesto
+]
+A partire dall’introduzione del concetto di comunità di energia rinnovabile, l’
+Europa
+ha finanziato progetti di ricerca volti allo studio e al monitoraggio dei progetti di CER in via di sviluppo nei diversi stati membri. Si è così dotata di strumenti di analisi dei limiti e delle possibilità di questi nuovi schemi di produzione e scambio di energia locale. I principali progetti che sono stati attivati, vertono sul tema delle comunità energetiche, in termini specifici, o includono le CER in una più ampia trattazione di temi quali la transizione energetica, la decarbonizzazione e lotta alla povertà energetica
+[
+35
+]
+.
+Come prodotto di questi progetti europei, sono stati creati strumenti digitali a supporto della diffusione delle CER in
+Europa
+: strumenti per la disseminazione delle “buone pratiche”, lo studio e la progettazione di comunità energetiche. Tra le iniziative portate avanti dalla commissione europea, è stata creata una piattaforma online chiamata “Energy Communities Repository”, che oltre a fornire supporto tecnico e legale, raccoglie gli strumenti digitali in un toolbox
+[
+36
+]
+.
+Progetti in Italia
+[
+modifica
+|
+modifica wikitesto
+]
+L'Agenzia nazionale per le nuove tecnologie, l'energia e lo sviluppo economico sostenibile (ENEA) stima che in Italia siano attive circa 17 CER e quasi un centinaio siano quelle che hanno fatto richiesta di riconoscimento per una potenza complessiva installata di circa 1,5 MW e con la stragrande maggioranza degli impianti attivi nel nord Italia ma avendo come obiettivo di arrivare a una potenza installata nel 2026 di 5 GW
+[
+37
+]
+. Ecco alcuni dei progetti attualmente attivi:
+Comunità energetica rinnovabile di
+Villanovaforru
+in Sardegna; attraverso il progetto sviluppato dalla Comunità, con il sostegno finanziario del Comune, gli associati compensano i propri consumi con l’energia prodotta localmente
+[
+38
+]
+.
+Comunità Energetica Rinnovabile e Solidale “Critaro” di
+San Nicola da Crissa
+in Calabria; il progetto prevede l'installazione di un impianto fotovoltaico su edifici comunali, per alimentare il consumo elettrico di almeno 4 edifici comunali e di circa 30 associati
+[
+39
+]
+.
+Il progetto di comunità energetica di
+Biccari
+rappresenta un cluster energetico in fase di sviluppo con 35kW di potenza installata
+[
+40
+]
+.
+Il Comune di
+Magliano delle Alpi
+ha costituito in data 18 dicembre 2020 una CER in partnership con l'Energy Center del
+Politecnico di Torino
+[
+41
+]
+[
+42
+]
+.
+Inoltre in Italia si registra il crescente interesse delle organizzazioni cattoliche,
+parrocchie
+e
+diocesi
+, alla creazione di CER, certamente motivata dalla seconda
+enciclica
+di
+papa Francesco
+Laudato si'
+, ma probabilmente anche dalla ripresa dei temi propri del
+cattolicesimo sociale
+del XX secolo.
+[
+43
+]
+Riferimenti normativi
+[
+modifica
+|
+modifica wikitesto
+]
+Artt. 30-33 del
+decreto legislativo 8 novembre 2021, n. 199
+- Attuazione della direttiva (UE) 2018/2001 del
+Parlamento europeo
+e del Consiglio, dell'11 dicembre 2018, sulla promozione dell'uso dell'energia da fonti rinnovabili.
+Note
+[
+modifica
+|
+modifica wikitesto
+]
+↑
+ENEA,
+La Comunità Energetica
+(
+PDF
+), 2021,  p.
+3.
+URL consultato il 7 luglio 2023
+(archiviato dall'
+url originale
+il 28 maggio 2023)
+.
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+Parlamento europeo e Consiglio dell'Unione europea,
+DIRETTIVA (UE) 2018/2001 DEL PARLAMENTO EUROPEO E DEL CONSIGLIO dell'11 dicembre 2018 sulla promozione dell'uso dell'energia da fonti rinnovabili
+, in
+Gazzetta Ufficiale dell'Unione Europea
+, 2018.
+↑
+Marialaura Di Somma, Claudia Meloni e Gianluca D’Agosta,
+Le Energy Community nel quadro delle politiche europee e nazionali per la transizione energetica
+, in
+Energia, ambiente e innovazione
+, n.
+2, 2020-10,  pp.
+113-115,
+DOI
+:
+10.12910/EAI2020-045
+.
+URL consultato il 29 giugno 2022
+.
+↑
+European Commission. Joint Research Centre.,
+Energy communities: an overview of energy and social innovation.
+, Publications Office, 2020,
+DOI
+:
+10.2760/180576
+.
+URL consultato il 30 giugno 2022
+.
+↑
+European Commission. Joint Research Centre.,
+Energy communities: an overview of energy and social innovation.
+, Publications Office, 2020,
+DOI
+:
+10.2760/180576
+.
+URL consultato il 28 giugno 2022
+.
+↑
+Green Deal europeo
+, su
+consilium.europa.eu
+.
+URL consultato il 28 giugno 2022
+.
+1
+2
+3
+4
+Parlamento Europeo e Consiglio dell'Unione Europea,
+DIRETTIVA (UE) 2019/944 DEL PARLAMENTO EUROPEO E DEL CONSIGLIO del 5 giugno 2019 relativa a norme comuni per il mercato interno dell'energia elettrica e che modifica la direttiva 2012/27/UE
+, in
+Gazzetta ufficiale dell'Unione europea
+, 2019.
+↑
+(
+EN
+) Rolando Madriz-Vargas, Anna Bruce e Muriel Watt,
+The future of Community Renewable Energy for electricity access in rural Central America
+, in
+Energy Research & Social Science
+, vol.
+35, 2018-01,  pp.
+118-131,
+DOI
+:
+10.1016/j.erss.2017.10.015
+.
+URL consultato il 1º luglio 2022
+.
+↑
+Gordon Walkera e Patrick Devine-Wright,
+Community renewable energy: What should it mean?
+, in
+Energy Policy
+, vol.
+36, 2008,  pp.
+497-500.
+1
+2
+Francesca Cappellaro, Carmen Palumbo e Sara Trincheri,
+La comunità energetica – Vademecum 2021
+, ENEA, 20 aprile 2020,
+DOI
+:
+10.12910/doc2021-011
+.
+URL consultato il 1º luglio 2022
+.
+1
+2
+(
+EN
+) Vasco Brummer,
+Community energy – benefits and barriers: A comparative literature review of Community Energy in the UK, Germany and the USA, the benefits it provides for society and the barriers it faces
+, in
+Renewable and Sustainable Energy Reviews
+, vol.
+94, 1º ottobre 2018,  pp.
+187-196,
+DOI
+:
+10.1016/j.rser.2018.06.013
+.
+URL consultato il 1º luglio 2022
+.
+↑
+(
+EN
+)
+Energy communities bring renewable power to the people | Research and Innovation
+, su
+ec.europa.eu
+.
+URL consultato il 1º luglio 2022
+.
+↑
+(
+EN
+)
+Energy Communities
+, su
+energy-communities-repository.ec.europa.eu
+.
+URL consultato il 30 giugno 2022
+.
+↑
+Marialaura Di Somma, Claudia Meloni e Gianluca D’Agosta,
+Le Energy Community nel quadro delle politiche europee e nazionali per la transizione energetica
+, in
+Energia, ambiente e innovazione
+, n.
+2, 2020-10,  pp.
+113-115,
+DOI
+:
+10.12910/EAI2020-045
+.
+URL consultato il 1º luglio 2022
+.
+1
+2
+GRUPPI DI AUTOCONSUMATORI E DI COMUNITÀ DI ENERGIA RINNOVABILE
+, su
+gse.it
+.
+URL consultato il 30 giugno 2022
+(archiviato dall'
+url originale
+il 28 giugno 2022)
+.
+↑
+RSE e Fondazione UTILITATIS,
+Orange Book
+(
+PDF
+), 2022,
+ISBN
+9788861210172
+.
+↑
+(
+DE
+) Rhein-Hunsrück-Kreis,
+Startseite Klimaschutz
+, su
+Rhein-Hunsrück-Kreis
+.
+URL consultato il 1º luglio 2022
+.
+↑
+(
+NL
+)
+Schoonschip – Amsterdam
+, su
+schoonschipamsterdam.org
+.
+URL consultato il 1º luglio 2022
+.
+↑
+Ministero dello Sviluppo Economico,
+Decreto Ministeriale 16 settembre 2020
+, in
+Gazzetta Ufficiale
+, n.
+285.
+↑
+Monica Bolognesi e Alberto Magnaghi,
+Verso le comunità energetiche
+, in
+SCIENZE DEL TERRITORIO
+, special issue “ABITARE IL TERRITORIO AL TEMPO DEL COVID”,  pp.
+142-150.
+↑
+Autorità di Regolazione per l'Energia Reti ed Ambiente,
+Testo Integrato delle Disposizioni dell'Autorità di Regolazione per l'Energia Reti e Ambiente per la Regolazione dell'Autoconsumo Diffuso (Testo Integrato Autoconsumo Diffuso - TIAD)
+, Allegato A, 28 dicembre 2022.
+1
+2
+Ministero dello Sviluppo Economico, Ministero dell’Ambiente e della Tutela del Territorio e del Mare e Ministero delle Infrastrutture e dei Trasporti,
+PIANO NAZIONALE INTEGRATO PER L’ENERGIA E IL CLIMA (Italia)
+(
+PDF
+), in
+https://www.mise.gov.it/index.php/it/
+, 2019.
+↑
+PIANO NAZIONALE DI RIPRESA E RESILIENZA
+(
+PDF
+), in
+governo.it
+.
+↑
+Energia e Clima 2030 | Ministero dell'Ambiente e della Sicurezza Energetica
+, su
+www.mase.gov.it
+.
+URL consultato il 7 luglio 2023
+.
+↑
+Andrea Ballocchi,
+Comunità energetiche rinnovabili solidali: transizione energetica consapevole
+, su
+ElettricoMagazine
+, 19 marzo 2024.
+URL consultato il 12 aprile 2025
+.
+1
+2
+Katiuscia Eroe,
+Le comunità energetiche rinnovabili (e solidali)
+, in
+Impresa Sociale
+, n.
+1/2023, 15 marzo 2023,
+DOI
+:
+10.7425/IS.2023.01.10
+.
+URL consultato il 12 aprile 2025
+.
+↑
+Camera dei Deputati e Senato della Repubblica,
+Decreto Legge 30 dicembre 2019, n. 162, "Disposizioni urgenti in materia di proroga di termini legislativi, di organizzazione delle pubbliche amministrazioni, nonche' di innovazione tecnologica."
+, in
+Gazzetta Ufficiale Della Repubblica Italiana
+, 2019.
+↑
+Camera dei Deputati e Senato della Repubblica,
+Legge 28 Febbraio 2020, n.8, Testo coordinato del decreto-legge 30 dicembre 2019, n. 162
+, in
+Gazzetta Ufficiale Della Repubblica Italiana
+.
+↑
+Autorità di Regolazione per Energia Reti e Ambiente,
+Deliberazione 4 agosto 318/2020/R/EEL
+.
+↑
+Ministero dello Sviluppo Economico,
+Decreto Ministeriale 16 settembre 2020, "Individuazione della tariffa incentivante per la remunerazione degli impianti a fonti rinnovabili inseriti nelle configurazioni sperimentali di autoconsumo collettivo e comunità energetiche rinnovabili"
+, in
+Gazzetta Ufficiale della Repubblica Italiana
+.
+↑
+Camera dei Deputati e Senato della Repubblica,
+Decreto Legislativo 8 novembre 2021, n. 199, "Attuazione della direttiva (UE) 2018/2001 del Parlamento europeo e del Consiglio, dell'11 dicembre 2018, sulla promozione dell'uso dell'energia da fonti rinnovabili."
+, in
+Gazzetta Ufficiale Della Repubblica Italiana
+.
+↑
+Ministero dello Sviluppo Economico,
+DECRETO 16 settembre 2020
+, in
+Gazzetta Ufficiale
+, n.
+285, 16 novembre 2020,  p.
+1.
+↑
+Mase avvia iter con Ue su proposta decreto CER | Ministero dell'Ambiente e della Sicurezza Energetica
+, su
+www.mase.gov.it
+.
+URL consultato il 7 luglio 2023
+.
+↑
+Tiziana BEGHIN,
+Interrogazione parlamentare | Iter bozza decreto CER presentato dal MASE alla Commissione | P-001466/2023 | Parlamento Europeo
+, su
+www.europarl.europa.eu
+.
+URL consultato il 7 luglio 2023
+.
+↑
+(
+EN
+)
+Toolbox
+, su
+energy-communities-repository.ec.europa.eu
+.
+URL consultato il 1º luglio 2022
+(archiviato dall'
+url originale
+il 1º luglio 2022)
+.
+↑
+(
+EN
+)
+Toolbox
+, su
+rescoop.eu
+.
+URL consultato il 12 marzo 2025
+.
+↑
+Antonella,
+Energia: da ENEA un Osservatorio per promuovere le Comunità Energetiche Rinnovabili
+, su
+Media ENEA
+, 28 giugno 2023.
+URL consultato il 6 luglio 2023
+.
+↑
+Il progetto su Essenziale.it
+, su
+essenziale.it
+.
+↑
+Il progetto su Comunirinnovabili.it
+, su
+comunirinnovabili.it
+.
+↑
+Lorenzo De Vidovich, Luca Tricarico, Matteo Zulianello,
+Community Energy Map
+, Franco Angeli, 2021,  p.
+65,
+ISBN
+9788835132790
+.
+↑
+Homepage
+, su
+CER Magliano Alpi
+.
+URL consultato il 7 luglio 2023
+.
+↑
+Emilio Ghiani, Riccardo Trevisan e Gian Luca Rosetti,
+Energetic and Economic Performances of the Energy Community of Magliano Alpi after One Year of Piloting
+, in
+Energies
+, vol.
+17, 2022.
+↑
+L’energia delle parrocchie
+, su
+ilpost.it
+.
+URL consultato il 15 gennaio 2024
+.
+Bibliografia
+[
+modifica
+|
+modifica wikitesto
+]
+Lorenzo De Vidovich, Luca Tricarico, Matteo Zulianello,
+Community Energy Map
+, Ed. Franco Angeli, 2021,
+ISBN 9788835132790
+Chiara Mari,
+Le comunità energetiche: un nuovo modello di collaborazione pubblico-privato per la transizione ecologica
+, in www.federalismi.it, n. 29/2022,
+ISSN
+1826-3534
+(
+WC
+·
+ACNP
+)
+Livio de Santoli,
+Le Comunità dell'energia
+, Ed. Quodlibet,
+ISBN 9788874624034
+Marco Mariano,
+Come si fa una comunità energetica. Una storia vera di transizione alle energie rinnovabili
+, Ed. Altroeconomia, 2020,
+ISBN 9788865163511
+Stefano Monticelli, Lucia Ruggeri,
+La via italiana alle comunità energetiche
+, Ed. Scientifiche Italiane, 2022,
+ISBN 9788849548211
+Pinuccia Montanari,
+Verso le Comunità Energetiche Rinnovabili: Quaderni di Ecoistituto di Reggio Emilia e Genova 4
+, 2022,
+ISBN 9798369995310
+Enzo di Salvatore,
+Il futuro delle Comunità Energetiche
+, Ed. Giuffrè, 2023,
+ISBN 9788828851653
+Lucio Berardi,
+Le Comunità Energetiche Rinnovabili
+, Maggioli Editore, 2023,
+ISBN 9788891664259
+Lorenzo Cuocolo, Pietro Paolo Giampellegrini, Oriana Granato,
+Le Comunità Energetiche Rinnovabili
+, EGEA, 2023,
+ISBN 9788823839434
+Giuseppe Milano,
+Comunità energetiche. Esperimenti di generatività sociale e ambientale
+, Ed. Pacini, 2024,
+ISBN 979-12-5486-242-1
+Francesco Gerli, Luca Tricarico,
+Energia di comunità. Le comunità energetiche rinnovabili per un futuro sostenibile
+, Fondazione Giangiacomo Feltrinelli, 2024,
+ISBN 9788868355234
+Voci correlate
+[
+modifica
+|
+modifica wikitesto
+]
+Autoconsumo collettivo
+Autorità di Regolazione per Energia Reti e Ambiente
+Energie rinnovabili
+Gestore dei Servizi Energetici
+Impianto fotovoltaico
+PNRR
+Scambio sul posto
+Strategia energetica europea
+Transizione energetica
+Altri progetti
+[
+modifica
+|
+modifica wikitesto
+]
+Altri progetti
+Wikiquote
+Wikiquote
+contiene citazioni di o su
+Comunità di energia rinnovabile
+Portale Ecologia e ambiente
+Portale Energia
+Estratto da "
+https://it.wikipedia.org/w/index.php?title=Comunità_di_energia_rinnovabile&oldid=152115608
+"
+Categorie
+:
+Sviluppo sostenibile
+Economia ambientale
+Categorie nascoste:
+Voci con template Controllo di autorità ma senza codici
+Pagine che utilizzano collegamenti magici ISBN
+Questa pagina è stata modificata per l'ultima volta il 20 ago 2026 alle 16:08.
+La pagina è stata renderizzata con
+Parsoid
+.
+Il testo è disponibile secondo la
+licenza Creative Commons Attribuzione-Condividi allo stesso modo
+; possono applicarsi condizioni ulteriori. Vedi le
+condizioni d'uso
+per i dettagli.
+Informativa sulla privacy
+Informazioni su Wikipedia
+Avvertenze
+Contatti legali e di sicurezza
+Codice di condotta
+Sviluppatori
+Statistiche
+Dichiarazione sui cookie
+Versione mobile
+Ricerca
+Ricerca
+Mostra/Nascondi l'indice
+Comunità di energia rinnovabile
+Aggiungi lingue
+Aggiungi argomento

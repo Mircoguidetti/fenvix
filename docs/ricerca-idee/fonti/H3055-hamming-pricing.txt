@@ -1,0 +1,237 @@
+URL: https://hamming.ai/pricing
+Scaricata: 2026-12-13 19:29 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Enterprise security for voice and chat agents | Hamming
+Hamming
+Product
+Why Hamming
+Customers
+Industries
+Resources
+Log in
+Request a demo
+Enterprise
+Enterprise
+security
+for
+voice
+and
+chat
+agents,
+without
+the
+enterprise
+timeline.
+Security comes configured, not bolted on, and support comes from the founders. Start testing in under 10 minutes.
+Request a demo
+Request security packet
+See the full platform
+→
+Compliance
+SOC 2 Type II certified. HIPAA BAA available. GDPR compliant.
+Data residency
+US, EU, and custom deployments available
+Support
+Forward deployed support, a shared Slack channel, and a response SLA under 4 hours for critical issues
+Releases
+Weekly. Bug fixes in days, not months.
+Hamming works with
+All integrations
+→
+One
+platform,
+not
+three
+vendors.
+Testing, red teaming, and monitoring for enterprise voice and chat agents, in one place.
+Automated voice agent testing
+Generate hundreds of test scenarios from your agent's prompt and run them in parallel with simulated accents, background noise, and interruptions. Issues surface before production.
+50K+ concurrent test calls
+65+ languages and regional accents
+CI/CD integration on every PR
+Production monitoring
+Score every production call automatically. Hallucinations, policy violations, and quality drops are caught in real time, and one click turns a failed call into a regression test.
+Real-time quality scoring
+Slack and PagerDuty alerts
+Failed call to test case in one click
+Red teaming and audit trails
+A complete audit trail for every test and production call, exportable to your SIEM. Compliance reports for stakeholders, and red teaming for prompt injection and jailbreaks.
+SOC 2 Type II certified
+HIPAA BAA available
+GDPR compliant
+PII and PHI redaction
+Security controls
+SSO with Okta, Microsoft Entra ID, and Google Workspace. Role-based access control per workspace. Single-tenant deployment with customer-managed encryption keys for full isolation.
+SSO and RBAC
+Single-tenant deployment
+Customer-managed encryption keys
+Explore every platform capability
+→
+Security
+Your
+data
+stays
+yours.
+We do not sell customer data, and we do not train on it. It is used to provide the service to you, and for nothing else.
+Request security packet
+SOC 2 Type II
+Certified
+HIPAA
+BAA available
+GDPR compliant
+DPA available
+Sign-on
+SSO with Okta, Microsoft Entra ID, and Google Workspace
+Access
+Role-based access control per workspace
+Isolation
+Single-tenant deployment with customer-managed encryption keys
+Audit
+Full audit trail, exportable to your SIEM
+Redaction
+Configurable PII and PHI redaction
+Why
+enterprise
+teams
+choose
+Hamming.
+Attackers do not wait for your next pen test. Our red-team swarm attacks on every prompt, model, and tool change, and has found more issues than manual pen testers.
+Real production call replay
+Replay real production calls with their audio, timing, and caller behavior intact. When a call fails, one click makes it a regression test, so you test against real conversations as well as synthetic ones.
+Custom evaluation metrics
+Score every call on your own business rules: compliance scripts, accuracy thresholds, sentiment targets. 50+ built-in metrics, plus as many custom scorers as you need.
+Speech-level analysis
+Hear how callers spoke, not only what they said: frustration, sentiment shifts, pauses, interruptions, and tone. A transcript alone cannot capture them.
+Native OpenTelemetry observability
+Send OpenTelemetry traces, spans, and logs straight to Hamming. It works alongside Datadog and the rest of your stack, and keeps voice agent data in one place for faster debugging.
+Support from the team that builds it.
+Enterprise voice AI is too important for ticket queues. You get a shared Slack channel with our engineers and response SLAs you can rely on.
+We ship weekly. Simple feature requests take about 24 hours, complex ones about a week. If you need something, we build it. If something breaks, we fix it.
+What
+enterprise
+teams
+test.
+Regulatory compliance
+Check required disclosures, consent flows, and industry regulations before deployment.
+Security red teaming
+Probe for prompt injection, jailbreaks, social engineering, PII leakage, and attempts to get around your guardrails.
+Load testing at scale
+Confirm your infrastructure holds up at peak traffic.
+Multi-turn workflows
+Test appointment sequences (book, reschedule, cancel) with memory that persists across calls.
+Human handoff
+Check that escalations reach a person with the right context, and that fallbacks work.
+CI/CD release gating
+Run the full suite on every PR and block deployments that miss your quality bar.
+Enterprise
+questions.
+Browse every answer on the FAQ page
+→
+What security certifications does Hamming hold?
+Hamming is
+SOC 2 Type II
+certified and
+GDPR compliant
+. We support SSO with Okta, Microsoft Entra ID, and Google Workspace, role-based access control per workspace, and customer-managed encryption keys for single-tenant deployments.
+Enterprise customers can request our
+security packet
+, including penetration test results and architecture documentation.
+Do you train on our data?
+No. Your data is used to provide the service to you, and for nothing else.
+Is Hamming HIPAA compliant? Can you sign a BAA?
+Yes. Hamming signs
+BAAs
+and supports HIPAA-aligned workflows and PHI/PII redaction options. We offer
+data residency in the US or the EU, or a custom deployment in your preferred region
+, with single-tenant deployment available for stricter isolation.
+Our RBAC system lets you restrict PHI data access to authorized personnel while giving contractors access to testing environments only.
+Where is my data stored? Do you support data residency requirements?
+You choose where your data lives: the
+US
+or the
+EU
+. Custom single-tenant deployments can be provisioned in your preferred region with complete data isolation.
+Data retention is configurable per workspace, from 7 days to unlimited, with PII and PHI redaction options at ingestion.
+What SLAs and support options do you offer?
+Enterprise plans include
+<4 hour response SLA
+for critical issues,
+forward deployed support
+, and a dedicated Slack channel with direct access to our engineering team.
+We also offer uptime SLAs and custom support arrangements.
+Do you support SSO and role-based access control?
+Yes. Hamming supports
+SSO integration
+with major identity providers (Okta, Microsoft Entra ID, Google Workspace). Our RBAC system lets you control access per workspace, restrict PHI access, and maintain audit trails.
+You can give contractors testing-only access while restricting production monitoring to authorized personnel.
+How fast do you ship new features?
+Our internal SLA is 24 hours for simple feature requests and about
+1 week for complex features
+. Enterprise customers get prioritized feature development.
+We ship weekly, not quarterly. If you need something, we can usually build it quickly.
+Can you run 50K+ concurrent test calls?
+Yes. We've run
+50K+ concurrent test calls
+during enterprise load testing. Default workspaces support 50 parallel calls, configurable up to 100+. For stress testing, we shape concurrency to the customer's voice platform and test plan.
+This lets you run thousands of test scenarios in minutes, covering edge cases that would take weeks of manual testing.
+Do you offer single-tenant or on-premises deployment?
+Yes. For enterprises with strict isolation requirements, we offer
+single-tenant deployment
+with dedicated infrastructure. This includes customer-managed encryption keys and complete data isolation.
+On-premises deployment is available for specific use cases. Contact us to discuss your requirements.
+Find
+out
+what
+an
+attacker
+would
+find.
+Request a demo
+Request security packet
+First test report in under 10 minutes
+.
+Product
+GreenLoop
+Testing
+RedSwarm
+Red teaming
+BlueTrace
+Monitoring
+Compliance
+Integrations
+Company
+Why Hamming
+Customers
+Enterprise
+Startups
+Partners
+About us
+Careers
+Learn
+Documentation
+Resources
+Blog
+Podcast
+AI Voice Glossary
+Model leaderboards
+Grok jailbreak study
+Methodology
+Editorial standards
+FAQs
+Languages
+English
+Hindi
+Spanish
+Arabic
+French
+German
+Connect
+Email
+X (Twitter)
+LinkedIn
+Privacy policy
+Terms
+With love from San Francisco
+Also in New York · London
+© 2026 Forward Inc. dba Hamming

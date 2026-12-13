@@ -1,0 +1,230 @@
+URL: https://superserve.ai
+Scaricata: 2026-12-13 19:30 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Superserve | Virtual machines for long-running agents
+Docs
+Pricing
+Blog
+531
+Login
+Login
+Book a demo
+Book a demo
+Backed by
+Virtual machines
+for long-running agents
+Sandboxes where agents build and run complex applications,
+with persistent storage and programmable networking.
+$
+curl
+-fsSL
+https://superserve.ai/install
+|
+sh
+Book a demo
+Book a demo
+Powering agents at
+The cloud was built for requests.
+Agents need machines that remember
+_
+Agents need more than a fresh environment for every task. They need machines they can pause, return to, and branch from as work evolves.
+Pause
+Keep state while work waits.
+Resume
+Continue where the agent left off.
+Fork
+Explore another path from a saved snapshot.
+Benchmark
+Machines that start
+really fast
+Median time from create() to the first command, with 100 sandboxes launched at once.
+Superserve
+0.41
+s
+Cloudflare
+0.68
+s
+1.7×
+Vercel
+0.72
+s
+1.8×
+Modal
+1.07
+s
+2.6×
+Daytona
+1.09
+s
+2.7×
+E2B
+1.44
+s
+3.5×
+Google Cloud Run
+3.12
+s
+7.6×
+▶ Replay
+Source: ComputeSDK,
+Oct 23, 2026
+↗
+Customers
+Hear it from our customers
+“
+We benchmarked several sandbox providers, and
+Superserve stood out for its speed and reliability
+. They helped us launch Lindy’s AI teammates in under a month.
+”
+Flo Crivello
+Founder of Lindy
+“
+Superserve lets us give every user a complete game studio with our engine, Playwright, and build tools, without having to run the infrastructure ourselves.
+They’ve been one of our most dependable partners
+.
+”
+Richard Davey
+CTO and Creator of Phaser
+Platform
+Everything an agent needs
+Build the environment once, keep everything it does, and decide what it can reach.
+Sandboxes
+A microVM for every agent
+NVMe storage
+Under every machine's disk
+Superserve Metal
+Bare-metal hosts
+Compute
+Runs for minutes, days, or weeks
+Learn more
+→
+Custom templates
+Auto-pause
+Docker
+Computer use
+Storage
+NVMe-fast disks, perpetual snapshots
+Learn more
+→
+Memory snapshots
+Fork any machine
+Buckets
+Archil POSIX filesystems
+Networking
+Egress you control, keys that stay out
+Learn more
+→
+Egress rules
+Credential swap
+Request log
+Preview URLs
+Integrations
+Bring any harness, drive it from code
+Run Claude Code, Codex, or your own agent loop inside the machine, and control it from TypeScript, Python, MCP, the CLI, or the API.
+Agent harnesses
+Read the docs →
+Claude Code
+Codex
+Cursor
+LangChain
+OpenCode
+Kilo Code
+Hermes
+OpenClaw
+Agno
+Any harness
+→
+SDKs and APIs
+Read the docs →
+TypeScript
+Python
+MCP
+>_
+CLI
+{ }
+REST API
+TypeScript and Python SDKs · Apache-2.0
+SDK on GitHub →
+Security
+Enterprise-grade security and controls
+Build on open-source SDKs, check our compliance, or run Superserve in your own cloud.
+Open-source SDK
+Apache-2.0 SDKs, CLI, and MCP server
+The TypeScript and Python SDKs, the CLI, and the MCP server are on GitHub under Apache-2.0.
+View on GitHub
+→
+Compliance
+HIPAA compliant, SOC 2 Type II in audit
+Policies, our DPA, and audit status are in the trust center.
+Visit the trust center
+→
+Your cloud
+Deploy in your own VPC
+Run Superserve in your AWS, GCP, or Azure account. We're onboarding a small group of early partners.
+Book a demo
+→
+Good to know
+Everything else is in the docs
+Read the docs →
+Can I try it for free?
++
+Yes. Start free, no card required. Your agent’s first sandbox runs on a limited free trial. Add a card and choose a plan to continue once the trial credit is used up.
+How much does it cost?
++
+Plans start at $20/month, with $20 of usage included. Pro and Enterprise offer bigger sandboxes and higher concurrency.
+Compare plans and limits
+→
+Is there a time limit on sessions?
++
+Developer and Pro have no fixed session time limit, so agents can work for days or weeks. You can stop or pause a sandbox, or set an auto-pause timeout. Usage is billed for as long as it runs.
+What survives a pause?
++
+The whole machine. Files, installed packages, and state are kept, and the agent resumes where it left off.
+How is this different from a container?
++
+Every sandbox is its own microVM with its own kernel. No shared kernels or cross-tenant state.
+Can we run sandboxes in our own VPC or a customer's VPC?
++
+Yes. We support deploying sandboxes in your own VPC or your customer's VPC.
+Book a meeting to discuss your setup
+→
+Do agents ever see my API keys?
++
+No. The credentials broker adds them to requests outside the machine, only for hosts you allow.
+Give your agent
+a computer
+$
+curl
+-fsSL
+https://superserve.ai/install
+|
+sh
+Book a demo
+Book a demo
+✓
+Start free, no card required
+Open-source SDK
+531
+✓
+BYOC for early partners
+Superserve
+Virtual machines for long-running agents. Backed by Y Combinator.
+Product
+Pricing
+Blog
+Trust center
+Book a demo
+Developers
+Docs
+CLI
+MCP
+SDK
+Status
+Social
+GitHub
+X
+LinkedIn
+© 2026 Superserve Inc.
+Privacy
+Terms

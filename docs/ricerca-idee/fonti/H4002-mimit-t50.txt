@@ -1,0 +1,4 @@
+URL: https://www.mimit.gov.it/it/incentivi/piano-transizione-5-0
+Scaricata: 2026-12-13 19:27 UTC
+HTTP: 000 curl: (35) Recv failure: Connection reset by peer
+---

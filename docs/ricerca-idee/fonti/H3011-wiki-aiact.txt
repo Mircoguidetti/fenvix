@@ -1,0 +1,2081 @@
+URL: https://en.wikipedia.org/wiki/Artificial_Intelligence_Act
+Scaricata: 2026-12-13 19:27 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Artificial Intelligence Act - Wikipedia
+Jump to content
+Main menu
+Main menu
+move to sidebar
+hide
+Navigation
+Main page
+Contents
+Current events
+Random article
+About Wikipedia
+Contact us
+Contribute
+Help
+Learn to edit
+Community portal
+Recent changes
+Upload file
+Special pages
+Search
+Search
+Appearance
+Donate
+Create account
+Log in
+Personal tools
+Donate
+Create account
+Log in
+Contents
+move to sidebar
+hide
+(Top)
+1
+Provisions
+Toggle Provisions subsection
+1.1
+Risk categories
+1.2
+Exemptions
+1.3
+Governance
+1.4
+Enforcement
+1.4.1
+Penalties
+1.5
+Regulatory sandboxes
+2
+Legislative procedure
+Toggle Legislative procedure subsection
+2.1
+2026 amendment
+3
+Reactions
+4
+See also
+5
+Notes
+6
+References
+Toggle the table of contents
+Artificial Intelligence Act
+36 languages
+العربية
+Azərbaycanca
+Беларуская
+বাংলা
+Català
+کوردی
+Čeština
+Dansk
+Deutsch
+Ελληνικά
+Español
+فارسی
+Suomi
+Français
+Gaeilge
+Galego
+עברית
+Bahasa Indonesia
+Italiano
+日本語
+한국어
+Kurdî
+Bahasa Melayu
+Nederlands
+Norsk bokmål
+Polski
+Português
+Română
+Русский
+Slovenščina
+Svenska
+தமிழ்
+ไทย
+Türkçe
+Українська
+中文
+Edit links
+Article
+Talk
+English
+Read
+Edit
+View history
+Save
+Tools
+Tools
+move to sidebar
+hide
+Actions
+Read
+Edit
+View history
+Save
+General
+What links here
+Related changes
+Upload file
+Permanent link
+Page information
+Cite this page
+Get shortened URL
+Switch to legacy parser
+Print/export
+Download as PDF
+Printable version
+In other projects
+Wikimedia Commons
+Wikidata item
+Appearance
+move to sidebar
+hide
+From Wikipedia, the free encyclopedia
+2024 European Union regulation
+Regulation (EU)
+2024/1689
+European Union regulation
+Text with
+EEA
+relevance
+Title
+Artificial Intelligence Act
+[
+1
+]
+Made by
+European Parliament
+and
+Council
+Journal
+reference
+OJ L, 2024/1689, 12.7.2024
+History
+European Parliament vote
+13 March 2024
+Council Vote
+21 May 2024
+Entry into force
+1 August 2024
+Preparative texts
+Commission
+proposal
+2021/206
+Other legislation
+Amends
+Regulations (EC) No 300/2008, (EU) No 167/2013, (EU) No 168/2013, (EU) 2018/858, (EU) 2018/1139 and (EU) 2019/2144 and Directives 2014/90/EU
+Current legislation
+Part of
+a series
+on
+Artificial intelligence (AI)
+Major goals
+Artificial general intelligence
+superintelligence
+AI agent
+Intelligent agent
+Recursive self-improvement
+Planning
+Computer vision
+General game playing
+Knowledge representation
+Natural language processing
+Robotics
+AI safety
+Approaches
+Machine learning
+Data mining
+Symbolic
+Deep learning
+Bayesian networks
+Evolutionary algorithms
+Neuro-symbolic AI
+Systems integration
+Open-source
+Open weights
+AI data centers
+Applications
+Mathematics
+Art
+Music
+Bioinformatics
+Deepfake
+Earth sciences
+Finance
+Generative AI
+Audio
+Images
+Government
+Healthcare
+Industry
+Software development
+Translation
+Military
+Physics
+Projects
+Philosophy
+AI alignment
+Artificial consciousness
+The bitter lesson
+Chinese room
+Friendly AI
+Ethics
+Existential risk
+Turing test
+Uncanny valley
+Human–AI interaction
+History
+Timeline
+Progress
+AI winter
+AI boom
+AI build-out financing
+AI bubble
+Controversies
+AI-generated violent extremist content
+Black October
+Deepfake pornography
+Taylor Swift deepfake pornography controversy
+Grok sexual deepfake scandal
+Google Gemini image generation controversy
+It's the Most Terrible Time of the Year
+Navier–Stokes priority controversy
+2026 cyberattacks by rogue OpenAI agents
+Hugging Face breach
+Pause Giant AI Experiments
+PHP2Shell
+Project Panama
+Removal of Sam Altman from OpenAI
+Statement on AI Extinction Risk
+Tay (chatbot)
+Théâtre D'opéra Spatial
+Voiceverse NFT plagiarism scandal
+Glossary
+v
+t
+e
+The
+Artificial Intelligence Act
+(
+AI Act
+)
+[
+1
+]
+is a
+European Union regulation
+concerning
+artificial intelligence
+(AI). It establishes a common regulatory and
+legal framework
+for AI within the
+European Union
+(EU).
+[
+2
+]
+The regulation entered into force on 1 August 2024,
+[
+3
+]
+with provisions that shall come into operation gradually over the following 6 to 36 months.
+[
+4
+]
+It covers most AI systems across a wide range of sectors, with exemptions for AI used only for military, national security, research purposes, or for non-professional use.
+[
+5
+]
+As a form of product regulation, it does not create individual rights; instead, it places duties on AI providers and on organisations that use AI in a professional context.
+[
+6
+]
+[
+7
+]
+The Act classifies non-exempt AI applications by their risk of causing harm. There are four levels – unacceptable, high, limited, minimal – plus an additional category for general-purpose AI.
+[
+8
+]
+Applications with unacceptable risks are banned.
+High-risk applications must comply with security,
+transparency
+and quality obligations, and undergo
+conformity assessments
+.
+Limited-risk applications only have transparency obligations.
+Minimal-risk applications are not regulated.
+For general-purpose AI, transparency requirements are imposed, with reduced requirements for
+open source
+models, and additional evaluations for high-capability models.
+[
+9
+]
+[
+10
+]
+The Act also creates a European Artificial Intelligence Board to promote national cooperation and ensure compliance with the regulation.
+[
+11
+]
+Like the EU's
+General Data Protection Regulation
+, the Act can apply
+extraterritorially
+to providers from outside the EU if they have users within the EU.
+[
+7
+]
+Proposed by the
+European Commission
+on 21 April 2021,
+[
+12
+]
+it passed the
+European Parliament
+on 13 March 2024,
+[
+13
+]
+and was unanimously approved by the
+EU Council
+on 21 May 2024.
+[
+14
+]
+The draft Act was revised to address the rise in popularity of
+generative AI
+systems, such as
+ChatGPT
+, whose general-purpose capabilities did not fit the main framework.
+[
+15
+]
+Provisions
+[
+edit
+]
+Risk categories
+[
+edit
+]
+There are different risk categories depending on the type of application, with a specific category dedicated to general-purpose generative AI:
+Unacceptable risk – AI applications in this category are banned, except for
+specific exemptions
+.
+[
+16
+]
+When no exemption applies, this includes AI applications that
+manipulate human behaviour
+, those that use real-time remote
+biometric
+identification (such as
+facial recognition
+) in public spaces, and those used for
+social scoring
+(ranking individuals based on their personal characteristics, socio-economic status, or behaviour).
+[
+10
+]
+[
+17
+]
+High-risk – AI applications that are expected to pose significant threats to health, safety, or the
+fundamental rights
+of persons. Notably, AI systems used in health, education, recruitment, critical infrastructure management, law enforcement or justice. They are subject to quality, transparency, human oversight and safety obligations, and in some cases require a Fundamental Rights Impact Assessment before deployment.
+[
+18
+]
+[
+19
+]
+A Fundamental Rights Impact Assessment (FRIA) is an ex ante review to identify and mitigate potential impacts on fundamental rights before an AI system is deployed.
+[
+18
+]
+[
+20
+]
+Earlier work on algorithmic impact assessments has suggested that such tools should identify which individuals and communities are affected by an automated system, describe possible harms, and provide a basis for public and institutional scrutiny of its use.
+[
+21
+]
+They must be evaluated both before they are placed on the market and throughout their life cycle. The list of high-risk applications can be expanded over time, without the need to modify the AI Act itself.
+[
+7
+]
+Citizens also have a right to submit complaints about AI systems and to receive
+explanations
+of decisions made by high-risk AI that affect their rights.
+[
+22
+]
+Unofficial example of label indicating AI content.
+Limited risk – AI systems in this category have transparency obligations, ensuring users are informed that they are interacting with an AI system and allowing them to make informed choices. This category includes, for example, AI applications that make it possible to generate or manipulate images, sound, or videos (like
+deepfakes
+).
+[
+10
+]
+Minimal risk – This category includes, for example, AI systems used for video games or
+spam filters
+. Most AI applications are expected to fall into this category.
+[
+23
+]
+These systems are not regulated, and Member States cannot impose additional regulations due to
+maximum harmonisation
+rules. Existing national laws regarding the design or use of such systems are overridden. However, a voluntary code of conduct is suggested.
+[
+24
+]
+The risk-based scheme follows a product-safety model in which regulatory duties are assigned to the providers and deployers of AI systems, and these duties become more demanding as the potential impact on health, safety, or fundamental rights increases. This structure is meant to ensure that oversight focuses on systems likely to create significant risks while allowing lighter approaches for uses considered less sensitive.
+[
+25
+]
+Some legal scholars also argue that, in practice, the Act frames "trustworthy AI" as systems that can show compliance with these safety and risk thresholds.
+[
+26
+]
+According to an initial appraisal by the European Parliamentary Research Service, the Commission's impact assessment drew on stakeholder consultations and a wide range of existing research when comparing policy options for this risk-based framework.
+[
+27
+]
+Added in 2023, the general-purpose AI category includes
+foundation models
+(for example, ChatGPT) that can perform a wide range of tasks. If a model's weights and design are made open source, developers must publish a training data summary and a copyright policy; closed-source models must meet broader transparency requirements. High-impact models that pose systemic risks (require more than 10
+25
+floating-point operations
+to train)
+[
+28
+]
+must undergo extra evaluation.
+[
+6
+]
+[
+10
+]
+A
+General-Purpose AI Code of Practice
+, published on 10 July 2025, outlines three main chapters on transparency, copyright, and safety and security to help providers demonstrate compliance with the AI Act. Participation in the code is voluntary.
+[
+29
+]
+Beyond these basic transparency duties, the Act sets a common list of obligations for providers of general-purpose AI models. They must publish a summary of the training data, adopt a policy to comply with copyright law, and provide technical documentation to downstream providers and supervisory authorities. Models that are designated as posing systemic risk must also carry out model evaluations and adversarial testing, assess and mitigate risks such as bias and security failures, report serious incidents, and ensure an adequate level of cybersecurity.
+[
+30
+]
+Exemptions
+[
+edit
+]
+Articles 2.3 and 2.6 exempt AI systems used for
+military
+or
+national security
+purposes or pure scientific research and development from the AI Act.
+[
+16
+]
+In particular, the Regulation does not apply where AI systems are used exclusively for military, defence or national security purposes, or to systems developed and put into service solely for scientific research and development; if such systems are later used for other purposes (for example, civilian or law-enforcement uses), the Act applies.
+[
+1
+]
+These activities remain governed by separate EU and national rules on defence, security, and intelligence rather than by the AI Act itself.
+[
+31
+]
+Article 5.2 bans algorithmic video surveillance of people ("The use of 'real-time' remote biometric identification systems in publicly accessible spaces"
+[
+32
+]
+) only if it is conducted in real time. Exceptions allowing real-time algorithmic video surveillance include policing aims including "a real and present or real and foreseeable threat of terrorist attack".
+[
+16
+]
+Recital 31 of the Act states that it aims to prohibit "AI systems providing social scoring of natural persons by public or private actors", but allows for "lawful evaluation practices of natural persons that are carried out for a specific purpose in accordance with Union and national law."
+[
+33
+]
+La Quadrature du Net
+interprets this exemption as permitting sector-specific social scoring systems,
+[
+16
+]
+such as the suspicion score used by the French family payments agency
+Caisse d'allocations familiales
+.
+[
+34
+]
+[
+16
+]
+Governance
+[
+edit
+]
+The AI Act establishes various new bodies in Article 64 and the following articles. These bodies are tasked with implementing and enforcing the Act. The approach combines EU-level coordination with national implementation, involving both public authorities and private sector participation.
+The following bodies have been established:
+[
+35
+]
+[
+36
+]
+[
+37
+]
+AI Office: attached to the European Commission, this authority will coordinate the implementation of the AI Act in all Member States and oversee the compliance of general-purpose AI providers. It can also request information or open investigations when serious issues are suspected.
+[
+6
+]
+European Artificial Intelligence Board: composed of one representative from each Member State, the Board will advise and assist the Commission and Member States to facilitate the consistent and effective application of the AI Act. Its tasks include gathering and sharing technical and regulatory expertise, providing recommendations, written opinions, and other advice.
+Advisory Forum: established to advise and provide technical expertise to the Board and the Commission, this forum will represent a balanced selection of stakeholders, including industry, start-ups, small and medium-sized enterprises, civil society, and academia, ensuring that a broad spectrum of opinions is represented during the implementation and application process.
+Scientific Panel of Independent Experts: this panel will provide technical advice and input to the AI Office and national authorities, enforce rules for general-purpose AI models (notably by launching qualified alerts of possible risks to the AI Office), and ensure that the rules and implementations of the AI Act correspond to the latest scientific findings.
+While the establishment of new bodies is planned at the EU level, Member States will have to designate "national competent authorities".
+[
+note 1
+]
+These authorities will be responsible for ensuring the application and implementation of the AI Act, and for conducting "market surveillance".
+[
+38
+]
+They will verify that AI systems comply with the regulations, notably by checking the proper performance of conformity assessments and by appointing third-parties to carry out external conformity assessments.
+Once harmonised standards for the AI Act are published in the Official Journal, compliant products are presumed to conform with the regulation; these standards are being drafted by CEN/CENELEC Joint Technical Committee 21 (JTC 21).
+[
+39
+]
+Enforcement
+[
+edit
+]
+The Act regulates entry to the
+EU internal market
+using the
+New Legislative Framework
+. It contains essential requirements that all AI systems must meet to access the EU market. These essential requirements are passed on to
+European Standardisation Organisations
+, which develop technical standards that further detail these requirements.
+[
+40
+]
+These standards are developed by CEN/CENELEC JTC 21.
+[
+41
+]
+The Act mandates that member states establish their own notifying bodies. Conformity assessments are conducted to verify whether AI systems comply with the standards set out in the AI Act.
+[
+42
+]
+This assessment can be done in two ways: either through self-assessment, where the AI system provider checks conformity, or through third-party conformity assessment, where the notifying body conducts the assessment.
+[
+24
+]
+Notifying bodies also have the authority to carry out audits to ensure proper conformity assessments.
+[
+43
+]
+Each EU Member State must also designate a national supervisory authority to monitor compliance, handle complaints, and share information with the European AI Office, which coordinates enforcement across the Union.
+[
+6
+]
+Together, these actors form a multi-level supervision system. National market surveillance and supervisory authorities carry out checks and enforce the rules on high-risk AI systems and other regulated uses, while EU-level bodies such as the AI Office and the European Artificial Intelligence Board support implementation of the Act and help ensure consistent application, in particular for general-purpose AI models.
+[
+25
+]
+Criticism has arisen regarding the fact that many high-risk AI systems do not require third-party conformity assessments.
+[
+44
+]
+[
+45
+]
+[
+46
+]
+Some commentators argue that independent third-party assessments are necessary for high-risk AI systems to ensure safety before deployment. Legal scholars have suggested that AI systems capable of generating deepfakes for political misinformation or creating non-consensual intimate imagery should be classified as high-risk and subjected to stricter regulation.
+[
+47
+]
+However, the Act does not explicitly mandate specific deepfake detection mechanisms, nor does it comprehensively address the broader human rights implications stemming from the proliferation of such synthetic media.
+[
+48
+]
+Scholars have further argued that manufacturer self-assessments are inadequate to address complex generative harms, necessitating mandatory architectural mandates and standardized verification frameworks to ensure effective enforcement.
+[
+49
+]
+Penalties
+[
+edit
+]
+Non-compliance with the prohibitions in Article 5 is subject to administrative fines of up to EUR 35,000,000 or, if the offender is an undertaking, up to 7% of its total worldwide annual turnover, whichever is higher. Other operator obligations may be sanctioned with fines of up to EUR 15,000,000 or 3% of worldwide annual turnover, whichever is higher; providing incorrect, incomplete or misleading information may be fined up to EUR 7,500,000 or 1% of worldwide annual turnover. For SMEs, including start-ups, the applicable cap is the lower of the relevant percentage or the fixed amount. For providers of general-purpose AI models, the Commission may impose separate fines up to EUR 15,000,000 or 3% of worldwide annual turnover in the specific cases listed in Article 101.
+[
+1
+]
+Regulatory sandboxes
+[
+edit
+]
+The Act provides for "regulatory sandboxes", i.e., controlled testing environments run by national competent authorities, where developers can trial AI systems under supervision before placing them on the market, to support innovation while maintaining safeguards. Member States are encouraged to set up such sandboxes under coordinated EU rules, and small and medium-sized enterprises (SMEs) and start-ups may receive priority access to test systems in a compliant setting.
+[
+50
+]
+Legislative procedure
+[
+edit
+]
+Further information:
+European Union legislative procedure
+In February 2020, the
+European Commission
+published "White Paper on Artificial Intelligence – A European approach to excellence and trust".
+[
+51
+]
+In October 2020, debates between EU leaders took place in the
+European Council
+. On 21 April 2021, the AI Act was officially proposed by the Commission.
+[
+12
+]
+On 6 December 2022, the European Council adopted the general orientation, allowing negotiations to begin with the
+European Parliament
+. On 9 December 2023, after three days of "marathon" talks, the
+EU Council
+and Parliament concluded an agreement.
+[
+52
+]
+[
+53
+]
+The law was passed in the European Parliament on 13 March 2024, when MEPs adopted the final text in plenary session by a vote of 523 for, 46 against, and 49 abstaining.
+[
+22
+]
+It was approved by the EU Council on 21 May 2024.
+[
+14
+]
+It entered into force on 1 August 2024,
+[
+3
+]
+20 days after being published in the
+Official Journal
+on 12 July 2024.
+[
+13
+]
+[
+54
+]
+After coming into force, there will be a delay before it becomes applicable, which depends on the type of application. This delay is 6 months for bans on "unacceptable risk" AI systems, 9 months for codes of practice, 12 months for general-purpose AI systems, 36 months for some obligations related to "high-risk" AI systems, and 24 months for everything else.
+[
+54
+]
+[
+22
+]
+Legal commentators have described the AI Act as a first-of-its-kind, comprehensive framework for regulating AI across multiple sectors, and as a likely reference point for companies and regulators outside the EU when they design their own approaches to AI governance.
+[
+55
+]
+2026 amendment
+[
+edit
+]
+In November 2025 the European Commission presented a simplification package, known as the Digital Omnibus, covering among other areas the AI Act.
+[
+56
+]
+The Act was amended on 8 July 2026.
+[
+57
+]
+The amendment postponed the application of the high-risk obligations: they now apply from 2 December 2027 to AI systems classified as high-risk under Article 6(2) and Annex III, and from 2 August 2028 to AI systems that are safety components of products governed by Union harmonisation legislation under Article 6(1) and Annex I.
+[
+57
+]
+[
+58
+]
+It also added to Article 5 prohibitions on systems generating or manipulating intimate imagery published without the consent of the person depicted and child sexual abuse material, applicable from 2 December 2026, and set the same date for the transparency-marking obligation under Article 50(2) with respect to systems placed on the market before 2 August 2026.
+[
+57
+]
+Reactions
+[
+edit
+]
+Experts have argued that though the jurisdiction of the law is European, it could have far-ranging implications for international companies that plan to expand to Europe.
+[
+59
+]
+Anu Bradford
+at
+Columbia
+has argued that the law provides significant momentum to the world-wide movement to regulate AI technologies.
+[
+59
+]
+Amnesty International
+stated that, while EU policymakers present the AI Act as a global model for AI regulation, the legislation fails to take basic human rights principles into account and offers only limited protections to impacted and marginalised people. It argued that the Act does not ban the reckless use and export of what it calls "draconian AI technologies", fails to ensure equal protection for migrants, refugees and asylum seekers, and lacks adequate accountability and transparency provisions, which in its view risks exacerbating human rights abuses.
+[
+60
+]
+Some tech watchdogs have argued that there were major loopholes in the law that would allow large tech monopolies to entrench their advantage in AI, or to lobby to weaken rules.
+[
+61
+]
+[
+62
+]
+Some startups welcomed the clarification the Act provides, while others argued the additional regulation would make European startups uncompetitive compared to American and Chinese startups.
+[
+62
+]
+Legal analysis has also suggested that, while the Act may serve as an early reference point for AI governance frameworks, its detailed requirements could add significant compliance complexity for providers operating across multiple jurisdictions.
+[
+55
+]
+La Quadrature du Net
+(LQDN) described the AI Act as "tailor-made for the tech industry, European police forces as well as other large bureaucracies eager to automate social control." LQDN described the role of self-regulation and exemptions in the Act as rendering it "largely incapable of standing in the way of the social, political and environmental damage linked to the proliferation of AI."
+[
+16
+]
+In light of environmental concerns, some scholars have also argued that the Act's high-risk categorization framework fails to account for the environmental impacts of AI systems, including the energy consumption and resource demands associated with large-scale model training and deployment.
+[
+63
+]
+They contend that by focusing primarily on fundamental rights and product safety risks, the regulation overlooks sustainability concerns and the climate implications of expanding AI infrastructures.
+[
+63
+]
+Commentary on national security has also noted that the Act's sectoral exclusion for security and defense sits alongside separate security frameworks, raising questions about how these exemptions will interact with future security and defense policy.
+[
+31
+]
+Academic commentary has described the Act as a "medley" of product-safety and fundamental-rights frameworks and has also cautioned that its product-safety approach relies heavily on provider self-assessment, raising concerns about effective enforcement.
+[
+24
+]
+[
+46
+]
+An initial appraisal of the Commission's impact assessment by the European Parliamentary Research Service likewise noted that much of the analysis is qualitative and that some estimates, including for compliance costs under the different options, depend on modelling assumptions and available evidence.
+[
+27
+]
+Some scholars also note that linking "trustworthy AI" to compliance with these risk thresholds can make the underlying policy choices about what levels of risk are acceptable less visible.
+[
+26
+]
+Separate proposals for algorithmic impact assessments, such as a framework developed by the
+AI Now Institute
+for public agencies, argue that impact assessments should map affected communities, examine fairness, bias and due process, and allow ongoing public and researcher scrutiny of automated decision systems.
+[
+21
+]
+A broad civil society coalition coordinated by
+European Digital Rights
+(EDRi) published a joint analysis comparing the final AI Act with its earlier demands and concluded that the law falls short of what is needed to protect rights to privacy, equality, non-discrimination and the presumption of innocence. The coalition also called for stronger safeguards for people on the move and for people with disabilities, arguing that the final rules leave significant gaps in these areas.
+[
+64
+]
+Organisations representing authors, performers, publishers and producers have also criticised the implementation of the Act, particularly its rules for general-purpose AI. A joint statement from 38 global creators' organisations, reported by
+Le Monde
+, argued that the Code of Practice, the guidelines for general-purpose AI and the template for training-data summaries under Article 53 do not adequately protect intellectual property rights or ensure sufficient transparency about the data used to train generative AI models, describing the outcome as a missed opportunity to deliver on the Act's stated goals. This criticism has been discussed as part of wider debates about how the AI Act and its general-purpose AI provisions may affect the position of cultural and creative industries in the EU.
+[
+65
+]
+Building on these critiques, scholars have raised concerns in particular about the Act's approach to regulating the secondary uses of trained AI models, which may have significant societal impacts.
+[
+66
+]
+[
+67
+]
+They argue that the Act's narrow focus on deployment contexts and reliance on providers to self-declare intended purposes creates opportunities for misinterpretation and insufficient oversight.
+[
+67
+]
+Additionally, the Act often exempts
+open-source
+models and neglects critical lifecycle phases, such as the reuse of trained models.
+[
+66
+]
+Trained models store decision-mappings as parameters that approximate patterns from the
+training data
+. This "model data" is distinct from the original training data and is typically classified as non-personal, as it often cannot be traced back to individual data subjects. Consequently, it falls outside the scope of other regulations like the
+GDPR
+.
+[
+66
+]
+Some scholars also criticize the AI Act for not sufficiently regulating the reuse of model data, warning of potentially harmful consequences for individual privacy, social equity, and democratic processes.
+[
+66
+]
+Other commentators have also questioned the democratic legitimacy, transparency, and practical enforceability of the new rules for general-purpose AI, noting that their impact will depend on how oversight bodies apply them over time.
+[
+30
+]
+Legal scholars have argued that compliance-based frameworks such as the EU AI Act may be insufficient to prevent harm, as optimizing systems can satisfy formal requirements while producing prohibited outcomes — a phenomenon described as the 'Synthetic Outlaw' problem, in which the gap between nominal compliance and actual impact remains ungoverned.
+[
+68
+]
+See also
+[
+edit
+]
+Algorithmic bias
+Artificial intelligence and elections
+Ethics of artificial intelligence
+Existential risk from artificial general intelligence
+Regulation of algorithms
+Regulation of artificial intelligence in the European Union
+Notes
+[
+edit
+]
+↑
+Defined in the regulation
+[
+1
+]
+in Article 3, §48: "'national competent authority' means a notifying authority or a market surveillance authority; as regards AI systems put into service or used by Union institutions, agencies, offices and bodies, references to national competent authorities or market surveillance authorities in this Regulation shall be construed as references to the European Data Protection Supervisor"
+References
+[
+edit
+]
+1
+2
+3
+4
+5
+6
+Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence and amending Regulations (EC) No 300/2008, (EU) No 167/2013, (EU) No 168/2013, (EU) 2018/858, (EU) 2018/1139 and (EU) 2019/2144 and Directives 2014/90/EU, (EU) 2016/797 and (EU) 2020/1828 (Artificial Intelligence Act)
+↑
+"Proposal for a Regulation laying down harmonised rules on artificial intelligence: Shaping Europe's digital future"
+.
+digital-strategy.ec.europa.eu
+. 21 April 2021.
+Archived
+from the original on 4 January 2023
+. Retrieved
+6 October
+2024
+.
+1
+2
+"AI Act enters into force"
+(Press release). Brussels:
+European Commission
+. 1 August 2024
+. Retrieved
+5 August
+2024
+.
+↑
+"Timeline of Developments"
+.
+artificialintelligenceact.eu
+. Future of Life Institute
+. Retrieved
+13 July
+2024
+.
+↑
+"Artificial intelligence act: Council and Parliament strike a deal on the first rules for AI in the world"
+.
+Council of the EU
+. 9 December 2023.
+Archived
+from the original on 10 January 2024
+. Retrieved
+6 January
+2024
+.
+1
+2
+3
+4
+"EU Artificial Intelligence Act | Up-to-date developments and analyses of the EU AI Act"
+. Retrieved
+27 October
+2025
+.
+1
+2
+3
+Mueller, Benjamin (4 May 2021).
+"The Artificial Intelligence Act: A Quick Explainer"
+.
+Center for Data Innovation
+.
+Archived
+from the original on 14 October 2022
+. Retrieved
+6 January
+2024
+.
+↑
+Lilkov, Dimitar (2021).
+"Regulating artificial intelligence in the EU: A risky game"
+.
+European View
+.
+20
+(2):
+166–
+174.
+doi
+:
+10.1177/17816858211059248
+.
+↑
+Espinoza, Javier (9 December 2023).
+"EU agrees landmark rules on artificial intelligence"
+.
+Financial Times
+.
+Archived
+from the original on 29 December 2023
+. Retrieved
+6 January
+2024
+.
+1
+2
+3
+4
+"EU AI Act: first regulation on artificial intelligence"
+.
+European Parliament News
+.
+Archived
+from the original on 10 January 2024
+. Retrieved
+6 January
+2024
+.
+↑
+MacCarthy, Mark; Propp, Kenneth (4 May 2021).
+"Machines learn that Brussels writes the rules: The EU's new AI regulation"
+.
+Brookings
+.
+Archived
+from the original on 27 October 2022
+. Retrieved
+7 September
+2021
+.
+1
+2
+Proposal for a Regulation laying down harmonised rules on artificial intelligence
+1
+2
+"World's first major act to regulate AI passed by European lawmakers"
+.
+CNBC
+. 14 March 2024.
+Archived
+from the original on 13 March 2024
+. Retrieved
+13 March
+2024
+.
+1
+2
+Browne, Ryan (21 May 2024).
+"World's first major law for artificial intelligence gets final EU green light"
+.
+CNBC
+.
+Archived
+from the original on 21 May 2024
+. Retrieved
+22 May
+2024
+.
+↑
+Coulter, Martin (7 December 2023).
+"What is the EU AI Act and when will regulation come into effect?"
+.
+Reuters
+.
+Archived
+from the original on 10 December 2023
+. Retrieved
+11 January
+2024
+.
+1
+2
+3
+4
+5
+6
+With the AI Act adopted, the techno-solutionist gold-rush can continue
+,
+La Quadrature du Net
+, 22 May 2024,
+Wikidata
+Q126064181
+,
+archived
+from the original on 23 May 2024
+↑
+Henning, Maximilian (27 August 2025).
+"Is your AI trying to make you fall in love with it?"
+.
+Euractiv
+. Archived from
+the original
+on 29 August 2025
+. Retrieved
+4 September
+2025
+.
+1
+2
+Mantelero, Alessandro (2024).
+"The Fundamental Rights Impact Assessment (FRIA) in the AI Act: Roots, legal obligations and key elements for a model template"
+.
+Computer Law & Security Review
+.
+54
+106020.
+arXiv
+:
+2411.15149
+.
+doi
+:
+10.1016/j.clsr.2024.106020
+.
+ISSN
+0267-3649
+.
+↑
+Mantelero, Alessandro (2022),
+Beyond Data. Human Rights, Ethical and Social Impact Assessment in AI
+, Information Technology and Law Series, vol.
+36, The Hague: Springer-T.M.C. Asser Press,
+doi
+:
+10.1007/978-94-6265-531-7
+,
+ISBN
+978-94-6265-533-1
+↑
+Muis, I. M.; Straatman, J.; Kamphorst, B. A. (2025).
+"Responsible AI innovation in the public sector: Lessons from and recommendations for facilitating Fundamental Rights and Algorithms Impact Assessments"
+.
+Journal of Responsible Technology
+.
+22
+100118.
+doi
+:
+10.1016/j.jrt.2025.100118
+.
+1
+2
+Institute, AI Now (9 April 2018).
+"Algorithmic Impact Assessments Report: A Practical Framework for Public Agency Accountability"
+.
+AI Now Institute
+. Retrieved
+29 November
+2025
+.
+1
+2
+3
+"Artificial Intelligence Act: MEPs adopt landmark law"
+.
+European Parliament
+. 13 March 2024.
+Archived
+from the original on 15 March 2024
+. Retrieved
+14 March
+2024
+.
+↑
+Liboreiro, Jorge (21 April 2021).
+"
+'Higher risk, stricter rules': EU's new artificial intelligence rules"
+.
+Euronews
+.
+Archived
+from the original on 6 January 2024
+. Retrieved
+6 January
+2024
+.
+1
+2
+3
+Veale, Michael; Borgesius, Frederik Zuiderveen (1 August 2021). "Demystifying the Draft EU Artificial Intelligence Act — Analysing the good, the bad, and the unclear elements of the proposed approach".
+Computer Law Review International
+.
+22
+(4):
+97–
+112.
+arXiv
+:
+2107.03721
+.
+doi
+:
+10.9785/cri-2021-220402
+.
+ISSN
+2194-4164
+.
+S2CID
+235765823
+.
+1
+2
+"Artificial intelligence act: EU Legislation in Progress"
+. Archived from
+the original
+on 5 October 2025
+. Retrieved
+29 November
+2025
+.
+1
+2
+Laux, Johann; Wachter, Sandra; Mittelstadt, Brent (2024).
+"Trustworthy artificial intelligence and the European Union AI act: On the conflation of trustworthiness and acceptability of risk"
+.
+Regulation & Governance
+.
+18
+(1):
+3–
+32.
+doi
+:
+10.1111/rego.12512
+.
+ISSN
+1748-5991
+.
+PMC
+10903109
+.
+PMID
+38435808
+.
+1
+2
+"Artificial intelligence act: Initial Appraisal of a European Commission Impact Assessment"
+. Archived from
+the original
+on 19 February 2025
+. Retrieved
+29 November
+2025
+.
+↑
+Bertuzzi, Luca (7 December 2023).
+"AI Act: EU policymakers nail down rules on AI models, butt heads on law enforcement"
+.
+Euractiv
+.
+Archived
+from the original on 8 January 2024
+. Retrieved
+6 January
+2024
+.
+↑
+"The General-Purpose AI Code of Practice | Shaping Europe's digital future"
+.
+digital-strategy.ec.europa.eu
+. Retrieved
+27 October
+2025
+.
+1
+2
+Oskar, Gstrein J.; Haleem, Noman; Zwitter, Andrej (1 August 2024).
+"General-purpose AI regulation and the European Union AI Act"
+.
+policyreview.info
+. Retrieved
+29 November
+2025
+.
+1
+2
+Powell, Rosamund (31 July 2024).
+"The EU AI Act: National Security Implications"
+.
+The Alan Turing Institute | Center for Emerging Technology and Security
+. Retrieved
+29 November
+2025
+.
+↑
+"Article 5: Prohibited AI Practices"
+.
+artificialintelligenceact.eu
+. Retrieved
+2 May
+2025
+.
+↑
+Artificial Intelligence Act:
+[
+1
+]
+Recital 31
+↑
+Notation des allocataires
+: la CAF étend sa surveillance à l'analyse des revenus en temps réel
+(in French),
+La Quadrature du Net
+, 13 March 2024,
+Wikidata
+Q126066451
+,
+archived
+from the original on 1 April 2024
+↑
+"European AI Office"
+.
+Shaping Europe's digital future
+. European Commission
+. Retrieved
+18 July
+2026
+.
+↑
+Bertuzzi, Luca (21 November 2023).
+"EU lawmakers to discuss AI rulebook's revised governance structure"
+.
+Euractiv
+.
+Archived
+from the original on 22 May 2024
+. Retrieved
+18 April
+2024
+.
+↑
+Friedl, Paul; Gasiola, Gustavo Gil (7 February 2024).
+"Examining the EU's Artificial Intelligence Act"
+.
+Verfassungsblog
+.
+doi
+:
+10.59704/789d6ad759d0a40b
+.
+Archived
+from the original on 22 May 2024
+. Retrieved
+16 April
+2024
+.
+↑
+"Artificial Intelligence – Questions and Answers"
+.
+European Commission
+. 12 December 2023.
+Archived
+from the original on 6 April 2024
+. Retrieved
+17 April
+2024
+.
+↑
+"Artificial Intelligence"
+.
+CEN-CENELEC
+. Retrieved
+27 October
+2025
+.
+↑
+Tartaro, Alessio (2023).
+"Regulating by standards: current progress and main challenges in the standardisation of Artificial Intelligence in support of the AI Act"
+.
+European Journal of Privacy Law and Technologies
+.
+1
+(1).
+Archived
+from the original on 3 December 2023
+. Retrieved
+10 December
+2023
+.
+↑
+"With the AI Act, we need to mind the standards gap"
+.
+CEPS
+. 25 April 2023
+. Retrieved
+15 September
+2024
+.
+↑
+COMMISSION STAFF WORKING DOCUMENT IMPACT ASSESSMENT Accompanying the Proposal for a Regulation of the European Parliament and of the Council LAYING DOWN HARMONISED RULES ON ARTIFICIAL INTELLIGENCE (ARTIFICIAL INTELLIGENCE ACT) AND AMENDING CERTAIN UNION LEGISLATIVE ACTS
+↑
+Casarosa, Federica (1 June 2022). "Cybersecurity certification of Artificial Intelligence: a missed opportunity to coordinate between the Artificial Intelligence Act and the Cybersecurity Act".
+International Cybersecurity Law Review
+.
+3
+(1):
+115–
+130.
+doi
+:
+10.1365/s43439-021-00043-6
+.
+hdl
+:
+1814/77775
+.
+ISSN
+2662-9739
+.
+S2CID
+258697805
+.
+↑
+Smuha, Nathalie A.; Ahmed-Rengers, Emma; Harkens, Adam; Li, Wenlong; MacLaren, James; Piselli, Riccardo; Yeung, Karen (5 August 2021). "How the EU Can Achieve Legally Trustworthy AI: A Response to the European Commission's Proposal for an Artificial Intelligence Act".
+SSRN
+3899991
+.
+↑
+Ebers, Martin; Hoch, Veronica R. S.; Rosenkranz, Frank; Ruschemeier, Hannah; Steinrötter, Björn (December 2021).
+"The European Commission's Proposal for an Artificial Intelligence Act—A Critical Assessment by Members of the Robotics and AI Law Society (RAILS)"
+.
+J: Multidisciplinary Scientific Journal
+.
+4
+(4):
+589–
+603.
+doi
+:
+10.3390/j4040043
+.
+ISSN
+2571-8800
+.
+1
+2
+Almada, Marco; Petit, Nicolas (27 October 2023). "The EU AI Act: Between Product Safety and Fundamental Rights".
+SSRN
+4308072
+.
+↑
+Romero-Moreno, Felipe (29 March 2024).
+"Generative AI and deepfakes: a human rights approach to tackling harmful content"
+.
+International Review of Law, Computers & Technology
+.
+39
+(2):
+297–
+326.
+doi
+:
+10.1080/13600869.2024.2324540
+.
+hdl
+:
+2299/20431
+.
+ISSN
+1360-0869
+.
+↑
+Romero-Moreno, Felipe (23 June 2025).
+"Deepfake detection in generative AI: A legal framework proposal to protect human rights"
+.
+Computer Law & Security Review
+.
+58
+106162.
+doi
+:
+10.1016/j.clsr.2025.106162
+.
+↑
+Romero-Moreno, Felipe (30 September 2026).
+"The enforced technical mandate: A multi-layered governance model for deepfake fraud and biometric integrity"
+.
+Computer Law & Security Review
+.
+62
+:
+1–
+26.
+doi
+:
+10.1016/j.clsr.2026.106376
+.
+↑
+"Artificial intelligence act and regulatory sandboxes | Think Tank | European Parliament"
+. Archived from
+the original
+on 3 October 2025
+. Retrieved
+27 October
+2025
+.
+↑
+"White Paper on Artificial Intelligence – a European approach to excellence and trust"
+.
+European Commission
+. 19 February 2020.
+Archived
+from the original on 5 January 2024
+. Retrieved
+6 January
+2024
+.
+↑
+Procedure 2021/0106/COD
+↑
+"Timeline – Artificial intelligence"
+.
+European Council
+. 9 December 2023.
+Archived
+from the original on 6 January 2024
+. Retrieved
+6 January
+2024
+.
+1
+2
+David, Emilia (14 December 2023).
+"The EU AI Act passed — now comes the waiting"
+.
+The Verge
+.
+Archived
+from the original on 10 January 2024
+. Retrieved
+6 January
+2024
+.
+1
+2
+"The First of its Kind: the EU AI Act and What it Means for the Future of AI"
+.
+Fordham Journal of Corporate and Financial Law
+. 23 April 2024
+. Retrieved
+29 November
+2025
+.
+↑
+"Simpler EU digital rules and new digital wallets to save billions for businesses"
+. European Commission. 19 November 2025
+. Retrieved
+4 December
+2026
+.
+1
+2
+3
+Regulation (EU) 2026/1744 of the European Parliament and of the Council of 8 July 2026 amending Regulations (EU) 2024/1689, (EU) 2018/1139 and (EU) 2023/1230 as regards the simplification of the application of harmonised rules on artificial intelligence (Digital Omnibus on AI)
+↑
+Niestadt, Maria (June 2026).
+"Digital Omnibus on AI: Adoption in plenary"
+(PDF)
+. European Parliamentary Research Service
+. Retrieved
+4 December
+2026
+.
+1
+2
+"Europe agreed on world-leading AI rules. How do they work and will they affect people everywhere?"
+.
+AP News
+. 11 December 2023
+. Retrieved
+31 May
+2024
+.
+↑
+"EU: Artificial Intelligence rulebook fails to stop proliferation of abusive technologies"
+.
+Amnesty International
+. 13 March 2024
+. Retrieved
+29 November
+2025
+.
+↑
+"EU parliament greenlights landmark artificial intelligence regulations"
+.
+Al Jazeera
+. Retrieved
+31 May
+2024
+.
+1
+2
+"The EU passed the first AI law. Tech experts say it's 'bittersweet'
+"
+.
+euronews
+. 16 March 2024
+. Retrieved
+31 May
+2024
+.
+1
+2
+Pagallo, Ugo (3 February 2025).
+"On Twelve Shades of Green: Assessing the Levels of Environmental Protection in the Artificial Intelligence Act"
+.
+Minds and Machines
+.
+35
+(1): 10.
+doi
+:
+10.1007/s11023-025-09713-4
+.
+ISSN
+1572-8641
+.
+↑
+"EU's AI Act fails to set gold standard for human rights"
+.
+European Digital Rights (EDRi)
+. Retrieved
+29 November
+2025
+.
+↑
+"AI Act: 38 global creators' organizations condemn 'betrayal' of Europe's stated goals"
+.
+Le Monde
+. 2 August 2025
+. Retrieved
+30 November
+2025
+.
+1
+2
+3
+4
+Mühlhoff, Rainer; Ruschemeier, Hannah (2024).
+"Regulating AI with Purpose Limitation for Models"
+.
+Journal of AI Law and Regulation
+.
+1
+(1):
+24–
+39.
+doi
+:
+10.21552/aire/2024/1/5
+.
+1
+2
+Muehlhoff, Rainer; Ruschmeier, Hannah (2024).
+"Updating Purpose Limitation for AI: A Normative Approach from Law and Philosophy"
+.
+SSRN
+4711621
+.
+↑
+Gropper, Jonathan (16 February 2026).
+"The Synthetic Outlaw: How AI Breaks Governance Without Trying"
+.
+CommonWealth Magazine
+. Retrieved
+17 February
+2026
+.
+v
+t
+e
+Artificial intelligence
+(AI)
+History
+timeline
+Glossary
+Lists
+Algorithms
+Companies
+Institutions
+Projects
+Software
+Open-source
+Proprietary
+Concepts
+Automated reasoning
+Automated planning
+Constraint satisfaction
+Knowledge representation
+Parameter
+Hyperparameter
+Loss functions
+Regression
+Bias–variance tradeoff
+Double descent
+Overfitting
+Clustering
+Gradient descent
+SGD
+Quasi-Newton method
+Conjugate gradient method
+Backpropagation
+Attention
+Convolution
+Normalization
+Batchnorm
+Activation
+Softmax
+Sigmoid
+Rectifier
+Gating
+Weight initialization
+Regularization
+Datasets
+Augmentation
+Prompt engineering
+Reinforcement learning
+Q-learning
+SARSA
+Imitation
+Policy gradient
+Diffusion
+Latent diffusion model
+Autoregression
+Adversary
+RAG
+Uncanny valley
+LLM post-training
+RLHF
+Self-supervised learning
+Reflection
+Recursive self-improvement
+Hallucination
+Word embedding
+Vibe coding
+Blended AI
+Open-source AI
+Sovereign AI
+Symbolic AI
+Neuro-symbolic AI
+Situated approach
+Actor-critic algorithm
+Applications
+Automated theorem proving
+General game playing
+Machine learning
+In-context learning
+Artificial neural network
+Deep learning
+Language model
+Large
+NMT
+Reasoning
+Model Context Protocol
+Intelligent agent
+AI agent
+Artificial human companion
+Humanity's Last Exam
+Lethal autonomous weapons (LAWs)
+Generative AI
+Weak AI
+Hypothetical
+Artificial general intelligence (AGI)
+Artificial superintelligence (ASI)
+Agent2Agent protocol
+Implementations
+Audio–visual
+AlexNet
+WaveNet
+Human image synthesis
+HWR
+OCR
+Computer vision
+R-CNN
+Speech synthesis
+15.ai
+ElevenLabs
+Speech recognition
+Whisper
+Facial recognition
+AlphaFold
+Text-to-image models
+Aurora
+DALL-E
+Firefly
+Flux
+GPT Image
+Ideogram
+Imagen
+Midjourney
+Recraft
+Stable Diffusion
+Text-to-video models
+Dream Machine
+Runway Gen
+Hailuo AI
+Kling
+Sora
+Seedance
+Veo
+Music generation
+Riffusion
+Suno
+Udio
+World models
+Genie
+Oasis
+Text
+List of large language models
+Project Debater
+IBM Watson
+IBM Watsonx
+Decisional
+AlphaGo
+AlphaZero
+OpenAI Five
+Self-driving car
+MuZero
+Action selection
+AutoGPT
+Robot control
+Reasoning systems
+Deductive classifiers
+Expert systems
+Inference engines
+Knowledge-based systems
+Logic programs
+Procedural reasoning systems
+Semantic reasoners
+Rule-based systems
+Cognitive architectures
+ACT-R
+Soar
+CLARION
+LIDA
+OpenCog
+Knowledge bases
+ConceptNet
+Wikidata
+DBpedia
+YAGO
+People
+Alan Turing
+Warren Sturgis McCulloch
+Walter Pitts
+John von Neumann
+Christopher D. Manning
+Claude Shannon
+Shun'ichi Amari
+Kunihiko Fukushima
+Takeo Kanade
+Marvin Minsky
+John McCarthy
+Nathaniel Rochester
+Allen Newell
+Cliff Shaw
+Herbert A. Simon
+Oliver Selfridge
+Frank Rosenblatt
+Bernard Widrow
+Joseph Weizenbaum
+Seymour Papert
+Seppo Linnainmaa
+Paul Werbos
+Geoffrey Hinton
+John Hopfield
+Jürgen Schmidhuber
+Yann LeCun
+Yoshua Bengio
+Lotfi A. Zadeh
+Stephen Grossberg
+Alex Graves
+James Goodnight
+Andrew Ng
+Fei-Fei Li
+Alex Krizhevsky
+Ilya Sutskever
+Oriol Vinyals
+Quoc V. Le
+Ian Goodfellow
+Demis Hassabis
+David Silver
+Andrej Karpathy
+Ashish Vaswani
+Noam Shazeer
+Aidan Gomez
+John Schulman
+Mustafa Suleyman
+Jan Leike
+Daniel Kokotajlo
+François Chollet
+Neural network
+architectures
+Neural Turing machine
+Differentiable neural computer
+Transformer
+Vision transformer (ViT)
+Recurrent neural network (RNN)
+Long short-term memory (LSTM)
+Gated recurrent unit (GRU)
+Echo state network
+Multilayer perceptron (MLP)
+Convolutional neural network (CNN)
+Residual neural network (RNN)
+Highway network
+Mamba
+Autoencoder
+Variational autoencoder (VAE)
+Generative adversarial network (GAN)
+Graph neural network (GNN)
+Political
+AI Cold War
+AI in government
+AI safety
+(
+Alignment
+)
+AI takeover
+Elections
+Ethics of AI
+EU
+AI Act
+Nationalism
+Precautionary principle
+Regulation of AI
+US
+Virtual politician
+Propaganda
+Anti-AI movement
+Opposition to AI data centers
+Social
+and economic
+AI boom
+AI bubble
+AI data center
+AI effect
+AI infrastructure
+AI literacy
+AI slop
+AI winter
+Anthropomorphism
+Arms race
+Competition
+Environmental impact
+Explainable AI
+Generative engine optimization
+In architecture
+In education
+In fiction
+In healthcare
+psychosis
+In marketing
+In video games
+In visual art
+Military applications
+AI warfare
+Workplace impact
+Category
+v
+t
+e
+Existential risk from artificial intelligence
+Concepts
+AGI
+AI alignment
+AI boom
+AI capability control
+AI safety
+AI successionism
+AI takeover
+Deceptive alignment
+Effective accelerationism
+Ethics of artificial intelligence
+Friendly artificial intelligence
+Instrumental convergence
+Intelligence explosion
+Longtermism
+Machine ethics
+Suffering risks
+Superintelligence
+Technological singularity
+Vulnerable world hypothesis
+Organizations
+AI Futures Project
+Alignment Research Center
+Anthropic
+Center for AI Safety
+Center for Applied Rationality
+Center for Human-Compatible Artificial Intelligence
+Centre for the Study of Existential Risk
+Future of Humanity Institute
+Future of Life Institute
+Google DeepMind
+Google AI
+Institute for Ethics and Emerging Technologies
+Leverhulme Centre for the Future of Intelligence
+Machine Intelligence Research Institute
+Meta AI
+METR
+OpenAI
+PauseAI
+Safe Superintelligence
+Stop AI
+People
+Scott Alexander
+Sam Altman
+Dario Amodei
+Yoshua Bengio
+Nick Bostrom
+Paul Christiano
+Jacob Coxon
+Eric Drexler
+Owain Evans
+Sam Harris
+Stephen Hawking
+Dan Hendrycks
+Geoffrey Hinton
+Bill Joy
+Daniel Kokotajlo
+Shane Legg
+Jan Leike
+Elon Musk
+Steve Omohundro
+Toby Ord
+Huw Price
+Martin Rees
+Stuart J. Russell
+Nate Soares
+Ilya Sutskever
+Jaan Tallinn
+Max Tegmark
+Alan Turing
+Frank Wilczek
+Roman Yampolskiy
+Eliezer Yudkowsky
+Ted Kaczynski
+Books
+Do You Trust This Computer?
+Human Compatible
+If Anyone Builds It, Everyone Dies
+Our Final Invention
+Superintelligence: Paths, Dangers, Strategies
+The Precipice: Existential Risk and the Future of Humanity
+Other
+Artificial Intelligence Act
+Open letter on artificial intelligence
+Regulation of artificial intelligence
+US
+Statement on AI Risk
+Category
+Portals
+:
+2020s
+European Union
+Law
+Politics
+Technology
+Artificial Intelligence Act
+at Wikipedia's
+sister projects
+:
+Media
+from Commons
+Authority control databases
+International
+VIAF
+2
+National
+United States
+Czech Republic
+Retrieved from "
+https://en.wikipedia.org/w/index.php?title=Artificial_Intelligence_Act&oldid=1389921636
+"
+Categories
+:
+European Digital Strategy
+2021 in law
+2021 in the European Union
+2024 in law
+2024 in politics
+Data laws of Europe
+European Union regulations
+Regulation of robots
+Regulation of artificial intelligence
+2024 in computing
+Hidden categories:
+Articles with short description
+Short description is different from Wikidata
+Use dmy dates from May 2023
+CS1 French-language sources (fr)
+This page was last edited on 6 December 2026, at 13:53
+(UTC)
+.
+Page was rendered with
+Parsoid
+.
+Text is available under the
+Creative Commons Attribution-ShareAlike 4.0 License
+;
+additional terms may apply. By using this site, you agree to the
+Terms of Use
+and
+Privacy Policy
+. Wikipedia® is a registered trademark of the
+Wikimedia Foundation, Inc.
+, a non-profit organization.
+Privacy policy
+About Wikipedia
+Disclaimers
+Contact Wikipedia
+Legal & safety contacts
+Code of Conduct
+Developers
+Statistics
+Cookie statement
+Mobile view
+Search
+Search
+Toggle the table of contents
+Artificial Intelligence Act
+36 languages
+Add topic

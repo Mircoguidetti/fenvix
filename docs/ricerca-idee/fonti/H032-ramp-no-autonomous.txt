@@ -1,0 +1,422 @@
+URL: https://ramp.com/data/no-sign-of-autonomous-ai-in-spending-data
+Scaricata: 2026-12-13 19:28 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+No sign of autonomous AI in spending data
+Products
+Customers
+Partners
+Resources
+Pricing
+Sign in
+See a demo
+Get started
+Back
+Back to Ramp Economics Lab
+Don't miss key shifts in business spend from Ramp Economics Lab.
+Subscribe on Substack
+Subscribe
+November 30, 2026
+No sign of autonomous AI in spending data
+Ara Kharazian
+Lead Economist, Ramp
+Ryan Stevens
+Director of Applied Science, Ramp
+Dear Colleagues
+: today’s letter is a collaboration with a dear colleague of Econ Lab,
+Ryan Stevens
+. A short note we couldn’t wait to post. Keep up with
+Ramp AI Index
+for more.
+A common assumption around the AI trade is that a growing share of AI usage is autonomous: agents working around the clock writing software and closing customer service tickets without human direction. For this to be true, AI usage would have to be spread more evenly across the week than other business activity, and weekend usage would be rising over time.
+Neither is happening. AI token usage by businesses follows the same weekly pattern as overall corporate card spend, stable throughout the workweek and falling sharply over the weekend. The weekend share has fallen over the last year. In Q4 2025, Sunday made up 9.8% of weekly token usage. By Q3 2026 it was 6.3%, about the same as card transactions (6.5%).
+The takeaway is that most AI usage is still started and supervised by employees during working hours.
+Agentic versions of AI have not, in our dataset, yielded the “software factories” that many in the tech sector suggest have already taken hold.
+Add this chart to your website.
+Copy embed code
+Don't miss key shifts in business spend from Ramp Economics Lab.
+Subscribe on Substack
+Subscribe
+Ara Kharazian
+•
+Lead Economist, Ramp
+Ara Kharazian is the lead economist at Ramp and writes the weekly newsletter
+Econ Lab on Substack
+. His writing and analysis of AI, business spend, and the economy has been covered in the New York Times, Wall Street Journal, Financial Times, NBC News, ABC News, NPR's Planet Money, Bloomberg, the Guardian and more. Ara previously led economic research at Square and was an economic consultant at Cornerstone Research.
+Ryan Stevens
+•
+Director of Applied Science, Ramp
+Ramp is dedicated to helping businesses of all sizes make informed decisions. We adhere to strict
+editorial guidelines
+to ensure that our content meets and maintains our high standards.
+Don't miss these
+New Fronts in the AI Trade
+Ramp’s lead economist Ara Kharazian publishes the latest Ramp data on AI adoption in the monthly Ramp AI Index update for November 2026.
+Ramp AI Index
+Monthly measurement of AI adoption by American businesses.
+Cracks in the AI Thesis Part 3
+Ramp’s lead economist Ara Kharazian publishes the latest Ramp data on AI adoption in the monthly Ramp AI Index update for October 2026.
+About us
+Careers
+Emerging talent
+Customers
+Help center
+Product releases
+Ramp for Agents
+Ramp Labs
+API documentation
+Versus
+Products
+Products
+Corporate cards
+Expense management
+Spend management
+Budgets
+Banking
+Travel
+Reimbursements
+Procurement
+Accounts payable
+Vendor management
+Approvals
+Security
+Trust
+Mobile app
+Ramp Sheets
+Partners
+Partners
+Accounting firms
+Private equity
+Venture capital
+System integrators
+Technology partners
+Spend and payroll partners
+Reseller partners
+Franchise partners
+Products
+Products
+Corporate cards
+Expense management
+Spend management
+Budgets
+Banking
+Travel
+Reimbursements
+Procurement
+Accounts payable
+Vendor management
+Approvals
+Security
+Trust
+Mobile app
+Ramp Sheets
+Solutions
+Solutions
+Startups
+Small business
+Mid market
+Enterprise
+Platform
+Platform
+Platform overview
+Accounting automation
+Intelligence
+Reporting
+Savings
+Integrations
+Multi-entity
+Global
+AI Spend Management
+Router
+Partners
+Partners
+Accounting firms
+Private equity
+Venture capital
+System integrators
+Technology partners
+Spend and payroll partners
+Reseller partners
+Franchise partners
+Platform
+Platform
+Platform overview
+Accounting automation
+Intelligence
+Reporting
+Savings
+Integrations
+Multi-entity
+Global
+AI Spend Management
+Router
+Free tools and resources
+Free tools and resources
+Perks and rewards
+Find an accountant
+Find a services partner
+Savings calculator
+Mission statement generator
+Charge finder
+Per diem calculator
+Mileage reimbursement calculator
+Card comparison tool
+Investor database
+Expense categorization
+Expense policy builder
+Vendor directory
+Virtual cards
+Answers Hub
+Solutions
+Solutions
+Startups
+Small business
+Mid market
+Enterprise
+Free tools and resources
+Free tools and resources
+Perks and rewards
+Find an accountant
+Find a services partner
+Savings calculator
+Mission statement generator
+Charge finder
+Per diem calculator
+Mileage reimbursement calculator
+Card comparison tool
+Investor database
+Expense categorization
+Expense policy builder
+Vendor directory
+Virtual cards
+Answers Hub
+Join the
+85,000
++ businesses
+simplifying their finances with Ramp.
+Email
+Get started for free
+LinkedIn
+X
+Facebook
+Ramp Business Corporation
+28 West 23rd Street, Floor 2
+New York, NY 10010
+Terms of Service
+Editorial Guidelines
+Privacy Policy
+Your Privacy Choices
+©
+2026
+Ramp Business Corporation. "Ramp" and the Ramp logo are registered trademarks of the company.
+Ramp Support:
++1-855-206-7283
+The Ramp Visa Corporate Card is issued in the U.S. by Celtic Bank, and to U.S. corporations operating globally by Column N.A., Member FDIC, and is subject to credit approval. The Ramp Visa Commercial Card is issued by Sutton Bank, Member FDIC. The Ramp Visa Business Card is issued by Lead Bank, Member FDIC. Each card is issued pursuant to a license from Visa USA Inc.
+Ramp Visa Business Cards are issued in Canada by Peoples Trust Company, pursuant to license by Visa* International. Visa Int./Peoples Trust Company, Licensed User. Card Balance not insured by the Canada Deposit Insurance Corporation. Ramp Business Corporation is registered as a Payment Service Provider with the Bank of Canada.
+Ramp cards are issued in the UK by Stripe Payments UK Limited, an electronic money institution authorized by the Financial Conduct Authority (firm reference number: 900461). Ramp cards are issued in the EEA by Stripe Technology Europe Limited, an electronic money institution authorized by the Central Bank of Ireland (firm reference number: C187865). Cards are issued under the Visa card scheme pursuant to a license from Visa Europe Limited.
+Visa is a registered trademark of Visa International Service Association. All other trademarks and service marks belong to their respective owners.
+Ramp Payments Corporation - NMLS 2371465
+Disclosures
+, Ramp Financing Corporation - NMLS 2431387
+Join the
+85,000
++ businesses
+simplifying their finances with Ramp.
+Email
+Get started for free
+Ramp Business Corporation
+28 West 23rd Street, Floor 2
+New York, NY 10010
+LinkedIn
+X
+Facebook
+Products
+Customers
+Partners
+Resources
+Pricing
+Sign in
+See a demo
+Get started
+Back
+Sign in
+About us
+Careers
+Emerging talent
+Customers
+Help center
+Product releases
+Ramp for Agents
+Ramp Labs
+API documentation
+Versus
+Products
+Products
+Corporate cards
+Expense management
+Spend management
+Budgets
+Banking
+Travel
+Reimbursements
+Procurement
+Accounts payable
+Vendor management
+Approvals
+Security
+Trust
+Mobile app
+Ramp Sheets
+Partners
+Partners
+Accounting firms
+Private equity
+Venture capital
+System integrators
+Technology partners
+Spend and payroll partners
+Reseller partners
+Franchise partners
+Products
+Products
+Corporate cards
+Expense management
+Spend management
+Budgets
+Banking
+Travel
+Reimbursements
+Procurement
+Accounts payable
+Vendor management
+Approvals
+Security
+Trust
+Mobile app
+Ramp Sheets
+Solutions
+Solutions
+Startups
+Small business
+Mid market
+Enterprise
+Platform
+Platform
+Platform overview
+Accounting automation
+Intelligence
+Reporting
+Savings
+Integrations
+Multi-entity
+Global
+AI Spend Management
+Router
+Partners
+Partners
+Accounting firms
+Private equity
+Venture capital
+System integrators
+Technology partners
+Spend and payroll partners
+Reseller partners
+Franchise partners
+Platform
+Platform
+Platform overview
+Accounting automation
+Intelligence
+Reporting
+Savings
+Integrations
+Multi-entity
+Global
+AI Spend Management
+Router
+Free tools and resources
+Free tools and resources
+Perks and rewards
+Find an accountant
+Find a services partner
+Savings calculator
+Mission statement generator
+Charge finder
+Per diem calculator
+Mileage reimbursement calculator
+Card comparison tool
+Investor database
+Expense categorization
+Expense policy builder
+Vendor directory
+Virtual cards
+Answers Hub
+Solutions
+Solutions
+Startups
+Small business
+Mid market
+Enterprise
+Free tools and resources
+Free tools and resources
+Perks and rewards
+Find an accountant
+Find a services partner
+Savings calculator
+Mission statement generator
+Charge finder
+Per diem calculator
+Mileage reimbursement calculator
+Card comparison tool
+Investor database
+Expense categorization
+Expense policy builder
+Vendor directory
+Virtual cards
+Answers Hub
+Join the
+85,000
++ businesses
+simplifying their finances with Ramp.
+Email
+Get started for free
+LinkedIn
+X
+Facebook
+Ramp Business Corporation
+28 West 23rd Street, Floor 2
+New York, NY 10010
+Terms of Service
+Editorial Guidelines
+Privacy Policy
+Your Privacy Choices
+Manage Preferences
+©
+2026
+Ramp Business Corporation. "Ramp" and the Ramp logo are registered trademarks of the company.
+Ramp Support:
++1-855-206-7283
+The Ramp Visa Corporate Card is issued in the U.S. by Celtic Bank, and to U.S. corporations operating globally by Column N.A., Member FDIC, and is subject to credit approval. The Ramp Visa Commercial Card is issued by Sutton Bank, Member FDIC. The Ramp Visa Business Card is issued by Lead Bank, Member FDIC. Each card is issued pursuant to a license from Visa USA Inc.
+Ramp Visa Business Cards are issued in Canada by Peoples Trust Company, pursuant to license by Visa* International. Visa Int./Peoples Trust Company, Licensed User. Card Balance not insured by the Canada Deposit Insurance Corporation. Ramp Business Corporation is registered as a Payment Service Provider with the Bank of Canada.
+Ramp cards are issued in the UK by Stripe Payments UK Limited, an electronic money institution authorized by the Financial Conduct Authority (firm reference number: 900461). Ramp cards are issued in the EEA by Stripe Technology Europe Limited, an electronic money institution authorized by the Central Bank of Ireland (firm reference number: C187865). Cards are issued under the Visa card scheme pursuant to a license from Visa Europe Limited.
+Visa is a registered trademark of Visa International Service Association. All other trademarks and service marks belong to their respective owners.
+*Ramp Business Corporation is a financial technology company and is not a bank. Bank deposit services provided by First Internet Bank of Indiana, Member FDIC.
+†Investment account with portfolios managed by Moment Advisors, LLC. Investing involves risk, including possible loss of principal. Asset allocation does not guarantee profit or protect against loss. Past performance does not guarantee future results. Additional information can be found
+here
+. Securities products offered by Apex Clearing Corporation, member FINRA, SIPC. The Investment Account is not insured by the FDIC, not a deposit product, and may lose value.
+Ramp Payments Corporation - NMLS 2371465
+Disclosures
+, Ramp Financing Corporation - NMLS 2431387
+Join the
+85,000
++ businesses
+simplifying their finances with Ramp.
+Email
+Get started for free
+Ramp Business Corporation
+28 West 23rd Street, Floor 2
+New York, NY 10010
+LinkedIn
+X
+Facebook
+Sign in

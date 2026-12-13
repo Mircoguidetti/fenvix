@@ -1,0 +1,1447 @@
+URL: https://en.wikipedia.org/wiki/Anysphere
+Scaricata: 2026-12-13 19:28 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Cursor (company) - Wikipedia
+Jump to content
+Main menu
+Main menu
+move to sidebar
+hide
+Navigation
+Main page
+Contents
+Current events
+Random article
+About Wikipedia
+Contact us
+Contribute
+Help
+Learn to edit
+Community portal
+Recent changes
+Upload file
+Special pages
+Search
+Search
+Appearance
+Donate
+Create account
+Log in
+Personal tools
+Donate
+Create account
+Log in
+Contents
+move to sidebar
+hide
+(Top)
+1
+History
+2
+Products
+Toggle Products subsection
+2.1
+Cursor
+2.2
+Bugbot
+3
+Models
+4
+Acquisitions
+5
+Controversies
+6
+Grok Build rebranding
+7
+See also
+8
+References
+9
+External links
+Toggle the table of contents
+Cursor (company)
+7 languages
+العربية
+Deutsch
+Nederlands
+Português
+Simple English
+ไทย
+中文
+Edit links
+Article
+Talk
+English
+Read
+Edit
+View history
+Save
+Tools
+Tools
+move to sidebar
+hide
+Actions
+Read
+Edit
+View history
+Save
+General
+What links here
+Related changes
+Upload file
+Permanent link
+Page information
+Cite this page
+Get shortened URL
+Switch to legacy parser
+Print/export
+Download as PDF
+Printable version
+In other projects
+Wikidata item
+Appearance
+move to sidebar
+hide
+From Wikipedia, the free encyclopedia
+(Redirected from
+Anysphere
+)
+American software company
+Anysphere, Inc.
+Trade name
+Grok Build (formerly Cursor)
+Type
+Subsidiary
+Industry
+Artificial intelligence
+developer tools
+Founded
+2022
+Founders
+Michael Truell
+Sualeh Asif
+Aman Sanger
+Arvid Lunnemark
+[
+1
+]
+Headquarters
+33
+New Montgomery Street
+,
+San Francisco
+,
+California
+, U.S.
+Key
+people
+Michael Truell
+(
+CEO
+)
+Sualeh Asif (
+CPO
+)
+Jordan Topoleski
+(
+COO
+)
+[
+2
+]
+Products
+Cursor
+Graphite
+Cursor Composer
+Revenue
+US$3 billion
+ARR
+(April 2026)
+[
+3
+]
+Number of employees
+>300 (2025)
+[
+4
+]
+Parent
+SpaceXSI
+Website
+anysphere
+.inc
+Anysphere, Inc.
+,
+doing business as
+Cursor
+, is an American software company that makes
+generative AI
+tools for writing computer code. Its main product was Cursor, an
+AI coding agent
+and
+software development environment
+that writes and edits code from natural-language instructions.
+The company was founded by four
+MIT
+students. It grew quickly, reaching a valuation of US$29.3 billion in November 2025 and an annual revenue rate of $3 billion by May 2026.
+[
+3
+]
+In June 2026,
+SpaceX
+agreed to buy the company for $60 billion in stock. The deal closed in August 2026, and Cursor was integrated into
+SpaceXAI
+. On August 11, the Cursor team launched Grok Bot.
+[
+5
+]
+[
+6
+]
+On November 30, 2026, the Cursor app was renamed Grok Build.
+[
+7
+]
+[
+8
+]
+The company is headquartered at 33
+New Montgomery Street
+,
+San Francisco
+.
+[
+9
+]
+History
+[
+edit
+]
+The company was incorporated by
+Michael Truell
+, Sualeh Asif,
+Arvid Lunnemark
+and Aman Sanger while they were at
+Massachusetts Institute of Technology
+(MIT). The startup announced an $8 million seed round led by the
+OpenAI
+Startup Fund, with
+angels
+including former GitHub CEO
+Nat Friedman
+and Dropbox co-founder
+Arash Ferdowsi
+on October 2023.
+[
+1
+]
+In November 2024,
+Benchmark
+,
+Index Ventures
+,
+Andreessen Horowitz
+and
+Thrive Capital
+were bidding up Cursor's valuation to about $2.5 billion, four months after a $60 million
+Series A
+that had valued the company at $400 million.
+[
+10
+]
+In March 2025, the company was reported to be negotiating to raise their capital by $10 billion.
+[
+11
+]
+On June 5, 2025, Cursor confirmed a $900 million was raised and led by Thrive Capital, lifting the company's valuation to $9.9 billion.
+[
+12
+]
+Cursor crossed $100 million in annual revenue in January 2025 and reached $500 million annual revenue in June 2025.
+[
+13
+]
+Cursor
+Screenshot
+Screenshot of the Cursor app
+Developer
+Cursor
+Operating
+system
+Linux
+Microsoft Windows
+macOS
+iOS
+iPadOS
+Type
+AI-assisted software development
+Website
+cursor
+.com
+In October 2025, co-founder Arvid Lunnemark left the company to found Integrous Research.
+[
+14
+]
+In late 2025, Cursor also raised $2.3 billion funding rounds, valuing the company at $29.3 billion.
+[
+15
+]
+In early 2026, Bloomberg reported that Cursor was in discussions to raise approximately $2 billion at a valuation of roughly $50 billion.
+[
+16
+]
+In mid-April 2026, Cursor was featured in the
+Forbes
+AI 50 list.
+[
+17
+]
+On April 21, 2026,
+SpaceX
+announced that it had struck a deal with Cursor giving it the right to acquire the company for $60 billion later that year, or to pay $10 billion for joint work.
+[
+18
+]
+On June 16, SpaceX announced that it was exercising the purchase right in an all-stock deal to buy Cursor's parent company, Anysphere, expected to close in the third quarter of 2026.
+[
+19
+]
+The acquisition closed on August 14, 2026. Under the merger agreement, outstanding Anysphere common and preferred shares were converted into an aggregate of 389,289,254 shares of SpaceX Class A common stock (implied equity value $60 billion, based on the volume-weighted average closing price of SpaceX Class A shares over the seven trading days preceding closing). Vested restricted stock units converted into additional SpaceX shares; unvested RSUs and options were assumed and converted into SpaceX equity awards. Cursor survived as a wholly owned subsidiary of SpaceX and is being integrated into the SpaceXAI team.
+[
+20
+]
+[
+21
+]
+On November 30, 2026, SpaceX renamed the Cursor app to Grok Build, bringing its AI coding tools under one name. The desktop app kept its existing features and gained a rewritten interface for managing coding agents, while SpaceX's existing Grok Build terminal tool began running Cursor's agent software. From December 7, users of Cursor's integrations in apps such as
+Slack
+and
+GitHub
+were told to tag @Build instead of @Cursor.
+[
+22
+]
+Products
+[
+edit
+]
+Cursor
+[
+edit
+]
+Cursor's main product is Cursor, an AI coding agent and software development environment. Its agent features can search across a codebase, edit files, run terminal commands, and carry out multi-step programming tasks from natural-language instructions.
+[
+23
+]
+In October 2025, Cursor released Cursor 2.0, which added support for running multiple agents in parallel using git worktrees or remote machines.
+[
+24
+]
+Cursor has also released agents for web, mobile, command-line, and cloud environments.
+[
+25
+]
+[
+26
+]
+[
+27
+]
+Bugbot
+[
+edit
+]
+In July 2025, Cursor launched Bugbot, a code-review tool integrated with GitHub pull requests.
+[
+28
+]
+Cursor also offers team and enterprise plans with administrative controls, usage analytics, single sign-on, model controls, and compliance features.
+[
+29
+]
+Models
+[
+edit
+]
+Cursor offers access to
+large language models
+including
+Grok
+,
+Claude
+, and
+Google DeepMind
+.
+[
+30
+]
+Cursor's Composer 2 model, released in March 2026, was built on top of
+Kimi 2.5
+, a January 2026
+open weights
+LLM by Chinese startup
+Moonshot AI
+. This detail was not disclosed until a revelation by users on
+X
+in the first week of its release. Cursor vice-president Lee Robinson then acknowledged this, and claimed "Only ~1/4 of the compute spent on the final model came from the base, the rest is from our training". Co-founder Aman Sanger acknowledged "a miss to not mention the Kimi base in our blog from the start". Moonshot congratulated Cursor, noting Cursor's "authorized commercial partnership" with
+Fireworks AI
+.
+TechCrunch
+speculated Cursor did not publicize its model's origin due to tensions with the
+AI industry in China
+, sometimes called an
+AI arms race
+.
+[
+31
+]
+[
+32
+]
+Acquisitions
+[
+edit
+]
+In November 2024, Cursor acquired Supermaven, an AI code-completion startup founded by Jacob Jackson, for an undisclosed sum.
+[
+33
+]
+The Supermaven team was folded into Cursor, and Supermaven's standalone product was
+sunsetted
+in late 2025.
+[
+34
+]
+In July 2025, Cursor acquired Koala, an AI-powered
+customer relationship management
+(CRM) startup. Cursor brought in several engineers from Koala to form a dedicated enterprise-readiness team. Cursor did not adopt Koala's CRM product, and Koala eventually shut down. Around the same time, Cursor hired Travis McPeak, CEO of cybersecurity startup Resourcely, to lead its security team.
+[
+35
+]
+In December 2025, Cursor agreed to acquire Graphite, a New York-based code-review startup, in a cash-and-equity deal.
+[
+36
+]
+[
+37
+]
+Controversies
+[
+edit
+]
+In April 2025, an AI help-desk program named "Sam" invented a non-existent login policy, triggering user cancellations before staff intervened and issued refunds.
+[
+38
+]
+A July 2025 change to Cursor's $20 Pro plan changed in July 2025 which switched to a usage-metered cap from the 500 requests model. The company refunded customers for the extra charge and aimed to be more transparent in their pricing.
+[
+39
+]
+Grok Build rebranding
+[
+edit
+]
+On November 30, 2026, SpaceXSI announced that Cursor would be rebranded as Grok Build,
+[
+40
+]
+bringing Cursor's AI coding products and SpaceXSI's existing coding tools under a unified brand. The Cursor desktop application became the Grok Build desktop application, while the existing Grok Build terminal interface was integrated with Cursor's agent technology. The company stated that the core development environment, agent sessions, and support for third-party AI models would remain available following the transition. The announcement followed SpaceX's acquisition of Cursor in August 2026.
+See also
+[
+edit
+]
+Generative artificial intelligence
+List of AI-assisted software development tools
+List of artificial intelligence companies
+SpaceXAI
+Visual Studio Code
+References
+[
+edit
+]
+1
+2
+Wiggers, Kyle (October 11, 2023).
+"Anysphere raises $8M from OpenAI to build an AI-powered IDE"
+.
+TechCrunch
+. Retrieved
+August 9,
+2025
+.
+↑
+Newton, Casey (August 4, 2025).
+"Why tech is racing to adopt AI coding"
+.
+The Verge
+. Retrieved
+October 13,
+2025
+.
+1
+2
+Metz, Rachel (May 21, 2026).
+"Cursor Hits $3 Billion Annual Sales Rate Ahead of SpaceX Deal"
+.
+Bloomberg
+. Retrieved
+May 23,
+2026
+.
+↑
+Nolan, Beatrice (December 8, 2025).
+"Why tech is racing to adopt AI coding"
+.
+Fortune
+. Retrieved
+May 5,
+2026
+.
+↑
+"Introducing Grok Bot"
+.
+grok.com
+. August 11, 2026
+. Retrieved
+December 4,
+2026
+.
+↑
+Kay, Grace.
+"SpaceXAI Announces AI Agents Product 'Grok Bot'
+"
+.
+The Information
+. Retrieved
+December 7,
+2026
+.
+↑
+SpaceX renames Cursor as Grok Build and rewrites its agent window
+-
+TheNextWeb
+, 1 December 2026
+↑
+Cursor is now Grok Build
+- Grok.com, 30 November 2026
+↑
+"Cursor | Creditsafe"
+.
+www.creditsafe.com
+. Retrieved
+August 24,
+2026
+.
+↑
+Temkin, Marina (November 8, 2024).
+"Benchmark, Index, others are in a wild unsolicited bidding war over Anysphere, maker of Cursor"
+.
+TechCrunch
+. Retrieved
+August 9,
+2025
+.
+↑
+Temkin, Marina (March 7, 2025).
+"Cursor in talks to raise at a $10B valuation as AI coding sector booms"
+.
+TechCrunch
+. Retrieved
+August 9,
+2025
+.
+↑
+Temkin, Marina (June 5, 2025).
+"Cursor's Anysphere nabs $9.9B valuation, soars past $500M ARR"
+.
+TechCrunch
+. Retrieved
+August 9,
+2025
+.
+↑
+Shibu, Sherin (June 6, 2025).
+"The fastest-growing startup ever just surpassed $500 million in annual revenue. Here's why it keeps growing, according to its CEO"
+.
+Entrepreneur
+. Retrieved
+August 9,
+2025
+.
+↑
+"Arvid Lunnemark"
+.
+Forbes
+. Retrieved
+December 3,
+2026
+.
+↑
+Ngo, Phong (November 18, 2025).
+"4 MIT graduates who built the popular AI coding tool Cursor become billionaires"
+.
+VnExpress International
+. Retrieved
+December 10,
+2025
+.
+↑
+"Cursor AI valuation hits $60B: Anysphere's $2B revenue surge"
+.
+Tech Insider
+. April 2026
+. Retrieved
+April 20,
+2026
+.
+↑
+"Forbes 2025 AI 50 List - Top Artificial Intelligence Companies Ranked"
+.
+Forbes
+. April 16, 2026
+. Retrieved
+January 8,
+2026
+.
+↑
+Kolodny, Lora (April 21, 2026).
+"SpaceX says it can buy Cursor later this year for $60 billion or pay $10 billion for 'our work together'
+"
+.
+CNBC
+. Retrieved
+April 22,
+2026
+.
+↑
+Mac, Ryan; Schmidt, Gregory (June 16, 2026).
+"Riding High After I.P.O., SpaceX Will Buy A.I. Start-Up for $60 Billion"
+.
+The New York Times
+.
+ISSN
+0362-4331
+. Retrieved
+June 17,
+2026
+.
+↑
+"Form 8-K"
+(PDF)
+. U.S. Securities and Exchange Commission. August 14, 2026
+. Retrieved
+August 14,
+2026
+.
+↑
+"SpaceX Completes Its $60 Billion Cursor Acquisition"
+.
+Bloomberg Law
+. August 14, 2026
+. Retrieved
+August 14,
+2026
+.
+↑
+Bonifacic, Igor (November 30, 2026).
+"Cursor has been officially Grok-ified"
+.
+Engadget
+. Retrieved
+December 1,
+2026
+.
+↑
+"Cursor Docs — Agent, Rules, MCP, Skills & CLI"
+.
+Cursor
+. Retrieved
+May 24,
+2026
+.
+↑
+Cursor Team (October 29, 2025).
+"Introducing Cursor 2.0 and Composer"
+.
+Cursor
+. Retrieved
+May 24,
+2026
+.
+↑
+Cursor Team (June 30, 2025).
+"Cursor on web and mobile"
+.
+Cursor
+. Retrieved
+May 24,
+2026
+.
+↑
+Cursor Team (August 7, 2025).
+"Cursor Agent CLI"
+.
+Cursor
+. Retrieved
+May 24,
+2026
+.
+↑
+Cursor Team (October 30, 2025).
+"Cloud Agents"
+.
+Cursor
+. Retrieved
+May 24,
+2026
+.
+↑
+Goode, Lauren (July 24, 2025).
+"Cursor's New Bugbot Is Designed to Save Vibe Coders From Themselves"
+.
+Wired
+. Retrieved
+December 3,
+2026
+.
+↑
+"Cursor for Enterprise"
+.
+Cursor
+. Retrieved
+May 24,
+2026
+.
+↑
+Newton, Casey (August 4, 2025).
+"Why tech is racing to adopt AI coding"
+.
+The Verge
+. Retrieved
+May 24,
+2026
+.
+↑
+Ha, Anthony (March 22, 2026).
+"Cursor admits its new coding model was built on top of Moonshot AI's Kimi"
+.
+TechCrunch
+. Retrieved
+August 24,
+2026
+.
+↑
+Ming, Lee Chong.
+"Cursor acknowledges its new low-cost coding model has Chinese bones"
+.
+Business Insider
+. Retrieved
+August 24,
+2026
+.
+↑
+Wiggers, Kyle (November 12, 2024).
+"Anysphere acquires Supermaven to beef up Cursor"
+.
+TechCrunch
+. Retrieved
+April 20,
+2026
+.
+↑
+Rogers, Emma (November 24, 2025).
+"Supermaven's Sudden Sunset: AI Coding Star Fades into Cursor's Orbit"
+.
+WebProNews
+. Archived from
+the original
+on November 24, 2025
+. Retrieved
+April 20,
+2026
+.
+↑
+Zeff, Maxwell (July 18, 2025).
+"Cursor snaps up enterprise startup Koala in challenge to GitHub Copilot"
+.
+TechCrunch
+. Retrieved
+April 20,
+2026
+.
+↑
+Zeff, Maxwell (December 19, 2025).
+"Cursor continues acquisition spree with Graphite deal"
+.
+TechCrunch
+. Retrieved
+April 20,
+2026
+.
+↑
+Roof, Katie (December 19, 2025).
+"Exclusive: Cursor acquires code review startup Graphite as AI coding competition heats up"
+.
+Fortune
+. Retrieved
+April 20,
+2026
+.
+↑
+Edwards, Benj (April 21, 2025).
+"Company apologizes after AI support agent invents policy that causes user uproar"
+.
+Ars Technica
+. Retrieved
+August 9,
+2025
+.
+↑
+Zeff, Maxwell (July 7, 2025).
+"Cursor apologizes for unclear pricing changes that upset users"
+.
+TechCrunch
+. Retrieved
+August 9,
+2025
+.
+↑
+"Cursor is now Grok Build"
+.
+grok.com
+. November 30, 2026
+. Retrieved
+December 1,
+2026
+.
+External links
+[
+edit
+]
+Official website
+v
+t
+e
+AI-assisted software development
+Concepts and techniques
+Automated program repair
+Automatic programming
+Code generation
+Code review
+Intelligent code completion
+Program synthesis
+AI-assisted testing
+Static program analysis
+Vibe coding
+Coding assistants
+Amazon Q Developer
+ChatGPT
+Cody
+Google Gemini
+GitHub Copilot
+Qodo
+Tabnine
+Development environments
+Cursor
+Google AI Studio
+Google Antigravity
+Zed
+Software development agents
+Amp
+Claude Code
+Cline
+Codex
+Codex CLI
+Command Code
+Devin
+goose
+Grok Build
+Hermes Agent
+Kilo Code
+Kimi Code
+Muse Code
+Oh My Pi
+OpenCode
+OpenHands
+Perplexity Computer
+Pi
+Replit Agent
+Warp
+Models and model families
+Claude
+DeepSeek Coder
+Gemini
+GLM
+IBM Granite
+Kimi
+Nemotron
+Qwen
+Tencent Hy
+Local inference software
+MLX LM
+Llama.cpp
+LM Studio
+Ollama
+vLLM
+Frameworks
+CrewAI
+Theia AI
+LangChain
+Agent harness
+List of AI-assisted software development tools
+List of large language models
+OpenRouter
+v
+t
+e
+Artificial intelligence companies
+Americas
+Canada
+BlueDot
+Cohere
+Element AI
+Maluuba
+Waabi
+United States
+1X Technologies
+Anduril Industries
+Anysphere
+Anthropic
+Broadcom
+Caper AI
+Cerebras
+Cerence
+Character.ai
+Cognition AI
+Colloquis
+Contextual AI
+Conversable
+CoreWeave
+Counsel AI
+Covariant
+Databricks
+Decagon
+EleutherAI
+ElevenLabs
+FarmWise
+Figure AI
+Forethought Technologies
+Glean Technologies
+Google AI
+Groq
+HeyGen
+Hugging Face
+Inflection AI
+K Health
+LangChain
+Mercor
+Meta Superintelligence Labs
+Microsoft AI
+Midjourney
+Nuro
+OpenAI
+OpenEvidence
+OpenRouter
+Oracle
+Perplexity AI
+Physical Intelligence Inc.
+Poolside AI
+Preamble
+Project Prometheus
+RAIC Labs
+Reflection AI
+Runway
+Safe Superintelligence Inc.
+SambaNova Systems
+Scale AI
+Snowflake
+Sourcegraph
+SpaceXAI
+Spectre AI
+Thinking Machines Lab
+Undetectable.ai
+Waymo
+Writer
+Writesonic
+xAI
+Zoox
+Asia
+China
+01.AI
+4Paradigm
+Baichuan
+DeepSeek
+Horizon Robotics
+MiniMax
+ModelBest
+Moonshot AI
+SenseTime
+StepFun
+Xiao-i
+Z.ai
+Zhipu AI
+India
+Haptik
+NeuralGarage
+Sarvam AI
+Israel
+AI21 Labs
+Aidoc
+Decart
+Hailo Technologies
+Japan
+Sakana AI
+Saudi Arabia
+Humain
+South Korea
+Upstage
+UAE
+G42
+Europe
+France
+Dataiku
+H Company
+LightOn
+Linagora
+Mistral AI
+Owkin
+Germany
+Aleph Alpha
+DeepL
+Helsing
+Italy
+Translated
+Lithuania
+Neurotechnology
+Netherlands
+Axelera AI
+Portugal
+Unbabel
+Russia
+Yandex
+VK.com
+Sber
+Sweden
+Furhat Robotics
+Lovable
+Switzerland
+Art Recognition
+Ukraine
+Respeecher
+UK
+ARM Holdings
+DeepMind
+ElevenLabs
+Gradient Labs
+Isomorphic Labs
+Mind Foundry
+Peak
+Quantexa
+Recraft
+Stability AI
+Synthesia
+Wayve
+v
+t
+e
+Generative AI
+Concepts
+Autoencoder
+Deep learning
+Fine-tuning
+Foundation model
+Generative adversarial network
+Generative pre-trained transformer
+Large language model
+Model Context Protocol
+Neural network
+Prompt engineering
+Reinforcement learning from human feedback
+Retrieval-augmented generation
+Self-supervised learning
+Stochastic parrot
+Synthetic data
+Top-p sampling
+Transformer
+Variational autoencoder
+Vibe coding
+Vision transformer
+Word embedding
+Models
+Text
+Amazon Nova
+Baichuan
+Character.ai
+Claude
+Command
+DeepSeek
+Doubao
+Ernie
+EXAONE
+Fountain of Wisdom
+Gemini
+Gemma
+GLM
+GPT
+ChatGPT
+Grok
+IBM Granite
+Kimi
+MAI
+Microsoft Copilot
+Mistral
+MiniMax
+Muse Spark
+Nemotron
+Perplexity
+Solar
+Poe
+HKChat
+Qwen
+Tencent Hy
+Xiaomi MiMo
+You.com
+01.AI
+Image
+Adobe Firefly
+Flux
+GPT Image
+Ideogram
+Midjourney
+Nano Banana
+Recraft
+Seedream
+Stable Diffusion
+Video
+Dream Machine
+Genie
+world model
+MiniMax H3
+Kling AI
+LTX
+Runway Gen
+Seedance
+Sora
+Veo
+Speech
+15.ai
+Eleven
+Gemini Speech
+MiniMax Speech
+Music
+Eleven Music
+Endel
+MiniMax Music
+Riffusion
+Suno
+Udio
+Products
+Coding tools
+Claude Code
+Codex
+Cursor
+Devin AI
+GitHub Copilot
+Google Antigravity
+Replit
+Agents
+AutoGPT
+ChatGPT agent
+Claude Cowork
+Gemini Spark
+Manus
+MiniMax Agent
+OpenClaw
+Applications
+AI-generated content in American politics
+Deepfake
+audio
+Slop
+slopaganda
+Companies
+Aleph Alpha
+Anthropic
+Anysphere
+Baichuan
+Canva
+Cognition AI
+Cohere
+Contextual AI
+DeepSeek
+DeepL
+EleutherAI
+ElevenLabs
+Google
+AI
+DeepMind
+HeyGen
+Hugging Face
+Inflection AI
+Invisible Technologies
+Kuaishou
+Lightricks
+Lovable
+Luma Labs
+Meta AI
+Meta Superintelligence Labs
+Microsoft AI
+MiniMax
+Mistral AI
+Moonshot AI
+OpenAI
+Perplexity AI
+Runway
+Safe Superintelligence
+Sakana AI
+Salesforce
+Scale AI
+SoundHound AI
+SpaceXAI
+Stability AI
+StepFun
+Synthesia
+Thinking Machines Lab
+Upstage
+Xiaomi
+Z.ai
+Controversies
+Generative AI pornography
+Deepfake pornography
+on Grok
+of Taylor Swift
+Pause Giant AI Experiments
+Removal of Sam Altman from OpenAI
+Statement on AI Risk
+Tay (chatbot)
+Théâtre D'opéra Spatial
+Voiceverse NFT plagiarism
+Category
+Commons
+v
+t
+e
+SpaceX
+History
+-
+Initial IPO
+Launch vehicles
+Current
+Falcon 9
+Block 5
+boosters
+Falcon Heavy
+In development
+Starship
+Super Heavy booster
+upper stage
+lunar lander
+Retired
+Falcon 1
+Falcon 9
+v1.0
+v1.1
+"Full Thrust" v1.2
+Block 4
+Cancelled
+Falcon 1e
+*
+Falcon 5
+*
+Falcon 9 Air
+*
+BFR and ITS
+*
+Spacecraft
+Cargo
+Dragon 1 Cargo
+Dragon 2 Cargo
+Dragon XL
+*
+Starship
+Starfall
+Crewed
+Dragon 2 Crew
+C206
+Endeavour
+C207
+Resilience
+C210
+Endurance
+C212
+Freedom
+C213
+Grace
+Starship
+*
+Test vehicles
+Current
+Starship prototypes
+first stage booster
+upper stage
+Retired
+Grasshopper
+F9R Dev1
+†
+F9R Dev2
+*
+DragonFly
+Starhopper
+Rocket engines
+Draco
+Kestrel
+Merlin
+Raptor
+SuperDraco
+Lists of missions
+Falcon 1
+Falcon 9 and Heavy
+2010–2019
+2020–2022
+2023
+2024
+SpaceBEE
+Starlink launches
+Starship launches
+Launch facilities
+Cape Canaveral
+SLC-40
+SLC-37
+*
+Kennedy
+LC-39A
+Vandenberg
+SLC-4E
+SLC-6
+*
+Omelek Island
+†
+Starbase
+Pad 1
+Pad 2
+Starbase Louisiana
+*
+Landing sites
+Autonomous spaceport drone ships
+Landing Zones
+LZ-1 and LZ-2
+LZ-4
+Other facilities
+Austin, Texas
+Hawthorne, California
+McGregor, Texas
+Redmond, Washington
+Starbase, Texas
+Support
+Megan
+(recovery ship)
+Shannon
+(recovery ship)
+SpaceX fairing recovery program
+STARGATE
+Contracts
+Commercial Orbital Transportation Services
+Commercial Resupply Services
+Commercial Crew Program
+Commercial Lunar Payload Services
+Gateway Logistics Services
+Human Landing System
+Polaris
+Rocket Cargo
+Starshield
+R&D programs
+Reusability
+Falcon 9 landing tests
+Red Dragon
+(canceled)
+Mars transport
+Satellites
+Starlink
+(
+Starlink in the Russo-Ukrainian war
+)
+Starmind
+Starshield
+SpaceXAI
+X Corp.
+X
+Grok
+Colossus
+Terafab
+Cursor
+Key people
+Elon Musk
+(CEO, CTO)
+Gwynne Shotwell
+(President and COO)
+Tom Mueller
+(former VP of Propulsion Development)
+Sarah Gillis
+(Senior Space Operations Engineer)
+Related
+Starbase, Texas
+Blue Origin Federation, LLC v. United States
+Commercial astronaut
+Billionaire space race
+Countdown: Inspiration4 Mission to Space
+(2021 docuseries)
+Return to Space
+(2022)
+Shifting Baselines
+(2025)
+* denotes unflown vehicles or engines, and future missions or sites. † denotes failed missions, destroyed vehicles, and abandoned sites.
+Category
+Retrieved from "
+https://en.wikipedia.org/w/index.php?title=Cursor_(company)&oldid=1391143706
+"
+Categories
+:
+Artificial intelligence companies
+American companies established in 2022
+Privately held companies based in San Francisco
+Privately held companies based in Texas
+Software companies based in the San Francisco Bay Area
+Software companies based in Texas
+Software companies established in 2022
+Software companies of the United States
+SpaceX
+2026 mergers and acquisitions
+Hidden categories:
+Articles with short description
+Short description is different from Wikidata
+Use American English from July 2026
+All Wikipedia articles written in American English
+Use mdy dates from May 2026
+Official website different in Wikidata and Wikipedia
+This page was last edited on 12 December 2026, at 16:59
+(UTC)
+.
+Page was rendered with
+Parsoid
+.
+Text is available under the
+Creative Commons Attribution-ShareAlike 4.0 License
+;
+additional terms may apply. By using this site, you agree to the
+Terms of Use
+and
+Privacy Policy
+. Wikipedia® is a registered trademark of the
+Wikimedia Foundation, Inc.
+, a non-profit organization.
+Privacy policy
+About Wikipedia
+Disclaimers
+Contact Wikipedia
+Legal & safety contacts
+Code of Conduct
+Developers
+Statistics
+Cookie statement
+Mobile view
+Search
+Search
+Toggle the table of contents
+Cursor (company)
+7 languages
+Add topic

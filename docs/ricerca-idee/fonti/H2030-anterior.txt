@@ -1,0 +1,128 @@
+URL: https://www.anterior.com/
+Scaricata: 2026-12-13 19:28 UTC
+HTTP: 200 text/html 
+---
+AI for health plans, TPAs and delegated entities | Anterior
+Watch 15 healthcare leaders set out a new vision for health plans
+Watch 15 leaders' new vision
+Programs
+Technology
+Insights
+Careers
+Speak to Team
+Menu
+Close
+Programs
+Triage
+Flow
+Relay
+Steward
+Technology
+Insights
+Careers
+Speak to Team
+Healthier finances, happier members.
+Anterior builds and deploys clinical Al that works on behalf of health plans, TPAs and delegated entities, lowering medical and operating costs while improving member outcomes and provider satisfaction.
+Explore Programs
+Watch the film
+MedWatch tripled clinician productivity
+across UM, CM and PI workflows, with a
+92% satisfaction rate and 97% clinical accuracy.
+Play
+Our programs make AI work for payers and their delegated partners
+Prioritize AI initiatives that reduce OpEx and MedEx
+Explore Triage
+Quickly unlock clinician productivity and increase satisfaction
+Explore Flow
+Automate workflows like prior authorization end to end
+Explore Relay
+Eliminate silos between departments like CM, UM, PI and Risk
+Explore Steward
+Across a range of plan functions
+Utilization Management
+Automated approvals and faster reviews
+Automate more approvals without sacrificing accuracy, and accelerate reviews that still need a clinician.
+HEDIS
+Scale gap closure, not headcount
+Close more care gaps to lift Star Ratings and revenue, improve member outcomes, and scale quality without scaling the team.
+Payment Integrity
+Claims payments accurate every time
+Review claims against the chart and contract, and ensure payments are accurate and on time.
+Risk Adjustment
+Review risk in real-time
+See the true accuracy of your population's acuity and surface suspected HCCs and over or under coded diagnoses as charts arrive, each cited back to the source.
+Policy Management
+Understand policy impact at scale
+Digitize policies and see how their criteria apply across your population, creating a consistent foundation for every review.
+Appeals and Grievances
+Keep every case moving on time
+Automate intake and classification, assemble IRO packages, speed up reviews, generate compliant determination letters, and track deadlines through resolution.
+Powered by Florence
+Capable
+,
+trustworthy
+and
+integrated
+AI
+Capable, trustworthy and integrated AI
+Florence is our AI system designed specifically for performing highly regulated and complex work in health plan environments.
+01
+Capable
+Proven across the breadth of plan workflows
+Built on frontier models that can reason and work across modalities — charts, faxes, structured feeds, and policy text — so Florence handles clinical and administrative work across utilization management, case management, HEDIS, risk adjustment, and payment integrity.
+Captures organizational knowledge
+Florence encodes how your plan actually decides: tacit knowledge, accepted evidence, and organizational interpretations of policy and thresholds. Those standards stay version-controlled and reusable, so every workflow reflects the way your organization works.
+Evaluation and feedback built in
+Synthetic data and large-scale evaluation catch issues before deploy. In production, feedback from LLM checks and human review flows back into the system so Florence keeps improving with every case.
+02
+trustworthy
+Complete traceability of reasoning
+Each outcome includes the reasoning and supporting evidence behind it — relevant record findings and the specific policy criteria applied — so any result can be reviewed and substantiated on demand.
+Immutable decision ledger
+Every action, from record access through final outcome, is written to an immutable ledger of events. That record keeps all activity auditable for appeals, regulatory review, and internal quality assurance.
+Compliant by construction
+Built to HIPAA, SOC 2, NCQA/URAC, and applicable federal and state AI and interoperability requirements. Work completes automatically only where criteria are clearly met; otherwise Florence escalates to a qualified human with a sourced evidence packet.
+03
+integrated
+Ingests data in its existing form
+Florence uses FHIR internally and normalises inbound data on ingestion, so plans keep current formats and channels. Supported inputs include X12 EDI, HL7 v2, C-CDA, NCPDP, SFTP extracts, proprietary feeds, and unstructured PDFs, faxes, and scans.
+Standard and bespoke integration paths
+Documented SDKs and APIs expose Anterior's production capabilities directly for common plan systems, with clear contracts for production traffic. Bespoke integration remains available wherever a plan's architecture requires a custom path.
+Flexible deployment
+Interface components can run standalone or embedded in existing plan systems. Florence operates as autonomous background agents or under human-in-the-loop review, fitting the plan's operating model rather than reshaping it.
+The latest
+insights
+Insights
+from Anterior
+Building policy-adherent agents: Symbolic Reasoning Graphs
+Anuj Iravane and Vitali Avagyan
+Anterior partners with Stellarus
+Anterior
+Building the new backend
+Saul Howard
+Anterior adds former Blue Cross and Blue Shield of Minnesota CEO Craig Samitt, MD, to advisory board
+Anterior
+Programs
+Triage
+Flow
+Relay
+Steward
+Technology
+Florence
+Company
+Careers
+Brand
+Insights
+Privacy
+Assurance
+Trust Center
+SOC II
+HIPAA
+HITRUST e1
+Follow
+LinkedIn
+X (Twitter)
+YouTube
+Built in New York City
+© 2023 - Present
+Learn More

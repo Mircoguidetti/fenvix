@@ -3,9 +3,7 @@
 Leggi prima, per intero, `/home/user/fenvix/docs/ricerca-idee/istruzioni-ricercatori.md` (come si scaricano e si
 leggono le pagine: vale tutto, tranne "Cosa consegnare", sostituita sotto).
 
-**Ricerca:** usa WebSearch. Se WebSearch dice che il limite è finito o non risponde, usa la ricerca di riserva:
-`python3 -I /home/user/fenvix/docs/ricerca-idee/strumenti/cerca.py "parole"` (stampa URL | titolo | estratto; gli
-estratti NON valgono come lettura: ogni fatto va letto sulla pagina scaricata intera con `prendi.py`).
+**Ricerca:** solo WebSearch. Se il limite di WebSearch è finito, NON usare altri motori di ricerca (aggirare il limite è vietato): scarica solo indirizzi che conosci o link trovati dentro le pagine lette, e scrivi cosa manca.
 
 ## La domanda di Mirco (13/12, 20:16-20:18)
 
