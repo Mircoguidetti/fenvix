@@ -103,7 +103,7 @@ Le righe P sono il minimo (P1-P8: tutto quello che la pagina di ScaleOps del 26/
   di un container che ha lo swap di Kubernetes acceso (LimitedSwap), a meno di riavviarlo (documentazione ufficiale
   `resize-container-resources.md`, "Swap"; codice `pkg/kubelet/allocation/handlers.go`,
   `disallowResizeForSwappableContainers`). Il controllo guarda il **modo di swap del kubelet**, non lo swap usato.
-  Quindi sui nodi delle sandbox il kubelet gira con `failSwapOn: false` e `swapBehavior: NoSwap`: il kubelet scrive
+  Quindi sui nodi delle sandbox il kubelet gira con `failSwapOn: false` e `memorySwap.swapBehavior: NoSwap`: il kubelet scrive
   `memory.swap.max = 0` nel container solo quando lo crea o lo aggiorna (`kuberuntime_container_linux.go`,
   `ConfigureNoSwap`), e il ridimensionamento è ammesso. fenvixd gestisce lo swap da solo:
   - **dormi**: richiesta abbassata dal controller → il kubelet riscrive `memory.swap.max = 0` → fenvixd scrive il
@@ -537,7 +537,7 @@ spostamento con checkpoint (v1.1); mappa delle dipendenze con eBPF (v1.1).
 |--------|---------|-----|------|--------|----------|
 | CEO Review | `/plan-ceo-review` | Scope & strategy | 2 | ISSUES OPEN | 6 proposals, 5 accepted, 1 deferred (giro 2; giro 1: 6, 4, 1) |
 | Outside Review | Claude subagent tipo Plan (native fallback, sessione principale) | Independent 2nd opinion | 1 | issues_found | 12 findings (native); 12 resolved; 0 unresolved. Giro 2: unavailable, fork senza subagenti; no completed external review |
-| Eng Review | `/plan-eng-review` | Architecture & tests (required) | 0 | — | da fare prima del codice |
+| Eng Review | `/plan-eng-review` | Architecture & tests (required) | 1 | ISSUES OPEN | giro 1 in `fenvixd-v1-eng-review.md`: 10 rilievi (1 critico di progetto, accettato), piano di costruzione delle parti gratis; revisore esterno da lanciare |
 | Design Review | `/plan-design-review` | UI/UX gaps | 0 | — | nessuna interfaccia |
 | DX Review | `/plan-devex-review` | Developer experience gaps | 0 | — | — |
 
