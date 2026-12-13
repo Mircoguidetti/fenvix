@@ -3,10 +3,11 @@
 ## Cosa ha verificato / cosa NON ha verificato
 
 **Verificato:**
-- Cosa dichiarano ScaleOps, Cast AI, le piattaforme di sandbox e i grandi cloud sulla RAM delle microVM: pagine lette con uno strumento che riassume.
+- Cosa dichiarano ScaleOps, Cast AI, le piattaforme di sandbox e i grandi cloud sulla RAM delle microVM: pagine lette.
 - I "mattoni" gratis (balloon, free page reporting, swap dell'host) dalla documentazione di Firecracker, Cloud Hypervisor, Kata.
 
 **NON verificato (o non trattato):**
+- Le citazioni vengono dal riassunto di uno strumento, non dal testo originale delle pagine.
 - Nessuna prova su una microVM: questa macchina non ha `/dev/kvm`.
 - Se ScaleOps può mandare in swap una VM intera dall'esterno; se su Nitro il limite è la CPU e non la RAM: deduzioni.
 - I numeri dei venditori; per Northflank, Beam e Namespace ho letto solo una pagina ciascuno (sotto la tabella).
@@ -70,7 +71,7 @@ container, dove i programmi si vedono uno per uno. Nelle microVM va rifatto, ma 
   dichiarava le hugepage nel 2024; se sono hugetlbfs lo swap dall'esterno non va, se sono THP sì ma con rallentamento
   (`microvm-fenvixd.md`, ostacolo 2) [non verificato quale usi oggi].
 - Rispetto a noi indovina chi è fermo dal comportamento; noi usiamo i segnali dell'agente, che probabilmente
-  richiedono il controllo del codice dell'agente (`rischio-ai-rifare-software.md`, riga 79, deduzione mia).
+  richiedono il controllo del codice dell'agente (`rischio-ai-rifare-software.md`, riga 80, deduzione mia).
 
 **Cast AI** [fonte: documentazione Container Live Migration]:
 - Sposta i container accesi da un server all'altro senza riavviarli (CRIU), per riempire meglio i server.
@@ -137,7 +138,7 @@ Ambar (Meta, 5,9 volte più agenti), TideSand (open source, solo container). Det
 
 1. **Il problema è riconosciuto dai grandi**: Google (ACE, Substrate, GKE), AWS (AgentCore), ScaleOps, E2B, Meta,
    DeepSeek ci lavorano. Che qualcuno **paghi un terzo** per questo è dimostrato poco: ACE è un annuncio, ScaleOps
-   dice di vendere a clienti che pagano ma da soli 17 giorni (`rischio-ai-rifare-software.md`, riga 89), il resto è
+   dice di vendere a clienti che pagano ma da soli 17 giorni (`rischio-ai-rifare-software.md`, riga 90), il resto è
    ricerca o uso interno [non verificato quanti paghino].
 2. **Il concorrente principale è la pausa della sandbox intera.** Con le attese del modello di 5-30 s
    (`piattaforme.md`, riga 21) chi va in pausa presto e riprende in fretta (Blaxel, Substrate, ACE) ne prende già una
@@ -156,7 +157,7 @@ Ambar (Meta, 5,9 volte più agenti), TideSand (open source, solo container). Det
    **Una cosa da imparare da ACE:** il segnale "dormi" lo dà **la sandbox stessa** ("the sandbox signals that no
    active commands or background tasks are in flight"), non il codice dell'agente. Un segnale preso dal lato della
    piattaforma (i comandi in corso dentro la sandbox) non richiede di toccare il codice dell'agente: potrebbe superare
-   il rischio 2c (`rischio-ai-rifare-software.md`, riga 79), proprio per le piattaforme che ospitano agenti di altri.
+   il rischio 2c (`rischio-ai-rifare-software.md`, riga 80), proprio per le piattaforme che ospitano agenti di altri.
    **Non è un'idea nuova:** è già in `tabella-di-marcia-revisione-ceo.md` (riga 24, "capire l'attesa dal traffico"),
    TideSand la fa con un proxy davanti al modello (`agenti-dopo-prova1.md`, riga 77), ed è **già nel piano v1** come
    sorgente (2), "traffico verso la sandbox" (`fenvixd-v1-piano.md`, riga 88). ACE conferma la scelta del piano
@@ -180,7 +181,7 @@ Ambar (Meta, 5,9 volte più agenti), TideSand (open source, solo container). Det
 
 Nessun passo nuovo da questo memo: la prova sulle microVM è già pianificata in `fenvixd-v1-piano.md` (T5: strada A
 su Kata su un nodo GKE con virtualizzazione annidata, 85-203 $ + IVA; T7: Firecracker su server Hetzner AX42 con KVM,
-129-165 € + IVA). Entrambe le spese aspettano il sì di Mirco al piano.
+129-182 € + IVA, più 60-100 € + IVA per la macchina di T6 e T8). Entrambe le spese aspettano il sì di Mirco al piano.
 
 ## Fonti
 

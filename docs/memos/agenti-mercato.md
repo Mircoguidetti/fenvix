@@ -3,7 +3,7 @@
 ## Cosa ha verificato / cosa NON ha verificato
 
 **Verificato:**
-- Il problema esiste: paper (Ambar, TideSand, AWS) e pagine di Vercel, Lovable e Cursor rilette sulla pagina (sezioni 1 e 6); DSec e i prezzi di Modal letti ma non riletti.
+- Il problema esiste: paper (Ambar, TideSand, AWS) e pagine di Vercel, Lovable e Cursor rilette sulla pagina (sezioni 1 e 6).
 - Chi paga la RAM riservata non risparmia: confermato dal secondo revisore su Vercel, Daytona, Cloudflare, Blaxel (sezione 9).
 - Il tetto di mercato: calcolato da due programmi (`docs/mercato/calcolo/`, Python e awk).
 
@@ -11,7 +11,9 @@
 - **Se i clienti della sezione 5 liberano già la RAM in casa:** il verdetto per cliente si basa su pagine pubbliche, non su chi lo fa davvero dentro (vedi `clienti-con-nomi.md` per i nomi controllati uno per uno).
 - I ricavi delle piattaforme (Modal, E2B, Daytona) e quindi il tetto di 1-20 M$: numeri dichiarati dalle aziende o da terzi.
 - La parte liberabile "in più" del 40%: ipotesi, da misurare (soglia 37% nel KILL/CONTINUE).
-- Che qualcuno paghi un fornitore esterno per questo componente: non trovata nessuna prova pubblica; poi trovata ScaleOps (sezione 9).
+- DSec e i prezzi di Modal: letti ma non riletti sulla pagina.
+- Che qualcuno paghi per la funzione agenti in particolare: ScaleOps la presenta dal 26/11/2026 (sezione 9), ma che i suoi clienti paghino proprio questa funzione non è verificato.
+- "Almeno 8 piattaforme mettono in pausa" ("La risposta", punto 2): conteggio senza fonte accanto nel punto, non riletto pagina per pagina. "Margini 30-60%" (sezione 2): stima di terzi [terzi].
 - Il segmento "ambienti di sviluppo aziendali" e i browser per agenti: non verificati.
 - Il memo è del 12/12 e parla del metodo di allora (spegnere i programmi ricostruibili), poi superato.
 

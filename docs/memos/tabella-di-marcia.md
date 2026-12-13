@@ -44,7 +44,7 @@ propri. Pilot a prezzo fisso, poi percentuale del risparmio verificato.
 | T1-T5 | fenvixd v1 in Go: demone sul nodo, chi è fermo senza codice + segnali, controller che abbassa la memoria riservata, posizionamento dei picchi, guasti legati alle risorse, chart Helm, misure M1-M8 (anche contro un'imitazione di ScaleOps), prova delle microVM su Kata (M7a) su GKE. **Spesa per T5: cluster GKE con un nodo n2 per le microVM, 85-203 $ + IVA** | dopo il sì al piano | **6,5-10,5 settimane** con due macchine, Demo compresa; si rifà dopo T0 |
 | Pilot | primo cliente su Kubernetes, in sola lettura e poi attivo; risparmio in nodi-ora | dopo T5 | da decidere con Mirco |
 | T6 | v1.1: gVisor | dopo il pilot o in parallelo | 1-2 settimane |
-| T7 | **v2: microVM** (Firecracker, Kata, Cloud Hypervisor): strada A dall'host, B dentro l'ospite, C pausa guidata. La prima prova (M7a) è già dentro T5, su GKE con virtualizzazione annidata. Per il prodotto: server dedicato Hetzner con KVM, 129-165 € + IVA | obiettivo | 3-5 settimane |
+| T7 | **v2: microVM** (Firecracker, Kata, Cloud Hypervisor): strada A dall'host, B dentro l'ospite, C pausa guidata. La prima prova (M7a) è già dentro T5, su GKE con virtualizzazione annidata. Per il prodotto: server dedicato Hetzner con KVM, 129-182 € + IVA; T6 e T8 in parallelo su una seconda macchina, 60-100 € + IVA | obiettivo | 3-5 settimane |
 | T8 | v1.1: scelta automatica tra swap, congelamento e pausa per attesa prevista | dopo M3 | 1-2 settimane |
 | Demo | sandbox per nodo con e senza fenvixd, risparmio in dollari, ripetibile in 10 minuti | con T5 | 1-2 settimane |
 | Investitori | dopo la demo; decide Mirco | | |
@@ -72,6 +72,12 @@ propri. Pilot a prezzo fisso, poi percentuale del risparmio verificato.
 1. Sì al piano v1 (dopo il secondo giro del revisore esterno e la `plan-eng-review`).
 2. Sì alla spesa di T0-T5: due server Hetzner fino al pilot, 259-418 € + IVA.
 3. Sì alla spesa di T5: cluster GKE con un nodo per le microVM, 85-203 $ + IVA per 1-2 settimane.
-4. Sì alla spesa di T7: server dedicato con KVM, 129-165 € + IVA.
-   Totale delle macchine fino al prodotto finito: 388-583 € più 85-203 $, IVA esclusa (`lab/exp16-costo-cluster`).
+4. Sì alla spesa di T7: server dedicato con KVM, 129-182 € + IVA, più 60-100 € + IVA per la macchina di T6 e T8.
+   Totale delle macchine fino al prodotto finito: 447-700 € più 85-203 $, IVA esclusa (`lab/exp16-costo-cluster`).
 5. Più avanti: eventuale prova gratuita di ScaleOps per misurarlo davvero.
+
+## Giri di revisione
+
+Questa tabella riprende i numeri del piano v1 (`fenvixd-v1-piano.md`, sezione "Giri di revisione"): giri 1-3 del
+revisore esterno, l'ultimo pulito (zero critici, zero alti). Dopo il giro 3 sono cambiate le spese (447-700 € più
+85-203 $): serve il giro 4 di rilettura prima di dire finito.

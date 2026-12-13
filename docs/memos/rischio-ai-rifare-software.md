@@ -11,6 +11,7 @@
 - I requisiti di Google Agent Substrate (gVisor o microVM) e il suo "10x" di densità: da verificare.
 - Molti rischi in tabella sono deduzioni (segnate): durata della startup, "non fare niente", fiducia nel risparmio misurato, concentrazione degli agenti grandi.
 - Quanto vale il nostro vantaggio contro una versione fatta in casa: lo misura la prova 14, in corso.
+- **Il "28 contro 19" (1,47 volte) usato come unico dato (sezioni 2-5) è il giro 1 della prova 6, superato dopo 6 errori critici nel banco** (`lab/exp14-fatta-in-casa/PIANO.md`, riga 15). L'argomento principale del memo aspetta il giro 2: lo stato della prova 6 si legge solo in `lab/exp9-densita-vera/RISULTATI.md` (oggi mostra ancora il giro 1, superato; il giro 2 lo aggiorna il thread della prova 6).
 
 Domanda di Mirco (13/12, dopo una discussione con un amico): i software "a mese" stanno sparendo perché le aziende
 se li fanno con Claude. Vale anche per noi? Mirco ha chiesto di non fermarsi a quello che dice l'amico ("se cerchi

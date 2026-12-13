@@ -45,5 +45,14 @@
   "ccx23": "lab/exp11-costo-macchina/dati.json",
   "ax42": "https://www.hetzner.com/dedicated-rootserver/ax42 (99 €/mese, 0,1586 €/h, attivazione 49 €, nessuna durata minima; server dedicato, la CPU ha la virtualizzazione hardware per KVM)"
  },
- "letto": "2026-12-13"
+ "letto": "2026-12-13",
+ "settimane_t6_t8": [
+  3,
+  5
+ ],
+ "hetzner_ccx23_t6_t8": {
+  "macchine": 1,
+  "_nota": "seconda sessione di Claude per T6 (gVisor) e T8 in parallelo a T7: stessa CCX23"
+ },
+ "_modello_tetto": "Hetzner applica il tetto per mese di calendario. Non sappiamo in che giorno si parte: si calcola la partenza migliore e la peggiore (ore prima della fine del mese da 0 a 729, mese = 730 ore)."
 }

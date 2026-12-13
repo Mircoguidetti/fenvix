@@ -1,6 +1,9 @@
 A 1 sett.: credito libero 84.57 $, credito gia usato 101.37 $
 A 2 sett.: credito libero 169.13 $, credito gia usato 202.73 $
-B 6.5 sett.: 258.77 EUR
-B 10.5 sett.: 418.01 EUR
-C 3 sett.: 128.93 EUR
-C 5 sett.: 165.29 EUR
+B 1092 ore: 258.77 / 258.77 EUR
+B 1764 ore: 418.01 / 418.01 EUR
+C 504 ore: 128.93 / 128.93 EUR
+C 840 ore: 165.45 / 182.22 EUR
+D 504 ore: 59.72 / 59.72 EUR
+D 840 ore: 99.53 / 99.53 EUR
+Totale B+C+D: 447.42-699.77 EUR

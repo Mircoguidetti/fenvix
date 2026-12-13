@@ -10,6 +10,7 @@
 - Le funzioni sono **dichiarate** da ScaleOps: il prodotto non è stato provato (la prova gratuita richiede un account, quindi il sì di Mirco).
 - cgroup v2 in ScaleOps, prezzi e piani: deduzioni o sito di terzi.
 - Se un cliente con ScaleOps comprerebbe anche noi.
+- Le citazioni vengono dal riassunto di uno strumento, non dal testo originale delle pagine.
 
 Domanda di Mirko del 13/12: "cosa fa ScaleOps che fa di più di noi? Cosa facciamo noi in meno di loro?"
 
@@ -39,7 +40,7 @@ usarla vuol dire creare un account, quindi serve un sì di Mirko.
    **superato** dopo una revisione con 6 errori critici (`lab/exp14-fatta-in-casa/PIANO.md`, riga 15); il giro 2 è in
    corso. **Contro il prodotto vero di ScaleOps non l'abbiamo misurato.** E i segnali li ha solo chi controlla il
    codice dell'agente: una piattaforma che ospita agenti di altri deve indovinare dal comportamento, come ScaleOps
-   (`rischio-ai-rifare-software.md`, riga 79, deduzione).
+   (`rischio-ai-rifare-software.md`, riga 80, deduzione).
 4. Sui ricavi: quanto fattura ScaleOps non è pubblico. Quello che è pubblico sono i 130 milioni $ della Series C (30/03/2026; il totale raccolto non l'ho trovato) e i clienti
    nominati da TechCrunch (`docs/mercato/ricerca/disponibilita_pagare.md`, riga 93). "Fanno milioni" è probabile
    [deduzione mia] ma non è un dato.
@@ -50,7 +51,7 @@ usarla vuol dire creare un account, quindi serve un sì di Mirko.
 |---|---|---|---|
 | **Agenti fermi: swap della memoria** | Sì, pubblica dal 17/11/2026 (SiliconANGLE), blog del 26/11; serve eBPF; **solo EKS con Karpenter** per ora | Sì, nel prototipo: swap a pezzi + svuotamento della cache (`lab/exp9-densita-vera/script/fenvixd.py`) | No, ma il nostro è un prototipo in Python, solo cgroup v1 e Docker |
 | **Abbassare la memoria riservata** (il risparmio in soldi) | Sì: "lowers the workload's memory request" | No. Nel piano v1, riga P3 (`fenvixd-v1-piano.md`) | **Sì, il più importante** |
-| **Capire quando l'agente è fermo** | Dal comportamento: "learns each agentic workload's idle and burst pattern" | Solo con i segnali dell'agente: aggancio SDK di Claude scritto (`lab/exp12-aggancio-sdk`); dal comportamento **niente** (nel piano v1, riga P4, non costruito); sveglia dallo stream del modello non costruita (riga O2) | **Sì** per chi ospita agenti di altri (non può mettere l'aggancio: `rischio-ai-rifare-software.md`, riga 79); i segnali sono il nostro di più solo dove il cliente controlla l'agente |
+| **Capire quando l'agente è fermo** | Dal comportamento: "learns each agentic workload's idle and burst pattern" | Solo con i segnali dell'agente: aggancio SDK di Claude scritto (`lab/exp12-aggancio-sdk`); dal comportamento **niente** (nel piano v1, riga P4, non costruito); sveglia dallo stream del modello non costruita (riga O2) | **Sì** per chi ospita agenti di altri (non può mettere l'aggancio: `rischio-ai-rifare-software.md`, riga 80); i segnali sono il nostro di più solo dove il cliente controlla l'agente |
 | **Picchi degli agenti** (bursts) | Sì: mette gli agenti su server scelti con margine, politica "Spiky"; qualsiasi Kubernetes | No | Sì |
 | Strumenti AI propri ("AI SRE Agent", "ScaleOps MCP") | Sì, nel menu del sito; nessuna descrizione | No | Sì (non sappiamo cosa fanno) |
 | **Guasti degli agenti** (Agentic Reliability) | Sì: impara da quali server MCP e strumenti dipende l'agente e dà più risorse a chi è rimasto corto | No | Sì |

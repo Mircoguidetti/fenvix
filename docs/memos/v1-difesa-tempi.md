@@ -82,15 +82,16 @@ gratis):
 | T4b `kubectl fenvix stima` | 0,5 | usa la modalità osserva di T3, quindi dopo T3 |
 | T5 misure finali su due cluster, prima prova microVM | 1-2 | in parallelo la Demo (1-2) |
 | **Fino al pilot** | **6,5-10,5** | |
-| T7 microVM da prodotto | 3-5 | T6 (gVisor) e T8 (scelta automatica) in parallelo sulla seconda macchina |
+| T7 microVM da prodotto | 3-5 | T6 (gVisor) e T8 (scelta automatica) in parallelo su una seconda macchina (costo D in `lab/exp16-costo-cluster`) |
 | **Fino al prodotto finito** | **9,5-15,5** | |
 
 La stima si rifà dopo T0, quando sapremo cosa fa davvero un nodo vero. Costi, IVA esclusa
 (`lab/exp16-costo-cluster`, calcolati in due modi):
 - due server Hetzner fino al pilot: 259-418 €;
 - cluster GKE di T5, con il nodo per le microVM e i dischi: 85-203 $;
-- server dedicato con KVM per T7: 129-165 €;
-- **totale fino al prodotto finito: 388-583 € più 85-203 $.**
+- server dedicato con KVM per T7: 129-182 € (il tetto mensile di Hetzner è per mese di calendario);
+- seconda macchina per T6 e T8 in parallelo a T7: 60-100 €;
+- **totale fino al prodotto finito: 447-700 € più 85-203 $.**
 
 Sono spese: serve il sì di Mirco.
 
@@ -178,6 +179,7 @@ parallelo. Penso che i pilot accorcino la stima della sezione 2, perché dicono 
   rami; calcolo della stima mostrato con le dipendenze; il team in casa ha meno da
   provare di noi; ScaleOps come segnale debole; data del numero di Cast AI; dove gira il giro 2; ritiro esplicito
   del "pilot dopo T5"; demo segnata come prevista. Fonti web confermate dal revisore.
+- *Storia (i numeri di questi due giri sono superati dai giri successivi).*
 - **Revisore esterno, giro 2** (nuova istanza, solo file e domanda): risposta di fondo giusta, 10 rilievi (1 alto).
   Applicati tutti: le "6 ore" erano il giro 1 sbagliato, ora il ciclo valido (18 ore o più); T1 con la sua durata
   (1,5-2,5 settimane) e stima rifatta da un programma in due modi (`lab/exp15-tempi/stima.py`): 6-10 settimane al
@@ -201,3 +203,14 @@ parallelo. Penso che i pilot accorcino la stima della sezione 2, perché dicono 
 - Sì di Mirco alle due macchine in parallelo (spesa, caso 1)
 - Sì di Mirco a misurare Google Agent Substrate sul banco (lavoro nuovo, caso 5)
 - A chi proporre i primi pilot (cliente, caso 3)
+
+## Giri di revisione (metodo di CLAUDE.md del 13/12: finito solo con un giro pulito, zero critici e zero alti)
+
+| Giro | Chi | Critici | Alti | Medi | Bassi | Esito |
+|---|---|---|---|---|---|---|
+| 1 | plan-ceo-review + revisore esterno | 0 | 4 | 5 | 1 | corretti tutti |
+| 2 | revisore esterno nuovo | 0 | 1 | 5 | 4 | corretti tutti |
+| 3 | revisori esterni del piano v1 (che leggono anche questo memo) | 0 | 0 | 2 | 1 | intestazione 6-10; T6 e T8 con il loro costo; storia segnata. **Pulito** |
+
+Le correzioni dopo il giro 3 cambiano i costi (447-700 € invece di 388-583 €): per il metodo serve un giro 4 di
+rilettura, lanciato dalla sessione principale.
