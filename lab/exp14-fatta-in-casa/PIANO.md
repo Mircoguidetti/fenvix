@@ -211,6 +211,56 @@ Totale: circa un giorno e mezzo. La misura parte dopo la costruzione, quindi pro
 - `controlla_protocollo.py` provato su fenvixd: con l'adattatore passa; senza, il modo H non esiste e il controllo lo trova (NON PASSA), come deve.
 - `osserva.py` provato: registra le aperture di file del repo.
 
+## Revisione del codice: gstack `review` completa (13/12), decisioni di Claude da rivedere
+Skill `review` in modalità "full review" con `--all-specialists`:
+- 10 specialisti: security, testing, performance, api-contract, state-machines, maintainability, simplification, data-migration, design, cross-cutting;
+- audit dei casi limite con un subagente;
+- revisore esterno: un'altra istanza di Claude (Codex non è installato) che ha ricevuto solo i file e la domanda.
+
+Rilievi principali, tutti verificati sul codice e accolti:
+1. **CRITICO, trovato da 5 revisori su 7:** la partenza dell'integrità si leggeva al primo campione, dopo l'avvio del demone. Un demone che cambiava valori all'avvio non veniva visto. Ora si legge prima di avviare il demone e si confronta ogni 0,5 s e alla fine. I valori cambiati si rimettono a fine punto. `esegui_h.py` confronta poi la partenza di ogni punto con quella del primo: se la macchina è cambiata, si ferma.
+   - **Prova negativa:** un demone "imbroglione" che dopo 5 s porta la swappiness del padre a 100 viene scoperto (141 cambi registrati) e il valore viene rimesso a 60 (`dati/fumo/neg_H2.json`).
+   - S, con i suoi processi figli, non dà falsi allarmi (`dati/fumo/fumo2_S3.json`, 0 cambi).
+2. **CRITICO:** la ripetizione del miglior H era fuori dal `try`: una squalifica lì faceva cadere tutta la griglia. Corretto.
+3. **Alto:** un demone che muore o si blocca fermava tutta la misura. Ora:
+   - tutte le connessioni hanno un timeout di 120 s;
+   - un `riassunto` o una `sveglia` falliti contano come errore (il punto "non regge");
+   - un banco ucciso dal timeout con H vale "non regge" e si scrive;
+   - una funzione `main` esterna pulisce sempre: scongela, chiude il demone e i suoi figli, toglie i container.
+4. **Alto:** una sandbox lasciata congelata impediva di togliere i container. Ora si scongela tutto prima di toglierli, e si controlla che non resti nessun container.
+5. **Alto:** il nome del padre era diverso tra il banco di prova (`sandbox`) e quello di misura (`fenvix`). Ora è `sandbox` in tutti e due.
+6. **Alto, fughe fuori dal repo:**
+   - `.git` non era osservata;
+   - risultati di prova con le chiavi di S, copie di file del progetto e cartelle di lavoro restavano in `/home/user` e `/tmp`.
+
+   Correzioni:
+   - l'osservatore ora guarda anche `.git` e si ferma se un watch fallisce o se perde eventi;
+   - i file di prova sono nel repo (`dati/fumo/`);
+   - le altre tracce sono spostate in `/var/tmp/riservato`, osservata anche lei. Non ho cancellato niente;
+   - tolti i cgroup `fenvix` e il tag `exp3app:1`.
+7. **Medio:**
+   - controllo della versione per condizione;
+   - controlli della macchina confrontati con l'atteso, con il punto vicino rifatto;
+   - S che non regge più al suo massimo: si cerca il massimo qui;
+   - hash del demone su tutta la sua cartella (sorgenti Go comprese), con percorso assoluto obbligatorio;
+   - integrità estesa a più campi del padre, ai contatori di `drop_caches` e ai cgroup dei processi (sandbox e figli del demone);
+   - il modo `nulla` ora è verificato davvero: niente congelamento, swap o svuotamento su una "sandbox" da 64 MiB;
+   - `sveglia` controllata;
+   - nel banco di prova: lucchetto `flock`, registro delle prove (`/var/lib/banco_di_prova_registro.txt`), `SEME` obbligatorio, ricerca delle parole proibite senza distinguere maiuscole, anche in `sessioni.json`;
+   - non si riscrivono più i `.pyc` della prova 6 (erano finiti in un commit e sono stati ripristinati).
+8. **Calcolo dell'esito scritto prima della misura**, in due modi indipendenti:
+   - `analisi_h.py` (Python);
+   - `analisi_h2.sh` (jq e awk).
+
+   Provati su dati finti: il secondo calcolo ha trovato un errore nel proprio codice (`//` di jq tratta `false` come assente). Dopo la correzione i due calcoli danno gli stessi numeri.
+
+Non accolto, con il motivo:
+- watch di tutto il disco: le tracce sono raccolte in cartelle osservate;
+- la cartella `/home/user/exp3` dello swap: il nome resta, perché spostare lo swap acceso è un cambio di swap in più; il banco di prova usa `/var/swapfile16`;
+- la cartella dei risultati di Claude Code (`/root/.claude/projects`, `/tmp/claude-tool-results`): la scrive anche il costruttore stesso. La osservo e ogni apertura di un file che non ha scritto lui va spiegata.
+
+Rilievi minori accolti: `shlex` non usato tolto, `QUI` morto tolto.
+
 ## Revisione del piano: gstack `plan-eng-review` (13/12), decisioni di Claude da rivedere
 Il report è questo file. Non c'è un design doc: l'offerta di `office-hours` è saltata perché il passo era già approvato da Mirco (deciso da Claude).
 

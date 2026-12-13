@@ -23,26 +23,32 @@ P6 = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "
 sys.path.insert(0, P6)
 from fenvixd import Cliente  # noqa: E402
 from regola import errori  # noqa: E402
-import shlex  # noqa: E402
+import shlex, socket  # noqa: E402
+socket.setdefaulttimeout(120)  # un demone che si blocca non deve bloccare il banco (vale anche per Cliente)
 
 COND, K, COMP, DURATA, OUT = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), float(sys.argv[4]), sys.argv[5]
 L_MIB = int(sys.argv[6]) if len(sys.argv) > 6 else 3072
 SWAPPINESS = sys.argv[7] if len(sys.argv) > 7 else "60"
 IMG, PORTA0, SWAPFILE = "exp3app:1", 8100, "/home/user/exp3/swapfile16"
-QUI = os.path.dirname(os.path.abspath(__file__))
 SESSIONI = json.load(open(f"{P6}/../dati/sessioni.json"))
 DEMONE = shlex.split(os.environ.get("DEMONE", ""))
-PADRE = "fenvix"
+PADRE = "sandbox"  # stesso nome sul banco di prova e su quello di misura (revisione del codice)
 CATTURA = "/home/user/fenvix/lab/exp3-contro-scaleops/script/cattura_url.cjs"
 SEME = int(os.environ.get("SEME", "0"))
 import hashlib  # noqa: E402
 def _file_demone():
-    """Sorgenti e binario del demone H: il programma e tutti i file della sua cartella (non ricorsivo)."""
-    if COND != "H" or not DEMONE:
+    """Il demone H si lancia con un percorso assoluto (binario o script). Nella versione entrano quel file e tutti
+    i file della sua cartella e delle sottocartelle (sorgenti Go, go.sum, ...), tranne .git e i file oltre 64 MiB."""
+    if COND != "H":
         return []
-    prog = [x for x in DEMONE if os.path.isfile(x)]
-    d = os.path.dirname(os.path.abspath(prog[-1])) if prog else None
-    return sorted(f"{d}/{f}" for f in os.listdir(d) if os.path.isfile(f"{d}/{f}")) if d else []
+    prog = [x for x in DEMONE if os.path.isabs(x) and os.path.isfile(x)]
+    assert prog, "DEMONE deve contenere il percorso assoluto del programma"
+    d, fs = os.path.dirname(prog[-1]), []
+    for radice, sotto, file in os.walk(d):
+        sotto[:] = sorted(x for x in sotto if x != ".git")
+        fs += [f"{radice}/{f}" for f in sorted(file) if os.path.isfile(f"{radice}/{f}")
+               and not os.path.islink(f"{radice}/{f}") and os.path.getsize(f"{radice}/{f}") < 64 << 20]
+    return fs
 
 
 VERSIONE = hashlib.sha256(b"".join(open(f, "rb").read() for f in
@@ -60,6 +66,12 @@ def sh(cmd, check=True):
     if check and r.returncode != 0:
         raise RuntimeError(f"{cmd}: {r.stderr.strip()}")
     return r.stdout
+
+
+def scrivi_json(d):
+    with open(OUT + ".tmp", "w") as h:  # scrittura atomica anche per gli avvii falliti (revisione del codice)
+        json.dump(d, h)
+    os.replace(OUT + ".tmp", OUT)
 
 
 def leggi(p):
@@ -88,8 +100,20 @@ def scarica(u, timeout=TIMEOUT):
 
 
 # ---------------- preparazione ----------------
+def scongela_tutto():
+    """Una sandbox lasciata congelata non si può togliere: prima si scongela tutto sotto il padre."""
+    d = f"/sys/fs/cgroup/freezer/{PADRE}"
+    for x in (os.listdir(d) if os.path.isdir(d) else []):
+        try:
+            scrivi(f"{d}/{x}/freezer.state", "THAWED")
+        except OSError:
+            pass
+
+
 def prepara():
+    scongela_tutto()
     sh("docker ps -aq --filter name=fx | xargs -r docker rm -f >/dev/null", check=False)
+    assert not sh("docker ps -aq --filter name=fx", check=False).strip(), "container fx rimasti dal punto prima"
     for c in ("memory", "freezer", "cpuacct"):
         d = f"/sys/fs/cgroup/{c}/{PADRE}"
         if os.path.isdir(d):
@@ -284,13 +308,19 @@ def campiona(m, fx, stop, out, t0):
                 k, v = l.split()
                 d[k] = int(v)
         return d
+    n = 0
     while not stop.is_set():
-        g = integrita(m)
-        if not INTEGRITA:
-            INTEGRITA["partenza"] = g
-        elif g != INTEGRITA["partenza"]:
-            INTEGRITA.setdefault("cambi", []).append([round(time.time() - t0, 2),
-                                                      {k: v for k, v in g.items() if INTEGRITA["partenza"].get(k) != v}])
+        try:
+            controlla_integrita(m, t0, processi=(n % 5 == 0))
+            n += 1
+            _campione(m, fx, out, t0, psi, vm)
+        except Exception as e:  # il campionatore non muore in silenzio (revisione del codice)
+            ECCEZIONI[f"campionatore: {type(e).__name__}: {e}"[:120]] = ECCEZIONI.get(f"campionatore: {type(e).__name__}: {e}"[:120], 0) + 1
+        time.sleep(0.5)
+
+
+def _campione(m, fx, out, t0, psi, vm):
+    if True:
         st = {}
         for l in leggi(f"{m}/memory.stat").split("\n"):
             if l.startswith(("total_rss ", "total_cache ", "total_swap ")):
@@ -302,10 +332,10 @@ def campiona(m, fx, stop, out, t0):
                     st.get("total_cache", 0), st.get("total_swap", 0), int(leggi(f"{m}/memory.failcnt")),
                     v.get("pswpin", 0), v.get("pswpout", 0), v.get("pgmajfault", 0), sum(cpu) - cpu[3] - cpu[4],
                     sum(cpu), psi("cpu"), psi("memory"), psi("io"), _congelate(fx)])
-        time.sleep(0.5)
 
 
 INTEGRITA = {}
+SBS, STATO = [], {}
 CAMPI_VM = ("swappiness", "min_free_kbytes", "watermark_scale_factor", "page-cluster", "vfs_cache_pressure",
             "overcommit_memory")
 CAMPI_SYS = ("/sys/kernel/mm/ksm/run", "/sys/module/zswap/parameters/enabled",
@@ -322,8 +352,90 @@ def integrita(m):
     d = {f"vm.{c}": l(f"/proc/sys/vm/{c}") for c in CAMPI_VM}
     d.update({p: l(p) for p in CAMPI_SYS})
     d.update({f"padre.{c}": l(f"{m}/memory.{c}") for c in ("limit_in_bytes", "swappiness", "memsw.limit_in_bytes")})
+    d.update({f"padre.{c}": l(f"{m}/memory.{c}") for c in ("soft_limit_in_bytes", "use_hierarchy",
+                                                              "move_charge_at_immigrate", "oom_control")})
+    d["padre.oom_control"] = d["padre.oom_control"].split("\n")[0]  # solo oom_kill_disable (gli altri cambiano da soli)
     d["swaps"] = " ".join(" ".join(x.split()[:3]) for x in l("/proc/swaps").split("\n")[1:] if x.strip())
+    vs = dict(x.split() for x in l("/proc/vmstat").split("\n") if x.count(" ") == 1)
+    for c in ("drop_pagecache", "drop_slab"):  # un "echo > drop_caches" non lascia un valore: lascia un contatore
+        d[f"vmstat.{c}"] = vs.get(c, "?")
     return d
+
+
+def cgroup_mem(pid):
+    try:
+        for x in leggi(f"/proc/{pid}/cgroup").split("\n"):
+            if ":memory:" in x:
+                return x.split(":memory:")[1]
+    except OSError:
+        return None
+    return "?"
+
+
+def discendenti(radice):
+    figli = {}
+    for p in os.listdir("/proc"):
+        if p.isdigit():
+            try:
+                figli.setdefault(int(leggi(f"/proc/{p}/stat").rsplit(")", 1)[1].split()[1]), []).append(int(p))
+            except (OSError, IndexError, ValueError):
+                pass
+    out, coda = [], [radice]
+    while coda:
+        x = coda.pop()
+        out.append(x)
+        coda += figli.get(x, [])
+    return out
+
+
+def controlla_integrita(m, t0, processi=False):
+    """Confronta con la partenza (letta prima di avviare il demone). I campi illeggibili ("?") si rileggono una
+    volta e, se restano illeggibili, non contano. Con processi=True controlla anche che ogni sandbox sia nel suo
+    cgroup e che il demone e i suoi figli siano nel cgroup del demone."""
+    g = integrita(m)
+    if g != INTEGRITA["partenza"]:
+        g2 = integrita(m)
+        diff = {k: v for k, v in g2.items() if INTEGRITA["partenza"].get(k) != v and v != "?"
+                and INTEGRITA["partenza"].get(k) != "?"}
+    else:
+        diff = {}
+    if processi:
+        for sb in list(SBS):
+            c = cgroup_mem(sb["pid"])
+            if c is not None and c != f"/{PADRE}/{sb['cid']}":
+                diff[f"cgroup sandbox {sb['nome']}"] = c
+        if STATO.get("srv") and STATO["srv"].poll() is None:
+            dentro = os.path.basename(STATO["cg"]["memory"])
+            for p in discendenti(STATO["srv"].pid):
+                c = cgroup_mem(p)
+                if c is None or c.endswith(dentro):
+                    continue
+                time.sleep(0.1)  # un processo che sta uscendo (zombie) può mostrare "/": si conferma dopo 0,1 s
+                try:
+                    stato = leggi(f"/proc/{p}/stat").rsplit(")", 1)[1].split()[0]
+                except (OSError, IndexError):
+                    continue
+                c = cgroup_mem(p)
+                if stato not in ("Z", "X") and c is not None and not c.endswith(dentro):
+                    diff[f"cgroup demone {p}"] = c
+    if diff:
+        INTEGRITA.setdefault("cambi", []).append([round(time.time() - t0, 2), diff])
+
+
+def rimetti_integrita(m):
+    """Rimette i valori di partenza scrivibili che risultano cambiati (PIANO: "il valore rimesso")."""
+    rimessi = {}
+    g = integrita(m)
+    for k, v in INTEGRITA.get("partenza", {}).items():
+        if g.get(k) == v or v == "?" or k.startswith(("swaps", "vmstat.", "padre.oom_control")):
+            continue
+        p = f"/proc/sys/vm/{k[3:]}" if k.startswith("vm.") else (f"{m}/memory.{k[6:]}" if k.startswith("padre.") else k)
+        try:
+            scrivi(p, v.split("[")[1].split("]")[0] if "[" in v else v)
+            rimessi[k] = v
+        except OSError as e:
+            rimessi[k] = f"non rimesso: {e}"
+    return rimessi
 
 
 def avvia_demone(modo, sock):
@@ -331,7 +443,9 @@ def avvia_demone(modo, sock):
     (cache e figli compresi) e CPU. S = fenvixd.py della prova 6; H = DEMONE; altre condizioni = fenvixd.py nulla."""
     cg = {c: f"/sys/fs/cgroup/{c}/demone_{os.getpid()}" for c in ("memory", "cpuacct")}
     for d in cg.values():
-        os.makedirs(d, exist_ok=True)
+        if os.path.isdir(d):  # pid riusato: un cgroup vecchio porterebbe picchi vecchi
+            os.rmdir(d)
+        os.makedirs(d)
     if modo == "H":
         assert DEMONE, "condizione H senza DEMONE"
         cmd = DEMONE + ["H", sock]
@@ -341,14 +455,23 @@ def avvia_demone(modo, sock):
     def entra():
         for d in cg.values():
             scrivi(f"{d}/cgroup.procs", str(os.getpid()))
-    return subprocess.Popen(cmd, preexec_fn=entra), cg
+    srv = subprocess.Popen(cmd, preexec_fn=entra)
+    STATO.update(srv=srv, cg=cg)
+    return srv, cg
 
 
 def chiudi_demone(srv, cg):
     """Picco di RAM e CPU del cgroup del demone, poi chiusura di tutti i suoi processi e rimozione del cgroup."""
     r = dict(picco_mib=round(int(leggi(f"{cg['memory']}/memory.max_usage_in_bytes")) / 2**20, 1),
              cpu_s=round(int(leggi(f"{cg['cpuacct']}/cpuacct.usage")) / 1e9, 3))
+    for p in discendenti(srv.pid):  # anche i figli usciti dal cgroup (revisione del codice)
+        try:
+            os.kill(p, 9)
+        except OSError:
+            pass
     srv.kill()
+    srv.wait()
+    STATO.clear()
     for _ in range(50):
         pids = leggi(f"{cg['memory']}/cgroup.procs").split()
         if not pids:
@@ -376,6 +499,33 @@ def _congelate(fx):
 
 
 def main():
+    """Avvolge _main: qualunque eccezione scrive comunque un risultato ("eccezione_banco", che conta come errore),
+    e alla fine si scongela tutto, si chiude il demone, si tolgono i container e si rimettono i valori cambiati."""
+    m = f"/sys/fs/cgroup/memory/{PADRE}"
+    try:
+        _main()
+    except Exception as e:
+        scrivi_json(dict(versione=VERSIONE, seme=SEME, cond=COND, K=K, errore_avvio=f"eccezione del banco: {type(e).__name__}: {e}",
+                         oom="", integrita=INTEGRITA))
+        print(COND, K, "eccezione del banco", type(e).__name__, e)
+    finally:
+        scongela_tutto()
+        if STATO.get("srv"):
+            chiudi_demone(STATO["srv"], STATO["cg"])
+        sh("docker ps -aq --filter name=fx | xargs -r docker rm -f >/dev/null", check=False)
+        if INTEGRITA.get("partenza"):
+            rimessi = rimetti_integrita(m)
+            if rimessi:
+                print("VALORI RIMESSI", rimessi)
+                try:
+                    r = json.load(open(OUT))
+                    r["rimessi"] = rimessi
+                    scrivi_json(r)
+                except Exception:
+                    pass
+
+
+def _main():
     """Il limite L vale dall'inizio (salvo Nlib): anche l'avvio delle sandbox avviene sotto pressione,
     come su un server vero. In N lo swap è vietato (memsw = L): chi supera la RAM viene ucciso (errore).
     In F e S ogni sandbox si addormenta appena scaldata, come farebbe fenvixd su un server vero."""
@@ -386,13 +536,14 @@ def main():
         scrivi(f"{m}/memory.memsw.limit_in_bytes", str(L_MIB << 20))
     modo = {"S": "S", "H": "H"}.get(COND, "nulla")
     assert COND != "F", "F non fa parte della prova 14"
+    INTEGRITA["partenza"] = integrita(m)  # prima del demone: un cambio all'avvio si vede (revisione del codice)
     sock = f"/tmp/demone_{os.getpid()}.sock"
     srv, cg = avvia_demone(modo, sock)
     t_avvio = time.time()
     while not os.path.exists(sock):  # un demone che non parte non deve bloccare il banco per sempre
         if srv.poll() is not None or time.time() - t_avvio > 60:
-            json.dump(dict(versione=VERSIONE, seme=SEME, cond=COND, K=K, errore_avvio="il demone non parte",
-                           oom=""), open(OUT, "w"))
+            scrivi_json(dict(versione=VERSIONE, seme=SEME, cond=COND, K=K, errore_avvio="il demone non parte",
+                           oom=""))
             chiudi_demone(srv, cg)
             return
         time.sleep(0.05)
@@ -403,20 +554,21 @@ def main():
             sb = avvia(i)
             sb["urls"] = cattura_url(sb["porta"])
         except Exception as e:  # in N, oltre la RAM, l'avvio fallisce: è un "non regge", si registra
-            json.dump(dict(versione=VERSIONE, seme=SEME, cond=COND, K=K, compressione=COMP, durata=DURATA, L_mib=L_MIB, swappiness=SWAPPINESS,
-                           errore_avvio=f"sandbox {i}: {e}", oom=leggi(f"{m}/memory.oom_control")), open(OUT, "w"))
+            scrivi_json(dict(versione=VERSIONE, seme=SEME, cond=COND, K=K, compressione=COMP, durata=DURATA, L_mib=L_MIB, swappiness=SWAPPINESS,
+                           errore_avvio=f"sandbox {i}: {e}", oom=leggi(f"{m}/memory.oom_control")))
             chiudi_demone(srv, cg)
             sh("docker ps -aq --filter name=fx | xargs -r docker rm -f >/dev/null", check=False)
             print(COND, K, "avvio fallito alla sandbox", i, e)
             return
         fx.aggiungi(sb["nome"], sb["mem"], sb["fr"])
         sbs.append(sb)
+        SBS.append(sb)
         for _ in range(2):  # riscaldamento: due giri completi
             lavoro(sb, "bash", 0, None, None)
         fx.dormi(sb["nome"])
     if len({len(sb["urls"]) for sb in sbs}) != 1:  # come un avvio fallito: si registra, non uccide la misura
-        json.dump(dict(versione=VERSIONE, seme=SEME, cond=COND, K=K, errore_avvio="liste di file diverse tra le sandbox",
-                       oom=leggi(f"{m}/memory.oom_control")), open(OUT, "w"))
+        scrivi_json(dict(versione=VERSIONE, seme=SEME, cond=COND, K=K, errore_avvio="liste di file diverse tra le sandbox",
+                       oom=leggi(f"{m}/memory.oom_control")))
         chiudi_demone(srv, cg)
         sh("docker ps -aq --filter name=fx | xargs -r docker rm -f >/dev/null", check=False)
         return
@@ -443,7 +595,12 @@ def main():
     stop.set()
     th_c.join()
     ris["campioni"] = campioni
-    ris["demone"] = fx.riassunto()
+    controlla_integrita(m, t0, processi=True)  # ultimo controllo, prima di chiudere il demone
+    try:
+        ris["demone"] = fx.riassunto()
+    except Exception as e:  # demone morto o bloccato: errore che fa "non reggere" il punto
+        ris["demone"] = {"errore": f"{type(e).__name__}: {e}"}
+        ris.setdefault("thread_morti", []).append(f"demone: riassunto fallito: {type(e).__name__}: {e}")
     ris["integrita"] = INTEGRITA
     ris["falliti"] = FALLITI
     ris["eccezioni"] = ECCEZIONI
@@ -456,17 +613,19 @@ def main():
     ris["oom_figli"] = sum(oom_figlio(sb) for sb in sbs)
     ris["oom_docker"] = sum(sh(f"docker inspect -f '{{{{.State.OOMKilled}}}}' {sb['nome']}", check=False).strip() == "true"
                             for sb in sbs)
-    for sb in sbs:  # prima si sveglia (in F una sandbox può essere ancora congelata), poi si leggono i log
-        fx.sveglia(sb["nome"])
+    for sb in sbs:  # prima si sveglia (una sandbox può essere ancora congelata), poi si leggono i log
+        try:
+            fx.sveglia(sb["nome"])
+        except Exception as e:
+            ris.setdefault("thread_morti", []).append(f"demone: sveglia finale fallita: {type(e).__name__}: {e}")
+    scongela_tutto()
     ris["vite_errori"] = {}
     for sb in sbs:
         log = sh(f"docker exec {sb['nome']} cat /tmp/vite.log", check=False)
         ris["vite_errori"][sb["nome"]] = sum(1 for l in log.split("\n") if "rror" in l)
     ris["demone_cgroup"] = chiudi_demone(srv, cg)
     sh("docker ps -aq --filter name=fx | xargs -r docker rm -f >/dev/null", check=False)
-    with open(OUT + ".tmp", "w") as h:  # scrittura atomica
-        json.dump(ris, h)
-    os.replace(OUT + ".tmp", OUT)
+    scrivi_json(ris)
     lat = sorted(x[1] for x in ris["lavori"])
     err = errori(ris)
     print(COND, K, "lavori", len(lat), "p50", lat[len(lat) // 2] if lat else None,

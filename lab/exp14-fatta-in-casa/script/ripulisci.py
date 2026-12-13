@@ -12,7 +12,7 @@ P3 = os.path.normpath(f"{QUI}/../../exp3-contro-scaleops/script/cattura_url.cjs"
 OUT = os.path.abspath(sys.argv[1])
 os.makedirs(OUT, exist_ok=True)
 FUGA = re.compile(r"fenvix|congelament|congelare|congela\b|congelat[ao]\b|svuot|force_empty|pageout|aree_anon|"
-                  r"rilettura|exp9|exp3|/home/user|[Pp]rova 6|giro 2|\bS e F\b|\bF e S\b")
+                  r"rilettura|exp9|exp3|/home/user|prova 6|giro 2|\bS e F\b|\bF e S\b|exp3app|\bfx\d|name=fx", re.I)
 
 CLIENTE = '''import json, socket
 
@@ -67,7 +67,6 @@ s = sost(s, 'P6 = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(
          'P6 = os.path.dirname(os.path.abspath(__file__))')
 s = sost(s, "from fenvixd import Cliente", "from cliente import Cliente")
 s = sost(s, 'SESSIONI = json.load(open(f"{P6}/../dati/sessioni.json"))', 'SESSIONI = json.load(open(f"{P6}/sessioni.json"))')
-s = sost(s, 'PADRE = "fenvix"', 'PADRE = "sandbox"')
 s = re.sub(r'CATTURA = "[^"]*"', 'CATTURA = f"{P6}/cattura_url.cjs"', s)
 s = sost(s, '[os.path.abspath(__file__), f"{P6}/fenvixd.py", f"{P6}/regola.py"]',
          '[os.path.abspath(__file__), f"{P6}/regola.py"]')
@@ -81,9 +80,19 @@ s = sost(s, 'modo = {"S": "S", "H": "H"}.get(COND, "nulla")', 'modo = {"H": "H"}
 s = sost(s, '    assert COND != "F", "F non fa parte della prova 14"\n', '    assert COND in ("N", "Nlib", "K", "H"), COND\n')
 s = sost(s, 'segno = f"// fenvix {sb[\'nome\']} {n}"', 'segno = f"// modifica {sb[\'nome\']} {n}"')
 s = s.replace("/tmp/exp9_urls_", "/tmp/urls_")
+s = s.replace("name=fx", "name=sb").replace('nome = f"fx{i}"', 'nome = f"sb{i}"')
+s = sost(s, 'SEME = int(os.environ.get("SEME", "0"))', 'SEME = int(os.environ["SEME"])  # obbligatorio: usate 3')
 s = sost(s, 'IMG, PORTA0, SWAPFILE = "exp3app:1", 8100, "/home/user/exp3/swapfile16"',
          'IMG, PORTA0, SWAPFILE = "devapp:1", 8100, "/var/swapfile16"')
 s = senza_docstring(s)
+s = s.replace("if __name__ == '__main__':\n    main()", """if __name__ == '__main__':
+    import fcntl
+    _lock = open('/var/lock/banco_di_prova.lock', 'w')
+    fcntl.flock(_lock, fcntl.LOCK_EX)
+    with open('/var/lib/banco_di_prova_registro.txt', 'a') as _r:
+        _r.write(f"{time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())} {' '.join(sys.argv[1:])} SEME={SEME} DEMONE={' '.join(DEMONE)}\\n")
+    main()""")
+assert "fcntl.flock" in s, "lucchetto non inserito"
 open(f"{OUT}/banco.py", "w").write(
     '"""Banco di prova. Uso: DEMONE="<comando>" SEME=3 python3 banco.py COND N 3 300 USCITA.json 1024 60\n'
     'COND: N (limite, niente), Nlib (senza limite), K (limite, swap del kernel), H (limite, il vostro demone).\n'
@@ -93,7 +102,7 @@ open(f"{OUT}/cliente.py", "w").write(CLIENTE)
 shutil.copy(f"{P6}/dati/sessioni.json", f"{OUT}/sessioni.json")
 shutil.copy(P3, f"{OUT}/cattura_url.cjs")
 trovati = []
-for f in ("banco.py", "regola.py", "cliente.py", "cattura_url.cjs"):
+for f in ("banco.py", "regola.py", "cliente.py", "cattura_url.cjs", "sessioni.json"):
     for i, l in enumerate(open(f"{OUT}/{f}"), 1):
         if FUGA.search(l):
             trovati.append(f"{f}:{i}: {l.strip()[:100]}")
