@@ -1,0 +1,32 @@
+{
+ "lab/exp9-densita-vera/script/fenvixd.py": {
+  "righe": 324,
+  "commit": 6,
+  "primo": "2026-12-13T06:46:49+00:00",
+  "ultimo": "2026-12-13T17:01:08+00:00"
+ },
+ "lab/exp9-densita-vera/script/banco.py": {
+  "righe": 381,
+  "commit": 9,
+  "primo": "2026-12-13T06:46:49+00:00",
+  "ultimo": "2026-12-13T17:15:18+00:00"
+ },
+ "lab/exp12-aggancio-sdk/fenvix_hooks.py": {
+  "righe": 263,
+  "commit": 1,
+  "primo": "2026-12-13T12:33:04+00:00",
+  "ultimo": "2026-12-13T12:33:04+00:00"
+ },
+ "lab/exp14-fatta-in-casa/script/banco_h.py": {
+  "righe": 636,
+  "commit": 12,
+  "primo": "2026-12-13T06:46:49+00:00",
+  "ultimo": "2026-12-13T17:53:22+00:00"
+ },
+ "lab/exp14-fatta-in-casa/script/esegui_h.py": {
+  "righe": 204,
+  "commit": 3,
+  "primo": "2026-12-13T17:40:18+00:00",
+  "ultimo": "2026-12-13T17:53:22+00:00"
+ }
+}

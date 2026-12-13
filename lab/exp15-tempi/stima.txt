@@ -1,0 +1,2 @@
+min: pilot 6.5 settimane, prodotto finito con microVM 9.5 settimane
+max: pilot 10.5 settimane, prodotto finito con microVM 15.5 settimane

@@ -1,70 +1,66 @@
-# Tabella di marcia Fenvix (13/12/2026)
+# Tabella di marcia Fenvix (13/12/2026, versione 4)
 
-Deciso da Claude, da rivedere. Le durate sono **stime mie** [stima], non misure. Revisione: `docs/memos/tabella-di-marcia-revisione-ceo.md`.
-Pagina per Mirko: https://claude.ai/artifact/La1ZDY87GVCEysyXqYSuAs (aggiornata da questo file; il confronto riga per riga non l'ho fatto).
+Versione 4, sera del 13/12: corregge la versione 3 dopo il revisore esterno (strada per swap e memoria riservata
+insieme, stima rifatta a 6,5-10,5 settimane al pilot e 9,5-15,5 al prodotto finito, prova delle microVM anticipata, pari a ScaleOps su picchi e guasti).
+La versione 3 sostituiva la versione 2 della mattina (commit 6c485a6), superata da due cose: i lavori
+fatti in giornata (prova A, congelamento v2, costo della macchina, microVM, primo giro della prova 6) e la direzione di
+Mirco delle 17:56: **il concorrente di riferimento è ScaleOps sugli agenti; la v1 fa almeno quello che fa ScaleOps e
+va oltre; le microVM sono un obiettivo; ogni rischio arriva con la strada per superarlo.**
+Le durate sono **stime mie** [stima]. Pagina per Mirco: https://claude.ai/artifact/La1ZDY87GVCEysyXqYSuAs.
+Piano tecnico: `docs/memos/fenvixd-v1-piano.md`. ScaleOps: `docs/memos/scaleops-agenti.md`.
 
-**Cosa vendiamo e a chi:** `fenvixd`, un programma su ogni server del cliente che libera la RAM delle sandbox degli agenti AI mentre aspettano (il modello o l'utente), per aziende che fanno girare quelle sandbox sui propri server o su Kubernetes. Pilot a prezzo fisso, poi percentuale del risparmio verificato. Il cervello (apprendimento tra clienti, misura del risparmio) sta nel cloud Fenvix (`docs/memos/agenti-installazione-vendita.md`, sezione 4). Niente brevetti: deciso da Mirko nel progetto il 13/12, non scritto in altri memo.
+**Cosa vendiamo e a chi:** `fenvixd`, programma su ogni server che libera la RAM delle sandbox degli agenti AI mentre
+aspettano (il modello o l'utente), ad aziende che fanno girare o ospitano quelle sandbox, su Kubernetes o su server
+propri. Pilot a prezzo fisso, poi percentuale del risparmio verificato.
 
-## Risposta in una riga
-Ora si finisce la prova 6. In parallelo **propongo** due lavori che non la toccano (B e A, sotto): partono solo con il "sì" di Mirko (`CLAUDE.md`, Autorizzazione), e B anche con il suo sì alla spesa. Scheletro Go e contatti aspettano.
+## Fatto il 13/12
+- Prova 6: il primo giro (S 28 contro 19 dello swap del kernel) è **superato** dopo una revisione con 6 errori
+  critici (`lab/exp14-fatta-in-casa/PIANO.md`, riga 15). Il secondo giro (3 semi) è in corso e finisce nella notte:
+  solo quei numeri contano.
+- Prova A: aggancio all'SDK di Claude scritto e provato, 34 prove su 34 (`lab/exp12-aggancio-sdk`).
+- Congelamento cgroup v2: funziona, sotto il millisecondo (`lab/exp13-freeze-v2`).
+- Costo della macchina per la prova B: Hetzner circa 20 € a settimana (`lab/exp11-costo-macchina`).
+- Ricerche: microVM (`microvm-fenvixd.md`), concorrenti sulle microVM (`concorrenti-microvm.md`), ScaleOps sugli agenti
+  (`scaleops-agenti.md`).
 
-## Tappa 0, adesso (thread della prova 6: non toccare)
-- Prova 6 (`lab/exp9-densita-vera/`): numeri parziali **non rivisti**: swap del kernel K regge 16, variante S 28, variante F 8 (prova a 12 in corso) [fonte: checklist del thread della prova 6, 13/12 ore 10:08]. Il controllo `gstack review` del codice ha trovato un errore nel confronto con K, in correzione: i numeri possono cambiare [fonte: coordinatore, 13/12 ore 10:19; non verificato da me].
-- Soglia scritta prima: F (o la variante vincente) vale se regge almeno 1,3 × Kmax (`lab/exp9-densita-vera/PIANO.md`, "Regola"). Con K = 16 è 1,3 × 16 = 20,8, cioè 21. La griglia era a passi di 4 e K non regge 20, quindi il vero Kmax sta tra 16 e 19 finché non si rifinisce a passo 1 (PIANO.md, punto 10): la soglia sta tra 21 e 1,3 × 19 = 24,7, cioè 25 [calcolo a mano]. La regola era scritta per F: applicarla a S è una scelta presa dopo i risultati, va dichiarata.
-- Se vince S il prodotto diventa "segnali + swap + svuotamento, senza congelare", più vicino a ScaleOps (`agenti-installazione-vendita.md`, fonte 2). La differenza va riscritta dopo la revisione. Non si chiude F prima di capire perché perde (per esempio il limite di 2 riletture insieme, `lab/exp9-densita-vera/script/fenvixd.py`, `threading.Semaphore(2)`).
-- I numeri di S non vanno usati per niente (scelta della variante, calcolo del valore) finché non reggono alla correzione di K e al punto rifatto a velocità vera. Il buffer di rilettura non misurato favorisce S e F (`PIANO.md`, scostamenti, punto 2).
-- Poi: analisi in due modi, `plan-eng-review` del piano e revisore esterno; calcolo del valore del risparmio con dati pubblici (`lab/exp10-valore/valore.py`, bozza); aggiornare `docs/handoff.md`.
-- Il calcolo del valore in bozza non rispetta ancora la regola dei due metodi indipendenti: il metodo 2 riusa le sandbox medie del metodo 1, `64 / 2 * (K / K)` vale sempre 32, il `RISULTATI.md` citato non esiste ancora, e 32 sandbox da 1 vCPU su un server da 8 vCPU ignorano la CPU. Da segnalare al thread della prova 6 prima di mostrare il numero.
-- Stima: 3-4 giorni.
+## Tappe
 
-## Tappa 1: piano di fenvixd v1 in Go
-`plan-eng-review` + `plan-ceo-review` + revisore esterno, sulla variante vincente. **Si fa solo dopo B:** la prova 6 gira su cgroup v1 con `force_empty`, che butta anche la cache dei file condivisi (`PIANO.md`); il prodotto userà cgroup v2 e `memory.reclaim`, mai provati. La variante va confermata anche su v2. Stima: 1 giorno.
+| Tappa | Cosa | Stato | Stima |
+|---|---|---|---|
+| 0 | Prova 6 giro 2 (3 semi) e prova 14 "fatta in casa" (un team con Claude rifà S da solo?) | in corso | 1-2 giorni |
+| 1 | Piano v1 versione 2 (ScaleOps + oltre): `plan-ceo-review` fatta due volte, revisore esterno giro 1 applicato; `plan-eng-review` da fare, poi **sì di Mirco** | in corso | 1 giorno |
+| T0 | Prova B: nodo con cgroup v2, swap e Kubernetes. Prima prova: swap e memoria riservata più bassa insieme (strada nel piano, sezione 2). **Serve il sì alla spesa** (due server Hetzner, circa 20 € a settimana ciascuno, fino al pilot: 259-418 € + IVA) | aspetta il sì | 1-2 settimane |
+| T1-T5 | fenvixd v1 in Go: demone sul nodo, chi è fermo senza codice + segnali, controller che abbassa la memoria riservata, posizionamento dei picchi, guasti legati alle risorse, chart Helm, misure M1-M8 (anche contro un'imitazione di ScaleOps), prova delle microVM su Kata (M7a) su GKE. **Spesa per T5: cluster GKE con un nodo n2 per le microVM, 85-203 $ + IVA** | dopo il sì al piano | **6,5-10,5 settimane** con due macchine, Demo compresa; si rifà dopo T0 |
+| Pilot | primo cliente su Kubernetes, in sola lettura e poi attivo; risparmio in nodi-ora | dopo T5 | da decidere con Mirco |
+| T6 | v1.1: gVisor | dopo il pilot o in parallelo | 1-2 settimane |
+| T7 | **v2: microVM** (Firecracker, Kata, Cloud Hypervisor): strada A dall'host, B dentro l'ospite, C pausa guidata. La prima prova (M7a) è già dentro T5, su GKE con virtualizzazione annidata. Per il prodotto: server dedicato Hetzner con KVM, 129-165 € + IVA | obiettivo | 3-5 settimane |
+| T8 | v1.1: scelta automatica tra swap, congelamento e pausa per attesa prevista | dopo M3 | 1-2 settimane |
+| Demo | sandbox per nodo con e senza fenvixd, risparmio in dollari, ripetibile in 10 minuti | con T5 | 1-2 settimane |
+| Investitori | dopo la demo; decide Mirco | | |
 
-## Tappa 2: fenvixd v1 in Go (8-11 settimane se in fila, 6-9 se B e A sono già fatti; stima mia)
-Necessario per il primo pilot:
-1. segnali dall'SDK di Claude (1 settimana);
-2. memoria prenotata più bassa su Kubernetes: senza questo niente risparmio in soldi, `agenti-installazione-vendita.md` sezione 4 punto 1 (1-2 settimane);
-3. verifica che l'agente dia lo stesso risultato prima e dopo, su app reali (1 settimana);
-4. cane da guardia che, se fenvixd si blocca, risveglia le sandbox **a poco a poco**, entro un limite di memoria, mai tutte insieme (F14); limite ai risvegli in massa (1 settimana);
-5. swap cifrato; sonde di salute di Kubernetes su container congelati; swap del kubelet; sfratti (1-2 settimane);
-6. risparmio ricontrollabile dal cliente con i suoi strumenti (cgroup, Prometheus) e misura del risparmio nel cloud Fenvix per la fattura (1 settimana);
-7. pacchetto Helm/DaemonSet e aggiornamenti; immagini firmate; elenco pubblico dei campi che escono; contratto sui dati (GDPR) (`agenti-installazione-vendita.md`, sezione 4) (1 settimana);
-8. interruttore per sandbox (etichetta Kubernetes): si attiva su poche sandbox e si spegne subito (meno di 1 settimana, dentro il punto 7).
+## Pari a ScaleOps, poi oltre (dettaglio nel piano, sezione 1)
+- **Pari:** Helm senza toccare gli agenti; swap degli agenti fermi; memoria riservata più bassa; capire chi è fermo
+  senza codice; picchi senza OOM, anche mettendo i pod a picchi sui nodi giusti; guasti legati alle risorse; partenza
+  in sola lettura; tutto nel cluster del cliente.
+- **Oltre:** segnali dell'agente e risveglio anticipato; svuotamento della cache; congelamento opzionale; qualsiasi
+  Kubernetes, non solo EKS (GKE Standard ha lo swap dei nodi ufficiale, AKS ha l'impostazione per il file di swap);
+  pod Guaranteed compresi; gVisor; microVM.
 
-Somma: 7-10 settimane di lavoro + circa 1 settimana per mettere in piedi le macchine = 8-11 se in fila; 6-9 se B (macchine) e A (punto 1) sono già fatti.
+## Rischi principali, con la strada
+- Con lo swap di Kubernetes acceso (LimitedSwap) il kubelet non lascia abbassare la memoria riservata senza
+  riavvio (documentazione e codice di Kubernetes, verificati). Strada: sui nodi delle sandbox lo swap lo gestisce
+  fenvixd, con il kubelet in modo NoSwap, e il ridimensionamento passa (piano, sezione 2). È la prima cosa da provare
+  in T0.
+- Una sandbox appena svegliata con la memoria riservata ancora bassa sarebbe la prima a essere sfrattata: la
+  memoria si rialza prima della sveglia, e se il nodo è pieno la sandbox aspetta in coda.
+- Senza segnali saremmo solo pari a ScaleOps: M3 misura quanto vale il segnale; se vale poco, la differenza è
+  svuotamento, cluster non EKS e microVM.
+- La prova 14 può dire che un team con Claude rifà S da solo: allora il valore sta nelle righe "oltre", e lo si scrive.
 
-Dopo il primo pilot (sotto la linea di taglio):
-- segnali da OpenHands (1 settimana);
-- risveglio anticipato dallo stream del modello: serve soprattutto se vince F (preavviso di almeno 1,5 s dopo uno strumento nel 38,5-55,7% dei casi su Claude, `lab/exp8-tracce/RISULTATI.md`, correzioni) (1 settimana);
-- microVM e gVisor; modalità senza internet.
-
-Il collo di bottiglia è l'infrastruttura (macchine cgroup v2, cluster Kubernetes con swap), non il codice.
-
-## Tappa 2b: primo pilot
-Chi (azienda che fa girare sandbox sui propri Kubernetes), su quale cluster, prezzo fisso del pilot, come si misura il risparmio per la fattura. Senza questa tappa il piano consegna codice ma nessuna fattura. Come trovare il primo cliente senza interviste: da decidere con Mirko.
-
-## Tappa 3: demo (1-2 settimane, stima)
-Una prima demo si può fare prima della v1, con il prototipo Python sul cluster di B (deciso da Claude, da rivedere): anticipa la strada verso gli investitori senza toccare la decisione sul Go. La demo finale gira sullo stesso cluster della tappa 2: N sandbox con e senza fenvixd, sandbox per server, risparmio in dollari. Ripetibile in 10 minuti.
-
-## Tappa 4: acceleratori e investitori
-Dopo la demo. Decide Mirko.
-
-## In parallelo adesso
-**B (prima). Prova cgroup v2 + Kubernetes.** Il pezzo più incerto: la macchina della prova 6 e questa sono cgroup v1 (verificato qui: `/sys/fs/cgroup` è tmpfs con controller separati). `memory.reclaim` e freezer v2 mai provati. Lo swap dei nodi Kubernetes richiede cgroup v2 [fonte: documentazione Kubernetes sullo swap, non riletta oggi]. Ridimensionare la memoria di un pod senza riavvio è stabile da Kubernetes 1.35 [fonte: https://kubernetes.io/blog/2025/12/19/kubernetes-v1-35-in-place-pod-resize-ga/]; se si possa **abbassare** la memoria di un pod acceso non l'ho verificato. Da provare: `memory.reclaim`, freezer v2, swap del nodo, abbassare la richiesta di memoria e risvegliare con il server pieno (rischio OOM). Se abbassare la memoria di un pod acceso non è possibile, il risparmio in soldi va cercato in un altro modo (per esempio meno nodi, come fa ScaleOps con Karpenter): va scoperto qui, prima del Go. Serve una VM con cgroup v2: costo da calcolare con prezzi pubblici e da approvare da Mirko prima di spendere. Stima: 1-2 settimane dopo il sì alla macchina [stima mia].
-
-**A. Aggancio all'SDK di Claude, poi OpenHands.** Serve a ogni variante. Se l'agente gira dentro la sandbox (OpenHands V1, `agenti-dopo-prova1.md`), il segnale deve uscire dalla sandbox verso un programma privilegiato sul nodo: va autenticato, e una sandbox non deve poter congelare o svegliare le vicine. Il socket del prototipo è fatto per il rigiocatore sull'host, non per questo. Verificato sulle fonti:
-- SDK di Claude: hook `PreToolUse`, `PostToolUse`, `PostToolBatch` ("once per batch before the next model call", cioè l'inizio dell'attesa del modello), `Stop`, `Notification` [fonte: https://code.claude.com/docs/en/agent-sdk/hooks].
-- OpenHands SDK: `ConversationStateUpdateEvent` mandato via websocket a ogni cambio di stato, `TokenEvent` per lo stream [fonte: https://docs.openhands.dev/sdk/api-reference/openhands.sdk.event.md]. I valori di stato ("in attesa") non sono nella pagina: da leggere nel codice.
-- Vincolo: l'aggancio manda a fenvixd solo tipo di evento e orario, mai argomenti, codice o prompt.
-- Alternativa senza integrazione: capire l'attesa dal traffico verso la sandbox, come fa il proxy dell'anteprima della prova 6. Toglierebbe al cliente la "riga da aggiungere".
-- Stima: 1 settimana (è il punto 1 della tappa 2, anticipato) [stima mia].
-
-**Non adesso:** scheletro Go (dipende dalla variante e da B), demo (serve almeno B), contatti con acceleratori (servono demo e numeri rivisti).
-
-**Regole per non disturbare la prova 6:** i lavori paralleli girano su un'altra macchina, in cartelle nuove sul ramo `claude/agenti`, e non toccano `lab/exp9-densita-vera/`.
-
-## Rischio dichiarato, non coperto
-Che un cliente accetti un programma con privilegi alti sul server e una riga di integrazione non è verificato. Mirko ha deciso: niente interviste. Lo si riduce con l'alternativa senza integrazione (A) e leggendo la documentazione pubblica delle piattaforme.
-
-## Decisione grande per Mirko
-La spesa per la macchina cgroup v2 / cluster Kubernetes di B (importo da calcolare).
+## Cosa chiedo a Mirco, uno alla volta
+1. Sì al piano v1 (dopo il secondo giro del revisore esterno e la `plan-eng-review`).
+2. Sì alla spesa di T0-T5: due server Hetzner fino al pilot, 259-418 € + IVA.
+3. Sì alla spesa di T5: cluster GKE con un nodo per le microVM, 85-203 $ + IVA per 1-2 settimane.
+4. Sì alla spesa di T7: server dedicato con KVM, 129-165 € + IVA.
+   Totale delle macchine fino al prodotto finito: 388-583 € più 85-203 $, IVA esclusa (`lab/exp16-costo-cluster`).
+5. Più avanti: eventuale prova gratuita di ScaleOps per misurarlo davvero.

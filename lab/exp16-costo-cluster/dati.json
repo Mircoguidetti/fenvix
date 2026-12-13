@@ -1,0 +1,49 @@
+{
+ "_nota": "Prezzi pubblici letti il 13/12/2026. IVA esclusa ovunque; l'IVA al 22% si applica a parte. Regione GKE: us-central1 (Iowa): le tabelle Google mostrano per prime le regioni USA; le regioni europee costano di più.",
+ "settimane_t5": [
+  1,
+  2
+ ],
+ "gke": {
+  "nodi_e2_standard_4": 2,
+  "e2_standard_4_usd_h": 0.13402284,
+  "nodi_annidati_n2_standard_4": 1,
+  "n2_standard_4_usd_h": 0.194236,
+  "disco_avvio_gib_per_nodo": 100,
+  "pd_balanced_usd_gib_h": 0.000136986,
+  "gestione_usd_h": 0.1,
+  "credito_mese_usd": 74.4,
+  "ore_mese": 744
+ },
+ "settimane_pilot": [
+  6.5,
+  10.5
+ ],
+ "hetzner_ccx23": {
+  "macchine": 2,
+  "eur_h": 0.1178,
+  "tetto_eur_mese": 86.49,
+  "ipv4_eur_mese": 0.5,
+  "ore_mese": 730
+ },
+ "settimane_t7": [
+  3,
+  5
+ ],
+ "hetzner_ax42": {
+  "eur_h": 0.1586,
+  "tetto_eur_mese": 99.0,
+  "attivazione_eur": 49.0,
+  "ore_mese": 730
+ },
+ "iva": 0.22,
+ "fonti": {
+  "e2_n2": "https://cloud.google.com/products/compute/pricing/general-purpose (e2-standard-4 0,13402284 $/h; n2-standard-4 0,194236 $/h; on-demand)",
+  "annidata": "https://docs.cloud.google.com/compute/docs/instances/nested-virtualization/overview (E2 non ammette la virtualizzazione annidata; N2 Intel sì) e https://docs.cloud.google.com/kubernetes-engine/docs/how-to/nested-virtualization (gruppo di nodi con --enable-nested-virtualization, solo alla creazione)",
+  "disco": "https://cloud.google.com/compute/disks-image-pricing (pd-balanced 0,000136986 $/GiB-ora, circa 0,10 $/GiB-mese). Dimensione: 100 GB è il default del disco di avvio dei nodi (riferimento REST NodeConfig, diskSizeGb); contati come 100 GiB (circa 7% in più). Tipo: scegliamo pd-balanced; il default dell'API è pd-standard, che costa meno: il calcolo è un tetto.",
+  "gestione": "https://cloud.google.com/kubernetes-engine/pricing (0,10 $/h per cluster; credito 74,40 $/mese per account di fatturazione, solo cluster zonali e Autopilot)",
+  "ccx23": "lab/exp11-costo-macchina/dati.json",
+  "ax42": "https://www.hetzner.com/dedicated-rootserver/ax42 (99 €/mese, 0,1586 €/h, attivazione 49 €, nessuna durata minima; server dedicato, la CPU ha la virtualizzazione hardware per KVM)"
+ },
+ "letto": "2026-12-13"
+}
