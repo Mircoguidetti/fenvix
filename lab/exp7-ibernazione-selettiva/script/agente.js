@@ -3,7 +3,8 @@
 const http = require('http'), { spawn } = require('child_process'), path = require('path');
 const MB = parseInt(process.env.AGENTE_MB || '150');
 const heap = []; for (let i = 0; i < MB * 16; i++) { const a = new Array(8192); for (let j = 0; j < 8192; j++) a[j] = i * 8192 + j + 0.5; heap.push(a); } // ~MB MiB di numeri (revisione: le stringhe con repeat non occupavano RAM)
-const ts = spawn('node', [path.join('/app/node_modules/typescript/lib/tsserver.js'), '--disableAutomaticTypingAcquisition'],
+// parte dopo 2 s di sonno: in quel tempo il banco lo mette nel suo cgroup di memoria (vedi prova.py)
+const ts = spawn('sh', ['-c', 'sleep 2; exec node /app/node_modules/typescript/lib/tsserver.js --disableAutomaticTypingAcquisition'],
                  { cwd: '/app', stdio: ['pipe', 'pipe', 'ignore'] });
 let seq = 0, buf = '', attese = {};
 ts.stdout.setEncoding('utf8');

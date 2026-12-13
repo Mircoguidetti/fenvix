@@ -97,12 +97,30 @@ def congela(stato):
         time.sleep(0.005)
 
 
+def sposta_appena_nato(cg, mc, segno, limite=10.0):
+    """Mette in mc (figlio di memoria) il processo appena lanciato che porta il segno nella riga di comando, mentre
+    dorme prima di partire: così tutta la sua memoria (e quella dei figli) è addebitata a mc fin dall'inizio.
+    Serve perché il kernel 6.x non sposta più la memoria già usata (move_charge_at_immigrate non esiste più)."""
+    t = time.time()
+    while time.time() - t < limite:
+        for p in pids(cg):
+            if segno in cmdline(p) and "sleep" in cmdline(p):
+                scrivi(f"{mc}/cgroup.procs", str(p))
+                return p
+        time.sleep(0.01)
+    raise RuntimeError(f"processo {segno} non trovato")
+
+
 def avvia_dev():
-    sh(f"docker exec -d {NOME} bash -c 'cd /app && exec npm run dev -- --host 127.0.0.1 --port {PORTA} --strictPort >/tmp/vite.log 2>&1'")
+    sh(f"docker exec -d {NOME} bash -c 'sleep 2; cd /app && exec npm run dev -- --host 127.0.0.1 --port {PORTA} --strictPort >/tmp/vite.log 2>&1'")
 
 
 def pids(cg):
-    return [int(x) for x in leggi(f"{cg}/cgroup.procs").split()]
+    """Processi del cgroup e del figlio di memoria "sel" (in cgroup v1 cgroup.procs elenca solo i diretti)."""
+    l = [int(x) for x in leggi(f"{cg}/cgroup.procs").split()]
+    if os.path.isfile(f"{cg}/sel/cgroup.procs"):
+        l += [int(x) for x in leggi(f"{cg}/sel/cgroup.procs").split()]
+    return l
 
 
 def cmdline(p):
@@ -357,7 +375,10 @@ def main():
     cg = avvia_container()
     fr = os.path.dirname(FREEZER)
     sh(f"docker cp {QUI}/agente.js {NOME}:/agente.js")
+    mc = f"{cg}/sel"  # figlio di memoria per dev server e tsserver, per tutte le condizioni (revisione prova 3)
+    os.makedirs(mc, exist_ok=True)
     avvia_dev()
+    sposta_appena_nato(cg, mc, "npm run dev")
     scarica(f"http://127.0.0.1:{PORTA}/", time.time() + 60)
     env = dict(os.environ, NODE_PATH=sh("npm root -g").strip())
     for _ in range(2):
@@ -366,6 +387,7 @@ def main():
     URLS[:] = sorted({u.split("?v=")[0] for u in open("/tmp/exp7_urls.txt").read().split()})
     pronto()
     sh(f"docker exec -d {NOME} bash -c 'cd /app && exec node /agente.js > /tmp/agente.log 2>&1'")
+    sposta_appena_nato(cg, mc, "tsserver.js", 120.0)
     t = time.time()
     while "pronto" not in sh(f"docker exec {NOME} cat /tmp/agente.log", check=False):
         if time.time() - t > 120:
@@ -385,13 +407,9 @@ def main():
     cam.start()
     th_a = threading.Thread(target=lambda: agente.update(chiedi(f"http://127.0.0.1:8099/attesa?w={W}", W + 120)))
     th_a.start()
-    mc = f"{cg}/sel"  # figlio di memoria per i processi scelti: serve a svuotarne la swap cache (revisione prova 3)
-    if cond in ("S", "H"):
-        os.makedirs(mc, exist_ok=True)
-        scrivi(f"{mc}/memory.move_charge_at_immigrate", "3")  # la memoria già usata segue i processi
-        for p in sel:
-            scrivi(f"{mc}/cgroup.procs", str(p))
-        ev["mem_sel_mib_prima"] = round(int(leggi(f"{mc}/memory.usage_in_bytes")) / 2**20, 1)
+    ev["sel_uguali_a_figlio_mem"] = sorted(sel) == sorted(int(x) for x in leggi(f"{mc}/cgroup.procs").split())
+    ev["sel_cmd"] = [cmdline(p)[:80] for p in sel]
+    ev["mem_sel_mib_prima"] = round(int(leggi(f"{mc}/memory.usage_in_bytes")) / 2**20, 1)
     if cond == "H":
         os.makedirs(f"{fr}/sel", exist_ok=True)
         for p in sel:
