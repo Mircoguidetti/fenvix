@@ -29,7 +29,8 @@ di densità e di tempo devono essere credibili, cioè su un kernel vero e senza 
 | QEMU | non installato (`apt` non lo trova senza aggiornare gli elenchi); le immagini Ubuntu sono raggiungibili (HTTP 200) | possibile solo in emulazione software (TCG), senza KVM |
 
 ## Risposta
-- **`cgroup.freeze` (congelamento v2): probabilmente Sì, qui e gratis.** Non ha bisogno del controller `memory`: secondo
+- **Aggiornamento 13/12: provato, Sì, funziona qui** (`lab/exp13-freeze-v2/RISULTATI.md`). Testo di prima:
+  **`cgroup.freeze` (congelamento v2): probabilmente Sì, qui e gratis.** Non ha bisogno del controller `memory`: secondo
   la documentazione del kernel (`cgroup-v2.rst`) c'è in ogni cgroup v2 non radice, e la gerarchia v2 qui c'è già.
   Non l'ho verificato: bisogna creare un cgroup in `/sys/fs/cgroup/unified` (un `mkdir`, si toglie con `rmdir`), e lo
   faccio solo con il sì. I tempi vengono da un kernel vero ma su una macchina condivisa, quindi con rumore. Limite:
