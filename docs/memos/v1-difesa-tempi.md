@@ -148,10 +148,9 @@ La difesa più forte che possiamo costruire, in ordine:
 
 ## 4. "Prima di 4 mesi non si cerca un cliente"
 
-Il piano di prima metteva il pilot dopo T5, cioè dopo 8-12 settimane. Lo ritiro: il codice e le misure non
-obbligano ad aspettare: i primi pilot si possono cercare adesso, in
-parallelo. Penso che i pilot accorcino la stima della sezione 2, perché dicono quali casi difficili contano davvero
-[stima, non misurata]. Scegliere a chi scrivere è una decisione di Mirco (casi 2 e 3 di CLAUDE.md).
+Mirco ha deciso il 13/12 (18:48): non si contattano clienti adesso, e la costruzione della v1 non si blocca. Il
+pilot resta quindi dopo T5, come nel piano e nella tabella di marcia. Il tempo fino al pilot è quello della sezione 2:
+6,5-10,5 settimane con due macchine.
 
 ## Revisione
 
@@ -197,7 +196,7 @@ parallelo. Penso che i pilot accorcino la stima della sezione 2, perché dicono 
 | DX Review | `/plan-devex-review` | Developer experience gaps | 0 | — | non applicabile |
 
 - **OUTSIDE COVERAGE:** ripiego nativo (istanza di Claude tipo Plan), giri 1 e 2 completati, correzioni applicate.
-- **VERDICT:** CEO fatta, revisore esterno giro 1 applicato.
+- **VERDICT:** CEO fatta; revisore esterno: giro 1 (4 alti), giro 2 (1 alto), giro 3 PULITO (1 medio, 2 bassi). Il medio (pilot) è corretto sopra e ripassa dal revisore. I conteggi dei commit sono una fotografia fino alle 19:17 italiane del 13/12.
 
 **UNRESOLVED DECISIONS:**
 - Sì di Mirco alle due macchine in parallelo (spesa, caso 1)
