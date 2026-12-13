@@ -1,0 +1,356 @@
+URL: https://forum.proxmox.com/threads/pve-9-zfs-based-vm-lxc-storage-why-shouldnt-i-disable-swap-inside-linux-vms.182763/
+Scaricata: 2026-12-13 19:54 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+[PVE 9/ZFS-Based VM/LXC Storage] Why Shouldn't I Disable Swap Inside Linux VMs? | Proxmox Support Forum
+Home
+Forums
+New posts
+What's new
+Featured content
+New posts
+Latest activity
+Members
+Current visitors
+New profile posts
+Log in
+Register
+What's new
+New posts
+Menu
+Install the app
+Install
+[PVE 9/ZFS-Based VM/LXC Storage] Why Shouldn't I Disable Swap Inside Linux VMs?
+Thread starter
+SInisterPisces
+Start date
+Apr 14, 2026
+Home
+Forums
+Proxmox Virtual Environment
+Proxmox VE: Installation and configuration
+You are using an out of date browser. It  may not display this or other websites correctly.
+You should upgrade or use an
+alternative browser
+.
+SInisterPisces
+Well-Known Member
+Proxmox Subscriber
+Sep 1, 2022
+589
+220
+68
+42
+Apr 14, 2026
+#1
+I am aware that on bare metal Linux, or a non-ZFS-based Proxmox VE host, there are advantages to having swap enabled.
+So, I'm asking specifically about using swap inside VMs stored as zVols on a thin-provisioned ZFS mirror pool.
+I have a 4 GiB Debian 13 that I've never seen use more than 1.2 GiB of its allotted 4 GiB of RAM, to the point I might restrict it to 2 GiB soon. Debian 13's default ext4 partition scheme sets up a 2 GiB swap partition.
+But, I've seen this VM use swap, even only 256 KiB.
+I don't really like this. A zVol backed paravirtualized SCSI virtual disk is always going to be slower than accessing RAM directly, and I gave it it 4 GiB because it's an I/O heavy VM. I don't want to introduce avoidable latency.
+So, question: What reasons should I keep this config, where an I/O-intensive VM with enough RAM to never run out of memory is swapping into a zVol-backed virtual disk? What are the downsides of turning off swap in this setup?
+Thanks.
+leesteken
+Distinguished Member
+Proxmox Subscriber
+May 31, 2020
+8,323
+3,057
+278
+Apr 14, 2026
+#2
+SInisterPisces said:
+I am aware that on bare metal Linux, or a non-ZFS-based Proxmox VE host, there are advantages to having swap enabled.
+Click to expand...
+Swap inside (Linux) VMs is just as advantageous. Having ZFS (or BTRFS) underneath those VMs is not ideal, but should not be a problem (with enterprise drives) unless they start thrashing, which is a problem of and in itself.
+Writing every once in a while to swap is good for performance and througput and memory defragmentation. Continuously writing and also reading swap is called thrashing and very bad.
+Of course, running applications with not enough real memory and trying to use swap instead is a terrible idea regardless of virtualization and/or ZFS. And Proxmox does not really support memory over-commitment.
+Last edited:
+Apr 14, 2026
+Reactions:
+Johannes S
+B
+BobhWasatch
+Distinguished Member
+Proxmox Subscriber
+Mar 16, 2019
+1,269
+583
+158
+64
+California, USA
+Apr 14, 2026
+#3
+It is very likely to be swapping things
+out
+that then never get swapped back
+in
+. In which case there's no harm being done, and a slight good in that there's more RAM for caching.
+O
+Onslow
+Well-Known Member
+Sep 18, 2025
+721
+325
+68
+Apr 14, 2026
+#4
+https://chrisdown.name/2018/01/02/in-defence-of-swap.html
+- I've found it very interesting
+Reactions:
+Johannes S
+Impact
+Distinguished Member
+Sep 12, 2022
+2,674
+1,360
+198
+Apr 14, 2026
+#5
+I use ZRAM everywhere. Makes partitioning simpler and backups smaller.
+Also discussed here:
+https://forum.proxmox.com/threads/to-swap-or-not-to-swap.181314/
+Reactions:
+Johannes S
+UdoB
+Distinguished Member
+Proxmox Subscriber
+Nov 1, 2016
+4,039
+2,803
+273
+Germany
+Apr 15, 2026
+#6
+Did we mention this (much newer) article in the other threads?
+https://chrisdown.name/2026/03/24/zswap-vs-zram-when-to-use-what.html
+I must admit that I haven't had zswap on my agenda at all. I read the article twice - and did not understand it completely...  :-(
+Toggle signature
+Best regards, Udo B.
+I always advocate using ZFS. Please, don't feel pushed to use it. You just should know what you're missing, if you do
+not
+use it
+Note that I'm talking about my Homelab usually, except otherwise noted.
+Reactions:
+Johannes S
+and
+leesteken
+A
+alexskysilk
+Distinguished Member
+Oct 16, 2015
+3,057
+1,239
+243
+Chatsworth, CA
+www.skysilk.com
+Apr 15, 2026
+#7
+zswap is great, but is no substitute for ram. if you are using a production environment (read: for money) just provision sufficient ram. yes its expensive, but its worth much more in consistent performance.
+Reactions:
+Johannes S
+and
+UdoB
+I
+IsThisThingOn
+Renowned Member
+Proxmox Subscriber
+Nov 26, 2021
+609
+403
+108
+Apr 15, 2026
+#8
+I disable it.
+J
+Johannes S
+Distinguished Member
+Sep 7, 2024
+2,933
+2,703
+213
+Apr 15, 2026
+#9
+UdoB said:
+Did we mention this (much newer) article in the other threads?
+https://chrisdown.name/2026/03/24/zswap-vs-zram-when-to-use-what.html
+Click to expand...
+I didn't but will definitevly change this asap
+One should take into account that for zswap you always need  physical swap as backing device. For example if you use the defaults of PVEs installer for ZFS you will endup without space for a dedicated swap device. And swapfiles are not recommended for ZFS since they caused problems in the past (not sure which exactly to be fair). And physical swap will be slower than a ram disc.
+Another thing  to consider is that depending on your perspective you might end up with a different perspective than a kernel developer.
+For example in a comment on Chris Downs excellent article "In defense of swap" Kristian Koehntopp argued that he don't want to come into a situation which need swap in the first place:
+Chris writes:
+Swap is primarily a mechanism for equality of reclamation, not for emergency “extra memory”. Swap is not what makes your application slow – entering overall memory contention is what makes your application slow.
+Click to expand...
+And that is correct.
+The conclusions are wrong, though. In a data center production environment that does not suck, I do not want to be in this situation.
+I see it this way:
+If I am ever getting into this situation, I want a failure, I want it fast and I want it to be noticeable, so that I can act on it and change the situation so that it never occurs again.
+Click to expand...
+That is, I do not want to survive. I want this box to explode, others to take over and fix the root cause. So the entire section »Under temporary spikes in memory usage« is a DO NOT WANT scenario.
+https://blog.koehntopp.info/2018/01...elopers-think-to-how-operations-people-think/
+Click to expand...
+I especially like Koehntopps final statement:
+I think the main difference Chris and I seem to have on fault handling - I’d rather have this box die fast and with a clear reason than for it trying to eventually pull through and mess with my overall performance while it tries to do that.
+Click to expand...
+Another examples are Opensearch and Kubernetes who both clearly state in their documentation that you  disable swaps on hosts where you are planning to run it. For example Opensearch documentation of their recommended docker-compose files disables swap for this reason:
+Swapping can dramatically decrease performance and stability, so you should ensure it is disabled on production clusters.
+https://docs.opensearch.org/1.2/opensearch/install/important-settings/
+Click to expand...
+In the initial design of Kubernetes (
+https://kubernetes.io/blog/2025/03/25/swap-linux-improvements/
+) swap was deemed out of scope:
+Prior to version 1.22, Kubernetes did not provide support for swap memory on Linux systems. This was due to the inherent difficulty in guaranteeing and accounting for pod memory utilization when swap memory was involved. As a result, swap support was deemed out of scope in the initial design of Kubernetes, and the default behavior of a kubelet was to fail to start if swap memory was detected on a node.
+https://kubernetes.io/blog/2025/03/25/swap-linux-improvements/
+Click to expand...
+Even now it's disabled by default for Linux workloads (pods in Kubernetes lingo):
+Swap behaviors
+You need to pick a swap behavior to use. Different nodes in your cluster can use different swap behaviors.
+The swap behaviors you can choose for Linux nodes are:
+NoSwap (default)
+Workloads running as Pods on this node do not and cannot use swap.
+LimitedSwap
+Kubernetes workloads can utilize swap memory.
+Note:
+If you choose the NoSwap behavior, and you configure the kubelet to tolerate swap space (failSwapOn: false), then your workloads don't use any swap.
+However, processes outside of Kubernetes-managed containers, such as systemi services (and even the kubelet itself!) can utilize swap.
+You can read configuring swap memory on Kubernetes nodes to learn about enabling swap for your cluster.
+https://kubernetes.io/docs/concepts/cluster-administration/swap-memory-management/
+Click to expand...
+So it all boils down how constrained you are in RAM, how important is predictable performance for you and what your workloads demand.
+If you have a homelab you are propably more constrained in RAM than anything else (personally I'm fine with performance penaltys caused by zram or KSM) while in an enterprise setting you propably  have enough RAM for your VMs and don't want to hurt the Performance by swaping out to physical discs or burning cpu cycles for the compression algorithms. And if you happen to use something like Kubernetes or Opensearch you need a good reason not to go with the recommendations or defaults, which propably isn't the case for most scenarios.
+Chris Down himself  mentioned Fedoras default setup (which is targeted at usage of Linux as a desktop system so a different beast than servers) as an example where zram makes sense and depending on your goals zram still might be the best approach (after considering his arguments  why he recommends using zswap as default):
+But memory efficiency wasn't the only thing Fedora was optimising for, and several of their constraints had nothing to do with memory management at all. Within those constraints, the decision is coherent: optimality is always relative to what you're trying to achieve (and that point goes to you too, dear reader – you know better than me what you are trying to do).
+https://chrisdown.name/2026/03/24/zswap-vs-zram-when-to-use-what.html
+Click to expand...
+But he also argues that for servers propably you should use zswap instead. Myself being a proponent of zram even on servers his piece gave me a lot to think about. Guess I will need to rethink whether I want to enable zram in my next rework of the vm template at work
+I was quite tempted to add it since (thanks to the on going RAM price crisis) we are constrained in adding physical RAM so zram seemed like a cheap way to mitigate this at least a little bit.
+But  now I'm reconsidering whether going zswap or even completly without swap would be the more sensible approach.
+So thanks for the link, I love it when new information challenges my assumptions
+Reactions:
+UdoB
+and
+IsThisThingOn
+UdoB
+Distinguished Member
+Proxmox Subscriber
+Nov 1, 2016
+4,039
+2,803
+273
+Germany
+Apr 16, 2026
+#10
+Johannes S said:
+for zswap you always need physical swap as backing device.
+Click to expand...
+Correct. That's the reason I didn't test it myself, yet.
+Johannes S said:
+...his piece gave me a lot to think about. Guess I will need to rethink whether I want to enable zram in my next rework
+Click to expand...
+Please do not hesitate to tell us you findings
+Fortunately my professional cluster has more physical Ram than it needs. And for my homelab I bought some MiniPC with 128 GiB Ram
+just
+before
+the current craziness emerged.
+Now for SSD/NVMe... oooh, oh! Damned!  :-(
+Toggle signature
+Best regards, Udo B.
+I always advocate using ZFS. Please, don't feel pushed to use it. You just should know what you're missing, if you do
+not
+use it
+Note that I'm talking about my Homelab usually, except otherwise noted.
+Reactions:
+Johannes S
+I
+IsThisThingOn
+Renowned Member
+Proxmox Subscriber
+Nov 26, 2021
+609
+403
+108
+Apr 16, 2026
+#11
+UdoB said:
+Fortunately my professional cluster has more physical Ram than it needs.
+Click to expand...
+Same here. How else could I speed up reads with ARC?
+Reactions:
+Johannes S
+and
+UdoB
+J
+Johannes S
+Distinguished Member
+Sep 7, 2024
+2,933
+2,703
+213
+Apr 16, 2026
+#12
+IsThisThingOn said:
+Same here. How else could I speed up reads with ARC?
+Click to expand...
+At work ARC is not my concern since my employer is stuck with vmware. The RAM crisis is real though but I was hesitant to enable zram via an ansible-Playbook since I feared potential side effects. Thus I planed to do some benchmarking which is moot now. Seemed I did the right call if we consider Downs Argument in regard to cgroups isolation  and the hard memory limit if one doesn't use something like systemd-oomd.
+For my homelab I will continue using zram though due to the lack of physical swap space
+Reactions:
+UdoB
+and
+IsThisThingOn
+You must log in or register to reply here.
+Share:
+Bluesky
+LinkedIn
+Reddit
+Email
+Share
+Link
+Home
+Forums
+Proxmox Virtual Environment
+Proxmox VE: Installation and configuration
+About
+The Proxmox community has been around for many years and offers help and support for
+Proxmox VE, Proxmox Backup Server, Proxmox Datacenter Manager, and Proxmox Mail Gateway.
+We think our community is one of the best thanks to people like you!
+Quick Navigation
+Home
+Get Subscription
+Wiki
+Downloads
+Proxmox Customer Portal
+About
+Get your subscription!
+The Proxmox team works very hard to make sure you are running the best software and getting stable updates and security enhancements, as well as quick enterprise support. Tens of thousands of happy customers have a Proxmox subscription. Get yours easily in our online shop.
+Buy now!
+Cookies
+Proxmox Support Forum - Light Mode
+Contact us
+Terms and rules
+Privacy policy
+Help
+Home
+RSS
+Community platform by XenForo
+®
+© 2010-2026 XenForo Ltd.
+Top
+Bottom
+Back
+We value your privacy
+We use essential
+cookies
+to make this site work, and optional cookies to enhance your experience.
+See further information and configure your preferences
+Accept all cookies
+Reject optional cookies
+Essential cookies
+These cookies are required to enable core functionality such as security, network management, and accessibility. You may not reject these.
+Optional cookies
+We deliver enhanced functionality for your browsing experience by setting these cookies. If you reject them, enhanced functionality will be unavailable.
+Third-party cookies
+Cookies set by third parties may be required to power functionality in conjunction with our captcha service provider for security and anti-spam purposes.
+Detailed cookie usage
+Privacy policy
+Save cookie preferences

@@ -1,0 +1,237 @@
+URL: https://taxfoundation.org/blog/tariff-refunds-wiped-out-tariff-revenue-since-may/
+Scaricata: 2026-12-13 19:53 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Tariff Refunds Have Wiped Out Tariff Revenue Since May
+Skip to content
+US
+Europe
+EN
+Subscribe
+Donate
+Research
+Research Areas
+Federal Tax
+State Tax
+Global Tax
+EU Tax
+All Research
+Meet Our Experts
+Featured Projects
+Options for Reforming  America’s Tax Code
+State Tax Competitiveness Index
+International Tax Competitiveness Index
+European Tax Policy Scorecard
+Tariff Tracker
+2026 Tax Calculator
+Federal Tax Modeling
+Featured Issues
+Tariffs & Trade
+Debt & Deficits
+OBBBA
+Property Taxes
+State Tax Trends
+Wealth Taxes
+Global Tax Deal
+Latest Research
+What Problem Do They Solve? The Dwindling Case for DSTs
+22 min read
+Experts
+Data
+Data Areas
+Federal Tax
+State Tax
+Global Tax
+EU Tax
+All Data
+Meet Our Experts
+Featured Projects
+Facts & Figures: How Does Your State Compare?
+2026 Tax Brackets
+2026 Tax Calculator
+Who Pays Federal Income Taxes
+Federal Economic Data Dashboard
+State and Local Tax Burdens
+Corporate Tax Rates Around the World
+Sources of Government Revenue in the OECD
+Featured Issues
+State Data Explorer
+Country Data Explorer
+State Tax Maps
+European Tax Maps
+Latest Data
+Americans Are Moving to States with Lower Taxes and Sound Tax Structures
+8 min read
+Blog & Commentary
+Blog
+Testimony
+Op-eds
+Podcast
+Experts
+Latest Blog Post
+Congress Should Repeal the President’s Unjustified Section 338 Tariffs on Canada
+4 min read
+Latest Testimony
+Why Poland Should Abandon Its Proposed Digital Services Tax
+Latest Op-ed
+Washington Can Start Delivering on Affordability by Rejecting Trump’s Tariffs
+Education
+Tax Terms Glossary
+Explainer Videos
+The Short Form Blog
+Our Principles
+Primers
+The Three Basic Tax Types
+Not All Taxes Are Created Equal
+The Weird Way Taxes Impact Behavior
+Lessons
+Legislative Courses
+Tax Foundation University
+State Tax Policy Boot Camp
+Featured Term
+Gross Receipts Tax
+Events
+About Us
+About Us
+Our Principles
+Contact Us
+Staff
+Meet Our Team
+Meet Our Experts
+Meet Our Board
+Careers
+Job Openings
+Internships
+Support Our Work
+Donate Today
+Donor FAQ
+President's Circle
+Planned Giving
+Start typing to search...
+Home
+•
+Blog
+•
+Tariff Refunds Have Wiped Out Tariff Revenue Since May
+Tariff Refunds Have Wiped Out Tariff Revenue Since May
+August 3, 2026
+September 1, 2026
+4 min read
+By:
+Guy Cardwell
+,
+Erica York
+Key Points
+US customs duty revenue was negative in May and June 2026 (a loss of $0.04 billion in May and $25.6 billion in June) as refunds for the tariffs struck down by the Supreme Court offset collections of the remaining tariffs.
+Less than half of the illegally collected tariffs have been refunded, meaning total tariff collections are likely to remain negative, or very low, in the coming months.
+While importers will experience some relief by receiving refunds, the economic damage from the chaotic tariff regime cannot be refunded—and the remaining tariffs means economic damage will continue to grow.
+In May, the US government
+refunded
+just slightly more in customs duties than it collected. In June, it refunded more than twice what it collected. While small on their own, the net outflows illustrate a broader problem with President Trump’s
+tariff
+Tariffs are taxes imposed by one country on goods imported from another country. Tariffs are trade barriers that raise prices, reduce available quantities of goods and services for US businesses and consumers, and create an economic burden on foreign exporters.
+regime: legally uncertain and chaotic policy creates instability for government revenues and for the people and businesses trying to plan investment and hiring decisions.
+Customs duties had been the federal government’s
+fastest-growing
+source of revenue through 2025, driven by a rash of new tariffs imposed by President Trump, including IEEPA (International Emergency Economic Powers Act) tariffs that accounted for
+roughly half
+of collections. But in February 2026, the Supreme Court struck down the IEEPA tariffs, and subsequent court orders instructed the federal government to refund the illegal duties. May’s Monthly Treasury Statement shows $21.97 billion refunded that month, completely wiping out the $21.93 billion collected. June shows $49.18 billion refunded, compared to $23.63 billion collected, taking net customs revenue to a negative $25.56 billion.
+Throughout 2025, refunds of monthly customs duties never exceeded $2 billion. In May 2026, after the Court of International Trade
+ordered
+Customs and Border Protection to refund the illegally collected IEEPA duties, refunds spiked to nearly $22 billion, then to nearly $50 billion in June.
+Approximately $165 billion of IEEPA tariffs were collected before the Court’s ruling, making May and June only the start of a large refund process. Customs refunds totaled roughly $71 billion across May and June—the bulk of it coming from IEEPA. Well over half of the illegally collected duties remain unreturned. The federal government should make that process simple and transparent for all importers, quickly refunding all the illegally collected taxes. However, the
+first phase
+of refunds only covers simpler claims, leaving more complex claims (related to finally liquidated entries) subject to remaining procedural uncertainty. Meanwhile,
+interest
+is piling up on what’s still owed (
+calculated
+as 4.5 percent for overpayments exceeding $10,000 or 6 percent below), and the administration has
+appealed
+the order requiring refunds to importers that never sued.
+While the refund process plays out for the tariffs that were struck down, other tariffs are still being collected. Gross collections peaked at $33.09 billion in October 2025 and have declined sharply to $23.63 billion in June. Immediately after the Supreme Court ruling, the Trump administration
+invoked Section 122 of the Trade Act of 1974
+to impose a temporary 10 percent tariff on most imports through July 24. The Court of International Trade
+ruled against the Section 122 tariffs
+in May, though that ruling is stalled pending the government’s appeal. On July 23, USTR took
+final action
+in its Section 301 forced labor investigations, imposing duties of 10 to 12.5 percent on 86 countries, subject to
+broad exemptions
+, including for USMCA-qualifying and Section 232 goods. The administration also invoked
+Section 338 of the Tariff Act of 1930
+,
+never before used to impose duties
+, for a 50 percent tariff on selected Canadian goods beginning August 19. Both are likely to be litigated.
+Unfortunately
+,
+refunds will do little to reverse the damage imposed by the Trump administration’s tariffs.
+While it is appropriate to refund the tariffs to the legal entity that made the tariff payment, that may not always align with who ultimately bore the tariff burden.
+The Harvard Pricing Lab
+, for example, estimates the tariffs were partly passed through to higher prices, meaning consumers and downstream businesses bore much of the economic cost. Refunds to importers will not make consumers or downstream businesses whole. Arguing they are entitled to the refunds, some shoppers have filed long-shot
+class-action suits
+.
+And one of the largest costs of tariffs is unaccounted for. Tariffs were imposed under IEEPA, struck down, replaced under Section 122, ruled illegal again but left in place, expired, and replaced a second time under Sections 301 and 338, all within 18 months. In all, we estimate US tariff policy has changed more than 50 times since the start of Trump’s second term. For businesses making decisions on a long time horizon, that uncertainty suppresses investment and hiring and distorts pricing decisions. The economic damage from a chaotic tariff regime can outweigh the revenue itself, and unlike the tariffs, it cannot be refunded.
+Launch Tariff Tracker
+<span data-mce-type="bookmark" style="display: inline-block; width: 0px; overflow: hidden; line-height: 0;" class="mce_SELRES_start">﻿</span>
+Stay informed on the tax policies impacting you.
+Subscribe to our free newsletter to get the latest tax data, news and analysis.
+Subscribe
+Share this article
+Twitter/X
+LinkedIn
+Facebook
+Threads
+Email
+Print
+About the Authors
+Guy Cardwell
+Guy Cardwell is a 2026 summer intern with the Tax Foundation’s Center for Federal Tax Policy.
+Expert
+Erica York
+Senior Economist
+Erica York is Senior Economist with Tax Foundation’s Center for Federal Tax Policy. Her analysis has been featured in The Wall Street Journal, The Washington Post, Politico, and other national and international media outlets.
+All Related Articles
+Data
+April 16, 2026
+April 16, 2026
+After Pandemic Relief Ended, CBO Shows Federal Taxes Remained Progressive in 2022
+In 2022, incomes for the bottom 80 percent of earners were slightly lower after taxes and transfers compared to 2020 and 2021, driven by expiring pandemic-era policies.
+6 min read
+Data
+February 24, 2026
+February 26, 2026
+US Taxpayers to See a Nearly $2,300 Average Tax Cut in 2026 Under the Big Beautiful Bill
+Notably, the OBBBA makes permanent the individual tax changes first put in place by the TCJA, which avoids a tax hike on an estimated 62 percent of tax filers in 2026.
+4 min read
+Blog
+February 4, 2026
+February 3, 2026
+When Taxing AI, Don’t Reinvent the Wheel
+AI technology has a wide range of potential economic outcomes. It would be a mistake to tailor tax policy to the extreme end of that range. Still, policymakers shouldn’t do nothing: they should instead make tax reforms that are sound regardless of which AI scenario emerges.
+7 min read
+Topics
+Business Taxes
+Tariffs and Trade
+Tags
+Tags:
+Donald Trump
+Locations
+Locations:
+United States
+Authors
+Guy Cardwell
+Expert
+Erica York
+Senior Economist
+Stay informed on the tax policies impacting you.
+Subscribe
+About
+Since 1937, our principled research, insightful analysis, and engaged experts have informed smarter tax policy in the US and internationally. For over 85 years, our mission has remained the same: to improve lives through tax policies that lead to greater economic growth and opportunity.
+Donate
+As a nonprofit, we depend on the generosity of individuals like you.
+Careers
+Contact Us
+1325 G St NW, Suite 950
+Washington, DC 20005
+Copyright Tax Foundation 2026
+Copyright Notice
+Privacy Policy

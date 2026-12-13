@@ -1,0 +1,215 @@
+URL: https://kb.arubacloud.com/en/bare-metal-vps/vps.aspx
+Scaricata: 2026-12-13 19:55 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+VPS | Kb.Arubacloud.com
+Country:
+International
+Italy
+Spain
+France
+Hungary
+Poland
+Czech Republic
+Slovak Republic
+arubacloud.com
+Login
+Technical support 24/7
+Sales support
+arubacloud.com
+Login
+COUNTRY
+Italy
+France
+Spain
+Czech Rep.
+Slovak Rep.
+Hungary
+Poland
+TECHNICAL SUPPORT
+24/7 service
+Request support
+SALES INFO
+24/7 service
+Request sales info
+Search for:
+Menu
+Governance
+Architecture and technology of Aruba Cloud
+Compliance and Security
+Data Act
+Best practices
+Changelog
+Identity and Resource Management
+Folders and Projects
+Bare Metal & VPS
+Dedicated servers
+Dedicated servers - Services, technologies and tools
+Network
+Firewall
+Physical switches
+Switch as a Service
+Payment and services renewal
+Storage and Backup
+Smart Storage
+Object Storage »
+Cloud Backup »
+VPS OpenStack
+VPS - Services, technologies and tools
+Public Cloud
+Compute essential
+OpenStack Cloud Server
+OpenStack Cloud Server - Services, technologies and tools
+Virtual Data Center
+Cloud Servers
+Image repository
+SSH keys
+Storage
+Block Storage
+Object Storage
+Object Storage Web Client
+Backup
+Cloud Backup
+Cloud Backup service, Backup accounts and connection agents
+Commvault - Management console (Command Center)
+Commvault - Bare Metal Restore
+EVault - Management console
+EVault - Bare Metal Restore
+Backup for Microsoft 365
+Backup Agentless
+Container
+Aruba Managed Kubernetes
+Container Registry
+Application Platform Cloud
+Database
+DBaaS
+Backup
+Networks
+Virtual Private Cloud Networks
+VPC Networks
+VPC Networks - Subnet
+VPC Networks - Security group
+VPC Networks - Peering
+VPC Networks - VPN Tunnel
+Elastic IP
+Load Balancer
+IP addresses »
+Load balancers »
+Virtual Switch »
+Private Cloud & Hybrid
+Private Cloud
+Hosted Private Cloud
+Metal Cloud Infrastructure
+VMware on Aruba Cloud
+Compute essential
+VMware Cloud Server
+VMware Cloud Server - Services, technologies and tools
+Importing and exporting a VMware Cloud Server
+Virtual Private Cloud
+The Virtual Private Cloud service
+Managing Microsoft Windows Server licenses
+VMware vCloud Director
+DRaaS additional service
+Zerto Cloud DRaaS
+Veeam Cloud Connect
+VMware vCAV
+BaaS additional service
+Veeam Cloud Bare Metal Backup
+vDC additional services
+Storage
+Unified storage
+Personal templates
+Network
+IP addresses »
+Load balancers »
+Virtual Switch »
+Hybrid Link
+Security
+Key Manager
+SSL certificates
+Bitdefender GravityZone
+Utilities
+Customer area and credit top-up
+Cloud account and Aruba CMP
+Using credit
+Domains and DNS
+Domains
+DNS
+Scheduling
+Scheduling
+Backup policy
+Scheduled tasks
+Observability
+Monitoring
+Activity log
+Cloud Monitoring
+Developer Tools
+Client Credentials
+API documentation
+CLI »
+Terraform »
+ArubaCloud Developer Hub »
+Dedicated servers
+Dedicated servers - Services, technologies and tools
+Network
+Firewall
+Physical switches
+Switch as a Service
+Payment and services renewal
+Storage and Backup
+Smart Storage
+Object Storage »
+Cloud Backup »
+VPS OpenStack
+VPS - Services, technologies and tools
+Bare Metal & VPS
+01
+Creating a Cloud VPS
+02
+Adding an SSH key (templates Linux)
+03
+Access to Cloud VPS »
+04
+How to reset the Cloud VPS access password »
+05
+Managing a Cloud VPS
+06
+Snapshot »
+07
+Public IP
+08
+What happens when the included Cloud VPS data traffic is exhausted
+09
+Upgrade the resources of your Cloud VPS
+10
+Initialize a Cloud VPS
+11
+Convert a Cloud VPS to a Cloud Server
+12
+Deleting a Cloud VPS
+‹
+›
+×
+×
+Previous
+Next
+Not found the answers you are looking for?
+GET SUPPORT
+Not a customer? Get the voucher code and take a test drive.
+START NOW
+Aruba S.p.A. - All rights reserved
+VAT No. IT01573850516
+About us
+|
+Terms & Conditions
+|
+Privacy
+|
+Cookie
+|
+Customise cookies
+About us
+Terms & Conditions
+Privacy
+Cookie
+Customise cookies

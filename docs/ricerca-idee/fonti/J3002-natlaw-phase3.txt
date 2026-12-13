@@ -1,0 +1,387 @@
+URL: https://natlawreview.com/article/ieepa-tariff-refunds-critical-developments-phase-iii-delays-and-action-steps
+Scaricata: 2026-12-13 19:51 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+IEEPA Refunds Stall for Finally Liquidated Entries as Risks Rise
+Skip to main content
+December 13, 2026
+Volume XVI, Number 347
+Legal Analysis. Expertly Written. Quickly Found.
+Login
+Publish / Advertise
+Publish
+Advertise
+Publishing Firms
+NLR Newsletters
+Contact Us
+Terms of Use
+Privacy Policy
+About
+Contact Us
+NLR Team
+Publishing Firms
+NLR Newsletters
+NLR Thought Leadership Awards
+2018
+2019
+2020
+2021
+2022
+Terms of Use
+Privacy Policy
+Quick Links
+Type of Law
+Antitrust Law
+Artificial Intelligence Law News
+Bankruptcy & Restructuring
+Biotech, Food & Drug
+Business of Law
+Construction & Real Estate
+Cybersecurity Media & FCC
+Election & Legislative
+Environmental & Energy
+Family Law, Divorce & Custody
+Family Office
+Financial, Securities & Banking
+Global
+Health Care Law
+Immigration
+Insurance
+Intellectual Property Law
+Labor & Employment
+Litigation
+Public Services, Infrastructure, Transportation
+Tax
+White Collar Crime & Consumer Rights
+Legal Educational Events
+Contact Us
+Newsletters
+All NLR Newsletters
+AI & the Law Newsletter
+NLR Career Center for Employers
+NLR Career Center for Job Seekers
+Trending
+Most Recent
+Type of Law
+Antitrust, Mergers & Acquisitions, Trade
+Artificial Intelligence Law News
+Bankruptcy & Restructuring
+Biotech, Cannabis, Food & Drug
+Business of Law, Legal Marketing
+Construction & Real Estate
+Crime, Civil & Consumer Rights
+Cybersecurity, Privacy, Media, & FCC
+Election & Legislative
+Environmental & Energy
+Family Office
+Family Law, Divorce & Custody
+Financial, SEC, Corporate, Banking
+Global Law Updates
+Government Contracting, Public Svc
+Health Care Law
+Immigration
+Insurance
+Intellectual Property Law
+Labor & Employment
+Litigation
+Tax Law
+Legal Educational Events
+Career Center
+Press Releases
+EIN Presswire
+GlobeNewswire Press Releases
+Business Wire Press Releases
+Newmediawire
+NLR Press Releases
+ACCESS Newswire
+TMX Newsfile
+500NewsWire
+Worldnewswire
+Directories
+Buy Your Directory Listing Now
+Law Firm Directory
+Lawyer Directory
+Search
+Search
+Trending News
+EEOC Votes to End Federal EEO Reporting, Rescind Employee Selection Guidelines
+Congress Passes Bill to Accelerate Federal Permitting and Limit Impact of NEPA Suits
+Litigation Funding Regulation in 2027: Midterms’ Effect on Efforts to Regulate Third-Party Funders
+What Is a Law Firm MSO? A Plain-English Guide
+BAAJA- Changes Made By the New Federal Permitting Law
+Top Ten Things to Know About BAAJA- Changes to Environmental Permitting
+Diving into BAAJA- A Wave of Change from the Bipartisan Permitting Package
+BAAJA Permitting Reform: New Pathways for Energy and Digital Infrastructure Development
+Congress Passes BAAJA - Key Takeaways from the Biggest Permitting Overhaul in Decades
+BAAJA - Congress Sends Sweeping Permitting Overhaul to President’s Desk
+PBGC Proposes to Ease Reporting Requirements for Active Participant Reductions in Single-Employer Plans
+5
+New Articles
+HB Ad Slot
+HB Mobile Ad Slot
+David M. Spooner
+Email
+202-371-6377
+Bio and Articles
+Linda M. Weinberg
+Email
+202-408-6902
+Bio and Articles
+Nicholas A. Galbraith
+Email
+202-371-6379
+Bio and Articles
+Adetayo Osuntogun
+Email
+202-371-6365
+Bio and Articles
+Christine J. Sohar Henter
+Email
+202-408-6915
+Bio and Articles
+Michelle Rosario
+Email
+202.831.6720
+Bio and Articles
+Find Your Next Job !
+Attorney Herrman & Herrman, PLLC TX
+Senior Paralegal Leidos Washington, DC
+Commercial Litigation Attorney
+Explore More Job Openings
+HB Ad Slot
+IEEPA Tariff Refunds: Critical Developments, Phase III Delays, and Action Steps for Importers
+by:
+David M. Spooner
+,
+Linda M. Weinberg
+,
+Nicholas A. Galbraith
+,
+Adetayo Osuntogun
+,
+Christine J. Sohar Henter
+,
+, and
+Michelle Rosario
+Barnes & Thornburg LLP
+-
+Alert
+Friday, September 11, 2026
+Related Practices & Jurisdictions
+Antitrust Trade Regulation
+Administrative Regulatory
+All Federal
+Print
+Mail
+Download
+/>i
+Highlights
+IEEPA refunds are being processed under CAPE Phases I and II, but CAPE Phase III is temporarily delayed.
+CBP announced that it will begin to issue refunds for finally liquidated entries under CAPE Phase III, but only for importers that have filed a lawsuit at the Court of International Trade (CIT).
+Non-litigating importers with finally liquidated entries may face the greatest exposure.
+If the Federal Circuit sides with the Department of Justice on the universal refund order appeal, only importers who have independently filed CIT lawsuits may be able to recover.
+Importers should be proactive.
+Relying on pending class-certification or appellate outcomes to preserve claims may carry significant risk. Filing deadlines under the CIT’s residual jurisdiction (19 U.S.C. § 1581(i)) are as early as February 2027 for some entries.
+As discussed in prior client alerts, the Supreme Court struck down the International Emergency Economic Powers Act (IEEPA) tariffs, United States Customs and Border Protection (CBP) launched its Consolidated Administration and Processing of Entries (CAPE) refund system, and refunds began flowing. Recent developments have added complications and urgency for importers, including the CAPE Phase III delay and pending Federal Circuit appeal.
+CAPE Refund Progress and Phase II Launch
+As
+previously reported
+, CAPE Phase I covers only unliquidated and non-finally liquidated entries. On June 29, CBP launched CAPE Phase II, extending the system to entries flagged for reconciliation for which no reconciliation entry has been filed. Type 9 entries (i.e., those for which a reconciliation entry has been filed) are not eligible for Phase II and have been deferred to a later phase.
+Entries subject to both antidumping/countervailing duty (AD/CVD) orders and IEEPA duties remain excluded from CAPE. CBP has not confirmed when those overlapping entries will be addressed.
+Approximately $1.7 billion in refunds remains stalled because the relevant importers have not registered ACH payment information with CBP.
+CAPE Phase III Delayed
+CBP announced that CAPE Phase III will cover finally liquidated entries (e.g., entries liquidated for longer than 80 days and therefore ineligible for Phase I) — but only for importers who have filed lawsuits at the CIT.
+CBP maintains that it lacks authority to reliquidate finally liquidated entries absent a specific court order for the importer. CIT Judge Eaton has begun issuing court orders in individual IEEPA cases directing CBP to reliquidate, without regard to IEEPA duties, any and all of the plaintiff’s entries that have been liquidated for more than 80 days, thereby resolving CBP’s concern. CBP intends to add a “Phase III” functionality to CAPE to allow importers that have received an order from the CIT to file claims for finally liquidated entries.
+On Aug. 25, CBP confirmed that CAPE Phase III is temporarily delayed while it builds new validations. No revised launch date has been announced.
+No other confirmed process currently exists for importers to obtain refunds of IEEPA duties for finally liquidated entries, which has created a sense of urgency for some importers to file suit at the CIT. However, as discussed below, other litigation is ongoing that may negate any need to file in the CIT.
+Class Certification Proceedings
+On Aug. 6, the CIT heard oral argument on the Liberty Justice Center’s motion to certify a nationwide class under Rule 23(b)(2) in
+V.O.S. Selections, Inc. v. United States
+. The motion seeks to enable importers to recover IEEPA tariff refunds on finally liquidated entries without requiring each importer to file an individual lawsuit.
+The CIT has not issued a ruling to date. If certified, the class could enable non-litigating importers to access refunds on finally liquidated entries. However, the government is expected to appeal any favorable certification ruling to the federal circuit, and final resolution may not occur before the end of 2026.
+Federal Circuit Appeal
+The Department of Justice’s appeal of the CIT’s original universal refund order remains pending before the U.S. Court of Appeals for the Federal Circuit. In its opening brief, DOJ argues that:
+The CIT exceeded its authority by ordering universal relief for non-plaintiffs, citing the Supreme Court’s decision in
+Trump v. CASA, Inc
+., 606 U.S. 831 (2025); and
+CBP lacks statutory authority to reliquidate finally liquidated entries without an importer-specific court order.
+The outcome could materially affect whether non-litigating importers receive refunds on finally liquidated entries. If the government prevails, only importers who have independently filed CIT lawsuits may be entitled to Phase III refunds.
+Considerations for Importers
+Importers should consider the following actions, depending upon the status and value of their entries, as well as their risk tolerance:
+For Importers with Unliquidated or Recently Liquidated Entries
+If your entries are eligible under CAPE Phases I or II, the refund process is functioning; over $106 billion has already been sent to Treasury. Importers should:
+Ensure CAPE declarations are submitted
+for all eligible entries, directly or through your customs broker.
+Confirm ACH enrollment.
+Refunds cannot be issued without valid ACH details on file.
+For Importers with Finally Liquidated Entries
+This presents the greatest risk. For importers that have not filed suit, no confirmed administrative or judicial mechanism currently exists to recover refunds on finally liquidated entries. Importers may consider:
+Filing suit at the CIT
+under its residual jurisdiction (28 U.S.C. § 1581(i)) to qualify for Phase III and obtain a court order directing reliquidation.
+Wait for class certification
+in
+V.O.S. Selections
+— but timing and outcome are uncertain, and the government will almost certainly appeal any favorable ruling.
+Wait for the federal circuit to resolve the government's appeal
+of the universal refund order — but if the government prevails, non-litigating importers may be permanently barred from recovery.
+Timing Considerations
+Importers should account for the two-year window from the date of entry to file a residual-jurisdiction action under Section 1581(i) at the CIT. The deadline may vary by entry – for example, entries made on April 5, 2025, would have a filing deadline of April 5, 2027, whereas later entries would have deadlines later in 2027 and 2028. Importers can check their ACE accounts or consult with their brokers on relevant entry dates and evaluate their situation with counsel rather than assume pending class-certification or appellate proceedings will preserve every claim.
+Importers may consider filing a protest with CBP within 180 days of liquidation for any liquidated entries. Entries subject to open protests are not specifically contemplated in the CIT’s orders, although CIT Judge Eaton indicates that CBP is considering additional CAPE functionality to process them. Currently, CBP is not processing CAPE claims for entries on which a protest has been filed. Importers should confer with counsel about whether protests are necessary or advisable.
+HB Mobile Ad Slot
+© 2026 BARNES & THORNBURG LLP
+HTML Embed Code
+HB Ad Slot
+Current Public Notices
+Post Your Public Notice Today!
+PUBLIC NOTICE OF CHAPTER 11, SUBCHAPTER V, BANKRUPTCY SALE: Jet-Speed Logistics (USA), LLC
+Published: 11  December,  2026
+PUBLIC NOTICE OF RECEIVERSHIP SALE
+Published: 11  December,  2026
+PUBLIC NOTICE OF UCC ARTICLE 9 SALE: Tweenznet Ltd.
+Published: 11  December,  2026
+PUBLIC NOTICE OF UCC ARTICLE 9 SALE: Wild Earth, Inc.
+Published: 7  December,  2026
+PUBLIC NOTICE OF ABC SALE: Advanced Ionics, Inc.
+Published: 4  December,  2026
+PUBLIC NOTICE OF BANKRUPTCY 363 SALE: Smartz, Inc.
+Published: 30  November,  2026
+PUBLIC NOTICE OF UCC ARTICLE 9 SALE: Jackson Keller San Antonio UCC SALE
+Published: 30  November,  2026
+PUBLIC NOTICE OF UCC ARTICLE 9 SALE: LEAD GENESIS PARTNERS, LLC
+Published: 30  November,  2026
+PUBLIC NOTICE OF UCC ARTICLE 9 SALE: Pittsburgh SFR Portfolio
+Published: 24  November,  2026
+PUBLIC NOTICE OF UCC ARTICLE 9 SALE: Fulton SCG II Debt Fund, LLC
+Published: 23  November,  2026
+PUBLIC NOTICE OF AUCTION OF ASSETS: Connecticut Yoga Studio & Wellness Business
+Published: 19  November,  2026
+PUBLIC NOTICE OF UCC ARTICLE 9 SALE: Nighthawk Fairway Holdings, LLC
+Published: 17  November,  2026
+Discover more public notices
+HB Ad Slot
+HB Mobile Ad Slot
+Current Legal Analysis
+PBGC Proposes to Ease Reporting Requirements for Active Participant Reductions in Single-Employer Plans
+by:
+Justin S Alex
+USDA to “Increase Oversight” of Cell-Cultured Meat
+by:
+Food and Drug Law at Keller and Heckman
+Class Action Challenges 18 Additional State SNAP Food Restriction Waivers
+by:
+Food and Drug Law at Keller and Heckman
+Department of Labor Finalizes Rule Increasing Prevailing Wage Calculation
+by:
+Lynn O'Brien
+,
+Andrew M Kuntz
+Follow the Money: Why Plan Sponsors Should Audit TPA Practices Before Plaintiffs Do
+by:
+Robert M. Cipolla
+,
+Michelle S. Lewis
+More from Barnes & Thornburg LLP
+EEOC Ends 60-Year-Old EEO-1 Workforce Demographic Reporting Requirement
+by:
+Christopher Rubey
+,
+Rebecca J. Bernhard
+HHS-OIG Advisory Opinion 26-21 Approves Commercial-Only Lab Cost-Sharing Waiver
+by:
+Meredith Williams
+,
+Caila Wagar
+South Africa and Rwanda to Lose AGOA Duty-Free Benefits Jan. 1, 2027
+by:
+Adetayo Osuntogun
+,
+David M. Spooner
+New HIPAA Privacy Rule Speeds Patient Access, Expands Care Coordination
+by:
+Stacy L. Cook
+,
+Heather F. Delgado
+CBP Interim Final Rule Tightens Requirements for Foreign Importers of Record Highlights
+by:
+Linda M. Weinberg
+,
+David M. Spooner
+HB Ad Slot
+HB Mobile Ad Slot
+Upcoming Events
+Dec
+15
+2026
+SCOTUS Review: A Roundtable Recap
+Dec
+16
+2026
+Microplastics Policy in Transition: Ongoing Activity and Expectations Under the New Congress
+Dec
+16
+2026
+Customs Enforcement Update: EO 14411 and New CBP Regulations
+Jan
+5
+2027
+Data Privacy Litigation Risks in 2026: Biometrics, Cookies, License Plates, Emails, Phone Numbers, and More
+More Upcoming Events
+Print
+We collaborate with the world's leading lawyers to deliver news tailored for you. Sign Up for any (or all) of our 25+ Newsletters.
+Sign Up for any (or all) of our 25+ Newsletters
+FB
+twt
+mast
+link
+home
+Cookies & Privacy
+Resources
+Best Digital Marketing Agencies
+Legal Recruiting Directory
+Newsletters
+Press Releases
+Public Relations Directory
+Footer Menu 1
+Artificial Intelligence
+Antitrust Law
+Bankruptcy & Restructuring
+Biotech, Food, & Drug
+Business of Law
+Construction & Real Estate
+Cybersecurity Media & FCC
+Footer Menu 2
+Election & Legislative
+Environmental & Energy
+Family, Estates & Trusts
+Financial, Securities & Banking
+Global
+Health Care Law
+Immigration
+Footer Menu 3
+Insurance
+Intellectual Property Law
+Labor & Employment
+Litigation
+Public Services, Infrastructure, Transportation
+Tax
+White Collar Crime & Consumer Rights
+Legal Disclaimer
+You are responsible for reading, understanding, and agreeing to the National Law Review's (NLR’s) and the National Law Forum LLC's
+Terms of Use
+and
+Privacy Policy
+before using the National Law Review website. The National Law Review is a free-to-use, no-log-in
+database
+of legal and business articles. The content and links on
+www.NatLawReview.com
+are intended for general information purposes only. Any legal analysis, legislative updates, or other content and links should not be construed as legal or professional advice or a substitute for such advice. No attorney-client or confidential relationship is formed by the transmission of information between you and the National Law Review website or any of the law firms, attorneys, or other professionals or organizations who include content on the National Law Review website. If you require legal or professional advice, kindly contact an attorney or other suitable professional advisor.
+Some states have laws and ethical rules regarding solicitation and advertisement practices by attorneys and/or other professionals. The National Law Review is not a law firm nor is
+www.NatLawReview.com
+intended to be a referral service for attorneys and/or other professionals. The NLR does not wish, nor does it intend, to solicit the business of anyone or to refer anyone to an attorney or other professional.  NLR does not answer legal questions nor will we refer you to an attorney or other professional if you request such information from us.
+Under certain state laws, the following statements may be required on this website and we have included them in order to be in full compliance with these rules. The choice of a lawyer or other professional is an important decision and should not be based solely upon advertisements. Attorney Advertising Notice: Prior results do not guarantee a similar outcome. Statement in compliance with Texas Rules of Professional Conduct. Unless otherwise noted, attorneys are not certified by the Texas Board of Legal Specialization, nor can NLR attest to the accuracy of any notation of Legal Specialization or other Professional Credentials.
+The National Law Review - National Law Forum LLC 2070 Green Bay Rd., Suite 178, Highland Park, IL 60035  Telephone  (708) 357-3317 or toll-free (877) 357-3317.  If you would like to contact us via email please
+click here.
+Footer Menu Legal Links
+Terms of Use
+Privacy Policy
+Copyright ©2026 National Law Forum, LLC

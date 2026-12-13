@@ -1,0 +1,353 @@
+URL: https://www.credativ.de/en/blog/credativ-inside/evaluate-ksm-and-ballooning-features-in-proxmox-ve/
+Scaricata: 2026-12-13 19:52 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Evaluate KSM and Ballooning features in Proxmox VE - credativ®
+Portfolio
+Support
+PostgreSQL® Competence Center
+Proxmox virtualization
+Open Source Support Center
+Support model
+Availability
+All about Support
+Services
+Consulting
+Infrastructure
+Operations
+Migration
+Monitoring
+All about Services
+Solutions
+Proxmox – Solutions
+Migration to Proxmox VE
+Database migration to PostgreSQL®
+Kubernetes
+Storage
+All about Solutions
+credativ
+®
+Company Profile
+Certification and Compliance
+Philosophy
+Open Source Engagement
+20 Reasons for credativ
+®
+Partners
+Sustainability & Social Responsibility
+Training
+Upcoming trainings
+Proxmox VE Training
+PostgreSQL® training
+Workshops
+Ansible training
+Puppet training
+References
+Blog
+Contact
+Events
+Locations
+DE
+EN
+DE
+EN
+Toggle navigation
+DE
+EN
+X
+Portfolio
+Support
+PostgreSQL® Competence Center
+Proxmox virtualization
+Open Source Support Center
+Support model
+Availability
+24×7 support
+Scalability and costs
+Security
+Ad-hoc Support
+Long-term support
+PostgreSQL® Enterprise Support
+Services
+Consulting
+Infrastructure
+Operations
+Migration
+Monitoring
+Update services
+Software management
+Packaging
+Integration
+Solutions
+Proxmox – Solutions
+Migration to Proxmox VE
+Database migration to PostgreSQL®
+Kubernetes
+Storage
+Monitoring
+Automation
+Elephant Shed
+Web
+Message brokers
+Open Security Filter
+PostgreSQL 14 LTS
+credativ
+®
+Company Profile
+Certification and Compliance
+Philosophy
+Open Source Engagement
+20 Reasons for credativ
+®
+Partners
+Sustainability & Social Responsibility
+Training
+Upcoming trainings
+Proxmox VE Training
+PostgreSQL® training
+Workshops
+Ansible training
+Puppet training
+References
+Blog
+Contact
+Events
+Locations
+Contact
+Careers
+credativ
+Blog
+credativ® Inside
+Evaluate KSM and Ballooning features in Proxmox VE
+18 February 2025
+Evaluate KSM and Ballooning features in Proxmox VE
+Contact
+Careers
+Categories:
+credativ® Inside
+Proxmox
+Tags:
+proxmox
+Proxmox VE
+Introduction
+Proxmox Virtual Environment (VE) is a powerful open-source platform for enterprise virtualization. It supports advanced
+Dynamic Memory Management
+features, including Kernel Samepage Merging (KSM) and Memory Ballooning, which can optimize memory usage and improve performance. This blog post evaluates the effectiveness of KSM and Memory Ballooning features in Proxmox VE using Linux virtual machines (VMs). We will set up a VM with
+Proxmox VE
+for a test environment, perform tests, and analyze the results to understand how these features can benefit virtualized environments. Additionally, we will have a look at the security concerns of enabling KSM and the risks associated with using ballooning, especially in database environments.
+What’s KSM?
+Kernel Samepage Merging
+(
+KSM
+), is a memory deduplication feature in Linux kernel that scans for identical memory pages in different processes and merge them into a single page to reduce the memory usage. It is particularly useful in virtualized environments where multiple VMs may have similar or identical data in memory, such as when running the same operating system or applications.
+KSM was introduced long ago since the Linux kernel version 2.6.32 in 2009. However, it does not stop the developers to introduced new features for KSM as shown by the 6.x kernel. There are new changes introduced that you can find here:
+Breakdown of changes to Kernel Samepage Merging (KSM) by Kernel Version
+. As you can see, the kernel developers are constantly adding new features for KSM to the Linux Kernel to further improve its functionality.
+The current Linux Kernel used in Proxmox VE is 6.8.x for example. It supports the newly added „
+Smart Scan
+“ feature which we going to test together in this blog post.
+What’s Memory Ballooning?
+Memory Ballooning
+is a technique used in virtualized environments to dynamically adjust the memory allocation of VMs based on their current needs. A “balloon driver” within the guest VM allocates unused memory into a pool of memory (the “balloon”), allowing the hypervisor to reallocate memory resources to other VMs as needed. This helps optimizing memory usage across the host system, ensuring that memory is efficiently utilized and not wasted on idle VMs.
+Tests Setup
+To evaluate KSM and ballooning features in Proxmox VE, we set up a test cluster consisting of one node which we operate within a VM that offers 16GB of RAM. That sample cluster will then run multiple Linux Guest VMs on top of it to demonstrate the KSM and Memory Ballooning features.
+The following picture shows an overview of our test VM setup:
+Proxmox VE Host:
+A VM to install Proxmox VE 8.2.
+8 Cores vCPU
+16GB RAM
+200GB Virtio storage
+Linux Guest VM Template:
+Linux Guest
+2GB RAM
+Install Debian LXQt desktop
+16GB Virtio storage
+Linux Guest VMs:
+8 VMs, Linked-Clone from template
+Perform tests
+We perform two sets of tests. First, we just evaluate KSM. Then, we perform another tests set to testing Memory ballooning without KSM.
+Guest VMs Setup for KSM Tests:
+We cloned 8 VMs out of our VM template with 2GB RAM each, as you can see in the picture below.
+Each VM configured with 2GB RAM without ballooning enabled.
+Next, we boot those 8 VMs up and start them with LXQt desktop auto-login without triggering KSM. Here, we want to check how much memory each of those VMs consumes before applying any kind of reducing mechanism.
+As you can see, all 8 VMs consume 13154.1MB in total. The screenshot above has been captured on our Proxmox VE host.
+Enable KSM
+Smart Scan
+by the command on host:
+# echo "scan-time" > /sys/kernel/mm/ksm/advisor_mode
+Enable KSM run:
+# echo 1 > /sys/kernel/mm/ksm/run
+Observations on KSM Smart Scan
+The KSM
+Smart Scan
+feature appears to be more efficient compared to the classic
+ksmtuned
+method, as it comes with optimizations for page scanning that skip pages if de-duplication was not successful in previous attempts. This reduces the CPU time required for scanning pages significantly, which is especially helpful when the system has reached a “
+steady state
+“. During our tests, we did not observe
+ksmd
+occupying significant system resources, resulting that KSM Smart Scan can optimize memory usage with minimal overhead.
+Test Results
+After a while as the KSM is scanning and merging pages. The used Mem reduced to 6770.1 Mib.
+We also can see the KSM sharing status on Proxmox VE WebUI.
+A significant reduction in memory usage was observed. Although there was a slight increase in CPU usage by
+ksmd
+during KSM operation, there was no significant degradation in VM performance. This indicates that KSM operates efficiently without imposing a heavy load on the system. The merging of identical pages resulted in better memory utilization, allowing more VMs to run on the same host without additional hardware.
+Kernel Samepage Merging (KSM) in Windows VMs
+KSM is a native feature in the Linux kernel that works at the hypervisor level, scanning memory pages across all VMs and merging identical pages into a single shared page. This process reduces the overall memory footprint of the VMs.
+For Windows VMs, the hypervisor treats their memory similarly to Linux VMs, identifying and merging identical pages. This means that the benefits of KSM can also extend to Windows VMs running on Proxmox VE due to the fact that
+Proxmox
+itself runs Linux and therefore utilizes the KSM kernel feature no matter what OS the guests VMs on top of Proxmox VE are running.
+Guest VMs Setup for Ballooning Tests:
+Next, let’s have a look at Memory Balloning in another test. In order to evaluate the balloning features in Proxmox VE. To evaluate the ballooning features in Proxmox VE, we will repurpose the Proxmox VE environment used for KSM tests with the following adjustments:
+Retain three VMs and remove the others.
+Enable Ballooning in each VM.
+Set the minimum memory to 2048MB and the maximum memory to 5120MB in each VM
+.
+Disable the KSM:
+To disable KSM manually, execute the following command:
+# echo 2 > /sys/kernel/mm/ksm/run
+The following picture shows an overview of our Ballooning test VMs setup:
+Due to memory ballooning, we should now have more memory available for each VM. Let’s test this by using
+stress-ng
+to allocate 4GB of memory on each guest VM, and hold the allocated memory in seconds you may specify:
+$ stress-ng
+--v
+m-bytes 4G -
+m 1 –vm-hang <seconds>
+The –vm-hang <seconds> option specify how many seconds that VM hangs before unmapping memory.
+OOM-Killer!
+We observed the OOM-killer being triggered on the Proxmox VE host.
+Having the OOM-killer triggered on the host is problematic. Allocating 5GB of memory to each VM resulted in excessive overcommitment, causing the OOM-killer to activate due to insufficient memory to handle the host’s workload.
+OOM-killer triggered are always problematic, but it triggered on the host are even worse compared to triggered within guest VMs since you never know what VM gets terminated and killed or at least it’s really hard to forecast.
+One of the basic purpose of Memory ballooning is to ovoid OOM-killer triggered on the host system since they can cause „more“ damage than a OOM-killer triggered within a specific VM.
+Reduce Maximum Memory Configuration in VMs for Ballooning Tests
+To address the overcommitment issue, let’s reduce the maximum memory configuration in each VM to 4GB.
+Adjust the maximum memory setting for each VM to 4GB.
+Boot up three VMs.
+Next, we’ll use
+stress-ng
+in the guest VM to allocate 3GB of memory and then hang for a specified duration without CPU usage on each guest VM:
+$ stress-ng
+--v
+m-bytes 3G -
+m 1 --vm-hang <seconds>
+This is
+top
+command in the guest VM.
+Check Memory Usage on the Host
+After running the
+stress-ng
+test, we check the memory usage on the host:
+The free memory on the host is now low. The third VM, which is trying to allocate memory, experiences very high CPU usage due to the limited resources available on the host.
+After a while, we can observe the ballooning driver starting to reclaim memory from the guest VMs on the host. Each VM’s RES (
+occupied physical memory)
+got reduced:
+The ballooning driver is now reclaiming memory from each guest VM to increase the available free memory on the host. This action helps to maintain the host’s workload but causes all other guest VMs to slow down due to reduced memory allocation.
+Impact of Ballooning on Guest VMs
+The slowed down VMs eventually do not have enough available free memory to maintain their workloads. As a result, the OOM-killer is triggered inside the guest VMs:
+All the VMs hang for a while, and then the OOM-killer triggers to terminate the
+stress-ng
+process. After this, the VMs return to their normal state, and there is sufficient available free memory on the host:
+When Does Memory Stealing Get Triggered?
+To determine when memory stealing gets triggered, let’s conduct another tests. We will use the same
+stress-ng
+command to allocate 3GB of memory on two VMs.
+Next, we will gradually allocate memory on the third VM, starting with 512MB and then incrementally adding another 512MB until we observe memory reclaiming being triggered.
+As we gradually increase the memory allocation on the third VM, we monitor the host’s memory usage:
+We observe that memory stealing is not yet triggered when the available free memory on the host reaches 2978.1MB (approximately 18.5%) of the total memory.
+Let’s allocate a bit more memory on the third VM to further reduce the available free memory on the host. We found that when the available free memory on the host reaches around 15% of the total memory, the ballooning driver triggers to stealing memory from the guest VMs:
+At this point, we can see the memory allocated to the VMs being reduced and the CPU usage increasing significantly.
+The memory stealing process continues until the available free memory on the host reaches 20% of the total memory again. After releasing the allocated memory from the third VM, we observe that the reclaiming process stops when the available free memory on the host reaches 20% of the total memory.
+Visualizing the Ballooning Tests Results
+The following picture below illustrates the observations from our tests:
+In this picture, you can see the following key points:
+More than 20% free available memory on host:
+The initial memory allocation to the VMs, where each VM is configured to be able allocated a maximum 4GB of memory.
+Free available memory reached 18.6% on host:
+The first and second VMs have allocated their maximum of 4GB of memory. The incremental allocation of memory to the third VM begins, starting with 512MB and increasing by 512MB increments.
+Triggering Memory Stealing:
+The point at which the available free memory on the host drops to around 15% of the total memory, triggering the ballooning driver to reclaim memory from the guest VMs. The red color in guest VMs indicates increased CPU usage as the ballooning driver stealing memory, affecting the performance of the guest VMs.
+Memory Ballooning in Windows VMs
+Memory ballooning also works with Windows VMs in Proxmox VE by Windows VirtIO Drivers. You can find the drivers ISO from the
+Proxmox wiki
+or download directly from upstream
+VirtIO drivers ISO
+.
+Compared to Linux VMs
+Memory hot plug is supported in Linux VMs, allowing the total amount of memory to change dynamically when the ballooning driver is active. This means that in Linux VMs, you can see the total memory allocation adjust in real-time as the ballooning driver works. Windows does not support memory hot plug in the same way. As a result, you won’t see the total amount of memory adjusted in a Windows VM. Instead, you will observe an increase in the amount of used memory. Despite this difference, the end result is the same: the available free memory is reduced as the ballooning driver reclaims memory.
+This screenshot shows you will observe the used memory increased when ballooning is active to stealing memory inside Windows VM.
+Results
+Memory ballooning in Proxmox VE is a powerful feature for dynamically managing memory allocation among VMs, optimizing the host’s overall memory usage. However, it’s crucial to understand the thresholds that trigger memory reclaiming to avoid performance degradation. It is recommended to set an appropriate minimum memory limit to ensure that no more memory can be stolen once this minimum threshold is reached, this way to keep the stability of the guest VM and preventing the OOM-killer from terminating processes inside the guest VM. By appropriately setting, carefully monitoring, and adjusting memory allocations, you can ensure a stable and efficient virtual environment.
+Security Concerns
+Implications of Enabling KSM
+According to the
+Kernel Samepage Merging (KSM)
+document from Proxmox VE wiki. It mentioned the implications of KSM. There are already some document proof by researchers that
+“Memory Deduplication as Threat to the Guest OS”
+, it is possible to perform
+“Remote Memory-Deduplication Attacks”
+, and also possible compromising Linux VMs by
+“New FFS Rowhammer Attack Hijacks Linux VMs”
+.
+In the concern, you should only enable KSM when you have full control of all the VMs. If you are using Proxmox VE to provide hosting services, you better consider disabling KSM to protect your users. Furthermore, you should check your country’s regulations, as disabling KSM may be a legal requirement.
+Risks When Using Databases with Ballooning
+Memory ballooning dynamically adjusts the memory allocation of VMs based on demand. While this feature is beneficial for optimizing memory usage, it poses certain risks when used with database like PostgreSQL, which rely heavily on available memory for performance. If the balloon driver reclaims too much memory, where
+overcommitting memory
+pages can lead to trigger OOM-Killer to kill the process with the highest score until the high memory stress situation is over. And the process with the highest score metrics could be on memory consumption which highly possibility the database itself.
+In the concern, you better running database server in VM without Memory Ballooning enabled, or set
+no overcommit policy
+in the Linux kernel inside the guest VM if you don’t have such control.
+Conclusion
+Our tests demonstrate that KSM and memory ballooning are effective features in Proxmox VE for optimizing memory usage in virtualized environments. KSM can significantly reduce memory usage by merging identical pages across VMs, while memory ballooning allows dynamic adjustment of memory allocation based on demand.
+Memory ballooning in Proxmox VE is a powerful feature for dynamically managing memory allocation among VMs, optimizing the host’s overall memory usage. However, it’s crucial to understand the thresholds that trigger memory reclaiming to avoid performance degradation. By carefully monitoring and adjusting memory allocations, you can ensure a stable and efficient virtual environment.
+Together, these features can enhance the efficiency and performance of virtualized workloads, making Proxmox VE a robust solution for enterprise virtualization.
+By leveraging KSM and memory ballooning, organizations can achieve better resource utilization and potentially reduce hardware costs. If you have full control of the host and all the VMs, consider enabling these features in Proxmox VE to explore these potential benefits.
+This article was written originally bei Andrew Lee.
+Categories:
+credativ® Inside
+Proxmox
+Tags:
+proxmox
+Proxmox VE
+CR
+About the author
+credativ Redaktion
+@Redaktion
+View posts
+Share this post:
+credativ GmbH
+Hennes-Weisweiler-Allee 23
+41179 Mönchengladbach
+Meet us
+Do you have any questions?
+0800 credati(v)
+0800-2733284
++49 2161 9174200
+Write e-mail
+Contact us
+From our blog
+12 December 2026
+How to encrypt PostgreSQL connections with TLS
+12 December 2026
+How do you manage SSL certificates for PostgreSQL?
+Support
+Open Source Support Center
+PostgreSQL® Competence Center
+Support model
+Availability
+24×7 support
+Software
+Information
+Partners
+References
+Career
+2
+2 offene Stellen
+Blog
+Privacy
+Site notice
+Legal notice
+© Copyright credativ GmbH
+Postgres, PostgreSQL and the Slonik Logo are trademarks or registered trademarks of the PostgreSQL Community Association of Canada, and used with their permission.
+Search

@@ -1,0 +1,1620 @@
+URL: https://www.usenix.org/system/files/osdi26-zhang-yulong.pdf
+Scaricata: 2026-12-13 19:54 UTC
+HTTP: 200 application/pdf 
+---
+    Blowfish: Elastic Virtual Machine Memory for
+               Disaggregated Memory
+  Yulong Zhang, SKLP, Institute of Computing Technology, CAS and University of
+ Chinese Academy of Sciences; Yilong Luo and Diyu Zhou, SCS, Peking University,
+  China; Quan Chen, Shanghai Jiao Tong University; Quanxi Li, SKLP, Institute of
+    Computing Technology, CAS and University of Chinese Academy of Sciences;
+Mosong Zhou, Lei Zhu, Senbo Fu, and Qian Peng, Huawei Cloud; Huimin Cui and
+  Xiaobing Feng, SKLP, Institute of Computing Technology, CAS and University of
+       Chinese Academy of Sciences; Tao Xie, SCS, Peking University, China;
+  Chenxi Wang, SKLP, Institute of Computing Technology, CAS and University of
+                          Chinese Academy of Sciences
+          https://www.usenix.org/conference/osdi26/presentation/zhang-yulong
+
+
+
+  This paper is included in the Proceedings of the 20th USENIX
+ Symposium on Operating Systems Design and Implementation.
+                       July 13–15, 2026 • Seattle, WA, USA
+                                ISBN 978-1-939133-55-7
+
+
+           Open access to the Proceedings of the 20th USENIX Symposium on
+            Operating Systems Design and Implementation is sponsored by
+          Blowfish: Elastic Virtual Machine Memory for Disaggregated Memory
+
+        Yulong Zhang 1,2    Yilong Luo 3                 Diyu Zhou 3    Quan Chen 4     Quanxi Li 1,2
+          Mosong Zhou 5      Lei Zhu 5                 Senbo Fu 5    Qian Peng 5     Huimin Cui 1,2
+                       Xiaobing Feng 1,2                Tao Xie 3                1,2
+                                                                     Chenxi Wang *
+     1 SKLP, Institute of Computing Technology, CAS                 2 University of Chinese Academy of Sciences
+           3 SCS, Peking University, China             4 Shanghai Jiao Tong University            5 Huawei Cloud
+
+
+
+                            Abstract                              are swapped without the guest’s awareness. Both techniques
+   Cold memory rebalancing exhibits unique challenges to the      require moving infrequently accessed data to disk. Accessing
+existing memory overcommitment mechanisms, such as page           reclaimed cold memory then requires restoring it, typically by
+tracking under Transparent Huge Pages (THP) and frequent          triggering a page fault, allocating free memory, and swapping
+remapping of page tables, leading to a series of throughput       the data back. However, writing to and reading from disk are
+and latency issues. In this paper, we propose Blowfish, a         slow and costly (up to milliseconds for a 4 KB page), leading
+memory overcommitment framework built on disaggregated            to Service-Level Objective (SLO) violations. As a result, prior
+memory, performing cold (and free) memory reclamation and         work often overlooks opportunities to reclaim cold memory
+restoration at µs-scale. Based on paravirtualization, Blow-       for memory overcommitment, even though doing so could
+fish leverages a lightweight guest-level THP-aware hotness        provide substantial benefits.
+tracker to monitor page access and let the hypervisor directly    Memory disaggregation enables µs-scale memory overcom-
+reclaim and reallocate host physical memory across VMs with       mitment. Thanks to the unprecedented development of
+a dedicated cross-layer path for cold memory, bypassing the       emerging fabrics, e.g., InfiniBand [1], RoCE NICs [43], and
+modifications of guest page table and modifications of I/O        CXL [22, 37], the time of sending a page to another server
+page table while benefiting from the rich program semantics       is reduced to a few microseconds (µs) and more than 200×
+of guest VM when recognizing the cold memory. As a re-            faster than swapping to disk [23,49,54,61], bringing great op-
+sult, Blowfish significantly speeds up the page reclamation       portunities to further improve the memory utilization through
+and restoration, 2.48× and 2.14× faster than the state-of-the-    cold memory swapping. Given that more than 50% of data
+art solution, HyperAlloc, respectively, and improves memory       center memory remains idle [7, 21, 58] due to the bin-packing
+reclamation ratios by 1.6×–6.1× within 5% performance             inefficiencies in VM placement, the emerging fabrics make
+degradation.                                                      it possible to use this idle memory of other servers as the
+                                                                  secondary memory (referred to as far memory) and swap out
+                                                                  the cold data of a VM to far memory to reclaim the memory
+                                                                  space for overcommitment.
+1    Introduction                                                 Software overhead starts dominating the inefficiency of VM
+                                                                  memory overcommitment. Even with high-speed intercon-
+Memory overcommitment promises to improve memory uti-
+                                                                  nects, existing memory overcommitment frameworks still
+lization and has been widely adopted in multi-tenant data
+                                                                  suffer from substantial inefficiency, as presented in §3. There
+centers. However, the existing memory overcommitment re-
+                                                                  are two main reasons for this inefficiency: (1) With guest-
+search [9, 24, 27, 30, 39, 53, 56, 59] mainly focuses on free
+                                                                  level swapping, reclaiming and restoring cold memory in-
+memory rebalancing, i.e., reclaiming free memory and real-
+                                                                  volves three page tables: the guest page table (GPT), which
+locating it across virtual machines (VMs), overlooking cold
+                                                                  maps guest virtual addresses to guest physical addresses, the
+memory, which accounts for a large portion of VM memory
+                                                                  extended page table (EPT), which maps guest physical ad-
+usage [19, 40, 50, 58]. In the existing research, the conven-
+                                                                  dresses to host physical addresses, and the I/O page table
+tional approach to reclaiming cold memory relies on either
+                                                                  (IOPT), which maps I/O virtual addresses to host physical
+guest-level swapping, in which cold pages are first swapped
+                                                                  addresses, causing software overhead to be 3.4×–6.8× higher
+out within the guest and then reclaimed as free pages, or host-
+                                                                  than network data transfer. (2) With host-level swapping, re-
+level swapping, in which the guest’s underlying host pages
+                                                                  claiming cold memory requires tracking page hotness on the
+    ∗ Corresponding author: Chenxi Wang.                          host side, which involves frequently resetting the host’s PTE
+
+
+
+USENIX Association                          20th USENIX Symposium on Operating Systems Design and Implementation            939
+access bits and results in 5× more TLB flushes than tracking       through a shared memory interface, an effective and widely
+on the guest side.                                                 used technique [10, 56, 59].
+Transparent Huge Pages (THPs) further complicate mem-                 Second, how can we efficiently support mixed-granularity
+ory overcommitment. Making things more challenging, vir-           memory under THPs during cold memory overcommitment?
+tualized environments commonly rely on THPs to reduce              Blowfish leverages a mixed-granularity hotness tracker in the
+page-table translation overhead. However, cold memory is of-       guest to identify cold subpages within otherwise hot huge
+ten non-contiguously distributed, creating complex trade-offs      pages in a lightweight manner. This identification is done
+in page granularity. Keeping huge pages preserves translation      by dynamically splitting and merging guest page table map-
+efficiency but inflates apparent hotness, since a single hot       pings rather than actual physical pages, minimizing overhead.
+subpage can mark the entire huge page as hot. Splitting huge       To ensure fair hotness comparison across page sizes, Blow-
+pages allows more accurate hotness tracking but sacrifices the     fish adjusts the promotion policy of huge pages, giving them
+benefits of huge pages and incurs overheads of fine-grained        lower weight than base pages. Together, these mechanisms
+page-table operations. Moreover, memory overcommitment             allow Blowfish to efficiently rebalance memory even in the
+mechanisms often need to manage pages of mixed granularity         presence of THP-induced fragmentation and uneven hotness
+when THP is enabled, because fine-grained memory opera-            distribution.
+tions (such as allocation, deallocation, permission changes,          Our evaluation shows that Blowfish reduces software
+and swapping) frequently break huge pages. Existing mech-          overhead by more than 50% compared to state-of-the-art
+anisms treat all pages uniformly, leading to unfair hotness        work, such as HyperAlloc [59]. Moreover, it further im-
+comparisons between 2 MB huge pages and 4 KB base pages,           proves memory reclamation ratios by 1.6×–6.1× within
+since a huge page aggregates the hotness of all its constituent    a 5% performance degradation. Blowfish is available at
+base pages.                                                        https://github.com/ICTPLSys/blowfish.
+Major insights. First, cold memory overcommitment suf-                In summary, this paper makes the following contributions:
+fers from a misplaced division of responsibilities across
+layers. We propose that an ideal decomposition should place            • We analyze cold memory overcommitment in virtual-
+hotness tracking in the guest, where access semantics are                ized environments, revealing inefficiencies in existing
+naturally visible and can be monitored at low cost, while                mechanisms and outlining the principles of an ideal sys-
+leaving data transfer and physical memory management to                  tem, i.e., guest-level hotness tracking guiding host-level
+the host, which actually controls memory resources. This                 reclamation, and THP awareness.
+organization minimizes software overhead of page tracking
+                                                                       • We design a lightweight, subpage-aware hotness tracker
+and repeated page-table modifications. Second, THP funda-
+                                                                         that enables fair comparison across mixed-granularity
+mentally changes the design space by introducing mixed-
+                                                                         pages, benefiting any scenario that requires hotness track-
+granularity memory. We identify that an effective mech-
+                                                                         ing under THPs.
+anism should be explicitly aware of mixed granularity: it
+should detect cold subpages within hot huge pages, fairly              • We propose Blowfish, an efficient memory overcommit-
+compare pages across sizes, and exploit THP benefits when                ment framework optimized for THP and cold memory.
+possible. This requirement calls for rethinking hotness track-
+ing and huge page management to efficiently operate across             • We implement Blowfish in Linux and QEMU, and
+granularities.                                                           demonstrate its effectiveness with seven real-world work-
+Blowfish. Based on the preceding insights, we propose Blow-              loads.
+fish, an elastic VM memory adjustment framework built for
+the memory-disaggregated server. Blowfish’s design targets
+                                                                   2     Background and Related Work
+two main challenges:
+   First, how to reduce the software overhead to avoid SLO         2.1     Disaggregated Memory System
+violations during cold memory overcommitment? Blowfish
+adopts a paravirtualized, cross-layer design that splits respon-   Benefiting from emerging fabrics, the disaggregated memory
+sibilities between the guest and the host. The guest VM runs a     systems [8, 16, 37, 49, 51, 54, 61, 63] can provide extremely
+lightweight hotness tracker that integrates with existing kernel   low data movement latency and high throughput, such as mov-
+mechanisms (e.g., MGLRU stack) to accurately identify cold         ing a 4 KB page to another server in less than 5µs through
+pages without introducing additional page-table or TLB over-       the 100Gbps InfiniBand [49, 61], enabling the opportunity of
+heads. The host hypervisor runs a backend that transfers cold      rebalancing the cold memory across VMs. Among different
+data and reclaims pages by modifying only the EPT mappings,        approaches to realizing disaggregated memory, the kernel-
+avoiding the costly modification overhead of guest page table      paging-based approach [8, 17, 23, 49, 54, 61] attracts attention
+and IOPT normally incurred by guest-level I/O. In addition,        for its transparency to applications and easy-to-procure hard-
+the guest and host exchange only a small amount of metadata        ware platforms, e.g., RoCE NIC [43] and InfiniBand [42].
+
+
+
+940   20th USENIX Symposium on Operating Systems Design and Implementation                                   USENIX Association
+The disaggregated memory system uses the far memory (of-                         Cold memory rebalancing. The free memory overcommit-
+fering bandwidths up to 800Gbps [44]), rather than slow disks                    ment framework can be extended to rebalance cold memory
+(around 200MB/s), as the secondary memory via the swap                           by cooperating with the kernel paging (swapping)—swapping
+system. Under memory pressure, the kernel swaps out cold                         infrequently used data to the second-tier memory through
+data to the far memory to release the local memory. When                         emerging IO fabrics to release the cold memory, and then, the
+the evicted data is accessed, the memory management unit                         released memory pages can be reallocated to other VMs as
+(MMU) raises a page fault exception, which traps the con-                        conventional free pages. The paging can be done in either the
+trol flow into the kernel to swap in the original data from far                  guest VM or the hypervisor. These two options are referred to
+memory and reconstruct the corresponding page table entry.                       as guest-level swapping and host-level swapping, respectively.
+In this work, we use the state-of-the-art paging-based data                          Figure 2 demonstrates the procedure of reclaiming a cold
+path, i.e., Hermit [49], to manage the data transmission at the                  page through the guest-level swapping ( 0 – 2 ) and reallocat-
+microsecond scale.                                                               ing it to another VM. Reclaiming a cold page first 0 needs to
+                                                                                 select a cold page and swap out the infrequently used data on
+2.2     VM Memory Overcommitment                                                 it to release the cold page by unmapping the GPT. And then,
+                                                                                 similar to reclaiming a free guest page ( 1 – 2 ), the hyper-
+This section discusses how to integrate the paging-based dis-                    visor needs to unmap the corresponding EPT to reclaim the
+aggregated memory with the existing memory overcommit-                           corresponding free host page. Note that the hypervisor also
+ment framework to support cold memory overcommitment.                            needs to unmap the IOPT ( 2 ) due to the utilization of the
+                                                                                 emerging fabrics for data transmission. The IOPT translates
+           VM #1                                                  VM #2
+                                    GPA              GPA                         the I/O virtual addresses (typically guest physical addresses
+                                                                                 in the VM) to the actual host physical addresses, ensuring
+           Hypervisor               2 Unmap    3 Map
+                         1 Scan &
+                                       EPT          EPT      4 Mark              correct DMA operations for passthrough devices. To maintain
+                           Mark
+                                                             Available
+                          Invalid                                                DMA correctness, memory overcommitment must synchro-
+                                             HPA                                 nize updates to the IOPT whenever the underlying physical
+                                                                                 pages are reclaimed or remapped. The cold-page reclamation
+      Figure 1: Reallocating free memory from VM1 to VM2.                        procedure involves three page tables, the guest page table
+                                                                                 (GPT), the extended page table (EPT) and the I/O page table
+Free memory rebalancing. A series of memory overcommit-                          (IOPT), consuming non-trivial CPU resources. Restoring a
+ment techniques supporting free memory rebalancing across                        cold page performs the reverse steps of reclaiming a cold
+VMs have been proposed, such as Balloon [53], free page re-                      page.
+porting [57], virtio-mem [24], V-Probe [56], HyperAlloc [59]                         The host-level swapping, which is usually referred to as un-
+etc., some of which are even adopted by the industry virtual-                    cooperative swapping meaning that hypervisor swaps out data
+ization platforms [5,12,31]. As shown in Figure 1, reclaiming                    and reclaims host pages without cooperating with the guest
+a free guest page ( 1 – 2 ) needs only to unmap the extended                     VM, is usually less efficient due to a lack of VM visibility
+page table (EPT), while reallocating a host page ( 3 – 4 ) to                    (detailed in §3.2.3). In particular, double-paging issues [53]
+another VM also involves only one page table, i.e., EPT. Tak-                    can arise when both host-level and guest-level swapping are
+ing HyperAlloc as an example, 1 the hypervisor first checks                      enabled independently. In this case, the guest may attempt to
+the physical memory allocator of the VM to select a free guest                   swap out a page that has already been swapped out by the host.
+page and marks it as invalid to prevent the guest VM allocator                   This double-paging behavior can cause the page to be faulted
+using it. 2 Then the hypervisor unmaps the corresponding                         back into memory, only to be re-evicted shortly thereafter,
+guest-physical-to-host-physical mapping. At this point, the                      leading to redundant data movement.
+reclaimed host page can be reallocated to another VM by 3                        Pressure Stall Information (PSI) . To assess the performance
+mapping EPT and 4 marking the originally invalidated guest                       risks of memory overcommitment, we leverage Pressure Stall
+page as available.                                                               Information (PSI) [58], which quantifies the fraction of time
+                                                                                 that tasks are stalled due to resource shortages. To adopt PSI
+           VM #1                                                  VM #2
+                                                                                 as a common control and evaluation lens for VM memory
+               0 Page Out    Swap Data Out
+                                                                                 overcommitment with memory reclaim allows us to compare
+                          Unmap       GPA             GPA
+                   GVA
+                           GPT      (IOVA)          (IOVA)                       systems under a consistent “bounded pressure” objective.
+           Hypervisor               2 Unmap    3 Map
+                         1 Scan &      EPT          EPT      4 Mark
+                           Mark       & IOPT       & IOPT
+                          Invalid                            Available
+                                                                                 3   Motivation
+                                             HPA
+
+                                                                                 In this section, we first demonstrate that the datacenter appli-
+      Figure 2: Reallocating cold memory from VM1 to VM2.                        cations contain a large amount of cold memory (§3.1). Then
+
+
+
+USENIX Association                                           20th USENIX Symposium on Operating Systems Design and Implementation           941
+we discuss why existing overcommitment mechanisms fail to                                (a) Cassandra               (b) GraphChi PageRank
+                                                                               0.24                          0.24
+effectively reclaim cold memory (§3.2).
+
+
+
+
+                                                                    Fraction
+                                                                               0.16                          0.16
+
+
+                                                                               0.08                          0.08
+3.1     Cold-Memory Reclamation Opportunity
+                                                                               0.00                          0.00
+Prior studies [38, 40, 50, 58] show that datacenter applications
+
+
+
+
+                                                                                   , )
+
+
+
+
+                                                                                                                  ,2 )
+                                                                                   , )
+                                                                                   , )
+                                                                                   , )
+                                                                                   , )
+
+
+                                                                                   , )
+                                                                                   , )
+                                                                                   , )
+                                                                                [2 92 9)
+
+
+
+
+                                                                                                                  , )
+                                                                                                                  , )
+                                                                                                                  , )
+                                                                                                                  , )
+
+
+                                                                                                                  , )
+                                                                                                                  , )
+                                                                                                                  , )
+                                                                                                               [2 92 9)
+                                                                                       )
+
+
+
+
+                                                                                                                      )
+                                                                               [2 5 2 5
+
+
+
+
+                                                                                                              [2 5 2 5
+                                                                               [2 1 2 1
+                                                                               [2 2 2 2
+                                                                               [2 3 2 3
+                                                                               [2 4 2 4
+
+
+                                                                               [2 6 2 6
+                                                                               [2 7 2 7
+                                                                               [2 8 2 8
+
+
+
+
+                                                                                                              [2 1 2 1
+                                                                                                              [2 2 2 2
+                                                                                                              [2 3 2 3
+                                                                                                              [2 4 2 4
+
+
+                                                                                                              [2 6 6
+                                                                                                              [2 7 2 7
+                                                                                                              [2 8 2 8
+                                                                                    ,∞
+
+
+
+
+                                                                                                                   ,∞
+                                                                               [2 0
+
+
+
+
+                                                                                                              [2 0
+                                                                                   ,
+
+
+
+
+                                                                                                                  ,
+keep a large amount of cold memory (e.g., 19–62% in Meta’s                                               Page Size
+clusters). This finding suggests considerable reclamation op-
+                                                                    Figure 3: Cold memory fraction by region size at mid-phase. Cold
+portunity: a large fraction of cold pages can be reclaimed
+                                                                    memory is defined as untouched memory in 10s time window, moni-
+with negligible performance impact and repurposed to satisfy        tored by DAMON [47, 48].
+memory demands from busy tenants or newly spawned tasks.
+   To better quantify the upper bound of this opportunity, we       mixed-granularity pages are managed uniformly (e.g., folio),
+evaluate seven representative datacenter applications (see Ta-      creating unfair hotness ordering. A 2 MB page aggregates
+ble 2) without THP. Disabling THP avoids hotness amplifica-         512 base pages and therefore has many more chances to be
+tion and mixed-granularity artifacts, allowing us to measure        accessed, making it appear much hotter than scattered 4 KB
+the cold-memory reclamation space under ideal fine-grained          pages. As a result, the swapping often evicts hot 4 KB pages
+page accounting. Guided by PSI [58], we dynamically swap            while overlooking cold 2 MB pages, ultimately degrading
+out memory pages by triggering Linux swapping, using an             application performance. We refer to this phenomenon as
+RDMA-based far-memory backend [49]. By tuning the PSI               unfair hotness. Second, THP suffers from the well-known
+threshold to bound performance degradation within 5%, we            hot bloat problem: a few hot 4 KB subpages can cause the
+measure the corresponding amount of swapped-out mem-                entire 2 MB huge page to appear hot, preventing the system
+ory to quantify the reclamation opportunity. In our experi-         from reclaiming the numerous cold subpages that it contains.
+ments, we observe that 33–49% of application memory can             Several prior efforts [35, 36, 41] attempt to mitigate this effect
+be swapped out with less than 5% performance degradation.           by selectively splitting hot-skewed huge pages. However, they
+   However, turning this large cold-memory reserve into prac-       struggle to balance the overheads of fine-grained monitoring
+tical benefits in virtualized environments is non-trivial. Strict   and splitting against the potential reclamation benefits under
+per-VM memory isolation limits the ability to reclaim cold          memory overcommitment. Moreover, the 4 KB pages created
+memory, since adjusting VM allocations requires overcommit-         by proactive splitting further exacerbate the unfair hotness
+ment mechanisms. Unfortunately, as we show next, existing           problem.
+mechanisms struggle to effectively exploit this cold-memory            Together, the effects of unfair hotness and hot bloat high-
+reclamation opportunity.                                            light the need for a THP-aware cold-memory reclamation
+                                                                    design, rather than relying on an existing paging system that
+3.2     Inefficiencies in Existing Mechanisms                       remains oblivious to the unfair and skewed hotness of huge
+                                                                    pages.
+Existing overcommitment mechanisms are primarily opti-
+mized for free memory. Reclaiming cold memory instead re-           3.2.2             Limitations of Guest-Level Swapping
+quires cooperation with guest- or host-level swapping, both of
+which exhibit fundamental inefficiencies. To illustrate these       We evaluate guest-level-swapping-augmented HyperAlloc on
+inefficiencies, we evaluate a representative state-of-the-art       representative datacenter applications, tuning PSI threshold to
+mechanism, HyperAlloc [59].                                         bound performance degradation within 5%. We enable THP
+                                                                    in both the guest and the host, following the recommended
+3.2.1    THP Complicates Cold-Memory Reclamation                    practice for virtualized environments [29]. In our experiments,
+                                                                    HyperAlloc reclaims only 35–47% of the cold memory iden-
+To reduce page-table-walk overhead, modern virtualized sys-         tified as reclaimable in prior profiling (§3.2.1). The shortfall
+tems often enable THP, typically configured in the always           stems from a fundamental granularity mismatch. HyperAlloc
+mode. However, THP introduces additional complexity for             performs reclamation at a granularity of 2 MB huge pages
+cold-memory reclamation. We repeat the earlier opportunity          to reduce the overhead of page-table operations. However,
+study (§3.1) with THP enabled, keeping all other settings           cold pages in real applications are highly scattered (as shown
+by default. In our experiments, the available cold-memory           in Figure 3), and guest-level swapping faces a granularity
+reclamation space drops to 16–25% of application memory.            dilemma. On one hand, swapping a 2 MB huge page as a
+   Two factors drive this degradation. First, enabling THP          whole preserves contiguity but exacerbates read/write ampli-
+results in a mixture of 2 MB and 4 KB pages for multi-              fication effects. On the other hand, swapping at 4 KB gran-
+ple reasons, such as Linux’s allocation behavior, fine-grained      ularity produces fragmented free pages, making it hard for
+deallocations, and subpage-level permission changes. These          HyperAlloc to reclaim at 2 MB granularity, thus leaving most
+
+
+
+942     20th USENIX Symposium on Operating Systems Design and Implementation                                            USENIX Association
+                                                                    3.2.3   Limitations of Host-Level Swapping
+Table 1: TLB flush comparison between host-level and guest-level
+swapping HyperAlloc under KMeans workload.                          We use HyperAlloc to reclaim free memory and delegate cold-
+      System       TLB Flush KMeans Elapsed (s)                     memory reclamation to host-level swapping. However, when
+      HyperAlloc-H 14819979             142.58                      applied to VMs, host-level swapping suffers from well-known
+      HyperAlloc-G 2946318               56.77                      limitations. First, the host swapping cannot observe guest
+                                                                    memory accesses. To overcome this limitation, we integrate
+                                                                    Linux PTE scanning with the KVM MMU notifier, enabling
+                                                                    the host to track guest accesses by scanning and clearing EPT
+cold memory unreclaimable. We follow Linux’s default behav-         access bits. Second, the host cannot distinguish free memory
+ior: THPs are swapped out as a whole, but swap-in happens           from cold memory, since the entire VM footprint appears as
+at 4 KB granularity. The reason is that (1) the kernel usually      allocated memory. We bridge this semantic gap by exposing
+cannot find a contiguous 2 MB free page for THP swap-in,            HyperAlloc’s guest-allocator metadata to the host, allowing
+and (2) swapping in a 2 MB page would severely stall appli-         host-level swapping to bypass free guest pages. Under the
+cation execution as swapping in lies at the critical path. Under    same experimental setup (§3.1), this hybrid design reclaims
+this configuration, about 43% of overall reclaimable memory         only 34–55% of the reclaimable cold memory.
+is at 4 KB granularity, directly limiting the effectiveness of 2       One primary bottleneck is the high overhead of tracking
+MB-based reclamation. Other designs that rely on 2 MB huge          page hotness at the host level. As shown in Table 1, host-level
+pages, such as virtio-mem [24] and hugepage-balloon [25],           swapping performs 5.0× more TLB flushes than guest-level
+suffer from the same limitation.                                    swapping to reclaim the same amount of cold memory, in-
+                                                                    cluding expensive full TLB flushes. These flushes directly de-
+   A natural question is whether simply reducing the granu-         grade application performance, a finding also reported in prior
+larity can close this gap. To answer this question, we extend       work [26]. Moreover, host-level swapping is invisible to the
+HyperAlloc to operate at the 4 KB base-page granularity             guest. As a result, guest kernel services (such as khugepaged
+while still opportunistically reclaiming 2 MB huge pages            and kcompactd) may access reclaimed pages, triggering un-
+when available. We refer to this variant as HyperAlloc-4K.          necessary page restorations. Our measurements show that
+Under the same experimental setup, HyperAlloc-4K reclaims           26% of all restorations under host-level swapping are caused
+only 46–60% of the reclaimable cold memory. The root cause          by such system-service accesses. These unintended restora-
+is the significant overhead of fine-grained page-table opera-       tions affect the amount of reclaimed memory.
+tion. Reclaiming and restoring a single 4 KB cold page of              In summary, the preceding limitations—heavy hotness
+VM incur 36 µs and 21 µs, respectively, latencies that are          tracking and guest-blind reclamation—are inherent to host-
+1.7× and 2.1× higher than those of guest-level swapping             level swapping and persist regardless of the overcommitment
+alone. The additional page-table overhead introduced by over-       mechanism used for free memory. These limitations highlight
+commitment slows both reclamation and restoration. The re-          the need for a guest-aware design with lightweight hotness
+duced reclamation throughput prevents HyperAlloc-4K from            monitoring.
+reclaiming cold pages at the rate that they are identified, while
+the high restoration latency lies directly on the application’s
+memory-access critical path, tightening the allowable perfor-       4     Design and Implementation
+mance headroom. Together, these factors significantly limit
+the amount of cold memory that can actually be reclaimed.           4.1     Design Goals
+Similar drawbacks arise in other 4 KB-granularity mecha-
+nisms (e.g., V-Probe [56] and Balloon [53]), which face the         To guide the design of Blowfish, we distill three funda-
+same tradeoff between granularity and page-table overhead.          mental observations. First, cold memory is inherently non-
+                                                                    contiguous, making granularity tradeoff inevitable: huge
+   In summary, guest-level-assisted mechanisms inevitably           pages inflate actual hotness, while 4 KB pages incur excessive
+face a fundamental granularity tradeoff. Using 2 MB huge            overheads. Therefore, effective reclamation should operate
+pages amortizes overhead of page-table operations, but the          and be optimized at mixed granularity. Second, accurate hot-
+inherently non-contiguous distribution of cold memory limits        ness information cannot be efficiently obtained at the host
+the applicability of hugepage-level reclamation. Extending          level due to limited visibility. Third, reclamation should be
+the design to support 4 KB granularity increases coverage,          guest-aware to prevent misaligned or unintended interactions
+yet the high overhead of 4 KB page-table operations low-            with guest kernel services. These observations point to three
+ers throughput and tightens performance constraints. These          key design requirements.
+limitations, granularity mismatch and high-latency recla-
+mation and restoration at 4 KB granularity, highlight the               • Lightweight mixed-granularity hotness tracking: mon-
+need for a low-latency design that supports mixed granularity.            itor page temperature with minimal overhead, identify
+
+
+
+USENIX Association                            20th USENIX Symposium on Operating Systems Design and Implementation            943
+                   Cold Memory Path                           Free Memory Path
+                                                                                            §3.2.3). To avoid heavy costs, Blowfish shifts hotness tracking
+       Access
+                                                                  Guest #1       Guest #2   into the guest and integrates it into the guest MGLRU.
+                          Guest-level
+       Evicted
+      Cold Pages        Hotness Tracker               Allocator              Allocator         To mitigate unfair hotness and hot bloat problems intro-
+                                                                                            duced by THP, Blowfish makes two lightweight extensions: a
+      VM Exit              Shared Memory            Shared Memory             VM Exit
+                                                                                            fair promotion rule of MGLRU that equalizes hotness treat-
+                        Host-level Reclamation Backend                                      ment across 4 KB and 2 MB pages (§4.3.1), and a subpage
+                                           Unmap / Map
+                                                                                            tracker that refines THP-level hotness (§4.3.2).
+
+                     RDMA NIC                 EPT
+                                                                                    Host    4.3.1   Fair MGLRU
+
+                   Figure 4: Design overview of Blowfish.                                   Traditional MGLRU promotes a page of any granularity to
+                                                                                            the youngest generation when its PTE or PMD is scanned
+                                                                                            as accessed, and gradually ages unaccessed pages until they
+       cold subpages within huge pages, and place mixed-                                    reach the oldest generation for reclamation. However, this
+       granularity pages under a fair hotness comparison.                                   policy implicitly favors huge pages. A 2 MB page is far
+                                                                                            more likely than a 4 KB page to receive accesses, allowing
+   • Efficient mixed-granularity operations: enable low-                                    2 MB huge pages to stay young disproportionately longer
+     latency fine-grained (4 KB) reclamation/restoration                                    and making them much harder to reclaim. This page-size-
+     while preserving contiguity when beneficial.                                           amplified hotness distortion is the root cause of unfair hotness.
+   • Guest-aware reclamation: align host-level overcommit-                                     Based on this observation, Blowfish introduces Fair
+     ment with guest kernel services to prevent blind restora-                              MGLRU. The key idea is to discount the reward associated
+     tions.                                                                                 with an access to a 2 MB page: a 2 MB page should not
+                                                                                            receive the same reward as a 4 KB page, because the prob-
+                                                                                            ability of observing an access on a 2 MB page is inherently
+4.2       Design Overview                                                                   512× higher than on a 4 KB page. Fair MGLRU preserves
+Following the requirements, we introduce Blowfish, whose                                    the original promotion behavior for 4 KB pages, that is, each
+architecture is shown in Figure 4. At a high level, Blowfish                                access immediately promotes a 4 KB page to the youngest
+leverages guest-level hotness tracking to instruct the host-                                generation. For 2 MB pages, in contrast, Fair MGLRU per-
+level reclamation to enable efficient overcommitment.                                       forms incremental promotion: upon each observed access, the
+   At the guest level, Blowfish piggybacks on existing Linux                                page is promoted only to the next younger generation, rather
+MGLRU, and dynamically splits or collapses THPs to capture                                  than being promoted to the youngest one in a single step.
+subpage coldness. It also adjusts MGLRU’s promotion rules                                   This design exploits MGLRU’s structure. Since reclamation
+to ensure fair comparison between 4 KB and 2 MB pages                                       drains only the oldest generation, a truly hot 2 MB huge page
+(§4.3). At the host level, Blowfish performs reclamation and                                will still climb toward younger generations through repeated
+restoration without modifying GPT or IOPT, avoiding expen-                                  accesses, whereas a huge page that is only moderately warm
+sive page-table operations (§4.4). Blowfish further leverages                               will eventually drift into the oldest generation and become
+guest-reported hotness to coordinate guest kernel services                                  reclaimable.
+and prevent behaviors that conflict with host overcommitment                                   We note that incremental promotion is meaningful only
+(§4.5).                                                                                     when multiple generations exist. With two generations, the
+   We describe each component of Blowfish in the following                                  original and Fair MGLRU behave identically. Linux, however,
+sections, and then present a practical automatic policy (§4.6)                              uses four generations by default, so Fair MGLRU is effective
+together with the mechanisms that ensure correct behavior                                   in practice, which is also confirmed by evaluation (§5).
+under limited guest cooperation (§4.7).
+                                                                                            4.3.2   Subpage Tracker
+4.3       Guest-Level Hotness Tracker
+                                                                                            To address hot bloat, Blowfish introduces a subpage tracker
+A key design choice in Blowfish is to build on Linux’s existing                             that identifies cold 4 KB base pages inside a 2 MB huge page.
+MGLRU mechanism for hotness tracking. Unlike hardware-                                      Prior approaches face inherent limitations. HugeScope [36]
+assisted schemes (e.g., PEBS [26,35] or PML [18,52]), which                                 obtains subpage-level access bits by splitting EPT entries
+introduce additional accuracy-overhead trade-offs, reusing                                  and relying on transient inconsistencies in EPT state; this
+MGLRU gives Blowfish an effective in-kernel hotness or-                                     approach becomes impractical in overcommitment settings
+dering without new monitoring costs. However, performing                                    where EPT updates are frequent. PEBS-based sampling [35],
+hotness tracking at the host level would require page-table                                 on the other hand, incurs well-known accuracy-overhead
+scans that trigger expensive global TLB flushes (as shown in                                trade-offs and can easily miss accesses. In contrast, Blowfish’s
+
+
+
+944      20th USENIX Symposium on Operating Systems Design and Implementation                                                         USENIX Association
+subpage tracker is designed to maintain both low overhead                   Access                                      Guest
+                                                                                        Guest-Level   Scan
+                                                                            Evicted      Hotness                MGLRU
+and high accuracy.                                                         Cold Pages    Tracker
+
+   Blowfish’s subpage tracker works by dynamically splitting               4 VM Exit    1 Pass Cold GPAs
+and re-coalescing guest huge-page mappings to expose the                                                                Host
+                                                                                         Host-Level   2 Unmap
+PTE-level access bits of constituent 4 KB subpages. The core                            Reclamation              EPT
+                                                                                          Backend     6 Map
+observation is that tracking accesses on subpages requires
+                                                                              3 RDMA Write      5 RDMA Read
+splitting only the page table mapping, instead of the underly-
+ing physical huge page, avoiding heavy struct page over-                                RDMA NIC
+
+head (the main overhead as reported in previous work [36]).
+   Specifically, the subpage tracker operates in periodic
+epochs. Every 100 ms, it selects a small set of huge pages                     Figure 5: Cold memory path of Blowfish.
+from the second-youngest MGLRU generation, where hot-
+bloat pages naturally concentrate, and temporarily splits their
+mappings, i.e., turning PMD-mapped THP to PTE-mapped               identical: the former operates on PMD entries and the latter
+THP. We cap each batch to at most 32 huge pages to bound           on PTE entries.
+overhead. After splitting, the tracker monitors subpage access
+bits in a 100 ms window. All the parameters are empirically        Reclaim a cold page. As shown in Figure 5, the guest-side
+determined to impose negligible overhead.                          hotness tracker selects cold pages from the oldest MGLRU
+   After the monitoring phase, the tracker classifies each huge    generation, moves them to an isolated list to avoid repeated
+page based on access skewness. If fewer than 20% of its            reclamation, and pushes their guest physical addresses into a
+subpages are accessed, the tracker considers the huge page hot-    shared-memory channel. On the host side, Blowfish’s recla-
+bloat and reports its cold subpages to the host for reclamation.   mation backend runs a lightweight daemon thread that 1
+Regardless of whether a huge page exhibits access skewness,        polls this channel for incoming guest physical addresses. The
+the subpage tracker re-coalesces huge-page mapping to avoid        thread sleeps when the channel is empty and can be awakened
+generating extra fine-grained page table entries. For huge         via a hypercall, following a standard low-overhead design that
+pages with more than 80% of subpages accessed (e.g., evenly        avoids occupying a dedicated core. The reclaiming process
+hot), the tracker marks them as balanced and skips them in         proceeds as follows. 2 Upon receiving a cold guest physi-
+the next epoch to avoid unnecessary splitting.                     cal address, the backend invalidates the corresponding EPT
+                                                                   entry and flushes its TLB entry. This mechanism guarantees
+                                                                   that any subsequent access will trigger an EPT violation, en-
+                                                                   abling Blowfish to intercept the access and restore the page
+4.4    Host-Level Reclamation Backend
+                                                                   safely or prevent in-flight modifications before data backup.
+While Blowfish performs hotness tracking inside the guest to        3 The backend extracts the host physical address from the
+minimize monitoring overhead, relying on guest-level swap-         invalidated EPT entry, allocates a far-memory address, and
+ping for overcommitment introduces substantial latency of          transmits the page’s content to far memory via RDMA. After
+modifying the guest page table and the IOPT (see §3.2.2). In       the transfer completes, the backend encodes the far-memory
+contrast, Blowfish introduces a host-level reclamation back-       address into the EPT entry’s upper bits, which are ignored
+end that executes both reclamation and restoration entirely        when the present bits of EPT entry are cleared [28]. This
+on the host side and optimizes the critical path of each opera-    process finalizes reclamation without modifying either the
+tion. The backend consumes guest-reported hotness, reclaims        GPT or the IOPT.
+cold pages through host-managed page remapping, and sup-           Restore a cold page. As shown in Figure 5, when the guest
+ports restoring pages without involving the guest page table       accesses a reclaimed cold page, 4 the access triggers an EPT
+or IOPT. This design is based on the following observations.       violation because the corresponding EPT entry is not present.
+(1) The isolation boundary for VM memory is enforced by            Blowfish installs a lightweight EPT violation handler in the
+the EPT, not the guest page table, meaning that the guest page     host-level backend to restore both the mapping and the data
+table can remain unmodified during overcommitment while            for the faulting guest physical address with minimal latency.
+the host manages reclamation purely via EPT remapping.              5 Upon a fault, the backend extracts the far-memory address
+(2) Moving the RDMA-based data path from the guest into            embedded in the invalidated EPT entry, allocates a free host
+the host avoids the expensive IOPT updates that passthrough        page, and fetches the data from far memory. 6 It then recon-
+NICs would otherwise trigger during data movement.                 structs the EPT entry for the restored guest page and places
+   We next detail the procedures of the reclamation and            the guest physical address into a shared buffer, enabling the
+restoration. Unless otherwise noted, we describe reclama-          guest to reinsert the page into its MGLRU structures during
+tion and restoration without distinguishing page granularity.      routine maintenance. This restoration completes with only a
+The operations for 2 MB and 4 KB pages are structurally            single far-memory read and one EPT update, introducing min-
+
+
+
+USENIX Association                           20th USENIX Symposium on Operating Systems Design and Implementation               945
+imal overhead and mirroring the low-cost design principles            it inspects the generation of each page and skips pages in
+of Blowfish.                                                          the youngest generation (treated as hot). It also skips re-
+Reclaim and restore free pages. Identifying free pages is             claimed pages by checking whether the page is absent from
+straightforward: the backend only needs to scan the guest’s           the MGLRU; in Blowfish, all reclaimed cold pages are re-
+free page list or allocator metadata. Reclaiming and restor-          moved from the MGLRU to avoid repeated reclamation. In
+ing free pages are also simple and efficient, as they merely          more aggressive paths (e.g., direct compaction), Blowfish is-
+require updating the corresponding EPT entries and can natu-          sues explicit restoration requests to the host backend and
+rally benefit from defragmentation and huge-page optimiza-            allows hot and reclaimed pages to be migrated, ensuring that
+tions [59,60]. We extend HyperAlloc [59] and integrate it into        memory compaction remains effective. Since direct com-
+Blowfish’s unified reclamation backend, delegating both free          paction occurs infrequently and involves only a limited num-
+page reclamation and restoration. Specifically, the backend           ber of pages at a time, these restorations introduce only mod-
+scans the shared guest allocator to identify free pages, unmaps       est overhead.
+their EPT entries, and synchronizes their state with the guest           We primarily optimize khugepaged and kcompactd be-
+allocator using atomic updates. This process completes the            cause, with THP enabled, khugepaged is always active, kcom-
+reclamation of a free page. When the guest later allocates a          pactd is frequently triggered during huge-page allocation, and
+page marked as reclaimed, it issues a hypercall to the backend,       together they account for the vast majority of unnecessary
+which allocates a fresh host page and reconstructs the corre-         accesses in our experiments. Other kernel services, such as
+sponding EPT mapping. The guest allocator naturally prefers           NUMA balancing, are either inactive in typical VM deploy-
+pages not marked as reclaimed, thereby avoiding unnecessary           ments or can be extended in a similar fashion, so we omit
+restorations.                                                         their details.
+
+
+4.5    Hotness-Aware Kernel Service
+                                                                      4.6    Automatic Policy
+Modern Linux kernel services (e.g., kcompactd, khugepaged)
+make page-level decisions without considering access hotness,         In this section, we present an automatic policy used in our eval-
+a long-standing inefficiency in Linux memory management.              uation: (1) prioritize reclaiming free memory, whose pages
+Under host-level reclamation, however, these services can             can be efficiently restored with negligible impact on applica-
+unnecessarily trigger restorations of reclaimed pages, ampli-         tion performance; and (2) reclaim cold memory only when
+fying their cost. To mitigate all the preceding problems while        free memory becomes scarce, while regulating its perfor-
+preserving normal kernel functionality, Blowfish introduces           mance impact through PSI. This PSI-guided policy is purely
+minimal but effective hotness-aware adjustments to existing           practical and heuristic; Blowfish does not rely on a specific
+guest kernel services.                                                control policy, and alternative policies can be easily plugged
+    Among these services, khugepaged is both always enabled           in.
+under THP and highly active [6]. It periodically scans guest             Initially, Blowfish tries to reclaim free memory until the re-
+page tables with bounded throughput to identify 2 MB regions          maining amount reaches a predefined watermark (e.g., 100MB
+that can be promoted to huge pages, moving data to physically         by default), a design inspired by the Linux memory water-
+contiguous 2 MB pages and forming a new huge-page map-                mark. Specifically, the host-level reclamation backend period-
+ping. Because khugepaged is oblivious to page hotness, it may         ically scans the guest allocator every 100ms to identify and
+(1) merge unevenly hot pages, exacerbating hot bloat, and (2)         reclaim free guest pages, a frequency that has proven effective
+inadvertently touch reclaimed cold pages under host overcom-          in practice with minimal CPU consumption. Restoration of
+mitment. Blowfish augments khugepaged with a lightweight              reclaimed free memory is performed on demand when the
+filter: during the scan, it inspects access bits of all PTEs in the   guest allocates it, following HyperAlloc’s policy.
+candidate region and skips promotion if more than half of the            Once the remaining free memory falls below the prede-
+pages were not recently accessed. This simple check adds lit-         fined watermark, Blowfish begins reclaiming cold memory,
+tle extra scanning cost and effectively suppresses low-benefit        with the reclamation rate regulated by PSI to minimize ap-
+promotions in practice.                                               plication performance degradation. The PSI follows the defi-
+    kcompactd is triggered when the guest kernel requires high-       nition introduced in §2, i.e., the real-time process stalls due
+order pages, e.g., when khugepaged finds no available free            to memory shortages. Specifically, when PSI remains below
+2 MB pages. It compacts memory by migrating data from                 a predefined threshold, Blowfish continues reclaiming cold
+lower addresses toward higher addresses to create contigu-            memory. As reclamation progresses, reclaimed pages may
+ous free pages. During scanning, kcompactd may migrate hot            be accessed more frequently, causing PSI to rise. Once PSI
+pages, hurting application performance, or touch reclaimed            exceeds the threshold, Blowfish pauses cold-memory recla-
+cold pages, triggering unnecessary restorations. Blowfish ex-         mation and proactively restores cold pages until PSI falls back
+tends kcompactd with a lightweight filter: during the scan,           below the threshold.
+
+
+
+946    20th USENIX Symposium on Operating Systems Design and Implementation                                     USENIX Association
+4.7    Guest Cooperation and Isolation                             Huge Page (THP). All systems being evaluated are running
+                                                                   on Ubuntu 20.04. The virtual CPUs on the guests maintain
+Similar to prior cooperative memory overcommitment mech-           a 1:1 mapping with the host physical CPUs. The threads for
+anisms (e.g., Balloon [25, 53], virtio-mem [24], HyperAl-          reclamation and proactive restoration share physical CPU
+loc [59]), Blowfish operates under the assumption that the         cores with the VM and utilize no more than a single core.
+guest and the host adhere to a simple, well-defined proto-         Baseline and methodology. We evaluate against HyperAl-
+col. In practice, this cooperation model is widely adopted         loc [59], and its 4 KB-granularity variant HyperAlloc-4K
+in modern cloud virtualization environments, where guests          for fine-grained 4 KB reallocation. Because HyperAlloc
+typically adhere to the prescribed interface. Nevertheless, pro-   targets free-page reclamation, we extend HyperAlloc and
+tocol deviations, whether accidental or intentional, may still     HyperAlloc-4K to support cold-memory rebalancing: we in-
+arise. We discuss how Blowfish handles such cases and what         stall Hermit [49] for µs-scale data movement and add a re-
+guarantees it preserves. We focus on the mixed-granularity         claimer to support paging. All baselines are configured to
+cold-memory reclamation path unique to Blowfish and ex-            follow the same policy as Blowfish.
+clude free-memory reclamation, whose correctness properties           For paging type (§2.2), guest paging offers low overhead
+are inherited from HyperAlloc.                                     of hotness tracking but introduces granularity mismatch and
+   For cold-memory reclamation, a guest may provide guest          high-latency for memory adjustment; host paging is trans-
+physical addresses that do not correspond to valid memory          parent but risks mis-eviction and extra context switches/data
+regions. Blowfish’s reclamation backend verifies each guest        movement due to limited visibility and burdens heavy hotness
+physical address against the EPT mappings and simply ig-           tracking. We pair HyperAlloc and HyperAlloc-4K with guest
+nores those that are invalid. A guest may also fail to report      paging to enable cold-page reclamation, where HyperAlloc-H
+its cold guest physical addresses. In this case, if necessary,     denotes the host-paging variant of HyperAlloc, HyperAlloc-G
+Blowfish can safely fall back to the uncooperative host swap-      denotes its guest-paging variant, and the same notation applies
+ping, which identifies cold pages by scanning EPT access bits      to HyperAlloc-4K (i.e., HyperAlloc-4K-H and HyperAlloc-
+and directly reclaims guest-occupied host pages. This fall-        4K-G). Since HyperAlloc and HyperAlloc-4K show no signif-
+back preserves correctness and, in critical situations, prevents   icant performance difference when reclaiming contiguous free
+host-level out-of-memory conditions, though it may reduce          memory, the host paging responsible for reclaiming cold mem-
+the guest’s performance benefits. If a guest submits an unusu-     ory is implemented only on HyperAlloc (i.e., HyperAlloc-H).
+ally large number of guest physical addresses, the backend            Slow Down for throughput is defined as the ratio between
+continues to process only the valid ones. The backend em-          the runtime increase under the current configuration and the
+ploys a balanced polling strategy across all VMs, ensuring         runtime when using all-local memory, while for latency, it
+that excessive submissions from one VM do not impact the           represents the percentage of latency increase. Reclamation
+progress or performance isolation of others.                       Ratio is formally defined as
+   We also handle concurrent host and guest operations. On
+the guest side, pages selected for reclamation are synchro-                                                1 ∑ Minow
+                                                                               ReclamationRatio = 1 −       ∗
+nized using LRU locks. For the shared memory channel be-                                                   n MV M
+tween host and guest, atomic indexing ensures that each loca-
+tion is accessed by at most one reader or writer at a time [55].   where n denotes the number of sampling points. Minow repre-
+On the host side, Blowfish coordinates concurrent reclamation      sents the memory usage of the VM at sampling point i, and
+and restoration using per-EPT-entry locks.                         MV M denotes the initial memory size allocated to the VM.
+                                                                   We measure the throughput and latency of applications under
+                                                                   different PSI thresholds.
+5     Evaluation                                                      For §5.1, we use different baseline systems to reclaim as
+                                                                   much VM memory as possible under the PSI threshold con-
+We implement Blowfish in C, based on the Linux kernel (ver-        straint, in order to assess their ultimate capabilities. For §5.2,
+sion 6.1) and QEMU (version 8.2.1), with approximately 6000        we follow the unified PSI threshold setting used in Senpai [58],
+lines of code added to the host kernel and 1700 lines to the       namely 0.04. We run different applications in pairs under the
+guest kernel. The RDMA backend is inspired by Hermit [49],         condition that their combined memory usage is at most 50%
+a state-of-the-art paging-based far memory system.                 of their combined peak memory demand to investigate how
+Setup. We run experiments in a cluster with one CPU server         different systems perform memory rebalancing.
+and one memory server connected by NVIDIA 100Gbps Mel-                Note that for host-level reclamation mechanisms (e.g.,
+lanox ConnectX-5 InfiniBand adapters. Each server has two          HyperAlloc-H and Blowfish), guest-level PSI cannot accu-
+Intel Xeon Gold 6342 CPUs and 256GB of memory. We                  rately reflect the actual memory demand, because host-level
+configure the servers following common practice for low la-        page faults are invisible to the guest. To address this gap, we
+tency [45], including disabling Turbo Boost, CPU frequency         place each VM process in a separate host cgroup and moni-
+scaling and hyperthreading. Besides, we enable Transparent         tor the PSI at the cgroup level for these mechanisms. In this
+
+
+
+USENIX Association                           20th USENIX Symposium on Operating Systems Design and Implementation               947
+                                                                  Table 2: Benchmarks and workloads.
+                        Application             Dataset                      Size                                    Characteristics                        Memory Footprint #vCPU
+                                                                                 Native applications
+          Memcached [3]          Meta’s trace Cachelib [14]             411M records                             Highly skewed with churn                        20G           8
+          Liblinear [20]           Kaggle 2014 Criteo [2]              40.4M records                              Sparse sequential access                       8G            4
+    GAPBS [13] Triangle Count         Twitter trace [32]          61.5M vertices, 2.4G edges             Localized access with skewed distribution               20G           4
+     GraphChi [34] Page Rank     partial Hyperlink2014 [46]       812M vertices, 33G edges               Block-based random access with locality                 23G           4
+   SPEC CPU2017 [15] 602.gcc_s              N/A                              N/A              Irregular, pointer-heavy memory access with low data locality      10G           4
+                                                                               Managed applications
+        Spark-KMeans [62]           Wikipedia France [4]               137.5M records                      Sequential access with spatial locality               15G           4
+          Cassandra [11]       YCSB, Synthetic, Zipf distribution        10M records                           Random access with skewness                       36G           8
+
+
+
+
+                            Memcached                     TriangleCount                        5.1       Performance of Single VM
+                   50                           50
+   Slow Down (%)
+
+
+
+
+                   40                           40                                             5.1.1      Throughput
+                   30                           30
+                   20                           20                                             At the coordinate origin, the memory overcommitment mech-
+                   10                           10
+                                                                                               anism is disabled, such that no system engages in memory
+                    0            20       40      0          20         40                     allocation or reclamation, and applications observe no slow-
+                              Liblinear                    Cassandra                           down. Across different PSI thresholds, Blowfish demonstrates
+                   50                           50
+   Slow Down (%)
+
+
+
+
+                                                                                               superior performance by achieving a higher reclamation ratio
+                   40                           40
+                                                                                               and incurring less performance degradation than the base-
+                   30                           30
+                                                                                               lines.
+                   20                           20
+                   10                           10
+                                                                                                  For application performance, Blowfish uses fair MGLRU to
+                                                                                               get the hotness of THP, and avoids maintaining the guest page
+                    0            20       40      0          20         40
+                                                                                               table (GPT) and IOPT, enabling faster memory provisioning
+                              GraphChi                      KMeans
+                   50                           50
+                                                                                               when application demand increases. Moreover, its more effi-
+   Slow Down (%)
+
+
+
+
+                   40                           40
+                                                                                               cient reclamation and restoration reduce CPU contention with
+                   30                           30                                             applications. For memory reclamation ratio, rather than de-
+                   20                           20                                             pending on contiguous memory pages, Blowfish performs ad-
+                   10                           10                                             justments at the granularity of 4KB pages through a dedicated
+                    0            20       40      0          20         40                     mechanism, thereby enabling fast reclamation of a substantial
+                                                      Reclamation Ratio (%)                    amount of non-contiguous memory. Although HyperAlloc-
+                              602.gcc_s
+                   50                                                                          H avoids page table modifications by adopting host paging,
+   Slow Down (%)
+
+
+
+
+                                                            Blowfish
+                   40                                                                          the applications running on it perform worse than those on
+                   30                                       HyperAlloc-G
+                                                                                               Blowfish and other variants of HyperAlloc. The underlying
+                   20
+                                                            HyperAlloc-4K-G
+                                                            HyperAlloc-H
+                                                                                               causes are twofold: (1) HyperAlloc-H relies on heavy hotness
+                   10
+                                                                                               tracking at the host level, inducing up to 4.78× more TLB
+                    0            20       40                                                   flushes than HyperAlloc-G. (2) Due to its lack of program
+                        Reclamation Ratio (%)
+                                                                                               semantics, host paging often misidentifies cold pages, result-
+                                                                                               ing in unnecessary evictions, context switches (incurring 33%
+                    Figure 6: End-to-End performance of benchmarks.
+                                                                                               more VM exits), and extra data transfers. For reclamation,
+                                                                                               HyperAlloc-H suffers from host-side semantic loss: it fails
+                                                                                               to differentiate page states (e.g., short-lived cache, writeback
+                                                                                               pages), leading to misguided evictions and unnecessary swap-
+                                                                                               ping. In addition, daemon in kernel service introduces hotness
+                                                                                               interference, and the absence of guest-level semantics further
+way, host-level PSI captures memory pressure induced by                                        causes invalid reclamations that are quickly restored, collec-
+host-level page faults during restoration, providing a more                                    tively degrading throughput. HyperAlloc-G imposes minimal
+accurate measurement of memory demand.                                                         performance overhead on applications, but fails to take ad-
+                                                                                               vantage of potential memory reclamation opportunities due
+                                                                                               to its dependence on contiguous pages. In HyperAlloc-4K-
+Workloads. As shown in Table 2, we evaluate five native                                        G, costly cold memory reclamation reduces its reclamation
+applications written in C/C++ and two managed applications                                     throughput (on average 2× lower than Blowfish across the
+written in Java, covering varied memory access patterns. We                                    applications), and costly restoration increases reclaimed-page
+evaluate the throughput (§5.1.1) and latency (§5.1.2) of appli-                                access latency, and this higher latency degrades application
+cations listed in Table 2.                                                                     performance.
+
+
+
+948                20th USENIX Symposium on Operating Systems Design and Implementation                                                                 USENIX Association
+Memcached and Cassandra The workload of Memcached is                                          Memcached                           Cassandra
+
+
+
+
+                                                                     Slow Down (%)
+                                                                                     75
+skewed with churn, while the one of Cassandra is more ran-                                                              75
+                                                                                     50
+dom. This behavior stems from Cassandra’s garbage collec-                                                               50
+
+tion threads accessing memory via graph traversal. Under the                         25                                 25
+
+constraint that application performance degradation does not                          0                                  0
+                                                                                       0      10    20    30       40     0      10    20    30       40
+exceed 5%, for average reclamation ratio, Blowfish has 3.1×,                               Reclamation Ratio (%)              Reclamation Ratio (%)
+5.3×, and 3.2× improvement compared to HyperAlloc-4K-
+                                                                                                    Blowfish                   HyperAlloc-4K-G
+G, HyperAlloc-H, and HyperAlloc-G, respectively in Mem-                                             HyperAlloc-G               HyperAlloc-H
+cached. Besides, in Cassandra, provided that application per-
+formance degrades by no more than 5%, Blowfish improves
+the reclamation ratio by 2.1×, 4.0×, and 3.3×. The recla-                                      Figure 7: Tail latency of benchmarks.
+mation of Cassandra is more challenging due to its larger
+working set and more complex memory access patterns. Our
+profiling reveals that more than 80% of reclaimable free mem-     count for only 34% of the total. Hence, the improvement of
+ory pages are non-contiguous, severely limiting HyperAlloc’s      Blowfish is modest compared to the baselines. With respect to
+ability to reclaim memory. For HyperAlloc-H, Memcached            HyperAlloc-4K-G, HyperAlloc-H, and HyperAlloc-G (at 5%
+consists of 96% anonymous pages versus 67% in Cassandra,          slowdown), Blowfish improves the reclamation ratio by 2.0×,
+yielding higher reclamation ratio as fewer file pages are mis-    2.9× and 2.2×, respectively. KMeans is an iterative algorithm
+evicted. However, due to the semantics gap, 27% of reclaimed      composed of multiple phases. Furthermore, as KMeans has
+pages are restored within 1s, resulting in a lower reclamation    a relatively large working set, the reclamation ratio tends to
+ratio compared to Blowfish.                                       stabilize with increasing PSI threshold. In KMeans under a
+GAPBS TriangleCount and GraphChi PageRank are graph-              slowdown of 5%, for reclamation ratio, Blowfish has 3.0×,
+centric workloads that traverse the entire graph and exhibit      5.6×, and 3.7× improvement compared to HyperAlloc-4K-G,
+pronounced phase-changing behavior in their memory usage          HyperAlloc-H, and HyperAlloc-G, respectively.
+patterns. TriangleCount is executed on an evolving graph [17],    602.gcc_s is a benchmark that simulates the GCC compiler
+where we divide the input dataset into three parts and feed       compiling large C programs, displaying multi-phase mem-
+them to GAPBS. During the update and analysis of the evolv-       ory usage characteristics. HyperAlloc-G’s reclamation ratio
+ing graph, HyperAlloc-4K-G cannot reclaim the memory in           remains significantly lower across PSI thresholds, owing to
+time due to its low reclamation throughput. Subject to the con-   its limited ability to reclaim non-contiguous memory (up
+dition that application performance drops by no more than 5%,     to 75%). The memory access pattern of 602.gcc_s aligns
+Blowfish offers a favorable trade-off between reclamation and     well with Blowfish’s optimizations. With a slowdown of 5%,
+performance, achieving up to 2.1×, 2.8×, and 2.4× higher          Blowfish outperforms HyperAlloc-4K-G, HyperAlloc-H, and
+reclamation ratios than baseline systems (HyperAlloc-4K-G,        HyperAlloc-G by 1.6 ×, 3.2 × and 1.9× for reclamation ratio.
+HyperAlloc-H, and HyperAlloc-G, respectively). GraphChi           Notably 52% of the pages swapped out by HyperAlloc-H are
+PageRank reads and processes the graph in blocks, during          page cache.
+which it repeatedly allocates and frees memory. The frequent
+memory allocation and deallocation in GraphChi [33] exacer-
+bate the problem of memory fragmentation. Its slowdown on
+HyperAlloc-H stems primarily from (1) frequent TLB flush.
+(2) reclaiming an extra 48% short-lived page cache pages;         5.1.2                   Latency
+this behavior interferes with hot-cold classification, causing
+many hot pages to be swapped out. In our measurements,            We evaluate the tail latency (p95) of Memcached and Cassan-
+VM exits due to this factor account for 32% (296M in to-          dra. As shown in Figure 7, with increasing reclamation ratio,
+tal). For HyperAlloc-4K-G, rapid working set fluctuations         applications running on HyperAlloc-G and HyperAlloc-H ex-
+lead to excessive memory restoration operations, incurring        hibit a sharp increase in p95 latency. Besides low restoration
+high overhead. Blowfish detects the gaps during application       overhead, Blowfish consumes only 11% and 14% of the CPU
+working set transitions and promptly reclaims memory. At          resources allocated to the VM for Memcached and Cassan-
+the constraint of 5% slowdown, Blowfish reaches 3.4×, 6.1×,       dra, respectively (compared to 24% and 26% in HyperAlloc-
+and 3.9× higher memory reclamation ratio than HyperAlloc-         4K-G), reducing competition with application threads dur-
+4K-G, HyperAlloc-H, and HyperAlloc-G, respectively.               ing memory rebalancing. At the challenging case with a
+Liblinear and KMeans are representative of machine learn-         throughput slowdown of 5%, Blowfish reduces the latency
+ing applications. The memory fluctuation characteristics of       slowdown of Memcached by 2.8×, 4.7×, and 3.9× compared
+Liblinear are subdued because matrix multiplication exhibits      to HyperAlloc-4K-G, HyperAlloc-H, and HyperAlloc-G, re-
+sequential access patterns, where non-contiguous pages ac-        spectively (1.9×, 2.5×, and 2.1× for Cassandra).
+
+
+
+USENIX Association                          20th USENIX Symposium on Operating Systems Design and Implementation                                       949
+                                                                                                                                                                                         GAPBS TriangleCount              KMeans                  602.gcc_s
+                                               Individual               HyperAlloc-G                                               HyperAlloc-H                                   100                            100                       100
+
+
+
+
+                                                                                                                                                         Memory Utilization (%)
+                                               Blowfish                 HyperAlloc-4K-G                                                                                            80                             80                        80
+                      Memcached + GAPBS TriangleCount                                                             Memcached + 602.gcc_s
+                                                                                                                                                                                   60                             60                        60
+
+
+
+
+                                                                               3
+                                                                             2.
+                  2.4                                    9
+                                                                                                                                                                                   40                             40                        40
+
+
+
+
+                                                                         9
+
+
+
+
+                                                                                                                             8
+                                                       1.
+
+
+
+
+                                                                        8
+                                                                      1.
+
+
+
+
+                                                                                                                           1.
+                                                                      1.
+                                                  6
+                                                 5
+                                               1.
+                                               1.
+
+
+
+
+                                                                                                                       4
+                                                                                                                      4
+
+
+
+
+                                                                                                                                                  4
+
+
+                                                                                                                                                  4
+                  1.6
+
+
+
+
+                                                                                                                    1.
+                                                                                                                                                                                   20                             20                        20
+
+
+
+
+                                                                                                                    1.
+
+
+
+
+                                                                                                                                                1.
+
+
+                                                                                                                                                1.
+                                                                  2
+
+
+
+
+                                                                                                                                               2
+                                               1
+
+
+
+
+                                                                1.
+
+
+
+
+                                                                                                                   1
+
+
+
+
+                                                                                                                                             1.
+                                          1.
+
+
+
+
+                                                                                                                                          1
+                                                                                                              1.
+                                          0
+
+
+
+
+                                                               0
+
+
+
+
+                                                                                                              0
+
+
+
+
+                                                                                                                                        0
+                                                                                                                                       1.
+                                          1.
+
+
+
+
+                                                               1.
+
+
+
+
+                                                                                                             1.
+
+
+
+
+                                                                                                                                      1.
+                                                                                                                                                                                    0                              0                         0
+                  0.8                                                                                                                                                                0       200   400     600      0    50   100    150      0     500       1000
+Normalized Performance
+
+
+
+
+                                                                                                                                                                                               Time (s)                   Time (s)                Time (s)
+                                                                                                                                                                                        Blowfish          HyperAlloc-G         HyperAlloc-4K-G        HyperAlloc-H
+                  0.0
+                                          Memcached GAPBS TriangleCount Memcached      602.gcc_s
+                                           Memcached + liblinear     GAPBS TriangleCount + 602.gcc_s
+                                                                                                                                                         Figure 10: Memory utilization over time during rebalancing, defined
+                  2.4
+
+
+
+
+                                                                                                                               9
+                                                                                                                                                         as the ratio of the current VM size to the initial VM size.
+
+
+                                                                                                                           1.
+                                                           9
+                                                       1.
+
+
+
+
+                                                                                                                       7
+                                                                                                                    1.
+                                                                              6
+
+
+
+
+                                                                                                                           6
+                                                   5
+
+
+
+
+                                                                                                                                                     4
+                                                                            1.
+
+
+
+
+                                                                                                                       1.
+                                               1.
+
+
+
+
+                                                                        4
+                                                                            4
+
+
+
+
+                  1.6
+
+
+
+
+                                                                                                                                              3
+
+                                                                                                                                                  1.
+                                                       4
+
+
+
+
+                                                                                                                                                  2
+                                                                     1.
+                                                                         1.
+
+
+
+
+                                                                                                                                             1.
+                                                   1.
+
+
+
+
+                                                                                                                                               1.
+                                                                    2
+
+
+
+
+                                                                                                                 1
+                                             1
+
+
+
+
+                                                                                                                                          1
+                                                               1.
+
+
+
+
+                                                                                                              1.
+                                          1.
+
+
+
+
+                                                                                                                                       1.
+                                          0
+
+
+
+
+                                                               0
+
+
+
+
+                                                                                                              0
+
+
+
+
+                                                                                                                                       0
+                                          1.
+
+
+
+
+                                                               1.
+
+
+
+
+                                                                                                             1.
+
+
+
+
+                                                                                                                                      1.
+                  0.8
+
+                  0.0                                                                                                                                    the fair MGLRU in Blowfish with the standard MGLRU.
+                                       Memcached       liblinear   GAPBS TriangleCount 602.gcc_s
+                                     GAPBS TriangleCount + liblinear      602.gcc_s + liblinear                                                          As shown in Figure 9(a), fair MGLRU effectively distin-
+                  2.4
+                                                                                                                                                         guishes pages at different granularities and improves the mem-
+                                                           1
+                                                       2.
+
+
+
+
+                                                                                                                                                         ory reclamation ratio. Enabling fair MGLRU increases the
+                                                   7
+
+
+
+
+                                                                              6
+                                                       6
+                                               1.
+
+
+
+
+                                                                             1.
+
+
+
+
+                                                                                                                               5
+                                                                        5
+                                                   1.
+
+
+
+
+                                                                            5
+
+
+
+
+                                                                                                                           1.
+                                                                      1.
+
+
+
+
+                  1.6
+                                                                                                                       4
+                                                                         1.
+
+
+
+
+                                                                                                                                                     3
+                                                                                                                                              3
+                                                                                                                    1.
+
+                                                                                                                           3
+
+
+
+
+                                                                                                                                                   2
+                                               2
+
+
+
+
+                                                                                                                                                  1.
+                                                                                                                                          1.
+
+
+                                                                                                                                                         reclamation ratio by 7.2% for Memcached and by 6.5% for
+                                                                                                                       1.
+                                                                    2
+
+
+
+
+                                                                                                                                               1.
+                                           1.
+
+
+
+
+                                                                                                                 1
+
+
+
+
+                                                                                                                                          1
+                                                               1.
+
+
+
+
+                                                                                                              1.
+                                          0
+
+
+
+
+                                                               0
+
+
+
+
+                                                                                                                                        0
+                                                                                                                                       1.
+                                                                                                              0
+                                          1.
+
+
+
+
+                                                               1.
+
+
+
+
+                                                                                                                                      1.
+                                                                                                             1.
+
+
+
+
+                  0.8                                                                                                                                    KMeans.
+                  0.0
+                  GAPBS TriangleCount                               liblinear                                     602.gcc_s                liblinear     Overhead of Subpage Tracker. To investigate the overhead
+                                                                                                                                                         introduced by the Subpage Tracker in Blowfish, we select two
+Figure 8: Normalized end-to-end performance when co-running                                                                                              applications and evaluate the performance impact of enabling
+workloads. Lower is better.                                                                                                                              or disabling this configuration. As shown in Figure 9(b), the
+                                                                                                                                                         Subpage Tracker has a modest impact on application perfor-
+              Reclamation Ratio(%)
+
+
+
+
+                                           (a) Reclamation Ratio                                                    (b) Subpage Tracker                  mance (3.1% for Cassandra and 0.9% for TriangleCount).
+                                                                                   Normalized Performance
+
+
+
+
+                                     24                                                                     0.9                                          This modest overhead is mainly due to that it splits only the
+                                     16                                                                     0.6                                          page table mappings, rather than the actual physical pages, at
+                                      8                                                                     0.3                                          a modest rate, avoiding the high cost of updating the struct
+                                      0                                                                     0.0
+                                                                                                                                                         page metadata.
+                                           Memcached                Kmeans                                         Cassandra           TriangleCount
+                                                                                                                                                         Automatic Reclamation. Figure 10 illustrates how Blowfish
+                                                   MGLRU       fair MGLRU                                                   enable subpage tracker
+                                                                                                                            disable subpage tracker      and the baseline systems dynamically resize VM memory.
+                                                                                                                                                         To balance the performance and accuracy of sampling, we
+Figure 9: (a) Effectiveness of Fair MGLRU. (b) Normalized perfor-                                                                                        sample the memory footprint of guest every 0.5s at the PSI
+mance with and without Subpage Tracker. Lower is better.                                                                                                 threshold to guarantee the slowdown of 5% on Blowfish. For
+                                                                                                                                                         GAPBS TriangleCount, we split the input graph into three
+                                                                                                                                                         parts to construct the evolving graph [17]. The algorithm in-
+5.2                                        Memory Rebalancing Across VMs                                                                                 volves three passes over the entire graph structure. For each
+                                                                                                                                                         pass, cold pages are gradually reclaimed. In comparison to
+We select four applications and evaluate end-to-end mem-                                                                                                 HyperAlloc-4K-G and HyperAlloc-H, Blowfish can promptly
+ory rebalancing under co-running VMs. Figure 8 shows that                                                                                                reclaim memory regions that are unlikely to be accessed in the
+Blowfish consistently preserves co-run performance closer to                                                                                             near future with higher reclamation throughput. HyperAlloc-
+running individually (“Individual” refers to running an appli-                                                                                           G, on the other hand, is hindered by memory fragmentation
+cation in isolation on a VM without memory pressure). Across                                                                                             and can reclaim only a limited amount of memory shortly af-
+all six workload pairs, Blowfish’s normalized performance                                                                                                ter each pass. For KMeans, there are multiple distinct stages.
+degradation factor remains in a narrow range (1.06×–1.25×),                                                                                              Upon JVM startup, the heap is initialized with a relatively
+whereas the baselines exhibit substantially larger degradation.                                                                                          low memory footprint. As the application proceeds to ini-
+Blowfish can quickly adjust the amount of memory available                                                                                               tialize memory and load data, memory consumption gradu-
+to an application by leveraging its phase-changing behavior,                                                                                             ally increases. During the subsequent phases, memory usage
+thereby avoiding SLO violations.                                                                                                                         exhibits cyclical fluctuations. Blowfish maintains high per-
+                                                                                                                                                         formance while offering flexibility in memory usage across
+5.3                                        Drill Down                                                                                                    various applications. However, the baselines miss the oppor-
+                                                                                                                                                         tunity to harvest the cold memory due to their poor elasticity.
+Effectiveness of Fair MGLRU. We measure the effective-                                                                                                   For 602.gcc_s, Blowfish is capable of aggressively reclaiming
+ness of fair MGLRU. We select two applications and replace                                                                                               memory while swiftly responding to sudden bursts of memory
+
+
+
+950                                       20th USENIX Symposium on Operating Systems Design and Implementation                                                                                                                             USENIX Association
+                                          #Waiting for Processing
+                   (a) Breakdown                                                (b) Scalability
+                                                                                                            ple can still be approximated by gating huge-page promotion
+                                                                    8
+Reclamation                                                                                                 with an additional access-count condition, requiring multiple
+                                                                    5
+                                                                                                            observed accesses before promoting a 2 MB page to the active
+                                                                    2                                       list. While this approximation may reduce effectiveness due to
+ Restoration
+                                                                    0                                       coarser promotion granularity and additional gating overhead,
+               0     5     10       15                                  0      200        400   600
+                     Time (µs)                                              Offered Load (K pages/s)        the core idea of correcting unfair hotness still applies.
+      EPT Management             Others                                       1 Thread          4 Threads
+      Data Transmission                                                       2 Threads
+
+                                                                                                            7     Prior Work
+Figure 11: (a) Latency breakdown for reclaiming and restoring. (b)
+The scalability of the reclamation backend.                                                                 Memtis [35] and Demeter [26] are the two pieces of prior work
+                                                                                                            most closely related to Blowfish. Although these systems
+                                                                                                            focus on tiered memory management, Blowfish shares several
+requests, achieving a sweet spot between performance and                                                    design considerations with them while introducing new ideas
+reclamation ratio.                                                                                          to tackle the related but distinct problem of VM memory
+Latency Breakdown. We use a microbenchmark to measure                                                       overcommitment. This section discusses the similarities and
+the single-page reclaim and restore latency of Blowfish. We                                                 differences between Blowfish and these prior systems.
+run a program with random memory access in the VM and
+trigger Blowfish to reclaim pages individually, thereby avoid-                                              7.1    Memtis
+ing batching optimizations. Figure 11(a) presents the results.
+Blowfish eliminates the overhead of guest page table and I/O                                                Both Blowfish and Memtis adopt THP-aware hotness tracking,
+page table modifications, making EPT handling the dominant                                                  but in different problem settings. This similarity stems from a
+software overhead, accounting for 41%-57% of the total. By                                                  shared observation: THPs introduce hot bloat issues, where
+removing redundant overheads of page table modifications,                                                   a few hot subpages can cause the entire THP to appear hot,
+Blowfish reduces the single-page reclaim and restore laten-                                                 leaving many cold subpages unreclaimable (for Blowfish)
+cies to 14.5µs and 9.8µs, which are 53% and 60% lower than                                                  or unevicted (for Memtis). Both systems, therefore, need to
+HyperAlloc-4K-G, respectively. The latency could be further                                                 identify such THPs and split them to mitigate this issue.
+reduced with lower-latency hardware.                                                                           However, the two systems differ substantially in both de-
+Scalability of the Reclamation Backend. We evaluate the                                                     ployment environment and problem setting. Memtis is de-
+scalability of the reclamation backend. “#Waiting for Process-                                              signed for bare-metal tiered memory management, while
+ing” denotes the average number of pages waiting to be re-                                                  Blowfish targets VM memory overcommitment in virtualized
+claimed. We assess scalability by running a microbenchmark                                                  systems. These differences lead to distinct designs. Memtis
+with a large cold memory footprint in the VM and varying                                                    relies on PEBS-based sampling for page access tracking,
+the reclamation request rate (the offered load). As shown in                                                which introduces an accuracy-overhead tradeoff and requires
+Figure 11(b), with a single reclamation thread, the number of                                               non-trivial deployment effort [26, 40]. Blowfish instead uses
+pages queuing quickly reaches an inflection point as the load                                               A/D-bit-based tracking, which is more virtualization-friendly
+increases. At a load of about 170K pages/s, the queue length                                                and provides more deterministic access signals. Moreover,
+surges, indicating that a single thread is nearing its processing                                           Memtis assumes a relatively stable fast tier for computing hot-
+capacity. Increasing the number of threads alleviates this bot-                                             set/hit-ratio statistics, an assumption that becomes difficult to
+tleneck, enabling the reclamation backend to handle higher                                                  maintain under dynamic memory overcommitment.
+loads. For example, using 2 threads and 4 threads increases
+the processing capacity of the backend by nearly 2.0× and                                                   7.2    Demeter
+3.9×.
+                                                                                                            Both Blowfish and Demeter adopt a decoupled architecture
+                                                                                                            and perform page tracking within the guest. This similarity
+6    Limitations                                                                                            stems from a shared observation in virtualized environments:
+                                                                                                            performing page tracking at the host incurs substantial system
+The components of Blowfish exhibit different portability char-                                              overhead.
+acteristics. The host-level reclamation backend operates en-                                                   However, the two systems differ in how to partition page
+tirely in the host and has no guest kernel dependency. The                                                  table management functionality between the guest and the
+subpage tracker relies only on access bits and page table op-                                               host. Demeter delegates the full tiered memory management
+erations, making it applicable to any OS with standard page                                                 pipeline, including data migration, to the guest, introducing
+table support. The Fair MGLRU component, however, de-                                                       overheads from GPT and IOPT updates under memory over-
+pends on MGLRU’s multi-generational structure. On systems                                                   commitment. In contrast, Blowfish decouples page tracking
+with classical two-list LRU implementations, the same princi-                                               and page management: the guest is responsible only for page
+
+
+
+USENIX Association                                                                   20th USENIX Symposium on Operating Systems Design and Implementation               951
+tracking, while the host handles data transfer and page ta-         [2] LIBSVM data. https://www.csie.ntu.edu.tw/
+ble updates, reducing the latency of individual operations              ~cjlin/libsvmtools/datasets, 2012.
+by 53-60%. In addition, Demeter operates on coarse-grained
+memory regions (e.g., 2 MB), making it difficult to handle          [3] Memcached - a distributed memory object caching sys-
+hot bloat and unfair hotness under mixed-granularity scenar-            tem. http://memcached.org, 2020.
+ios. It also lacks page-type awareness, reducing reclamation
+                                                                    [4] KONECT networks data.            http://konect.cc/
+effectiveness. Blowfish instead uses subpage-level tracking
+                                                                        networks/, 2021.
+and page-type awareness for more effective reclamation.
+                                                                    [5] QEMU.      https://www.qemu.org/2024/04/23/
+7.3    Takeaways                                                        qemu-9-0-0/, 2024.
+
+Blowfish, Memtis, and Demeter address different problems            [6] Transparent Hugepage Support.  https://docs.
+(VM memory overcommitment vs. tiered memory manage-                     kernel.org/admin-guide/mm/transhuge.html,
+ment) in different deployment contexts (virtualized vs. bare-           2025.
+metal), yet converge on similar techniques due to shared re-
+quirements for effective hot-bloat tracking and low-overhead        [7] Alibaba. Alibaba Cluster Trace Program. https://
+page access tracking. However, different goals lead to distinct         github.com/alibaba/clusterdata, 2018.
+designs, as discussed earlier. These comparisons show that
+efficient VM memory overcommitment requires rethinking              [8] Emmanuel Amaro, Christopher Branner-Augmon, Zhi-
+both tracking mechanisms and system design for responsive,              hong Luo, Amy Ousterhout, Marcos K. Aguilera, Auro-
+low-overhead memory management.                                         jit Panda, Sylvia Ratnasamy, and Scott Shenker. Can far
+                                                                        memory improve job throughput? In Proceedings of the
+                                                                        15th European Conference on Computer Systems, pages
+8     Conclusion                                                        14:1–14:16, 2020.
+
+In this paper, we have proposed Blowfish, a memory overcom-         [9] Nadav Amit, Dan Tsafrir, and Assaf Schuster. VSwap-
+mitment framework built on disaggregated memory. Blowfish               per: A memory swapper for virtualized environments.
+can perform cold/free memory reclamation and restoration                In Proceedings of the 19th International Conference on
+at a µs-scale, reaching up to 2.48× and 2.14× faster than the           Architectural Support for Programming Languages and
+state-of-the-art work, i.e., HyperAlloc.                                Operating Systems, pages 349–366, 2014.
+
+                                                                   [10] Nadav Amit and Michael Wei. The design and imple-
+Acknowledgments                                                         mentation of hyperupcalls. In Proceedings of the 2018
+                                                                        USENIX Annual Technical Conference, pages 97–112,
+We thank the anonymous reviewers for their comments and                 2018.
+are particularly grateful to our shepherd for valuable feedback.
+This work was supported in part by the National Key Research       [11] Apache. Apache Cassandra. https://cassandra.
+and Development Program of China (No. 2024YFE0204100),                  apache.org, 2021.
+the Pioneer Initiative Talent Program B of Chinese Academy
+of Sciences (No. E545030, E401430), Fundamental and Inter-         [12] Paul Barham, Boris Dragovic, Keir Fraser, Steven Hand,
+disciplinary Disciplines Breakthrough Plan of the Ministry of           Tim Harris, Alex Ho, Rolf Neugebauer, Ian Pratt, and
+Education of China (No. JYB2025XDXM118), National Nat-                  Andrew Warfield. Xen and the art of virtualization. In
+ural Science Foundation of China under Grant No. U25A6023,              Proceedings of the 19th ACM Symposium on Operating
+92464301, 62302479, U23B2020. Tao Xie is also affiliated                Systems Principles, pages 164–177, 2003.
+with the Key Laboratory of High Confidence Software Tech-
+nologies (Peking University), Ministry of Education, China;        [13] Scott Beamer, Krste Asanovic, and David A. Patterson.
+Beijing Tongming Lake Information Technology Application                The GAP benchmark suite. CoRR, abs/1508.03619,
+Innovation Center, China; Institute of Systems for Advanced             2015.
+Computing at Fudan University, China; Shanghai Research
+                                                                   [14] Benjamin Berg, Daniel S. Berger, Sara McAllister, Isaac
+Institute of Systems of Open Computing, China.
+                                                                        Grosof, Sathya Gunasekar, Jimmy Lu, Michael Uhlar,
+                                                                        Jim Carrig, Nathan Beckmann, Mor Harchol-Balter, and
+References                                                              Gregory R. Ganger. The CacheLib caching engine:
+                                                                        Design and experiences at scale. In Proceedings of the
+ [1] White paper: Introduction to InfiniBand. Mellanox Tech-            14th USENIX Symposium on Operating Systems Design
+     nologies Inc., 2003.                                               and Implementation, pages 753–768, 2020.
+
+
+
+952    20th USENIX Symposium on Operating Systems Design and Implementation                               USENIX Association
+[15] James Bucek, Klaus-Dieter Lange, and Jóakim                [24] David Hildenbrand and Martin Schulz. virtio-mem: par-
+     v. Kistowski.    SPEC CPU2017: Next-generation                  avirtualized memory hot(un)plug. In Proceedings of the
+     compute benchmark. In Companion of the 2018                     17th ACM SIGPLAN/SIGOPS International Conference
+     ACM/SPEC International Conference on Performance                on Virtual Execution Environments, pages 1–14, 2021.
+     Engineering, pages 41–42, 2018.
+                                                                [25] Jingyuan Hu, Xiaokuang Bai, Sai Sha, Yingwei Luo,
+[16] Irina Calciu, M. Talha Imran, Ivan Puddu, Sanidhya              Xiaolin Wang, and Zhenlin Wang. HUB: hugepage bal-
+     Kashyap, Hasan Al Maruf, Onur Mutlu, and Aasheesh               looning in kernel-based virtual machines. In Proceed-
+     Kolli. Rethinking software runtimes for disaggregated           ings of International Symposium on Memory Systems,
+     memory. In Proceedings of the 26th ACM International            pages 31–37, 2018.
+     Conference on Architectural Support for Programming
+                                                                [26] Junliang Hu, Zhisheng Hu, Chun-Feng Wu, and Ming-
+     Languages and Operating Systems, pages 79–92, 2021.
+                                                                     Chang Yang. Demeter: A scalable and elastic tiered
+[17] Lei Chen, Shi Liu, Chenxi Wang, Haoran Ma, Yifan                memory solution for virtualized cloud via guest delega-
+     Qiao, Zhe Wang, Chenggang Wu, Youyou Lu, Xiaobing               tion. In Proceedings of the 31st ACM SIGOPS Sympo-
+     Feng, Huimin Cui, Shan Lu, and Harry Xu. A tale                 sium on Operating Systems Principles, pages 169–185,
+     of two paths: Toward a hybrid data plane for efficient          2025.
+     far-memory applications. In Proceedings of the 18th        [27] Woomin Hwang, Yangwoo Roh, Youngwoo Park, Ki-
+     USENIX Symposium on Operating Systems Design and                Woong Park, and Kyu Ho Park. Hyperdealer: Reference-
+     Implementation, pages 77–95, 2024.                              pattern-aware instant memory balancing for consoli-
+                                                                     dated virtual machines. In Proceedings of the 3rd IEEE
+[18] Intel Corporation. Page modification logging for virtual
+                                                                     International Conference on Cloud Computing, pages
+     machine monitor white paper. https://www.intel.
+                                                                     426–434, 2010.
+     com/content/www/us/en/developer/articles/
+     technical/intel-sdm.html, 2022.                            [28] Intel Corporation. Intel 64 and IA-32 Architectures
+                                                                     Software Developer’s Manual Volume 3C: System Pro-
+[19] Padmapriya Duraisamy, Wei Xu, Scott Hare, Ravi Ra-              gramming Guide, Part 3, 2025.
+     jwar, David Culler, Zhiyi Xu, Jianing Fan, Christopher
+     Kennelly, Bill McCloskey, Danijela Mijailovic, Brian       [29] Weiwei Jia, Jiyuan Zhang, Jianchen Shan, and Xiaoning
+     Morris, Chiranjit Mukherjee, Jingliang Ren, Greg The-           Ding. Making dynamic page coalescing effective on
+     len, Paul Turner, Carlos Villavieja, Parthasarathy Ran-         virtualized clouds. In Proceedings of the 18th European
+     ganathan, and Amin Vahdat. Towards an adaptable sys-            Conference on Computer Systems, pages 298–313, 2023.
+     tems architecture for memory tiering at warehouse-scale.
+     In Proceedings of the 28th ACM International Confer-       [30] Hwanju Kim, Heeseung Jo, and Joonwon Lee. Xhive:
+     ence on Architectural Support for Programming Lan-              Efficient cooperative caching for virtual machines. IEEE
+     guages and Operating Systems, pages 727–741, 2023.              Transactions on Computers, 60(1):106–119, 2011.
+                                                                [31] Avi Kivity, Yaniv Kamay, Dor Laor, Uri Lublin, and
+[20] Rong-En Fan, Kai-Wei Chang, Cho-Jui Hsieh, Xiang-
+                                                                     Anthony Liguori. KVM: The Linux virtual machine
+     Rui Wang, and Chih-Jen Lin. Liblinear: A library for
+                                                                     monitor. In Proceedings of the 2007 Linux Symposium,
+     large linear classification. Journal of Machine Learning
+                                                                     Volume 1, pages 225–230, 2007.
+     Research, 9(61):1871–1874, 2008.
+                                                                [32] Haewoon Kwak, Changhyun Lee, Hosung Park, and
+[21] Google. Google production cluster trace data. https:            Sue Moon. What is Twitter, a social network or a news
+     //github.com/google/cluster-data, 2019.                         media? In Proceedings of the 19th International Con-
+                                                                     ference on World Wide Web, pages 591–600, 2010.
+[22] Donghyun Gouk, Sangwon Lee, Miryeong Kwon, and
+     Myoungsoo Jung. Direct access, High-Performance            [33] Youngjin Kwon, Hangchen Yu, Simon Peter, Christo-
+     memory disaggregation with DirectCXL. In Proceed-               pher J. Rossbach, and Emmett Witchel. Coordinated and
+     ings of the 2022 USENIX Annual Technical Conference,            efficient huge page management with ingens. In Pro-
+     pages 287–294, 2022.                                            ceedings of the 12th USENIX Symposium on Operating
+                                                                     Systems Design and Implementation, pages 705–721,
+[23] Juncheng Gu, Youngmoon Lee, Yiwen Zhang, Mosharaf               2016.
+     Chowdhury, and Kang G. Shin. Efficient memory disag-
+     gregation with Infiniswap. In Proceedings of the 14th      [34] Aapo Kyrola, Guy Blelloch, and Carlos Guestrin.
+     USENIX Symposium on Networked Systems Design and                GraphChi: Large-Scale graph computation on just a
+     Implementation, pages 649–667, 2017.                            PC. In Proceedings of the 10th USENIX Symposium on
+
+
+
+USENIX Association                         20th USENIX Symposium on Operating Systems Design and Implementation         953
+      Operating Systems Design and Implementation, pages        [44] NVIDIA.       NVIDIA ConnectX-8 SuperNIC.
+      31–46, 2012.                                                   https://www.nvidia.com/en-us/networking/
+                                                                     products/ethernet/supernic, 2025.
+[35] Taehyung Lee, Sumit Kumar Monga, Changwoo Min,
+     and Young Ik Eom. Memtis: Efficient memory tiering         [45] Amy Ousterhout, Joshua Fried, Jonathan Behrens, Adam
+     with dynamic page classification and page size deter-           Belay, and Hari Balakrishnan. Shenango: Achieving
+     mination. In Proceedings of the 29th ACM SIGOPS                 high CPU efficiency for latency-sensitive datacenter
+     Symposium on Operating Systems Principles, pages 17–            workloads. In Proceedings of the 16th USENIX Sympo-
+     34, 2023.                                                       sium on Networked Systems Design and Implementation,
+[36] Chuandong Li, Sai Sha, Yangqing Zeng, Xiran Yang,               pages 361–378, 2019.
+     Yingwei Luo, Xiaolin Wang, Zhenlin Wang, and Diyu
+     Zhou. Taming hot bloat under virtualization with           [46] Alexander Outman. Web data commons - hyperlink
+     HUGESCOPE. In Proceedings of the 2024 USENIX                    graphs, 2017.
+     Annual Technical Conference, pages 999–1012, 2024.
+                                                                [47] SeongJae Park, Madhuparna Bhowmik, and Alexandru
+[37] Huaicheng Li, Daniel S. Berger, Lisa Hsu, Daniel Ernst,         Uta. DAOS: Data access-aware operating system. In
+     Pantea Zardoshti, Stanko Novakovic, Monish Shah,                Proceedings of the 31st International Symposium on
+     Samir Rajadnya, Scott Lee, Ishwar Agarwal, Mark D.              High-Performance Parallel and Distributed Computing,
+     Hill, Marcus Fontoura, and Ricardo Bianchini. Pond:             pages 4–15, 2022.
+     CXL-based memory pooling systems for cloud plat-
+     forms. In Proceedings of the 28th ACM International        [48] SeongJae Park, Yunjae Lee, and Heon Y. Yeom. Profil-
+     Conference on Architectural Support for Programming             ing dynamic data access patterns with controlled over-
+     Languages and Operating Systems, pages 574–587,                 head and quality. In Proceedings of the 20th Interna-
+     2023.                                                           tional Middleware Conference Industrial Track, pages
+                                                                     1–7, 2019.
+[38] Chengzhi Lu, Kejiang Ye, Guoyao Xu, Cheng-Zhong
+     Xu, and Tongxin Bai. Imbalance in the cloud: An anal-      [49] Yifan Qiao, Chenxi Wang, Zhenyuan Ruan, Adam Be-
+     ysis on Alibaba cluster trace. In Proceedings of the            lay, Qingda Lu, Yiying Zhang, Miryung Kim, and Guo-
+     2017 IEEE International Conference on Big Data, pages           qing Harry Xu. Hermit: Low-latency, high-throughput,
+     2884–2892, 2017.                                                and transparent remote memory via feedback-directed
+[39] Dan Magenheimer, Chris Mason, Dave McCracken, and               asynchrony. In Proceedings of the 20th USENIX Sympo-
+     Kurt Hackel. Transcendent memory and Linux. In                  sium on Networked Systems Design and Implementation,
+     Proceedings of the 2009 Linux Symposium, pages 191–             pages 181–198, 2023.
+     200, 2009.
+                                                                [50] Charles Reiss, Alexey Tumanov, Gregory R. Ganger,
+[40] Hasan Al Maruf, Hao Wang, Abhishek Dhanotia, Jo-                Randy H. Katz, and Michael A. Kozuch. Heterogeneity
+     hannes Weiner, Niket Agarwal, Pallab Bhattacharya,              and dynamicity of clouds at scale: Google trace analysis.
+     Chris Petersen, Mosharaf Chowdhury, Shobhit Kanaujia,           In Proceedings of the 3rd ACM Symposium on Cloud
+     and Prakash Chauhan. TPP: Transparent page placement            Computing, pages 7:1–7:13, 2012.
+     for CXL-enabled tiered-memory. In Proceedings of the
+     28th ACM International Conference on Architectural         [51] Zhenyuan Ruan, Malte Schwarzkopf, Marcos K. Aguil-
+     Support for Programming Languages and Operating                 era, and Adam Belay. AIFM: High-performance,
+     Systems, Volume 3, pages 742–755, 2023.                         application-integrated far memory. In Proceedings of
+                                                                     the 14th USENIX Symposium on Operating Systems
+[41] Juan Navarro, Sitararn Iyer, Peter Druschel, and Alan           Design and Implementation, pages 315–332, 2020.
+     Cox. Practical, transparent operating system support for
+     superpages. SIGOPS Oper. Syst. Rev., 36(SI):89–104,        [52] Sai Sha, Chuandong Li, Yingwei Luo, Xiaolin Wang,
+     2003.                                                           and Zhenlin Wang. vTMM: Tiered memory manage-
+[42] NVIDIA. The ConnectX InfiniBand In-Network Com-                 ment for virtual machines. In Proceedings of the 18th
+     puting Adapter. https://www.nvidia.com/en-us/                   European Conference on Computer Systems, pages 283–
+     networking/infiniband-adapters, 2022.                           297, 2023.
+
+[43] NVIDIA.        NVIDIA Ethernet SuperNICs.                  [53] Carl A. Waldspurger. Memory resource management
+     https://www.nvidia.com/en-us/networking/                        in VMware ESX server. SIGOPS Oper. Syst. Rev.,
+     ethernet-adapters, 2024.                                        36(SI):181–194, 2003.
+
+
+
+954   20th USENIX Symposium on Operating Systems Design and Implementation                              USENIX Association
+[54] Chenxi Wang, Yifan Qiao, Haoran Ma, Shi Liu, Yiy-       [59] Lars Wrenger, Kenny Albes, Marco Wurps, Christian
+     ing Zhang, Wenguang Chen, Ravi Netravali, Miryung            Dietrich, and Daniel Lohmann. HyperAlloc: Efficient
+     Kim, and Guoqing Harry Xu. Canvas: Isolated and adap-        VM memory de/inflation via hypervisor-shared page-
+     tive swapping for multi-applications on remote mem-          frame allocators. In Proceedings of the 20th European
+     ory. In Proceedings of the 20th USENIX Symposium on          Conference on Computer Systems, pages 702–719, 2025.
+     Networked Systems Design and Implementation, pages
+     161–179, 2023.                                          [60] Lars Wrenger, Florian Rommel, Alexander Halbuer,
+                                                                  Christian Dietrich, and Daniel Lohmann. LLFree: Scal-
+[55] Jiawei Wang, Diogo Behrens, Ming Fu, Lilith Ober-            able and optionally-persistent page-frame allocation. In
+     hauser, Jonas Oberhauser, Jitang Lei, Geng Chen, Her-        Proceedings of the 2023 USENIX Annual Technical Con-
+     mann Härtig, and Haibo Chen. BBQ: A block-based              ference, pages 897–914, 2023.
+     bounded queue for exchanging data and profiling. In
+     Proceedings of the 2022 USENIX Annual Technical Con-    [61] Wonsup Yoon, Jisu Ok, Jinyoung Oh, Sue Moon, and
+     ference, pages 249–262, 2022.                                Youngjin Kwon. DiLOS: Do not trade compatibility for
+                                                                  performance in memory disaggregation. In Proceedings
+[56] Yaohui Wang, Ben Luo, and Yibin Shen. Efficient mem-         of the 18th European Conference on Computer Systems,
+     ory overcommitment for I/O passthrough enabled VMs           pages 266–282, 2023.
+     via fine-grained page meta-data management. In Pro-
+     ceedings of the 2023 USENIX Annual Technical Confer-    [62] Matei Zaharia, Mosharaf Chowdhury, Michael J.
+     ence, pages 769–783, 2023.                                   Franklin, Scott Shenker, and Ion Stoica. Spark: Cluster
+                                                                  computing with working sets. In Proceedings of the 2nd
+[57] Wang Wei. Provide support for free page reporting.           USENIX Conference on Hot Topics in Cloud Computing,
+     https://lwn.net/Articles/808807/, 2020.                      pages 10:1–10:7, 2010.
+[58] Johannes Weiner, Niket Agarwal, Dan Schatzberg, Leon    [63] Yuhong Zhong, Daniel S. Berger, Carl Waldspurger,
+     Yang, Hao Wang, Blaise Sanouillet, Bikash Sharma,            Ryan Wee, Ishwar Agarwal, Rajat Agarwal, Frank Hady,
+     Tejun Heo, Mayank Jain, Chunqiang Tang, and Dim-             Karthik Kumar, Mark D. Hill, Mosharaf Chowdhury,
+     itrios Skarlatos. TMO: Transparent memory offload-           and Asaf Cidon. Managing memory tiers with CXL in
+     ing in datacenters. In Proceedings of the 27th ACM           virtualized environments. In Proceedings of the 18th
+     International Conference on Architectural Support for        USENIX Symposium on Operating Systems Design and
+     Programming Languages and Operating Systems, pages           Implementation, pages 37–56, 2024.
+     609–621, 2022.
+
+
+
+
+USENIX Association                       20th USENIX Symposium on Operating Systems Design and Implementation        955
+

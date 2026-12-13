@@ -1,0 +1,217 @@
+URL: https://www.gpo.gov/fdsys/pkg/CFR-2014-title19-vol1/pdf/CFR-2014-title19-vol1-sec111-2.pdf
+Scaricata: 2026-12-13 19:53 UTC
+HTTP: 200 application/pdf 
+---
+                                U.S. Customs and Border Protection, DHS; Treasury                                                     § 111.2
+
+                                formalities incident to such shipments,                   that does not have a resident individ-
+                                on behalf of other persons.                               ually licensed broker; the frequency of
+                                   Officer. ‘‘Officer’’, when used in the                 audits and reviews by an individually
+                                context of an association or corpora-                     licensed broker of the customs trans-
+                                tion, means a person who has been                         actions handled by employees of the
+                                elected, appointed, or designated as an                   broker; the extent to which the indi-
+                                officer of an association or corporation                  vidually licensed broker who qualifies
+                                in accordance with statute and the ar-                    the district permit is involved in the
+                                ticles of incorporation, articles of                      operation of the brokerage; and any
+                                agreement, charter, or bylaws of the                      circumstance which indicates that an
+                                association or corporation.                               individually licensed broker has a real
+                                   Permit. ‘‘Permit’’ means any permit                    interest in the operations of a broker.
+                                issued to a broker under § 111.19.                          Department of Homeland Security or
+                                   Person. ‘‘Person’’ includes individ-                   any representative of the Department of
+                                uals, partnerships, associations, and                     Homeland Security. ‘‘Department of
+                                corporations.                                             Homeland Security or any representa-
+                                   Records. ‘‘Records’’ means docu-                       tive of the Department of Homeland
+                                ments, data and information referred                      Security’’ means any office, officer, or
+                                to in, and required to be made or main-                   employee of the U.S. Department of
+                                tained under, this part and any other                     Homeland Security, wherever located.
+                                records, as defined in § 163.1(a) of this
+                                chapter, that are required to be main-                    [T.D. 00–17, 65 FR 13891, Mar. 15, 2000, as
+                                                                                          amended by CBP Dec. 03–15, 68 FR 47460, Aug.
+                                tained by a broker under part 163 of
+                                                                                          11, 2003]
+                                this chapter.
+                                   Region. ‘‘Region’’ means the geo-                      § 111.2 License and district permit re-
+                                graphic area covered by a waiver issued                       quired.
+                                pursuant to § 111.19(d).
+                                   Responsible supervision and control.                     (a) License—(1) General. Except as
+                                ‘‘Responsible supervision and control’’                   otherwise provided in paragraph (a)(2)
+                                means that degree of supervision and                      of this section, a person must obtain
+                                control necessary to ensure the proper                    the license provided for in this part in
+                                transaction of the customs business of                    order to transact customs business as a
+                                a broker, including actions necessary                     broker.
+                                to ensure that an employee of a broker                      (2) Transactions for which license is not
+                                provides substantially the same qual-                     required—(i) For one’s own account. An
+                                ity of service in handling customs                        importer or exporter transacting cus-
+                                transactions that the broker is re-                       toms business solely on his own ac-
+                                quired to provide. While the determina-                   count and in no sense on behalf of an-
+                                tion of what is necessary to perform                      other is not required to be licensed, nor
+                                and maintain responsible supervision                      are his authorized regular employees or
+                                and control will vary depending upon                      officers who act only for him in the
+                                the circumstances in each instance,                       transaction of such business.
+                                factors which CBP will consider in-                         (ii) As employee of broker—(A) General.
+                                clude, but are not limited to: The                        An employee of a broker, acting solely
+                                training required of employees of the                     for his employer, is not required to be
+                                broker; the issuance of written instruc-                  licensed where:
+                                tions and guidelines to employees of                        (1) Authorized to sign documents. The
+                                the broker; the volume and type of                        broker has authorized the employee to
+                                business of the broker; the reject rate                   sign documents pertaining to customs
+                                for the various customs transactions;                     business on his behalf, and has exe-
+                                the maintenance of current editions of                    cuted a power of attorney for that pur-
+                                CBP Regulations, the Harmonized Tar-                      pose. The broker is not required to file
+                                iff Schedule of the United States, and                    the power of attorney with the port di-
+                                CBP issuances; the availability of an                     rector, but must provide proof of its ex-
+                                individually licensed broker for nec-                     istence to Customs upon request; or
+                                essary consultation with employees of                       (2) Authorized to transact other busi-
+                                the broker; the frequency of super-                       ness. The broker has filed with the port
+                                visory visits of an individually licensed                 director a statement identifying the
+                                broker to another office of the broker                    employee as authorized to transact
+
+                                                                                     703
+
+
+
+VerDate Mar<15>2010   09:56 May 30, 2014   Jkt 232063   PO 00000   Frm 00713   Fmt 8010   Sfmt 8010   Q:\19\19V1.TXT   ofr150   PsN: PC150
+                                § 111.2                                                                 19 CFR Ch. I (4–1–14 Edition)
+
+                                customs business on his behalf. How-                        (2) Exceptions to district permit rule—(i)
+                                ever, no statement will be necessary                      National permits. A national permit
+                                when the broker is transacting cus-                       issued to a broker under § 111.19(f) will
+                                toms business under an exception to                       constitute sufficient permit authority
+                                the district permit rule.                                 for the broker to act in any of the fol-
+                                  (B) Broker supervision; withdrawal of                   lowing circumstances:
+                                authority. Where an employee has been                       (A) Employee working in client’s facil-
+                                given     authority    under    paragraph                 ity (employee implant). When a broker
+                                (a)(2)(ii) of this section, the broker                    places an employee in the facility of a
+                                must exercise sufficient supervision of                   client for whom the broker is con-
+                                the employee to ensure proper conduct                     ducting customs business at one or
+                                on the part of the employee in the                        more other locations covered by a dis-
+                                transaction of customs business, and                      trict permit issued to the broker, and
+                                the broker will be held strictly respon-                  provided that the employee’s activities
+                                sible for the acts or omissions of the                    are limited to customs business in sup-
+                                employee within the scope of his em-                      port of that broker and on behalf of
+                                ployment and for any other acts or                        that client but do not involve the filing
+                                omissions of the employee which,                          of entries or other documents with
+                                through the exercise of reasonable care                   Customs, the broker need not obtain a
+                                and diligence, the broker should have                     permit for the district within which
+                                foreseen. The broker must promptly                        the client’s facility is located;
+                                notify the port director if authority                       (B) Electronic drawback claims. A
+                                granted to an employee under para-
+                                                                                          broker may file electronic drawback
+                                graph (a)(2)(ii) of this section is with-
+                                                                                          claims in accordance with the elec-
+                                drawn. The withdrawal of authority
+                                                                                          tronic filing procedures set forth in
+                                will be effective upon receipt by the
+                                                                                          part 143 of this chapter even though
+                                port director.
+                                                                                          the broker does not have a permit for
+                                  (iii) Marine transactions. A person
+                                                                                          the district in which the filing is made;
+                                transacting business in connection
+                                with entry or clearance of vessels or                       (C) Electronic filing. A broker may
+                                other regulation of vessels under the                     electronically file entries for merchan-
+                                navigation laws is not required to be li-                 dise from a remote location, pursuant
+                                censed as a broker.                                       to the terms set forth in subpart E to
+                                  (iv) Transportation in bond. Any car-                   part 143 of this chapter, and may elec-
+                                rier bringing merchandise to the port                     tronically transact other customs busi-
+                                of arrival or any bonded carrier trans-                   ness even though the entry is filed, or
+                                porting merchandise for another may                       other customs business is transacted,
+                                make entry for that merchandise for                       within a district for which the broker
+                                transportation in bond without being a                    does not have a district permit; and
+                                broker.                                                     (D) Representations after entry sum-
+                                  (v) Noncommercial shipments. An indi-                   mary acceptance. After the entry sum-
+                                vidual entering noncommercial mer-                        mary has been accepted by Customs,
+                                chandise for another party is not re-                     and except when a broker filed the
+                                quired to be a broker, provided that the                  entry as importer of record, a broker
+                                requirements of § 141.33 of this chapter                  who did not file the entry, but who has
+                                are met.                                                  been appointed by the importer of
+                                  (vi) Foreign trade zone activities. A for-              record, may orally or in person or in
+                                eign trade zone operator or user need                     writing or electronically represent the
+                                not be licensed as a broker in order to                   importer of record before Customs on
+                                engage in activities within a zone that                   any issue arising out of that entry or
+                                do not involve the transfer of merchan-                   concerning the merchandise covered by
+                                dise to the customs territory of the                      that entry even though the broker does
+                                United States.                                            not have a permit for the district with-
+                                  (b) District permit—(1) General. Except                 in which those representations are
+                                as otherwise provided in paragraph                        made, provided that, if requested by
+                                (b)(2) of this section, a separate permit                 Customs, the broker submits appro-
+                                (see § 111.19) is required for each dis-                  priate evidence of his right to rep-
+                                trict in which a broker conducts cus-                     resent the client on the matter at
+                                toms business.                                            issue.
+
+                                                                                     704
+
+
+
+VerDate Mar<15>2010   09:56 May 30, 2014   Jkt 232063   PO 00000   Frm 00714   Fmt 8010   Sfmt 8010   Q:\19\19V1.TXT   ofr150   PsN: PC150
+                                U.S. Customs and Border Protection, DHS; Treasury                                                   § 111.12
+
+                                  (ii) Filing of drawback claims. A                         (1) Be a citizen of the United States
+                                broker granted a permit for one dis-                      on the date of submission of the appli-
+                                trict may file drawback claims manu-                      cation referred to in § 111.12(a) and not
+                                ally or electronically at the drawback                    an officer or employee of the United
+                                office that has been designated by Cus-                   States Government;
+                                toms for the purpose of filing those                        (2) Attain the age of 21 prior to the
+                                claims, and may represent his client                      date of submission of the application
+                                before that office in matters con-                        referred to in § 111.12(a);
+                                cerning those claims, even though the                       (3) Be of good moral character; and
+                                broker does not have a permit for the
+                                                                                            (4) Have established, by attaining a
+                                district in which that drawback office
+                                                                                          passing (75 percent or higher) grade on
+                                is located.
+                                                                                          a written examination taken within
+                                [T.D. 00–17, 65 FR 13891, Mar. 15, 2000, as               the 3-year period before submission of
+                                amended by CBP Dec. 03–15, 68 FR 47460, Aug.              the application referred to in § 111.12(a),
+                                11, 2003;CBP Dec. 09–47, 74 FR 69018, Dec. 30,            that he has sufficient knowledge of
+                                2009]
+                                                                                          customs and related laws, regulations
+                                § 111.3    [Reserved]                                     and procedures, bookkeeping, account-
+                                                                                          ing, and all other appropriate matters
+                                § 111.4 Transacting customs business                      to render valuable service to importers
+                                    without a license.                                    and exporters.
+                                   Any person who intentionally trans-                      (b) Partnership. In order to qualify for
+                                acts customs business, other than as                      a broker’s license, a partnership must
+                                provided in § 111.2(a)(2), without hold-                  have at least one member of the part-
+                                ing a valid broker’s license, will be lia-                nership who is a broker.
+                                ble for a monetary penalty for each                         (c) Association or corporation. In order
+                                such transaction as well as for each                      to qualify for a broker’s license, an as-
+                                violation of any other provision of 19                    sociation or corporation must:
+                                U.S.C. 1641. The penalty will be as-                        (1) Be empowered under its articles of
+                                sessed in accordance with subpart E of                    association or articles of incorporation
+                                this part.                                                to transact customs business as a
+                                § 111.5 Representation before Govern-                     broker; and
+                                     ment agencies.                                         (2) Have at least one officer who is a
+                                                                                          broker.
+                                   (a) Agencies within the Department of
+                                Homeland Security. A broker who rep-                      § 111.12    Application for license.
+                                resents a client in the importation or
+                                exportation of merchandise may rep-                          (a) Submission of application and fee.
+                                resent the client before the Depart-                      An application for a broker’s license
+                                ment of Homeland Security or any rep-                     must be submitted in duplicate to the
+                                resentative of the Department of                          director of the port where the appli-
+                                Homeland Security on any matter con-                      cant intends to do business. The appli-
+                                cerning that merchandise.                                 cation must be under oath and exe-
+                                   (b) Agencies not within the Department                 cuted on Customs Form 3124. The appli-
+                                of Homeland Security. In order to rep-                    cation must be accompanied by the
+                                resent a client before any agency not                     $200 application fee prescribed in
+                                within the Department of Homeland                         § 111.96(a) and one copy of the appro-
+                                Security, a broker must comply with                       priate attachment required by the ap-
+                                any regulations of that agency gov-                       plication form (Articles of Agreement
+                                erning the appearance of representa-                      or an affidavit signed by all partners,
+                                tives before it.                                          Articles of Agreement of the associa-
+                                                                                          tion, or the Articles of Incorporation).
+                                 Subpart B—Procedure To Obtain                            If the applicant proposes to operate
+                                        License or Permit                                 under a trade or fictitious name in one
+                                                                                          or more States, evidence of the appli-
+                                § 111.11 Basic requirements for a li-                     cant’s authority to use the name in
+                                     cense.                                               each of those States must accompany
+                                   (a) Individual. In order to obtain a                   the application. An application for an
+                                broker’s license, an individual must:                     individual license must be submitted
+
+                                                                                     705
+
+
+
+VerDate Mar<15>2010   09:56 May 30, 2014   Jkt 232063   PO 00000   Frm 00715   Fmt 8010   Sfmt 8010   Q:\19\19V1.TXT   ofr150   PsN: PC150
+

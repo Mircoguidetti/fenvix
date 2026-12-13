@@ -1,0 +1,442 @@
+URL: https://redresscompliance.com/vmware-cloud-foundation-cost-per-core.html
+Scaricata: 2026-12-13 19:54 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+VMware VCF Pricing 2027: List per Core and What Buyers Pay
+Home
+/
+Broadcom
+/
+Insights
+/
+VCF Pricing
+VMware Cloud Foundation
+VMware Cloud Foundation pricing in 2027.
+What the per core rate becomes after negotiation.
+VMware Cloud Foundation lists at $350 to $400 per core per year in 2027. The term and scale discount bands, how the 16 core minimum inflates the count, and the $158 to $315 per core that buyers actually pay.
+By
+Fredrik Filipsson
+, Co Founder
+Published
+May 22, 2026
+· Updated
+November 24, 2026
+· 15 minute read
+Copy link
+Benchmark my Broadcom deal
+→
+See where the quote sits before you reply. Free, under NDA.
+Short answer · updated November 2026
+VMware Cloud Foundation
+lists at $350 to $400 per core per year on a one year term, and buyers pay $158 to $315 per core once scale, term and a credible alternative are counted. Broadcom publishes no rate card, and the 16 core minimum per socket bills small hosts for cores they do not have.
+More on Broadcom
+Broadcom VMware pricing
+What buyers pay
+Negotiation services
+Negotiation playbook
+On this page
+How much do term length, scale and ramps take off the VCF list price?
+How does the 16 core minimum raise the VCF bill?
+Why does the first Broadcom quote come in so far above the old vSphere bill?
+What have we seen in recent Broadcom VCF renewals?
+Which contract terms should come with a multi year VCF subscription?
+What do buyers pay for VCF per core?
+What to do next
+Frequently asked questions
+Key takeaways
+Copy for email or Teams
+Broadcom publishes no rate card.
+Every enterprise VCF deal is negotiated, so the one year list rate is only the ceiling you compare other offers against.
+Term buys the first discount.
+Three and five year commitments carry the standard bands, and the five year band only makes sense with a renewal cap attached.
+Prepared customers paid far less.
+Across our renewals, final prices landed 30 to 55 percent below list once term, scale and competitive pressure were combined.
+The 16 core floor adds cost.
+Hosts with small processors are billed for cores they do not have, adding 10 to 25 percent to the count where such hosts are common.
+Fix the base first.
+Consolidating hosts and choosing VCF or vSphere Foundation per cluster usually recovers more money than the discount does.
+Bring an alternative.
+A documented exit evaluation for even one workload slice was the most valuable thing a customer brought to the table.
+Watch the briefing
+The VMware Estate After the Repackaging
+How much do term length, scale and ramps take off the VCF list price?
+Each factor has a fairly predictable discount band, and together they take committed enterprise deals well below list. Term length earns the first discount, size earns the next, and a credible alternative adds the most negotiable part on top.
+How the VCF per core price comes down from list
+Factor
+Typical effect
+What earns it
+One year term
+List price
+Nothing. Use it as the walk away comparison for every other structure
+Three year term
+18 to 28 percent off
+The first commitment band, and where most enterprise deals start
+Five year term
+28 to 38 percent off
+The deepest standard band. Only worth taking with renewal caps and exit language in the contract
+Scale above 10,000 cores
+A further 5 to 12 points
+Size, counted after the 16 core minimums have inflated it
+Ramp structure
+Year one priced below steady state
+A documented migration timeline that justifies paying for fewer cores early
+Competitive pressure
+A further 8 to 15 points
+A documented exit evaluation the account team believes, even a partial one
+Where does your quote sit
+against these numbers?
+Benchmark my Broadcom deal
+→
+Combined, these bands explain where the market settles. Large customers above 15,000 cores with committed multi year terms and a documented alternative reach $158 to $193 per core per year. One year renewals with no alternative on the table pay close to list.
+On a 20,000 core environment, paying $350 instead of about $175 per core is a gap of roughly $3.5M a year. That is a fair measure of what the negotiation effort is worth, and of how much preparation it justifies. The
+discount bands by core count tier
+below break the scale factor down further.
+A worked example: 60 small hosts from first quote to signature
+Say you run 60 hosts, each with two 12 core processors. That is 1,440 physical cores, but the 16 core minimum bills each socket at 16, so Broadcom counts 1,920. The table uses $350 list, a 25 percent three year discount and 10 points for a documented alternative. All figures are hypothetical and annual.
+Hypothetical 60 host environment, annual VCF cost
+Step
+Billed cores
+Price per core
+Annual cost
+First quote at list, as counted
+1,920
+$350
+$672,000
+Rate negotiated to 35 percent off, count unchanged
+1,920
+$227.50
+$436,800
+Hosts consolidated to 30 hosts with two 24 core processors
+1,440
+$350
+$504,000
+Three year term, 25 percent off
+1,440
+$262.50
+$378,000
+Plus 10 points for a documented alternative
+1,440
+$227.50
+$327,600
+At the same 35 percent discount, the subscription costs $436,800 on the inflated count and $327,600 on the corrected one. The $109,200 a year between them comes entirely from the 480 phantom cores.
+Over a three year term that adds up to $327,600, a full year of the corrected subscription. Set that figure against the cost of the replacement hardware.
+How does the price differ for a small and a large environment?
+Smaller environments.
+The scale band is out of reach, so term and a credible alternative do most of the work. Small hosts are often a large share of the count, so fixing the core minimum can be worth more than the last few points of discount.
+Mid sized environments below 10,000 cores.
+Term bands apply in full and the account team has room to move. Cluster by cluster tier decisions start to pay because some clusters will not need NSX or VCF Automation.
+Above 10,000 cores.
+The scale band comes into play, and the lowest effective rates we see are only reached with a committed term. Here the contract terms matter as much as the rate, because a renewal cap protects a seven figure annual bill.
+When does the five year band pay off?
+It pays off when you are confident VMware will still run those workloads in year five. Take the 1,440 cores from the worked example and say the three year band gives 25 percent off and the five year band 35 percent. That is $262.50 against $227.50 per core, which saves $50,400 a year.
+Now say a migration retires half those cores at the start of year four. Paying for 720 idle cores in years four and five at $227.50 costs $327,600, more than double the $151,200 the deeper band saved in years one to three. Without reduction rights, the longer term is the more expensive one.
+Compare the five year offer with the three year offer plus a capped renewal. If Broadcom will not cap the renewal, the extra points of discount are paying you to carry the risk of whatever VMware pricing looks like at the end of the term.
+How does the 16 core minimum raise the VCF bill?
+VCF is licensed per physical core with a minimum of 16 cores per CPU socket. A host with two 12 core processors has 24 cores and is billed for 32, so 8 cores you do not have are in the subscription for every year of the term.
+On modern high core count processors the minimum makes no difference. The cost falls on small two socket hosts with 8 and 12 core parts, which typically run edge sites, management clusters and legacy workloads. In our engagements the minimum added 10 to 25 percent of phantom cores, mostly where budgets could least absorb it.
+How do you check your own core count before Broadcom does?
+Build your own host level count before the quote arrives, then reconcile Broadcom's number against it line by line. These sources give you what you need:
+RVTools.
+The vHost tab lists CPU sockets and cores for every host vCenter manages. Export it and add a billed cores column at 16 per socket minimum.
+vSphere API.
+Each host's CpuInfo reports numCpuPackages (sockets) and numCpuCores (physical cores). Count physical cores only, never hyperthreads.
+Broadcom's License Counting PowerCLI tool.
+Broadcom documents it for larger environments with vCenter. Run it yourself so you see the count Broadcom will see.
+Disabled cores.
+Broadcom notes the tool can report inaccurate results if cores are disabled in the BIOS. Do not rely on disabled cores to lower the count without written agreement.
+Our guide to
+VMware core licensing
+covers the counting rules in more detail.
+What should you fix before the quote is built?
+Both corrections belong before the quote. Otherwise the commitment is sized on the inflated count and the phantom cores become part of the contract.
+Consolidate the small hosts.
+Fewer sockets with more cores per socket turn phantom cores into real capacity. A hardware refresh that looked marginal on its own often pays for itself once the licensing difference is included.
+Scope the count to what will still exist.
+Hosts retiring during the term, edge sites moving to another platform and clusters planned for cloud migration belong in the ramp discussion. Keep them out of the committed core count.
+A second worked example: three mixed clusters
+Mixed hardware generations are where the floor bites. Say you run 26 hosts across three clusters at an illustrative $300 per core per year; Broadcom publishes no rate card, so the rate is for the arithmetic only.
+Hypothetical environment before consolidation, annual cost at $300 per core
+Cluster
+Hosts and CPUs
+Physical cores
+Licensed cores
+Annual cost
+A, general
+10 hosts, 2 x 12 cores
+240
+320
+$96,000
+B, production
+12 hosts, 2 x 24 cores
+576
+576
+$172,800
+C, legacy apps
+4 hosts, 2 x 8 cores
+64
+128
+$38,400
+Total
+26 hosts
+880
+1,024
+$307,200
+The floor adds 144 cores, about 16 percent above the physical count, and costs $43,200 a year at this rate. Move clusters A and C onto 5 new hosts with two 32 core CPUs and retire 2 idle production hosts, and the count falls to 800 licensed cores: $240,000 a year, or $201,600 less over a three year term.
+Edge sites double.
+A three host cluster with one 8 core CPU per host runs 24 physical cores and licenses 48.
+vSAN shrinks with the count.
+Each VCF core carries 1 TiB of vSAN, so 1,024 cores carry 1,024 TiB and 800 carry 800 TiB. With 900 TiB of raw vSAN capacity, the consolidated estate goes from covered to 100 TiB short, so price that add on into the saving.
+Why does the first Broadcom quote come in so far above the old vSphere bill?
+The product, the bundle and the metric all changed at once. In our engagements, first quotes opened at 2 to 4 times the prior vSphere run rate, and that multiple was the product transition working as designed rather than a pricing error.
+Perpetual vSphere licenses with annual support were converted into a VCF subscription that bundles vSphere, vSAN, NSX and the management layer, used or not. The per core metric with its socket minimum then repriced the same hardware at a higher count.
+Which clusters need full VCF, and which fit vSphere Foundation?
+Scoping comes before any talk of percentages, because every cluster moved to the smaller bundle shrinks the base the discount applies to. The
+VCF versus vSphere Foundation comparison
+covers the feature differences in detail.
+Clusters running NSX in production.
+Microsegmentation, overlay networks or distributed firewalling usually justify VCF.
+Clusters with heavy vSAN storage.
+The 1 TiB per core entitlement in VCF can offset buying vSAN capacity separately. Check the actual TiB used against 0.25 TiB per core under VVF.
+Compute only clusters on external storage.
+These are usually VVF candidates, since they use neither NSX nor much vSAN.
+Management and edge clusters.
+Look at them separately. They are often small hosts where the core minimum hits hardest.
+What will the Broadcom account team say, and how should you reply?
+"VCF is the standard offer for customers your size."
+Reply with your per cluster usage and ask for a VVF quote on every cluster that runs no NSX or VCF Automation.
+"The quote uses the core count in our records."
+Send your host level count and ask Broadcom to reconcile theirs against it before any pricing discussion.
+"This discount is only available until quarter end."
+Your timeline is set by your own term end date. Our note on Broadcom quarter end timing shows when that pressure is real.
+"Migrating off VMware will cost you more than renewing."
+Share the costed evaluation for the workload slice you have scoped. A plan with dates and a budget is harder to dismiss than a threat.
+What have we seen in recent Broadcom VCF renewals?
+Across roughly 35 to 50 Broadcom VMware renewals and migrations we advised on between 2024 and 2026, final VCF prices landed 30 to 55 percent below list once term, scale and competitive pressure were combined. The spread between prepared and unprepared customers was wider than in any other vendor practice we run.
+An alternative changed the result.
+A documented exit evaluation, even a partial one covering a single workload slice, moved the final discount 8 to 15 points against customers who negotiated with nothing on the table.
+Opening quotes came down in two stages.
+Scoping reduced the base first, then negotiation reduced the rate on what was left.
+Phantom cores were found too late.
+The core minimum was almost always discovered after the quote arrived. Customers who ran their consolidation numbers first negotiated from a smaller, accurate base.
+The licensing rules behind these prices are set out in our
+VCF licensing guide
+.
+Why we do not start with the per core rate
+The usual advice is to push the account team for the biggest possible percentage off list and hold out for quarter end. We disagree with that order, because in our renewals the base held more recoverable money than the rate.
+A hard won discount on an inflated count leaves phantom cores and unused NSX in the contract for the whole term. Correct the count and the tier per cluster first, then negotiate the rate with a costed alternative in hand.
+The list rate is the least negotiable number on a VCF quote. The core count underneath it is the one you control.
+Go deeper
+White paper
+Broadcom renewal survival guide
+How to take a VCF quote apart, benchmark the discount bands and cost an exit evaluation before your next renewal.
+→
+Which contract terms should come with a multi year VCF subscription?
+Ask for price protection and flexibility in the same agreement as the discount. Broadcom does not offer these by default, so they have to be requested and traded for term length.
+Renewal cap.
+A maximum increase on the per core rate at the next renewal. Without it, the discount ends when the term does. See our note on the VMware price cap negotiation.
+Price hold on growth cores.
+Cores added during the term at the contracted rate, so expansion does not reopen the price.
+Ramp schedule.
+Core quantities that rise or fall by year in line with your migration plan, written into the order form.
+Tier flexibility.
+The right to move clusters from VCF to vSphere Foundation at renewal as their use changes.
+Reduction rights.
+The ability to drop cores for retired hosts at renewal instead of carrying them forward.
+Portability language.
+Clear terms on where the subscription can run if workloads move to a hosted VMware service.
+When should you start preparing for a VCF renewal?
+A VCF renewal timeline worked back from your term end
+Before term end
+What should be done
+12 months
+Host, socket and core inventory complete. Retiring hosts dated. Tier decided per cluster
+6 months
+Consolidation plan approved. Exit evaluation for one workload slice costed. Your count sent to Broadcom and the partner before they build the quote
+3 months
+Quote reconciled line by line. One, three and five year options priced side by side. Contract terms tabled
+1 month
+Price and terms agreed. Fallback plan ready in case the deal slips past term end
+What do buyers pay for VCF per core?
+Realized VCF pricing clears between $185 and $275 per core per year against a $350 list for most enterprises, and the full range runs from $158 to $315. Our
+Broadcom VCF discount benchmarks
+set out the band by licensable core count.
+Licensable cores
+Discount off list
+Net per core per year
+What it takes
+Under 1,000
+10 to 22 percent
+$273 to $315
+Reseller margin give only
+1,000 to 5,000
+22 to 38 percent
+$217 to $273
+Three year term plus a written vSphere Standard fallback
+5,000 to 15,000
+35 to 50 percent
+$175 to $228
+Five year term and a written vSphere alternative
+Above 15,000
+45 to 55 percent
+$158 to $193
+Scale adds 5 to 12 points only against a documented exit
+VMware VCF net price per core by estate size, 2026
+US dollars per core per year, against a $350 list
+Under 1,000 cores
+$273 to $315
+1,000 to 5,000 cores
+$217 to $273
+5,000 to 15,000 cores
+$175 to $228
+Above 15,000 cores
+$158 to $193
+Bars show the net price per core per year buyers reached in each core count tier.
+Buyers pay $273 to $315 per core per year under 1,000 cores and $158 to $193 above 15,000, against a $350 list.
+Source: Redress negotiation desk, 2027.
+Data behind this chart
+Tier
+Low
+High
+Median
+Note
+Under 1,000 cores
+$273
+$315
+1,000 to 5,000 cores
+$217
+$273
+5,000 to 15,000 cores
+$175
+$228
+Above 15,000 cores
+$158
+$193
+Read the
+Broadcom VMware negotiation playbook
+before the quote is built, or bring it to our
+Broadcom VMware negotiation services
+team for a fixed fee, or 25% of what we save you.
+VMware price pages by product
+VMware vSphere Foundation (VVF) pricing
+VMware licensing cost breakdown
+VMware price increase 2026
+VMware NSX pricing
+VMware ESXi pricing matrix
+Holding a Broadcom VMware quote? Our
+VMware renewal negotiation
+team works only for buyers, for a fixed fee or 25% of what we save you.
+What to do next
+Split the quote into base and rate.
+List the core count by host and socket, flag every minimum, and note the bundle per cluster. If the quote arrived as a single total, ask the partner to reissue it in this format.
+Run the consolidation numbers on small hosts
+before you commit, so phantom cores become real cores or leave the count.
+Decide VCF or vSphere Foundation per cluster,
+and refuse the full stack where the smaller bundle does the job.
+Cost an exit for one workload slice
+and document it, even if you intend to stay. It changes the tone of the meeting as well as the discount.
+Trade term length for protections:
+a renewal cap, price holds on growth cores, and ramp years matched to the migration plan.
+Get a second view on the quote.
+Our Broadcom VMware practice and the VMware assessment tools run this sequence with you.
+Is your Broadcom quote at market?
+Six short fields: vendor, renewal month, spend band, work email, name and company.
+Benchmark my quote
+→
+Frequently asked questions
+What does VMware Cloud Foundation cost per core in 2027?
+List is $350 to $400 per core per year on a one year subscription. Committed estates above 15,000 cores have settled at $158 to $193 per core. Budget from your own billed core count, including the 16 core minimum per socket, and the term you expect to sign, since both move the total more than list does.
+What is the VCF 16 core minimum and why does it matter?
+Every CPU socket is billed as at least 16 cores. A two socket host with 8 core processors runs 16 cores and pays for 32. The extra cores stay in the subscription for every year of the term, so ask Broadcom for its count host by host and check each socket against your own inventory.
+Why is our Broadcom quote so much higher than what we paid VMware?
+Your old bill was support on perpetual licenses you already owned. The new quote rents the full VCF stack, counted per core with socket minimums, and first quotes ran 2 to 4 times the prior run rate in our work. Treat it as a draft: correct the count and the tier per cluster before you discuss price.
+How much discount can we actually negotiate on VCF?
+Plan on 18 to 28 percent off list for three years and 28 to 38 percent for five. Above 10,000 cores, expect another 5 to 12 points, and a costed exit evaluation earns more on top. Every discount applies to the billed core count, so it is worth more on a corrected count.
+Is a five year VCF term worth the deeper discount?
+Only with a renewal cap, price holds on growth cores and portability language in the contract. Without them the saving is visible and the exposure is not, because the term ends inside Broadcom's next repricing cycle with no ceiling. If your platform plans beyond three years are uncertain, the three year band is usually the safer choice.
+Do we need full VCF or is vSphere Foundation enough?
+Decide cluster by cluster. VCF adds NSX, VCF Automation and four times the vSAN capacity per core. vSphere Foundation suits clusters that run compute virtualization on external storage or modest vSAN. Moving those clusters to the smaller bundle shrinks the base before any discount is applied.
+Not answered here?
+Ask us a question →
+The Broadcom desk
+More like this, every two weeks.
+What changed in Broadcom pricing and terms, and what buyers signed. Written by the people who negotiate it.
+Work email
+Join the desk
+→
+Website
+Every two weeks. One click to leave.
+Broadcom renewal ahead?
+See where the quote sits before you reply. Free, under NDA.
+Get a free benchmark
+Or book a call →
+Rather talk it through?
+A short call with a Redress negotiator about your Broadcom renewal.
+Book a call
+Share this article
+Copy link
+Read next
+Where to go
+from here.
+Broadcom VMware
+$185
+to
+$275
+Read next
+Article · 32 minute read
+Broadcom VCF price benchmarks
+Per core VCF bands against the 350 dollar list, from closed Broadcom renewals.
+→
+Hub
+Broadcom VMware
+Explore
+Redress
+Broadcom VMware renewal negotiation
+Buyer side negotiators who know the Broadcom playbook run the VCF renewal with you, fixed fee or 25% of what we save.
+→
+Benchmark
+All vendors
+Read next
+Article · 12 minute read
+State of Enterprise Software Discounts 2027
+800 contracts show how far achieved discounts have fallen since 2019, vendor by vendor.
+→
+Or browse
+all Broadcom articles
+,
+white papers
+,
+case studies
+and
+films
+.
+Free Broadcom benchmark
+Negotiate first. Call us when
+the offer stops moving.
+You decide when we start. If Broadcom's offer is already at market, we tell you to sign it.
+Benchmark my Broadcom deal
+→
+Book a call
+→
+In minutes
+An AI price band
+Vera AI places your Broadcom price against the benchmark library.
+Within 24 business hours
+A human benchmark
+A Redress analyst checks the band against deals of your size and returns it.
+What it costs
+Nothing
+The benchmark is free. If we negotiate for you: a fixed fee, or 25% of the saving. No saving, no fee.
+4,000+
+vendors benchmarked
+500+
+negotiations a year
+USD 15B+
+client spend
+15%
+average saving
+Broadcom renewal?
+Free benchmark
+Read next
+Broadcom VCF price benchmarks
+Read
+→

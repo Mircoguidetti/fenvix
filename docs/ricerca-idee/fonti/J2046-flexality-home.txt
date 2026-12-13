@@ -1,0 +1,355 @@
+URL: https://www.flexality.de/
+Scaricata: 2026-12-13 19:55 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Energieflexibilisierung für die Industrie | fleXality
++49 (421) 98 97 17 8-0
+info@fleXality.de
+Impressum
+Datenschutz
+Kontakt
+Kunden-Login
+DE
+EN
+So funktioniert’s
+So funktioniert fEnOMS
+So läuft die Zusammenarbeit
+Lastganganalyse
+Energiemanagement (EMS)
+Branchen
+Use Cases
+Referenzen
+Polat Dönerproduktion
+ECOCOOL
+Unternehmen
+Über uns
+Team
+Vision
+Partner werden
+Verbände & Netzwerke
+Presse
+Karriere
+Wissen
+Stromkosten senken
+Energieflexibilisierung erklärt
+Energielexikon
+AgNes-Rechner
+Beiträge
+Energieflex-Check
+Seite wählen
+Energie­flexibilität, die sich auf Ihrer Strom­rechnung zeigt.
+Für Industrieunternehmen mitten in der Transformation: Wir steuern Kälte, Wärme, BHKW, Speicher und PV untertägig nach Strompreisen – und stimmen Eigenverbrauch, Peak Shaving, Netzentgelte und Ihre Beschaffungsstrategie aufeinander ab.
+Transparent und messbar:
+Jeden Monat sehen Sie schwarz auf weiß, was die Steuerung gebracht hat.
+Energieflex-Check (ca. 4 Min.)
+Gespräch buchen
+Aus der Technik?
+So funktioniert fEnOMS →
+Ø 12 %
+weniger Energiekosten bei
+Polat Dönerproduktion
+seit Start
+15 Min.
+ein neuer Fahrplan für alle Anlagen, innerhalb Ihrer Anschlussleistung
+Monatlich
+der Nachweis der Einsparung, je Anlage und Hebel
+Ø 12 %
+Energiekosten­einsparung bei Polat
+Ø 18,5 %
+geringere Stromkosten bei ECOCOOL
+monatlich
+Einsparung transparent nachgewiesen
+gelistet und förderfähig
+Preisträger Deutscher Nachhaltigkeits­preis 2026
+Aus Projekten mit Unternehmen wie
+Bekannt aus Fachpresse und Medien
+pv magazine
+energate messenger
+VDI energie + umwelt
+Kälte Klima Aktuell
+dei – Prozesstechnik
+DLG-Lebensmittel
+Rheinische Post
+KI Kälte · Luft · Klimatechnik
+Alle Veröffentlichungen ansehen
+Für Standorte ab 2 GWh mit mindestens zwei steuerbaren Anlagen.
+Wo ein einzelnes Energiemanagement aufhört, fangen wir an: Wir orchestrieren mehrere Anlagen gemeinsam – und denken mit, was künftig dazukommt.
+Kälte + PV
+BHKW + Kälte
+Wärme + Batteriespeicher
+Batteriespeicher + PV
+Biogas, Wind & mehr
+Besonders häufig in der Tiefkühllogistik, der Lebensmittelproduktion und energieintensiven Produktion – und an Standorten mit PV und Speicher.
+Der Unterschied
+Alles ist da. Was fehlt, ist die Verbindung.
+Anlagen, Netzanschluss, Liefervertrag, Vermarktung: An den meisten Standorten optimiert jeder für sich. fEnOMS bringt alles in eine gemeinsame Bilanz und steuert jede Viertelstunde.
+Schalten Sie um: erst ohne, dann mit fEnOMS. Tippen Sie auf eine Anlage, um zu sehen, was sich dort ändert.
+So greift es ineinander
+1
+Markt und Partner
+Strompreise, Versorger und Direktvermarkter
+2
+fEnOMS plant
+Prognose und Fahrplan für jede Viertelstunde
+3
+Ihr Standort
+Ihre Anlagen setzen den Fahrplan um, in Ihren Grenzen
+×
+Ohne fEnOMS
+Mit fEnOMS
+Nacht
+Mittag
+Abend
+▶
+Stromkosten sinken.
+Einsparung je Anlage, jeden Monat nachgewiesen
+Netzanschluss eingehalten.
+Keine neue Lastspitze, mehr Platz für neue Anlagen
+Planbar.
+Fahrplan 24 Stunden im Voraus, Mengen am Vortag abgestimmt
+×
+Jede Anlage optimiert für sich
+×
+Lastspitzen addieren sich am Netzanschluss
+×
+Mengen für den Vortag nur geschätzt
+Mittags.
+Solarstrom versorgt Kühlung, Prozesse und E-LKW und lädt den Speicher. Über den Netzanschluss fließt kaum etwas.
+Netzanschluss:
+kaum Austausch
+Speicher:
+lädt
+Strom aus
+Netz
+Eigene Erzeugung (Sonne, Wind, BHKW)
+Speicher
+fEnOMS: Fahrpläne und Messwerte
+€
+Einsparung und Erlöse
+Tippen Sie auf eine Anlage.
+Schematische Darstellung
+PV-Anlage
+Tiefkühllager
+BHKW und Kessel
+Prozesse und Pufferspeicher
+Windkraft
+E-LKW-Laden
+Batteriespeicher
+Netzanschluss
+Tiefkühllager
+Kälte vorproduzieren, wenn Strom günstig ist oder die Sonne scheint, und Abtauungen passend legen. Das Tiefkühllager wird zum Kältespeicher, immer innerhalb Ihrer Temperaturgrenzen.
+Windkraft
+Ob eigene Anlage oder Windstrom über Ihren Liefervertrag: fEnOMS legt flexiblen Verbrauch in die Stunden mit viel Wind und niedrigen Preisen.
+PV-Anlage
+Mehr Eigenverbrauch: Verbraucher und Speicher laufen dann, wenn Ihre PV-Anlage erzeugt. So geht weniger Solarstrom für wenig Geld ins Netz.
+BHKW, E-Kessel und Dampfkessel
+Wärme und Dampf aus der jeweils günstigsten Quelle erzeugen: das BHKW nach Strom- und Gaspreisen, den E-Kessel, wenn Strom günstig ist. Immer passend zu Wärmebedarf und Speicherständen.
+Prozesse und Pufferspeicher
+Verschiebbaren Verbrauch in die günstigen Stunden legen und Puffer- oder Wärmespeicher dann füllen, wenn Strom günstig ist. Immer innerhalb der Grenzen, die Sie festlegen.
+E-LKW-Laden
+E-LKW laden, wenn Strom günstig ist und die Leistungsgrenze es zulässt, rechtzeitig vor der nächsten Tour. Derzeit im Pilotbetrieb.
+Batteriespeicher
+Der Speicher arbeitet mit Ihrem Verbrauch zusammen statt für sich allein. Er lädt, wenn Strom günstig ist oder die Sonne scheint, und entlädt, wenn Strom teuer ist: für Ihren eigenen Verbrauch oder, wo der Standort es zulässt, vermarktet am Strommarkt.
+Netzanschluss
+Am Ende läuft alles durch einen Netzanschluss. fEnOMS plant ihn als Ganzes: Strom günstiger beziehen, Lastspitzen senken, Flexibilität am Strommarkt vermarkten. Einsparung und Erlöse gehen an Sie.
+So starten wir:
+1 Erstgespräch und Analyse · 2 Anbindung Ihrer Anlagen · 3 Steuerung und Monatsreporting.
+So läuft die Zusammenarbeit →
+fEnOMS live sehen: Demo buchen
+Im Detail: So funktioniert fEnOMS →
+Was Sie davon haben.
+Kosten senken
+Strom beziehen, wenn er günstig ist – und
+Lastspitzen
+vermeiden, bevor sie entstehen. Aus den Anlagen, die Sie schon haben, ohne neue Hardware.
+Wie Energieflexibilisierung funktioniert
+Alle Hebel zum Stromkosten senken
+Planbar bleiben
+Wir optimieren untertägig und gleichen Preisschwankungen aus, statt sie mitzunehmen. Dazu finden wir die Mischung aus fest und flexibel, die zu Ihren Verträgen und Ihrer Risikostrategie passt.
+Elektrifizieren, ohne auf den Netzausbau zu warten
+Peak Shaving und gesteuerte Speicher schaffen Luft am Netzanschluss – für Wärmepumpen, E-Mobilität und neue Prozesse. Und wenn sich die Netzentgelte ab 2029 ändern, sind Sie vorbereitet.
+Zum AgNes-Rechner
+Performance, die Sie nachprüfen können
+Jeden Monat erhalten Sie von uns ein Reporting: was gesteuert wurde, was es gegenüber einer nachvollziehbaren Referenz gebracht hat und wo noch Potenzial liegt.
+Gemessen, nicht geschätzt.
+Ein mittelständischer Produktionsstandort. Ohne neue Hardware – mit den Anlagen, die schon da waren.
+rund 80.000 €
+Einsparung pro Jahr,
+hochgerechnet
+rund 48.000 €
+tatsächlich gespart von
+April bis Oktober 2026
+0
+neue Anlagen nötig –
+Software und Anbindung genügen
+So rechnen wir:
+Wir vergleichen jeden Tag den tatsächlichen Betrieb mit einem Referenzbetrieb ohne Optimierung – gleicher Bedarf, gleiche Energiepreise, Wirkungsgrade direkt an der Anlage gemessen. Die Differenz ist die Einsparung. Genau so steht es auch in Ihrem Monatsreporting. Werte aus dem Monatsreporting, Stand 3.11.2026, gerundet. Der Jahreswert ist linear aus diesen sieben Monaten hochgerechnet.
+Aus der Praxis, nicht aus dem Lehrbuch.
+Ø 12 %
+Polat Dönerproduktion
+Energiekosteneinsparung seit Start – Strom, Gas und Leistungspreis viertelstundengenau aufeinander abgestimmt.
+Zur Referenz
+Ø 18,5 %
+ECOCOOL Tiefkühllager
+Geringere Stromkosten seit Start (Stand 2025) – unser Entwicklungs- und Testpartner seit 2023, zwei Standorte im Live-Betrieb.
+Zur Referenz
+„Mit der Lösung von fleXality lassen sich bestehende Energieanlagen deutlich flexibler nutzen, Strom und Gas wirtschaftlicher kombinieren und unsere Energieversorgung ist robuster gegenüber Preisschwankungen aufgestellt.“
+Christian Peterkes, Betriebsleiter, Polat Dönerproduktion
+Alle Referenzen ansehen
+Was andere versprechen, weisen wir nach.
+Steuerung, Monitoring, Beschaffung – das bieten viele. Der Unterschied: Wir messen jede Einsparung gegen eine Referenz, legen sie Ihnen jeden Monat offen und steuern so, dass Prozesse und Produkte jederzeit sicher bleiben.
+Seit 2020 in der Praxis
+Wir bringen Energieflexibilität aus der Forschung in den Betrieb – zuerst im größten
+Tiefkühllager
+Deutschlands. Ausgezeichnet als einer der 100 Vorreiter der Transformation.
+Mittelstand aus Bremen
+Ein mittelständisches Technologieunternehmen mit rund 15 Mitarbeitenden – und Teil eines starken Verbunds aus Energieversorgung, Energiehandel und Industrie.
+Unabhängig in Ihrer Wahl
+Wir verkaufen weder Strom noch Hardware. fEnOMS arbeitet mit Ihren bestehenden Anlagen, Ihrem Energieversorger und Direktvermarkter – und im Verbund bringen wir Know-how aus dem Kurzfristhandel mit.
+Förderfähig
+fEnOMS ist BAFA-gelistet – Zuschüsse über die Bundesförderung EEW, Modul 3, sind möglich.
+Über uns
+Was Einkauf, Technik und Geschäftsführung wissen wollen.
+Was heißt Energieflexibilisierung eigentlich?
+Strom kostet nicht immer gleich viel. Der Preis ändert sich jede Viertelstunde, je nachdem, wie viel Wind und Sonne gerade liefern. Energieflexibilisierung heißt: Anlagen mit zeitlichem Spielraum wie Kälte, Wärme, Speicher oder BHKW laufen bevorzugt, wenn Strom günstig ist, und halten sich zurück, wenn er teuer ist – immer innerhalb Ihrer Prozessgrenzen. Wie das genau funktioniert und was es in Euro bedeutet, zeigen wir auf unserer Seite
+Energieflexibilisierung – einfach erklärt
+.
+Ab welcher Größe lohnt sich das?
+In der Regel ab rund 2 GWh Stromverbrauch pro Standort und mindestens zwei steuerbaren Anlagen – etwa Kälte, Wärme, BHKW,
+Batteriespeicher
+oder PV. Ob es bei Ihnen passt, zeigt der Energieflex-Check in rund vier Minuten.
+Ich habe einen Festpreisvertrag. Geht das trotzdem?
+Ja. Auch mit
+Festpreis
+bleiben Hebel: Lastspitzen, Netzentgelte, Eigenverbrauch und die Mengen, die nicht fest abgesichert sind. Gemeinsam finden wir die Mischung aus fest und flexibel, die zu Ihrer Risikostrategie passt.
+Greift die Steuerung in meine Prozesse ein?
+Wir geben Sollwerte und Fahrpläne innerhalb der Grenzen vor, die Sie festlegen – etwa Temperaturbänder oder Mindestlaufzeiten. Prozess- und Produktsicherheit haben immer Vorrang. Die Anbindung stimmen wir mit Ihrer Technik und IT ab.
+Wie wird die Einsparung nachgewiesen?
+Mit einem monatlichen Reporting: Wir vergleichen den tatsächlichen Betrieb mit einem Referenzbetrieb ohne Optimierung – bei gleichem Bedarf und gleichen Energiepreisen.
+Und wenn wir noch keine Dateninfrastruktur haben?
+Dann bauen wir sie mit Ihnen auf. Welche Zähler, Sensoren und Anbindungen Ihr Standort braucht, klären wir in der Analyse – und denken dabei gleich mit, was künftig dazukommt.
+Was kostet das?
+Für die Digitalisierung und Einbindung Ihres Standorts fällt einmalig eine Setup-Gebühr an. Danach zahlen Sie laufend nach Erfolg: aus der Einsparung, die wir jeden Monat gegen eine nachvollziehbare Referenz nachweisen. Wie hoch die Setup-Gebühr ist, hängt von der Zahl der Anlagen und dem Aufwand der Anbindung ab. Das klären wir vorher in der Analyse und schreiben es verbindlich ins Angebot. Am besten starten Sie mit dem
+Energieflex-Check
+. Zusätzlich ist fEnOMS BAFA-gelistet – eine Förderung über die Bundesförderung EEW, Modul 3, ist möglich.
+Energieflex-Check starten (ca. 4 Min.)
+Mehr im Energielexikon:
+Intraday-Handel
+·
+Lastspitze und Leistungspreis
+·
+Festpreis, Tranchen oder Spot
+Wie flexibel ist Ihr Standort?
+In rund 4 Minuten wissen Sie, ob sich ein Gespräch lohnt – und welche Hebel es bei Ihnen gibt.
+Energieflex-Check starten
+Gespräch buchen
+fleXality GmbH
+Energieflexibilisierung für die Industrie. fEnOMS steuert alle flexiblen Anlagen eines Standorts als ein System – nach Strompreis, Lastspitze und Liefervertrag.
+Energieflex-Check starten →
+So funktioniert’s
+So funktioniert fEnOMS
+So läuft die Zusammenarbeit
+Lastganganalyse
+Energiemanagement (EMS)
+Energieflex-Check
+Branchen und Referenzen
+Branchen
+Use Cases
+Referenzen
+Polat Dönerproduktion
+ECOCOOL
+Wissen
+Energieflexibilisierung erklärt
+Energielexikon
+AgNes-Rechner
+Beiträge
+Unternehmen
+Über uns
+Team
+Karriere
+Presse
+Partner werden
++49 (421) 98 97 17 8-0
+info@flexality.de
+Kontaktformular →
+Hauptsitz
+Biebricher Straße 44, 28199 Bremen
+Büro
+Sögestraße 59–61, 28195 Bremen
+Anfahrt →
+Sieger Deutscher Nachhaltigkeitspreis
+Unternehmen 2026, Branche Energiespeicherung und ‑verteilung
+BAFA
+BAFA-gelistet
+als Energiemanagement-Software (EEW, Modul 3)
+Mehr über uns →
+© fleXality GmbH · Bremen
+Impressum
+Datenschutz
+Cookie-Richtlinie
+English
+fleXality GmbH
+Energy flexibility for industry. fEnOMS controls all flexible assets on a site as one system – based on power prices, peak load and the supply contract.
+Start the free check →
+Solutions
+How fEnOMS works
+Load profile analysis
+Energy management (EMS)
+Integrated site control
+Free check
+Industries and insights
+Industries
+Blog
+Vision
+Company
+About us
+Associations and partners
+Press
+Career
++49 421 98 97 17 8-0
+info@flexality.de
+Contact form →
+Headquarters
+Biebricher Straße 44, 28199 Bremen
+Office
+Sögestraße 59–61, 28195 Bremen
+Winner, German Sustainability Award
+for companies 2026, energy storage and distribution sector
+BAFA
+BAFA-listed
+as energy management software (EEW, module 3)
+More about us →
+© fleXality GmbH · Bremen, Germany
+Imprint
+Privacy policy
+Cookie policy
+Deutsch
+Einwilligung verwalten
+Um dir ein optimales Erlebnis zu bieten, verwenden wir Technologien wie Cookies, um Geräteinformationen zu speichern und/oder darauf zuzugreifen. Wenn du diesen Technologien zustimmst, können wir Daten wie das Surfverhalten oder eindeutige IDs auf dieser Website verarbeiten. Wenn du deine Einwilligung nicht erteilst oder zurückziehst, können bestimmte Merkmale und Funktionen beeinträchtigt werden.
+Funktional
+Funktional
+Immer aktiv
+Die technische Speicherung oder der Zugang ist unbedingt erforderlich für den rechtmäßigen Zweck, die Nutzung eines bestimmten Dienstes zu ermöglichen, der vom Teilnehmer oder Nutzer ausdrücklich gewünscht wird, oder für den alleinigen Zweck, die Übertragung einer Nachricht über ein elektronisches Kommunikationsnetz durchzuführen.
+Präferenzen
+Präferenzen
+Die technische Speicherung oder der Zugriff ist für den rechtmäßigen Zweck der Speicherung von Präferenzen erforderlich, die nicht vom Abonnenten oder Benutzer angefordert wurden.
+Statistiken
+Statistiken
+Die technische Speicherung oder der Zugriff, der ausschließlich zu statistischen Zwecken erfolgt.
+Die technische Speicherung oder der Zugriff, der ausschließlich zu anonymen statistischen Zwecken verwendet wird. Ohne eine Vorladung, die freiwillige Zustimmung deines Internetdienstanbieters oder zusätzliche Aufzeichnungen von Dritten können die zu diesem Zweck gespeicherten oder abgerufenen Informationen allein in der Regel nicht dazu verwendet werden, dich zu identifizieren.
+Marketing
+Marketing
+Die technische Speicherung oder der Zugriff ist erforderlich, um Nutzerprofile zu erstellen, um Werbung zu versenden oder um den Nutzer auf einer Website oder über mehrere Websites hinweg zu ähnlichen Marketingzwecken zu verfolgen.
+Optionen verwalten
+Dienste verwalten
+Verwalten von {vendor_count}-Lieferanten
+Lese mehr über diese Zwecke
+Akzeptieren
+Ablehnen
+Einstellungen ansehen
+Einstellungen speichern
+Einstellungen ansehen
+{title}
+{title}
+{title}
+Einwilligung verwalten

@@ -1,0 +1,511 @@
+URL: https://www.reteagevolazioni.it/legge-di-bilancio-2027/
+Scaricata: 2026-12-13 19:53 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Legge di bilancio 2027: cosa prevede per le imprese (DDL)
+Vai al contenuto
+Bandi & Incentivi
+Agevolazioni principali
+Archivio completo e ricerca
+Chi siamo
+Servizi
+Registro Aiuti di Stato
+Lavora con noi
+Contattaci
+Ricerca per:
+Ricerca per:
+Legge di bilancio 2027: misure per le imprese e iter
+di
+Franco Rasotto
+7 Dicembre 2026
+News
+Il
+disegno di legge di bilancio 2027
+, approvato dal Consiglio dei ministri il 28 ottobre 2026, prevede l’entrata in vigore il 1° gennaio 2027. Il testo bollinato destina alle imprese un credito d’imposta ZES unica da 2.400 milioni di euro per il 2027, la proroga al 31 dicembre 2027 degli esoneri contributivi per le assunzioni, un credito d’imposta fino al 30% dei canoni di cloud computing e il limite del regime forfettario a 100.000 euro. Introduce inoltre contributi per il fotovoltaico fino a 1 MW e per il biometano. Nel testo non compare l’iperammortamento.
+La legge non è ancora approvata dal Parlamento: le misure sotto descrivono il disegno di legge, non la legge.
+Sommario
+A che punto è l’iter della legge di bilancio 2027
+Cosa prevede il DDL di bilancio 2027 per le imprese
+Credito d’Imposta per i Servizi di Cloud Computing
+Rifinanziamento del Credito d’Imposta ZES Unica Mezzogiorno
+Riforma del Codice degli Incentivi e Operatività dei Fondi MIMIT
+Regime Temporaneo di Sostegno Energetico per le PMI non Energivore
+Agevolazioni per le Imprese a Forte Consumo di Energia (Energivore)
+Contributi per Impianti Fotovoltaici e Biometano Industriale
+Proroga degli Sgravi per le Assunzioni a Tempo Indeterminato
+Superdeduzione del Costo del Lavoro per Giovani e Lavoratrici Madri
+Rimodulazione dei Fringe Benefit, Detassazione Salariale e Dividendi ai Dipendenti
+Settore Agricolo, Pesca e Acquacoltura
+Industria Farmaceutica e Premialità per la Ricerca
+Tutela delle Imprese Artigiane e Settori Editoria/Cultura
+Approfondimenti già pubblicati
+Fonti ufficiali
+Registro degli aggiornamenti
+A che punto è l’iter della legge di bilancio 2027
+Verde:
+fase compiuta.
+Giallo:
+fase in corso.
+Senza colore:
+da svolgere.
+Fase
+Data o termine
+Stato
+Fonte
+DPFP 2026
+30/9 (Senato) e 1/10 (Camera) per le Commissioni; 13/10 voto finale
+Compiuta
+DPB, p. 1, nota 1; p. 10, nota 20
+Clausola UE
+8/10
+Compiuta
+DPB, p. 10, nota 21
+DPB in CdM
+13/10
+Compiuta
+DPB, frontespizio
+DPB a Bruxelles
+Termine 15/10
+Compiuta
+Art. 9, comma 1-bis, L. 196/2009 (termine)
+Approvazione del DDL in Consiglio dei ministri
+28/10
+Compiuta
+DDL bollinato
+DDL alle Camere
+In esame alla Commissione Bilancio della Camera (A.C. 3174-bis, stralcio del 4/11). Approvazione definitiva entro il 31/12
+In svolgimento
+Art. 7, comma 2, lett. d), L. 196/2009 (termine); Camera dei deputati, scheda A.C. 3174-bis
+Parere UE sul DPB
+24/11 (termine 30/11). La Commissione europea ha giudicato il DPB conforme
+Compiuta
+Commissione europea, Autumn Package del 24/11/2026; art. 7, par. 1, Reg. (UE) n. 473/2013 (termine)
+Approvazione Camera
+Commissione Bilancio: votazioni iniziate il 3/12; emendamenti di Governo e relatori entro il 10/12; sedute dall’11 al 15/12, poi mandato ai relatori. Aula dal 18/12 (data non garantita). Voto finale non ancora fissato ufficialmente: la stampa indica il 23/12
+In svolgimento
+Rassegna parlamentare del 5/12/2026; Agipronews, 3/12/2026 (Ciriani sull’Aula del 18/12)
+Approvazione Senato
+Dopo il voto della Camera. Previsione: Aula dal 28/12, via libera intorno al 30/12
+Da svolgere
+Rassegna parlamentare del 5/12/2026 (su PublicPolicy e Adnkronos); calendario previsionale
+Maxi emendamento del Governo (prassi, non obbligatorio)
+Data non indicata. Recepisce le modifiche emerse durante l’iter parlamentare e di solito vi viene posta la fiducia
+Da svolgere
+Prassi parlamentare, passaggio non obbligatorio
+Approvazione definitiva
+Entro il 31/12
+Da svolgere
+Art. 81 Cost. (senza approvazione si va in esercizio provvisorio); IPSOA, guida Legge di Bilancio 2027
+Gazzetta Ufficiale
+Pubblicazione entro il 31/12; entrata in vigore 1/1/2027
+Da svolgere
+IPSOA, guida Legge di Bilancio 2027
+Cosa prevede il DDL di bilancio 2027 per le imprese
+Il contenuto che segue è tratto dal testo bollinato. Dove una misura rinvia a un decreto attuativo, la data indicata è il termine previsto dal testo, contato dall’entrata in vigore della legge.
+Misura
+Cosa dice il testo
+Articolo
+Credito d’imposta ZES unica
+Le risorse passano da 1.000 a 2.400 milioni di euro per il 2027 e da 750 a 1.250 milioni per il 2028 (modifica dell’art. 16, comma 6, DL 124/2023).
+85
+Esoneri contributivi per le assunzioni
+I termini degli artt. 1, 2 e 3 del DL 62/2026 slittano dal 31/12/2026 al 31/12/2027 e le autorizzazioni di spesa crescono (29,4, 110,7 e 30,8 milioni nel 2027). Il beneficio dell’art. 4 si estende alle trasformazioni, effettuate nel 2027, di contratti a termine avviati dal 1/5/2026 al 30/11/2026, con un limite di spesa di 45,1 milioni nel 2027. Il comunicato n. 195 riconduce le misure a donne, giovani e ZES: il testo rinvia al DL 62/2026.
+42
+Maggiorazione del costo deducibile per nuove assunzioni
+Per il periodo d’imposta successivo a quello in corso al 31/12/2026, il coefficiente di maggiorazione è dell’80% per le lavoratrici madri e del 40% per gli under 36. Non rileva per gli acconti.
+43
+Cloud computing
+Credito d’imposta fino al 30% dei costi di competenza 2027, 2028 e 2029 per i canoni di cloud relativi ai beni strumentali immateriali dell’allegato F del TUIR. Limite di 30 milioni di euro l’anno, solo in compensazione. Decreto attuativo entro 60 giorni.
+12
+Fotovoltaico fino a 1 MW
+Contributi in conto capitale fino al 40% dei costi ammissibili per impianti nuovi, a favore di chi accede al meccanismo del DM MASE 18/06/2026, nel limite di 3 GW. Risorse: 800 milioni nel 2028, 200 milioni nel 2029 e 200 milioni nel 2030. Decreto attuativo entro 120 giorni.
+79
+Biometano
+Incentivo in conto esercizio e contributo a fondo perduto fino al 40% delle spese ammissibili (100 milioni nel 2028, 300 milioni nel 2029 e nel 2030), con procedure competitive del GSE. Decreto entro 60 giorni. Efficacia subordinata all’autorizzazione della Commissione europea.
+81
+Costo dell’energia, imprese energivore
+Regime temporaneo, per gli anni 2028-2030, che compensa fino al 50% del prezzo medio all’ingrosso su non più del 50% dei consumi annui. Limiti: 1.000, 800 e 700 milioni. L’impresa reinveste almeno il 100% dell’aiuto in investimenti aggiuntivi. Efficacia subordinata all’autorizzazione UE.
+82
+Costo dell’energia, PMI non energivore
+Stessa impostazione per micro, piccole e medie imprese non iscritte nell’elenco CSEA. Limiti di spesa: 1.000 milioni nel 2027, 1.430 nel 2028, 600 nel 2029 e 500 nel 2030. Investimenti da completare entro 36 mesi dalla concessione. Decreto entro 30 giorni. Efficacia subordinata all’autorizzazione UE.
+83
+Agricoltura e pesca
+Credito d’imposta per beni strumentali agricoli (L. 199/2025, commi 454-459): ammessi anche gli investimenti per l’efficienza energetica; limiti di 2,1 milioni nel 2026 e di 82,1 milioni nel 2027 e nel 2028. Fondo per la flotta da pesca: 60 milioni nel 2027 e 40 nel 2028. Redditi dominicali e agrari dei coltivatori diretti e IAP: 0% fino a 10.000 euro, 50% fino a 15.000, 100% oltre, per il 2024-2027.
+88, 11
+Turismo
+Contratti di sviluppo del Ministero del turismo: 20 milioni nel 2027 e 10 nel 2028, più 0,15 e 0,1 milioni sul comma 506 dell’art. 1 della L. 207/2024.
+89
+Credito d’Imposta per i Servizi di Cloud Computing
+Come stabilito dall’articolo 12, viene introdotto un contributo straordinario sotto forma di
+credito d’imposta
+riservato alle imprese residenti nel territorio dello Stato e alle stabili organizzazioni di soggetti non residenti.
+Oggetto dell’agevolazione
+: Canoni di abbonamento a servizi e soluzioni di cloud computing funzionali all’utilizzo dei beni strumentali immateriali a tecnologia avanzata (indicati nell’Allegato F al testo unico delle imposte sui redditi di cui al decreto legislativo 19 giugno 2026, n. 117).
+Intensità e Limiti di Spesa
+: Il credito d’imposta è riconosciuto nella misura
+fino al 30 per cento dei costi di competenza
+sostenuti in ciascuno degli anni
+2027, 2028 e 2029
+, entro il limite di spesa complessivo di
+30 milioni di euro annui
+.
+Trattamento Fiscale e Cumulabilità
+: Il contributo non concorre alla formazione del reddito imponibile ai fini IRPEF/IRES né della base imponibile IRAP. Risulta cumulabile con altre agevolazioni aventi ad oggetto i medesimi costi, a condizione che il cumulo non superi il costo totale sostenuto.
+Modalità di Fruizione
+: Utilizzabile esclusivamente in compensazione mediante modello F24 senza l’applicazione dei limiti ordinari sui crediti di imposta.
+ATTENZIONE! ATTUALMENTE E’ IN FASE DI APERTURA/CHIUSURA UN BANDO SUI SERVIZI CLOUD E CYBERSECURITY
+Voucher Cloud e Cybersecurity
+Rifinanziamento del Credito d’Imposta ZES Unica Mezzogiorno
+In base a quanto disposto dall’articolo 85, il governo ha potenziato in modo significativo la dotazione finanziaria destinata al credito d’imposta per gli investimenti nella ZES Unica (Zona Economica Speciale per il Mezzogiorno).
+Dotazione per l’anno 2027
+: Le risorse vengono incrementate a
+2.400 milioni di euro
+(rispetto ai 1.000 milioni originariamente previsti).
+Dotazione per l’anno 2028
+: Lo stanziamento sale a
+1.250 milioni di euro
+(in luogo dei 750 milioni precedenti).
+Credito d’Imposta ZES Unica Mezzogiorno
+Riforma del Codice degli Incentivi e Operatività dei Fondi MIMIT
+L’articolo 86 dà attuazione al decreto legislativo 26 giugno 2026, n. 138 in materia di razionalizzazione dell’offerta incentivi. Il Fondo per la crescita sostenibile viene articolato in sezioni distinte relative alle misure a fondo perduto e alle misure di natura mista (finanziamento agevolato unitamente a contributi a fondo perduto). Viene istituito un monitoraggio semestrale stringente sui flussi di cassa e sulle contabilità speciali del MIMIT per garantire il pieno allineamento con gli obiettivi di finanza pubblica.
+Nuovo Codice degli Incentivi
+Regime Temporaneo di Sostegno Energetico per le PMI non Energivore
+L’articolo 83 definisce una misura imponente per contenere l’impatto dei costi energetici sulle micro, piccole e medie imprese non iscritte negli elenchi delle imprese a forte consumo di energia elettrica.
+Questa norma è anche stata ridenominanta
+“Energy Release PMI”
+Parametro
+Dettaglio Operativo
+Soggetti Beneficiari
+Micro, Piccole e Medie Imprese (PMI) non energivore
+Plafond Risorse Statali
+1.000M€
+(2027),
+1.430M€
+(2028),
+600M€
+(2029),
+500M€
+(2030)
+Entità dell’Aiuto
+Fino al
+50% del prezzo medio all’ingrosso
+dell’energia per un massimo del
+50% dei consumi annui
+negli anni 2028-2030
+Vincolo di Reinvestimento Verde
+L’impresa deve destinare risorse
+almeno pari al 100% dell’aiuto percepito
+a investimenti aggiuntivi in autoproduzione da fonti rinnovabili, accumulo, efficienza energetica, pompe di calore ed elettrificazione
+Tempistica dei Lavori
+Gli investimenti devono essere avviati successivamente alla domanda e completati entro
+36 mesi
+dalla concessione
+I controlli sulla realizzazione degli investimenti sono affidati al GSE S.p.A., anche in collaborazione con il sistema delle Camere di Commercio. In caso di inosservanza del vincolo di reinvestimento, si procede alla revoca del beneficio con recupero maggiorato degli interessi.
+Agevolazioni per le Imprese a Forte Consumo di Energia (Energivore)
+Ai sensi dell’articolo 82, viene introdotto un
+regime analogo per le imprese energivore
+iscritte negli elenchi della Cassa per i servizi energetici e ambientali (CSEA).
+Risorse dedicate
+: 1.000 milioni di euro per il 2028, 800 milioni per il 2029 e 700 milioni per il 2030.
+Meccanismo
+: Compensazione fino al 50% del prezzo medio all’ingrosso per un volume massimo pari al 50% dei consumi annui.
+Obbligo di Decarbonizzazione
+: L’azienda deve reinvestire una somma pari al 100% dell’aiuto in impianti rinnovabili, sistemi di accumulo, idrogeno verde o decarbonizzazione dei processi produttivi.
+Sostegno al costo dell’energia
+Contributi per Impianti Fotovoltaici e Biometano Industriale
+Fotovoltaico fino a 1 MW (Art. 79)
+: Per sostenere la realizzazione di impianti fotovoltaici di nuova costruzione (con contingente fino a 3 GW), il GSE è autorizzato a erogare contributi in conto capitale
+fino al 40% dei costi di investimento
+. Risorse: 800 milioni di euro per il 2028 e 200 milioni per ciascuno degli anni 2029 e 2030.
+Biometano Industriale (Art. 81)
+: Riconosciuto un contributo a fondo perduto fino al 40% delle spese di investimento (100M€ nel 2028 e 300M€ nel 2029 e 2030) affiancato da un incentivo in conto esercizio gestito da ARERA per la produzione di biometano destinato all’industria e a settori difficili da decarbonizzare (hard-to-abate).
+Proroga degli Sgravi per le Assunzioni a Tempo Indeterminato
+L’articolo 42 dispone la proroga al
+31 dicembre 2027
+degli incentivi contributivi previsti per le nuove assunzioni a tempo indeterminato e per le trasformazioni di contratti a termine in contratti a tempo indeterminato (ex decreto-legge 30 aprile 2026, n. 62). Per garantire la copertura finanziaria delle domande, le autorizzazioni di spesa INPS sono state incrementate con stanziamenti aggiuntivi significativi nel triennio 2027-2029 (oltre 200 milioni di euro complessivi nel 2027 e oltre 360 milioni nel 2028).
+Superdeduzione del Costo del Lavoro per Giovani e Lavoratrici Madri
+In base a quanto stabilito dall’articolo 43, per il periodo d’imposta successivo al 31 dicembre 2026, la maggiorazione del costo ammesso in deduzione ai fini delle imposte sui redditi in caso di nuove assunzioni viene potenziata per specifiche categorie di lavoratori:
+Lavoratrici Madri
+: Coefficiente di maggiorazione elevato all’
+80 per cento
+.
+Giovani di età inferiore a 36 anni
+: Coefficiente di maggiorazione elevato al
+40 per cento
+.
+Rimodulazione dei Fringe Benefit, Detassazione Salariale e Dividendi ai Dipendenti
+Fringe Benefit (Art. 45)
+: Per l’anno 2027, la soglia di non concorrenza al reddito di lavoro dipendente dei beni, servizi e rimborsi utenze/affitto/mutuo è fissata in via generale a
+1.000 euro
+. La soglia è elevata a
+2.000 euro
+per i lavoratori dipendenti di età inferiore a 31 anni e per i lavoratori con figli a carico.
+Imposta Sostitutiva sui Rinnovi Contrattuali (Art. 6)
+: Gli incrementi retributivi corrisposti nel 2027 in attuazione di rinnovi contrattuali sottoscritti tra il 2024 e il 2027 sono assoggettati a un’
+imposta sostitutiva dell’IRPEF del 5 per cento
+per i dipendenti del settore privato con reddito non superiore a 33.000 euro nell’anno 2026.
+Distribuzione Dividendi ai Dipendenti (Art. 10)
+: Per gli anni 2025, 2026 e 2027, i dividendi corrisposti ai lavoratori derivanti da azioni attribuite in sostituzione dei premi di risultato sono
+esenti dalle imposte sui redditi per il 50 per cento del loro ammontare
+, fino a un limite di 1.500 euro annui.
+Settore Agricolo, Pesca e Acquacoltura
+Redditi Agrari e Dominicali (Art. 11)
+: Prorogata fino al 2027 la deassoggettamento IRPEF per coltivatori diretti e IAP (esenzione 100% per redditi fino a 10.000 euro; esenzione 50% per la quota tra 10.000 e 15.000 euro).
+Credito d’Imposta Beni Strumentali Agricoltura (Art. 88)
+: Esteso agli investimenti finalizzati all’efficientamento energetico e alla riduzione dei consumi, con una dotazione di
+82,1 milioni di euro
+per ciascuno degli anni 2027 e 2028.
+Fondo Flotta Pesca (Art. 88)
+: Istituito il Fondo per l’efficientamento e l’ammodernamento della flotta da pesca, con una dotazione di
+60 milioni di euro
+nel 2027 e
+40 milioni
+nel 2028.
+Ammortizzatori e Trattamento Sostitutivo Pesca (Art. 49)
+: A decorrere dal 1° gennaio 2027, viene introdotto a regime un trattamento sostitutivo della retribuzione (pari all’80% della retribuzione media giornaliera) per le sospensioni dell’attività dovute a intemperie o cause non imputabili, fino a un massimo di 90 giorni all’anno.
+Industria Farmaceutica e Premialità per la Ricerca
+L’articolo 71 introduce un meccanismo di premialità per le aziende farmaceutiche in caso di superamento del tetto della spesa farmaceutica per acquisti diretti:
+Sconto sul Payback
+: La quota di ripiano dovuta dalle aziende alle Regioni è ridotta complessivamente fino a
+160 milioni di euro annui
+a decorrere dal 2027 (con ristoro integrale alle Regioni a carico del bilancio dello Stato).
+Requisiti
+: L’azienda deve aver realizzato investimenti addizionali in Italia in innovazione farmaceutica, sperimentazione clinica, produzione di medicinali o sviluppo di tecnologie industriali e logistiche ad alta rilevanza strategica.
+Tutela delle Imprese Artigiane e Settori Editoria/Cultura
+Conservazione Qualifica Artigiana (Art. 48)
+: Le imprese iscritte da almeno sette anni all’albo artigiani conservano la qualifica anche se superano i limiti dimensionali ordinari a seguito di nuove assunzioni o acquisizioni di rami d’azienda effettuate dal 1° gennaio 2027, entro nuovi e più ampi tetti di dipendenti ed apprendisti (es. fino a 22 dipendenti per lavorazioni non in serie, 38 per lavorazioni artistiche e tradizionali).
+Credito d’Imposta Carta Editoria (Art. 110)
+: Riconosciuto un credito d’imposta pari al
+30 per cento
+delle spese sostenute per l’acquisto della carta utilizzata per la stampa di quotidiani e periodici (stanziamento di 28M€ nel 2027 e 20M€ nel 2028).
+Art Bonus Esteso (Art. 109)
+: A decorrere dal periodo d’imposta in corso al 31 dicembre 2027, il credito d’imposta Art Bonus viene esteso alle erogazioni liberali effettuate a favore di enti del Terzo settore, fondazioni senza scopo di lucro e istituti culturali privati che gestiscono beni culturali ed edifici storici aperti al pubblico.
+Approfondimenti già pubblicati
+Le pagine del sito sulle misure della legge di bilancio 2026:
+Legge di bilancio 2026
+Iperammortamento 2026
+Allegati IV e V della legge di bilancio 2026: beni strumentali ammessi all’iperammortamento
+Credito d’imposta ZES unica
+Fonti ufficiali
+Testo del DDL Bilancio 2027 Bollinato
+Documento programmatico di bilancio 2027
+, Ministero dell’economia e delle finanze
+Camera dei deputati
+, per gli atti del disegno di legge di bilancio
+Senato della Repubblica
+, per gli atti del disegno di legge di bilancio
+Gazzetta Ufficiale
+, per la pubblicazione della legge
+Registro degli aggiornamenti
+Data
+Aggiornamento
+31 ottobre 2026
+Disponibile il DDL della Legge di Bilancio 2027 bollinato
+Le informazioni di questa pagina sono tratte dalle fonti ufficiali indicate e sono riferite alla data di verifica.
+La pagina non costituisce consulenza e viene aggiornata a ogni nuovo atto ufficiale.
+Per rimanere aggiornato sull’uscita di agevolazioni simili, iscriviti subito alla Newsletter
+Iscrizione Newsletter
+Updates
+Iscriviti alla newsletter
+Ho letto e accetto l’
+Informativa privacy
+*
+Franco Rasotto
+Consulente specializzato in agevolazioni ed incentivi per le aziende
+Mi sono laureato in Economia Aziendale presso l’università Ca’ Foscari di Venezia e sono da sempre appassionato di innovazione e tecnologia.
+Mi dedico al supporto delle aziende che grazie all’innovazione vogliono crescere e svilupparsi.
+Lo faccio con approccio multidisciplinare grazie ad gruppo di professionisti di specializzati nei singoli ambiti della finanza agevolata e della consulenza.
+Sono autore di vari
+articoli specialistici
+e
+speaker in seminari
+e
+convegni di settore
+.
+Ho scritto il libro
+“Come far crescere la tua azienda con agevolazioni ed incentivi”
+Clicca qui per approfondire la mia biografia
+Scheda di riepilogo sintetica senza carattere di ufficialità ed esaustività con obiettivo di informazione generale. Per approfondimenti occorre fare esclusivo riferimento al bando e alla normativa ufficiale.
+energia
+fotovoltaico
+iperammortamento
+Navigazione articolo
+Bando Ricerca e Innova Lombardia 2027
+Equivalente sovvenzione lordo (ESL): come si calcola
+Ricerca nel sito
+Ricerca per:
+Equivalente sovvenzione lordo (ESL): come si calcola
+Legge di bilancio 2027: misure per le imprese e iter
+Bando Ricerca e Innova Lombardia 2027
+Fondo di Garanzia per le PMI
+Centrale Rischi Banca d’Italia – Visura gratuita
+Bando Friuli V. G. Economia Circolare
+Bando CER Friuli Venezia Giulia: Contributi PMI e Impianti fotovoltaici
+Energy Release PMI: il sostegno per le non energivore
+Energivore: sostegno al costo dell’energia 2028-2030
+Piemonte: Bando Start-up Innovative
+Ricerca per:
+Franco Rasotto — Via Marascare 50, 36031 Dueville (VI) — P.IVA 03850380241
+Privacy
+·
+Termini di servizio
+© 2026 ReteAgevolazioni.it.
+Bandi & Incentivi
+Agevolazioni principali
+Archivio completo e ricerca
+Chi siamo
+Servizi
+Registro Aiuti di Stato
+Lavora con noi
+Contattaci
+Ricerca per:
+My Agile Privacy®
+✕
+Questo sito utilizza cookie tecnici e di profilazione.
+Puoi accettare, rifiutare o personalizzare i cookie premendo i pulsanti desiderati.
+Chiudendo questa informativa continuerai senza accettare.
+Accetta
+Rifiuta
+Personalizza
+Consenso
+/
+Visualizza la Cookie Policy
+Attenzione: alcune funzionalità di questa pagina potrebbero essere bloccate a seguito delle tue scelte privacy:
+Impostazioni privacy
+Questo sito utilizza i cookie per migliorare la tua esperienza di navigazione su questo sito.
+Visualizza la Cookie Policy
+Visualizza l'Informativa Privacy
+Google Analytics
+Sempre Abilitato
+Google Analytics è un servizio di analisi web fornito da Google Ireland Limited (“Google”). Google utilizza i dati personali raccolti per tracciare ed esaminare l’uso di questo sito web, compilare report sulle sue attività e condividerli con gli altri servizi sviluppati da Google. Google può utilizzare i tuoi dati personali per contestualizzare e personalizzare gli annunci del proprio network pubblicitario. I dati inviati vengono collezionati per gli scopi di personalizzazione dell'esperienza e il tracciamento statistico. Trovi maggiori informazioni alla pagina
+"Ulteriori informazioni sulla modalità di trattamento delle informazioni personali da parte di Google"
+.
+Luogo del trattamento: Irlanda -
+Privacy Policy
+Google reCAPTCHA
+Sempre Abilitato
+Google reCAPTCHA è un servizio di protezione dallo SPAM fornito da Google Ireland Limited.
+L'utilizzo del sistema reCAPTCHA è soggetto alla
+privacy policy
+e ai
+termini di utilizzo
+di Google.
+Luogo del trattamento: Irlanda -
+Privacy Policy
+Matomo (On Premise)
+Sempre Abilitato
+Matomo (On Premise) è un software di statistica utilizzato da questo Sito Web per analizzare i dati in maniera diretta e senza l’ausilio di terze parti.
+Stripe
+Sempre Abilitato
+Stripe è un canale di pagamento fornito da Stripe Technology Europe Ltd.
+Luogo del trattamento: Irlanda -
+Privacy Policy
+Widget Video YouTube
+Sempre Abilitato
+YouTube è un servizio di visualizzazione di contenuti video gestito da Google Ireland Limited e permette a questo Sito Web di integrare tali contenuti all’interno delle proprie pagine.
+Questo widget è impostato in modo che YouTube non salvi informazioni e cookie inerenti agli Utenti su questo Sito Web, a meno che non riproducano il video.
+Luogo del trattamento: Irlanda -
+Privacy Policy
+Facebook Remarketing
+Facebook Remarketing
+Facebook Remarketing è un servizio di Remarketing e Behavioral Targeting fornito da Meta Platforms Ireland Limited. Questo servizio è usato per collegare l'attività di questo sito web con il network di advertising Facebook.
+Luogo del trattamento: Irlanda -
+Privacy Policy
+Google Fonts
+Google Fonts
+Google Fonts è un servizio per visualizzare gli stili dei caratteri di scrittura gestito da Google Ireland Limited e serve ad integrare tali contenuti all’interno delle proprie pagine.
+Luogo del trattamento: Irlanda -
+Privacy Policy
+LinkedIn Insight Tag
+LinkedIn Insight Tag
+Il monitoraggio conversioni di LinkedIn (LinkedIn Insight Tag) è un servizio di statistiche e di targeting comportamentale fornito da LinkedIn Corporation che collega i dati provenienti dal network di annunci LinkedIn con le azioni compiute all'interno di questo Sito Web.
+Luogo del trattamento: Stati Uniti -
+Privacy Policy
+Monitoraggio conversioni di Google Ads
+Monitoraggio conversioni di Google Ads
+Il monitoraggio per le conversioni di Google Ads è un servizio di statistiche fornito da Google Ireland Limited che collega i dati provenienti dal network di annunci Google Ads con le azioni compiute all'interno di questo Sito web.
+Luogo del trattamento: Irlanda -
+Privacy Policy
+Spreaker
+Spreaker
+Spreaker è un servizio di riproduzione di contenuti audio gestito da Spreaker Inc che permette a questo sito di integrare tali contenuti all’interno delle proprie pagine.
+Luogo del trattamento: Stati Uniti -
+Privacy Policy
+Widget ActiveCampaign
+Widget ActiveCampaign
+Il widget ActiveCampaign consente di interagire con il servizio di gestione degli indirizzi email e di invio di messaggi fornito da ActiveCampaign, Inc.
+Luogo del trattamento: Stati Uniti -
+Privacy Policy
+Widget Google Form
+Widget Google Form
+Il widget Google Form è una integrazione utilizzata per fornire moduli di contatto fornita da Google Ireland Limited.
+Luogo del trattamento: Irlanda -
+Privacy Policy
+✕
+✕
+L'avviso sui cookie è nascosto
+Un'estensione o un'impostazione del browser sembra nascondere il banner con cui questo sito ti chiede il consenso. Finché resta nascosto non puoi dare o cambiare il consenso.
+Per farlo, consenti questo sito nel blocco annunci o nelle impostazioni di privacy del browser, poi ricarica la pagina.
+Chiudi
+Domanda Webinar
+Notify
+Domanda
+Nome
+Email (facoltativa)
+INVIA
+×
+Richiesta informazioni
+Richiesta informazioni
+Subscribe
+Nome e Cognome
+Azienda
+Email
+Telefono
+Regione
+- scegli -
+Abruzzo
+Basilicata
+Calabria
+Campania
+Emilia Romagna
+Friuli Venezia Giulia
+Lazio
+Liguria
+Lombardia
+Marche
+Molise
+Piemonte
+Puglia
+Sardegna
+Sicilia
+Toscana
+Trentino Alto Adige
+Umbria
+Val d'Aosta
+Veneto
+Cosa desideri?
+Avere maggiori informazioni
+Avere un preventivo per l'assistenza
+Iscrivermi alla newsletter
+Sei un'azienda o un consulente?
+Consulente
+Azienda
+A quale bando intendi partecipare?
+Descrivi brevemente il progetto
+A quanto ammonta indicativamente l'investimento ?
+Di che informazioni hai bisogno ?
+Iscrizione alla newsletter
+Ho letto e accetto l'
+Informativa privacy
+*
+INVIA
+×
+Iscrizione Newsletter
+Inserisci qui la tua email per rimanere aggiornato!
+Iscrizione Newsletter
+Subscribe
+Iscriviti alla newsletter
+Ho letto e accetto l'
+Informativa privacy
+*
+×

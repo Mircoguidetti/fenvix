@@ -1,0 +1,1506 @@
+URL: https://docs.virtuozzo.com/virtuozzo_7_users_guide/advanced-tasks/configuring-automatic-memory-management-policies.html
+Scaricata: 2026-12-13 19:52 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Configuring Automatic Memory Management Policies | Server Docs 7.5
+7.5
+9.0
+7.5
+Docs menu
+MENU
+Product
+Infrastructure System (V/IS)
+V/Storage
+Application Management (V/AM)
+V/Server
+V/Cloud
+Support
+Product Support
+Support Plans
+Professional Services
+Partners
+IaaS Providers
+PaaS Providers
+Technology Partners
+Distributors
+Resellers
+Become a Partner
+Get in touch
+Documentation Portal for Virtuozzo Server
+7.5
+9.0
+7.5
+Search
+Virtuozzo Server 7.5 Release Notes
+[Critical] [Security] Virtuozzo ReadyKernel Patch 170.19 for Virtuozzo Server 7.5
+[Critical] [Security] Virtuozzo ReadyKernel Patch 170.17 for Virtuozzo Server 7.5
+Virtuozzo Server 7.5 Update 7 Hotfix 6 (7.5.7-218)
+[Important] [Security] Virtuozzo ReadyKernel Patch 170.15 for Virtuozzo Server 7.5
+[Important] [Security] Virtuozzo ReadyKernel Patch 170.14 for Virtuozzo Server 7.5
+[Important] [Security] Virtuozzo ReadyKernel Patch 170.13 for Virtuozzo Server 7.5
+[Important] [Security] Virtuozzo ReadyKernel Patch 170.12 for Virtuozzo Server 7.5
+[Important] [Security] Virtuozzo ReadyKernel Patch 170.11 for Virtuozzo Server 7.5
+[Important] [Security] Virtuozzo ReadyKernel Patch 170.10 for Virtuozzo Server 7.5
+Virtuozzo Server 7.5 Update 7 Hotfix 5 (7.5.7-190)
+[Important] [Security] Virtuozzo ReadyKernel Patch 170.9 for Virtuozzo Server 7.5
+Virtuozzo Server 7.5 Update 7 Hotfix 4 (7.5.7-184)
+[Important] [Security] Vulnerability Fixes in urllib3, PyYAML, and Pillow (CVE-2018-20060, CVE-2020-1747, CVE-2020-14343, CVE-2023-50447, and CVE-2023-44271) for VzLinux 7.9
+[Important] [Security] Vulnerability Fix in sqlite (CVE-2025-6965) for VzLinux 7.9
+[Important] [Security] Fixes for vulnerabilities in sudo, rsync, and microcode_ctl (CVE-2025-32462, CVE-2024-12085, and CVE-2024-45332) for Virtuozzo Server 7.5
+Virtuozzo Server 7.5 Update 7 Hotfix 3 (7.5.7-176)
+[Important] [Security] Virtuozzo ReadyKernel Patch 170.1 for Virtuozzo Server 7.5
+Virtuozzo Server 7.5 Update 7 Hotfix 2 (7.5.7-167)
+Virtuozzo Server 7.5 Release Notes Archive
+Virtuozzo Server 7.5 Update 7 Hotfix 1 (7.5.7-151)
+Virtuozzo Server 7.5 Update 7 (7.5.7-129)
+[Important] [Security] Virtuozzo ReadyKernel Patch 169.0 for Virtuozzo Server 7.5
+Virtuozzo Server 7.5 Update 6 Hotfix 3 (7.5.6-126)
+[Important] [Security] Virtuozzo ReadyKernel Patch 168.1 for Virtuozzo Server 7.5
+Virtuozzo Server 7.5 Update 6 Hotfix 2 (7.5.6-117)
+Virtuozzo Server 7.5 Update 6 Hotfix 1 (7.5.6-112)
+[Important] [Security] Virtuozzo ReadyKernel Patch 167.0 for Virtuozzo Server 7.5
+[Important] [Security] Virtuozzo ReadyKernel Patch 166.1 (214.3) for Virtuozzo Server 7.5
+Virtuozzo Server 7.5 Update 6 (7.5.6-87)
+[Security] Virtuozzo ReadyKernel Patch 166.1 for Virtuozzo Server 7.5
+Virtuozzo Server 7.5 Update 5 Hotfix 3 (7.5.5-293)
+[Important] [Security] Virtuozzo ReadyKernel Patch 165.1 for Virtuozzo Server 7.5
+[Important] [Security] Virtuozzo ReadyKernel Patch 164.1 for Virtuozzo Server 7.5
+[Important] [Security] Virtuozzo ReadyKernel Patch 163.1 for Virtuozzo Server 7.5
+Virtuozzo Server 7.5 Update 5 Hotfix 2 (7.5.5-291)
+[Important] [Security] Virtuozzo ReadyKernel Patch 162.0 for Virtuozzo Server 7.5
+[Important] [Security] Virtuozzo ReadyKernel Patch 161.0 for Virtuozzo Server 7.5
+Virtuozzo Server 7.5 Update 5 Hotfix 1 (7.5.5-266)
+[Important] [Security] Virtuozzo ReadyKernel Patch 160.0 for Virtuozzo Server 7.5
+[Important] [Security] Virtuozzo ReadyKernel Patch 159.0 for Virtuozzo Server 7.5
+Virtuozzo Server 7.5 Update 5 (7.5.5-249)
+[Important] [Security] Virtuozzo ReadyKernel Patch 158.1 for Virtuozzo Server 7.5
+[Important] [Security] Virtuozzo ReadyKernel Patch 157.3 for Virtuozzo Server 7.5
+[Important] [Security] Virtuozzo ReadyKernel Patch 156.4 for Virtuozzo Server 7.5
+[Important] [Security] Virtuozzo ReadyKernel Patch 155.1 for Virtuozzo Server 7.5
+Virtuozzo Server 7.5 Update 4 Hotfix 1 (7.5.4-490)
+[Important] [Security] Virtuozzo ReadyKernel Patch 154.2 for Virtuozzo Server 7.5
+[Important] [Security] Virtuozzo ReadyKernel Patch 153.1 for Virtuozzo Server 7.5
+[Important] [Security] Virtuozzo ReadyKernel patch 152.0 for Virtuozzo Server 7.5
+[Important] [Security] Virtuozzo ReadyKernel patch 151.0 for Virtuozzo Server 7.5
+Virtuozzo Server 7.5 Update 4 (7.5.4-465)
+[Important] [Security] Virtuozzo ReadyKernel patch 150.0 for Virtuozzo Server 7.5
+[Important] [Security] Virtuozzo ReadyKernel patch 149.1 for Virtuozzo Server 7.5
+[Important] [Security] Virtuozzo ReadyKernel patch 148.0 for Virtuozzo Server 7.5
+[Important] [Security] Virtuozzo ReadyKernel patch 147.0 for Virtuozzo Server 7.5
+[Important] [Security] Virtuozzo ReadyKernel patch 146.1 for Virtuozzo Server 7.5
+[Important] [Security] Virtuozzo ReadyKernel patch 145.2 for Virtuozzo Server 7.5
+[Important] [Security] Virtuozzo ReadyKernel patch 144.1 for Virtuozzo Server 7.0, 7.5
+Virtuozzo Server 7.5 Update 3 Hotfix 3 (7.5.3-409)
+[Important] [Security] Virtuozzo ReadyKernel patch 143.0 for Virtuozzo Server 7.0, 7.5
+Virtuozzo Server 7.5 Update 3 Hotfix 2 (7.5.3-407)
+[Important] [Security] Virtuozzo ReadyKernel patch 142.0 for Virtuozzo Server 7.0, 7.5
+[Important] [Security] Virtuozzo ReadyKernel patch 140.0 for Virtuozzo Server 7.0, 7.5
+Virtuozzo Server 7.5 Update 3 Hotfix 1 (7.5.3-396)
+[Important] [Security] Virtuozzo ReadyKernel patch 139.0 for Virtuozzo Server 7.0, 7.5
+Virtuozzo Server 7.5 Update 3 (7.5.3-391)
+Virtuozzo Server 9 Alpha (9.0.0-418)
+[Important] [Security] Virtuozzo ReadyKernel patch 138.0 for Virtuozzo Server 7.0, 7.5
+[Important] [Security] New kernel 2.6.32-042stab146.2; Virtuozzo 6.0 Update 12 Hotfix 55 (6.0.12-3762)
+Virtuozzo ReadyKernel patch 137.1 for Virtuozzo Server 7.0, 7.5
+Virtuozzo Server 7.5 Update 2 Hotfix 2 (7.5.2-464)
+Virtuozzo ReadyKernel patch 136.0 for Virtuozzo Server 7.0, 7.5
+Virtuozzo ReadyKernel patch 135.0 for Virtuozzo Server 7.5
+Virtuozzo Server 7.5 Update 2 Hotfix 1 (7.5.2-444)
+Virtuozzo ReadyKernel patch 134.0 for Virtuozzo Server 7.0, 7.5
+Virtuozzo ReadyKernel patch 133.0 for Virtuozzo Server 7.0, 7.5
+Virtuozzo Server 7.5 Update 2 (7.5.2-436)
+Virtuozzo ReadyKernel patch 132.0 for Virtuozzo Server 7.5
+Virtuozzo ReadyKernel patch 131.1 for Virtuozzo Server 7.5
+Virtuozzo ReadyKernel patch 131.0 for Virtuozzo Server 7.0
+Virtuozzo Server 7.5 Update 1 Hotfix 5 (7.5.1-742)
+[Important] [Security] New kernel 2.6.32-042stab146.1; Virtuozzo 6.0 Update 12 Hotfix 54 (6.0.12-3761)
+[Important] [Security] Virtuozzo ReadyKernel patch 130.0 for Virtuozzo Server 7.0, 7.5 and Virtuozzo Infrastructure 3.5, 4.0, 4.5, 4.6
+Virtuozzo Server 7.5 Update 1 Hotfix 4 (7.5.1-739)
+Virtuozzo ReadyKernel patch 129.0 for Virtuozzo Server 7.0, 7.5 and Virtuozzo Infrastructure 3.5, 4.0, 4.5, 4.6
+Virtuozzo Server 7.5 Update 1 Hotfix 3 (7.5.1-737)
+Virtuozzo ReadyKernel patch 128.1 for Virtuozzo Server 7.5
+Virtuozzo ReadyKernel patch 128.0 for Virtuozzo Server 7.0, 7.5 and Virtuozzo Infrastructure 3.5, 4.0, 4.5
+Virtuozzo Server 7.5 Update 1 Hotfix 2 (7.5.1-736)
+[Security] Virtuozzo ReadyKernel patch 127.0 for Virtuozzo Server 7.0, 7.5 and Virtuozzo Infrastructure 3.5, 4.0, 4.5
+Virtuozzo Server 7.5 Update 1 Hotfix 1 (7.5.1-734)
+Virtuozzo Server 7.5 Update 1 (7.5.1-730)
+[Security] Virtuozzo ReadyKernel patch 126.0 for Virtuozzo Server 7.0, 7.5 and Virtuozzo Infrastructure 3.5, 4.0, 4.5
+[Important] [Security] Virtuozzo ReadyKernel patch 125.0 for Virtuozzo Server 7.0, 7.5, Virtuozzo Infrastructure Platform 3.0, and Virtuozzo Infrastructure 3.5, 4.0
+Virtuozzo ReadyKernel patch 124.1 for Virtuozzo Server 7.0, 7.5, Virtuozzo Infrastructure Platform 3.0, and Virtuozzo Infrastructure 3.5, 4.0
+[Security] Virtuozzo ReadyKernel patch 124.0 for Virtuozzo Server 7.0, 7.5, Virtuozzo Infrastructure Platform 3.0, and Virtuozzo Infrastructure 3.5, 4.0
+Virtuozzo ReadyKernel patch 123.0 for Virtuozzo Server 7.0, 7.5, Virtuozzo Infrastructure Platform 3.0, and Virtuozzo Infrastructure 3.5, 4.0
+Virtuozzo Server 7.5 Hotfix 3 (7.5.0-610)
+Virtuozzo Server 7.5 Hotfix 2 (7.5.0-605)
+[Important] [Security] Virtuozzo ReadyKernel patch 122.0 for Virtuozzo Server 7.0, Virtuozzo Infrastructure Platform 3.0, and Virtuozzo Infrastructure 3.5, 4.0
+[Important] [Security] Virtuozzo ReadyKernel patch 122.0 for Virtuozzo Server 7.5
+[Important] [Security] Fix for a vulnerability in sudo, CVE-2021-3156, for Virtuozzo Server 7.x and Virtuozzo 6
+Kernel update: Virtuozzo ReadyKernel patch 121.5 for Virtuozzo Server 7.5
+Kernel security update: Virtuozzo ReadyKernel patch 121.0 for Virtuozzo Server 7.0, 7.5, Virtuozzo Infrastructure Platform 3.0, and Virtuozzo Infrastructure 3.5, 4.0
+Product update: Virtuozzo Server 7.5 Hotfix 1 (7.5.0-589)
+Kernel update: Virtuozzo ReadyKernel patch 120.0 for Virtuozzo Server 7.0 and Virtuozzo Infrastructure 3.5, 4.0
+Kernel update: Virtuozzo ReadyKernel patch 119.5 for Virtuozzo Server 7.5
+Product update: Virtuozzo Server 7.5 (7.5.0-586)
+Kernel update: Virtuozzo ReadyKernel patch 119.5 for Virtuozzo Server 7.0 and Virtuozzo Infrastructure 4.0
+Kernel update: Virtuozzo ReadyKernel patch 119.0 for Virtuozzo Server 7.0, Virtuozzo Infrastructure Platform 3.0, and Virtuozzo Infrastructure 3.5
+Kernel update: Virtuozzo ReadyKernel patch 118.1 for Virtuozzo Server 7.0, Virtuozzo Infrastructure Platform 3.0, and Virtuozzo Infrastructure 3.5, 4.0
+Important kernel security update: Virtuozzo ReadyKernel patch 117.0 for Virtuozzo Server 7.0, Virtuozzo Infrastructure Platform 3.0, and Virtuozzo Infrastructure 3.5, 4.0
+Kernel security update: Virtuozzo ReadyKernel patch 116.0 for Virtuozzo Server 7.0, Virtuozzo Infrastructure Platform 2.5, 3.0, and Virtuozzo Infrastructure 3.5
+Kernel security update: Virtuozzo ReadyKernel patch 115.0 for Virtuozzo Server 7.0, Virtuozzo Infrastructure Platform 2.5, 3.0, and Virtuozzo Infrastructure 3.5
+Kernel update: Virtuozzo ReadyKernel patch 114.2 for Virtuozzo Server 7.0
+Product update: Virtuozzo Server 7.0 Update 14 Hotfix 2 (7.0.14-258)
+Kernel security update: Virtuozzo ReadyKernel patch 113.10 for Virtuozzo Server 7.0
+Kernel security update: Virtuozzo ReadyKernel patch 113.0 for Virtuozzo Server 7.0, Virtuozzo Infrastructure Platform 2.5, 3.0 and Virtuozzo Infrastructure 3.5
+Product update: Virtuozzo 6.0 Update 12 Hotfix 53 (6.0.12-3760)
+Kernel update: Virtuozzo ReadyKernel patch 112.0 for Virtuozzo Server 7.0, Virtuozzo Infrastructure Platform 2.5, 3.0, and Virtuozzo Infrastructure 3.5
+Kernel update: Virtuozzo ReadyKernel patch 111.0 for Virtuozzo Server 7.0
+Product update: Virtuozzo Server 7.0 Update 14 Hotfix 1 (7.0.14-257)
+Important kernel security update: Virtuozzo ReadyKernel patch 110.0 for Virtuozzo Server 7.0, Virtuozzo Infrastructure Platform 2.5, 3.0, Virtuozzo Infrastructure 3.5
+Kernel security update: Virtuozzo ReadyKernel patch 109.0 for Virtuozzo Server 7.0, Virtuozzo Infrastructure Platform 2.5, 3.0, and Virtuozzo Infrastructure 3.5
+Important kernel security update: New kernel 2.6.32-042stab145.3; Virtuozzo 6.0 Update 12 Hotfix 52 (6.0.12-3759)
+Important kernel security update: New kernel 2.6.32-042stab145.3 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Product update: Virtuozzo Server 7.0 Update 14 (7.0.14-249)
+Kernel update: Virtuozzo ReadyKernel patch 108.0 for Virtuozzo 7.0, Virtuozzo Infrastructure Platform 2.5, 3.0, Virtuozzo Infrastructure 3.5
+Kernel update: Virtuozzo ReadyKernel patch 107.0 for Virtuozzo 7.0, Virtuozzo Infrastructure Platform 2.5, 3.0 and Virtuozzo Infrastructure 3.5
+Kernel security update: Virtuozzo ReadyKernel patch 106.0 for Virtuozzo 7.0, Virtuozzo Infrastructure Platform 2.5, 3.0 and Virtuozzo Infrastructure 3.5
+Important kernel security update: New kernel 2.6.32-042stab144.1; Virtuozzo 6.0 Update 12 Hotfix 51 (6.0.12-3757)
+Important kernel security update: New kernel 2.6.32-042stab144.1 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Kernel update: Virtuozzo ReadyKernel patch 105.1 for Virtuozzo 7.0, Virtuozzo Infrastructure Platform 2.5, 3.0 and Virtuozzo Infrastructure 3.5
+Kernel update: Virtuozzo ReadyKernel patch 104.1 for Virtuozzo 7.0, Virtuozzo Infrastructure Platform 2.5, 3.0 and Virtuozzo Infrastructure 3.5
+Product update: Virtuozzo 7.0 Update 13 Hotfix 3 (7.0.13-306)
+Product update: Virtuozzo 7.0 Update 13 Hotfix 2 (7.0.13-305)
+Kernel update: Virtuozzo ReadyKernel patch 103.0 for Virtuozzo 7.0 and Virtuozzo Infrastructure 3.5
+Kernel update: Virtuozzo ReadyKernel patch 102.0 for Virtuozzo 7.0, Virtuozzo Infrastructure Platform 2.5, 3.0 and Virtuozzo Infrastructure 3.5
+Product update: Virtuozzo 7.0 Update 13 Hotfix 1 (7.0.13-302)
+Product update: Virtuozzo 7.0 Update 13 (7.0.13-298)
+Kernel update: Virtuozzo ReadyKernel patch 101.0 for Virtuozzo 7.0 and Virtuozzo Infrastructure Platform 2.5, 3.0
+Kernel update: Virtuozzo ReadyKernel patch 100.0 for Virtuozzo 7.0, Virtuozzo Infrastructure Platform 3.0 and Virtuozzo Infrastructure 3.5
+Kernel security update: Virtuozzo ReadyKernel patch 98.0 for Virtuozzo 7.0, Virtuozzo Infrastructure Platform 2.5, 3.0 and Virtuozzo Infrastructure 3.5
+Product update: Virtuozzo 7.0 Update 12 Hotfix 3 (7.0.12-361)
+Important kernel security update: Virtuozzo ReadyKernel patch 97.0 for Virtuozzo 7.0, Virtuozzo Infrastructure Platform 2.5, 3.0 and Virtuozzo Infrastructure 3.5
+Product update: Virtuozzo 7.0 Update 12 Hotfix 2 (7.0.12-354)
+Important kernel security update: New kernel 2.6.32-042stab142.1; Virtuozzo 6.0 Update 12 Hotfix 50 (6.0.12-3755)
+Important kernel security update: New kernel 2.6.32-042stab142.1 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Kernel update: Virtuozzo ReadyKernel patch 96.0 for Virtuozzo 7.0 and Virtuozzo Infrastructure Platform 3.0 and Virtuozzo Infrastructure 3.5
+Virtuozzo ReadyKernel patch 95.0 for Virtuozzo 7.0 and Virtuozzo Infrastructure Platform 2.5
+Kernel update: Virtuozzo ReadyKernel patch 95.1 for Virtuozzo 7.0 and Virtuozzo Infrastructure Platform 3.0
+Kernel update: Virtuozzo ReadyKernel patch 95.0 for Virtuozzo 7.0 and Virtuozzo Infrastructure Platform 2.5
+Kernel update: Virtuozzo ReadyKernel patch 94.2 for Virtuozzo 7.0
+Kernel update: Virtuozzo ReadyKernel patch 94.1 for Virtuozzo 7.0 and Virtuozzo Infrastructure Platform 2.5, 3.0
+Kernel update: Virtuozzo ReadyKernel patch 94.0 for Virtuozzo 7.0 and Virtuozzo Infrastructure Platform 3.0
+Product update: Virtuozzo 7.0 Update 12 Hotfix 1 (7.0.12-338)
+Kernel update: Virtuozzo ReadyKernel patch 93.0 for Virtuozzo 7.0
+Important product security update: Virtuozzo 6.0 Update 12 Hotfix 49 (6.0.12-3754)
+Product update: Virtuozzo 7.0 Update 12 (7.0.12-328)
+Kernel update: Virtuozzo ReadyKernel patch 92.0 for Virtuozzo 7.0 and Virtuozzo Infrastructure Platform 2.5, 3.0
+Important kernel security update: New kernel 2.6.32-042stab141.3; Virtuozzo 6.0 Update 12 Hotfix 48 (6.0.12-3753)
+Important kernel security update: New kernel 2.6.32-042stab141.3 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Important kernel security update: Virtuozzo ReadyKernel patch 91.0 for Virtuozzo 7.0 and Virtuozzo Infrastructure Platform 2.5, 3.0
+Important kernel security update: Virtuozzo ReadyKernel patch 90.0 for Virtuozzo 7.0 and Virtuozzo Infrastructure Platform 2.5, 3.0
+Product update: Virtuozzo 6.0 Update 12 Hotfix 47 (6.0.12-3751)
+Important kernel security update: Virtuozzo ReadyKernel patch 89.2 for Virtuozzo 7.0 and Virtuozzo Infrastructure Platform 2.5, 3.0
+Kernel update: New kernel 2.6.32-042stab140.4; Virtuozzo 6.0 Update 12 Hotfix 46 (6.0.12-3750)
+Kernel update: New kernel 2.6.32-042stab140.4 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Kernel security update: Virtuozzo ReadyKernel patch 88.1 for Virtuozzo 7.0 and Virtuozzo Infrastructure Platform 2.5, 3.0
+Product update: Virtuozzo 7.0 Update 11 Hotfix 2 (7.0.11-304)
+Kernel security update: Virtuozzo ReadyKernel patch 88.0 for Virtuozzo 7.0.7
+Important kernel security update: Virtuozzo ReadyKernel patch 87.0 for Virtuozzo 7.0 and Virtuozzo Infrastructure Platform 2.5, 3.0
+Kernel update: Virtuozzo ReadyKernel patch 86.0 for Virtuozzo 7.0 and Virtuozzo Infrastructure Platform 3.0
+Kernel update: Virtuozzo ReadyKernel patch 85.1 for Virtuozzo 7.0 and Virtuozzo Infrastructure Platform 3.0
+Important kernel security update: Virtuozzo ReadyKernel patch 85.0 for Virtuozzo 7.0.7 to 7.0.10 HF1 and Virtuozzo Infrastructure Platform 2.5
+Important kernel security update: New kernel 2.6.32-042stab140.1; Virtuozzo 6.0 Update 12 Hotfix 45 (6.0.12-3747)
+Important kernel security update: New kernel 2.6.32-042stab140.1 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Product update: Virtuozzo 7.0 Update 11 Hotfix 1 (7.0.11-303)
+Kernel security update: Virtuozzo ReadyKernel patch 85.0 for Virtuozzo 7.0 and Virtuozzo Infrastructure Platform 3.0
+Product update: Virtuozzo 6.0 Update 12 Hotfix 44 (6.0.12-3746)
+Kernel update: Virtuozzo ReadyKernel patch 84.1 for Virtuozzo 7.0.11
+Product update: Virtuozzo 7.0 Update 11 (7.0.11-293)
+Kernel update: Virtuozzo ReadyKernel patch 84.0 for all supported Virtuozzo 7.0 and Virtuozzo Infrastructure Platform kernels
+Kernel update: Virtuozzo ReadyKernel patch 83.0 for all supported Virtuozzo 7.0 and Virtuozzo Infrastructure Platform kernels
+Kernel update: Virtuozzo ReadyKernel patch 82.2 for Virtuozzo 7.0.8 HF1 and 7.0.10 HF1
+Important kernel security update: New kernel 2.6.32-042stab139.1; Virtuozzo 6.0 Update 12 Hotfix 43 (6.0.12-3743)
+Important kernel security update: New kernel 2.6.32-042stab139.1 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Important kernel security update: Virtuozzo ReadyKernel patch 82.0 for all supported Virtuozzo 7.0 and Virtuozzo Infrastructure Platform 2.5 kernels
+Kernel update: Virtuozzo ReadyKernel patch 81.0 for Virtuozzo 7.0.9 to 7.0.10 HF1 as well as Virtuozzo Infrastructure Platform 2.5
+Virtuozzo ReadyKernel patch 81.0 for Virtuozzo 7.0.6 HF3 to 7.0.9 as well as Virtuozzo Infrastructure Platform 2.5
+Product update: Virtuozzo 6.0 Update 12 Hotfix 42 (6.0.12-3742)
+Important kernel security update: Virtuozzo ReadyKernel patch 80.0 for Virtuozzo 7.0.7 to 7.0.8
+Important kernel security update: Virtuozzo ReadyKernel patch 80.0 for Virtuozzo 7.0.6 and 7.0.6 HF3
+Kernel security update: Virtuozzo ReadyKernel patch 80.0 for Virtuozzo 7.0 Update 10 HF1
+Kernel security update: Virtuozzo ReadyKernel patch 80.0 for Virtuozzo 7.0 Update 10
+Important kernel security update: Virtuozzo ReadyKernel patch 80.0 for Virtuozzo 7.0 Update 9 and Virtuozzo Infrastructure Platform 2.5
+Product update: Virtuozzo 6.0 Update 12 Hotfix 41 (6.0.12-3741)
+Product update: Virtuozzo 7.0 Update 10 Hotfix 1 (7.0.10-320)
+Kernel update: Virtuozzo ReadyKernel patch 79.0 for Virtuozzo 7.0 Update 10
+Important kernel security update: New kernel 2.6.32-042stab138.1; Virtuozzo 6.0 Update 12 Hotfix 40 (6.0.12-3739)
+Important kernel security update: New kernel 2.6.32-042stab138.1 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Kernel update: Virtuozzo ReadyKernel patch 78.0 for Virtuozzo 7.0 Updates 9, 10 and Virtuozzo Infrastructure Platform 2.5
+Important kernel security update: New kernel 2.6.32-042stab137.1; Virtuozzo 6.0 Update 12 Hotfix 39 (6.0.12-3738)
+Important kernel security update: New kernel 2.6.32-042stab137.1 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Kernel update: Virtuozzo ReadyKernel patch 77.1 for Virtuozzo 7.0.7 HF2 to 7.0.8 HF1
+Kernel update: Virtuozzo ReadyKernel patch 77.1 for Virtuozzo 7.0.7
+Kernel update: Virtuozzo ReadyKernel patch 77.0 for Virtuozzo 7.0.6 and 7.0.6 HF3
+Product update: Virtuozzo 7.0 Update 10 (7.0.10-315)
+Kernel update: Virtuozzo ReadyKernel patch 77.1 for Virtuozzo 7.0 Update 9 and Virtuozzo Infrastructure Platform 2.5
+Kernel update: Virtuozzo ReadyKernel patch 76.0 for Virtuozzo 7.0 Update 9 and Virtuozzo Infrastructure Platform 2.5
+Kernel update: Virtuozzo ReadyKernel patch 75.0 for all supported Virtuozzo kernels and that of Virtuozzo Infrastructure Platform 2.5
+Product update: Virtuozzo 7.0 Update 9 Hotfix 2 (7.0.9-547)
+Product update: Virtuozzo 6.0 Update 12 Hotfix 38 (6.0.12-3737)
+Kernel update: Virtuozzo ReadyKernel patch 74.0 for all supported Virtuozzo kernels and that of Virtuozzo Infrastructure Platform 2.5
+Product update: Virtuozzo 7.0 Update 9 Hotfix 1 (7.0.9-539)
+Product update: Virtuozzo 7.0 Update 9 (7.0.9-534)
+Kernel update: New kernel 2.6.32-042stab136.1; Virtuozzo 6.0 Update 12 Hotfix 37 (6.0.12-3736)
+Kernel update: New kernel 2.6.32-042stab136.1 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Kernel update: Virtuozzo ReadyKernel patch 73.1 for all supported Virtuozzo kernels and that of Virtuozzo Infrastructure Platform 2.5
+Kernel update: Virtuozzo ReadyKernel patch 72.1 for all supported Virtuozzo kernels and that of Virtuozzo Infrastructure Platform 2.5
+Important kernel security update: Virtuozzo ReadyKernel patch 72.0 for all supported Virtuozzo kernels and that of Virtuozzo Infrastructure Platform 2.5
+Product update: Virtuozzo 6.0 Update 12 Hotfix 36 (6.0.12-3734)
+Kernel security update: Virtuozzo ReadyKernel patch 71.0 for Virtuozzo 7.0.6 to 7.0.8 HF1 and Virtuozzo Infrastructure Platform 2.5
+Kernel update: Virtuozzo ReadyKernel patch 71.0 for Virtuozzo 7.0.5
+Kernel security update: Virtuozzo ReadyKernel patch 70.1 for Virtuozzo 7.0.6 to 7.0.7 HF3
+Kernel security update: Virtuozzo ReadyKernel patch 70.1 for Virtuozzo 7.0.4 HF3 and 7.0.5
+Kernel security update: Virtuozzo ReadyKernel patch 70.0 for Virtuozzo 7.0.8 and 7.0.8 HF1
+Important kernel security update: Virtuozzo ReadyKernel patch 69.0 for Virtuozzo 7.0.4 HF3 to 7.0.8 HF1
+Important kernel security update: Virtuozzo ReadyKernel patch 68.2 for Virtuozzo 7.0.4 HF3 to 7.0.8 HF1
+Important kernel security update: New kernel 2.6.32-042stab134.8 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Important kernel security update: New kernel 2.6.32-042stab134.8; Virtuozzo 6.0 Update 12 Hotfix 35 (6.0.12-3729)
+Kernel security update: Virtuozzo ReadyKernel patch 67.0 for Virtuozzo 7.0.8 and 7.0.8 HF1
+Kernel update: Virtuozzo ReadyKernel patch 67.0 for Virtuozzo 7.0.4 HF3 to 7.0.7 HF3
+Kernel update: New kernel 2.6.32-042stab134.7; Virtuozzo 6.0 Update 12 Hotfix 34 (6.0.12-3728)
+Kernel update: New kernel 2.6.32-042stab134.7 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Kernel update: Virtuozzo ReadyKernel patch 66.0 for Virtuozzo 7.0.4 to 7.0.8 HF1
+Important kernel security update: Virtuozzo ReadyKernel patch 65.0 for Virtuozzo 7.0.7 HF3 to 7.0.8 HF1
+Kernel update: Virtuozzo ReadyKernel patch 65.0 for Virtuozzo 7.0.6 to 7.0.7 HF2
+Kernel update: Virtuozzo ReadyKernel patch 65.0 for Virtuozzo 7.0.4 to 7.0.5
+Important kernel security update: CVE-2018-18559; Virtuozzo ReadyKernel patch 64.0 for Virtuozzo 7.0.4 to 7.0.8 HF1
+Kernel update: Virtuozzo ReadyKernel patch 63.0 for Virtuozzo 7.0.4 to 7.0.8 HF1
+Important kernel security update: CVE-2018-5391 and other issues; new kernel 2.6.32-042stab134.3; Virtuozzo 6.0 Update 12 Hotfix 33 (6.0.12-3724)
+Important kernel security update: CVE-2018-5391 and other issues; new kernel 2.6.32-042stab134.3 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Important kernel security update: Virtuozzo ReadyKernel patch 62.2 for Virtuozzo 7.0.4 and 7.0.8 HF1
+Kernel update: Virtuozzo ReadyKernel patch 60.0 for Virtuozzo 7.0.8 HF1
+Kernel update: Virtuozzo ReadyKernel patch 60.0 for Virtuozzo 7.0.7 to 7.0.8
+Kernel update: Virtuozzo ReadyKernel patch 60.0 for Virtuozzo 7.0.4 to 7.0.7
+Product update: Virtuozzo 7.0 Update 8 Hotfix 2 (7.0.8-514)
+Important kernel security update: CVE-2018-3620 and other issues; new kernel 3.10.0-862.11.6.vz7.64.7; Virtuozzo 7.0 Update 8 Hotfix 1 (7.0.8-507)
+Kernel update: New kernel 2.6.32-042stab133.2; Virtuozzo 6.0 Update 12 Hotfix 32 (6.0.12-3719)
+Kernel update: New kernel 2.6.32-042stab133.2 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Product update: Virtuozzo 6.0 Update 12 Hotfix 31 (6.0.12-3717)
+Kernel update: Virtuozzo ReadyKernel patch 59.0 for Virtuozzo 7.0.8
+Kernel update: Virtuozzo ReadyKernel patch 59.0 for Virtuozzo 7.0.7 to 7.0.7 HF3
+Kernel update: Virtuozzo ReadyKernel patch 59.0 for Virtuozzo 7.0.4 to 7.0.6 HF3
+Kernel update: Virtuozzo ReadyKernel patch 58.0 for Virtuozzo 7.0.8
+Important kernel security update: CVE-2018-3620 and other issues; new kernel 2.6.32-042stab133.1; Virtuozzo 6.0 Update 12 Hotfix 30 (6.0.12-3713)
+Important kernel security update: CVE-2018-3620 and other issues; new kernel 2.6.32-042stab133.1 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Kernel update: Virtuozzo ReadyKernel patch 57.0 for Virtuozzo 7.0.7 to 7.0.8
+Important kernel security update: CVE-2017-18344; Virtuozzo ReadyKernel patch 56.0 for Virtuozzo 7.0.8
+Product update: Virtuozzo 7.0 Update 8 (7.0.8-486)
+Important kernel security update: CVE-2017-18344; Virtuozzo ReadyKernel patch 56.0 for all supported Virtuozzo 7.0 kernels
+Important kernel security update: CVE-2018-13405 and other; Virtuozzo ReadyKernel patch 55.0 for all supported Virtuozzo 7.0 kernels
+Important kernel security update: CVE-2018-3639 (x86 AMD) and other issues; new kernel 2.6.32-042stab132.1; Virtuozzo 6.0 Update 12 Hotfix 29 (6.0.12-3710)
+Important kernel security update: CVE-2018-3639 (x86 AMD) and other issues; new kernel 2.6.32-042stab132.1 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Kernel security update: Virtuozzo ReadyKernel patch 54.0 for Virtuozzo 7.0.7 HF2 and 7.0.7 HF3
+Kernel security update: Virtuozzo ReadyKernel patch 54.0 for Virtuozzo 7.0.4 to 7.0.7 (excl. hotfixes)
+Product update: Virtuozzo 7.0 Update 7 Hotfix 4 (7.0.7-474)
+Kernel update: Virtuozzo ReadyKernel patch 53.0 for Virtuozzo 7.0.5 to 7.0.7 HF3
+Kernel update: Virtuozzo ReadyKernel patch 53.0 for Virtuozzo 7.0.3 to 7.0.4 HF3
+Important kernel security update: CVE-2018-10675 and other issues; new kernel 2.6.32-042stab131.1; Virtuozzo 6.0 Update 12 Hotfix 28 (6.0.12-3709)
+Important kernel security update: CVE-2018-10675 and other issues; new kernel 2.6.32-042stab131.1 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Product update: Virtuozzo 6.0 Update 12 Hotfix 27 (6.0.12-3708)
+Kernel security update: CVE-2018-1130 and other; Virtuozzo ReadyKernel patch 52.0 for Virtuozzo 7.0.7 HF3
+Important product update: Virtuozzo 7.0 Update 7 Hotfix 3 (7.0.7-461)
+Kernel security update: CVE-2018-5803; Virtuozzo ReadyKernel patch 52.0 for Virtuozzo 7.0.6 HF3, 7.0.7, and 7.0.7 HF2
+Kernel security update: CVE-2018-5803; Virtuozzo ReadyKernel patch 52.0 for Virtuozzo 7.0.3, 7.0.4, 7.0.4 HF3, 7.0.5, and 7.0.6
+Important product update: Fixes for CVE-2018-3639 and CVE-2018-1087 in virtual machines; Virtuozzo 6.0 Update 12 Hotfix 26 (6.0.12-3707)
+Important kernel security update: CVE-2018-3639; new kernel 2.6.32-042stab130.1; Virtuozzo 6.0 Update 12 Hotfix 25 (6.0.12-3705)
+Important kernel security update: CVE-2018-3639; new kernel 2.6.32-042stab130.1 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Tools update: Virtuozzo 6.0 Update 12 Hotfix 24 (6.0.12-3704)
+Important kernel security update: CVE-2018-1087 and other; Virtuozzo ReadyKernel patch 51.1 for Virtuozzo 7.0.3 to 7.0.7 HF2
+Important kernel security update: CVE-2017-5754 and other; new kernel 2.6.32-042stab129.1, Virtuozzo 6.0 Update 12 Hotfix 23 (6.0.12-3703)
+Important kernel security update: CVE-2017-5754 and other; new kernel 2.6.32-042stab129.1 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Kernel update: Virtuozzo ReadyKernel patch 50.0 for Virtuozzo 7.0.3 to 7.0.7 HF2
+Kernel security update: Virtuozzo ReadyKernel patch 49.1 for Virtuozzo 7.0.4 and 7.0.4 HF3
+Kernel security update: Virtuozzo ReadyKernel patch 49.0 for Virtuozzo 7.0.7 and 7.0.7 HF2
+Kernel security update: Virtuozzo ReadyKernel patch 49.0 for Virtuozzo 7.0.1, 7.0.3, 7.0.5, 7.0.6, and 7.0.6 HF3
+Kernel update: new kernel 3.10.0-693.21.1.vz7.46.7, Virtuozzo 7.0 Update 7 Hotfix 2 (7.0.7-453)
+Kernel update: Virtuozzo ReadyKernel patch 48.1 for Virtuozzo 7.0.1 to 7.0.5
+Product update: Virtuozzo 7.0 Update 7 Hotfix 1 (7.0.7-445)
+Kernel update: Virtuozzo ReadyKernel patch 48.0 for Virtuozzo 7.0.6 and 7.0.6 HF3
+Kernel update: Virtuozzo ReadyKernel patch 48.0 for Virtuozzo 7.0.7
+Kernel security update: CVE-2017-18017 and other; new kernel 2.6.32-042stab128.2, Virtuozzo 6.0 Update 12 Hotfix 22 (6.0.12-3701)
+Kernel security update: CVE-2017-18017 and other; new kernel 2.6.32-042stab128.2 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Important kernel security update: CVE-2018-1068; Virtuozzo ReadyKernel patch 47.0 for Virtuozzo 7.0.7
+Important kernel security update: CVE-2018-1068; Virtuozzo ReadyKernel patch 47.0 for Virtuozzo 7.0.1 to 7.0.6 HF3
+Product update: Virtuozzo 7.0 Update 7 (7.0.7-423)
+Kernel update: Virtuozzo ReadyKernel patch 46.0 for Virtuozzo 7.0.5, 7.0.6, and 7.0.6 HF3
+Kernel update: Virtuozzo ReadyKernel patch 45.0 for Virtuozzo 7.0.5, 7.0.6, and 7.0.6 HF3
+Kernel update: Virtuozzo ReadyKernel patch 44.0 for Virtuozzo 7.0.6 and 7.0.6 HF3
+Kernel update: Virtuozzo ReadyKernel patch 44.0 for Virtuozzo 7.0.4 and 7.0.4 HF3, and 7.0.5
+Kernel update: Virtuozzo ReadyKernel patch 44.0 for Virtuozzo 7.0.1 and 7.0.3
+Kernel security update: CVE-2018-5344 and other; Virtuozzo ReadyKernel patch 43.0 for Virtuozzo 7.0.x
+Important product update: Fixes for Meltdown and Spectre exploits in virtual machines; Virtuozzo 6.0 Update 12 Hotfix 21 (6.0.12-3698)
+Kernel security update: CVE-2017-18017; Virtuozzo ReadyKernel patch 42.0 for Virtuozzo 7.0.4, 7.0.4 HF3, 7.0.5, 7.0.6, and 7.0.6 HF3
+Important kernel security update: CVE-2017-8824 and other; Virtuozzo ReadyKernel patch 42.0 for Virtuozzo 7.0.0, 7.0.1, and 7.0.3
+Important kernel security update: Fixes for Meltdown and Spectre exploits; new kernel 3.10.0-693.11.6.vz7.40.4, Virtuozzo 7.0 Update 6 Hotfix 3 (7.0.6-710)
+Important kernel security update: Fixes for Meltdown and Spectre exploits; new kernel 2.6.32-042stab127.2, Virtuozzo 6.0 Update 12 Hotfix 20 (6.0.12-3690)
+Important kernel security update: Fixes for Meltdown and Spectre exploits; new kernel 2.6.32-042stab127.2 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Kernel security update: Virtuozzo ReadyKernel patch 41.1 for Virtuozzo 7.0.4, 7.0.4 HF3, 7.0.5, and 7.0.6
+Product update: Virtuozzo 7.0 Update 6 Hotfix 2 (7.0.6-695)
+Important kernel security update: Virtuozzo ReadyKernel patch 40.0 for Virtuozzo 7.0.6
+Important kernel security update: Virtuozzo ReadyKernel patch 40.0 for Virtuozzo 7.0.5
+Important kernel security update: Virtuozzo ReadyKernel patch 40.0 for Virtuozzo 7.0.4 and 7.0.4 HF3
+Important kernel security update: CVE-2017-8824 and other; new kernel 2.6.32-042stab126.2, Virtuozzo 6.0 Update 12 Hotfix 19 (6.0.12-3689)
+Important kernel security update: CVE-2017-8824 and other; new kernel 2.6.32-042stab126.2 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Product update: Virtuozzo Storage 2.3 (2.3.0-91)
+Important kernel security update: CVE-2017-8824 and other; Virtuozzo ReadyKernel patch 39.1 for Virtuozzo 7.0.6
+Important kernel security update: CVE-2017-8824 and other; Virtuozzo ReadyKernel patch 39.1 for Virtuozzo 7.0.5
+Important kernel security update: CVE-2017-8824 and other; Virtuozzo ReadyKernel patch 39.2 for Virtuozzo 7.0.4 and 7.0.4 HF3
+Product update: Virtuozzo 7.0 Update 6 Hotfix 1 (7.0.6-678)
+Kernel security update: CVE-2017-15265; new kernel 2.6.32-042stab126.1, Virtuozzo 6.0 Update 12 Hotfix 18 (6.0.12-3688)
+Kernel security update: CVE-2017-15265; new kernel 2.6.32-042stab126.1 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Kernel update: Virtuozzo ReadyKernel patch 38.0 for Virtuozzo 7.0.3, 7.0.4, 7.0.4 HF3, and 7.0.5
+Product update: Virtuozzo 7.0 Update 6 (7.0.6-635)
+Kernel security update: CVE-2017-12193; Virtuozzo ReadyKernel patch 37.1 for Virtuozzo 7.0.5
+Kernel security update: CVE-2017-12193; Virtuozzo ReadyKernel patch 37.1 for Virtuozzo 7.0.0, 7.0.1, 7.0.3, 7.0.4, and 7.0.4 HF3
+Important kernel security update: CVE-2017-15649; Virtuozzo ReadyKernel patch 36.1 for Virtuozzo 7.0.4, 7.0.4 HF3, and 7.0.5
+Important kernel security update: CVE-2017-15649; Virtuozzo ReadyKernel patch 36.1 for Virtuozzo 7.0.0, 7.0.1, and 7.0.3
+Important kernel security update: CVE-2017-12188 and other; Virtuozzo ReadyKernel patch 35.2 for Virtuozzo 7.0.4, 7.0.4 HF3, and 7.0.5
+Kernel security update: CVE-2016-8399 and other; Virtuozzo ReadyKernel patch 35.2 for Virtuozzo 7.0.0, 7.0.1, and 7.0.3
+Kernel security update: CVE-2017-15274; new kernel 2.6.32-042stab125.5, Virtuozzo 6.0 Update 12 Hotfix 17 (6.0.12-3687)
+Kernel security update: CVE-2017-15274; new kernel 2.6.32-042stab125.5 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Kernel security update: CVE-2017-15274; Virtuozzo ReadyKernel patch 34.0 for Virtuozzo 7.0.x
+Product update: Virtuozzo 7.0 Update 5 Hotfix 4 (7.0.5-656)
+Kernel security update: Virtuozzo ReadyKernel patch 33.1 for Virtuozzo 7.0.x
+Important kernel security update: CVE-2017-1000253; new kernel 2.6.32-042stab125.3, Virtuozzo 6.0 Update 12 Hotfix 16 (6.0.12-3686)
+Important kernel security update: CVE-2017-1000253; new kernel 2.6.32-042stab125.3 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Important kernel security update: CVE-2017-1000253; new kernel 2.6.18-028stab122.4 for Virtuozzo Containers for Linux 4.6
+Product update: Virtuozzo 7.0 Update 5 Hotfix 3 (7.0.5-646)
+Important kernel security update: CVE-2017-1000253; Virtuozzo ReadyKernel patch 32.1 for Virtuozzo 7.0.x
+Important kernel security update: CVE-2017-1000251 and other; new kernel 2.6.32-042stab125.1, Virtuozzo 6.0 Update 12 Hotfix 15 (6.0.12-3684)
+Important kernel security update: CVE-2017-1000251 and other; new kernel 2.6.32-042stab125.1 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Important kernel security update: CVE-2017-14489 and other; Virtuozzo ReadyKernel patch 31.1 for Virtuozzo 7.0.1, 7.0.3, 7.0.4, 7.0.4 HF3, 7.0.5
+Important kernel security update: CVE-2017-14489 and other; Virtuozzo ReadyKernel patch 31.1 for Virtuozzo 7.0.0
+Product update: Virtuozzo 7.0 Update 5 Hotfix 2 (7.0.5-642)
+Kernel security update: CVE-2017-9242 and other; Virtuozzo ReadyKernel patch 30.3 for Virtuozzo 7.0.5
+Kernel security update: CVE-2017-9242 and other; Virtuozzo ReadyKernel patch 30.3 for Virtuozzo 7.0.4 and 7.0.4 HF3
+Kernel security update: CVE-2017-9242 and other; Virtuozzo ReadyKernel patch 30.3 for Virtuozzo 7.0.0, 7.0.1, and 7.0.3
+Important kernel security update: CVE-2017-7542 and other; new kernel 2.6.32-042stab124.2, Virtuozzo 6.0 Update 12 Hotfix 14 (6.0.12-3683)
+Important kernel security update: CVE-2017-7542 and other; new kernel 2.6.32-042stab124.2 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Product update: Virtuozzo 7.0 Update 5 Hotfix 1 (7.0.5-631)
+Important kernel security update: CVE-2017-1000111 and other; Virtuozzo ReadyKernel patch 29.1 for Virtuozzo 7.0.5
+Important kernel security update: CVE-2017-1000111 and other; Virtuozzo ReadyKernel patch 29.0 for Virtuozzo 7.0.4 and 7.0.4 HF3
+Important kernel security update: CVE-2017-1000111 and other; Virtuozzo ReadyKernel patch 29.0 for Virtuozzo 7.0.0, 7.0.1, and 7.0.3
+Kernel security update: CVE-2017-7533; Virtuozzo ReadyKernel patch 28.0 for Virtuozzo 7.0.x
+Kernel security update: CVE-2017-7542 and other; Virtuozzo ReadyKernel patch 27.0 for Virtuozzo 7.0.5
+Kernel security update: CVE-2017-11600 and other; Virtuozzo ReadyKernel patch 27.0 for Virtuozzo 7.0.4 and 7.0.4 HF3
+Kernel security update: CVE-2017-11600 and other; Virtuozzo ReadyKernel patch 27.2 for Virtuozzo 7.0.0, 7.0.1, and 7.0.3
+Product update: Virtuozzo 7.0 Update 5 (7.0.5-593)
+Kernel security update: CVE-2017-11176 and other; Virtuozzo ReadyKernel patch 26.1 for Virtuozzo 7.0.x
+Important kernel security update: CVE-2017-8797 and other; Virtuozzo ReadyKernel patch 25.0 for Virtuozzo 7.0.4 and 7.0.4 HF3
+Important kernel security update: CVE-2017-8797 and other; Virtuozzo ReadyKernel patch 25.0 for Virtuozzo 7.0.0, 7.0.1, and 7.0.3
+Important kernel security update: updated fix for CVE-2017-1000364; new kernel 2.6.32-042stab123.9, Virtuozzo 6.0 Update 12 Hotfix 13 (6.0.12-3681)
+Important kernel security update: updated fix for CVE-2017-1000364; new kernel 2.6.32-042stab123.9 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Important kernel security update: CVE-2017-1000364; new kernel 2.6.18-028stab122.3 for Virtuozzo Containers for Linux 4.6
+Kernel security update: Virtuozzo ReadyKernel patch 24.0 for Virtuozzo 7.0.4 HF3
+Kernel security update: Virtuozzo ReadyKernel patch 24.0 for Virtuozzo 7.0.4
+Important kernel security update: CVE-2017-1000364; Virtuozzo 7.0 Update 4 Hotfix 3 (7.0.4-1107)
+Important kernel security update: CVE-2017-1000364; new kernel 2.6.32-042stab123.8, Virtuozzo 6.0 Update 12 Hotfix 12 (6.0.12-3680)
+Important kernel security update: CVE-2017-1000364; new kernel 2.6.32-042stab123.8 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Kernel security update: Virtuozzo ReadyKernel patch 23.0 for Virtuozzo 7.0.4
+Kernel security update: Virtuozzo ReadyKernel patch 23.0 for Virtuozzo 7.0.0, 7.0.1, and 7.0.3
+Kernel update: new kernel 2.6.32-042stab123.6, Virtuozzo 6.0 Update 12 Hotfix 11 (6.0.12-3678)
+Kernel update: new kernel 2.6.32-042stab123.6 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Kernel update: new kernel 2.6.18-028stab122.2 for Virtuozzo Containers for Linux 4.6
+Product update: Virtuozzo 7.0 Update 4 Hotfix 2 (7.0.4-1101)
+Kernel security update: CVE-2017-9077 and other; new kernel 2.6.32-042stab123.4, Virtuozzo 6.0 Update 12 Hotfix 10 (6.0.12-3677)
+Kernel security update: CVE-2017-9077 and other; new kernel 2.6.32-042stab123.4 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Kernel security update: CVE-2017-9077 and other; Virtuozzo ReadyKernel patch 22.0 for Virtuozzo 7.0.4
+Kernel security update: CVE-2017-9077 and other; Virtuozzo ReadyKernel patch 22.0 for Virtuozzo 7.0.3
+Kernel security update: CVE-2017-9077 and other; Virtuozzo ReadyKernel patch 22.0 for Virtuozzo 7.0.1
+Important kernel security update: CVE-2017-7645 and other; Virtuozzo ReadyKernel patch 22.0 for Virtuozzo 7.0.0
+Product update: Virtuozzo 7.0 Update 4 Hotfix 1 (7.0.4-1091)
+Important kernel security update: CVE-2017-7645 and other; Virtuozzo ReadyKernel patch 21.0 for Virtuozzo 7.0.x
+Kernel security update: CVE-2017-7645 and other; new kernel 2.6.32-042stab123.3, Virtuozzo 6.0 Update 12 Hotfix 9 (6.0.12-3676)
+Kernel security update: CVE-2017-7645 and other; new kernel 2.6.32-042stab123.3 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Product update: Virtuozzo 7.0 Update 4 (7.0.4-1025)
+Kernel security update: CVE-2017-5970 and other; Virtuozzo ReadyKernel patch 20.0 for Virtuozzo 7.0.x
+Kernel security update: CVE-2017-7472; new kernel 2.6.32-042stab123.2, Virtuozzo 6.0 Update 12 Hotfix 8 (6.0.12-3765)
+Kernel security update: CVE-2017-7472; new kernel 2.6.32-042stab123.2 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Kernel security update: CVE-2017-7472 and other; Virtuozzo ReadyKernel patch 19.1 for Virtuozzo 7.0.x
+Important kernel security update: Virtuozzo ReadyKernel patch 18.0 for kernels 3.10.0-327.18.2.vz7.15.2 (Virtuozzo 7.0.0), 3.10.0-327.36.1.vz7.18.7 (Virtuozzo 7.0.1), and 3.10.0-327.36.1.vz7.20.18 (Virtuozzo 7.0.3)
+Kernel security update: Virtuozzo ReadyKernel patch 17.0 for kernels 3.10.0-327.18.2.vz7.15.2 (Virtuozzo 7.0.0), 3.10.0-327.36.1.vz7.18.7 (Virtuozzo 7.0.1), and 3.10.0-327.36.1.vz7.20.18 (Virtuozzo 7.0.3)
+Important kernel security update: Virtuozzo ReadyKernel patch 16.0 for kernels 3.10.0-327.18.2.vz7.15.2 (Virtuozzo 7.0.0), 3.10.0-327.36.1.vz7.18.7 (Virtuozzo 7.0.1), and 3.10.0-327.36.1.vz7.20.18 (Virtuozzo 7.0.3)
+Kernel security update: new kernel 2.6.32-042stab123.1, Virtuozzo 6.0 Update 12 Hotfix 7 (6.0.12-3674)
+Kernel security update: new kernel 2.6.32-042stab123.1 for Virtuozzo Containers for Linux 4.7, Server Bare Metal 5.0
+Product update: Virtuozzo 7.0 Update 3 Hotfix 3 (7.0.3-641)
+Kernel security update: Virtuozzo ReadyKernel patch 15.0 for kernels 3.10.0-327.18.2.vz7.15.2 (Virtuozzo 7.0.0), 3.10.0-327.36.1.vz7.18.7 (Virtuozzo 7.0.1), and 3.10.0-327.36.1.vz7.20.18 (Virtuozzo 7.0.3)
+Kernel security update: new kernel 2.6.32-042stab120.20, Virtuozzo 6.0 Update 12 Hotfix 6 (6.0.12-3673)
+Product security update: Virtuozzo 7.0 Update 3 Hotfix 2 (7.0.3-640)
+Important kernel security update: Virtuozzo ReadyKernel patch 14.0 for kernels 3.10.0-327.18.2.vz7.15.2 (Virtuozzo 7.0.0), 3.10.0-327.36.1.vz7.18.7 (Virtuozzo 7.0.1), and 3.10.0-327.36.1.vz7.20.18 (Virtuozzo 7.0.3)
+Important kernel security update: new kernel 2.6.18-028stab122.1 for Virtuozzo Containers for Linux 4.6
+Virtuozzo 7.0 Update 3 Hotfix 1 (7.0.3-639)
+Product update: Virtuozzo 6.0 Update 12 Hotfix 5 (6.0.12-3672)
+Important kernel security update: Virtuozzo ReadyKernel patch 13.0 for kernels 3.10.0-327.18.2.vz7.15.2 (Virtuozzo 7.0.0), 3.10.0-327.36.1.vz7.18.7 (Virtuozzo 7.0.1), and 3.10.0-327.36.1.vz7.20.18 (Virtuozzo 7.0.3)
+Product security update: Virtuozzo 6.0 Update 12 Hotfix 4 (6.0.12-3671)
+Kernel security update: Virtuozzo ReadyKernel patch 12.0 for kernels 3.10.0-327.18.2.vz7.15.2 (Virtuozzo 7.0.0), 3.10.0-327.36.1.vz7.18.7 (Virtuozzo 7.0.1), and 3.10.0-327.36.1.vz7.20.18 (Virtuozzo 7.0.3)
+Kernel security update: Virtuozzo ReadyKernel patch 11.0 for kernel 3.10.0-327.36.1.vz7.20.18 (Virtuozzo 7.0.3)
+Kernel security update: Virtuozzo ReadyKernel patch 11.0 for kernels 3.10.0-327.18.2.vz7.15.2 (Virtuozzo 7.0.0) and 3.10.0-327.36.1.vz7.18.7 (Virtuozzo 7.0.1)
+Critical product security update: Virtuozzo 6.0 Update 12 Hotfix 3 (6.0.12-3670)
+Kernel security update: Virtuozzo ReadyKernel patch 10.0 for kernels 3.10.0-327.18.2.vz7.15.2 (Virtuozzo 7.0.0), 3.10.0-327.36.1.vz7.18.7 (Virtuozzo 7.0.1), and 3.10.0-327.36.1.vz7.20.18 (Virtuozzo 7.0.3)
+Product security update: Virtuozzo 6.0 Update 12 Hotfix 2 (6.0.12-3658)
+Kernel update: Virtuozzo ReadyKernel patch 9.0 for kernel 3.10.0-327.36.1.vz7.18.7 (Virtuozzo 7.0.1)
+Important kernel security and product update: vulnerability fix for CVE-2015-8539, new kernel 2.6.32-042stab120.18; Virtuozzo 6.0 Update 12 Hotfix 1 (6.0.12-3656)
+Security Patches
+Lifecycle Policy
+Readme
+Overview of Virtuozzo Server
+What's New
+Known Issues and Restrictions
+Dropped Functionality
+Deprecated Features
+Changelog
+Quick Start Guide
+About This Quick Start Guide
+Deployment Overview
+Deploying Virtuozzo Storage
+Deploying Standalone Nodes
+Installation Guides
+Installation Guide
+Preparing for Installation
+Installing Virtuozzo Server
+Exploring Additional Installation Options
+Installation Using PXE Guide
+Installation Using PXE
+Preparing for PXE Installation
+Preparing a Kickstart File
+Launching Installation
+Installation On ASRock Rack
+About This Installation Guide
+Virtuozzo Server Installation on ASRock Rack
+Enabling SR-IOV on ASRock Rack
+Upgrade Guide
+Introduction to the Upgrade Process
+Upgrading to Virtuozzo Server 7 with CLI Management
+Upgrading Virtuozzo 6 with Local Storage
+Upgrading Virtuozzo 6 with Virtuozzo Storage
+Upgrading to Virtuozzo Storage with GUI Management
+Upgrading Virtuozzo 6 and Virtuozzo Server 7 with Local Storage
+Upgrading Virtuozzo 6 and 7 with Virtuozzo Storage
+Migrating VMs and Containers from Virtuozzo 6 to Virtuozzo Server 7
+Moving iSCSI Targets between Virtuozzo Storage Clusters
+Restoring Virtuozzo 6 Backups to Virtuozzo Server 7
+Upgrading from Other Products to Virtuozzo Server 7
+Migrating Containers from Legacy Products to Virtuozzo Server 7
+Upgrading from OpenVZ Based on Kernel 3.10 to Virtuozzo Server 7
+Upgrading from CentOS 7 to Virtuozzo Server 7
+User's Guide
+Learning the Basics
+Virtuozzo Server Overview
+Differences between Virtuozzo Server and OpenVZ
+OS Virtualization Layer
+Hardware Virtualization Layer
+Virtuozzo Server Configuration
+Resource Management
+Understanding Licensing
+Physical Server Availability Considerations
+Managing Virtual Machines and Containers
+Creating Virtual Machines and Containers
+Performing Initial Configuration of Virtual Machines and Containers
+Starting, Stopping, Restarting, and Querying Status of Virtual Machines and Containers
+Listing Virtual Machines and Containers
+Cloning Virtual Machines and Containers
+Suspending Virtual Machines and Containers
+Running Commands in Virtual Machines and Containers
+Deleting Virtual Machines and Containers
+Viewing Detailed Information about Virtual Machines and Containers
+Managing Virtual Machine and Container Backups
+Managing Templates
+Managing Snapshots
+Migrating Virtual Machines and Containers
+Performing Container-Specific Operations
+Performing Virtual Machine-Specific Operations
+Converting Third-Party Virtual Machines
+Converting Containers with almaconvert8
+Converting Containers to Virtual Machines with the c2v-convert Tool
+Managing Resources
+Managing CPU Resources
+Managing Disk Quotas
+Managing Virtual Disks
+Managing Network Accounting and Bandwidth
+Managing Disk I/O Parameters
+Managing Container Memory Parameters
+Managing Virtual Machine Memory Parameters
+Managing Container Resource Configuration
+Managing Virtual Machine Configuration Samples
+Monitoring Resources
+Managing Services and Processes
+What Are Services and Processes
+Main Operations on Services and Processes
+Managing Processes and Services
+Managing Network
+Managing Network Adapters on the Hardware Node
+Networking Modes in Virtuozzo Server
+Configuring Virtual Machines and Containers in Host-Routed Mode
+Configuring Virtual Machines and Containers in Bridged Mode
+Managing Licenses
+Installing the License
+Updating the License
+Transferring the License to Another Server
+Viewing the License
+Keeping Your System Up To Date
+Updating Overview
+Using A Proxy Server to Install Updates
+Updating Automatically
+Updating Automatically with Smart Updates
+Updating Manually
+Updating Nodes in Virtuozzo Storage Clusters
+Updating the Kernel
+Updating the Kernel with ReadyKernel
+Updating Software in Virtual Machines
+Updating Containers
+Downgrading to Older Versions
+Managing High Availability Clusters
+Prerequisites for High Availability
+Enabling and Disabling High Availability for Nodes
+Configuring Resource Relocation Modes
+Relocation Modes for S3/iSCSI Export Nodes
+Configuring HA Priority for Virtual Machines and Containers
+Managing CPU Pools
+Monitoring Cluster Status
+Managing Cluster Resources with Scripts
+Troubleshooting Shaman Resources
+Hardening Virtuozzo Server
+Update Policy
+Audit Policy
+Mount Policy
+Service Policy
+Account Policy
+Networking Policy
+Monitoring
+Monitoring System Objects via SNMP
+Monitoring Nodes and Virtual Environments via Prometheus
+Monitoring Nodes and Virtual Environments via Zabbix
+Customer Experience Program
+Participating in Customer Experience Program
+Upgrade Readiness Data Collected in Customer Experience Program
+Advanced Tasks
+Configuring Automatic Memory Management Policies
+Restarting VCMMD
+Optimizing Virtual Machine Memory Usage with Kernel Same-Page Merging
+Managing Host Services with VCMMD
+Adjusting the Page Cache Limit for user.slice
+Managing Virtuozzo Storage Services with VCMMD
+Managing Dynamic Mitigation of Intel CPU Vulnerabilities
+Creating Customized Containers
+Installing Applications to Containers from EZ Templates
+Migrating PowerPanel Container from CentOS 7 to VzLinux 7
+Creating Virtual Environments with virt-install
+Setting Up Docker and Kubernetes in Virtuozzo Containers
+Managing Container Virtual Hard Disk Encryption
+Connecting to Virtual Machines and Containers via VNC
+Managing iptables Modules
+Using SCTP in Containers and Virtual Machines
+Creating Configuration Files for New Linux Distributions
+Aligning Disks and Partitions in Virtual Machines
+Uninstalling Virtuozzo Guest Tools from Virtual Machines
+Enabling Legacy VM Debug Mode
+Installing Optional Packages
+Enabling Nested Virtualization in Virtual Machines
+Changing Server-wide Backup Configuration
+Customizing the Message of the Day (MOTD)
+Setting Up RSA Authentication Between Nodes
+Switching Ploop I/O Engines
+Managing Windows Containers
+Troubleshooting
+General Considerations
+Kernel Troubleshooting
+Container Management Issues
+Getting Technical Support
+Command-Line Reference
+Command-Line Reference Introduction
+About Virtuozzo Server
+About Command-Line Reference Guide
+Managing Virtuozzo Server
+System Configuration Files
+System Utilities
+System Updates
+Managing Containers
+Command-Line Utilities
+Container Utilities
+EZ Template Management Utilities
+Supplementary Tools
+Managing Virtual Machines
+Virtual Machine Utilities
+Virtual Disk Management Utilities
+Supported Guest Operating Systems Reference
+Storage Guides
+Storage Administrator's Guide
+Storage System Overview
+Managing Storage
+Monitoring the Performance of Storage Clusters
+Monitoring Storage Nodes
+Viewing Alerts, Audit Log, and Sending E-mail Notifications
+Storage Cluster Export Options
+Storage Administrator's Command Line Guide
+Introduction to Storage Administrator's Command Line Guide
+Setting Up a Storage Cluster
+Configuring Storage Clusters
+Exporting Storage Cluster Data
+Monitoring Storage Clusters
+Managing Cluster Security
+Maximizing Cluster Performance
+Appendices
+Storage User's Guide
+Storage
+Accessing Storage S3 Buckets
+Accessing Storage iSCSI Targets
+Object Storage Orchestration API Reference
+Introduction to Object Storage Orchestration API Reference
+User Management
+Usage Statistics
+Virtuozzo Automator 7.2
+Virtuozzo Automator Release Notes
+Virtuozzo Automator 7.0 Update 2 Hotfix 17 (VA MN 7.0.2-720, VA Agent 7.0.2-432)
+Virtuozzo Automator 7.0 Update 2 Hotfix 16 (VA MN 7.0.2-718, VA Agent 7.0.2-430)
+Virtuozzo Automator 7.0 Update 2 Hotfix 15 (VA MN 7.0.2-680, VA Agent 7.0.2-407)
+Virtuozzo Automator 7.0 Update 2 Hotfix 14 (VA Agent: 7.0.2-402)
+Virtuozzo Automator 7.0 Update 2 Hotfix 13 (VA MN: 7.0.2-674)
+Virtuozzo Automator 7.0 Update 2 Hotfix 12 (VA MN: 7.0.2-670, VA Agent: 7.0.2-398)
+Product update: Virtuozzo Automator 7.0 Update 2 Hotfix 11 (VA MN: 7.0.2-649, VA Agent: 7.0.2-372)
+Product update: Virtuozzo Automator 7.0 Update 2 Hotfix 10 (VA MN: 7.0.2-647, VA Agent: 7.0.2-367)
+Product update: Virtuozzo Automator 7.0 Update 2 Hotfix 9 (VA MN: 7.0.2-645, VA Agent: 7.0.2-364)
+Product update: Virtuozzo Automator 7.0 Update 2 Hotfix 8 (VA MN: 7.0.2-623, VA Agent: 7.0.2-341)
+Product update: Virtuozzo Automator 7.0 Update 2 Hotfix 7 (VA MN: 7.0.2-617, VA Agent: 7.0.2-329)
+Critical product update: Virtuozzo Automator 7.0 Update 2 Hotfix 6 (VA MN: 7.0.2-612, VA Agent: 7.0.2-326)
+Product update: Virtuozzo Automator 7.0 Update 2 Hotfix 5 (VA MN: 7.0.2-597, VA Agent: 7.0.2-320)
+Product update: Virtuozzo Automator 7.0 Update 2 Hotfix 4 (VA MN: 7.0.2-545, VA Agent: 7.0.2-278)
+Product update: Virtuozzo Automator 7.0 Update 2 Hotfix 3 (VA MN: 7.0.2-510, VA Agent: 7.0.2-258)
+Product update: Virtuozzo Automator 7.0 Update 2 Hotfix 2 (VA MN: 7.0.2-403, VA Agent: 7.0.2-189)
+Important product security update: Virtuozzo Automator 6.1 Update 2 Hotfix 5 (VA MN: 6.0-3266, VA Agent: 6.0-3266)
+Product update: Virtuozzo Automator 7.0 Update 2 Hotfix 1 (VA MN: 7.0.2-344, VA Agent: 7.0.2-152)
+Product update: Virtuozzo Automator 7.0 Update 2 (VA MN: 7.0.2-266, VA Agent: 7.0.2-115)
+Product update: Virtuozzo Automator 7 Update 1 Hotfix 2 (7.0.1-740)
+Product update: Virtuozzo Automator 7 Update 1 Hotfix 1
+Product security update: Virtuozzo Automator 6.1 Update 2 Hotfix 4 (VA Agent: 6.0-3264)
+Product update: Virtuozzo Automator 7 Update 1 (VA MN: 7.0.1-728, VA Agent: 7.0.1-430)
+Virtuozzo Automator Readme
+Virtuozzo Automator Overview
+Key Changes in Virtuozzo Automator 7
+Limitations
+Dropped Features
+Installing Virtuozzo Automator
+Virtuozzo Automator Changelog
+Virtuozzo Automator Administrator’s Guide
+Introduction to Virtuozzo Automator
+Installing and Managing Virtuozzo Automator Components
+Upgrading from Virtuozzo Automator 6.1 to Virtuozzo Automator 7
+Getting Started With Virtuozzo Automator
+Organizing Virtuozzo Automator Infrastructure
+Managing Physical Servers
+Managing Virtual Environments
+Managing Virtual Environment Backups
+Managing Resource Library Tools
+Managing Product Licenses
+Managing Virtuozzo Automator Security
+Maintaining Virtuozzo Automator Management Tools
+Managing Virtuozzo Network
+Managing Virtuozzo Containers OS and Application Templates
+Updating Virtuozzo Software
+Advanced Tasks in Virtuozzo Automator
+Troubleshooting with Virtuozzo Automator
+Glossary
+Virtuozzo PowerPanel
+Virtuozzo PowerPanel Release Notes
+Virtuozzo PowerPanel Update 2 Hotfix 1 (7.0.4-77)
+Virtuozzo PowerPanel Update 2 (7.0.4-75)
+[Important] [Security] Virtuozzo PowerPanel Update 1 Hotfix 2 (7.0.4-47)
+Product update: Virtuozzo PowerPanel Update 1 Hotfix 1 (7.0.4-39)
+Product update: Virtuozzo PowerPanel Update 1 (7.0.4-30)
+Product update: Virtuozzo PowerPanel RTM Hotfix 8 (7.0.3-151)
+Product update: Virtuozzo PowerPanel RTM Hotfix 7 (7.0.3-145)
+Product update: Virtuozzo PowerPanel RTM Hotfix 6 (7.0.3-137)
+Product update: Virtuozzo PowerPanel RTM Hotfix 5 (7.0.3-133)
+Product update: Virtuozzo PowerPanel RTM Hotfix 4 (7.0.1-422)
+Important product update: Virtuozzo PowerPanel RTM Hotfix 3 (7.0.1-415)
+Product update: Virtuozzo PowerPanel RTM Hotfix 2 (7.0.1-354)
+Important product security update: Virtuozzo PowerPanel RTM Hotfix 1 (7.0.1-346)
+Virtuozzo PowerPanel Readme
+Virtuozzo PowerPanel Overview
+Key Changes in Virtuozzo PowerPanel
+Virtuozzo PowerPanel Changelog
+Virtuozzo PowerPanel Administrator’s Guide
+About Virtuozzo PowerPanel
+Installing Virtuozzo PowerPanel
+Setting Up User Database
+Performing Administration Tasks
+Technical Appendices
+Virtuozzo PowerPanel User’s Guide
+Introduction to Virtuozzo PowerPanel
+Managing Virtual Environments in Virtuozzo PowerPanel
+Virtuozzo PowerPanel REST API Reference
+Authentication Workflow
+Instances
+Instance Backups
+Instance Tasks
+Resource Alerts
+Hosts
+Services
+Settings
+VzLinux
+Virtuozzo Linux Release Notes
+Virtuozzo Linux 9 Beta
+Virtuozzo Linux 8.5
+Virtuozzo Linux 8.4
+VzLinux 8 Quick Start Guide
+About VzLinux 8
+Installing VzLinux 8
+Updating VzLinux 8
+Converting from CentOS
+Masking VzLinux as CentOS or Redhat Enterprise Linux
+VzLinux 9 Beta Quick Start Guide
+About VzLinux 9
+Installing VzLinux 9
+Updating VzLinux 9
+Archive
+API References
+Virtuozzo 6.0.12
+Virtuozzo Automator 6.1
+Parallels Server Bare Metal 5.0.10
+Virtuozzo Containers for Windows 6.0
+Virtuozzo Containers 4.6 for Windows
+Virtuozzo Containers 4.7 for Linux
+Virtuozzo GPG Keys
+Overview
+Virtuozzo 7, Virtuozzo Automator 7, and Virtuozzo PowerPanel Signing Key
+Virtuozzo Linux 7 Signing Key
+Virtuozzo 6 Signing Key
+Verifying Downloadable Checksums and Images
+Configuring Automatic Memory Management Policies
+Virtuozzo Server can automatically manage VM and container memory. It uses the memory management service VCMMD that does the following:
+Manages kernel same-page merging (KSM) for VMs
+Tunes huge pages transparently
+Balances containers and VMs between NUMA nodes
+Adjusts memory limits and guarantees for containers, VMs, and Virtuozzo Storage services
+All of these optimizations are applied by means of memory management policies. Setting the correct policy may provide performance and density benefits to your Virtuozzo Server installation.
+Two policies are available:
+density
+(default): A universal policy whether memory is overcommitted or not. It provides better density than the
+performance
+policy. It also provides higher performance if memory is overcommitted or the same performance if it is not. This policy does the following:
+Sets VM memory guarantees to 40%, allowing more memory to be overcommitted (see
+Configuring Virtual Machine Memory Guarantees
+). The container memory guarantees remain at 0% (see
+Configuring Container Memory Guarantees
+).
+Binds VMs and containers to server’s NUMA nodes. Rebalances them based on their memory and CPU usage when the difference in loads on the busiest and freest nodes exceeds 50%.
+This policy is set automatically if a license is not installed or has expired.
+performance
+: Best for servers with virtual environments that can fit into NUMA nodes. This policy does the following:
+Sets VM memory guarantees to 80% (see
+Configuring Virtual Machine Memory Guarantees
+). The container memory guarantees remain at 0% (see
+Configuring Container Memory Guarantees
+).
+Binds VMs and containers to server’s NUMA nodes. Rebalances them between NUMA nodes every 5 minutes, based on each node’s free RAM and CPU load as well as each VE’s CPU and RAM usage. Doing so enables the benefits of the NUMA architecture.
+This policy does not allow overcommitting memory.
+You can switch policies on a server as follows:
+It is recommended that you stop all virtual environments on the server or temporarily live-migrate them to another server for all KSM settings to take effect.
+Change the policy and check the result using the following commands:
+# prlsrvctl set --vcmmd-policy density
+# prlsrvctl info | grep "policy"
+Vcmmd policy: density config=density
+console
+Copy
+#
+prlsrvctl
+set
+--vcmmd-policy density
+#
+prlsrvctl info
+|
+grep
+"policy"
+Vcmmd policy: density config=density
+If you stopped the virtual environments or migrated them to another server, start the virtual environments or migrate them back to the server.
+Restarting VCMMD
+In certain situations, you may need to restart the VCMMD daemon. For example:
+When you activate a license after installing Virtuozzo Server or update an expired license.
+To permanently apply custom limits and guarantees for services residing in memory slices. See
+Managing Host Services with VCMMD
+and
+Managing Virtuozzo Storage Services with VCMMD
+.
+If you deploy Virtuozzo Storage on top of Virtuozzo Server and start its services manually without rebooting the server. See
+Managing Virtuozzo Storage Services with VCMMD
+.
+To apply changes after tweaking the VCMMD configuration file. See
+Managing Virtuozzo Storage Services with VCMMD
+.
+If virtual environments are running on the server, do the following:
+Stop all virtual environments on the server or temporarily live-migrate them to another server.
+Restart
+vcmmd
+:
+# systemctl restart vcmmd
+console
+Copy
+#
+systemctl restart vcmmd
+The default
+performance
+policy will be enabled.
+Start the virtual environments or live-migrate them back to the server, depending on what you did in step 1.
+If no virtual environments are running on the server, just restarting the service is enough.
+Optimizing Virtual Machine Memory Usage with Kernel Same-Page Merging
+To optimize memory usage by virtual machines, Virtuozzo Server uses a Linux feature called kernel same-page merging (KSM). The KSM daemon periodically scans memory for pages with identical content and merges those into a single page. That page is marked as copy-on-write (COW). When a virtual machine needs to change that page’s contents, the kernel creates a copy of the page for that VM and changes it.
+KSM enables the server to:
+Avoid swapping
+Run more virtual machines
+Overcommit virtual machine memory
+Speed up RAM and hence certain applications and guest operating systems
+In Virtuozzo Server 7, pages are not merged by default. In general, merging starts when the amount of free RAM drops below 20% and stops when free RAM goes above this threshold again. It works differenly, however, depending on the policy:
+With the
+density
+policy enabled, merging works as described on server’s entire RAM, disregarding NUMA nodes.
+With the
+performance
+policy enabled, pages are merged independently within each NUMA node. This slows KSM by as many times as there are NUMA nodes on the server (e.g., by four times if there are four NUMA nodes). Unlike
+density
+, however, pages are unmerged as soon as they can fit into RAM again, leaving 20% of it free. This is done to avoid COW operations and increase server performance.
+KSM is enabled by default. If you need to disable it for some reason, set
+KSM
+to
+false
+in
+/etc/vz/vcmmd.conf
+. Add the parameter if needed.
+"LoadManager": {
+"Controllers": {
+"KSM": false,
+<...>
+},
+vcmmd.conf
+Copy
+"LoadManager"
+:
+{
+"Controllers"
+:
+{
+"KSM"
+:
+false
+,
+<
+...
+>
+},
+Restart
+vcmmd
+to apply changes. See
+Restarting VCMMD
+.
+Managing Host Services with VCMMD
+You can set memory limits and guarantees managed by
+vcmmd
+for host services. The daemon will take them into account when allocating resources for virtual environments.
+For example, to have a service named
+service
+managed by
+vcmmd
+, do as follows:
+Place the service processes in
+/sys/fs/cgroup/memory/service.slice
+directory.
+Register
+service.slice
+in
+vcmmd
+, specifying the desired guarantee and limit in bytes (you can also use
+K
+for kibibytes,
+M
+for mebibytes, or
+G
+for gibibytes). For example:
+# vcmmdctl register SRVC service.slice --guarantee 100000000 --limit 100000000 --swap 100000
+console
+Copy
+#
+vcmmdctl register SRVC service.slice --guarantee
+100000000
+--limit
+100000000
+--swap
+100000
+These settings will last until a server reboot. A way to set permanent limits is provided further in this section.
+Activate the service:
+# vcmmdctl activate service.slice
+console
+Copy
+#
+vcmmdctl activate service.slice
+List memory slices to check that the service is managed with
+vcmmd
+. For example:
+# vcmmdctl list
+name                                     type  active  guarantee     limit    swap
+<...>
+service.slice                            SRVC     yes      97656     97656      97
+console
+Copy
+#
+vcmmdctl list
+name                                     type  active  guarantee     limit    swap
+<...>
+service.slice                            SRVC     yes      97656     97656      97
+This command outputs values in kibibytes.
+You can also temporarily change the service memory parameters at runtime using the
+vcmmdctl update
+command.
+For example, to change the
+service.slice
+parameters, run:
+# vcmmdctl update service.slice --guarantee 200000000 --limit 200000000
+console
+Copy
+#
+vcmmdctl update service.slice --guarantee
+200000000
+--limit
+200000000
+List memory slices to check that the parameters have been applied. For example:
+# vcmmdctl list
+name                                     type  active  guarantee     limit    swap
+<...>
+service.slice                            SRVC     yes     195312    195312     max
+console
+Copy
+#
+vcmmdctl list
+name                                     type  active  guarantee     limit    swap
+<...>
+service.slice                            SRVC     yes     195312    195312     max
+To unregister a service from
+vcmmd
+at runtime, use the
+vcmmdctl unregister
+command.
+Guarantees and limits set using the instructions above will be removed on host reboot. You can, however, set permanent limits and guarantees for services in
+system
+and
+user
+memory slices. For example, to make sure that you can still access the host via SSH if it becomes heavily overcommitted. Do as follows:
+If needed, dump the current values to the VCMMD configuration file:
+# vcmmdctl config -f > /etc/vz/vcmmd.conf
+console
+Copy
+#
+vcmmdctl config -f > /etc/vz/vcmmd.conf
+Specify the minimum and maximum values in bytes in
+/etc/vz/vcmmd.conf
+(
+-1
+stands for unlimited memory). For example:
+{
+"VStorage": {
+<...>
+},
+"System": {
+"Path": "system.slice",
+"Limit": {
+"Max": -1,
+"Min": 0,
+"Share": 0.7
+},
+"Guarantee": {
+"Max": 1073741824,
+"Min": 536870912,
+"Share": 0.25
+},
+"Swap": {
+"Max": 0,
+"Min": 0,
+"Share": 0
+}
+},
+"User": {
+"Path": "user.slice",
+"Limit": {
+"Max": -1,
+"Min": 0,
+"Share": 0.7
+},
+"Guarantee": {
+"Max": 536870912,
+"Min": 268435456,
+"Share": 0.25
+},
+"Swap": {
+"Max": 0,
+"Min": 0,
+"Share": 0
+}
+}
+}
+vcmmd.conf
+Copy
+{
+"VStorage"
+:
+{
+<
+...
+>
+},
+"System"
+:
+{
+"Path"
+:
+"system.slice"
+,
+"Limit"
+:
+{
+"Max"
+:
+-
+1
+,
+"Min"
+:
+0
+,
+"Share"
+:
+0.7
+},
+"Guarantee"
+:
+{
+"Max"
+:
+1073741824
+,
+"Min"
+:
+536870912
+,
+"Share"
+:
+0.25
+},
+"Swap"
+:
+{
+"Max"
+:
+0
+,
+"Min"
+:
+0
+,
+"Share"
+:
+0
+}
+},
+"User"
+:
+{
+"Path"
+:
+"user.slice"
+,
+"Limit"
+:
+{
+"Max"
+:
+-
+1
+,
+"Min"
+:
+0
+,
+"Share"
+:
+0.7
+},
+"Guarantee"
+:
+{
+"Max"
+:
+536870912
+,
+"Min"
+:
+268435456
+,
+"Share"
+:
+0.25
+},
+"Swap"
+:
+{
+"Max"
+:
+0
+,
+"Min"
+:
+0
+,
+"Share"
+:
+0
+}
+}
+}
+The file
+/etc/vz/vstorage-limits.conf
+is deprecated and will be dropped in the coming releases.
+Restart
+vcmmd
+to apply changes. See
+Restarting VCMMD
+.
+Check that the parameters were applied. The actual guarantees and limits are calculated based on the minimum and maximum values specified in
+/etc/vz/vcmmd.conf
+.
+# vcmmdctl list
+name                                   type active guarantee     limit      swap
+system.slice                           SRVC    yes   1048576   5605796         0
+user.slice                             SRVC    yes    524288   5605796         0
+<...>
+console
+Copy
+#
+vcmmdctl list
+name                                   type active guarantee     limit      swap
+system.slice                           SRVC    yes   1048576   5605796         0
+user.slice                             SRVC    yes    524288   5605796         0
+<...>
+This command outputs values in kibibytes.
+Adjusting the Page Cache Limit for user.slice
+In addition to the memory limits and guarantees for host services, you can set the overall page cache limit for
+user.slice
+. If the node’s file system is actively used, doing so may increase read/write performance at the expense of virtual environments’ RAM speed. The caveat is that the optimal value has to be determined experimentally.
+By default, the
+user.slice
+page cache limit is set to whichever value is smaller: 10% of RAM or 10 GB.
+To set a different limit, change the
+UserCacheLimitTotal
+parameter in
+/etc/vz/vcmmd.conf
+. It will adjust the
+/sys/fs/cgroup/memory/user.slice/memory.cache.limit_in_bytes
+value.
+Do the following:
+Dump the current values to the VCMMD configuration file:
+# vcmmdctl config -f > /etc/vz/vcmmd.conf
+console
+Copy
+#
+vcmmdctl config -f > /etc/vz/vcmmd.conf
+Add
+UserCacheLimitTotal
+to the
+LoadManager
+section. For example, to set it to 20 GiB, in bytes:
+"LoadManager": {
+<...>
+"UserCacheLimitTotal": 21474836480
+},
+vcmmd.conf
+Copy
+"LoadManager"
+:
+{
+<
+...
+>
+"UserCacheLimitTotal"
+:
+21474836480
+},
+Restart
+vcmmd
+to apply changes. See
+Restarting VCMMD
+.
+Managing Virtuozzo Storage Services with VCMMD
+On servers running Virtuozzo Storage,
+vstorage.slice/vstorage-services.slice
+is automatically created in the memory cgroup on server start.
+If, however, you manually deployed Virtuozzo Storage on top of Virtuozzo Server and started the
+vstorage*
+services without rebooting the server, restart
+vcmmd
+to create this memory slice. Consult
+Restarting VCMMD
+.
+List memory slices to check that Virtuozzo Storage services are managed by VCMMD. For example:
+# vcmmdctl list
+name                                     type  active  guarantee     limit    swap
+<...>
+vstorage.slice/vstorage-services.slice   SRVC     yes    4194304 103854973       0
+console
+Copy
+#
+vcmmdctl list
+name                                     type  active  guarantee     limit    swap
+<...>
+vstorage.slice/vstorage-services.slice   SRVC     yes    4194304 103854973       0
+This command outputs values in kibibytes.
+You can temporarily change memory limits and guarantees for Virtuozzo Storage services at runtime using the
+vcmmdctl update
+command. For example:
+# vcmmdctl update vstorage.slice/vstorage-services.slice --guarantee 100000000 --limit 100000000
+console
+Copy
+#
+vcmmdctl update vstorage.slice/vstorage-services.slice --guarantee
+100000000
+--limit
+100000000
+The parameters will be reset to the default values on the next
+vcmmd
+restart or node reboot.
+To configure limits and guarantees for Virtuozzo Storage services permanently, do as follows:
+If needed, dump the current values to the VCMMD configuration file:
+# vcmmdctl config -f > /etc/vz/vcmmd.conf
+console
+Copy
+#
+vcmmdctl config -f > /etc/vz/vcmmd.conf
+Specify the values in bytes in
+/etc/vz/vcmmd.conf
+(
+-1
+stands for unlimited memory). For example:
+{
+"VStorage": {
+"Path": "vstorage.slice/vstorage-services.slice",
+"Limit": {
+"Max": -1,
+"Min": 0,
+"Share": 0.7
+},
+"Guarantee": {
+"Max": 1073741824,
+"Min": 536870912,
+"Share": 0.25
+},
+"Swap": {
+"Max": 0,
+"Min": 0,
+"Share": 0
+}
+},
+"System": {
+<...>
+},
+"User": {
+<...>
+}
+}
+vcmmd.conf
+Copy
+{
+"VStorage"
+:
+{
+"Path"
+:
+"vstorage.slice/vstorage-services.slice"
+,
+"Limit"
+:
+{
+"Max"
+:
+-
+1
+,
+"Min"
+:
+0
+,
+"Share"
+:
+0.7
+},
+"Guarantee"
+:
+{
+"Max"
+:
+1073741824
+,
+"Min"
+:
+536870912
+,
+"Share"
+:
+0.25
+},
+"Swap"
+:
+{
+"Max"
+:
+0
+,
+"Min"
+:
+0
+,
+"Share"
+:
+0
+}
+},
+"System"
+:
+{
+<
+...
+>
+},
+"User"
+:
+{
+<
+...
+>
+}
+}
+Restart
+vcmmd
+to apply changes. See
+Restarting VCMMD
+.
+List memory slices to check that the parameters were applied. The actual guarantees and limits are calculated based on the minimum and maximum values specified in
+/etc/vz/vcmmd.conf
+.
+# vcmmdctl list
+name                                   type active guarantee     limit      swap
+<...>
+vstorage.slice/vstorage-services.slice   SRVC    yes   1048576   5605796         0
+console
+Copy
+#
+vcmmdctl list
+name                                   type active guarantee     limit      swap
+<...>
+vstorage.slice/vstorage-services.slice   SRVC    yes   1048576   5605796         0
+This command outputs values in kibibytes.
+If you use large CS journals, you may also attempt to improve storage write performance by tweaking the VCMMD configuration.
+Initially, storage services can use two thirds of host’s memory. As soon as you create a virtual environment, the memory available to storage services becomes limited to 512MB per CS, which may throttle their performance. You can, however, let these services use more of host’s RAM by adjusting the
+StorageCacheLimitTotal
+value. In general, set it to at least 4 GB per CS with a journal.
+For example, if you have 10 CSes with journals, set the parameter to 40 GiB by adding it to the
+LoadManager
+section of
+/etc/vz/vcmmd.conf
+:
+"LoadManager": {
+"Controllers": {
+<...>
+"StorageCacheLimitTotal": 42949672960,
+<...>
+},
+<...>
+},
+vcmmd.conf
+Copy
+"LoadManager"
+:
+{
+"Controllers"
+:
+{
+<
+...
+>
+"StorageCacheLimitTotal"
+:
+42949672960
+,
+<
+...
+>
+},
+<
+...
+>
+},
+Restart
+vcmmd
+to apply changes. See
+Restarting VCMMD
+.
+Check that the changes were applied:
+# vcmmdctl config | grep StorageCacheLimitTotal
+"StorageCacheLimitTotal": 42949672960,
+console
+Copy
+#
+vcmmdctl config
+|
+grep StorageCacheLimitTotal
+"StorageCacheLimitTotal": 42949672960,
+Other parameters that you may see in the
+Controllers
+section of
+/etc/vz/vcmmd.conf
+include:
+NUMA
+, which switches balancing of virtual environments between NUMA nodes. It is only used when the
+performance
+policy is enabled.
+StoragePolicy
+, which is enabled if the node is in a Virtuozzo Storage cluster. It adjusts swappiness, manages memory limits for Virtuozzo Storage services mentioned above, and protects Virtuozzo Storage services from the OOM killer.
+Both of these parameters are set automatically and need not be tweaked.
+Products
+Infrastructure System (V/IS)
+V/Storage
+Application Management (V/AM)
+V/Server
+V/Cloud
+Solutions
+VMware Alternative
+Platform as a Service
+Kubernetes Orchestration
+Database Management
+High-Performance Storage
+Multi-Cloud Platform
+Partners
+PaaS Providers
+IaaS Providers
+Technology Partners
+Resellers
+Distributors
+Become a Partner
+Support
+Product Support
+Support Plans
+Professional Services
+Product Updates
+Videos
+Company
+About
+Leadership
+Case Studies
+Blog
+Events
+Contact
+© Virtuozzo.
+All rights reserved. |
+Privacy & Legal
+×

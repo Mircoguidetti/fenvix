@@ -1,0 +1,50 @@
+URL: https://codiceateco.it/categoria/magazzinaggio-e-deposito-refrigerato
+Scaricata: 2026-12-13 19:58 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Codici ATECO • Categoria magazzinaggio e deposito refrigerato
+Codice
+Ateco
+.it
+Ricerca guidata
+Cos'è il codice ateco
+Regime Forfettario 2025
+H
+TRASPORTO E MAGAZZINAGGIO
+52
+Magazzinaggio, deposito e attività di supporto ai trasporti
+52.1
+Magazzinaggio e deposito
+52.10
+MAGAZZINAGGIO E DEPOSITO
+Classificazione ATECO 2025
+denominazione ateco:
+Magazzinaggio e deposito refrigerato
+codice ateco:
+52.10.20
+Descrizione:
+INCLUSIONI
+- gestione di magazzini frigoriferi (celle frigorifere)
+INCLUSIONI
+AGGIUNTIVE
+- attività di surgelazione connesse a operazioni di stoccaggio e magazzinaggio
+Soglia per il Regime Forfettario:
+Possono accedere al
+Regime Forfettario
+con aliquota al 15% le attività che non superano la soglia di ricavi annuale pari a
+85000€
+Categoria di rischio
+La categoria di rischio viene utilizzata per la valutazione degli adempimenti obbligatori nell’ambito della sicurezza del lavoro. La sottocategoria "Magazzinaggio e deposito refrigerato" è classificata a
+RISCHIO MEDIO
+Quali sono gli obblighi per la sicurezza sul lavoro
+Scopri l’
+elenco completo dei corsi e degli adempimenti sicurezza obbligatori
+per il tuo codice ateco.
+Verificalo in un minuto con lo
+strumento gratuito
+di
+impresa8108.it
+VERIFICA OBBLIGHI SICUREZZA
+© CODICEATECO.IT - 2026 •
+staff@codiceateco.it •
+Privacy

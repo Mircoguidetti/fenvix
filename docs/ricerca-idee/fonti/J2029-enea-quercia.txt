@@ -1,0 +1,4 @@
+URL: https://www2.enea.it/it/seguici/events/rds_risparmioelettrico_8lug15/Quercia_08lug15.pdf
+Scaricata: 2026-12-13 19:54 UTC
+HTTP: 000 curl: (56) CONNECT tunnel failed, response 502
+---

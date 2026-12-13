@@ -1,0 +1,9 @@
+URL: https://openresearch.lsbu.ac.uk/download/88723f0bd36192e43f9d38a89ccbcb974cd0d271195eada9a8e36a38eaaea8b7/2684045/ENB_4676%20%2Bcomments.pdf
+Scaricata: 2026-12-13 19:53 UTC
+HTTP: 000 curl: (60) SSL certificate problem: unable to get local issuer certificate
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
+---

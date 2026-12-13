@@ -1,0 +1,32 @@
+ANNO 2028, budget 1430 M EUR, tetto consumi 122.56 TWh
+massimo teorico se tutti i consumi del tetto ricevessero l'aiuto pieno:
+  prezzo  115.90:   3.55 mld EUR  -> il budget copre il  40.3%
+  prezzo  180.00:   5.52 mld EUR  -> il budget copre il  25.9%
+  prezzo  230.82:   7.07 mld EUR  -> il budget copre il  20.2%
+
+aiuto per MWh effettivo (EUR/MWh), prezzo 230,82, per quota PMI x adesione:
+  quota PMI 0.5 adesione 0.2: consumo richiedente   12.3 TWh ->  57.70 EUR/MWh (max legge 57.70)
+  quota PMI 0.5 adesione 0.5: consumo richiedente   30.6 TWh ->  45.74 EUR/MWh (max legge 57.70)
+  quota PMI 0.5 adesione 1.0: consumo richiedente   61.3 TWh ->  22.87 EUR/MWh (max legge 57.70)
+  quota PMI 0.7 adesione 0.2: consumo richiedente   17.2 TWh ->  57.70 EUR/MWh (max legge 57.70)
+  quota PMI 0.7 adesione 0.5: consumo richiedente   42.9 TWh ->  32.67 EUR/MWh (max legge 57.70)
+  quota PMI 0.7 adesione 1.0: consumo richiedente   85.8 TWh ->  16.33 EUR/MWh (max legge 57.70)
+  quota PMI 1.0 adesione 0.2: consumo richiedente   24.5 TWh ->  57.17 EUR/MWh (max legge 57.70)
+  quota PMI 1.0 adesione 0.5: consumo richiedente   61.3 TWh ->  22.87 EUR/MWh (max legge 57.70)
+  quota PMI 1.0 adesione 1.0: consumo richiedente  122.6 TWh ->  11.43 EUR/MWh (max legge 57.70)
+
+cliente tipo, scenario centrale (quota PMI 0.7, adesione 0.5, prezzo 230,82):
+  micro 10 MWh      : aiuto       327 EUR/anno; fee 6%      20; fee 10%      33
+  piccola 50 MWh    : aiuto      1633 EUR/anno; fee 6%      98; fee 10%     163
+  piccola 200 MWh   : aiuto      6534 EUR/anno; fee 6%     392; fee 10%     653
+  media 1000 MWh    : aiuto     32670 EUR/anno; fee 6%    1960; fee 10%    3267
+
+cliente tipo, scenario favorevole (quota PMI 0.5, adesione 0.2 -> poca concorrenza sul budget):
+  micro 10 MWh      : aiuto       577 EUR/anno; fee 10%      58
+  piccola 50 MWh    : aiuto      2885 EUR/anno; fee 10%     289
+  piccola 200 MWh   : aiuto     11541 EUR/anno; fee 10%    1154
+  media 1000 MWh    : aiuto     57705 EUR/anno; fee 10%    5770
+
+monte aiuti 2027-2030 al netto gestione: 3.46 mld EUR; monte fee se TUTTO passasse da intermediari:
+  fee 6%: 208 M EUR in 4 anni
+  fee 10%: 346 M EUR in 4 anni

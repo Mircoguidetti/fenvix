@@ -72,3 +72,14 @@ Schede in `temi/I1-*.md` ... `temi/I5-*.md`. Non ancora passate da gstack né da
 | I3 | migliorare gli agenti vocali a percentuale | **cade** (decisione a Mirko) | Vapi Agent Loop, Retell Conductor e altri fanno lo stesso ciclo come funzione inclusa; costa quasi zero; i clienti rifiutano il pagamento a risultato (Decagon) |
 | I4 | bolletta Datadog a percentuale | regge con condizioni (debole) | Datadog e Grafana regalano le leve; Tero (stessa idea) comprata da Cribl; resta il taglio d'uso prima del rinnovo, che Redress (25% a successo) lascia fuori |
 | I5 | VEX/CVE del kernel per il CRA | regge con condizioni | Exein, ONEKEY, Cybellum hanno soldi veri; il VEX non è obbligatorio; un ingegnere ha fatto 481 CVE con Claude per 192 $ (si rifà in casa) |
+
+## Giro 5 (13/12, 20:50-21:05 ora italiana)
+
+Schede in `temi/J1-*.md` ... `temi/J5-*.md`. Non ancora passate da gstack né dal revisore esterno.
+| # | Candidato | Verdetto del ricercatore | Perché (in breve; prove nella scheda) |
+|---|---|---|---|
+| J1 | memoria a livelli DRAM+NVMe per KVM/Proxmox | regge con condizioni | VMware lo vende, AMD ha comprato MEXT; su Proxmox/KVM manca per un motivo tecnico (migrazione live); contro: kernel gratis (zswap, DAMON), OpenShift wasp-agent, NVMe rincarato 6,5x; risparmio ~15.700 $ per host da 1 TB |
+| J2 | magazzini frigoriferi in Italia | solo spostamento: **cade**; prodotto completo: regge con condizioni | spostamento puro vale ~2% della bolletta (8 mila €/anno); efficienza+picchi+flessibilità 30-95 mila €/sito; mercato italiano piccolo (2-13 M€/anno di nostra quota) |
+| J3 | rimborsi dazi USA | **cade** (decisione a Mirko) | CAPE è un CSV che l'importatore carica da solo; preparare drawback/rimborsi è riservato ai broker con licenza (19 CFR 111.1, CBP HQ H350722 del 2026 su uno strumento AI); Caspian, Flexport, Trava, Pax già lo fanno |
+| J4 | aiuti energia PMI italiane | micro imprese: **cade** sui numeri; PMI 50-1.000 MWh: regge con condizioni | art. 83 non ancora legge; micro da 10 MWh riceve ~327 €/anno; rischio sconto automatico in bolletta |
+| J5 | Fenvix contro ScaleOps | regge con condizioni (debole) | i clienti che ScaleOps non serve (piattaforme fuori da Kubernetes) se lo fanno in casa; Nitro non recuperabile da nessuno; spazio: attese corte del modello dentro il turno (15-26% del tempo acceso) |

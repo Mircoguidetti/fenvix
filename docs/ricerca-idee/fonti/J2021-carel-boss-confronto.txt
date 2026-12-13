@@ -1,0 +1,68 @@
+URL: https://www.carel.com/documents/10191/0/tabella+comparativa+boss+e+bossmini_ITA/3f538895-c4ad-4c28-8c85-23c4cec319c0
+Scaricata: 2026-12-13 19:54 UTC
+HTTP: 200 application/pdf 
+---
+Funzionalità
+                                                                                   boss                             boss-mini                       boss-micro
+                               Funzionalità
+                                                                                (BMHS*****0)                      (BMEST*****0)                    (BMBS*****0)
+
+
+
+
+Hardware
+Connettività integrata Wi-Fi verso dispositivi mobile                                 SI                                    SI (in funzione del modello)
+Uscita video                                                                    VGA/Display Port          micro HDMI (in funzione del                     NO
+                                                                                                                    modello)
+Doppia porta Ethernet (separazione connessioni LAN / Internet)                                                       SI
+Espansione integrata di memoria backup                                                SI (uSD)             SI già inserita nei modelli                 SI (uSD)
+                                                                                                                   BMEST**LE0
+Porte RS485 embedded                                                              2 optoisolate               1 Optoisolata 1 non                1 Optoisolata 1 non
+                                                                                                                   Optoisolata                       Optoisolata
+Ingresso digitale integrato                                                               SI                            NO                                 SI
+Tasto reset / indirizzo IP temporaneo                                                    NO                              SI                                SI
+Uscite digitali integrate                                                  3 relè contatto in scambio     3 uscite alimentate 24 Vdc             2 uscite alimentate
+                                                                                     N.A./N.C.                                                          24 Vdc
+Porte USB host                                                                6 (2 frontali e 4 retro)                   1                                 1
+LED di stato                                                                 8 frontali (status e I/O)          2 frontali (status)             8 frontali (status, I/0,
+                                                                                                                                                    segnale radio)
+Possibilità connessione periferiche esterne USB                                                        SI                                       NO (non necessario)
+Tensione di alimentazione                                                100-240 V~ 50-60Hzv (ingresso               24 Vdc                           24 Vac/Vdc
+                                                                             modulo alimentatore)
+Software
+Tempo minimo campionamento variabili                                                  5 sec                               30 sec                         30 sec
+Massimo numero di dispositivi e variabili loggabili                                 300/3500                              50/500                         30/300
+Responsività di tutte le pagine                                                                                           SI
+Personalizzazione grafica tecnologia HTML5/SVG                                                               SI (con ausilio tool c.web)
+Connessione Web con protocollo criptato (HTTPS)                                                                           SI
+Integrazione dispositivi terze parti                                                                    SI (con ausilio tool device creator)
+Protocollo Modbus TCP/IP - RTU client                                                                                     SI
+Invio notifiche                                                                                                 Email, SMS, Telegram
+Report manuali e/o automatici in formato CSV e PDF                                                                        SI
+Gestione attività schedulate                                                                                             SI
+Lingue a disposizione                                                      Italiano, Inglese, Tedesco, Francese, Spagnolo, Portoghese, Russo, Turco, Cinese, Polacco,
+                                                                                          Danese, Svedese, Giapponese, Ungherese, Olandese, Koreano
+Massimo numero di funzioni extra abilitabili (plug-in)                                   20                               4                              3
+
+Funzioni extra abilitabili (plug-in)
+Sincronizzazione dati con Carel RED optimise
+Protocolli di campo e BMS: BACnet client (MSTP e TCP/IP), BACnet server (TCP/IP), Modbus RTU server, Modbus RTU TCP/IP server, SNMP Manager, SMNP Agent
+Protocolli Cloud: MQTT , Microsoft Azure agent, XML server, XML push
+Sviluppo logica personalizzata da parte del cliente
+Dispositivi logici / variabili calcolate
+Indice di performance
+Controllo e gestione consumi
+Ottimizzazione pressione aspirazione
+Controllo parametri
+Ripartenza sicura centrale frigo
+Propagazione punto di rugiada
+Ottimizzazione free-cooling unità HVAC
+Ottimizzazione accensione/spegnimento unità condizionamento
+Gestione ottimizzata accensione e spegnimento sistema di illuminazione in base alla luce esterna
+Ottimizzazione della gestione della potenza delle unità
+
+
+
+
+                                                                                                                                                        versione del 09.2024
+

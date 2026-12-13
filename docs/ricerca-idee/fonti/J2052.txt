@@ -1,0 +1,4 @@
+URL: https://webapps.emerson.com/Dixell/Content/Pages/AdvertisingMaterials/Leaflets/XWEB_EVO-1_1-GB.pdf
+Scaricata: 2026-12-13 19:59 UTC
+HTTP: 000 curl: (56) CONNECT tunnel failed, response 502
+---

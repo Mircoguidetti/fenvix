@@ -1,0 +1,216 @@
+Netto all'ora = perdita GPU - risparmio RAM (positivo = il recupero COSTA di piu' di quanto fa risparmiare)
+
+r=256 2GiB RAM Modal   GPU Hyperbolic 3.99 | GPU   287.3 $/h, RAM sandbox   12.3 $/h ( 4.1%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +37.0..  +40.7 $/h   B   +37.5..  +41.8 $/h
+    tipo ScaleOps DABStep                netto A   +28.4..  +32.0 $/h   B   +28.8..  +32.9 $/h
+    segnali (Ambar) SWE                  netto A    +6.8..  +10.5 $/h   B    +7.0..  +10.9 $/h
+    segnali (Ambar) DABStep              netto A    +0.5..   +4.2 $/h   B    +0.6..   +4.4 $/h
+    ideale                               netto A    -9.0..   -5.3 $/h   B    -9.0..   -5.3 $/h
+r=256 2GiB RAM Modal   GPU Modal 4.99      | GPU   359.3 $/h, RAM sandbox   12.3 $/h ( 3.3%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +48.5..  +52.2 $/h   B   +49.1..  +53.3 $/h
+    tipo ScaleOps DABStep                netto A   +37.7..  +41.4 $/h   B   +38.2..  +42.3 $/h
+    segnali (Ambar) SWE                  netto A   +10.8..  +14.4 $/h   B   +11.0..  +14.8 $/h
+    segnali (Ambar) DABStep              netto A    +2.9..   +6.5 $/h   B    +3.0..   +6.8 $/h
+    ideale                               netto A    -9.0..   -5.3 $/h   B    -9.0..   -5.3 $/h
+r=256 2GiB RAM Modal   GPU AWS p5en 7.91   | GPU   569.5 $/h, RAM sandbox   12.3 $/h ( 2.1%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +82.2..  +85.8 $/h   B   +82.7..  +86.9 $/h
+    tipo ScaleOps DABStep                netto A   +65.1..  +68.7 $/h   B   +65.5..  +69.6 $/h
+    segnali (Ambar) SWE                  netto A   +22.4..  +26.0 $/h   B   +22.5..  +26.4 $/h
+    segnali (Ambar) DABStep              netto A    +9.8..  +13.5 $/h   B    +9.9..  +13.7 $/h
+    ideale                               netto A    -9.0..   -5.3 $/h   B    -9.0..   -5.3 $/h
+r=256 2GiB RAM Modal   GPU Google 10.85    | GPU   781.2 $/h, RAM sandbox   12.3 $/h ( 1.5%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A  +116.0.. +119.7 $/h   B  +116.6.. +120.8 $/h
+    tipo ScaleOps DABStep                netto A   +92.6..  +96.2 $/h   B   +93.0..  +97.2 $/h
+    segnali (Ambar) SWE                  netto A   +34.0..  +37.7 $/h   B   +34.2..  +38.0 $/h
+    segnali (Ambar) DABStep              netto A   +16.8..  +20.5 $/h   B   +16.9..  +20.7 $/h
+    ideale                               netto A    -9.0..   -5.3 $/h   B    -9.0..   -5.3 $/h
+r=256 2GiB RAM Fargate GPU Hyperbolic 3.99 | GPU   287.3 $/h, RAM sandbox    2.3 $/h ( 0.8%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +44.3..  +45.0 $/h   B   +44.4..  +45.2 $/h
+    tipo ScaleOps DABStep                netto A   +35.7..  +36.4 $/h   B   +35.8..  +36.5 $/h
+    segnali (Ambar) SWE                  netto A   +14.1..  +14.8 $/h   B   +14.2..  +14.9 $/h
+    segnali (Ambar) DABStep              netto A    +7.8..   +8.5 $/h   B    +7.8..   +8.5 $/h
+    ideale                               netto A    -1.7..   -1.0 $/h   B    -1.7..   -1.0 $/h
+r=256 2GiB RAM Fargate GPU Modal 4.99      | GPU   359.3 $/h, RAM sandbox    2.3 $/h ( 0.6%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +55.8..  +56.5 $/h   B   +55.9..  +56.7 $/h
+    tipo ScaleOps DABStep                netto A   +45.0..  +45.7 $/h   B   +45.1..  +45.9 $/h
+    segnali (Ambar) SWE                  netto A   +18.1..  +18.8 $/h   B   +18.1..  +18.8 $/h
+    segnali (Ambar) DABStep              netto A   +10.2..  +10.9 $/h   B   +10.2..  +10.9 $/h
+    ideale                               netto A    -1.7..   -1.0 $/h   B    -1.7..   -1.0 $/h
+r=256 2GiB RAM Fargate GPU AWS p5en 7.91   | GPU   569.5 $/h, RAM sandbox    2.3 $/h ( 0.4%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +89.5..  +90.1 $/h   B   +89.6..  +90.3 $/h
+    tipo ScaleOps DABStep                netto A   +72.4..  +73.1 $/h   B   +72.5..  +73.2 $/h
+    segnali (Ambar) SWE                  netto A   +29.7..  +30.3 $/h   B   +29.7..  +30.4 $/h
+    segnali (Ambar) DABStep              netto A   +17.1..  +17.8 $/h   B   +17.2..  +17.9 $/h
+    ideale                               netto A    -1.7..   -1.0 $/h   B    -1.7..   -1.0 $/h
+r=256 2GiB RAM Fargate GPU Google 10.85    | GPU   781.2 $/h, RAM sandbox    2.3 $/h ( 0.3%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A  +123.3.. +124.0 $/h   B  +123.4.. +124.2 $/h
+    tipo ScaleOps DABStep                netto A   +99.9.. +100.6 $/h   B  +100.0.. +100.7 $/h
+    segnali (Ambar) SWE                  netto A   +41.3..  +42.0 $/h   B   +41.3..  +42.1 $/h
+    segnali (Ambar) DABStep              netto A   +24.1..  +24.8 $/h   B   +24.1..  +24.8 $/h
+    ideale                               netto A    -1.7..   -1.0 $/h   B    -1.7..   -1.0 $/h
+r=256 4GiB RAM Modal   GPU Hyperbolic 3.99 | GPU   287.3 $/h, RAM sandbox   24.6 $/h ( 7.9%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +28.0..  +35.3 $/h   B   +29.1..  +37.6 $/h
+    tipo ScaleOps DABStep                netto A   +19.4..  +26.7 $/h   B   +20.3..  +28.5 $/h
+    segnali (Ambar) SWE                  netto A    -2.1..   +5.2 $/h   B    -1.8..   +5.9 $/h
+    segnali (Ambar) DABStep              netto A    -8.4..   -1.1 $/h   B    -8.2..   -0.7 $/h
+    ideale                               netto A   -17.9..  -10.6 $/h   B   -17.9..  -10.6 $/h
+r=256 4GiB RAM Modal   GPU Modal 4.99      | GPU   359.3 $/h, RAM sandbox   24.6 $/h ( 6.4%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +39.6..  +46.9 $/h   B   +40.6..  +49.1 $/h
+    tipo ScaleOps DABStep                netto A   +28.8..  +36.1 $/h   B   +29.6..  +37.9 $/h
+    segnali (Ambar) SWE                  netto A    +1.8..   +9.1 $/h   B    +2.2..   +9.9 $/h
+    segnali (Ambar) DABStep              netto A    -6.1..   +1.2 $/h   B    -5.8..   +1.7 $/h
+    ideale                               netto A   -17.9..  -10.6 $/h   B   -17.9..  -10.6 $/h
+r=256 4GiB RAM Modal   GPU AWS p5en 7.91   | GPU   569.5 $/h, RAM sandbox   24.6 $/h ( 4.1%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +73.2..  +80.5 $/h   B   +74.3..  +82.7 $/h
+    tipo ScaleOps DABStep                netto A   +56.1..  +63.4 $/h   B   +57.0..  +65.2 $/h
+    segnali (Ambar) SWE                  netto A   +13.4..  +20.7 $/h   B   +13.8..  +21.5 $/h
+    segnali (Ambar) DABStep              netto A    +0.9..   +8.2 $/h   B    +1.1..   +8.6 $/h
+    ideale                               netto A   -17.9..  -10.6 $/h   B   -17.9..  -10.6 $/h
+r=256 4GiB RAM Modal   GPU Google 10.85    | GPU   781.2 $/h, RAM sandbox   24.6 $/h ( 3.1%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A  +107.1.. +114.4 $/h   B  +108.1.. +116.6 $/h
+    tipo ScaleOps DABStep                netto A   +83.6..  +90.9 $/h   B   +84.5..  +92.7 $/h
+    segnali (Ambar) SWE                  netto A   +25.0..  +32.3 $/h   B   +25.4..  +33.1 $/h
+    segnali (Ambar) DABStep              netto A    +7.9..  +15.2 $/h   B    +8.1..  +15.6 $/h
+    ideale                               netto A   -17.9..  -10.6 $/h   B   -17.9..  -10.6 $/h
+r=256 4GiB RAM Fargate GPU Hyperbolic 3.99 | GPU   287.3 $/h, RAM sandbox    4.6 $/h ( 1.6%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +42.6..  +44.0 $/h   B   +42.8..  +44.4 $/h
+    tipo ScaleOps DABStep                netto A   +34.0..  +35.4 $/h   B   +34.2..  +35.7 $/h
+    segnali (Ambar) SWE                  netto A   +12.5..  +13.8 $/h   B   +12.5..  +14.0 $/h
+    segnali (Ambar) DABStep              netto A    +6.2..   +7.5 $/h   B    +6.2..   +7.6 $/h
+    ideale                               netto A    -3.3..   -2.0 $/h   B    -3.3..   -2.0 $/h
+r=256 4GiB RAM Fargate GPU Modal 4.99      | GPU   359.3 $/h, RAM sandbox    4.6 $/h ( 1.3%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +54.2..  +55.5 $/h   B   +54.4..  +55.9 $/h
+    tipo ScaleOps DABStep                netto A   +43.4..  +44.7 $/h   B   +43.5..  +45.1 $/h
+    segnali (Ambar) SWE                  netto A   +16.4..  +17.8 $/h   B   +16.5..  +17.9 $/h
+    segnali (Ambar) DABStep              netto A    +8.5..   +9.9 $/h   B    +8.6..  +10.0 $/h
+    ideale                               netto A    -3.3..   -2.0 $/h   B    -3.3..   -2.0 $/h
+r=256 4GiB RAM Fargate GPU AWS p5en 7.91   | GPU   569.5 $/h, RAM sandbox    4.6 $/h ( 0.8%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +87.8..  +89.2 $/h   B   +88.0..  +89.6 $/h
+    tipo ScaleOps DABStep                netto A   +70.7..  +72.1 $/h   B   +70.9..  +72.4 $/h
+    segnali (Ambar) SWE                  netto A   +28.0..  +29.4 $/h   B   +28.1..  +29.5 $/h
+    segnali (Ambar) DABStep              netto A   +15.5..  +16.8 $/h   B   +15.5..  +16.9 $/h
+    ideale                               netto A    -3.3..   -2.0 $/h   B    -3.3..   -2.0 $/h
+r=256 4GiB RAM Fargate GPU Google 10.85    | GPU   781.2 $/h, RAM sandbox    4.6 $/h ( 0.6%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A  +121.7.. +123.0 $/h   B  +121.9.. +123.4 $/h
+    tipo ScaleOps DABStep                netto A   +98.2..  +99.6 $/h   B   +98.4..  +99.9 $/h
+    segnali (Ambar) SWE                  netto A   +39.6..  +41.0 $/h   B   +39.7..  +41.1 $/h
+    segnali (Ambar) DABStep              netto A   +22.5..  +23.8 $/h   B   +22.5..  +23.9 $/h
+    ideale                               netto A    -3.3..   -2.0 $/h   B    -3.3..   -2.0 $/h
+r=360 2GiB RAM Modal   GPU Hyperbolic 3.99 | GPU   287.3 $/h, RAM sandbox   17.3 $/h ( 5.7%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +33.4..  +38.5 $/h   B   +34.1..  +40.1 $/h
+    tipo ScaleOps DABStep                netto A   +24.7..  +29.9 $/h   B   +25.4..  +31.2 $/h
+    segnali (Ambar) SWE                  netto A    +3.2..   +8.3 $/h   B    +3.5..   +8.9 $/h
+    segnali (Ambar) DABStep              netto A    -3.1..   +2.0 $/h   B    -3.0..   +2.3 $/h
+    ideale                               netto A   -12.6..   -7.5 $/h   B   -12.6..   -7.5 $/h
+r=360 2GiB RAM Modal   GPU Modal 4.99      | GPU   359.3 $/h, RAM sandbox   17.3 $/h ( 4.6%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +44.9..  +50.0 $/h   B   +45.6..  +51.6 $/h
+    tipo ScaleOps DABStep                netto A   +34.1..  +39.2 $/h   B   +34.7..  +40.5 $/h
+    segnali (Ambar) SWE                  netto A    +7.2..  +12.3 $/h   B    +7.4..  +12.8 $/h
+    segnali (Ambar) DABStep              netto A    -0.7..   +4.4 $/h   B    -0.6..   +4.7 $/h
+    ideale                               netto A   -12.6..   -7.5 $/h   B   -12.6..   -7.5 $/h
+r=360 2GiB RAM Modal   GPU AWS p5en 7.91   | GPU   569.5 $/h, RAM sandbox   17.3 $/h ( 2.9%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +78.5..  +83.7 $/h   B   +79.3..  +85.2 $/h
+    tipo ScaleOps DABStep                netto A   +61.4..  +66.6 $/h   B   +62.0..  +67.8 $/h
+    segnali (Ambar) SWE                  netto A   +18.7..  +23.9 $/h   B   +19.0..  +24.4 $/h
+    segnali (Ambar) DABStep              netto A    +6.2..  +11.3 $/h   B    +6.3..  +11.6 $/h
+    ideale                               netto A   -12.6..   -7.5 $/h   B   -12.6..   -7.5 $/h
+r=360 2GiB RAM Modal   GPU Google 10.85    | GPU   781.2 $/h, RAM sandbox   17.3 $/h ( 2.2%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A  +112.4.. +117.5 $/h   B  +113.1.. +119.1 $/h
+    tipo ScaleOps DABStep                netto A   +89.0..  +94.1 $/h   B   +89.6..  +95.4 $/h
+    segnali (Ambar) SWE                  netto A   +30.4..  +35.5 $/h   B   +30.6..  +36.0 $/h
+    segnali (Ambar) DABStep              netto A   +13.2..  +18.3 $/h   B   +13.3..  +18.6 $/h
+    ideale                               netto A   -12.6..   -7.5 $/h   B   -12.6..   -7.5 $/h
+r=360 2GiB RAM Fargate GPU Hyperbolic 3.99 | GPU   287.3 $/h, RAM sandbox    3.2 $/h ( 1.1%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +43.6..  +44.6 $/h   B   +43.8..  +44.9 $/h
+    tipo ScaleOps DABStep                netto A   +35.0..  +36.0 $/h   B   +35.1..  +36.2 $/h
+    segnali (Ambar) SWE                  netto A   +13.5..  +14.4 $/h   B   +13.5..  +14.5 $/h
+    segnali (Ambar) DABStep              netto A    +7.1..   +8.1 $/h   B    +7.2..   +8.2 $/h
+    ideale                               netto A    -2.3..   -1.4 $/h   B    -2.3..   -1.4 $/h
+r=360 2GiB RAM Fargate GPU Modal 4.99      | GPU   359.3 $/h, RAM sandbox    3.2 $/h ( 0.9%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +55.2..  +56.1 $/h   B   +55.3..  +56.4 $/h
+    tipo ScaleOps DABStep                netto A   +44.4..  +45.3 $/h   B   +44.5..  +45.6 $/h
+    segnali (Ambar) SWE                  netto A   +17.4..  +18.4 $/h   B   +17.5..  +18.5 $/h
+    segnali (Ambar) DABStep              netto A    +9.5..  +10.5 $/h   B    +9.6..  +10.5 $/h
+    ideale                               netto A    -2.3..   -1.4 $/h   B    -2.3..   -1.4 $/h
+r=360 2GiB RAM Fargate GPU AWS p5en 7.91   | GPU   569.5 $/h, RAM sandbox    3.2 $/h ( 0.6%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +88.8..  +89.7 $/h   B   +88.9..  +90.0 $/h
+    tipo ScaleOps DABStep                netto A   +71.7..  +72.7 $/h   B   +71.8..  +72.9 $/h
+    segnali (Ambar) SWE                  netto A   +29.0..  +29.9 $/h   B   +29.0..  +30.0 $/h
+    segnali (Ambar) DABStep              netto A   +16.5..  +17.4 $/h   B   +16.5..  +17.5 $/h
+    ideale                               netto A    -2.3..   -1.4 $/h   B    -2.3..   -1.4 $/h
+r=360 2GiB RAM Fargate GPU Google 10.85    | GPU   781.2 $/h, RAM sandbox    3.2 $/h ( 0.4%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A  +122.7.. +123.6 $/h   B  +122.8.. +123.9 $/h
+    tipo ScaleOps DABStep                netto A   +99.2.. +100.2 $/h   B   +99.3.. +100.4 $/h
+    segnali (Ambar) SWE                  netto A   +40.6..  +41.6 $/h   B   +40.7..  +41.7 $/h
+    segnali (Ambar) DABStep              netto A   +23.4..  +24.4 $/h   B   +23.5..  +24.5 $/h
+    ideale                               netto A    -2.3..   -1.4 $/h   B    -2.3..   -1.4 $/h
+r=360 4GiB RAM Modal   GPU Hyperbolic 3.99 | GPU   287.3 $/h, RAM sandbox   34.6 $/h (10.7%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +20.8..  +31.0 $/h   B   +22.3..  +34.2 $/h
+    tipo ScaleOps DABStep                netto A   +12.1..  +22.4 $/h   B   +13.4..  +25.0 $/h
+    segnali (Ambar) SWE                  netto A    -9.4..   +0.9 $/h   B    -8.9..   +1.9 $/h
+    segnali (Ambar) DABStep              netto A   -15.7..   -5.5 $/h   B   -15.4..   -4.8 $/h
+    ideale                               netto A   -25.2..  -14.9 $/h   B   -25.2..  -14.9 $/h
+r=360 4GiB RAM Modal   GPU Modal 4.99      | GPU   359.3 $/h, RAM sandbox   34.6 $/h ( 8.8%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +32.3..  +42.5 $/h   B   +33.8..  +45.7 $/h
+    tipo ScaleOps DABStep                netto A   +21.5..  +31.8 $/h   B   +22.7..  +34.3 $/h
+    segnali (Ambar) SWE                  netto A    -5.4..   +4.8 $/h   B    -4.9..   +5.9 $/h
+    segnali (Ambar) DABStep              netto A   -13.4..   -3.1 $/h   B   -13.0..   -2.4 $/h
+    ideale                               netto A   -25.2..  -14.9 $/h   B   -25.2..  -14.9 $/h
+r=360 4GiB RAM Modal   GPU AWS p5en 7.91   | GPU   569.5 $/h, RAM sandbox   34.6 $/h ( 5.7%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +65.9..  +76.2 $/h   B   +67.4..  +79.3 $/h
+    tipo ScaleOps DABStep                netto A   +48.8..  +59.1 $/h   B   +50.0..  +61.7 $/h
+    segnali (Ambar) SWE                  netto A    +6.1..  +16.4 $/h   B    +6.6..  +17.5 $/h
+    segnali (Ambar) DABStep              netto A    -6.4..   +3.9 $/h   B    -6.1..   +4.5 $/h
+    ideale                               netto A   -25.2..  -14.9 $/h   B   -25.2..  -14.9 $/h
+r=360 4GiB RAM Modal   GPU Google 10.85    | GPU   781.2 $/h, RAM sandbox   34.6 $/h ( 4.2%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +99.8.. +110.1 $/h   B  +101.3.. +113.2 $/h
+    tipo ScaleOps DABStep                netto A   +76.3..  +86.6 $/h   B   +77.6..  +89.2 $/h
+    segnali (Ambar) SWE                  netto A   +17.8..  +28.0 $/h   B   +18.3..  +29.1 $/h
+    segnali (Ambar) DABStep              netto A    +0.6..  +10.8 $/h   B    +0.9..  +11.5 $/h
+    ideale                               netto A   -25.2..  -14.9 $/h   B   -25.2..  -14.9 $/h
+r=360 4GiB RAM Fargate GPU Hyperbolic 3.99 | GPU   287.3 $/h, RAM sandbox    6.4 $/h ( 2.2%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +41.3..  +43.2 $/h   B   +41.6..  +43.8 $/h
+    tipo ScaleOps DABStep                netto A   +32.7..  +34.6 $/h   B   +32.9..  +35.1 $/h
+    segnali (Ambar) SWE                  netto A   +11.1..  +13.0 $/h   B   +11.2..  +13.2 $/h
+    segnali (Ambar) DABStep              netto A    +4.8..   +6.7 $/h   B    +4.9..   +6.8 $/h
+    ideale                               netto A    -4.7..   -2.8 $/h   B    -4.7..   -2.8 $/h
+r=360 4GiB RAM Fargate GPU Modal 4.99      | GPU   359.3 $/h, RAM sandbox    6.4 $/h ( 1.8%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +52.8..  +54.7 $/h   B   +53.1..  +55.3 $/h
+    tipo ScaleOps DABStep                netto A   +42.0..  +43.9 $/h   B   +42.3..  +44.4 $/h
+    segnali (Ambar) SWE                  netto A   +15.1..  +17.0 $/h   B   +15.2..  +17.2 $/h
+    segnali (Ambar) DABStep              netto A    +7.2..   +9.1 $/h   B    +7.2..   +9.2 $/h
+    ideale                               netto A    -4.7..   -2.8 $/h   B    -4.7..   -2.8 $/h
+r=360 4GiB RAM Fargate GPU AWS p5en 7.91   | GPU   569.5 $/h, RAM sandbox    6.4 $/h ( 1.1%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A   +86.5..  +88.4 $/h   B   +86.7..  +88.9 $/h
+    tipo ScaleOps DABStep                netto A   +69.4..  +71.3 $/h   B   +69.6..  +71.7 $/h
+    segnali (Ambar) SWE                  netto A   +26.7..  +28.6 $/h   B   +26.8..  +28.8 $/h
+    segnali (Ambar) DABStep              netto A   +14.1..  +16.0 $/h   B   +14.2..  +16.1 $/h
+    ideale                               netto A    -4.7..   -2.8 $/h   B    -4.7..   -2.8 $/h
+r=360 4GiB RAM Fargate GPU Google 10.85    | GPU   781.2 $/h, RAM sandbox    6.4 $/h ( 0.8%)
+    tipo ScaleOps (Ambar-unaware) SWE    netto A  +120.3.. +122.2 $/h   B  +120.6.. +122.8 $/h
+    tipo ScaleOps DABStep                netto A   +96.9..  +98.8 $/h   B   +97.1..  +99.3 $/h
+    segnali (Ambar) SWE                  netto A   +38.3..  +40.2 $/h   B   +38.4..  +40.4 $/h
+    segnali (Ambar) DABStep              netto A   +21.1..  +23.0 $/h   B   +21.2..  +23.1 $/h
+    ideale                               netto A    -4.7..   -2.8 $/h   B    -4.7..   -2.8 $/h
+
+Pareggio: sandbox per GPU servite perche' il risparmio di RAM copra il rallentamento x
+r*/G = x*p / (GiB*ram*s*(1)) (metodo A); con s = 0.72*0.6..0.81*0.9
+  tipo ScaleOps (Ambar-unaware) SWE    GPU 3.99  RAM Modal   4GiB:     9.1..   15.4 sandbox per GPU
+  tipo ScaleOps (Ambar-unaware) SWE    GPU 3.99  RAM Fargate 4GiB:    49.2..   83.1 sandbox per GPU
+  tipo ScaleOps (Ambar-unaware) SWE    GPU 10.85 RAM Modal   4GiB:    24.8..   41.8 sandbox per GPU
+  tipo ScaleOps (Ambar-unaware) SWE    GPU 10.85 RAM Fargate 4GiB:   133.9..  226.0 sandbox per GPU
+  tipo ScaleOps DABStep                GPU 3.99  RAM Modal   4GiB:     7.4..   12.5 sandbox per GPU
+  tipo ScaleOps DABStep                GPU 3.99  RAM Fargate 4GiB:    40.0..   67.5 sandbox per GPU
+  tipo ScaleOps DABStep                GPU 10.85 RAM Modal   4GiB:    20.1..   34.0 sandbox per GPU
+  tipo ScaleOps DABStep                GPU 10.85 RAM Fargate 4GiB:   108.8..  183.6 sandbox per GPU
+  segnali (Ambar) SWE                  GPU 3.99  RAM Modal   4GiB:     3.1..    5.3 sandbox per GPU
+  segnali (Ambar) SWE                  GPU 3.99  RAM Fargate 4GiB:    16.9..   28.6 sandbox per GPU
+  segnali (Ambar) SWE                  GPU 10.85 RAM Modal   4GiB:     8.5..   14.4 sandbox per GPU
+  segnali (Ambar) SWE                  GPU 10.85 RAM Fargate 4GiB:    46.0..   77.7 sandbox per GPU
+  segnali (Ambar) DABStep              GPU 3.99  RAM Modal   4GiB:     1.9..    3.2 sandbox per GPU
+  segnali (Ambar) DABStep              GPU 3.99  RAM Fargate 4GiB:    10.2..   17.1 sandbox per GPU
+  segnali (Ambar) DABStep              GPU 10.85 RAM Modal   4GiB:     5.1..    8.6 sandbox per GPU
+  segnali (Ambar) DABStep              GPU 10.85 RAM Fargate 4GiB:    27.6..   46.6 sandbox per GPU
+
+Controllo di ordine di grandezza (ProRL, J5007): azione 0,42->0,78 s, GPU 78->68%, throughput 0,37->0,29
+  aumento tempo azione 85.7%, calo throughput 21.6%

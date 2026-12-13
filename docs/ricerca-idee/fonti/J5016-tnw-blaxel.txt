@@ -1,0 +1,143 @@
+URL: https://thenextweb.com/news/baseten-acquires-blaxel-ai-agent-sandboxes
+Scaricata: 2026-12-13 19:54 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Baseten buys Blaxel, a startup that builds sandboxes for AI agents
+Skip to content
+Toggle Navigation
+News
+Events
+TNW Conference
+All Events
+Newsletters
+Advertise with us
+Jobs
+Contact
+News
+News
+News
+News
+Latest
+Deep tech
+Sustainability
+Ecosystems
+Data and security
+Fintech and ecommerce
+Future of work
+More
+Startups and technology
+Investors and funding
+Government and policy
+Corporates and innovation
+This article was published on
+September 10, 2026 GMT
+Merge and Acquisition
+Baseten buys Blaxel, a startup that builds sandboxes for AI agents
+Baseten, the AI inference company valued at $13bn in June, has acquired Blaxel, a startup that builds sandboxes for AI agents. Blaxel will keep running its product, and Baseten will build new products on its technology, starting with sandboxes. Terms were not disclosed.
+September 10, 2026 - 7:39 pm GMT
+Add as a preferred source
+Read more TNW news
+Blaxel co-founder and CEO Paul Sinaï (left) and Baseten co-founder and CTO Amir Haghighat (right).
+Credit: Baseten
+AI inference company
+Baseten has acquired Blaxel, a startup that builds secure execution environments, or
+sandboxes
+, for AI agents. Baseten co-founder and chief technology officer Amir Haghighat
+told Axios Pro
+about the deal, which the outlet reported first on Thursday. Baseten later
+announced
+the acquisition.
+Axios describes Blaxel as a San Francisco startup. The announcement did not disclose financial terms.
+What Blaxel builds
+Blaxel builds sandboxes based on microVMs, small isolated virtual machines. Each agent gets its own. According to the release, the sandboxes spin up and resume up to five times faster than competing products.
+In a
+joint blog post
+, the companies said a Blaxel sandbox can suspend and resume in 25 milliseconds. It can also sit idle for months at close to zero cost.
+Its other products include Agent Drive, a distributed filesystem that agents can share, and a networking layer that connects agents to tools, MCP servers, APIs and other agents. The team has been building the platform for more than 18 months, the post said.
+What changes for customers
+According to the post, Blaxel will continue to operate and its product does not change. Baseten will add new products based on Blaxel’s technology, starting with sandboxes.
+In the near term, Blaxel’s technology expands Baseten’s support for code execution, tool use and session persistence, the release said. Over time, Baseten plans to integrate it with its inference, storage, observability and enterprise infrastructure.
+“Agents need models, but they also need a secure environment to run in that’s fast, scalable, and reliable enough for production,” Haghighat said in the release.
+Paul Sinaï, Blaxel’s co-founder and chief executive, said: “We started Blaxel because agents need environments designed to work alongside the models powering them.”
+Baseten’s run of deals
+Baseten, founded in 2019, has raised more than $2bn. In June, TNW reported that it
+raised $1.5bn at up to $13bn
+. The release puts the valuation of that Series F round at $13bn.
+In December 2025, Baseten
+acquired Parsed
+, a reinforcement learning startup. Its customers include Abridge, Clay,
+Cursor
+,
+Lovable
+, Mercor and OpenEvidence, according to the company.
+Story by
+Cristian Dina
+Cristian Dina is the CRO at The Next Web. He has interviewed 300+ industry leaders and authored the book King of Networking, establishing hi
+(show all)
+Cristian Dina is the CRO at The Next Web. He has interviewed 300+ industry leaders and authored the book King of Networking, establishing himself as one of the most connected and respected voices in the ecosystem. At just 23 years old, Cristian was included in the Forbes 30 Under 30 2025 list, representing a new generation of tech builders, bold thinkers who move fast, build with purpose, and create real impact.
+Get the TNW newsletter
+Get the most important tech news in your inbox each week.
+Email address
+Subscribe
+Website
+Thanks! Check your inbox to confirm your subscription.
+By subscribing you agree to our
+Privacy Statement
+.
+Published
+September 10, 2026 - 7:39 pm UTC
+Back to top
+Get more TNW on Google
+Add as a preferred source
+Read more TNW news
+Follow on Google
+@thenextweb
+Story by a
+Cristian Dina
+Popular articles
+1
+Blackstone’s data centre trust buys 75% of 13 AWS buildings in $5bn deal
+2
+Skydance will bundle HBO Max and Paramount+ in early 2027
+3
+OpenAI buys Odessia, the AI travel agent from Sonder’s founder
+4
+Oura buys Counsel Health for $625m to put AI and doctors in its app
+5
+Meta buys Conductor, whose app runs AI coding agents in parallel
+Get the TNW newsletter
+✕
+Close
+Get the TNW newsletter
+Get the most important tech news in your inbox each week.
+Email address
+Subscribe
+Website
+Thanks! Check your inbox to confirm your subscription.
+By subscribing you agree to our
+Privacy Statement
+.
+Related Articles
+merge-and-acquisition
+Blackstone’s data centre trust buys 75% of 13 AWS buildings in $5bn deal
+media
+Skydance will bundle HBO Max and Paramount+ in early 2027
+merge-and-acquisition
+OpenAI buys Odessia, the AI travel agent from Sonder’s founder
+merge-and-acquisition
+Oura buys Counsel Health for $625m to put AI and doctors in its app
+merge-and-acquisition
+Meta buys Conductor, whose app runs AI coding agents in parallel
+The heart of tech
+More TNW
+Media
+Events
+Newsletters
+About TNW
+Advertise with us
+Terms & Conditions
+Cookie Statement
+Privacy Statement
+Consent Preferences
+A Tekpon Company
+Copyright © 2006—2026, Cogneve, INC. Made with <3 in Amsterdam.

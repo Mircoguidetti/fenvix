@@ -1,0 +1,237 @@
+URL: https://www.cordis.europa.eu/article/id/435589-refrigerated-warehouses-may-soon-be-storing-more-than-food/it
+Scaricata: 2026-12-13 20:00 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+I magazzini refrigerati potrebbero presto conservare non solo alimenti | CryoHub Project | Risultati in breve | H2020 | CORDIS | Commissione europea
+Skip to main content
+(si apre in una nuova finestra)
+Accedi
+it
+Scegli una lingua
+Chiudi
+Lingue CORDIS:
+es
+español
+de
+Deutsch
+en
+English
+fr
+français
+it
+italiano
+pl
+polski
+Traduzione automatica:
+Questa pagina sarà tradotta automaticamente dal servizio eTranslation della Commissione europea per facilitarne la comprensione.
+Leggi le condizioni d’uso
+.
+български
+español
+čeština
+dansk
+Deutsch
+eesti
+ελληνικά
+English
+français
+Gaeilge
+hrvatski
+italiano
+latviešu
+lietuvių
+magyar
+Malti
+Nederlands
+polski
+português
+română
+slovenčina
+slovenščina
+suomi
+svenska
+русский
+Українська
+Traduci
+Ricerca
+Ricerca
+Ricerca
+CORDIS - Risultati della ricerca dell’UE
+CORDIS
+Menu
+Chiudi
+Menu
+Back
+Previous
+items
+Next
+items
+Home
+Pack tematici
+Progetti e risultati
+Video e podcast
+Notizie
+Datalab
+Ricerca
+Home
+…
+Progetti e risultati
+Orizzonte 2020
+Developing Cryogenic Energy Storage at Refrigerated Warehouses as an Interactive Hub to Integrate Renewable Energy in Industrial Food Refrigeration and to Enhance PowerGrid Sustainability
+Developing Cryogenic Energy Storage at Refrigerated Warehouses as an Interactive Hub to Integrate Renewable Energy in Industrial Food Refrigeration and to Enhance PowerGrid Sustainability
+Risultati in breve
+Scheda informativa
+Risultati in breve
+Rendicontazione
+Risultati
+Notizie e multimedia
+Scheda informativa
+Risultati in breve
+Rendicontazione
+Risultati
+Notizie e multimedia
+Article Category
+Article available in the following languages:
+DE
+EN
+ES
+FR
+IT
+PL
+I magazzini refrigerati potrebbero presto conservare non solo alimenti
+I magazzini alimentari refrigerati consumano un gran volume di elettricità e producono notevoli quantità di calore residuo. Una tecnologia innovativa di accumulo dell’energia, sviluppata grazie al finanziamento dell’UE, migliorerà il profilo energetico del settore, sosterrà le energie rinnovabili e contribuirà agli ambiziosi piani europei per la neutralità nell’ambito del carbonio e la sostenibilità.
+Energia
+© BK Awangga, Shutterstock
+I magazzini stanno integrando l’elettricità da fonti di energia rinnovabili e la tendenza non farà che aumentare, rendendo importante stabilizzare l’energia intermittente che producono per la transizione a basse emissioni di carbonio. Questo può avvenire accumulando l’energia prodotta dalle rinnovabili quando è disponibile e usandola poi localmente o fornendola alla rete nei casi in cui la domanda è elevata.
+L’accumulo in loco garantisce alle industrie un maggiore controllo e una flessibilità superiore nella gestione dell’energia. Il progetto
+CryoHub
+(si apre in una nuova finestra)
+, finanziato dall’UE, ha sviluppato un nuovo concetto di accumulo dell’energia che supporta la refrigerazione del magazzino e la stabilizzazione della rete, testandolo successivamente in un dimostratore su scala industriale.
+Un semplice ciclo termodinamico è un passo in direzione «verde»
+L’accumulo criogenico dell’energia (CES, cryogenic energy storage), conosciuto anche come stoccaggio dell’energia ad aria liquida (LAES, liquid air energy storage), è una promettente tecnologia di accumulo dell’energia a lunga durata che si basa su processi ingegneristici ben consolidati e relativamente semplici. L’elettricità in eccesso viene usata per raffreddare, comprimere e liquefare l’aria o l’azoto, che vengono poi stoccati in un recipiente isolato e pressurizzato. Il liquido può essere riscaldato e fatto evaporare quando necessario, mentre il gas in espansione può essere usato per azionare una turbina e generare elettricità. Il primo impianto CES è stato costruito alcuni anni fa nel Regno Unito.
+«CryoHub ha sviluppato un concetto CES e ha installato un dimostratore su scala industriale presso il magazzino frigorifero Frigologix in Belgio», spiega Judith Evans della London South Bank University, coordinatrice del progetto. Durante la generazione il dimostratore forniva il raffreddamento a un magazzino frigorifero e l’elettricità alla rete. È stato anche sviluppato un magazzino termico per conservare il criogeno per un uso successivo.
+Evans osserva che il profilo energetico potrebbe essere notevolmente migliorato negli sviluppi futuri sfruttando il calore residuo e utilizzandolo per aumentare l’efficienza di pompe e turbine.
+Opportunità di commercializzazione e barriere
+Il dimostratore, insieme agli studi di fattibilità e attuabilità, ha chiarito le direzioni fondamentali per il lavoro futuro. Per trovare i luoghi più promettenti per la commercializzazione, una pionieristica
+mappa europea della capacità di refrigerazione e dell’uso di energia
+(si apre in una nuova finestra)
+per i magazzini refrigerati su larga scala e le fabbriche alimentari è stata sovrapposta alla disponibilità delle rinnovabili. Le analisi hanno rivelato che il potenziale di adozione della tecnologia dipende non solo dalla domanda di stoccaggio alimentare di una regione, ma anche dal suo livello economico e tecnologico.
+Attualmente magazzini più grandi e di conseguenza sistemi CES di maggiori dimensioni sono più adatti alla tecnologia CryoHub a causa del costo relativamente elevato dei sistemi CES su piccola scala, che dunque non dispongono di un mercato competitivo, come dimostrato da uno
+studio di fattibilità finanziaria
+(si apre in una nuova finestra)
+. Indipendentemente da ciò, maggiori differenze tra la tariffa di picco e le altre tariffe man mano che i prezzi dell’energia diventano più volatili, nonché gli incentivi governativi per lo stoccaggio dell’energia, potrebbero migliorare la fattibilità finanziaria del LAES.
+L’ottanta per cento degli interlocutori intervistati erano interessati a investire nella tecnologia CryoHub in varia misura. Evans conclude: «La ricerca e lo sviluppo continui potrebbero portare sul mercato la tecnologia CES per il settore dei magazzini refrigerati, consentendo un raffreddamento a basse emissioni di carbonio, riducendo i costi energetici e utilizzando le rinnovabili alla fonte».
+Parole chiave
+CryoHub
+stoccaggio di energia
+CES
+LAES
+magazzino refrigerato
+rinnovabili
+stabilizzazione della rete
+accumulo criogenico di energia
+stoccaggio di energia ad aria liquida
+fonti di energia rinnovabili
+Scopri altri articoli nello stesso settore di applicazione
+Cittadini al centro della transizione verde dell’Europa
+7 Dicembre 2026
+Scopri come la ricerca finanziata dall’UE sta rendendo l’acquacoltura più produttiva e sostenibile
+4 Settembre 2026
+Soluzioni a base di cellulosa per rivoluzionare il settore dell’energia verde
+30 Ottobre 2026
+Trasformare concetti solari ibridi in realtà industriali
+23 Ottobre 2026
+Informazioni relative al progetto
+CryoHub
+ID dell’accordo di sovvenzione:
+691761
+(si apre in una nuova finestra)
+Sito web del progetto
+Questo sito web potrebbe non essere più disponibile o potrebbe non includere i contenuti originali.
+Si prega di confermare di volere visitare {{ url }}
+Apri URL
+Annulla
+DOI
+Ad ogni progetto (da H2020 in poi) viene attribuito un Digital Object Identifier (DOI).
+10.3030/691761
+Progetto chiuso
+Data della firma CE
+1 Dicembre 2015
+Data di avvio
+1 Aprile 2016
+Data di completamento
+31 Marzo 2021
+Finanziato da
+SOCIETAL CHALLENGES - Secure, clean and efficient energy
+Costo totale
+L’importo totale investito nel progetto. Il costo totale comprende il contributo dell’UE e altri costi del progetto non coperti dai finanziamenti dell’UE. È espresso in euro.
+€
+8 269 770,99
+Contributo UE
+Importo erogato dal bilancio dell’UE, sotto forma di sovvenzione diretta o di donazione, per finanziare un’azione destinata a contribuire al raggiungimento di un obiettivo politico dell’UE o al funzionamento di un organismo che persegue un obiettivo di interesse generale dell’UE o ha un obiettivo che rientra in una politica dell’UE e la sostiene. La somma dei contributi UE di tutti i partecipanti a un progetto è pari all’importo della sovvenzione.
+€ 7 045 594,38
+7 045 594,38
+1 224 176,61
+Coordinato da
+LONDON SOUTH BANK UNIVERSITY LBG
+United Kingdom
+Scarica
+Scarica il contenuto della pagina
+JSON
+PDF
+Ultimo aggiornamento:
+21 Gennaio 2022
+Permalink:
+https://cordis.europa.eu/article/id/435589-refrigerated-warehouses-may-soon-be-storing-more-than-food/it
+European Union, 2026
+CORDIS - Risultati della ricerca dell’UE
+Questo sito web è gestito dall'
+Ufficio delle pubblicazioni dell'Unione europea
+Accessibilità
+Classificazione semi-automatica dei progetti - Informativa sulla spiegabilità
+Contattaci
+Contatta il nostro Help Desk
+FAQ: domande frequenti
+(e relative risposte)
+Seguici
+Mastodon
+(si apre in una nuova finestra)
+LinkedIn
+(si apre in una nuova finestra)
+Bluesky
+(si apre in una nuova finestra)
+Facebook
+(si apre in una nuova finestra)
+YouTube
+(si apre in una nuova finestra)
+Elenco completo dei profili social della CE
+(si apre in una nuova finestra)
+A proposito di noi
+Chi siamo
+Servizi CORDIS
+Newsletter
+(si apre in una nuova finestra)
+Link correlati
+Ricerca e innovazione
+(si apre in una nuova finestra)
+Funding & tenders portal
+(si apre in una nuova finestra)
+(si apre in una nuova finestra)
+Contattare la Commissione europea
+(si apre in una nuova finestra)
+Risorse per i partner
+(si apre in una nuova finestra)
+Cookie
+Politica in materia di privacy
+Avviso legale
+Questo sito utilizza i cookie
+per migliorare l'esplorazione.
+Accetto i cookie.
+Rifiuto i cookie.
+L’estrazione dati è disponibile
+L'estrazione dati con ID Attività
+TASK_ID_PLACEHOLDER
+è disponibile per il download
+Vai alle estrazioni dati
+Chiudi
+DET Modal body ...

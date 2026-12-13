@@ -1,0 +1,81 @@
+URL: https://lkml.iu.edu/2605.1/04599.html
+Scaricata: 2026-12-13 19:53 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Linux-Kernel Archive: Re: [PATCH 0/3] mm/zswap: Implement per-cgroup proactive writeback
+Skip to main content
+Re: [PATCH 0/3] mm/zswap: Implement per-cgroup proactive writeback
+From:
+Michal Koutný
+Date:
+Mon May 11 2026 - 07:45:36 EST
+Next message:
+Geert Uytterhoeven: "Re: [PATCH 1/2] [PATCH 1/2] Doc: deprecated.rst: add strlcat()"
+Previous message:
+David Woodhouse: "[PATCH v3 3/4] KVM: arm64: vgic: Remove v2_groups_user_writable and use IIDR revision directly"
+In reply to:
+Hao Jia: "Re: [PATCH 3/3] mm/zswap: Add per-memcg stat for proactive writeback"
+Next in thread:
+Hao Jia: "Re: [PATCH 0/3] mm/zswap: Implement per-cgroup proactive writeback"
+Messages sorted by:
+[ date ]
+[ thread ]
+[ subject ]
+[ author ]
+On Mon, May 11, 2026 at 06:51:46PM +0800, Hao Jia <jiahao.kernel@xxxxxxxxx> wrote:
+>
+From: Hao Jia <jiahao1@xxxxxxxxxxx>
+>
+>
+Zswap currently writes back pages to backing swap devices reactively,
+>
+triggered either by memory pressure via the shrinker or by the pool
+>
+reaching its size limit. However, this reactive approach makes writeback
+>
+timing indeterminate and can disrupt latency-sensitive workloads when
+>
+eviction happens to coincide with a critical execution window.
+>
+>
+Furthermore, in certain scenarios, it is desirable to trigger writeback
+>
+in advance to free up memory. For example, users may want to prepare for
+>
+an upcoming memory-intensive workload by flushing cold memory to the
+>
+backing storage when the system is relatively idle.
+I can imagine the zswap writeout can come at the least possible
+moment...
+>
+To address these issues, this patch series introduces a per-cgroup
+>
+interface that allows users to proactively write back cold compressed
+>
+pages from zswap to the backing swap device.
+...but I see this series is not only per-cgroup proactive reclaim but
+it's also age-based reclaim.
+The per-cg consumption and limits (and regular memory reclaim) are all
+measured in sizes. This age-based invocations don't seem commensurable
+(e.g. how would users in practice determine what is the desired input to
+here).
+Could you explain more reasoning behind this design?
+Thanks,
+Michal
+Attachment:
+signature.asc
+Description:
+PGP signature
+Next message:
+Geert Uytterhoeven: "Re: [PATCH 1/2] [PATCH 1/2] Doc: deprecated.rst: add strlcat()"
+Previous message:
+David Woodhouse: "[PATCH v3 3/4] KVM: arm64: vgic: Remove v2_groups_user_writable and use IIDR revision directly"
+In reply to:
+Hao Jia: "Re: [PATCH 3/3] mm/zswap: Add per-memcg stat for proactive writeback"
+Next in thread:
+Hao Jia: "Re: [PATCH 0/3] mm/zswap: Implement per-cgroup proactive writeback"
+Messages sorted by:
+[ date ]
+[ thread ]
+[ subject ]
+[ author ]
