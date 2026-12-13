@@ -4,7 +4,7 @@
 
 **Verificato:**
 - La misura sull'esperimento 0: la pulizia del garbage collector su Node **non** riduce la memoria (188,0 contro 190,7 MB, 3 prove per tipo, rifatto con awk).
-- I 7 paper letti e controllati con la ricerca di parole (Ambar, TideSand, AgentZip, TenonAgent, SpecBox, DeltaBox, Uvac) e Desiccant.
+- I paper letti sul testo originale e controllati con la ricerca di parole, segnati [fonte] nel corpo (Ambar, TideSand, AgentZip, TenonAgent, SpecBox, DeltaBox, Uvac, Desiccant); nessuna parte del corpo è segnata [riassunto] (controllato con grep).
 
 **NON verificato (o non trattato):**
 - Quanta parte dell'heap è spazzatura negli agenti veri (P2): solo il dato del serverless (53-63%).

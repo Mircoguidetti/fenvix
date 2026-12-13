@@ -10,6 +10,7 @@
 - Le funzioni sono **dichiarate** da ScaleOps: il prodotto non è stato provato (la prova gratuita richiede un account, quindi il sì di Mirco).
 - cgroup v2 in ScaleOps, prezzi e piani: deduzioni o sito di terzi.
 - Se un cliente con ScaleOps comprerebbe anche noi.
+- Le citazioni vengono dal riassunto di uno strumento, non dal testo originale delle pagine.
 
 Domanda di Mirko del 13/12: "cosa fa ScaleOps che fa di più di noi? Cosa facciamo noi in meno di loro?"
 

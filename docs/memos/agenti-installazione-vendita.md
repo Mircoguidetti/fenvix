@@ -11,6 +11,7 @@
 - La proposta "cervello in casa Fenvix" e la lista dei requisiti per il pilot sono ragionamenti, non provati su un cluster.
 - Che un cliente accetti un DaemonSet privilegiato di una startup, o mandi metadati fuori: non chiesto a nessun cliente.
 - Che MEXT non usi un cloud: deduzione.
+- Il memo non dice se le pagine delle fonti 1-16 sono state lette sul testo originale o tramite il riassunto di uno strumento: le citazioni vanno trattate come riassunti finché non sono rilette.
 
 Ricerca chiesta da Mirko: come installano e vendono ScaleOps, Cast AI, StormForge, Kubecost, E2B, MEXT; e come
 installare Fenvix tenendo "il cervello" in casa. Etichette come in `docs/handoff.md`.

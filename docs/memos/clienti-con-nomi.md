@@ -3,8 +3,9 @@
 ## Cosa ha verificato / cosa NON ha verificato
 
 **Verificato:**
-- Per ogni nome, sulle pagine pubbliche lette il 13/12: se dichiara di liberare già la RAM, container o microVM, che cloud, se è tra i clienti dichiarati di ScaleOps, chi decide.
+- Per ogni nome, sulle pagine pubbliche lette il 13/12: se dichiara di liberare già la RAM, container o microVM, che cloud, se è tra i clienti dichiarati di ScaleOps; chi decide per tutti tranne Coder (non cercato) e Beam (solo i fondatori dalla pagina YC).
 - L'elenco dei clienti dichiarati di ScaleOps (pagina case study).
+- Le deduzioni della tabella sono segnate [deduzione mia] cella per cella: non sono fatti verificati.
 
 **NON verificato (o non trattato):**
 - **Se lo fanno già in casa davvero:** "non trovato" vuol dire "non dichiarato pubblicamente"; il loro codice non è stato letto.

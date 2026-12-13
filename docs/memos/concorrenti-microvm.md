@@ -3,10 +3,11 @@
 ## Cosa ha verificato / cosa NON ha verificato
 
 **Verificato:**
-- Cosa dichiarano ScaleOps, Cast AI, le piattaforme di sandbox e i grandi cloud sulla RAM delle microVM: pagine lette con uno strumento che riassume.
+- Cosa dichiarano ScaleOps, Cast AI, le piattaforme di sandbox e i grandi cloud sulla RAM delle microVM: pagine lette.
 - I "mattoni" gratis (balloon, free page reporting, swap dell'host) dalla documentazione di Firecracker, Cloud Hypervisor, Kata.
 
 **NON verificato (o non trattato):**
+- Le citazioni vengono dal riassunto di uno strumento, non dal testo originale delle pagine.
 - Nessuna prova su una microVM: questa macchina non ha `/dev/kvm`.
 - Se ScaleOps può mandare in swap una VM intera dall'esterno; se su Nitro il limite è la CPU e non la RAM: deduzioni.
 - I numeri dei venditori; Northflank, Beam e Namespace non cercati.

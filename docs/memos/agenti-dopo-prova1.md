@@ -8,7 +8,7 @@
 
 **NON verificato (o non trattato):**
 - Che i numeri valgano su sandbox vere di clienti: le prove usano una sola app Vite, attese scelte o rigiocate, una sola macchina.
-- La densità della prova 3 (585 contro 376 sandbox) è un calcolo da misure su poche sandbox, non una prova con molte sandbox insieme (è la prova 6, ancora in corso).
+- La densità della prova 3 (585 contro 376 sandbox) è un calcolo da misure su poche sandbox, non una prova con molte sandbox insieme (lo misura la prova 6: stato in `lab/exp9-densita-vera/RISULTATI.md`).
 - Se un cliente paga per questo: il memo non lo tratta.
 - Lo stato di oggi: le prove 5 e 6 e la direzione su Kubernetes sono in altri file (`lab/exp8-tracce`, `lab/exp9-densita-vera`, `fenvixd-v1-piano.md`).
 
