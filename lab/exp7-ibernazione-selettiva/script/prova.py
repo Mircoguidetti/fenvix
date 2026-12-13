@@ -361,8 +361,8 @@ def chiedi(url, timeout=120):
 def mem_agente(cg):
     for p in pids(cg):
         if "agente.js" in cmdline(p):
-            st = {l.split(":")[0]: int(l.split()[1]) for l in open(f"/proc/{p}/status") if l.startswith(("VmRSS", "VmSwap"))}
-            return [st.get("VmRSS", -1), st.get("VmSwap", -1)]
+            st = {l.split(":")[0]: int(l.split()[1]) for l in open(f"/proc/{p}/status") if l.startswith(("VmRSS", "VmSwap", "RssAnon", "RssFile"))}
+            return [st.get("VmRSS", -1), st.get("VmSwap", -1), st.get("RssAnon", -1), st.get("RssFile", -1)]
     return None
 
 
@@ -418,7 +418,9 @@ def main():
     ev["sel_uguali_a_figlio_mem"] = sorted(sel) == sorted(int(x) for x in leggi(f"{mc}/cgroup.procs").split())
     ev["sel_cmd"] = [cmdline(p)[:80] for p in sel]
     ev["mem_sel_mib_prima"] = round(int(leggi(f"{mc}/memory.usage_in_bytes")) / 2**20, 1)
-    if cond == "H":
+    CONGELA = cond in ("H", "H-tardi")
+    SWAP = cond in ("S", "H", "S2", "H-tardi", "S-tardi")
+    if CONGELA:
         os.makedirs(f"{fr}/sel", exist_ok=True)
         for p in sel:
             scrivi(f"{fr}/sel/cgroup.procs", str(p))  # cgroup.procs sposta tutti i thread (revisione: tasks ne sposta uno)
@@ -432,7 +434,7 @@ def main():
                 raise RuntimeError("freezer bloccato")
             time.sleep(0.005)
         ev["congelato_s"] = round(time.time() - t0, 3)
-    if cond in ("S", "H"):
+    if SWAP:
         ev["anon_prima_kib"] = anon_proc(cg, sel)
         pageout(cg, sel)
         time.sleep(0.2)
@@ -444,6 +446,18 @@ def main():
         scrivi(f"{mc}/memory.force_empty", "1")
         ev["svuotamento_s"] = round(time.time() - tf, 3)
         ev["mem_sel_mib_dopo"] = round(int(leggi(f"{mc}/memory.usage_in_bytes")) / 2**20, 1)
+    ripetuto = {"giri": 0, "cpu_s": 0.0, "stop": False}
+    if cond == "S2":  # revisione prova 4: swap ripetuto ogni 5 s fino al preavviso (le pagine riportate su riescono)
+        def ripeti():
+            while not ripetuto["stop"] and time.time() < t0 + W - ANTICIPO - 5:
+                time.sleep(5)
+                c0 = time.thread_time()
+                pageout(cg, sel)
+                scrivi(f"{mc}/memory.force_empty", "1")
+                ripetuto["cpu_s"] += time.thread_time() - c0
+                ripetuto["giri"] += 1
+        th_r = threading.Thread(target=ripeti)
+        th_r.start()
     # a metà attesa: una richiesta all'anteprima e una modifica a un file sorgente
     time.sleep(max(0.0, t0 + W / 2 - time.time()))
     segno = f"segno{rep}x{int(t0)}"
@@ -461,8 +475,12 @@ def main():
     th_m = threading.Thread(target=richiesta_meta)
     th_m.start()
     richiamo = {}
-    if cond in ("S", "H"):
+    if cond in ("S", "H", "S2"):
         time.sleep(max(0.0, t0 + W - ANTICIPO - time.time()))
+        if cond == "S2":
+            ripetuto["stop"] = True
+            th_r.join()
+            ev["swap_ripetuto"] = {"giri": ripetuto["giri"], "cpu_s": round(ripetuto["cpu_s"], 3)}
         if cond == "H":
             scrivi(f"{fr}/sel/freezer.state", "THAWED")
             ev["scongelato_s"] = round(time.time() - t0, 3)
@@ -473,13 +491,21 @@ def main():
     ev["fine_attesa_s"] = round(tW - t0, 3)
     if cond == "H" and leggi(f"{fr}/sel/freezer.state").strip() != "THAWED":
         scrivi(f"{fr}/sel/freezer.state", "THAWED")
+    if cond in ("H-tardi", "S-tardi"):  # revisione: senza preavviso, si scongela/rilegge quando lo stream finisce
+        if cond == "H-tardi":
+            scrivi(f"{fr}/sel/freezer.state", "THAWED")
+            ev["scongelato_s"] = round(time.time() - t0, 3)
+        th = threading.Thread(target=lambda: richiamo.update(pagine=richiama(cg, sel), fine=time.time() - t0))
+        th.start()
     ris["ts_ritorno"] = chiedi("http://127.0.0.1:8099/ts")
     ris["pronto_file_s"] = round(pronto(), 4)
     ris["pronto_s"] = round(time.time() - tW, 4)
     corpo = urllib.request.urlopen(f"http://127.0.0.1:{PORTA}/src/main.tsx", timeout=30).read().decode()
     ris["modifica_vista"] = segno in corpo
     ris["heap_agente"] = chiedi("http://127.0.0.1:8099/heap")
-    if cond in ("S", "H"):
+    ris["agente_lavoro"] = chiedi("http://127.0.0.1:8099/lavoro")  # l'agente rilegge tutta la sua memoria: ms
+    ris["agente_mem_kib_fine"] = mem_agente(cg)
+    if SWAP:
         th.join()
         ev["richiamo_pagine"] = richiamo.get("pagine")
         ev["richiamo_fine_s"] = round(richiamo.get("fine", 0), 3)

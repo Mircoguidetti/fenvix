@@ -9,7 +9,11 @@ modello = subprocess.Popen([sys.executable, "-I", f"{qui}/modello.py"])
 time.sleep(1)
 import urllib.request
 urllib.request.urlopen("http://127.0.0.1:8098/stream?w=0.1", timeout=5).read()  # il modello finto risponde?
-ordine = [(c, w, r) for c, n in REP.items() for w in (12, 60) for r in range(n)]
+ATTESE = (12, 60)
+if len(sys.argv) > 2:  # seconda tornata dopo la revisione, es. "N:10,S2:20,H-tardi:20" "60"
+    REP = {c: int(n) for c, n in (x.split(":") for x in sys.argv[2].split(","))}
+    ATTESE = tuple(int(w) for w in sys.argv[3].split(","))
+ordine = [(c, w, r) for c, n in REP.items() for w in ATTESE for r in range(n)]
 random.Random(7).shuffle(ordine)
 try:
     for i, (c, w, r) in enumerate(ordine):

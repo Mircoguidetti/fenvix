@@ -30,6 +30,7 @@ async function completamento() {
 }
 http.createServer(async (q, s) => {
   const u = new URL(q.url, 'http://x');
+  if (u.pathname === '/lavoro') { const t = Date.now(); let x = 0; for (const b of heap) for (let j = 0; j < b.length; j += 512) x += b[j]; s.end(JSON.stringify({ ms: Date.now() - t, x })); return; }
   if (u.pathname === '/heap') { let x = 0; for (let i = 0; i < heap.length; i += 64) x += heap[i][4096]; s.end(JSON.stringify({ n: heap.length, somma: x })); return; }
   if (u.pathname === '/ts') { s.end(JSON.stringify(await completamento())); return; }
   if (u.pathname === '/attesa') {
