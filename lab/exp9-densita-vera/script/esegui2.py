@@ -77,7 +77,11 @@ def massimo(cond, seme, soglia, da, sw="60"):
 
 ris = {}
 for seme in ("0", "1", "2"):
-    soglia = q([x[1] for x in carica("Nlib", MIN, seme)["lavori"]], .99) + 0.5
+    base = q([x[1] for x in carica("Nlib", MIN, seme)["lavori"]], .99)
+    if base is None:
+        print("Nlib senza lavori, ordine", seme, "- mi fermo", flush=True)
+        sys.exit(4)
+    soglia = base + 0.5
     k60 = massimo("K", seme, soglia, 16, "60")
     k100 = massimo("K", seme, soglia, max(k60, MIN), "100")
     mk = max(k60, k100)
@@ -85,7 +89,8 @@ for seme in ("0", "1", "2"):
     f = regge(carica("F", max(mk, MIN), seme), soglia)
     print(f"s{seme} F {max(mk, MIN)} {'regge' if f else 'NON regge'}", flush=True)
     ris[seme] = dict(soglia=round(soglia, 3), K60=k60, K100=k100, K=mk, S=ms, F_a_Kmax=f,
-                     rapporto=round(ms / mk, 2) if mk else None, nota="K non regge nemmeno 4" if not mk else "")
+                     rapporto=round(ms / mk, 2) if mk else None, nota="K non regge nemmeno 4" if not mk else "",
+                     al_tetto=[c for c, v in (("K", mk), ("S", ms)) if v >= TETTO])
     print("ordine", seme, ris[seme], flush=True)
 json.dump(ris, open(f"{D}/riassunto.json", "w"), indent=1)
 print("FINE", ris, flush=True)

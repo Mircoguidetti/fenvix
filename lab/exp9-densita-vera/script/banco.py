@@ -223,7 +223,10 @@ def esegui(sb, ev, fx, t0, ris, URLS, SRC):
 
 
 def _esegui(sb, ev, fx, t0, ris, URLS, SRC):
+    fine = t0 + ASSESTAMENTO + DURATA
     for orario, tipo, d in ev:
+        if orario >= fine:  # sveglie di attese iniziate prima della fine: non si misurano, il thread esce (revisione)
+            break
         ora = time.time()
         if orario > ora:
             time.sleep(orario - ora)
@@ -272,8 +275,16 @@ def campiona(m, fx, stop, out, t0):
         out.append([round(time.time() - t0, 2), int(leggi(f"{m}/memory.usage_in_bytes")), st.get("total_rss", 0),
                     st.get("total_cache", 0), st.get("total_swap", 0), int(leggi(f"{m}/memory.failcnt")),
                     v.get("pswpin", 0), v.get("pswpout", 0), v.get("pgmajfault", 0), sum(cpu) - cpu[3] - cpu[4],
-                    sum(cpu), psi("cpu"), psi("memory"), psi("io"), fx.congelate()])
+                    sum(cpu), psi("cpu"), psi("memory"), psi("io"), _congelate(fx)])
         time.sleep(0.5)
+
+
+def _congelate(fx):
+    try:
+        return fx.congelate()
+    except Exception:
+        ECCEZIONI["congelate"] = ECCEZIONI.get("congelate", 0) + 1  # il campionatore non muore in silenzio
+        return -1
 
 
 def main():
