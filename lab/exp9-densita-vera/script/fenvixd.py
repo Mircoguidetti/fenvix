@@ -97,10 +97,12 @@ def rilettura(pidlist):
                     continue
                 d = np.diff(np.concatenate(([0], sw, [0])))
                 for i, j in zip(np.flatnonzero(d == 1), np.flatnonzero(d == -1)):  # tratti consecutivi in swap
-                    try:
-                        os.pread(mem, int(j - i) * 4096, a + int(i) * 4096)
-                    except OSError:
-                        pass
+                    # a pezzi da 1 MiB: il buffer resta piccolo (revisione: la RAM di fenvixd sta fuori dal limite)
+                    for o in range(int(i), int(j), 256):
+                        try:
+                            os.pread(mem, min(256, int(j) - o) * 4096, a + o * 4096)
+                        except OSError:
+                            pass
                     n += int(j - i)
         except OSError:
             pass
