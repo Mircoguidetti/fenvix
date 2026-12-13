@@ -101,7 +101,7 @@ Le righe P sono il minimo (P1-P8: tutto quello che la pagina di ScaleOps del 26/
   toglie nodi: è qui che il cliente risparmia soldi (`agenti-installazione-vendita.md`, F11).
 - **Swap e ridimensionamento insieme (strada principale).** Il kubelet rifiuta di cambiare la richiesta di memoria
   di un container che ha lo swap di Kubernetes acceso (LimitedSwap), a meno di riavviarlo (documentazione ufficiale
-  `resize-container-resources.md`, "Swap"; codice `pkg/kubelet/allocation/handlers.go`,
+  `resize-container-resources.md`, "Swap"; codice `pkg/kubelet/allocation/allocation_manager.go` (tag v1.35.0, riga 627),
   `disallowResizeForSwappableContainers`). Il controllo guarda il **modo di swap del kubelet**, non lo swap usato.
   Quindi sui nodi delle sandbox il kubelet gira con `failSwapOn: false` e `memorySwap.swapBehavior: NoSwap`: il kubelet scrive
   `memory.swap.max = 0` nel container solo quando lo crea o lo aggiorna (`kuberuntime_container_linux.go`,
@@ -131,7 +131,11 @@ Le righe P sono il minimo (P1-P8: tutto quello che la pagina di ScaleOps del 26/
       confermare sul primo nodo AKS (pilot o T5).
     - **GKE Standard**: lo swap si accende solo con `swapConfig` del gruppo di nodi, che non ha un campo per il modo
       (riferimento REST `LinuxNodeConfig`); GKE limita lo swap ai pod Burstable come LimitedSwap. Quindi lì la
-      richiesta non si abbassa a pod acceso. **Strada per GKE: richieste basse dalla nascita.** Un webhook (lo
+      richiesta non si abbassa a pod acceso, **tranne per i pod Guaranteed**: per loro il kubelet usa NoSwap per
+      container (`GetContainerSwapBehavior` in `kuberuntime_container_linux.go`, v1.35.0, righe 225-247: NoSwap se il
+      pod non è Burstable o se richiesta = limite), quindi il ridimensionamento è ammesso e vale la strada principale
+      (richiesta e limite abbassati insieme, `memory.swap.max` scritto da fenvixd). **Per i pod Burstable su GKE:
+      richieste basse dalla nascita.** Un webhook (lo
       stesso di P5b, senza cambiare immagine o codice) mette ai pod sandbox nuovi una richiesta pari alla memoria
       attiva media imparata, con il limite al picco; fenvixd tiene in swap chi aspetta, e la coda dei risvegli tiene
       il nodo fuori dalla pressione di memoria. Il risparmio arriva lo stesso (lo scheduler mette più pod per nodo),
@@ -145,10 +149,9 @@ Le righe P sono il minimo (P1-P8: tutto quello che la pagina di ScaleOps del 26/
         in `kuberuntime_container_linux.go`, chiamata da `generateLinuxContainerResources`); su GKE non c'è
         ridimensionamento, e fenvixd riscrive il valore se vede un aggiornamento. Un container che riparte ha un
         cgroup nuovo con il valore del kubelet: fenvixd lo riscrive a ogni (ri)partenza, non solo agli
-        aggiornamenti. Se il pod usa le risorse a livello di pod (`PodLevelResources`), con LimitedSwap il kubelet
-        scrive anche il `memory.swap.max` del **cgroup del pod** alla creazione (`limitedSwapPodLimit` in
-        `kuberuntime_container_linux.go`), e quel valore fa da tetto al container: fenvixd scrive o controlla anche
-        quello. Prova in T5 su GKE: il valore scritto da fenvixd resta dopo 24 ore, dopo un aggiornamento della CPU
+        aggiornamenti. Nella 1.35 il kubelet non scrive lo swap del **cgroup del pod** (`limitedSwapPodLimit` non
+        esiste al tag v1.35.0; sul ramo principale c'è solo dietro `WorkloadControlledSwap`, alpha e spento). fenvixd
+        controlla comunque anche il valore del cgroup del pod, perché le versioni future potranno scriverlo. Prova in T5 su GKE: il valore scritto da fenvixd resta dopo 24 ore, dopo un aggiornamento della CPU
         del pod e dopo un riavvio del container, anche su un pod con risorse a livello di pod.
       - *Classe del pod.* Un pod Guaranteed con la sola richiesta di memoria abbassata diventa Burstable: cambia il
         punteggio OOM e l'ordine di sfratto. Strada: il webhook tocca solo i pod con l'etichetta sandbox scelta dal
@@ -236,7 +239,7 @@ ScaleOps non arriva.
 | fenvixd usa troppa CPU (prototipo Python: 0,43 vCPU a 28 sandbox nel giro 1, superato: si rimisura nel giro 2) | Go e `memory.reclaim` in un colpo solo invece di pagina per pagina; misurato in M2 e contato nel risparmio |
 | gVisor: la memoria della sandbox è un solo processo (Sentry) | dall'esterno si comporta come una VM: stessa strada A; misura in M6 |
 | Con LimitedSwap lo swap di un pod è **proporzionale alla sua richiesta** (formula ufficiale: richiesta / memoria del nodo × swap dei pod): abbassare la richiesta abbasserebbe lo swap proprio mentre serve | con la strada principale (NoSwap + `memory.swap.max` scritto da fenvixd) la formula non si applica. Su GKE, dove resta LimitedSwap e le richieste sono basse dalla nascita, fenvixd riscrive il `memory.swap.max` del container dopo la creazione (sezione 2); prova in T5 che il kubelet non lo rimette. Lo swap per sandbox lo decide fenvixd, con un tetto per nodo |
-| **Politiche statiche del CPU manager o del Memory manager** (documentazione del ridimensionamento, "Node Policies"). Nel codice del kubelet (`handlers.go`, controllo di ammissione del ridimensionamento) il blocco vale solo per i pod **Guaranteed**: con il CPU manager statico si blocca solo il cambio di **CPU**; con il **Memory manager statico** si blocca il cambio di **memoria**. I pod Burstable non sono toccati | la modalità osserva legge le politiche del kubelet (`/configz`) e lo dice prima di attivare. Con il solo CPU manager statico, sui pod Guaranteed fenvixd abbassa richiesta e limite di memoria insieme (la CPU non cambia), e il ridimensionamento è ammesso. Solo sui nodi con il Memory manager statico si usa la strada di GKE (richieste basse dalla nascita con il webhook), o, se il cliente vuole tenere quei pod Guaranteed, solo swap e svuotamento: la RAM liberata resta margine del nodo (meno OOM). M1 conta quanti pod del cliente sono in questo caso |
+| **Politiche statiche del CPU manager o del Memory manager** (documentazione del ridimensionamento, "Node Policies"). Nel codice del kubelet (`allocation_manager.go`, v1.35.0, righe 691-706, controllo di ammissione del ridimensionamento) il blocco vale solo per i pod **Guaranteed**: con il CPU manager statico si blocca solo il cambio di **CPU**; con il **Memory manager statico** si blocca il cambio di **memoria**. I pod Burstable non sono toccati | la modalità osserva legge le politiche del kubelet (`/configz`) e lo dice prima di attivare. Con il solo CPU manager statico, sui pod Guaranteed fenvixd abbassa richiesta e limite di memoria insieme (la CPU non cambia), e il ridimensionamento è ammesso. Solo sui nodi con il Memory manager statico si usa la strada di GKE (richieste basse dalla nascita con il webhook), o, se il cliente vuole tenere quei pod Guaranteed, solo swap e svuotamento: la RAM liberata resta margine del nodo (meno OOM). M1 conta quanti pod del cliente sono in questo caso |
 | Al risveglio la richiesta non si può rialzare perché il nodo è pieno (ridimensionamento "rimandato") | il controller rialza la richiesta **prima** di svegliare; se il nodo è pieno: il nodo non riceve pod nuovi (taint temporaneo), sveglia prima chi ha il segnale "riparte", gli altri aspettano in coda qualche secondo invece di morire; metrica e allarme. Niente sfratto delle sandbox che dormono: perderebbero lo stato. In v1.1, da misurare: spostamento con checkpoint e ripristino (`ContainerCheckpoint`, beta e acceso di default dalla 1.30) |
 | Altri programmi cambiano le richieste (VPA, ScaleOps stesso, Argo CD che riporta lo stato scritto in git) | il controller riconosce chi altro gestisce il pod e non lo tocca (si fa da parte e lo dice nelle metriche); per Argo CD il chart documenta l'eccezione da aggiungere |
 | fenvixd o il controller si riavviano (aggiornamento del chart) mentre alcune sandbox dormono | lo stato di ogni sandbox (dorme, richiesta originale) sta in un'annotazione del pod e nel cgroup, non in memoria: al riavvio si riparte da lì |
@@ -309,7 +312,7 @@ API di GKE e AKS, documentazione di Kata e Karpenter), poi deciso.
 
 | # | Rilievo | Esito | Prova | Cosa è cambiato |
 |---|---|---|---|---|
-| 1 | Con lo swap acceso la richiesta non si cambia senza riavvio | **Accettato**, ma superabile | `resize-container-resources.md` ("Swap"); `handlers.go` `disallowResizeForSwappableContainers`: il controllo guarda il **modo** di swap del kubelet, non lo swap usato | Strada principale: kubelet NoSwap sui nodi delle sandbox, `memory.swap.max` scritto da fenvixd, ordine fisso (sezione 2). Su GKE, dove il modo non si sceglie: richieste basse dalla nascita |
+| 1 | Con lo swap acceso la richiesta non si cambia senza riavvio | **Accettato**, ma superabile | `resize-container-resources.md` ("Swap"); `allocation_manager.go` (v1.35.0) `disallowResizeForSwappableContainers`: il controllo guarda il **modo** di swap del kubelet, non lo swap usato | Strada principale: kubelet NoSwap sui nodi delle sandbox, `memory.swap.max` scritto da fenvixd, ordine fisso (sezione 2). Su GKE, dove il modo non si sceglie: richieste basse dalla nascita |
 | 2 | LimitedSwap solo per Burstable | **Accettato** | `swap-memory-management.md`, righe sui pod Guaranteed, BestEffort e ad alta priorità | Stessa strada, vale per tutte le classi; ordine per i Guaranteed |
 | 3 | Lo sfratto guidato perde lo stato; Karpenter consolida | **Accettato** | documentazione Karpenter (`karpenter.sh/do-not-disrupt`) | Niente sfratto: taint temporaneo + coda; annotazione e PDB; checkpoint in v1.1 |
 | 4 | Parità incompleta (guasti, picchi) | **Accettato** | pagina ScaleOps del 26/11 riletta | P5b (posizionamento) e P8 (guasti legati alle risorse), in T3 |
@@ -464,7 +467,7 @@ subagenti. **Il secondo giro del revisore esterno va lanciato dalla sessione pri
 
 | ID e responsabile | Contratto e prova | Attuale | Proposto | Stato | Approvazione e ambito |
 |---|---|---|---|---|---|
-| R1 Claude | resize con swap (handlers.go) | NoSwap + swap.max di fenvixd | — | approvato | deciso da Claude, da rivedere; dentro la direzione di Mirco 17:56 |
+| R1 Claude | resize con swap (allocation_manager.go) | NoSwap + swap.max di fenvixd | — | approvato | deciso da Claude, da rivedere; dentro la direzione di Mirco 17:56 |
 | R2 Claude | QoS e swap | swap per tutte le classi | — | approvato | come R1 |
 | R3 Claude | niente sfratto | taint + coda + do-not-disrupt | checkpoint v1.1 | approvato / rimandato | come R1 |
 | R4 Claude | parità ScaleOps | P5b, P8 | eBPF v1.1 | approvato | come R1 |
@@ -580,7 +583,7 @@ spostamento con checkpoint (v1.1); mappa delle dipendenze con eBPF (v1.1).
 | 2 | revisore esterno nuovo (finale) + review completa in linea | 0 | 2 | 4 | 3 | corretti tutti |
 | 3 | revisore esterno nuovo | 0 | 0 | 3 | 5 | **pulito**; corretti tutti (vedi sotto) |
 
-**Correzioni dopo il giro 3**, tutte controllate sul codice del kubelet (`handlers.go`, `kuberuntime_container_linux.go`)
+**Correzioni dopo il giro 3**, tutte controllate sul codice del kubelet (`handlers.go` sul ramo principale, `allocation_manager.go` al tag v1.35.0, `kuberuntime_container_linux.go`)
 o rifatte con i due programmi:
 1. Politiche statiche: il blocco vale solo per i pod Guaranteed; il CPU manager statico blocca solo la CPU, il
    Memory manager statico la memoria → riga di rischio riscritta (con il solo CPU manager statico si abbassa

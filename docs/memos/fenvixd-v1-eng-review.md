@@ -175,7 +175,7 @@ mai un verde finto.
 ```
 CODE PATHS                                              USER FLOWS
 [+] internal/cgroup                                     [+] Installazione (chart)
-  ├── [GAP] scoperta pod→container v1/v2, systemd/cgroupfs ├── [GAP] [→E2E] (headless) helm su envtest, modo osserva
+  ├── [GAP] scoperta pod→container v1/v2, systemd/cgroupfs ├── [GAP] [→E2E] (headless) helm su envtest (senza hook di disinstallazione, che va in T0), modo osserva
   └── [GAP] scrittura con errore (EBUSY, ENOENT)          └── [GAP] [→E2E] (headless) disinstallazione con sandbox che dormono
 [+] internal/memoria                                    [+] Dormi e sveglia
   ├── [GAP] reclaim a pezzi interrotto dalla sveglia        ├── [GAP] [→E2E] (headless) gara col kubelet finto su swap.max
@@ -240,7 +240,7 @@ resta aperto.
 Modulo `github.com/Mircoguidetti/fenvix/fenvix` in una cartella nuova `fenvix/` del repo:
 ```
 fenvix/
-  go.mod                      (go 1.24, toolchain go1.25.x)
+  go.mod                      (go 1.25.0: controller-runtime v0.23.0 e client-go v0.35.0 lo richiedono)
   cmd/fenvix/                 main: sottocomandi nodo | controller | guardia
   internal/cgroup/            FS v1/v2 dietro un'interfaccia, scoperta pod→container, FS finto per i test
   internal/memoria/           reclaim a pezzi, swap.max, process_madvise PAGEOUT/WILLNEED
@@ -298,7 +298,7 @@ tracce della prova 5, controller-runtime/client-go/envtest/Helm (librerie standa
 | aggancio | sandbox che parla per un'altra | B4 kernel | `SO_PEERCRED` | errore nel log |
 | webhook | giù | B8 envtest | `failurePolicy: Ignore` | metrica, allarme |
 | informer | watch perso | B6 envtest | rilista, stato dalle annotazioni | log |
-| disinstallazione | sandbox che dormono | B9 envtest | hook: sveglia tutte e rimette le richieste | log del job |
+| disinstallazione | sandbox che dormono | B9: logica del job provata con envtest; `helm uninstall` con l'hook vero solo in T0 (envtest non ha controller dei Job né kubelet, quindi l'hook non finirebbe mai) | hook: sveglia tutte e rimette le richieste | log del job |
 0 lacune critiche (ogni guasto ha test e gestione visibile).
 
 ## Implementation Tasks
@@ -385,3 +385,10 @@ PLAN_REALITY: phase=eng rows=7/7 missing=none unverified=3 verdict=complete
 - R12: swap su questa macchina per le prove della memoria anonima (caso 4, sì di Mirco)
 - Revisore esterno della plan-eng-review: da lanciare dalla sessione principale
 + 3 unresolved from prior reviews
+
+## Giri di revisione (metodo di CLAUDE.md del 13/12)
+
+| Giro | Chi | Critici | Alti | Medi | Bassi | Esito |
+|---|---|---|---|---|---|---|
+| 1 | plan-eng-review completa | 1 | 0 | 6 | 3 | il critico (gara con il kubelet su `memory.swap.max`) corretto con la macchina a stati |
+| 2 | revisore esterno nuovo, errori provati sul codice del kubelet v1.35.0 | 0 | 0 | 2 | 3 | **Pulito**. Corretti: strada principale anche per i pod Guaranteed su GKE; hook di disinstallazione provato solo in T0; riferimenti a `allocation_manager.go`; `limitedSwapPodLimit` non esiste nella 1.35; `go 1.25.0`. Le correzioni ripassano nel giro 3 |
