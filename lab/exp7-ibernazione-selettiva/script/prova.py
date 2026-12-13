@@ -385,6 +385,13 @@ def main():
     cam.start()
     th_a = threading.Thread(target=lambda: agente.update(chiedi(f"http://127.0.0.1:8099/attesa?w={W}", W + 120)))
     th_a.start()
+    mc = f"{cg}/sel"  # figlio di memoria per i processi scelti: serve a svuotarne la swap cache (revisione prova 3)
+    if cond in ("S", "H"):
+        os.makedirs(mc, exist_ok=True)
+        scrivi(f"{mc}/memory.move_charge_at_immigrate", "3")  # la memoria già usata segue i processi
+        for p in sel:
+            scrivi(f"{mc}/cgroup.procs", str(p))
+        ev["mem_sel_mib_prima"] = round(int(leggi(f"{mc}/memory.usage_in_bytes")) / 2**20, 1)
     if cond == "H":
         os.makedirs(f"{fr}/sel", exist_ok=True)
         for p in sel:
@@ -406,6 +413,11 @@ def main():
         pageout(cg, sel)
         ev["pageout_fine_s"] = round(time.time() - t0, 3)
         ev["anon_swap_dopo_kib"] = anon_proc(cg, sel)
+        # la swap cache non si libera da sola senza pressione: si svuota il figlio, uguale per S e H
+        tf = time.time()
+        scrivi(f"{mc}/memory.force_empty", "1")
+        ev["svuotamento_s"] = round(time.time() - tf, 3)
+        ev["mem_sel_mib_dopo"] = round(int(leggi(f"{mc}/memory.usage_in_bytes")) / 2**20, 1)
     # a metà attesa: una richiesta all'anteprima e una modifica a un file sorgente
     time.sleep(max(0.0, t0 + W / 2 - time.time()))
     segno = f"segno{rep}x{int(t0)}"
@@ -464,6 +476,16 @@ def main():
             os.rmdir(f"{fr}/sel")
         except OSError as e:
             ev["errore_pulizia"] = str(e)
+    if os.path.isdir(mc):  # rimette i processi nel cgroup di memoria del container e toglie il figlio
+        for p in leggi(f"{mc}/cgroup.procs").split():
+            try:
+                scrivi(f"{cg}/cgroup.procs", p)
+            except OSError:
+                pass
+        try:
+            os.rmdir(mc)
+        except OSError as e:
+            ev["errore_pulizia_mem"] = str(e)
     sh(f"docker rm -f {NOME} >/dev/null", check=False)
     os.makedirs(out, exist_ok=True)
     with open(f"{out}/{cond}_{int(W)}_{rep:02d}.json", "w") as f:
