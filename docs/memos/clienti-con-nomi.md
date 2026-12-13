@@ -15,6 +15,19 @@
 Domanda di Mirko del 13/12: "quando andiamo a vendere, a chi vendiamo? Noi non abbiamo un nome ancora." E: "abbiamo
 già cercato che questi non ce l'hanno già fatto in casa?" (risposta data: no, solo per E2B).
 
+## Criterio di Mirko e risultato (13/12 sera)
+
+Mirko: "queste aziende devono essere verificate 101%, che non abbiano il prodotto già fatto in casa. Se non è
+verificato mi dici non è verificato... Non portarmi aziende che non sono verificate."
+
+**Risultato: 0 aziende verificate.** Per nessuna posso dimostrare che **non** abbia già una soluzione in casa:
+- dalle pagine pubbliche si vede solo quello che un'azienda dichiara; "non dichiarato" non vuol dire "non fatto";
+- il loro codice di produzione non è pubblico (e la ricerca su GitHub da qui raggiunge solo i nostri repository);
+- l'unico modo per saperlo al 101% è chiederlo a loro, cioè scrivere a terzi: serve il sì di Mirko.
+
+Tutti i nomi sotto sono quindi **da verificare**, non clienti verificati. Per uno (E2B) è verificato il contrario: lo
+fa già in casa.
+
 **Cosa vendiamo e a chi:** `fenvixd`, programma che libera la RAM delle sandbox degli agenti AI mentre aspettano, ad
 aziende che fanno girare o ospitano quelle sandbox. La v1 lavora sui **container** (Docker o Kubernetes); le microVM
 sono fuori dalla v1 (`fenvixd-v1-piano.md`, riga 43).
@@ -38,7 +51,7 @@ vuol dire "non dichiarato pubblicamente", non "non lo fanno".
 |---|---|---|---|---|---|---|
 | 1 | **Daytona** | **Container** Docker con Sysbox (intervista Latent Space, data senza anno) **e** VM: dal 10/7/2026 "every Daytona sandbox can now run as a true microVM", con pausa e fork. Quale sia la base oggi la documentazione non lo dice [non verificato] | **Server fisici** (bare metal, propri o in co-location) con uno scheduler loro, non Kubernetes | Non trovato. Hanno la pausa con memoria solo per le sandbox VM; i container perdono la memoria quando si fermano. Cambiano la RAM al volo per evitare gli OOM (non è liberarla) | Sui container `fenvixd` funziona già; server propri, quindi ogni GB liberato è margine loro [deduzione mia]. ScaleOps probabilmente non ci arriva: il suo swap per agenti vuole EKS con Karpenter (blog ScaleOps, 26/11) e Daytona non usa Kubernetes [deduzione mia]. **Rischio: Daytona si sta spostando verso le microVM** | Ivan Burazin, CEO; il CTO è il cofondatore che ha scritto lo scheduler |
 | 2 | **Upstash (Upstash Box)** | **Container** Docker | AWS | Non trovato. In pausa "releases its compute resources" e tiene file e ambiente; se tenga la RAM non è scritto | Non fa pagare la RAM ai clienti ("memoria gratis", `piattaforme.md` riga 86): la RAM delle box accese ma ferme la paga Upstash [deduzione mia]. Quanto sia grande dipende da quanto restano accese prima della pausa [non verificato] | Enes Akar, cofondatore |
-| 3 | **Beam** | **Container** di base, microVM a scelta | Non dichiarato | Non trovato. Ha lo snapshot della memoria per creare sandbox nuove, non per liberarla | Container; esiste anche in versione open source da installare in casa (titolo del lancio YC: "open source Modal alternative"), quindi forse anche un canale [deduzione mia] | Non cercato |
+| 3 | **Beam** | **Container** di base, microVM a scelta | Non dichiarato | Non trovato. Ha lo snapshot della memoria per creare sandbox nuove, non per liberarla | Container; esiste anche in versione open source da installare in casa (titolo del lancio YC: "open source Modal alternative"), quindi forse anche un canale [deduzione mia] | Eli Mernit e Luke Lombardi, fondatori (pagina YC) |
 | 4 | **Coder** (canale, non cliente diretto) | Quello che sceglie il cliente: pod Kubernetes, Docker o VM (template Terraform) | Sui server del cliente (AWS, Azure, GCP o data center propri) | Spegne gli ambienti fermi dopo minuti ("stop idle workspaces"), non durante l'attesa del modello | Le grandi aziende ci fanno girare agenti di codice sui propri server. Vendere tramite Coder (integrazione) arriva a molti clienti con i pod Kubernetes | Non cercato |
 
 **Da verificare (dati non sufficienti):**
@@ -60,6 +73,29 @@ vuol dire "non dichiarato pubblicamente", non "non lo fanno".
 | Ona (ex Gitpod) | Ogni ambiente è una VM EC2 o Compute Engine intera | documentazione Ona |
 | Ramp (agente Inspect) | Gira su Modal: la RAM la gestisce Modal | blog Modal |
 | Lovable, Vercel/v0, Cursor, Bolt, Google, AWS, Modal, Blaxel | Motivi già scritti | `agenti-mercato.md`, sezione 5 |
+
+## Se il prodotto fosse pronto oggi anche per le microVM (domanda di Mirko, 13/12 sera)
+
+Mirko: "immaginati il prodotto già pronto oggi e noi andiamo a venderlo. A chi lo vendiamo? Voglio nomi e cognomi."
+Con container **e** microVM la lista si allarga. Nomi delle persone: solo fondatori e capi pubblici, con la fonte.
+
+| # | Azienda | Tipo | Chi decide (pubblico) | Nota |
+|---|---|---|---|---|
+| 1 | Daytona | container + microVM, server fisici propri o in co-location | **Ivan Burazin**, CEO | Sopra, primo in lista |
+| 2 | Upstash (Box) | container, AWS | **Enes Akar**, cofondatore | Sopra |
+| 3 | Beam | container + microVM | **Eli Mernit** e **Luke Lombardi**, fondatori | Sopra |
+| 4 | Render (Sandboxes, beta) | microVM Firecracker | **Anurag Goel**, fondatore e CEO | In casa: dichiara solo la sospensione dopo 15 min di base (blog Render; minimo 300 s, `piattaforme.md`); altro non trovato |
+| 5 | Tensorlake | microVM | **Diptanu Choudhury**, CEO e cofondatore | Snapshot con ripresa pigra; In casa: già risparmia memoria alla ripresa (tocca 47 MB su 2 GB); altro non trovato |
+| 6 | Freestyle | VM (KVM); server propri secondo il titolo di un podcast [deduzione mia] | **Ben Swerdlow**, CEO (podcast Mastra: "runs his cloud from a house") | In casa: pausa con memoria a tempo; altro non trovato |
+| 7 | Northflank | microVM (Kata, Firecracker), anche dentro il Kubernetes del cliente | **Will Stewart**, CEO; **Frederik Brix**, CTO | Vende anche ai team piattaforma delle aziende (BYOC): possibile canale [deduzione mia]. In casa: non cercato |
+| 8 | Coder (canale) | pod, Docker o VM del cliente | non cercato | Sopra |
+| — | E2B | microVM | **Vasek Mlejnsky**, CEO; **Tomas Valenta**, cofondatore | **Ultimo**: libera già la RAM in casa (free page hinting, virtio-mem, oversubscription). Venderci vuol dire battere il loro lavoro [deduzione mia] |
+
+Mancano ancora, da guardare: Morph Cloud (microVM, pausa con memoria), CodeSandbox, Namespace.
+Restano fuori anche con le microVM: Google, AWS, Vercel, Modal, Blaxel (Baseten), Cloudflare, DigitalOcean, Koyeb
+(Mistral), perché sono grandi cloud o lo costruiscono da sé (`agenti-mercato.md`, sezione 5; `concorrenti-microvm.md`).
+Per nessuna di queste aziende sappiamo se comprerebbe: si scopre solo parlandoci (serve il sì di Mirko per scrivere a
+terzi).
 
 ## Cosa vuol dire
 
@@ -85,6 +121,7 @@ vuol dire "non dichiarato pubblicamente", non "non lo fanno".
 - Northflank: https://northflank.com/blog/sandboxes-on-kubernetes
 - Ona: https://ona.com/docs/ona/runners/overview.md
 - Ramp: https://modal.com/blog/how-ramp-built-a-full-context-background-coding-agent-on-modal
+- Persone: Daytona https://www.latent.space/p/daytona; Upstash https://yespress.io/enes-akar; Beam https://www.ycombinator.com/companies/beam; Render https://www.heavybit.com/library/podcasts/the-kubelist-podcast/ep-53-render-and-the-new-cloud-stack-with-anurag-goel; Tensorlake https://tensorlake.ai/people/diptanu-choudhury; Freestyle https://mastra.ai/podcasts/freestyles-ceo-runs-his-cloud-from-a-house-ben-swerdlow-on-agent-vms (titolo); Northflank https://northflank.com/about/team; E2B https://yespress.io/vasek-mlejnsky.md
 - Clienti ScaleOps: https://scaleops.com/case-study e https://scaleops.com/blog/resource_type/case-studies; swap per agenti solo EKS con Karpenter: https://scaleops.com/blog/agentic-workload-optimization-autonomous-orchestration-for-bursts-failures-and-idle-time/
 
 ## Revisione
@@ -103,5 +140,10 @@ vuol dire "non dichiarato pubblicamente", non "non lo fanno".
   3. Accettato: aggiunta la seconda pagina dei case study (AccessFintech, Orca Security, Dazz, Outbrain).
   4. Accettato: deduzioni etichettate; Upstash ridimensionato (in pausa rilascia le risorse).
   5. Accettato in parte: agent-sandbox e OpenSandbox aggiunti tra i da verificare.
-  6-8. Chi decide per Beam e Coder non cercato: lasciato scritto. Stripe resta da verificare.
-- Le correzioni non sono state rilette da un secondo revisore.
+  6-8. Chi decide per Coder non cercato. Stripe resta da verificare.
+- **Revisore esterno, 2° giro** (sulla sezione microVM, nuova istanza): `VERDICT: FINDINGS`. Confermati 4 su 4 i nomi
+  delle persone (Northflank, Beam, Tensorlake, E2B). Accettati: mancava il controllo "in casa" per Render,
+  Tensorlake, Freestyle, Northflank (aggiunto: "non trovato" o "non cercato"); Beam incoerente; Daytona di nuovo
+  "server propri"; Freestyle e Northflank senza etichetta; Morph, CodeSandbox, Namespace mancanti. Corretti.
+- Dopo il criterio di Mirko ("verificate al 101%"): risultato 0, scritto in testa al memo.
+- Le correzioni del 2° giro non sono state rilette da un terzo revisore.
