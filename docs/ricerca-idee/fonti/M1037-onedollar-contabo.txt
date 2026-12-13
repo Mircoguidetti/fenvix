@@ -1,0 +1,615 @@
+URL: https://onedollarvps.com/pricing/contabo-pricing.html
+Scaricata: 2026-12-13 21:10 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Contabo Pricing 2026: Cloud VPS, VDS, Bare Metal & Billing Rules | 1 Dollar VPS
+Skip to content
+1 Dollar VPS
+Hosting research
+Pricing
+Locations
+Providers
+Guides
+English
+English
+简体中文
+繁體中文
+Tiếng Việt
+Português
+Español
+Русский
+Deutsch
+Bahasa Indonesia
+Français
+Türkçe
+Polski
+日本語
+한국어
+Menu
+Pricing
+Locations
+Providers
+Guides
+Search
+Home
+/
+Pricing
+/
+The guide
+Contabo Pricing: VPS, VDS, Bare Metal, and Object Storage (2026)
+Check Contabo 2026 pricing for Cloud VPS, Storage VPS, VDS, Bare Metal, and Object Storage, plus contract terms, VAT, setup fees, and renewal rules.
+Published
+2026-02-05
+Updated
+2026-11-27
+Affiliate disclosure
+Some links are affiliate links. We may earn a commission when you purchase through them. Check the provider for current prices and offers before ordering.
+On this page
+Quick Takeaway
+Cloud VPS Pricing (2026)
+Storage VPS Pricing (2026)
+Cloud VDS Pricing (2026)
+Bare Metal Servers Pricing (2026)
+Object Storage Pricing (2026)
+Europe Object Storage
+United States Object Storage
+Asia Object Storage
+Additional Services Pricing (2026)
+Traffic & Bandwidth Policy
+Operating Systems
+Data Center Locations (2026)
+Europe
+North America
+Asia
+Oceania
+Contract & Billing Terms
+Recent Product Updates & Changes
+2026 Updates:
+Key Features:
+Why Choose Contabo in 2026?
+FAQ
+Does Contabo bill hourly or monthly?
+Are Contabo prices shown with VAT included?
+What is the difference between Contabo Cloud VPS and Cloud VDS?
+How does Contabo compare with Hetzner or Vultr?
+More VPS Pricing Guides
+Last reviewed: November 27, 2026. Contabo adjusts regional availability, commitment discounts, VAT display, and setup fees by billing country. Verify your final cart total on the
+official Contabo VPS page
+before ordering.
+Contabo is a German cloud hosting provider that offers a wide range of products and services, including Cloud VPS, Virtual Dedicated Servers (VDS), Bare Metal Servers, Object Storage, and additional services. Known for their competitive pricing and high-performance infrastructure.
+Quick Takeaway
+Billing model:
+Contabo uses subscription billing rather than hourly utility billing; powering off a server does not cancel monthly charges.
+Term & tax checks:
+Displayed rates often reflect 12-month or 24-month commitments and vary by VAT region, while shorter terms or non-EU locations can cost more.
+Before comparing:
+Review our
+Contabo provider profile
+alongside
+Hetzner Cloud pricing
+,
+Vultr pricing
+, and
+DigitalOcean pricing
+. Official terms are published in
+Contabo's terms and conditions
+.
+Here is an overview of pricing for all of Contabo's products as of February 2026:
+Cloud VPS Pricing (2026)
+Contabo's Cloud VPS offers blazing-fast virtual private servers with NVMe storage. All plans include unlimited traffic and DDoS protection.
+Plan
+vCPUs
+Memory
+Storage (NVMe/SSD)
+Port
+Traffic
+Price
+Cloud VPS 10
+4 vCPU Cores
+8 GB RAM
+75 GB NVMe or 150 GB SSD
+200 Mbit/s
+Unlimited*
+€4.50 / month
+Cloud VPS 20
+6 vCPU Cores
+12 GB RAM
+100 GB NVMe or 200 GB SSD
+300 Mbit/s
+Unlimited*
+€7.00 / month
+Cloud VPS 30
+8 vCPU Cores
+24 GB RAM
+200 GB NVMe or 400 GB SSD
+600 Mbit/s
+Unlimited*
+€14.00 / month
+Cloud VPS 40
+12 vCPU Cores
+48 GB RAM
+250 GB NVMe or 500 GB SSD
+800 Mbit/s
+Unlimited*
+€25.00 / month
+Cloud VPS 50
+16 vCPU Cores
+64 GB RAM
+300 GB NVMe or 600 GB SSD
+1 Gbit/s
+Unlimited*
+€37.00 / month
+Cloud VPS 60
+18 vCPU Cores
+96 GB RAM
+350 GB NVMe or 700 GB SSD
+1 Gbit/s
+Unlimited*
+€49.00 / month
+Key Features:
+Fast NVMe SSD storage
+Unlimited incoming and outgoing traffic (subject to fair usage policy)
+Always-on DDoS protection
+No setup fees
+24/7 customer support
+99.996% uptime SLA
+Storage VPS Pricing (2026)
+Storage-optimized VPS plans designed for data-intensive workloads with larger SSD storage.
+Plan
+vCPUs
+Memory
+Storage (SSD)
+Port
+Traffic
+Price
+Storage VPS 10
+2 vCPU Cores
+4 GB RAM
+300 GB SSD
+200 Mbit/s
+Unlimited*
+€4.50 / month
+Storage VPS 20
+3 vCPU Cores
+8 GB RAM
+400 GB SSD
+300 Mbit/s
+Unlimited*
+€7.00 / month
+Storage VPS 30
+6 vCPU Cores
+18 GB RAM
+1 TB SSD
+600 Mbit/s
+Unlimited*
+€14.00 / month
+Storage VPS 40
+8 vCPU Cores
+30 GB RAM
+1.2 TB SSD
+800 Mbit/s
+Unlimited*
+€25.00 / month
+Storage VPS 50
+14 vCPU Cores
+50 GB RAM
+1.4 TB SSD
+1 Gbit/s
+Unlimited*
+€37.00 / month
+Key Features:
+Large SSD storage optimized for data workloads
+Same unlimited traffic and DDoS protection as Cloud VPS
+Cost-effective solution for storage-heavy applications
+Cloud VDS Pricing (2026)
+Contabo's Cloud VDS (Virtual Dedicated Servers) provide dedicated CPU resources with better isolation using AMD EPYC processors.
+Plan
+Physical Cores
+vCPUs
+Memory
+Storage (NVMe)
+Port
+Traffic
+Price
+Cloud VDS S
+3 Physical Cores AMD EPYC 7282 2.8 GHz
+-
+24 GB RAM
+180 GB NVMe (More storage available)
+250 Mbit/s
+Unlimited*
+€42.99 / month (€34.40 for 12-month)
+Cloud VDS M
+4 Physical Cores AMD EPYC 7282 2.8 GHz
+-
+32 GB RAM
+240 GB NVMe (More storage available)
+500 Mbit/s
+Unlimited*
+€55.99 / month (€44.80 for 12-month)
+Cloud VDS L
+6 Physical Cores AMD EPYC 7282 2.8 GHz
+-
+48 GB RAM
+360 GB NVMe (More storage available)
+750 Mbit/s
+Unlimited*
+€79.99 / month (€64.00 for 12-month)
+Cloud VDS XL
+8 Physical Cores AMD EPYC 7282 2.8 GHz
+-
+64 GB RAM
+480 GB NVMe (More storage available)
+1 Gbit/s
+Unlimited*
+€102.99 / month (€82.40 for 12-month)
+Cloud VDS XXL
+12 Physical Cores AMD EPYC 7282 2.8 GHz
+-
+96 GB RAM
+720 GB NVMe (More storage available)
+1 Gbit/s
+Unlimited*
+€149.99 / month (€119.00 for 12-month)
+Key Features:
+Dedicated physical CPU cores (no CPU sharing)
+Better isolation and performance than standard VPS
+AMD EPYC processors (next-gen architecture)
+Unlimited traffic and DDoS protection included
+Bare Metal Servers Pricing (2026)
+Contabo offers bare metal servers with AMD Ryzen and EPYC processors, providing 100% dedicated resources.
+Plan
+CPU
+vCPUs/Threads
+Memory
+Storage
+Port
+Traffic
+Price
+AMD Ryzen 12 Cores
+12 x 3.70 GHz AMD Ryzen 9 7900
+12 vCPUs, 24 threads
+64 GB RAM (Up to 128 GB)
+1 TB NVMe (More storage available)
+Unlimited*
+1 Gbit/s
+€96.00 / month
+AMD Genoa 24 Cores
+24 x 2.50 GHz AMD EPYC 9224 (3.70 max)
+24 vCPUs, 48 threads
+128 GB REG ECC (Up to 768 GB RAM)
+2x 1 TB SSD (More storage available)
+Unlimited*
+1 Gbit/s
+€169.00 / month
+AMD Turin 32 Cores
+32 x 3.55 GHz AMD EPYC 9355P (4.20 max)
+32 vCPUs, 64 threads
+128 GB RAM (Up to 768 GB)
+2 x 1 TB NVMe (More storage available)
+Unlimited*
+1 Gbit/s (10 Gbit/s available)
+€285.00 / month (€249.00 for 12-month)
+AMD Turin 64 Cores
+64 x 3.20 GHz AMD EPYC 9555P (4.20 max)
+64 vCPUs, 128 threads
+192 GB RAM (Up to 1152 GB)
+2 x 1 TB NVMe (More storage available)
+Unlimited*
+1 Gbit/s (10 Gbit/s available)
+€666.00 / month
+Key Features:
+100% dedicated hardware resources
+No virtualization layer overhead
+AMD Ryzen and EPYC processors
+Unlimited traffic included
+IPMI (iLO) remote management included
+Customizable storage options (HDD, SSD, NVMe)
+Object Storage Pricing (2026)
+Contabo offers S3-compatible Object Storage with different pricing for various regions.
+Europe Object Storage
+Storage Size
+Monthly Price
+250 GB
+€2.49 / month
+500 GB
+€4.98 / month
+1 TB
+€9.96 / month
+2 TB
+€19.92 / month
+5 TB
+€49.80 / month
+10 TB
+€99.60 / month
+United States Object Storage
+Pricing matches European storage (same tiers and pricing).
+Asia Object Storage
+Pricing matches European storage (same tiers and pricing).
+Additional Services Pricing (2026)
+Service
+Price
+DDoS Protection
+Included (Always-on)
+Auto Backup
+Varies by plan (Available as add-on)
+Private Networking
+Contact sales for pricing
+Custom Images
+Free deployment via API/web interface
+Contabo API
+Free (Full programmatic access)
+Contabo CLI
+Free (Command-line management tool)
+Cloud Init
+Free (Customize deployments with scripts)
+Additional IPv4 Address
+Contact sales
+Additional IPv6 Address
+Contact sales
+Traffic & Bandwidth Policy
+Incoming Traffic:
+Unlimited and unmetered
+Outgoing Traffic:
+Unlimited (subject to fair usage policy)
+Port Speeds:
+Range from 200 Mbit/s to 10 Gbit/s depending on plan
+Fair Usage Policy:
+To maintain fair network performance, Contabo reserves the right to throttle servers with exceptionally high or disruptive usage patterns
+Operating Systems
+Contabo supports a wide range of operating systems for all server types:
+Linux:
+Ubuntu
+Debian
+CentOS
+AlmaLinux
+Rocky Linux
+openSUSE
+Fedora
+Arch Linux
+Other Unix:
+FreeBSD
+OpenBSD
+Windows:
+Windows Server (Available on selected plans)
+Hosting Panels & Apps:
+Plesk
+cPanel
+Docker
+Webmin
+Proxmox
+Nextcloud
+WireGuard
+n8n
+GitLab CE
+Data Center Locations (2026)
+Contabo operates data centers in
+9 regions across multiple countries
+:
+Europe
+Germany (Multiple locations)
+United Kingdom
+North America
+United States (3 locations)
+Asia
+Singapore
+Japan
+Oceania
+Australia
+Total: 9 Regions, 11 Locations
+Contract & Billing Terms
+Term
+Details
+Minimum Initial Contract
+1 month
+Minimum Cancellation Notice
+None (pre-paid) or 4 weeks (post-paid)
+Billing Cycle
+Monthly
+Payment Methods
+Multiple options (Credit card available upon request)
+Setup Fees
+None
+Note:
+Prices displayed are effective monthly rates for a 12-month subscription including applicable taxes. Shorter terms may have different pricing.
+Recent Product Updates & Changes
+2026 Updates:
+New Services:
+DeepSeek AI Hosting (Full control of your AI models)
+New Services:
+n8n Hosting (Automate everything, host it yourself)
+New Services:
+Nextcloud VPS (Collaboration, storage, and freedom)
+New Services:
+WireGuard Servers (Privacy first, speed included)
+New Services:
+GitLab CE Hosting (Self-hosted DevOps platform)
+Key Features:
+Global Infrastructure:
+9 regions, 11 locations worldwide
+No Long-term Contracts:
+Flexible 1-month minimum, 4-week cancellation
+Unlimited Traffic:
+Fair usage policy with generous allocations
+99.996% Uptime SLA:
+Industry-leading availability guarantee
+API & CLI:
+Full programmatic control via API and CLI
+DDoS Protection:
+Always-on protection included
+Custom Images & Cloud Init:
+Deploy custom images and automate setup
+Why Choose Contabo in 2026?
+Competitive Pricing:
+Starting from €4.50/month for Cloud VPS with dedicated CPU cores
+AMD EPYC Processors:
+Latest-generation AMD processors in VDS and Bare Metal
+Unlimited Traffic:
+No overage charges with fair usage policy
+Multiple Server Types:
+VPS, VDS, Bare Metal, Storage VPS options
+Global Presence:
+9 regions across Europe, North America, Asia, and Oceania
+High Uptime:
+99.996% uptime SLA guarantee
+Developer Friendly:
+Full API access, CLI tools, custom images, and cloud-init support
+No Setup Fees:
+Transparent pricing with no hidden charges
+24/7 Support:
+Award-winning English-speaking customer support
+FAQ
+Does Contabo bill hourly or monthly?
+Contabo bills on fixed subscription terms (typically monthly or multi-month commitments) rather than hourly pay-as-you-go metering. Stopping a VPS does not pause billing; you must cancel the subscription according to the billing terms.
+Are Contabo prices shown with VAT included?
+Depending on your detected country and currency selection, Contabo may display VAT-inclusive or net prices on product cards. Always verify tax, currency, and setup fees at final checkout.
+What is the difference between Contabo Cloud VPS and Cloud VDS?
+Cloud VPS uses shared vCPU resources suited for websites, dev environments, and general workloads at a lower entry cost. Cloud VDS allocates dedicated physical CPU cores for sustained compute workloads where noisy neighbors are a concern.
+How does Contabo compare with Hetzner or Vultr?
+Contabo typically offers higher RAM and storage per dollar under subscription terms, while
+Hetzner Cloud
+and
+Vultr
+provide hourly billing capped monthly and faster spin-up/tear-down flexibility.
+More VPS
+Explore a recommended provider and browse VPS guides by location.
+First recommendation
+Start with LightNode
+We recommend LightNode first for hourly billing and a choice of Windows or Linux.
+View LightNode plans
+Explore LightNode
+Affiliate link. We may earn a commission if you purchase through this link.
+Asia
+25
+Bahrain
+Bangladesh
+Cambodia
+Dubai
+Hanoi
+Ho Chi Minh City
+Hong Kong SAR China
+Indonesia
+Iraq
+Japan
+Kuwait
+Malaysia
+Myanmar (Burma)
+Nepal
+Oman
+Pakistan
+Philippines
+Qatar
+Saudi Arabia
+Singapore
+South Korea
+Taiwan
+Thailand
+Türkiye
+Vietnam
+Europe
+8
+Bulgaria
+France
+Germany
+Greece
+Lithuania
+London
+Russia
+United Kingdom
+North America
+4
+Mexico
+Silicon Valley
+United States
+Washington State
+South America
+5
+Argentina
+Brazil
+Chile
+Colombia
+Peru
+Africa
+2
+Egypt
+South Africa
+Related links from this guide
+5
+Compare all VPS pricing guides
+Contabo provider profile and billing summary
+Hetzner Cloud pricing
+Vultr pricing
+DigitalOcean pricing
+All location guides
+Related guides
+01
+Pricing
+AWS Lightsail Pricing 2026: VPS Bundles and Hidden Costs
+English
+Current AWS Lightsail pricing for Linux and Windows bundles, transfer, storage, snapshots and load balancers, with region and billing checks.
+02
+Pricing
+DigitalOcean Pricing 2026: Droplets, Bandwidth and Hidden Costs
+English
+DigitalOcean pricing for Droplets, backups, bandwidth, storage, databases and support, with current 2026 billing checks and official source links.
+03
+Pricing
+Hetzner Cloud Pricing 2026: Plans, Traffic and Extra Costs
+English
+A practical Hetzner Cloud pricing guide covering shared and dedicated vCPU plans, traffic, IPv4, volumes, snapshots, VAT and billing checks.
+04
+Pricing
+Linode Pricing 2026: Akamai Cloud Compute and Egress Costs
+English
+Current Linode and Akamai Cloud pricing for shared CPU, dedicated compute, transfer, storage, backups and load balancers, with official source checks.
+05
+Pricing
+Vultr Pricing 2026: Cloud Compute, Bandwidth and Add-On Costs
+English
+Current Vultr VPS pricing for Cloud Compute, performance plans, bandwidth, backups and regions, with official sources and checkout checks for 2026.
+06
+Guides
+1 Dollar VPS Hosting: Real Options and Risks (2026)
+English
+Compare realistic 1 dollar VPS options, annual specials, NAT VPS limits, renewal pricing, IPv4 tradeoffs, and safer budget alternatives for 2026.
+Advertisement
+Pause rotation
+Related provider profiles
+Contabo
+On this page
+Quick Takeaway
+Cloud VPS Pricing (2026)
+Storage VPS Pricing (2026)
+Cloud VDS Pricing (2026)
+Bare Metal Servers Pricing (2026)
+Object Storage Pricing (2026)
+Europe Object Storage
+United States Object Storage
+Asia Object Storage
+Additional Services Pricing (2026)
+Traffic & Bandwidth Policy
+Operating Systems
+Data Center Locations (2026)
+Europe
+North America
+Asia
+Oceania
+Contract & Billing Terms
+Recent Product Updates & Changes
+2026 Updates:
+Key Features:
+Why Choose Contabo in 2026?
+FAQ
+Does Contabo bill hourly or monthly?
+Are Contabo prices shown with VAT included?
+What is the difference between Contabo Cloud VPS and Cloud VDS?
+How does Contabo compare with Hetzner or Vultr?
+More VPS Pricing Guides
+1 Dollar VPS
+VPS costs, locations, and technical guides.
+Reviews
+About
+Affiliate disclosure
+Privacy
+Contact
+Some links are affiliate links. We may earn a commission when you purchase through them.

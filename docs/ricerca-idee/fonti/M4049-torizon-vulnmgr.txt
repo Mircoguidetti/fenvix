@@ -1,0 +1,326 @@
+URL: https://www.torizon.io/vulnerability-manager
+Scaricata: 2026-12-13 21:09 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Vulnerability Manager for EU Cyber Resilience Act
+NEW
+Torizon now available on
+NVIDIA Jetson
+,
+NXP FRDM i.MX 93
+and
+Synaptics SL1680
+Product
+Features
+OTA Remote Updates
+Secure and Reliable Full Stack updates
+Secure Offline Updates
+Secure, and simple-to-use Offline Update
+Device Monitoring
+Analyze performance and health
+Remote Access
+Get access to your devices
+Subsystem Updates
+Seamlessly update every
+component of your system
+Vulnerability Manager
+Cybersecurity compliance without
+your own security team
+Cloud, Gateway, On-Premises
+On-Premises, Cloud, ...
+Your choice.
+What you get
+Security
+EU Cyber Resilience Act
+Ecosystem
+Reliability
+Longevity
+ECOSYSTEM
+Torizon OS
+Torizon on Debian and Ubuntu
+x86 to Arm Migration
+Development Tools
+Simplify Application Development
+Demo Gallery
+Instant Access to Various Demos
+Supported Hardware
+NXP
+Texas Instruments
+Qualcomm and Arduino
+Synaptics
+NVIDIA Jetson
+Raspberry Pi
+STMicroelectronics
+x86 Devices
+More...
+Applications
+Applications
+Explore all application areas by industry, use case and technology.
+By industry
+Industrial Automation & Robotics
+Healthcare, Medical & Laboratory
+Transportation, Logistics and Agriculture
+Infrastructure, Building & Security
+Energy, Utilities & Renewables
+Explore More
+Edge AI
+All industries
+Industrial Automation & Robotics
+Discover the industry
+Customer Success Stories
+Edge AI for Industrial Applications
+BE.services & COLIGO
+Advanced Cognitive Robotics
+Neura Robotics
+The Future of Composite Manufacturing
+9T Labs
+Industrial Speed Oven
+Prática
+Healthcare, Medical & Laboratory
+Discover the industry
+Customer Success Stories
+Colorimetric Assay Instrument
+Mosaic Design Labs
+Handheld PCR & Desktop Blood Testing Devices
+RND Group, Inc.
+Bioscience's WELLJET Dispenser
+INTEGRA
+Transportation, Logistics and Agriculture
+Discover the industry
+Customer Success Stories
+Electrical Vehicle Charger
+ADVANTICS
+Building a New Era of Renewable Mobility
+Tarform
+Infrastructure, Building & Security
+Discover the industry
+Customer Success Stories
+Modernizing The Parking Infrastructure
+Digitalparking AG
+Precision Data Logging for ESD Compliance
+DESCO Industries
+Innovative Banking Security
+G&O Embedded Systems
+Energy, Utilities & Renewables
+Discover the industry
+Customer Success Stories
+Built Home Battery Backup Faster
+Pila
+Electrical Vehicle Charger
+ADVANTICS
+Edge AI
+Discover the industry
+Customer Success Stories
+Edge AI for Industrial Applications
+BE.services & COLIGO
+Next-Gen Object Detection
+Au-Zone, NXP
+Edge AI for Anomaly Detection
+Software Mind
+Accelerating Innovation in Robotics
+ITK Engineering
+Smart Data Acquisition
+Splunk
+Success Stories
+Resources
+GET STARTED & SUPPORT
+Torizon Architecture
+Support Channels
+Developer Center
+CONTENT & EVENTS
+Blog
+White Papers
+Videos
+Webinars
+CRA Summit Online
+Fireside Chat Series
+Company
+GET STARTED & SUPPORT
+About Us
+We're Hiring
+News
+ECOSYSTEM
+Partners
+Open Source
+Pricing
+Login
+Get Started
+EN
+Deutsch
+English
+Deutsch
+Vulnerability Manager
+Simplify compliance, focus only on real threats, keep your devices secure with continuous vulnerability monitoring and expert analysis from Torizon.
+Streamlining CRA Compliance: End-to-End Vulnerability Management for Embedded Linux with Torizon -
+Watch Now!
+Talk to a Specialist
+Try Now
+Extensive Support Resources
+Available For
+and more
+Get EU Cyber Resilience Act Compliant
+The EU CRA requires you to track and analyze thousands of Common Vulnerabilities and Exposures (CVEs) every year, however you only need to patch exploitable ones. Torizon experts analyze the CVEs for you, saving you hundreds of hours and making sure you only patch what's required.
+Security Regulations Compliance
+Torizon Vulnerability Manager delivers validated assessments, Vulnerability Exploitability eXchange (VEX) files and update records for Embedded Linux systems, helping you demonstrate compliance with regulations such as the
+EU Cyber Resilience Act
+.
+Vulnerability Monitoring
+The Torizon security team continuously monitors Torizon OS and reviews each new CVE for exploitability, severity, and real-world impact. This ensures you only receive information that truly matters for your Embedded Linux devices.
+Stop Triaging. Start Building
+Cut through the vulnerability noise. The Torizon security team highlights exploitable and high-impact issues, helping your team save time, reduce costs and stay focused on your product’s core value.
+Faster Time-To-Remediate
+When vulnerabilities are confirmed, Torizon provides updated Embedded Linux OS builds for validation and deployment. Secure
+remote
+or
+offline updates
+deliver patches faster, ensuring security and compliance.
+Learn More
+Vulnerabilities detected! What’s next?
+Torizon covers the full path to compliance: from raising awareness of new vulnerabilities, through expert analysis and validated corrections, to secure updates in the field, ensuring your embedded linux devices stay secure and compliant with the EU CRA.
+Detects Vulnerabilities
+Torizon continuously monitors Torizon OS and alerts you to new vulnerabilities relevant to your system. This ensures risks are identified early and documented, supporting CRA requirements for proactive vulnerability management.
+CRA Requirement:
+Identify and document risks
+Assess Vulnerabilities
+Each CVE is carefully assessed by the Torizon security team to evaluate severity, exploitability, and real-world impact. This ensures you only focus on vulnerabilities that truly matter while supporting CRA requirements for vulnerability evaluation.
+CRA Requirement:
+Fulfills obligations to evaluate severity and exploitability
+Releases Patched Build
+Torizon provides updated OS builds that address relevant CVEs. These patched builds give your team a solid foundation for validation and integration, enabling timely remediation as required by the CRA.
+CRA Requirement:
+Enables timely remediation
+Your Team Deploys Updates
+After validating the patched build, your team can deploy updates using Torizon’s secure remote or offline update mechanisms. This ensures devices in the field are updated reliably and on time, meeting CRA requirements for secure distribution.
+CRA Requirement:
+Safe and timely distribution
+CRA Compliant
+With Torizon your vulnerabilities are managed, updates applied, and compliance with the EU CRA is achieved.
+Get a Free CRA Consultation
+Try it out right now
+Get started with Torizon Cloud and make compliance part of your daily workflow with Vulnerability Manager.
+Try Vulnerability Manager Now
+Get a Demo
+You may also need...
+OTA remote updates
+Torizon provides over-the-air (OTA) updates for Linux devices that can target the entire OS or specific subsystem updates, all built with security and reliability in mind.
+Learn More
+Offline updates
+Torizon provides a highly reliable, secure, and user-friendly solution with its Offline Updates feature. It can operate independently or with Over-the-Air updates.
+Learn More
+Device Monitoring
+Torizon's Device Monitoring feature allows you to observe your products in the field. Detect issues before they are visible to your customers and optimize your product based on real-world feedback.
+Learn More
+Remote Access
+Torizon’s Remote Access is the ideal solution for remotely troubleshooting Embedded Linux devices in the field. Instantly get a command-line session to devices deployed anywhere, with zero setup, and solve your customers' issues faster.
+Learn More
+Torizon Overview
+Toradex Ready-to-use Runtimes
+Toradex provides frequently updated and maintained, ready-to-use containers and Torizon OS releases. Everything hardware-accelerated, out-of-the-box, so you can focus on developing your application and customizing the OS instead of the infrastructure to support them.
+For Developers
+Easily transform the provided container images and Torizon OS into your applications and your custom OS using Toradex-provided tools: our Visual Studio and VSCode extensions, and the TorizonCore Builder.
+For Managers
+Immutability is key when managing many devices. It allows you to guarantee quality and reliability, even after many update cycles. With Torizon, all your devices are in a defined state-always.
+Torizon Cloud
+Torizon lets you develop your product in an agile and iterative fashion. The seamlessly integrated remote update features make it possible to deploy new software easily.
+Frequently Asked Questions
+What is Torizon Vulnerability Manager?
+A tool that continuously monitors the Torizon OS for vulnerabilities, provides expert analysis of each CVE, and delivers actionable outputs like VEX files and patched OS builds to help you meet CRA requirements.
+Does Torizon scan containers or only the OS?
+By default, Torizon Vulnerability Manager focuses on the operating system to ensure OS-level vulnerabilities are prioritized and addressed efficiently. For customers who need to go beyond the OS, dedicated offers are available that can extend analysis to other software components.
+How does this support compliance with the EU Cyber Resilience Act (CRA)?
+By providing validated CVE analysis, VEX files, and detailed update records, Torizon simplifies documentation and reporting. This makes it easier to demonstrate that vulnerabilities are identified, remediated, and securely distributed in line with CRA requirements.
+How are vulnerabilities prioritized?
+The Torizon security team reviews each CVE for severity, exploitability, and real-world impact. This ensures you only act on vulnerabilities that are relevant and critical to your devices.
+What formats or outputs do I get?
+You receive structured VEX files, validated assessments, and update records that can be integrated into your compliance and security workflows.
+What happens if a vulnerability cannot be remediated immediately?
+The Torizon security team provides clear context and guidance so you understand the risk and can make informed decisions about mitigation until a permanent fix is available.
+Extensive Support Resources
+Explore detailed guides on Vulnerability Manager, VEX, SBOMs and the EU CRA, and access a library of
+800+ articles
+covering all aspects of Embedded Linux development.
+You can also join our
+Open Source Community
+to explore more!
+Torizon Vulnerability Manager Overview (Beta)
+Learn how Torizon Vulnerability Manager identifies, assesses and remediates CVEs throughout the entire lifecycle of embedded Linux devices.
+Learn More
+Vulnerability Exploitability Exchange (VEX)
+Understand how VEX files describe whether a vulnerability affects your system and provide context for compliance reporting.
+Learn More
+Software Bill of Materials (SBOMs)
+See how Torizon generates and publishes SBOMs for full software traceability, enabling faster vulnerability checks and compliance reporting.
+Learn More
+EU Cyber Resilience Act (CRA)
+Discover how Torizon's features support CRA compliance through proactive vulnerability management, documentation and more.
+Learn More
+And more...
+Video
+How TI and Toradex streamline cybersecurity, usability and time to market
+Watch Now
+Webinar
+Simplify Development and Cybersecurity Compliance with Texas Instruments' Family of MPUs
+Watch Now
+Blog
+The Cyber Resilience Act is here
+Learn More
+Blog
+Getting Ready for the EU Cyber Resilience Act with Security Hardening of U-Boot
+Learn More
+Webinar
+Get a head start on EU Cyber Resilience Act compliance with Embedded Linux
+Watch Now
+Webinar
+Are you really ready for the new EU Cyber Resilience Act?
+Watch Now
+Video
+CVE Monitoring with Torizon
+Watch Now
+Get in Touch With Us
+Want to know more about Torizon?
+Sign up for a demo
+Contact Us
+Get EU Cyber Resilience Act Compliant
+Vulnerabilities detected
+Try it out
+Torizon
+FAQs
+Resources
+And more...
+?
+Have a Question
+Torizon Community
+Contact Us
+Call us in Seattle
++1 (800) 871-6550
+Features
+OTA Remote Updates
+Device Monitoring
+Security
+Remote Access
+Torizon OS
+API
+Pricing
+Solutions
+Application Developer
+Tech Leader
+Company
+About Us
+Service Status
+Learn
+Supported Hardware
+Support Channels
+Torizon Architecture
+Webinars
+Blog
+Open Source
+Quick Links
+Sitemap
+Privacy Policy
+Terms of Service
+Subscribe to Newsletter
+© 2026 Toradex AG. All Rights Reserved.
+>
+Link copied
+Close
+×

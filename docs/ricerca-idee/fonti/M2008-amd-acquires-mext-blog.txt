@@ -1,0 +1,454 @@
+URL: https://amd.com/en/blogs/2026/amd-acquires-mext-for-memory-optimization.html
+Scaricata: 2026-12-13 21:07 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+AMD Acquires MEXT to Advance Memory Optimization
+Skip to main content
+AMD Website Accessibility Statement
+Products
+Processors
+Accelerators
+Graphics
+Adaptive SoCs, FPGAs, & SOMs
+Software, Tools, & Apps
+Processors
+Server CPUs
+EPYC CPU Portfolio
+Data Center, Cloud & AI
+Network & Edge
+Small Business & Hosting
+Server CPU Specifications
+Business Systems
+Ryzen PRO Laptops
+Ryzen PRO Desktops
+Workstations
+PRO Technologies
+Ryzen AI for Business
+Personal & Gaming
+Ryzen Laptops
+Ryzen Desktops
+Advantage Gaming Laptops
+Advantage Gaming Desktops
+Ryzen Z Series Handhelds
+Ryzen AI for Consumer
+Embedded
+EPYC and Ryzen
+Partner Directory
+Resources
+Product Specifications
+Enterprise Blogs & Insights
+Accelerators
+GPU Accelerators
+Instinct GPUs
+Documentation
+Cloud Graphics
+Adaptive Accelerators
+Alveo Data Center Accelerator Cards
+Telco Accelerator Cards
+DPU Accelerators
+Pensando Salina
+Ethernet Adapters
+Pensando AI NICs
+Alveo X3 Series
+Solarflare Adapters
+Graphics
+Workstations
+Radeon PRO
+Desktops
+AMD Advantage Premium
+Radeon RX
+Laptops
+AMD Advantage Premium
+Radeon Mobile Graphics
+Resources
+Product Specifications
+Documentation
+Adaptive SoCs, FPGAs, & SOMs
+Adaptive SoCs & FPGAs
+Versal Portfolio
+SoC Portfolio
+FPGA Portfolio
+System-on-Modules (SOMs)
+Kria SOMs
+Kria AI Solutions
+Kria K24 SOM
+Kria K26 SOM
+Technologies
+AI Engine
+Design Security
+Digital Signal Processing
+Functional Safety
+High Speed Serial
+Memory Solutions
+Power Efficiency
+Resources
+Intellectual Property
+Design Hubs
+Developer Hub
+Customer Training
+Evaluation Boards & Kits
+Evaluation Boards
+Boards & Kits Accessories
+Software, Tools, & Apps
+Processor Tools
+MEXT Predictive Memory Software
+PRO Technologies
+Ryzen AI Software
+Ryzen Master Overclocking Utility
+StoreMI
+Zen Software Studio
+Graphics Tools & Apps
+AMD Software: Adrenalin Edition
+AMD Software: PRO Edition
+FidelityFX
+Radeon ProRender
+Adaptive SoC & FPGA Tools
+Design Tools
+AMD Ross
+Vivado Software
+Vitis Software
+Vitis Model Composer
+Vitis HLS
+Vitis AI
+Embedded Software
+Power Design Manager
+Intellectual Property & Apps
+Pre-Built IP Cores
+Alveo Accelerator App Store
+Kria SOM App Store
+GPU Accelerator Tools & Apps
+ROCm Open Software
+Infinity Hub Software Containers
+Enterprise AI Reference Stack
+Ethernet Adapter Tools
+Solarflare Onload Software
+Solutions
+AI
+Industries
+Workloads
+Gaming
+AI
+Overview
+AI Solutions
+Advancing Science
+AMD Silo AI
+Physical AI
+Sovereign AI
+For Data Center & Cloud
+GPU Accelerators
+Helios Rackscale Solutions
+Server Processors
+For Edge & Endpoints
+Ryzen AI for Business
+Ryzen AI for Consumer
+Ryzen AI for Embedded
+Radeon Graphics Cards
+Adaptive SoCs for Edge
+Adaptive SoCs for Embedded
+System-on-Modules (SOMs)
+For Developers
+ROCm AI Developer Hub
+Vitis AI Developer Hub
+ZenDNN Inference Libraries
+Ryzen AI Software
+AI Developer Program
+AI Academy
+Ryzen AI Halo
+Industries
+Industries
+Industries
+Aerospace & Defense
+Architecture, Engineering, & Construction
+Automotive
+Broadcast & Pro AV
+Data Center
+Energy
+Industries
+Emulation & Prototyping
+Financial Services
+Healthcare
+High-Performance Computing
+Home & Lifestyle
+Industries
+Industrial
+Manufacturing
+Media & Entertainment
+Product Design
+Public Sector
+Industries
+Retail & E-Commerce
+Robotics
+Semiconductor
+Telco & Networking
+Test & Measurement
+Workloads
+Workloads
+AI
+Cloud Computing
+Database & Analytics
+Embedded Computing
+HCI & Virtualization
+Infrastructure Acceleration
+Networking Solutions
+Quantum Computing
+Gaming
+Gaming
+Gaming with AMD
+Featured Games
+Systems
+Advantage Gaming Systems
+Gaming Desktops
+Gaming Laptops
+Gaming Handhelds
+Technologies
+Smart Technologies
+AMD FSR
+FreeSync
+HYPR-RX
+Resources
+AMD Gaming Community
+AMD Software: Adrenalin Edition
+Resources & Support
+Downloads
+Developer Resources
+Partner Resources
+Support
+Downloads
+EPYC Processors
+Client & Data Center Tech Docs
+EPYC White Papers & Briefs
+EPYC Tuning Guides
+Radeon Graphics & AMD Chipsets
+Drivers
+Radeon ProRender Plug-ins
+PRO Certified ISV Applications
+Adaptive SoCs & FPGAs
+AMD Ross
+Vivado Design Suite
+Vitis Software Platform
+Vitis Accelerated Libraries
+Vitis Embedded Platforms
+Embedded Software
+Device Models
+Package Pinout Files
+Power Design Manager
+Alveo Accelerators & Kria SOMs
+Alveo Package Files
+Alveo App Store
+Kria App Store
+Ryzen Processors
+Ryzen Master Overclocking Utility
+StoreMI
+PRO Manageability Tools for IT Administrators
+Ethernet Adapters
+Solarflare Software & Downloads
+Developer Resources
+Overview
+Developer Central
+AI Developer Program
+AI Academy
+AI Playbooks
+Processors
+Zen Software Studio
+EPYC Tuning Guides
+EPYC Whitepapers & Briefs
+Ryzen AI Software
+Accelerators
+ROCm AI Developer Hub
+ROCm Documentation
+Enterprise AI Reference Stack
+Infinity Hub Software Containers
+Pensando DPUs
+Embedded Products
+Vivado Design Suite
+Vitis Software Developer Tools
+Vitis AI Developer Hub
+Documentation
+Product Training
+Embedded Partner Solutions
+Graphics
+GPUOpen Open Source Tools
+Documentation
+Partner Resources
+Overview
+Partner Hub Home
+AMD Partner Network
+Resources by Product
+AMD Instinct
+EPYC
+Ryzen PRO
+Ryzen
+Ryzen Threadripper
+Radeon PRO
+Radeon
+Resources by Type
+Partner Insights Articles
+AMD Arena Training
+Meet the Experts Webinars
+Marketing Materials
+Partner FAQs
+About Our Partners
+Partner Ecosystems & Solutions
+Authorized Distributors
+Support
+AMD Global Support
+Support Home
+Technical Information Portal
+Warranty Services
+Product Specifications
+Product Security (PSIRT)
+Processors & Graphics
+Product Support
+Knowledge Base
+Technical & Warranty Help
+PC & Processors Community
+Drivers & Software Downloads
+Accelerators
+Alveo Product Support
+Pensando Product Support
+Solarflare Product Support
+Adaptive SoCs & FPGAs
+Product Support
+Knowledge Base
+Community Forums
+Design Hubs
+Product Return
+Shop
+Shop AMD
+Shop AMD
+Gaming & Personal Computing
+Ryzen Processors
+Promotions & Bundles
+Shop All
+Adaptive & Embedded Computing
+System-on-Modules (SOMs)
+Data Center Accelerator Cards
+Adaptive SoC & FPGA Evaluation Kits
+Get AMD Fan Gear
+Visit the Store
+Shop Our Retail Partners
+Ryzen Processors
+Radeon Graphics Cards
+Advantage Laptops
+Advantage Desktops
+Gaming Handhelds
+My Account
+Create Account
+EN
+English
+简体中文
+繁體中文
+Français
+Deutsch
+日本語
+한국어
+Português
+Español
+Blogs
+AMD Acquires MEXT to Advance Memory Optimization
+AMD Acquires MEXT to Advance Memory Optimization for Compute Infrastructure
+Jun 15, 2026
+Acquisition expands the AMD AI portfolio and helps customers with memory optimization technology designed to improve performance, reduce total cost of ownership and accelerate time to deployment.
+Modern data center infrastructure is evolving rapidly, and customers are increasingly facing a common challenge: access to memory.
+As AI models, data analytics, virtualization and high-performance computing workloads grow in size and complexity, memory has become a critical constraint across cloud and enterprise environments. For customers, addressing these bottlenecks is essential to improving performance per dollar, increasing efficiency and accelerating deployments at scale. AMD is addressing this challenge by acquiring MEXT, a pioneer in AI-driven memory optimization technology.
+MEXT has developed innovative AI-powered predictive memory technology designed to make flash behave more like DRAM, helping expand usable memory capacity while maintaining performance and efficiency. This approach has the potential to reduce infrastructure costs, improve resource utilization, and help customers more effectively scale general-purpose and AI workloads.
+The acquisition adds to our ability to deliver differentiated, full-stack compute and AI solutions. By integrating MEXT's technology across the AMD data center portfolio, we expect to help enterprise customers unlock greater value from their infrastructure investments while accelerating AI deployment.
+Just as important, MEXT brings a talented team with deep expertise in memory systems and AI infrastructure. Their innovation and technical leadership will further strengthen efforts at AMD to solve some of the most important challenges facing modern data center buildouts.
+Demand for memory is growing across every category of enterprise compute. By combining the AMD leadership in high-performance computing and data center platforms with MEXT’s memory optimization technology, we are taking another step to help customers deploy workloads more efficiently, cost-effectively and at greater scale.
+We look forward to welcoming the MEXT team to AMD.
+CAUTIONARY STATEMENT
+This blog contains forward-looking statements concerning Advanced Micro Devices, Inc. (AMD) such as the anticipated benefits of AMD’s acquisition of MEXT, which are made pursuant to the Safe Harbor provisions of the Private Securities Litigation Reform Act of 1995. Forward-looking statements are commonly identified by words such as "would," "may," "expects," "believes," "plans," "intends," "projects" and other terms with similar meaning. Investors are cautioned that the forward-looking statements in this blog are based on current beliefs, assumptions and expectations, speak only as of the date of this blog and involve risks and uncertainties that could cause actual results to differ materially from current expectations. Such statements are subject to certain known and unknown risks and uncertainties, many of which are difficult to predict and are generally beyond AMD's control, that could cause actual results and other future events to differ materially from those expressed in, or implied or projected by, the forward-looking information and statements. Material factors that could cause actual results to differ materially from current expectations include, without limitation, the following: impact of government actions and regulations such as export regulations, import tariffs, trade protection measures, and licensing requirements; competitive markets in which AMD’s products are sold; the cyclical nature of the semiconductor industry; market conditions of the industries in which AMD products are sold; AMD’s ability to introduce products on a timely basis with expected features and performance levels; loss of a significant customer; economic and market uncertainty; quarterly and seasonal sales patterns; AMD's ability to adequately protect its technology or other intellectual property; unfavorable currency exchange rate fluctuations; ability of third party manufacturers to manufacture AMD's products on a timely basis in sufficient quantities and using competitive technologies; availability of essential equipment, materials, components (such as memory supply), substrates or manufacturing processes; ability to achieve expected manufacturing yields for AMD’s products; AMD's ability to generate revenue from its semi-custom SoC products; potential security vulnerabilities; potential security incidents including IT outages, data loss, data breaches and cyberattacks; uncertainties involving the ordering and shipment of AMD’s products; AMD’s reliance on third-party intellectual property to design and introduce new products; AMD's reliance on third-party companies for design, manufacture and supply of motherboards, software, memory and other computer platform components; AMD's reliance on Microsoft and other software vendors' support to design and develop software to run on AMD’s products; AMD’s reliance on third-party distributors and add-in-board partners; impact of modification or interruption of AMD’s internal business processes and information systems; compatibility of AMD’s products with some or all industry-standard software and hardware; costs related to defective products; failure to maintain an efficient supply chain as customer demand changes; AMD's ability to rely on third party supply-chain logistics functions; AMD’s ability to effectively control sales of its products on the gray market; impact of climate change on AMD’s business; AMD’s ability to realize its deferred tax assets; potential tax liabilities; current and future claims and litigation; impact of environmental laws, conflict minerals related provisions and other laws or regulations; evolving expectations from governments, investors, customers and other stakeholders regarding corporate responsibility matters; issues related to the responsible use of AI; restrictions imposed by agreements governing AMD’s notes, the guarantees of Xilinx’s notes and the revolving credit agreement; AMD’s ability to satisfy financial obligations under guarantees, leases and other commercial commitments; impact of acquisitions, joint ventures and/or investments on AMD’s business and AMD’s ability to integrate acquired businesses; impact of any impairment of the combined company’s assets; political, legal and economic risks and natural disasters; future impairments of technology license purchases; AMD’s ability to attract and retain key employees; and AMD’s stock price volatility. Investors are urged to review in detail the risks and uncertainties in AMD’s Securities and Exchange Commission filings, including but not limited to AMD’s most recent reports on Forms 10-K and 10-Q.
+Share:
+Article By
+Dan McNamara
+Senior Vice President and General Manager, Compute & Enterprise AI
+Dan McNamara is senior vice president and general manager of Compute and Enterprise AI at AMD. He leads the company’s high-performance server and enterprise AI business across cloud, enterprise, high-performance computing, sovereign AI and partner ecosystems. McNamara holds bachelor’s and master’s degrees in electrical engineering from Worcester Polytechnic Institute.
+AMD News
+Related Blogs
+View All Blogs
+Building Trust in AI with AMD Instinct™ GPUs and AMD Helios™
+Building Trust in AI with AMD Instinct™ GPUs and AMD Helios™
+See how AMD Instinct™ MI455X GPUs and AMD Helios™ help teams verify devices, protect data and models in use and apply their own security policies.
+December 10, 2026
+Accelerating Hardware Development with Vinci, AMD, and Supermicro
+Accelerating Hardware Development with Vinci, AMD, and Supermicro
+Vinci on AMD Instinct GPUs accelerates hardware simulation, helping engineers explore more designs, detect issues earlier, and reduce rework.
+December 10, 2026
+Analyzing Speculative Draft Models with UltraQuant on AMD Instinct MI355X: MTP, DSpark, and DFlash2 — ROCm Blogs
+Analyzing Speculative Draft Models with UltraQuant on AMD Instinct MI355X: MTP, DSpark, and DFlash2 — ROCm Blogs
+Learn how a 4-bit UltraQuant KV cache speeds up MTP, DSpark, and DFlash2 at high concurrency on AMD Instinct MI355X, with accuracy within noise.
+December 09, 2026
+Introducing DMA-Based Communication for PyTorch LLM Training Workloads — ROCm Blogs
+Introducing DMA-Based Communication for PyTorch LLM Training Workloads — ROCm Blogs
+AMD Instinct GPUs utilize the SDMA engine and RDMA to offload communication, which significantly reduces communication and computation overlap overhead.
+December 09, 2026
+Serving DeepSeek-V4.1-Flash's full 1M-token context on AMD Instinct™ MI355X GPUs
+Serving DeepSeek-V4.1-Flash's full 1M-token context on AMD Instinct™ MI355X GPUs
+See how Sciforium used SGLang and AMD ROCm™ software to serve the full 1M-token context of DeepSeek-V4.1-Flash on AMD Instinct™ MI355X GPUs.
+December 09, 2026
+Generative AI Gets Up To 84% Faster on AMD Radeon™ AI PRO R9700 and ComfyUI
+Generative AI Gets Up To 84% Faster on AMD Radeon™ AI PRO R9700 and ComfyUI
+Generate video up to 84% faster, images up to 66% faster, and music up to 54% faster on the AMD Radeon™ AI PRO R9700 with the latest ComfyUI versus 0.37.0.
+December 09, 2026
+Improving Training Reliability: A Four-Step Workflow for Intermittent NaN — ROCm Blogs
+Improving Training Reliability: A Four-Step Workflow for Intermittent NaN — ROCm Blogs
+How we improved training reliability on AMD Instinct GPUs: a four-step workflow that traces an intermittent NaN in large-scale training down to a single assembly instruction, the two upstream improvements it produced, and how to keep your training runs reliable.
+December 08, 2026
+Accelerating GEMM with Multicast on MI455X: A Gluon Walkthrough — ROCm Blogs
+Accelerating GEMM with Multicast on MI455X: A Gluon Walkthrough — ROCm Blogs
+Learn when to try multicast on MI455X and how to adapt a Gluon kernel, with a BF16 GEMM case study showing up to 12% higher throughput.
+December 07, 2026
+Feedback
+AMD.com Feedback
+Subscribe to the latest news from AMD
+Linkedin
+AMD
+AI
+Server
+Ryzen
+Radeon
+Embedded
+Gaming
+Instagram
+AMD
+Developers
+Gaming
+Facebook
+Developers
+Gaming
+Subscriptions
+Company
+About AMD
+Management Team
+Corporate Responsibility
+Careers
+Contact Us
+News & Events
+Newsroom
+Events
+Media Library
+Resources
+Developer Central
+Blogs
+Case Studies
+Webinars
+Explore Resources
+Partners
+AMD Partner Hub
+Authorized Distributors
+AMD University Program
+Investors
+Investor Relations
+Financial Information
+Board of Directors
+Governance Documents
+SEC Filings
+Terms and Conditions
+Privacy
+Trademarks
+Supply Chain Transparency
+Fair & Open Competition
+UK Tax Strategy
+Cookies Policy
+Cookie Settings
+© 2026 Advanced Micro Devices, Inc.

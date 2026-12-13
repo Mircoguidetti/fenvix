@@ -1,0 +1,285 @@
+URL: https://www.onekey.com/resource/the-ai-vulnerability-storm-is-here-embedded-manufacturers-need-vulnops
+Scaricata: 2026-12-13 21:08 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+The AI Vulnerability Storm Is Here: Why Embedded Manufacturers Need VulnOps | Blog | ONEKEY
+CRA has started in September 2026 -
+00
+days until full enforcement. Are you ready?
+Learn More
+Solutions
+Roles
+Product Owner
+PSIRT Manager
+CTO/CIO
+Head of Development
+Product Compliance Manager
+Use Cases
+SBOM Audit
+Software Supply Chain Security
+Vulnerability Management
+RED Team Automation
+Incident Response
+Software Licensing Management
+Compliance Management
+Industries
+Manufacturing
+Automotive
+Medical
+TELCO
+Software Dev
+Infrastructure
+Product
+ONEKEY Platform
+Your All-in-One Cybersecurity and Compliance Solution
+Platform Overview
+Features
+SBOM Management
+Vulnerability Management
+ONEKEY Compliance Wizard
+Impact Assessment
+Zero-Day Detection
+Monitoring
+License Detection
+Custom Analysis Profiles
+AI Agent
+Whitepapers
+Sep 8, 2026
+Guide to Securing Your Software Supply Chain
+Consulting
+Expert Consulting
+Learn about our renowned cybersecurity and compliance experts.
+Consulting Overview
+Consulting Services
+Penetration Testing
+CRA Readiness Assessment
+RED Readiness Assessment
+Resources
+ONEKEY Resources
+All our resources combined in one place
+Resources
+Resources
+Blog
+Whitepapers
+Research
+Success Stories
+Events
+Webinars - On Demand
+Reports
+Reports
+FAQs
+CRACoWi
+Documentation
+Blog
+Nov 1, 2026
+The Complete CRA Roadmap: Key Dates, Transition Periods, and Enforcement Deadlines
+Company
+About Us
+Careers
+Contact
+Newsletter
+Press Release
+Press Release
+Dec 1, 2026
+Cyber Resilience Act: Just Over a Year Until Full Application
+Book a Demo
+See it in Action
+EN
+About Us
+Careers
+Contact
+Newsletter
+Press Release
+EN
+DE
+EN
+EN
+DE
+DE
+See it in Action
+Resources
+>
+Blog
+>
+The AI Vulnerability Storm Is Here. Embedded Manufacturers Need VulnOps.
+The AI Vulnerability Storm Is Here. Embedded Manufacturers Need VulnOps.
+May 11, 2026
+8
+min read
+Quentin Kaiser
+Lead Security Researcher
+Eszter Windhager
+Data Scientist
+Quentin Kaiser
+Lead Security Researcher
+May 11, 2026
+8
+min read
+TablE of contents
+Example H2
+READY TO UPGRADE YOUR RISK MANAGEMENT?
+Make cybersecurity and compliance efficient and effective with ONEKEY.
+Book a Demo
+‍
+AI is accelerating vulnerability discovery faster than most product security teams can respond. For embedded device manufacturers, the answer is not more dashboards. It is a central VulnOps capability that turns firmware intelligence into fast, repeatable action.
+The security industry is entering a new phase.
+The recent “
+AI vulnerability storm
+” briefing argues that vulnerability disclosures will rise sharply, exploit timelines will keep shrinking, and defenders will need to move from periodic vulnerability management to a more operational model built for speed, scale, and resilience. The report calls for stronger dependency management, automated assessments, broader use of AI in security workflows, faster governance, and a more coordinated response model.
+We agree.
+And for embedded device manufacturers, the implications are immediate.
+Connected products already combine long support cycles, layered software supply chains, third-party code, supplier dependencies, and patching constraints. When AI increases the speed and volume of vulnerability discovery across firmware, operating systems, open-source software, and product ecosystems, the challenge is no longer just “finding more issues.” The challenge is operationalizing the response.
+That is why we believe embedded manufacturers need
+VulnOps
+.
+At ONEKEY, we use VulnOps to describe the continuous discipline of understanding product exposure, prioritizing what matters, coordinating remediation, validating outcomes, monitoring for change, and producing evidence for engineering teams, customers, and regulators. Our platform is built for exactly that workflow: harvesting components from compiled binaries, generating SBOMs, identifying known and unknown vulnerabilities, supporting compliance work, and helping teams operate product security as a repeatable process rather than a sequence of isolated tasks.
+Why VulnOps starts with firmware truth
+The report puts dependency management at the top of the list for a reason. In an AI-driven vulnerability surge, software composition becomes one of the first places pressure shows up.
+If you do not know what is actually inside each product build, you cannot make fast, defensible decisions.
+That is why ONEKEY starts with firmware truth.
+Teams can upload firmware with or without an SBOM, validate SBOMs as part of analysis, inspect components across firmware, and manage SBOM data directly in the platform. ONEKEY supports SBOM upload, editing, download, and VEX-enriched export, and it combines vulnerability intelligence from sources including NVD and OSV to improve visibility into component risk.
+In practice, this means product security teams can answer the questions that matter when disclosure volume spikes: Does this issue affect our actual firmware? Which products and versions are exposed? Which supplier or engineering team owns remediation? What evidence do we already have?
+That is the foundation of VulnOps.
+Automation is how teams keep up
+One of the strongest warnings in the report is about burnout.
+More disclosures, shorter timelines, and parallel remediation demands can overwhelm even capable teams if the operating model remains manual.
+This is where automation becomes essential.
+ONEKEY’s Automated Impact Assessment is enabled by default for uploaded firmware and assigns vulnerabilities a match score based on whether they are likely to affect the specific firmware build. Vulnerabilities below the relevance threshold are automatically hidden and marked not affected, allowing teams to focus on issues that pose real risk instead of reviewing every theoretical match.
+On top of that, ONEKEY’s vulnerability management workflow supports structured triage through CVSS environmental scoring, VEX, and SSVC, as well as status assignment, comments, and copying assessments from previous firmware versions to newer ones. That helps teams preserve context and avoid repeating the same work every time a new release or a new disclosure appears.
+In an AI vulnerability storm, that is not a productivity feature. It is how teams stay operational.
+Security assessments have to become continuous
+The report recommends
+enforcing automated security assessments consistently in development processes and building toward a true VulnOps capability
+. We think that is exactly right.
+ONEKEY is designed to support that shift. Our platform analyzes firmware after extraction by validating SBOMs when present, categorizing extracted files, identifying software components, matching CVEs to those components, and surfacing security issues. Our analysis also covers binary-focused capabilities such as RTOS detection, 0-day binary analysis, and binary hardening checks.
+That matters because embedded manufacturers need technical evidence, not assumptions. In a faster threat environment, product security cannot remain a late-stage review or a periodic audit exercise. It needs to become part of the delivery rhythm, with firmware analysis and vulnerability review feeding directly into engineering decisions. ONEKEY’s platform and integration materials position the system for exactly this kind of automated workflow and API-connected process.
+Monitoring is what turns analysis into operations
+Analysis alone is not enough. VulnOps requires continuity.
+The report highlights
+automation as a core defensive strength and stresses the need to absorb increasing disclosure volume without exhausting existing staff
+.
+ONEKEY’s monitoring capability helps make that practical. With it, teams can continue tracking change, monitor emerging issues, and keep product security status current over time. In a world where new vulnerabilities may affect shipped products long after release, that continuity is a requirement, not a luxury.
+Governance and supplier assurance have to move faster too
+The report also makes an important governance point:
+when attacker timelines shrink, approval friction and slow onboarding become security risks in their own right
+.
+Embedded manufacturers know this problem well. A large share of product risk sits in inherited software, outsourced development, supplier relationships, and long-tail dependencies.
+That is why VulnOps cannot stop at internal engineering. It has to extend into supplier assurance and compliance.
+This is an important shift. Requiring firmware, SBOMs, and product-security evidence from vendors is no longer just best practice. In an AI-accelerated threat environment, it becomes part of responsible governance.
+Why we believe ONEKEY should be the central place for VulnOps
+The report says security leaders should build toward a VulnOps capability. We believe embedded manufacturers should do exactly that, and we believe ONEKEY is the right place to do it.
+For us, VulnOps is not a new buzz word. It is the operating model that emerges when firmware analysis, SBOM management, triage, monitoring, and compliance evidence are connected in one system.
+Upload firmware. Understand composition. Identify affected components. Cut false positives. Prioritize what matters. Track decisions. Monitor continuously. Generate evidence. Repeat. That is the cadence this new environment demands.
+The organizations that handle the next wave best will not be the ones with the most alerts. They will be the ones that can turn product-security data into fast, repeatable action across engineering, security, suppliers, and compliance.
+That is what we are building at ONEKEY.
+‍
+If you are preparing your product-security program for the next wave of AI-driven vulnerability pressure, start by building the operating loop. Make firmware analysis continuous. Make triage contextual. Make monitoring automatic. Make compliance evidence reusable. Build VulnOps before the storm becomes your normal state.
+Share
+About Onekey
+ONEKEY
+is the leading European specialist in Product Cybersecurity & Compliance Management and part of the investment portfolio of
+PricewaterhouseCoopers Germany (PwC)
+. The unique combination of the automated ONEKEY Product Cybersecurity & Compliance Platform (OCP) with expert knowledge and consulting services provides fast and comprehensive analysis, support, and management to improve product cybersecurity and compliance from product purchasing, design, development, production to end-of-life.
+CONTACT:
+Sara Fortmann
+Senior Marketing Manager
+sara.fortmann@onekey.com
+euromarcom public relations GmbH
+team@euromarcom.de
+RELATED BL
+O
+G P
+O
+ST
+Blog
+Nov 15, 2026
+11
+min read
+CRA SBOM Requirements and Compliance Strategies for Manufacturers
+Understand EU CRA SBOM requirements for connected devices. Compare formats and data fields and learn how to comply before December 2027.
+Read More
+Blog
+Nov 1, 2026
+14
+min read
+The Complete CRA Roadmap: Key Dates, Transition Periods, and Enforcement Deadlines
+Cyber Resilience Act status: reporting obligations now apply. Get the full CRA roadmap to December 2027 and plan your product lines.
+Read More
+Blog
+Oct 29, 2026
+5
+min read
+Beyond Reachability Analysis: Does a Vulnerability Really Affect Your Firmware?
+Reachability alone isn't enough. Learn how ONEKEY's Automated Impact Assessment uses firmware evidence to assess vulnerabilities and support VEX reporting.
+Read More
+Ready t
+o
+automate your Pr
+o
+duct Cybersecurity & C
+o
+mpliance?
+Make cybersecurity and compliance efficient and effective with ONEKEY.
+See it in Action
+Solutions
+Product Owner
+PSIRT Manager
+CTO/CIO
+Head of Development
+Product Compliance Manager
+SBOM Audit
+Software Supply Chain Security
+Vulnerability Management
+RED Team Automation
+Incident Response
+Software Licensing Management
+Compliance Management
+Product
+Platform Overview
+SBOM Management
+Vulnerability Management
+ONEKEY Compliance Wizard
+Impact Assessment
+Zero-Day Detection
+Monitoring
+License Detection
+Custom Analysis Profiles
+AI Agent
+Consulting
+Expert Consulting
+Penetration Testing
+CRA Readiness Assessment
+RED Readiness Assessment
+Industries
+Manufacturing
+Automotive
+Medical
+Telco
+Software Dev
+Infrastructure
+Resources
+Blog
+Whitepapers
+Research
+Success Stories
+Events
+Webinars - On Demand
+Reports
+FAQs
+CRACoWi
+Documentation
+Company
+About Us
+Careers
+Contact
+Newsletter
+Press Releases
+Social
+LinkedIn
+Twitter (X)
+YouTube
+Privacy policy
+Imprint
+Security Policy
+Responsible Disclosure Policy
+ONEKEY 2026

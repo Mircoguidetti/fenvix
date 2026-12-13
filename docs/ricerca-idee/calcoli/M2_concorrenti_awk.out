@@ -1,0 +1,14 @@
+VMW_ModeB_1nodo perdita 3.5%
+VMW_vSAN_ModeB perdita 8.0%
+Lenovo_8GB perdita 2.2%
+Lenovo_6GB perdita 10.2%
+mixed50 100.3% -> 2.01x
+mixed25 85.3% -> 3.41x
+mtpillow50 89.7% -> 1.79x
+mtpillow25 88.4% -> 3.54x
+brief EDA 1.74x
+MEXT default 102.4 GB, NVMe min 179.2 GB, consigliato 204.8 GB
+ospiti da 64 GB 8, core al motore AI 8 = 6.2% di 128 core
+WWT tutto DRAM 81920, misto 41984, differenza 39936
+Enfabrica 290 M$; XCENA prima della B 50 M$; Majestic 6.0 volte
+RFE freddo 80%; Optane DRAM 25%; Return Infinity RAM 50%

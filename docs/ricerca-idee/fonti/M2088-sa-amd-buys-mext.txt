@@ -1,0 +1,263 @@
+URL: https://www.siliconangle.com/2026/06/15/amd-buys-data-center-memory-optimization-startup-mext/
+Scaricata: 2026-12-13 21:12 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+AMD buys data center memory optimization startup Mext - SiliconANGLE
+Skip to content
+[the voice of enterprise and emerging tech]
+OUR NETWORK
+search
+Search SiliconANGLE
+search
+Submit search
+THE SILICONANGLE 120
+Market Data Provided by
+Search SiliconANGLE
+search
+Submit search
+Home
+TechForward
+Cloud
+Cloud Native
+AI
+Security
+Infra
+Blockchain
+Big Data
+Emerging Tech
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+More
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+Sign In
+THE SILICONANGLE 120
+Market Data Provided by
+SHARE
+UPDATED 19:26 EDT / JUNE 15 2026
+INFRA
+AMD buys data center memory optimization startup Mext
+by
+Mike Wheatley
+Chipmaker
+Advanced Micro Devices Inc.
+said today it has
+snapped up
+the flash memory optimization startup
+Mext Corp.
+in an effort to help its customers solve their growing headaches around memory supply constraints in artificial intelligence data centers.
+The price of the acquisition was likely small since the terms of the deal were not disclosed, but AMD said the startup’s technology can help its customers to enhance system efficiency, lower their operating costs and deploy large-scale AI workloads much more rapidly.
+Mext is the creator of an AI-native
+memory tiering technology
+that shifts infrequently accessed data to NAND-based flash storage rather than keeping it held within expensive dynamic random-access memory. Flash storage can cost orders of magnitude less than standard memory.
+The startup’s technology is based on a predictive memory engine that continuously analyzes memory access patterns and uses AI algorithms to try and guess which data stored in flash systems might be needed next. It proactively transfers that data back into the DRAM when it believes it might be needed, so that applications can access it without any latency, thus ensuring the same level of performance for AI applications.
+The deal takes aim at a growing challenge facing operators of large-scale data centers. As AI models, high-performance computing, virtualization and data analytics workloads become larger and more complex, they require vast amounts of memory, which is facing acute supply problems.
+Simply put, there aren’t enough memory chips to go around, and that has had the impact of driving up prices and limiting availability. The lack of memory resources is therefore becoming a major performance bottleneck in some data centers, yet in many cases, the way DRAM is employed by applications is extremely inefficient.
+AMD believes that Mext’s technology can help to address this problem, solve data center efficiency challenges and accelerate data center performance. Mext basically increases the amount of usable memory available for applications, which improves the utilization of existing infrastructure while reducing the need to buy more expensive DRAM.
+The chipmaker believes the technology can help to reduce the total cost of ownership for cloud providers and enterprises alike, and enable larger workloads to run on their existing data center hardware. Moreover, it’s not just AI data centers that can benefit – even traditional data center workloads can enjoy the same advantages.
+AMD said it will incorporate Mext’s technology into its broader data center portfolio. It already sells integrated hardware and rack-scale systems that combine its processors, AI accelerators, networking technologies and software, and it seems likely that Mext’s tech will be able to complement these systems.
+Dan McNamara, AMD’s senior vice president and general manager of compute and enterprise, said the acquisition expands the company’s ability to offer differentiated full-stack compute and AI solutions. “By integrating Mext’s technology across the AMD data center portfolio, we expect to help enterprise customers unlock greater value from their infrastructure investments while accelerating AI deployment,” he added.
+Additionally, the deal brings Mext’s talented team of engineers with extensive experience in memory architectures, infrastructure software and large-scale computing systems to AMD.
+Benchmark analyst Code Acree told
+MarketWatch
+that AMD is unlikely to see any substantial boost in its near-term revenue, but gains a nice alternative for its memory architecture system design. “The deal is just a nice technology tuck-in that adds to its memory optimization capabilities,” he said.
+Nonetheless, Wall Street seemed to react positively to the acquisition, as AMD’s stock briefly surged during the regular trading session to take its market capitalization above $900 million for the first time. However, it later surrendered some of those gains to end the day up 6%.
+Image: Mext
+A message from John Furrier, co-founder of SiliconANGLE:
+Support our mission to keep content open and free by engaging with theCUBE community.
+Join theCUBE’s Alumni Trust Network
+, where technology leaders connect, share intelligence and create opportunities.
+15M+ viewers of theCUBE videos
+, powering conversations across AI, cloud, cybersecurity and more
+11.4k+ theCUBE alumni
+— Connect with more than 11,400 tech and business leaders shaping the future through a unique trusted-based network
+Are you an AWS customer?
+Support SiliconANGLE financially by buying your AWS services from our
+Marketplace portal page and links:
+https://siliconangle.com/aws-marketplace/
+About SiliconANGLE Media
+SiliconANGLE Media is a recognized leader in digital media innovation, uniting breakthrough technology, strategic insights and real-time audience engagement. As the parent company of
+SiliconANGLE
+,
+theCUBE Network
+,
+theCUBE Research
+,
+CUBE365
+,
+theCUBE AI
+and theCUBE SuperStudios — with flagship locations in Silicon Valley and the New York Stock Exchange — SiliconANGLE Media operates at the intersection of media, technology and AI.
+Founded by tech visionaries John Furrier and Dave Vellante, SiliconANGLE Media has built a dynamic ecosystem of industry-leading digital media brands that reach 15+ million elite tech professionals. Our new proprietary theCUBE AI Video Cloud is breaking ground in audience interaction, leveraging theCUBEai.com neural network to help technology companies make data-driven decisions and stay at the forefront of industry conversations.
+LATEST STORIES
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+LATEST STORIES
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+EMERGING TECH
+- BY
+DAVE VELLANTE
+.
+1 DAY AGO
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+AI
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+AI
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+INFRA
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+AI
+- BY
+SAM WESTON
+.
+2 DAYS AGO
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+CLOUD
+- BY
+VICTORIA GAYTON
+.
+2 DAYS AGO
+CUBE EVENT COVERAGE
+help_outline
+LATEST FROM THECUBE
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+Oracle wants the database, not the model, to be the trust layer for agentic AI
+What to expect during the GSA Awards Celebration: Join theCUBE Dec. 15 for post-event coverage
+As telecom connectivity becomes a commodity, GPU rentals offer a new revenue stream
+DIVE INTO DAVE VELLANTE’S BREAKING ANALYSIS SERIES
+help_outline
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+AWS and the economics of expertise
+Predictions 2027 and beyond: Amazon's Werner Vogels on the human advantage in AI
+Sovereign AI: Where control becomes an architectural requirement
+Sovereign or not? The 2026 Hyperscaler Buyer’s Guide
+Sign Up for Our Weekly Newsletter
+SUBSCRIBE
+UPCOMING CUBE EVENTS
+SEE MORE
+RECENT CUBE EVENTS
+AWS re:Invent 2026
+SC26
+Dell at SC26
+KubeCon + CloudNativeCon NA 2026
+Oracle AI World 2026
+PRIVACY POLICY
+TERMS
+ABOUT US
+CONTACT US
+BRAND GUIDELINES
+Send us a News tip
+Join our community
+theCUBE
+theCUBE Research
+© 2026 SiliconANGLE Media Inc. All rights reserved.
+×
+Send us a news tip
+Send us a News Tip
+LinkedIn
+This field is for validation purposes and should be left unchanged.
+Name
+*
+First
+Last
+Type of Pitch
+*
+Consumer or Enterprise?
+Enterprise
+Startup News
+Emerging Technology
+Email
+*
+What's your story?
+*
+File
+Max. file size: 244 MB.
+CAPTCHA
+×
+Sign in
+SIGN IN
+...
+Remember me
+LOGIN
+Forgot Password?
+×
+Bio
+Ethics statement
+×
+Extract the signal from the noise
+Get SiliconANGLE updates and analysis.
+×
+Contact us
+Inquire about guest posts
+All other inquiries
+×
+Partner with us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+×
+Contact us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+×
+Guest inquiry
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+We use cookies for analytics and measurement. You can accept or reject tracking cookies. See our
+Privacy Policy
+.
+Accept
+Reject

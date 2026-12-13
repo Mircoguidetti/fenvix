@@ -1,0 +1,686 @@
+URL: https://cbamguide.com/it/paesi/italia/
+Scaricata: 2026-12-13 21:10 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+CBAM Italia: Comitato ETS, ADM, codici doganali e costi 2026 | CBAM Guide
+CBAM Guide
+Independent reference on Regulation (EU) 2023/956
+CN code
+Look up
+EN
+DE
+FR
+IT
+PL
+ES
+More
+日本語
+한국어
+繁體中文
+简体中文
+Tiếng Việt
+Bahasa Indonesia
+ไทย
+Türkçe
+Menu
+Learn
+Compliance
+Importers
+Exporters
+Sectors
+Countries
+Software
+News
+Tools
+cbamguide.com
+›
+Paesi
+›
+CBAM Italia: qualifica dal Comitato ETS in 120 giorni, codic…
+Paesi
+CBAM Italia: qualifica dal Comitato ETS in 120 giorni, codici ADM e costi per gli importatori
+CBAM Italia: decide il Comitato ETS, l'accesso passa dal MAU dell'ADM, Y238 vale fino al 31 dicembre 2026.
+Redazione di cbamguide.com
+·
+Aggiornato il
+24 novembre 2026
+·
+Regolamento (UE) 2023/956
+·
+29 min di lettura
+In questa pagina
+L'Italia è il primo Stato membro dell'Unione per importazioni di merci CBAM: nel 2025 vi è stato dichiarato il 17,6% del valore delle importazioni extra UE di merci dell'allegato I, davanti a Germania e Paesi Bassi con il 12,7% ciascuno (Eurostat Comext DS-045409, Stati membri dichiaranti, 2025, estratto il 12 ottobre 2026).
+Dal 1° gennaio 2026 il meccanismo di adeguamento del carbonio alle frontiere (CBAM) è nella fase definitiva. Sulle domande delle imprese stabilite in Italia decide il Comitato ETS, Sezione 2, autorità nazionale competente per il CBAM presso il Ministero dell'Ambiente e della Sicurezza Energetica (MASE).
+La domanda di qualifica di dichiarante CBAM autorizzato è valutata entro 120 giorni di calendario dal ricevimento, fino a 180 se l'autorità chiede informazioni aggiuntive (articoli 4 e 5 del regolamento di esecuzione (UE) 2025/486).
+L'accesso al Registro CBAM passa dal Modello autorizzativo unico (MAU) dell'Agenzia delle Dogane e dei Monopoli (ADM), che in dogana controlla i codici documento Y128, Y137 e Y238.
+Secondo l'avviso ADM del 15 settembre 2026, la Commissione europea ha esteso al 31 dicembre 2026 la validità del codice Y238 per chi ha presentato la domanda entro il 31 marzo 2026.
+Questa pagina tratta gli aspetti specifici dell'Italia: autorità competente, accesso al Registro, domanda di qualifica, codici doganali, sanzioni nazionali, importazioni per settore, costi del 2026 calcolati con il metodo previsto dal regolamento e verificatori accreditati da Accredia.
+Gli obblighi comuni a tutti gli Stati membri sono riassunti nella guida su
+obblighi, scadenze e costi CBAM per gli importatori in Italia
+.
+Servizio gratuito
+Ha bisogno di supporto sul CBAM? Ci indichi di cosa ha bisogno
+Un verificatore accreditato, un consulente, un rappresentante doganale indiretto, un software, una formazione o qualcuno che raccolga i dati dei suoi fornitori: trasmettiamo la sua richiesta a uno, due o tre fornitori di servizi adatti, che la contattano direttamente.
+Gratuito per chi lo richiede
+Da uno a tre fornitori di servizi adatti
+Nessuna iscrizione a mailing list
+Di quale supporto ha bisogno?
+È possibile selezionare più voci
+Un verificatore accreditato
+Un consulente
+Un rappresentante doganale indiretto
+Un software
+Raccolta dei dati dei fornitori
+Calcolo delle emissioni
+Una formazione
+Non lo so ancora
+Chi è l'autorità competente per il CBAM in Italia?
+L'autorità competente per il CBAM in Italia è il Comitato ETS, che opera tramite la Sezione 2 presso il MASE, in Via Sallustiana 53 a Roma: così la indica l'elenco delle autorità nazionali pubblicato nella Gazzetta ufficiale dell'Unione europea (GUUE) C/2026/4231 del 31 luglio 2026.
+L'articolo 11 del regolamento (UE) 2023/956 del Parlamento europeo e del Consiglio, del 10 maggio 2023, che istituisce un meccanismo di adeguamento del carbonio alle frontiere, obbliga ogni Stato membro a designare un'autorità competente.
+In Italia la designazione è nell'articolo 4, comma 2-bis, del decreto legislativo 9 giugno 2020, n. 47, come modificato dal decreto legislativo 10 settembre 2024, n. 147 (testo in vigore dal 15 ottobre 2024).
+Il comma 1 fa del Comitato ETS l'autorità nazionale competente: la Sezione 1 si occupa della direttiva EU ETS, la Sezione 2 del regolamento CBAM.
+La Sezione 2 ha sei membri con diritto di voto, nominati dal Ministro dell'ambiente: tre designati dal MASE, uno dal Ministro degli affari esteri e due dal Ministro dell'economia e delle finanze, di cui almeno uno dell'ADM (d.lgs. 47/2020, art. 4, comma 2-bis).
+Una Segreteria tecnica presso la Direzione generale competente del MASE istruisce le pratiche (art. 4, comma 6). Le regole di funzionamento sono nel DM 4 novembre 2024, n. 385 (Gazzetta Ufficiale della Repubblica Italiana, Serie Generale n. 17 del 22 gennaio 2025).
+I membri sono stati nominati con il DM n. 56 del 26 febbraio 2026, registrato dalla Corte dei conti il 9 aprile 2026 (n. 770). Le prime deliberazioni CBAM sono firmate dal presidente, l'ing.
+Mauro Mallone. Il Comitato ETS decide sulle domande di qualifica, registra le decisioni nel Registro CBAM, può riesaminare le dichiarazioni CBAM, come la Commissione (articolo 19, paragrafo 2), e irroga le sanzioni dell'articolo 26.
+Chi ha deciso le domande prima della costituzione del Comitato?
+Almeno fino al 6 maggio 2026 la qualifica è stata concessa con decreto dalla Direzione generale mercati e infrastrutture energetiche (DG MIE) del MASE, in attesa della costituzione del Comitato: secondo i decreti, il Comitato "non risulta costituito".
+L'ultimo decreto della DG MIE trovato è il R.0000048 del 6 maggio 2026.
+Per il periodo transitorio, una comunicazione del Ministero dell'economia e delle finanze del 27 ottobre 2023 (prot. MEF-DF-65757) aveva indicato il MASE, Direzione generale competitività ed efficienza energetica. Con il DM 12 gennaio 2024, n. 17 la competenza è passata alla DG MIE. Da maggio 2026 decide il Comitato ETS, Sezione 2, con deliberazione: la n. 1/2026 è stata adottata nella seduta del 20 maggio 2026.
+I provvedimenti di concessione letti da cbamguide.com sono riassunti nella tabella seguente.
+Provvedimento
+Data
+Organo
+Numeri EORI nell'allegato (conteggio cbamguide.com, 13 novembre 2026)
+Decreto R.0000001
+15 gennaio 2026
+DG MIE del MASE
+57
+Decreto R.0000048
+6 maggio 2026
+DG MIE del MASE
+50
+Deliberazione n. 1/2026
+seduta del 20 maggio 2026, protocollo del 25 maggio 2026
+Comitato ETS, Sezione 2
+154
+Deliberazione n. 2/2026
+protocollo del 27 maggio 2026
+Comitato ETS, Sezione 2
+non conteggiato
+Ogni provvedimento concede la qualifica "con effetto a decorrere dalla data di registrazione del presente provvedimento nel Registro CBAM" e viene notificato tramite il Registro. Al 13 novembre 2026 il numero totale dei dichiaranti CBAM autorizzati italiani non è pubblicato: i conteggi riguardano singoli atti e non vanno sommati come se fossero un totale.
+Quali enti non sono l'autorità CBAM?
+Tre enti sono spesso indicati per errore come autorità CBAM italiana:
+ISPRA
+: non ha alcun ruolo di autorità competente per il CBAM; l'elenco GUUE C/2026/4231 indica il Comitato ETS.
+ADM
+: è l'autorità doganale. Controlla le importazioni e gestisce l'accesso al Registro, ma non concede la qualifica.
+MASE da solo
+: dopo il maggio 2026 non decide il ministero, ma il Comitato ETS, Sezione 2, che ha sede presso il MASE.
+Come si comunica con il Comitato ETS?
+Il Registro CBAM è l'unico canale valido per la domanda e per i documenti.
+Secondo il sito dell'autorità, i documenti inviati per altre vie, posta elettronica certificata compresa, non sono presi in considerazione. Chi ha già presentato la domanda deve controllare nel Registro le comunicazioni dell'autorità e completare la documentazione dove richiesto.
+Il portale del ministero è il "Portale ETS CBAM" su ets.minambiente.it, dove sono pubblicati i decreti, le deliberazioni e le istruzioni. Per i problemi di accesso al Registro, la guida ADM del 5 agosto 2026 indica l'assistenza
+authority.cbam@euets.it
+, con oggetto nel formato "[IT][CBAM]Oggetto".
+Come si accede al Registro CBAM dall'Italia?
+In Italia l'accesso al Registro CBAM passa dal Modello autorizzativo unico (MAU) dell'ADM, con identità digitale SPID, CIE o CNS: l'autenticazione avviene tramite il sistema doganale e non esiste un "login CBAM" separato.
+Il quadro dell'Unione prevede un account EU Login con autenticazione a due fattori; il sistema di autenticazione previsto dal regolamento è UUM&DS (articolo 8, paragrafo 1, del regolamento di esecuzione (UE) 2024/3210).
+L'articolo 8, paragrafo 5, dello stesso regolamento consente a uno Stato membro di rilasciare le credenziali tramite il proprio sistema di identità doganale, e l'Italia si avvale di questa facoltà. La guida ADM "Istruzioni per l'accesso all'applicazione comunitaria CBAM Declarant portal" (file del 5 agosto 2026) descrive i passaggi.
+I sei passaggi per abilitare un dipendente sono elencati di seguito.
+Nominare
+un gestore delle autorizzazioni: se l'impresa non è mai stata accreditata nel MAU, lo nomina il legale rappresentante.
+Accedere
+al portale ADM, area "Mio profilo", con SPID, CIE o CNS.
+Richiedere
+i profili autorizzativi UE della categoria CBAMD-APP-DEC per il "CBAM Declarant portal".
+Delegare
+i profili al dipendente incaricato: la delega serve anche per abilitare sé stessi, e il delegato non può essere una persona giuridica.
+Controllare
+che l'impresa abbia un numero EORI valido, indispensabile per la domanda.
+Scegliere
+"Dogane" nel campo dominio della pagina WAYF, non "CBAM", "in quanto l'autenticazione avviene per mezzo del sistema doganale" (guida ADM).
+La guida ADM descrive quattro profili, con le funzioni riportate nella tabella.
+Profilo
+Funzione nel Registro CBAM
+AMMViewInformation
+consultare la domanda
+AMMAdministrateInformation
+inserire e salvare dati, senza poterli inviare
+AMMSubmitInformation
+inviare la domanda
+DRMCViewInformation
+consultare autorizzazioni, merci importate ed emissioni, emissioni stimate per l'anno civile
+L'accesso al Registro non equivale alla qualifica. I profili MAU permettono di presentare la domanda e di consultare i dati; la qualifica di dichiarante CBAM autorizzato la concede solo il Comitato ETS. Il conto, l'accesso e la gestione degli utenti sono spiegati nella pagina sul
+Registro CBAM
+.
+Come si ottiene la qualifica di dichiarante CBAM autorizzato in Italia?
+La domanda si presenta nel modulo di gestione delle autorizzazioni (Authorisation Management Module, AMM) del Registro CBAM, all'indirizzo cbam.ec.europa.eu/authorised-declarant, con le informazioni dell'articolo 5, paragrafo 5, del regolamento (UE) 2023/956 e gli allegati nazionali richiesti dal MASE.
+L'articolo 5, paragrafo 5, richiede: identità e numero EORI del richiedente; attività economica principale nell'Unione; una certificazione dell'autorità fiscale attestante che il richiedente non è destinatario di ordini di recupero pendenti per debiti fiscali nazionali; una dichiarazione sull'onore relativa ai cinque anni precedenti; informazioni sulla capacità finanziaria e operativa; la stima delle quantità importate nell'anno della domanda e nell'anno successivo.
+Se il richiedente è un operatore economico autorizzato, indica anche il numero del certificato AEO.
+Le istruzioni MASE "Richiesta dello status di dichiarante autorizzato CBAM" (Rev03, 24 settembre 2025) prevedono inoltre 11 allegati:
+Autodichiarazione sulle sanzioni amministrative dipendenti da reato
+Autodichiarazione su carichi pendenti e casellario giudiziale
+Autodichiarazione sugli abusi di mercato
+Autodichiarazione antimafia
+Certificato AEO (facoltativo)
+Autodichiarazione sui debiti fiscali
+Autodichiarazione sull'assenza di violazioni e di pendenze fiscali
+Autodichiarazione sull'assenza di procedure concorsuali
+Lettera di referenze bancarie
+Relazione descrittiva sulla capacità finanziaria e operativa, sul modello dell'autorità
+Dichiarazione di un parere di esperti (facoltativa)
+Gli allegati 1, 2 e 4 vanno nella sezione "Declaration of Honour" del modulo, gli altri in "Attached Documents". Gli allegati 1, 2, 3, 4, 6 e 7 sono firmati dal richiedente, dai responsabili delle questioni CBAM e dalle persone che controllano la gestione (articolo 9 del regolamento di esecuzione (UE) 2025/486).
+Il parere di esperti può essere rilasciato da professionisti iscritti da almeno tre anni, come dottori commercialisti, revisori legali e avvocati.
+Il Comitato ETS verifica i quattro criteri dell'articolo 17, paragrafo 2, riportati di seguito.
+Nessuna violazione grave o ripetuta
+della normativa doganale, fiscale, sugli abusi di mercato o delle norme CBAM, e nessun precedente di reati gravi legati all'attività economica nei cinque anni precedenti la domanda
+Capacità finanziaria e operativa
+di adempiere agli obblighi CBAM
+Stabilimento in Italia
+, lo Stato membro della domanda
+Un numero EORI
+Tempi, garanzia e importazioni durante l'esame
+L'autorità valuta la domanda entro 120 giorni di calendario dal ricevimento, ed entro 180 al massimo se chiede informazioni aggiuntive, che il richiedente fornisce nel termine fissato, fino a 30 giorni di calendario (articoli 4 e 5 del regolamento di esecuzione (UE) 2025/486).
+Per le domande presentate prima del 15 giugno 2025 il termine era di 180 giorni.
+Il richiedente che non era stabilito per l'intera durata dei due esercizi finanziari precedenti l'anno della domanda deve prestare una garanzia pari al valore dei certificati che dovrebbe restituire per le importazioni stimate (articolo 17, paragrafo 5). Le istruzioni MASE annunciavano indicazioni successive sulle modalità della garanzia: al 13 novembre 2026 non ne risultano pubblicate.
+Il termine del 31 marzo 2026 per continuare a importare in via provvisoria durante l'esame è scaduto (articolo 17, paragrafo 7 bis, inserito dal regolamento (UE) 2025/2083 (Omnibus)).
+Chi ha presentato la domanda entro quella data importa con il codice Y238 finché l'autorità non decide; secondo l'avviso ADM del 15 settembre 2026 il codice vale fino al 31 dicembre 2026. Una domanda presentata oggi resta ammissibile, ma non dà diritto all'importazione provvisoria.
+Dopo la concessione, la Commissione apre il conto e assegna un numero di conto CBAM unico (articolo 16); la qualifica è riconosciuta in tutti gli Stati membri (articolo 17, paragrafo 1). Il dichiarante comunica senza ritardo ogni modifica dei dati (articolo 5, paragrafo 7). I passaggi completi sono nella guida al
+dichiarante CBAM autorizzato
+.
+Che cosa succede se la domanda è respinta?
+L'autorità respinge la domanda se un criterio dell'articolo 17, paragrafo 2, non è soddisfatto o se mancano le informazioni dell'articolo 5, paragrafo 5 (articolo 17, paragrafo 3).
+Prima del rigetto comunica l'intenzione al richiedente e concede fino a 30 giorni di calendario per le osservazioni (articolo 6 del regolamento di esecuzione (UE) 2025/486).
+La decisione di rigetto è motivata e indica la possibilità di ricorso (articolo 17, paragrafo 3). Il regolamento non indica il giudice nazionale, e al 13 novembre 2026 nessuna fonte letta da cbamguide.com descrive la via di ricorso contro le decisioni del Comitato ETS.
+Il rigetto costa caro a chi ha importato in via provvisoria. Entro un mese dalla decisione l'autorità determina, sulla base dei valori predefiniti, le emissioni incorporate nelle merci importate dal 1° gennaio 2026, e su quelle emissioni si calcola la sanzione dell'articolo 26, paragrafo 2 bis (articolo 17, paragrafo 7 bis): da tre a cinque volte l'importo dell'articolo 26, paragrafo 1, cioè da 300 a 500 euro per certificato prima dell'indicizzazione.
+Quali codici documento controlla l'ADM in dogana?
+L'ADM consente l'importazione di merci CBAM "unicamente se effettuata da parte di dichiaranti/rappresentanti autorizzati CBAM" o con un titolo di esenzione, dichiarato con i codici documento della circolare ADM n. 36/2025 del 24 dicembre 2025 (sezione 2 e Tabella 1).
+I codici della circolare, con la descrizione ADM, sono riassunti nella tabella.
+Codice
+Descrizione ADM
+Uso
+Y128
+"Numero di conto CBAM"
+Solo per i dichiaranti CBAM autorizzati; il numero di conto segue il codice
+Y134
+"Merci originarie di Büsingen, Helgoland o Livigno (articolo 2, paragrafo 4, del regolamento (UE) 2023/956)"
+Territori dell'allegato III, tra cui Livigno
+Y135
+"Deroga in virtù dell'articolo 2, paragrafo 3"
+Merci per uso militare
+Y136
+"Deroga in virtù dell'articolo 2, paragrafo 3 bis"
+Energia elettrica e idrogeno dalla piattaforma continentale o dalla zona economica esclusiva
+Y137
+"Deroga in virtù dell'articolo 2bis"
+Esenzione de minimis; mai per energia elettrica e idrogeno
+Y237
+"Merci aventi origine nell'UE"
+Solo origine UE
+Y238
+"La domanda per ottenere la qualifica di dichiarante CBAM autorizzato è stata presentata entro il 31 marzo 2026"
+Valido fino al 31 dicembre 2026 secondo l'avviso ADM del 15 settembre 2026
+Il numero di conto CBAM indicato con Y128 ha il formato CBAM-XX-YYYY-AAANNNNNNNNNNN: codice del Paese, anno, tre lettere e 11 cifre. L'esempio della circolare è "CBAM-IT-2025-ABC00000000001"; questo formato ha sostituito quello dell'avviso CERTEX dell'ADM del 17 novembre 2025.
+Gli uffici verificano la qualifica tramite CERTEX con il codice Y128 (circolare ADM n. 36/2025, sezione 2.a). Formato e controlli sono spiegati nella pagina sul
+numero CBAM
+.
+Il codice Y238 vale ancora?
+Sì. Secondo l'avviso ADM del 15 settembre 2026, "La Commissione europea ha comunicato la decisione di estendere al 31 dicembre 2026 la validità del codice documento TARIC Y238", la cui chiusura era prevista per fine settembre 2026.
+La comunicazione ATLAS-Info 0997/2026 della dogana tedesca, dello stesso giorno, e Il Sole 24 Ore NT+ Fisco del 24 settembre 2026 riportano la stessa proroga.
+Il codice resta riservato agli importatori che hanno presentato la domanda di qualifica entro il 31 marzo 2026 e non hanno ancora ricevuto la decisione, e va usato indicando l'ID della domanda nel Registro CBAM. Al 13 novembre 2026 cbamguide.com non ha trovato un testo della Commissione o della banca dati TARIC sulla proroga: l'avviso ADM è la fonte primaria disponibile.
+Che cosa fa l'ADM quando manca un titolo valido?
+L'ufficio doganale ferma le merci importate senza un titolo valido e informa l'autorità competente "ai fini dell'eventuale irrogazione delle sanzioni individuate dall'art. 26", fatte salve le sanzioni doganali (circolare ADM n. 36/2025, sezione 3).
+Finché non sarà disponibile un sistema di interscambio con il MASE, gli uffici inviano il verbale di constatazione alla casella di posta della Direzione Dogane.
+La circolare chiarisce anche il ruolo del rappresentante doganale indiretto: se accetta di agire come dichiarante CBAM autorizzato deve avere la qualifica anche quando l'importatore rappresentato, stabilito o meno nell'Unione, è esente ai sensi dell'articolo 2 bis, e assume tutti gli obblighi per le merci che importa per suo conto (sezione 1). Per il perfezionamento attivo l'ADM chiede "la massima cura nella produzione del conto di appuramento": l'articolo 3, punto 15, considera il conto di appuramento un'importazione.
+Quali altri avvisi ADM del 2026 riguardano gli importatori?
+Due avvisi ADM dell'estate 2026 incidono sull'operatività quotidiana:
+Avviso del 6 agosto 2026, contatore della soglia di 50 tonnellate
+: la Commissione ha aggiunto al Registro una funzione che permette a ogni importatore, anche senza qualifica, di seguire le proprie importazioni CBAM rispetto alla soglia dell'articolo 2 bis, con il profilo MAU DRMCViewInformation. È uno strumento di monitoraggio: l'obbligo di dichiarare Y137 in ogni dichiarazione doganale resta invariato.
+Avviso del 13 agosto 2026, codici TARIC del cemento
+: con il regolamento di esecuzione (UE) 2026/1740 il clinker (codice NC 2523 10 00) e gli altri cementi idraulici (codice NC 2523 90 00) sono divisi ciascuno in una suddivisione TARIC per il bianco (finale 10) e una per gli altri, grigio compreso (finale 90). Il regolamento si applica dal 1° gennaio 2026, quindi l'ADM chiede di riesaminare e, se serve, correggere le dichiarazioni doganali già presentate nel 2026.
+I codici Y195 (energia elettrica con allocazione esplicita della capacità) e Y422 (perfezionamento attivo) sono usati in Germania ma non compaiono, al 13 novembre 2026, in alcun testo ADM letto da cbamguide.com. La compilazione campo per campo è nella pagina sulla
+dichiarazione doganale CBAM
+.
+Quali sanzioni CBAM si applicano in Italia?
+Per la fase definitiva l'Italia non ha una norma sanzionatoria propria al 13 novembre 2026: si applica direttamente l'articolo 26 del regolamento (UE) 2023/956. La norma nazionale esistente, l'articolo 42-vicies del d.lgs. 47/2020, riguarda solo le relazioni CBAM del periodo transitorio.
+Le due fasi seguono regole diverse, riassunte nella tabella.
+Fase
+Regola
+Fonte
+Periodo transitorio (relazioni CBAM, dal 2023 al 2025)
+Sanzione amministrativa da 10 a 50 euro per ogni tonnellata di emissioni non comunicate, per chi non ha presentato la relazione CBAM o non ha corretto una relazione incompleta o inesatta; adeguata all'indice europeo dei prezzi al consumo; procedura di correzione fino a 30 giorni; si applica la legge 24 novembre 1981, n. 689 in quanto compatibile
+d.lgs. 47/2020, art. 42-vicies (Capo V-ter, testo in vigore dal 15 ottobre 2024)
+Fase definitiva (dal 2026), dichiarante autorizzato
+Per ogni certificato non restituito entro il 30 settembre: la sanzione per le emissioni in eccesso dell'articolo 16, paragrafo 3, della direttiva 2003/87/CE, 100 euro per tCO₂e prima dell'indicizzazione, aumentata in base all'indice europeo dei prezzi al consumo
+Articolo 26, paragrafo 1, del regolamento (UE) 2023/956
+Fase definitiva, persona non autorizzata
+Da tre a cinque volte la sanzione del paragrafo 1, da 300 a 500 euro prima dell'indicizzazione, per ogni certificato non restituito
+Articolo 26, paragrafo 2
+Il pagamento della sanzione non dispensa il dichiarante autorizzato dalla restituzione dei certificati mancanti (articolo 26, paragrafo 3). Il costo complessivo di un certificato non restituito è quindi la sanzione più il prezzo del certificato: circa 182,32 euro per tCO₂e prima dell'indicizzazione, al prezzo ufficiale del terzo trimestre 2026 di 82,32 euro.
+L'autorità può ridurre la sanzione se la carenza deriva da informazioni errate di un gestore, di un verificatore o della persona indipendente che certifica i documenti sul prezzo del carbonio (articolo 26, paragrafo 1 bis).
+Per l'importatore senza qualifica che supera le 50 tonnellate, la sanzione dell'articolo 26, paragrafo 2, si calcola su tutte le emissioni dell'anno, e il pagamento lo dispensa dalla dichiarazione e dalla restituzione per quelle importazioni (articolo 26, paragrafo 2 bis).
+Restano aperti due punti: se la legge n. 689/1981 si applichi anche alle sanzioni dell'articolo 26, e quale sia il giudice competente sui ricorsi. Nessuna fonte letta al 13 novembre 2026 li chiarisce. I dettagli sono nella pagina sulle
+sanzioni CBAM
+.
+Quanto importa l'Italia in merci CBAM?
+L'Italia è il primo Stato membro dichiarante per le merci CBAM sia per valore sia per quantità: 19,61 miliardi di euro e 23,02 milioni di tonnellate nel 2025, il 17,6% e il 19,2% delle importazioni extra UE dell'Unione a 27.
+La tabella riporta i settori; le quote e le posizioni in classifica sono calcoli di cbamguide.com del 13 novembre 2026 sul file Eurostat Comext DS-045409, Stati membri dichiaranti, 2025 (estratto il 12 ottobre 2026).
+Settore
+Italia 2025, EUR
+Quota UE27 (valore)
+Posizione su 27 (valore)
+Italia 2025, tonnellate
+Quota UE27 (quantità)
+Posizione (quantità)
+Tutte le merci dell'allegato I
+19,61 miliardi
+17,6%
+1ª (seguono Germania e Paesi Bassi con il 12,7%)
+23,02 milioni (senza energia elettrica)
+19,2%
+1ª
+Ferro e acciaio, minerale di ferro agglomerato compreso
+11,85 miliardi
+18,8%
+1ª
+15,96 milioni
+21,0%
+1ª
+Alluminio
+4,20 miliardi
+13,8%
+3ª (dietro Paesi Bassi 28,0% e Germania 15,8%)
+1,47 milioni
+16,0%
+2ª
+Energia elettrica
+2,56 miliardi
+30,3%
+1ª
+non nel file
+Fertilizzanti
+0,73 miliardi
+8,7%
+5ª (dietro, tra gli altri, Francia 14,3%, Spagna 14,1% e Polonia 10,2%)
+1,73 milioni
+8,6%
+5ª
+Cemento
+0,28 miliardi
+25,9%
+1ª
+3,87 milioni
+27,2%
+1ª
+Idrogeno
+20.519 euro
+trascurabile
+Queste cifre vanno lette con quattro avvertenze:
+Sono statistiche commerciali, non dichiarazioni CBAM
+: lo Stato membro dichiarante è quello in cui le merci sono state dichiarate in dogana, non necessariamente quello in cui è stabilito il dichiarante autorizzato.
+Comprendono le origini esenti
+: i dati riguardano il totale delle importazioni extra UE, quindi le merci originarie di Svizzera e Norvegia sono incluse. La cifra dell'energia elettrica comprende anche l'elettricità svizzera, fuori dal CBAM (allegato III).
+L'acciaio comprende il minerale di ferro agglomerato
+(codice NC 2601 12 00), che le cifre per Paese di origine del sito escludono.
+Non esiste una ripartizione per Paese di origine per l'Italia
+nei dati del sito: questa fonte non indica da quali Paesi provengono le merci importate in Italia.
+A livello di Unione, la Cina è la prima origine delle merci CBAM con 17,09 miliardi di euro e la Turchia la seconda con 10,83 miliardi (Eurostat Comext DS-045409, 2025).
+Turchia, India e Corea del Sud sono tra le sei principali origini dell'acciaio CBAM importato nell'Unione, con regimi di prezzo del carbonio diversi, tutti elencati nell'allegato II del regolamento di esecuzione (UE) 2026/2498 ma con un prezzo effettivamente pagato scarso o nullo sulle merci CBAM per l'assegnazione gratuita (lettura di cbamguide.com al 21 novembre 2026). Le schede sui principali Paesi fornitori sono
+CBAM e Turchia
+e
+CBAM e Cina
+.
+La newsletter CBAM (in inglese)
+Newsletter in inglese: avvisi sul prezzo dei certificati CBAM e modifiche normative che contano, con aggiornamenti settimanali su tutto ciò che riguarda il CBAM. Niente spam, disiscrizione in qualsiasi momento.
+Ricevi gli avvisi
+Per questi avvisi conserviamo soltanto il suo indirizzo e-mail.
+Informativa sulla privacy (in inglese)
+Quanto costa il CBAM a un importatore italiano nel 2026?
+Il costo 2026 si calcola con il metodo netto di legge: certificati per tonnellata pari alle emissioni incorporate specifiche meno l'adeguamento dell'assegnazione gratuita, con un minimo di zero, moltiplicati per la massa e per il prezzo del trimestre di importazione (82,32 euro per tCO₂e nel terzo trimestre 2026, pubblicato il 5 ottobre 2026).
+L'adeguamento dell'assegnazione gratuita per tonnellata è il prodotto di tre fattori (articolo 31 del regolamento (UE) 2023/956; regolamento di esecuzione (UE) 2025/2620): il fattore CBAM (CBAM factor), cioè la quota di assegnazione gratuita mantenuta, del 97,5% nel 2026 (articolo 10 bis, paragrafo 1 bis, della direttiva 2003/87/CE); il fattore di correzione transettoriale, del 100% dal 2026 al 2030 (decisione di esecuzione (UE) 2026/1862); il benchmark (parametro di riferimento CBAM) della colonna B per il percorso produttivo indicato nella riga del Paese.
+Ai valori predefiniti (valori di default) del regolamento di esecuzione (UE) 2025/2621, come sostituito dal regolamento di esecuzione (UE) 2026/1740, si aggiunge una maggiorazione (mark-up) del 10% nel 2026, del 20% nel 2027 e del 30% dal 2028; per i fertilizzanti l'1% ogni anno. La maggiorazione si applica prima di sottrarre l'adeguamento, quindi si paga per intero.
+La tabella mostra quattro merci tipiche delle importazioni italiane, calcolate con la formula di legge usata dal
+calcolatore CBAM
+del sito, sui valori predefiniti e sui benchmark ufficiali.
+Origine e merce
+Valore predefinito, tCO₂e/t
+Con maggiorazione 10%
+Benchmark colonna B
+Adeguamento (× 0,975)
+Certificati per tonnellata
+EUR per tonnellata a 82,32
+Turchia, acciaio semilavorato, codice NC 7207 11 14
+2,310
+2,541
+1,364
+1,3299
+1,2111
+99,70
+Turchia, laminati piatti a caldo, codice NC 7208 51 20
+2,428
+2,6708
+1,370
+1,33575
+1,33505
+109,90
+Emirati Arabi Uniti, alluminio greggio, codice NC 7601 10 10
+1,870
+2,057
+1,423
+1,387425
+0,669575
+55,12
+Turchia, cemento Portland grigio, codice NC 2523 29 00 ("Altri paesi e territori")
+1,440
+1,584
+0,666
+0,64935
+0,93465
+76,94
+Per il cemento grigio la tabella turca dell'allegato I riporta un trattino, quindi si applica il valore "Altri paesi e territori".
+Ogni tonnellata di CO₂e sopra il benchmark, maggiorazione compresa, è pagata al prezzo pieno del certificato: per una merce sui valori predefiniti il costo del 2026 non è marginale. I valori di ogni Paese e codice sono nella pagina sui
+valori predefiniti CBAM
+, i benchmark nella pagina sui
+benchmark CBAM
+.
+Quanto pesa il CBAM su un volume reale di importazioni?
+Un importatore italiano che importa 5.000 tonnellate di laminati piatti a caldo turchi (codice NC 7208 51 20) sui valori predefiniti deve restituire circa 6.675 certificati per il 2026, cioè 549.506,58 euro al prezzo di 82,32 euro.
+Per le importazioni del 2030 la stessa operazione costa 1.008.769,86 euro a prezzo costante: la maggiorazione sale al 30%, il fattore CBAM scende al 51,5% e i certificati per tonnellata diventano 2,45085.
+Un distributore di acciaio di medie dimensioni che importa 15.000 tonnellate l'anno degli stessi laminati paga 1.648.519,74 euro per il 2026 e 3.026.309,58 euro per il 2030, sempre a 82,32 euro: un aumento dell'84% in quattro anni. Le cifre dal 2027 in poi presuppongono benchmark invariati: il considerando 10 del regolamento di esecuzione (UE) 2025/2620 prevede benchmark aggiornati per le merci importate dal 1° gennaio 2027, non ancora adottati.
+Il
+calcolatore CBAM
+ripete il calcolo per ogni Paese, codice NC e quantità. Il risultato è una stima costruita sui valori predefiniti e sui benchmark ufficiali (regolamenti di esecuzione (UE) 2025/2621 e 2025/2620); la cifra vincolante è quella della dichiarazione CBAM. Il codice NC si controlla con lo strumento sui
+codici NC CBAM
+, i prezzi trimestrali con lo strumento sul
+prezzo dei certificati CBAM
+.
+La verifica dei dati effettivi è un costo separato. I fornitori di servizi di verifica indicano da 5.000 a 50.000 euro per impianto, una stima di mercato e non un dato della Commissione: per cinque impianti in Turchia, India o Cina il primo ciclo costa quindi da 25.000 a 250.000 euro. La verifica serve solo se si dichiarano emissioni effettive. Il calcolo dei certificati è spiegato nella pagina sui
+certificati CBAM
+.
+Quali sono le scadenze CBAM per gli importatori italiani?
+La prossima scadenza per gli importatori italiani è il 31 dicembre 2026, ultimo giorno di validità del codice Y238; la prima dichiarazione CBAM e la prima restituzione dei certificati scadono il 30 settembre 2027.
+Le scadenze dal 2026 al 2027 sono riassunte nella tabella.
+Scadenza
+Data
+Obbligo
+Base giuridica
+Domanda per l'importazione provvisoria (scaduta)
+31 marzo 2026
+Domanda di qualifica presentata all'autorità competente tramite il Registro
+Articolo 17, paragrafo 7 bis
+Fine della validità del codice Y238
+31 dicembre 2026
+Importazione provvisoria per le domande presentate entro il 31 marzo 2026 e non ancora decise
+Avviso ADM del 15 settembre 2026
+Prezzo del quarto trimestre 2026
+4 gennaio 2027
+Pubblicazione del prezzo per le merci importate da ottobre a dicembre 2026
+Articolo 21, paragrafo 1 bis; regolamento di esecuzione (UE) 2025/2548
+Inizio della vendita dei certificati
+1° febbraio 2027
+Acquisto sulla piattaforma centrale comune, anche per le merci importate nel 2026
+Articolo 20, paragrafo 1
+Primo controllo trimestrale
+31 marzo 2027
+Certificati pari ad almeno il 50% delle emissioni incorporate nelle importazioni dal 1° gennaio 2027, tenendo conto dell'adeguamento dell'assegnazione gratuita
+Articolo 22, paragrafo 2
+Nuova valutazione della soglia de minimis
+30 aprile 2027
+Riesame annuale della Commissione
+Articolo 2 bis, paragrafo 3
+Prima dichiarazione CBAM e restituzione
+30 settembre 2027
+Dichiarazione per le importazioni 2026 e restituzione dei certificati
+Articolo 6, paragrafo 1; articolo 22, paragrafo 1
+Richiesta di riacquisto
+31 ottobre 2027
+Riacquisto dei certificati in eccesso al prezzo pagato, nel limite dei certificati da acquistare ai sensi dell'articolo 22, paragrafo 2, nell'anno civile dell'acquisto; quelli acquistati nel 2027 per le emissioni del 2026 si riacquistano solo nel corso del 2027
+Articolo 23, paragrafi 1, 2 e 2 bis
+Prima cancellazione
+1° novembre 2027
+Cancellazione dei certificati acquistati per le emissioni del 2026
+Articolo 24, paragrafo 2
+L'obbligo di detenzione trimestrale vale a decorrere dal 2027 e non riguarda le importazioni del 2026. In caso di carenza l'autorità competente chiede di integrare entro un mese, senza una sanzione per tonnellata (articolo 22, paragrafo 3). Le regole sono nella pagina sull'
+obbligo di detenzione trimestrale
+, il calendario completo nel
+calendario CBAM
+.
+Le registrazioni si conservano fino alla fine del quarto anno successivo a quello in cui la dichiarazione è stata o avrebbe dovuto essere presentata (articolo 7, paragrafi 5 e 6, e allegato V; articolo 9, paragrafo 3, per i documenti sul prezzo del carbonio): per le importazioni del 2026 fino al 31 dicembre 2031.
+Vanno conservate le dichiarazioni doganali, i dati sulle emissioni dei produttori, le relazioni di verifica e le conferme di acquisto dei certificati.
+Quali verificatori accreditati possono usare gli importatori italiani?
+Al 24 novembre 2026 undici organismi di verifica risultano accreditati da sei organismi nazionali di accreditamento, e sei degli undici sono accreditati da Accredia, cinque dei quali società italiane; l'elenco ufficiale della Commissione non è ancora pubblicato.
+La tabella riporta gli undici organismi, con l'entità giuridica accreditata.
+Organismo di verifica
+Organismo di accreditamento
+Data
+EmiCert S.A. (Atene)
+ESYD (Grecia)
+Allegato di accreditamento del 14 settembre 2026
+Bureau Veritas Italia S.p.A.
+Accredia (Italia)
+Delibera del 28 settembre 2026
+RINA Services S.p.A.
+Accredia (Italia)
+Delibera del 28 settembre 2026
+SGS ICS Italia S.r.l.
+Accredia (Italia)
+Delibera del 28 settembre 2026
+Intertek Certification AB (Kista)
+Swedac (Svezia)
+13 ottobre 2026
+Integrated Sustainable Solutions Company (ISSC), Damietta, Egitto
+RvA (Paesi Bassi)
+22 ottobre 2026, con la procedura TAB dell'RvA; il primo stabilito fuori dall'UE
+DNV Business Assurance Italy S.r.l.
+Accredia (Italia)
+Delibera del 23 ottobre 2026 (estensione), pubblicata il 3 novembre 2026
+ICMQ S.p.A. Società Benefit (Milano)
+Accredia (Italia)
+Delibera del 23 ottobre 2026 (estensione)
+Korean Standards Association (KSA), Seul, Corea del Sud
+Accredia (Italia)
+Delibera del 23 ottobre 2026; il secondo stabilito fuori dall'UE
+SGS BELGIUM nv (Anversa)
+BELAC (Belgio)
+Ambito valido dal 5 novembre 2026
+verico SCE (Langenbach)
+DAkkS (Germania)
+Ambito valido dal 17 novembre 2026; il primo accreditamento CBAM di DAkkS
+Accredia ha pubblicato i tre accreditamenti con una notizia del 6 ottobre 2026. La delibera rivista Rev. 01 del 9 ottobre 2026 e gli allegati del registro fissano gli ambiti: RINA Services S.p.A. copre tutti gli undici gruppi di attività (certificato 00005); SGS ICS Italia S.r.l. i gruppi I, II, IV, VI, VIII, L, LI e LII, senza acido nitrico, acciaio grezzo e precursori, alluminio greggio (certificato 02242); Bureau Veritas Italia S.p.A. i gruppi da I a VIII, L e LII, senza energia elettrica importata (certificato 00031).
+Il marchio del gruppo da solo non è accreditato: conta l'entità giuridica indicata da Accredia. DNV ha annunciato un accreditamento Accredia il 6 novembre 2026 senza indicare l'entità; la
+delibera Accredia del 23 ottobre 2026
+nomina DNV Business Assurance Italy S.r.l.
+Con sei verificatori CBAM accreditati al 24 novembre 2026, Accredia è l'organismo nazionale di accreditamento con più accreditamenti documentati. Accredia chiama i verificatori "Organismi di Verifica" (OdV) ed è uno dei sette organismi UE che accettano richiedenti stabiliti fuori dall'Unione (tabella della Commissione del 13 novembre 2026).
+Solo gli organismi nazionali di accreditamento degli Stati membri accreditano i verificatori CBAM (regolamento delegato (UE) 2025/2551). Un verificatore serve solo per le emissioni effettive (articolo 8, paragrafo 1); nel primo anno di verifica di un impianto è obbligatoria una visita in loco fisica (articoli da 2 a 4 del regolamento di esecuzione (UE) 2025/2546).
+Ambiti, gruppi di attività e prove sono nell'elenco dei
+verificatori CBAM accreditati
+; la notizia sul primo verificatore extra UE è nel
+resoconto su ISSC e DNV
+(in inglese).
+Come si ottengono i dati sulle emissioni incorporate dai fornitori?
+I dati vengono dal gestore dell'impianto extra UE, che non ha alcun obbligo di fornirli: l'obbligo CBAM resta sull'importatore italiano (articolo 7 e regolamento di esecuzione (UE) 2025/2547).
+Per l'acciaio e l'alluminio contano le emissioni incorporate dirette; per cemento e fertilizzanti anche le emissioni indirette.
+Gli importatori italiani si trovano di fronte a tre situazioni:
+Collaborazione piena
+: il gestore fornisce i dati verificati tramite la sezione O3CI del Registro CBAM (il portale dei gestori), e l'importatore dichiara emissioni effettive senza maggiorazione. Il gestore trasmette i 16 dati della sintesi della relazione sulle emissioni (allegato IV, punto 1.2, del regolamento di esecuzione (UE) 2025/2547), in inglese, con le coordinate dell'impianto a sei decimali.
+Collaborazione parziale
+: il gestore fornisce dati ma senza un piano di monitoraggio adeguato; importatore e verificatore valutano se le emissioni effettive sono dimostrabili.
+Rifiuto o incapacità
+: si dichiarano i valori predefiniti con la maggiorazione, senza bisogno di un verificatore.
+Per il cemento turco il divario è ampio. La tabella turca riporta un trattino per il cemento Portland grigio, quindi vale il valore "Altri paesi e territori" di 1,440 tCO₂e per tonnellata (1,584 con la maggiorazione).
+Türkçimento, l'associazione dei cementieri turchi, indica circa 0,88 tCO₂ per tonnellata di clinker grigio, contro un valore predefinito per il clinker di 1,410 (1,551 con la maggiorazione): un forno verificato a quel livello dichiarerebbe circa 0,67 tCO₂e in meno per tonnellata di clinker.
+Con le emissioni effettive cambia anche l'adeguamento dell'assegnazione gratuita, perché si usa il benchmark della colonna A più l'assegnazione gratuita incorporata nei precursori: il risparmio va calcolato su entrambi i percorsi. Per l'alluminio l'origine conta direttamente: l'alluminio primario degli Emirati Arabi Uniti e del Bahrein è nel CBAM, quello norvegese no (allegato III).
+La Russia è stata la settima origine dell'alluminio greggio importato nell'Unione nel 2025, con 303.000 tonnellate (Eurostat Comext DS-045409, estratto il 12 ottobre 2026), ed è soggetta al CBAM come ogni origine non esente.
+I dati da chiedere a ogni fornitore sono elencati nella pagina sulle
+emissioni incorporate
+e, nel dettaglio, nella pagina sui
+requisiti dei dati
+(in inglese).
+Che cosa contiene la dichiarazione CBAM del 30 settembre 2027?
+La prima dichiarazione CBAM, presentata nel Registro CBAM entro il 30 settembre 2027 per le importazioni del 2026, contiene i quattro elementi dell'articolo 6, paragrafo 2, del regolamento (UE) 2023/956.
+I quattro elementi obbligatori sono elencati di seguito.
+Quantità
+: la quantità totale di ogni tipo di merce importata nell'anno civile precedente, in tonnellate (in megawattora per l'energia elettrica), comprese le merci importate sotto la soglia di 50 tonnellate (lettera a)
+Emissioni incorporate
+: le emissioni incorporate totali, calcolate secondo l'articolo 7 e, se basate su emissioni effettive, verificate secondo l'articolo 8 (lettera b)
+Certificati
+: il numero totale di certificati CBAM da restituire, dopo la riduzione dell'articolo 9 e l'adeguamento dell'assegnazione gratuita dell'articolo 31 (lettera c)
+Relazioni di verifica
+: le copie delle relazioni di verifica, dove applicabile (lettera d)
+La riduzione per il prezzo del carbonio pagato in un paese terzo vale solo per un prezzo effettivamente pagato, al netto di rimborsi e compensazioni (articolo 9, paragrafo 1).
+Le regole sono nel regolamento di esecuzione (UE) 2026/2498, pubblicato nella GUUE il 16 novembre 2026 e applicabile dal 1° gennaio 2026; il suo allegato II elenca anche il K-ETS coreano, ma serve una relazione sul prezzo del carbonio certificata da una persona indipendente.
+Sui valori predefiniti la riduzione è possibile solo con riferimento ai prezzi del carbonio predefiniti annuali che la Commissione può fissare dal 2027 (articolo 9, paragrafo 4). Il tema è trattato nella pagina sulla
+riduzione per il prezzo del carbonio
+.
+La struttura della dichiarazione e la delega della presentazione (articolo 5, paragrafo 7 bis) sono spiegate nella pagina sulla
+dichiarazione CBAM
+.
+Domande frequenti sul CBAM in Italia
+L'ADM e il Comitato ETS sono la stessa autorità?
+No. Il Comitato ETS, Sezione 2, presso il MASE è l'autorità competente: decide sulle domande di qualifica e irroga le sanzioni dell'articolo 26. L'Agenzia delle Dogane e dei Monopoli è l'autorità doganale: gestisce l'accesso al Registro CBAM tramite il MAU, controlla i codici documento nelle dichiarazioni doganali e ferma le merci importate senza un titolo valido. Almeno uno dei sei membri della Sezione 2 viene dall'ADM, ma le due autorità hanno competenze distinte.
+Che cosa succede se un importatore italiano importa merci CBAM senza qualifica?
+L'ufficio doganale ferma le merci e informa il Comitato ETS ai fini delle sanzioni dell'articolo 26 (circolare ADM n. 36/2025, sezione 3). La sanzione per chi non è dichiarante autorizzato va da tre a cinque volte quella dell'articolo 26, paragrafo 1, cioè da 300 a 500 euro per certificato prima dell'indicizzazione (articolo 26, paragrafo 2). Per l'importatore che supera le 50 tonnellate senza qualifica, il pagamento lo dispensa dalla dichiarazione e dalla restituzione per quelle importazioni (articolo 26, paragrafo 2 bis).
+La soglia de minimis di 50 tonnellate vale per gli importatori italiani?
+Sì. L'importatore è esentato se la massa netta delle merci CBAM importate in un anno civile, sommata su tutti i codici NC, non supera 50 tonnellate (articolo 2 bis e allegato VII, punto 1), ma deve dichiarare l'esenzione nella dichiarazione doganale con il codice Y137. Chi importa 30 tonnellate di profilati di acciaio e 25 di estrusi di alluminio supera la soglia. Energia elettrica e idrogeno non sono mai esenti (articolo 2 bis, paragrafo 4). Secondo l'avviso ADM del 6 agosto 2026, il contatore del Registro, con il profilo DRMCViewInformation, mostra le importazioni accumulate.
+Le merci dalla Svizzera o da Livigno sono soggette al CBAM?
+Sono esenti le merci originarie della Svizzera secondo le regole di origine non preferenziale dell'UE (articolo 2, paragrafi 4 e 5, e allegato III, punto 1). Il SECO scrive che "Le merci originarie della Svizzera sono esentate dal CBAM dell'UE" "in ragione del collegamento tra i sistemi di scambio di quote di emissione svizzero e dell'UE". Il transito o una lavorazione minima in Svizzera non conferisce l'origine. Livigno è l'unico territorio italiano dell'allegato III: le sue merci si dichiarano con il codice Y134. Un'impresa svizzera senza stabilimento nell'UE ha bisogno di un rappresentante doganale indiretto con la qualifica (articolo 5, paragrafo 2).
+Il CBAM è un'imposta sulle importazioni?
+No. Il CBAM è un meccanismo basato su certificati legato al prezzo dell'EU ETS, non un'imposta né un dazio. L'importatore non paga nulla alla dogana al momento dell'importazione: acquista certificati CBAM sulla piattaforma centrale comune dal 1° febbraio 2027 e li restituisce con la dichiarazione annuale entro il 30 settembre dell'anno successivo. Il regolamento non stabilisce a chi vanno i proventi: la quota del 75% al bilancio dell'Unione è una proposta (COM(2025) 574) non adottata.
+Quali errori ricorrono nelle fonti italiane sul CBAM?
+Quattro errori ricorrono nelle fonti italiane lette da cbamguide.com. ItaliaOggi del 18 agosto 2026 colloca la prima dichiarazione a maggio 2027: la scadenza è il 30 settembre 2027 (articolo 6, paragrafo 1). Lo stesso articolo e la circolare ADM n. 36/2025 presentano il CBAM come tributo ambientale, mentre è un meccanismo basato su certificati. La circolare lo descrive come entrata del bilancio dell'Unione, regola che il regolamento non contiene. L'avviso ADM del 22 ottobre 2025 fissava la fine dell'importazione provvisoria a settembre 2026: l'indicazione è superata dall'avviso del 15 settembre 2026.
+Gli importatori di acciaio hanno regole diverse da quelli di alluminio?
+La procedura di qualifica, dichiarazione e restituzione è la stessa; cambia l'ambito delle emissioni. Per l'acciaio contano solo le emissioni dirette, tranne per il minerale di ferro agglomerato (codice NC 2601 12 00). Per l'alluminio contano la CO₂ e i perfluorocarburi (CF₄ e C₂F₆) delle emissioni dirette, senza emissioni indirette. Con i valori predefiniti turchi il valore è lo stesso qualunque sia il percorso produttivo dell'acciaieria e si sottrae il benchmark dell'altoforno: un'acciaieria con forno elettrico alimentato a rottame trae vantaggio solo dichiarando emissioni effettive verificate.
+Quanto vale oggi un certificato CBAM?
+Il prezzo ufficiale per le merci importate nel terzo trimestre 2026 è 82,32 euro per tCO₂e, pubblicato il 5 ottobre 2026; il primo trimestre valeva 75,36 euro e il secondo 75,28 euro. Per il 2026 il prezzo è la media trimestrale dei prezzi d'asta delle quote EU ETS (articolo 21, paragrafo 1 bis); dal 2027 è settimanale (articolo 21, paragrafo 1). Il prezzo del quarto trimestre 2026 è atteso per il 4 gennaio 2027.
+Dove trovare un fornitore di servizi CBAM in Italia?
+La pagina delle
+richieste ai fornitori CBAM
+mette in contatto gli importatori italiani con fornitori di servizi CBAM, gratuitamente per chi presenta la richiesta.
+Un fornitore che acquisisce un cliente tramite una nostra segnalazione può riconoscere a cbamguide.com una commissione di segnalazione, che non decide mai chi viene elencato né come.
+Le richieste dedicate sono sette:
+verificatore
+,
+consulente
+,
+servizio di dichiarante
+,
+software
+,
+dati dei fornitori
+,
+formazione
+e
+calcolo delle emissioni
+. Le panoramiche dei
+software CBAM
+e dei
+consulenti CBAM
+aiutano a confrontare le offerte; le definizioni dei termini sono nel
+glossario CBAM
+.
+Servizio gratuito
+Ha bisogno di supporto sul CBAM? Ci indichi di cosa ha bisogno
+Un verificatore accreditato, un consulente, un rappresentante doganale indiretto, un software, una formazione o qualcuno che raccolga i dati dei suoi fornitori: trasmettiamo la sua richiesta a uno, due o tre fornitori di servizi adatti, che la contattano direttamente.
+Gratuito per chi lo richiede
+Da uno a tre fornitori di servizi adatti
+Nessuna iscrizione a mailing list
+Di quale supporto ha bisogno?
+È possibile selezionare più voci
+Un verificatore accreditato
+Un consulente
+Un rappresentante doganale indiretto
+Un software
+Raccolta dei dati dei fornitori
+Calcolo delle emissioni
+Una formazione
+Non lo so ancora
+Fonti dei dati: regolamento (UE) 2023/956 · regolamento (UE) 2025/2083 (Omnibus) · regolamento di esecuzione (UE) 2025/2621 · dati EU ETS tramite EEX. Non costituisce consulenza legale.
+In questa pagina
+Chi è l'autorità competente per il CBAM in Italia?
+Come si accede al Registro CBAM dall'Italia?
+Come si ottiene la qualifica di dichiarante CBAM autorizzato in Italia?
+Quali codici documento controlla l'ADM in dogana?
+Quali sanzioni CBAM si applicano in Italia?
+Quanto importa l'Italia in merci CBAM?
+Quanto costa il CBAM a un importatore italiano nel 2026?
+Quali sono le scadenze CBAM per gli importatori italiani?
+Quali verificatori accreditati possono usare gli importatori italiani?
+Come si ottengono i dati sulle emissioni incorporate dai fornitori?
+Che cosa contiene la dichiarazione CBAM del 30 settembre 2027?
+Domande frequenti sul CBAM in Italia
+Dove trovare un fornitore di servizi CBAM in Italia?
+Prezzo dei certificati CBAM
+Q3 2026
+certificate price
+€
+82.32
+per tCO₂ · published
+5 October 2026
+Full price tracker + history
+Strumenti gratuiti
+Calcolatore dei costi (in inglese)
+Ricerca codici NC (in inglese)
+Andamento del prezzo (in inglese)
+Articoli correlati
+Paesi
+CBAM Cina: valore predefinito di 3,169 tCO₂e per l'acciaio, costi 2026 e ETS cinese
+Paesi
+CBAM Italia: qualifica dal Comitato ETS in 120 giorni, codici ADM e costi per gli importatori
+Paesi
+CBAM Turchia: 10,83 miliardi di euro di importazioni UE e cosa deve fare l'importatore italiano
+Assistenza CBAM
+Serve aiuto con il CBAM? Ci dica di cosa ha bisogno. È gratuito
+Verificatore, società di consulenza, servizio di dichiarazione, software o qualcuno che raccolga i dati dei suoi fornitori: trasmettiamo la richiesta a uno, due o tre fornitori di servizi adatti. Il servizio è gratuito per chi lo richiede.
+Trova un fornitore di servizi
+CBAM Guide
+Free EU CBAM compliance resource for importers and exporters.
+Not legal advice. Data sourced from EU Commission, EEX, IR 2025/2621.
+CBAM newsletter
+Certificate price alerts and the regulatory changes that matter. Get weekly updates on what happens regarding anything CBAM-related. No spam, unsubscribe anytime.
+Get alerts
+We store only your email address for these alerts.
+Privacy policy
+Learn
+What is CBAM
+CBAM regulation
+CBAM timeline
+Omnibus 2025
+UK CBAM 2027
+Compliance
+Certificates
+Embedded emissions
+Default values
+Registry
+Declaration
+Audience
+EU importers
+Non-EU exporters
+All countries
+All sectors
+Find a provider
+CBAM verifier
+Pre-verification
+CBAM consultant
+Declarant service
+CBAM software
+Supplier data collection
+CBAM training
+Emissions calculation
+Tools
+Cost calculator
+CN code lookup
+Price tracker
+Supplier data request
+Deadline tracker
+Data explorer
+Templates & checklists
+Site
+About
+Contact
+Privacy
+CBAM Guide is a free, independent editorial resource.
+It is not part of the European Union, the European Commission or any customs authority, and nothing on it is legal advice.
+© 2026 cbamguide.com · Not legal advice · Data from EU Commission, EEX, IR 2025/2621
+EN
+DE

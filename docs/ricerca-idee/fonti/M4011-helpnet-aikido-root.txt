@@ -1,0 +1,88 @@
+URL: https://www.helpnetsecurity.com/2026/06/30/aikido-security-root-acquisition/
+Scaricata: 2026-12-13 21:07 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Aikido Security acquires Root to expand backported fixes for open source vulnerabilities - Help Net Security
+Help Net Security newsletters
+: Daily and weekly news, cybersecurity jobs, open source projects, breaking news –
+subscribe here!
+News
+Features
+CISO
+AI
+Videos
+Product showcase
+Industry news
+Reviews
+Whitepapers
+Events
+Newsletters
+Please turn on your JavaScript for this page to function normally.
+Industry News
+June 30, 2026
+Share
+Aikido Security acquires Root to expand backported fixes for open source vulnerabilities
+Aikido Security
+has acquired Root, uniting behind a shared mission to make it easy for developers and agents to build with secure open source and tackle the growing threat of supply chain attacks. Open source is the foundation of almost every application in the world, and it has become the primary entry point for attackers.
+Organizations face two converging threats: attackers hide malware inside the open source packages that applications depend on, and vulnerabilities sit unpatched in production for years. Log4Shell, the critical vulnerability found in Log4j in 2021, still runs in millions of systems today. AI is giving attackers faster and cheaper ways to exploit both threats, and almost a third of known vulnerabilities are now exploited on or before the day they’re disclosed.
+“Open source needs patching, and it needs it fast. Today you have two options, and neither works for most companies: upgrade and likely break your application, or migrate to a vendor’s locked-down replacement,” said
+Willem Delbare
+, CEO of Aikido Security.
+“With Root, we fix what teams are actually running, generating hundreds of verified patches a day: no upgrades, no migrations, no breaking changes. That’s how supply chain security gets solved for everyone, not just the 1%.”
+Upgrading to a newer version can introduce malware or break working code, while patching every dependency yourself is impossible. Aikido Libraries, powered by Root’s technology, allows you to apply a patch to the vulnerability without being impacted by breaking changes.
+To back the mission with action, Aikido is announcing backported fixes for critical, actively exploited open source vulnerabilities to the community across supported ecosystems. This returns patches to the projects that need them rather than keeping them behind a paywall.
+“Open source maintainers are drowning in security work while trying to keep the projects the world depends on running,” said
+Adrian Estrada
+, CTO of NodeSource, OpenJS Board Director and Node.js Core Contributor. “Aikido and Root are taking work off our plate by backporting fixes and contributing them upstream.”
+“The industry is still stuck on triage, taking a giant list of CVEs and arguing over which ones to fix first. Or worse, telling teams to throw out their images and start over with someone else’s” said
+Ian Riopel
+, CEO of Root. “We built Root to skip the argument and just fix the problem in place. This is a choice between walled gardens and real support for open source. We chose open source.”
+Root began as Slim.AI, the company behind the widely used open source container tool Slim Toolkit, formerly DockerSlim, and is backed by Insight Partners, which co-led their $31M Series A in 2022.
+This is the latest in a string of acquisitions for Aikido, following AI code-review startup Trag and autonomous pen-testing companies Allseek and Haicker in 2025. Earlier this year, Aikido became the fastest-ever European cybersecurity company to reach unicorn status with a $60 million Series B at a $1 billion valuation.
+More about
+Aikido Security
+Share
+Featured
+news
+Microsoft rushes out emergency patch for new exploited IIS vulnerability (CVE-2026-105519)
+AI cyberattacks are getting cheaper, and security spending has to change
+Fortinet, F5 and Palo Alto Networks confirm attacks on their products
+Why CISSP matters: See the career impact
+Resources
+Download: The IT and security field guide to AI adoption
+Webinar: Closing the accountability gap in AI-assisted delivery
+Download: The IT leader’s guide to AI code sprawl
+Don't
+miss
+Microsoft rushes out emergency patch for new exploited IIS vulnerability (CVE-2026-105519)
+AI cyberattacks are getting cheaper, and security spending has to change
+Fortinet, F5 and Palo Alto Networks confirm attacks on their products
+HCP Terraform breached, HashiCorp suspends service to contain intrusion
+Attackers hit IIS servers via NemesIIS, steal keys that outlast the patch (CVE-2026-142748)
+Cybersecurity news
+HNS Daily
+Daily newsletter sent Monday-Friday
+HNS Newsletter
+Weekly newsletter sent on Mondays
+InSecure Newsletter
+Editor's choice newsletter sent twice a month
+Cybersecurity news alerts
+Periodical newsletter released for important security events and breaking news
+Cybersecurity jobs
+Weekly newsletter listing new cybersecurity job positions
+Open source
+Monthly newsletter focusing on open source cybersecurity tools
+Subscribe
+I have read and agree to the
+terms & conditions
+© Copyright 1998-2026 by
+Help Net Security
+Privacy policy
+|
+About us
+|
+Follow us
+|
+Advertise
+Follow us
+×

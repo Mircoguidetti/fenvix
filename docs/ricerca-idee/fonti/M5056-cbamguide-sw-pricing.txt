@@ -1,0 +1,422 @@
+URL: https://cbamguide.com/software/pricing/
+Scaricata: 2026-12-13 21:11 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+CBAM Software Pricing 2026: Published Prices From 9 Vendors | CBAM Guide
+CBAM Guide
+Independent reference on Regulation (EU) 2023/956
+CN code
+Look up
+EN
+DE
+FR
+IT
+PL
+ES
+More
+日本語
+한국어
+繁體中文
+简体中文
+Tiếng Việt
+Bahasa Indonesia
+ไทย
+Türkçe
+Menu
+Learn
+Compliance
+Importers
+Exporters
+Sectors
+Countries
+Software
+News
+Tools
+cbamguide.com
+›
+Software
+›
+CBAM Software Pricing 2026: Every Published Price and Who St…
+Software
+CBAM Software Pricing 2026: Every Published Price and Who Still Quotes Only
+CBAM software pricing checked October 23, 2026: 9 of 39 vendors publish prices, EU tools from free tiers to €2,990 a year.
+cbamguide.com editorial
+·
+Updated
+23 October 2026
+·
+Regulation (EU) 2023/956
+·
+13 min read
+Page contents
+CBAM software pricing is no longer hidden behind demo calls across the whole market. Of 39 CBAM software vendors checked on their own websites on October 23, 2026, nine publish at least one price: Dubrink, CbamTrack, CBAMDesk, Carbon Glance, ClimEase, Perennova, Oportax, CBAMable and The Sustainability Cloud.
+The other 30 publish no licence price. This page collects every published figure exactly as the vendor states it, keeps EU and UK tools apart, and explains what actually determines the number a quote ends with.
+The compliance calendar behind these prices is fixed. The definitive phase of the Carbon Border Adjustment Mechanism, established by Regulation (EU) 2023/956 and amended by Regulation (EU) 2025/2083, has applied since January 1, 2026.
+Certificate sales open February 1, 2027, and the first annual CBAM declaration, covering all calendar-year 2026 imports, is due September 30, 2027.
+The official certificate price for Q3 2026 is €82.32 per tonne CO₂e, published October 5, 2026. Certificates are due for embedded emissions minus a free allocation adjustment (the CBAM factor of 97.5% in 2026 times the CBAM benchmark), so goods declared on default values already carry a material certificate cost.
+Software bought in 2026 is data infrastructure for that deadline, which is why its price deserves scrutiny before a demo, not during one.
+The CBAM Software Pricing Master Table (2026)
+Six EU tools publish a licence price on their own sites as of October 23, 2026, Ventum prices a portal session, two GBP-priced tools serve UK CBAM, and one vendor publishes prices for non-EU exporters only.
+The table lists each EU figure as the vendor states it, with the billing period and what the tier covers. For a feature-by-feature view of the same market, see
+every CBAM software vendor compared
+.
+Vendor
+Published price (checked October 23, 2026)
+Period
+What the tier covers, per the vendor
+Free element
+Dubrink
+Importer Starter €1,990; Premium €2,990; Enterprise on request; Supplier Premium €1,990
+Per year
+Starter: 1 entity, up to 1,000 t, up to 10 suppliers. Premium: 1 entity, up to 15,000 t, up to 50 suppliers. PDF and XML reports on every importer tier
+Connect tier on each side where the counterparty holds a paid licence
+CbamTrack
+Free €0; Starter €79; Growth €199
+Per month
+Supplier portal and "PDF or XML for EU registry submission" on Growth only
+Free tier
+CBAMDesk
+"from € 145"
+Per month
+Unlimited users; built-in EU default values and benchmarks; XML to the official EU schema (XSD)
+None stated
+Carbon Glance
+Monitor free; Core €2,500; Enterprise custom
+Per year
+Monitor only for importers under 50 t a year; ERP integrations on Enterprise only; XML mentioned in one pricing FAQ line
+Monitor tier; 14-day trial
+ClimEase
+"from €2,490" (pricing page) and "from only €2,499 EUR" (homepage); high volume "Custom Pricing"
+Not stated
+"Low volume importers" tier: import and supplier data upload, CBAM report generation
+None stated
+Perennova
+One file free; Pro €99
+Per month
+File checker for supplier emissions files against the Annex IV data points; does not submit to the CBAM Registry or verify
+One file
+Ventum (CORA)
+Licence not priced; EU portal session €249 plus VAT
+Per session
+A service session, not a software licence
+None stated
+ClimEase states two different entry figures on its own site, €2,490 on the pricing page and €2,499 on the homepage, and names no billing period for either, so neither figure can be compared with an annual or monthly rate until ClimEase confirms it in writing.
+Perennova's own page says its data-point list is "as summarised by cbamguide.com". XML claims in the table describe each vendor's page; they do not confirm Registry compatibility for the definitive period.
+GBP-Priced Tools for UK CBAM
+UK CBAM is a separate UK tax, payable from January 1, 2027, with the first return and payment due May 31, 2028 for the 2027 accounting period. Two tools publish UK prices in pounds.
+Vendor
+Published price (checked October 23, 2026)
+Period
+What the tier covers, per the vendor
+Oportax
+Dock £200; Port £350; Harbour £850; Fleet quoted
+Per month; "two months free" on annual upfront payment
+UK CBAM only: supplier outreach, liability tracking, and a return and audit pack that "you or your customs agent submit" to HMRC; Oportax chases suppliers from the Port tier up; overseas suppliers use it free
+CBAMable
+Partner £229; Broker £499; Broker Plus £999; Enterprise custom
+Per month
+White-label workspace for customs brokers and forwarders serving EU and UK importers, with UK readiness stated for January 2027; states it is "not an official filing portal" and "not an accredited verifier"
+The Sustainability Cloud publishes CBAM plans for non-EU exporters only, in Indian rupees: Starter "₹0 to start", Basic ₹3,599 a month, Standard ₹7,199 a month, Enterprise custom. Its importer pricing page did not render on October 23, 2026, so these exporter plans say nothing about what an EU importer pays.
+Vendors With No Published Licence Price
+Thirty vendors in the October 23, 2026 check publish no licence price, grouped below by type.
+Group
+Quote-only vendors
+Free or priced elements they do state
+CBAM-only tools
+CBAMBOO
+, Integrin, CBAM-Estimator GmbH, MAYGREEN CBAM Facilitator, Tandem HSE (CBAMate), Ventum (CORA)
+Integrin Starter free; MAYGREEN expert monitoring service €250 per supplier; CBAM-Estimator free initial consultation
+Carbon, ESG and supply chain suites
+PwC Carbon Border Manager,
+Greenly
+,
+CarbonChain
+, osapiens, IntegrityNext, Tanso, Normative, Sphera, VERSO, Assent, Regilient, Envirly, SupplyOn
+CarbonChain 14-day free trial; Envirly free consultation; Normative CBAM coaching for Essential and Premium licence holders; VERSO includes CBAM in its Supply Chain Hub without a price
+Customs and trade software
+kolum
+, Digicust, EasyFrontier, iCustoms, Deloitte CBAM Compliance Manager
+Digicust offers a test account
+Operator-side tools for non-EU producers
+SustainES, CleanCarbon.ai, Climes
+CleanCarbon.ai free calculator
+Coolset
+no longer lists a CBAM product on its own site (homepage, pricing page and /solutions/cbam checked October 23, 2026), so it appears in neither table.
+Dubrink's Public Price List in Detail
+Dubrink publishes the most detailed CBAM rate card in the market, pricing importer and supplier licences separately by tonnage, supplier count and entity count.
+The table reproduces the tiers on dubrink.com/pricing as read on October 23, 2026. The page also has a UK CBAM view priced in pounds.
+License side
+Tier
+Price
+Scope
+Importer
+Connect
+Free
+1 entity, unlimited tonnes, for importers whose suppliers have a paid platform licence
+Importer
+Starter
+€1,990/year
+1 entity, up to 1,000 tonnes/year, up to 10 suppliers
+Importer
+Premium
+€2,990/year
+1 entity, up to 15,000 tonnes/year, up to 50 suppliers
+Importer
+Enterprise
+On request
+Multiple entities, unlimited tonnes and suppliers
+Supplier
+Connect
+Free
+1 entity, for suppliers whose importers have a paid platform licence
+Supplier
+Premium
+€1,990/year
+Multiple entities, can connect sub-suppliers, MRV and monitoring plan
+Billing runs annually, with no stated monthly option and no published VAT treatment; both need confirming with the vendor. Both priced importer tiers include analytics, forecasting, and PDF and XML report generation, so those are not upsells.
+Because a free Connect account is offered only where the counterparty already pays, the real cost depends on how many suppliers or customers are already on the platform. The full company and product detail sits in our
+Dubrink review
+.
+The CBAM software roundup published by the consultancy Carbon Complete (last modified March 25, 2026) lists Dubrink's importer Premium tier at €1,990 per year for up to 15,000 tonnes, which mismatches Dubrink's own tiers.
+On dubrink.com, €1,990 buys the 1,000-tonne Starter tier; 15,000 tonnes requires the €2,990 Premium tier. The vendor's own page is the authoritative source, and this page follows it.
+What Actually Drives CBAM Software Price
+Import volume, supplier count, feature gates and the amount of service bundled in drive CBAM software price, and the published rate cards now show each of them directly.
+Import volume (tonnes per year).
+Dubrink's importer tiers jump from €1,990 to €2,990 at the 1,000-to-15,000-tonne line, a 50% price increase for a 15x volume increase. Carbon Glance draws its free Monitor tier at 50 tonnes a year, the same figure as the CBAM de minimis threshold.
+Supplier count and supplier tools.
+Dubrink caps Starter at 10 suppliers and Premium at 50. CbamTrack keeps its supplier portal on the €199 Growth plan, and Oportax chases suppliers only from its £350 Port tier up.
+Feature gates.
+CbamTrack reserves XML export for Growth, and Carbon Glance reserves ERP integrations for Enterprise. A low entry price can exclude the output a declaration actually needs.
+Entities and users.
+Dubrink moves multi-entity importers to Enterprise on request; CBAMDesk states unlimited users from €145 a month.
+Bundled service.
+Oportax prepares the UK return and audit pack, MAYGREEN prices expert supplier monitoring at €250 per supplier, and Ventum sells a €249 EU portal session. Service hours, not software, often explain the gap between list prices and custom quotes.
+A sixth variable, data strategy, sits underneath all five: buyers who plan to use
+default values
+instead of collecting actual supplier data need less software, since the supplier-outreach layer of most platforms becomes optional.
+CBAM Software Cost Ranges by Price Band
+Published CBAM software for an EU importer runs from free tiers to €2,990 a year at list price, with enterprise volumes on custom quotes.
+The table sorts published EU prices into bands, with monthly prices multiplied by twelve for comparison only. Figures reported by named third parties are kept separate, since the vendors have not confirmed them.
+Band (EU tools, list price)
+Published vendor prices
+Scope limits worth checking
+Free
+Carbon Glance Monitor; CbamTrack Free; Dubrink Connect; Integrin Starter; Perennova one file
+Carbon Glance Monitor is for importers under 50 t a year; Dubrink Connect only where the counterparty pays
+Under €1,000 a year
+CbamTrack Starter: €79 a month (€948 over twelve months)
+No supplier portal or XML export (Growth only)
+€1,000 to €3,000 a year
+Perennova Pro €99 a month (€1,188); CBAMDesk from €145 a month (€1,740); Dubrink Starter €1,990; CbamTrack Growth €199 a month (€2,388); Carbon Glance Core €2,500; Dubrink Premium €2,990
+Perennova checks files and produces no declaration output; Dubrink Starter stops at 1,000 t and 10 suppliers
+Period not stated
+ClimEase from €2,490 or €2,499
+Billing period and the correct figure need written confirmation
+Custom quote
+Dubrink Enterprise; Carbon Glance Enterprise; ClimEase high volume; all 27 quote-only vendors
+Multi-entity and high-volume profiles
+Third-party reported, not confirmed
+CBAMBOO €9,000 to €19,000 a year up to 1,000 t and €31,000 enterprise (Carbon Complete, March 2026; Net Zero Compare, January 2026); CarbonChain "Data Sheets" $2,500 per site (Carbon Complete)
+Opened October 12, 2026; Dubrink announced Carbon Complete as a partner on December 10, 2025
+Semi-finished steel from Türkiye (CN 7207 11 14) declared on default values shows the scale. The default of 2.310 tCO₂e per tonne plus the 10% mark-up gives 2.541, and deducting the free allocation adjustment (CBAM factor of 97.5% times the 1.364 benchmark, or 1.3299) leaves 1.2111 certificates per tonne.
+At the official Q3 2026 price of €82.32 that is €99.70 per tonne, so 1,000 tonnes carry about €99,700 in certificates against €948 to €2,990 for the published paid tiers.
+Free service
+Need help with CBAM? Tell us what you need
+A verifier, a consultant, a declarant service, software, training or someone to collect your supplier data: we pass your request to one to three providers that fit, and they contact you directly.
+Free for you
+One to three providers that fit
+No mailing list
+What do you need?
+Pick one or more
+Software
+A verifier
+A pre-verification check
+A consultant
+A declarant service
+Supplier data collection
+Emissions calculation
+Training
+Not sure yet
+Licensing Models: Per-Importer vs Per-Supplier CBAM Software Pricing
+CBAM software splits into platforms that charge the importer only and platforms that price both sides of the supply chain separately.
+Dubrink is the clearest example of the second model, publishing distinct importer and supplier rate cards with reciprocal free tiers.
+An importer whose suppliers hold paid licences qualifies for the free importer Connect tier, and a supplier whose importers hold paid licences qualifies for the free supplier Connect tier. The Sustainability Cloud also prices the exporter side on its own, in rupees.
+Other published models charge only the buying side. Oportax states that overseas suppliers use it free, CBAMable needs no supplier account for evidence requests, and IntegrityNext's site stated on October 12, 2026 that it charges no supplier fees; Carbon Complete and Net Zero Compare report the same split for CBAMBOO.
+CBAMable prices per broker workspace rather than per importer. Before comparing quotes, confirm which side of your supply chain the quoted price covers, since a cheap importer-side quote can hide a second requirement on the supplier side.
+Questions to Ask in a CBAM Software Demo
+Ask these six questions before any CBAM software demo ends, whether the vendor publishes a rate card or quotes only.
+Request a written quote broken out by tonnage, supplier count, and number of entities
+, not a single bundled annual number.
+Ask whether the supplier side is free, discounted, or billed separately
+, and get that answer in writing before assuming your quote covers your whole supply chain.
+Confirm whether registry-compatible XML export is included in the quoted tier
+, since some published rate cards reserve it for a higher plan.
+Get the billing period, VAT treatment and renewal-year price in writing
+, not only the first-year or promotional rate.
+Ask what happens to the price if your import volume crosses a tier threshold mid-year
+, and get the upgrade terms in the contract.
+Ask to see the default-value handling live
+, cross-checked against
+Implementing Regulation (EU) 2025/2621
+, since default-value support changes how much supplier-side licensing you actually need.
+A vendor that answers all six clearly has given you a comparable price. A vendor that cannot is asking for a signature on incomplete information.
+When Free CBAM Tools Are Enough
+Free CBAM tools are enough for any importer that needs to scope exposure, forecast certificate cost, or monitor the official price.
+cbamguide.com publishes its own free tools as the no-cost baseline every paid platform on this page has to beat. The
+CBAM Cost Calculator
+estimates certificate costs from the official default values and benchmarks (Implementing Regulations (EU) 2025/2621 and 2025/2620) for 2026 through 2034, with a downloadable report PDF.
+The
+CBAM Price API and widget
+behind our
+Price Tracker
+delivers the latest EEX auction clearing price, updated after each auction, and the official quarterly certificate price with no key and no signup.
+Paid software earns its cost once the job shifts from scoping to recurring data operations: more than 10 suppliers, multiple sectors or legal entities, or an audit requirement that needs a traceable record behind every declared figure.
+Importers below the 50-tonne annual
+de minimis threshold
+are exempt from CBAM, provided they declare the exemption in the customs declaration. For a feature comparison once a subscription looks justified, see the
+CBAM software 2026 directory
+or the vendor profiles for
+Dubrink
+,
+kolum
+,
+CBAMBOO
+,
+CarbonChain
+, and
+Greenly
+.
+How We Verified This Pricing
+Every price on this page was read on the vendor's own website on October 23, 2026, and third-party figures are labelled with their source and date.
+The check covered 39 vendors whose own sites offer CBAM functionality to EU or UK importers or to non-EU operators supplying them, each read on October 23, 2026.
+Three figures need a recheck before any purchase decision: ClimEase's two entry prices, The Sustainability Cloud's importer prices, and Carbon Glance's XML claim, which rests on a single FAQ line.
+cbamguide.com is an independent editorial site. No provider pays to be listed, ranked or described here; a provider that wins a client through an introduction made via the CBAM help form may pay cbamguide.com a referral fee, and that never decides what this page says. Vendor links carry no tracking parameter or referral code.
+Frequently Asked Questions About CBAM Software Pricing
+How Much Does CBAM Software Cost?
+Published CBAM software prices for EU importers run from free tiers to €2,990 a year (checked October 23, 2026).
+Paid entry points include CbamTrack Starter at €79 a month, CBAMDesk from €145 a month, Dubrink Starter at €1,990 a year and Carbon Glance Core at €2,500 a year. Enterprise volumes are quoted individually, and 28 of 39 vendors checked publish no licence price. Carbon Complete (March 2026) lists CBAMBOO at €9,000 to €19,000 per year up to 1,000 tonnes, a figure CBAMBOO has not confirmed.
+Which CBAM Software Vendors Publish Pricing?
+Nine of 39 vendors checked on October 23, 2026 publish at least one price. For EU importers: Dubrink, CbamTrack, CBAMDesk, Carbon Glance, ClimEase and the file checker Perennova. For UK CBAM, in pounds: Oportax and the broker tool CBAMable. The Sustainability Cloud publishes exporter plans in rupees only. Ventum prices a €249 portal session but not its licence.
+Why Do Many CBAM Software Vendors Not Publish Pricing?
+Most quote-only vendors treat pricing as deal-specific because cost scales with variables that differ by buyer: import volume, supplier count, sector mix, entity count and bundled service hours. That matches common enterprise B2B SaaS practice, and it is most common among carbon and ESG suites that sell CBAM as one module of a larger platform.
+Which CBAM Software Has the Lowest Published Price?
+CbamTrack has the lowest paid EU entry price at €79 a month, but its supplier portal and XML export sit on the €199 Growth plan. CBAMDesk starts from €145 a month with XML export and unlimited users. Carbon Glance's free Monitor tier covers only importers under 50 tonnes a year. Dubrink's €1,990 Starter year covers 1,000 tonnes, 10 suppliers and PDF and XML reports. Compare what each tier covers, not the entry price alone.
+What Does UK CBAM Software Cost?
+Oportax publishes UK CBAM plans from £200 a month (Dock) to £850 a month (Harbour), with a quoted Fleet tier; it prepares the return and audit pack that the importer or its customs agent submits to HMRC. CBAMable, a white-label tool for customs brokers, runs from £229 to £999 a month. UK CBAM is a tax with its first return and payment due May 31, 2028.
+Do I Need to Pay for CBAM Software at All?
+No, not automatically. Importers below the 50-tonne annual de minimis threshold are exempt from CBAM, provided they declare the exemption in the customs declaration, and a small, simple supplier base can often be handled with the free
+CBAM Cost Calculator
+, the free
+Price Tracker
+, and a spreadsheet. Paid software earns its cost once supplier count, sector count, or audit requirements exceed what manual tracking handles reliably.
+What Is the Difference Between Per-Importer and Per-Supplier Pricing?
+Per-importer pricing charges only the buying company, with supplier participation free or included: Oportax states overseas suppliers use it free, and Carbon Complete and Net Zero Compare report the same for CBAMBOO. Per-supplier pricing, which Dubrink uses on both sides of its rate card, charges each side separately with reciprocal free tiers for counterparties already paying. Total cost then depends on your own tier and on how many trading partners already hold a paid licence.
+Free service
+Need help with CBAM? Tell us what you need
+A verifier, a consultant, a declarant service, software, training or someone to collect your supplier data: we pass your request to one to three providers that fit, and they contact you directly.
+Free for you
+One to three providers that fit
+No mailing list
+What do you need?
+Pick one or more
+Software
+A verifier
+A pre-verification check
+A consultant
+A declarant service
+Supplier data collection
+Emissions calculation
+Training
+Not sure yet
+The CBAM newsletter
+Certificate price alerts and the regulatory changes that matter. Get weekly updates on what happens regarding anything CBAM-related. No spam, unsubscribe anytime.
+Get alerts
+We store only your email address for these alerts.
+Privacy policy
+Data sources: Regulation (EU) 2023/956 · Regulation (EU) 2025/2083 (Omnibus) · IR 2025/2621 · EU ETS data via EEX. Not legal advice.
+Page contents
+The CBAM Software Pricing Master Table (2026)
+Dubrink's Public Price List in Detail
+What Actually Drives CBAM Software Price
+CBAM Software Cost Ranges by Price Band
+Licensing Models: Per-Importer vs Per-Supplier CBAM Software Pricing
+Questions to Ask in a CBAM Software Demo
+When Free CBAM Tools Are Enough
+How We Verified This Pricing
+Frequently Asked Questions About CBAM Software Pricing
+CBAM certificate price
+Q3 2026
+certificate price
+€
+82.32
+per tCO₂ · published
+5 October 2026
+Full price tracker + history
+Free tools
+Cost calculator
+CN code lookup
+Price tracker
+Related articles
+Software
+CBAM Software Pricing 2026: Every Published Price and Who Still Quotes Only
+Software
+CarbonChain for CBAM: What It Does, Who It Fits, and What It Costs
+Software
+CBAMBOO for CBAM: What It Does, Who It Fits, and What It Costs
+Software
+Coolset for CBAM: What It Does, Who It Fits, and What It Costs
+CBAM help
+Need CBAM help? Tell us what you need. It's free
+A verifier, a consultant, a declarant service, software or someone to collect your supplier data: we pass your request to one to three providers that fit. Free for you.
+Find a provider
+CBAM Guide
+Free EU CBAM compliance resource for importers and exporters.
+Not legal advice. Data sourced from EU Commission, EEX, IR 2025/2621.
+CBAM newsletter
+Certificate price alerts and the regulatory changes that matter. Get weekly updates on what happens regarding anything CBAM-related. No spam, unsubscribe anytime.
+Get alerts
+We store only your email address for these alerts.
+Privacy policy
+Learn
+What is CBAM
+CBAM regulation
+CBAM timeline
+Omnibus 2025
+UK CBAM 2027
+Compliance
+Certificates
+Embedded emissions
+Default values
+Registry
+Declaration
+Audience
+EU importers
+Non-EU exporters
+All countries
+All sectors
+Find a provider
+CBAM verifier
+Pre-verification
+CBAM consultant
+Declarant service
+CBAM software
+Supplier data collection
+CBAM training
+Emissions calculation
+Tools
+Cost calculator
+CN code lookup
+Price tracker
+Supplier data request
+Deadline tracker
+Data explorer
+Templates & checklists
+Site
+About
+Contact
+Privacy
+CBAM Guide is a free, independent editorial resource.
+It is not part of the European Union, the European Commission or any customs authority, and nothing on it is legal advice.
+© 2026 cbamguide.com · Not legal advice · Data from EU Commission, EEX, IR 2025/2621
+EN
+DE

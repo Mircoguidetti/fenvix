@@ -1,0 +1,135 @@
+URL: https://www.liander.nl/-/media/files/tarieven/grootzakelijk/tarieven-2026/tarieven-voor-aansluiting-en-transport-elektriciteit-600-uur-2026_3.pdf
+Scaricata: 2026-12-13 21:09 UTC
+HTTP: 200 application/pdf 
+---
+Tarieven voor aansluit- en transport
+elektriciteit
+Voor klanten met een grootverbruikaansluiting met een bedrijfstijd1 van maximaal
+600 uur per jaar per 1 januari 2026 tot en met 31 december 2026
+Heeft u een TS/MS-, HS/MS- of TS-elektriciteitsaansluiting met een bedrijfstijd1 van maximaal 600 uur? Het overzicht van de
+tarieven voor de aansluitdienst en transportdienst vindt u hieronder.
+
+Alle tarieven zijn exclusief BTW.
+
+Onze dienst                      U betaalt een tarief voor:                                                     Indeling in deelmarkten
+                                                                                                                Op basis van uw gecontracteerde transportvermogen delen wij u in
+                                 Het beheer, onderhoud en vervanging van de                                     een deelmarkt in. In tabel 2.1 vindt u alle deelmarkten en
+Aansluitdienst
+                                 aansluiting                                                                    bijbehorende tarieven.
+                                 Het transport van elektriciteit van en naar uw pand
+Transportdienst
+                                 of object                                                                      Gecontracteerd transportvermogen
+                                                                                                                In uw aansluit- een transportovereenkomst (ATO) met Liander staan
+Wanneer is een contract van 600 uur voor u interessant?                                                         uw gecontracteerde transportvermogens voor afname en invoeding.
+Een contract van 600 uur is voor u interessant, als u weinig                                                    Dit zijn de vermogens die u maximaal op uw aansluiting mag
+gebruikmaakt van ons netwerk en weinig stroom verbruikt. Uw                                                     gebruiken voor afname van en invoeding op het net.
+jaarverbruik gedeeld door uw maximumverbruik in een uur moet
+onder de 600 uur blijven. Het voordeel is dat u dan minder                                                      Wijzigen gecontracteerd transportvermogen
+transportkosten betaalt dan bij een regulier grootverbruikcontract.                                             U kunt uw gecontracteerd transportvermogen wijzigen. Welke regels
+Als er aan het eind van het jaar blijkt dat uw bedrijfstijd1 hoger is                                           daarvoor gelden, hangt af van de deelmarkt waarin u bent
+dan 600 uur, dan worden alsnog de standaard tarieven over het                                                   ingedeeld. Heeft u extra vermogen nodig? Laat ons dit dan weten via
+gehele jaar in rekening gebracht.                                                                               Mijn Liander. Een verhoging kan niet worden doorgevoerd als er
+                                                                                                                onvoldoende capaciteit beschikbaar is op het net. In dat geval zal
+                                                                                                                eerst het achterliggende net moeten worden verzwaard. Als hiervan
+1          Aansluitdienst                                                                                       sprake is, nemen wij contact met u op om de mogelijkheden te
+                                                                                                                bespreken.
+Voor een aansluiting op het elektriciteitsnet betaalt u een vast
+bedrag per maand voor beheer, onderhoud en eventueel vervanging                                                  Deelmarkten tussen-/middenspanning (TS/MS),
+van de aansluiting. Het tarief hiervoor is afhankelijk van de capaciteit                                         hoog-/middenspanning (HS/MS) en tussenspanning (TS)
+en de lengte van de aansluitkabel.                                                                               Uw gecontracteerde transportvermogen geldt voor onbepaalde tijd.
+                                                                                                                 U kunt het per nieuw kalenderjaar aanpassen. Ook mag u het
+1.1 Periodieke aansluittarieven                                                                                  tussentijds één keer verhogen of verlagen. Maar alleen als er sprake
+                                                                                                                 is van sterk gewijzigde omstandigheden die u vooraf niet had kunnen
+Capaciteit per aansluiting                                                            €/mnd
+                                                                                                                 voorzien. De nieuwe waarde gaat bij tussentijdse wijziging in op de
+> 2 MVA t/m 5 MVA                                                                   1.107,00                     eerste dag van de kalendermaand die volgt op de maand waarin het
+                                                                                                                 verzoek is gedaan en/of toegekend. Komt u daadwerkelijk gebruikte
+> 5 MVA t/m 10 MVA                                                                  1.325,00                     transportvermogen boven uw gecontracteerde transportvermogen
+                                                                                                                 uit? Dan beschouwen wij deze overschrijding als aanvraag tot
+> 10 MVA                                                                          maatwerk                       verhoging van uw gecontracteerde transportvermogen. Aan een
+• MVA = megavoltampère (elektrisch vermogen).                                                                    overschrijding zonder voorafgaande instemming van Liander kunt u
+                                                                                                                 geen rechten ontlenen. Biedt het net –rekening houdend met de
+                                                                                                                 rechten van andere afnemers– voldoende ruimte, dan passen wij
+1.2 Periodieke vergoeding voor de meerlengte* van de aansluitkabel                                               normaal gesproken na een overschrijding van uw gecontracteerde
+                                                                                                                 transportvermogen de overeenkomst automatisch aan naar de
+Capaciteit per aansluiting                                                            €/mnd                      waarde van de overschrijding. Het nieuwe vermogen geldt voor het
+                                                                                                                 hele kalenderjaar waarin de overschrijding zich voordoet. Kan de
+≥ 3 MVA t/m 10 MVA                                                                       0,29                    verhoging niet worden doorgevoerd omdat dit leidt tot overbelasting
+                                                                                                                 van het elektriciteitsverdeelstation of de netkabel waarop u bent
+> 10 MVA                                                                          maatwerk
+                                                                                                                 aangesloten? Dan nemen wij contact met u op om de mogelijkheden
+* Meerlengte is elke meter boven de standaardlengte van 25 meter                                                 te bespreken.
+
+                                                                                                                Capaciteit van de aansluiting
+2          Transportdienst                                                                                      Het maximale gecontracteerde transportvermogen dat u kunt
+                                                                                                                aanvragen voor de aansluiting, kan niet hoger liggen dan het
+Naast het tarief voor de aansluiting betaalt u ook voor het transport                                           “technische” vermogen van de aansluiting. Wilt u toch meer
+van elektriciteit van en naar uw pand of object. Welke tarieven van                                             transportvermogen? Dan heeft u een zwaardere aansluiting nodig.
+toepassing zijn, hangt af van de deelmarkt (tariefcategorie) waarin u                                           Overleg in dat geval met Liander over aanpassing van de aansluiting.
+bent ingedeeld.
+
+1
+    Bedrijfstijd is het totaal aantal afgenomen kWh’s in één kalenderjaar, gedeeld door het maximaal afgenomen vermogen (kW) per jaar.
+
+Ondanks dat de tekst en tarieven op deze website en het tarievenblad zorgvuldig zijn opgesteld, kan het voorkomen dat een deel van de tekst of een tarief niet klopt. Aan een dergelijke fout kunnen geen
+rechten worden ontleend. Liander behoudt zich het recht voor om tekst of een tarief aan te passen en het juiste tarief in rekening te brengen.
+
+                                                                                                                                                                                                   2026.1.1
+Tarieven transportdienst
+De tarieven voor de transportdienst bestaan uit:
+- een tarief voor vastrecht transport,
+- een tarief voor gecontracteerd transportvermogen,
+- een tarief voor het maximum transportvermogen dat per week is gemeten,
+- een tarief voor de afgenomen hoeveelheid blindenergie.
+Voor het invoeding op het net/terugleveren van elektriciteit betaalt u geen transportkosten.
+
+2.1     Tarieven transportdienst
+
+                                                                                                                         Transportdienst
+
+                                                                                                                                          Variabele tarieven
+                          Gecontracteerd
+Deelmarkt                                                          Vastrecht transport
+                          transportvermogen
+                                                                                                                kW contract                             kW max.                             Blindenergie
+
+                                                                        per maand in €              per kW per maand in €                 per kW per week in €                           per kVarh in €
+
+TS/MS of HS/MS            > 2.000 kW                                             230,00                               1,9950                               2,1600                                  0,0000
+
+TS                        > 2.000 kW                                             230,00                               1,9650                               1,8657                                  0,0000
+
+
+
+• MS = middenspanning, van 1 kV tot en met 20 kV
+• TS = tussenspanning, 50 kV
+• kWh = kilowattuur (hoeveelheid energie)
+• kW = kilowatt (elektrisch vermogen)
+• kW contract = gecontracteerd vermogen
+• kW max. = het hoogste - op enig moment - afgenomen vermogen in een week
+• kVArh = kilovoltampèreuur (hoeveelheid blindenergie)
+
+
+
+3       Overige informatie
+Tarievencode
+Onze tarieven voldoen aan wet- en regelgeving. Meer informatie kunt u vinden op de website van de Autoriteit Consument en Markt via www.acm.nl.
+
+Meetdienst
+U heeft een meetdienst nodig voor het registreren van uw verbruik en eventueel de teruggeleverde hoeveelheid elektriciteit. Daarvoor kunt u terecht bij
+een gecertificeerd meetbedrijf.
+
+Algemene voorwaarden
+Op de aansluit- en transportovereenkomst elektriciteit voor grootverbruikers die u met Liander heeft gesloten zijn de “Algemene Voorwaarden
+aansluiting en transport elektriciteit voor zakelijke afnemers (niet-zijnde producenten)” van toepassing. Levert u ook elektriciteit terug aan ons net? Dan
+zijn ook de “Algemene Voorwaarden aansluiting en transport elektriciteit voor producenten” van toepassing. De algemene voorwaarden vindt u op onze
+website: www.liander.nl/algemene-voorwaarden/grootzakelijk.
+
+
+
+
+Ondanks dat de tekst en tarieven op deze website en het tarievenblad zorgvuldig zijn opgesteld, kan het voorkomen dat een deel van de tekst of een tarief niet klopt. Aan een dergelijke fout kunnen geen
+rechten worden ontleend. Liander behoudt zich het recht voor om tekst of een tarief aan te passen en het juiste tarief in rekening te brengen.
+
+                                                                                                                                                                                                   2026.1.1
+

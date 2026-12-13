@@ -1,0 +1,158 @@
+URL: https://www.linaro.org/services/testing-automation
+Scaricata: 2026-12-13 21:10 UTC
+HTTP: 200 text/html;charset=UTF-8 
+---
+Testing & Automation Services | Linaro
+Testing & Automation Services | Linaro
+Services
+Upstream Linux Kernel Services
+BSP Development
+Qualcomm Platform Services
+NXP Platform Services
+Test Automation
+Virtualization
+Solutions
+Linaro Forge
+ONELab
+Unified Firmware Lifecycle
+Confidential Computing
+Cyber Resilience Act
+Industries
+Industrial
+Automotive
+Client Devices
+Enterprise
+Resources
+Downloads
+Blog
+White Papers
+Newsroom
+Events
+Training
+Company
+Contact us
+Testing & Automation Services
+Eliminate the Complexity of Embedded Device Testing
+Prove your hardware just works, from early silicon bring-up to global upstream validation. Linaro runs the automation stack behind KernelCI, LKFT and ONELab, and we can run it for you.
+Book a Discovery Call
+Prove your hardware just works, from early silicon bring-up to global upstream validation. Linaro runs the automation stack behind KernelCI, LKFT and ONELab, and we can run it for you.
+Eliminate the Complexity of Embedded Device Testing
++0
+400
+different devices supported by LAVA
++0
+7
+Linux distributions ONELab boots on your platform
++0
+40000
+kernels built per month across Linaro CI
+The True Cost of Hardware Validation
+In modern embedded systems, shipping the hardware is only half the battle. Proving your devices work reliably across software ecosystems is where the money goes.
+The Duplication Tax
+You fix the same bugs over and over across different hardware implementations. Every board variant repeats work your team has already done once.
+Engineering Overhead
+Private labs and bespoke software forks slow you down. Senior engineers lose 15 to 25% of their time to lab plumbing rather than product work.
+Compliance Pressure
+The EU Cyber Resilience Act and its peers demand verified, up-to-date security out of the box, across your whole stack and continuously, not once at launch.
+Recognise any of these in
+your own CI
+?
+Most teams know exactly which of the four is costing them most. A 30 minute conversation is usually enough to size the problem and tell you whether automation is the answer.
+Arrange a Discussion About Optimising Your CI/CD
+The Year of Regressions
+A bug caught in CI costs a developer an afternoon. The same bug caught in a release costs a support case, a respin and a customer's confidence. Managed automation moves the catch to the cheap end.
+How We Catch Silent CI Failures
+The Unified Linaro Automation Stack
+A seamlessly integrated remote lab solution that combines hardware appliances with cloud orchestration and deep ecosystem integration.
+Linaro Automation Appliance (LAA)
+An all-in-one embedded device testing harness that hosts your Devices Under Test for remote testing, replacing the cable clutter, USB hubs and programmable PDUs.
+Zero-touch validation
+Ships pre-registered and ready to connect. No local software installation.
+Egress-only security
+A zero-trust model requiring only outbound HTTPS. No inbound firewall rules, so your lab network stays closed.
+Private DUT network
+Fully isolated dual Ethernet networks to connect your target devices safely.
+Read the LAA Documentation
+LAVA Managed Services and the Linaro Hub
+Our cloud-based technology for embedded integration and test orchestration, accessible through the Linaro Solutions Hub.
+Global fleet management
+Manage fleets of LAAs across sites and regions from one place.
+Identity and access
+Orchestrate users through SPIRE identity management, and switch appliance roles without touching the hardware.
+Explore the Linaro Solutions Hub
+ONELab: Continuous Interoperability
+ONELab removes the complexity of SystemReady certification by proving your platform boots generic, off-the-shelf kernels from more than seven major distributions, including Debian, Ubuntu, Fedora and Alpine.
+Automatic re-verification
+Integrated with the LAA, ONELab re-checks your platform against each new OS and firmware release rather than at a single point in time.
+See What ONELab Verifies
+What Teams Actually Use It For
+GitLab Runner Integration
+Put your board directly into a GitLab pipeline. Push code, open a merge request, and it is tested on the real device automatically.
+See How Teams Wire This Up
+KernelCI Pull-Labs
+Continuous upstream kernel testing with no infrastructure to manage. kci-runner boots and tests kernels on your hardware and reports to the KernelCI dashboard.
+Get Your Hardware Into Upstream CI
+LAVA Worker Expansion
+Add a device to any LAVA instance. Connect it, configure it in LAVA Managed Services, and start submitting jobs.
+Read the LAVA Documentation
+Secure Remote Access
+Host your device anywhere, in a lab, on a desk or on customer premises, and grant encrypted, permission-gated console access to developers or customers anywhere in the world.
+Give Your Customers a Virtual Lab
+Let your customers test on your silicon
+without shipping a board
+Remote lab access turns your hardware into something a customer can evaluate the same day, instead of six weeks after the courier.
+Engage Your Customers With a Virtual Lab
+Plans & Pricing
+Scalable paths from a single desk to a global fleet. Start where the pain is and grow into the rest.
+The Gateway
+The LAA hardware appliance for localised, hands-off automation. One box, your devices, no lab rebuild.
+Start With One Appliance
+The Orchestrator
+Managed LAVA Managed Services, giving your teams full fleet management and test scheduling across sites.
+Discuss Fleet Management
+The Enterprise Fleet
+A dedicated LAVA Managed Services setup for full-scale hardware integration across global deployments.
+Talk About a Global Deployment
+Partner with Linaro for Your Testing and Automation
+Contact Us
+Linaro Limited
+Harston Mill, Harston
+Cambridgeshire, CB22 7GG, UK
+Feed
+News
+Blog
+Services
+Consulting
+Upstreaming Linux kernel Services
+BSP Development
+Long Term Support
+Qualcomm Platform Services
+NXP Platform Services
+Test Automation
+Virtualization
+Solutions
+Linaro Forge
+ONELab
+Unified Firmware Lifecycle
+Confidential Computing
+Cyber Resilience Act
+Industries
+Industrial
+Automotive
+Client Devices
+Enterprise
+Resources
+Downloads
+Blog
+White Papers
+Newsroom
+Events
+Training
+Company
+About
+Careers
+Contact Us
+Back to top
+Contact
+Legal
+Copyright © 2026 Linaro Limited

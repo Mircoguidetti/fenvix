@@ -1,0 +1,253 @@
+URL: https://siliconangle.com/?p=768252
+Scaricata: 2026-12-13 21:11 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+XCENA raises $135M for its computational memory controller - SiliconANGLE
+Skip to content
+[the voice of enterprise and emerging tech]
+OUR NETWORK
+search
+Search SiliconANGLE
+search
+Submit search
+THE SILICONANGLE 120
+Market Data Provided by
+Search SiliconANGLE
+search
+Submit search
+Home
+TechForward
+Cloud
+Cloud Native
+AI
+Security
+Infra
+Blockchain
+Big Data
+Emerging Tech
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+More
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+Sign In
+THE SILICONANGLE 120
+Market Data Provided by
+SHARE
+UPDATED 19:05 EDT / MAY 29 2026
+INFRA
+XCENA raises $135M for its computational memory controller
+by
+Maria Deutscher
+XCENA Inc., a startup with a memory device designed to speed up artificial intelligence clusters, today announced that it has raised $135 million in funding.
+The Series B round was led by Korean funds Atinum Investment and IMM Investment. XCENA says that the raise also included contributions from more than a half dozen other institutional backers. The company is now valued at $570 million.
+XCENA was founded in 2022 by former employees of Samsung Electronics Co. and SK hynix Inc., the world’s top suppliers of memory for graphics cards. Its flagship product is a device called the MX1 that it describes as a computational memory controller. It’s designed to speed up the data management tasks involved in running AI inference workloads.
+Large language models use a data structure called a KV cache to interpret user prompts. When the KV cache can’t fit in a graphics card’s built-in memory, it has to be offloaded to slower external DRAM, which creates processing delays. A similar issue affects the vector databases that many LLMs use to store information.
+XCENA says the MX1 addresses the challenge. The device combine up to two terabytes of DRAM with several thousand central processing unit cores. It can hold an LLM’s KV cache and vector databases without the performance issues that affect traditional memory devices. The result is an increase in inference performance.
+Another way the device accelerates AI workloads is by reducing the need for duplicate calculations. Many LLMs refresh their KV cache, the data structure they use to interpret prompts, after every user request. MX1 makes it possible to reuse the same KV cache across requests and thereby reduce processing overhead.
+The company says the chip can also accelerate analytics applications such as Apache Spark. Such workloads regularly move data between the CPUs on which they run and the memory they use to hold data. The MX1’s memory pool and CPU cores are closer to each other than the components of a standard server, which reduces data travel times.
+The device’s CPU cores are based on the open-source RISC-V architecture. They’re organized into four-core clusters that each have a dedicated L1 cache, a type of high-speed memory. The four-core clusters are organized into larger clusters that likewise have an integrated memory pool.
+XCENA provides application programming interfaces that enable developers to port their AI workloads to the MX1 without major code changes. According to the company, customers with more advanced requirements have access to a second set of APIs that can be used to make low-level performance optimizations. It also provides a simulation tool that eases software reliability testing.
+The company plans to make the MX1 using Samsung’s four-nanometer chip manufacturing process. According to
+TechCrunch
+, it will begin mass production by the end of the year and expects to start generating revenue in 2027.
+The company will use the proceeds from its funding round to develop new computational memory products. In addition, it plans to accelerate its go-to-market efforts and establish partnerships with key industry players such as hyperscalers.
+Image: Xcena
+A message from John Furrier, co-founder of SiliconANGLE:
+Support our mission to keep content open and free by engaging with theCUBE community.
+Join theCUBE’s Alumni Trust Network
+, where technology leaders connect, share intelligence and create opportunities.
+15M+ viewers of theCUBE videos
+, powering conversations across AI, cloud, cybersecurity and more
+11.4k+ theCUBE alumni
+— Connect with more than 11,400 tech and business leaders shaping the future through a unique trusted-based network
+Are you an AWS customer?
+Support SiliconANGLE financially by buying your AWS services from our
+Marketplace portal page and links:
+https://siliconangle.com/aws-marketplace/
+About SiliconANGLE Media
+SiliconANGLE Media is a recognized leader in digital media innovation, uniting breakthrough technology, strategic insights and real-time audience engagement. As the parent company of
+SiliconANGLE
+,
+theCUBE Network
+,
+theCUBE Research
+,
+CUBE365
+,
+theCUBE AI
+and theCUBE SuperStudios — with flagship locations in Silicon Valley and the New York Stock Exchange — SiliconANGLE Media operates at the intersection of media, technology and AI.
+Founded by tech visionaries John Furrier and Dave Vellante, SiliconANGLE Media has built a dynamic ecosystem of industry-leading digital media brands that reach 15+ million elite tech professionals. Our new proprietary theCUBE AI Video Cloud is breaking ground in audience interaction, leveraging theCUBEai.com neural network to help technology companies make data-driven decisions and stay at the forefront of industry conversations.
+LATEST STORIES
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+LATEST STORIES
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+EMERGING TECH
+- BY
+DAVE VELLANTE
+.
+1 DAY AGO
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+AI
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+AI
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+INFRA
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+AI
+- BY
+SAM WESTON
+.
+2 DAYS AGO
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+CLOUD
+- BY
+VICTORIA GAYTON
+.
+2 DAYS AGO
+CUBE EVENT COVERAGE
+help_outline
+LATEST FROM THECUBE
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+Oracle wants the database, not the model, to be the trust layer for agentic AI
+What to expect during the GSA Awards Celebration: Join theCUBE Dec. 15 for post-event coverage
+As telecom connectivity becomes a commodity, GPU rentals offer a new revenue stream
+DIVE INTO DAVE VELLANTE’S BREAKING ANALYSIS SERIES
+help_outline
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+AWS and the economics of expertise
+Predictions 2027 and beyond: Amazon's Werner Vogels on the human advantage in AI
+Sovereign AI: Where control becomes an architectural requirement
+Sovereign or not? The 2026 Hyperscaler Buyer’s Guide
+Sign Up for Our Weekly Newsletter
+SUBSCRIBE
+UPCOMING CUBE EVENTS
+SEE MORE
+RECENT CUBE EVENTS
+AWS re:Invent 2026
+SC26
+Dell at SC26
+KubeCon + CloudNativeCon NA 2026
+Oracle AI World 2026
+PRIVACY POLICY
+TERMS
+ABOUT US
+CONTACT US
+BRAND GUIDELINES
+Send us a News tip
+Join our community
+theCUBE
+theCUBE Research
+© 2026 SiliconANGLE Media Inc. All rights reserved.
+×
+Send us a news tip
+Send us a News Tip
+URL
+This field is for validation purposes and should be left unchanged.
+Name
+*
+First
+Last
+Type of Pitch
+*
+Consumer or Enterprise?
+Enterprise
+Startup News
+Emerging Technology
+Email
+*
+What's your story?
+*
+File
+Max. file size: 244 MB.
+CAPTCHA
+×
+Sign in
+SIGN IN
+...
+Remember me
+LOGIN
+Forgot Password?
+×
+Bio
+Ethics statement
+×
+Extract the signal from the noise
+Get SiliconANGLE updates and analysis.
+×
+Contact us
+Inquire about guest posts
+All other inquiries
+×
+Partner with us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+×
+Contact us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+×
+Guest inquiry
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+We use cookies for analytics and measurement. You can accept or reject tracking cookies. See our
+Privacy Policy
+.
+Accept
+Reject

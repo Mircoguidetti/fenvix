@@ -1,0 +1,654 @@
+URL: https://linuxblog.io/zswap-better-than-zram/
+Scaricata: 2026-12-13 21:08 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+I was wrong! zswap IS better than zram | LinuxBlog.io
+Skip to content
+Articles
+Community
+↗
+Services
+Sponsors
+About
+Contact
+More
+Services
+Sponsors
+About
+Contact
+Community
+↗
+Search articles
+Esc
+More
+Articles
+Services
+Sponsors
+About
+Contact
+Sponsored by
+Topics
+Server
+81
+Performance
+89
+Memory
+24
+Storage
+32
+DevOps
+17
+Scripts
+11
+Commands
+98
+Distro
+25
+Desktop
+41
+Debian
+11
+Arch Linux
+6
+RHEL & CentOS
+10
+Sysadmins
+68
+Hosting
+31
+Nginx
+3
+Apache
+3
+PHP
+16
+MySQL & MariaDB
+14
+Cloudflare
+7
+Cybersecurity
+45
+Networking
+33
+pfSense
+6
+Observability
+30
+Home Lab
+26
+RPi
+13
+AI
+14
+This article
+More on Linux memory
+Running Out of RAM on Linux? Add Zram Before Upgrading!
+Linux Performance: Almost Always Add Swap Space – Part 2: ZRAM
+Why VRAM Can Ruin Your Linux Desktop Experience on Thin and Light Laptops
+Linux Kernel Parameters Tuning for Better Performance
+Raspberry Pi Performance: Add ZRAM and these Kernel Parameters
+Linux swap Commands: Create and Manage Swap Files/Partitions
+How to Set Up Hibernation on Linux (Swap Done Right)
+Why Small VPSs Feel Slower Than They Used To
+Are you measuring Linux web server memory usage correctly?
+Linux Performance – Part 3: No Swap Space
+Advertisement
+↑
+Back to top
+Home
+Blog
+I was wrong! zswap IS better than zram
+I was wrong! zswap IS better than zram
+Update (October 2026): I first published this article on September 1, 2025. In March 2026, kernel developer Chris Down published Debunking zswap and zram myths, which reaches the same conclusion: if in doubt, prefer zswap.
+Hayden James
+Published
+Sep 1, 2025
+Updated
+Oct 27, 2026
+· 14 min read
+9 replies
+Update (October 2026):
+I first published this article on September 1, 2025. In March 2026, kernel developer Chris Down published
+Debunking zswap and zram myths
+, which reaches the same conclusion: if in doubt, prefer zswap. Chris has worked on Linux memory management and swap code for close to a decade, so I reread my original article against his. Most of it holds up. A few areas needed fine-tuning or correcting: the TL;DR, the server advice, the slow storage case, my suspend/resume lockup, and four rows of the comparison table. I also added a warning about running zram together with disk swap. Every change is marked with an orange
+Updated
+label or box, so you can see exactly what changed.
+Rule of thumb / TL;DR:
+Updated
+If in doubt, use
+Zswap
+. It compresses and caches hot pages in RAM, evicts cold ones to disk swap, and delivers smoother performance under heavy pressure, especially with fast storage (NVMe).
+ZRAM
+still makes sense when there is no swap device at all, such as embedded boards, a Raspberry Pi, or diskless VMs. If you use it, keep it to
+~20–30% of your physical RAM
+, don’t pair it with disk swap, and run a userspace OOM daemon.
+For years I’ve championed zram as the best swap‑related feature you could enable on a Linux desktop. When your system starts paging out memory, traditional swap writes whole pages to disk, which is painfully slow compared to RAM. Back in
+2017 through 2020
+, I wrote
+several posts
+that explained how to configure zram on servers, desktops, and even Raspberry Pi boards.
+After removing ZRAM and just using a 32 GB swap file
+Although zram had been promoted out of the kernel’s staging area in 2014, most mainstream Linux distributions did
+not
+enable it by default until around the 2020s. You still had to load the zram module and set up the block device yourself using tools like zram-config or zram-tools. Those posts walked readers through exactly those steps.
+By compressing memory pages and storing them in a block device in RAM, zram provided me the breathing room I needed on many systems low on free memory. For servers with slow-spinning hard disks (HDDs), desktops with budget or older model SSDs, enabling ZRAM felt like magic.
+Fast‑forward a few years. My daily workstation still has only 16 GB of RAM, but my workloads have grown. Running virtual machines, dozens of browser tabs split across multiple workspaces, containers, editors, Remmina, Termius, Gimp, Spotify, etc., means I routinely chew through 20 GB of memory. Back in July 2023, I upgraded the storage on my desktop and laptop to
+very
+fast Hynix NVMe SSDs
+[Amazon affiliate link]
+.
+In that context, my old love affair with zram started to show cracks. After some experimentation and a lot of research, I’ve concluded that zswap is often a better choice than zram on modern desktops. This post revisits my earlier articles, explains why zswap may outperform zram, and shares the lessons learned from a few years of real‑world use.
+In this article
+Revisiting zram: why I loved it
+Where zram started to fall apart
+Comparing zram and zswap
+ZRAM vs. Zswap Comparison
+ZRAM and Zswap sizing quick reference (16 GB RAM system)
+Why I now prefer zswap
+Situations where Zram still shines
+Lessons learned and final setup
+Conclusion
+Revisiting zram: why I loved it
+Screenshot from the article:
+Raspberry Pi Performance: Add ZRAM and These Kernel Parameters
+To understand why I once pushed zram so hard, it helps to recall what it does and why it made sense then. The Linux kernel includes a zram module, but it is not enabled or configured automatically by most distributions. When you load it and initialize a block device with zramctl, it creates a compressed block device in RAM that you can format like a disk.
+When you use that device as swap, pages being swapped out are compressed to about 50% to 30% of their original size before being stored in memory (RAM) instead of being written to disk. Because the device resides in RAM, accessing it is much faster than reading from or writing to a physical drive. The Linux kernel
+documentation
+describes zram as creating
+“RAM‑based block devices… pages written to these disks are compressed and stored in memory itself”.
+This reduces disk wear and can significantly increase effective memory capacity.
+In my earlier posts I recommended allocating zram at roughly 25% of your physical RAM. On a 16 GB system, using a 4 GB zram block with a typical 2:1 compression ratio gave me about 8 GB of compressed swap capacity. Together with the remaining 12 GB of RAM, that setup effectively provided 20 GB of usable memory.
+When running my workloads on slow SSDs, the machine felt responsive despite heavy swapping. In those posts I stressed that zram is particularly attractive when you don’t have a disk‑backed swap device, because it can be set up entirely in memory and does not require any preexisting partition.
+If you want a refresher on how to do that, see my 2017 guide,
+Running Out of RAM on Linux? Add Zram Before Upgrading!
+, which walks through installing the zram-tools package, sizing the device (typically 20–30% of RAM), and tuning vm.swappiness and vfs_cache_pressure. Those earlier posts show why zram felt like magic on slow disks and why 25% was a sweet spot for many systems.
+Where zram started to fall apart
+Screenshot from the article:
+Running Out of RAM on Linux? Add Zram Before Upgrading!
+The honeymoon with zram ended when my workloads grew beyond a few gigabytes of swap usage. I eventually found myself using more than 10 GB of swap routinely on top of 16 GB of physical memory. Clear case of buying more RAM, right? Well, I don’t plan to invest any more in this rig. I would like to build a new rig next year and prefer to put 32 GB of RAM there. So until then I need my workstation to survive my workload.
+Following my earlier formula, I bumped the zram device to 8 GB (50% of RAM), which, with a ~2:1 compression ratio, could offer up to 16 GB of compressed swap. Unlike a real disk partition, zram doesn’t reserve that memory up front. However, under my heavy workloads, the device eventually filled, meaning about 8 GB of physical RAM was occupied by compressed swap. That left only 8 GB for the working set and caches, leading to memory pressure sooner than before. When zram filled and the kernel had to spill to disk, performance nosedived.
+Note:
+In my earlier zram
+guide
+:
+I suggested
+vm.swappiness=50
+and explained how it balances swapping and caching on a desktop. When you switch to zswap, you may choose to leave swappiness closer to the default (60–100) or even raise it if zswap’s compression makes swap I/O cheap. See my
+Part 2 article on zram for the rationale behind those settings at the time.
+I also recommended (and still recommend)
+limiting zram to roughly 20–30% of RAM
+. My 8 GB test was a deliberate stress test as to what happens if I allocate AND, more importantly, make use of, half my RAM for Zram? As the
+kernel documentation
+warns, zram’s scalability is bounded by available memory and CPU. When you push it too far, you risk starving the rest of the system.
+I also ran into an edge case: with zram occupying half of my RAM, suspending the system to RAM (sleep) and resuming from sleep occasionally caused complete lockups. While there isn’t an official bug report that I can point to, the
+kernel documentation
+warns that zram has limited scalability because the compressed device is limited by available RAM and incurs CPU overhead for compression/decompression.
+Updated October 2026:
+When I wrote this, I couldn’t point to a cause. Chris Down’s post describes one that fits. Cloudflare saw 20 to 30 minute brownouts on production machines where the OOM killer never fired. zram is thin-provisioned, so it reports its full size as free swap even when there’s no RAM left to back it. The kernel keeps trying to reclaim memory instead of killing a process. I can’t prove that’s what hit my 50% zram setup, but the symptoms match.
+In short, allocating too much of your memory to a fixed zram device can starve the system of the working memory it needs to handle suspend/resume, I/O, file caches, and other kernel tasks.
+Comparing zram and zswap
+The best way to summarize the trade‑offs is to lay out the facts side by side. Both technologies trade CPU time for reduced disk I/O. If your workload rarely touches swap or your swap needs are comfortably served by compressing a few gigabytes, zram is an elegant, easy solution. But when swap usage is large and unpredictable, or you have a fast NVMe drive, zswap’s write‑behind cache and dynamic pool offer a smoother experience.
+ZRAM vs. Zswap Comparison
+Feature
+ZRAM
+Zswap
+Primary use case
+Small or steady swap; slow storage
+Large or spiky swap; fast SSD/NVMe
+How it works
+Compressed RAM-backed
+swap device
+Compressed RAM cache in front of swap
+Visible in
+swapon
+?
+Yes (
+/dev/zramX
+)
+Only the underlying swap shows
+Is swap device?
+Yes (block device)
+No (cache)
+Works w/o disk swap?
+Updated
+Yes
+No (for now; see note below)
+Memory behavior
+Fixed-cap; compresses all swapped pages
+Dynamic; grows under pressure, shrinks when idle
+Disk I/O
+Updated
+Avoids swap I/O until device fills; can increase file I/O by squeezing the page cache
+Reduces writes; evicts cold pages to disk
+CPU cost
+Updated
+Similar in normal use; compresses every page, even incompressible ones
+Similar in normal use; rejects pages that don’t compress well
+OOM behavior
+Updated
+Delays OOM until device fills; can stall for minutes without a userspace OOM daemon
+Delays OOM; once the pool hits its cap, new pages skip the cache and go straight to disk
+Tuning knobs
+Device size, priority, compressor
+max_pool_percent, compressor
+Rule of thumb
+Small, steady swap on slow storage
+Large or unpredictable swap, or fast NVMe
+Updated October 2026:
+Zswap still needs a swap device today. That may change. The
+Virtual Swap Space
+patch series decouples zswap from the backing swap file, so it could run with no disk swap at all. It has not been merged yet.
+ZRAM and Zswap sizing quick reference (16 GB RAM system)
+Metric (System with 16 GB of RAM)
+1.5:1
+2:1
+3:1
+Likely algorithm(s) at this ratio
+LZ4
+LZO
+Zstd
+ZRAM (4 GB)
+Max ZRAM device size (GB)
+4.00
+4.00
+4.00
+Max uncompressed stored in zram (GB)
+4.00
+4.00
+4.00
+Approx. RAM used by zram when full (GB)
+2.67
+2.00
+1.33
+Resident RAM left for everything else (GB)
+13.33
+14.00
+14.67
+Max uncompressed working set before any disk swap (GB)
+17.33
+18.00
+18.67
+ZSWAP (pool cap 20% of RAM = 3.20 GB)
+zswap pool cap (GB) @ 20%
+3.20
+3.20
+3.20
+Max uncompressed cached in zswap (GB)
+4.80
+6.40
+9.60
+Approx. RAM used by zswap at cap (GB)
+3.20
+3.20
+3.20
+Resident RAM left for everything else at cap (GB)
+12.80
+12.80
+12.80
+Max uncompressed working set before any disk swap (GB)
+17.60
+19.20
+22.40
+Notes
+ZRAM has a fixed uncompressed cap equal to its disksize. RAM is consumed on demand as pages are compressed into the device.
+ZSWAP grows on demand up to its pool cap; once full, it begins evicting to the backing swap device.
+Why I now prefer zswap
+So why the title of this post? Simply put, my real‑world needs and hardware have changed. For example, in more recent years, all the systems I work with have fast storage, SSDs, or better. In addition, here is more reasoning on why I flipped my stance:
+Swap demand beyond what zram can comfortably handle:
+My workstation often uses 10–20 GB of swap. Allocating a fixed zram device big enough to absorb that would mean dedicating half of my RAM to compressed swap, leaving too little for everything else. Zswap lets me use only as much RAM as needed for the cache and gracefully spills to my NVMe swap file when the working set grows.
+NVMe swap is fast:
+As I mentioned, with an NVMe drive, the latency penalty of writing pages to disk is tiny compared to HDDs or older SATA SSDs. Zswap still reduces writes by caching compressible pages, but if a page is incompressible or the cache is full, writing it to NVMe is not the nightmare it once was.
+Better behavior during suspend/resume:
+Without a giant pre‑allocated zram device, the kernel has more free memory for device drivers and kernel work queues during suspend and resume. In my tests the system no longer hangs when waking from sleep.
+Simpler management:
+Enabling zswap is a matter of setting zswap.enabled=1 at boot. No need to create and format block devices or fiddle with priorities. You can adjust the pool size and compression algorithm through sysfs on the fly.
+Reduced risk of LRU inversion:
+Because zswap evicts the least recently used compressed pages to disk and keeps the most recent pages in RAM, it avoids the scenario where old data sits in fast memory while new pages go to slow storage. This makes swap behavior more predictable when the workload changes.
+Situations where Zram still shines
+I’m not declaring zram obsolete. There are scenarios where zram remains the right tool:
+Small systems with no swap device:
+Many embedded boards, Raspberry Pi boards, and VMs don’t have swap partitions and sometimes run on SD cards or flash with limited write endurance. In those cases, zram provides fast, wear‑free swap right out of RAM. Several of my earlier articles targeted these devices, and the advice still stands.
+Systems with extremely slow storage:
+If your only storage is a 5400 rpm HDD or old/slow SATA SSD, the cost of writing uncompressed pages to disk is high. Zram can avoid those writes entirely until the compressed device is full. On a system with 2–4 GB of RAM that seldom swaps more than a gigabyte or two, zram will feel snappier than zswap.
+Updated
+That said, zram doesn’t guarantee less disk I/O. Compressed pages parked in zram take RAM away from the page cache, so the kernel drops and rereads more file data from disk instead. On a slow HDD, that can cost more than the swapping you avoided.
+Transient workloads needing a temporary RAM disk:
+Because zram creates block devices, you can format them as ext4 or XFS and use them as /tmp or /var/cache to speed up builds and tests. The
+kernel docs also point this out
+.
+Updated October 2026: don’t run zram alongside disk swap.
+If you use zram, make it your only swap. With zram at high priority and a disk swap file behind it, old cold pages fill zram first and stay there. Once it’s full, newer pages, often the ones you’re actively using, go to the slower disk. That’s the LRU inversion problem from the list above, built right into the setup. Check what’s active with
+swapon --show
+. Also run a userspace OOM daemon such as
+systemd-oomd
+or
+earlyoom
+. Without one, the kernel’s OOM killer can leave a zram system hung for minutes before it acts.
+Lessons learned and final setup
+So what’s my current configuration? I’ve disabled zram entirely on my desktop. My
+/etc/default/grub
+includes
+zswap.enabled=1 zswap.compressor=lzo zswap.max_pool_percent=25
+. I reduced my 32 GB swap file on my NVMe drive to 16 GB. The system remains responsive even under heavy loads and hasn’t frozen during suspend/resume since making the change.
+Updated October 2026:
+If you want zswap but zero disk swap I/O for a specific service, kernel 6.8 and newer let you turn off writeback per cgroup:
+echo 0 > /sys/fs/cgroup/<cgroup>/memory.zswap.writeback
+Updated
+For servers I used to deploy zram, but only at 20% of RAM. I no longer recommend it on servers that run containers or other cgroup-limited services. Memory used by zram isn’t charged to any cgroup, so a service can swap into zram and use RAM that never counts against its limit. That breaks the isolation and memory pressure signals that systemd and container runtimes rely on. Zswap’s compressed pages are charged to the cgroup that owns them, which makes it the safer default on servers too. If a server’s workload regularly pushes into swap, it is usually a sign that I need to add more physical memory or tune applications. It goes without saying, but, under no circumstances should we allocate 50% of RAM to zram.
+Conclusion
+Almost 3 years ago, when I built my workstation/gaming rig, I started with the default 1 GB of disk swap that came with the system, then moved to ZRAM. At first, it gave me noticeable performance improvements, but as my memory usage grew and I kept increasing the percentage of RAM allocated to ZRAM, performance started to suffer. Especially with the bug that prevented resuming from sleep. My NVMe originally was a budget-purchase that was about 1/3 of the speed of my current NVMe.
+My next step was to disable ZRAM entirely and create a large 32 GB swap file. With plenty of free disk space and a fast NVMe, performance stayed smooth even under heavy memory pressure. I ran like this for a few months, no issues.
+The only reason I’ve now enabled Zswap is to reduce unnecessary NVMe writes/wear due to ongoing heavily used swap. On a fast NVMe drive, the benefit is more about longevity and best practices, than responsiveness. Overall, it was a lesson learned that ZRAM wasn’t as fit for this workload, or for many others, as I once believed. Today, slow storage devices are mostly found in Raspberry Pi boards and other budget devices, since slow storage is less common on everyday desktop and server systems.
+Changing one’s mind can be humbling, especially after writing a string of blog posts proclaiming something as the “best.” However, those articles are almost a decade old, and a lot has changed since then, with my distros including Zram and Zswap by default. The Linux kernel now offers multiple memory compression tools, and the right one depends on your hardware and workload. Unlike a decade ago. Zstd especially, has become a sensible staple.
+My early enthusiasm for zram came from running resource‑constrained systems and hardware with slow storage. It remains a fantastic solution for that scenario. But on a modern system, zswap’s dynamic compressed cache provides smoother performance, better suspension behavior, and less tinkering.
+Don’t be afraid to experiment with both; monitor your swap usage (swapon –show, free -h), try different pool sizes and compressors, and, most importantly, don’t forget the easiest fix of all: adding more RAM.
+EDIT:
+If you’re curious about how my thinking evolved, refer to the original series starting in 2017 with
+Linux Performance: Almost Always Add Swap Space
+, then follow up with ‘
+Part 2: ZRAM
+, and
+Part 3: No Swap Space
+. Those posts and also the discussions in our Linux forums show how zram, zswap, and even swap‑free setups each have their place depending on workloads and hardware. Also read
+Increase the Performance and Lifespan of SSDs & SD Cards
+. All these are old articles that I try to update yearly to ensure the most accurate recommendations.
+—
+Tags:
+desktop
+,
+memory
+,
+performance
+Thanks for reading! Stay updated by
+subscribing to our newsletter
+, and consider
+grabbing a t-shirt or membership
+to support the community. Lastly, I would like to
+personally invite you
+to connect with other Linux enthusiasts in our
+community forums
+.
+Stop losing users to
+slow load times.
+Blazing-fast, custom-configured NVMe Linux hosting.
+Don't guess if your server is fast enough. Know it. Get a free performance audit of your current setup.
+This blog is hosted by
+StackLinux
+, our parent company.
+99.99%
+uptime
+.
+Start Your Free Server Audit
+You write the code.
+We'll manage the server.
+Fully managed Linux hosting built for absolute speed.
+Ditch the server maintenance headaches. Our experts custom-configure high-performance NVMe Linux servers specifically for your needs. Try us out. Your first month is entirely on us.
+This blog is hosted by
+StackLinux
+, our parent company.
+99.99%
+uptime
+.
+Claim Your 30 Free Days
+30 days of NVMe Linux hosting.
+$0 down.
+Risk-free migration and a money-back guarantee.
+We are so confident in our high-performance NVMe infrastructure that we'll audit your current server for free, migrate you without downtime, and give you 30 days to see the speed difference yourself.
+This blog is hosted by
+StackLinux
+, our parent company.
+99.99%
+uptime
+.
+Deploy Free for 30 Days
+Hayden James
+Linux Systems Analyst. Supporting, optimizing and hosting Linux web servers.
+All articles
+·
+Community profile
+← Previous article
+MySQL Monitor: MySQL Monitoring Script
+Next article →
+Finding Linux Compatible Printers
+Discussion
+9 replies on LinuxCommunity.io
+James
+@hydn ·
+Sep 2, 2025
+This article hopefully serves to balance the recommendation between both ZRAM and Zswap. At the very least, remove some of my previous bias.
+The community discussion this was based on can be followed here:
+Running Out of RAM on Linux? Add Zram Before Upgrading!
+Articles & guides
+Read the full article:
+Running Out of RAM on Linux? Add Zram Before Upgrading!
+Over the past few weeks, the RAM (or system memory) usage on my workstation has increased due to a heavier workload across multiple workspaces. Largely due to an increased number of open web browser tabs as well as other applications spread across 8 other workspaces. With 16 GB of RAM on my system, lately I’ve…
+continue reading.
+As well as the related forum topics below the comments.
+Quick reference for the settings and outcomes when using Zram and Zswap:
+Metric (System with 16 GB or RAM)
+1.5:1
+2:1
+3:1
+Likely algorithm(s) at this ratio
+LZ4
+LZO
+Zstd
+ZRAM
+— 4 GB
+Max zram disksize (GB)
+4.00
+4.00
+4.00
+Max uncompressed stored in zram (GB)
+4.00
+4.00
+4.00
+Approx. RAM used by zram when full (GB)
+2.67
+2.00
+1.33
+Resident RAM left for everything else (GB)
+13.33
+14.00
+14.67
+Max uncompressed working set before any disk swap (GB)
+17.33
+18.00
+18.67
+ZSWAP
+— pool cap 20% of RAM = 3.20 GB
+zswap pool cap (GB) @ 20%
+3.20
+3.20
+3.20
+Max uncompressed cached in zswap (GB)
+4.80
+6.40
+9.60
+Approx RAM used by zswap at cap (GB)
+3.20
+3.20
+3.20
+Resident RAM left for everything else at cap (GB)
+12.80
+12.80
+12.80
+Max uncompressed working set before any disk swap (GB)
+17.60
+19.20
+22.40
+Notes
+• ZRAM has a fixed uncompressed cap equal to its disksize. Actual RAM used by zram is allocated dynamically as pages are compressed and swapped out, not all at once when the device is initialized.
+• ZSWAP also grows on demand up to its pool cap. When full, it starts evicting to the backing swap device.
+Read the full reply on LinuxCommunity.io →
+Brian Masinick
+@Brian_Masinick ·
+Sep 2, 2025
+Nice to see this empirical comparison.  I haven’t dug into swapping alternatives much because it’s been an extremely rare event that any of my systems swap, especially the most current ones.  It may be because I seldom run enough software concurrently to exceed the actual amount of real memory present, so the most that happens is that context switching alters which processes are active, but all in memory.  On my favorite system i do allocate an ordinary swap file; I’ve never seen it active; still, these statistics are useful and undoubtedly valid for any system that’s running a lot of software, whether a laptop, desktop, or server.
+Thanks for the details and for your honest assessment in the comparison of swapping techniques and technologies.  I’ll definitely keep this in mind, especially if any inefficient use of resources is detected.
+Read the full reply on LinuxCommunity.io →
+Tommy Williams
+@wommy ·
+Jan 5, 2026
+for suspend the issues, have you tried adding a swap device with a low priority in additon to zram
+have you tried overprovisioning zram? i usually set between 150-200% - chromebooks and the steamdeck as well as bazzite, pop_os are somewhere in this range
+speaking of bursty workloads, on an older minipc setup as a proxmox server, so also using zfs - also this was right after debian adopted tmpfs for tmp - running a handful of vm’s, docker, and lxc’s, ram was often showing 75% usage so i decided to tune it. pretty sure i was using gary explain’s config:
+examples/how_to_enable_ZRAM_Raspberry_Pi.md at 548d3675257c8c34a5d2466326a2fa67ea2d99fd · garyexplains/examples · GitHub
+and afterwards i tweaked it to
+apt install -y zram-tools && \
+sed -i -e 's/#PERCENT=50/PERCENT=200/' -e 's/#ALGO=lz4/ALGO=lz4/' \
+-e 's/#PRIORITY=100/PRIORITY=32000/' /etc/default/zramswap && \
+systemctl restart zramswap && \
+cat <<'EOF' > /etc/sysctl.d/99-vm-zram-parameters.conf
+vm.vfs_cache_pressure=300      # Pop!_OS guides: 200-400 frees caches fast for zram, but 300 balances ZFS reads.
+vm.swappiness=200              # SteamOS/Bazzite: 150-180 treats zram as "RAM extension"—snappy on low loads.
+vm.dirty_background_ratio=2    # Gaming tunings: 1-5 prevents micro-lags from bursts; 2 suits light VMs.
+vm.dirty_ratio=40              # Balanced gamer mid-range—allows dirty buildup without app stalls.
+vm.watermark_boost_factor=0    # Disables overhead (all zram sources agree).
+vm.watermark_scale_factor=125  # Proactive headroom—gamer/Proxmox default for no surprises.
+vm.page-cluster=0              # Essential for zram speed (zero latency).
+EOF
+sysctl --load=/etc/sysctl.d/99-vm-zram-parameters.conf && reboot
+root@skylake2 ~# stress-ng --vm 2 --vm-bytes 8G -t 60s
+stress-ng: info:  [57653] setting to a 1 min run per stressor
+stress-ng: info:  [57653] dispatching hogs: 2 vm
+stress-ng: info:  [57678] vm: using 4G per stressor instance (total 8G of 3.18G available memory)
+stress-ng: info:  [57653] skipped: 0
+stress-ng: info:  [57653] passed: 2: vm (2)
+stress-ng: info:  [57653] failed: 0
+stress-ng: info:  [57653] metrics untrustworthy: 0
+stress-ng: info:  [57653] successful run completed in 1 min, 4.34 secs
+root@skylake2 ~# swapon --show
+NAME       TYPE       SIZE USED PRIO
+/dev/zram0 partition 23.2G 3.7G  150
+this was before i upped percent to 200%, swappiness to 200 priority to 32000
+and with
+stress-ng --vm 4 --vm-bytes 12G -t 60s
+and i hovered around 6g in zram
+and my arc stayed pristine
+root@skylake2 ~# arc_summary | grep -E 'hit|total'
+ARC total accesses:                                                14.7M
+Total hits:                                    99.0 %      14.6M
+Total I/O hits:                                 0.1 %       9.5k
+Demand data hits:                              99.3 %      12.4M
+Demand data I/O hits:                         < 0.1 %        940
+Demand metadata hits:                          99.4 %       2.2M
+Demand metadata I/O hits:                     < 0.1 %        894
+Prefetch data hits:                            21.6 %       9.0k
+Prefetch data I/O hits:                         0.4 %        177
+Prefetch metadata hits:                        60.5 %      19.4k
+Prefetch metadata I/O hits:                    23.4 %       7.5k
+Demand hits after predictive:                  37.7 %      27.9k
+Demand I/O hits after predictive:               1.7 %       1.3k
+Demand hits after prescient:                   75.0 %         69
+Demand I/O hits after prescient:               25.0 %         23
+ARC states hits of all accesses:
+Stream hits:                                   52.9 %       6.2M
+zfs_read_history_hits                                          0
+this proxmox node - a 6700 w 16g ddr4 - was running running opnsense my router at the time and 0 noticable impact DURING the stress test. honestly i was pretty afraid to even throw 12g extra at it bc it was already reporting using 12g during normal operation. still torn on lz4 vs zstd
+i dunno im not trying to claim zram is better - i came across this blogpost in the context that im demoing a new cheap vps that wont allow any kernel configs so im looking into a swapfile. thanks for the writeup
+Read the full reply on LinuxCommunity.io →
+James
+@hydn ·
+Jan 6, 2026
+Welcome to the forums
+@wommy
+What you added is a genuinely useful reference for anyone tuning zram more aggressively, especially in mixed workloads with ZFS, VMs, or bursty memory pressure.
+To answer your questions directly:
+I did not test a low-priority disk swap alongside zram.
+I also did not experiment with heavy zram over-provisioning in the 150–200% range.
+At the time, zswap ended up being the more straightforward option for my needs.
+That said, the configuration you shared here is precisely the kind of practical, real-world tuning that readers benefit from.
+The ARC stats holding steady under stress are particularly interesting, and your notes around swappiness, page-cluster, and watermark tuning add important context that goes beyond most zram discussions.
+Thanks again for contributing this.
+Read the full reply on LinuxCommunity.io →
+Andjohn
+@andiohn ·
+Apr 14, 2026
+Hey All,
+I just saw this on cnx-software and I wonder if this will swing it the other way!
+Linux 7 will writeback compressed, which may give us the best of both. Worth thinking about? Seems like it’s not currently being deployed yet, as it’s off by default…
+zram implements compressed data writeback.
+Previously, the kernel would have to decompress the pages before writing them to the physical device (uncompressed data writeback), unnecessarily wasting CPU cycles and battery, but now page writeback can directly write zram-compressed data. linux commit id=d38fab605c66 for details.
+cnx-software > linux-7-0-release-main-changes-arm-risc-v-and-mips-architectures
+Read the full reply on LinuxCommunity.io →
+Showing 5 of 9 replies.
+Have a question or something to add?
+Read all & reply on LinuxCommunity.io →
+Related on the forum
+Raspberry Pi Performance: Add ZRAM and these Kernel Parameters
+26 replies
+Learn Linux: 4 Devices to boost your Linux skills (2026)
+14 replies
+Linux Performance: Almost Always Add Swap Space — Part 3: No SWAP
+7 replies
+Useful tweaks for older hardware on Arch Linux
+16 replies
+Keep reading
+Linux benchmark scripts and tools
+Dec 13, 2026
+12 min read
+5 replies
+Linux Troubleshooting: These 4 Steps Will Fix 99% of Errors
+Dec 11, 2026
+15 min read
+16 replies
+btop – the htop alternative
+Dec 10, 2026
+10 min read
+26 replies
+More from LinuxBlog.io
+Popular Articles
+90+ Linux Commands frequently used by Linux Sysadmins
+60 Linux Networking commands and scripts
+100 Top Observability Tools (APM solutions)
+PHP memory_limit – understanding and increasing
+Best Linux Distro (2027)
+Home Lab Beginners Guide: Hardware (2027)
+What is Linux iowait? (Explained With Examples)
+“MySQL server has gone away” error – Solution(s)
+Recent Articles
+Linux benchmark scripts and tools
+Disable cron emails (solution)
+Linux Log Files: Guide to Reading, Searching, and Managing Logs
+Linux Troubleshooting: These 4 Steps Will Fix 99% of Errors
+btop – the htop alternative
+50 Top Observability and Monitoring Solutions – 2027
+Linux Powers 3 out of 4 Smartphones (2026 Update)
+10 Best Linux Desktop Environments in 2027 (My Picks)
+Popular Topics
+performance
+server
+commands
+sysadmins
+cybersecurity
+desktop
+Networking
+hosting
+All topics
++
+© 2012 - 2026 LinuxBlog.io ·
+LinuxCommunity.io
+· A division of StackLinux
+Formerly known as haydenjames.io.
+Linux® is a registered trademark of Linus Torvalds. LinuxBlog.io is not affiliated with or endorsed by Linus Torvalds or the Linux Foundation.
+As an Amazon Associate, LinuxBlog.io earns from qualifying purchases.
+About
+Sponsors
+Newsletter
+Contact
+Privacy Policy
+Terms and Conditions
+×
+Free PDF: 100+
+Essential
+Linux Commands
++
+Bonus list of tools including the one
+above
+on the left
+.
+Over 80,000 Linux enthusiasts have already downloaded!
+Over 80K have already downloaded!
+Claim My Free PDF
+Create a free LinuxCommunity.io account to download the PDF and you’ll also get our new blog posts summary on (some) Mondays — unsubscribe anytime.

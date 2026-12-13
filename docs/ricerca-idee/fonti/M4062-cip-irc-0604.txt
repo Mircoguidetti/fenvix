@@ -1,0 +1,460 @@
+URL: https://ircbot.wl.linuxfoundation.org/logs/%23cip/%23cip.2026-06-04.log.html
+Scaricata: 2026-12-13 21:10 UTC
+HTTP: 200 text/html 
+---
+Thursday, 2026-06-04
+Thursday, 2026-06-04
+« Wednesday, 2026-06-03
+Index
+Friday, 2026-06-05 »
+*** m4t <m4t!~matt@2604:180:0:5d2::bad:beef> has quit IRC (Ping timeout: 272 seconds)
+05:34
+*** monstr <monstr!~monstr@nat-108f.starnet.cz> has joined #cip
+06:24
+*** monstr <monstr!~monstr@nat-108f.starnet.cz> has quit IRC (Ping timeout: 248 seconds)
+06:28
+*** masami <masami!~masami@FL1-111-168-44-134.tky.mesh.ad.jp> has joined #cip
+11:58
+*** uli_ is now known as uli
+11:58
+*** jki <jki!~jki@46.128.82.95> has joined #cip
+11:59
+jki
+hi all
+12:00
+iwamatsu
+hello
+12:00
+pave1
+Hi!
+12:00
+patersonc
+Hello
+12:00
+masami
+hello
+12:00
+uli
+hello
+12:00
+jki
+let's go
+12:00
+jki
+#startmeeting CIP IRC weekly meeting
+12:01
+collab-meetbot
+Meeting started Thu Jun  4 12:01:02 2026 UTC and is due to finish in 60 minutes.  The chair is jki. Information about MeetBot at
+http://wiki.debian.org/MeetBot
+.
+12:01
+collab-meetbot
+Useful Commands: #action #agreed #help #info #idea #link #topic #startvote.
+12:01
+collab-meetbot
+The meeting name has been set to 'cip_irc_weekly_meeting'
+12:01
+*** collab-meetbot changes topic to " (Meeting topic: CIP IRC weekly meeting)"
+12:01
+jki
+#topic AI review
+12:01
+*** collab-meetbot changes topic to "AI review (Meeting topic: CIP IRC weekly meeting)"
+12:01
+jki
+none
+12:01
+jki
+5
+12:01
+jki
+4
+12:01
+jki
+3
+12:01
+jki
+2
+12:01
+jki
+1
+12:01
+jki
+#topic Kernel maintenance updates
+12:01
+*** collab-meetbot changes topic to "Kernel maintenance updates (Meeting topic: CIP IRC weekly meeting)"
+12:01
+masami
+This week reported 172 new CVEs and 256 updated CVEs.
+12:01
+uli
+doing 4.4 atm
+12:01
+pave1
+I am reviewing 6.1.91 and .92.
+12:01
+iwamatsu
+I reviewed 6.12.88 and 89, and  I am reviewing 90 and 91
+12:02
+jki
+anything to add?
+12:03
+jki
+5
+12:04
+jki
+4
+12:04
+jki
+3
+12:04
+jki
+2
+12:04
+jki
+1
+12:04
+jki
+#topic Kernel release status
+12:04
+*** collab-meetbot changes topic to "Kernel release status (Meeting topic: CIP IRC weekly meeting)"
+12:04
+jki
+all on track
+12:04
+jki
+any issues ahead?
+12:04
+pave1
+Yep. 6.1-rt-cip is due soon, and still
+12:04
+pave1
+no suitable -rt. I may have to do release
+12:04
+pave1
+without having -rt bae.
+12:04
+pave1
+base.
+12:05
+jki
+next RT stable would be tomorrow, if you like to sync
+12:05
+pave1
+If it is then great! :-)
+12:05
+jki
+do you have the invite? I could forward otherwise
+12:06
+pave1
+Aha, you mean stable rt meating, not stable rt release.
+12:06
+pave1
+Yes, I have invite.
+12:06
+jki
+nope, haven't heard of any release :)
+12:07
+jki
+yes, the call
+12:07
+pave1
+Scheduling conflict on that one :-(, but I guess I can just email and ask.
+12:07
+jki
+ok
+12:07
+jki
+then move on?
+12:08
+jki
+5
+12:08
+jki
+4
+12:08
+jki
+3
+12:08
+jki
+2
+12:08
+jki
+1
+12:08
+jki
+#topic Kernel testing
+12:08
+*** collab-meetbot changes topic to "Kernel testing (Meeting topic: CIP IRC weekly meeting)"
+12:08
+patersonc
+Hi (sorry for the delay)
+12:09
+patersonc
+I'm currently trying to get the T2H boards back online in the Renesas LAVA lab.
+12:10
+patersonc
+Munich lab is still offline
+12:10
+patersonc
+T2H bootloaders need an update, then they should work with KernelCI test jobs, then I'll merge that support
+12:11
+patersonc
+I think that's it from me
+12:12
+jki
+Munich will be restored next week
+12:12
+patersonc
+iwamatsu: Can you let me know once you've updated your T2H board? Let me know if you need any help
+12:12
+patersonc
+Thanks jki
+12:12
+jki
+Prague should be fine now
+12:12
+iwamatsu
+patersonc: OK
+12:13
+patersonc
+Thanks
+12:13
+jki
+more on testing?
+12:14
+patersonc
+_o_
+12:14
+jki
+5
+12:15
+jki
+4
+12:15
+jki
+3
+12:15
+jki
+2
+12:15
+jki
+1
+12:15
+jki
+#topic AOB
+12:15
+*** collab-meetbot changes topic to "AOB (Meeting topic: CIP IRC weekly meeting)"
+12:15
+jki
+I had one topic
+12:15
+jki
+AI-assisted backport reviews, state & approaches
+12:15
+patersonc
+Very on-trend
+12:16
+jki
+uli told me, and some should have been on CC, that he is using it for a while
+12:16
+jki
+I was wondering what others are doing
+12:16
+jki
+and if we could share skills or whatever centrally
+12:16
+uli
+for those who have not received that mail: i'm basically dumping all commits into an llm before release, with a large diff context and a slightly more verbose version of "check if this breaks something"
+12:17
+uli
+works pretty well for me, i.e. it finds things that would have otherwise slipped through
+12:17
+patersonc
+nice
+12:18
+pave1
+Yeah, I see how it can be useful with big context.
+12:18
+pave1
+I don't have access to suitable llm that could be used for this.
+12:18
+iwamatsu
+I'm testing Sashiko locally.
+12:18
+patersonc
+Is there a thought/plan to convert to some kind of "official" CIP tooling? Or do we re-purpose/contribute to what Sasha has been working on?
+12:18
+jki
+is anyone tracking Sasha's work in more details?
+12:19
+pave1
+For the tooling... there could be improvements to what we have, too.
+12:20
+jki
+I suspect it could eventually end up in sashiko
+12:20
+pave1
+Half a year ago, 6.12, 6.1 and 5.10 would be in sync, so same patch would be reviewed once.
+12:20
+pave1
+That no longer works.
+12:20
+pave1
+Also maybe collecting outside notes ("John Doe reviewed this patch for 4.19") might be good.
+12:21
+patersonc
+Is Sashiko more about reviewing patches sent to the ML, rather than selecting suitable patches for backporting?
+12:21
+pave1
+patersonc: "Selecting patches for backporting" ... -stable was selecting way too much, so that was not normally a problem.
+12:22
+pave1
+(But maybe AUTOSEL is paused for now or something).
+12:22
+jki
+patersonc:
+https://lwn.net/Articles/1073583/
+12:22
+jki
+"Levin said that he had been working on getting Sashiko to review backports to stable trees and also needed to provide extra prompts in order to have it focus on the feedback he was looking for."
+12:23
+patersonc
+Ah, splendid :)
+12:23
+jki
+was anyone in contact with Sasha already?
+12:24
+jki
+should we reach out and ask for some info?
+12:24
+patersonc
+I think it could be something really good for CIP to collaborate on, it fits directly into what the project needs - same as stable
+12:25
+jki
+exactly
+12:25
+jki
+is there any mailing list for the sashiko work in general?
+12:28
+iwamatsu
+sashiko@lists.linux.dev
+12:29
+jki
+ah, there is:
+https://lore.kernel.org/sashiko/
+/ sashiko@lists.linux.dev
+12:29
+jki
+yeah, just spotted as well,
+12:29
+patersonc
+Nice
+12:29
+jki
+so, step one would be researching for stable work on that list
+12:29
+jki
+step two could be asking Sasha on this list for updates, expressing our interest along this
+12:29
+jki
+uli: would you be interested in starting such a thread then?
+12:30
+uli
+not sure. :) i'll have a look at the list first.
+12:31
+uli
+see what they're actually doing.
+12:32
+jki
+didn't spot anything about stable there yet, didn't find Sasha discussing there either
+12:32
+jki
+ok, let's look at this and discuss next week again, ok?
+12:33
+uli
+good.
+12:33
+jki
+good
+12:34
+jki
+other businesses for today?
+12:34
+jki
+5
+12:35
+jki
+4
+12:35
+jki
+3
+12:35
+jki
+2
+12:35
+jki
+1
+12:35
+jki
+#endmeeting
+12:35
+collab-meetbot
+Meeting ended Thu Jun  4 12:35:24 2026 UTC.  Information about MeetBot at
+http://wiki.debian.org/MeetBot
+. (v 0.1.4)
+12:35
+collab-meetbot
+Minutes:
+http://ircbot.wl.linuxfoundation.org/meetings/cip/2026/06/cip.2026-06-04-12.01.html
+12:35
+collab-meetbot
+Minutes (text):
+http://ircbot.wl.linuxfoundation.org/meetings/cip/2026/06/cip.2026-06-04-12.01.txt
+12:35
+collab-meetbot
+Log:
+http://ircbot.wl.linuxfoundation.org/meetings/cip/2026/06/cip.2026-06-04-12.01.log.html
+12:35
+*** collab-meetbot changes topic to "Civil Infrastructure Platform Project. CIP mailing list at
+https://lists.cip-project.org/g/cip-dev
+| CIP kernel meeting every Thursday at 13:00 UTC | Find the meeting logs at
+https://ircbot.wl.linuxfoundation.org/meetings/cip/
+and chat logs at
+https://ircbot.wl.linuxfoundation.org/logs/%23cip/
+"
+12:35
+jki
+thanks!
+12:35
+uli
+thanks
+12:35
+masami
+thank you
+12:35
+iwamatsu
+Thank you
+12:35
+pave1
+Thank you!
+12:35
+*** masami <masami!~masami@FL1-111-168-44-134.tky.mesh.ad.jp> has quit IRC (Quit: Leaving)
+12:35
+*** jki <jki!~jki@46.128.82.95> has quit IRC (Quit: Leaving)
+12:35
+patersonc
+thanks
+12:35
+*** masami <masami!~masami@FL1-111-168-44-134.tky.mesh.ad.jp> has joined #cip
+12:49
+*** masami <masami!~masami@FL1-111-168-44-134.tky.mesh.ad.jp> has quit IRC (Client Quit)
+12:49
+« Wednesday, 2026-06-03
+Index
+Friday, 2026-06-05 »
+Generated by irclog2html.py 2.17.3 by
+Marius Gedminas
+- find it at
+https://mg.pov.lt/irclog2html/
+!

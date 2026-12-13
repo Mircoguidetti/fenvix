@@ -1,0 +1,237 @@
+URL: https://withthegrid.com/knowledge/tibo-energy-grid-congestion/
+Scaricata: 2026-12-13 21:11 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+End-to-end EMS system: Withthegrid and Tibo Energy join forces
+Teleport
+Teleport Gateway
+Connect and control renewable energy assets.
+Teleport: product overview
+Asset library
+Partner directory
+Monthly report
+FAQ
+Specs
+For who?
+Asset owners / IPPs
+Energy traders
+Installers
+OEMs
+Use cases
+➞ Reference projects
+Hear it from our customers: discover success stories across multiple use cases.
+BESS: Large-scale
+BESS: Mobile
+BESS: Small-scale
+Cable pooling, hybrid sites
+EV charging
+Energy hubs
+Local EMS
+Wind turbine control
+Solar (PV) control
+TSO/DSO compliance
+Asset Monitoring Platform
+Asset Monitoring Platform
+Insights and anomalie detection for grids, pipelines, transformers.
+AMP: Product overview
+IoT connectivity
+Managed solutions
+Monthly report
+Use cases
+Cathodic protection monitoring
+Digital leak detection
+Power quality monitoring
+Water grid monitoring
+Company
+Company
+About Withthegrid
+Manifesto
+Careers
+Security
+Press & Media
+Resources
+Teleport
+Teleport Gateway
+Connect and control renewable energy assets.
+Teleport: product overview
+Asset library
+Partner directory
+Monthly report
+FAQ
+Specs
+For who?
+Asset owners / IPPs
+Energy traders
+Installers
+OEMs
+Use cases
+➞ Reference projects
+Hear it from our customers: discover success stories across multiple use cases.
+BESS: Large-scale
+BESS: Mobile
+BESS: Small-scale
+Cable pooling, hybrid sites
+EV charging
+Energy hubs
+Local EMS
+Wind turbine control
+Solar (PV) control
+TSO/DSO compliance
+Asset Monitoring Platform
+Asset Monitoring Platform
+Insights and anomalie detection for grids, pipelines, transformers.
+AMP: Product overview
+IoT connectivity
+Managed solutions
+Monthly report
+Use cases
+Cathodic protection monitoring
+Digital leak detection
+Power quality monitoring
+Water grid monitoring
+Company
+Company
+About Withthegrid
+Manifesto
+Careers
+Security
+Press & Media
+Resources
+EN
+English ✓
+Dutch
+Greek
+Contact
+Withthegrid and Tibo Energy join forces in tackling grid congestion
+Home
+→
+Blog
+→
+Projects & partnerships
+→
+Withthegrid and Tibo Energy join forces in tackling grid congestion
+Projects & partnerships
+Withthegrid and Tibo Energy join forces in tackling grid congestion
+Available in:
+[addtoany]
+By
+Anaïs Wampack
+Published on:
+21/03/2024
+March 19, 2024
+– Withthegrid and
+Tibo Energy
+have entered into a partnership at
+Solar Solutions
+in Amsterdam to enhance Energy Management Systems (EMS). Together, they offer entrepreneurs who encounter grid congestion or want to become more sustainable an integrated, end-to-end solution.
+The partnership
+The collaboration between Tibo Energy and Withthegrid focuses on merging two specialist areas into one powerful solution.
+Tibo Energy delivers an advanced cloud-based Energy Management System (EMS), designed to efficiently manage energy production, consumption and storage. Withthegrid adds to this the
+Teleport Gateway
+, a physical on-site EMS solution to unlock the flexibility of assets and ensure all electricity flows remain within the network connection limit.
+Together, Withthegrid and Tibo Energy provide a complete EMS solution that seamlessly integrates on-site control with cloud-based optimization, thus delivering strong performance and reliability. In this way, they offer companies facing congestion issues or with sustainability plans a solution in the most cost-effective manner.
+Benefits for entrepreneurs facing congestion issues
+This partnership brings a series of benefits for businesses across Europe facing grid congestion issues. Combining Withthegrid’s Teleport with Tibo’s cloud-based EMS offers several advantages:
+Top-class technology
+: Withthegrid’s Teleport provides robust on-site control, while Tibo’s advanced software ensures smooth integration and optimization of energy flows.
+Seamless integration
+: The partnership ensures all aspects of the EMS solution work seamlessly together, providing a unified and efficient platform for energy management.
+Specialized focus
+: The combined expertise of Withthegrid and Tibo Energy results in a comprehensive and specialized approach to energy management, meeting the unique needs of businesses aiming to become sustainable.
+The vision
+Paul Mignot
+, CEO of Withthegrid, expresses his enthusiasm for the collaboration. “
+The proof of the pudding is in the eating
+. During the initial pilot projects with Tibo, we experienced their level of professionalism and ambition. We are super proud to be their partner in rolling out their EMS solution on a European scale.”
+Remco Eikhout
+, CEO of Tibo Energy, echoes this sentiment and highlights Withthegrid’s expertise in on-site EMS solutions: “We were looking for a party that could provide the best on-site EMS for us. The end result was the Withthegrid Teleport. Their focused effort to keep all electrical flows behind the meter within the network limits and to make all assets controllable was decisive for our decision.”
+Conclusion
+By combining expertise and resources, Withthegrid and Tibo Energy are ready to provide an end-to-end EMS solution to businesses aiming to become sustainable across Europe. With top-class technology, seamless integration, and a specialized focus on optimization, both companies contribute to a more efficient and sustainable energy future.
+Meet our team of experts!
+Contact us
+To learn more about our end-to-end EMS solution and how it can benefit your business, contact us today. Let’s work together to shape the future of a smart and sustainable energy system.
+ISO:27001 certified
+ISO:9001 certified
+To learn more about our products’ compliance and certifications, please
+contact us
+.
+Teleport
+Product overview
+FAQ
+Partner directory
+Asset library
+Monthly report
+Reference projects
+Use cases:
+Curtailment PV
+Curtailment wind
+Realtime Interface
+Battery (small)
+Battery (large)
+Battery (mobile)
+EV charging points
+Local EMS
+Hybrid plants (cable pooling)
+Energy hubs
+TSO/DSO compliance
+Technical:
+Status
+Documentation
+Asset Monitoring Platform
+Product overview
+IoT Connectivity
+Managed solutions
+Monthly report
+Managed solutions:
+Cathodic Protection
+Power Quality Monitoring
+Leak detection
+Water grid
+Technical:
+Status
+Documentation
+API
+Company
+About us
+Manifesto
+Join us!
+Security
+Press and media
+Blog
+Legal
+Disclaimer
+Privacy Policy
+Cookie Policy
+Management Policy
+Responsible disclosure
+Declarations of conformity
+Terms and conditions
+Manage Cookie Consent
+To provide the best experiences, we use technologies like cookies to store and/or access device information. Consenting to these technologies will allow us to process data such as browsing behavior or unique IDs on this site. Not consenting or withdrawing consent, may adversely affect certain features and functions.
+Functional
+Functional
+Always active
+The technical storage or access is strictly necessary for the legitimate purpose of enabling the use of a specific service explicitly requested by the subscriber or user, or for the sole purpose of carrying out the transmission of a communication over an electronic communications network.
+Preferences
+Preferences
+The technical storage or access is necessary for the legitimate purpose of storing preferences that are not requested by the subscriber or user.
+Statistics
+Statistics
+The technical storage or access that is used exclusively for statistical purposes.
+The technical storage or access that is used exclusively for anonymous statistical purposes. Without a subpoena, voluntary compliance on the part of your Internet Service Provider, or additional records from a third party, information stored or retrieved for this purpose alone cannot usually be used to identify you.
+Marketing
+Marketing
+The technical storage or access is required to create user profiles to send advertising, or to track the user on a website or across several websites for similar marketing purposes.
+Manage options
+Manage services
+Manage {vendor_count} vendors
+Read more about these purposes
+Accept
+Deny
+View preferences
+Save preferences
+View preferences
+{title}
+{title}
+{title}
+Manage consent

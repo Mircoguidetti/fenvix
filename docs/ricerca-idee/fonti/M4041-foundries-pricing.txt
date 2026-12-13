@@ -1,0 +1,96 @@
+URL: https://foundries.io/products/pricing
+Scaricata: 2026-12-13 21:09 UTC
+HTTP: 200 text/html 
+---
+Linux IoT Device Management Platform | FoundriesFactory
+Home
+Company
+Overview
+Key benefits
+FAQs
+Products
+FoundriesFactory
+Releases
+Software stack
+Get in touch
+Documentation
+Insights
+Blog
+Press releases
+Industry news
+Events
+Use Cases & Customer Stories
+Videos
+Whitepapers
+Contact
+Contact us
+Support
+Privacy policy
+Terms of service
+Acceptable use policy
+Cookie policy
+Search
+Search
+Login
+My Factory
+Get in touch
+Secure, Scalable IoT Device Lifecycle Management ‐ Built for the Edge
+Latest update release
+– May 6, 2026
+Read Documentation
+The Benefits of FoundriesFactory
+Faster Time to Market
+With FoundriesFactory, DevSecOps actions can be performed quicker than on a proprietary platform.
+Reduced Costs
+Our model is a simple fixed subscription per project with no per unit royalties, and no per transaction fees or other hidden costs.
+Security
+The FoundriesFactory product is security-focused by design, and its updating and continuous maintenance are handled by Foundries.io.
+Learn more
+Inside FoundriesFactory Workflow
+The FoundriesFactory™ Cloud Service integrates the best open-source resources to deliver an optimized solution for your product. The diagram below illustrates how it streamlines the myriad options available within the open-source community into a tailored combination essential for developing an optimized embedded product. This set of tools empowers you to begin with a reference architecture and easily incorporate your own customizations and development processes.
+Get in touch
+Key features
+Development workflow
+Simplified Collaboration Tools
+The FoundriesFactory SaaS offers a streamlined set of collaboration tools that reduce the complexity of developing IoT and Edge devices. Utilizing a GitOps workflow, you can easily build, customize, and deploy your Linux Yocto-based images and containerized applications. From day one, your devices can receive both online and offline updates, allowing for rapid development and a direct path to production.
+Security
+Enhanced Security with Built-In Features
+Developing securable IoT and Edge devices is challenging, but the FoundriesFactory platform makes it easier. This platform includes the necessary software and tools to accelerate your time to market while enhancing security. The FoundriesFactory update mechanism uses The Update Framework (TUF) to protect your devices from various threats during both online and offline updates. Additionally, a dedicated team maintains the base distribution, and the CI/CD and SBOM generation tooling help keep your devices tamper-resistant.
+Updates Online and Offline
+Comprehensive Device Control
+Having control over your devices in the field is crucial, and the FoundriesFactory platform ensures this by enabling updates not only for applications but also for the entire operating system and firmware. Combining the Linux microPlatform operating system with the FoundriesFactory platform provides a complete solution that allows you to perform atomic, immutable, secure and incremental updates both online and offline. This capability lets you start updating devices from the beginning, facilitating testing of the update mechanism, enabling hardware sharing within your team and speeding up development.
+Device configuration management
+Effortless Device Configuration and Fleet Management
+You can send configuration files to individual devices or groups, and the FoundriesFactory device management panel provides comprehensive information about each device, including a complete update history.
+Software Stack
+The FoundriesFactory service combines many open-source projects to provide a comprehensive software platform for your product. Your own Factory enables you to easily customize each of these to your own product requirements, and to add your own proprietary IP.
+View all
+FoundriesFactory is a trademark or registered trademark of Foundries.io Limited.
+The Linux Foundation and The Linux Foundation logo design are registered trademarks of The Linux Foundation. Linux is a registered trademark of Linus Torvalds.
+Note: Certain services and materials may require you to accept additional terms and conditions before accessing or using those items. Materials that are as of a specific date, including but not limited to press releases, presentations, blog posts and webcasts, may have been superseded by subsequent events or disclosures. Nothing in these materials is an offer to sell or license any of the services or materials referenced herein.
+Company
+Overview
+Key Benefits
+FAQ
+Privacy Policy
+Terms of Service
+Acceptable Use Policy
+Website Terms of Use
+Cookie Policy
+Cookie Settings
+Products
+FoundriesFactory
+Releases
+Software Stack
+Documentation
+Insights
+Blog
+Press Releases
+Industry News
+Events
+Use Cases & Customer Stories
+Videos
+Contact Us
+Support
+Copyright 2026 Foundries.io
+All rights reserved

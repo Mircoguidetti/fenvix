@@ -1,0 +1,646 @@
+URL: https://zap-hosting.com/sv/help/articles/vps-ballooning-dynamisk-minneshantering-virtuella-servrar
+Scaricata: 2026-12-13 21:09 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+VPS: förstå och åtgärda ballooning och hög RAM-användning
+Hoppa till innehållet
+🧮
+Lönar sig Lifetime med ZapX Pass?
+Räkna på det för dina servrar på 30 sekunder.
+Lifetime-kalkylator →
+Spelserver
+FiveM
+Minecraft
+VPS
+Dedicated
+Hosting
+ZapX Pass
+Blogg
+Minecraft-byggtävling: Vinn 500 € med din Frozen Base
+Integrated Boogaloo: Minecraft-modpacket i CrazyCraft-stil
+Palworld-uppdatering 1.1: Det här bjuder ”Side by Side” på den 15 december
+Nyheter
+Guider
+Företaget
+Erbjudanden
+Insights
+Alla artiklar
+ZapX Maker
+ZapX AI Agent
+AI-klienter via MCP
+Visa ZapX Pass
+FiveM
+Minecraft
+Palworld
+Hytale
+Valheim
+Satisfactory
+Garry's Mod
+ARK: Survival Evolved
+Arma Reforger
+Rust
+Counter-Strike 2
+Counter-Strike 1.6
+Stormforge
+Silica
+7 Days to Die: Darkness Falls
+Mindustry
+Black Mesa
+Mount & Blade II: Bannerlord
+Minecraft Bedrock Edition
+Minecraft
+FiveM
+CS2
+Rust
+Palworld
+Valheim
+Visa alla verktyg
+Se alla 95+ spel
+Hyr spelserver
+Hyr Palworld-server: 8 värdar jämförda (2026)
+Fler spelnyheter
+Vanilla
+Paper
+Fabric
+Forge
+Spigot
+RLCraft
+All the Mods 10 - ATM10
+The Pixelmon Modpack
+Fabulously Optimized
+Better MC [FORGE] BMC4
+Zombie Invade 100 Days
+SkyFactory 4
+Arachnid Terror - Face Your Arachnophobia
+Trainworks
+JJKSerisi
+OG Collection
+CRAFTBOUND - a sburb story
+All the Mods 9 Expert - ATM9 E
+A Bit o' Everything
+Konfigurationsgenerator
+Serverstatuskontroll
+RAM-kalkylator
+Startskriptgenerator
+Logganalysator
+Skinredigerare
+Minecraft-serverlista
+Visa alla verktyg
+Visa alla Modpacks
+Minecraft-byggtävling: Vinn 500 € med din Frozen Base
+Mer om Minecraft
+Domäner
+Webbhotell
+TeamSpeak
+Discord-bot
+Till butiken
+Serverövervakning
+Port Checker
+SSL Checker
+Kontroll av DNS-propagering
+Crontab Generator
+CHMOD-kalkylator
+Visa alla verktyg
+Visa 775+ appar med ett klick
+Dedikerad server
+FiveM
+RedM
+SA:MP
+MTA
+Generator för serverkonfiguration
+fxmanifest-generator
+server.cfg-generator
+Visa alla FiveM-verktyg
+Installera FiveM på en egen VPS
+Skapa en FiveM-server: guide för egen hosting och hyra
+Alla artiklar
+n8n
+Nextcloud
+OpenClaw
+Ollama med Open WebUI
+Immich
+Vaultwarden
+WordPress med MariaDB
+Hermes Agent
+Odoo
+Plex
+Uptime Kuma
+Alla appar i katalogen
+Serverövervakning
+Port Checker
+SSL Checker
+Kontroll av DNS-propagering
+Crontab Generator
+CHMOD-kalkylator
+Visa alla verktyg
+Visa 775+ appar med ett klick
+Windows VPS
+Hyr VPS
+Hur snabb är hårddisken i din VPS? Våra mätningar och förbättringar
+Mer om VPS
+EUR
+Logga in
+Registrera dig
+Dashboard
+Spelserver
+FiveM
+Minecraft
+VPS
+Dedikerad server
+Hosting
+ZapX Pass
+Blogg
+234 artiklar
+Senaste artikeln
+·
+2026-12-11
+Minecraft-byggtävling: Vinn 500 € med din Frozen Base
+Community
+Feedback
+Färdplan
+Ändringslogg
+Registrera dig
+Logga in
+Dashboard
+Classic Panel
+Navigation
+VPS
+Alla områden
+Områdesöversikt
+Nivå upp
+Kom igång
+Äldre spelserver-/TeamSpeak-gränssnitt
+Diskcache
+Flytta hyrd VPS
+Flytta till ZapX
+Ballooning och RAM-användning
+Visa fler
+(
+9
+)
+Anpassade ISO-filer
+Installera egen ISO
+Installera Windows
+Felsökning
+Spel
+Linux
+Allmänt
+Felsökning
+Windows
+Allmänt
+Felsökning
+Startsida
+Hjälpcenter
+VPS
+VPS: förstå och åtgärda ballooning och hög RAM-användning
+ZAP-Hosting Hjälpcenter
+Innehåll
+VPS: förstå och åtgärda ballooning och hög RAM-användning
+Visar din VPS mindre RAM eller hög användning? Så känner du igen ballooning, hittar den största minnesanvändaren och åtgärdar hög RAM-användning.
+29 november 2026
+8
+min läsning
+359
+Visningar
+0
+till hjälp
+Ställ en fråga
+Inledning
+Ballooning
+är en teknik för
+dynamisk minneshantering
+i virtualiserade miljöer. Den gör det möjligt för hypervisorn att fördela det fysiska RAM-minnet flexibelt mellan olika virtuella maskiner (VM).
+Processen styrs av en
+ballongdrivrutin
+i den virtuella maskinen, som kommunicerar direkt med hypervisorn. Om värdservern är hårt belastad kan hypervisorn tillfälligt hämta tillbaka minne från VM:erna genom att blåsa upp ballongen i dessa VM:er, dock aldrig under ett fast minimivärde. När belastningen på värden minskar lämnas minnet tillbaka. Det spelar ingen roll om din VM själv behöver minnet just då; under tiden ser din VPS mindre minne än du har beställt.
+Här får du också veta varför din VPS visar mindre RAM eller rapporterar hög RAM-användning, hur du hittar orsaken och vad du kan göra åt det.
+Passande erbjudande
+Hyr VPS
+Med kupongen sparar du pengar på din VPS.
+från
+5,79 €
+/ månad
+Eller testa 3 dagar från 1,04 €
+Kupongkod
+ZAPXHELP50
+50 % rabatt på den första avtalsperioden
+Hyr VPS nu
+Fördelar med ballooning
+Ballooning optimerar inte bara minnesanvändningen på en enskild server, utan spelar också en avgörande roll för att skapa en balanserad och stabil miljö för alla kunder på värdsystemet. Genom att hantera minnet dynamiskt mellan alla virtuella maskiner kan värden reagera ännu effektivare på varierande arbetsbelastningar. Det hjälper till att förebygga flaskhalsar och säkerställer smidig drift även under perioder med hög belastning.
+Som kund får du direkt nytta av den här optimeringen för hela systemet. Ballooning bidrar till stabil prestanda, även när flera tjänster körs samtidigt.
+Det här arbetssättet ger en mer tillförlitlig infrastruktur där alla kunder får jämnare prestanda. Ballooning är en beprövad och rekommenderad standard för de allra flesta serverarbetsbelastningar. Det är bara meningsfullt att inaktivera funktionen om du kör mycket specialiserade program med kritiska minneskrav. Det gäller arbetsbelastningar som kräver exklusiv tilldelning av fysiskt minne utan dynamisk hantering, till exempel vissa realtidsdatabaser eller särskilda program med låg latens.
+Så känner du igen ballooning på din VPS
+När värden hämtar tillbaka minne visas det så här i operativsystemet på din VPS:
+Linux:
+free -h
+eller
+htop
+visar en total minnesmängd (
+total
+) som är mindre än den du har beställt, till exempel 3,4 GB i stället för 8 GB. Värdet kan ändras under dagen.
+Windows:
+Aktivitetshanteraren visar det beställda RAM-minnet under
+Prestanda
+>
+Minne
+, men med hög användning trots att inget program verkar använda så mycket. Windows räknar det återtagna minnet som ”I användning”. I Microsoft-verktyget RAMMap visas det som
+Driver Locked
+.
+Det betyder inte att din VPS är trasig eller att en främmande process körs på din server. Minnet har bara tillfälligt lämnats tillbaka till värden.
+Kontrollera hög RAM-användning steg för steg
+Kontrollera visningen i kontrollpanelen:
+Öppna din VPS i ZapX-kontrollpanelen. På fliken
+Översikt
+visar rutan
+RAM
+den aktuella användningen, beräknad utifrån det minne du har beställt. Under värdet står det varifrån uppgiften kommer:
+Enligt gästsystemet, utan cache:
+Värdet kommer direkt från ditt operativsystem och motsvarar det som
+free
+räknar som använt.
+Hypervisor-värde, inklusive cache:
+Ditt operativsystem tillhandahåller inga egna värden just nu. Värdet räknar även med mellanlagringen (cache) och är därför ofta betydligt högre än den faktiska användningen.
+Kontrollera historiken:
+På fliken
+Övervakning
+kan du se historiken för
+RAM-användning
+under en timme, en dag, en vecka eller en månad. Då ser du om användningen är konstant hög eller bara ökar vid vissa tidpunkter.
+Kontrollera användningen på servern:
+Linux:
+Anslut
+via SSH
+och kör
+free -h
+. Kolumnen
+available
+är viktigast. Värdet under
+buff/cache
+används som mellanlagring av Linux och frigörs direkt när ett program behöver minnet.
+Windows:
+Anslut
+via Remote Desktop
+, öppna Aktivitetshanteraren och sortera efter
+Minne
+på fliken
+Processer
+.
+Hitta den största minnesanvändaren:
+I Linux kan du sortera efter minnesanvändning i
+htop
+med
+Shift
++
+M
+. Alternativt visar
+ps aux --sort=-%mem | head
+de tio största minnesanvändarna.
+Kontrollera om program har kraschat på grund av fullt RAM (Linux):
+journalctl -k | grep -i -E "out of memory|killed process"
+visar om systemet har avslutat processer på grund av minnesbrist (OOM-killer).
+Jämför med ditt abonnemang:
+Om det totala minnet i systemet är mindre än det du har beställt hämtar värden just nu tillbaka minne med ballooning (se ovan). Om hela minnesmängden är tillgänglig men nästan allt ändå används, behöver ett program på din server så mycket RAM.
+Windows: RAM-rutan visar inte ett värde från Windows
+Windows rapporterar RAM-användningen via ballongenheten på din VPS och Windows-tjänsten
+Balloon Service
+. Om någon av dem saknas visar rutan
+RAM
+bara VM:ens användning på värdservern. Det värdet ligger ofta nära 100 % i Windows, eftersom Windows använder allt minne en gång när det startar. Du ser den faktiska användningen i Aktivitetshanteraren. Meddelandet under rutan visar vilket av följande fall som gäller.
+Omstart via instrumentpanelen väntar fortfarande
+På VPS:er som flyttats från det tidigare ZAP-Hosting-kundområdet till ZapX saknades ballongenheten. Vi har redan schemalagt att den ska läggas till. Den aktiveras vid nästa omstart via instrumentpanelen: Klicka på
+Starta om nu
+i meddelandet om omstart eller starta om din VPS med
+Starta om
+. Det räcker inte att starta om från Windows. Därefter visar rutan den faktiska RAM-användningen i Windows, förutsatt att Balloon Service körs (se nedan).
+Konfigurera Balloon Service i Windows
+Om ballongenheten finns men Windows ändå inte tillhandahåller några värden saknas ballongdrivrutinen eller tjänsten
+Balloon Service
+i Windows. Så här installerar du båda:
+Anslut
+via Remote Desktop
+till din VPS.
+Ladda ner de senaste VirtIO-gästverktygen:
+virtio-win-guest-tools.exe
+från den
+officiella nedladdningskatalogen
+.
+Kör filen och installera gästverktygen med standardalternativen. Då installeras även ballongdrivrutinen och QEMU Guest Agent på din server. Om Windows därefter ber dig att starta om gör du det.
+Öppna tjänstehanteringen (
+services.msc
+), leta upp tjänsten
+Balloon Service
+, ställ in starttypen på
+Automatisk
+och klicka på
+Starta
+.
+Efter ungefär en minut visas
+Enligt gästsystemet, utan cache
+under rutan
+RAM
+.
+Info
+Om rutan fortfarande inte visar något värde från Windows och inget meddelande anger att en omstart väntar har din VPS ingen ballongenhet. Du ser då fortfarande den faktiska användningen i Aktivitetshanteraren. Kontakta vår support om du behöver att värdet visas i instrumentpanelen.
+Passande erbjudande
+Hyr VPS
+Med kupongen sparar du pengar på din VPS.
+från
+5,79 €
+/ månad
+Eller testa 3 dagar från 1,04 €
+Kupongkod
+ZAPXHELP50
+50 % rabatt på den första avtalsperioden
+Hyr VPS nu
+Konfigurera ballooning
+Om ditt program behöver en fast och garanterad minnesmängd utan dynamiska justeringar kan du stänga av ballooning i ZapX-kontrollpanelen på fliken
+Inställningar
+, under
+Systeminformation
+, med reglaget
+Memory Ballooning
+. Efter en kort säkerhetskontroll börjar ändringen vanligtvis gälla direkt: din VPS får då en fast tilldelning av det minne du har beställt. Om ändringen inte kan tillämpas medan servern körs visas ett meddelande i kontrollpanelen. I så fall börjar den gälla efter nästa omstart av din VPS via kontrollpanelen.
+För vanlig serverdrift rekommenderar vi dock starkt att du låter ballooning vara aktiverat. Det hjälper servern att förbli stabil och responsiv, samtidigt som det bidrar till en effektiv och rättvis resursfördelning i hela värdsystemet.
+Info
+:
+Är reglaget för Memory Ballooning nedtonat?
+Om reglaget för
+Memory Ballooning
+är nedtonat på fliken
+Inställningar
+stöder den OS-mall som för närvarande är installerad på din VPS inte ballooning. Det gäller till exempel vissa Windows-mallar. En ominstallation med en annan mall som stöder ballooning kan lösa problemet. Kontakta vår support om du är osäker.
+Fler lösningar vid hög RAM-användning
+Begränsa program
+Många program använder så mycket minne som du tillåter. Ange därför gränsvärden:
+Java-program (till exempel Minecraft-servrar):
+Ställ in
+-Xmx
+så att minst 1–2 GB blir över till operativsystemet.
+Databaser:
+Anpassa värdet för
+innodb_buffer_pool_size
+i MySQL och MariaDB efter mängden minne.
+Docker:
+Begränsa containrar med
+--memory
+respektive
+mem_limit
+.
+Om ett program använder allt mer minne under flera timmar kan det bero på en minnesläcka. En omstart av tjänsten kan hjälpa tillfälligt, men på lång sikt krävs en uppdatering eller en annan konfiguration av programmet.
+Skapa swap (Linux)
+En swap-fil kan hantera tillfälliga belastningstoppar så att systemet inte avslutar processer direkt:
+bash
+Kopiera kod
+fallocate -l 2G /swapfile
+chmod
+600 /swapfile
+mkswap /swapfile
+swapon /swapfile
+echo
+'/swapfile none swap sw 0 0'
+>> /etc/fstab
+Varning
+Swap lagras på disken och är betydligt långsammare än riktigt arbetsminne. Om din server använder swap hela tiden behöver du mer RAM.
+Ställ in en varning vid hög användning
+ZapX kan meddela dig när din VPS använder nästan allt arbetsminne under en längre tid. Händelsen
+Hög RAM-användning
+utlöses när den genomsnittliga användningen är minst 90 % under tio minuter. Du kan ställa in den i kontoinställningarna under
+Aviseringar
+>
+Webhook-aviseringar
+via
+Lägg till kanal
+(Discord, Slack, Telegram eller webhook).
+Info
+Varningen fungerar bara när rutan
+RAM
+visar värdet
+Enligt gästsystemet
+.
+Beställ mer arbetsminne
+Om du ständigt behöver mer RAM kan du uppgradera din VPS på fliken
+Hantera abonnemang
+via
+Uppgradering
+. Starta sedan om din VPS från kontrollpanelen så att den nya minnesmängden börjar gälla (meddelandet
+Omstart krävs
+, knappen
+Starta om nu
+). Läs mer i
+VPS: uppgradering, nedgradering, förlängning och uppsägning
+.
+Tips
+Med
+Scale with Me
+på fliken
+Hantera abonnemang
+anpassar ZapX automatiskt resurserna på din VPS efter den typiska användningen under den senaste timmen. Funktionen är inaktiverad som standard.
+Är det inte RAM-minnet utan CPU:n eller disken som ligger på max hittar du hjälp i
+VPS-prestanda: åtgärda hög CPU-belastning och lagg
+.
+Felsökning
+RAM saknas trots att ballooning är avstängt
+Om systemet fortfarande visar mindre minne än du har beställt efter att du stängt av ballooning, har ändringen bara schemalagts medan servern körs. Starta om din VPS med
+Starta om
+i kontrollpanelen. Det räcker inte att starta om från operativsystemet.
+Kontrollpanelen visar nästan 100 %, men mycket minne är ledigt på servern
+Om meddelandet
+Hypervisor-värde, inklusive cache
+visas under rutan
+RAM
+tillhandahåller ditt operativsystem inga egna värden. Värdet som visas innehåller då buffertminne och säger inte mycket om den faktiska användningen. I Windows händer det så länge ballongenheten eller tjänsten
+Balloon Service
+saknas. Läs avsnittet om Windows ovan för att se hur du åtgärdar det. Tills dess ser du den faktiska användningen i Aktivitetshanteraren. I Linux kontrollerar du kortet
+Systemanslutning
+i översikten: Om QEMU Guest Agent körs (
+systemctl status qemu-guest-agent
+) visar rutan åter värden från gästsystemet.
+Min VPS svarar inte längre eftersom RAM-minnet är fullt
+Öppna fliken
+Konsol
+i kontrollpanelen och avsluta processen som använder minnet. Om servern inte svarar alls startar du om den med
+Starta om
+i kontrollpanelen. Kontrollera sedan med stegen ovan vilket program som använder minnet.
+Avslutning
+Nu vet du hur
+ballooning
+fördelar arbetsminnet, hur du känner igen det på din VPS och hur du kontrollerar och åtgärdar hög RAM-användning. Om du har fler frågor hjälper vårt supportteam dig gärna varje dag! 🙂
+Passande erbjudande
+Hyr VPS
+Med kupongen sparar du pengar på din VPS.
+från
+5,79 €
+/ månad
+Eller testa 3 dagar från 1,04 €
+Kupongkod
+ZAPXHELP50
+50 % rabatt på den första avtalsperioden
+Hyr VPS nu
+Gratisverktyg
+Relaterade verktyg för servrar och utvecklare
+Visa alla
+Hälsokontroll för VPS och dedikerade servrar
+Kontrollera din egen server utifrån med ett klick: tillgänglighet, viktiga portar, SSL-certifikat, svartlistor och omvänd DNS visas med trafikljusindikatorer och konkreta åtgärdsförslag.
+SSH-nyckelgenerator
+Skapa ett Ed25519- eller RSA-nyckelpar direkt i webbläsaren, med valfri lösenfras – den privata nyckeln lämnar aldrig din dator.
+Välkända portar och brandväggskommandon
+Ange en port eller tjänst, ta reda på vad den används till och kopiera färdiga brandväggskommandon för ufw, iptables, nftables, firewalld och Windows. Med komplett IANA-portlista och portkontroll.
+RAID-kalkylator
+Beräkna användbar kapacitet, overhead och feltolerans för RAID 0, 1, 5, 6, 10, 50, 60 och JBOD, inklusive reservdiskar och varningar om ogiltiga diskkombinationer.
+Drifttids- och SLA-kalkylator
+Omvandla tillgänglighet i procent till tillåten avbrottstid per dag, vecka, månad, kvartal och år, eller beräkna drifttid utifrån en uppmätt avbrottstid, för SLA-nivåer från 99 % till 99,999 %.
+Lösenordsgenerator
+Skapa starka, slumpmässiga lösenord direkt i webbläsaren – inget sparas eller överförs.
+FAQ
+Vanliga
+frågor
+Vad är ballooning?
+En teknik för dynamisk minneshantering i virtualiserade miljöer. Den gör det möjligt för hypervisorn att fördela fysiskt RAM flexibelt mellan VM:er.
+Varför visar min VPS mindre RAM än jag har beställt?
+Om värdservern är hårt belastad hämtar den tillfälligt tillbaka minne med ballooning. I Linux visas då en mindre total minnesmängd, och i Windows visas hög användning. När belastningen på värden minskar får din VPS tillbaka minnet. Om du alltid behöver hela RAM-mängden stänger du av ballooning på fliken Inställningar.
+Stängs min VPS av automatiskt när RAM-minnet är fullt?
+Nej. ZapX stoppar eller låser inte din VPS på grund av hög RAM-användning. Om minnet tar slut avslutar operativsystemet självt vissa processer. I Linux görs det av OOM-killer. Det kan innebära att en tjänst plötsligt slutar fungera.
+Varför visar kontrollpanelen högre RAM-användning än servern?
+Om det står ”Hypervisorvärde, inklusive cache” under rutan RAM tillhandahåller operativsystemet inga egna värden, och mellanlagringen räknas med. När QEMU Guest Agent körs visar rutan i stället värdet enligt gästsystemet, utan cache.
+Bör jag inaktivera ballooning?
+Vanligtvis inte. Ballooning är en beprövad standard för de flesta serverarbetsbelastningar. Stäng bara av funktionen om ditt program alltid behöver hela den beställda minnesmängden.
+Var konfigurerar jag ballooning?
+I ZapX-kontrollpanelen på fliken Inställningar, under Systeminformation, med reglaget Memory Ballooning.
+Visa fler
+(
+3
+)
+Feedback
+Var den här artikeln till hjälp?
+Din feedback hjälper oss att prioritera och förbättra innehåll.
+0 av 1 tyckte att den här artikeln var hjälpsam.
+Ja
+Nej
+Personlig hjälp
+Räcker inte guiden till?
+Vår ZAP-Hosting-support känner till din produkt – beskriv kort ditt ärende så hjälper vi dig personligen.
+Zappy känner till den här guiden och svarar dig direkt i chatten.
+Fråga om den här guiden
+Välj tema …
+Logga in och kontakta supporten
+Innehållsförteckning
+Inledning
+Fördelar med ballooning
+Så känner du igen ballooning på din VPS
+Kontrollera hög RAM-användning steg för steg
+Windows: RAM-rutan visar inte ett värde från Windows
+Omstart via instrumentpanelen väntar fortfarande
+Konfigurera Balloon Service i Windows
+Konfigurera ballooning
+Fler lösningar vid hög RAM-användning
+Begränsa program
+Skapa swap (Linux)
+Ställ in en varning vid hög användning
+Beställ mer arbetsminne
+Felsökning
+Avslutning
+Passande erbjudande
+Hyr VPS
+Med kupongen sparar du pengar på din VPS.
+från
+5,79 €
+/ månad
+Eller testa 3 dagar från 1,04 €
+Kupongkod
+ZAPXHELP50
+50 % rabatt på den första avtalsperioden
+Hyr VPS nu
+Kopiera för AI
+Serverhosting från 2,49 € / månad, online direkt, DDoS-skydd ingår.
+©
+2026
+ZAP-Hosting GmbH
+Föredragen källa hos Google
+Spelserver
+Hyr spelserver
+FiveM-server
+Minecraft Server
+ARK Server
+Palworld-server
+Valheim-server
+Project Zomboid-server
+Server och hosting
+Hyr VPS
+Dedikerad server
+TeamSpeak-server
+Discord Bot Hosting
+Lifetime-servrar
+Betala med Bitcoin
+Webbhotell
+Databasserver
+Docker-hosting
+Lagringsserver
+ZAPX
+ZapX-panelen
+ZapX Pass
+Black Friday
+ZapX AI Agent
+ZapX Maker
+Verktyg
+Självhostade appar
+Minecraft-modpack
+Serverlistor
+Utvecklar-API
+MCP-server
+Hantera servrar med AI
+Gratisverktyg
+Utvecklarverktyg
+Nätverk och övervakning
+Kalkylatorer och omvandlare
+Bild och design
+Spelverktyg
+Discord-verktyg
+PC och kringutrustning
+Text och tecken
+Serververktyg
+Team och organisation
+Steam-verktyg
+QR- och streckkoder
+Resurser
+Hjälpcenter
+Status
+Blogg
+Community
+Lämna feedback
+Färdplan
+Ändringslogg
+ZAP-Hosting
+Om oss
+Omdömen
+Jobb
+Hostingjämförelse
+ZapX-partner
+Företagspartnerskap
+Affiliateprogram
+Våra partner
+Communitypartner
+Varumärkesprofil
+Tillgängliga betalningsmetoder beror på land och valuta.
+Impressum
+Dataskydd
+Allmänna villkor
+Säkerhet
+AI Grounding Page
+Cookieinställningar
+Vilka 🍪 cookies får vi använda?
+För analys, personalisering och externt innehåll, delvis med överföring till tredjeländer. Välj per kategori i
+Cookieinställningar
+.
+·
+Dataskydd
+·
+Impressum
+Vi använder cookies för analys, personalisering och externt innehåll, delvis även med överföring till tredjeländer. Läs mer och välj per kategori i
+Cookieinställningar
+.
+·
+Dataskydd
+·
+Impressum
+Endast nödvändiga
+Acceptera alla

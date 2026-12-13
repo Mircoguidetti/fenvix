@@ -1,0 +1,223 @@
+URL: https://forum.proxmox.com/threads/advice-for-memory-optimisation-overcommit.108225/
+Scaricata: 2026-12-13 21:07 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Advice for memory optimisation / overcommit | Proxmox Support Forum
+Home
+Forums
+New posts
+What's new
+Featured content
+New posts
+Latest activity
+Members
+Current visitors
+New profile posts
+Log in
+Register
+What's new
+New posts
+Menu
+Install the app
+Install
+Advice for memory optimisation / overcommit
+Thread starter
+Joe Botha
+Start date
+Apr 17, 2022
+Tags
+cost
+memory
+optane
+overcommit
+Home
+Forums
+Proxmox Virtual Environment
+Proxmox VE: Installation and configuration
+You are using an out of date browser. It  may not display this or other websites correctly.
+You should upgrade or use an
+alternative browser
+.
+Joe Botha
+Active Member
+Proxmox Subscriber
+Apr 11, 2019
+30
+1
+48
+Cape Town
+www.atomicaccess.co.za
+Apr 17, 2022
+#1
+Hi
+I imagine some VPS hosting companies have ways to sell more memory than their servers actually have. How do they do this? Any advice for making the most of your server memory?
+A few ideas so far:
+* Use containers rather than VMs - pretty obvious
+* Make sure KSM (Kernel Samepage Merging) is enabled, and try run the same OS in the VMs / containers
+* Give each VM some swap space on a fast disk
+* In the case of container hosting, give the hostOS swap space on a fast disk
+* Use Intel Optane pmem dimms - probably expensive and only really available in their Scalable Xeon range of CPUs
+* Install an Optane SSD for swap space, something like the P5800X / PCIe4 (almost 8GB/s read speeds)
+Anybody using some of these ideas or have better solutions? Any guidelines to follow or can you point me at things to read?
+I'm thinking a server with 128G RAM and Optane SSD with KSM enabled could maybe run 100 x 2GB containers.
+Do you know of any extreme cases of VMs or containers per host?
+Dunuin
+Distinguished Member
+Jun 30, 2020
+14,792
+4,883
+290
+Germany
+Apr 17, 2022
+#2
+Joe Botha said:
+* Make sure KSM (Kernel Samepage Merging) is enabled, and try run the same OS in the VMs / containers
+Click to expand...
+Keep in mind that you should disable KSM if you can't trust the software running in the guests. KSM makes it easier to read RAM of other guests.
+See discussion here:
+https://forum.proxmox.com/threads/ksm-sharing-security-implications.104261/
+M
+mvs
+Member
+Proxmox Subscriber
+Mar 25, 2022
+81
+23
+13
+Apr 17, 2022
+#3
+Joe Botha said:
+I'm thinking a server with 128G RAM and Optane SSD with KSM enabled could maybe run 100 x 2GB containers.
+Click to expand...
+Optane DC SSDs are quite expensive. I doubt that you get any cost savings by using this approach.
+Additional 128GB DDR4 Reg. ECC RAM would cost just around $600 - $800.
+Last edited:
+Apr 17, 2022
+LnxBil
+Distinguished Member
+Feb 21, 2015
+10,598
+2,768
+303
+Saarland, Germany
+Apr 19, 2022
+#4
+AFAIK KSM does not work with LX(C) containers or even normal linux processes due to not using memory that has the
+MADV_MERGEABLE
+flag, so you're limite to KVM/QEMU VMs, which does set this flag for alle memory allocated to the guest.
+H
+hvisage
+Renowned Member
+May 21, 2013
+315
+36
+93
+Aug 19, 2022
+#5
+Joe Botha said:
+I imagine some VPS hosting companies have ways to sell more memory than their servers actually have. How do they do this?
+Click to expand...
+The same way as ISPs oversell bandwidth by playing a numbers game
+ie. expecting that, on average, users will not use more than 50% of RAM, thus 100 x 2G VPS's expecting to not use more than 100*2*0.5GB of RAM.
+Some even enforce (inside VMs)
+echo 3 > /proc/sys/vm/drop_caches
+and others have (slow) swap with higher swappiness.
+Ditto for CPU usage, where some even have clauses about not running crypto mining etc.
+H
+harmonyp
+Member
+Nov 26, 2020
+196
+5
+23
+48
+Apr 21, 2023
+#6
+Any progress on this? Is there a equivalent for AMD (intel Optane)
+P
+pringlestuffs
+Member
+Apr 7, 2022
+18
+9
+23
+Oct 16, 2023
+#7
+harmonyp said:
+Any progress on this? Is there a equivalent for AMD (intel Optane)
+Click to expand...
+I imagine you're talking about actual server hardware as opposed to consumer hardware, but FWIW I'm running Proxmox on an AMD 5750GE mini desktop PC with an Optane NVMe stick in it that serves as swap for the host and guests. Works great, I'm happy with it.
+Edit: I also use Optane in NVMe form factor on a couple other Proxmox installs on Intel-based consumer PCs, and in those cases I'm using it via 'lvmcache' as cache for the LVM thin pool where guest disks live, since that pool is on slower storage. Again, works quite well, though I haven't done rigorous testing.
+I've seen some things about how Intel CPUs with built-in support were required for some types of Optane devices, but this doesn't seem to apply to all Optane products.
+Get them now, new old stock is selling out and once it's gone it's gone.
+Last edited:
+Oct 16, 2023
+LnxBil
+Distinguished Member
+Feb 21, 2015
+10,598
+2,768
+303
+Saarland, Germany
+Oct 16, 2023
+#8
+pringlestuffs said:
+I've seen some things about how Intel CPUs with built-in support were required for some types of Optane devices, but this doesn't seem to apply to all Optane products.
+Click to expand...
+AFAIK, this was also only for Windows-based operating system in which the optane and the local harddisk was "merged" into one disk. We used it a lot back in the days for speeding up harddisk/optane combinations, yet this technology did not work properly with full-ssd systems.
+You must log in or register to reply here.
+Share:
+Bluesky
+LinkedIn
+Reddit
+Email
+Share
+Link
+Home
+Forums
+Proxmox Virtual Environment
+Proxmox VE: Installation and configuration
+About
+The Proxmox community has been around for many years and offers help and support for
+Proxmox VE, Proxmox Backup Server, Proxmox Datacenter Manager, and Proxmox Mail Gateway.
+We think our community is one of the best thanks to people like you!
+Quick Navigation
+Home
+Get Subscription
+Wiki
+Downloads
+Proxmox Customer Portal
+About
+Get your subscription!
+The Proxmox team works very hard to make sure you are running the best software and getting stable updates and security enhancements, as well as quick enterprise support. Tens of thousands of happy customers have a Proxmox subscription. Get yours easily in our online shop.
+Buy now!
+Cookies
+Proxmox Support Forum - Light Mode
+Contact us
+Terms and rules
+Privacy policy
+Help
+Home
+RSS
+Community platform by XenForo
+®
+© 2010-2026 XenForo Ltd.
+Top
+Bottom
+Back
+We value your privacy
+We use essential
+cookies
+to make this site work, and optional cookies to enhance your experience.
+See further information and configure your preferences
+Accept all cookies
+Reject optional cookies
+Essential cookies
+These cookies are required to enable core functionality such as security, network management, and accessibility. You may not reject these.
+Optional cookies
+We deliver enhanced functionality for your browsing experience by setting these cookies. If you reject them, enhanced functionality will be unavailable.
+Third-party cookies
+Cookies set by third parties may be required to power functionality in conjunction with our captcha service provider for security and anti-spam purposes.
+Detailed cookie usage
+Privacy policy
+Save cookie preferences

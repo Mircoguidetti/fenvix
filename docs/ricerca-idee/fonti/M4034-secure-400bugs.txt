@@ -1,0 +1,253 @@
+URL: https://www.secure.com/news/linux-just-fixed-400-bugs-in-a-day-now-comes-the-hard-part
+Scaricata: 2026-12-13 21:08 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Linux Patches 400 Kernel Flaws in a Single Day
+Skip to content
+Blog
+PHP2Shell Exploitation: How Secure.com Can Protect You
+Read more
+Events
+Secure.com at Black Hat USA 2026
+Press
+Forbes: Microsoft Edge and the password problem — our CEO on visibility and accountability
+Read more
+Podcast
+Listen to our CEO on the Heavy Strategy Podcast — Now Streaming
+Listen now
+Solutions
+By Company Size
+Enterprise
+A portfolio of Digital Security Teammates
+Mid-Market
+Scale without scaling headcount
+Startup
+Foundational security from day one
+By Role
+CISO
+Reduce risk, prove security ROI
+CTO
+Ship faster while staying secure
+By Engagement
+Managed Service
+vCISO, SecOps and exposure management, run for you
+By Teammate
+SOC Teammate
+24/7 detection and response
+Red Teammate
+Governed offense, proof over theory
+AppSec Teammate
+Shift-left security in the SDLC
+Cloud Security Teammate
+Cloud, network and endpoint coverage
+Mid-Market Tiers
+Essential
+Core coverage to get started fast
+Advanced
+Deeper automation across functions
+Strategic
+(Coming Soon)
+A teammate for every security function
+Explore Enterprise
+Product
+Product Overview
+Unified platform across security functions
+Integrations
+Connect your existing security stack
+Plug into your existing stack
+See Integrations
+Case Studies
+Ad-Fraud Protection Platform
+Uncovered an exposed fraud detection model.
+Mid-Market SaaS
+From Two Analysts to 24/7 Coverage
+Vyro.ai × Secure.com
+From Rapid Growth to Continuous, Automated Security
+Digital Asset Firm
+Severing the attack chain within two days
+From Security Debt to Clarity
+127 attack paths surfaced, zero guesswork
+E-commerce
+Unified security across M365 and AWS
+Vyro.ai scales security with Secure.com
+Read the Story
+Resources
+Library
+Blog
+Insights & analysis
+Whitepapers
+Deep technical reports
+Glossary
+Security terms A–Z
+Featured Articles
+Designing Security Workflows Humans Don’t Hate
+How to Pass SOC 2 Without Weeks of Evidence Collection
+Give Every L1 Analyst the Instincts of a Senior Threat Hunter
+21 Holes in 3 Production Stacks
+Get the Report
+Company
+About Us
+Our mission, team and story
+Newsroom
+Press & announcements
+Building the future of security teams
+Learn More
+Interactive Demo
+Login
+Achieve Security Outcomes
+Solutions
+By Company Size
+Enterprise
+A portfolio of Digital Security Teammates mapped to real security functions
+Mid-Market
+Scale security operations without scaling headcount
+Essential
+Advanced
+Strategic (Coming Soon)
+Startup
+Foundational security from day one, without complexity
+By Teammate
+SOC Teammate
+Red Teammate
+AppSec Teammate
+Cloud Security Teammate
+By Role
+CISO
+Reduce risk, stay audit-ready and prove security ROI
+CTO
+Ship faster while staying secure and compliant
+By Engagement
+Managed Service
+vCISO, SecOps and exposure management, run for you
+Product
+Product Overview
+Integrations
+Case Studies
+Ad-Fraud Protection Platform
+Uncovered an exposed fraud detection model.
+Mid-Market SaaS
+From Two Analysts to 24/7 Coverage
+Vyro.ai × Secure.com
+From Rapid Growth to Continuous, Automated Security
+Digital Asset Firm
+Severing the attack chain within two days
+From Security Debt to Clarity
+127 attack paths surfaced, zero guesswork
+E-commerce
+Unified security across M365 and AWS
+Resources
+Blog
+Whitepaper
+Glossary
+Company
+About Us
+Newsroom
+Interactive Demo
+Login
+Achieve Security Outcomes
+Home
+/
+News
+/
+Linux Just Fixed 400 Bugs in a Day. Now Comes the Hard Part.
+Published: July 21, 2026
+4 min read
+Linux Just Fixed 400 Bugs in a Day. Now Comes the Hard Part.
+Linux fixed 400 plus kernel vulnerabilities in 24 hours with AI assisted detection. Here's what happened and how admins should handle it.
+By Secure.com
+Summary
+Dateline: July 21, 2026
+When AI Finds Faster Than Humans Can Fix
+Picture opening your inbox to 400 security advisories at once. That is roughly what Linux administrators woke up to this week. Over a two day stretch, the Linux kernel project pushed fixes for more than 400 vulnerabilities. The bugs touched almost everything, from Wi-Fi and Bluetooth to filesystems and virtualization. AI helped spot many of them. Now the flood is somebody else’s problem to clean up.
+What Happened?
+On July 19 and 20, 2026, the Linux CVE archive filled with fixes. More than 400 flaws, all landing inside about 24 hours.
+The list reads like a tour of the kernel. XFS and Btrfs filesystems. Netfilter and TCP networking. Bluetooth, KVM virtualization, NVMe storage, Wi-Fi, and a stack of network drivers. Most of the bugs fall into a few familiar buckets: use after free, out of bounds access, race conditions, and null pointer errors. A few stand out. One TCP flaw could let an attacker predict sequence numbers. Another sits in the Qualcomm RMNET driver that ships on countless mobile devices.
+Here is the thread tying it together. A lot of these flaws surfaced with help from AI assisted code analysis. These tools can chew through years of commit history, spot risky memory patterns, and flag code paths a human reviewer would need weeks to reach. One recent case involved a use after free bug that had been sitting in the kernel since 2011.
+But finding is not fixing. Maintainers still had to confirm each report, write a safe patch, and backport it across supported branches. The AI points. People still do the careful work.
+What’s the Impact?
+Not every one of these 400 flaws is a five alarm fire. Many need very specific conditions to trigger: certain hardware, a logged in local user, or a particular module loaded. Plenty are stability defects more than open doors.
+The real pain is the volume. When 400 CVEs drop in a day, patch teams drown. The urgent fixes hide inside the noise. And bug classes like use after free and out of bounds writes can turn into privilege escalation or denial of service when an attacker controls the right execution path. Miss the wrong one and a low priority defect becomes a way in.
+There is a second wrinkle for anyone running custom kernels. A version number alone does not prove you are safe. You have to confirm the upstream fix was actually backported into your build.
+How to Avoid This
+Run uname -r to check your current kernel version.
+Compare it against the fixed version for your branch. If yours is equal or higher, you are covered for this wave.
+Update to the latest stable release for your branch rather than chasing individual CVE numbers.
+Patch reachable systems first. Anything exposing Bluetooth, SMB, Wi-Fi, containers, or virtualization should move to the front of the line.
+Lean on your distribution advisories. Red Hat, Ubuntu, Amazon Linux, and others map these CVEs to their own package versions, which cuts the guesswork.
+For custom or embedded kernels, confirm the upstream commits made it into your downstream patches before you call it done.
+When 400 Alerts Land at Once, Which One Do You Fix First?
+A day like this exposes the real bottleneck. Finding flaws is getting faster. Sorting and fixing them has not kept pace. That gap is where risk lives.
+Secure.com helps teams work through the pile without losing the urgent items in the noise.
+Its Infrastructure Security Teammate keeps a live picture of which assets run affected kernels, so nothing exposed slips off the radar.
+It ranks fixes by real risk, pointing your team at the reachable, exploitable flaws first instead of the stability bugs.
+It watches for backport gaps on custom builds, where a version number can lie about what is actually patched.
+It tracks remediation to closure, so a 400 CVE flood becomes a worklist your team can clear, not a wall they stare at.
+Table of Contents
+When AI Finds Faster Than Humans Can Fix
+What Happened?
+What’s the Impact?
+How to Avoid This
+When 400 Alerts Land at Once, Which One Do You Fix First?
+Share this Article
+Other News
+GitLab AI Context Block: Who Gets to Instruct Your AI Assistants?
+Published: December 12, 2026
+GitLab AI Context Block: Who Gets to Instruct Your AI Assistants?
+The GitLab AI context block put hidden text for AI assistants on ticket pages for five months. Two GitLab records...
+Read More
+→
+F5 BIG-IP APM Vulnerability: Attackers Are Using the Front Door Again
+Published: December 10, 2026
+F5 BIG-IP APM Vulnerability: Attackers Are Using the Front Door Again
+The F5 BIG-IP APM vulnerability lets attackers run code with no login, and CISA wants evidence saved before the patch...
+Read More
+→
+RBNZ Website Offline as Reserve Bank of New Zealand Fixes Recently Identified Vulnerabilities
+Published: December 11, 2026
+RBNZ Website Offline as Reserve Bank of New Zealand Fixes Recently Identified Vulnerabilities
+The RBNZ website went offline on December 11, 2026, while the central bank fixed newly found flaws. Payment and settlement...
+Read More
+→
+Start a Pentest
+Achieve Security Outcomes
+Address
+Corporation Trust Center, 1209 Orange Street,
+Wilmington, Delaware 19801, USA
+© 2026
+Product
+Product Overview
+Free trial
+Free Exposure Scan
+Integrations
+Company
+About Us
+Newsroom
+Partner Program
+Affiliates
+Community
+Resources
+Blog
+Whitepapers
+Glossary
+Help
+support@secure.com
+System Status
+Trust Center
+Privacy Policy
+Information Security Policy
+Legal & Compliance
+↑
+Try Secure.com — Live
+Experience the platform inside a fully interactive demo environment.
+Explore Secure.com hands-on.
+No slides. No sales calls. Just the product.
+Enter your details below for instant access.
+Yes, I consent to receive email updates about Secure.com products, services, and offers.
+I understand that I can unsubscribe at any time. By submitting your information, you agree
+to the terms outlined in our
+privacy policy
+.
+Get Instant Access
+You're all set!
+Check your email for the link to the interactive demo.
+Close

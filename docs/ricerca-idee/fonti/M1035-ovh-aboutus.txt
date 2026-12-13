@@ -1,0 +1,1404 @@
+URL: https://www.ovhcloud.com/fr-ca/about-us/
+Scaricata: 2026-12-13 21:09 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+À propos | OVHcloud Canada
+Ouvrir le menu
+OVHcloud
+Messagerie web
+Notifications
+Retourner au menu
+No pending order
+No pending ticket
+Mon compte client
+Contact commercial
+Soutien
+Canada (fr) [$]
+Retourner au menu
+Pays
+Devise
+Sélectionner
+<div class="odss-dropdown__content"></div>
+Site web (langue)
+Sélectionner
+<div class="odss-dropdown__content"></div>
+Accéder au site
+Ouvrir le menu de connexion
+Bienvenue chez OVHcloud.
+Connectez-vous pour commander, gérer vos produits et solutions et suivre vos commandes.
+Mon compte client
+Messagerie web
+AI Summit
+(
+Open in new tab
+)
+Public Cloud
+Private Cloud
+Serveurs dédiés & VPS
+Domaine Hébergement E-mail
+À propos
+DevOps Cloud Native, créez vos applications fiables et scalables
+Infrastructure & réseau
+Compute
+Instances dédiées, Discovery et GPU
+Serverless
+(
+Open in new tab
+)
+Executez du code en vous libérant de gestion infrastructure
+Containers
+Managed Kubernetes, Registry et Rancher
+Storage
+Stockage Objet compatible S3, Stockage Bloc, Stockage Fichier
+Network
+Connectivité privée et publique (Répartiteur de charge, IPs, Gateway…)
+Data & IA
+Databases
+Les moteurs relationnels et non relationnels les plus populaires du marché - en managé
+Analytics
+Ingestion, processing et visualisation de données
+AI
+Toute la stack IA, du GPU à l'agent
+Quantum
+Emulateurs et QPU pour la simulation et l'exécution d'algorithmes quantiques
+Gouvernance
+Opérations
+Surveillance et pilotage de vos ressources
+Sécurité et Identité
+Gestion des identités, droits et secrets (IAM, E2EE, KMS, Secret Manager, HSM)
+Outils Développeurs
+Terraform, CLI, Cloud Shell, SDK, SHAI (Agent IA), serveurs MCP...
+Modes de déploiement
+SNC Cloud Platform
+L'expérience Cloud Native qualifiée SecNumCloud
+Solution OPCP
+Une solution complète pour déployer votre cloud chez vous
+Tarifs
+Régions
+Documentation
+Roadmap & Changelog
+Performance, contrôle et conformité pour applications critiques
+HOSTED PRIVATE CLOUD
+VMware on OVHcloud
+VMware managé sur hôtes dédiés ou partagés
+Nutanix on OVHcloud
+Le cloud privé HCI sur hôtes dédiés
+SAP HANA on Private Cloud
+SAP HANA optimisé, sécurité renforcée, sur infrastructure cloud de confiance
+SECNUMCLOUD
+Les offres qualifiées SecNumCloud
+Le plus haut niveau de confiance pour vos environnements cloud
+Bare Metal Pod
+La sécurité d'un environnement isolé et qualifié SecNumCloud
+Managed VMware vSphere qualifié SNC
+Vos workloads VMware et SAP en zone de confiance qualifiée par l'ANSSI
+SNC Cloud Platform
+L'expérience Cloud Native qualifiée SecNumCloud
+ON-PREM CLOUD PLATFORM
+Solution OPCP
+Une solution complète pour déployer votre cloud chez vous
+Infra as a service
+Le coeur d'infrastructure pour déployer et opérer votre propre cloud physique
+Platform as a Service
+Environnements cloud-native et leurs services prêts à l'emploi
+Cloud ready
+Landing Zone pour déployer et gérer vos charges de travail
+FONDATIONS PRIVATE CLOUD
+Network
+Connectivité d'entreprise sécurisée et performante
+Stockage & Back-up
+Sauvegardes & continuité d'activité
+Sécurité & Identité
+IAM, KMS, Secrets, Logs, Metrics, Traces
+Opérations
+Surveillance et pilotage de vos ressources
+Guides et documentation
+Conformité et certifications
+Roadmap & Changelog
+Puissance dédiée brute pour un contrôle total au meilleur prix
+SERVEURS DEDIES & VPS
+Serveurs dédiés
+Tous les niveaux de performance. Disponibles en quelques minutes
+VPS
+L’équilibre entre performance, flexibilité et coût maîtrisé
+Distributions & Licences
+Déployez vos images sur l'instance de votre choix
+FONDATIONS BAREMETAL
+Network
+Connectivité d’entreprise sécurisée et performante
+Stockage & backup
+Sauvegardes et continuité d’activité
+Securité et identité
+Gardez le contrôle sur vos environnements
+Opérations
+Surveillance et pilotage de vos ressources
+Accélérez vos sites et apps
+WordPress
+Drupal
+Prestashop
+Magento
+La base idéale pour vos VM
+Proxmox
+KVM
+VMware ESXi
+Microsoft Hyper-V
+Vos données, sans ralentissement
+ClickHouse
+PostgreSQL
+Cassandra
+Hbase
+InfluxDB
+La puissance pour vos workloads critiques
+GROMACS
+NAMD
+L'INFRASTRUCTURE POUR LES TECHNOLOGIES BLOCKCHAIN
+Validator Nodes
+RPC Nodes
+Archive Nodes
+Tarifs
+Guides et documentation
+Roadmap & Changelog
+Toute votre présence en ligne, en un seul endroit
+HÉBERGEMENTS WEB
+Eco : Pour des prix accessibles
+Tous les services de base pour des sites web à moindre coût
+Business : Pour les professionnels
+Puissance et flexibilité pour les sites web au cœur de votre activité
+Agencies : Pour les agences web
+Gérez efficacement tous vos sites depuis une seule plateforme
+Comparer nos hébergements web
+Choisissez la solution la mieux adaptée à vos besoins
+Managed Hosting for WordPress
+Réduisez le temps de gestion de tous vos sites WordPress
+Vidéo
+Diffusez vos vidéos sans ralentir vos sites web
+DOMAINES ET EMAILS
+Nom de domaine
+Affirmez et protégez votre identité, avec le leader du marché
+Microsoft Exchange
+Le standard du marché, hébergé en France
+NOUVEAUX USAGES
+Website Builder
+Décrivez votre activité et laissez l'IA créer en quelques minutes un site web adapté à vos besoins.
+Receptionist
+Répond à tous vos appels, 24h/24 et 7j/7, et les transforme en actions.
+Conference Call Transcription
+Vos conférences téléphoniques, transcrites et résumées.
+Guides et documentation
+Roadmap & Changelog
+Qui sommes nous ?
+Nos valeurs, notre histoire, notre mission.
+Infrastructure mondiale
+Nos régions, nos datacenters, notre backbone.
+Réussite de nos clients
+Choix d’architecture, réduction de coûts. Laissez-vous inspirer !
+Souveraineté
+Notre ADN pour protéger vos données.
+Actualités
+Nouveautés produits, évènements, webinars.
+Impact Tracker Environnemental
+Découvrez l'impact environnemental de vos services cloud
+Cloud durable
+Pionnier du watercooling, engagé pour réduire nos émissions.
+Sécurité juridique et confidentialité
+Principaux textes de protection des données applicables hors-UE.
+Home
+Compute
+Containers
+Storage
+Network
+Databases
+Analytics
+AI
+Quantum
+Sécurité
+Opérations
+Développeurs
+Large choix d'instances et solutions d'orchestration pour vos applications Cloud Native
+Infrastructure de calcul à la demande
+Virtual Machine Instances
+Optimisées CPU, RAM, IOPS ou polyvalentes
+Cloud GPU
+Instances pour l’IA et le calcul intensif
+Serverless
+(
+Open in new tab
+)
+Exécutez du code en vous libérant des contraintes de gestion d’infrastructure
+Confidential VM
+(
+Open in new tab
+)
+Vos machines virtuelles dans un environnement d'exécution confidentiel
+Savings Plans
+Réduisez les coûts de votre infrastructure cloud grâce aux Savings Plans
+GPU Instances
+Nvidia B300
+Jusqu'à 2.3To de vRAM pour vos modèles AI
+Nvidia Rubin NVL8
+La prochaine génération NVIDIA
+RTX Pro 6000
+NVIDIA Blackwell, 96 Go de vRAM pour modèles IA exigeants
+Nvidia H200
+Pour vos applications IA les plus exigeantes
+Nvidia H100
+Performance & polyvalence
+Tous les GPUs
+MEDIA SERVICES
+Media Services Transcoder
+(
+Open in new tab
+)
+Vos videos, tous les formats
+Tarifs
+Savings Plan
+Régions
+Documentation
+Roadmap & Changelog
+Devenir partenaire
+Rejoindre le Start-up Program
+Conformité et certifications
+OVHcloud community
+Outils de gestion du cycle de vie et orchestration pour vos plateformes de services conteunerisés hautement disponible
+Orchestration de conteneurs
+Managed Kubernetes Service
+Orchestration de conteneurs pour environnements exigeants
+Managed Private Registry
+Stockage et partage sécurisé d'images de conteneurs, d'artefacts et de helm chart
+Managed Rancher Service
+Gestion Kubernetes Multi-cluster, hybride & multi-cloud
+Confidential Kubernetes
+(
+Open in new tab
+)
+Vos conteneurs dans un environnement Kubernetes confidentiel
+Cas d'usage
+Sécurisez chaque dépendance
+Comment sécuriser votre chaîne d'approvisionnement logicielle (software supply chain) ?
+Déployez, scalez, orchestrez
+Description: Comment gérer plusieurs clusters Kubernetes répartis chez différents fournisseurs cloud ?
+GPU & Managed Kubernetes Services
+Déployer une application GPU sur OVHcloud Managed Kubernetes Service
+Tarifs
+Savings Plan
+Régions
+Documentation
+Roadmap & Changelog
+Devenir partenaire
+Rejoindre le Start-up Program
+Conformité et certifications
+OVHcloud community
+Stockez, archivez et accédez à vos données sans limite ou tarification cachée
+Stocker mes données
+Object Storage
+Stockage objet compatible S3, évolutif, simple et illimité
+Block Storage
+Disques persistants, IOPS élevés, latence minimale
+File Storage
+Stockage de fichiers entièrement managé, conçu pour les conteneurs et les instances
+Backup Center
+(
+Open in new tab
+)
+Sauvegarde managée de vos ressources Public Cloud
+Cold Archive
+Stockage économique de vos données long terme, peu consultées
+Cas d'usage
+Plusieurs classes de stockage, un Object Storage
+Choisissez la classe appropriée pour chaque cas d'usage et optimisez vos coûts
+Comment migrer vos données S3 vers un cloud européen ?
+Reprenez le contrôle de vos données : migrez des hyperscalers vers OVHcloud
+Solutions de migration
+Transfert de données hors ligne
+Comment protéger les sauvegardes de votre entreprise contre les cyberattaques ?
+Sécurisez votre dernière ligne de défense contre les ransomwares et la perte de données
+Sauvegardez sur Object Storage, à votre façon
+En managé avec Backup Center, ou avec vos outils (Veeam, Velero…)
+Tarifs
+Disponibilités par régions
+Documentation
+Roadmap & Changelog
+Devenir partenaire
+Rejoindre le Start-up Program
+Conformité et certifications
+OVHcloud community
+Le réseau privé et public au tarif maîtrisé. Sans frais inter-AZ
+Isoler mon réseau
+Private Network (vRack)
+Vos réseaux privés, non exposés à l’internet public
+VPC
+Coming soon
+Le socle réseau pour vos architectures cloud-natives et multi-AZ
+OVHcloud Connect
+Liens privés vers OVHcloud
+Site-to-site VPN
+(
+Open in new tab
+)
+Connectez vos réseaux distants via des tunnels chiffrés et sécurisés
+Private Endpoint
+(
+Open in new tab
+)
+Un accès privé à Object Storage depuis votre Private Network
+Gérer mes IPs publiques
+Gateway
+Accès internet pour vos réseaux privés
+Floating IP
+Vos adresses IP dans la durée, déplacées en quelques secondes
+Bring Your Own IP
+Vos propres plages IP, votre identité réseau préservée
+Distribuer mon trafic
+Répartiteur de charge
+Trafic équilibré, performance et résilience renforcées
+SÉCURITÉ
+Web Application Firewall
+Protégez vos applications web et vos API contre les attaques les plus courantes
+Tarifs
+Disponibilités par régions
+Documentation
+Roadmap & Changelog
+Devenir partenaire
+Rejoindre le Start-up Program
+Conformité et certifications
+OVHcloud community
+Bases de données entièrement managées, hautement disponibles et sécurisées
+PostgreSQL
+Le moteur de bases de données relationnelles open-source de référence
+MySQL
+La valeur sûre open-source pour les données transactionnelles
+MongoDB
+La référence pour les bases de données orientées documents
+Valkey
+L’option open-source pour le stockage « in-memory »
+Tarifs
+Disponibilités par régions
+Documentation
+Roadmap & Changelog
+Devenir partenaire
+Rejoindre le Start-up Program
+Conformité et certifications
+OVHcloud community
+Décidez mieux et plus vite, tirez parti de vos données stratégiques
+Data Platform
+Réalisez vos projets Data & Analytics simplement et en un temps record
+Lakehouse
+(
+Open in new tab
+)
+Vos données unifiées et exploitables en toute souveraineté
+Kafka
+Solution de queuing pour architectures event-driven
+ClickHouse
+L'analyse ultra-rapide de vos données à portée de main
+Managed Dashboards
+Dashboards Grafana managés
+OpenSearch
+Moteur d’indexation, recherche et analyse NoSQL
+Tarifs
+Disponibilités par régions
+Documentation
+Roadmap & Changelog
+Devenir partenaire
+Rejoindre le Start-up Program
+Conformité et certifications
+OVHcloud community
+De l'expérimentation à l'intégration dans vos applications : l'IA en mode serverless
+AI INFRASTRUCTURE
+Cloud GPU
+Instances GPU NVIDIA facturées à la seconde
+AI Notebooks
+Lancez un notebook Jupyter ou VS Code
+AI Training
+Entraînez vos modèles sans gérer de serveur
+AI Deploy
+Déployez vos modèles avec autoscaling
+Confidential AI
+(
+Open in new tab
+)
+Protégez vos données et modèles lors des traitements IA
+Modèles IA par API
+AI Endpoints
+Catalogue de modèles facturés au token
+Olala 1.0 mini
+Modèle de langage compact et souverain
+Gladia Solaria-3
+Modèle de transcription audio
+AI Routers
+(
+Open in new tab
+)
+Routez chaque requête vers le bon modèle
+AGENTIC SOLUTIONS
+AI Agents
+(
+Open in new tab
+)
+Créez et déployez vos agents IA
+AI Search
+(
+Open in new tab
+)
+Branchez vos IA sur vos documents internes
+AI Fabric
+(
+Open in new tab
+)
+Appelez des GPU serverless dans votre code
+Confidential Agents
+(
+Open in new tab
+)
+Exécutez vos agents IA en protégeant données, instructions et traitements
+MCP Server
+Connectez vos agents IA à OVHcloud
+Tarifs
+Disponibilités par régions
+Documentation
+Roadmap & Changelog
+DeepSeek 4.1 Flash 1017
+NVIDIA B300
+Devenir partenaire
+Rejoindre le Start-up Program
+Conformité et certifications
+Quantum Platform, votre passerelle vers le futur du calcul
+Quantum Emulators
+Simulez vos algorithmes quantiques sur des notebooks prêts à l'emploi
+Quantum Processing Units (QPU)
+Accédez à de vrais ordinateurs quantiques via notre Quantum Platform
+Tarifs
+Disponibilités par régions
+Documentation
+Roadmap & Changelog
+Devenir partenaire
+Rejoindre le Start-up Program
+Conformité et certifications
+OVHcloud community
+Contrôle IAM avancé, secrets protégés, supervision DevSecOps continue
+Gestion des identités
+Identity and Access Management (IAM)
+Centralisez identités et autorisations sur OVHcloud
+Sécurité et chiffrement
+Key Management Service (KMS)
+Gérez vos clés de chiffrement de manière centralisée pour toutes vos applications
+Secret Manager
+Gestion des secrets compatible Vault, intégrée nativement avec Kubernetes
+End-to-End Encryption
+Le plus haut niveau de sécurité des données, aucune expertise requise
+HSM et sécurité réseau
+KMS on HSM
+Protection des clés par HSM en un clic, entièrement managée
+Cloud HSM
+Partitions HSM managées avec PKCS#11 natif et multi-AZ
+HSM dédié
+Coming soon
+HSM mono-tenant, garde exclusive de vos clés, sans aucun accès pour OVHcloud
+Infrastructure Anti-DDoS
+Notre expertise contre les attaques DDoS
+Tarifs
+Disponibilités par régions
+Documentation
+Roadmap & Changelog
+Devenir partenaire
+Rejoindre le Start-up Program
+Conformité et certifications
+OVHcloud community
+Surveillez, analysez et optimisez vos environnements cloud
+Observabilité
+Service Logs
+Streaming de logs sans agent depuis les services managés OVHcloud, directement vers Logs Data Platform
+Logs Data Platform
+Gestion de l’ingestion des logs, recherche en temps réel et archivage de conformité à long terme
+Observability Metrics
+Coming soon
+Métriques à grande échelle, avec tableaux de bord prêts à l'emploi inclus
+Gouvernance
+Centre de coûts
+(
+Open in new tab
+)
+Visualisez les données de facturation FinOps, export possible en format FOCUS
+Landing zone
+Déployez des architectures de références, conforme et souveraine
+Tarifs
+Disponibilités par régions
+Documentation
+Roadmap & Changelog
+Devenir partenaire
+Rejoindre le Start-up Program
+Conformité et certifications
+OVHcloud community
+Tout pour déployer et gérer vos solutions managées
+Automatisation & intégration
+CLI OVHcloud
+Pilotez votre cloud depuis votre terminal
+OVHcloud Cloud Shell
+Votre CLI intégrée dans votre manager, sans rien à installer
+Terraform provider
+Gérez vos ressources OVHcloud as code
+OVHcloud API
+Accédez au services cloud OVHcloud via nos APIs
+Infrastructure agentique
+MCP server
+Augmentez vos agents en leur donnant accès aux ressources & données OVHcloud
+SHAI
+Votre agent de codage, votre partenaire de développement qui vit dans votre terminal.
+Cas d'usage
+Utilisez Terraform avec OVHcloud
+Découvrez les ressources utiles pour utiliser Terraform avec OVHcloud
+Déployez une landing zone hub & spoke en production
+Ce guide vous accompagne dans la création de votre landing zone sur le cloud public OVHcloud.
+Architectures de références chez OVHcloud
+Accédez à une bibliothèque complète de références d’architecture pour accompagner la mise en œuvre de vos projets cloud
+Tarifs
+Disponibilités par régions
+Documentation
+Roadmap & Changelog
+Devenir partenaire
+Rejoindre le Start-up Program
+Conformité et certifications
+OVHcloud community
+Home
+Hosted Private Cloud
+SecNumCloud
+On-Prem Cloud Platform
+Stockage & backup
+Network
+Sécurité & identité
+Opérations
+Cloud dédié haute performance pour vos applications et charges les plus critiques
+VMWare on OVHCloud
+Managed VMware vSphere
+Infrastructure VMware SDDC privée, dédiée et managée
+Private VCF as-a-Service Stretched Cluster 3-AZ
+Environnement VMware (VCF) dédié et managé, déployé sur 3-AZ
+Nutanix on OVHcloud
+Packs Nutanix
+Starter, Pro et Ultimate
+BYOL Nutanix
+Portabilité de vos licences Nutanix
+HYCU for OVHcloud
+Sauvegarde et protection des charges de travail Nutanix
+Nutanix on OVHcloud Distributed cluster 3-AZ
+Environnement Nutanix dédié et pré-installé, déployé sur 3-AZ
+SAP HANA on OVHcloud
+SAP HANA on Bare Metal
+Serveurs conformes SAP HANA TDI
+SAP HANA on Private Cloud
+Vos environnements SAP en cloud souverain
+Tarifs
+Documentation
+Roadmap & Changelog
+Devenir partenaire
+Conformité et certifications
+OVHcloud community
+Le cloud de confiance pour les exigences de sécurité les plus élevées
+Bare Metal Pod
+Sécurité maximale sur serveurs physiques qualifiés SecNumCloud
+VMware qualifié SecNumCloud
+VMware en zone de confiance qualifié par l’ANSSI
+SAP HANA sur VMware qualifié SecNumCloud
+Serveurs certifiés SAP HANA en environnement SecNumCloud
+SNC Cloud Platform
+La sécurité SecNumCloud avec l’expérience Public Cloud
+Roadmap & Changelog
+Devenir partenaire
+Conformité et certifications
+OVHcloud community
+Votre cloud chez vous, où que vous soyez
+Infra as a Service
+Infra as a Service
+Le coeur d'infrastructure pour déployer et opérer votre propre cloud on-premises
+Platform as a service
+Platform as a service
+Environnements cloud-native et leurs services prêts à l'emploi
+Cloud ready
+Cloud ready
+Landing Zone pour déployer et gérer vos charges de travail
+Roadmap & Changelog
+Devenir partenaire
+Conformité et certifications
+OVHcloud community
+Ne perdez aucune donnée, maîtrisez votre continuité d'activité
+Veeam Managed Backup
+Sauvegarde de vos machines virtuelles
+Veeam for Public VCF as a service
+Sauvegarde de vos machines virtuelles
+Backup Licenses
+Protégez vos données avec flexibilité de Veeam, sans la complexité
+Zerto for Managed VMware vSphere
+Plan de reprise d’activité pour clusters VMware
+HYCU for OVHcloud
+Protection de vos charges de travail Nutanix
+Documentation
+Roadmap & Changelog
+Devenir partenaire
+Conformité et certifications
+OVHcloud community
+Le réseau privé et public au tarif maîtrisé
+CONNECTIVITÉ SERVEURS
+Réseau privé (vRack)
+Tous vos services OVHcloud dans un réseau privé
+Additional IP
+Adresses IP publiques dynamiques déplaçables
+Bring Your Own IP
+Vos propres plages IP publiques, votre identité réseau préservée
+SERVICES RÉSEAU
+OVHcloud Répartiteur de charge
+Distribution optimisée et résilience renforcée
+OVHCloud Connect
+Le chemin le plus court vers OVHcloud
+BGP Services
+Intégration de vos IP à  l’infrastructure OVHcloud
+PROTECTION & SÉCURITÉ
+Infrastructure Anti-DDoS
+Déployé par défaut sur tous les produits
+Protection Game DDoS
+Sécurité de pointe pour jeux vidéos et e-sport
+DNSSEC
+Protection de vos données contre le cache poisoning
+SSL Gateway
+Protection de vos sites web, certificats gérés par OVHcloud
+Documentation
+Roadmap & Changelog
+Devenir partenaire
+Conformité et certifications
+OVHcloud community
+Anticipez les menaces et surveillez vos applications en production
+Identity and Access Management (IAM)
+Gestion des accès optimisée et gains de productivité
+Key Management Service (KMS)
+Sécurisation de vos clés d'encryption en un seul endroit
+Secret Manager
+Gestion professionnelle de tous vos secrets en un seul endroit
+Hardware Security Module (HSM)
+Module de sécurité matériel pour protéger les clés cryptographiques
+Documentation
+Roadmap & Changelog
+Devenir partenaire
+Conformité et certifications
+OVHcloud community
+Anticipez les menaces et surveillez vos applications en production
+OBSERVABILITÉ
+Services Logs
+Monitorez les performances et la sécurité de vos environnements
+Logs Data Platform
+La plateforme de collecte, stockage et visualisation de vos logs
+Documentation
+Roadmap & Changelog
+Devenir partenaire
+Conformité et certifications
+OVHcloud community
+Home
+Serveurs dédiés
+VPS
+Stockage & sauvegarde
+Network
+Securité & identité
+Opérations
+Performance maximale, sans compromis
+NOS GAMMES DE SERVEURS
+Kimsufi (T1/T2)
+(
+Open in new tab
+)
+Le meilleur prix, sans compromis
+Advance (T3)
+Polyvalence pour les PME
+Game (T3)
+Performance et sécurité pour vos jeux
+Scale (T4)
+Puissance pour les charges importantes
+High Grade (T5)
+Les plus puissants pour les charges critiques
+High-Grade B300
+Bare Metal GPU haute performance
+MODE DE DEPLOIEMENT
+Wholesale
+Racks complets de serveurs
+Confidential Server
+Protégez vos données et traitements directement au niveau matériel
+USAGES
+Résilience et AZ
+Continuité d'activité avec une haute disponibilité
+Grid computing
+Modèles de calculs intensifs pour enjeux critiques
+Virtualisation et conteneurisation
+La flexibilité cloud native sur serveur physique
+Site web et application métier
+Scalabilité et sécurité pour vos applications web
+Tous les usages
+Tarifs
+OS & licences
+Documentation
+Roadmap & Changelog
+Devenir partenaire
+Conformité et certifications
+OVHcloud community
+L'évolutivité au meilleur coût
+VPS 2027
+CPU, RAM et stockage virtuellement isolés. Performance fiable à coût réduit
+n8n VPS
+Automatisez tout. Gardez le contrôle
+Plesk VPS
+L'hébergement web simplifié. Une interface unique
+cPanel VPS
+L’hébergement web centralisé. Une gestion unifiée
+Wordpress VPS
+Serveur personnalisable et évolutif. Trafic illimité
+Agence / Multisites
+Développeurs
+Revendeurs
+Tous les usages
+Documentation
+Roadmap & Changelog
+Devenir partenaire
+Conformité et certifications
+OVHcloud community
+Stockage cloud flexible, sécurisé, pour toutes vos données
+Enterprise File Storage
+Stockage de fichiers managé et basé sur NetApp ONTAP Select
+Backup Licenses
+Protégez vos données avec flexibilité de Veeam, sans la complexité
+Backup Agent
+Solution de sauvegarde et de protection des données simplifiée et automatisée.
+NAS-HA
+Architecture de stockage redondée, basé sur le standard OpenZFS
+Cloud Disk Array
+Stockage bloc évolutif basé sur la technologie CEPH
+Documentation
+Roadmap & Changelog
+Devenir partenaire
+Conformité et certifications
+OVHcloud community
+Connectivité performante, résiliente, au meilleur coût
+CONNECTIVITÉ
+Réseau Privé (vRack)
+Tous vos services OVHcloud dans un réseau privé
+OVHcloud Link Aggregation
+Réseau privé à très haut débit et redondé pour applications critiques
+Additional IP
+Adresses IP publiques dynamiques déplaçables
+Bring Your Own IP
+Vos propres plages IP publiques, votre identité réseau préservée
+SERVICES RÉSEAU
+OVHcloud Répartiteur de charge
+Trafic équilibré, performances améliorées et résilience accrue
+OVHcloud Connect
+Le chemin le plus court vers OVHcloud
+BGP Services
+Intégration de vos IP à l’infrastructure OVHcloud
+PROTECTION & SÉCURITÉ
+Infrastructure Anti-DDoS
+Déployé par défaut sur tous les produits
+DNSSEC
+Protection de vos données contre le cache poisoning
+SSL Gateway
+Protection de vos sites web, certificats gérés par OVHcloud
+Documentation
+Roadmap & Changelog
+Devenir partenaire
+Conformité et certifications
+OVHcloud community
+Gouvernance DevSecOps : contrôle IAM avancé, secrets chiffrés, logs et métriques temps réels
+KeyManagement Service (KMS)
+Sécurisation de vos clés d’encryption en un seul endroit
+Identity and Access Management (IAM)
+Gestion des accès optimisée et gains de productivité
+Secret Manager
+Gestion professionnelle de tous vos secrets en un seul endroit
+Hardware Security Module (HSM)
+Module de sécurité matériel pour protéger les clés cryptographiques
+Encryption-at-rest
+Protection matérielle et gratuite des disques NVMe de vos serveurs
+Documentation
+Roadmap & Changelog
+Devenir partenaire
+Conformité et certifications
+OVHcloud community
+Surveillez, analysez et optimisez vos environnements cloud
+OBSERVABILITÉ
+Logs Data Platform
+La plateforme de collecte, stockage et visualisation de vos logs
+Service Logs
+Monitorez les performances et la sécurité de vos environnements
+Documentation
+Roadmap & Changelog
+Devenir partenaire
+Conformité et certifications
+OVHcloud community
+Home
+Nom de domaine
+Hébergement Web
+E-mails & Solutions collaboratives
+Affirmez et protégez votre identité avec le leader du marché
+Recherchez un nom de domaine
+Ici commence votre présence en ligne
+Renouvelez votre nom de domaine
+Renouvellement manuel ou automatique, pour garder vos services actifs
+Transférez votre nom de domaine chez OVHcloud
+Vous avez déjà un nom de domaine ? Transférez-le chez nous
+Voir les 900 extensions de domaine disponibles
+Un large catalogue pour affirmer son identité
+Tarifs
+Offres spéciales
+Documentation
+Whois
+Roadmap & Changelog
+Devenir partenaire
+Conformité et certifications
+OVHcloud community
+Des packs complets, adaptés à tous vos projets web
+HÉBERGEMENTS WEB
+Eco : Pour des prix accessibles
+Tous les services de base pour des sites web à moindre coût
+Business : Pour les professionnels
+Puissance et flexibilité pour les sites web au cœur de votre activité
+Agencies : Pour les agences web
+Gérez efficacement plusieurs sites clients sur un même hébergement
+Comparer nos hébergements web
+Choisissez la solution la mieux adaptée à vos besoins
+Managed Hosting for WordPress
+Réduisez le temps de gestion de tous vos sites WordPress
+NOUVEAUX USAGES
+Website Builder
+Décrivez votre activité et laissez l'IA créer en quelques minutes un site web adapté à vos besoins.
+PRODUITS COMPLÉMENTAIRES
+Vidéo
+Diffusez vos vidéos sans ralentir vos sites web
+Bases de données additionnelles
+Service SQL et NoSQL à ressources garanties, performant et abordable
+Option Certificats SSL
+Renforcez la sécurité de votre site web pour gagner la confiance de vos clients
+Option CDN
+Réduisez le temps de chargement de vos pages et protégez vous des attaques
+USAGES
+Comment créer un site web ?
+Toutes les étapes pour lancer votre site
+Héberger votre site WordPress
+Choisir le meilleur hébergement pour un blog WordPress
+Créer mon site en 1 click
+Solution clé en main pour débuter
+Créer ma boutique en ligne
+Vendez en ligne rapidement et efficacement
+Documentation
+Roadmap & Changelog
+Devenir partenaire
+Conformité et certifications
+OVHcloud community
+Une messagerie souveraine, pour une protection totale de vos données
+Toutes les offres Exchange
+Le standard du marché, hébergé en France
+Documentation
+Roadmap & Changelog
+Devenir partenaire
+Conformité et certifications
+OVHcloud community
+AI Summit
+(
+Open in new tab
+)
+Public Cloud
+Private Cloud
+Serveurs dédiés & VPS
+Domaine Hébergement E-mail
+Compute
+Containers
+Storage
+Network
+Databases
+Analytics
+AI
+Quantum
+Sécurité
+Opérations
+Développeurs
+Tarifs
+Régions
+Documentation
+Roadmap & Changelog
+Infrastructure de calcul à la demande
+Virtual Machine Instances
+Cloud GPU
+Serverless
+(
+Open in new tab
+)
+Confidential VM
+(
+Open in new tab
+)
+Savings Plans
+GPU Instances
+Nvidia B300
+Nvidia Rubin NVL8
+RTX Pro 6000
+Nvidia H200
+Nvidia H100
+Tous les GPUs
+MEDIA SERVICES
+Media Services Transcoder
+(
+Open in new tab
+)
+Tarifs
+Savings Plan
+Régions
+Documentation
+Roadmap & Changelog
+Orchestration de conteneurs
+Managed Kubernetes Service
+Managed Private Registry
+Managed Rancher Service
+Confidential Kubernetes
+(
+Open in new tab
+)
+Cas d'usage
+Sécurisez chaque dépendance
+Déployez, scalez, orchestrez
+GPU & Managed Kubernetes Services
+Tarifs
+Savings Plan
+Régions
+Documentation
+Roadmap & Changelog
+Stocker mes données
+Object Storage
+Block Storage
+File Storage
+Backup Center
+(
+Open in new tab
+)
+Cold Archive
+Cas d'usage
+Plusieurs classes de stockage, un Object Storage
+Comment migrer vos données S3 vers un cloud européen ?
+Solutions de migration
+Comment protéger les sauvegardes de votre entreprise contre les cyberattaques ?
+Sauvegardez sur Object Storage, à votre façon
+Tarifs
+Disponibilités par régions
+Documentation
+Roadmap & Changelog
+Isoler mon réseau
+Private Network (vRack)
+VPC
+OVHcloud Connect
+Site-to-site VPN
+(
+Open in new tab
+)
+Private Endpoint
+(
+Open in new tab
+)
+Gérer mes IPs publiques
+Gateway
+Floating IP
+Bring Your Own IP
+Distribuer mon trafic
+Répartiteur de charge
+SÉCURITÉ
+Web Application Firewall
+Tarifs
+Disponibilités par régions
+Documentation
+Roadmap & Changelog
+PostgreSQL
+MySQL
+MongoDB
+Valkey
+Tarifs
+Disponibilités par régions
+Documentation
+Roadmap & Changelog
+Data Platform
+Lakehouse
+(
+Open in new tab
+)
+Kafka
+ClickHouse
+Managed Dashboards
+OpenSearch
+Tarifs
+Disponibilités par régions
+Documentation
+Roadmap & Changelog
+AI INFRASTRUCTURE
+Cloud GPU
+AI Notebooks
+AI Training
+AI Deploy
+Confidential AI
+(
+Open in new tab
+)
+Modèles IA par API
+AI Endpoints
+Olala 1.0 mini
+Gladia Solaria-3
+AI Routers
+(
+Open in new tab
+)
+AGENTIC SOLUTIONS
+AI Agents
+(
+Open in new tab
+)
+AI Search
+(
+Open in new tab
+)
+AI Fabric
+(
+Open in new tab
+)
+Confidential Agents
+(
+Open in new tab
+)
+MCP Server
+Tarifs
+Disponibilités par régions
+Documentation
+Roadmap & Changelog
+Quantum Emulators
+Quantum Processing Units (QPU)
+Tarifs
+Disponibilités par régions
+Documentation
+Roadmap & Changelog
+Gestion des identités
+Identity and Access Management (IAM)
+Sécurité et chiffrement
+Key Management Service (KMS)
+Secret Manager
+End-to-End Encryption
+HSM et sécurité réseau
+KMS on HSM
+Cloud HSM
+HSM dédié
+Infrastructure Anti-DDoS
+Tarifs
+Disponibilités par régions
+Documentation
+Roadmap & Changelog
+Observabilité
+Service Logs
+Logs Data Platform
+Observability Metrics
+Gouvernance
+Centre de coûts
+(
+Open in new tab
+)
+Landing zone
+Tarifs
+Disponibilités par régions
+Documentation
+Roadmap & Changelog
+Automatisation & intégration
+CLI OVHcloud
+OVHcloud Cloud Shell
+Terraform provider
+OVHcloud API
+Infrastructure agentique
+MCP server
+SHAI
+Cas d'usage
+Utilisez Terraform avec OVHcloud
+Déployez une landing zone hub & spoke en production
+Architectures de références chez OVHcloud
+Tarifs
+Disponibilités par régions
+Documentation
+Roadmap & Changelog
+Hosted Private Cloud
+SecNumCloud
+On-Prem Cloud Platform
+Stockage & backup
+Network
+Sécurité & identité
+Opérations
+Guides et documentation
+Conformité et certifications
+Roadmap & Changelog
+VMWare on OVHCloud
+Managed VMware vSphere
+Private VCF as-a-Service Stretched Cluster 3-AZ
+Nutanix on OVHcloud
+Packs Nutanix
+BYOL Nutanix
+HYCU for OVHcloud
+Nutanix on OVHcloud Distributed cluster 3-AZ
+SAP HANA on OVHcloud
+SAP HANA on Bare Metal
+SAP HANA on Private Cloud
+Tarifs
+Documentation
+Roadmap & Changelog
+Bare Metal Pod
+VMware qualifié SecNumCloud
+SAP HANA sur VMware qualifié SecNumCloud
+SNC Cloud Platform
+Roadmap & Changelog
+Infra as a Service
+Infra as a Service
+Platform as a service
+Platform as a service
+Cloud ready
+Cloud ready
+Roadmap & Changelog
+Veeam Managed Backup
+Veeam for Public VCF as a service
+Backup Licenses
+Zerto for Managed VMware vSphere
+HYCU for OVHcloud
+Documentation
+Roadmap & Changelog
+CONNECTIVITÉ SERVEURS
+Réseau privé (vRack)
+Additional IP
+Bring Your Own IP
+SERVICES RÉSEAU
+OVHcloud Répartiteur de charge
+OVHCloud Connect
+BGP Services
+PROTECTION & SÉCURITÉ
+Infrastructure Anti-DDoS
+Protection Game DDoS
+DNSSEC
+SSL Gateway
+Documentation
+Roadmap & Changelog
+Identity and Access Management (IAM)
+Key Management Service (KMS)
+Secret Manager
+Hardware Security Module (HSM)
+Documentation
+Roadmap & Changelog
+OBSERVABILITÉ
+Services Logs
+Logs Data Platform
+Documentation
+Roadmap & Changelog
+Serveurs dédiés
+VPS
+Stockage & sauvegarde
+Network
+Securité & identité
+Opérations
+Tarifs
+Guides et documentation
+Roadmap & Changelog
+NOS GAMMES DE SERVEURS
+Kimsufi (T1/T2)
+(
+Open in new tab
+)
+Advance (T3)
+Game (T3)
+Scale (T4)
+High Grade (T5)
+High-Grade B300
+MODE DE DEPLOIEMENT
+Wholesale
+Confidential Server
+USAGES
+Résilience et AZ
+Grid computing
+Virtualisation et conteneurisation
+Site web et application métier
+Tous les usages
+Tarifs
+OS & licences
+Documentation
+Roadmap & Changelog
+VPS 2027
+n8n VPS
+Plesk VPS
+cPanel VPS
+Wordpress VPS
+Agence / Multisites
+Développeurs
+Revendeurs
+Tous les usages
+Documentation
+Roadmap & Changelog
+Enterprise File Storage
+Backup Licenses
+Backup Agent
+NAS-HA
+Cloud Disk Array
+Documentation
+Roadmap & Changelog
+CONNECTIVITÉ
+Réseau Privé (vRack)
+OVHcloud Link Aggregation
+Additional IP
+Bring Your Own IP
+SERVICES RÉSEAU
+OVHcloud Répartiteur de charge
+OVHcloud Connect
+BGP Services
+PROTECTION & SÉCURITÉ
+Infrastructure Anti-DDoS
+DNSSEC
+SSL Gateway
+Documentation
+Roadmap & Changelog
+KeyManagement Service (KMS)
+Identity and Access Management (IAM)
+Secret Manager
+Hardware Security Module (HSM)
+Encryption-at-rest
+Documentation
+Roadmap & Changelog
+OBSERVABILITÉ
+Logs Data Platform
+Service Logs
+Documentation
+Roadmap & Changelog
+Nom de domaine
+Hébergement Web
+E-mails & Solutions collaboratives
+Guides et documentation
+Roadmap & Changelog
+Recherchez un nom de domaine
+Renouvelez votre nom de domaine
+Transférez votre nom de domaine chez OVHcloud
+Voir les 900 extensions de domaine disponibles
+Tarifs
+Offres spéciales
+Documentation
+Whois
+Roadmap & Changelog
+HÉBERGEMENTS WEB
+Eco : Pour des prix accessibles
+Business : Pour les professionnels
+Agencies : Pour les agences web
+Comparer nos hébergements web
+Managed Hosting for WordPress
+NOUVEAUX USAGES
+Website Builder
+PRODUITS COMPLÉMENTAIRES
+Vidéo
+Bases de données additionnelles
+Option Certificats SSL
+Option CDN
+USAGES
+Comment créer un site web ?
+Héberger votre site WordPress
+Créer mon site en 1 click
+Créer ma boutique en ligne
+Documentation
+Roadmap & Changelog
+Toutes les offres Exchange
+Documentation
+Roadmap & Changelog
+Qui sommes-nous ?
+Be open,
+be sustainable,
+be free in the cloud!
+Qu’est-ce qu’OVHcloud ?
+En tant que leader européen du cloud, nous fournissons des solutions de cloud public et privé, d’hébergement mutualisé et de serveurs dédiés dans 140 pays à travers le globe. Nous proposons également à nos clientes et clients l’enregistrement de noms de domaine, de la téléphonie, ainsi que de l’accès à Internet. Créé en 1999, OVHcloud est une entreprise française présente dans le monde entier, grâce à la localisation internationale de ses datacenters et points de présence.
+Ensemble, nous sommes déterminé·es à créer un cloud ouvert, fiable et de confiance
+Le monde évolue et les données prennent une place de plus en plus importante dans nos vies personnelles, sociales et professionnelles. Afin de répondre aux besoins qu’implique cette omniprésence des informations, OVHcloud a à cœur de proposer des solutions pertinentes. Celles-ci permettent à chaque personne d’obtenir une infrastructure à la hauteur de ses ambitions, grâce à une intégration des enjeux environnementaux et des coûts maîtrisables. Nous évoluons également dans un écosystème actif, dans lequel l’ensemble des actrices et acteurs contribuent au succès de nos services en mettant à profit leur expertise. Nous répondons ainsi aux attentes de notre communauté, tout en partageant des valeurs communes.
+Cette ambition, nous la traduisons dans chacune de nos solutions. Nous créons alors un univers de confiance permettant à toutes et tous d’innover.
+Bare Metal Cloud
+En savoir plus
+Hosted Private Cloud
+En savoir plus
+Public Cloud
+En savoir plus
+Web Cloud
+En savoir plus
+Notre histoire
+Grâce au soutien de notre écosystème, nous mettons tout en œuvre depuis plus de 20 ans pour offrir un cloud de confiance, fiable et durable. Avec plus de 400 000 serveurs répartis dans plus de
+46 centres de données
+sur 4 continents, OVHcloud est désormais un acteur mondial et le leader européen du cloud. Noms de domaine, hébergements web, solutions cloud : nous agissons pour fournir des solutions adaptées à nos plus de 1,6 million de clientes et clients.
+Découvrir toute l’histoire d’OVHcloud
+Notre mission
+Notre objectif premier est de permettre à nos clientes et clients d’aller au bout de leurs idées. Pour cela, nous leur offrons la liberté de construire leurs projets les plus ambitieux, dans un environnement cloud sécurisé, conforme et durable. Nous mettons ainsi à leur disposition des services performants et rentables pour la gestion, la protection et l’évolution de leurs données.
+En savoir plus
+Nos valeurs
+Pour nous, un environnement ouvert garantit l’autonomie de nos utilisatrices et utilisateurs ainsi que la maîtrise de leurs données. Nous faisons partie d’un écosystème actif partageant les mêmes valeurs et une vision commune de ce qu’est un cloud souverain, afin de servir au mieux les intérêts de notre communauté. La transparence, la confiance et la responsabilité sont donc des socles pour bâtir notre cloud SMART (simple, multilocal, accessible, réversible, transparent).
+Pourquoi choisir OVHcloud ?
+Notre organisation
+L’organisation d’OVHcloud favorise la collaboration entre l’ensemble de ses équipes, afin de satisfaire au mieux les attentes de notre clientèle. En effet, nos spécialistes mettent tout en œuvre pour proposer un environnement cloud sécurisé, fiable, ouvert et durable à notre communauté.
+Découvrir notre équipe de direction
+Nos engagements
+Chez OVHcloud, nous avons à cœur de contrôler notre chaîne d’approvisionnement. Nous nous assurons ainsi de sa conformité et de son respect des normes environnementales. De la conception au recyclage, en passant par la maintenance : nous maîtrisons chaque aspect afin de respecter nos valeurs et les attentes de notre clientèle.
+En savoir plus
+Nos qualifications et certifications
+La sécurité des données de nos clientes et clients est une priorité absolue. Les solutions OVHcloud sont donc conformes aux réglementations applicables en matière de protection des informations, comme le RGPD. Nous maîtrisons également la sécurité de notre réseau, afin de garantir le plus haut niveau de sûreté.
+Nous sommes fières et fiers de proposer un cloud de confiance à notre communauté, où sont hébergées nos solutions. Chaque jour, nous œuvrons pour atteindre des exigences de qualité parmi les plus élevées du marché. Cela se traduit tout particulièrement dans notre politique de certification (ISO 27001, ISO 27701, HDS, SecNumCloud…) qui nous permet, notamment, de garantir
+la souveraineté des données
+dans le cloud.
+En savoir plus
+Rejoignez l’aventure OVHcloud
+Chaque jour, nous bâtissons collectivement un environnement numérique de confiance. Pour cela, nous sommes constamment à la recherche de personnes partageant nos valeurs. Envie de prendre part à cette aventure ?
+Rejoignez-nous !
+Nos actualités
+Accédez à nos communiqués de presse et dernières actualités, pour ne rien manquer de nos événements et nouveautés.
+Visiter la Newsroom OVHcloud
+Back to top
+Outils
+Mon compte client
+Webmail
+API
+Travaux
+Contact domaine
+Signaler un abus (abuse@ovh.net)
+Propriété Intellectuelle
+Marques
+Kimsufi
+Support
+Centre d'aide
+Guides
+Centre d'apprentissage
+Glossaire
+Communauté OVHcloud
+Niveaux de support
+Contactez nous
+Nouvelle commande, conseils techniques, incidents
+Votre Service Client OVHcloud
+1-855-684-5463
+Sans frais
+News
+Espace presse
+Blog
+Réseaux sociaux
+Restons connectés
+© Copyright 1999-2026 OVH SAS.
+Mentions légales
+Contrats
+Protection des renseignements personnels
+Gérer mes cookies
+Droits et obligations des titulaires de noms de domaines
+Documentation ICANN à l'usage des titulaires des noms de domaine
+Paiements
+Plan de site
+A propos d'OVHcloud
+OVHcloud recrute
+Vous semblez être localisé en [country].
+Pour commander, rendez-vous sur le site de votre pays ([country]) et créez un compte.
+Allez sur le site [website]
+fr
+ou
+Rester sur le site actuel
+Sélectionner un autre site web
+Pays
+Devise
+Sélectionner
+<div class="odss-dropdown__content"></div>
+Site web (langue)
+Sélectionner
+<div class="odss-dropdown__content"></div>
+Accéder au site
+Fermer

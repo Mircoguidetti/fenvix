@@ -1,0 +1,346 @@
+URL: https://fosdem.org/2026/events/attachments/SDVGYB-cra-for-embedded/slides/267039/fosdem202_giwputb.pdf
+Scaricata: 2026-12-13 21:11 UTC
+HTTP: 200 application/pdf 
+---
+CRA Compliance for
+Embedded Systems:
+A Practical Look from the Yocto
+Project World
+ Marta Rybczynska
+
+
+
+
+                                                                                         Materials
+CRA Compliance for Embedded Systems: A Practical Look from the Yocto Project World -- CC-BY-4.0    License 2026
+                                                                                                - FOSDEM   (CC-BY 2.0)
+Who is Marta Rybczynska?
+
+
+● PhD in Telecommunications
+         ○ Network security/anonymity systems
+● Open source/embedded developer/architect
+         ○      20+ years in open source
+         ○      Contributions to the Linux kernel, various RTOSes
+         ○      Co-maintainer of meta-security YP layer
+         ○      Yocto Project security team and Open Embedded
+                Technical Steering Committee member
+                 ■ But opinions here are my own
+● Founder/CEO of Ygreky
+         ○ Consulting (processes, architecture, audits)
+         ○ Teaching (“Embedded Security”, webinars)
+         ○ Current contribution to CRA-related
+           standardisation
+         ○ Conference keynotes
+
+
+
+CRA Compliance for Embedded Systems: A Practical Look from the Yocto Project World -- CC-BY-4.0 - FOSDEM 2026   2
+What is Yocto Project?
+
+
+● A (Linux) distribution creation framework
+         ○ Mostly used in embedded systems
+         ○ Easy to extend and modify by hardware vendors
+         ○ The “de-facto” standard for building custom Linux distributions
+● Open source
+         ○ A mix of licences, mostly MIT & GPL 2.0
+         ○ A Linux Foundation project
+● Usage
+  ○ Automotive, set top boxes, robotics, routers, home appliances…
+         ○ You (very likely) own devices with ﬁrmware built using the Yocto Project
+
+
+
+
+CRA Compliance for Embedded Systems: A Practical Look from the Yocto Project World -- CC-BY-4.0 - FOSDEM 2026   3
+Yocto Project and the CRA
+
+
+● Yocto Project is not a product with a manufacturer
+         ○ Up to my best knowledge, a stewarded project
+         ○ So, little obligations
+● But users of the YP are (usually) manufacturers
+         ○ Full CRA compliance required from them
+         ○ Some products fall into important, or critical categories
+         ○ In practice, YP core developers work on product code too
+
+
+
+
+CRA Compliance for Embedded Systems: A Practical Look from the Yocto Project World -- CC-BY-4.0 - FOSDEM 2026   4
+Recipes and layers
+
+
+● A recipe
+         ○      Instructions to build one software package
+         ○      Points to source code
+         ○      Runs the package’s native build system
+         ○      All technologies supported: from assembly and C, to Java, Go, Rust and Python
+● A layer (meta-*)
+         ○ A collection of recipes with a common purpose
+         ○ Examples:
+            ■ A layer to support speciﬁc hardware
+            ■ A layer around a speciﬁc functionality, eg. meta-security
+
+
+
+
+CRA Compliance for Embedded Systems: A Practical Look from the Yocto Project World -- CC-BY-4.0 - FOSDEM 2026   5
+Yocto Project ecosystem example
+
+
+    Layer: OpenEmbedded
+            Core
+
+       Recipe             Recipe
+         A                  B
+                                                                                                                  Device
+                                                                                                                firmware
+
+           Layer: meta-python
+
+
+           Recipe            Recipe
+             C                 D
+
+
+
+                        …
+
+       Official Yocto Project
+               Layers
+
+CRA Compliance for Embedded Systems: A Practical Look from the Yocto Project World -- CC-BY-4.0 - FOSDEM 2026              6
+Yocto Project ecosystem example
+
+
+    Layer: OpenEmbedded
+            Core                                                             Layer: meta-myvendor
+
+       Recipe             Recipe
+                                                                            Recipe                Modificati
+         A                  B
+                                                                              E                     on of         Device
+                                                                                                   recipe       firmware
+                                                                                                     A
+           Layer: meta-python
+
+
+           Recipe            Recipe
+             C                 D
+
+
+
+                        …
+
+       Official Yocto Project
+               Layers
+
+CRA Compliance for Embedded Systems: A Practical Look from the Yocto Project World -- CC-BY-4.0 - FOSDEM 2026              7
+Yocto Project ecosystem example
+
+
+    Layer: OpenEmbedded
+            Core                                                             Layer: meta-myvendor
+
+       Recipe             Recipe
+                                                                            Recipe                Modificati
+         A                  B
+                                                                              E                     on of                                   Device
+                                                                                                   recipe                                 firmware
+                                                                                                     A
+           Layer: meta-python
+
+
+           Recipe            Recipe
+             C                 D                                                                                Layer: meta-mydevice
+
+
+                                                                                                                             Modificati
+                        …                                                                                       Recipe
+                                                                                                                               on of
+                                                                                                                  F
+                                                                                                                              recipe
+                                                                                                                                D
+       Official Yocto Project
+               Layers                                                                                            Device vendor layer
+
+
+CRA Compliance for Embedded Systems: A Practical Look from the Yocto Project World -- CC-BY-4.0 - FOSDEM 2026                                        8
+A recipe with vulnerability ﬁxes
+
+                                                                                                                The ofﬁcial YP grub2 recipe
+                                                                                                                https://git.openembedded.org/op
+                                                                                                                enembedded-core/tree/meta/rec
+                                                                                                                ipes-bsp/grub/grub2.inc
+
+                                                                                                                hash
+                                                                                                                1fe39a59d2d9dc6909ba88bfceaf6
+                                                                                                                fd4222c13d2
+
+                                                                                                                For grub2 version 2.12
+
+
+
+
+CRA Compliance for Embedded Systems: A Practical Look from the Yocto Project World -- CC-BY-4.0 - FOSDEM 2026                                     9
+What does Yocto Project offer for CRA compliance? (1)
+Directly visible from the sources
+
+● SBOM generation - in any layer setup
+         ○      Build-time SBOM, detailed
+         ○      SPDX3, possible SPDX2.2 (default in the current LTS)
+● Provenance information
+          ○     All download locations and patches are traced
+● Known vulnerability checking
+  ○ Cve-check class, working with any layer setup
+          ○     With annotations in recipes (status, package name ﬁxes)
+● Security tools packaged
+         ○      Layers and recipes exist for secure boot, security tools, even intrusion detection
+                systems
+
+
+
+
+CRA Compliance for Embedded Systems: A Practical Look from the Yocto Project World -- CC-BY-4.0 - FOSDEM 2026   10
+What does Yocto Project offer for CRA compliance? (2)
+Process and organization
+
+● Long Term Support version and process
+         ○      4 years support for security ﬁxes
+         ○      Process of accepting ﬁxes/updates into the LTS
+● Testing
+          ○     Continuous and release testing, on multiple architectures
+         ○      Frequently showing upstream bugs
+         ○      Regular communication with upstream projects
+● Vulnerability reporting and management
+  ○ Security team at the Yocto Project
+          ○     Management of security ﬁxes (tagged patches)
+
+
+
+
+CRA Compliance for Embedded Systems: A Practical Look from the Yocto Project World -- CC-BY-4.0 - FOSDEM 2026   11
+ Challenges
+
+
+CRA Compliance for Embedded Systems: A Practical Look from the Yocto Project World   -- CC-BY-4.0 - FOSDEM 2026   12
+Yocto Project ecosystem example
+
+
+    Layer: OpenEmbedded
+            Core                                                             Layer: meta-myvendor
+
+       Recipe             Recipe
+                                                                           Recipe                 Modificati
+         A                  B
+                                                                             E                      on of                                   Device
+                                                                                                   recipe                                 firmware
+                                                                                                     A
+           Layer: meta-python
+
+
+           Recipe            Recipe
+             C                 D                                                                                Layer: meta-mydevice
+
+
+                                                                                                                             Modificati
+                        …                                                                                       Recipe
+                                                                                                                               on of
+                                                                                                                  F
+                                                                                                                              recipe
+                                                                                                                                D
+       Official Yocto Project
+               Layers                                                                                            Device vendor layer
+
+
+CRA Compliance for Embedded Systems: A Practical Look from the Yocto Project World -- CC-BY-4.0 - FOSDEM 2026                                        13
+Challenges (1)
+Software names and versions
+
+● What is the product name and version of the package from recipe A?
+  And with the change?
+         ○      The current answer: “it is both A”, same version
+          ○     If patches remove security vulnerabilities, annotations by hand
+         ○      What if there are hundreds of vendor patches?
+                  ■ Can be even more complex, include patches from yet another vendor
+                  ■ Difﬁcult match with the way vulnerability databases are done
+
+
+
+
+CRA Compliance for Embedded Systems: A Practical Look from the Yocto Project World -- CC-BY-4.0 - FOSDEM 2026   14
+Challenges (2)
+Conﬁguration and processes
+
+● Secure by default conﬁguration
+         ○      Current policy: minimize the changes from upstream
+                 ■ Issue: what if upstream has unsecure conﬁguration by default?
+                 ■ In fact, quite common
+          ○     Multiple conﬁgurations possible
+                 ■ YP is a tool to build distributions, not a distributions
+                 ■ Use cases from development board to industrial -> different needs
+                 ■ Complicated to come with a conﬁguration people agree on
+          ○     Vendor changes
+                 ■ Ecosystem vendors are shipping hardened conﬁgurations -> with their own ﬁxes
+
+
+
+
+CRA Compliance for Embedded Systems: A Practical Look from the Yocto Project World -- CC-BY-4.0 - FOSDEM 2026   15
+Challenges (3)
+Choice of solutions
+
+● Example: There is no update system included by default
+         ○      Instead: multiple integrations in meta layers
+                 ■ Result: work on the manufacturer’s side
+                 ■ But: can adapt to update by USB or over the air
+● Consequence: hard to write a common risk analysis
+
+
+
+
+CRA Compliance for Embedded Systems: A Practical Look from the Yocto Project World -- CC-BY-4.0 - FOSDEM 2026   16
+Challenges (4)
+Vendors not up to date
+
+● Vendors are years (literally) behind upstream
+         ○      Device vendors depend on BSP vendors
+         ○      Consequence: no security updates
+          ○     Consequence: important changes deployed in production years after
+● It is slowly changing with the CRA
+   ○ December 2027 is “tomorrow”
+
+
+
+
+CRA Compliance for Embedded Systems: A Practical Look from the Yocto Project World -- CC-BY-4.0 - FOSDEM 2026   17
+ Wrapping-up
+
+
+CRA Compliance for Embedded Systems: A Practical Look from the Yocto Project World -- CC-BY-4.0 - FOSDEM 2026   18
+CRA and embedded
+Uneven results
+
+● What works well
+         ○      SBOM
+         ○      Metadata (locations, patches)
+         ○      Even better is the vendor is close to upstream
+● What requires work (2027 and beyond)
+          ○     Years of past fragmentation in security solutions
+          ○     Secure by default and choice of software packages
+                 ■ Outdated packages, or unsecure by default
+                 ■ Upstream problem, but visible at the integration
+          ○     Hardware diversity
+                 ■ Example: Until recently, secure boot was a per-chip solution
+
+
+
+
+CRA Compliance for Embedded Systems: A Practical Look from the Yocto Project World -- CC-BY-4.0 - FOSDEM 2026   19
+ Questions?
+
+
+CRA Compliance for Embedded Systems: A Practical Look from the Yocto Project World -- CC-BY-4.0 - FOSDEM 2026   20
+

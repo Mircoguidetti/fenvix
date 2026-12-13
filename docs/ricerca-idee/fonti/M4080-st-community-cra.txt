@@ -1,0 +1,228 @@
+URL: https://community.st.com/stm32-mpus-software-development-tools-138/cra-compliance-and-known-cve-s-in-st-eco-system-165409
+Scaricata: 2026-12-13 21:11 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+CRA compliance and known CVE's in ST ECO system | Community
+Skip to main content
+Product forums
+Discussions
+Recently active topics
+No best answer
+Product forums
+STM32 MCUs
+STM32 MCUs Products
+57352
+STM32 MCUs Boards and hardware tools
+5171
+STM32 MCUs Embedded software
+15996
+STM32 MCUs TouchGFX and GUI
+8699
+STM32 MCUs Motor control
+3654
+STM32 MCUs Wireless
+7056
+STM32 MCUs Security
+2256
+Others: STM32 MCUs related
+2131
+STM32Cube for Agentic AI
+4
+STM32 MCUs Software development tools
+STM32CubeIDE (MCUs)
+7921
+STM32CubeMX (MCUs)
+7479
+STM32CubeProgrammer (MCUs)
+1957
+STM32CubeMonitor (MCUs)
+340
+STM32CubeIDE for Visual Studio Code (MCUs)
+484
+STM32CubeMX2 (MCUs)
+147
+STM32CubeCLI (MCUs)
+2
+STM32 MPUs
+STM32 MPUs Products and hardware related
+3377
+STM32 MPUs Embedded software and solutions
+1483
+STM32 MPUs Software development tools
+589
+MEMS and sensors
+MEMS (sensors)
+7488
+Imaging (sensors)
+1670
+Automotive and Transportation
+Automotive MCUs
+2087
+GNSS positioning
+301
+AutoDevKit Ecosystem
+286
+Edge AI
+1652
+Interface and connectivity ICs
+3975
+Power management
+4974
+ST25 NFC/RFID tags and readers
+2824
+Others: hardware and software
+10882
+Analog and audio
+712
+About
+Feedback forum
+493
+Community guidelines
+17
+Community blog
+21
+Super User Program
+About the program
+1
+Developer news
+STM32 products and hardware tools
+33
+STM32 software tools
+46
+Other hardware and tools
+88
+Other software tools
+4
+Compliance and regulations
+5
+Resources
+Resources
+Knowledge base
+STM32 MCUs
+465
+STM32 MPUs
+19
+MEMS and sensors
+87
+Analog and audio
+8
+EMI filtering and signal conditioning
+15
+Interface and connectivity ICs
+2
+Power management
+31
+Quality & reliability
+7
+Learning
+MEMS online courses
+8
+STM32 online courses
+Microcontrollers
+18
+Wireless microcontrollers
+16
+Microprocessors
+3
+Embedded firmware
+5
+Artificial intelligence
+3
+TouchGFX and GUI
+1
+Security
+14
+Tools and tips
+10
+Learning
+About
+Developer news
+Create topic
+Login
+Developer support experience survey - We value your feedback
+Oct 29, 2026 5:22 PM UTC
+STMicroelectronics Community
+Discussions
+Product forums
+STM32 MPUs
+STM32 MPUs Software development tools
+CRA compliance and known CVE's in ST ECO system
+debugging
+Lead
+May 6, 2026 1:20 AM UTC
+Question
+CRA compliance and known CVE's in ST ECO system
+0 replies
+147 views
+Due to absence of a security forum for MPU's (while there is for MCU's) posting this here.
+The CRA prohibits products with known CVE to be placed or made available on the EU market.
+The ST Yocto ECO 6. Scrarthgap currently has 632C CVEs. The latetst Yocto master has 13.
+As such,
+1. how to place a product on the market while a distro without known CVE's does not exist ? A company may have great documentation and processes but if the actual supplied software has known CVE's there isn't a to place it on the market
+2 Many devices may use even older  ECO systems (5.10) images which may have even more CVE. How will there get patched ?
+3. Where can information about the known CVE's in ST kernel , U-Boot, OPTEE and TF-A (dev packages) be found ?
+Documentation
+STM32MP15 lines
+STM32MP13 lines
+Linux-SDK
+Secure
+Build
+Tools
+STM32MP25 lines
+STM32MP23 lines
+Like
+Reply
+Follow
+Share
+Developer support experience survey - We value your feedback
+Oct 29, 2026 5:22 PM UTC
+Powered by Gainsight
+Terms & Conditions
+Accessibility statement
+Sign up
+Already have an account?
+Login
+Click below to sign in
+Login
+Login to the community
+Click below to sign in
+Login
+Enter your E-mail address. We'll send you an e-mail with instructions to reset your password.
+Enter your e-mail address
+Send
+Back to overview
+About STMicroelectronics
+Who we are
+Investor relations
+Sustainability
+Innovation & technology
+Careers
+Suppliers to ST
+Blog
+General terms and conditions
+Connect with us
+Contact ST offices
+Find sales offices & distributors
+Community
+Newsroom
+Events & trainings
+AI at ST
+Browse
+Shortcuts
+Sitemap
+Compliance, Ethics, Security & Privacy
+Ethics and compliance
+ST Ethics Hotline
+ST’s Code of Conduct
+Security & privacy portal
+Follow us
+All rights reserved © 2026 STMicroelectronics |
+Terms of use
+|
+Sales terms & conditions
+|
+Trademarks
+|
+Privacy portal
+|
+Manage cookies

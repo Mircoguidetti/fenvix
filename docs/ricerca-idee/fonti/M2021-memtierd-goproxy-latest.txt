@@ -1,0 +1,5 @@
+URL: https://proxy.golang.org/github.com/intel/memtierd/@latest
+Scaricata: 2026-12-13 21:08 UTC
+HTTP: 200 application/json 
+---
+{"Version":"v0.1.1","Time":"2024-03-15T12:21:27Z","Origin":{"VCS":"git","URL":"https://github.com/intel/memtierd","Ref":"refs/tags/v0.1.1","Hash":"901aacdd8397e1140c2be3d5abcbb9722d281207"}}

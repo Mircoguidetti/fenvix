@@ -1,0 +1,5 @@
+URL: https://proxy.golang.org/github.com/containers/nri-plugins/@latest
+Scaricata: 2026-12-13 21:09 UTC
+HTTP: 200 application/json 
+---
+{"Version":"v0.15.2","Time":"2026-11-20T14:54:11Z","Origin":{"VCS":"git","URL":"https://github.com/containers/nri-plugins","Hash":"b7c9e76877cd231d574c68d8c17c78b61cf31a04","Ref":"refs/tags/v0.15.2"}}

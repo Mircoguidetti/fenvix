@@ -1,0 +1,652 @@
+URL: https://zap-hosting.com/en/help/articles/vps-ballooning-dynamic-memory-management-virtual-servers
+Scaricata: 2026-12-13 21:09 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+VPS: Understanding and Fixing Ballooning and High RAM Usage
+Skip to content
+🧮
+Is Lifetime with ZapX Pass worth it?
+Work it out for your own servers in 30 seconds.
+Open the Lifetime calculator →
+Game Server
+FiveM
+Minecraft
+VPS
+Dedicated
+Hosting
+ZapX Pass
+Blog
+Minecraft build contest: win €500 with your Frozen Base
+Integrated Boogaloo explained: the new CrazyCraft-style modpack
+Palworld update 1.1: What Side by Side brings on December 15
+News
+Guides
+Company
+Offers
+Insights
+All articles
+ZapX Maker
+ZapX AI Agent
+AI clients via MCP
+View ZapX Pass
+FiveM
+Minecraft
+Palworld
+Hytale
+Valheim
+Satisfactory
+Garry's Mod
+ARK: Survival Evolved
+Arma Reforger
+Rust
+Counter-Strike 2
+Counter-Strike 1.6
+Stormforge
+Silica
+7 Days to Die: Darkness Falls
+Mindustry
+Black Mesa
+Mount & Blade II: Bannerlord
+Minecraft Bedrock Edition
+Minecraft
+FiveM
+CS2
+Rust
+Palworld
+Valheim
+View All Tools
+View all 95+ games
+Rent a Game Server
+8 Best Palworld Server Hosting Providers in 2026 (Compared)
+More gaming news
+Vanilla
+Paper
+Fabric
+Forge
+Spigot
+RLCraft
+All the Mods 10 - ATM10
+The Pixelmon Modpack
+Fabulously Optimized
+Better MC [FORGE] BMC4
+Zombie Invade 100 Days
+SkyFactory 4
+Arachnid Terror - Face Your Arachnophobia
+Trainworks
+JJKSerisi
+OG Collection
+CRAFTBOUND - a sburb story
+All the Mods 9 Expert - ATM9 E
+A Bit o' Everything
+Config generator
+Server Status Checker
+RAM calculator
+Startup script generator
+Log Analyzer
+Skin Editor
+Minecraft server list
+View All Tools
+View all Modpacks
+Minecraft build contest: win €500 with your Frozen Base
+More about Minecraft
+Domains
+Web hosting
+TeamSpeak
+Discord Bot
+Go to shop
+Server monitoring
+Port Checker
+SSL Checker
+DNS Propagation Checker
+Crontab Generator
+CHMOD Calculator
+View All Tools
+View 775+ One-Click Apps
+Dedicated Server
+FiveM
+RedM
+SA:MP
+MTA
+Server Configuration Generator
+fxmanifest Generator
+server.cfg Generator
+View all FiveM tools
+Install FiveM on your own VPS
+How to create a FiveM server: self-hosted or rented
+All articles
+n8n
+Nextcloud
+OpenClaw
+Ollama with Open WebUI
+Immich
+Vaultwarden
+WordPress with MariaDB
+Hermes Agent
+Odoo
+Plex
+Uptime Kuma
+All apps in the directory
+Server monitoring
+Port Checker
+SSL Checker
+DNS Propagation Checker
+Crontab Generator
+CHMOD Calculator
+View All Tools
+View 775+ One-Click Apps
+Windows VPS
+VPS Hosting
+How Fast Is Your vServer's Disk? What We Measured and Improved
+More about VPS
+EUR
+Log in
+Sign up
+Dashboard
+Game Server
+FiveM
+Minecraft
+VPS
+Dedicated Server
+Hosting
+ZapX Pass
+Blog
+234 articles
+Latest article
+·
+11 Dec 2026
+Minecraft build contest: win €500 with your Frozen Base
+Community
+Feedback
+Roadmap
+Changelog
+Sign up
+Log in
+Dashboard
+Classic Panel
+Navigation
+VPS
+All areas
+Area overview
+Level Up
+Getting started
+Old game server/TeamSpeak web interface
+Disk Cache Modes
+Introduction
+Move to ZapX
+Ballooning & RAM Usage
+Show more
+(
+9
+)
+Custom ISOs
+Install a custom ISO
+Install Windows X/WS 20XX
+Troubleshooting
+Games
+Linux
+General
+Troubleshooting
+Windows
+General
+Troubleshooting
+Home
+Help Center
+VPS
+VPS: Understanding and Fixing Ballooning and High RAM Usage
+ZAP-Hosting Help Center
+Content
+VPS: Understanding and Fixing Ballooning and High RAM Usage
+Does your VPS show less RAM than expected or report high usage? Learn how to recognize ballooning, find the biggest memory user, and fix high RAM usage.
+29 November 2026
+8
+min read
+358
+Views
+0
+helpful
+Ask a question
+Introduction
+Ballooning
+is a technology for
+dynamic memory management
+in virtualized environments. It allows the hypervisor to distribute physical RAM flexibly among different virtual machines (VMs).
+This process is controlled by a
+balloon driver
+inside the virtual machine, which communicates directly with the hypervisor. If the host server is heavily loaded, the hypervisor can temporarily reclaim memory from the VMs by inflating the balloon in those VMs, down to a fixed minimum. When the host is less busy, it returns the memory. Whether your VM currently needs the memory does not matter; during this time, your VPS will show less memory than you purchased.
+This article also explains why your VPS shows less RAM or reports high RAM usage, how to find the cause, and what you can do about it.
+Matching offer
+VPS Hosting
+Save on your VPS with the coupon.
+from
+€5.79
+/ month
+Or try 3 days from €1.04
+Coupon code
+ZAPXHELP50
+50% off the first billing period
+Get VPS hosting now
+Benefits of ballooning
+Ballooning not only optimizes memory usage on a single server, but also plays a key role in maintaining a balanced and stable environment for all customers on the host system. By managing memory dynamically across all virtual machines, the host can respond even more effectively to changing workloads. This helps prevent bottlenecks and ensures smooth operation, even during peak times.
+As a customer, you benefit directly from this system-wide optimization. Ballooning helps maintain consistent stability, even when several services are running at the same time.
+This approach results in a more reliable infrastructure, where all customers benefit from smoother performance. Ballooning is a proven and recommended standard for the vast majority of server workloads. Disabling it only makes sense if you run highly specialized, memory-critical applications. These include workloads that require exclusive physical memory allocation without dynamic management, such as certain real-time databases or specialized low-latency applications.
+How to recognize ballooning on your VPS
+When the host is reclaiming memory, this is what you will see in your VPS's operating system:
+Linux:
+free -h
+or
+htop
+shows less total memory (
+total
+) than you purchased, for example, 3.4 GB instead of 8 GB. This value can change throughout the day.
+Windows:
+In
+Performance
+>
+Memory
+, Task Manager shows the RAM you purchased but reports high usage, even though no program is using that much. Windows counts the reclaimed memory as “In use.” In Microsoft's RAMMap tool, it appears as
+Driver Locked
+.
+This does not mean your VPS is defective, and there is no unknown process running on your server. The memory has only been temporarily returned to the host.
+Check high RAM usage step by step
+Check the dashboard:
+Open your VPS in the ZapX dashboard. On the
+Overview
+tab, the
+RAM
+tile shows current usage, measured against the memory you purchased. The label below the value shows where it comes from:
+According to guest system, without cache:
+This value comes directly from your operating system and corresponds to what
+free
+counts as used.
+Hypervisor value, including cache:
+Your operating system is not currently providing its own values. This value also includes the cache and is therefore often significantly higher than actual usage.
+Check the history:
+On the
+Monitoring
+tab,
+RAM usage
+shows a chart for one hour, one day, one week, or one month. This helps you see whether usage is consistently high or only increases at certain times.
+Check usage on the server:
+Linux:
+Connect
+via SSH
+and run
+free -h
+. The
+available
+column is the one that matters. Linux uses the value shown under
+buff/cache
+as a cache and releases it as soon as a program needs it.
+Windows:
+Connect
+via Remote Desktop
+, open Task Manager, and sort by
+Memory
+on the
+Processes
+tab.
+Find the biggest memory user:
+On Linux, press
+Shift
++
+M
+in
+htop
+to sort by memory usage. Alternatively,
+ps aux --sort=-%mem | head
+lists the ten biggest memory users.
+Check for crashes caused by full RAM (Linux):
+journalctl -k | grep -i -E "out of memory|killed process"
+shows whether the system terminated processes because of insufficient memory (OOM killer).
+Compare with your plan:
+If the total memory shown by the system is less than the amount you purchased, the host is currently reclaiming memory through ballooning (see above). If all your memory is available but almost all of it is in use, an application on your server is using that much RAM.
+Windows: The RAM tile does not show a value from Windows
+Windows reports its RAM usage through your VPS’s balloon device and the Windows
+Balloon Service
+. If either one is missing, the
+RAM
+tile only shows the VM’s allocation on the host server. For Windows, this value is often close to 100% because Windows uses all the memory once during startup. You can see the actual usage in Task Manager. The note below the tile tells you which of the following cases applies.
+Dashboard restart still pending
+VPSs migrated to ZapX from the previous ZAP-Hosting customer area were missing the balloon device. We’ve already scheduled it to be added. It will be activated the next time you restart through the dashboard: click
+Restart now
+in the restart notice, or restart your VPS using
+Restart
+. Restarting from within Windows is not sufficient. After that, the tile will show Windows’s actual RAM usage, provided the Balloon Service is running (see below).
+Set up Balloon Service in Windows
+If the balloon device is present but Windows still isn’t providing values, the balloon driver or the
+Balloon Service
+is missing in Windows. Set up both as follows:
+Connect to your VPS
+via Remote Desktop
+.
+Download the latest VirtIO guest tools:
+virtio-win-guest-tools.exe
+from the
+official download directory
+.
+Run the file and install the guest tools using the default options. This also installs the balloon driver and QEMU Guest Agent on your server. If Windows asks you to restart afterward, restart it.
+Open Services (
+services.msc
+), find
+Balloon Service
+, set the startup type to
+Automatic
+, and click
+Start
+.
+After about a minute, the
+RAM
+tile will show
+According to guest system, without cache
+.
+Info
+If the tile still does not show a value from Windows and there is no notice about a pending restart, your VPS does not have a balloon device. You can still see the actual usage in Task Manager. Contact our support team if you need the usage to appear in the dashboard.
+Matching offer
+VPS Hosting
+Save on your VPS with the coupon.
+from
+€5.79
+/ month
+Or try 3 days from €1.04
+Coupon code
+ZAPXHELP50
+50% off the first billing period
+Get VPS hosting now
+Configure ballooning
+If your application requires fixed, guaranteed memory without dynamic adjustments, you can disable ballooning in the ZapX dashboard. On the
+Settings
+tab, go to
+System Information
+and turn off the
+Memory ballooning
+switch. After a brief confirmation, the change is applied and usually takes effect immediately: your VPS is assigned the memory you purchased as a fixed amount. If the change cannot be applied while the server is running, the panel will notify you; it will then take effect the next time you restart your VPS through the panel.
+For typical server use, however, we strongly recommend leaving ballooning enabled. This helps keep your server stable and responsive while contributing to efficient and fair resource distribution across the host system.
+Info
+:
+Is the Memory Ballooning switch grayed out?
+If the
+Memory ballooning
+switch on the
+Settings
+tab is grayed out, the OS template currently installed on your VPS does not support ballooning (this applies to some Windows templates, for example). Reinstalling with a different template that supports ballooning may resolve this. If in doubt, contact our support team.
+More ways to fix high RAM usage
+Limit applications
+Many applications use as much memory as you allow them to. Set limits as needed:
+Java applications (e.g., Minecraft servers):
+Set
+-Xmx
+so that at least 1–2 GB remains available for the operating system.
+Databases:
+Adjust the
+innodb_buffer_pool_size
+value in MySQL and MariaDB to match your available memory.
+Docker:
+Limit containers with
+--memory
+or
+mem_limit
+.
+If a program's memory usage keeps increasing over several hours, it may have a memory leak. Restarting the service provides temporary relief, but a lasting fix requires an update or a different application configuration.
+Create swap (Linux)
+A swap file helps absorb short-term usage spikes so the system does not immediately terminate processes:
+bash
+Copy code
+fallocate -l 2G /swapfile
+chmod
+600 /swapfile
+mkswap /swapfile
+swapon /swapfile
+echo
+'/swapfile none swap sw 0 0'
+>> /etc/fstab
+Warning
+Swap is stored on disk and is significantly slower than physical memory. If your server uses swap continuously, you need more RAM.
+Set up a high-usage alert
+ZapX can notify you if your VPS uses almost all its memory for an extended period. The
+High RAM usage
+event is triggered when usage averages 90% or more for ten minutes. Set it up in your account settings under
+Notifications
+>
+Webhook notifications
+, using
+Add channel
+(Discord, Slack, Telegram, or Webhook).
+Info
+The alert only works when the
+RAM
+tile shows the
+According to guest system
+.
+Add more memory
+If you consistently need more RAM, upgrade your VPS on the
+Manage plan
+tab by selecting
+Upgrade
+. For the new memory allocation to take effect, restart your VPS from the dashboard afterward (the
+Restart required
+notice and
+Restart now
+button). For all the details, see
+VPS: Upgrades, downgrades, renewals, and cancellations
+.
+Tip
+With
+Scale with Me
+on the
+Manage plan
+tab, ZapX automatically adjusts your VPS resources based on typical usage over the last hour. This feature is disabled by default.
+If it's not the RAM but the CPU or the disk that is at its limit, see
+VPS Performance: Fix High CPU Usage and Lag
+.
+Troubleshooting
+RAM is still missing even though ballooning is disabled
+If your system still shows less memory than you purchased after disabling ballooning, the change was only scheduled and has not yet taken effect on the running server. Restart your VPS using
+Restart
+in the dashboard. Restarting from within the operating system is not enough.
+The dashboard shows almost 100% usage, but there is plenty of free memory on the server
+If the note below the
+RAM
+tile says
+Hypervisor value, including cache
+, your operating system is not providing its own values. The displayed value then includes cache and says little about actual usage. On Windows, this happens when the balloon device or the
+Balloon Service
+is missing. See the Windows section above for instructions on how to fix this; in the meantime, you can see actual usage in Task Manager. On Linux, check the
+Guest agent connection
+card in the overview: if the QEMU Guest Agent is running (
+systemctl status qemu-guest-agent
+), the tile will show guest system values again.
+My VPS has stopped responding because the RAM is full
+Open the
+Console
+tab in the dashboard and terminate the process using the memory. If the server is completely unresponsive, restart it using
+Restart
+in the dashboard, then follow the steps above to check which program is using the memory.
+Conclusion
+You now know how
+ballooning
+distributes memory, how to recognize it on your VPS, and how to check and fix high RAM usage. If you have any further questions, our support team is happy to help every day! 🙂
+Matching offer
+VPS Hosting
+Save on your VPS with the coupon.
+from
+€5.79
+/ month
+Or try 3 days from €1.04
+Coupon code
+ZAPXHELP50
+50% off the first billing period
+Get VPS hosting now
+Free tools
+Related tools for servers and developers
+View all
+Server Health Check for VPS & Dedicated Servers
+Check your own server from the outside with one click: availability, key ports, SSL certificate, blacklists, and reverse DNS, shown as traffic lights with actionable guidance.
+SSH Key Generator
+Generate an Ed25519 or RSA key pair directly in your browser, optionally with a passphrase. The private key never leaves your device.
+Common Ports & firewall commands
+Enter a port or service to learn what it does and copy ready-to-use firewall commands for ufw, iptables, nftables, firewalld and Windows. Includes the complete IANA port list and a port check.
+RAID Calculator
+Calculate usable capacity, overhead, and fault tolerance for RAID 0, 1, 5, 6, 10, 50, 60, and JBOD, including hot spares and warnings for invalid drive combinations.
+Uptime & SLA Calculator
+Convert uptime percentages into allowed downtime per day, week, month, quarter, and year, or calculate uptime from measured downtime, for SLA targets from 99% to 99.999%.
+Password Generator
+Generate strong, random passwords directly in your browser — nothing is stored or transmitted.
+FAQ
+Frequently asked
+questions
+What is ballooning?
+Ballooning is a technology for dynamic memory management in virtualized environments. It allows the hypervisor to distribute physical RAM flexibly among VMs.
+Why does my VPS show less RAM than I purchased?
+When the host server is heavily loaded, it temporarily reclaims memory through ballooning. Linux then shows less total memory, while Windows shows high usage. When the host is less busy, your VPS gets the memory back. If you need all your RAM at all times, disable ballooning on the Settings tab.
+Will my VPS shut down automatically if RAM usage is too high?
+No. ZapX does not stop or lock your VPS because of high RAM usage. If memory runs out, your operating system terminates processes itself; on Linux, this is done by the OOM killer. As a result, a service may suddenly stop working.
+Why does the dashboard show higher RAM usage than my server?
+If the label under the RAM tile says “Hypervisor value, including cache,” your operating system is not providing its own values, and the cache is included. When the QEMU Guest Agent is running, the tile shows the guest OS value without cache.
+Should I disable ballooning?
+Usually not. Ballooning is a proven standard for most server workloads. Disable it only if your application needs all of the memory you purchased at all times.
+Where can I configure ballooning?
+In the ZapX dashboard, go to the Settings tab, select System information, and use the Memory Ballooning switch.
+Show more
+(
+3
+)
+Feedback
+Was this article helpful?
+Your feedback helps us prioritize and improve content.
+0 of 1 people found this article helpful.
+Yes
+No
+Personal support
+Need more help than the guide provides?
+Our ZAP-Hosting support team knows your product — briefly describe your issue and we'll help you personally.
+Zappy knows this guide and answers you right in the chat.
+Ask about this guide
+Select a topic …
+Log in & contact support
+Table of Contents
+Introduction
+Benefits of ballooning
+How to recognize ballooning on your VPS
+Check high RAM usage step by step
+Windows: The RAM tile does not show a value from Windows
+Dashboard restart still pending
+Set up Balloon Service in Windows
+Configure ballooning
+More ways to fix high RAM usage
+Limit applications
+Create swap (Linux)
+Set up a high-usage alert
+Add more memory
+Troubleshooting
+Conclusion
+Matching offer
+VPS Hosting
+Save on your VPS with the coupon.
+from
+€5.79
+/ month
+Or try 3 days from €1.04
+Coupon code
+ZAPXHELP50
+50% off the first billing period
+Get VPS hosting now
+Copy for AI
+Server hosting from €2.49 / month, online instantly, DDoS protection included.
+©
+2026
+ZAP-Hosting GmbH
+Preferred source on Google
+Game Server
+Game Server Hosting
+FiveM Server
+Minecraft Server
+ARK Server
+Palworld Server
+Valheim Server
+Project Zomboid Server
+Rust Server
+DayZ Server
+7 Days to Die Server
+Enshrouded Server
+ARK: Survival Ascended Server
+Servers & Hosting
+VPS Hosting
+Windows VPS hosting
+Dedicated Server
+TeamSpeak Server
+Discord Bot Hosting
+Lifetime Servers
+Pay with Bitcoin
+Web hosting
+Database VPS
+Docker Hosting
+Storage VPS
+ZAPX
+ZapX Panel
+ZapX Pass
+Black Friday
+ZapX AI Agent
+ZapX Maker
+Tools
+Self-Hosted Apps
+Minecraft Modpacks
+Server lists
+Developer API
+MCP Servers
+AI server management
+Free tools
+Developer Tools
+Network & Monitoring
+Calculators & converters
+Image & Design
+Gaming Tools
+Discord tools
+PC & peripherals
+Text & characters
+Server tools
+Teams & organization
+Steam tools
+QR codes & barcodes
+Resources
+Help Center
+Status
+Blog
+Community
+Give feedback
+Roadmap
+Changelog
+ZAP-Hosting
+About us
+Reviews
+Jobs
+Hosting comparison
+ZapX Partner
+Business partnership
+Affiliate program
+Our Partners
+Community Partners
+Branding
+Available payment methods depend on country and currency.
+Legal notice
+Privacy
+Terms and Conditions
+Security
+AI Grounding Page
+Cookie Settings
+Which 🍪 cookies can we use?
+For analytics, personalization and external content, sometimes involving transfers to third countries. Choose by category in
+Cookie Settings
+.
+·
+Privacy
+·
+Legal notice
+We use cookies for analytics, personalization and external content, sometimes involving transfers to third countries. Find details and choose by category in
+Cookie Settings
+.
+·
+Privacy
+·
+Legal notice
+Necessary only
+Accept all

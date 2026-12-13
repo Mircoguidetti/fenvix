@@ -1,0 +1,996 @@
+URL: https://greencalculus.com/it/cbam/
+Scaricata: 2026-12-13 21:10 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+CBAM: cos’è, chi paga e quanto costa (regolamento UE 2023/956)
+Skip to content
+GreenCalculus
+Data
+Calculators
+Standards
+Learn
+Directory
+API
+Search GreenCalculus
+Get a free key
+Menu
+Find a factor
+Emission factors
+80 factor tables by topic and country
+Datasets
+157 publisher datasets: DEFRA, EPA, IPCC, Ember and more
+MasterBrain database
+21,822 sourced factors in one versioned release
+Sources & licences
+Coverage
+Known gaps
+Most used datasets
+How Much Water Does AI Use per Day and per Prompt
+IPCC AR6 GWP Values Table
+UK DEFRA Emission Factors 2026
+Grid Electricity Emission Factors by Country
+Data Center Water Usage
+Refrigerant & F-Gas GWP Values
+Popular factor tables
+Grid Carbon Intensity Factors and Residual Mix Data
+Singapore Emission Factors
+Japan Emission Factors
+Poland Emission Factors
+Germany Emission Factors
+Home energy costs
+21
+Climate disclosure
+19
+Transport & logistics
+17
+Digital, IT & cloud
+14
+Energy & fuel
+13
+Product footprints & LCA
+11
+Financed emissions (PCAF)
+10
+Industrial & fugitive
+10
+GHG inventory
+9
+Materials & embodied carbon
+9
+Agriculture & land use
+7
+Business & sector footprints
+6
+Waste & circular economy
+6
+Offsets & removals
+5
+Targets & net zero
+5
+Carbon pricing
+4
+Carbon basics
+3
+Most used
+CO2 Equivalencies Calculator
+Battery Runtime Calculator
+Generator Size Calculator for Home
+CO2 to Trees Calculator
+More tools
+Unit converters
+160
+Quick checks
+59
+All 168 calculators
+Need someone to stand behind the number?
+Consultants, verifiers and software, listed by the standards they work to.
+Find an expert
+Corporate disclosure
+30
+Emission-factor sources
+15
+GHG accounting
+15
+Built environment
+10
+Credits, offsets & neutrality
+10
+Data centres & digital
+10
+Sector frameworks
+10
+Carbon pricing & scenarios
+9
+LCA & EPDs
+9
+Management, refrigerants & methane
+9
+Targets & procurement
+4
+Financed emissions
+3
+Scientific basis
+2
+Most read
+ASHRAE TC 9.9
+US EPA eGRID
+RE100 Technical Criteria
+Carbon Intensity Indicator (CII) Calculator
+How we apply them
+Methodology
+158
+All 150 standards
+Need someone to stand behind the number?
+Consultants, verifiers and software, listed by the standards they work to.
+Find an expert
+Guides
+114
+Buying guides
+Reference
+Regulation
+Tutorial
+Comparison
+Glossary
+241
+Calorific Value
+AR5 vs AR6 GWP Values
+Tonne-Kilometre
+Power Purchase Agreement
+Methodology
+158
+Diesel Combustion Emissions
+Whole-Building LCA
+Well-to-Tank (WTT) Emissions
+Topics
+Scope 1 & 2: fuel & electricity
+Transport & logistics
+Climate disclosure
+Product footprints & LCA
+Embodied carbon
+Digital, IT & cloud
+Business & sector footprints
+Find a provider
+24
+Carbon accounting & inventory (6)
+Consultants who build and maintain a corporate greenhouse-gas inventory across Scopes 1, 2 and 3, from a first footprint through to the annual repo….
+Assurance & verification (4)
+Independent bodies and practitioners who verify a greenhouse-gas inventory or report against a standard such as ISO 14064-3.
+Embodied carbon & LCA (4)
+Practitioners producing life-cycle assessments, EPDs and whole-life carbon assessments for products and buildings, to EN 15978, EN 15804 or ISO 140….
+Regulatory reporting (4)
+Advisers on mandatory disclosure and border-carbon regimes.
+Carbon software (4)
+Platforms and tools for collecting activity data, calculating emissions and producing disclosures.
+Financed emissions (3)
+Specialists in measuring the emissions attributable to loans and investments under the PCAF standard, for banks, asset managers and insurers.
+Chosen by us: each provider names the standard it works to. Nobody can pay to join the curated list; paid listings are labelled.
+Not sure who you need?
+Tell us the job and where you are; we send back two or three names from the curated list.
+Get a shortlist
+For providers
+List your business
+Sponsor a category
+Partner with us
+Get started
+Quickstart
+Your first sourced factor in five minutes
+Playground
+Run a real call in the browser, no key needed
+MCP for AI agents
+Give Claude, ChatGPT or your agent sourced factors
+Reference
+API docs
+Tutorials
+Coverage
+API status
+Developer hub
+For business
+Pricing
+Enterprise data licensing
+Sponsor a category
+Partner with us
+GreenCalculus API
+21,822 sourced factors over HTTPS and MCP. Every value returns with its source.
+Free tier, no card.
+Get a free key
+Every value cites its source · MasterBrain v2026.340 · 21,822 factors · updated 12 Dec 2026
+How we check data
+Corrections
+Changelog
+About GreenCalculus
+Search GreenCalculus
+Get a free API key
+Browse
+Data
+Factors, datasets and the MasterBrain database
+Emission factors
+80
+Datasets
+157
+MasterBrain database
+Sources & licences
+How Much Water Does AI Use per Day and per Prompt
+IPCC AR6 GWP Values Table
+UK DEFRA Emission Factors 2026
+Calculators
+168 calculators, plus converters and checks
+Home energy costs
+21
+Climate disclosure
+19
+Transport & logistics
+17
+Digital, IT & cloud
+14
+Energy & fuel
+13
+Product footprints & LCA
+11
+Financed emissions (PCAF)
+10
+Industrial & fugitive
+10
+Unit converters
+160
+Quick checks
+59
+All 168 calculators
+Standards
+GHG Protocol, ISO, CSRD, IPCC and 146 more
+Corporate disclosure
+30
+Emission-factor sources
+15
+GHG accounting
+15
+Built environment
+10
+Credits, offsets & neutrality
+10
+Data centres & digital
+10
+Sector frameworks
+10
+Methodology
+158
+All 150 standards
+Learn
+Guides, glossary, methods and topics
+Guides
+114
+Glossary
+241
+Methodology
+158
+Topics
+Directory
+Consultants, verifiers and software we have reviewed
+Carbon accounting & inventory
+6
+Assurance & verification
+4
+Embodied carbon & LCA
+4
+Regulatory reporting
+4
+Carbon software
+4
+Financed emissions
+3
+Get a shortlist
+List your business
+All 24 providers
+API
+Sourced factors over HTTPS and MCP
+Quickstart
+Playground
+API docs
+MCP for AI agents
+Pricing
+Developer hub
+Most used
+How Much Water Does AI Use per Day and per Prompt
+IPCC AR6 GWP Values Table
+CO2 Equivalencies Calculator
+Battery Runtime Calculator
+About
+How we check data
+Partners
+Contact
+Every value cites its source · MasterBrain v2026.340 · 21,822 factors · updated 12 Dec 2026
+How we check data
+Corrections
+Changelog
+About GreenCalculus
+Home
+Italiano
+CBAM: cos’è, chi paga e quanto costa
+Ultima verifica
+dicembre 2026
+CBAM: cos’è, chi paga e quanto costa
+In breve
+Il CBAM è il prezzo del carbonio che l’UE applica alle importazioni di ghisa, ferro e acciaio, alluminio, cemento, concimi, idrogeno ed energia elettrica. Dal 2026 chi ne importa più di 50 tonnellate l’anno deve essere dichiarante CBAM autorizzato ed entro il 30 settembre dell’anno successivo restituisce un certificato CBAM per ogni tonnellata di CO₂e di emissioni incorporate. L’ultimo prezzo ufficiale dei certificati CBAM è di 82,32 € per certificato (una tonnellata di CO₂e), per le merci importate nel 3º trimestre 2026, pubblicato dalla Commissione europea il 5 ottobre 2026. Per il 4º trimestre 2026 la nostra stima finora è di 85,61 € (da 47 aste); il prezzo ufficiale è atteso il 4 gennaio 2027.
+Vai a:
+Chi riguarda
+Quanto costa
+Calcola il costo
+Prezzo dei certificati
+Scadenze
+Autorizzazione in Italia
+Sanzioni
+Dal 2028
+Domande frequenti
+Che cos’è il CBAM
+Il CBAM (Carbon Border Adjustment Mechanism) è il meccanismo di adeguamento del carbonio alle frontiere dell’UE, istituito dal
+regolamento (UE) 2023/956
+e modificato dal regolamento “omnibus” (UE) 2025/2083. Non è un dazio: chi importa paga per le emissioni di CO₂ prodotte all’estero per fabbricare le merci, più o meno quanto paga un produttore dell’UE nel sistema di scambio di quote di emissione (EU ETS). Lo scopo è evitare che produzione ed emissioni si spostino verso paesi senza un prezzo del carbonio.
+Da ottobre 2023 a fine 2025 c’è stato un periodo transitorio con il solo obbligo di comunicazione. Dal
+1° gennaio 2026
+si applica il regime definitivo: ogni importazione fa nascere l’obbligo di restituire certificati CBAM, che si potranno acquistare dal 1° febbraio 2027.
+Chi riguarda
+Il CBAM si applica alle merci di
+ghisa, ferro e acciaio, alluminio, cemento, concimi, idrogeno ed energia elettrica
+elencate con il codice NC nell’allegato I del regolamento, se sono originarie di un paese fuori dall’UE. Conta il codice NC nella dichiarazione doganale, non il settore di chi importa: rientrano anche le viti (NC 7318) e i fogli di alluminio (NC 7607).
+Soglia di 50 tonnellate (articolo 2 bis):
+se nell’anno civile importi in tutto non più di 50 tonnellate di ghisa, ferro e acciaio, alluminio, cemento e concimi, il CBAM non ti riguarda. Si somma la massa netta di tutte queste merci, da tutti i fornitori. Se superi la soglia, gli obblighi valgono per ogni tonnellata dell’anno, anche per quelle già importate. Per idrogeno ed energia elettrica non c’è soglia.
+Paesi e territori esclusi (allegato III):
+le merci originarie di Islanda, Liechtenstein, Norvegia e Svizzera e dei territori di Büsingen, Helgoland, Livigno, Ceuta e Melilla non rientrano nel CBAM. Regno Unito, Turchia, Cina, India e Ucraina non sono esclusi.
+Le merci di origine UE
+e quelle destinate ad attività militari sono anch’esse escluse (articolo 2).
+Sopra la soglia solo un
+dichiarante CBAM autorizzato
+può importare merci CBAM (articolo 4): l’importatore stabilito nell’UE oppure un rappresentante doganale indiretto che ottiene la qualifica per suo conto.
+Quanto costa il CBAM
+Ti serve un certificato CBAM per ogni tonnellata di CO₂e di
+emissioni incorporate
+, cioè le emissioni della produzione della merce, meno un adeguamento per le quote gratuite che i produttori dell’UE ricevono ancora nell’EU ETS. Per tonnellata di merce:
+La formula
+Certificati per tonnellata = emissioni incorporate − parametro di riferimento CBAM × fattore CBAM × fattore di correzione transettoriale
+Emissioni incorporate:
+le emissioni effettive dell’impianto del produttore, verificate da un verificatore, oppure il valore predefinito dell’UE per il paese d’origine e la merce (regolamento di esecuzione (UE) 2025/2621, sostituito dal (UE) 2026/1740). Ai valori predefiniti si aggiunge una
+maggiorazione
+: 10% per le importazioni del 2026, 20% per il 2027 e 30% dal 2028; per i concimi è dell’1% dal 2026.
+Parametro di riferimento CBAM:
+il valore per merce e rotta di produzione del regolamento di esecuzione (UE) 2025/2620.
+Fattore CBAM:
+la quota di assegnazione gratuita che si detrae ancora. Scende a zero entro il 2034:
+Fattore CBAM per anno di importazione
+Anno di importazione
+Fattore CBAM
+2026
+97,5%
+2027
+95%
+2028
+90%
+2029
+77,5%
+2030
+51,5%
+2031
+39%
+2032
+26,5%
+2033
+14%
+dal 2034
+0%
+Un esempio: 1.000 tonnellate di laminati piatti a caldo (NC 7208) prodotti in Cina e importati nel 2026, con i valori predefiniti. Il valore predefinito è 3,187 t CO₂e per tonnellata, quindi 3,506 t con la maggiorazione del 10%; si detraggono 1,370 t (parametro di riferimento CBAM) × 97,5%. Risultano circa 2.170 certificati, cioè circa 178.600 € al prezzo del 3º trimestre 2026 di 82,32 €. Con le emissioni effettive verificate di un impianto efficiente l’importo può essere molto più basso.
+Calcola il costo CBAM delle tue importazioni
+Scegli merce, paese di produzione, quantità e anno. La verifica usa i valori predefiniti dell’UE per il paese e l’ultimo prezzo ufficiale dei certificati. Le descrizioni delle merci e i nomi dei paesi sono quelli della versione italiana del regolamento di esecuzione (UE) 2026/1740.
+Il CBAM ti riguarda? E quanto costa?
+Cosa importi (codice NC)
+2601 12 00 — Minerali di ferro e loro concentrati, agglomerati (escl. le piriti di…
+7201 — Ghise gregge e ghise specolari in pani, salmoni o altre forme primarie
+7202 11 — Ferromanganese contenente, in peso, > 2 % di carbonio
+7202 19 — Ferromanganese contenente, in peso, <= 2 % di carbonio
+7202 41 — Ferrocromo contenente, in peso, > 4 % di carbonio
+7202 49 — Ferrocromo contenente, in peso, <= 4 % di carbonio
+7202 60 00 — Ferro-nichel
+7203 — Prodotti ferrosi ottenuti per riduzione diretta di minerali di ferro…
+7205 — Graniglie e polveri, di ghisa greggia, di ghisa specolare, di ferro o…
+7206 10 00 — Ferro ed acciai non legati, in lingotti (escl. cascami lingottati…
+7206 90 00 — Ferro ed acciai non legati, in barre puddellate o in altre forme…
+7207 11 11 — Semiprodotti di acciai automatici non legati contenenti, in peso, <…
+7207 11 14 — Semiprodotti di ferro o di acciai non legati contenenti, in peso, <…
+7207 11 16 — Semiprodotti di ferro o di acciai non legati contenenti, in peso, <…
+7207 11 90 — Semiprodotti di ferro o di acciai non legati contenenti, in peso, <…
+7207 12 10 — Semiprodotti di ferro o di acciai non legati contenenti, in peso, <…
+7207 12 90 — Semiprodotti di ferro o di acciai non legati contenenti, in peso, <…
+7207 19 12 — Semiprodotti, di ferro o di acciai non legati, contenenti, in peso, <…
+7207 19 19 — Semiprodotti di ferro o di acciai non legati contenenti, in peso, <…
+7207 19 80 — Semiprodotti di ferro o di acciai non legati contenenti, in peso, <…
+7207 20 11 — Semiprodotti di acciai automatici non legati contenenti, in peso, >=…
+7207 20 15 — Semiprodotti di ferro o di acciai non legati contenenti, in peso, >=…
+7207 20 17 — Semiprodotti di ferro o di acciai non legati contenenti, in peso, >=…
+7207 20 19 — Semiprodotti di ferro o di acciai non legati contenenti, in peso, >=…
+7207 20 32 — Semiprodotti di ferro o di acciai non legati contenenti, in peso, >=…
+7207 20 39 — Semiprodotti di ferro o di acciai non legati contenenti, in peso, >=…
+7207 20 52 — Semiprodotti di ferro o di acciai non legati, contenenti, in peso, >=…
+7207 20 59 — Semiprodotti di ferro o di acciai non legati contenenti, in peso, >=…
+7207 20 80 — Semiprodotti di ferro o di acciai non legati contenenti, in peso, >=…
+7208 — Prodotti laminati piatti, di ferro o di acciai non legati, di…
+7209 — Prodotti laminati piatti, di ferro o di acciai non legati, di…
+7210 — Prodotti laminati piatti, di ferro o di acciai non legati, di…
+7211 13 00 — Prodotti laminati piatti, di ferro o di acciai non legati…
+7211 14 00 — Prodotti laminati piatti, di ferro o di acciai non legati, di…
+7211 19 00 — Prodotti laminati piatti, di ferro o di acciai non legati, di…
+7211 23 — Prodotti laminati piatti, di ferro o di acciai non legati, di…
+7211 29 00 — Prodotti laminati piatti, di ferro o di acciai non legati, di…
+7211 90 — Prodotti laminati piatti, di ferro o di acciai non legati, di…
+7212 — Prodotti laminati piatti, di ferro o di acciai non legati, di…
+7213 — Barre di ferro o di acciai non legati, laminate a caldo, arrotolate in…
+7214 10 00 — Barre di ferro o di acciai non legati, semplicemente fucinate (escl.…
+7214 20 00 — Barre di ferro o di acciai non legati, aventi dentellature, collarini…
+7214 30 00 — Barre di acciai automatici non legati, solo laminate a caldo…
+7214 91 — Barre di ferro o di acciai non legati, solo laminate a caldo…
+7214 99 — Barre di ferro o di acciai non legati, solo laminate a caldo…
+7215 — Barre di ferro o di acciai non legati, ottenute o rifinite a freddo…
+7216 — Profilati di ferro o di acciai non legati, n.n.a.
+7217 10 — Fili di ferro o di acciai "non legati", arrotolati, non rivestiti…
+7217 20 — Fili di ferro o di acciai "non legati", arrotolati, zincati (escl.…
+7217 30 — Fili di ferro o di acciai "non legati", arrotolati, rivestiti di…
+7217 90 — Fili di ferro o di acciai "non legati", arrotolati, rivestiti (escl.…
+7218 10 00 — Acciai inossidabili, in lingotti o in altre forme primarie (escl.…
+7218 91 — Semiprodotti di acciai inossidabili, di sezione trasversale…
+7218 99 11 — Semiprodotti di acciai inossidabili, di sezione trasversale quadrata…
+7218 99 19 — Semiprodotti di acciai inossidabili, di sezione trasversale quadrata…
+7218 99 20 — Semiprodotti di acciai inossidabili, di sezione trasversale circolare…
+7218 99 80 — Semiprodotti di acciai inossidabili, fucinati (escl. quelli di sezione…
+7219 11 00 — Prodotti laminati piatti, di acciai inossidabili, di larghezza >= 600…
+7219 12 — Prodotti laminati piatti, di acciai inossidabili, di larghezza >= 600…
+7219 13 — Prodotti laminati piatti, di acciai inossidabili, di larghezza >= 600…
+7219 14 — Prodotti laminati piatti, di acciai inossidabili, di larghezza >= 600…
+7219 21 — Prodotti laminati piatti, di acciai inossidabili, di larghezza >= 600…
+7219 22 — Prodotti laminati piatti, di acciai inossidabili, di larghezza >= 600…
+7219 23 00 — Prodotti laminati piatti, di acciai inossidabili, di larghezza >= 600…
+7219 24 00 — Prodotti laminati piatti, di acciai inossidabili, di larghezza >= 600…
+7219 31 00 — Prodotti laminati piatti, di acciai inossidabili, di larghezza >= 600…
+7219 32 — Prodotti laminati piatti, di acciai inossidabili, di larghezza >= 600…
+7219 33 — Prodotti laminati piatti, di acciai inossidabili, di larghezza >= 600…
+7219 34 — Prodotti laminati piatti, di acciai inossidabili, di larghezza >= 600…
+7219 35 — Prodotti laminati piatti, di acciai inossidabili, di larghezza >= 600…
+7219 90 — Prodotti laminati piatti, di acciai inossidabili, di larghezza >= 600…
+7220 11 00 — Prodotti laminati piatti, di acciai inossidabili, di larghezza < 600…
+7220 12 00 — Prodotti laminati piatti, di acciai inossidabili, di larghezza < 600…
+7220 20 — Prodotti laminati piatti, di acciai inossidabili, di larghezza < 600…
+7220 90 — Prodotti laminati piatti, di acciai inossidabili, di larghezza < 600…
+7221 — Barre di acciai inossidabili, laminate a caldo, arrotolate in spire…
+7222 11 — Barre di acciai inossidabili, solo laminate a caldo o estruse a caldo…
+7222 19 — Barre di acciai inossidabili, solo laminate a caldo o estruse a caldo…
+7222 20 — Altre barre di acciai inossidabili, solo ottenute o rifinite a freddo
+7222 30 — Altre barre di acciai inossidabili, ottenute o rifinite a freddo e…
+7222 40 — Profilati di acciai inossidabili, n.n.a.
+7223 00 — Fili di acciai inossidabili, arrotolati (escl. barre)
+7224 10 — Acciai legati, diversi dagli acciai inossidabili, in lingotti o in…
+7224 90 02 — Semiprodotti di acciai per utensili
+7224 90 03 — Semiprodotti di acciai rapidi, di sezione trasversale quadrata o…
+7224 90 05 — Semiprodotti di acciai contenenti, in peso, <= 0,7 % di carbonio…
+7224 90 07 — Semiprodotti di acciai legati diversi dall’acciaio inossidabile, di…
+7224 90 14 — Semiprodotti di acciai legati diversi dall’acciaio inossidabile, di…
+7224 90 18 — Semiprodotti di acciai legati diversi dall’acciaio inossidabile, di…
+7224 90 31 — Semiprodotti di acciai contenenti, in peso, dallo 0,9 % all’1,15 % di…
+7224 90 38 — Semiprodotti di acciai legati diversi dall’acciaio inossidabile, di…
+7224 90 90 — Semiprodotti di acciai legati diversi dall’acciaio inossidabile…
+7225 11 00 — Prodotti laminati piatti di acciai al silicio detti "magnetici", di…
+7225 19 10 — Prodotti laminati piatti di acciai al silicio detti "magnetici", di…
+7225 19 90 — Prodotti laminati piatti di acciai al silicio detti "magnetici", di…
+7225 30 — Prodotti laminati piatti di acciai legati diversi dagli acciai…
+7225 40 — Prodotti laminati piatti di acciai legati diversi dagli acciai…
+7225 50 — Prodotti laminati piatti di acciai legati diversi dagli acciai…
+7225 91 00 — Prodotti laminati piatti di acciai legati diversi dagli acciai…
+7225 92 00 — Prodotti laminati piatti di acciai legati diversi dagli acciai…
+7225 99 00 — Prodotti laminati piatti di acciai legati diversi dagli acciai…
+7226 11 00 — Prodotti laminati piatti di acciai al silicio detti "magnetici", di…
+7226 19 10 — Prodotti laminati piatti di acciai al silicio detti "magnetici", di…
+7226 19 80 — Prodotti laminati piatti di acciai al silicio detti "magnetici", di…
+7226 20 00 — Prodotti laminati piatti di acciai rapidi, di larghezza <= 600 mm…
+7226 91 — Prodotti laminati piatti di altri acciai legati, di larghezza < 600…
+7226 92 00 — Prodotti laminati piatti di acciai legati diversi dagli acciai…
+7226 99 — Prodotti laminati piatti di acciai legati diversi dagli acciai…
+7227 — Barre di acciai legati (diversi dagli acciai inossidabili) laminate a…
+7228 10 20 — Barre di acciai rapidi, solo laminate a caldo, trafilate a caldo o…
+7228 10 50 — Barre di acciai rapidi, fucinate (escl. semiprodotti, prodotti…
+7228 10 90 — Barre di acciai rapidi, solo ottenute o rifinite a freddo, anche…
+7228 20 — Barre di acciai silico-manganese (escl. semiprodotti, prodotti…
+7228 30 — Barre di acciai legati diversi dagli acciai inossidabili, solo…
+7228 40 — Barre di acciai legati diversi dagli acciai inossidabili, solo…
+7228 50 — Barre di acciai legati diversi dagli acciai inossidabili, solo…
+7228 60 — Barre di acciai legati diversi dagli acciai inossidabili, ottenute o…
+7228 70 — Profilati di acciai legati diversi dagli acciai inossidabili, n.n.a.
+7228 80 00 — Barre forate per la perforazione, di acciai legati o non legati
+7229 — Fili di acciai legati diversi dagli acciai inossidabili, arrotolati…
+7301 — Palancole di ferro o di acciaio, anche forate o formate da elementi…
+7302 — Elementi per la costruzione di strade ferrate, di ghisa, di ferro o di…
+7303 00 — Tubi, condotti e profilati cavi, di ghisa
+7304 11 00 — Tubi dei tipi utilizzati per oleodotti o gasdotti, senza saldatura, di…
+7304 19 — Tubi dei tipi utilizzati per oleodotti e gasdotti, senza saldatura, di…
+7304 22 00 — Aste di perforazione, senza saldatura, di acciai inossidabili, dei…
+7304 23 00 — Aste di perforazione, senza saldatura, dei tipi utilizzati per…
+7304 24 00 — Tubi di rivestimento o di produzione, senza saldatura, dei tipi…
+7304 29 — Tubi di rivestimento o di produzione, senza saldatura, di ferro o di…
+7304 31 — Tubi e profilati cavi, senza saldatura, di sezione trasversale…
+7304 39 — Tubi e profilati cavi, senza saldatura, di sezione trasversale…
+7304 41 00 — Tubi e profilati cavi, senza saldatura, di sezione trasversale…
+7304 49 — Tubi e profilati cavi (senza saldatura) di sezione circolare, di…
+7304 51 — Tubi e profilati cavi (senza saldatura) di sezione circolare, di…
+7304 59 — Tubi e profilati cavi (senza saldatura) di sezione circolare, di…
+7304 90 00 — Tubi e profilati cavi, senza saldatura, di sezione trasversale non…
+7305 — Tubi a sezione circolare, con diametro esterno > 406,4 mm, di prodotti…
+7306 11 00 — Tubi dei tipi utilizzati per oleodotti o gasdotti, saldati, di…
+7306 19 00 — Tubi dei tipi utilizzati per oleodotti e gasdotti, saldati, di…
+7306 21 00 — Tubi di rivestimento o di produzione dei tipi utilizzati per…
+7306 29 00 — Tubi di rivestimento o di produzione dei tipi utilizzati per…
+7306 30 12 — Tubi di precisione, saldati, di sezione trasversale circolare, di…
+7306 30 18 — Tubi di precisione, saldati, di sezione trasversale circolare, di…
+7306 30 41 — Tubi gas, filettati o filettabili, saldati, di sezione trasversale…
+7306 30 49 — Tubi gas, filettati o filettabili, saldati, di sezione trasversale…
+7306 30 72 — Altri tubi e profilati cavi, saldati, di sezione trasversale…
+7306 30 77 — Altri tubi e profilati cavi, saldati, di sezione trasversale…
+7306 30 80 — Tubi e profilati cavi, saldati, di sezione trasversale circolare, di…
+7306 40 20 — Tubi e profilati cavi, saldati, di sezione trasversale circolare, di…
+7306 40 80 — Tubi e profilati cavi, saldati, di sezione trasversale circolare, di…
+7306 50 21 — Tubi di precisione di acciaio, saldati, di sezione trasversale…
+7306 50 29 — Tubi di precisione di acciaio, saldati, di sezione trasversale…
+7306 50 80 — Tubi e profilati cavi, saldati, di sezione trasversale circolare, di…
+7306 61 10 — Tubi e profilati cavi, saldati, di sezione trasversale quadrata o…
+7306 61 92 — Tubi e profilati cavi, saldati, di sezione trasversale quadrata o…
+7306 61 99 — Tubi e profilati cavi, saldati, di sezione trasversale quadrata o…
+7306 69 10 — Tubi e profilati cavi, saldati, di sezione trasversale non circolare…
+7306 69 90 — Tubi e profilati cavi, saldati, di sezione trasversale non circolare…
+7306 90 00 — Tubi e profilati cavi (ad esempio ribaditi, aggraffati o a lembi solo…
+7307 11 — Accessori per tubi, di ghisa (non malleabile)
+7307 19 10 — Accessori per tubi di ghisa (escl. ghisa non malleabile)
+7307 19 90 — Accessori per tubi, fusi, di acciaio
+7307 21 00 — Flange di acciai inossidabili (escl. prodotti ottenuti per colata)
+7307 22 — Gomiti, curve e manicotti, di acciai inossidabili, filettati (escl.…
+7307 23 — Accessori, di acciai inossidabili, da saldare testa a testa (escl. fusi)
+7307 29 — Accessori, di acciai inossidabili (escl. fusi; flange; gomiti, curve e…
+7307 91 00 — Flange di ferro o di acciaio (escl. prodotti ottenuti per colata o di…
+7307 92 — Gomiti, curve e manicotti, di ghisa, ferro o acciaio, filettati (escl.…
+7307 93 — Accessori, di ghisa, ferro o acciaio, da saldare testa a testa (escl.…
+7307 99 — Accessori per tubi, di ferro o di acciaio (escl. prodotti di ghisa o…
+7308 — Costruzioni e parti di costruzioni (per esempio: ponti ed elementi di…
+7309 — Serbatoi, cisterne, vasche, tini e recipienti simili, di ferro o di…
+7310 — Serbatoi, fusti, tamburi, bidoni, scatole e recipienti simili, di…
+7311 00 — Recipienti di ghisa, ferro o acciaio, per gas compressi o liquefatti…
+7318 11 00 — Tirafondi, di ferro o di acciaio
+7318 12 10 — Viti per legno di acciaio inossidabile (escl. tirafondi)
+7318 12 90 — Viti per legno di ferro o di acciai diversi da quelli inossidabili…
+7318 13 00 — Ganci a vite e viti ad occhio, di ferro o di acciaio
+7318 14 10 — Viti autofilettanti, di acciaio inossidabile (escl. viti per legno)
+7318 14 91 — Viti filettatrici di ferro o di acciai diversi da quelli inossidabili
+7318 14 99 — Viti autofilettanti di ferro o di acciai diversi da quelli…
+7318 15 — Viti e bulloni, filettati, di ferro o acciaio, anche con i relativi…
+7318 16 — Dadi di ferro o di acciaio
+7318 19 00 — Articoli di bulloneria e viteria, filettati, di ferro o di acciaio…
+7318 21 00 — Rondelle destinate a funzionare da molla ed altre rondelle di…
+7318 22 00 — Rondelle di ferro o di acciaio (escl. quelle destinate a funzionare da…
+7318 23 00 — Ribadini di ferro o di acciaio (escl. ribadini cavi o bicorni per usi…
+7318 24 00 — Copiglie, pernotti e chiavette di ferro o di acciaio
+7318 29 00 — Articoli di bulloneria e viteria non filettati, di ferro o di acciaio
+7326 11 00 — Palle ed oggetti simili per mulini, di ferro o di acciaio, fucinati o…
+7326 19 — Oggetti di ferro o di acciaio, fucinati o stampati ma non…
+7326 20 00 — Lavori di fili di ferro o acciaio, n.n.a.
+7326 90 30 — Scale e sgabelli a gradini, di ferro o di acciaio
+7326 90 40 — Palette e piattaforme analoghe per la manipolazione delle merci, di…
+7326 90 50 — Bobine per l’avvolgimento di cavi, tubi e simili, di ferro o di acciaio
+7326 90 60 — Sportelli d’aerazione, non meccanici, grondaie, ganci ed altri…
+7326 90 92 — Lavori di ferro o di acciaio, fucinati, n.n.a.
+7326 90 94 — Lavori di ferro o di acciaio, stampati, n.n.a.
+7326 90 96 — Lavori sinterizzati di ferro o di acciaio, n.n.a.
+7326 90 98 — Lavori di ferro o di acciaio, n.n.a.
+7601 — Alluminio greggio
+7603 — Polveri e pagliette di alluminio
+7604 10 10 — Barre e aste
+7604 10 90 — Profilati
+7604 21 00 — Profilati cavi
+7604 29 10 — Barre e aste
+7604 29 90 — Profilati
+7605 — Fili di alluminio
+7606 — Lamiere e nastri di alluminio, di spessore superiore a 0,2 mm
+7607 — Fogli e nastri sottili, di alluminio (anche stampati o fissati su…
+7608 — Tubi di alluminio
+7609 00 00 — Accessori per tubi, di alluminio (per esempio: raccordi, gomiti…
+7610 10 00 — Porte, finestre e loro intelaiature e stipiti e soglie
+7610 90 — altri
+7610 90 10 — Ponti ed elementi di ponti, torri e piloni
+7610 90 90 — altri
+7611 00 00 — Serbatoi, cisterne, vasche, tini e recipienti simili per qualsiasi…
+7612 — Serbatoi, fusti, tamburi, bidoni, scatole e recipienti simili, di…
+7613 00 00 — Recipienti di alluminio per gas compressi o liquefatti
+7614 — Trefoli, cavi, trecce ed articoli simili, di alluminio, non isolati…
+7616 10 00 — Punte, chiodi, rampini (diversi da quelli della voce 8305), viti…
+7616 91 00 — Tele metalliche, griglie e reti, di fili di alluminio
+7616 99 10 — di getti di alluminio
+7616 99 90 — altri
+2507 00 80 80 — Argilla calcinata
+2523 10 00 10 — Clinker bianco
+2523 10 00 90 — Altri clinker, inclusi i clinker grigi
+2523 21 00 — Cementi bianchi Portland
+2523 29 00 — Cementi grigi Portland
+2523 30 00 — Cementi alluminosi
+2523 90 00 10 — Cementi bianchi idraulici
+2523 90 00 90 — Altri cementi idraulici, inclusi i cementi grigi idraulici
+2808 00 00 — Acido nitrico; acidi solfonitrici
+2814 10 00 — Ammoniaca anidra
+2814 20 00 — Ammoniaca in soluzione acquosa (ammoniaca)
+2834 21 00 — Nitrato di potassio
+3102 10 12 — Urea in soluzione acquosa, con tenore di azoto > 45 %, in peso, del…
+3102 10 15 — Urea in soluzione acquosa, con tenore di azoto > 45 %, in peso, del…
+3102 10 19 — Urea, anche in soluzione acquosa, con tenore di azoto > 45 %, in peso…
+3102 10 90 — Urea, anche in soluzione acquosa, con tenore di azoto <= 45 %, in…
+3102 21 00 — Solfato di ammonio (escl. in tavolette o forme simili o in imballaggi…
+3102 29 00 — sali doppi e miscugli di solfato di ammonio e di nitrato di ammonio
+3102 30 10 — Nitrato di ammonio in soluzione acquosa (escl. in imballaggi di peso…
+3102 30 90 — Nitrato di ammonio (escl. in soluzione acquosa, in tavolette o forme…
+3102 40 10 — Miscugli di nitrato di ammonio e di carbonato di calcio o di altre…
+3102 40 90 — Miscugli di nitrato di ammonio e di carbonato di calcio o di altre…
+3102 50 00 — Nitrato di sodio (escl. in tavolette o forme simili o in imballaggi di…
+3102 60 00 — Sali doppi e miscugli di nitrato di calcio e di nitrato di ammonio…
+3102 80 00 — Miscugli di urea e di nitrato di ammonio in soluzioni acquose o…
+3102 90 00 — Concimi minerali o chimici azotati (escl. urea; solfato di ammonio…
+3105 10 00 — Concimi di origine animale o vegetale, minerale o chimica, in…
+3105 20 10 — Concimi minerali o chimici contenenti fosforo e potassio, contenenti…
+3105 20 90 — Concimi minerali o chimici contenenti azoto, fosforo e potassio…
+3105 30 00 — Idrogenoortofosfato di diammonio "fosfato diammonico" (escl. quello in…
+3105 40 00 — Diidrogenoortofosfato di ammonio "fosfato monoammonico", anche in…
+3105 51 00 — Altri concimi minerali o chimici contenenti i due elementi…
+3105 59 00 — Altri concimi minerali o chimici contenenti i due elementi…
+3105 90 20 — Concimi minerali o chimici contenenti i due elementi fertilizzanti…
+3105 90 80 — Concimi minerali o chimici contenenti i due elementi fertilizzanti…
+2804 10 00 — Idrogeno
+Paese di produzione
+Albania
+Algeria
+Angola
+Arabia Saudita
+Argentina
+Armenia
+Australia
+Azerbaigian
+Bahrein
+Bangladesh
+Benin
+Bielorussia
+Bolivia
+Bosnia-Erzegovina
+Brasile
+Brunei
+Cambogia
+Camerun
+Canada
+Cile
+Cina
+Colombia
+Congo
+Congo, Repubblica democratica del
+Corea del Nord (Repubblica popolare democratica di Corea)
+Corea, Repubblica di (Corea del Sud)
+Costa d’Avorio
+Costa Rica
+Cuba
+Curaçao
+Ecuador
+Egitto
+El Salvador
+Emirati arabi uniti
+Eritrea
+Eswatini
+Etiopia
+Federazione russa
+Filippine
+Gabon
+Georgia
+Ghana
+Giamaica
+Giappone
+Giordania
+Guatemala
+Guinea equatoriale
+Haiti
+Honduras
+Hong Kong
+India
+Indonesia
+Iran, Repubblica islamica dell’
+Iraq
+Islanda
+Israele
+Kazakhstan
+Kenya
+Kirghizistan
+Kuwait
+Laos
+Libano
+Liberia
+Libia
+Liechtenstein
+Macedonia del Nord
+Madagascar
+Malaysia
+Mali
+Marocco
+Mauritania
+Maurizio
+Messico
+Moldova, Repubblica di
+Mongolia
+Montenegro
+Mozambico
+Myanmar/Birmania
+Namibia
+Nepal
+Nicaragua
+Niger
+Nigeria
+Norvegia
+Nuova Caledonia e dipendenze
+Nuova Zelanda
+Oman
+Pakistan
+Panama
+Papua Nuova Guinea
+Paraguay
+Perù
+Qatar
+Regno Unito
+Repubblica dominicana
+Ruanda
+Senegal
+Serbia
+Sierra Leone
+Singapore
+Siria
+Sri Lanka
+Stati Uniti
+Sud Africa
+Sudan
+Suriname
+Svizzera
+Tagikistan
+Taiwan
+Tanzania, Repubblica unita della
+Thailandia
+Togo
+Trinidad e Tobago
+Tunisia
+Turchia
+Turkmenistan
+Ucraina
+Uganda
+Uruguay
+Uzbekistan
+Venezuela
+Vietnam
+Yemen
+Zambia
+Zimbabwe
+Altro paese
+Tonnellate importate nell’anno
+t
+Anno di importazione
+2026
+2027
+2028
+2029
+2030
+2031
+2032
+2033
+2034
+Il CBAM si applica
+178.630 €
+in certificati CBAM per le importazioni del 2026
+2.170 certificati · 3.187 t CO₂e di emissioni incorporate · valore predefinito (paese di produzione: Cina)
+Per tonnellata: 3,187 t CO₂e valore predefinito × 1,10 maggiorazione − 1,370 parametro di riferimento CBAM (rotta C) × 97,5% fattore CBAM = 2,170 certificati. Valorizzati a 82,32 €, l’ultimo prezzo pubblicato dalla Commissione (3º trimestre 2026).
+Ti serve la qualifica di dichiarante CBAM autorizzato; entro il 30 settembre 2027 presenti la dichiarazione CBAM e restituisci i certificati.
+Calcola più prodotti, trimestre per trimestre (calcolatore in inglese) →
+Il prezzo dei certificati CBAM
+La Commissione europea non fissa il prezzo: lo calcola dalle aste dell’EU ETS, come media dei prezzi di aggiudicazione ponderata per i volumi, arrotondata al centesimo (regolamento di esecuzione (UE) 2025/2548).
+Importazioni del 2026:
+un prezzo per trimestre, quello del trimestre in cui hai importato le merci, anche se compri i certificati nel 2027. Prezzi pubblicati finora: 75,36 € (1º trimestre), 75,28 € (2º trimestre) e 82,32 € (3º trimestre 2026). Il prezzo del 4º trimestre arriva il 4 gennaio 2027.
+Dal 2027:
+un nuovo prezzo ogni settimana. Vale il prezzo della settimana in cui compri i certificati.
+Tutti i prezzi ufficiali, la nostra stima giornaliera per il trimestre in corso e i dati da scaricare sono nel nostro
+tracker del prezzo CBAM
+(in inglese).
+Le principali scadenze
+Scadenze del regolamento (UE) 2023/956, come modificato dal regolamento (UE) 2025/2083
+Data
+Cosa si applica
+1° gennaio 2026
+Regime definitivo: le importazioni sopra la soglia di 50 tonnellate fanno nascere l’obbligo di restituzione e richiedono la qualifica di dichiarante CBAM autorizzato (articolo 4)
+31 marzo 2026
+Chi ha presentato la domanda di autorizzazione entro questa data ha potuto continuare a importare in via provvisoria fino alla decisione dell’autorità (articolo 17, paragrafo 7 bis)
+4 gennaio 2027
+La Commissione pubblica il prezzo del 4º trimestre 2026
+1° febbraio 2027
+Inizia la vendita dei certificati CBAM sulla piattaforma centrale comune, anche per le importazioni del 2026 (articolo 20)
+Fine di ogni trimestre, dal 2027
+Sul conto nel registro CBAM devono esserci certificati per almeno il 50% delle emissioni incorporate delle merci importate dall’inizio dell’anno (articolo 22, paragrafo 2)
+30 settembre 2027
+Prima dichiarazione CBAM e restituzione dei certificati per le importazioni del 2026; poi ogni anno il 30 settembre per l’anno precedente (articoli 6 e 22)
+31 ottobre 2027
+Ultimo giorno per chiedere il riacquisto dei certificati in eccesso, al prezzo pagato (articolo 23)
+1° gennaio 2034
+Fattore CBAM pari a zero: certificati per tutte le emissioni incorporate
+Autorizzazione e dogana in Italia
+L’autorità nazionale competente per il CBAM è il
+Comitato ETS, Sezione 2
+(articolo 4, comma 2-bis, del decreto legislativo 9 giugno 2020, n. 47, come modificato dal D.Lgs. 147/2024). L’istruttoria spetta a una segreteria tecnica presso il Ministero dell’ambiente e della sicurezza energetica (MASE). La domanda di autorizzazione si presenta nel
+registro CBAM
+dell’UE (articolo 5); il Comitato rilascia la qualifica di dichiarante CBAM autorizzato con una deliberazione, come la
+deliberazione n. 1/2026 – CBAM del 25 maggio 2026
+.
+Garanzia:
+se non eri stabilito per tutti i due esercizi precedenti la domanda, l’autorità richiede una garanzia bancaria pari al valore stimato dei certificati da restituire (articolo 17, paragrafo 5).
+Dichiarazione doganale:
+per le merci CBAM indichi un codice documento TARIC. Se sei dichiarante autorizzato, il codice
+Y128
+con il numero di conto CBAM; se nell’anno resti sotto le 50 tonnellate, il codice
+Y137
+(non per idrogeno ed energia elettrica). Per gli altri casi, come Livigno, le merci per uso militare o la domanda presentata entro il 31 marzo 2026, verifica il codice con il tuo rappresentante doganale.
+Sanzioni
+Certificati non restituiti (articolo 26, paragrafo 1):
+per ogni certificato mancante il dichiarante CBAM autorizzato paga la sanzione per le emissioni in eccesso dell’EU ETS (articolo 16, paragrafo 3, della direttiva 2003/87/CE: 100 € per tonnellata, adeguati all’inflazione) applicabile nell’anno di importazione. I certificati vanno comunque restituiti (paragrafo 3). Se l’errore deriva da informazioni inesatte di un terzo, ad esempio un verificatore, l’autorità può ridurre la sanzione (paragrafo 1 bis).
+Importazione senza autorizzazione (paragrafi 2 e 2 bis):
+chi importa senza essere dichiarante CBAM autorizzato, compreso chi supera la soglia di 50 tonnellate, paga da tre a cinque volte quella sanzione per certificato. Se la soglia è superata di non oltre il 10%, l’autorità può ridurla, ma non sotto la sanzione del paragrafo 1.
+Cosa può cambiare: i prodotti a valle dal 2028
+Il 17 dicembre 2025 la Commissione ha proposto di estendere il CBAM a
+180 prodotti a valle
+ad alto contenuto di acciaio o alluminio, come parti di macchinari, componenti di veicoli ed elettrodomestici, dal 1° gennaio 2028, e di introdurre norme contro l’elusione del CBAM (proposta COM(2025) 989). Il Consiglio ha adottato la propria posizione il 12 giugno 2026 e il Parlamento europeo la sua il 15 settembre 2026; da allora i due negoziano il perimetro in trilogo. Il 1° dicembre 2026 Consiglio e Parlamento hanno raggiunto un accordo provvisorio:
+417 prodotti a valle
+entreranno nel CBAM dal 1° gennaio 2028, più del doppio di quelli della proposta. L’accordo si applicherà solo dopo l’adozione formale da parte di Parlamento e Consiglio; al 2 dicembre 2026 il testo concordato con l’elenco dei prodotti non era ancora pubblicato. Se importi merci di acciaio o alluminio che oggi non sono nell’allegato I, confronta i tuoi codici NC con quell’elenco appena esce.
+Cosa fare ora
+Controlla i tuoi codici NC
+rispetto all’allegato I e confronta la quantità annua con la soglia di 50 tonnellate.
+Chiedi l’autorizzazione
+nel registro CBAM prima di superare la soglia, oppure fai importare un rappresentante doganale indiretto autorizzato.
+Chiedi ai fornitori i dati sulle emissioni effettive
+per impianto, verificati da un verificatore accreditato. Senza di essi valgono i valori predefiniti, con una maggiorazione che cresce.
+Prevedi il costo
+con il prezzo del trimestre di importazione e compra i certificati da febbraio 2027; dal 2027 a fine trimestre devi coprirne almeno il 50%.
+Entro il 30 settembre 2027
+presenta la dichiarazione CBAM per il 2026 e restituisci i certificati.
+Fonti
+Regolamento (UE) 2023/956 che istituisce un meccanismo di adeguamento del carbonio alle frontiere, testo consolidato del 20 ottobre 2025 (EUR-Lex)
+Regolamento di esecuzione (UE) 2026/1740, valori predefiniti (EUR-Lex)
+Regolamento di esecuzione (UE) 2025/2620, parametri di riferimento CBAM (EUR-Lex)
+Regolamento di esecuzione (UE) 2025/2548, calcolo del prezzo dei certificati (EUR-Lex)
+Comitato ETS, Sezione 2, deliberazione n. 1/2026 – CBAM del 25 maggio 2026
+Decreto legislativo 9 giugno 2020, n. 47 (Normattiva, testo vigente)
+Proposta COM(2025) 989 di estensione ai prodotti a valle (EUR-Lex)
+e
+stato della procedura, Servizio di ricerca del Parlamento europeo
+(in inglese)
+Commissione europea: prezzo dei certificati CBAM
+(in inglese)
+Versione inglese di questa pagina, più dettagliata
+Domande frequenti
+Che cos’è il CBAM?
+Il CBAM è il meccanismo di adeguamento del carbonio alle frontiere dell’UE (regolamento (UE) 2023/956). Chi importa da paesi fuori dall’UE acciaio, alluminio, cemento, concimi, idrogeno o energia elettrica acquista certificati CBAM per le emissioni della produzione, come i produttori dell’UE pagano le proprie emissioni nell’EU ETS.
+Il CBAM riguarda anche i piccoli importatori?
+Solo sopra la soglia. Se nell’anno civile importi in tutto non più di 50 tonnellate di ghisa, ferro e acciaio, alluminio, cemento e concimi, non hai obblighi CBAM (articolo 2 bis). Per idrogeno ed energia elettrica non c’è soglia.
+Quando devo comprare i primi certificati CBAM?
+La vendita inizia il 1° febbraio 2027. I certificati per le importazioni del 2026 vanno restituiti entro il 30 settembre 2027, al prezzo del trimestre di importazione.
+Chi è l’autorità competente per il CBAM in Italia?
+Il Comitato ETS, Sezione 2, con il supporto di una segreteria tecnica presso il Ministero dell’ambiente e della sicurezza energetica. Rilascia la qualifica di dichiarante CBAM autorizzato e applica le sanzioni. La domanda si presenta nel registro CBAM dell’UE.
+Come si registra un importatore al CBAM?
+Presenta la domanda di autorizzazione nel registro CBAM, prima di superare la soglia di 50 tonnellate. Servono, tra l’altro, lo stabilimento in Italia e un numero EORI; se non eri stabilito per tutti i due esercizi precedenti, anche una garanzia bancaria (articoli 5 e 17).
+Il CBAM si applica alle importazioni dalla Svizzera o dal Regno Unito?
+Le merci originarie di Svizzera, Islanda, Liechtenstein e Norvegia sono escluse (allegato III). Quelle del Regno Unito no; il Regno Unito introduce un proprio CBAM dal 1° gennaio 2027.
+Scritto da
+Jeremiah Say
+·
+verificato da
+GreenCalculus Engineering
+Sviluppa GreenCalculus e la banca dati MasterBrain: 21.822 fattori di emissione, ciascuno ricondotto alla fonte pubblicata da cui proviene.
+Profilo completo
+·
+Come verifichiamo i dati
+·
+Segnala un errore
+Provenienza
+Ogni informazione di questa pagina viene da una fonte pubblicata
+Leggiamo le norme nel testo ufficiale e numeri e tariffe presso chi li pubblica. Tutte le fonti, con la data, sono in fondo alla pagina.
+Fonti
+9
+Ultima verifica
+2 dicembre 2026
+Prossima verifica
+16 dicembre 2026
+Vedi tutte le fonti
+↓
+Cita questa pagina
+APA
+GreenCalculus. (2026). CBAM: cos’è, chi paga e quanto costa. Verificato il 2 dicembre 2026. https://greencalculus.com/it/cbam/
+Copia
+APA citazione
+BibTeX
+@misc{greencalculus_it_cbam_2026,
+author       = {{GreenCalculus}},
+title        = {CBAM: cos’è, chi paga e quanto costa},
+year         = {2026},
+organization = {GreenCalculus},
+publisher    = {Numbers Publishing Pte. Ltd.},
+language     = {it},
+note         = {Verificato il 2 dicembre 2026},
+url          = {https://greencalculus.com/it/cbam/}
+}
+Copia
+BibTeX citazione
+Come verifichiamo i dati
+·
+Calendario (in inglese)
+GreenCalculus is a carbon data platform for sustainability teams and developers: sourced emission factors, GHG accounting calculators and converters, and a carbon data API and MCP server that cite their source. Every value traces to a named publisher, licence and retrieval date on a versioned database.
+API
+API reference
+Quickstart
+Playground
+MCP for AI agents
+Pricing
+Enterprise licensing
+Developer hub
+Calculate
+Carbon calculators
+Unit converters
+Quick tools
+All calculators & tools
+Data
+Emission factors
+Datasets
+Electricity rates by state
+Sources & licences
+Coverage
+Known gaps
+MasterBrain database
+Learn
+Methodology
+Standards & frameworks
+Guides
+Glossary
+Topics
+Browse the library
+Company
+About GreenCalculus
+Jeremiah Say, author
+Contact
+Partner with us
+Provider directory
+MasterBrain data
+MasterBrain v2026.340 · 21,822 factors · updated 12 Dec 2026
+Explore the data layer
+→
+Every factor carries its publisher, licence and retrieval date. Calculators, the API and Factor Watch all read the same release.
+Factor Watch
+Get alerts
+Email when a factor you use changes. No marketing.
+Privacy
+.
+Browse by topic
+The seven pillars every calculator, method and standard hangs off.
+Scope 1 & 2: fuel & electricity
+Transport & logistics
+Climate disclosure
+Product footprints & LCA
+Embodied carbon
+Digital, IT & cloud
+Business & sector footprints
+How we earn trust
+Data governance
+Corrections policy
+Citation standard
+Security
+API status
+Changelog
+Update schedule
+© 2026 GreenCalculus
+Sourced carbon data for developers and sustainability teams.
+Published by
+Numbers Publishing Pte. Ltd.
+Privacy
+Terms
+Disclaimer
+GitHub
+Scroll to Top

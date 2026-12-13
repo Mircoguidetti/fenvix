@@ -1,0 +1,1097 @@
+URL: https://en.wikipedia.org/wiki/Hetzner
+Scaricata: 2026-12-13 21:11 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Hetzner - Wikipedia
+Jump to content
+Main menu
+Main menu
+move to sidebar
+hide
+Navigation
+Main page
+Contents
+Current events
+Random article
+About Wikipedia
+Contact us
+Contribute
+Help
+Learn to edit
+Community portal
+Recent changes
+Upload file
+Special pages
+Search
+Search
+Appearance
+Donate
+Create account
+Log in
+Personal tools
+Donate
+Create account
+Log in
+Contents
+move to sidebar
+hide
+(Top)
+1
+History
+2
+Services
+3
+Infrastructure
+Toggle Infrastructure subsection
+3.1
+Network
+4
+Incidents
+Toggle Incidents subsection
+4.1
+Hacking
+4.2
+Russian complaints about Glavcom.ua
+4.3
+no.spam.ee lawsuit
+4.4
+Duplicate Ed25519 SSH keys
+4.5
+Blocking
+Novaya Gazeta
+4.6
+Blocking Ukraine War information
+4.7
+Blocking Russian users
+4.8
+Deletion of the Website of “Zaborona”
+5
+References
+Toggle the table of contents
+Hetzner
+11 languages
+Български
+Deutsch
+Español
+فارسی
+Suomi
+Français
+Latviešu
+Norsk bokmål
+Polski
+Русский
+中文
+Edit links
+Article
+Talk
+English
+Read
+Edit
+View history
+Save
+Tools
+Tools
+move to sidebar
+hide
+Actions
+Read
+Edit
+View history
+Save
+General
+What links here
+Related changes
+Upload file
+Permanent link
+Page information
+Cite this page
+Get shortened URL
+Switch to legacy parser
+Print/export
+Download as PDF
+Printable version
+In other projects
+Wikimedia Commons
+Wikidata item
+Appearance
+move to sidebar
+hide
+From Wikipedia, the free encyclopedia
+German data center company
+Hetzner Online GmbH
+Type
+Gesellschaft mit beschränkter Haftung
+Industry
+Web hosting
+SSL certificates
+Colocation
+Domain registration
+Founded
+1997
+;
+29
+years ago
+(
+1997
+)
+Founder
+Martin Hetzner
+Headquarters
+Gunzenhausen
+,
+Bavaria
+,
+Germany
+Key
+people
+Martin Hetzner (
+CEO
+)
+Revenue
+€367 million
+[
+1
+]
+(2021)
+Net income
+€103 million
+(2021)
+Number of employees
+400 (2021)
+ASN
+24940
+Website
+hetzner
+.com
+Hetzner Online GmbH
+is a company and
+data center
+operator based in
+Gunzenhausen
+,
+Bavaria
+, in Germany.
+History
+[
+edit
+]
+Hetzner Online
+GmbH
+began operations in Germany in 1997
+[
+2
+]
+under the name Hetzner Online Services. Between 2000 and 2015, Hetzner Online in Germany operated under the legal status AG ("
+Aktiengesellschaft
+"). In 2015, it changed its legal status to
+GmbH
+. In addition, Hetzner Online expanded its chief executive team with Stephan Konvicka and Günther Müller at the beginning of 2019.
+[
+3
+]
+The company is named after its founder Martin Hetzner. Hetzner Online owns and operates three data center parks in
+Nuremberg
+[
+4
+]
+and
+Falkenstein
+(Germany), and
+Tuusula
+(Finland).
+[
+5
+]
+[
+6
+]
+[
+7
+]
+It also rents colocation space in
+Ashburn, Virginia
+(United States), and
+Hillsboro, Oregon
+(United States).
+[
+8
+]
+In 2024, Hetzner expanded its global footprint with a new data center in
+Singapore
+(Singapore).
+[
+9
+]
+In addition, Hetzner Online is a co-investor in the Cinia
+C-Lion1
+project, which connected Helsinki and Rostock, Germany together with a 1,100
+km long submarine fiberglass cable. The cable provides a high-speed connection between Hetzner's German and Finnish data centers.
+[
+10
+]
+[
+11
+]
+Services
+[
+edit
+]
+Hetzner Online provides
+dedicated hosting
+,
+shared web hosting
+,
+virtual private servers
+,
+managed servers
+,
+domain names
+,
+SSL certificates
+, storage boxes,
+[
+12
+]
+and cloud. At the data center parks located in Nuremberg, Falkenstein and Tuusula/Finland, customers can also connect their hardware to Hetzner Online's infrastructure and network with the company's
+colocation
+services.
+[
+13
+]
+The company operates a server auction site online where the chance to rent older dedicated servers (not purchase or colocate) are auctioned off in the form of a
+Dutch auction
+.
+[
+14
+]
+According to W3Techs, Hetzner is used by 2.7% of all websites.
+[
+15
+]
+Hetzner Online has a
+domain name registrar
+arrangement with
+ICANN
+(for registering domains under
+.com
+,
+.net
+and
+.org
+and others),
+[
+16
+]
+DENIC
+(for
+.de
+),
+[
+17
+]
+and
+nic.at
+(for
+.at
+).
+[
+18
+]
+Infrastructure
+[
+edit
+]
+Hetzner Online's datacenter projects are coordinated and implemented in-house with as little outsourcing as possible.
+[
+citation needed
+]
+Data center units served by multiple redundant uplinks, including 1300
+Gbit/s
+to
+DE-CIX
+and
+fiber optic
+links to Nuremberg and
+Frankfurt
+. Colocation facilities are sited at all data center parks in Nuremberg, Falkenstein (
+Vogtland
+) in Germany, and Helsinki in Finland.
+[
+19
+]
+In 2021, a datacenter in
+Ashburn, Virginia
+, was opened, marking Hetzner's first American server.
+[
+20
+]
+By 2024, the company took a significant step by opening a datacenter in
+Singapore
+, marking Hetzner's first Singaporean server.
+[
+9
+]
+In March 2025, Hetzner and MHB Montage launched HT Clean Energy, a solar initiative for data centers, marking a significant move toward reducing the carbon footprint of the company's data center operations.
+[
+21
+]
+[
+22
+]
+Network
+[
+edit
+]
+The
+factual accuracy
+of parts of this article (those related to Ring network, lacks Stockholm & Helsinki PoPs)
+may be compromised due to out-of-date information
+.
+Please help update this article to reflect recent events or newly available information.
+(
+February 2019
+)
+The backbone is set up in the form of a
+ring network
+between the datacenter locations Nuremberg and Falkenstein, as well as the most important Internet location, Frankfurt. All locations are connected to central exchange nodes such as
+DE-CIX
+,
+AMS-IX
+,
+DATA-IX
+, and V-IX via the company's own fiber optic network.
+[
+23
+]
+All Hetzner's dedicated servers had a minimum 20
+TB monthly cap for full speed on their servers with the option for an extra fee for full speed past that point.  However, they have lifted the bandwidth cap on 1
+Gbit/s connection speeds as of October 1, 2018.
+[
+24
+]
+[
+25
+]
+[
+26
+]
+In 2025, Hetzner began upgrading its core network infrastructure using
+Nokia
+routing technology. The upgrade includes the deployment of 7750 SR-1x routers, which support 100G connections and are compatible with higher-capacity interconnects such as 400G and 800G.
+[
+27
+]
+[
+28
+]
+Incidents
+[
+edit
+]
+Hacking
+[
+edit
+]
+In June 2013, Hetzner Online suffered from a security breach where customer information was exposed to attackers who had compromised Hetzner Online's monitoring systems.
+[
+29
+]
+[
+30
+]
+Russian complaints about Glavcom.ua
+[
+edit
+]
+In early August 2014, the Russian
+Federal Service for Supervision of Communications, Information Technology and Mass Media
+(Roskomnadzor) sent a demand to many news agencies prohibiting any mention of the demonstration that was being arranged in the Siberian city of
+Novosibirsk
+in support of the federalization of Siberia.
+[
+31
+]
+[
+32
+]
+A number of such messages were sent to Ukraine, which was in the midst of
+undeclared war with Russian paramilitaries in the Donetsk region
+.
+[
+33
+]
+Since the Ukrainian online newspapers did not remove the article, Roskomnadzor sent letters to their internet providers demanding removal of the news item. Hetzner Online complied with the demands and sent a notice to glavcom.ua, saying "Please solve the problem and reply within the next 24 hours to avoid suspension. This is the final deadline."
+[
+34
+]
+This story was widely reprinted in news sources.
+[
+35
+]
+The
+Ukrainian Ministry of Foreign Affairs
+issued a statement expressing solidarity with glavcom.ua owners and journalists. Vassily Zvarych, vice-head of the Communications Department of the Foreign Ministry, gave a press conference saying that he was surprised by Hetzner Online's compliance with the Russian complaint.
+[
+36
+]
+The German chapter of
+Reporters Without Borders
+also issued a statement condemning Roskomnadzor.
+[
+37
+]
+The notices to suspend Glavcom.ua were issued by Hetzner Online August 6, 2014; on August 10 Hetzner Online issued apologies, denying that any censorship was planned and that their technical support made a mistake, which they regretted.
+[
+38
+]
+However, by that time the story was widely published in German mass-media,
+[
+39
+]
+and Glavcom.ua already migrated from Hetzner Online to another hosting provider.
+[
+40
+]
+[
+41
+]
+no.spam.ee lawsuit
+[
+edit
+]
+In 2013, an
+Estonian
+anti-
+spam
+activist
+Tõnu Samuel
+posted a blog entry about an alleged spammer Silver Teede on his website no.spam.ee. In retaliation, Teede wrote a complaint to the blog's service provider, Hetzner Online, who decided to terminate services for the blog. In an ensuing court case, Estonian courts found the complaints to be baseless and awarded Samuel
+damages
+from Silver Teede for the loss of Samuel's servers.
+[
+42
+]
+[
+43
+]
+[
+44
+]
+Duplicate Ed25519 SSH keys
+[
+edit
+]
+From April 2015 to December 2015, many of the OS images used by Hetzner's installation program installimage had used duplicate
+Ed25519
+SSH
+keys. This could potentially mean that an attacker could use a
+man-in-the-middle attack
+to compromise an SSH connection that was using Ed25519 keys. Hetzner sent an
+email
+to all affected customers with any potentially affected servers on information about the issue, and how to fix it.
+[
+45
+]
+[
+46
+]
+Blocking
+Novaya Gazeta
+[
+edit
+]
+On January 11, 2016, Hetzner blocked the
+St. Petersburg
+site of
+Novaya Gazeta
+, the leading opposition, non-government newspaper in
+Russia
+.
+[
+47
+]
+The newspaper alleged the act was political censorship without any legal justification.
+[
+48
+]
+[
+full citation needed
+]
+Blocking Ukraine War information
+[
+edit
+]
+On March 7, 2022, during the
+2022 Russian invasion of Ukraine
+, Hetzner disabled the hosting account behind a Ukrainian state-affiliated war information website (war.ukraine.ua).
+[
+49
+]
+[
+50
+]
+Hetzner initially denied blocking the website in question, stating that Cloudflare informed them that the IP does not belong to their network.
+[
+51
+]
+Two days later, Hetzner confirmed via a press release that they had erroneously suspended the servers due to "anomalies" found in the account by an employee, which came from a not yet fully developed "plausibility check" and stated that their actions had not been politically motivated.
+[
+51
+]
+The press release has since been deleted from the Hetzner website.
+Blocking Russian users
+[
+edit
+]
+In December 2023, Hetzner allegedly sent an email to its users informing them that they will be ending contractual relationship with customers from Russia. Policy was scheduled to take place on January 31, 2024.
+[
+52
+]
+Deletion of the Website of “Zaborona”
+[
+edit
+]
+In November 2025, Hetzner removed the website of the Ukrainian independent media project Zaborona, along with all associated server infrastructure. The formal reason given was a two‑month overdue hosting payment amounting to €173.89. Prior to the shutdown, Hetzner had forwarded several notices from the Russian media regulator
+Roskomnadzor
+to Zaborona, requesting the removal of specific articles. These included, among others, a report on alleged abuses in areas controlled by Russia. Editor‑in‑chief Kateryna Serhatskova stated that the newsroom had repeatedly informed the provider that Zaborona is a Ukrainian media project and does not fall under Russian jurisdiction.
+[
+53
+]
+[
+54
+]
+References
+[
+edit
+]
+↑
+"Hetzner Online GmbH - Gunzenhausen - Rechnungslegung/Finanzberichte - Jahresabschluss zum Geschäftsjahr vom 01.01.2021 bis zum 31.12.2021"
+.
+Bundesanzeiger
+. 2023-06-28
+. Retrieved
+2025-08-17
+.
+↑
+"Company Overview of Hetzner Online AG"
+. Businessweek
+. Retrieved
+19 June
+2014
+.
+{{
+cite web
+}}
+:  CS1 maint: deprecated archival service (
+link
+)
+↑
+"Hetzner Online expands management team"
+. Hetzner Online GmbH. Archived from
+the original
+on 23 November 2021
+. Retrieved
+6 May
+2019
+.
+↑
+Beatrix Taggart (17 May 2013).
+"Hetzner Online shortlisted as "New Datacentre of the Year" at the 6th International Datacentre Awards"
+. Daily Host News.
+Archived
+from the original on 23 November 2021
+. Retrieved
+19 June
+2014
+.
+↑
+Nicole Henderson (1 February 2013).
+"Web Host Hetzner Online Adds Colocation Services to Two German Data Centers"
+. Web Host Industry Review.
+Archived
+from the original on 1 December 2017
+. Retrieved
+19 June
+2014
+.
+↑
+"Hetzner sets foot in Finland"
+. Good News from Finland/Finnfacts. Archived from
+the original
+on 2 September 2019
+. Retrieved
+21 November
+2017
+.
+↑
+"Hetzner constructs a data center park in Tuusula, Finland"
+. Finpro.
+Archived
+from the original on 1 December 2017
+. Retrieved
+21 November
+2017
+.
+↑
+"Data centers - Hetzner Online GmbH"
+.
+www.hetzner.com
+.
+Archived
+from the original on 2022-03-09
+. Retrieved
+2022-01-20
+.
+1
+2
+"Hetzner Cloud now also in Singapore"
+.
+www.hetzner.com
+. Retrieved
+2024-10-20
+.
+↑
+"Submarine Data Cable to Link Germany and Finland"
+. eco. Archived from
+the original
+on 1 December 2017
+. Retrieved
+21 November
+2017
+.
+↑
+"Cinia Completes Submarine Data Cable to Link Germany and Finland"
+. Cinea. Archived from
+the original
+on 20 September 2018
+. Retrieved
+21 November
+2017
+.
+↑
+"Storage Boxes"
+.
+Archived
+from the original on 2019-09-06
+. Retrieved
+2017-11-21
+.
+↑
+"About us"
+.
+Archived
+from the original on 2022-03-12
+. Retrieved
+2017-11-21
+.
+↑
+"Server auction - Hetzner Online GmbH"
+.
+www.hetzner.com
+.
+Archived
+from the original on 2022-04-30
+. Retrieved
+2020-03-24
+.
+↑
+"Usage statistics of Hetzner as data center provider"
+.
+w3techs.com
+. Retrieved
+2025-04-24
+.
+↑
+"ICANN-Accredited Registrars"
+.
+Archived
+from the original on 2019-05-05
+. Retrieved
+2014-09-23
+.
+↑
+"List of DENIC Members"
+. Archived from
+the original
+on 2015-09-05
+. Retrieved
+2014-09-11
+.
+↑
+"Registrar-Liste"
+. nic.at. Archived from
+the original
+on 2017-01-18
+. Retrieved
+2014-09-11
+.
+↑
+"Data centers"
+. 2017-11-21.
+Archived
+from the original on 2022-03-09
+. Retrieved
+2017-11-21
+.
+↑
+"Truly thrifty cloud hosting - Hetzner Online GmbH"
+. Hetzner Online GmbH.
+Archived
+from the original on 17 November 2021
+. Retrieved
+17 November
+2021
+.
+↑
+"Dedicated Server, Cloud, Storage & Hosting"
+.
+www.hetzner.com
+. Retrieved
+2025-03-06
+.
+↑
+"Hetzner and MHB Montage Launch Solar Venture for Data Centers"
+.
+HostDean
+. 2025-03-06
+. Retrieved
+2025-03-06
+.
+↑
+"Secure Modern Network Infrastructure"
+. 21 November 2017.
+Archived
+from the original on 15 May 2016
+. Retrieved
+21 November
+2017
+.
+↑
+"ALL HETZNER DEDICATED SERVERS NOW HAVE REAL UNLIMITED TRAFFIC"
+.
+PlexGuide.com
+. 2018-10-01. Archived from
+the original
+on 2020-11-09
+. Retrieved
+2018-12-24
+.
+↑
+"Hetzner Dedicated Servers now with real unlimited traffic"
+.
+LowEndTalk
+. 2018-10-01.
+Archived
+from the original on 2018-12-24
+. Retrieved
+2018-12-24
+.
+↑
+"Traffic/en - Hetzner DokuWiki"
+.
+Hetzner.de
+.
+Archived
+from the original on 2018-12-29
+. Retrieved
+2018-12-24
+.
+↑
+Comment, Paul Lipscombe (2025-03-17).
+"Nokia to bolster Hetzner's data center infrastructure"
+.
+www.datacenterdynamics.com
+. Retrieved
+2025-04-29
+.
+↑
+"Hetzner enhances datacentre core network infrastructure | Computer Weekly"
+.
+ComputerWeekly.com
+. Retrieved
+2025-04-29
+.
+↑
+Fabian Scherschel (7 June 2013).
+"Hetzner web hosting service hacked, customer data copied"
+.
+The H
+.
+Archived
+from the original on 26 February 2023
+. Retrieved
+19 June
+2014
+.
+↑
+Nicole Henderson (7 June 2013).
+"Hetzner Security Breach Exposes Customer Passwords, Payment Information"
+. Web Host Industry Review.
+Archived
+from the original on 21 June 2014
+. Retrieved
+19 June
+2014
+.
+↑
+"BBC: "Блог редактора: Артем Лоскутов и "федерализация Сибири"
+"
+. 2 August 2014.
+Archived
+from the original on 2015-05-21
+. Retrieved
+2019-12-21
+.
+↑
+"BBC World Service statement regarding interview with Artem Loskutov"
+.
+Archived
+from the original on 2020-06-05
+. Retrieved
+2019-12-21
+.
+↑
+"Bloomberg: Ukraine in 'Undeclared War' With Russia as Rebels Unite"
+.
+Bloomberg News
+.
+Archived
+from the original on 2015-01-08
+. Retrieved
+2017-03-07
+.
+↑
+"Немцы заблокируют «Главком» за то, что он не удалил статью по требованию Роскомнадзора"
+. 6 August 2014.
+Archived
+from the original on 2014-08-10
+. Retrieved
+2014-08-07
+.
+↑
+Gathmann, Moritz (8 August 2014).
+"Webhoster Hetzner: Deutsche Firma hilft russischer Medienaufsicht bei Zensur"
+.
+Der Spiegel
+.
+Archived
+from the original on 2022-10-27
+. Retrieved
+2014-08-11
+.
+↑
+"МИД Украины удивлен позицией немецкого хостера, согласившегося с Роскомнадзором"
+. Archived from
+the original
+on 2014-08-09
+. Retrieved
+2014-08-09
+.
+↑
+"Russische Zensurversuche im Ausland"
+.
+Archived
+from the original on 2014-08-09
+. Retrieved
+2014-08-09
+.
+↑
+"Human rights in Ukraine: Russian censor will not be allowed to block Glavkom"
+.
+Archived
+from the original on 2014-08-12
+. Retrieved
+2014-08-11
+.
+↑
+"The Truth About Hetzner Censoring Glavcom"
+. root-services.net. 9 August 2014. Archived from
+the original
+on 2014-09-03.
+↑
+"Роскомсвобода: Немецкий хостер хотел заблокировать украинский сайт по требованию Роскомнадзора, но извинился"
+.
+Archived
+from the original on 2014-08-12
+. Retrieved
+2014-08-11
+.
+↑
+"Glavcom.ua: Немецкий хостер отказался блокировать «Главком» и извинился перед редакцией"
+.
+Archived
+from the original on 2014-08-12
+. Retrieved
+2014-08-11
+.
+↑
+Hans Lõugas (29 October 2013).
+"Laimaja peab sotsiaalmeedias vabandust paluma"
+.
+Eesti Päevaleht
+. Archived from
+the original
+on 10 August 2014
+. Retrieved
+7 August
+2014
+.
+↑
+Sander Silm (28 October 2013).
+"Netilaimaja peab maksma Tõnu Samuelile 11 150 eurot"
+.
+Õhtuleht
+.
+Archived
+from the original on 12 August 2014
+. Retrieved
+7 August
+2014
+.
+↑
+Silver Meikar (17 June 2013).
+"Silver Meikar: avatus ja läbipaistvus taastaks usalduse"
+.
+Postimees
+.
+Archived
+from the original on 8 August 2014
+. Retrieved
+7 August
+2014
+.
+↑
+"Ed25519/en – Hetzner DokuWiki"
+.
+wiki.hetzner.de
+.
+Archived
+from the original on 5 June 2020
+. Retrieved
+16 April
+2020
+.
+↑
+"Duplicate ED25519 SSH Host Keys at Hetzner"
+.
+blogs.intevation.de
+.
+Archived
+from the original on 11 May 2021
+. Retrieved
+16 April
+2020
+.
+↑
+"Немецкий провайдер заблокировал сайт «Новой газеты в Петербурге»"
+. 11 January 2016.
+Archived
+from the original on 2022-10-27
+. Retrieved
+2016-01-11
+.
+↑
+"Осторожно, цензура!"
+.
+Archived
+from the original on 2016-01-09
+. Retrieved
+2016-01-11
+.
+↑
+"Ministry of Foreign Affairs of Ukraine - German hosting provider Hetzner Online GmbH blocks access to Ukraine's key online platform which provides information to the international community about Russia's invasion of Ukraine"
+.
+mfa.gov.ua
+. Retrieved
+20 October
+2025
+.
+On March 7, 4:30 PM (Kyiv time), the official website of Ukraine run by the Ministry of Foreign Affairs of Ukraine, which presents verified information about the full-scale Russian invasion of Ukraine, has become inaccessible as the hosting account has been disabled. The hosting company Hetzner Online GmbH has not provided any explanation on the causes of the website's unavailability.
+↑
+"Ukraine / Україна on Twitter"
+.
+Twitter
+.
+Archived
+from the original on 2022-03-10
+. Retrieved
+2022-03-10
+.
+1
+2
+"Statement Concerning The Website war.ukraine.ua"
+.
+www.hetzner.com
+. Archived from
+the original
+on 2022-03-09
+. Retrieved
+2022-03-10
+.
+↑
+"Hetzner will block users from Russia - posted by one of the users"
+.
+Low End Talk
+. 18 December 2023.
+↑
+"German hosting company deleted Ukrainian media site due to €173 debt. 7-year archive lost"
+.
+↑
+"Немецкий провайдер Hetzner безвозвратно удалил сайт украинского издания «Заборона»"
+(in Russian).
+Retrieved from "
+https://en.wikipedia.org/w/index.php?title=Hetzner&oldid=1390923930
+"
+Categories
+:
+1997 establishments in Germany
+Internet hosting
+Web hosting
+Data centers
+Companies based in Bavaria
+Internet properties established in 1997
+Weißenburg-Gunzenhausen
+Hidden categories:
+Articles with short description
+Short description is different from Wikidata
+Infobox network service provider ASN using Wikidata
+CS1 maint: deprecated archival service
+All articles with unsourced statements
+Articles with unsourced statements from December 2024
+Articles with obsolete information from February 2019
+All Wikipedia articles in need of updating
+All articles with incomplete citations
+Articles with incomplete citations from March 2023
+CS1 Russian-language sources (ru)
+This page was last edited on 11 December 2026, at 13:32
+(UTC)
+.
+Page was rendered with
+Parsoid
+.
+Text is available under the
+Creative Commons Attribution-ShareAlike 4.0 License
+;
+additional terms may apply. By using this site, you agree to the
+Terms of Use
+and
+Privacy Policy
+. Wikipedia® is a registered trademark of the
+Wikimedia Foundation, Inc.
+, a non-profit organization.
+Privacy policy
+About Wikipedia
+Disclaimers
+Contact Wikipedia
+Legal & safety contacts
+Code of Conduct
+Developers
+Statistics
+Cookie statement
+Mobile view
+Search
+Search
+Toggle the table of contents
+Hetzner
+11 languages
+Add topic

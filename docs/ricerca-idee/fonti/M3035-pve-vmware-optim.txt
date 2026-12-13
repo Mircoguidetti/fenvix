@@ -1,0 +1,189 @@
+URL: https://forum.proxmox.com/threads/useful-optimizations-to-migration-from-vmware.187965/
+Scaricata: 2026-12-13 21:08 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+useful optimizations to migration from vmware | Proxmox Support Forum
+Home
+Forums
+New posts
+What's new
+Featured content
+New posts
+Latest activity
+Members
+Current visitors
+New profile posts
+Log in
+Register
+What's new
+New posts
+Menu
+Install the app
+Install
+useful optimizations to migration from vmware
+Thread starter
+ffsapher2
+Start date
+Dec 4, 2026
+Home
+Forums
+Proxmox Virtual Environment
+Proxmox VE: Installation and configuration
+You are using an out of date browser. It  may not display this or other websites correctly.
+You should upgrade or use an
+alternative browser
+.
+F
+ffsapher2
+New Member
+Dec 4, 2026
+2
+0
+1
+Dec 4, 2026
+#1
+Hello
+I would really like to see the ability to search for VMs by their IP address (via the guest agent).
+Also, could the QEMU Guest Agent be enabled by default when exporting from ESX?
+And what about a heartbeat mechanism via FC (Fibre Channel) to the datastore, similar to how it works in VMware?
+It would also be great to be able to export custom fields and tags when importing from VMware.
+When importing from VMware, "RAM ballooning" is enabled by default, with the nominal and minimum values set to the same figure. While this allows for monitoring current usage, it complicates capacity planning—specifically, estimating how many additional VMs can be accommodated, assuming they might suddenly consume their full allocated limit. Is it possible to add a simple metric for this?
+This would definitely help you gain more clients!
+Take care!
+Last edited:
+Dec 4, 2026
+LnxBil
+Distinguished Member
+Feb 21, 2015
+10,598
+2,768
+303
+Saarland, Germany
+Dec 4, 2026
+#2
+Generally, please search for feature requests or add a new one at
+https://bugzilla.proxmox.com/
+ffsapher2 said:
+When importing from VMware, "RAM ballooning" is enabled by default, with the nominal and minimum values set to the same figure. While this allows for monitoring current usage, it complicates capacity planning—specifically, estimating how many additional VMs can be accommodated, assuming they might suddenly consume their full allocated limit.
+Click to expand...
+That is not how it works. Ballooning takes away memory if memory pressure is high, not the other way around. Memory is always allocated fully and then reduced if necessary. Therefore, you can always use the amount of memory as an idea how much is used. Generally, the VM uses more memory than just RAM. Each virtual GPU takes additional memory, also disk caches for controllers etc.
+ffsapher2 said:
+could the QEMU Guest Agent be enabled by default when exporting from ESX?
+Click to expand...
+It harms more if it's enabled but missing in the guest, so the default to not enable if makes more sense. For bulk migrations, I would recommend to automate everything with e.g. ansible and do the configuration changes in additional steps.
+ffsapher2 said:
+And what about a heartbeat mechanism via FC (Fibre Channel) to the datastore, similar to how it works in VMware?
+Click to expand...
+Not implemented in corosync, therefore sadly not available in PVE. Corosync uses exclusively network for heartbeats.
+Reactions:
+Johannes S
+,
+gurubert
+and
+UdoB
+F
+ffsapher2
+New Member
+Dec 4, 2026
+2
+0
+1
+Monday at 15:15
+#3
+LnxBil said:
+That is not how it works. Ballooning takes away memory if memory pressure is high, not the other way around. Memory is always allocated fully and then reduced if necessary. Therefore, you can always use the amount of memory as an idea how much is used. Generally, the VM uses more memory than just RAM. Each virtual GPU takes additional memory, also disk caches for controllers etc.
+Click to expand...
+Please explain this, then:
+I have a host with 512 GB of RAM and 8 VMs, each with 64 GB of "balloon" nominal/minimal RAM.
+Ignoring Proxmox's own overhead, this should be sufficient—current usage is, say, 100 GB. If I add another 8 VMs, the total usage on the host would be 200 GB out of 512 GB. However, if all those VMs were to suddenly consume the full amount of RAM allocated to them, that would total 1024 GB!
+Is there no metric that can predict this?
+Or, to put it another way: I have a host with 512 GB of RAM and one VM that has 510 GB allocated as its nominal and minimum (balloon) RAM. Currently, it’s using 2 GB. How can I monitor this in Proxmox to see that, at any moment, the usage could jump to 512 GB? With a single VM, it’s not an issue—I can just look at that one VM—but with 100 VMs, it becomes quite difficult.
+SteveITS
+Well-Known Member
+Proxmox Subscriber
+Feb 6, 2025
+929
+399
+68
+Monday at 18:08
+#4
+What is the OS of the 8 VMs? Some may not allocate it all up front but they’re expecting it.
+See
+https://pve.proxmox.com/pve-docs/chapter-qm.html#qm_memory
+. The default ballooning threshold is 80%.
+> predict this
+…predict the memory usage inside your VMs…?
+J
+J-Rod
+Active Member
+Jun 29, 2026
+195
+122
+43
+Tuesday at 03:11
+#5
+PVE will invoke the OOM killer and terminate random VMs if it runs out of memory, so you will want to take steps to avoid that.  I like having a lot (50% of physical?) of mirrored swap on NVMe/SSD available to PVE just in case.  KSM and the balloon feature can be too slow to kick in to save you in certain situations.
+A typical operating system will use any available memory as a cache, so memory usage inside a VM will slowly increase over time, but typically plateau.  In case of a very large file server, for example, it probably would eventually use all the memory you gave it, no matter how much.
+SO, I'd suggest setting the full memory allocation to a reasonable value, and the minimum to a value that will allow the VM to continue to function once the balloon driver comes calling.  So maybe you could check the VM at peak usage and contemplate stealing some of it based on cache usage.  If you want to be super-aggressive, perhaps also steal some of its used memory but only if it has that much available as swap (inside the VM).  With those numbers in hand, you could calculate the minimum memory value for a "safe" number.
+When PVE host memory creeps up slowly, the 80% values for KSM and balloon are typically fine, and your VMs will stay running and no PVE swap will be used.
+But during maintenance or patching all of your VMs might suddenly increase their usage, or some emergency might happen and you migrate a lot of VMs over and realize too late that the host is out of memory.  So having swap on the physical host has worked well in my experience because PVE is going to likely swap out the VM's memory pages that are cache first, because that memory is not active.
+Reactions:
+Johannes S
+and
+UdoB
+You must log in or register to reply here.
+Share:
+Bluesky
+LinkedIn
+Reddit
+Email
+Share
+Link
+Home
+Forums
+Proxmox Virtual Environment
+Proxmox VE: Installation and configuration
+About
+The Proxmox community has been around for many years and offers help and support for
+Proxmox VE, Proxmox Backup Server, Proxmox Datacenter Manager, and Proxmox Mail Gateway.
+We think our community is one of the best thanks to people like you!
+Quick Navigation
+Home
+Get Subscription
+Wiki
+Downloads
+Proxmox Customer Portal
+About
+Get your subscription!
+The Proxmox team works very hard to make sure you are running the best software and getting stable updates and security enhancements, as well as quick enterprise support. Tens of thousands of happy customers have a Proxmox subscription. Get yours easily in our online shop.
+Buy now!
+Cookies
+Proxmox Support Forum - Light Mode
+Contact us
+Terms and rules
+Privacy policy
+Help
+Home
+RSS
+Community platform by XenForo
+®
+© 2010-2026 XenForo Ltd.
+Top
+Bottom
+Back
+We value your privacy
+We use essential
+cookies
+to make this site work, and optional cookies to enhance your experience.
+See further information and configure your preferences
+Accept all cookies
+Reject optional cookies
+Essential cookies
+These cookies are required to enable core functionality such as security, network management, and accessibility. You may not reject these.
+Optional cookies
+We deliver enhanced functionality for your browsing experience by setting these cookies. If you reject them, enhanced functionality will be unavailable.
+Third-party cookies
+Cookies set by third parties may be required to power functionality in conjunction with our captcha service provider for security and anti-spam purposes.
+Detailed cookie usage
+Privacy policy
+Save cookie preferences

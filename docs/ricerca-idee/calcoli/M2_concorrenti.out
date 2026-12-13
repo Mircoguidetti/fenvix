@@ -1,0 +1,32 @@
+A. VMware VCF 9.0, studio di prestazioni (M2038), EUX Login Enterprise
+  singolo nodo ModeB, 2TB DRAM -> 1TB+1TB tier: perdita 3.5%
+  vSAN ModeB, 1TB DRAM -> 512GB+512GB tier: perdita 8.0%
+B. Lenovo/Intel VCF 9.1 (J1008 = M2032), VDI EUX steady, stesso numero di desktop
+  8 GB, 120 desktop: perdita 2.2%
+  6 GB, 160 desktop: perdita 10.2%
+C. AMD MEXT white paper agentic (M2011): prestazione / quota di DRAM tenuta
+  mixed 50% DRAM: prestazione 100.3% -> 2.01x (AMD dichiara 1.99x)
+  mixed 25% DRAM: prestazione 85.3% -> 3.41x (AMD dichiara 3.41x)
+  mtpillow 50% DRAM: prestazione 89.7% -> 1.79x (AMD dichiara 1.79x)
+  mtpillow 25% DRAM: prestazione 88.4% -> 3.54x (AMD dichiara 3.54x)
+  nota: AMD scrive 'Performance was 99.7%' per 3.921 contro 3.910, ma 3.921/3.910 = 100.28% (sopra il 100%)
+  brief EDA (M2007): 87% / 50% = 1.74x (AMD dichiara 1.74x)
+D. MEXT su un host di hosting (requisiti della guida v1.2, M2006)
+  default +20% su 512 GB = 102.4 GB di memoria MEXT
+  NVMe minimo 1,75x = 179.2 GB; consigliato 2x = 204.8 GB
+  ma in VM MEXT va nell'ospite: ogni ospite deve avere >= 8 vCPU e >= 64 GB di DRAM
+    VPS da 4 GB: NON ammessa (sotto 64 GB)
+    VPS da 8 GB: NON ammessa (sotto 64 GB)
+    VPS da 16 GB: NON ammessa (sotto 64 GB)
+    VPS da 32 GB: NON ammessa (sotto 64 GB)
+    VPS da 64 GB: ammessa
+  host 512 GB tutto in VM da 64 GB: 8 ospiti -> 8 core al motore AI (1 core per ospite, K2030) = 6.2% di un host a 128 core
+E. WWT (M2031): host 2 TB, DRAM 40 $/GB, NVMe 1 $/GB
+  tutto DRAM 81920 $; 1 TB DRAM + 1 TB NVMe 41984 $; differenza 39936 $
+F. Soldi raccolti (somme)
+  Enfabrica (M2052): 50 + 125 + 115 = 290 M$
+  XCENA (M2054): 185 totale - 135 serie B = 50 M$ prima della serie B
+  Majestic Labs (M2098): ordini 600 / raccolti 100 = 6.0 volte
+G. Altri rapporti
+  Red Hat RFE-8136 (M2072): freddo:caldo 4:1 -> freddo 80%; esempio Optane 512 GB DRAM su 2 TB = 25% DRAM
+  Return Infinity (M2097): RAM 10.000 $ su server 20.000 $ = 50%

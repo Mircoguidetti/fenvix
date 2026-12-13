@@ -1,0 +1,218 @@
+URL: https://modoenergy.com/research/en/who-are-the-italian-optimisers-and-how-to-find-them
+Scaricata: 2026-12-13 21:07 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Who are the Italian optimisers and how to find them - Research | Modo Energy
+Products
+The Terminal
+Overview
+Benchmarks, forecasts and insights for wind, solar, storage and data centres, in one view.
+Ko
+The AI analyst designed for energy investment decisions.
+Product releases
+The latest updates, features, and improvements across Modo Energy.
+Intelligence
+Institutional Benchmarks
+Independent revenue benchmarks to measure asset performance, from a regulated benchmark administrator.
+Bankable Forecasts
+Revenue forecasts for wind, solar, storage and large loads, built for financing.
+Analyst insights
+Power market analysis from our experts you won't find anywhere else.
+Licensing and services
+Index Licensing
+License Modo Energy's institutional benchmarks for derivatives, contracts, and data.
+Advisory Services
+Expert support from market entry and due diligence to performance evaluation.
+See how Modo Energy helps
+Understand how Modo Energy can support your decisions.
+Solutions
+By asset
+Battery Energy Storage
+Revenue forecasts and performance benchmarks
+Data Centers
+Grid supply, tariffs and on-site power
+Solar
+Generation, capture prices and market exposure
+Wind
+Revenues and market exposure
+By role
+Asset Management
+Benchmark your portfolio, spot opportunities, and value assets with independent data.
+Lending & Investment
+Underwrite and monitor energy assets with bankable forecasts and benchmarks.
+Asset Development
+Assess sites, size projects, and understand risks before you commit capital.
+Optimisation & Trading
+Real-time dispatch and bidding decisions, powered by observed market outcomes.
+Source investment curves 50x faster
+How the UK's largest listed battery fund values its portfolio.
+Research
+Customers
+Resources
+Transmission: The Podcast
+Energy market conversations at the intersection of finance and infrastructure.
+Weekly Dispatch
+The week's global energy market news, straight to your inbox.
+Live Events
+Meet our analysts at events around the world, in person and virtual.
+AI Workflows for Energy Finance
+A practical guide to using AI in energy finance teams.
+Forecast Methodologies
+Explore how we build our long-term revenue forecasts.
+Index Methodologies
+Understand how our global market indices and benchmarks are calculated.
+API Documentation
+Integrate Modo Energy data directly into your own workflows.
+About
+Careers
+Join the team building the future of energy data.
+Book demo
+Log in
+Sign up
+Back
+24 September 2026
+Who are the Italian optimisers and how to find them
+Written by:
+Timothée Lauvergne
+Share
+Translate
+Open Markdown
+Who are the Italian optimisers and how to find them
+Italy is one of Europe's fastest-growing storage markets. Batteries now trade across the day-ahead, the intraday markets, and Terna's centrally dispatched balancing market.
+The choice of optimiser shapes how much of that value an asset actually captures.
+At Modo Energy, we have prepared a list of market participants offering third-party representation and optimisation services for battery storage in Italy.
+​​You offer battery trading and are not on the list? Please get in touch with
+timothee@modoenergy.com
+including the main point of contact at your company and a summary of your optimisation offering, and we’ll be happy to include you.
+​For what a battery can earn across those markets, see our
+Italian BESS revenue benchmark
+and its
+methodology
+.
+​Optimisers and Route-to-market providers
+​Arbelos
+​Website:
+https://octopusenergy.it/
+​Contact:
+Simona Burchill -
+simona.burchill@octoenergy.com
+​Arbelos is the European Flex Power Trading arm of Octopus Energy. Leveraging our proprietary trading technology, we provide market-leading asset optimisation services for battery storage across our European portfolio. Live in Italy since May 2026, our strategy drives the energy transition by unlocking grid flexibility and maximising asset value through real-time market response.
+Axpo
+Website:
+https://www.axpo.com/it/it.html
+Contact:
+Giulio Margola -
+giulio.margola@axpo.com
+​Axpo is a European energy company with experience in trading, optimisation, and operation of flexible energy assets, including large-scale battery storage, across several European markets.
+Axpo has already closed BESS tolling and optimisation deals in Italy, including the 207 MW / 830 MWh Zelestra project in Friuli-Venezia Giulia, and ranks as Italy's second-best power trader in the Energy Risk Commodity Rankings 2025. Backing its offer with capacity market know-how as a thermal and CCGT capacity holder itself, and managing long-term dispatch obligations in Italy, Axpo offers proven bankability as a route-to-market partner, giving storage owners confidence to lock in long-term tolling structures.
+Centrica Energy
+Website:
+https://www.centricaenergy.com/
+Contact:
+-
+riccardo.rossi@centrica.com
+​Centrica Energy is one of Europe's leading energy traders and flexibility optimisers, operating across 30 energy markets. The company provides route-to-market and multi-market optimisation services for battery storage, renewable generation and flexible assets, combining advanced algorithmic trading, forecasting and 24/7 market access.
+In Italy, Centrica Energy does not yet offer optimisation services to BESS owners. It currently offers revenue-certainty structures only, such as DAS and TBx+. Across Europe, Centrica Energy has more than 1 GW of BESS under contract and over 20 GW of renewable and flexible capacity under management.
+EGO Energy
+Website:
+https://www.ego.energy/
+Contact:
+Stefano Cavriani -
+stefano.cavriani@ego.energy
+​EGO Energy, a fully owned subsidiary of Shell plc, is a specialised aggregator and energy trader active in the Italian market, with extensive experience in dispatching, optimisation, aggregation, flexibility management and the capacity market through its virtual power plant. It provides BESS management and optimisation contracts based on a combination of fixed price tolling and profit sharing mechanisms.
+EGO has signed a BESS tolling agreement with one of the largest assets under development in Italy. It also has a strong track record in offering long-term PPAs as well as short-term offtake contracts for renewable plants, with a portfolio of around 3 GW of plants.
+Enspired
+Website:
+https://www.enspired-trading.com/
+Contact:
+Magda Fankhauser -
+magda.fankhauser@enspired-trading.com
+​enspired maximises BESS revenues through an advanced in-house optimisation platform, with an unprecedented 1 GW live in a cross-market setup, more than any other optimiser in continental Europe. The company is the first and only optimizer publishing actual performance results. enspired creates more transparency for the industry by providing insight into real, independently certified revenues of live assets in Germany.
+enspired optimises batteries in 12 countries globally (DE, AT, BE, NL, FR, PL, ES, PT, RO, GR, IT, JP).
+Entrix
+Website:
+https://www.entrixenergy.com/
+Contact:
+Bethan Halls -
+bethan.halls@entrixenergy.com
+​Entrix is the leading independent optimiser of grid-scale battery storage in Europe. Driven by AI-powered algorithmic trading technology, the company manages a portfolio of more than 70 battery systems across Europe, operating in Germany, Poland, Italy, Spain and Portugal. Its technology enables storage assets to respond in real time to market signals and strategies, delivering measurable economic value to asset owners whilst accelerating the energy transition.
+Tesla
+Autobidder is a turnkey revenue optimisation service for BESS projects in wholesale and ancillary service markets that transforms energy storage assets from static batteries into dynamic, revenue-generating resources, by providing value-based asset management and portfolio optimization.
+Tesla can also bundle Autobidder revenue optimisation services, and its inherent performance, with a revenue guarantee, providing a bankable minimum annual revenue for the project in a way that offers our customers both downside protection and upside exposure.
+Website:
+https://www.tesla.com/en_gb/support/energy/tesla-software/autobidder
+Contact:
+Mike Toomey -
+mtoomey@tesla.com
+Not on the list? Please get in touch with a member of the team, including the main point of contact at your company and a summary of your optimisation offering.
+Related articles
+9
+min
+In NSW LTESA Tenders 8 and 9, wind bids rose while BESS payment caps fell
+NSW LTESA Tender 8 wind averaged $85/MWh, a scheme high. Tender 9 ten-hour BESS bid caps were $120k/MW/year, about 20% below last round.
+2 days ago
+7
+min
+Track Australian renewable offtakes using Ko
+To help track the evolving PPA market, Ko can query 282 offtakes. This covers utility-scale solar, wind and batteries across the NEM and WEM.
+2 days ago
+Revenue Benchmark
+6
+min
+WEM battery revenues flat at $187k/MW/year in November 2026 after 3.7x October increase
+WEM battery revenues held at $186.5k/MW/year in November. Two-hour spreads widened 25% as Neoen and Alinta captured more of the merchant revenue gain.
+2 days ago
+Research
+8
+min
+Data center development friction is pushing AI energy efficiency
+Google’s monthly tokens rose 330x while its data center electricity rose 77%, as grid delays and tight capital push US AI toward efficiency.
+3 days ago
+Ask AI about Modo Energy
+Follow us
+Products
+Overview
+Ko
+Bankable Forecasts
+Analyst Insights
+Institutional Benchmarks
+Product Releases
+Advisory Services
+Solutions
+By asset
+Battery Energy Storage
+Data Centers
+Solar
+Wind
+By role
+Asset Management
+Structured Finance
+Asset Development
+Optimization & Trading
+Resources
+Help Center
+AI Academy
+AI Workflows for Energy Finance
+The Energy Academy
+Transmission: The Podcast
+Weekly Dispatch: Newsletter
+Live Events
+Forecast Methodologies
+Index Methodologies
+API Documentation
+Company
+Research
+Customers
+Careers
+Website Terms of Service
+Privacy Policy
+Conflict of Interest Policy
+IOSCO Compliance Statement
+Benchmark Complaints
+Open Source Notice
+Modo Energy (Benchmarking) Ltd. is registered in England and Wales and is authorised and regulated
+by the Financial Conduct Authority (Firm number 1042606) under Article 34 of the Regulation (EU)
+2016/1011/EU) – Benchmarks Regulation (UK BMR).
+Copyright©
+2026
+Modo Energy. All rights reserved

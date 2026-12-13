@@ -1,0 +1,99 @@
+URL: https://pexapark.com/blog/with-macse-the-italian-bess-market-looks-to-stability-instead-of-merchant-upside/
+Scaricata: 2026-12-13 21:07 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+With MACSE, the Italian BESS Market Looks to Stability Instead of Merchant Upside – Pexapark
+Open Menu
+PPA
+PPA Price Data
+Access market-based PPA benchmarks to value deals, model risk & support settlement.
+PPA Price Methodology
+Discover how our market-based methodology delivers trusted independent benchmarks for wind and solar.
+PPA Advisory
+Execute transactions and manage portfolios with support from regional experts.
+PPA Academies
+Invest in your career: Learn how to structure and negotiate stronger agreements.
+BESS
+BESS Price Data
+Access market-based data to price, assess, and optimize standalone & co-located BESS.
+BESS Price Methodology
+Discover how our market-based methodology delivers trusted independent benchmarks for energy storage pricing.
+BESS Advisory
+Access hands-on BESS advisory to structure deals, negotiate terms & maximize returns.
+BESS Academy
+Invest in your career: Build storage expertise from co-location strategy to confident FPA contract negotiation.
+Knowledge Center
+Clean Energy Guides
+Educational resources to guide your success at every stage.
+Market Trends
+Stay ahead on developments in the BESS and PPA markets.
+Listen: The Pexapark Podcast
+Hosted bi-weekly by our COO & Co-Founder, Luca Pedretti.
+Pexapark Market Outlook 2026
+Annual in-depth dive on the future of subsidy-free renewables.
+Events & Webinars
+Expert-led events and webinars delving into clean energy markets.
+Client Testimonials
+See how market leaders make better commercial decisions with Pexapark.
+Pexapark in the US
+About
+About Us
+About Us
+Our Partners
+Contact
+Media Centre
+Pexapark in the Media
+Press Releases
+Our Team
+Leadership Team
+Pexapark Culture
+Work With Us
+Events & Webinars
+View Our Events
+Login
+Register
+Market Trends
+With MACSE, the Italian BESS Market Looks to Stability Instead of Merchant Upside
+November 3rd, 2025
+By David Battista, Analyst - Renewable Energy & BESS
+Italy’s first MACSE auction marked a decisive shift in the country’s energy storage market, as developers prioritized long-term stability over speculative merchant gains.
+The first MACSE auction, held in late September 2025, allocated the full 10 GWh of capacity on offer in Central, Southern and island bidding zones, under 15-year, fixed-price tolling agreements. The auction functioned on a pay-as-bid basis, with final awarded prices averaging just below 13 kEUR/MWh/year, according to TSO Terna, almost three times lower than the ceiling price of 37 kEUR/MWh/year. Average capacity of awarded projects was 125 MW and duration averaged at 6.7 hours, with all awarded assets being above 6 hours. Enel emerged as the dominant player, securing over half of the available capacity, including the 574 MW Brindisi 3 site, among the biggest BESS assets in Europe. Other successful bidders included ZE Energy, BW ESS, Greenvolt, Whysol, NatPower, and Eni Plenitude, with ZE Energy’s 8.4-hour system in Sessa Aurunca representing the longest-duration project awarded.
+The results highlight that amid the fierce competition, some developers exhibited a clear willingness to sacrifice potentially much higher merchant upside in exchange for guaranteed returns. This was also shown in the concentration of higher duration assets among the winners, due to merchant-equivalent revenues for these projects being significantly closer to MACSE awarded bid prices than those of lower duration assets.
+Winners accepted low margins to bid aggressively and secure contracts
+The MACSE mechanism functions as a tolling contract, meaning project revenues are effectively “swapped”: the awarded assets give up exposure to wholesale price fluctuations and, in return, receive monthly payments from TSO Terna corresponding to their bid, as well as a minority portion of ancillary service revenues.
+However, the winning bids in the first MACSE auction showed exceptionally low prices, cutting expected revenues to a significant degree in order to secure long-term contracts. According to Terna’s published MACSE results, awarded projects in Sicily and the Centre-South zones achieved weighted average prices of 15.8 kEUR/MWh/year and 14.5 kEUR/MWh/year respectively, 40% less than the 37 kEUR/MWh/year bid ceiling.
+Low clearing prices were partly attributed to the presence of major developers with scale advantages and access to brownfield sites. Projects located at decommissioned power plants or industrial areas benefited from existing infrastructure, reducing CAPEX and permitting complexity.
+A key factor in the low clearing prices was Enel’s dominant position and the company’s ability to leverage economies of scale. Among its winning projects, Brindisi 3, located in a decommissioned power plant, benefited from existing grid connections and land rights, reducing CAPEX as well as costly permitting and connection hurdles. Market participants told Pexapark that the scale and financial strength of some players likely allowed them to offer more competitive pricing.
+Why longer batteries proved the better fit for MACSE
+Pexapark analyzed the trade-off between revenues under the MACSE scheme and merchant revenues over the same contract duration, here focusing solely on revenue projections and excluding cost and IRR considerations. The analysis shows that shorter-duration assets would have given up considerable upside potential in exchange for long-term revenue certainty.
+However, merchant revenues are highly volatile: in best-case scenarios (P10), they can reach up to almost twice the average value across simulated scenarios. On the other hand, in adverse (P90) cases, these can be more than 60% lower than expected, converging closer to the fixed MACSE payments. The expected revenue spread narrows as storage duration increases: 6-hour and 8-hour systems show smaller relative differences between the two revenue models. It is likely that developers placed strong emphasis on the value of the merchant tail beyond the 15-year contract period to offset the low fixed revenues.
+The analysis clearly shows that 6- to 8-hour duration BESS display a much narrower gap between expected merchant revenues and MACSE remuneration, estimated at around 10–11 k€/MWh/year for 6-hour and 6–7 k€/MWh/year for 8-hour systems. This makes them well positioned to benefit from the scheme’s fixed payments while giving up only a limited portion of their potential market upside.
+In contrast, shorter-duration assets, such as 4-hour batteries, would face a far steeper trade-off: merchant benchmarks in Sicily and the Centre-South sit roughly twice as high as the awarded MACSE prices, making participation less attractive for those configurations. This means that while short-duration systems trade away substantial upside, longer assets can achieve stability with a more modest revenue compromise.
+BESS revenue stack and zonal dynamics
+Pexapark’s modeling of the Italian BESS revenue stack for the MACSE bidding zones shows a strong reliance on ancillary service markets (MSD), which depending on the specific zone and the asset optimization, can generate more than half of total revenues. By contrast, returns from the Day-ahead market are considerably lower and largely dependent on short-term price volatility, while the Intraday market contributes only marginally, reflecting its limited trading volumes and narrower spreads. Italian Day-ahead spreads have narrowed sharply since the volatility peak of 2022, when a hypothetical 4-hour battery could have captured on average 142 EUR/MWh in southern zones; by mid-2025, these spreads averaged around 88 EUR/MWh per day.
+The MSD now forms the backbone of BESS profitability, offering higher revenues than Day-ahead trading despite lower volumes on offer. Between January and May 2025, up-regulation prices averaged 250 EUR/MWh in the Centre-South and 320 EUR/MWh in Sicily, several times above Day-ahead levels. However, these same southern zones have little market depth and wholesale liquidity, making such elevated returns uncertain over time. MACSE’s fixed-revenue model helps mitigate these risks by stabilising cash flows, appealing to developers seeking more predictable returns.
+A new equilibrium for Italian storage
+The MACSE auction proved that developers are ready to compress margins to secure 15-year fixed revenues, even when this means reducing potential merchant earnings. This outcome underscores a growing divide in Italy’s BESS market: long-duration systems have found their niche within MACSE, where stable, long-term contracts best reward their profile, while shorter-duration assets remain better suited to the merchant market, where flexibility and volatility can still deliver superior returns.
+Industry observers are already calling to cap the size of individual participant portfolios in future MACSE rounds, meaning these could see higher clearing prices and a more balanced competitive landscape, reducing the risk of bids falling to unsustainable levels.
+Are you interested in unlocking more market insights?
+This article is just one of many expert updates available on Pexapark’s
+market intelligence
+platform.
+Our market experts frequently share sharp, data-led perspectives on the trends reshaping renewables. To read more,
+register
+with Pexapark today for your free month access.
+SHARE ON
+Unlock BESS Market Insights
+Register for your free Pexapark account to stay updated on the latest energy transition trends.
+Register Now
+Unlock Pexapark’s Fundamentals
+Our educational resources support your PPA strategy at every stage.
+Get Started
+Copyright ©
+Pexapark 2026
+Contact
+European Terms of Use
+US Terms of Use
+Privacy notice
+Cookie policy
+Cookie preferences

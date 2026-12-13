@@ -1,0 +1,385 @@
+URL: https://cbamguide.com/countries/turkey/consultants/
+Scaricata: 2026-12-13 21:13 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+CBAM Consultants in Turkey: 7 Named Providers | CBAM Guide
+CBAM Guide
+Independent reference on Regulation (EU) 2023/956
+CN code
+Look up
+EN
+DE
+FR
+IT
+PL
+ES
+More
+日本語
+한국어
+繁體中文
+简体中文
+Tiếng Việt
+Bahasa Indonesia
+ไทย
+Türkçe
+Menu
+Learn
+Compliance
+Importers
+Exporters
+Sectors
+Countries
+Software
+News
+Tools
+cbamguide.com
+›
+Countries
+›
+CBAM Consultants in Turkey: 7 Named Providers for Exporters
+Countries
+CBAM Consultants in Turkey: 7 Named Providers for Exporters
+7 named CBAM consultants and service providers serving Turkey exporters, what each covers, and what Turkish producers must supply to EU importers.
+cbamguide.com editorial
+·
+Updated
+21 November 2026
+·
+Regulation (EU) 2023/956
+·
+15 min read
+Page contents
+Last checked: October 12, 2026.
+Need a provider for a specific job?
+Describe it in the
+CBAM help form
+and cbamguide.com passes your request to one to three providers that fit, who contact you directly, free for you.
+A provider that wins a client through an introduction may pay cbamguide.com a referral fee; that never decides who is listed on this page or how.
+General Summary
+Seven named providers are listed for Turkish exporters as of October 12, 2026: three Istanbul-based firms, one Big Four member firm and three verification groups with Turkish operations. Six state a CBAM service (SKDM in Turkish) on their own websites, and one is listed on a dated project record.
+CBAM in Turkey concentrates in iron and steel, aluminium and cement. The EU imported EUR 10.83 billion of CBAM-covered goods (Annex I codes) from Türkiye in 2025, the second-largest origin by value after China, of which iron and steel goods of Chapters 72 and 73 were EUR 7.18 billion (Eurostat Comext DS-045409, extracted October 12, 2026). This site's country analysis of
+CBAM in Turkey
+gives the figures by sector.
+The first annual CBAM declaration, covering 2026 imports, is due September 30, 2027. The legal obligation under Regulation (EU) 2023/956 sits on the EU importer, while the installation data sits with the Turkish producer.
+Free service
+Need help with CBAM? Tell us what you need
+A verifier, a consultant, a declarant service, software, training or someone to collect your supplier data: we pass your request to one to three providers that fit, and they contact you directly.
+Free for you
+One to three providers that fit
+No mailing list
+What do you need?
+Pick one or more
+Emissions calculation
+A verifier
+A pre-verification check
+A consultant
+A declarant service
+Software
+Supplier data collection
+Training
+Not sure yet
+Why Turkey Exporters Need CBAM Support
+Turkish producers that cannot supply installation-level emissions data push their EU customers onto default values, which raises the landed cost of Turkish goods against suppliers with verified data.
+Cement shows the size of the gap. Türkiye has its own table in Annex I to Implementing Regulation (EU) 2025/2621, but its fields for clinker and Portland cement show a dash, so the "Other countries and territories" values apply.
+Those are 1.410 tCO2e per tonne of grey clinker and 1.440 for grey Portland cement, or 1.551 and 1.584 with the 10% mark-up for 2026.
+Türkçimento, the cement manufacturers' association, puts its exporting members' grey clinker at 0.88 tCO2 per tonne, in a statement carried by ZKG Cement Lime Gypsum (issue 3/2026); the figure is the association's own, not a verified value.
+On the 2026 default, grey clinker needs 1.551 minus the free allocation adjustment of 0.975 × 0.666 = 0.64935, that is 0.90165 certificates per tonne, or EUR 74.22 at the official Q3 2026 certificate price of EUR 82.32 per tonne of CO2e (published October 5, 2026).
+At 0.88 the same deduction would leave 0.23065 certificates, about EUR 19, an estimate because on the actual path the legal adjustment uses the Column A process benchmark.
+The free allocation adjustment comes from Implementing Regulation (EU) 2025/2620: the CBAM benchmark for the good times the CBAM factor, 97.5% in 2026. It shrinks each year as free allocation is phased out, so the same tonne costs more every year.
+The mark-up on default values rises too: 10% in 2026, 20% in 2027 and 30% from 2028, with 1% for fertilisers. EU buyers price that trajectory into supplier selection now, which is how
+CBAM default values
+become a price disadvantage for a producer that stays silent.
+The table below sets EU imports from Türkiye by CBAM sector in 2025 against the default treatment that applies when no verified data exists.
+Sector
+EU imports from Türkiye, 2025 (Eurostat Comext)
+Default value applies
+Verified data advantage
+Iron and steel
+7.43 million tonnes and EUR 7.18 billion of Annex I goods of Chapters 72 and 73, 12.9% of extra-EU imports by quantity, second after China
+Yes, by CN code, plus the mark-up, where no verified data is supplied
+Larger for electric arc furnace mills: the default for semi-finished steel (CN 7207 11 14) is set on the blast furnace route, 1.2111 certificates and EUR 99.70 per tonne in 2026
+Cement
+6.12 million tonnes and EUR 436.6 million of cement and clinker, 43.0% of extra-EU imports by quantity, the largest origin
+"Other countries and territories" values: 1.440 tCO2e per tonne of grey Portland cement and 1.410 for grey clinker, or 1.584 and 1.551 with the 2026 mark-up
+Largest: Türkçimento reports about 0.88 tCO2 per tonne of grey clinker
+Aluminium
+684 thousand tonnes and EUR 2.84 billion, 7.5% of extra-EU imports by quantity
+Yes, on direct emissions only
+Depends on the smelter: installation data replaces the default
+Fertilisers
+573 thousand tonnes and EUR 225.0 million, 2.9% of extra-EU imports by quantity
+Yes, with a 1% mark-up
+Depends on the plant: installation data replaces the default
+Trade figures are Eurostat Comext DS-045409, EU27 imports from Türkiye of Annex I goods in 2025, extracted October 12, 2026. They are trade statistics, not CBAM declarations. Default values are those of Implementing Regulation (EU) 2025/2621 as corrected by Implementing Regulation (EU) 2026/1740.
+The correction applies retroactively from January 1, 2026 and removed the pre-calculated mark-up columns, so confirm the figure for your CN code before quoting it to a customer.
+Domestic carbon pricing offsets none of this yet. The Türkiye Emissions Trading System Regulation was published in Official Gazette No. 33353 on August 27, 2026, under Climate Law No. 7552.
+The International Carbon Action Partnership (ICAP) reports that the Carbon Market Board's pilot design, announced September 3, 2026, covers 2026 and 2027 for electricity generation, cement, iron and steel, aluminium and fertiliser, with reporting only for 2026 and 100% free allocation.
+Implementation rules followed on October 1, 2026, according to ICAP's report of October 5, 2026: the first surrender, for 2027 emissions, falls due by the last business day of November 2028.
+No Turkish producer therefore faces a compulsory carbon payment on 2026 output as of October 12, 2026. A voluntary payment for 2026 emissions is planned under a supplementary allowance pricing mechanism whose methodology was still being developed.
+The Ministry of Trade is the domestic authority exporters deal with for SKDM information. Four public and association sources publish free information and are listed below, separately from the consultants, because they are not consultants.
+Ministry of Trade (Ticaret Bakanlığı)
+runs an SKDM section with nine frequently asked questions and pages on implementing legislation, definitive-period guidance documents, default emission values and the CBAM Registry. The nine answers were written for the transitional period. Source:
+Ministry of Trade SKDM questions and answers
+.
+TÜRKAK
+, the Turkish Accreditation Agency, is named in the Commission's state-of-play document dated November 13, 2026. The entry for RvA, the Dutch accreditation body, under third-country applicants reads "Yes + Agreement with TK's TURKAK". The document does not say what the agreement covers. Source:
+Commission CBAM verification page
+.
+Türkçimento
+, the cement manufacturers' association, called for verification capacity to be activated in time and for default values to be updated, in the statement carried by ZKG Cement Lime Gypsum (issue 3/2026). This page could not open the statement on the association's own website.
+Bursa Chamber of Commerce and Industry (BTSO)
+has relayed a Ministry of Trade letter to members. The notice passes on the Commission's July 16, 2026 webinar on becoming a CBAM verifier and the follow-up material the Commission published on July 31, 2026. Source:
+BTSO notice
+.
+CBAM Consultants Serving Turkey
+Seven providers meet the listing criteria: three locally established firms, one international advisory firm and three verification groups with Turkish operations.
+A provider is listed only where its own website states a CBAM offering that is addressed to or usable by Turkish exporters, and this site retrieved the page on October 12, 2026.
+One row, marked as such, rests on a dated record of CBAM project work for a client in place of a service page. Figures a provider gives about itself are its own statements and were not checked.
+Inclusion is editorial and unpaid: no provider pays to be listed, ranked or described here, and a listing is neither an endorsement nor a quality rating. The Languages column records the language of the page checked, not a tested service language. Source addresses appear as plain text.
+Locally Established Consultancies
+Two of the three local firms are consultancies and one is a software provider with an SKDM compliance service.
+Provider
+Type
+Sectors
+Languages
+Serves EU importers too
+Source
+Semtrio (Istanbul head office)
+Sustainability consultancy. CBAM accounting and reporting: scope and data assessment, embedded emissions calculation, submission packages, review of outputs and support with declarant registration. By its own count, more than 300 calculations and more than 150 reporting packages delivered. The page still describes quarterly submissions
+Iron and steel, cement, aluminium, fertilisers, electricity, hydrogen. Publishes a Tosyalı Holding steel case study
+Turkish, English
+Not stated; addressed to exporters
+semtrio.com/tr/hizmetler/mevzuat-uyumu/skdm-cbam-muhasebesi-raporlamasi
+Carbon Gate (Istanbul)
+Carbon management software with an SKDM compliance service: product-level analysis of the export portfolio, choice of calculation approach, monitoring system design and certificate cost simulation
+Industrial exporters; names iron and steel, aluminium, fertilisers, cement, electricity, hydrogen
+Turkish, English
+Not stated; addressed to exporters
+carbongate.io/skdm
+Escarus (TSKB Sürdürülebilirlik Danışmanlığı A.Ş., Istanbul)
+Sustainability consultancy, listed on a project record, not a service page. For SASA Polyester's 2024 sustainability work it records financial impact analyses under CBAM and the EU and Türkiye emissions trading systems. An EBRD-financed project, undated on the page, records training on the Green Deal, the circular economy and SKDM for 400 small and medium-sized firms. Its services pages do not name SKDM
+Not sector-specific. The named client is a polyester producer
+Turkish
+Not stated
+escarus.com/secilmis-projelerimiz/
+International Firms With a Turkey Presence
+One international advisory firm cleared the criteria. Other large firms are absent because their Turkish pages could not be retrieved, or did not describe a CBAM service, on the date checked.
+Provider
+Type
+Sectors
+Languages
+Serves EU importers too
+Source
+KPMG Türkiye
+Big Four member firm. An insights article filed under September 2023 states advisory for clients affected by SKDM: carbon management, set-up of monitoring and reporting processes with digital tools, supply chain review, regulatory support and incentives advice. The article was written for the transitional period
+Not sector-specific
+Turkish
+Not stated
+kpmg.com/tr/tr/insights/2023/09/sinirda-karbon-duzenleme-mekanizmasi.html
+Verification Bodies Operating in Turkey
+No verification body established in Turkey is confirmed as EU CBAM accredited as of October 12, 2026, and the Commission's official list of accredited CBAM verifiers is still unpublished.
+Provider
+Type
+Sectors
+Languages
+Serves EU importers too
+Source
+SGS Türkiye
+Verification group, no CBAM accreditation confirmed for this entity. Independent CBAM pre-verification and support services that prepare operators for accredited verification
+Iron and steel, cement, aluminium, fertilisers, hydrogen, electricity
+English
+Yes: operators and importers
+sgs.com/en-tr/services/cbam-services
+Bureau Veritas Türkiye
+Verification group, no CBAM accreditation confirmed for this entity. SKDM verification services, announced on its Turkish site with reference to EU ETS and ISO 14064 verification work, and an SKDM compliance guide dated June 29, 2026 that names producers in Türkiye among its readers
+Iron and steel, aluminium, cement, fertilisers, hydrogen, electricity
+Turkish
+Not stated; the guide is addressed to exporters and producers
+bureauveritas.com.tr/newsroom/bureau-veritas-skdm-cbam-dogrulama-hizmetleri-icin-akreditasyon-aldi and bureauveritas.com.tr/newsroom/sinirda-karbon-duzenleme-mekanizmasi-skdm-uyumlulugu-rehberiniz
+TÜV Rheinland Türkiye
+Verification group, no CBAM accreditation confirmed for this entity. Technical support, training and pre-verification
+Iron, steel, aluminium, fertilisers, cement, electricity, hydrogen
+English
+Yes: importers and non-EU businesses with EU customers
+tuv.com/turkey/en/cbam-compliance-services.html
+Two of the three groups have an accredited entity in Italy: Accredia named Bureau Veritas Italia S.p.A. and SGS ICS Italia S.r.l. as CBAM verifiers on October 6, 2026.
+Bureau Veritas's Turkish site carries an item dated September 30, 2026 saying the group has received what it calls a global accreditation for SKDM verification services, without naming the accrediting body, the legal entity or the sector scope.
+SGS's Turkish site carries an item dated October 6, 2026 claiming that its accreditation as a CBAM verifier was presented by Accredia, the Italian national accreditation body, again without a legal entity or scope; the entity Accredia accredited is SGS ICS Italia S.r.l., not SGS Türkiye.
+TÜV Rheinland's global CBAM verification page (tuv.com/world/en/cbam-verification.html) says, in its own words, "As an accredited verification body, TÜV Rheinland performs independent verification of CBAM-relevant emissions data".
+It names no accrediting body, date or scope, and the Turkey page lists technical support, training and pre-verification only. This page does not count that wording as an announced CBAM accreditation.
+Neither accredited entity is established in Turkey. The Commission's CBAM verification page still said on October 13, 2026 that the list of accredited verifiers "will be published on this page". Ask which legal entity signs the verification report, and check its scope with the accreditation body.
+A Turkish body can be accredited without an EU establishment. The Commission's verification page says verification companies established outside the EU may apply to any national accreditation body offering the service.
+Its state-of-play document of November 13, 2026 shows seven bodies that have agreed to accredit third-country applicants and already accept their applications: COFRAC, ESYD, Accredia, RvA, PCA, SNAS and Swedac.
+The Ministry of Trade's general SKDM page says the same from the Turkish side: legal persons from third countries can become verifiers by applying to EU accreditation bodies.
+The CBAM newsletter
+Certificate price alerts and the regulatory changes that matter. Get weekly updates on what happens regarding anything CBAM-related. No spam, unsubscribe anytime.
+Get alerts
+We store only your email address for these alerts.
+Privacy policy
+What a CBAM Consultant Does for a Turkey Exporter
+A CBAM consultant turns a Turkish plant's production records into the installation-level emissions figures an EU importer can declare, and prepares the evidence for verification and for any later carbon price deduction.
+Installation-Level Emissions Data
+An EU importer requests 16 data points per installation, in five families: installation identification, production and activity, direct emissions, indirect emissions and precursors. Evidence of a carbon price paid is a separate, optional file. The field-by-field list is on the
+CBAM data requirements
+page.
+For Turkish exporters the work differs by sector. Cement needs direct and indirect emissions and the clinker ratio, because both are priced. Steel needs direct emissions by production route, which separates electric arc furnace mills from blast furnace mills.
+Groups with several legal entities need one method across all of them: Semtrio's case study describes nearly twenty production companies at Tosyalı Holding. Bureau Veritas's guide page tells non-EU suppliers to share verified emissions with the importer through the Commission's portal for third-country installation operators.
+Carbon Price Deduction Under Article 9
+No carbon price paid in Turkey is deductible today. The Türkiye Emissions Trading System Regulation of August 27, 2026 sets no price itself.
+The pilot rules reported by ICAP require reporting only for 2026 and give 100% free allocation for 2027, with the first surrender due by the last business day of November 2028. The planned voluntary payment for 2026 emissions had no published methodology at the date of ICAP's report, October 5, 2026.
+The EU side is settled. Implementing Regulation (EU) 2026/2498, adopted on November 5, 2026 after a draft of May 13, 2026, sets the rules for the carbon price deduction in Article 9 of Regulation (EU) 2023/956 from January 1, 2026, and its Annex II lists the "Türkiye Emission Trading System".
+A deduction reflects only a price effectively paid, shown in a carbon price report certified by an independent person.
+Free allowances count as exempted emissions to be netted off. This site found no EU statement, as of November 21, 2026, on whether the planned voluntary payment would count as a price effectively paid. The mechanics are set out in the
+carbon price deduction
+guide.
+A consultant's task meanwhile is record-keeping. Verified activity reports, free allocation received, any allowances bought or voluntary payments made, and registry statements are the evidence a later claim would rest on, once the pilot reaches a compliance cycle and the EU adopts its rules.
+How to Choose a CBAM Consultant in Turkey
+Choose a CBAM consultant on evidence of installation-level work in your sector and production route, and settle who verifies before you settle who advises.
+The seven steps below apply to any provider on this page.
+List every CN code and production installation that ships to the EU, and ask each EU customer whether it imports more than 50 tonnes of CBAM goods a year, the Article 2a de minimis threshold.
+Decide between default and actual values product by product. Cement gains most, and the
+CBAM cement
+page shows why direct and indirect emissions both count.
+Ask for a worked installation-level calculation under the definitive-period methodology, not a transitional-period quarterly report.
+Fix language and confidentiality terms in writing: who sees process data, and who translates Turkish evidence for an EU verifier.
+Check route knowledge for steel. The
+CBAM steel
+page sets out how blast furnace and electric arc furnace production are assessed.
+Separate advice from verification. Ask a verification group how the team advising you is kept apart from the team that would verify you.
+Confirm accreditation claims in writing: which national accreditation body, which legal entity, which sectors.
+No provider on this page publishes a fee for CBAM work. Cost drivers are the number of installations and production routes, purchased precursors, the number of legal entities and travel for the physical site visit that Implementing Regulation (EU) 2025/2546, Articles 2 to 4, requires in the first verification year.
+Vendors put verification at EUR 5,000 to 50,000 per installation, a market estimate and not a Commission figure. Providers outside Turkey are on the wider list of
+CBAM consultants
+.
+Questions to Ask Before Engaging
+The five questions below test a provider's CBAM depth in one call.
+Which CN codes and production routes has your team calculated under the definitive-period methodology?
+Do you prepare the operator's emissions report and its summary for each installation?
+Who writes to our EU customer's declarant, and in which language?
+Which verifier do you work with, and who pays for the site visit?
+What do you keep on file for a future carbon price claim under the Türkiye ETS?
+What a Consultant Cannot Do for Your EU Customer
+The penalty an authorised CBAM declarant pays is EUR 100 per certificate not surrendered by September 30, increased by inflation indexation (Article 26(1) of Regulation (EU) 2023/956), and no contract signed in Istanbul or Bursa relocates it. The declarant is your EU customer or its indirect customs representative.
+It holds the authorisation, submits the declaration due September 30, 2027, buys certificates from February 1, 2027 and answers to its national competent authority.
+A consultant improves the numbers that declarant relies on, and a verifier attests them. Neither becomes the liable party, which makes supplier data a commercial lever inside a
+CBAM strategy for exporters
+, not a transfer of legal risk.
+Frequently Asked Questions About CBAM Consultants in Turkey
+The five answers below cover carbon pricing, verification, filing, customer requests and free support for Turkish exporters.
+Does Turkey Have a Domestic Carbon Price That Reduces CBAM Cost?
+Not yet. The Türkiye Emissions Trading System Regulation was published in Official Gazette No. 33353 on August 27, 2026 under Climate Law No. 7552. Its pilot phase, as reported by ICAP, requires reporting only for 2026 and gives 100% free allocation for 2027, so no compulsory carbon price is being paid as of October 12, 2026. The EU's Article 9 rules apply from January 1, 2026 and list the Türkiye ETS in Annex II, but they deduct only a price effectively paid.
+Do Turkish Producers Have to Verify Emissions?
+Only where actual values are declared. Default values need no verification. Actual emissions must be verified by an accredited CBAM verifier, with a physical site visit in the first year, and no Turkey-established body is confirmed as accredited as of October 12, 2026. This site's tracker of
+accredited CBAM verifiers
+lists each accredited body and its scope.
+Can a Turkish Consultant File the CBAM Declaration?
+No. Only the authorised CBAM declarant files, meaning the EU importer or its indirect customs representative. A consultant in Turkey prepares the installation data that the declarant relies on.
+What Do EU Customers Ask Turkish Suppliers For?
+EU customers ask for embedded emissions per product and per installation, in the summary of the operator's emissions report that the definitive period requires: installation identity, production data, direct and indirect emissions, precursor emissions and any carbon price paid.
+The importer needs that data before the September 30, 2027 declaration and, once certificate sales open on February 1, 2027, to size the certificates it must hold each quarter under Article 22(2). The
+EU CBAM
+guide explains the importer's side of that calendar.
+Is There Free CBAM Support in Turkey?
+Yes. The Ministry of Trade publishes an SKDM section with nine questions and answers and pages on implementing legislation, guidance documents, default values and the CBAM Registry. BTSO has relayed a ministry notice to members.
+Neither a ministry page nor a chamber notice prepares a company's emissions data. That work stays with the producer and the provider it hires.
+Free service
+Need help with CBAM? Tell us what you need
+A verifier, a consultant, a declarant service, software, training or someone to collect your supplier data: we pass your request to one to three providers that fit, and they contact you directly.
+Free for you
+One to three providers that fit
+No mailing list
+What do you need?
+Pick one or more
+Emissions calculation
+A verifier
+A pre-verification check
+A consultant
+A declarant service
+Software
+Supplier data collection
+Training
+Not sure yet
+Data sources: Regulation (EU) 2023/956 · Regulation (EU) 2025/2083 (Omnibus) · IR 2025/2621 · EU ETS data via EEX. Not legal advice.
+Page contents
+General Summary
+Why Turkey Exporters Need CBAM Support
+CBAM Consultants Serving Turkey
+What a CBAM Consultant Does for a Turkey Exporter
+How to Choose a CBAM Consultant in Turkey
+Frequently Asked Questions About CBAM Consultants in Turkey
+CBAM certificate price
+Q3 2026
+certificate price
+€
+82.32
+per tCO₂ · published
+5 October 2026
+Full price tracker + history
+Free tools
+Cost calculator
+CN code lookup
+Price tracker
+Related articles
+Countries
+CBAM Malaysia: The First Official ASEAN Costing and the Steel Exporter Response
+Countries
+Australia Border Carbon Adjustment: The Carbon Leakage Review Recommendation Explained
+Countries
+Norway CBAM 2027: The First Non-EU Country to Adopt the EU's CBAM
+Countries
+CBAM Belgium: Antwerp Port Impact and the SPF Climate Change Service
+CBAM help
+Need CBAM help? Tell us what you need. It's free
+A verifier, a consultant, a declarant service, software or someone to collect your supplier data: we pass your request to one to three providers that fit. Free for you.
+Find a provider
+CBAM Guide
+Free EU CBAM compliance resource for importers and exporters.
+Not legal advice. Data sourced from EU Commission, EEX, IR 2025/2621.
+CBAM newsletter
+Certificate price alerts and the regulatory changes that matter. Get weekly updates on what happens regarding anything CBAM-related. No spam, unsubscribe anytime.
+Get alerts
+We store only your email address for these alerts.
+Privacy policy
+Learn
+What is CBAM
+CBAM regulation
+CBAM timeline
+Omnibus 2025
+UK CBAM 2027
+Compliance
+Certificates
+Embedded emissions
+Default values
+Registry
+Declaration
+Audience
+EU importers
+Non-EU exporters
+All countries
+All sectors
+Find a provider
+CBAM verifier
+Pre-verification
+CBAM consultant
+Declarant service
+CBAM software
+Supplier data collection
+CBAM training
+Emissions calculation
+Tools
+Cost calculator
+CN code lookup
+Price tracker
+Supplier data request
+Deadline tracker
+Data explorer
+Templates & checklists
+Site
+About
+Contact
+Privacy
+CBAM Guide is a free, independent editorial resource.
+It is not part of the European Union, the European Commission or any customs authority, and nothing on it is legal advice.
+© 2026 cbamguide.com · Not legal advice · Data from EU Commission, EEX, IR 2025/2621
+EN
+DE

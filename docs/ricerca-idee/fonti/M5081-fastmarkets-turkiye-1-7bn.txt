@@ -1,0 +1,224 @@
+URL: https://www.fastmarkets.com/insights/turkiye-is-well-placed-for-cbam-despite-a-potential-e1-7bn-bill/
+Scaricata: 2026-12-13 21:13 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Türkiye is well placed for CBAM despite a potential €1.7bn bill - Fastmarkets
+Industries
+Construction
+Food and beverage
+Aerospace and defense
+Automotive
+Pharmaceuticals
+Steel supply chain
+Animal feed and pet food
+Consumer electronics
+Aviation
+Consumer durables
+Scrap and recycling
+Retail
+Markets
+Metals and minerals
+Forest
+Agriculture
+Carbon
+Products
+Price data
+News and market analysis
+Forecasting analysis
+Exchange data
+Risk management
+Consulting
+Platform
+Events
+Events
+[ALL]
+Metals and minerals events
+Forest events
+Agriculture events
+Coal events
+Industry events
+Webinars
+Insights
+Methodology
+About us
+Who we are
+Contact us
+Careers
+Our people
+Newsroom
+Sustainability
+Menu
+Get started
+Get started
+Show Search
+Clear
+Search Query
+Submit Search
+Log in (opens in a new tab)
+Back
+Close
+Menu
+Industries
+Industries
+Construction
+Food and beverage
+Aerospace and defense
+Automotive
+Pharmaceuticals
+Steel supply chain
+Animal feed and pet food
+Consumer electronics
+Aviation
+Consumer durables
+Scrap and recycling
+Retail
+Markets
+Markets
+Metals and minerals
+Forest
+Agriculture
+Carbon
+Products
+Products
+Price data
+News and market analysis
+Forecasting analysis
+Exchange data
+Risk management
+Consulting
+Platform
+Events
+Events
+[ALL]
+Metals and minerals events
+Forest events
+Agriculture events
+Coal events
+Industry events
+Webinars
+Insights
+Methodology
+About us
+About us
+Who we are
+Contact us
+Careers
+Our people
+Newsroom
+Sustainability
+Türkiye is well placed for CBAM despite a potential €1.7bn bill
+Türkiye faces the third-largest EU CBAM bill in 2026, but the average hides a split. On EU default values, flat and long steel costs roughly half the global average, while cement sits above it.
+November 12, 2026
+By
+Fastmarkets Carbon Team
+Carbon
+CBAM
+COP31
+Outlook
+Steel
+Türkiye is the second-largest exporter of CBAM-covered goods to the EU, with €11.7bn in 2025, but it faces the third-largest CBAM bill under default values, at around €1.7 billion in 2026. Flat and long steel comes in roughly 50% below the global average, while cement sits above it.
+What does Türkiye pay under CBAM in 2026?
+Fastmarkets modelled the 2026 CBAM cost of goods from Türkiye using the EU’s default embedded-emissions values. The cost index compares Türkiye’s modelled cost per tonne for a good with the weighted average across all origins shipping that good to the EU. A reading of 1.00 is the average, and anything below it means a lower CBAM cost per tonne.
+Across all CBAM goods Türkiye’s average cost index is 0.93, around 7% below competitors, and 32 of the 55 goods price below the global average. The ten largest goods, which account for 73% of the bill, show where the split lies.
+Who’s winning and who’s paying?
+Winning: flat and long steel.
+Wire rod is Türkiye’s most CBAM-competitive product, with an index of 0.42 on €44m of cost. That is less than half the default cost of the average competitor. Four of the five best-placed goods are steel, and hot rolled coil is the one that carries the most money, at 0.49 on €179m. Iron and steel make up 65% of the bill and average 0.85 across all their goods, which is what pulls Türkiye’s overall index below 1.00.
+Paying: cement and fabricated products.
+Clinker (1.12) and Portland cement (1.18) together carry €401m, about a quarter of the bill, and both price above the global average. That is largely a default-value effect. Türkiye has so far only been given the global default value for cement, not one specific to its producers, and a specific default would likely lower its costs. Fabricated products, Türkiye’s largest single line at €252m, is also above the global average at 1.07. Türkiye’s widest gaps to the global average are on small volumes, so they cost its exporters little in absolute terms. The highest index is other cement (CN 2523 90) at 1.76 on €2m, and the largest of those gaps in cash terms is steel billet at 1.36 on €25m.
+How does Türkiye compare with its regional rivals?
+Against seven other suppliers on the EU’s southern and eastern flank, Türkiye comes out mid-table. It is better placed than Egypt, Tunisia, Saudi Arabia and the UAE, and behind Morocco, Algeria and Ukraine. It also carries far more exposure than any of them, so the same gap in index is worth a lot more.
+On flat and long steel, Türkiye is level with Ukraine and about a third cheaper than Algeria. It beats every Gulf and North African supplier outright on hot rolled coil, wire rod and coated flat products. Cement runs the other way. Türkiye ships far more of it than any neighbour and prices above the global average on all of it, while Morocco, Tunisia and the UAE score between 0.40 and 0.44 on clinker or Portland cement, less than half Türkiye’s 1.12 and 1.18. Ukraine (0.53) and Algeria (0.56) are also around half Türkiye’s 1.07 on fabricated products.
+Türkiye’s CBAM costs are likely to rise over time, and could hit €2.3bn in 2027, for three reasons. Free allocation is falling as CBAM phases in, so more of each tonne’s emissions is charged. EUA price increases would raise the cost of every tonne charged. And the markups on default values are set to grow. At the same time, importers will be less likely to rely on default values in later years and more likely to use verified, actual emissions data, which could change these figures considerably.
+Could verified emissions data change the picture?
+Competitive defaults are only the starting point. Importers can replace default values with verified installation-level emissions. Doing so can shift costs by more than any of the index gaps above, and an efficient plant can come in well below its country’s default.
+Türkiye is also unusually well prepared for verification. Under its July 2025 Climate Law, it is setting up its own emissions trading system (ETS), and it has run installation-level monitoring, reporting and verification (MRV) for energy and industry since 2015. More than 800 facilities already report under the MRV regulation, which covers installations above a 20 MW rated thermal input, close to EU ETS practice. The ETS therefore sits on top of an existing measurement system rather than starting from scratch. This matters most where the defaults are most penalising. On clinker (cost index: 1.12), Portland cement (1.18) and fabricated products (1.07), its default values are high relative to competitors, but verified data gives Turkish facilities a way to claw that back. An efficient plant could even end up with a cost advantage over international rivals that are still on defaults.
+What would a Turkish carbon price do to the bill?
+CBAM lets importers deduct a carbon price already paid in the country of origin.
+Türkiye’s ETS regulation came into force in August 2026
+, and the Directorate of Climate Change has published procedures for a pilot phase. Once the Turkish ETS applies, the charge stops going to the EU as CBAM certificates and starts going to the Turkish government as allowances. Against an EU price of €78 per tonne, the illustrative scenarios are:
+These scenarios assume the Turkish ETS has the same free allocation levels as the EU system. What counts for the deduction is the effective carbon price, which is the price paid after free allocation is taken into account. The more generous Türkiye’s free allocation, the lower the effective price and the smaller the discount on the CBAM bill will be.
+Türkiye is also planning a border carbon mechanism of its own to work alongside its ETS and preserve industrial competitiveness. Its updated Green Deal Action Plan commits to an impact assessment and draft legislation for a national CBAM in 2027, alongside a digital emissions data system modelled on the EU’s CBAM registry in 2027–28.
+The bottom line
+The value of Türkiye’s exports to the EU makes it one of the most important countries in CBAM. The definitive phase threatens to reduce that trade, but Türkiye is also one of the best-placed countries to gain competitively. Its default values are better than average on its key export products. Its ETS plans give its producers a verification advantage now and could bring liability deductions later, once a Turkish carbon price is paid. However the definitive phase plays out, Türkiye starts it better placed than most.
+The figures in this article come from Fastmarkets
+CBAM Analytics
+, which models the 2026 CBAM cost of goods from 186 origins using the EU’s default embedded-emissions values. The cost index compares an origin’s modelled cost per tonne for a good with the weighted average across all origins shipping that good to the EU, where 1.00 is the average. Costs are modelled outputs, not observed customs values, and they do not use verified installation-level data, which can shift an importer’s actual cost by more than any of the index gaps shown here. To discuss your own CBAM exposure, or how verified emissions data or a Turkish carbon price could change it, contact
+carbonsupport@fastmarkets.com
+.
+What would CBAM cost your imports?
+The figures in this article use EU default values. Enter your own origin, CN code and volume in the Fastmarkets CBAM Cost Calculator to see your total cost, cost per tonne and certificates required, and test how your own emissions data changes the result
+Request a demo
+Frequently Asked Questions
+How big is Türkiye's CBAM bill in 2026?
+Fastmarkets models it at around €1.66bn using EU default emissions values. That is the third largest of 186 origins, behind China and Indonesia and ahead of Russia.
+Is Türkiye competitive on steel and cement?
+On most steel, yes. Iron and steel score 0.85 on the cost index, and wire rod and hot rolled coil sit at roughly half the global average. Fabricated products (1.07) are the exception. On cement, not yet. Clinker (1.12) and Portland cement (1.18) both price above the global average, but only because Türkiye has been given the global default value rather than one specific to its producers. A specific default would likely reduce its costs.
+Do these figures use verified emissions data?
+No. All figures use EU default embedded-emissions values for 2026. Importers sourcing from a specific supplier with verified emissions will see different costs, and gaps between origins that share a default value will not hold once verified data is used.
+Method: the cost index compares a country’s modelled CBAM cost per unit for a good with the average across all origins shipping that good to the EU, where 1.00 is that average. Country indices are cost-weighted across all CBAM goods, so they reflect both emissions intensity and the mix of goods shipped. Carbon pricing status and allowance prices are from World Bank carbon pricing data (May 2026 download; status and prices as at 1 April 2026). Not investment advice.
+Beyond the Reckoning: CBAM and Global Trade in 2027
+Watch Scenario Labs 03 on demand for a data-led assessment of how sourcing, pricing and trade flows have shifted, and where exposure is building across steel and aluminium markets in 2027
+Register
+Trusted by over 14,000 global customers
+Get started
+What to read next
+Effective carbon price deductions could wipe out CBAM bills for some exporters
+Effective carbon prices sit well below headline rates, but combined with free allocation, they can clear CBAM obligations entirely for lower-emitting producers. That could improve the competitiveness of producers in higher-ECP origins such as Canada, boosting their exports to the EU and UK.
+December 11, 2026
+·
+By Matt Benke
+Fastmarkets updates holiday pricing schedule for carbon credit assessments
+Fastmarkets will not publish its carbon credit price assessments on December 29 and 30, 2026, owing to the year-end holiday period and a lack of liquidity.
+December 10, 2026
+·
+By Fastmarkets pricing team
+Dollar index could hold the key for base metals in 2027
+A stronger dollar first, but perhaps not for the whole year.
+December 10, 2026
+·
+By Andy Farida
+Brazil expects international carbon credit offtake deals in 2027; exchange partnership to shape market infrastructure
+Brazil expects to enable offtake agreements for carbon credits intended for international transfer in the second half of 2027, according to Cristina Reis, head of the government’s Extraordinary Secretariat for the Carbon Market (SEMC, in Portuguese). The timeline was outlined on Friday December 4 as the Finance Ministry and B3, Brazil’s stock exchange, announced an agreement to study the infrastructure needed for the country’s regulated carbon market.
+December 8, 2026
+·
+By Sandy Oliveira
+Article 6 market-building gathers pace at COP31, with jurisdictional REDD+ the big swing factor
+COP31 delivered less in headline deals than in groundwork for international carbon trading, new financing vehicles and plurilateral coalitions aimed at the constraints on Article 6 growth, and a jurisdictional Reducing Emissions from Deforestation and Forest Degradation (REDD+) pipeline whose scale could dwarf project-based supply, provided host governments choose to authorize it for international transfer.
+December 7, 2026
+·
+By Veethika Jain
+Article 6 markets press ahead, UN registry goes live, sovereign deals multiply as Antalya Pact collapses: COP31
+Carbon markets moved from rulemaking to implementation at COP31 in Antalya, with a UN registry going live and a growing pipeline of sovereign Article 6 deals, even as the summit ended without an overarching political deal after talks ran two days into overtime. Funding and sovereign authorizations, rather than rules, now look like the main tests ahead.
+December 7, 2026
+·
+By Veethika Jain
+Help & information
+Markets we serve
+Industries
+Our products
+Why use a PRA?
+Platform support
+About
+Company
+Methodology
+Our insights
+Careers
+Stay in touch
+Events
+Webinars
+Contact us
+Benchmark Administration
+Terms of Use
+|
+Privacy Notice
+|
+Modern Slavery Act
+|
+Code of Business Conduct
+|
+Gender Pay Gap
+|
+IOSCO Assurance Report 2026
+|
+Whistleblowing
+© Fastmarkets Global Limited 2026, all rights reserved.

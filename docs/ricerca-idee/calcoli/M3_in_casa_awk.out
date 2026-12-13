@@ -1,0 +1,12 @@
+A host 2TB DRAM $81920; 1TB DRAM+1TB NVMe $41984; risparmio $39936 (48.8%)
+B disco 1.0 TB, 1 DWPD -> 11.6 MB/s medi di scrittura
+B disco 1.0 TB, 3 DWPD -> 34.7 MB/s medi di scrittura
+B disco 3.84 TB, 1 DWPD -> 44.4 MB/s medi di scrittura
+B disco 3.84 TB, 3 DWPD -> 133.3 MB/s medi di scrittura
+B memtierd 50 MB/s continui su 1.0 TB = 4.320 DWPD
+B memtierd 50 MB/s continui su 3.84 TB = 1.125 DWPD
+C shmem migrazione 32s->13s: x2.46; p99 100ms->30us: x3333
+C anon migrazione 25s->12s: x2.08; p99 40ms->400us: x100
+C con swap ~40s vs senza ~6s: x6.7
+D pagine 4KiB in 1 TiB = 268435456; metadati 1 B/pagina = 256 MiB
+E recuperabile senza THP 33-49%, con THP 16-25%: rapporto 0.48-0.51

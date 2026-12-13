@@ -1,0 +1,172 @@
+URL: https://www.blocksandfiles.com/architecture/2026/06/26/panmnesia-boosts-cxl-scale-with-fabric-switching-meta-repurposes-old-dram-with-cxl/5263151
+Scaricata: 2026-12-13 21:10 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Panmnesia boosts CXL scale with fabric switching. Meta repurposes old DRAM with CXL
+Jump to main content
+Search
+Topics
+AI/ML
+Architecture
+Block
+Composable
+Containers
+Container storage
+Data Management
+Data Protection
+Disk
+File
+Flash
+Glossary
+HCI
+Media
+Multicloud
+NVME
+Object
+Public Cloud
+SCM
+Security
+Storage Management
+Storage Networking
+Tape
+Search
+Block
+File
+Object
+Disk
+Flash
+HCI
+Media
+Multicloud
+Storage Networking
+Tape
+AI/ML
+Glossary
+BANDF AD
+Panmnesia Meta CXL Logos image.
+Panmnesia boosts CXL scale with fabric switching. Meta repurposes old DRAM with CXL
+Chris Mellor
+Chris
+Mellor
+Blocks & Files editor
+Published
+fri 26 Jun 2026 // 15:26 UTC
+Panmnesia is pushing ahead with advancing combined
+CXL and UAL/Ethernet
+technology by sampling a fusion chip bringing PCIe and CXL together as a stage towards CXL/UAL unification, while Meta is using CXL to add old DRAM to new servers, boost their DRAM capacity and make them go faster.
+Panmnesia is a Korean fabless, semiconductor company designing CXL controllers and switches.
+CXL
+(Computer eXpress Link) is the extension of the PCIe bus outside a server’s chassis, initially based on the PCIe 5.0 standard, and absorbing the PCIe gen 6 and 7 standards.
+Myoungsoo Jung, CEO of Panmnesia, said: “There has been a perception that putting a switch between the CPU and devices makes it hard to meet the memory-access latency these systems expect, so directly attached MHDs (Multi-Headed Devices) stayed the norm even though they were harder
+to scale. Our work shows this is not an inherent limit of CXL or CXL switches—it is a trait of early-stage CXL, and one that fades as the standard and the products around it mature. With a fabric switch that carries our next-stage CXL controller, scalability,
+low latency, and stable performance can come together.”
+BANDF AD
+Panmnesia will present its next-stage CXL controller and a switch built on it at ISCA 2026. The work introduces a next-stage CXL controller with an optimized design and a CXL fabric switch with Port-Based Routing (PBR). As CXL shares the same physical interface as PCIe, early CXL designs were commonly built with PCIe IP. This can add latency. Like PCIe controllers, early CXL designs typically kept a separate buffer at each layer and managed their timing independently, so moving data between internal layers carried a significant
+synchronization cost.
+BANDF AD
+Instead Panmnesia’s controller shares buffers across layers, removing much of that overhead, and adds further per-layer optimizations to reduce latency more. Port-Based Routing (PBR) forwards data using an identifier (port ID) assigned to each device. The alternative Hierarchy-Based Routing (HBR) was used in PCIe and early CXL designs and can connect devices only in a hierarchy, or tree. PBR
+removes that interconnection mesh resembling woven cloth, which, Panmnesia says, is where the term “fabric” comes from. Its new switch supports both PBR and HBR.
+Panmnesia next-stage CXL diagram.
+The usual method for CXL memory expansion is attaching a multi-headed device (MHD) directly to the CPU. Panmnesia’s fabric switch supports larger memory expansion while keeping latency in a similar range and improving total system
+bandwidth. It scales to dozens of nodes or more, and an evaluation showed stable performance with as many as 64 nodes.
+BANDF AD
+Panmnesia has made pre-release PCIe 6.4-CXL 3.2 Fusion Switch chips available. The controller has gone a step further - adding the latest
+CXL 4.0
+features - and is now available as the PCIe 7.0-CXL 4.0 Combo
+IP.
+It and Meta will present their CXL papers back-to-back in the ISCA 2026 Industry Session on June 29. Panmnesia’s paper is “A Silicon-Proven Unified Low-Latency CXL Controller and Port-Based Routing Switch for Memory-Centric Fabrics.” Meta’s
+paper
+is entitled “Vistara: Making CXL Real-Full Path from ASIC DEsign and IS Support to Hyperscale deployment.”
+Meta Vistara paper abstract.
+Meta's Vistara technology
+We are in the middle of a constrained memory supply situation, with rising prices and prolonged delivery delays. The Vistara paper authors write that one solution "is to leverage Compute Express Link (CXL), an industry-standard interconnect, to attach older memory(e.g., DDR4 DIMMs) recycled from decommissioned servers to newer servers as expanded memory alongside servers’ local memory (e.g., DDR5 DIMMs). This approach offers a compelling combination of benefits: near zero-cost memory expansion through recycling, performance gains from higher memory capacity, and a reduced carbon footprint."
+They say CXL technology has not generally been adopted because of "the low bandwidth, high latency, and high runtime overhead of added memory layers via CXL. For example, the expanded memory we use in production delivers ≈10× lower bandwidth and ≈60 percent higher latency than local memory."
+Additionally, "Most CXL solutions bundle DRAM with the controller—preventing DIMM reuse—and often omit DDR4 support, which is a requirement for repurposing older memory."
+The Meta people say: "We address these challenges via hardware–software co-design. On the hardware side, we design an in-house CXL ASIC, Vistara, optimized for DRAM reuse, power efficiency, and low latency. On the software side, we build an optimized solution based on TPP (Transparent Page Placement), determine the appropriate local-to-expanded memory ratio for each workload, and automate per-workload configuration, including disabling expanded memory for workloads that cannot tolerate the increased latency."
+The rest of this detailed paper shows how they did it, "conclusively demonstrating CXL’s benefits."They say their "solution achieves substantial gains for diverse workloads, including up to a 25 percent reduction in server count for disaggregated ML inference and a 29 percent reduction in average latency for distributed caches." Download the paper
+here
+.
+ISCA (the International Symposium on Computer Architecture), runs from June 27 to July 1 this year in Raleigh, USA.
+Panmnesia partners can request pre-release chips and pilot systems for the PCIe 6.4-CXL 3.2 Fusion Switch, as well as the PCIe 7.0-CXL 4.0 Combo IP. For samples, products, or partnership inquiries, contact
+sales@panmnesia.com
+.
+Bootnote
+A CXL switch serves as an intermediary bridge connecting various system devices such as GPUs and memory
+Port-Based Routing is a routing method that directs signals based on ports assigned to each device, enabling devices to be connected in any desired topology. This contrasts with hierarchy-based routing, which is limited to tree topologies, offering significantly greater flexibility in system architecture.
+UAL
+(Ultra Accelerator Link) is an alternative to Nvidia’s NVLink and designed to enable high-speed connectivity between AI accelerators regardless of manufacturer. A UALink supporting group consists of AMD, AWS, Google, Microsoft, and Meta, along with Panmnesia and many others.
+architecture
+panmnesia
+cxl
+meta
+BANDF AD
+PUBLIC CLOUD
+Is the public cloud shared responsibility model inadequate?
+December 12, 2026
+IDC says enterprise storage is booming atop an AI surge
+December 11, 2026
+Databricks launches specialized Financial Services AI agents
+December 11, 2026
+CTERA: 'Harvest now, decrypt later' is not FUD
+December 11, 2026
+OBJECT
+Scality wins UAE neocloud deal
+December 9, 2026
+DATA PROTECTION
+Back from the dead - Kodak microfilm
+December 9, 2026
+security
+CTERA steps aboard the post-quantum cryptography bandwagon
+December 9, 2026
+AI/ML
+VAST Data inks mega infrastructure deal with Aleria
+December 8, 2026
+disk
+WD TrackFlex switches between conventional and shingled capacity levels
+December 8, 2026
+SPONSORED
+No more application data silos: Everpure outlines the secret to data management success
+December 8, 2026
+flash
+SK hynix and the charged Solidigm trap
+December 7, 2026
+AI/ML
+Rocket SW launches upgraded agentic AI mainframe system data access
+ai/ml
+Hammerspace used by US Department of War’s Patriot AI supercomputer
+FILE
+Reinventing Nasuni - Scale-out, Peer-to-Peer, and in-memory
+public cloud
+Wasabi adds edge cache to its cloud
+AI/ML
+VAST Data's GPU-powered storage controllers
+security
+Rubrik identity-based Blast Radius Investigation for AWS
+partner content
+New Survey Data Confirms It: VMs Are More Essential Than Ever in the Age of Agentic AI
+FLASH
+VAST Data and Supermicro's super-dense storage box
+partner content
+HPE’s X10000 context graph gives AI agents a place to look
+FLASH
+Nvidia abandons BlueField-4 for heavy agentic AI storage read workloads
+flash
+Rising AI tide lifting NetApp's flash and hybrid boats
+The home of computer storage news
+About Us
+Contact us
+Advertise with us
+Who we are
+Newsletter
+Our Websites
+The Next Platform
+DevClass
+The Register
+Your Privacy
+Cookies Policy
+Privacy Policy
+Ts & Cs
+Your Consent Options
+Archives
+B&F news dating back to 2019
+Copyright. All rights reserved © 1998-2026.

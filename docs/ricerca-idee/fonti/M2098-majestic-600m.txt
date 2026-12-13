@@ -1,0 +1,150 @@
+URL: https://dealroom.co/news/178789-majestic-labs-books-600m-in-orders-for-its-memory-first-ai-server-months/
+Scaricata: 2026-12-13 21:13 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Majestic Labs books $600M in orders for its memory-first AI server, months before first deliveries | Dealroom News
+Product
+Reports
+Resources
+Pricing
+Login
+Book a demo
+Demo
+News
+›
+Majestic Labs books $600M in orders for its memory-first AI …
+News
+Dec 4, 2026, 07:11 UTC
+Majestic Labs books $600M in orders for its memory-first AI server, months before first deliveries
+What happened?
+Majestic Labs
+, the Israeli-American startup building memory-heavy AI servers to compete with
+Nvidia
+, says it has secured more than $600 million in customer orders for its Prometheus server, six months after unveiling it in April. The servers have not shipped yet: the company says lead customers get them in 2027, CEO Ofer Shacham told CTech the orders are for delivery in 2027 and 2028, and Bloomberg reports first deliveries in the second half of 2027.
+Who is buying?
+Majestic did not name customers.
+Ofer Shacham
+, its co-founder and CEO and a former Google and Meta chip executive, says they include AI labs, neoclouds, large cloud providers and financial institutions, mostly in North America. "We have many more orders in the final stages of closing," he told CTech. The company has not said whether all $600 million is binding.
+The pitch:
+AI agents run for long stretches and keep a lot of context, so Shacham argues memory, not compute, is now the bottleneck. Each Prometheus server holds up to 256 TB of memory (up from 128 TB at launch), using low-power DRAM rather than the HBM in Nvidia's GPUs, with Majestic's own Ignite processors made by TSMC. In a new analysis replaying 393 Claude Code sessions from SemiAnalysis's AgentX benchmark, Majestic says Prometheus serves up to 23 times as many agents per dollar of five-year cost as Nvidia's GB300 NVL72, and 7.6 to 8.1 times as many as Vera Rubin. Those are Majestic's own model projections, not measurements on delivered hardware.
+The company:
+Founded in 2023 by Shacham with Sha Rabii (president) and Masumi Reynders (COO), Majestic has about 100 staff split between Israel and California. It has raised about $100 million, including a Series A led by
+Bow Wave Capital
+and a seed round led by
+Lux Capital
+.
+Why it matters:
+$600 million in orders is six times what Majestic has raised, a sign that buyers are booking alternatives to Nvidia years ahead as agent workloads grow. The real test comes when the first racks ship.
+Sources:
+Majestic Labs press release (Business Wire)
+CTech (Sophie Shulman)
+Bloomberg (Dina Bass)
+Globes
+Image: Ofer Shacham. Photo: Tal Givoni, via CTech
+Image credit: Generated with Gemini
+Knowledge graph
+Companies and investors this story names, and Dealroom research on the same subject.
+In this story
+Lux Capital
+Power Law #50
+→
+Nvidia
+Power Law #141
+→
+Bow Wave Capital Management
+Investor
+→
+Majestic Labs Ai
+Ofer Shacham
+Semiconductors
+→
+Funding, companies and investors in this sector.
+Go deeper
+The NVIDIA Mafia
+419 VC-backed startups founded by NVIDIA alumni. $1.4T combined value, 29 unicorns. The chart shows 30 of them.
+AI Bottlenecks
+The AI capital cycle is defined by moving bottlenecks: GPUs first, then power, memory, networking and cooling…
+Terrestrial compute: the AI build-out
+The physical, ground-based AI-compute stack — neoclouds, hyperscalers and sovereign clouds; GPU brokers and t…
+Intelligence for tech ecosystems
+Want direct live access?
+The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+Explore Platform
+Premium Access
+Source deals, spot trends, measure an ecosystem.
+API
+The same graph, inside your own systems.
+MCP server
+Dealroom in Claude, Cursor and VS Code.
+Live
+defence tech · Europe
+HQ Europe
+Series A+
+H
+Helsing
+Munich
+95
+Q
+Quantum Systems
+Munich
+91
+T
+Tekever
+Lisbon
+88
+2,431 companies
+Export CSV ↓
+just founded · AI agents
+Founded <30d
+Has team
+S
+Stealth
+ex-DeepMind
+Day 6
+S
+Stealth
+ex-Stripe
+Day 11
+S
+Stealth
+ex-Revolut
+Day 19
+184 this week
+Set alert ⚡
+climate tech · Series B+
+Stage B+
+Europe
+1
+1KOMMA5°
+Hamburg
+93
+E
+Enpal
+Berlin
+90
+A
+Aira
+Stockholm
+87
+1,908 companies
+Export CSV ↓
+More top stories
+16h ago
+Chart of the day: UK startups raised $33.2B in 2026, more than France and Germany combined
+2d ago
+Avere lands $820M to back once-weekly oral psoriasis drug
+Yesterday
+OpenAI opens Shanghai unit to build AI hardware supply chain
+We use cookies for analytics and marketing, only with your consent. You can choose per category. See our
+cookie policy
+.
+Strictly necessary
+Security and remembering your choice. Always on.
+Analytics
+Google Analytics, to see how the site is used.
+Marketing
+HubSpot, to recognise returning visitors and link visits to our contact records.
+Save choices
+Reject all
+Choose
+Accept all

@@ -1,0 +1,4 @@
+URL: https://www.itbear.com.cn/html/2026-04/1265643.html
+Scaricata: 2026-12-13 21:12 UTC
+HTTP: 000 curl: (35) Recv failure: Connection reset by peer
+---

@@ -1,0 +1,460 @@
+URL: https://tuxcare.com/blog/automated-vulnerability-remediation/
+Scaricata: 2026-12-13 21:08 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Automated Vulnerability Remediation: 2027 Practical Guide - TuxCare
+Skip to main content
+Check the status of CVEs.
+Learn More
+.
+CVE Status
+(opens in new tab)
+Tech Support
+Documentation
+Login
+Contact Us
+English
+Español
+Français
+Deutsch
+한국어
+Português Brasileiro
+Solutions
+Open source supply chain security
+TuxCare Pulse
+New
+Always-on vulnerability scanning for your open source dependencies and Linux hosts, with fixes for the exact versions you run.
+Patched builds for Pulse findings are delivered by:
+SecureChain
+Verified, malware-scanned, and continuously patched open source dependencies.
+Python / PyPi
+PHP / Packagist
+Rust / crate.io
+Java / Maven
+JavaScript / npm
+Go Modules
+Endless Lifecycle Support (ELS)
+Long-term security for end-of-life open source technologies across your entire stack.
+ELS for OS
+ELS for Runtimes
+ELS for Language Ecosystems
+ELS for Applications
+Other solutions
+Rebootless Patching
+Automated, non-disruptive vulnerability patching across all popular enterprise Linux distributions.
+KernelCare
+rebootless kernel patching
+RHEL • CentOS • Ubuntu • CloudLinux • ProxMox • Oracle Linux • Amazon Linux • Debian • + more
+LibCare
+rebootless patching for OpenSSL and glibc
+TuxCare Enterprise Support
+Enterprise-ready community Linux: security, expert support, and lifecycle extensions.
+for AlmaLinux
+for Rocky Linux
+Security Hardening
+Custom Kernel Development & Maintenance
+Custom kernels built, patched, and maintained by TuxCare kernel engineers.
+Our Customers
+Partners
+Integrations
+Partner Overview
+Technology Partners
+Become an OEM Partner
+Become a System Integration Partner
+Resources
+Downloadables
+Insights to help you strengthen your enterprise security, maintain compliance, and stay on top of the latest innovations
+Guides
+Datasheets
+Whitepapers
+Customer Stories
+Reports
+See all downloadables
+Who We Serve
+Explore how our security, compliance, and support solutions protect critical infrastructure in the most regulated sectors
+Healthcare
+Finance
+Government
+Webinars
+On-demand expert talks
+Keepers of the Runtime: Fireside Chat With a Node.js Maintainer
+No Reboot Required: Removing Disruptions and Downtime from
+Patching
+Shifting Open-Source Security to the Source and Keeping It There
+How to Avoid the Dependency Iceberg that Could Sink Your
+Production
+The Risks of End-of-Life Dependencies (with Aikido)
+See all Webinars
+Helpful Links
+CVE Tracker
+Changelog
+(opens in new tab)
+Supported Distros And Kernel Versions
+(opens in new tab)
+PenTesting Results
+TuxCare Knowledge Hub
+Your resource for straightforward, practical knowledge
+Rebootless Patching
+Embedded Linux
+Enterprise Linux
+CentOS 7
+End-of-Life Linux
+Spring
+®
+FIPS and FedRAMP Compliance
+Them vs. Us
+How TuxCare’s patching technology stacks up
+KernelCare vs. Oracle KSplice
+KernelCare vs. Red Hat kpatch
+KernelCare vs. Canonical Livepatch
+SecureChain vs Chainguard
+SecureChain vs ActiveState
+Media Hub
+Watch
+New
+Live breakdowns of the CVEs and supply chain attacks making headlines, with the experts patching them.
+Watch the latest briefing:
+Tensorlake npm Supply Chain Attack and the Token Wipe Trap
+With Chris DeMars
+See all briefings
+Shownotes
+(opens in new tab)
+Relive the best moments straight from the conference room floor of top developer events, with expert talks replayed on demand.
+Read
+Our Blog
+Insights, deep dives, and bold opinions on open source, enterprise security, and much more.
+TuxCare Comics
+Gripping real accounts of cyber warfare, betrayal, and high-stakes battles fought in the shadows of the internet.
+TuxCare in the Press
+Our latest press releases, announcements, and launches.
+Follow
+Newsletter
+Stay in the open-source loop with curated updates and insights.
+Social Media
+Connect with TuxCare on your favorite platforms and join the conversation.
+Events and Conferences
+See where we’re speaking next, invite TuxCare to events, and more.
+Pricing
+Ask a Question
+Most SCA tools tell you to upgrade.
+TuxCare Pulse
+offers fixes for the versions you run.
+Start Free →
+| CRA, NIS2, DORA, PCI DSS, FedRAMP: get the
+Open Source Compliance Guide →
+Blog >
+Category >
+Live Patching Education
+Automated Vulnerability Remediation: 2027 Practical Guide
+December 8, 2026
+-
+📖 18 min
+Author:
+Rohan Timalsina
+Content Creator
+Go straight to an AI summary of this blog post instead
+Key Takeaways
+Automated vulnerability remediation covers the whole loop: pick a fix, apply it, verify it, and keep the evidence.
+Automate low-risk fixes first, and keep human approval for critical assets and high-impact changes.
+KernelCare applies kernel patches without a reboot, and LibCare does the same for glibc and OpenSSL.
+Confirm each fix is installed and running, because version-based scanners can misread backported and rebootless patches.
+Scanners find vulnerabilities faster than teams can fix them. More than
+10,000 Linux kernel CVEs have been published in 2026
+, and the delay starts after detection, when someone has to pick a fix, get it approved, roll it out without an outage, and prove it worked. Automated vulnerability remediation closes that gap between a finding and a confirmed fix.
+This guide covers which fixes you can automate, how to roll them out safely, how rebootless patching (also called live patching) handles servers that can’t reboot, what to do with
+software past end of life
+, and how to verify fixes and clear false positives.
+What is automated vulnerability remediation?
+Automated vulnerability remediation is the use of tooling to fix known security flaws with little manual effort per fix. That covers choosing the fix, applying it, verifying the result, and recording evidence. The fix itself can be a patch, a configuration change, or a dependency update. When no direct fix is available, a compensating control can block exploitation without touching the vulnerable code, but it mitigates the flaw rather than removing it.
+It sits inside a larger program.
+Automated vulnerability management
+also includes discovery, scanning, prioritization, and reporting. Automated patching is narrower. It pushes updates out on a schedule or by policy, whether or not a finding is attached. Remediation connects the two by taking a prioritized finding all the way to a verified fix.
+The benefits of automated vulnerability remediation show up in the work it removes. Findings get deduplicated and matched to vendor fixes without anyone doing it by hand. Routine updates reach low-risk hosts on their own. Rescans and evidence collection run after every change, so audit records exist when someone asks for them.
+Vulnerability remediation methods (and which you can automate)
+Every finding ends in one of three ways. You fix the flaw, you mitigate it, or you accept the risk and write that decision down. Those routes break down into six methods, and they automate very differently.
+Method
+What automation can do
+What still needs a person
+Patch or package update
+Deploy vendor updates on a schedule or when a finding appears. A rebootless kernel patch skips the reboot.
+Approving reboots and restarts on production systems. Major version upgrades that change behavior.
+Dependency update
+Dependency bots, such as GitHub’s
+Dependabot
+, can open a pull request that raises a vulnerable dependency to the minimum fixed version.
+Reviewing, testing, and merging the pull request. Transitive dependencies behave differently in each ecosystem.
+Configuration change
+Configuration management applies a known setting across many hosts.
+Choosing the right setting. Changes that can break an application.
+Compensating control
+Rules, such as a WAF signature, can be scripted and pushed quickly.
+Confirming the control blocks the exploit path, tuning false positives, and removing it after the real fix.
+Code fix
+The build, test, and deploy pipeline around the change.
+Writing and reviewing the change itself.
+Risk acceptance
+The paperwork: owner, expiry date, reminders.
+The decision.
+Patching
+removes the flaw, so it’s the default path. A scheduled
+dnf
+or
+apt
+run on a development fleet is automated patching. It becomes automated remediation when updates are tied to identified findings and followed by verification. Production adds friction. A new kernel package on disk isn’t the running kernel until the host reboots into it, and a library update leaves running processes on the old copy until they restart. Each package manager family also has its own commands, defaults, and restart behavior, so a playbook written for
+dnf
+won’t carry over to
+apt
+or
+zypper
+unchanged.
+Compensating controls
+buy time. OWASP defines a virtual patch as a policy enforcement layer that prevents exploitation of a known vulnerability, and calls it a temporary workaround because the flaw stays in the code. Tag every control with the CVE and the assets it covers, plus a review date, and retire it once the real fix is verified on all of them. Our comparison of
+rebootless patching and virtual patching
+shows where each fits.
+Risk acceptance
+is a documented decision to leave a flaw unfixed, usually because exposure and impact are low or the fix costs more than the risk, and only where policy and compliance rules allow it. The workflow automates well: require a named owner and a justification, set an expiry, and reopen the item if the CVE lands in
+CISA’s Known Exploited Vulnerabilities (KEV) catalog
+or the asset’s exposure changes. The decision itself stays with a person.
+How to decide what is safe to remediate automatically
+Auto-fixing everything is how a routine update turns into an outage. Four signals, most of which you already collect, decide which findings go through without a person.
+Exploitability
+asks whether the CVE is already in the KEV catalog, which means it has been exploited in the wild, or whether public exploit code is circulating.
+Exposure
+asks who can reach the vulnerable component. Internet-facing is the obvious case, but a local privilege escalation only needs an attacker who already has a shell or a compromised account on the host.
+Asset criticality
+asks whether the host runs revenue or regulated workloads.
+Blast radius
+is the last one. If the fix breaks something, how many services go with it?
+Tier
+Typical signals
+Handling
+Auto-fix now
+Low blast radius, the fix needs no restart, and it passed staging.
+Deploy under a preapproved change policy and verify afterward.
+Auto-fix, staged
+Non-critical asset, routine package update.
+Canary first, then wider rings.
+Human approval
+Critical asset, or the fix needs a reboot or restart.
+Automation prepares the change and an engineer approves it.
+Human-led
+Major version change, or no vendor fix exists.
+Manual plan or compensating control.
+The tier decides how a fix gets deployed, and that depends on operational risk. KEV status and exposure set the urgency inside each tier, so an exploited flaw on a reachable host goes to the front of whichever queue it lands in.
+A rebootless patch can move a finding into a lighter tier. A kernel fix that would otherwise wait for a maintenance window no longer needs a reboot approved, because there’s no reboot.
+KernelCare
+handles that for the kernel, and
+LibCare
+takes the restart out of glibc and OpenSSL fixes.
+Some decisions never leave human hands, and the pipeline should route them to a named owner.
+Risk acceptance
+is one, because someone has to sign for the exposure and set the expiry.
+Change approval on high-impact systems
+is another. Payment platforms and database primaries need an engineer to approve the window, even when the change is prepared automatically.
+Fixes that need code changes
+stay manual too. When the vendor ships nothing, someone has to change the application, swap the dependency, or find another source of patches.
+Software past end of life
+also needs a human call. Upstream has stopped shipping fixes, so a person decides between migrating and adding a patch source.
+Endless Lifecycle Support (ELS)
+from TuxCare delivers ongoing CVE patches for out-of-support open source operating systems, language runtimes, libraries, and applications. Examples include CentOS 7, Python 3.8, Apache Log4j 1.2, and MySQL 8.0. Updates arrive through familiar channels, such as standard package manager commands for operating systems and TuxCare-managed registries for libraries.
+How to automate vulnerability remediation (step by step)
+The pipeline has five steps, and each one limits the damage automation can do to a live system. Most teams already own the parts: a scanner, a configuration management tool, and a ticketing system. The work is wiring them together with checks between stages.
+1. Build one source of truth for findings
+Scanners disagree. The same CVE can show up three times with three severities. Pull every output into one queue and deduplicate by CVE, asset, and affected component, since two applications on one host can each bundle their own copy of a vulnerable library. Enrich each finding with KEV status and exposure, and attach the fix from the vendor advisory. Close findings on assets confirmed as decommissioned automatically, and keep the record. Every duplicate you remove is one less decision the automation can get wrong.
+2. Map each finding to a fix and a tier
+Record the package release, patchset, or configuration change that resolves the CVE, and flag whether it needs a restart or a reboot. Assign a tier from the table above. Human-tier items go to the owning team’s queue with the prepared change attached.
+3. Test the fix before it touches production
+Apply the fix to a staging environment that mirrors production packages and configuration. Run smoke tests and health checks, confirm the fix is installed and active, and capture package history for rollback. If a test fails, fail the pipeline and leave the host alone.
+On RHEL-family systems, this command upgrades installed packages that have security updates available in the enabled repositories, per the
+DNF command reference
+:
+sudo dnf upgrade –security
+The same reference documents the undo.
+dnf history undo
+performs the opposite of every operation in a transaction, but it refuses when the package database state prevents it. It also has limits. Red Hat
+doesn’t support rolling back
+kernel, glibc, or SELinux packages to older versions, and the older packages still have to be available in your repositories. Record the transaction ID in the remediation ticket at deploy time, and rehearse the recovery path in staging before you rely on it.
+sudo dnf history undo <transaction_id>
+Safety Check:
+Both commands change the systems they run on.
+dnf upgrade –security
+can pull in several security updates in one transaction, including a new kernel that only takes effect after a reboot. If a rollback restores vulnerable packages, reopen the affected findings. Try the upgrade on a canary first.
+4. Roll out in stages with a kill switch
+Start with a small ring, such as 1 to 5% of hosts in the tier. That range is a common starting point and not a standard, so adjust it to your fleet. Watch error rates and health checks for a fixed soak period, and expand only while metrics stay flat, meaning inside their normal range. Cap changes per hour across the fleet. Keep a denylist of packages that never auto-update, such as database engines and container runtimes, and send their findings to the owning team so they don’t sit unpatched. Wire failed health checks to halt the ring, and to roll back only where a supported, tested rollback exists.
+Then add a kill switch: one flag or pipeline setting that stops every automated change from starting or spreading. Decide ahead of time what happens to changes already in flight, and test the switch before you need it. For cloud workloads, patching often means replacing instances with a patched image, as covered in our guide to
+cloud patch management
+. For kernel fixes, a rebootless patch removes the reboot and the maintenance window from this step, although the ring and soak rules still apply.
+5. Confirm the fix and close the ticket with evidence
+The pipeline finishes when you can prove the vulnerability is gone. Rescan after deployment, check the changelog or applied patch list for the CVE, and attach the evidence to the ticket. If the rescan disagrees with that evidence, don’t close anything yet. Check whether the fix is actually active and whether the scanner is looking at the right component and patch state. The verification section below walks through both. Report time to remediate per tier.
+Remediating vulnerabilities without rebooting
+Some systems can’t take a maintenance window. Payment switches, telecom control planes, hospital systems, and trading platforms can turn one kernel CVE into weeks of change-board negotiation, and the pipeline stalls at the rollout step.
+Rebootless patching
+applies a fix to the running kernel in memory, so the host keeps running.
+KernelCare
+delivers rebootless kernel patches for distributions including RHEL, Oracle Linux, Rocky Linux, AlmaLinux, CentOS, Ubuntu, Debian, CloudLinux, Proxmox, and Amazon Linux. Check your exact kernel and distribution on
+patches.kernelcare.com
+before rolling out.
+KernelCare deploys those patches automatically. By default, the agent checks for new patches every four hours through
+cron
+and applies them to the running kernel. If you want rings here too, the update delay and sticky patchset settings let canaries take new patches first while the rest of the fleet waits or stays pinned to an approved patch level.
+Take
+CVE-2024-1086
+, a use-after-free in the kernel’s netfilter
+nf_tables
+component that allows local privilege escalation. The Google CNA rates it 7.8 High (CVSS 3.1), and CISA added it to the KEV catalog on May 30, 2024. On a Kubernetes cluster, the usual fix means cordoning, draining, and rebooting each affected node. When a rebootless patch covers the flaw, the node keeps serving traffic. Coverage depends on the kernel and the flaw, so confirm it for your fleet.
+Shared libraries are the second half of the problem. CVE-2023-4911, the glibc
+ld.so
+buffer overflow known as “Looney Tunables,” carries a CVSS 3.1 score of 7.8 High from the Red Hat CNA and joined the KEV catalog on November 21, 2023. Updating glibc normally leaves long-running processes on the old copy until they restart.
+LibCare
+, an add-on to KernelCare, applies available OpenSSL and glibc fixes in memory on supported distributions, with no application restarts or maintenance windows. One difference matters for automation. KernelCare updates the kernel on its own by default, but LibCare’s scheduled patching is off until you turn it on with
+libcare-cron init
+.
+How to verify a fix and clear false positives
+A closed ticket shows that someone clicked a button. Verification separates real gaps from noise, and it works in both directions. Some fixes look done and aren’t, and some findings look open and are already fixed.
+Confirm the fix is installed and running
+Start with the host. Check the installed package release against the fixed release in the advisory for your distribution version, and search the package changelog for the CVE. On RPM-based systems:
+rpm -q openssl
+rpm -q –changelog openssl | grep CVE-2014-0160
+Query the package that actually holds the affected code. On RHEL 7 and later, the OpenSSL shared libraries ship in
+openssl-libs
+, so that’s the one to check there.
+Installed doesn’t mean running. A new kernel on disk isn’t the running kernel until the host reboots, and long-running processes keep the old library in memory after an update. On RHEL-family systems, the
+needs-restarting
+plugin reports whether a reboot is required with
+-r
+and lists affected systemd services with
+-s
+. The
+-r
+check exits with 1 when a reboot is needed, so don’t let the pipeline read that as a failed command. On Debian and Ubuntu,
+checkrestart
+from the
+debian-goodies
+package finds processes still using old versions of upgraded files, and its man page warns against relying on its output alone.
+sudo dnf needs-restarting -r
+sudo dnf needs-restarting -s
+sudo checkrestart
+For hosts with rebootless patches,
+kcarectl –patch-info
+lists the applied patches, and
+kcarectl –uname
+prints the effective kernel version. The KernelCare docs say scanners can read
+/proc/kcare/effective_version
+for the same purpose.
+False Alarm:
+A rebootless patch doesn’t change the kernel version string, so
+uname -r
+still shows the old kernel. A scanner that relies on that string alone can keep flagging the host as vulnerable. Point the scanner at the effective version, or close the finding with the patch list entry that names the CVE.
+Tell a backported fix from a real gap
+Enterprise distributions often backport a security fix into the version they shipped, so the upstream version number stays the same. A scanner that compares only version strings sees
+openssl 1.0.1e
+and flags CVEs that later upstream releases fixed, even when the distribution has already patched them. That’s a classic source of
+false positive vulnerability
+reports.
+Heartbleed is old, but it shows the problem clearly. Here’s the check on a RHEL 6 host, using Red Hat’s fix in RHSA-2014:0376, which ships
+openssl-1.0.1e-16.el6_5.7
+. The scanner line is illustrative, and the changelog line will vary by package.
+# Scanner finding (illustrative)
+CVE-2014-0160  openssl 1.0.1e  fixed in 1.0.1g  status: VULNERABLE
+$ rpm -q openssl
+openssl-1.0.1e-16.el6_5.7.x86_64
+$ rpm -q –changelog openssl | grep CVE-2014-0160
+(a changelog line naming CVE-2014-0160 appears here)
+# Result: fix present through backport. The advisory also requires restarting
+# services linked to OpenSSL, so confirm that step first. Then close as a false
+# positive and attach the changelog line and the advisory URL.
+If the installed release matches or is newer than the fixed release in the vendor advisory, the changelog names the CVE, and the affected services have restarted, a scanner that still flags it is wrong. Close that as a false positive with the evidence. If the advisory lists your product and version as “not affected,” document that and close. If it lists it as “will not fix,” the flaw is still present, so keep the finding open and route it to mitigation or formal risk acceptance. If neither the changelog nor the advisory mentions the CVE, you can’t tell yet whether the host is exposed, so keep the finding open and send it back through the pipeline for investigation.
+Retest and keep the evidence
+Rescan after the fix and after any rollback. Suppress confirmed false positives by CVE, package release, and host, never globally, and re-check them whenever the package or the running patch state changes. Store the installed release or applied patchset, the changelog line, the advisory URL, and the rescan result with its timestamp on each ticket, because auditors ask for records. Automation produces that evidence, but it doesn’t make a system compliant by itself.
+How to choose automated vulnerability remediation software
+There’s no single best automated vulnerability remediation software, because the products that use the label solve different parts of the loop. Score any tool against four stages first.
+Detect
+covers whether it finds vulnerabilities across the assets you run and reads distribution backports correctly.
+Prioritize
+is about whether it uses exploit and exposure signals, such as KEV status, alongside severity scores. For
+Remediate
+, ask whether it deploys the fix itself, handles reboots and restarts, and covers your operating systems and any end-of-life software.
+Verify
+is whether it rescans, reads patch status accurately, and produces audit-ready evidence.
+Few products cover all four, so most environments combine two or three. Scanners detect and prioritize. Patch deployment platforms push updates and schedule restarts. Rebootless patching tools apply fixes to running kernels. Lifecycle support providers supply patches for software the upstream project no longer maintains. Curated package registries, such as TuxCare’s
+SecureChain
+, handle the dependency side with screened and continuously patched open source packages. These categories complement each other, which makes ranking them as substitutes misleading.
+Start automating your vulnerability remediation with TuxCare
+KernelCare takes the reboot and the maintenance window out of your pipeline for kernel fixes on supported distributions. LibCare does the same for glibc and OpenSSL, and Endless Lifecycle Support keeps out-of-support software patched. Start with the
+KernelCare free trial
+, which runs on the Starter tier.
+LibCare
+is an add-on from the Standard tier up, and
+ELS
+covers the software upstream has stopped patching.
+FAQs
+What is the difference between vulnerability remediation and mitigation?
+Remediation removes the vulnerability, usually by patching or upgrading. Mitigation reduces the chance or impact of exploitation without removing the flaw, such as a WAF rule or a disabled module. Mitigation buys time, sometimes for as long as no fix exists, and remediation closes the finding.
+What is the difference between automated remediation and automated patching?
+Scope. Automated patching deploys updates on a schedule or by policy. Automated remediation covers prioritizing findings, choosing a fix, deploying it safely, verifying the result, and documenting evidence. Patching is one step inside it.
+How long should vulnerability remediation take?
+It depends on risk, so set timelines by tier and write them into policy. Flaws under active exploitation belong at the top, with exposed systems right behind them. For payment environments, PCI DSS Requirement 6.3.3 requires patches for critical vulnerabilities to be installed
+within one month of release
+and leaves other patches to timeframes your own risk assessment sets.
+Does automated vulnerability remediation replace security teams?
+No. It removes repetitive work such as deduplication, routine patching, rescans, and ticket updates. People still decide on risk acceptance, approve high-impact changes, investigate exploitation, and handle fixes that need code.
+Summary
+Article Name
+Automated Vulnerability Remediation: 2027 Practical Guide
+Description
+Automated vulnerability remediation uses tools to detect, prioritize, and fix security flaws with minimal manual work, cutting mean time to remediate.
+Author
+Rohan Timalsina
+Publisher Name
+TuxCare
+Publisher Logo
+Join Our Popular Newsletter
+Join
+4,500+ Linux & Open Source Professionals
+!
+2x a month. No spam.
+Table of Contents
+Get the open-source security answers you need
+Ask Us a Question
+Join Our Popular Newsletter
+Join
+4,500+ Linux & Open Source Professionals
+!
+2x a month. No spam.
+Your open-source stack, secure and enterprise-ready from first install through post-end of life with long-term patching, compliance, automation, and expert support.
+Spring® is a trademark of Broadcom Inc. and/or its subsidiaries.
+OpenSSF and the OpenSSF logo design are trademarks of The Linux Foundation. See
+openssf.org
+(opens in new tab)
+for more information.
+© 2026 All rights reserved. TuxCare Inc.
+Services
+SecureChain
+Endless Lifecycle Support
+KernelCare
+TuxCare Enterprise Support
+Resources
+Changelog
+CVE Dashboard
+About Us
+About TuxCare
+Careers
+Legal
+Cybersecurity Certifications
+Vulnerability Reporting
+Contact Us
+Contact us
+1-800-220-3540
+[email protected]
+(opens in new tab)
+(opens in new tab)
+(opens in new tab)
+(opens in new tab)
+(opens in new tab)
+Terms of Use
+Privacy Policy Hub
+DMCA Notice
+Legal
+Sitemap
+Do Not Sell or Share My Personal Information
+You have opted out of the sale or sharing of your personal information.

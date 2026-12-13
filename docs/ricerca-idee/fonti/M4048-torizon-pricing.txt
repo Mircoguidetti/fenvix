@@ -1,0 +1,335 @@
+URL: https://www.torizon.io/pricing
+Scaricata: 2026-12-13 21:09 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Torizon Subscription - Choose the Plan
+NEW
+Torizon now available on
+NVIDIA Jetson
+,
+NXP FRDM i.MX 93
+and
+Synaptics SL1680
+Product
+Features
+OTA Remote Updates
+Secure and Reliable Full Stack updates
+Secure Offline Updates
+Secure, and simple-to-use Offline Update
+Device Monitoring
+Analyze performance and health
+Remote Access
+Get access to your devices
+Subsystem Updates
+Seamlessly update every
+component of your system
+Vulnerability Manager
+Cybersecurity compliance without
+your own security team
+Cloud, Gateway, On-Premises
+On-Premises, Cloud, ...
+Your choice.
+What you get
+Security
+EU Cyber Resilience Act
+Ecosystem
+Reliability
+Longevity
+ECOSYSTEM
+Torizon OS
+Torizon on Debian and Ubuntu
+x86 to Arm Migration
+Development Tools
+Simplify Application Development
+Demo Gallery
+Instant Access to Various Demos
+Supported Hardware
+NXP
+Texas Instruments
+Qualcomm and Arduino
+Synaptics
+NVIDIA Jetson
+Raspberry Pi
+STMicroelectronics
+x86 Devices
+More...
+Applications
+Applications
+Explore all application areas by industry, use case and technology.
+By industry
+Industrial Automation & Robotics
+Healthcare, Medical & Laboratory
+Transportation, Logistics and Agriculture
+Infrastructure, Building & Security
+Energy, Utilities & Renewables
+Explore More
+Edge AI
+All industries
+Industrial Automation & Robotics
+Discover the industry
+Customer Success Stories
+Edge AI for Industrial Applications
+BE.services & COLIGO
+Advanced Cognitive Robotics
+Neura Robotics
+The Future of Composite Manufacturing
+9T Labs
+Industrial Speed Oven
+Prática
+Healthcare, Medical & Laboratory
+Discover the industry
+Customer Success Stories
+Colorimetric Assay Instrument
+Mosaic Design Labs
+Handheld PCR & Desktop Blood Testing Devices
+RND Group, Inc.
+Bioscience's WELLJET Dispenser
+INTEGRA
+Transportation, Logistics and Agriculture
+Discover the industry
+Customer Success Stories
+Electrical Vehicle Charger
+ADVANTICS
+Building a New Era of Renewable Mobility
+Tarform
+Infrastructure, Building & Security
+Discover the industry
+Customer Success Stories
+Modernizing The Parking Infrastructure
+Digitalparking AG
+Precision Data Logging for ESD Compliance
+DESCO Industries
+Innovative Banking Security
+G&O Embedded Systems
+Energy, Utilities & Renewables
+Discover the industry
+Customer Success Stories
+Built Home Battery Backup Faster
+Pila
+Electrical Vehicle Charger
+ADVANTICS
+Edge AI
+Discover the industry
+Customer Success Stories
+Edge AI for Industrial Applications
+BE.services & COLIGO
+Next-Gen Object Detection
+Au-Zone, NXP
+Edge AI for Anomaly Detection
+Software Mind
+Accelerating Innovation in Robotics
+ITK Engineering
+Smart Data Acquisition
+Splunk
+Success Stories
+Resources
+GET STARTED & SUPPORT
+Torizon Architecture
+Support Channels
+Developer Center
+CONTENT & EVENTS
+Blog
+White Papers
+Videos
+Webinars
+CRA Summit Online
+Fireside Chat Series
+Company
+GET STARTED & SUPPORT
+About Us
+We're Hiring
+News
+ECOSYSTEM
+Partners
+Open Source
+Pricing
+Login
+Get Started
+EN
+Deutsch
+English
+Deutsch
+Pricing
+Torizon Cloud
+The Torizon Cloud is available as a Software as a Service (SaaS) cloud solution.
+Maker
+Features for evaluation and small fleets
+Maximum
+5 Devices
+Always FREE
+Get Started
+Includes
+:
+Community Support
+Secure Remote Updates
+-
+Application, OS, Bootloader, All Subsystems
+Free LTS-Maintained Linux OS for Toradex Hardware
+OS Customization Tools
+Visual Studio Code Integration
+Fleet Monitoring
+Automotive Grade Security
+Advanced Reliability
+Developer
+Accelerate Development, Manage Test Fleets, and Deliver Seamless Updates
+50 Devices
+$249
+$2,500
+Monthly
+Yearly
+Subscribe
+30-day Free Trial
+No credit card required
+Includes all Maker Features plus
+:
+Premium Support
+Remote Access
+API Access
+Offline Updates
+Campaigns and Scheduled Updates
+Learn how
+Torizon Cloud accelerates your development
+.
+As low as
+$0.30
+/month
+per device*
+Professional
+From development to high volume production, customize your plan.
+Get a Quote
+30-day Free Trial
+No credit card required
+Includes all Maker Features plus
+:
+Premium Support
+Remote Access
+API Access
+Offline Updates
+Campaigns and Scheduled Updates
+Enterprise
+Talk to us about your use case! We can offer custom price models and solutions fitting your needs.
+Customized based on your business needs
+Let’s Talk
+Examples
+:
+Private Cloud
+On-Premise
+Custom Features
+Your Hardware
+Custom Integrations
+One Time Payment
+Pay Per Use
+*Depending on Volume
+Note: Plan offerings and details are subject to change without prior notice.
+Embedded Linux OS and Tooling
+Always
+FREE
+Unlimited Devices
+Ready-to-use
+Embedded Industrial Linux OS
+Fully Open Source - no lock-in
+Hardware Agnostic - supports Toradex and other HW
+Frequent Release and Long Term Support (LTS)
+Fun Developer Experience - focus on your Application
+Extensive Support Resources and Active Community
+Real-Time Enabled - RT-enabled releases available
+Learn More
+Always
+FREE
+Unlimited Devices
+Development Tools
+Visual Studio Code extensions, simple OS customization, and more.
+Productive Boosting Visual Studio Code Extension
+Ready-to-use graphical containers with easy debugging
+Easily integrate your development process with CI/CD
+Simple Hardware Customization Tool
+Extensive Partner Software Eco System
+Toradex Easy Installer for provisioning at scale
+Learn More
+Frequently Asked Questions
+How much does the Torizon OS cost?
+Torizon OS is free and open source. It is fully maintained and long-term supported for most Toradex System Modules, and a
+community-supported version
+is available for many other platforms. There are also
+many devices Supported by Torizon
+that include Torizon OS support.
+Contact us
+to bring Torizon OS to your preferred Hardware.
+I rarely update my systems, is there a lower-cost option?
+We have several flexible price models. We would be happy to review your use case with you! Feel free to
+contact us
+.
+When will I be charged for the devices I'm provisioning?
+Provisioning devices is completely free! You can easily set them up in your production environment. Charges only apply once you start using Torizon Cloud features like
+updates
+,
+device monitoring
+, and
+remote access
+. You'll be billed for the device when these features are activated.
+Is there a cost for technical support?
+No, technical support for Torizon is included in the service cost. For the Maker Tier, you can access support through our active
+community form
+.
+Why can't I just use the Maker tier for the whole development process?
+The Maker Plan is suitable for up to 5 devices, with limited features and support. For most use cases we recommend the development tier. To learn more about the advantages of Torizon Cloud in the development phase of a project check our
+Blog
+.
+I still have questions!
+Contact Us
+Get Started
+My team owns
+Toradex Hardware
+Own Hardware
+No Hardware
+Torizon is fully integrated with Toradex Hardware
+Torizon OS runs on all of our latest modules! Leverage a fully integrated stack and start developing today.
+Create Free Account
+See Compatible Modules
+Integrating Torizon is easier than you think!
+Torizon OS is fully Open Source! We provide references on how to integrate it with your own hardware. Do it yourself or with our partners!
+Get in Touch with Us
+We have everything you need to get started!
+To kick-start your evaluation, choose from these Starter Kits to profit from the tight software-hardware integration.
+Starter kits
+Get in Touch With Us
+Want to know more about Torizon?
+Sign up for a demo
+Contact Us
+?
+Have a Question
+Torizon Community
+Contact Us
+Call us in Seattle
++1 (800) 871-6550
+Features
+OTA Remote Updates
+Device Monitoring
+Security
+Remote Access
+Torizon OS
+API
+Pricing
+Solutions
+Application Developer
+Tech Leader
+Company
+About Us
+Service Status
+Learn
+Supported Hardware
+Support Channels
+Torizon Architecture
+Webinars
+Blog
+Open Source
+Quick Links
+Sitemap
+Privacy Policy
+Terms of Service
+Subscribe to Newsletter
+© 2026 Toradex AG. All Rights Reserved.
+>
+Link copied
+Close
+×

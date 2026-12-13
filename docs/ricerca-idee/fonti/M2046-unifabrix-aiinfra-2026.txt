@@ -1,0 +1,145 @@
+URL: https://www.ai-infra-summit.com/press-releases/unifabrix-showcases-the-future-of-ai-memory-infrastructure-at-ai-infra-summit-2026
+Scaricata: 2026-12-13 21:10 UTC
+HTTP: 200 text/html;charset=utf-8 
+---
+UnifabriX Showcases the Future of AI Memory Infrastructure at AI Infra Summit 2026 - AI Infra Summit 2026
+Skip To Main Content
+Aug 30 - Sept 2, 2027
+San Jose McEnery Convention Center
+BOOK TICKETS
+(opens in a new tab)
+Attend
+Show submenu for:
+About
+Who You'll Meet
+Venue & Travel
+2027 Speakers
+Show submenu for:
+2027 Speakers
+2026 Most Watched Sessions
+2026 Speakers
+Conference Agenda
+Expo Theater Agenda
+Invite Only Events
+Hackathon
+Sponsors
+Show submenu for:
+Opportunities
+Download Brochure
+2027 Sponsor Roster
+Sponsor FAQs
+Explore
+Show submenu for:
+2026 Report
+2026 Highlights
+Newsroom
+Videos
+Event Images
+FAQs
+AI CEO Summit
+More
+Show more menu items
+Aug 30 - Sept 2 2027
+San Jose McEnery Convention Center
+BOOK TICKETS
+(opens in a new tab)
+SPONSOR
+(opens in a new tab)
+Attend
+Show submenu for: Attend
+About
+Who You'll Meet
+Venue & Travel
+2027 Speakers
+Show submenu for: 2027 Speakers
+2027 Speakers
+2026 Most Watched Sessions
+2026 Speakers
+Conference Agenda
+Expo Theater Agenda
+Invite Only Events
+Hackathon
+Sponsors
+Show submenu for: Sponsors
+Opportunities
+Download Brochure
+2027 Sponsor Roster
+Sponsor FAQs
+Explore
+Show submenu for: Explore
+2026 Report
+2026 Highlights
+Newsroom
+Videos
+Event Images
+FAQs
+AI CEO Summit
+More
+Show more menu items
+Press Releases
+17 Aug 2026
+UnifabriX Showcases the Future of AI Memory Infrastructure at AI Infra Summit 2026
+Stand:
+751
+Oren Benisty, VP of Business Development
+UnifabriX, a pioneer in software-defined memory fabrics
+, today announced that it will showcase its latest AI memory infrastructure innovations at AI Infra Summit 2026. The company will present a live demonstration of its scale-up memory fabric technology, showing how Memory Pooling, Memory Sharing and Dynamic Memory Allocation enable AI infrastructure teams improve GPU utilization, increase workload flexibility and reduce stranded DRAM across modern data centers.
+As AI deployments scale from training-centered environments to high-concurrency inference and agentic AI systems, memory is becoming one of the primary constraints in the data center. Large models, longer context windows and expanding KV Cache requirements are increasing pressure on both GPU HBM (G1) and system DRAM (G2). Traditional server architectures statically bind memory to individual nodes, which can leave expensive memory idle in one system while another system runs out of capacity and bandwidth. UnifabriX addresses this challenge by making memory a composable, pod-scale infrastructure resource.
+Live Demo: Memory Becomes an On-Demand Resource
+At AI Infra Summit, UnifabriX will demonstrate real-time memory provisioning and de-provisioning across multiple nodes. The demo is designed to show how infrastructure operators can provision memory where it is needed, release it when workloads complete, and reuse capacity across the rack without locking memory to a single server.
+Dynamic Memory Allocation - Provision and de-provision memory in real time so capacity can follow workload demand.
+Memory Pooling - Aggregate memory into a shared resource rather than overprovisioning each server for peak demand.
+Memory Sharing - Enable selected memory regions to be accessed across multiple CPU and GPU compute nodes for collaborative and memory-intensive workloads.
+Multi-node Operation - Show memory fabric behavior across independent nodes connected to a common memory resource.
+Workloads - AI inference, KV Cache, HPC, analytics and other memory-intensive workloads.
+Solving the AI Memory Wall
+UnifabriX enables AI infrastructure architects to decouple memory from compute. By creating a shared, software-defined memory tier, the platform enables organizations support larger data sets, longer context windows and higher workload density while improving utilization of existing memory and AI accelerator resources.
+Powered by the UnifabriX MPU
+The foundation of the UnifabriX platform is the MPU (Memory Processing Unit) silicon. The MPU provides the intelligence layer required for software-defined memory switch, including Memory Pooling, Memory Sharing, Dynamic Memory Allocation and future memory-as-a-service architectures for AI, HPC, cloud and enterprise data centers.
+Meet UnifabriX at AI Infra Summit
+AI Infra Summit attendees are invited to visit UnifabriX to experience the live demo and discuss how software-defined memory fabrics can help improve AI inference scalability, increase GPU and DRAM efficiency, and reduce the operational cost of memory-intensive infrastructure.
+About UnifabriX
+UnifabriX is a software-defined memory fabric company focused on Memory Pooling, Memory Sharing and Dynamic Memory Allocation for AI, HPC, cloud and enterprise data centers. Powered by the UnifabriX MPU, the company enables organizations to transform memory into an elastic, composable infrastructure resource that improves utilization, scalability and performance.
+Performance tuning starts now: Early access to Gaia and Kronos, yasp’s Agentic AI Compiler
+Airsys Opens Global Headquarters Campus in South Carolina to Meet Surging Global Demand for AI and Data Center Cooling
+Loading
+SIGN UP FOR THE LATEST AI INFRA SUMMIT NEWS
+Links
+Home
+Events
+Markets & Networks
+Marketing Solutions
+Careers
+Contact Us
+LinkedIn
+Keep In Touch
+Got a question?
+READ FAQs
+(opens in a new tab)
+Alternatively, get in touch.
+For in-person speaking opportunities:
+Ruby Goodall, Portfolio Director
+Ruby.Goodall@kisacoresearch.com
+For sponsorship opportunities:
+Ben Edwards, Commercial Director
+Bedwards@kisacoresearch.com
+For media partnership & press opportunities:
+Priya Khosla, Marketing Director
+Priya.Khosla@kisacoresearch.com
+For other enquiries:
+CONTACT US
+(opens in a new tab)
+Find Us
+Registered office address:
+41a Maltby Street, London, SE1 3PA
++44 (0)20 3696 2920 | events@kisacoresearch.com
+Place of registration: London, United Kingdom
+Company number: 09316521
+© 2026 Kisaco Research. All rights reserved.
+Privacy Policy
+Cancellation
+Cookies
+Website by ASP
+Username *
+Password *
+Login

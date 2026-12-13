@@ -1,0 +1,941 @@
+URL: https://www.aruba.it/en/cloud-price-list.aspx
+Scaricata: 2026-12-13 21:13 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Cloud Service - Price List | Aruba.it
+Italiano
+Español
+Aruba services
+Hosting
+Pec
+Server
+Cloud
+SSL
+Fiber
+eSIM
+VPN
+Pratiche
+Partners
+English
+Italiano
+Español
+renewals
+payments
+support
+webmail
+customer area
+SERVICES
+Products and services
+HOSTING and DOMAINS
+HOSTING and DOMAINS
+Hosting
+Web space for your application
+Domains
+Choose the extension that fits your domain
+WordPress
+Choose the best for your website or blog thanks to Aruba's solutions specifically designed for WordPress
+SSL Certificates
+Give your visitors greater security
+Microsoft 365
+Improve productivity and collaboration
+Email
+Customize your email account
+Web Site
+With SuperSite, select a template and create your site now
+E-commerce
+Set up your shop and start selling online
+Web Marketing
+Solutions for your search engine visibility
+Aruba Drive
+Archive and share your files with unlimited storage
+AI Solutions
+Get the most out of the power of hosting with integrated artificial intelligence
+FIBER & CONNECTIVITY
+FIBER & CONNECTIVITY
+For Home
+Enjoy seamless streaming, TV series, and gaming for the whole family.
+For Business & Professionals
+Stay connected with high-speed fiber and priority support for your business.
+eSIM Simyousoon
+The best data plans in over 200 destinations.
+HakunaVPN
+The VPN that protects you and your family every day.
+PEC & Trust Services
+PEC & Trust Services
+PEC Certified Email
+Certified email that saves you time and money
+E-invoicing
+Simple and secure service to manage all electronic invoicing for PAs
+Scontrina
+Receipts from your smartphone or tablet, without a cash register
+Supervisore360
+Aruba’s solution for online collaboration.
+Digital Signature
+All our digital signature solutions
+DocFly - Digital Preservation
+To guarantee the preservation of electronic documents
+Time-stamping
+Legally stamps your documents with the date and time
+Custom solutions
+Design and build custom infrastructures
+Partners & Resellers
+Discover the benefits of becoming a partner
+CLOUD AND DEDICATED SERVERS
+CLOUD AND DEDICATED SERVERS
+Bare Metal and Private AI
+The ideal platform for your dedicated IT infrastructure and artificial intelligence projects.
+Public Cloud
+Maximum scalability and flexibility for your IT resources: compute, storage, containers, data protection, database, and monitoring.
+VPS
+Convenient and easy-to-configure virtual servers.
+VMware on Aruba Cloud
+Power and reliability for your business with solutions optimized for VMware: compute, storage and data protection.
+Private and Hybrid Cloud
+Custom cloud solutions for every need: hybrid and private infrastructures, managed or self-managed.
+Solutions
+We design and manage custom IT infrastructures, with a consultancy approach focused on security, efficiency, and continuity.
+ARUBA BUSINESS
+ARUBA BUSINESS
+ARUBABUSINESS.IT
+CYBERSECURITY
+CYBERSECURITY
+Aruba Cloud cybersecurity
+Discover the full range of services and technologies to protect data, systems, applications and infrastructure.
+Cybersecurity services
+A selection of solutions to protect data, networks, endpoints and business continuity.
+Vulnerability Assessment
+Identify vulnerabilities and points of exposure to reduce the risk of cyberattacks.
+PRATICHE.it
+PRATICHE.it
+Italian Cadaster
+Ask for your cadastral certificate
+Property Registration Authority
+Property title search, notarial deeds, national inspection of properties
+Chamber of Commerce
+Just a click to request your documents
+Italian Agency of the Territory
+Cadastral maps, real estate, cadastral title search...
+Registry office / Municipality
+Get your registry office certificates directly in your email
+Motor Registration Office and vehicle documents
+Vehicle registration duplicates, vehicle possession lost
+Trial Court
+Ask for your pending criminal charges  or administrative sanctions
+Revenue Agency
+Ask for your documents directly from your computer
+Other offices
+Central Credit Register search, Certified Electronic Mail, Degree certificates...
+SMS
+Company
+webmail
+customer area
+×
+Hosting and domains
+Customer area and renewals
+Control panel
+Webmail
+×
+Internet connections
+Fiber customer area
+ADSL customer area
+×
+Cloud
+Customer area
+Credit top-up
+Control panel
+Partner area
+×
+Server and colocation
+Customer area
+×
+Other services
+Aruba Business - Control panel
+DV SSL Certificate - Customer area
+Microsoft 365 - Customer area
+Pratiche.it - Customer area
+SMS - Control panel
+Customer area
+Hosting and domains
+Customer area and renewals
+Control panel
+Webmail
+Internet connections
+Fiber customer area
+ADSL customer area
+Cloud
+Customer area
+Credit top-up
+Control panel
+Partner area
+Servers and colocation
+Customer area
+Other service
+Aruba Business
+Control panel
+DV SSL Certificate
+Customer area
+Microsoft 365
+Customer area
+Pratiche.it
+Customer area
+SMS
+Control panel
+My account
+Edit my information
+Recover login credentials
+Manage payments
+Billing history
+Price list
+The prices below do not take into account current offers or promotions.
+Domains and Hosting
+Servers and Cloud
+Other Services
+Certified Services
+Internet connections
+Dedicated servers
+Cloud
+Housing
+Additional server services
+CLOUD
+Cloud VPS
+Cloud VPS Hosting
+from just €
+2.99
+/month + VAT
+BUY NOW
+Cloud Server
+Virtual Data Center
+Virtual Data Center
+from just €
+7.227
+/month + VAT
+Virtual Data Center RAM optimized
+from just €
+13.87
++ VAT
+Public IPv4 address
+€
+0.0050
+/hour + VAT
+Windows license (per 1 vCPU)
+€
+0.0160
+/hour + VAT
+Peering (1 Route)
+€
+0.0081
+/hour + VAT
+VPN Tunnel
+€
+0.0548
+/hour + VAT
+Block Storage
+Block Storage Standard - Availability Zone
+€
+0.00005
+/hour per GB + VAT
+Block Storage Standard - Regional
+€
+0.00008
+/hour per GB + VAT
+Block Storage Performance - Availability Zone
+€
+0.00009
+/hour per GB + VAT
+Block Storage Performance - Regional
+€
+0.00013
+/hour per GB + VAT
+Snapshot
+€
+0.00005
+/hour + VAT
+Backup Agentless
+Backup Agentless
+€
+0.00003
+/hour per GB + VAT
+VMware/ Hyper-V/ Openstack Cloud Server
+VMware Cloud Server
+starting from €
+0.0226
+/hour + VAT
+Hyper-V Cloud Server
+starting from €
+0.0295
+/hour + VAT
+Openstack Cloud Server
+starting from €
+0.0190
+/hour + VAT
+Licenses
+Microsoft SQL Server
+Prices per server for each 2 vCPUs (minimal installation 4 vCPUs).
+Microsoft SQL Server Web Edition
+€
+12.00
+/calendar month + VAT
+Microsoft SQL Server Standard Edition
+€
+190.00
+/calendar month + VAT
+Remote Desktop Services
+Windows Server - RDS (5 CAL)
+€
+42.50
+/calendar month + VAT
+Windows Server - RDS (10 CAL)
+€
+85.00
+/calendar month + VAT
+Windows Server - RDS (15 CAL)
+€
+127.50
+/calendar month + VAT
+Windows Server - RDS (30 CAL)
+€
+255.00
+/calendar month + VAT
+Plesk
+Plesk Web Admin Edition -
+10 domain names
+€
+7.90
+/month + VAT
+Plesk Web Pro Edition -
+30 domain names
+€
+13.90
+/month + VAT
+Plesk Web Host Edition -
+Unlimited domains
+€
+29.90
+/month + VAT
+Plesk Extensions
+Licenses are purchased along with the templates that use them or as a separate add-on. The cost can be calculated based on a 30-day monthly basis or on the calendar month. In the first case, the purchase allows the use of the license for 30 days from the date of purchase. In the second case, the cost is calculated based on the calendar month, so the duration of the license is dependent on the day of purchase. It is recommended to purchase these licenses in the early days of the month to fully benefit from them. For further details visit the
+Knowledge Base
+1 Language Pack
+€
+3.50
+/month + VAT
+Language Pack Unlimited
+€
+18.00
+/month + VAT
+PowerPack
+€
+7.90
+/month + VAT
+Web Presence Builder - 100 WebSites
+€
+8.90
+/month + VAT
+Web Presence Builder - 1000 WebSites
+€
+16.90
+/month + VAT
+Plesk TuxCare
+ELS for Plesk Web Admin Edition
+€
+4,50
+/month + VAT
+ELS for Plesk Web Pro Edition
+€
+7,50
+/month + VAT
+ELS for Plesk Web Pro Edition
+€
+15,50
+/month + VAT
+Other VMware Cloud Server resources
+Unit price per Cloud Server
+Single public IPv4
+€
+0.005
+/hour + VAT
+IPv6 class /64 for each IPv4
+Free
+Single virtual switch
+€
+0.010
+/hour + VAT
+Single load balancer
+€
+7.50
+/month + VAT
+FTP - 50 GB disk space (per data center)
+Free
+FTP - 10 GB additional storage space
+€
+0.002
+/hour + VAT
+Unified Storage 1 TB
+€
+50.00
+/month + VAT
+Unified Storage PLUS 1 TB
+€
+100.00
+/month + VAT
+Aruba Managed Kubernetes
+Aruba Managed Kubernetes
+Minimum cluster (2 vCPUs - 4 GB RAM - 40 GB storage space)
+from just €
+0.026
+/hour + VAT
+HA Master Node
+€
+0.050
+/hour + VAT
+Peering (1 Route)
+€
+0.0081
+/hour + VAT
+VPN Tunnel
+€
+0.0548
+/hour + VAT
+Etcd Backup
+from just €
+0.00003
+/hour per GB + VAT
+Block Storage
+Block Storage Standard - Availability Zone
+€
+0.00005
+/hour per GB + VAT
+Block Storage Standard - Regional
+€
+0.00008
+/hour per GB + VAT
+Block Storage Performance - Availability Zone
+€
+0.00009
+/hour per GB + VAT
+Block Storage Performance - Regional
+€
+0.00013
+/hour per GB + VAT
+Snapshot
+€
+0.00005
+/hour per GB + VAT
+Backup Agentless
+Backup Agentless
+€
+0.00003
+/hour per GB + VAT
+BUY NOW
+Container Registry
+Container Registry
+Small
+€
+0.01233
+/hour + VAT
+Medium
+€
+0.02192
+/hour + VAT
+HighPerf
+€
+0.04795
+/hour + VAT
+BUY NOW
+Cloud Object Storage
+Pay-per-use
+Object Storage - Pay-per-use
+€
+0.00028
+/hour per 10GB of disk space
+OUT Traffic
+€
+0.50
+per 10 GB
+Packages
+Object Storage 4,000
+€
+60.00
+/month + VAT
+Object Storage 8,000
+€
+110.00
+/month + VAT
+Object Storage 16,000
+€
+200.00
+/month + VAT
+Object Storage 24,000
+€
+290.00
+/month + VAT
+Object Storage 32,000
+€
+370.00
+/month + VAT
+Object Storage 48,000
+€
+540.00
+/month + VAT
+Object Storage 64,000
+€
+690.00
+/month + VAT
+Object Storage 128,000
+€
+1,370.00
+/month + VAT
+Object Storage 256,000
+€
+2,700.00
+/month + VAT
+BUY NOW
+Database as a Service (DBaaS)
+DBaaS MySQL - General Purpose
+from just €
+10.95
+/month + VAT
+DBaaS MySQL - RAM Oriented
+from just €
+16.79
+/month + VAT
+DBaaS MSSQL Web - General Purpose
+from just €
+63.00
+/month + VAT
+DBaaS MSSQL Web - RAM Oriented
+from just €
+87.70
+/month + VAT
+DBaaS MongoDB Enterprise Advanced
+from just €
+307.80
+/month + VAT
+DBaaS MSSQL Standard - General Purpose
+from just €
+423.40
+/month + VAT
+DBaaS MSSQL Standard - RAM Oriented
+from just €
+443.70
+/month + VAT
+DBaaS MSSQL Enterprise - General Purpose
+from just €
+1,533.00
+/month + VAT
+DBaaS MSSQL Enterprise - RAM Oriented
+from just €
+1,540.30
+/month + VAT
+DBaaS Additional Services
+DBaaS Block Storage Standard Single Availability Zone
+€
+0,00009
+/hour per GB + VAT
+DBaaS Block Storage Performance Availability Zone**
+€
+0.00013
+/hour per GB + VAT
+DBaaS Backup on demand*
+€
+0.00005
+/hour per GB + VAT
+VPC Network
+Free
+Security Group
+Free
+Peering (1 Route)
+€
+0.0081
+/hour + VAT
+VPN Tunnel
+€
+0.0548
+/hour + VAT
+*Includes automatic daily backup (7-day retention).
+**Compatible only with DBaaS MongoDB Enterprise Advanced
+BUY NOW
+Virtual Private Cloud
+Virtual Private Cloud
+(8 vCPUs, 16 GB RAM, Storage type Performance Plus, 220 GB Storage)
+from just €
+215,20
+/month + VAT
+VCPU and RAM Resources
+vCPU (+1 GHz)
+€
+18.60
+/month + VAT
+RAM (+1 GB)
+€
+2.40
+/month + VAT
+vCPU in Business Continuity (+1 GHz)
+€
+29.40
+/month  + VAT
+RAM in Business Continuity (+1 GB)
+€
+3.60
+/month  + VAT
+vCPU for each Disaster Recovery (+1 GHz)
+€
+9.30
+/month  + VAT
+RAM for each Disaster Recovery (+1 GB)
+€
+1.20
+/month  + VAT
+Disaster Recovery as a Service (DRaaS)
+Zerto
+€
+68.00
+/month + VAT
+Veeam Cloud Connect - Replication
+€
+17.00
+/month + VAT per license
+VMware vCAV
+€
+35.00
+/month + VAT
+Cloud Bare Metal Backup
+Veeam Bare Metal Backup (per VM)
+€
+17.50
+/month + VAT
+Veeam Bare Metal Backup 100 GB
+€
+1.80
+/month + VAT
+Cloud Bare Metal Backup 1.000 GB
+€
+16.70
+/month + VAT
+Cloud Bare Metal Backup 100 GB with second copy off-site
+€
+3.15
+/month + VAT
+Cloud Bare Metal Backup 1.000 GB with second copy off-site
+€
+30.20
+/month + VAT
+Cloud Bare Metal Backup 100 GB encrypted disk space
+€
+2.25
+/month + VAT
+Cloud Bare Metal Backup 1.000 GB encrypted disk space
+€
+20.60
+/month + VAT
+Cloud Bare Metal Backup 100 GB encrypted disk space with second copy off-site
+€
+4.40
+/month + VAT
+Cloud Bare Metal Backup 1.000 GB encrypted disk space with second copy off-site
+€
+39.60
+/month + VAT
+GPU on Demand
+Nvidia GeFORCE RTX 4080 Super
+€
+529.90
+/month + VAT
+Nvidia L40S
+€
+1,979.90
+/month + VAT
+Cloud Unified Storage
+Cloud Unified Storage - 1TB plan*
+€
+50.00
+/month + VAT
+Cloud Unified Storage PLUS - 1 TB plan*
+€
+100.00
+/month + VAT
+Container management
+VWware Tanzu
+€
+Free
+Interconnection services
+Hybrid Unified Storage interconnection (10 Gb/s)
+€
+68.20
+/month + VAT
+Hybrid Cloud interconnection (1 VLAN)
+€
+68.20
+/month + VAT
+Hybrid Cloud interconnection (5 VLAN)
+€
+136.40
+/month + VAT
+Hybrid Cloud interconnection (10 VLAN)
+€
+272.80
+/month + VAT
+Monitoring
+VMware vROps Tenat App
+€
+1.00
+/month per GB RAM
+BUY NOW
+Metal Cloud Infrastructure
+Base bundle
+(AMD Genoa 9124 16C, from 3 to 5 nodes, RAM from 128 GB, Node disks from 3 x 1920 GB, FortiGate 60F HA Firewall)
+starting from €
+3,043.50
+/month + VAT
+BUY NOW
+VMware Hosted Private Cloud
+Base bundle
+(AMD EPYC 9124 16C, from 4 to 32 nodi, RAM from 256 GB, Node disks from 2 x 1920 GB)
+starting from €
+9,060.00
+/month + VAT
+BUY NOW
+Cloud Backup
+Backup Agents: EVault e Commvault
+Pay-per-use
+Cloud Backup Pay-per-use
+from just €
+1.52
+/month + VAT ogni 10 GB
+Packagesi
+Cloud Backup 50
+€
+6.99
+/month + VAT
+Cloud Backup 100
+€
+12.99
+/month + VAT
+Cloud Backup 250
+€
+28.99
+/month + VAT
+Cloud Backup 500
+€
+52.99
+/month + VAT
+Cloud Backup 1,000
+€
+99.99
+/month + VAT
+Cloud Backup 2,500
+€
+224.99
+/month + VAT
+Cloud Backup 5,000
+€
+399.99
+/month + VAT
+Cloud Backup 10,000
+€
+799.99
+/month + VAT
+Cloud Backup 15,000
+€
+1,199.99
+/month + VAT
+Cloud Backup 20,000
+€
+1,599.99
+/month + VAT
+Cloud Backup 25,000
+€
+1,999.99
+/month + VAT
+Cloud Backup 30,000
+€
+2,399.99
+/month + VAT
+Cloud Backup 40,000
+€
+3,199.99
+/month + VAT
+Cloud Backup 50,000
+€
+3,999.99
+/month + VAT
+BUY NOW
+Aruba Backup for Microsoft 365
+Shared solution (Multi-tenant up to 1,000 users)
+Single user
+€
+4.25
+/month + VAT
+10 user package
+€
+41.10
+/month + VAT
+Pay-per-use storage space
+€
+0.000028
+/hour /GB + VAT
+Pay-per-use storage space with second copy
+€
+0.000057
+/hour /GB + VAT
+50 GB package
+€
+0.75
+/month + VAT
+50 GB package with second copy
+€
+1.54
+/month + VAT
+Dedicated solution (Single-tenant with over 1,000 users)
+Dedicated solution platform
+€
+7.709.73
+/month + VAT
+10 user package
+€
+10.00
+/month + VAT
+8 TB disk space profile
+€
+110.00
+/month + VAT
+16 TB disk space profile
+€
+200.00
+/month + VAT
+24 TB disk space profile
+€
+290.00
+/month + VAT
+32 TB disk space profile
+€
+370.00
+/month + VAT
+48 TB disk space profile
+€
+540.00
+/month + VAT
+64 TB disk space profile
+€
+690.00
+/month + VAT
+8 TB disk space profile with 2nd copy
+€
+225.00
+/month + VAT
+16 TB disk space profile with 2nd copy
+€
+410.00
+/month + VAT
+24 TB disk space profile with 2nd copy
+€
+595.00
+/month + VAT
+32 TB disk space profile with 2nd copy
+€
+760.00
+/month + VAT
+48 TB disk space profile with 2nd copy
+€
+1,105.00
+/month + VAT
+64 TB disk space profile with 2nd copy
+€
+1,415.00
+/month + VAT
+BUY NOW
+Domain Center
+Domain Registration/Transfer
+.it .eu
+€
+11.99
+/year
+.com .net .org
+€
+14.99
+/year
+.cloud .biz
+€
+17.49
+/year
+.info
+€
+24.99
+/year
+ACQUISTA
+Cloud Monitoring
+Cloud Monitoring Free
+€
+Gratis
+Cloud Monitoring Base
+€
+2.99
+/month
+Cloud Monitoring Advanced
+€
+5.99
+/month
+Cloud Monitoring Premium
+€
+14.99
+/month
+BUY NOW
+HELP
+Customer Care 24/7
+Need help?
+Guides
+Support
+See our guides
+Open a ticket
+Company
+About Us
+Certifications
+Press
+Data Center
+Auditorium
+Reseller Program
+Enterprise Solutions
+Payment
+Payments
+Price list
+Guides
+Request support
+Request sales info
+Terms and Conditions
+Info
+Privacy policy
+PDF 296 kB
+Protection of personal data
+Protect yourself from scams
+Report abuse
+Cookie policy
+Customise cookies
+Whistleblowing
+Code of Ethics
+Organisation, management and control model
+© 2026 Aruba S.p.A. - via San Clemente, 53 - 24036 Ponte San Pietro (BG)
+P.IVA 01573850516 - C.F. 04552920482 - C.S. € 4.000.000,00 i.v. - Numero REA: BG – 434483 - All rights reserved
+Facebook
+Twitter
+Linkedin
+Youtube
+Hosting
+Pec
+Server
+Cloud
+SSL
+Fiber
+Pratiche
+Partners
+×
+We are the
+World champions.
+Nicolò Bulega. Ducati. Aruba.
+3 Italian stories.
+One great source of pride.
+Find out more
+×
+Are you trying to sign in to the customer area
+To sign in, go to the customer area, otherwise select close and search a domain.
+GO TO CUSTOMER AREA
+Close and search a domain

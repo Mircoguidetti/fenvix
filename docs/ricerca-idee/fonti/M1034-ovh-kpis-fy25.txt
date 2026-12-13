@@ -1,0 +1,67 @@
+URL: https://www.ovhcloud.com/sites/default/files/external_files/kpis_fy25.pdf
+Scaricata: 2026-12-13 21:09 UTC
+HTTP: 200 application/pdf 
+---
+  PUE, WUE, REF values for the following period - Fiscal Year 2025
+
+
+
+
+ OVHcloud Datacenter location                   PUE            PUE Category        WUE (L/kWh)    WUE Category   REF (%)
+
+
+Roubaix – France                                1.30                  2                    0.29        1         100%      
+
+Gravelines – France                             1.21                  2                    0.20        1         100%      
+
+Strasbourg – France                             1.19                  2                    0.39        1         100%      
+
+Erith – United Kingdom                          1.19                  2                    0.18        1         100%      
+
+Limburg – Germany                               1.19                  2                    0.21        1         100%      
+
+Warsaw – Poland                                 1.25                  2                    0.42        1         100%      
+
+Vint Hill – United States, VA                   1.36                  1                    0.40        1         100%      
+
+Hillsboro – United States, OR                   1.27                  1                    1.31        1         100%      
+
+Beauharnois – Canada, QC                        1.21                  2                    0.86        1         100%      
+
+
+
+            OVH Group                           1.24                                       0.34                  100%
+
+
+  European Code of Conduct for Energy Efficiency in Data Centre participants listed here
+Review of indicators - Fiscal Year 2025
+Previously published PUE
+
+
+
+
+                    OVHcloud Datacenter location   PUE 2025   PUE 2024   PUE 2023
+
+
+                   Roubaix – France                  1.30       1.29       1.35
+
+                   Gravelines – France               1.21       1.22       1.22
+
+                   Strasbourg – France               1.19       1.21       1.25
+
+                   Erith – United Kingdom            1.19       1.26       1.25
+
+                   Limburg – Germany                 1.19       1.24       1.31
+
+                   Warsaw – Poland                   1.25       1.25       1.32
+
+                   Vint Hill – United States, VA     1.36       1.39       1.37
+
+                   Hillsboro – United States, OR     1.27       1.35       1.46
+
+                   Beauharnois – Canada, QC          1.21       1.25       1.24
+
+
+
+                              OVH Group              1.24       1.26       1.29
+

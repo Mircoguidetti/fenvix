@@ -1,0 +1,782 @@
+URL: https://www.ezurio.com/software/ez-bsp/security-bsp-releases
+Scaricata: 2026-12-13 21:11 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Security BSP Releases | Ezurio
+Connectivity
+Wi-Fi Modules
+Find a Wi-Fi Module
+Infineon
+NXP
+TI
+Silicon Labs
+MediaTek
+Bluetooth Modules
+Find a Bluetooth Module
+Nordic Semi
+Silicon Labs
+Infineon
+TI
+Other Wireless
+Find a Module
+Ultra Wide Band
+LoRaWAN Modules
+LoRaWAN Devices
+Bluetooth IoT Devices
+Cellular Solutions
+RAMP Modules
+Internal Antennas
+Find an Antenna
+WiFi & Bluetooth
+Multiband/Cellular IoT
+Sub-GHz Antennas
+NFC Antennas
+UWB Antennas
+Custom Antennas
+Software & Support
+Developer Portal
+Software
+Software Releases
+Engineering Services
+Compute
+System-On-Modules
+NXP i.MX 9 SOMs
+NXP i.MX 8 SOMs
+NXP i.MX 6 SOMs
+TI AM62 SOMs
+TI AM67 SOMs
+MediaTek Genio SOMs
+Microchip SAMA5 SOMs
+SMARC Modules
+Nitrogen952 SMARC
+Nitrogen95 SMARC
+Nitrogen93 SMARC
+Nitrogen91 SMARC
+Nitrogen8M Plus SMARC
+Nitrogen8M Mini SMARC
+Tungsten510 SMARC
+Tungsten700 SMARC
+Open Standard Modules
+Carbon AM62 OSM-MF
+Carbon AM67 OSM-MF
+Carbon AM62L OSM-SF
+Nitrogen iMX91 OSM-SF
+Nitrogen iMX91 OSM-MF
+Nitrogen iMX93 OSM-MF
+SBC
+Custom SBC
+NXP i.MX 9 SBCs
+NXP i.MX 8 SBCs
+NXP i.MX 6 SBCs
+Wireless Options
+M.2 AI Accelerator
+HMI
+Software & Support
+Developer Portal
+Software
+Software Releases
+Build a SOM
+Customization
+Accessories
+Applications
+Industrial
+Predictive Maintenance
+Robotics
+Warehouse & Asset Tracking
+Factory Automation & Tools
+Defense
+Medical
+Connected Medical Devices
+Infusion Pumps
+Patient Monitoring
+Hospital Beds
+Commercial IoT
+Building Automation
+Gaming
+Cold Chain Monitoring
+Technologies
+WiFi 6 and WiFi 6E
+Wi-Fi 7
+Bluetooth LE Audio
+Bluetooth Channel Sounding
+Edge AI
+Support
+Documentation
+Browse by Product
+FAQs
+Blog
+White Papers
+Longevity Policy
+Software
+EZ BSP
+EZ Connectivity Stack
+Ezurio MCP
+Canvas Software Suite
+Software Releases
+Security Center
+Our Approach
+RED and CRA Compliance
+Report a Vulnerability
+Ask a Question
+Company
+Ezurio
+About Ezurio
+Newsroom
+Careers
+Events
+Legal
+Partners
+Distributors
+Silicon Partners
+Software Partners
+Resources
+Blog
+Success Stories
+Webinars
+White Papers
+Videos
+Brochures
+Contact Us
+Account
+Security BSP Releases
+LTS Linux kernel, Yocto, and Buildroot releases out of our normal cycle to address CVEs.
+EZ BSP
+Chain of Trust
+Security BSP Releases
+FIPS Cryptographic Modules
+Software Vulnerability Management Lifecycle for Long-Term Linux Platforms
+Continuous Lifecycle Diagram - Linux based devices need to be kept secured for long product life industries.
+←
+1
+Select EZ BSP Release
+Pick an Ezurio EZ BSP release.
+→
+2
+Build Initial Image & Generate SBOM
+EZ BSP builds your initial image and generates a full Software Bill of Materials.
+→
+3
+Vulnerability (CVE) Monitoring & Reporting
+Your SBOM must be fed into software that tracks every package against upstream CVE feeds.
+4
+CVE Triage
+You triage known CVEs and decide if each vulnerability applies.
+→
+5
+CVE Remediation Decision
+Choose your fix path: per-package patching, merging LTS kernel and Yocto / Buildroot updates, or moving to a new major release.
+→
+6
+Merge in Code Updates
+Merge the code changes required by your chosen remediation strategy. Ezurio can perform this as a paid service based on integration effort.
+7
+Rebuild Image, QA & Release
+Build the patched image, complete QA, and release the updated image to your OTA update system.
+→
+8
+Release Image to the Field
+Your OTA system delivers the update to devices already in service — and the cycle continues.
+Back to step 1 ↑
+→
+SBOM Generation for Vulnerability Management
+From steps 2 and 3 above
+Yocto- and Buildroot-based BSPs generate standard SBOMs for whatever CVE tool you already run — no vendor lock-in.
+1
+Build
+Ezurio BSPs built on Yocto & Buildroot
+→
+2
+Generate SBOM
+Standard SBOM emitted at build time
+→
+3
+Scan & Monitor
+Upload to the CVE tool you already run
+Yocto & Buildroot SBOMs
+Yocto
+SPDX 2.2 & 3.0 (JSON / JSON-LD, VEX in 3.0), generated at build time.
+Buildroot
+CycloneDX 1.6 via
+make show-info
+, plus SPDX license data from
+legal-info
+.
+Example CVE Scanning Tools
+IT & cloud
+Dependency-Track, Grype + Syft, OSV-Scanner, Snyk, Black Duck, FOSSA, JFrog Xray.
+Embedded
+Lynx Vigiles, ONEKEY, The Embedded Kit CVE Scan, cve-bin-tool.
+Compliance-Ready
+Regulatory mandates
+EU CRA, US EO 14028, NTIA minimum elements.
+Industry standards
+IEC 62443 (industrial) & IEC 62304 (medical SOUP).
+Built-in CVE Checkers in Yocto and Buildroot
+From step 3 above
+Yocto and Buildroot each ship a native CVE checking tool that checks your SBOM against the National Vulnerability Database (NVD) for known vulnerabilities — at no extra cost, at build time.
+Yocto — cve-check
+Enable
+Add
+INHERIT += "cve-check"
+to map every recipe to the NVD during the BitBake build.
+Output
+cve-summary.json
+in
+tmp/deploy/cve
+— each CVE flagged as Patched / Unpatched / Ignored, with CVSS scores and NVD links.
+Suppress false positives
+Auto-marks fixes found in patch filenames or
+CVE:
+tags; tune with
+CVE_STATUS
+flags and
+CVE_CHECK_SKIP_RECIPE
+.
+Buildroot — make pkg-stats
+Run
+make pkg-stats
+(with
+--nvd-path
+) scans the whole config in a single pass.
+Output
+HTML + JSON listing packages affected by CVEs and total counts — plus upstream-version drift, license, and patch data.
+Suppress false positives
+Silence known false positives with
+_IGNORE_CVES
+; sharpen matching via
+_CPE_ID_*
+variables.
+Yocto and Buildroot CVE results are NVD-based and point-in-time, with many false positives — the kernel especially. Not a substitute for enterprise scanning tools without significant customer tooling.
+BSP Releases
+EZ BSP ships new LTS BSPs annually — each with two standard releases on a six-month cadence. When CVEs require a fix outside that planned roadmap, Ezurio delivers additional security BSP releases under an NRE model.
+New BSPs every year
+New Yocto and Buildroot BSPs annually — including the Linux kernel.
+2 standard releases
+Six-month cadence per BSP — the foundation of your security lifecycle.
+Increased frequency available
+More frequent security releases beyond the standard cadence, available per commercial agreement.
+Additional years of support for LTS kernel / Yocto / Buildroot
+Further releases after the two standard releases per major BSP, available via commercial agreement.
+Security BSP Release Roadmap
+BSP Track
+This Year
+Next Year
+Year +2
+Year +3
+Q1
+Q2
+Q3
+Q4
+Q1
+Q2
+Q3
+Q4
+Q1
+Q2
+Q3
+Q4
+Q1
+Q2
+Q3
+Q4
+Current Kernel, Yocto, Buildroot
+R1
+R2
+Further releases under NRE
+Next Kernel, Yocto, Buildroot
+R1
+R2
+Further releases under NRE
+Following Kernel, Yocto, Buildroot
+R1
+R2
+Further releases under NRE
+R1
+Release 1
+R2
+Release 2
+Shaded cells = further releases available under NRE agreement
+Out-of-cycle releases are extra work beyond the planned roadmap above.
+Because they fall outside the standard cadence, they are delivered per consultation under a commercial agreement.
+From Step 5 — CVE Remediation Decision
+From Steps 6 and 7 — Merge in BSP Updates, Rebuild Image, QA
+1
+BSP Update Path Decision
+Decide the fix path: per-package patching, merge in LTS kernel + LTS Yocto / Buildroot, or jump to a new major kernel + Yocto / Buildroot.
+2
+Updated BSP Release
+Updated BSP releases out of our normal cycle to address CVEs.
+3
+QA Re-test
+Ezurio QA re-tests the BSP and hardware combination to preserve features.
+4
+Outsource Retesting
+You outsource the burden of retesting core BSP functionality to Ezurio.
+EZ BSP Device Side OTA Framework
+▶ Trigger OTA Update
+↺ Reset
+Updates applied:
+0
+Idle
+→
+Download
+→
+Verify
+→
+Write
+→
+Reboot
+→
+Switch
+Ready to update · Bank A is active
+Bank A
+Full Linux OS
+● ACTIVE
+bootloader_a  v1.4.2
+kernel_a      6.12.x
+rootfs_a      v1.4.2
+Bank B
+Full Linux OS
+○ STANDBY
+bootloader_b  v1.4.1
+kernel_b      6.12.x
+rootfs_b      v1.4.1
+/data — Shared user data · persists across every update
+EZ BSP Works With Your Update Management — Cloud or Self-Hosted
+One device-side framework, many backends. SWUpdate lets you choose the management system.
+Plug into a managed cloud service
+Memfault (Nordic) — OTA (hawkbit DDI) + device monitoring and crash reporting
+Bosch IoT Rollouts — managed service from the hawkBit maintainers
+Microsoft Azure Device Update — official SWUpdate handler for IoT Hub
+AWS IoT — full-system updates via IoT Jobs (reference integration)
+Qbee — OTA + device monitoring via Qbee agent integration
+Self-hosted · free & open source
+Eclipse hawkBit — the open-source update server SWUpdate targets natively
+Run on-prem or in your own cloud — no license fees, no per-device SaaS, no lock-in
+Rollout campaigns, device groups, and staged deployments via the REST Management API
+Production-proven — deployed in production environments for over a decade
+How it connects
+suricatta mode speaks the hawkBit DDI standard — device polls, downloads, verifies, installs A/B, reports status
+Same signed .swu image regardless of backend
+SWUpdate runs on the device and can be triggered directly — no backend required
+Command line or Socket / IPC API pulls and installs the image from local, USB, or a remotely hosted source
+Switching backends doesn't change the device image
+Chain of Trust
+Device security framework
+using secure boot with hardware root of trust and secure device storage
+Production-Grade Image Signing
+- Secure signing service for generating signed firmware and certificates, backed by AWS
+Manufacturing Provisioning
+- Mass programming of hardware root of trust and secure image programming with optional provisioning of customer-specific application keys, certificates, and credentials
+Security BSP Releases
+LTS Linux kernel, Yocto, and Buildroot releases out of our normal cycle to address CVEs
+Ezurio QA re-tests the BSP/hardware combination to preserve features
+Customer outsources the burden of retesting core BSP functionality
+Yocto & Buildroot generate SBOMs for use in customer’s CVE scanner or each build system’s built in CVE scanner.
+Supports EU CRA, EO 14028 & NTIA SBOM compliance
+FIPS Cryptographic Modules
+FIPS 140-3 Level 1 certified
+Wi-Fi data-in-transit
+TLS data-in-transit
+Currently on 60 Series SOM
+In design for select SMARC and OSM SOMs
+Required for medical, government, defense
+Subscribe to Our Newsletter
+Stay up to date on our latest advancements.
+Subscribe
+Ezurio
+About
+Products
+Support
+Resources
+Wi-Fi Modules
+CYW55573 Module
+CYW55513 Module
+CYW55913 Module
+CC3351 Module
+Bluetooth Modules
+nRF54L15 Module
+nRF54LM20A Module
+nRF54L10 Module
+nRF52840 Module
+SOMs & SBCs
+i.MX95 SMARC
+i.MX93 SMARC
+i.MX8 Plus SMARC
+TI AM67 SOMs
+IoT Devices
+LoRaWAN Gateways
+LoRaWAN Sensors
+Bluetooth Gateways
+Bluetooth Sensors
+LinkedIn
+Twitter
+YouTube
+Contact
+Careers
+Legal
+Privacy Policy
+Cookie Policy
+Terms of Use
+Security
+Copyright © 2026 Ezurio
+Webform
+Form Type
+Talk to an Expert
+Ask a Support Expert
+Request a Dev Kit
+Contest
+Webinar/Event Registration
+SOM Support+ Package
+Report a Vulnerability
+Request File Download
+- What technology are you interested in? -
+Bluetooth Modules
+WiFi Modules
+RAMP Modules
+System-On-Modules
+IoT Devices (Gateways/Sensors)
+Single-Board-Computers
+LoRaWAN Modules
+Test Services
+Design Services
+Cellular Modems
+Internal Antennas
+Summit Suite
+Canvas Device Manager
+UWB Modules
+- What country are you located in? -
+Afghanistan
+Åland Islands
+Albania
+Algeria
+American Samoa
+Andorra
+Angola
+Anguilla
+Antarctica
+Antigua and Barbuda
+Argentina
+Armenia
+Aruba
+Ascension Island
+Australia
+Austria
+Azerbaijan
+Bahamas
+Bahrain
+Bangladesh
+Barbados
+Belarus
+Belgium
+Belize
+Benin
+Bermuda
+Bhutan
+Bolivia
+Bosnia and Herzegovina
+Botswana
+Bouvet Island
+Brazil
+British Indian Ocean Territory
+British Virgin Islands
+Brunei
+Bulgaria
+Burkina Faso
+Burundi
+Cambodia
+Cameroon
+Canada
+Canary Islands
+Cape Verde
+Caribbean Netherlands
+Cayman Islands
+Central African Republic
+Ceuta and Melilla
+Chad
+Chile
+China
+Christmas Island
+Clipperton Island
+Cocos [Keeling] Islands
+Colombia
+Comoros
+Congo - Brazzaville
+Congo - Kinshasa
+Cook Islands
+Costa Rica
+Côte d’Ivoire
+Croatia (Hrvatska)
+Cuba
+Curaçao
+Cyprus
+Czech Republic
+Denmark
+Diego Garcia
+Djibouti
+Dominica
+Dominican Republic
+Ecuador
+Egypt
+El Salvador
+Equatorial Guinea
+Eritrea
+Estonia
+Ethiopia
+Falkland Islands
+Faroe Islands
+Fiji
+Finland
+France
+French Guiana
+French Polynesia
+French Southern Territories
+Gabon
+Gambia
+Georgia
+Germany
+Ghana
+Gibraltar
+Greece
+Greenland
+Grenada
+Guadeloupe
+Guam
+Guatemala
+Guernsey
+Guinea
+Guinea-Bissau
+Guyana
+Haiti
+Heard Island and McDonald Islands
+Honduras
+Hong Kong
+Hungary
+Iceland
+India
+Indonesia
+Iran
+Iraq
+Ireland
+Isle of Man
+Israel
+Italy
+Jamaica
+Japan
+Jersey
+Jordan
+Kazakhstan
+Kenya
+Kiribati
+Kosovo
+Kuwait
+Kyrgyzstan
+Laos
+Latvia
+Lebanon
+Lesotho
+Liberia
+Libya
+Liechtenstein
+Lithuania
+Luxembourg
+Macau
+Macedonia
+Madagascar
+Malawi
+Malaysia
+Maldives
+Mali
+Malta
+Marshall Islands
+Martinique
+Mauritania
+Mauritius
+Mayotte
+Mexico
+Micronesia
+Moldova
+Monaco
+Mongolia
+Montenegro
+Montserrat
+Morocco
+Mozambique
+Myanmar [Burma]
+Namibia
+Nauru
+Nepal
+Netherlands
+Netherlands Antilles
+New Caledonia
+New Zealand
+Nicaragua
+Niger
+Nigeria
+Niue
+Norfolk Island
+North Korea
+Northern Mariana Islands
+Norway
+Oman
+Outlying Oceania
+Pakistan
+Palau
+Palestinian Territories
+Panama
+Papua New Guinea
+Paraguay
+Peru
+Philippines
+Pitcairn Islands
+Poland
+Portugal
+Puerto Rico
+Qatar
+Réunion
+Romania
+Russia
+Rwanda
+Saint Barthélemy
+Saint Helena
+Saint Kitts and Nevis
+Saint Lucia
+Saint Martin
+Saint Pierre and Miquelon
+Saint Vincent and the Grenadines
+Samoa
+San Marino
+São Tomé and Príncipe
+Saudi Arabia
+Senegal
+Serbia
+Seychelles
+Sierra Leone
+Singapore
+Sint Maarten
+Slovak Republic
+Slovenia
+Solomon Islands
+Somalia
+South Africa
+South Georgia and the South Sandwich Islands
+South Korea
+South Sudan
+Spain
+Sri Lanka
+Sudan
+Suriname
+Svalbard and Jan Mayen
+Swaziland
+Sweden
+Switzerland
+Syria
+Taiwan
+Tajikistan
+Tanzania
+Thailand
+Timor-Leste
+Togo
+Tokelau
+Tonga
+Trinidad and Tobago
+Tristan da Cunha
+Tunisia
+Turkey
+Turkmenistan
+Turks and Caicos Islands
+Tuvalu
+U.S. Outlying Islands
+U.S. Virgin Islands
+Uganda
+Ukraine
+United Arab Emirates
+United Kingdom
+United States
+Uruguay
+Uzbekistan
+Vanuatu
+Vatican City
+Venezuela
+Vietnam
+Wallis and Futuna
+Western Sahara
+Yemen
+Zambia
+Zimbabwe
+- Which state? -
+Alabama
+Alaska
+Arizona
+Arkansas
+California
+Colorado
+Connecticut
+Delaware
+Florida
+Georgia
+Hawaii
+Idaho
+Illinois
+Indiana
+Iowa
+Kansas
+Kentucky
+Louisiana
+Maine
+Maryland
+Massachusetts
+Michigan
+Minnesota
+Mississippi
+Missouri
+Montana
+Nebraska
+Nevada
+New Hampshire
+New Jersey
+New Mexico
+New York
+North Carolina
+North Dakota
+Ohio
+Oklahoma
+Oregon
+Pennsylvania
+Rhode Island
+South Carolina
+South Dakota
+Tennessee
+Texas
+Utah
+Vermont
+Virginia
+Washington
+West Virginia
+Wisconsin
+Wyoming
+- Which province? -
+Alberta
+British Columbia
+Manitoba
+New Brunswick
+Newfoundland and Labrador
+Northwest Territories
+Nova Scotia
+Nunavut
+Ontario
+Prince Edward Island
+Quebec
+Saskatchewan
+Yukon Territories
+- Which product are you interested in? -
+Nitrogen 93 SMARC
+Nitrogen8M Plus SMARC
+Tungsten700 SMARC
+- Are you an existing customer? -
+No
+Yes
+- Which part number do you need help with? -
+Yes
+, I agree to receive updates, product news and promotional materials from Ezurio. Please review our Privacy statement for more details.
+Send

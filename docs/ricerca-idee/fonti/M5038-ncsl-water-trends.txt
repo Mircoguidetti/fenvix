@@ -1,0 +1,7 @@
+URL: https://www.ncsl.org/news/details/3-trends-in-state-regulation-of-data-center-water-use
+Scaricata: 2026-12-13 21:09 UTC
+HTTP: 403 text/html; charset=UTF-8 
+---
+Security verification required to access ncsl.org...
+Performing security verification
+This website uses a security service to protect against malicious bots. This page is displayed while the website verifies you are not a bot.

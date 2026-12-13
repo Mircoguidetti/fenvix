@@ -1,0 +1,435 @@
+URL: https://canarymedia.com/articles/transmission/this-doe-backed-software-is-helping-to-unclog-the-grid
+Scaricata: 2026-12-13 21:07 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+This DOE-backed software is helping to unclog the grid | Canary Media
+This DOE-backed software is helping to unclog the grid
+Account
+Donate
+Account
+Donate
+Clean energy journalism for a cooler tomorrow
+Solar
+Wind
+Batteries
+Electrification
+U.S. regions
+Northeast
+Southeast
+Midwest
+West
+Newsletters
+Subscribe to Canary Media newsletters
+You selected
+1
+newsletter
+s
+This site is protected by reCAPTCHA and the Google
+Privacy Policy
+and
+Terms of Service
+apply.
+This signup form requires necessary cookies.
+Allow marketing cookies to load the newsletter signup form.
+Update cookie preferences
+Events
+Browse all
+White papers
+PV Supply, Technology, and Policy Report
+Northeast Freight Corridor Charging Plan
+Browse all
+Solar
+Wind
+Batteries
+Electrification
+View All Topics
+U.S. regions
+Northeast
+Southeast
+Midwest
+West
+Newsletters
+Events
+White papers
+Canary Media
+About
+Our team
+Careers
+Donate
+Supporters
+Advertise
+View all topics
+Affordability
+Air travel
+Balcony solar
+Batteries
+Canary Media
+Carbon capture
+Carbon removal
+Carbon-free buildings
+Clean aluminum
+Clean energy
+Clean energy jobs
+Clean energy manufacturing
+Clean energy supply chain
+Clean fleets
+Clean industry
+Climate crisis
+Climate justice
+Climatetech finance
+Corporate procurement
+Culture
+Data centers
+Distributed energy resources
+Electric vehicles
+Electrification
+Emissions reduction
+Energy efficiency
+Energy equity
+Energy markets
+Energy storage
+ENN
+EV charging
+Food and farms
+Fossil fuels
+Fun stuff
+Geothermal
+Green steel
+Grid edge
+Guides and how-tos
+Heat pumps
+Hydrogen
+Hydropower
+Just transition
+Land use
+Liquefied natural gas
+Long-duration energy storage
+Marine transport
+Methane
+Nuclear
+Ocean energy
+Offshore wind
+Policy & regulation
+Politics
+Public transit
+Recycling renewables
+Solar
+Sponsored
+Transmission
+Transportation
+Utilities
+Virtual power plants
+Wind
+Workforce diversity
+About
+Our team
+Careers
+Donate
+Supporters
+Advertise
+Search
+This DOE-backed software is helping to unclog the grid
+GridUnity’s software can shave
+12
+months from the sluggish interconnection process that’s stalling clean power. A $
+50
+M
+DOE
+grant is helping it expand.
+By
+Jeff  St. John
+12 November 2024
+Link copied to clipboard
+(Citizen of the Planet/Universal Images Group via Getty Images)
+Brian Fitzsimons,
+CEO
+of
+GridUnity
+, doesn’t think his company alone can solve the
+grid interconnection backlog
+that’s
+holding back the U.S. energy transition
+. But he’s sure that its software is a lot better than the combination of paper, spreadsheets, and email that most grid operators use right now.
+In fact, he claims his firm’s software can shave about a year or more from the average time new energy projects spend waiting in line to connect to the grid. Right now, the hundreds of gigawatts of clean energy projects seeking to plug into the grid can face wait times as high as three years.
+Last month, GridUnity received a
+$
+49
+.
+5
+million grant
+from the U.S. Department of Energy to put these claims to the test. That money will help fund the rollout of the firm’s Interconnection Life Cycle Management software with utilities and grid operators in Arkansas, California, Connecticut, Indiana, Massachusetts, Minnesota, New Jersey, and Ohio.
+That’s a big expansion from GridUnity’s current roster of utilities and independent system operators (ISOs) — the entities that manage transmission grids and energy markets for about two-thirds of the U.S. population.
+Utilities such as
+Entergy
+,
+Hawaiian Electric
+,
+Pacific Gas
+&
+Electric
+, and
+Southern California Edison
+are already using Grid Unity’s software to increase the speed and efficiency of connecting solar, wind, and battery systems to their grids. Its customer list also includes two ISOs„
+Midcontinent Independent System Operator
+and
+Southwest Power Pool
+, which collectively manage transmission grids and energy markets across dozens of states in the U.S. Midwest, as well as the California Independent System Operator — all of which have years-long interconnection backlogs.
+According to Lawrence Berkeley National Laboratory’s
+2024
+Queued Up report
+, these wait times have made it such that a typical project took
+nearly five years from application to completion in
+2023
+, up from three years as of
+2015
+.
+Though construction delays and supply-chain bottlenecks also slow things down, the main reason the interconnection queue is jammed up is that it takes a long time to figure out if the grid can handle new energy sources — and how to upgrade it if it can’t.
+At a time when demand for electricity is booming, the
+​
+“
+combination of spreadsheets, databases, workflow tools, and emails” that ISOs and utilities are using today just can’t handle the complexity of the necessary tasks, Fitzsimons said. Techniques meant to handle scores of projects per year aren’t able to keep up with the hundreds of projects grid operators now face.
+To solve this problem, GridUnity
+​
+“
+drives standardization across all parties,” he said —
+​
+“
+not only standardization of process, but standardization of data structures, standardization of communications, standardization in the cost-estimation and cost-allocation process.”
+Speeding and streamlining these processes — without sacrificing the accuracy and rigor required when dealing with gigawatts of electricity flowing across transmission grids — could be the most important near-term step that utilities and grid operators can take to alleviate wait times.
+That’s crucial: These backlogs have
+become one of the biggest barriers
+to the construction of new cheap, clean energy — and, therefore, the
+phasing out
+of expensive, polluting fossil fuels.
+What can software do?
+Software that helps utilities and grid operators streamline grid interconnection hasn’t taken off as quickly as, say, software to streamline financial services or customer relationship management. But the complexity of the work involved has made it a must for the energy sector, Fitzsimons said.
+GridUnity isn’t the only software developer taking on these complexities. Grid-control software providers like Siemens,
+GE
+, Schneider Electric, and Hitachi are adding more features to their platforms to help utilities manage increasingly complex interconnection challenges. Big software conglomerates such as Oracle and
+SAS
+offer a wide array of utility software capabilities. And startups such as
+Neara
+,
+Nira Energy
+, and
+Pearl Street Technologies
+are providing
+interconnection-analysis and -assistance software
+to energy project developers, utilities, and grid operators.
+“
+This class of automation platforms is getting good reviews thus far from grid planners and interconnection customers,” said Rob Gramlich, president of consultancy Grid Strategies and an expert on transmission-grid policy.
+​
+“
+Automation is an especially helpful thing when human resources are scarce, as they are right now with interconnection engineers.”
+In many cases, multiple software platforms are working together, Fitzsimons said. He gave the example of GridUnity porting data into the
+Pearl Street power-flow modeling software
+being used by
+MISO
+and
+SPP
+.
+To be clear, streamlining interconnection isn’t the only thing that needs to happen to unclog U.S. interconnection queues, Gramlich said. Importantly, it doesn’t address the underlying problem causing interconnection backlogs — the transmission grid
+isn’t growing fast enough
+to handle all the new clean energy resources seeking to connect to it.
+In a landmark Federal Energy Regulatory Commission
+order
+issued this year, the agency mandated long-term planning to grow the grid — but that will
+take years to lead to major on-the-ground changes
+. Grid operators need to move more quickly on
+​
+“
+proactive planning to prepare zones of the grid to quickly integrate new requests,” Gramlich said.
+Software can’t build power lines — but it can help grid operators, utilities, and energy-project developers share data, streamline work processes, discover where information is missing or incorrect, and otherwise help smooth the way to completing vital steps on the way to interconnection.
+How
+CAISO
+is using GridUnity to unsnarl its interconnection process
+Thanks to another recent landmark ruling by
+FERC
+, speeding up the interconnection queue is not only a climate imperative but a federal requirement.
+Complying with that rule, called
+FERC
+Order
+2023
+, is what led the California Independent System Operator (
+CAISO
+) to restructure its interconnection process using GridUnity’s tools. The
+FERC
+rule mandates a
+sprawling range of interconnection reforms, and
+last month
+CAISO
+announced that
+FERC
+had
+approved
+the reforms it proposed to bring itself into compliance with the order.
+CAISO
+and GridUnity were then able to move from launch to completion of their software deployment in about five months, Fitzsimons said.
+The new system is a big and welcome change from how
+CAISO
+has historically managed its interconnection process, said Deb Le Vine, the grid operator’s director of infrastructure contracts and management.
+PJM
+desperately needs grid batteries. Here’s a way it could get some.
+California amps up pressure on grid buildouts that take too long
+Senate permitting bill could greatly expand power lines and clean energy
+This site is protected by reCAPTCHA and the Google
+Privacy Policy
+and
+Terms of Service
+apply.
+This signup form requires necessary cookies.
+Allow marketing cookies to load the newsletter signup form.
+Update cookie preferences
+California’s boom in clean energy has placed an enormous workload on
+CAISO
+. In its most recent window for applications, developers applied for
+541
+energy projects to interconnect to
+CAISO
+’s grid, she said. That’s more than double the
+204
+projects in the previous
+​
+“
+cluster” — so called because, instead of studying projects individually, they’re
+​
+“
+all being studied at once,” she explained.
+Back in
+2009
+, when
+CAISO
+first moved from the old
+​
+“
+serial” study method to a cluster method,
+​
+“
+all of it was done with paper,” Le Vine said.
+​
+“
+We used to take this huge conference room,” fill it with documents,
+​
+“
+and we’d have people working around the clock because we had to review them in
+10
+days.”
+CAISO
+now requires electronic energy-project applications, she said. But until it started using GridUnity software, those applications still had to be manually validated, with
+CAISO
+staff poring over each one to double-check the details.
+GridUnity’s approach of standardizing all data inputs and analysis from application to review stage simplified that task, she said.
+“
+What ends up happening with the interconnection process — and this is so cool — is that there are validations already built in,” she said.
+​
+“
+If the number can’t be greater than
+500
+kV [kilovolts] for the size of the transmission line, but someone accidentally puts in
+5
+,
+000
+, it rejects it automatically — whereas we used to have to comb through the data to find the error.”
+The company’s automation also helps with the next key part of the process, Fitzsimons said — doing the power-flow modeling that determines how all of the hundreds of new projects being considered for interconnection will impact the broader
+CAISO
+grid. Grid operators and transmission-owning utilities use power-flow modeling software platforms such as
+Siemens’
+PSS
+®E
+,
+GE’s Steady State Power Flow
+, and
+PowerGEM’s
+TARA
+to ensure the grid can operate safely and reliably.
+“
+Historically, when these transmission owners and ISOs were preparing to do the modeling and simulation, the gathering of the data into the base model was
+35
+to
+45
+percent of the time spent,” he said.
+Now, GridUnity automatically pushes data from every pre-vetted application into these modeling platforms. It also automatically updates those models every time a project is added to or drops out of the queue — a relatively common occurrence as applicants fail to secure the land rights, permits, or other prerequisites for moving forward.
+“
+That cuts a huge amount of time out of the process,” Fitzsimons said, given how complicated it can be for
+ISO
+and utility engineers to constantly track and check the status of hundreds of would-be projects.
+​
+“
+When someone drops out, they’re dropping out through our software — so we know how the cluster is being winnowed down, and we know the new set of data that needs to be injected into the base model.”
+That leads to the next tricky multi-party exchange that needs careful tracking, Le Vine said — assessing what grid upgrades are needed to allow projects to be interconnected, and then fairly assigning the costs of those upgrades to the projects spurring them.
+This is called cost allocation, and it’s one of the thorniest and most litigated parts of the interconnection process, since the upgrade costs assigned to projects can make or break their economic viability.
+It’s also a process driven by the utilities that own the transmission systems under the authority of the
+ISO
+, which means that all three parties — utilities, ISOs, and project developers — have to stay up-to-date with each other’s data.
+“
+Typically it takes two to three weeks to pull the facility data out, the system impact data out, the costing data, anything that needs to be negotiated” between the parties, Le Vine said. Any changes to the roster of projects in that cost-allocation calculation can force the parties involved to start all over.
+Trying to keep all of that ever-changing information straight via email threads and phone calls can be a nightmare, Fitzsimons said. In the worst case, it can lead to costly mistakes, such as the dispute between wind-project developer Tenaska and grid operator
+SPP
+over
+a $
+69
+million reassessment of grid-upgrade costs
+that ended up taking three years of
+regulatory and legal challenges
+at
+FERC
+and in federal court to resolve.
+But with the GridUnity system,
+CAISO
+and California’s major utilities have a shared store of data to work from, Le Vine said.
+​
+“
+What is the power flow? What network upgrades have to be built for this project? What position is it in at a substation, or do they have to build a new substation?”
+In the past, utilities have had to spend more than a month
+​
+“
+to pull the data out of the different databases and fill out the report,” she said.
+​
+“
+But now the data is all in one database — you push a button and out comes a report.”
+The end goal of all this work is to secure a generator interconnection agreement — the approval to connect to the grid that allows a project to begin construction. GridUnity can continue to share data between project developers, utilities, and ISOs as they track progress on that front, Fitzsimons said.
+That helps ISOs and utilities know if the projects they’re relying on to meet their grid capacity and reliability needs are on track or not — a big concern for grid operators that need to make sure projects are on schedule to meet growing power demand years into the future.
+CAISO
+is eager to track the improvements that its GridUnity-enabled interconnection process yields for its latest interconnection cluster, which opened in October and closes at the beginning of December, Le Vine said.
+“
+That’s just the tip of the iceberg, where we’re learning how much time we saved in some of the automatic validation pieces that were previously done manually,” she said.
+Transmission
+Utilities
+This site is protected by reCAPTCHA and the Google
+Privacy Policy
+and
+Terms of Service
+apply.
+This signup form requires necessary cookies.
+Allow marketing cookies to load the newsletter signup form.
+Update cookie preferences
+Jeff St. John
+is chief reporter and policy specialist at Canary Media. He covers innovative grid technologies, rooftop solar and batteries, clean hydrogen, EV charging, and more.
+read next
+Heat pumps
+These Maine heat-pump owners will get discounted power this winter
+Electric vehicles
+Uber drivers are flocking to EVs amid high gas prices
+Canary Media
+Feeling thankful? Make a donation!
+Clean energy
+North Carolina utility regulators punt on clean transition tariff — again
+Subscribe to our newsletters
+About
+Our team
+Donate
+Supporters
+Careers
+Events
+White papers
+Advertise
+Contact
+U.S. regions
+Northeast
+Southeast
+Midwest
+West
+Canary Media, Inc. is a nonprofit, tax-deductible 501(c)(3) organization. EIN: 86‑2478288
+Privacy policy
+RSS feed
+© 2026 Canary Media

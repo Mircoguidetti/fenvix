@@ -1,0 +1,1306 @@
+URL: https://cdn.hetzner.com/assets/Uploads/downloads/Umwelterklaerung.pdf
+Scaricata: 2026-12-13 21:11 UTC
+HTTP: 200 application/pdf 
+---
+Umwelterklärung 2025
+für den Berichtszeitraum
+2022-2024
+an den Standorten Gunzenhausen, Falkenstein und Nürnberg
+
+
+
+           Hetzner Online GmbH
+           Industriestraße 25 – 91710 Gunzenhausen
+
+           Datum:
+           18.07.2025
+
+           Erstellt von:
+           Daniel Biller
+
+           Klassifizierung:
+           -öffentlich-
+
+           Versionsnummer: 1
+
+           emas@hetzner.com
+                                                                                                     Umwelterklärung 2025 - Hetzner Online GmbH
+
+
+
+Inhaltsverzeichnis
+1       Vorwort .......................................................................................................................................................... 3
+2       Firmenportrait und Beschreibung der Standorte ........................................................................................... 4
+3       Standorte und Geltungsbereich des Umweltmanagementsystems (UMS).................................................... 7
+4       Umweltpolitik ............................................................................................................................................... 11
+5       Das Umweltmanagementsystem ................................................................................................................. 13
+6       Umweltaspekte ............................................................................................................................................ 16
+    6.1         Direkte Umweltaspekte ....................................................................................................................... 16
+    6.2         Indirekte Umweltaspekte .................................................................................................................... 17
+    6.3         Beschreibung der bedeutenden Umweltaspekte ................................................................................ 18
+        6.3.1           Energie ........................................................................................................................................ 18
+
+        6.3.2           Wasser/Abwasser ....................................................................................................................... 18
+
+        6.3.3           Abfall ........................................................................................................................................... 18
+
+        6.3.4           Materialeinsatz ........................................................................................................................... 19
+
+        6.3.5           Flächenverbrauch in Bezug auf die biologische Vielfalt .............................................................. 19
+
+        6.3.6           Emissionen .................................................................................................................................. 20
+
+        6.3.7           Brandschutz ................................................................................................................................ 20
+
+        6.4     Bezug zum Referenzdokument für den Sektor Telekommunikationsdienste und Informations-
+        und Kommunikationstechnologiedienste .................................................................................................... 20
+
+    6.5         Zusammenfassung der Kernindikatoren.............................................................................................. 22
+7       Umweltziele.................................................................................................................................................. 26
+8       Glossar Abkürzungen ................................................................................................................................. 29
+9       Gültigkeitserklärung ..................................................................................................................................... 30
+Impressum ............................................................................................................................................................ 31
+
+
+
+
+                                                                                                                                                                           2
+                                                             Umwelterklärung 2025 - Hetzner Online GmbH
+
+1   Vorwort
+
+
+
+Liebe Leserinnen und Leser,
+
+die digitale Infrastruktur bildet das Rückgrat unserer vernetzten Welt. Sie ermöglicht Kommunikation,
+wirtschaftliches Wachstum und gesellschaftlichen Fortschritt. Als einer der größten
+Rechenzentrumsbetreiber Europas stehen unsere Datacenter-Parks im Mittelpunkt der Digitalisierung
+– genau dort setzen wir an, um Nachhaltigkeit und Umweltschutz aktiv zu fördern.
+
+Unsere Leidenschaft für Technologie und Innovation treibt uns täglich dazu an, leistungsstarke und
+sichere IT-Infrastrukturen bereitzustellen. Trotz unseres technologischen Anspruchs verlieren wir
+unsere ökologische Verantwortung nie aus dem Blick. Denn wir wissen: Der Betrieb von Rechenzentren
+ist energieintensiv – umso wichtiger ist es, dass wir unsere Prozesse kontinuierlich optimieren, den
+Energieverbrauch minimieren und konsequent auf umweltfreundliche Lösungen setzen.
+
+Mit dieser Umwelterklärung dokumentieren wir erstmals den erfolgreichen Aufbau und die Validierung
+unseres Umweltmanagementsystems nach EMAS. Dieses anerkannte Instrument für
+Umweltmanagement und Umweltprüfung bietet uns einen strukturierten Rahmen, um unsere
+betrieblichen Abläufe systematisch an ökologischen Zielen auszurichten und unsere Umweltleistung
+stetig zu verbessern.
+
+Wir möchten transparent darlegen, welche Umweltziele wir uns gesetzt haben, welche Maßnahmen wir
+in unseren Rechenzentren bereits umsetzen – etwa durch den Einsatz von 100 % erneuerbarer Energie
+und effiziente Kühlsysteme – und wie wir unsere Energieeffizienz langfristig weiter steigern wollen. Uns
+regelmäßig selbst zu hinterfragen, Fortschritte messbar zu machen, Verbesserungspotenziale zu
+erkennen und gezielt umzusetzen ist ein fortlaufender Prozess, den wir gemeinsam mit allen
+Beschäftigten aktiv gestalten.
+
+Wir laden Sie ein, uns auf diesem Weg zu begleiten und gemeinsam mit uns einen nachhaltigen Beitrag
+für eine umweltfreundlichere digitale Zukunft zu leisten.
+
+
+Ihre
+Geschäftsführung
+Hetzner Online GmbH
+
+
+
+
+                                                                                                      3
+                                                            Umwelterklärung 2025 - Hetzner Online GmbH
+
+2   Firmenportrait und Beschreibung der Standorte
+
+Allgemeine Unternehmensbeschreibung
+
+Die Hetzner Online GmbH ist ein deutsches IT-Unternehmen, das sich seit seiner Gründung 1997 als
+einer der größten und zuverlässigsten Internet Service Provider in Europa etabliert hat. Mit mehreren
+hunderttausend Servern und modernen, energieeffizienten Datacenter-Parks in Nürnberg, Falkenstein
+und Helsinki, sowie Standorten in Singapur und den USA, bietet Hetzner dedizierte Serverlösungen,
+Cloud-Produkte, Webhosting und Colocation-Services. Mit kompetitiven Preisen und einem
+professionellen Kundensupport ist Hetzner der ideale Hosting-Partner für Unternehmen und
+Internetprojekte jeder Größe. Dank der starken Marktpräsenz und dem ständigen Innovationsdrang hat
+Hetzner nicht nur in Europa, sondern auch international eine führende Rolle übernommen.
+
+Unternehmensphilosophie und Leitbild
+
+Im Zentrum der Unternehmensphilosophie von Hetzner stehen Effizienz, Nachhaltigkeit und soziale
+Verantwortung. Diese Werte bestimmen jede unternehmerische Entscheidung und Handlung, von der
+strategischen Planung über den Betrieb der Rechenzentren bis hin zur täglichen Betreuung der Kunden.
+
+Hetzner verfolgt die klare Vision, IT-Ressourcen weltweit für alle Menschen zugänglich und
+erschwinglich zu machen, ohne dabei Kompromisse bei Qualität, Sicherheit oder Umweltverträglichkeit
+einzugehen. Ziel ist es, leistungsfähige digitale Infrastruktur so bereitzustellen, dass sie sowohl
+wirtschaftlich als auch ökologisch sinnvoll genutzt werden kann.
+
+Die Mission des Unternehmens ist es, mit Leidenschaft für Informationstechnologie und einem
+ausgeprägten Sinn für pragmatische, einfache Lösungen ein verlässlicher Partner für seine Kund*innen
+zu sein. Dabei setzt Hetzner auf selbst entwickelte Hightech-Produkte, eine hochverfügbare
+Rechenzentrumsinfrastruktur und eine faire sowie transparente Preisgestaltung und leistet so einen
+aktiven Beitrag zu einer nachhaltigen Digitalisierung.
+
+Nachhaltigkeit und ökologische Verantwortung
+
+Hetzner erkennt seine Verantwortung im Bereich der ökologischen Nachhaltigkeit und nutzt konsequent
+ressourcenschonende Technologien. So wird beispielsweise an allen deutschen Standorten 100 %
+Ökostrom verwendet. Das Unternehmen setzt auf energieeffiziente Kühltechnologien, nutzt Abwärme
+zur Gebäudebeheizung, betreibt eine eigene Serverproduktion mit Recyclingkreisläufen und
+berücksichtigt ökologische Risiken bereits bei der Standortwahl. Die Standorte sind nach DIN ISO/IEC
+27001 zertifiziert.
+
+Produkte und Dienstleistungen
+
+Hetzner bietet ein breit gefächertes und zugleich hochspezialisiertes Produkt- und
+Dienstleistungsportfolio im Bereich der Internet-Infrastruktur. Das Unternehmen richtet sich
+gleichermaßen an private Nutzer*innen, Unternehmen, Agenturen, Systemhäuser sowie internationale
+IT-Dienstleister. Ein gemeinsames Merkmal aller Produkte ist ein hoher Grad an technischer
+Automatisierung, ein attraktives Preis-Leistungs-Verhältnis und die einfache Verwaltung über intuitive
+Benutzeroberflächen und leistungsstarke Schnittstellen.
+
+
+
+
+                                                                                                    4
+                                                            Umwelterklärung 2025 - Hetzner Online GmbH
+
+1. Dedicated Server
+
+Hetzner bietet leistungsstarke Dedicated Server an, bei denen Kund*innen die volle Kontrolle über die
+physische Hardware erhalten. Jeder Server ist ausschließlich einer Kundin oder einem Kunden
+zugewiesen und kann individuell konfiguriert werden. Die Server eignen sich für anspruchsvolle
+Anwendungen wie Datenbanken, Virtualisierung, KI-Workloads oder umfangreiches Webhosting.
+
+Über die Hetzner Serverbörse werden gebrauchte Dedicated Server angeboten, die nicht mehr zur
+aktuellen Produktlinie gehören. Auf dieser Weise werden Ressourcen geschont und der Lebenszyklus
+funktionsfähiger Hardware nachhaltig verlängert.
+
+2. Managed Server
+
+Alternativ zu den Dedicated Servern bietet das Unternehmen auch Managed Server an. Dabei
+übernimmt Hetzner die Einrichtung, Wartung und Monitoring der Server. Diese Lösung eignet sich
+besonders für Kund*innen, die sich nicht selbst um den technischen Betrieb kümmern möchten, aber
+dennoch von dedizierter Leistung profitieren wollen.
+
+3. Cloud
+
+Mit der Hetzner Cloud bietet das Unternehmen eine flexible und leistungsstarke Cloud-Infrastruktur, die
+sich besonders für skalierbare Anwendungen eignet. Virtuelle Server (Cloud Instances) werden in
+wenigen Sekunden bereitgestellt und lassen sich individuell anpassen. Zusätzlich stehen zahlreiche
+Features wie Snapshots, Floating IPs, Private Networks, Load Balancer, Backups und Block Storage
+zur Verfügung.
+
+4. Storage
+
+Neben den Storage-Features der Cloud bietet Hetzner zusätzliche Speicherlösungen für verschiedenste
+Einsatzzwecke an. Storage Boxes sind eine flexible Speicherlösung, die sich über Protokolle wie SFTP,
+rsync oder WebDAV anbinden lässt. Sie eignen sich für Backups, Archivierung oder als zentrales
+Datenlaufwerk. Storage Share ermöglicht die einfache Verwaltung, Synchronisierung und Freigabe von
+Dateien. Mit dem Hetzner Object Storage bietet das Unternehmen eine hochverfügbare und skalierbare
+Lösung zur Speicherung unstrukturierter Daten. Der Dienst eignet sich besonders für die Ablage großer
+Datenmengen, wie z.B. Medieninhalte oder für Big Data-Analysen.
+
+5. Webhosting, Domains und SSL-Zertifikate
+
+Webhosting bzw. Shared Hosting ist eine Hosting-Variante, bei der mehrere Websites auf einem
+gemeinsamen physischen Server betrieben werden. Dabei teilen sich Kund*innen die vorhandenen
+Ressourcen wie CPU, RAM und Festplattenspeicher. Diese Lösung ist kostengünstig und besonders
+für kleine bis mittelgroße Websites, Blogs oder Unternehmensseiten geeignet, die keine dedizierten
+Ressourcen benötigen. Weitere Services wie Domains und SSL-Zertifikate runden das Angebot ab.
+
+6. Colocation
+
+Hetzner Colocation ermöglicht es Kund*innen, eigene Server-Hardware in den Rechenzentren
+unterzubringen. Sie profitieren von einer zuverlässigen Infrastruktur mit redundanter Stromversorgung,
+leistungsfähiger   Netzwerkanbindung         sowie    umfassenden        Sicherheitsmaßnahmen      wie
+Zugangskontrollen, Videoüberwachung und Brandmeldesystemen.
+
+
+
+
+                                                                                                     5
+                                                          Umwelterklärung 2025 - Hetzner Online GmbH
+
+
+
+
+7. Verwaltungs- und Automatisierungstools
+
+Zur Verwaltung der Produkte stehen verschiedene, eigens entwickelte Tools zur Verfügung:
+
+   •   Hetzner Robot (für dedizierte Server)
+   •   Hetzner Console (für Cloud Server und Speicherlösungen)
+   •   KonsoleH (für Webhosting und Domains)
+
+Diese Softwarelösungen werden in den eigenen Entwicklungsabteilungen kontinuierlich
+weiterentwickelt. Sie ermöglichen eine sichere, skalierbare und weitgehend automatisierte Steuerung
+aller gebuchten Dienste.
+
+
+
+
+                                                                                                  6
+                                                          Umwelterklärung 2025 - Hetzner Online GmbH
+
+3   Standorte und Geltungsbereich des Umweltmanagementsystems (UMS)
+
+
+Das Umweltmanagementsystem (UMS) der Hetzner Online GmbH umfasst folgende deutsche
+Standorte:
+
+
+Gunzenhausen Verwaltung
+    •   Adresse: Industriestraße 25, 91710 Gunzenhausen
+    •   Einzug: 2014
+    •   Tätigkeit: Zentrale Verwaltung, Kundensupport und Softwareentwicklung
+    •   Größe: 5.140 m², 147 Mitarbeitende
+
+    •   Gebiet: Gewerbegebiet, angrenzend an Gewerbegebiet & Wald
+    •   Umwelt: Keine Altlasten, keine angrenzenden Schutzgebiete
+
+
+
+
+                                                                                                  7
+                                                        Umwelterklärung 2025 - Hetzner Online GmbH
+
+Gunzenhausen Produktion
+
+  •   Adresse: Spitalstraße 7–9, 91710 Gunzenhausen
+
+  •   Einzug: 2025
+  •   Tätigkeit: Serverproduktion für die eigenen Rechenzentren
+  •   Größe: 12.920 m², 16 Mitarbeitende
+
+  •   Gebiet: Eingeschränktes Gewerbegebiet, angrenzend an Wohn- und Gewerbeflächen
+  •   Umwelt: Keine Altlasten, keine angrenzenden Schutzgebiete
+
+
+
+
+                                                                                                8
+                                                          Umwelterklärung 2025 - Hetzner Online GmbH
+
+Rechenzentrum Falkenstein
+
+   •   Adresse: Am Datacenter-Park 1, 08223 Falkenstein
+
+   •   Eröffnung 1. Datacenter (DC): 2009
+   •   Tätigkeit: Rechenzentrumsbetrieb, Serverproduktion & Rackproduktion für die eigenen
+       Rechenzentren, Softwareentwicklung, Lagerlogistik
+   •   Infrastruktur: 22 aktive DCs, direkte freie Kühlung, PUE < 1,2, Dieselnotstrom & USV
+   •   Größe: 125.861 m², 192 Mitarbeitende
+   •   Gebiet: Gewerbegebiet, angrenzend an landwirtschaftliche Nutzflächen
+
+   •   Umwelt: Keine Altlasten, keine angrenzenden Schutzgebiete
+
+
+
+
+                                                                                                  9
+                                                            Umwelterklärung 2025 - Hetzner Online GmbH
+
+Rechenzentrum Nürnberg
+
+    •   Adresse: Sigmundstraße 135, 90431 Nürnberg
+
+    •   Eröffnung 1. Datacenter (DC): 2012
+    •   Tätigkeit: Rechenzentrumsbetrieb, Kundensupport
+    •   Infrastruktur: 8 aktive DCs, direkte freie Kühlung, PUE < 1,2, Dieselnotstrom & USV
+
+    •   Größe: 41.351 m², 60 Mitarbeitende
+    •   Gebiet: Mischgebiet (Wohn/Gewerbe), angrenzend an Wohn- und Industriegebiet
+
+    •   Umwelt: ehemaliges Industrieareal, Altlasten wurden beim Grundstückserwerb fachgerecht
+        entsorgt, keine angrenzenden Schutzgebiete
+
+
+
+
+Die Hetzner Online GmbH ist eine eigenständige juristische Person mit Hauptsitz in Gunzenhausen,
+betreibt jedoch mehrere Betriebsstandorte mit jeweils spezifischen betrieblichen Aufgabenbereichen.
+Der EMAS-Scope der Hetzner Online GmbH umfasst sämtliche deutschen Standorte – einschließlich
+Verwaltung, Rechenzentrumsbetrieb, Softwareentwicklungsabteilungen für interne Anwendungen,
+Serverproduktion sowie Lager- und Logistikflächen. Internationale Cloud-Standorte und die Außenstelle
+Auerbach sind nicht Bestandteil des Geltungsbereichs des Umweltmanagementsystems.
+Am Standort Gunzenhausen, dem Hauptsitz des Unternehmens, befinden sich neben der
+Geschäftsführung auch die zentrale Verwaltung, IT- und Softwareentwicklung sowie eine der beiden
+Serverproduktionen. Die dort ansässigen Abteilungen sind maßgeblich an der strategischen
+Entwicklung des Umweltmanagementsystems beteiligt.
+Die Rechenzentren in Falkenstein/Vogtland und Nürnberg werden jeweils von technischen
+Standortleitungen betreut, die für die Betriebsführung, Wartung, Sicherheitsmaßnahmen sowie den
+energieeffizienten Betrieb der Infrastruktur verantwortlich sind. In Falkenstein befindet sich darüber
+hinaus die zweite Serverproduktionslinie mit großem Lagerbereich sowie Montage- und
+Demontageeinheiten.
+
+
+                                                                                                   10
+                                                            Umwelterklärung 2025 - Hetzner Online GmbH
+
+4   Umweltpolitik
+
+1. Kontinuierliche Verbesserung und Maximierung der Energieeffizienz
+Das Streben nach kontinuierlicher Verbesserung interner Abläufe ist in der Unternehmens-DNA von
+Hetzner verankert. Durch die langjährige Erfahrung in der Planung, dem Bau und dem Betrieb von
+Rechenzentren konnte Hetzner die Effizienz des Rechenzentrumsbetriebs laufend steigern. Da Hetzner
+alle drei Bereiche abdeckt, kann das Unternehmen aus jeder Phase lernen und dieses Wissen gezielt
+für Verbesserungen einsetzen.
+
+Im Rahmen des integrierten Managementsystems verfolgt Hetzner das Ziel, kontinuierliche
+Verbesserungen zu erzielen – sowohl in technischen und operativen Prozessen als auch in den
+Strukturen und Methoden des Managementsystems selbst. Diese systematische Weiterentwicklung
+ermöglicht es Hetzner, organisatorische Abläufe noch effektiver zu gestalten, Risiken frühzeitig zu
+erkennen und regulatorische sowie normative Anforderungen nachhaltig zu erfüllen.
+
+Hetzner setzt sich zum Ziel, auch in Zukunft gegenüber Kund*innen, Partnern, Mitmenschen und
+zukünftigen Generationen die Energieeffizienz der Rechenzentren kontinuierlich zu verbessern. Dies
+umfasst den Einsatz energieeffizienter Hardware sowie die Optimierung der Nicht-IT-Infrastruktur. So
+werden Ressourcen geschont und die Umweltbelastung minimiert.
+
+2. Reduktion von CO₂-Emissionen
+Ziel ist es, die CO₂-Emissionen entlang der gesamten Wertschöpfungskette zu reduzieren. Dies umfasst
+direkte Emissionen aus dem Betrieb der Rechenzentren sowie indirekte Emissionen durch die
+Beschaffung von Gütern und Dienstleistungen. Bei der Beschaffung von Servern, Roh- und Hilfsstoffen
+sowie im Betrieb legt Hetzner – sofern technisch möglich und wirtschaftlich vertretbar – Wert auf
+ökologische Kriterien.
+
+3. Ausbau erneuerbarer Energien
+Das Ziel von Hetzner ist es, auch weiterhin den Strombedarf vollständig durch erneuerbare Energien zu
+decken. Hetzner möchte über die bisherige Versorgung mit Ökostrom durch Herkunftsnachweise
+hinausgehen und den Ausbau erneuerbarer Energien lokal fördern. Dafür nutzt Hetzner die Dachflächen
+der Rechenzentren, um Photovoltaikanlagen zu installieren. So kann ein Teil des Strombedarfs lokal
+selbst produziert werden.
+
+4. Abfallvermeidung und Recycling
+Hetzner fördert die Kreislaufwirtschaft im Unternehmen, indem Ressourcen effizient eingesetzt, Abfälle
+vermieden und verantwortungsvoll entsorgt werden. Elektronische Geräte und Hardware werden am
+Ende ihres Lebenszyklus nach strengen Umweltkriterien recycelt oder wiederverwendet. Außerdem
+reduziert Hetzner den Einsatz von Einwegmaterialien und nutzt umweltfreundliche Alternativen,
+insbesondere in der Produktion und Logistik.
+
+5. Förderung von Innovationen
+Hetzner unterstützt die Entwicklung und Implementierung innovativer Technologien, die zur
+Reduzierung der Umweltauswirkungen der Rechenzentren beitragen. Dazu gehören neben dem
+Monitoring bestehender Prozesse und Systeme die kontinuierliche Forschung und Entwicklung von
+Prototypen. Hetzner möchte die Zusammenarbeit mit Partnern ausbauen, um neue Ansätze zur
+Nachhaltigkeit zu entwickeln. Insbesondere strebt Hetzner ein umfassendes Konzept zur Nutzung der
+Rechenzentrumsabwärme an.
+
+6. Transparenz und offene Kommunikation
+Hetzner ist sich seiner Verantwortung für Nachhaltigkeit bewusst. Als einer der größten
+Rechenzentrumsbetreiber in Europa möchte Hetzner seine Vorreiterrolle im Umweltschutz wahren und
+Umweltziele, -maßnahmen sowie -fortschritte regelmäßig und transparent an alle interessierten
+Parteien kommunizieren. Umweltschutz wird als fortlaufender Prozess betrachtet, weshalb Hetzner sich
+
+
+                                                                                                   11
+                                                             Umwelterklärung 2025 - Hetzner Online GmbH
+
+verpflichtet, die Umweltleitlinien regelmäßig zu überprüfen und anzupassen, um neue
+Herausforderungen und Chancen in der Umweltpolitik und -technologie sowie die Erwartungen und
+Bedürfnisse interessierter Parteien zu berücksichtigen. Selbstverständlich verpflichtet sich Hetzner, bei
+der Verfolgung der Ziele in den Bereichen Umwelt, Sicherheit und Gesundheit alle einschlägigen
+Gesetze, Normen und Vorschriften einzuhalten.
+
+
+
+
+                                                                                                      12
+                                                          Umwelterklärung 2025 - Hetzner Online GmbH
+
+5   Das Umweltmanagementsystem
+
+Hetzner betreibt ein umfassendes Umweltmanagementsystem (UMS), das nach den Standards der
+EMAS-Verordnung und der internationalen Norm ISO 14001 aufgebaut ist. Ziel des zertifizierten
+Systems ist es, durch systematische Analysen der Umweltauswirkungen sowie externe Prüfungen
+kontinuierlich Verbesserungspotenziale zu identifizieren. Das zentrale Steuerungselement bildet der
+sogenannte PDCA-Regelkreis (Plan-Do-Check-Act), durch den sämtliche Umweltmaßnahmen geplant,
+umgesetzt, überprüft und bei Bedarf angepasst werden.
+
+
+
+
+Wesentliche       Bestandteile    dieses   Systems    sind interne  Audits,     die   von     der
+Umweltmanagementbeauftragten durchgeführt werden – bei Bedarf unter Einbeziehung externer
+Berater – sowie regelmäßige Validierungen durch unabhängige Umweltgutachter. Diese bestätigen die
+Wirksamkeit des Managementsystems und stärken das Vertrauen von Kund*innen, Partnern und
+Öffentlichkeit in die Umweltstrategie des Unternehmens.
+Die Einführung des Umweltmanagementsystems wurde standortübergreifend für Gunzenhausen,
+Nürnberg und Falkenstein/Vogtland umgesetzt und zentral durch die Umweltbeauftragte am Hauptsitz
+koordiniert. Gemeinsam mit einem internen Projektteam, technischen Verantwortlichen und einer
+externen Beraterin wurde eine einheitliche Systematik zur Erhebung, Bewertung und Dokumentation
+von Umweltaspekten entwickelt. Diese berücksichtigt insbesondere die Anforderungen eines
+hochautomatisierten Rechenzentrumsbetriebs, der Serverproduktion sowie der IT-Logistik. Die
+entwickelten Analyse- und Bewertungsinstrumente bilden die Grundlage für die Erweiterung des
+Systems auf weitere Standorte. Sämtliche relevanten Prozesse sind in einem zentralen digitalen
+Umwelthandbuch dokumentiert, das jährlich auf Aktualität und Wirksamkeit geprüft wird.
+
+
+
+
+                                                                                                 13
+                                                          Umwelterklärung 2025 - Hetzner Online GmbH
+
+Das Umweltteam von Hetzner erfasst regelmäßig alle umweltrelevanten Auswirkungen und
+Ressourcenverbräuche an den Standorten. Auf Basis dieser Daten werden realisierbare und praxisnahe
+Umweltziele sowie konkrete Maßnahmen formuliert. Im Fokus steht dabei ein nachhaltiger und
+effizienter Einsatz von Rohstoffen, Energie und natürlichen Ressourcen, um die betrieblichen
+Umweltauswirkungen dauerhaft zu minimieren. Alle Maßnahmen und Ergebnisse werden dokumentiert,
+bewertet und auf ihre Wirksamkeit überprüft, sodass eine kontinuierliche Weiterentwicklung und
+Zielverfolgung gewährleistet.
+Hetzner legt dabei Wert auf eine transparente externe Kommunikation. Über die Unternehmenswebsite
+unter der Rubrik „Nachhaltigkeit“ informiert das Unternehmen umfassend über sein
+Umweltengagement, eingesetzte Technologien, Energieversorgung und gesetzte Umweltziele. Auch
+die EMAS-Umwelterklärung sowie weitere relevante Dokumente sind dort öffentlich zugänglich.
+Anfragen oder Beschwerden – etwa von Kund*innen, Nachbarn oder Behörden – werden über die 1st-
+Level-Supportabteilung aufgenommen, dokumentiert und zur Bearbeitung weitergeleitet. Offenheit,
+Dialogbereitschaft und sachliche Transparenz stehen im Mittelpunkt der Umweltkommunikation.
+Das Umweltmanagementsystem wird von einer zentralen Umweltmanagementbeauftragten koordiniert.
+Ihr obliegt die operative Umsetzung der EMAS-Anforderungen sowie die interne Kommunikation und
+Koordination umweltrelevanter Themen an den Standorten.
+Das Umweltteam bei Hetzner setzt sich aus der Umweltbeauftragten, einem Geschäftsführer sowie
+Vertretern aus Technik, Infrastrukturbereichen und Beschaffung zusammen. Dieses interdisziplinäre
+Team trifft sich mindestens zweimal jährlich, um Umweltziele fortzuschreiben, Umweltkennzahlen zu
+überwachen und rechtliche Entwicklungen zu bewerten. Dabei wird die Umweltleistung nicht nur im
+Betrieb, sondern auch entlang des gesamten Lebenszyklus der Produkte und Dienstleistungen
+betrachtet.
+Ein weiterer wichtiger Bestandteil des UMS ist die aktive Einbindung der Mitarbeitenden. Alle
+Beschäftigten nehmen jährlich an Sicherheits- und Umweltschulungen teil. Diese vermitteln nicht nur
+rechtliche Grundlagen und praktische Anforderungen – etwa zum Umgang mit Gefahrstoffen, zur
+Abfalltrennung oder zur Energieeinsparung – sondern bieten auch Raum für Austausch und
+Verbesserungsvorschläge. Letztere werden digital erfasst, ausgewertet und an das Umweltteam
+weitergeleitet. Zusätzlich stehen interne Informationskanäle wie das zentrale Wiki oder der
+Mitarbeitenden-Newsletter „Insight“ zur Verfügung. Umweltaspekte sind zudem in technische
+Abteilungen und Entwicklungsteams integriert. Besonders an den Rechenzentrums- und
+Produktionsstandorten fließen Umweltüberlegungen aktiv in den Arbeitsalltag ein, etwa durch
+Maßnahmen zur Ressourceneffizienz oder technologische Innovationen.
+
+
+Rechtskonformität im Umweltmanagementsystem
+Die Einhaltung aller umweltrechtlichen Vorgaben ist ein wesentlicher Bestandteil des
+Umweltmanagementsystems von Hetzner. Der zentrale Umweltbeauftragte verantwortet die
+Überwachung der relevanten Pflichten in enger Abstimmung mit den Fachabteilungen und technischen
+Verantwortlichen an den Standorten.
+Hetzner führt ein digitales Umweltrechtsregister, das alle einschlägigen Gesetze, Verordnungen,
+Genehmigungen und internen Auflagen umfasst. Diese sind mit betrieblichen Prozessen und
+Zuständigkeiten verknüpft, sodass rechtliche Änderungen zeitnah erkannt und umgesetzt werden
+können. Neue gesetzliche Anforderungen werden über Fachinformationen, externe Rechtsberatung und
+branchenspezifische Quellen verfolgt und systematisch im System abgebildet.
+Neben dem Arbeitsschutzrecht gehören insbesondere das Energierecht – einschließlich des
+Energieeffizienzgesetzes –, die F-Gase-Verordnung, die Gefahrstoffverordnung, die Verordnung über
+Anlagen zum Umgang mit wassergefährdenden Stoffen (AwSV), die Gewerbeabfallverordnung sowie
+Regelungen des Immissions- und Klimaschutzes zu den für Hetzner maßgeblichen Rechtsbereichen.
+Hetzner betreibt aktuell 441 Kälteanlagen in seinen Rechenzentren und verantwortet die Wartungs- und
+Dichtheitsprüfungen mit eigenem Fachpersonal. An den Rechenzentrumsstandorten werden im
+
+                                                                                                 14
+                                                            Umwelterklärung 2025 - Hetzner Online GmbH
+
+Rahmen der AwSV insgesamt 15 unterirdische Dieseltanks der Kategorie C für die Notstromversorgung
+mit einem Lagervolumen von 960m³ vorgehalten, die regelmäßig durch einen externen
+Sachverständigen geprüft werden. Zusätzlich unterliegen 25 Notstromaggregate und 27 Wärmepumpen
+in den Rechenzentren, 2 Gasthermen sowie eine Sprinkleranlage am Produktionsstandort in
+Gunzenhausen einer regelmäßigen Prüfung.
+Ergänzend spielen auch baurechtliche Anforderungen, insbesondere im Rahmen von Bau- und
+Betriebsgenehmigungsverfahren, eine zentrale Rolle für die rechtssichere Umsetzung technischer
+Infrastrukturmaßnahmen.
+Die Umsetzung dieser Anforderungen wird durch interne und externe Audits, Standortbegehungen,
+regelmäßige Prüfungen technischer Betriebsmittel sowie durch Überwachung sicherheits- und
+genehmigungspflichtiger Anlagen sichergestellt. Unterstützt wird dies durch ein digitales Erinnerungs-
+und Fristenmanagement, das Verantwortliche automatisiert an anstehende Prüf- und
+Umsetzungstermine erinnert.
+Neue Bescheide, Auflagen oder Prüfberichte werden direkt in das System übernommen, mit
+Maßnahmen, Terminen und Zuständigkeiten hinterlegt und in die betriebliche Praxis integriert. Die
+Ergebnisse dieser Überprüfungen werden dokumentiert und im jährlichen Legal-Compliance-Bericht
+bewertet, um die Einhaltung aller umweltrelevanten Pflichten nachvollziehbar und rechtssicher zu
+belegen.
+
+
+
+
+                                                                                                   15
+                                                            Umwelterklärung 2025 - Hetzner Online GmbH
+
+6     Umweltaspekte
+
+Die systematische Erfassung und Bewertung der Umweltaspekte ist ein zentrales Element des
+Umweltmanagementsystems bei Hetzner. Die Ermittlung der Umweltaspekte erfolgt systematisch für
+alle relevanten Bereiche und Standorte, wie z. B. Rechenzentrumsbetrieb oder Eigenentwicklung. Dabei
+werden wesentliche Umweltaspekte wie Stromverbrauch, Kältemittelverluste oder potenzielle
+Schadstoffaustritte identifiziert und hinsichtlich ihrer Auswirkungen, Lebenszyklusphase sowie Risiken
+und Chancen bewertet.
+
+Die Bewertung erfolgt nach festen Kriterien: quantitative Relevanz, Entwicklungstendenz,
+Gefährdungspotenzial und Steuerbarkeit. Ergänzend werden Kennzahlen wie Stromverbrauch, PUE-
+Wert oder Kältemittelmengen erhoben. Auf Basis der Ergebnisse werden gezielt Maßnahmen
+abgeleitet, etwa zur Energieeinsparung oder zum Einsatz umweltfreundlicher Technologien. Dabei
+fließen gesetzliche Anforderungen und notwendige Schulungen mit ein. Die Methodik ist in das
+Umweltmanagementsystem eingebettet und unterstützt den kontinuierlichen Verbesserungsprozess.
+
+
+6.1    Direkte Umweltaspekte
+
+
+Direkte Umweltaspekte entstehen unmittelbar durch betriebliche Tätigkeiten, wie z. B. Stromverbrauch,
+Abfallaufkommen oder Kühlung sowie Produktion und Dienstleistungen der Organisation, die der
+direkten betrieblichen Kontrolle unterliegen. Diese umfassen bei Hetzner unter anderem:
+
+
+
+
+                                                                                                   16
+                                                      Umwelterklärung 2025 - Hetzner Online GmbH
+
+6.2   Indirekte Umweltaspekte
+
+
+Indirekte Umweltaspekte ergeben sich aus vor- oder nachgelagerten Prozessen – etwa durch das
+Verhalten von Kund*innen, Lieferanten oder die Wahl von Transportmitteln. Im Jahr 2024 wurden
+folgende indirekte Umweltaspekte identifiziert:
+
+
+
+
+                                                                                             17
+                                                            Umwelterklärung 2025 - Hetzner Online GmbH
+
+6.3     Beschreibung der bedeutenden Umweltaspekte
+
+
+Im Rahmen der Auswertung der zentralen Umweltaspekte bei Hetzner wurden folgende Erkenntnisse
+gewonnen.
+
+6.3.1    Energie
+
+Bereits seit über 15 Jahren betreibt Hetzner seine Rechenzentren zu 100 % mit Strom aus
+erneuerbaren Energien. Im Jahr 2024 wurden alle Rechenzentrumsstandorte mit einem
+Stromverbrauch von 235 GWh vollständig mit grünem Strom versorgt. Bezogen auf den
+Gesamtstromverbrauch des Unternehmens lag der Anteil erneuerbarer Energien bei über 99,5 %, wobei
+lediglich 1,8 GWh außerhalb des RZ-Betriebs auf konventionelle Stromanteile entfielen.
+Ein zentraler Leistungsindikator für die Energieeffizienz ist der PUE-Wert (Power Usage Effectiveness).
+Hetzner erreicht mit einem Wert von 1,14 ein außergewöhnlich niedriges Niveau im Branchenvergleich.
+Möglich wird dies durch eine energieoptimierte Infrastruktur, luftgestützte Kühlung ohne Wasserbedarf,
+eine strikt getrennte Erfassung von IT- und Gebäudeverbrauch sowie durch kontinuierliche technische
+Weiterentwicklung.
+Zudem trägt die sehr hohe Rechenzentrums-Auslastung von über 92 % wesentlich zur Effizienz bei. Die
+vorhandene Infrastruktur wird optimal genutzt und der spezifische Energiebedarf pro Serverplatz
+deutlich reduziert. Mit einem PUE von 1,14, dem Einsatz von 100 % grünem Strom in den
+Rechenzentren und einem konsequent auf Effizienz ausgelegten Betriebsmodell leistet Hetzner einen
+messbaren Beitrag zur Ressourcenschonung und zu einem klimafreundlichen IT-Betrieb.
+
+6.3.2    Wasser/Abwasser
+
+Hetzner setzt bei der Kühlung seiner Rechenzentren konsequent auf luftgestützte Technik – und
+verzichtet vollständig auf den Einsatz wasserbasierter Systeme. Durch den flächendeckenden Einsatz
+direkter freier Kühlung erreicht Hetzner einen Water Usage Effectiveness (WUE) von 0. Es kommen
+weder Verdunstungskühler noch Rückkühlwerke mit Wasser zum Einsatz, wodurch kein zusätzliches
+Wasser für den IT-Betrieb benötigt wird.
+Im Gegensatz zu vielen anderen Rechenzentrumsbetreibern, die wasserintensive Kühlsysteme
+einsetzen, reduziert Hetzner den wasserbezogenen Umwelteinfluss deutlich. Besonders an Standorten
+mit zunehmender Wasserknappheit ist dies ein entscheidender Vorteil.
+Der geringe verbleibende Wasserverbrauch bei Hetzner entfällt nahezu ausschließlich auf allgemeine
+Tätigkeiten wie die Nutzung sanitärer Einrichtungen, Reinigung, Gartenbewässerung und – in geringem
+Umfang – auf Bauprozesse bei der Errichtung neuer Rechenzentren. Letzterer wird bei Hetzner
+transparent in der Umweltbilanz ausgewiesen, obwohl er bei vielen Wettbewerbern, die mit externen
+Generalunternehmern arbeiten, häufig nicht berücksichtigt wird.
+Durch den bewussten Verzicht auf wasserintensive Technologien leistet Hetzner einen aktiven Beitrag
+zum Schutz der Ressource Wasser – ohne die Leistungsfähigkeit oder Verfügbarkeit seiner IT-
+Infrastruktur zu beeinträchtigen.
+
+6.3.3    Abfall
+
+Hetzner verfolgt eine konsequent ressourcenschonende Abfallstrategie mit dem Ziel, Abfälle
+systematisch zu vermeiden, wiederzuverwenden und sortenrein zu erfassen. Ein wesentlicher
+Bestandteil dieses Ansatzes ist die Verlängerung der Nutzungsdauer von Hardware. Server, Switches
+und andere IT-Komponenten werden bevorzugt repariert und intern weiterverwendet, bevor eine
+Entsorgung überhaupt in Betracht gezogen wird. Bei der Stilllegung von Altservern werden
+funktionsfähige Bauteile gezielt ausgebaut und für den Einsatz in anderen Systemen aufbereitet.
+
+
+
+
+                                                                                                    18
+                                                             Umwelterklärung 2025 - Hetzner Online GmbH
+
+Auch in der Logistik setzt Hetzner auf abfallvermeidende Prozesse. Transportvorgänge innerhalb der
+Rechenzentren sowie zwischen Standorten erfolgen nahezu ausschließlich in wiederverwendbaren
+Mehrwegboxen. Einmalverpackungen oder Einwegtransportmaterialien werden bewusst vermieden.
+Die wenigen verbleibenden Abfallfraktionen werden standortbezogen getrennt gesammelt und weisen
+eine hohe Sortenreinheit auf – insbesondere bei Papier, Kunststoffen, Metallteilen und Elektronikschrott.
+Gefahrstoffe werden nur in sehr geringen Mengen eingesetzt und bei Anfall vorschriftsgemäß getrennt
+erfasst, gelagert und entsorgt.
+Insgesamt zeigt sich, dass Hetzner durch die Verlängerung der Hardwarelebensdauer, konsequente
+Wiederverwendung und optimierte interne Prozesse das Abfallaufkommen deutlich reduzieren und die
+ökologische Qualität der verbleibenden Stoffströme verbessern kann.
+
+6.3.4   Materialeinsatz
+
+Hetzner setzt bei der Entwicklung und dem Betrieb seiner Rechenzentren auf einen konsequent
+ressourcenschonenden und funktional ausgerichteten Ansatz – sowohl bei der Hardware als auch beim
+Bau der Infrastruktur.
+Ein wesentlicher Schwerpunkt liegt auf der Eigenentwicklung von Serversystemen. Mainboards werden
+gezielt so gestaltet, dass sie nur die technisch notwendigen Komponenten enthalten. Auch bei der
+Kühlung kommen eigens entwickelte Luftkanäle zum Einsatz, die eine effiziente Luftführung
+ermöglichen – ohne zusätzlichen Materialaufwand durch aufwendige Kühleinheiten. Auf dekorative
+Elemente wie lackierte Gehäuse wird bewusst verzichtet.
+Darüber hinaus werden funktionsfähige Komponenten wie Netzteile, Gehäuse oder Verbindungskabel
+bei der Dekommissionierung von Servern, Switches und anderen Geräten konsequent zur
+Wiederverwendung aufbereitet. Dies verlängert die Lebensdauer der verbauten Materialien und
+reduziert das Abfallaufkommen.
+Auch beim Rechenzentrumsbau folgt Hetzner einem ressourcenschonenden Prinzip: Die Gebäude
+entstehen in modularer Bauweise mit funktionaler Architektur – reduziert auf das technisch Notwendige.
+Dadurch lassen sich Bauzeiten verkürzen, Materialien einsparen und zukünftige Erweiterungen effizient
+umsetzen.
+Alle technischen Anlagen wie elektrische Verteilungen, Klimatechnik oder Sicherheitssysteme werden
+so installiert, dass Wartung, Reparatur und ein späterer Austausch jederzeit problemlos möglich sind.
+Durch klare Zugänglichkeit, modulare Baugruppen und einfache Demontagemöglichkeiten lässt sich die
+Nutzungsdauer der Infrastruktur verlängern und unnötiger Rückbau vermeiden.
+Materialeffizienz bei Hetzner beginnt bereits in der Konzeption und setzt sich konsequent in der
+Hardware, der Wiederverwendung und dem Bau fort.
+
+6.3.5   Flächenverbrauch in Bezug auf die biologische Vielfalt
+
+Die Gesamtfläche aller Rechenzentrumsstandorte von Hetzner beträgt derzeit rund 185.000 m², wovon
+etwa 72 % versiegelt sind. Aufgrund der technischen Nutzung und sicherheitsrelevanten Anforderungen
+bestehen innerhalb der Betriebszonen nur eingeschränkte Möglichkeiten zur naturnahen
+Flächengestaltung.
+
+Trotzdem legt Hetzner großen Wert auf den Schutz der biologischen Vielfalt im Rahmen der Pflege
+seiner Standorte. Die Grünstreifen außerhalb der Einzäunungen werden gezielt extensiv bewirtschaftet
+und höchstens einmal jährlich gemäht, um wertvolle Rückzugsräume für Insekten und Kleintiere zu
+schaffen. Dabei wird vollständig auf den Einsatz von Pflanzenschutzmitteln verzichtet.
+
+
+
+
+                                                                                                      19
+                                                             Umwelterklärung 2025 - Hetzner Online GmbH
+
+6.3.6      Emissionen
+
+Trotz des anhaltenden Wachstums im Bereich Rechenzentrums- und Cloudkapazitäten bleiben die
+Emissionen bei Hetzner auf sehr niedrigem Niveau. Die direkten und indirekten CO₂-Emissionen (Scope
+1 und 2) beliefen sich im Jahr 2024 auf insgesamt 272,5 Tonnen CO₂-Äquivalente. Eine moderate
+Zunahme gegenüber dem Vorjahr ist auf die hohe Auslastung und den weiteren Ausbau der Infrastruktur
+zurückzuführen.
+Ein wesentlicher Beitrag zur Emissionsvermeidung ist der Verzicht auf wasser- oder chemiebasierte
+Kühltechnik: Hetzner betreibt seine Rechenzentren vollständig ohne den Einsatz von Kältemitteln.
+Entsprechend wurden auch 2024 keine Kältemittelverluste verzeichnet.
+Der spezifische CO₂-Fußabdruck je Kilowattstunde IT-Verbrauch betrug lediglich 0,0013 kg CO₂-e – ein
+sehr niedriger Wert, der den positiven Effekt der 100 % erneuerbaren Stromversorgung in den
+Rechenzentren und die hohe Energieeffizienz deutlich macht.
+Auch andere Luftemissionen wie Stickoxide (NOₓ), Schwefeldioxid (SO₂) und Feinstaub (PM10)
+bewegen sich weiterhin auf einem geringen Niveau und haben im Gesamtumweltprofil von Hetzner nur
+untergeordnete Relevanz.
+
+6.3.7      Brandschutz
+
+In den Hetzner Rechenzentren hat der vorbeugende Brandschutz höchste Priorität. Dank der niedrigen
+Brandlast und der konsequenten technischen Trennung sensibler Bereiche ist das Risiko gering.
+Dennoch wurden umfangreiche Schutzmaßnahmen ergriffen, um maximale Sicherheit zu
+gewährleisten.
+Alle Standorte verfügen über strukturierte Brandabschnitte und ein frühzeitig reagierendes
+Rauchdetektionssystem. Zusätzlich sind in den Rechenzentren CO₂-Löscher zur schnellen
+Brandbekämpfung vorhanden. Am Standort Falkenstein steht ein Löschwasserteich zur Verfügung, der
+im Brandfall die Versorgung mit Löschwasser sicherstellt. In der Produktion am Standort Gunzenhausen
+kommt ergänzend eine Sprinkleranlage zum Einsatz.
+Zur organisatorischen Prävention gehören:
+
+      •    Regelmäßige Evakuierungsübungen
+
+      •    Ausgewiesene Flucht- und Rettungswege
+
+      •    Zentrale Sammelplätze
+      •    Flächendeckende Ausstattung mit Feuerlöschern
+      •    Ausbildung und Einsatz betrieblicher Brandschutzhelfer
+Der gesamte Brandschutz wird kontinuierlich geprüft und dokumentiert.
+
+
+
+6.4       Bezug zum Referenzdokument für den Sektor Telekommunikationsdienste und
+          Informations- und Kommunikationstechnologiedienste
+
+Hetzner hat die umweltrelevanten Aspekte des Rechenzentrumsbetriebs unter besonderer
+Berücksichtigung des EMAS-Referenzdokuments für den Sektor Telekommunikations- und IKT-
+Dienste systematisch analysiert und bewertet. Im Rahmen dieser Bewertung wurde auch der im
+Referenzdokument empfohlene „European Code of Conduct for Energy Efficiency in Data Centres“
+umfassend geprüft.
+
+
+
+
+                                                                                                    20
+                                                          Umwelterklärung 2025 - Hetzner Online GmbH
+
+Hetzner setzt bereits eine Vielzahl der dort benannten Best-Practice-Anforderungen um – unter
+anderem in den Bereichen:
+
+   •   Luftstrommanagement und -design
+   •   Kühlmanagement mit indirekt freier Kühlung
+   •   Temperatur- und Feuchtigkeitsregelung
+   •   Energieeffiziente Auswahl und Betrieb von IT- und Infrastruktursystemen
+   •   Modulare, ressourcenschonende Neubauplanung
+   •   Standortwahl mit optimierten Klimabedingungen
+
+Die Teilnahme am EU-Verhaltenskodex wird auf Grundlage dieser Bewertung vorbereitet.
+
+Zur transparenten Darstellung der Umweltleistung wurden zudem die im Referenzdokument geforderten
+konkreten Kennzahlen aufgenommen. Dazu gehören unter anderem:
+
+   •   Gesamtkohlenstoffemissionen (Scope 1 und 2)
+   •   Anteil des bezogenen Stroms aus erneuerbaren Quellen
+   •   Anteil vor Ort erzeugter erneuerbarer Energie
+   •   PUE (Power Usage Effectiveness)
+   •   WUE (Water Usage Effectiveness)
+
+
+
+
+                                                                                                 21
+                                                        Umwelterklärung 2025 - Hetzner Online GmbH
+
+6.5   Zusammenfassung der Kernindikatoren
+
+
+Aus den zuvor gezeigten Daten und Analyse der Umweltaspekte ergeben sich die folgenden konkreten
+Verbrauchsdaten und Kernindikatoren für die jeweiligen Standorte, die nachfolgend tabellarisch
+dargestellt sind.
+
+                                                                                         Verände-
+Energie                            Einheit             2022         2023        2024     rung zum
+                                                                                           Vorjahr
+      Standort Gunzenhausen -
+             Industriestraße 25
+Strom – Erneuerbar
+(erzeugt und Eigenverbrauch + kWh                     73.381      70.917       71.033         0,2%
+erneuerbarer Netzbezug)
+Wärme                            kWh                 135.914     124.320      128.441         3,3%
+Kraftstoffe                      kWh                 142.536     148.553      158.068         6,4%
+Energie - Gesamt                 kWh                 351.831     346.310      371.052         7,1%
+Eigenerzeugung                   kWh                  16.340       17.179      28.007        63,0%
+Gesamtenergieverbrauch pro
+                                 MWh/MA                  3,1          2,7         2,5        -5,2%
+MA
+Kennzahl Anteil Erneuerbare
+                                 Einheit              20,9%       20,5%         19,1%        -6,5%
+Energie/Gesamtverbrauch
+      Standort Gunzenhausen -
+            Spitalfeldstraße 7-9
+Strom - Erneuerbar (erzeugt
+und Eigenverbrauch + erneuer- kWh                    30.925       21.542       21.980         2,0%
+barer Netzbezug)
+Wärme                            kWh                254.822       187.354     189.288         1,0%
+Kraftstoffe                      kWh                      0             0           0         0,0%
+Energie - Gesamt                 kWh                285.747      208.896      211.268         1,1%
+Eigenerzeugung                   kWh                      0             0           0         0,0%
+Gesamtenergieverbrauch pro
+                                 MWh/MA                 23,8         14,9        13,2       -11,5%
+MA
+Kennzahl Anteil Erneuerbare
+                                 Einheit              10,8%        10,3%       10,4%          0,9%
+Energie/Gesamtverbrauch
+          Standort - Falkenstein
+Strom - Erneuerbar (erzeugt
+und Eigenverbrauch + erneuer-      kWh           159.514.692 166.127.993 179.636.360          8,1%
+barer Netzbezug)
+Kraftstoffe                        kWh                377.314    274.033     348.051         27,0%
+Energie - Gesamt                   kWh           159.892.006 166.402.026 179.984.411          8,2%
+Kennzahl Anteil Erneuerbare
+                                   Einheit            99,8%       99,8%        99,8%          0,0%
+Energie/Gesamtverbrauch
+Rechenzentrum spezifische
+Kennzahlen
+Energieverbrauch je DC             MWh/DC             8.883        8.758        8.999         2,8%
+Auslastungsquote der Rechen-
+                                   in %                89,25       90,70        92,27         1,7%
+zentren in FSN1
+Gesamtenergieverbrauch pro
+                                   MWh/DC               903          935          937         0,3%
+MA
+Durchschnittlicher PUE             Einheit              1,15         1,17         1,11       -5,2%
+Renewable Energy Factor (REF)      in %               100%         100%         100%          0,0%
+
+
+
+
+                                                                                               22
+                                                          Umwelterklärung 2025 - Hetzner Online GmbH
+
+            Standort - Nürnberg
+Strom - Erneuerbar (erzeugt
+und Eigenverbrauch + erneuer-     kWh               49.137.050   50.517.156   55.170.357        9,2%
+barer Netzbezug)
+Kraftstoffe                       kWh                  122.691       82.704       109.911      32,9%
+Energie - Gesamt                  kWh               49.259.741   50.599.860   55.280.268        9,2%
+Kennzahl Anteil Erneuerbare
+                                  Einheit               99,8%        99,8%        99,8%         0,0%
+Energie/Gesamtverbrauch
+Rechenzentrum spezifische
+Kennzahlen
+Energieverbrauch je DC            MWh/DC                9.852         8.433        9.213        9,2%
+Auslastungsquote der Rechen-
+                                  in %                   85,67        85,67        85,67        0,0%
+zentren in NBG1
+Gesamtenergieverbrauch pro
+                                  MWh/DC                  966          937           921       -1,7%
+MA
+Durchschnittlicher PUE            Einheit                 1,15         1,13          1,13       0,2%
+Renewable Energy Factor (REF)     in %                  100%         100%          100%         0,0%
+
+Material                                                 2022         2023         2024
+     Standort Gunzenhausen -
+            Spitalfeldstraße 7-9
+gebaute Server                   Einheit               29.875       28.892        28.898        0,0%
+gebaute Server je Mitarbeiter    je MA                  2.490        2.064         1.806      -12,5%
+         Standort - Falkenstein                         2022         2023          2024
+gebaute Server                   Einheit               26.505       26.455        27.958        5,7%
+gebaute Server je Mitarbeiter    je Server                150          149           146       -2,0%
+
+Abfall                                                   2022         2023         2024
+      Standort Gunzenhausen -
+             Industriestraße 25
+Ungefährlicher Abfall - Gesamt t                           7,5         15,5          23,7      52,7%
+Gefährlicher Abfall - Gesamt     t                         0,0          0,0           0,8       0,0%
+Kennzahl ungefährlicher Abfall t/MA                        0,1          0,1           0,2      35,1%
+Kennzahl gefährlicher Abfall     t/MA                      0,0          0,0           0,0       0,0%
+      Standort Gunzenhausen -
+            Spitalfeldstraße 7-9
+Ungefährlicher Abfall - Gesamt t                          18,3         36,1          27,1     -24,9%
+Gefährlicher Abfall - Gesamt     t                         0,0         11,1           0,1     -99,2%
+Kennzahl ungefährlicher Abfall t/MA                        1,5          2,6           1,7     -34,3%
+Kennzahl gefährlicher Abfall     t/MA                      0,0          0,8           0,0     -99,3%
+                                 kg je produzier-
+Kennzahl ungefährlicher Abfall                             0,6          1,2          0,9      -24,9%
+                                 ter Server
+                                 kg je produzier-
+Kennzahl gefährlicher Abfall                               0,0          0,4          0,0      -99,2%
+                                 ter Server
+         Standort - Falkenstein
+Ungefährlicher Abfall - Gesamt t                         118,2        139,7        156,7       12,1%
+Gefährlicher Abfall - Gesamt     t                         0,2          0,9          0,0      -94,6%
+Kennzahl ungefährlicher Abfall t/MA                        0,7          0,8          0,8        4,0%
+Kennzahl gefährlicher Abfall     t/MA                      0,0          0,0          0,0      -95,0%
+                                 kg je produzier-
+Kennzahl ungefährlicher Abfall                             4,5          5,3           5,6       6,1%
+                                 ter Server
+                                 kg je produzier-
+Kennzahl gefährlicher Abfall                               0,0          0,0          0,0      -94,9%
+                                 ter Server
+
+
+
+
+                                                                                                 23
+                                                    Umwelterklärung 2025 - Hetzner Online GmbH
+
+           Standort - Nürnberg
+Ungefährlicher Abfall - Gesamt   t                 16,93        11,35        7,93       -30,1%
+Gefährlicher Abfall - Gesamt     t                  0,00        0,00         0,00         0,0%
+Kennzahl ungefährlicher Abfall   t/MA                0,3          0,2          0,1      -37,1%
+Kennzahl gefährlicher Abfall     t/MA                0,0          0,0         0,0         0,0%
+
+Wasser                                             2022        2023         2024
+Standort Gunzenhausen -
+Industriestraße 25
+Gesamter Wasserverbrauch         m³                 423          462          538        16,5%
+                                 m³/Mitarbei-
+Wasserverbrauch pro Kopf                            3,74        3,55         3,66         3,0%
+                                 teranzahl
+     Standort Gunzenhausen -
+           Spitalfeldstraße 7-9
+Gesamter Wasserverbrauch        m³                  147          140          154        10,0%
+                                m³/Mitarbei-
+Wasserverbrauch pro Kopf                           12,25       10,00         9,63        -3,8%
+                                teranzahl
+        Standort - Falkenstein
+Gesamter Wasserverbrauch        m³                 1.616       1.943        1.288       -33,7%
+                                m³/IT -Geräte-
+Durchschnittlicher WUE          verbrauch in     0,0000      0,0000       0,0000        -41,9%
+                                kWh
+                                m³/Mitarbei-
+Wasserverbrauch pro Kopf                            9,13       10,92          6,71      -38,5%
+                                teranzahl
+          Standort - Nürnberg
+Gesamter Wasserverbrauch        m³                 1.738       1.599         1.411      -11,8%
+                                m³/IT -Geräte-
+Durchschnittlicher WUE          verbrauch in     0,0000      0,0000       0,0000        -19,1%
+                                kWh
+                                m³/Mitarbei-
+Wasserverbrauch pro Kopf                          34,08        29,62        23,51       -20,6%
+                                teranzahl
+
+Biologische Vielfalt                               2022        2023         2024
+     Standort Gunzenhausen -
+             Industriestraße 25
+Flächenverbrauch gesamt         m²                5.140        5.140        5.140         0,0%
+Gesamte versiegelte Fläche      m²                3.006        3.006        3.006         0,0%
+Grünfläche an den Standorten m²                   2.596        2.596        2.596         0,0%
+Flächenverbrauch je MA          m2/MA             45,49        39,54        34,97       -11,6%
+Prozentsatz versiegelte Fläche m² /m²              0,58         0,58         0,58         0,0%
+     Standort Gunzenhausen -
+           Spitalfeldstraße 7-9
+Flächenverbrauch gesamt         m²               12.920       12.920       12.920         0,0%
+Gesamte versiegelte Fläche      m²               11.420       11.420       11.420         0,0%
+Grünfläche an den Standorten m²                   4.175        4.175        4.175         0,0%
+Flächenverbrauch je MA          m2/MA             1.077          923          808       -12,5%
+Prozentsatz versiegelte Fläche   m²/m²             0,88         0,88         0,88         0,0%
+        Standort - Falkenstein
+Flächenverbrauch gesamt          m²              125.861     125.861      125.861         0,0%
+Gesamte versiegelte Fläche       m²               94.048      94.048       94.048         0,0%
+Grünfläche an den Standorten     m²                  987         987          987         0,0%
+Gesamte Rechenzentrums-
+                                 m²              32.920       32.920       37.035        12,5%
+fläche
+
+
+
+                                                                                           24
+                                                        Umwelterklärung 2025 - Hetzner Online GmbH
+
+                                 m2/IT-Geräte-
+Kennzahl Flächenverbrauch je
+                                 verbrauch in           676          660          579       -12,4%
+GWh
+                                 GWh
+Prozentsatz versiegelte Fläche   m²/m²                 0,75         0,75         0,75         0,0%
+          Standort - Nürnberg
+Flächenverbrauch gesamt          m²                  41.351       41.351       41.351         0,0%
+Gesamte versiegelte Fläche       m²                  25.511       25.511       25.511         0,0%
+Grünfläche an den Standorten     m²                   1.234        1.234        1.234         0,0%
+Gesamte Rechenzentrums-
+                                 m²                  10.317       10.317       10.317         0,0%
+fläche
+                                 m2/IT-Geräte-
+Kennzahl Flächenverbrauch je
+                                 verbrauch in           596          568          521        -8,3%
+GWh
+                                 GWh
+Prozentsatz versiegelte Fläche   m²/m²                 0,62         0,62         0,62         0,0%
+
+
+CO2-Äquivalente Emissionen                            2022         2023         2024
+Emissionen Energie               kg                 296.350      227.476      272.473        19,8%
+Kältemittelverluste              kg                         0            0            0       0,0%
+Gesamtemissionen CO2             kg                 296.350      227.476      272.473        19,8%
+Kohlendioxid (CO2)               t je MA               0,84         0,60         0,66         8,5%
+Kohlendioxid (CO2)               t je m²               0,10         0,08         0,09        19,8%
+CO2 Fußabdruck nach Scope 1
+                                 kg CO2/IT-Gerä-
+& 2 (0 gr CO2 Emissionen
+                                 teverbrauch in    0,0017       0,0013       0,0013       5,5%
+durch Herkunftszertifikate) -
+                                 kWh
+marked based
+
+                                 kg CO2/IT-Gerä-
+CO2 Fußabdruck nach Scope 1
+                                 teverbrauch in    0,0361       0,0360       0,0347       -3,7%
+& 2 (30 gr CO2 Emissionen)
+                                 kWh
+
+                                 kg CO2/IT-Gerä-
+CO2 Fußabdruck nach Scope 1
+                                 teverbrauch in    0,3861       0,3889       0,3735       -4,0%
+& 2 (335 gr CO2 Emissionen)
+                                 kWh
+
+Durchschnittlicher CUE (0 gr     ISO/IE 30134-8
+CO2 Emissionen durch Her-        or EN 50600-4-    0,0007       0,0005       0,0006       22,6%
+kunftszertifikate)               8
+
+
+
+
+                                                                                               25
+                                                                             Umwelterklärung 2025 - Hetzner Online GmbH
+
+7         Umweltziele
+
+
+Im Rahmen der regelmäßigen Managementbewertung bei Hetzner werden unter Einbeziehung aller
+relevanten Informationen, wie z. B. der wesentlichen direkten und indirekten Umweltaspekte, der
+gesetzlichen und sonstigen Anforderungen sowie unter Berücksichtigung von:
+
+          •    unternehmensweiten Umweltleitlinien,
+
+          •    den definierten strategischen Umweltzielen,
+          •    dem organisatorischen und betrieblichen Kontext,
+          •    aktuellen technologischen Entwicklungen sowie
+          •    den geltenden wirtschaftlichen und operativen Rahmenbedingungen
+konkrete und quantifizierbare Umweltziele festgelegt.
+Die Umsetzung dieser Ziele erfolgt im Rahmen eines strukturierten Umweltprogramms. Dieses
+dokumentiert die erforderlichen Maßnahmen, Zuständigkeiten und Zeitpläne zur Zielerreichung. Die
+Zieldefinition erfolgt in Abstimmung mit allen relevanten Fachbereichen im Unternehmen.
+Die für die Umsetzung notwendigen personellen und finanziellen Ressourcen werden durch die
+Geschäftsleitung bereitgestellt.
+
+
+
+
+Umweltziele 2025-2028
+              Ziel                       Maßnahmen                                 Standort   Termin         Status
+    Nr.
+
+    1         Der Einsatz von            100 % Ökostromversorgung der              Alle       Ende 2025      in Arbeit
+              Ökostrom soll              Rechenzentren bis 2026 mittels
+              fortgeführt und die        Herkunftszertifikaten (270 Mio MWh)
+              lokale Erzeugung
+                                         Installation von 487 kWp PV-Anlagen       FSN1       Ende 2025      in Arbeit
+              erneuerbarer Energien
+                                         auf FSN1-DC13/14
+              weiter gefördert werden.
+                                         Installation von 402 kWp PV-Anlagen       NBG1       Ende 2025      in Arbeit
+                                         auf NBG1-DC3/4
+
+    2         Eine umfassende CO2-       Erstellung eines Scope 1 & 2 CO₂-         Alle       01.07.2025     in Arbeit
+              Bilanz soll erstellt       Fußabdrucks inkl. Datenerhebung &
+              werden                     Veröffentlichung
+
+                                         Erstellung eines Scope 1–3 CO₂-           Alle       Ende 2027      in Arbeit
+                                         Fußabdrucks inkl. Datenerhebung &
+                                         Veröffentlichung
+
+                                         Durchführung einer Ökobilanz nach         Alle       Ende 2028      in Arbeit
+                                         ISO 14040/44
+
+    3         Der Ansatz von Green IT    Erstellung & Umsetzung von Leitlinien     GUN        Mitte 2026     zu prüfen
+              soll konsequent verfolgt   für nachhaltige Softwareentwicklung
+              und aktiv gefördert
+                                         Entwicklung von drei neuen                Alle       Ende 2025      in Arbeit
+              werden.
+                                         Servermodellen mit aktuellen CPU-
+                                         Generationen
+
+                                         Entwicklung eines Prototyps für           FSN1       Ende 2025      umgesetzt
+                                         Wasserkühlung als Alternative zur
+                                         Luftkühlung
+
+
+
+                                                                                                                         26
+                                                                    Umwelterklärung 2025 - Hetzner Online GmbH
+
+                               Anschaffung eines Messgeräts zur           Alle       Ende 2024      umgesetzt
+                               CSERV-Wert-Ermittlung
+
+                               Messung des CSERV-Wertes für 20            Alle       Ende 2025      in Arbeit
+                               Servermodelle/Konfigurationen
+
+                                Entwicklung eines 3D-Druck-Luftkanals     GUN        Ende 2025      in Arbeit
+                               zur verbesserten Serverkühlung und
+                               Aufbau einer 3D-Druckfarm
+
+                               Entwicklung eines energie- und             Alle       Ende 2025      in Arbeit
+                               materialeffizienten Resettersystems
+
+                               Konzeption eines neuen OCP- &              Alle       Ende 2026      in Arbeit
+                               Liquidcooling-fokussierten Rackdesigns
+
+4   Das interne Monitoring     Einführung der Monitoring-Software         Alle       Ende 2027      Offen
+    soll erweitert und die     GRIDVIS9 (ISO50001 & 50600-konform)
+    Gebäudeleittechnik-
+                               Installation eines Wärmemengenzählers      FSN1       Ende 2026      Offen
+    software aktualisiert
+                               zur Messung der genutzten Abwärme
+    werden.
+                               aus dem Rechenzentrum, zur Beheizung
+                               der Produktionshalle WH1
+
+5   Die vorhandene             Durchführung von mind. 2 Vorträgen zur     Alle       Ende 2025      umgesetzt
+    Expertise soll genutzt     Förderung nachhaltiger Rechenzentren
+    werden, um sich
+                               Beteiligung an Forschungsprojekten zur     Alle       Ende 2025      umgesetzt
+    öffentlich und politisch
+                               Energieeffizienz in Rechenzentren
+    wirkungsvoll für mehr
+    Nachhaltigkeit im
+    Bereich Rechenzentren
+    einzusetzen.
+
+6   Die Transparenz soll       Dreimal jährlich Infos zu Nachhaltigkeit   Alle       Ende 2025      umgesetzt
+    erhöht und CO2-Daten       über Newsletter & Social Media an
+    Kund*innen zur             unsere Kunden
+    Verfügung gestellt
+                               Entwicklung eines Tools zur CO₂- &         Alle       Ende 2025      in Arbeit
+    werden.
+                               Stromverbrauchsberechnung für
+                               Kunden
+
+                               Integration des Tools ins Kundenportal     Alle       Ende 2027      Offen
+                               zur automatisierten Emissionsanzeige
+
+7   Es soll eine               Definition von Kriterien & Auswahl zu      Alle       Mitte 2025     umgesetzt
+    Lieferantendatenbank       bewertender Lieferanten
+    aufgebaut und die
+                               Durchführung einer                         Alle       Ende 2025      in Arbeit
+    Lieferanten anhand
+                               Lieferantenbefragung & Bewertung von
+    vorher definierter
+                               mind. 20 % der Lieferanten
+    Kriterien bewertet
+    werden.
+
+8   Ein Teil der Abwärme der   Durchführung einer Machbarkeitsstudie      Neubau     Mitte 2026     in Arbeit
+    Rechenzentren soll an      mit der EAM (Analyse von potentiellen      Rechen-
+    externe                    Wärmeabnehmern, Ermittlung                 zentren
+    Wärmeabnehmer              abzugebender Wärmemengen und
+    geliefert werden.          Bewertung ökonomisch notwendiger
+                               Rahmenbedingungen, etc.)
+
+
+
+
+                                                                                                                27
+                                                                   Umwelterklärung 2025 - Hetzner Online GmbH
+
+                               Erstellung einer technischen Anlage       FSN1       Mitte 2026     umgesetzt
+                               (Prototyp "Übergabestation"), um
+                               Abwärme an externe Wärmeabnehmer
+                               übergeben zu können
+
+9   Die Auswirkungen und       Pilotanlage mit Propan als Kältemittel    FSN1       Ende 2026      in Arbeit
+    das Risiko von Leckagen    zur Prüfung von Wirtschaftlichkeit &
+    in den Klimaanlagen        Machbarkeit
+    sollen reduziert werden.
+
+
+
+
+                                                                                                               28
+                                                          Umwelterklärung 2025 - Hetzner Online GmbH
+
+8     Glossar
+      Abkürzungen
+
+
+BESS                Batterieenergiespeichersystem
+CO                  Kohlenmonoxid
+CO2                 Kohlendioxid
+CO₂e                Kohlendioxidäquivalent
+DC                  Rechenzentrum
+                    Eco-Management and Audit Scheme – EU-Verordnung (auch Öko-Audit-
+                    Verordnung) über Teilnahme an einem Gemeinschaftssystem aus
+EMAS                Umweltmanagement und Umweltbetriebsprüfung
+EN                  Europäische Norm
+FK                  Führungskräfte
+FSN1                Falkenstein
+ges.                gesamt
+GJ                  Geschäftsjahr
+GUN                 Gunzenhausen
+GW                  Gigawatt
+GWh                 Gigawattstunden
+HVAC                Heizung, Lüftung und Klimatisierung
+Hetzner             Hetzner Online GmbH
+                    International Organization for Standardization / Internationale Organisation für
+ISO                 Normung
+kg                  Kilogramm
+KW                  Kilowatt
+KWh                 Kilowattstunde
+KVP                 Kontinuierlicher Verbesserungsprozess
+m²                  Quadratmeter
+m³                  Kubikmeter
+MA                  Mitarbeiter
+MW                  Megawatt
+MWh                 Megawattstunde
+NBG1                Nürnberg
+NEA                 Notstromaggregat
+NOX                 Stickoxide
+PUE                 Power Usage Effectiveness
+SSL                 Secure Sockets Layer
+t                   Tonnen
+Trafo               Transformator
+UMB                 Umweltmanagementbeauftragte(r)
+UMS                 Umweltmanagementsystem
+USV                 Unterbrechungsfreie Stromversorgung
+VA                  Verfahrensanweisung
+WH1                 Produktionshalle
+WUE                 Water Usage Effectiveness
+
+
+
+
+                                                                                                  29
+                                                               Umwelterklärung 2025 - Hetzner Online GmbH
+
+
+
+
+9        Gültigkeitserklärung
+
+
+Der Unterzeichnende, Dipl.-Biol. Lennart Schleicher, EMAS-Umweltgutachter mit der
+Registrierungsnummer DE-V-0404, akkreditiert oder zugelassen für die Bereiche NACE-Code 63.11
+(Datenverarbeitung, Hosting und damit verbundene Tätigkeiten) sowie 70.1 (Verwaltung und Führung
+von Unternehmen und Betrieben) bestätigt, begutachtet zu haben, ob die Standorte:
+                                Industriestraße 25, 91710 Gunzenhausen
+                               Spitalfeldstraße 7-9, 91710 Gunzenhausen
+                                  Sigmundstraße 135, 90431 Nürnberg
+                            Am Datacenter-Park 1, 08223 Falkenstein/Vogtland
+wie in der Umwelterklärung der
+                                           Hetzner Online GmbH
+angegeben, alle Anforderungen der Verordnung (EG) Nr. 1221/2009 des Europäischen Parlaments und
+des Rates vom 25.11.2009, aktualisiert durch Verordnung (EU) 2017/1505 und Verordnung (EU)
+2018/2026, über die freiwillige Teilnahme von Organisationen an einem Gemeinschaftssystem für
+Umweltmanagement und Umweltbetriebsprüfung (EMAS) erfüllen.
+Mit der Unterzeichnung dieser Erklärung wird bestätigt, dass
+     •     die Begutachtung und Validierung in voller Übereinstimmung mit den Anforderungen der Ver-
+           ordnung (EG) Nr. 1221/2009, aktualisiert durch Verordnung (EU) 2017/1505 und Verordnung
+           (EU) 2018/2026 durchgeführt wurden,
+     •     das Ergebnis der Begutachtung und Validierung bestätigt, dass keine Belege für die Nichtein-
+           haltung der geltenden Umweltvorschriften vorliegen,
+     •     die Daten und Angaben der Umwelterklärung der Organisation ein verlässliches, glaubhaftes
+           und wahrheitsgetreues Bild sämtlicher Tätigkeiten der Organisation innerhalb des in der Um-
+           welterklärung angegebenen Bereichs geben.
+
+Diese Erklärung kann nicht mit einer EMAS-Registrierung gleichgesetzt werden. Die EMAS-
+Registrierung kann nur durch eine zuständige Stelle gemäß der Verordnung (EG) Nr. 1221/2009,
+erfolgen.
+Diese Erklärung darf nicht als eigenständige Grundlage für die Unterrichtung der Öffentlichkeit
+verwendet werden.
+
+
+Höchstadt, den 21. Juli 2025
+
+
+
+
+    Umweltgutachter
+
+
+
+
+                                                                                                      30
+                                                         Umwelterklärung 2025 - Hetzner Online GmbH
+
+
+Impressum
+
+
+
+
+https://www.hetzner.com
+
+
+  Hetzner Online GmbH
+  Industriestr. 25
+  91710 Gunzenhausen
+  Deutschland
+
+
+  Tel.: +49 (0)9831 505-0
+  Fax: +49 (0)9831 505-3
+
+
+E-Mail: info@hetzner.com
+
+
+  Registergericht Ansbach, HRB 6089
+  USt-Id Nr. DE 812871812
+  Geschäftsführer: Martin Hetzner, Stephan Konvickova, Günther Müller
+
+
+
+
+                                                                                                31
+

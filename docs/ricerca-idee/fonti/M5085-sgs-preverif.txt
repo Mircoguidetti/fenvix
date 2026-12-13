@@ -1,0 +1,408 @@
+URL: https://ticmall.sgs.com/en/service_details/hl-ee-carbon-border-adjustment-mechanism-cbam-pre-verification-service
+Scaricata: 2026-12-13 21:13 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Carbon Border Adjustment Mechanism (CBAM) Pre-Verification Service
+Services
+Blog
+Search
+EN
+繁
+HKD
+HKD
+USD
+Login
+0
+Services
+Blog
+Search
+EN
+繁
+HKD
+HKD
+USD
+Login
+0
+About Us
+SERVICES
+SERVICES
+Certification
+Inspection
+Testing
+PRODUCTS
+INDUSTRIES
+Auditing, Certification & Training
+Beauty
+Buildings & Infrastructures
+Electrical & Electronics
+Fashion & Textiles
+Food Industry
+Home Furnishings & Houseware
+Inspection
+Personal Care & Personal Hygiene
+Toys & Juvenile
+BUSINESS UNIT
+Business Assurance
+Cosmetic & Personal Care
+Electrical & Electronics
+Food
+Hardgoods, Toys & Juvenile Products
+Industries & Environment
+Inspection
+Softlines & Accessories
+SUSTAINABILITY
+Environmental, Social & Governance
+S-Carbon Comprehensive Digital Carbon Management Platform
+SGS green marks
+ESG and Sustainability Assurance Services
+BLOG
+CONTACT US
+LOGIN / SIGN UP
+LANGUAGE
+EN
+繁
+CURRENCY
+HKD
+USD
+Menu
+About Us
+Services
+Services
+Certification
+Inspection
+Testing
+Industries
+Auditing, Certification & Training
+Beauty
+Buildings & Infrastructures
+Electrical & Electronics
+Fashion & Textiles
+Food Industry
+Home Furnishings & Houseware
+Inspection
+Personal Care & Personal Hygiene
+Toys & Juvenile
+Business Unit
+Business Assurance
+Cosmetic & Personal Care
+Electrical & Electronics
+Food
+Hardgoods, Toys & Juvenile Products
+Industries & Environment
+Inspection
+Softlines & Accessories
+Sustainability
+Environmental, Social & Governance
+S-Carbon Comprehensive Digital Carbon Management Platform
+SGS green marks
+ESG and Sustainability Assurance Services
+Blog
+Contact Us
+Home
+Services
+Carbon Border Adjustment Mechanism (CBAM) Pre-Verification Service
+Carbon Border Adjustment Mechanism (CBAM) Pre-Verification Service
+We perform CBAM pre-verifications following EU Emissions Trading System (ETS) verification rules and internal procedures for conducting verifications.
+Carbon Border Adjustment Mechanism
+CBAM
+Request a Quote
+Service Introduction
+FAQ
+Pre-verification can prepare exporters for the mandatory verification period, which takes effect on January 1, 2026.  Our proactive CBAM pre-assessment evaluates your emissions monitoring and reporting system against CBAM requirements. Our assessment helps identify errors, data gaps, and improvement opportunities, providing exporters with valuable insights to meet upcoming regulatory demands.
+Key documentation for CBAM pre-verification
+To support the pre-verification process, the following documentation is required:
+Monitoring methodology:
+A robust monitoring methodology is fundamental, detailing each stage of the emissions reporting system
+Manufacturing process flow:
+A comprehensive description of the production process is crucial to ensure all emissions are accounted for, fulfilling the CBAM completeness requirement
+GHG emissions accounting methodology:
+Emissions calculations must align with CBAM regulations, including all prescribed monitoring methods, activity data, and calculation factors
+Deliverables and benefits
+Our pre-verification service provides a finding's log that identifies misstatements, non-conformities, and areas for improvement. This log gives manufacturers ample time to address any gaps, ensuring readiness for third-party accredited verification when mandatory requirements take effect on January 1, 2026.
+What is the Carbon Border Adjustment Mechanism (CBAM)?
+The Carbon Border Adjustment Mechanism (CBAM) is a regulatory tool that applies a price at the EU border on the greenhouse gas content of imported products, which matches the carbon price paid for similar products produced in the EU.
+Its introduction is a response to concerns that increasing internal EU carbon prices risks creating a competitive disadvantage for EU producers on the European Single Market, compared to non-EU producers that don’t have to pay a carbon price. This might result in decreased EU production or lead to relocation to a country without a carbon price. Although this would reduce domestic emissions, it could result in increased emissions elsewhere. This potential outcome is known as “carbon leakage”, and its prevention was the primary reason for the introduction of CBAM within the Fit-for-55 Package.
+What sectors and emissions does the CBAM cover?
+CBAM will cover imported cement, iron and steel, aluminium, fertilizers, electricity, and hydrogen, arriving from outside the EU. For each sector, a list of classified products has been selected based on Combined Nomenclature (CN) codes.
+CBAM covers both direct and (only for cement and fertilizers) indirect emissions. Direct emissions are released during the production – and are defined as Scope 1. Indirect emissions refer to emissions occurring from the electricity used during production, and are described as Scope 2 emissions. Direct and indirect emissions of relevant precursors (the raw materials used in the production of complex goods) are also taken into account when calculating the carbon intensity of CBAM products.
+How are emissions calculated under CBAM?
+Default values:
+For part of the transitional reporting period, CBAM declarants used global default values as set by the European Commission with the support of the Joint Research Centre. For the definitive period, the Commission will set default values by country (and even by region) informed by the data collected during the transitional reporting period. Otherwise, “best available data” based on reliable and publicly available information will be used, and revised periodically through implementing acts, according to Annex IV (4).
+Actual emissions:
+For industrial products, Annex IV (2-3) lays out the calculation methodologies of embedded emissions – taking into account the total emissions of goods (simple or complex) and the activity level (quantity of goods produced) during the reporting period.
+Article 7 of the Regulation empowers the Commission to adopt implementing acts to flesh out the details of these methodologies.
+Are there any exemptions?
+The proposal includes three types of exemptions:
+Countries outside the EU but participating in the EU ETS, and countries with carbon markets linked to the EU ETS, are excluded from CBAM (EEA countries, Switzerland).
+If a third country has an electricity market that is integrated with the EU internal market for electricity through market coupling, and it has not been possible to find a technical solution for applying the CBAM to electricity imports in the EU, the importation of electricity from the country will be exempted from the application of the CBAM, provided certain corresponding conditions are satisfied.
+Finally, the “force majeure” clause in Article 30 states that where an unforeseeable, exceptional and unprovoked event has occurred that is outside the control of third countries subject to the CBAM, and that event has destructive consequences on their economic infrastructure, the Commission shall submit a report to the co-legislators, accompanied, where appropriate, by a legislative proposal setting out the necessary provisional measures to tackle the situation.
+Related Service
+Related Service
+Keep UP-to-Date with market trends
+Subscribe TIC Mall Newsletter
+Request a Quote
+First Name
+Last Name
+Company Name
+Email
+Location
+Afghanistan
+Åland Islands
+Albania
+Algeria
+American Samoa
+Andorra
+Angola
+Anguilla
+Antarctica
+Antigua and Barbuda
+Argentina
+Armenia
+Aruba
+Australia
+Austria
+Azerbaijan
+Bahamas
+Bahrain
+Bangladesh
+Barbados
+Belarus
+Belgium
+Belize
+Benin
+Bermuda
+Bhutan
+Bolivia
+Bonaire, Saint Eustatius and Saba
+Bosnia and Herzegovina
+Botswana
+Bouvet Island
+Brazil
+British Indian Ocean Territory
+Brunei
+Bulgaria
+Burkina Faso
+Burundi
+Cambodia
+Cameroon
+Canada
+Cape Verde
+Cayman Islands
+Central African Republic
+Chad
+Chile
+China
+Christmas Island
+Cocos (Keeling) Islands
+Colombia
+Comoros
+Congo (Brazzaville)
+Congo (Kinshasa)
+Cook Islands
+Costa Rica
+Croatia
+Cuba
+Curaçao
+Cyprus
+Czech Republic
+Denmark
+Djibouti
+Dominica
+Dominican Republic
+Ecuador
+Egypt
+El Salvador
+Equatorial Guinea
+Eritrea
+Estonia
+Eswatini
+Ethiopia
+Falkland Islands
+Faroe Islands
+Fiji
+Finland
+France
+French Guiana
+French Polynesia
+French Southern Territories
+Gabon
+Gambia
+Georgia
+Germany
+Ghana
+Gibraltar
+Greece
+Greenland
+Grenada
+Guadeloupe
+Guam
+Guatemala
+Guernsey
+Guinea
+Guinea-Bissau
+Guyana
+Haiti
+Heard Island and McDonald Islands
+Honduras
+Hong Kong
+Hungary
+Iceland
+India
+Indonesia
+Iran
+Iraq
+Ireland
+Isle of Man
+Israel
+Italy
+Ivory Coast
+Jamaica
+Japan
+Jersey
+Jordan
+Kazakhstan
+Kenya
+Kiribati
+Kuwait
+Kyrgyzstan
+Laos
+Latvia
+Lebanon
+Lesotho
+Liberia
+Libya
+Liechtenstein
+Lithuania
+Luxembourg
+Macao
+Madagascar
+Malawi
+Malaysia
+Maldives
+Mali
+Malta
+Marshall Islands
+Martinique
+Mauritania
+Mauritius
+Mayotte
+Mexico
+Micronesia
+Moldova
+Monaco
+Mongolia
+Montenegro
+Montserrat
+Morocco
+Mozambique
+Myanmar
+Namibia
+Nauru
+Nepal
+Netherlands
+New Caledonia
+New Zealand
+Nicaragua
+Niger
+Nigeria
+Niue
+Norfolk Island
+North Korea
+North Macedonia
+Northern Mariana Islands
+Norway
+Oman
+Pakistan
+Palestine
+Panama
+Papua New Guinea
+Paraguay
+Peru
+Philippines
+Pitcairn
+Poland
+Portugal
+Puerto Rico
+Qatar
+Reunion
+Romania
+Russia
+Rwanda
+São Tomé and Príncipe
+Saint Barthélemy
+Saint Helena
+Saint Kitts and Nevis
+Saint Lucia
+Saint Martin (French part)
+Saint Pierre and Miquelon
+Saint Vincent and the Grenadines
+Samoa
+San Marino
+Saudi Arabia
+Senegal
+Serbia
+Seychelles
+Sierra Leone
+Singapore
+Slovakia
+Slovenia
+Solomon Islands
+Somalia
+South Africa
+South Georgia/Sandwich Islands
+South Korea
+South Sudan
+Spain
+Sri Lanka
+Sudan
+Suriname
+Svalbard and Jan Mayen
+Sweden
+Switzerland
+Syria
+Taiwan
+Tajikistan
+Tanzania
+Thailand
+Timor-Leste
+Togo
+Tokelau
+Tonga
+Trinidad and Tobago
+Tunisia
+Turkey
+Turkmenistan
+Turks and Caicos Islands
+Tuvalu
+Uganda
+Ukraine
+United Arab Emirates
+United Kingdom (UK)
+United States (US)
+United States (US) Minor Outlying Islands
+Uruguay
+Uzbekistan
+Vanuatu
+Vatican
+Venezuela
+Vietnam
+Virgin Islands (British)
+Virgin Islands (US)
+Wallis and Futuna
+Western Sahara
+Yemen
+Zambia
+Zimbabwe
+Phone
+Remark
+(Optional)
+Submit
+About Us
+Services
+Blog
+Contact Us
+©  SGS Société Générale de Surveillance SA (2026)
+©  The Lab (Asia) Limited
+Sitemap
+Privacy Policy Statement
+Terms and Conditions

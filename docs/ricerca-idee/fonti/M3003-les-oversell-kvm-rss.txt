@@ -1,0 +1,72 @@
+URL: https://www.lowendspirit.com/discussions/tagged/overselling-kvm/feed.rss
+Scaricata: 2026-12-13 21:07 UTC
+HTTP: 200 text/xml; charset=utf-8 
+---
+overselling kvm — LowEndSpirit
+https://www.lowendspirit.com/
+Sun, 13 Dec 2026 21:07:09 +0000
+en
+overselling kvm — LowEndSpirit
+An interesting tech test, looking for sponsors or pledges from interested people. [Industry Secrets]
+https://www.lowendspirit.com/discussion/1257/an-interesting-tech-test-looking-for-sponsors-or-pledges-from-interested-people-industry-secrets
+Mon, 15 Jun 2020 11:00:32 +0000
+Technical
+InceptionHosting
+1257@/discussions
+<p>origin of this thread: <a href="https://talk.lowendspirit.com/discussion/comment/30849/#Comment_30849" rel="nofollow">https://talk.lowendspirit.com/discussion/comment/30849/#Comment_30849</a></p>
+<h2>Background and questions to answer.</h2>
+<p>There has always been a question around overselling, how much is, ok, what methods are used, what is oversold, what are the limits, will it still be usable if oversold.</p>
+<p>To not put this on any specific host there has been questions in the past on how hosts can sell so much ram/specs for so little and still exist years later, one of the suspicions has always been using large or just fast ssd arrays as swap and selling swap as Ram.</p>
+<h2>The plan</h2>
+<p>To get 2 identical physical servers and run them for 2 or 3 months, 1 will be configured for significant overselling, the other will not be oversold.</p>
+<p>Customers will not know which server they are on, that will only be revealed at the end of the experiment.</p>
+<p>Services will be KVM based.</p>
+<p>All technical details and methodologies will be documented and posted here and on the main site.</p>
+<h2>The expectations</h2>
+<p>As customers will only be able to buy one of these i.e. they will only have a server on 1 node so will have no way to do any direct comparison themselves they will not know which node they are on and service quality will seem acceptable even if on the highly oversold node.</p>
+<h2>The technical details</h2>
+<p>I would be looking to use 2 nodes with somewhere close to the following specs.</p>
+<ul>
+<li>12 Threads minimum</li>
+<li>32GB Ram minimum</li>
+<li>4 x SATA SSD's minimum (NVME preferred or 2 x NVME + 2 x SSD)</li>
+<li>1 x /24 IP range.</li>
+</ul>
+<p>1 node will be configured as standard. LVM, 30 of the 32GB RAM Sold, Raid 1 minimum (maybe 10 depends on specs)</p>
+<p>1 node will be configured to use ram, lower priority large SSD SWAP spaces, Thin provisioned disks with a 4x oversell i.e. 128GB Ram sold.</p>
+<h2>Plan for selling.</h2>
+<p>There will be 1 package/plan based on common requirements along the lines of:</p>
+<ul>
+<li>2 vCPU</li>
+<li>2 GB RAM</li>
+<li>30GB Disk space</li>
+<li>50 GB BW (just to avoid potential abuse)</li>
+</ul>
+<p>I will figure out what the lowest price can be so it does not cost money to sell it (fee's etc) I expect this to be around €0.50 for the entire term which I hope to be 2 months minimum, possibly 3.</p>
+<p>The reason for charging is that I don't want to make it free so participants can be verified to some degree as the potential for abuse is rife and to manually provision based on requests is too time-consuming.</p>
+<h2>What is needed to make this happen.</h2>
+<p><strong>Option 1.</strong> In an ideal world a host that provides dedicated servers sponsors this, please tag any hosts you think may be interested in participating obviously they will be heavily credited through the documenting of this which I expect to be multiple parts and I expect to lead to sales as I will essentially be providing a blueprint for becoming a host on your network with maximum profitability per node.</p>
+<p><strong>Option 2.</strong> As above but the host provides the servers at a cost which if I can cover myself I will but may ask for pledges from the community.</p>
+<p><strong>Option 3.</strong> We all collectively agree on a host and chip in at full price to spread the cost.</p>
+<p>The requirements repeated in case you skipped that above:</p>
+<ul>
+<li>12 Threads minimum</li>
+<li>32GB Ram minimum</li>
+<li>4 x SATA SSD's minimum (NVME preferred or 2 x NVME + 2 x SSD)</li>
+<li>1 x /24 IP range.</li>
+<li>Both servers must be in the same physical location and connected to the same physical switch/core to avoid any external factors influencing perceived performance.</li>
+</ul>
+<h2>Control and keeping it honest.</h2>
+<p>Aside from 1 of the nodes not being oversold at all, I will be inviting other experienced community members to audit and verify the setup and provide comments, ideally <a href="https://www.lowendspirit.com/profile/Francisco" rel="nofollow">@Francisco</a> if he is willing as he is a well known trusted technical resource but not limited to 1 other host so any others are welcome to be involved.</p>
+<h2>If this happens what should I know?</h2>
+<ol>
+<li>If you buy a VPS assume your VPS data is not private, others will need access to the servers to validate the experiment.</li>
+<li>Assume it will not be stable, this is an experiment that may need to be tweaked.</li>
+<li>If 1 node needs to be rebooted both will be rebooted so as not to give away which is which.</li>
+<li>If this happens and If you buy one and think a sentence that goes anything like "I know it's only €0.50 and/or I know it is an experiment BUT" this is not for you.</li>
+<li>There will be no support, NO SUPPORT.</li>
+<li>Abusers accept they will be named and shamed.</li>
+<li>Linux/templates only for simplicity and to avoid control panel based limitations artificially impacting this.</li>
+</ol>
+<hr />
+<p>Any questions, thoughts, words of support?</p>

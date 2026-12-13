@@ -1,0 +1,250 @@
+URL: https://www.hetzner.com/legal/system-policies/
+Scaricata: 2026-12-13 21:07 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+System policies
+THIS WEBSITE USES COOKIES
+We want you to have the best possible user experience on our website. We use cookies to analyze how visitors like you use our website, so we can make improvements. And we use cookies to make sure that the website functions normally. For more info, see our
+privacy policy
+. You can edit your cookie settings there at any time.
+Allow all cookies
+Allow necessary cookies
+×
+Choose your location settings
+Language
+Deutsch
+English
+Français
+Español
+Currency
+€
+EUR
+$
+USD
+Country (VAT)
+Country (VAT)
+All others
+Australia
+Austria
+Belgium
+Bulgaria
+Croatia
+Cyprus
+Czech Republic
+Denmark
+Estonia
+Finland
+France
+Germany
+Greece
+Hungary
+Ireland
+Italy
+Latvia
+Lithuania
+Luxembourg
+Malta
+Netherlands
+Norway
+Poland
+Portugal
+Romania
+Singapore
+Slovakia
+Slovenia
+South Africa
+Spain
+Sweden
+Switzerland
+Ukraine
+United Kingdom
+USA
+Save settings
+Ask AI
+Console
+Robot
+konsoleH
+Accounts
+AI
+New
+Inference API
+With open-weight AI models
+GPU-Line
+For AI workloads
+Need help?
+Find self service guides, technical details and helpful information in our Docs
+Dedicated
+Server Finder
+Find the right server for you
+AX-Line
+AMD based performance
+EX-Line
+Intel based performance
+GPU-Line
+Maximum workloads & ai
+SX-Line
+For large amounts of data
+DX-Line
+Dell server for heavy computing
+Server Auction
+Refurbished dedicated deals
+Server Auction
+Save money and do good for the planet with refurbished servers
+from
+€ 86.70 per month, excl. VAT
+Cloud
+Cloud Overview
+Affordable Cloud Hosting
+Cost-Optimized
+Perfect for test environments
+Regular Performance
+Best price-performance ratio
+General Purpose
+Ideal for business applications
+European Cloud
+Lower costs, more data sovereignty – with Hetzner Cloud
+Storage
+Object Storage
+S3-compatible storage
+Storage Box
+Cheap backup servers
+Sovereignty starts with hosting it yourself
+Start self-hosting with Hetzner
+Managed
+Web & Mail
+Webhosting
+Simple & cheap web hosting
+Domain Check
+Search for domains
+Registration Robot
+Domain registration
+Servers
+Managed Server
+Fully managed servers
+Cloud Storage
+Storage Share
+GDPR-compliant storage
+Need help?
+Find self service guides, technical details and helpful information in our Docs
+Services
+Domain & Security
+DNS Management
+Manage DNS entries and zones
+SSL-Certificate
+For any usecase
+Network
+Load Balancer
+Automatically distributing traffic
+For Business
+Custom Solutions
+Customized IT infrastructure
+Need help?
+Find self service guides, technical details and helpful information in our Docs
+Resources
+New
+Blog
+Inspiration, usecases & insights
+Newsletter
+Product news & updates
+Docs
+Self service and technical docs
+Tutorials
+Guides and how-tos
+Forum
+Community support & discussion
+Status
+System and service status
+API
+Automate via REST API
+Downloads
+Documents and forms
+Current topics
+Engineering
+Inference Experiment
+Engineering
+One-click self-hosting with coolify
+Engineering
+Your own vpn server with wireguard
+We noticed you're browsing from a different part of the world.
+Switch to settings tailored to your location?
+yes
+no
+System Policies
+System Policies
+Legal
+Legal Notice
+Data Privacy
+System Policies
+Dedicated Server
+Cloud and vServer
+Managed Server
+Web hosting Service
+Storage Box
+Storage Share
+Terms and Conditions
+AI Terms and Conditions
+Digital Services Act
+Withdrawal Form
+TLD Allocating Terms
+Supplier Self-Declaration
+Legal
+Legal Notice
+Data Privacy
+System Policies
+Dedicated Server
+Cloud and vServer
+Managed Server
+Web hosting Service
+Storage Box
+Storage Share
+Terms and Conditions
+AI Terms and Conditions
+Digital Services Act
+Withdrawal Form
+TLD Allocating Terms
+Supplier Self-Declaration
+Hetzner Online GmbH feels obliged to provide good service to all clients.
+Therefore we have defined some guidelines which protect you as the client and prohibit the misuse of our
+servers. In addition, we point out that our
+general
+terms and conditions
+are a part of every contract. If our
+general
+terms and conditions
+and the abovementioned guidelines are contravened, Hetzner Online has the right to
+suspend access to all of our products.
+Please select the relevant product category:
+Dedicated Server
+Cloud Server
+Managed Server
+Webhosting
+Storage Box
+Storage Share
+Subscribe to our Newsletter
+Hetzner
+Hetzner
+Company
+Our Customers
+Sustainability
+new
+Blog
+Career
+Pressroom
+Support
+Support
+Support Center
+Contact
+Downloads
+Hetzner Docs
+Status
+Legal
+Legal
+Legal notice
+Data privacy
+System policies
+Terms and conditions
+Digital Services Act
+Abuse form
+© 2026
+Hetzner Online GmbH. All Rights Reserved.
+Prices

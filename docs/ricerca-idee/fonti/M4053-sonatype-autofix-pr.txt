@@ -1,0 +1,196 @@
+URL: https://www.sonatype.com/press-releases/automating-fixes-in-ai-driven-development
+Scaricata: 2026-12-13 21:10 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Sonatype Automates Fixes in AI-Driven Software Development
+Sonatype Logo dark
+Platform
+Products
+Nexus One Platform
+Automate open source and AI governance
+Sonatype Nexus Repository
+Build fast with a secure artifact repository
+Sonatype Firewall
+Reduce remediation with OSS malware protection
+Sonatype Guide
+Make better dependency decisions in AI builds
+Sonatype Lifecycle
+Avoid rework with automated SCA and remediation
+Sonatype SBOM Manager
+Automate software compliance and reporting
+Why Sonatype
+Maven Central
+Compare Sonatype
+Open Source Intelligence
+AI & LLM Governance
+Integrations & Languages
+Flexible Deployments
+Global Tech Support
+Accelerate Pipelines with the World's Leading Artifact Repository Manager
+Explore solutions for
+you
+Developers
+DevOps
+Security
+Solutions
+OSS Management
+Software Composition Analysis
+Malware Protection
+OSS License Compliance
+Container Security
+Software Supply Chain Security
+Open Source Security
+SBOM Management
+Developer Solutions
+Dependency Management
+Developer Productivity
+InnerSource
+AI & LLM Governance
+Shadow Risks
+Artifact Management
+Vulnerability Management
+Industry
+Government
+Financial Services
+Technology
+Manufacturing
+Healthcare
+Automotive
+Retail
+Sonatype Named a Leader in Forrester Wave™ for SCA Software
+Pricing
+Resources
+Resources
+Resource Center
+Blog
+Product Tours
+Webinars
+Analyst Reports
+Research
+Customer Stories
+Customer Resources
+My Sonatype
+Customer Support
+Documentation
+Professional Services
+Learning & Development
+Elevate Awards
+Developer Community
+Integrations
+API Documentation
+Maven Central
+Free Nexus Repo Download
+Sonatype Guide
+OSS Component Search
+MCP Server
+Research Vulnerabilities and Find the Safest Components for AI-Driven Development
+Company
+Company
+About
+Customer Stories
+Events
+Newsroom
+Careers
+Blog
+Contact Us
+Partners
+Partner Program
+Find a Partner
+Buy with AWS
+Microsoft Azure
+Contact Us
+Speak to a Software Supply Chain Expert
+Login
+Contact Us
+Book a Demo
+Site Search
+Site Search
+Login
+Contact Us
+Book a Demo
+This is a search field with an auto-suggest feature attached.
+There are no suggestions because the search field is empty.
+Sonatype Moves Control Upstream and Automates Fixes in AI-Driven Software Development
+Share:
+Real-time intelligence, governance at selection, and agentic remediation help enterprises fix the risk that outpaces the speed of AI-driven assembly.
+Fulton, Md. – August 18, 2026
+–
+Sonatype
+®, the company helping enterprises build with confidence in the AI era, today announced new capabilities for Sonatype Guide, the intelligence layer for AI-speed software development, including Agent P, which automates software maintenance, and Security Events, which gives a real-time view into the most important incidents impacting development. As developers and AI agents assemble software faster than traditional review processes were built to handle,
+Guide
+helps them choose safe components at the point of selection, automate dependency decisions, and fix what is broken across human-led and AI-assisted workflows.
+Sonatype Research Labs
+also unveiled
+The AI-Era Software Assembly Line
+, a new report analyzing four years of enterprise software development data that found enterprise application creation has accelerated almost 5× in the AI era. At the same time, modern applications carry over 4× more Critical and High-severity vulnerabilities, though the median age of unresolved vulnerabilities is down 59%. Teams are remediating faster, but software creation and risk are accelerating faster still.
+“AI is changing the math of software development. We’re building more software, faster, but we’re also introducing risk faster than traditional security processes can absorb it,” said Brian Fox, Co-founder and CTO of Sonatype and Steward of Maven Central. “The answer can’t be to put another review step at the end. We need to make better decisions at the moment software is assembled, whether that decision is being made by a developer or an AI agent.”
+Sonatype Guide is designed to bring that control directly into the development process, helping teams make better dependency decisions, automate maintenance, and act on risk without slowing the pace of software creation. With Guide, developers:
+Move control to the point of component selection:
+Sonatype Guide applies organizational policies across vulnerabilities, malware, licenses, and component quality so developers and AI agents can choose trusted components before they create downstream problems.
+Know what needs fixing without piecing together the story themselves:
+Security Events provides one place to understand critical open source vulnerabilities and malicious package incidents, with the context and guidance needed to quickly determine impact and response.
+Automate dependency management at AI-speed:
+Agent P upgrades components, validates changes, and resolves compatibility issues before developer review, turning dependency maintenance into completed, merge-ready changes instead of rework.
+“Developers shouldn’t have to choose between moving at AI speed and understanding the software they’re bringing into the organization,” said Mitchell Johnson, Chief Product Development Officer at Sonatype. “Guide brings the intelligence, policy, and automation together so human and agentic teams can make those decisions in the flow of development.”
+Get started with Sonatype Guide for free today at
+https://guide.sonatype.com
+. To read the full analysis from Sonatype Research Labs, visit
+https://www.sonatype.com/resources/research/the-ai-era-software-assembly-line
+.
+About Sonatype
+Sonatype is the company that accelerates agentic software development with confidence. Trusted by thousands of enterprises and millions of developers, Sonatype helps organizations build with confidence by governing the open source, AI-generated, and third-party components that power modern software. As the steward of Maven Central and the company behind Nexus Repository, Sonatype provides unmatched visibility into how software is built, consumed, and secured — helping teams move faster, reduce risk, and ship software with confidence at AI scale. To learn more about Sonatype, please visit www.sonatype.com.
+Platform
+Nexus One
+Pricing
+Nexus Repository
+Firewall
+Guide
+Lifecycle
+SBOM Manager
+Why Sonatype
+Maven Central
+Compare Sonatype
+Open Source Intelligence
+Best SCA Tools
+Best Malware Protection Tools
+Best Artifact Repository Solutions
+Best SBOM Compliance Solutions
+Resources
+Resources Center
+Blog
+Product Tours
+Webinars
+Customer Stories
+Analyst Reports
+Research
+Developer
+Integrations
+API Documentation
+Free Nexus Repo Download
+OSS Component Search
+MCP Server
+Security Advisories
+Customer Resources
+My Sonatype
+Documentation
+Support
+Company
+About
+Careers
+Partners
+Newsroom
+Trust Center
+Contact Us
+X social logo
+LinkedIn social logo
+Facebook social logo
+YouTube social logo
+GitHub social logo
+Terms of Service
+Privacy Policy
+Modern Slavery Statement
+Event Terms and Conditions
+Do Not Sell My Personal Information
+Cookie Preferences
+Trust Center
+Copyright © 2008-present, Sonatype Inc. All rights reserved. Includes the third-party code listed here. Sonatype and Sonatype Nexus are trademarks of Sonatype, Inc. Apache Maven and Maven are trademarks of the Apache Software Foundation. M2Eclipse is a trademark of the Eclipse Foundation. All other trademarks are the property of their respective owners.

@@ -1,0 +1,66 @@
+host 512 GB DRAM; quota 25%; NVMe 0.753 $/GB; 1 EUR = 1.1836 $
+
+== quota fredda 25%: +171 GB vendibili, pagine fredde su NVMe 171 GB
+Hetzner CX23 (non ordinabile sul sito)   [M1013] VM+ 42 ricavo    3,019 EUR/a  NVMe    471 EUR/a  netto    2,548  nostra quota     637  vCPU su 192 thread: 1.33->1.77
+Hetzner CPX22 NBG                        [M1012] VM+ 42 ricavo   10,075 EUR/a  NVMe    899 EUR/a  netto    9,176  nostra quota   2,294  vCPU su 192 thread: 1.33->1.77
+netcup VPS 500 G12.5 (12 mesi)           [M1006] VM+ 42 ricavo    4,163 EUR/a  NVMe    728 EUR/a  netto    3,435  nostra quota     859  vCPU su 192 thread: 1.33->1.77
+IONOS VPS M+ (IT, IVA escl.)             [M1044] VM+ 42 ricavo    6,048 EUR/a  NVMe  1,327 EUR/a  netto    4,721  nostra quota   1,180  vCPU su 192 thread: 1.33->1.77
+Contabo Cloud VPS 10 (feb 2026)          [M1037] VM+ 21 ricavo    1,134 EUR/a  NVMe    444 EUR/a  netto      690  nostra quota     172  vCPU su 192 thread: 1.33->1.77
+Aruba Cloud VPS OpenStack O2A4           [M1055] VM+ 42 ricavo    3,170 EUR/a  NVMe    471 EUR/a  netto    2,699  nostra quota     675  vCPU su 192 thread: 1.33->1.77
+OVH VPS-1 2027                           [M1002] VM+ 42 ricavo    1,933 EUR/a  NVMe    471 EUR/a  netto    1,462  nostra quota     366  vCPU su 192 thread: 1.33->1.77
+Hostinger KVM 1 (rinnovo)                [M1010] VM+ 42 ricavo    5,105 EUR/a  NVMe    578 EUR/a  netto    4,527  nostra quota   1,132  vCPU su 192 thread: 0.67->0.89
+DigitalOcean Basic 4 GB                  [M1007] VM+ 42 ricavo   10,219 EUR/a  NVMe    899 EUR/a  netto    9,320  nostra quota   2,330  vCPU su 192 thread: 1.33->1.77
+Vultr HP AMD 4 GB (mar 2026)             [M1018] VM+ 42 ricavo   10,219 EUR/a  NVMe  1,113 EUR/a  netto    9,107  nostra quota   2,277  vCPU su 192 thread: 1.33->1.77
+Linode 8 GB                              [M1040] VM+ 21 ricavo   10,219 EUR/a  NVMe    899 EUR/a  netto    9,320  nostra quota   2,330  vCPU su 192 thread: 1.33->1.77
+
+== quota fredda 30%: +219 GB vendibili, pagine fredde su NVMe 219 GB
+Hetzner CX23 (non ordinabile sul sito)   [M1013] VM+ 54 ricavo    3,882 EUR/a  NVMe    606 EUR/a  netto    3,276  nostra quota     819  vCPU su 192 thread: 1.33->1.90
+Hetzner CPX22 NBG                        [M1012] VM+ 54 ricavo   12,954 EUR/a  NVMe  1,156 EUR/a  netto   11,798  nostra quota   2,949  vCPU su 192 thread: 1.33->1.90
+netcup VPS 500 G12.5 (12 mesi)           [M1006] VM+ 54 ricavo    5,352 EUR/a  NVMe    936 EUR/a  netto    4,417  nostra quota   1,104  vCPU su 192 thread: 1.33->1.90
+IONOS VPS M+ (IT, IVA escl.)             [M1044] VM+ 54 ricavo    7,776 EUR/a  NVMe  1,706 EUR/a  netto    6,070  nostra quota   1,518  vCPU su 192 thread: 1.33->1.90
+Contabo Cloud VPS 10 (feb 2026)          [M1037] VM+ 27 ricavo    1,458 EUR/a  NVMe    571 EUR/a  netto      887  nostra quota     222  vCPU su 192 thread: 1.33->1.90
+Aruba Cloud VPS OpenStack O2A4           [M1055] VM+ 54 ricavo    4,076 EUR/a  NVMe    606 EUR/a  netto    3,470  nostra quota     868  vCPU su 192 thread: 1.33->1.90
+OVH VPS-1 2027                           [M1002] VM+ 54 ricavo    2,485 EUR/a  NVMe    606 EUR/a  netto    1,880  nostra quota     470  vCPU su 192 thread: 1.33->1.90
+Hostinger KVM 1 (rinnovo)                [M1010] VM+ 54 ricavo    6,564 EUR/a  NVMe    743 EUR/a  netto    5,821  nostra quota   1,455  vCPU su 192 thread: 0.67->0.95
+DigitalOcean Basic 4 GB                  [M1007] VM+ 54 ricavo   13,139 EUR/a  NVMe  1,156 EUR/a  netto   11,983  nostra quota   2,996  vCPU su 192 thread: 1.33->1.90
+Vultr HP AMD 4 GB (mar 2026)             [M1018] VM+ 54 ricavo   13,139 EUR/a  NVMe  1,431 EUR/a  netto   11,709  nostra quota   2,927  vCPU su 192 thread: 1.33->1.90
+Linode 8 GB                              [M1040] VM+ 27 ricavo   13,139 EUR/a  NVMe  1,156 EUR/a  netto   11,983  nostra quota   2,996  vCPU su 192 thread: 1.33->1.90
+
+== quota fredda 35%: +276 GB vendibili, pagine fredde su NVMe 276 GB
+Hetzner CX23 (non ordinabile sul sito)   [M1013] VM+ 68 ricavo    4,888 EUR/a  NVMe    763 EUR/a  netto    4,125  nostra quota   1,031  vCPU su 192 thread: 1.33->2.04
+Hetzner CPX22 NBG                        [M1012] VM+ 68 ricavo   16,312 EUR/a  NVMe  1,455 EUR/a  netto   14,857  nostra quota   3,714  vCPU su 192 thread: 1.33->2.04
+netcup VPS 500 G12.5 (12 mesi)           [M1006] VM+ 68 ricavo    6,740 EUR/a  NVMe  1,178 EUR/a  netto    5,562  nostra quota   1,391  vCPU su 192 thread: 1.33->2.04
+IONOS VPS M+ (IT, IVA escl.)             [M1044] VM+ 68 ricavo    9,792 EUR/a  NVMe  2,148 EUR/a  netto    7,644  nostra quota   1,911  vCPU su 192 thread: 1.33->2.04
+Contabo Cloud VPS 10 (feb 2026)          [M1037] VM+ 34 ricavo    1,836 EUR/a  NVMe    719 EUR/a  netto    1,117  nostra quota     279  vCPU su 192 thread: 1.33->2.04
+Aruba Cloud VPS OpenStack O2A4           [M1055] VM+ 68 ricavo    5,133 EUR/a  NVMe    763 EUR/a  netto    4,370  nostra quota   1,092  vCPU su 192 thread: 1.33->2.04
+OVH VPS-1 2027                           [M1002] VM+ 68 ricavo    3,130 EUR/a  NVMe    763 EUR/a  netto    2,367  nostra quota     592  vCPU su 192 thread: 1.33->2.04
+Hostinger KVM 1 (rinnovo)                [M1010] VM+ 68 ricavo    8,266 EUR/a  NVMe    936 EUR/a  netto    7,330  nostra quota   1,833  vCPU su 192 thread: 0.67->1.02
+DigitalOcean Basic 4 GB                  [M1007] VM+ 68 ricavo   16,546 EUR/a  NVMe  1,455 EUR/a  netto   15,090  nostra quota   3,773  vCPU su 192 thread: 1.33->2.04
+Vultr HP AMD 4 GB (mar 2026)             [M1018] VM+ 68 ricavo   16,546 EUR/a  NVMe  1,801 EUR/a  netto   14,744  nostra quota   3,686  vCPU su 192 thread: 1.33->2.04
+Linode 8 GB                              [M1040] VM+ 34 ricavo   16,546 EUR/a  NVMe  1,455 EUR/a  netto   15,090  nostra quota   3,773  vCPU su 192 thread: 1.33->2.04
+
+== scenario Coach (+26% VM): +133 GB
+Hetzner CX23 (non ordinabile sul sito)   VM+ 33 ricavo    2,372 EUR/a lordo
+Hetzner CPX22 NBG                        VM+ 33 ricavo    7,916 EUR/a lordo
+netcup VPS 500 G12.5 (12 mesi)           VM+ 33 ricavo    3,271 EUR/a lordo
+IONOS VPS M+ (IT, IVA escl.)             VM+ 33 ricavo    4,752 EUR/a lordo
+Contabo Cloud VPS 10 (feb 2026)          VM+ 16 ricavo      864 EUR/a lordo
+Aruba Cloud VPS OpenStack O2A4           VM+ 33 ricavo    2,491 EUR/a lordo
+OVH VPS-1 2027                           VM+ 33 ricavo    1,519 EUR/a lordo
+Hostinger KVM 1 (rinnovo)                VM+ 33 ricavo    4,011 EUR/a lordo
+DigitalOcean Basic 4 GB                  VM+ 33 ricavo    8,029 EUR/a lordo
+Vultr HP AMD 4 GB (mar 2026)             VM+ 33 ricavo    8,029 EUR/a lordo
+Linode 8 GB                              VM+ 16 ricavo    7,786 EUR/a lordo
+
+== mesi di affitto per ripagare 1 GB di DRAM a 46.9 EUR/GB (solo RAM, senza CPU/disco)
+Hetzner CX23 (non ordinabile sul sito)    1.50 EUR/GB-mese ->  31.3 mesi
+Hetzner CPX22 NBG                         5.00 EUR/GB-mese ->   9.4 mesi
+netcup VPS 500 G12.5 (12 mesi)            2.06 EUR/GB-mese ->  22.7 mesi
+IONOS VPS M+ (IT, IVA escl.)              3.00 EUR/GB-mese ->  15.6 mesi
+Contabo Cloud VPS 10 (feb 2026)           0.56 EUR/GB-mese ->  83.3 mesi
+Aruba Cloud VPS OpenStack O2A4            1.57 EUR/GB-mese ->  29.8 mesi
+OVH VPS-1 2027                            0.96 EUR/GB-mese ->  48.9 mesi
+Hostinger KVM 1 (rinnovo)                 2.53 EUR/GB-mese ->  18.5 mesi
+DigitalOcean Basic 4 GB                   5.07 EUR/GB-mese ->   9.2 mesi
+Vultr HP AMD 4 GB (mar 2026)              5.07 EUR/GB-mese ->   9.2 mesi
+Linode 8 GB                               5.07 EUR/GB-mese ->   9.2 mesi

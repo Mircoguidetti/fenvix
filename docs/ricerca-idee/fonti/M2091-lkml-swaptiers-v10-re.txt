@@ -1,0 +1,43 @@
+URL: https://lkml.iu.edu/2607.2/13062.html
+Scaricata: 2026-12-13 21:12 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Linux-Kernel Archive: Re: [PATCH v10 0/6] mm/swap, memcg: Introduce swap tiers for cgroup based swap control
+Skip to main content
+Re: [PATCH v10 0/6] mm/swap, memcg: Introduce swap tiers for cgroup based swap control
+From:
+Johannes Weiner
+Date:
+Wed Jul 22 2026 - 09:25:17 EST
+Next message:
+Tianyu Lan: "Re: [PATCH v2] Drivers: hv: vmbus: add VTL2 redirect connection ID"
+Previous message:
+David Howells: "[PATCH v7 27/29] netfs: Check for too much data being read"
+In reply to:
+Chris Li: "Re: [PATCH v10 0/6] mm/swap, memcg: Introduce swap tiers for cgroup based swap control"
+Next in thread:
+Youngjun Park: "Re: [PATCH v10 0/6] mm/swap, memcg: Introduce swap tiers for cgroup based swap control"
+Messages sorted by:
+[ date ]
+[ thread ]
+[ subject ]
+[ author ]
+Zswap is a first-order swap destination with writeback semantics. The
+way the discussion around zswap has been going in this thread is
+disappointing, and I don't feel comfortable adding permanent user
+interfaces on this basis.
+We will not be merging a memcg swap tier interface until the swap side
+has a story for indirection and backend migration.
+Next message:
+Tianyu Lan: "Re: [PATCH v2] Drivers: hv: vmbus: add VTL2 redirect connection ID"
+Previous message:
+David Howells: "[PATCH v7 27/29] netfs: Check for too much data being read"
+In reply to:
+Chris Li: "Re: [PATCH v10 0/6] mm/swap, memcg: Introduce swap tiers for cgroup based swap control"
+Next in thread:
+Youngjun Park: "Re: [PATCH v10 0/6] mm/swap, memcg: Introduce swap tiers for cgroup based swap control"
+Messages sorted by:
+[ date ]
+[ thread ]
+[ subject ]
+[ author ]

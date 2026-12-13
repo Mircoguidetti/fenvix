@@ -1,0 +1,85 @@
+URL: https://wccftech.com/amd-bets-on-mext-predictive-memory-tech-to-slash-data-center-tco/amp/
+Scaricata: 2026-12-13 21:12 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+AMD Bets on MEXT's Predictive Memory Tech to Slash Data Center TCO While Rivals Scramble for DRAM
+News
+Hardware
+Gaming
+AI
+Roundups
+Interviews
+Reviews
+How To
+Discussions
+Deals
+AI
+Hardware
+Memory
+AMD Bets on MEXT’s Predictive Memory Tech to Slash Data Center TCO While Rivals Scramble for DRAM
+Hassan Mujtaba
+•
+Jun 15, 2026 at 11:40am EDT
+Add to favorites on Google
+Comments
+AMD has announced the acquisition of MEXT, a pioneer in AI-driven memory optimization technologies to help lower TCO.
+AMD & MEXT To Accelerate Memory Deployment Through Optimizations & Lower TCO For AI Data Centers
+As memory requirements continue to jump with Agentic AI adoption, major firms are looking towards key technological innovations that can not only optimize the usage of memory but also lower TCO in huge AI deployments.
+Related Story
+Intel Arrow Lake CPU Sales Surge By 579% In November, According To Amazon US Data, Marking One Of The Biggest Jumps In Intel Processor Sales
+Today, AMD announced that it has acquired MEXT, and this marks a major step for them to accelerate memory deployments while addressing one major challenge: memory access. With MEXT, AMD aims to solve this by repurposing Flash to behave more like DRAM, expanding the total usable memory capacity with similar performance and efficiency characteristics. With this approach, AMD claims a reduction in total costs, improved resource utilization, and enables customers to scale general-purpose and AI workloads effectively.
+Press Release:
+Modern data center infrastructure is evolving rapidly, and customers are increasingly facing a common challenge: memory access.
+AMD's Helios Rack | Image Credits: STH
+As AI models, data analytics, virtualization, and high-performance computing workloads grow in size and complexity, memory has become a critical constraint across cloud and enterprise environments. For customers, addressing these bottlenecks is essential to improving performance per dollar, increasing efficiency, and accelerating deployments at scale. AMD is addressing this challenge by acquiring MEXT, a pioneer in AI-driven memory optimization technology.
+MEXT has developed innovative AI-powered predictive memory technology designed to make flash behave more like DRAM, helping expand usable memory capacity while maintaining performance and efficiency. This approach has the potential to reduce infrastructure costs, improve resource utilization, and help customers more effectively scale general-purpose and AI workloads.
+The acquisition adds to our ability to deliver differentiated, full-stack compute and AI solutions. By integrating MEXT's technology across the AMD data center portfolio, we expect to help enterprise customers unlock greater value from their infrastructure investments while accelerating AI deployment.
+Just as important, MEXT brings a talented team with deep expertise in memory systems and AI infrastructure. Their innovation and technical leadership will further strengthen efforts at AMD to solve some of the most important challenges facing modern data center buildouts.
+Demand for memory is growing across every category of enterprise compute. By combining the AMD leadership in high-performance computing and data center platforms with MEXT’s memory optimization technology, we are taking another step to help customers deploy workloads more efficiently, cost-effectively, and at greater scale.
+About the
+author
+:
+A Software Engineer by training and a PC enthusiast by passion, Hassan Mujtaba serves as Wccftech's Senior Editor for
+hardware
+section. With years of experience in the industry, he specializes in deep-dive technical analysis of next-generation CPU and GPU architectures, motherboards, and cooling solutions. His work involves not only breaking news on upcoming technologies but also extensive hands-on reviews and benchmarking.
+Add Wccftech to your
+favorites on Google
+.
+Load Comments
+Further Reading
+Google’s Antigravity AI Coding Tool Is Reportedly Wearing Down SSDs, With One User Recording A Staggering 210TB Of Writes
+Huawei VP Zhang Xiwei Foresees China’s Grand AI Scale Without NVIDIA GPUs; Domestic LLMs To Jump From 1T To 10T Parameters Using Ascend Chips In 2027
+Core Ultra 9 4970K BFC Leaks On Geekbench, Obtains Up To 58% Higher Multi-Core Performance Against Top-End Intel & AMD x86 Counterparts, Losing Only Ryzen 9 9950X3D & M5 Max
+Microsoft Wants To Squeeze More AI Performance Out Of Existing GPUs With DirectX 12
+About
+Advertise with Us
+Contact
+Tip Us
+Careers
+Terms of Use
+Privacy & Cookies Policy
+Editorial Ethics and Guidelines
+Appeal Moderation
+© 2026 WCCF TECH INC.
+700 - 401 West Georgia Street, Vancouver, BC, Canada
+Menu
+Home
+News
+Hardware
+All Hardware
+Intel
+AMD
+NVIDIA
+TSMC
+Gaming
+All Gaming
+Sony
+Microsoft
+Electronic Arts
+Epic Games
+Ubisoft
+AI
+Finance
+Deals
+Reviews
+How To

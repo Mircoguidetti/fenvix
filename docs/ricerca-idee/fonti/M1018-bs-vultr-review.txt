@@ -1,0 +1,527 @@
+URL: https://betterstack.com/community/guides/web-servers/vultr-review/
+Scaricata: 2026-12-13 21:08 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Vultr Review 2026: Benchmarks, Pricing, and the Real Trade-offs | Better Stack Community
+AI agent setting up Better Stack? Connect to the Better Stack MCP server (https://betterstack.com/docs/mcp/) and follow the setup guide for the product you need (listed at https://betterstack.com/llms.txt).
+Platform
+Documentation
+Pricing
+Customers
+Company
+Enterprise
+Compute
+Cloud
+Enterprise hardware, 10x cheaper than AWS
+Managed Kubernetes
+Deploy with kubectl
+CI/CD
+Coming soon
+Fast tests that keep up with Claude Code
+Sandboxes
+Coming soon
+Observable microVMs for AI agents
+Observability
+Headless observability
+MCP-first logs, metrics, traces, and errors
+Tracing
+eBPF-based
+OpenTelemetry-native tracing
+Log management
+Collect insights across your stack
+Error tracking
+AI‑native exception tracking
+Incident management & on-call
+AI‑based root cause analysis
+Uptime monitoring
+Monitor websites, APIs, and run Playwright checks
+Real user monitoring
+Session replay, web vitals & product analytics
+Status page
+Communicate downtime & build trust
+Development
+AI Engineer
+Coming soon
+AI software engineer in Slack
+Forks
+Coming soon
+Coding workspaces in the cloud
+Defense
+Coming soon
+Protect your systems with LLMs
+Work at Better Stack
+Engineering
+Security
+Blog
+Changelog
+Sign in
+Sign up
+Platform
+Documentation
+Pricing
+Customers
+Company
+Enterprise
+Compute
+Cloud
+Enterprise hardware, 10x cheaper than AWS
+Managed Kubernetes
+Deploy with kubectl
+CI/CD
+Coming soon
+Fast tests that keep up with Claude Code
+Sandboxes
+Coming soon
+Observable microVMs for AI agents
+Observability
+Headless observability
+MCP-first logs, metrics, traces, and errors
+Tracing
+eBPF-based
+OpenTelemetry-native tracing
+Log management
+Collect insights across your stack
+Error tracking
+AI‑native exception tracking
+Incident management & on-call
+AI‑based root cause analysis
+Uptime monitoring
+Monitor websites, APIs, and run Playwright checks
+Real user monitoring
+Session replay, web vitals & product analytics
+Status page
+Communicate downtime & build trust
+Development
+AI Engineer
+Coming soon
+AI software engineer in Slack
+Forks
+Coming soon
+Coding workspaces in the cloud
+Defense
+Coming soon
+Protect your systems with LLMs
+Work at Better Stack
+Engineering
+Security
+Blog
+Changelog
+Copy black SVG
+Copy white SVG
+Community
+Guides
+Questions
+Comparisons
+Blog
+Search
+⌘
+K
+Vultr Review 2026: Benchmarks, Pricing, and the Real Trade-offs
+Stanley Ulili
+Updated on March  7, 2026
+On this page
+Quick verdict
+What Vultr offers
+Setup and first impressions
+Benchmarks (YABS)
+Uptime and reliability
+Control panel and management
+The ecosystem
+Documentation and community
+Pricing
+Final thoughts
+Scroll to top
+On this page
+Quick verdict
+What Vultr offers
+Setup and first impressions
+Benchmarks (YABS)
+Uptime and reliability
+Control panel and management
+The ecosystem
+Documentation and community
+Pricing
+Final thoughts
+Vultr has been quietly building its reputation since 2014, pitching itself as a globally distributed cloud for developers who want control without complexity. It never had the marketing muscle of the bigger names, but
+it carved out a loyal following by staying competitive on price
+, expanding its datacenter footprint aggressively, and keeping the provisioning flow lean.
+The question worth asking in 2026 is whether Vultr has kept pace as the budget VPS market has grown more competitive —
+with European providers like Hetzner and Contabo pushing price-per-spec ever lower
+, and larger platforms doubling down on managed services.
+This review answers that with real benchmark data. We provisioned a 2 vCPU / 4 GB RAM Cloud Compute High Performance AMD instance in the Silicon Valley (SJC) datacenter and ran
+YABS
+twice to measure disk I/O, network throughput, and CPU performance.
+Cloud for prod
+Enterprise hardware,
+10x cheaper than AWS.
+Explore more
+Quick verdict
+Best for
+Developers who need strong CPU and disk performance at $24/month, teams with globally distributed users, workloads where transatlantic network throughput matters
+Not ideal for
+Teams that need a CDN or a richer managed services ecosystem, APAC-primary audiences on a budget
+Benchmarked plan
+Cloud Compute High Performance AMD (2 vCPU / 4 GB RAM / 100 GB NVMe SSD)
+Price
+$24/month ($0.036/hour, billed hourly and capped at 672 hours/month)
+CPU (Geekbench 6 single-core)
+1,926
+Disk (4k random IOPS)
+~118k combined
+Network to Amsterdam
+8.11 Gbits/sec send, 7.75 Gbits/sec receive at 143 ms
+Provisioning time
+Under 60 seconds
+IPv6
+Available but not enabled by default
+SLA
+100% uptime (network and host node)
+What Vultr offers
+Vultr's compute lineup splits into two broad categories:
+Shared CPU
+for general-purpose workloads, and
+Dedicated CPU
+for production and compute-intensive jobs where consistent performance matters.
+Under Dedicated CPU, there are five plan types:
+VX1
+: Vultr's newest tier, designed for price-to-performance efficiency over peak single-core speed. Instances boot from high-performance block storage, support up to 50 Gbps networking, provision in under 15 seconds, and are billed on actual hours in the month (not capped at 672 hours like all other Vultr plans). Vultr claims up to 82% better performance per dollar compared to hyperscaler cost-optimized instances. Starting at $43.80/month.
+General Purpose
+: balanced CPU and RAM for web applications, mid-sized databases, and e-commerce.
+CPU Optimized
+: compute-heavy jobs like video encoding, CI/CD, batch processing, and HPC.
+Memory Optimized
+: higher RAM-to-CPU ratio for in-memory databases, caches, and real-time analytics.
+Storage Optimized
+: large NVMe volumes for Cassandra, MongoDB, and high-frequency OLTP workloads.
+Under Shared CPU,
+Cloud Compute
+is the entry-level tier, available in Regular Performance (older Intel, standard SSD), High Performance (AMD EPYC or Intel Xeon, NVMe), and High Frequency (3GHz+ Intel, NVMe) sub-types.
+Beyond compute, Vultr offers managed Kubernetes, managed databases (MySQL, PostgreSQL, Valkey, Kafka), object storage, block storage, a file system, load balancers, a CDN, NAT gateways, bare metal servers, and GPU instances across a range of NVIDIA and AMD accelerators. It covers the full stack a small-to-medium team typically needs, assembled under one billing account.
+Setup and first impressions
+Vultr's provisioning flow is split across two screens before you reach the deploy button, a deliberate separation of hardware selection from software configuration.
+Page one: Choose type and location.
+The page opens with a type selector at the top: Dedicated CPU or Shared CPU. Below that, a location grid lists all 32 datacenters across the Americas, Europe, Asia, Australia, and Africa, filterable by region. Selecting a location updates the plan panel immediately to show only what's available there, and an "Available Services" indicator under each datacenter confirms which products are supported in that region before you commit.
+Below the location grid, the plan selector displays plan family tabs — VX1, General Purpose, CPU Optimized, Memory Optimized, Storage Optimized — with a deploy summary panel on the right that updates live as you make selections, showing vCPUs, RAM, storage, and hourly price before you proceed.
+For this review we selected
+Cloud Compute High Performance (AMD): 2 vCPU / 4 GB RAM / 100 GB NVMe SSD
+in the Silicon Valley (SJC) region. Monthly cost:
+$24/month
+.
+Page two: Configure software and deploy.
+This screen covers OS image, authentication, startup scripts, and instance settings. Vultr supports Ubuntu, Debian, Fedora, Rocky Linux, AlmaLinux, FreeBSD, and others, plus a one-click app marketplace with common stacks: LAMP, WordPress, Docker, cPanel, and more. Ubuntu 24.04 LTS was selected for this review.
+SSH key management is clean — keys saved to your account appear automatically and can be selected with a checkbox. Optional add-ons during provisioning include automated backups, DDoS protection, and IPv6.
+Provisioning completed in under 60 seconds on the tested instance.
+Benchmarks (YABS)
+We ran
+Yet Another Bench
+Script
+(YABS) — the standard benchmark used across the LowEndTalk community — twice on fresh instances to verify consistency.
+To run it on your own Vultr instance:
+Copied!
+curl -sL yabs.sh | bash
+To save results as JSON for cross-provider comparison:
+Copied!
+curl -sL https://yabs.sh | bash -s -- -w results.json
+Both runs were conducted on Ubuntu 24.04.4 LTS, kernel
+6.8.0-101-generic
+, in Santa Clara, CA. Results were consistent across both runs; figures below reflect the second run.
+CPU
+Copied!
+Processor  : AMD EPYC-Genoa Processor
+CPU cores  : 2 @ 3250.016 MHz
+AES-NI     : ✔ Enabled
+VM-x/AMD-V : ❌ Disabled
+RAM        : 3.8 GiB
+Geekbench 6 scores:
+Test
+Score
+Single Core
+1,926
+Multi Core
+3,513
+Full result
+https://browser.geekbench.com/v6/cpu/16876948
+The AMD EPYC-Genoa processor at 3.25 GHz delivers strong single-core performance for a shared-CPU instance, well above what you'd typically expect at this price tier. For context: this is 2.5x DigitalOcean's Basic Droplet (772 single-core) and roughly double Hetzner's CPX22 on EPYC-Rome (~939 single-core averaged). CPU-bound workloads like compilation, image processing, and latency-sensitive application servers will benefit from this in practice, not just on paper.
+The
+VM-x/AMD-V
+flag shows disabled, which is standard for shared-CPU instances where nested virtualization is not exposed to the guest. This doesn't affect typical application workloads.
+Disk I/O
+Disk performance is strong across all block sizes:
+Block size
+Read
+Write
+Total
+4k
+236.49 MB/s (59.1k IOPS)
+237.11 MB/s (59.2k IOPS)
+473.61 MB/s (118.4k IOPS)
+64k
+1.83 GB/s (28.6k IOPS)
+1.84 GB/s (28.7k IOPS)
+3.67 GB/s (57.4k IOPS)
+512k
+2.20 GB/s (4.3k IOPS)
+2.32 GB/s (4.5k IOPS)
+4.52 GB/s (8.8k IOPS)
+1m
+2.19 GB/s (2.1k IOPS)
+2.33 GB/s (2.2k IOPS)
+4.52 GB/s (4.4k IOPS)
+The 4k random IOPS figure of ~118k combined is the strongest in this benchmark series, ahead of both DigitalOcean (54k) and Hetzner's CPX22 (40.9k). Sequential throughput sustains above 4.5 GB/s combined at larger block sizes. For database workloads, write-intensive logging pipelines, or anything sensitive to disk latency, these numbers translate directly to better application performance.
+Network
+The server is in Santa Clara, and the network results show aggressive peering for a US West Coast origin:
+Provider
+Location
+Send
+Receive
+Ping
+Clouvider
+London, UK (10G)
+1.30 Gbits/sec
+1.59 Gbits/sec
+131 ms
+Eranium
+Amsterdam, NL (100G)
+8.11 Gbits/sec
+7.75 Gbits/sec
+143 ms
+Uztelecom
+Tashkent, UZ (10G)
+3.79 Gbits/sec
+3.65 Gbits/sec
+226 ms
+Leaseweb
+Singapore, SG (10G)
+4.15 Gbits/sec
+3.17 Gbits/sec
+177 ms
+Clouvider
+Los Angeles, CA (10G)
+7.94 Gbits/sec
+busy
+9.44 ms
+Leaseweb
+NYC, NY (10G)
+6.11 Gbits/sec
+8.30 Gbits/sec
+62.3 ms
+Edgoo
+Sao Paulo, BR (1G)
+4.58 Gbits/sec
+3.64 Gbits/sec
+171 ms
+The Amsterdam result stands out: 8.11 Gbits/sec send and 7.75 Gbits/sec receive at 143 ms from a US West Coast server. Transatlantic throughput at that level from Santa Clara suggests serious upstream peering via major European IXPs. The Los Angeles link at 9.44 ms is tight for intra-region US West Coast traffic.
+Asia-Pacific coverage holds up well: 177 ms to Singapore with 4+ Gbits/sec throughput indicates Vultr's peering extends meaningfully into APAC from the US. With 32 locations globally, there's a good chance a closer region exists for most use cases.
+IPv6 was offline on the tested instance despite Vultr supporting it — it's an optional add-on at provisioning time rather than enabled by default. Worth ticking the box if your stack depends on it.
+Uptime and reliability
+Vultr offers a
+100% uptime SLA
+for network and host node availability. In the event availability falls below the guarantee, affected accounts are eligible for credits based on the impacted instance's hourly cost, up to the full monthly cost. The SLA applies to network performance and host hardware; it does not cover software-level uptime or outages triggered by the customer's own configuration.
+GPU instances are currently excluded from the SLA due to capacity constraints.
+Control panel and management
+Vultr's control panel is consistently organized and quick to navigate. The interface focuses on core infrastructure tasks without unnecessary complexity, and most common operations — provisioning, monitoring, and networking changes — are only a few clicks away.
+After provisioning, the instance detail page surfaces power controls, bandwidth graphs, a browser-based console, snapshot management, and options to attach additional block storage volumes.
+Infrastructure management
+Reserved IPs.
+Static public IP addresses that can be reassigned between instances with no downtime — useful for blue-green deployments or manual failover without waiting on DNS TTLs.
+Snapshots.
+Full disk images of a running instance, useful for cloning, rollback, or creating staging environments. Stored in your account and billed at $0.05/GB per month.
+Automated backups.
+Optional, priced at 20% of the instance cost — $4.80/month for the $24 plan. Backup frequency and retention are configurable from the instance settings.
+Startup scripts.
+Cloud-init compatible scripts stored at the account level and reusable across new instances. Combined with the Vultr API or Terraform provider, this supports infrastructure-as-code workflows.
+Firewall groups.
+Named rule sets that can be attached to multiple instances, making it easier to maintain consistent network policies across deployments.
+DDoS protection.
+Available as an optional add-on during provisioning or enabled later from the control panel for public-facing services.
+Access and security
+Browser console.
+In-browser terminal access that works independently of SSH — useful if a firewall misconfiguration locks you out.
+Team management.
+Sub-users with granular permissions for billing, infrastructure access, API usage, and server provisioning.
+Single sign-on (SSO).
+Support for identity providers such as Okta and OneLogin, simplifying access management for larger teams.
+API access management.
+API keys can be generated for both main accounts and sub-users, with optional IP allow-listing for additional security.
+Account security.
+Multi-factor authentication (MFA) and optional SSO integration help secure access to infrastructure and billing settings.
+Monitoring and billing
+Server health graphs.
+Built-in charts track CPU usage, bandwidth, and activity patterns from the moment a server is created.
+Billing dashboard.
+Real-time usage tracking and current charges are visible directly in the control panel, with support for multiple payment methods including credit cards, PayPal, Alipay, and cryptocurrency.
+Billing model.
+All Cloud Compute and High Performance plans are billed hourly and capped at 672 hours per month regardless of actual uptime — meaning a server running a full 31-day month costs the same as 28 days. The VX1 tier is an exception: it bills on actual hours in the month (720 or 744 hours depending on month length, not capped at 672).
+Overall, the panel balances simplicity with enough operational control to manage production infrastructure without relying heavily on external tooling.
+The ecosystem
+Vultr has assembled a reasonably complete set of managed services around its compute core.
+Managed Databases.
+MySQL, PostgreSQL, Valkey (the open-source Redis-compatible fork), and Apache Kafka are all available. Plans include automated backups, standby replica nodes for high availability, and connection pooling. The entry price for PostgreSQL clusters starts at $15/month on a standard compute tier, with plans on higher-performance Optimized Cloud Compute starting at $90/month for dedicated resources.
+Kubernetes (VKE).
+Worker nodes are provisioned as Cloud Compute instances, so existing platform familiarity carries over. Auto-scaling node pools, integrated load balancers, and the Vultr container registry are all supported. The Kubernetes control plane is free — you pay only for worker nodes and associated resources.
+Object Storage.
+S3-compatible storage across four performance tiers, starting at $18/month (Standard). Additional storage is billed at $0.018/GB on the Standard tier, up to $0.100/GB on the Accelerated tier. Available across multiple regions.
+Block Storage.
+NVMe volumes attachable to any running instance at $1/10 GB per month ($0.10/GB). HDD block storage is also available at lower cost for less demanding workloads. Useful for expanding disk capacity without resizing the entire instance. With the VX1 tier, block storage also doubles as bootable root volumes.
+File System.
+High-performance NVMe file storage at $100/TB per month, designed for workloads that need shared storage across multiple instances.
+CDN.
+A built-in CDN with push and pull zones for teams delivering static assets or media to end users globally.
+Documentation and community
+Vultr's documentation has improved considerably over the past few years. The docs site covers provisioning, Kubernetes, managed databases, networking, and API usage with clear, structured guides. A community section rounds it out with server administration tutorials covering common deployment tasks.
+For most day-to-day tasks, the documentation is sufficient. For edge cases or more advanced configuration, you'll occasionally need to reach for community forums or third-party sources — the tutorial library doesn't cover every scenario, and some older guides haven't been updated to reflect current tooling.
+Pricing
+The 2 vCPU / 4 GB High Performance (AMD) instance costs
+$24/month
+($0.036/hour, billed hourly and capped at 672 hours/month). Full Cloud Compute High Performance AMD pricing:
+vCPU
+RAM
+Storage
+Transfer
+Price
+1
+1 GB
+25 GB NVMe
+2 TB
+$6/month
+1
+2 GB
+50 GB NVMe
+3 TB
+$12/month
+2
+2 GB
+60 GB NVMe
+4 TB
+$18/month
+2
+4 GB
+100 GB NVMe
+5 TB
+$24/month
+4
+8 GB
+180 GB NVMe
+6 TB
+$48/month
+4
+12 GB
+260 GB NVMe
+7 TB
+$72/month
+8
+16 GB
+350 GB NVMe
+8 TB
+$96/month
+12
+24 GB
+500 GB NVMe
+12 TB
+$144/month
+Transfer allowances are generous for personal and small-team workloads. Overages are billed at $0.01/GB beyond the included monthly allocation. Note that pricing can vary slightly by datacenter region.
+For teams needing dedicated resources, the Optimized Cloud Compute General Purpose tier starts at $28/month for 1 vCPU / 4 GB, scaling up to larger configurations for production workloads. The VX1 tier starts at $43.80/month for 2 vCPU / 8 GB with bootable block storage and faster networking.
+Get production hardware with observability built in
+If Vultr is on your shortlist for its hardware, Better Stack Cloud gives you another compelling production option: Dell enterprise servers, ECC RAM, fast NVMe storage, and redundant power and networking. You also get built-in observability, managed databases, and Kubernetes with a free control plane, so the server is only the start of what you can run. Watch the walkthrough to see how quickly you can provision your first machine.
+Run your application on enterprise hardware and keep its health in view.
+Launch your first server.
+Final thoughts
+Vultr's High Performance tier is one of the
+strongest options in its price bracket for developers who care primarily about raw compute and disk performance
+. The AMD EPYC-Genoa processor delivers CPU performance well above what you'd expect at $24/month,
+the NVMe disk numbers are very good, and the network peering holds up across both US regions and, unusually for a US West Coast server, transatlantic to Europe
+.
+The provisioning experience rewards the extra step. The
+first screen's upfront service availability check per datacenter is a practical touch that prevents dead ends mid-setup
+— something you notice when you're deploying across multiple regions.
+The 100% uptime SLA, covering both network and host node availability with credit-backed compensation, is a meaningful commitment for production workloads — stronger than DigitalOcean's 99.99% guarantee on paper.
+The trade-offs are in the softer qualities. The documentation is good but not exhaustive. The control panel is functional without being particularly refined. Some managed service offerings feel less integrated than the compute side of the business.
+For developers who want strong hardware at a fair price — particularly for CPU or disk-intensive workloads with US West Coast or global distribution requirements — Vultr makes a compelling case in 2026.
+Got an article suggestion?
+Let us know
+Next article
+Linode (Akamai Cloud) Review 2026
+Learn if Linode (Akamai Cloud) is the right VPS for you in 2026. Real benchmark data covering CPU, disk I/O, and network, plus pricing, support, and ecosystem coverage
+BY
+NC
+SA
+This work is licensed under a Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.
+Web servers guides
+Deploying web applications
+Deploying Web Apps with Caddy
+Deploying Docker Containers to AWS
+Web infrastructure
+Portless: Eliminate Localhost Port Chaos with Stable Named URLs
+Cloud infrastructure
+Hetzner Cloud Review 2026
+DigitalOcean Review 2026
+Vultr Review 2026
+Linode (Akamai Cloud) Review 2026
+Web infrastructure comparisons
+Linode (Akamai Cloud) vs. Hetzner Cloud
+DigitalOcean vs. Linode (Akamai Cloud)
+DigitalOcean vs. Vultr
+Web servers guides
+Deploying web applications
+Deploying Web Apps with Caddy
+Deploying Docker Containers to AWS
+Web infrastructure
+Portless: Eliminate Localhost Port Chaos with Stable Named URLs
+Cloud infrastructure
+Hetzner Cloud Review 2026
+DigitalOcean Review 2026
+Vultr Review 2026
+Linode (Akamai Cloud) Review 2026
+Web infrastructure comparisons
+Linode (Akamai Cloud) vs. Hetzner Cloud
+DigitalOcean vs. Linode (Akamai Cloud)
+DigitalOcean vs. Vultr
+Infrastructure for software builders
+Ask about Better Stack on
+Compute
+Cloud
+Managed Kubernetes
+Observability
+Tracing
+Infrastructure monitoring
+Log management
+Error tracking
+Incident management & on-call
+Uptime monitoring
+Real user monitoring
+Status page
+Resources
+Help & Support
+Documentation
+Enterprise
+Integrations
+Dashboards
+Company
+Work at Better Stack
+Engineering
+Security
+Customers
+Community
+Guides
+Questions
+Comparisons
+What Is Incident Management? Beginner’s Guide
+Distributed Tracing for Developers: A Primer
+What is OpenTelemetry? A Comprehensive Guide
+A Beginner’s Guide to Log Management
++1 (628) 900-3830
+hello@betterstack.com
+Terms of Use
+Privacy Policy
+GDPR
+Takedown
+System status
+© 2026 Better Stack, Inc.
+Please accept cookies
+We use cookies to authenticate users, improve the product user experience, and for
+personalized ads
+.
+Learn more.
+Deny
+Accept required
+Accept all

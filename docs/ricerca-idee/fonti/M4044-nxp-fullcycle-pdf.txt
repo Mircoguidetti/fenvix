@@ -1,0 +1,503 @@
+URL: https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/ossecmaib%40tkb/5/1/Full%20Life%20Cycle%20Security%20Maintenance%20of%20Embedded%20Linux%20BSPs.pdf
+Scaricata: 2026-12-13 21:09 UTC
+HTTP: 200 application/pdf;charset=UTF-8 
+---
+Lifecycle Maintenance of Your BSP
+Let us handle the periodic updates for you!
+
+
+                                              NXP Webinar: June 2, 2020
+                                              Presented by: Maciej Halasz
+
+
+
+
+COMPANY CONFIDENTIAL
+Problem 1: The World is not Frozen, Even if Your Software Is
+                       Reported vulnerabilities have reached              New              New deployment
+                          18000+ in 2019 (>300+ a week)
+                                                                          compliance /     modes (connected
+                                                                          security rules   devices, IoT)
+     New                      Customer                    18331
+                                                                                                              External
+     vulnerabilities          hacked                                      Frequent         New 3rd party      Changes
+                                                                          kernel           component
+                                                                          updates          versions
+                                                                  18331
+
+
+
+
+                                                                          Team is
+                                                                          focused on       No cycles for
+                                                                          new products     retesting          Internal
+                                                                                                              Challenges
+                                                                          Difficulty       Backlog of
+                                                                          analyzing        patches and
+                                                                          flood of CVEs    updates
+Problem 2: Market Security Requirements are Critical
+to Customer Acceptance
+                                                                FDA Guidelines
+
+                                                                HIPAA privacy
+
+                                                                SCADA security
+  Design   Develop      Test
+                                 Limited   Security
+                                                        GA      requirements
+                                 Release              Release
+
+                                                                IEC 62304
+
+                     End customer security requirements         ICS, IIoT security
+                     are Growing more complex and are           requirements
+                       Critical to customer acceptance
+
+                     Must be baked into product from start
+Problem 3: Shorten Development Cycle with
+Predictable Schedules
+
+                                                 Limited         Security
+      Design           Develop      Test
+                                                 Release
+
+
+
+
+                Dev cycles shortened by demand             Traditional Security
+                                                                 Review
+               being created by: IoT, IIoT, AI/DL/ML
+
+
+                                                  Bottleneck to
+                                           modern dev and release cycles
+Problem 4: No Longer Ignore Software in the Field
+
+
+                                             Limited          Security             GA
+   Design           Develop      Test
+                                             Release                             Release
+
+
+
+
+             Dev cycles shortened by demand            Traditional Security
+                                                             Review
+            being created by: IoT, IIoT, AI/DL/ML                               Embedded
+                                                                              Software Frozen
+                                                                                 Until New
+                                                                                Generation
+                                                 Bottleneck to
+                                          modern dev and release cycles
+Solution: Shift Security Left and Stretch Right
+Active, Continuous Security at Every Stage of SDLC
+
+                                                                         Limited        GA
+ Design                  Develop                   Test                               Release                    Maintenance
+                                                                         Release
+
+
+
+                                                                        Security
+
+
+                       Security in design, development, testing                       Ongoing developer-driven security maintenance
+     ●    Need security tools that are aligned with development workflows and tools   ●   Must conduct continuous vulnerability
+                                                                                          monitoring, patching, and software updates to
+     ●    Need highly accurate vulnerability identification for all versions, all         keep devices secure
+          components, all branches
+                                                                                      ●   Testing a bottleneck for many
+     ●    Need to build using latest, most secure third party components
+                                                                                      ●   Accurate vulnerability data and fewer false
+                                                                                          positives to minimize dev team impacts
+  Exposure Assessment Effort & Cost
+                         High
+                                                                        More sources         Static
+                                                                                             analysis,
+                                                                   CVE feeds, security       fuzzers
+Level of Effort & Cost
+
+
+
+
+                                                                     bulletins, issue
+                                                                                            Lowest
+                                                                  trackers, mailing lists    Risk
+                                               Tools + manual
+                                                 analysis of
+                         Fewer sources          CVEs in feed
+                                                       Moderate
+                             Open source                 Risk
+                            tools to monitor
+                                  CVE
+                           Highest
+                            Risk
+                                                                                             High
+
+                                          Exposure Assessment Accuracy
+ Mitigation Effort & Cost
+                                 High
+Mitigation Effort & Cost Level
+
+                                                                           Continuous Process
+
+                                                                           Proactive manual
+                                                                           mitigation before
+                                                                              exploits hit      Lowest
+                                                                                                 Risk
+                                                      Reactive manual
+                                                      mitigation when
+                                 No Process             exploits hit
+                                                                Moderate
+                                                                  Risk
+                                   No mitigation of
+                                       CVEs
+                                  Highest
+                                   Risk
+                                                                                                   High
+
+                                                      Speed of Mitigation
+How Can You “Jump the Curve”?
+
+▪   Automated software analysis & SBOM generation
+▪   Automated & augmented feeds & filtering
+▪   Collaboration & sharing across teams
+▪   Automation-assisted analysis & mitigation steps
+▪   Choose tools that are optimized for your particular product areas
+Jump the Curve: Exposure Assessment
+
+                                                                        More sources              Static
+                                                                                                  analysis,
+                                                                   CVE feeds, security            fuzzers
+Level of Effort & Cost
+
+
+
+
+                                                                     bulletins, issue
+                                                                                                Lowest
+                                                                  trackers, mailing lists        Risk
+                                               Tools + manual
+                                                 analysis of
+                         Fewer sources          CVEs in feed
+                                                       Moderate        ●   Automated CVE
+                             Open source                 Risk              monitoring
+                            tools to monitor                           ●   SCA for automated
+                                                                           SBOM                          Lowest
+                                  CVE                                  ●   Curated, augmented lists       Risk
+                                                                                                           +
+                           Highest                                         for fewer false positives     Lowest
+                            Risk                                       ●   Automated filtering            Cost
+
+
+
+                                          Exposure assessment accuracy
+ Jump the Curve: Mitigation
+
+                                                                 Continuous Process
+
+                                                                 Proactive manual
+Level of Effort & Cost
+
+
+
+
+                                                                 mitigation before
+                                                                    exploits hit            Lowest
+                                                                                             Risk
+                                             Reactive manual
+                                             mitigation when
+                         No Process            exploits hit
+                                                      Moderate     ●   Automation-assisted
+                                                        Risk           fix / update analysis
+                          No mitigation of                         ●   Collaboration tools for
+                              CVEs                                     cross-team mitigation         Lowest
+                                                                                                      Risk
+                                                                   ●   Automated logging &             +
+                         Highest                                       sharing of fixes across       Lowest
+                          Risk                                         projects                       Cost
+
+
+
+                                             Speed of Mitigation
+Security Monitoring Tools
+Why monitoring tools are useful?
+▪   Improved security
+     • More coverage, better accuracy, early notification
+▪   Time saved in monitoring
+     • Identifies/notifies on newly discovered CVEs and fixes
+▪   Reduced triage burden
+     • Advanced filtering, fewer false positives, identifies already fixed CVEs
+▪   Workflow management
+    • History, collaboration tools, notes, whitelist, exported reports
+▪   Integrates into engineering process
+    •   Plugs into Yocto, and a vulnerability scan can be triggered for every build
+▪   Simplified, efficient vulnerability maintenance & continuous monitoring
+    •   Filters CVEs to only those that matter, tools for rapid investigation and mitigation
+BSP Maintenance Process
+                                 Security team                                         Development team
+
+
+
+
+-   Which CVEs apply?
+-   How CVEs affect                                                                       Firmware               -     What is the scope of
+    products?                     Triaging                                                 Update                -
+                                                                                                                       changes?
+                                                                                                                       How much has to be
+-   Do we need to take
+    action?                                                                                                            tested?
+
+
+
+
+                                                                              Minor
+                     Resolve    Shortlist   Available   Info on                         Patch or              Implement
+                                                                             Version               Backport
+                     disputes    CVEs        Fixes      exploits                        Upgrade                test case
+                                                                             Upgrade
+
+
+
+
+                                                                                             Fixed &
+                                      Triaged                                                Tested
+                                      Security
+                                      Report
+                                                                   Release                  Firmware
+                                                                                             Update
+Upgrade or Patch or Backport?
+
+▪ When to Upgrade
+  •   Fix implemented in a newer version
+  •   No License change
+  •   Understood/minimal/contained impact on other software
+▪ When to Patch
+  •   Minimize the scope of changes
+  •   Patch available but new version not released
+  •   New software version also changes API (backport)
+       • API changes risk impacting other softwares resulting in instability
+  •   Locked/certified software versions
+▪ When to Remove
+  •   Issues unfixed upstream (abandoned)
+  •   Unacceptable license change in new version
+Linux Kernel Use-Case
+
+
+
+
+                                                              Backports
+
+
+
+                                                                                New Fixes
+              4.9              4.14              4.19                     5.4
+
+
+
+▪   CVE fixes are backported by LTS maintainers
+▪   Minor kernel updates are limited in scope of changes
+▪   Minor kernel upgrades come before custom patches! – Need to adjust!
+▪   Major kernel upgrade may be required when LTS version goes out of maintenance
+BSP Maintenance Workflow: How we do it
+                        Vigiles CVE Report triage
+                        - Verify applicability                           Vulnerability
+                        - Whitelist disputed/minor issues                 monitoring
+                        - Shortlist based on fix / exploit info
+
+                 Kernel                                 User space
+     Mainline LTS kernel                            Backport + patch
+     - Rebase NXP patches (5000+)                                         Remediate
+     - Add customer patches
+                                                          or
+           Resolve conflicts!                       Upgrade Package
+                                                                                           BSP Maintenance
+                                                                                            Services Team
+     Driver test suite                        Compare delta results:
+     - Timesys test framework                  - ptest                       Test
+                                               - built-in package test   (on customer
+     Performance test                          - basic functional test     hardware)
+     (Select modules)                          - PoC exploit (YMMV)
+
+
+                        - Source code (shared git)
+                        - Triaged CVE Report                              Release to
+                        - Test report and Release notes                   customer
+
+
+                        - System / Application test
+                                                                           Deploy        Customer
+                        - Firmware update
+BSP Maintenance Tasks and Staffing Considerations: Stretch Right
+                                                                                    Could you do all this with a single resource?
+    Vulnerability monitoring
+    • Requires dedicated team to filter, analyze, triage, remediate                 How about two resources?
+    • Analyze applicability and impact of the vulnerabilities                       How about a dedicated team of resources?
+
+
+    Kernel updates                                                                   Frequent maintenance cycles,
+    • Linux engineering resources to keep up with LTS branch &           Internal         high staffing costs,
+      kernel patches and minor versions
+                                                                                            priority conflicts
+
+    Toolchain updates                                                               With tight development budgets and
+    • Toolchain engineering for gcc, glibc bug fixes, security patches
+    • Pin tool chain version to specific build system (e.g. Yocto)                  product schedules, this work typically gets
+    • Rebuild SDK for application, regression testing                               sacrificed by R&D.
+
+
+    BSP updates                                                                         Offload to a turnkey BSP
+    • BSP engineering for updates to libraries and packages (Root        External
+      File System)                                                                        maintenance service
+    • Integrate and Test patches/updates
+
+                                                                                    What if you could do ALL this with less than
+    Testing and re-testing                                                          half the cost of a junior engineer?
+    • QA Engineers for re-testing of Linux BSP/platform,
+      functional testing of drivers
+                                                                                    No brainer, right?
+The Hidden Costs of BSP Maintenance
+                    Tasks                          1st Board              3 Boards*   5 Boards*
+
+    Monitoring                                        $20k                   $25k       $30k
+
+    Finding & Applying Patches                        $38k                   $50k       $60k
+    Finding Fixed Versions &
+    Upgrading Versions
+
+    Testing 2 Releases Per Year                       $32k                   $75k      $120k
+
+                                       Total          $90k                   $150k     $215k
+
+
+
+                                               BSP Maintenance
+
+
+                                      Do It Yourself: $150,000 / year
+
+     *Assume more than 75% overlap in Software components and kernel configurations
+Automation, Scale & Cost Reduction: How we do it
+                                                        - Timesys curated CVE data
+                                                        - Optimized for Yocto (kernel,
+                                                          u-boot config filters)
+         Security team                Vigiles
+                                                        - Leverage triage info reuse
+                                                        - Kernel fixed version tracker
+
+
+                             Maintained LTS branches    - NXP patches + latest LTS
+                                  (SoC specific)        - Tested on generic platform
+
+
+                              Patch repository (meta-   - Generic layer for CVE fixes
+         Development
+                                 timesys-security)      - Works on any Yocto release
+            team
+
+                                                        - Automated docker builds
+                                Build Infrastructure    - Build speed optimized
+                                    (Gitlab CI)           (sstate cache, download)
+
+
+                                                        - Generic driver tests
+                             Timesys test framework     - Support for manual and
+                                                          automated tests
+             Test and
+       infrastructure team
+                                                        - Automated deploy
+                                Board Farm Cloud        - Automated test runs
+                                                        - Reports
+Introducing: BSP Maintenance Service
+
+▪   Turnkey service that maintains your BSP
+    throughout its lifecycle
+     • Keep pace with updates
+     • Maintain product security
+     • Cut BSP maintenance costs
+
+▪   Focus your resources on
+    development & differentiation
+                                              BSP maintenance
+                                                service includes
+▪   Provides visibility and control           vulnerability (CVE)
+    at all times                                 reports and test
+                                                           results
+What Is Included in the Service Package
+
+▪   A subscription to Vigiles Prime
+     • Security & vulnerability notification and reporting tool for monitoring your software
+▪   Complete BSP update (software release) twice a year (by default / cadence can be changed)
+     • Minor kernel version upgrade for security and bug fixes
+     • User space security patching & package updates
+     • Two releases per year on a mutually agreed timeline
+     • Only mutually agreed upon items will be integrated
+▪   Each update is validated and tested on the customer’s hardware
+     • Release notes and test reports included with each update
+     • Customer provided HW is maintained in our board farm
+▪   BSP is maintained on a secure, private, bidirectional Git server
+     • upload/download sources and changes
+▪   In the event something critical happens between updates…
+     • On-demand update for emergency security fixes (one per year included)
+The Hidden Costs of BSP Maintenance
+                   Tasks                          1st Board              3 Boards*       5 Boards*
+
+   Monitoring                                        $20k                   $25k           $30k
+
+   Finding & Applying Patches                        $38k                   $50k           $60k
+   Finding Fixed Versions &
+   Upgrading Versions
+
+   Testing 2 Releases Per Year                       $32k                   $75k          $120k
+
+                                      Total          $90k                   $150k         $215k
+
+
+
+                                              BSP Maintenance
+
+                                    Do It Yourself: $150,000 / year
+                                    Timesys: $75,000 for 3 boards
+        *Assume more than 75% overlap in Software components and kernel configurations
+How to Engage Pro-Support to Maintain Your BSP
+▪   Customers sign up
+▪   Hardware and BSP are provided to NXP
+    • NXP will use this to establish a baseline test report
+
+▪   Pro-Support will periodically review the recommended
+    updates to include in the upcoming release
+
+▪   The updated BSP will be tested on the customer’s platform and
+    delivered twice a year
+    • Including release notes and test report
+             BSP Maintenance Solution: Stretch Right
+Turnkey service that maintains your BSPs
+throughout the product life cycle
+
+▪   Extends security beyond development into production
+    deployment
+▪   Cuts BSP maintenance costs by 50% +
+▪   Applies latest updates for improved stability and security
+▪   Simplifies vulnerability tracking and fixing with auto
+    notification and suggested fixes
+▪   Performs updates and tests for your hardware
+▪   Gives full visibility and control at all times
+▪   Integrates with your dev process with shared private Git
+    and full release notes
+▪   Supplies updates you pick on your schedule
+▪   Permits you to focus dev cycles on new products &
+    enhancements
+         For More Information and to Become More Secure
+
+                             Contact us at Vigiles@nxp.com
+
+                                          Or
+
+          Use this link to go to the BSP Lifecycle Maintenance page on NXP.com
+
+
+
+
+                             Thank You!
+25   EXTERNAL USE
+

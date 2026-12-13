@@ -1,0 +1,86 @@
+URL: https://exein.io/cosmo
+Scaricata: 2026-12-13 21:07 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Exein Analyzer | Physical AI Cybersecurity
+Home
+Platform
+Platform
+The Exein Platform
+Exein Analyzer
+Exein Runtime
+Industries
+Industries
+Manufacturing
+Healthcare
+Industrial IoT
+Energy
+Automotive
+Semiconductor
+Robotics
+Critical Infrastructure
+Resources
+Resources
+Blog
+The Cyber Resilience Act
+Company
+Company
+About us
+Partners
+Sustainability
+Careers
+Login
+Login
+Analyzer
+Runtime
+Book a demo
+Exein Analyzer
+Scan your entire system with Exein Analyzer
+Binary analysis, SBOM generation, and AI-driven remediation built into your build pipeline.
+Book a demo
+Introducing Exein Analyzer
+Know exactly what you ship, before you ship it
+Binary analysis catches what source code scanning misses. Exein Analyzer inspects your final firmware directly, or ingests your SBOM when the binary isn't available, giving you a real security baseline before release.
+Book a demo
+Scan
+Automated binary and SBOM analysis surfaces every dependency, vendored library, and third-party driver hiding in your firmware.
+Assess
+Reachability scoring and LLM-powered filtering prioritize the CVEs that are actually exploitable in your context, so you always know what to fix first.
+Fix
+AI-driven remediation runs directly inside Yocto and CI/CD pipelines, so you patch vulnerabilities without ever leaving the build or switching tools.
+Ship firmware with continuous confidence
+Natively integrated into Yocto, Buildroot, and your CI/CD pipeline, Exein Analyzer automatically scans every new build, so no vulnerability slips through before your physical AI systems ship.
+No source code required
+With coverage across Linux, RTOS, Docker, UEFI, Android, and more, you can check security posture and CRA readiness without any agents or SDKs installed on your physical AI systems.
+Zero-waste security
+Avoid costly damages and time-consuming manual compliance work. With AI-powered CRA evidence mapping, you can spend less time on audits and more time innovating.
+Built by you, trusted by your customers, secured by Exein
+Request a demo
+Platform
+The Exein Platform
+Exein Analyzer
+Exein Runtime
+Technology
+Pulsar
+Photon
+Company
+About us
+Partners
+Sustainability
+Careers
+Resources
+Blog
+The Cyber Resilience Act
+LinkedIn
+Instagram
+Facebook
+X/Twitter
+YouTube
+GitHub
+Code of Ethics
+Privacy Policy
+Cookie Policy
+EULA
+Service Level Agreement
+© Exein SpA · VAT IT14881441001
+analyzer-zero-waste-2-lottie

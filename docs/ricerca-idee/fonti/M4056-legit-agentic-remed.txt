@@ -1,0 +1,129 @@
+URL: https://techcrunch.com/press-release/legit-security-launches-agentic-remediation-for-open-source-dependency-vulnerabilities/
+Scaricata: 2026-12-13 21:10 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Legit Security launches agentic remediation for open-source dependency vulnerabilities | TechCrunch
+TechCrunch Desktop Logo
+TechCrunch Mobile Logo
+Latest
+Startups
+Venture
+Apple
+Security
+AI
+Apps
+Disrupt
+Events
+Podcasts
+Newsletters
+Search
+Submit
+Site Search Toggle
+Mega Menu Toggle
+Topics
+Latest
+AI
+Amazon
+Apps
+Biotech & Health
+Climate
+Cloud Computing
+Commerce
+Crypto
+Enterprise
+EVs
+Fintech
+Fundraising
+Gadgets
+Gaming
+Google
+Government & Policy
+Hardware
+Instagram
+Layoffs
+Media & Entertainment
+Meta
+Microsoft
+Privacy
+Robotics
+Security
+Social
+Space
+Startups
+TikTok
+Transportation
+Venture
+More from TechCrunch
+Staff
+Events
+Startup Battlefield
+StrictlyVC
+Newsletters
+Podcasts
+Videos
+Partner Content
+TechCrunch Brand Studio
+Contact Us
+PAID PRESS RELEASE
+Technology Newswire
+—
+September 30, 2026
+Legit Security launches agentic remediation for open-source dependency vulnerabilities
+Legit Security
+today announced an expansion of its Agentic Remediation capability to cover vulnerabilities found in open-source dependencies, not just first-party code – enabling development teams to move from vulnerability detection to a verified fix without manual triage.
+The expansion addresses a growing gap in application security: as AI-generated code accelerates software delivery, most modern codebases are made up largely of open-source dependencies, and every new package introduces potential exposure to known vulnerabilities. Traditional find-it, fix-it AppSec workflows, which rely on human teams working down a backlog, can’t keep pace with that volume – particularly when the vulnerable code isn’t in a company’s own codebase but several layers deep in a third-party package.
+Legit’s Agentic Remediation
+previously focused on fixing static analysis findings in code written by a company’s own engineers. With this release, the same agent now takes on
+vulnerabilities introduced through dependencies
+, extending verified remediation to the other major source of vulnerabilities in modern software.
+“The real challenge isn’t finding vulnerabilities anymore – it’s getting from finding to fix fast enough,” the company said, noting that AI-generated code has multiplied the volume of software shipping daily while attackers increasingly use AI to find and exploit those vulnerabilities faster than defenders can respond.
+How it works
+When pointed at a vulnerable dependency, the agent:
+Identifies the dependency
+– the vulnerable package, its current version, and whether it’s a direct or indirect (transitive) dependency.
+Finds the safest upgrade
+– the smallest version bump that resolves the issue, staying within the current major version where possible to avoid breaking changes.
+Applies the fix
+– updates the dependency configuration and regenerates the lockfile, including any other instances of the vulnerable version elsewhere in the dependency tree.
+Verifies the fix
+– re-scans the dependency before and after the change to confirm the vulnerability is resolved and no new issue was introduced.
+Opens a pull request
+– delivering a ready-to-review PR with the fix and vulnerability details attached.
+Every fix is re-scanned before a PR is opened, so developers receive a change that has already been verified rather than a suggested version to try.
+Handling major version upgrades
+When a fix requires crossing a major version boundary – where breaking API changes become a risk – the agent adds an AI-assisted analysis layer that evaluates how the specific repository uses the package and proposes the source code adaptations needed, validated against the real repository and package data.
+Legit draws a clear distinction in these cases: the dependency fix itself is verified through re-scanning, like any other remediation, while the code adaptation for a major version jump is AI-assessed rather than independently verified. The company said the PR flags this distinction explicitly, so developers know what’s been verified and what warrants closer review before merging.
+About Legit Security
+Legit positions the expansion as part of a broader effort to close the gap between detection and a safe, verified fix across both first-party code and open-source dependencies – the two primary sources of vulnerabilities in modern software – without relying on manual backlog triage.
+Press Releases are provided by third parties and do not reflect the editorial stance of TechCrunch.
+Media Contact
+Dave Howell
+Legit Security
+[email protected]
+Press Release distribution by Technology Newswire
+Publish with TechnologyWire
+X
+LinkedIn
+Facebook
+Instagram
+youTube
+Mastodon
+Threads
+Bluesky
+TechCrunch
+Staff
+Contact Us
+Advertise
+Site Map
+Terms of Service
+Privacy Policy
+RSS Terms of Use
+Code of Conduct
+Jensen Huang
+Nvidia
+Trump
+Crowdstrike
+Anthropic
+Tech Layoffs
+ChatGPT
+© 2026 TechCrunch Media LLC.

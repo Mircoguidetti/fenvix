@@ -1,0 +1,19 @@
+ACCIAIO barre/vergella turche, EUR per tonnellata
+2026 default=99.70 effettivo(e=0.3)=16.43 risparmio=83.27
+2026 default=99.70 effettivo(e=0.5)=32.89 risparmio=66.80
+2027 default=121.52 effettivo(e=0.3)=16.64 risparmio=104.88
+2027 default=121.52 effettivo(e=0.5)=33.10 risparmio=88.42
+2030 default=189.38 effettivo(e=0.3)=20.33 risparmio=169.05
+2030 default=189.38 effettivo(e=0.5)=36.79 risparmio=152.59
+CLINKER turco, EUR per tonnellata
+2026 default=74.22 effettivo(0,88)=18.99 risparmio=55.24
+2027 default=87.20 effettivo(0,88)=20.36 risparmio=66.84
+2030 default=122.66 effettivo(0,88)=44.21 risparmio=78.45
+CLIENTE TIPO acciaio, e=0,5, anno 2027
+5000 t: risparmio=442,079 EUR; quota 15%=66,312; quota 20%=88,416
+15000 t: risparmio=1,326,237 EUR; quota 15%=198,936; quota 20%=265,247
+POOL Italia (IPOTESI): 23,02 Mt importate [M5046]; f e risparmio/t ipotizzati
+f=0.10 s=40 EUR/t pool=92.1 MEUR; quota 15%=13.8 MEUR
+f=0.10 s=90 EUR/t pool=207.2 MEUR; quota 15%=31.1 MEUR
+f=0.30 s=40 EUR/t pool=276.2 MEUR; quota 15%=41.4 MEUR
+f=0.30 s=90 EUR/t pool=621.5 MEUR; quota 15%=93.2 MEUR

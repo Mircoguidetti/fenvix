@@ -1,0 +1,109 @@
+URL: https://www.securityinfowatch.com/cybersecurity/press-release/55270677/cybersecurity
+Scaricata: 2026-12-13 21:08 UTC
+HTTP: 200 text/html;charset=utf-8 
+---
+Seal Security launches Seal OS to target and repair Linux vulnerabilities | Security Info Watch
+Skip to main content
+Trusted source for security news, analysis and product insights
+Security Executives
+Integrators
+Video Surveillance
+Access & Identity
+Artificial Intelligence
+Sections
+Security Executives
+Integrators
+Video Surveillance
+Access & Identity
+Artificial Intelligence
+Alarms & Monitoring
+Residential Technologies
+Cybersecurity
+Fire Life Safety
+Critical Infrastructure
+Perimeter Security
+Special
+School Security
+Healthcare
+Government
+SIW Buyer's Guide
+Webinars
+White Papers
+Videos & Podcasts
+Industry Event Coverage
+Security Business Magazine Homepage
+Security Executive Magazine Homepage
+Contact
+SIW Readers' Choice and Innovator Awards
+Security Business Magazine Subscription
+Security Executive Magazine Subscription
+Newsletter Subscription
+Subscription Center
+About SIW and our Affiliated Brands
+Advertise
+Contact Us
+Affiliated Brands
+SECURITY EXECUTIVE MAGAZINE
+SECURITY BUSINESS MAGAZINE
+LOCKSMITH LEDGER INTERNATIONAL
+Follow us on
+http://www.facebook.com/SecInfoWatch
+https://www.linkedin.com/company/securityinfowatch-com
+http://www.twitter.com/SecInfoWatch
+https://www.youtube.com/channel/UCa5qCB1F3aeH6Z20aBxbrlQ
+Cybersecurity
+Seal Security launches Seal OS to target and repair Linux vulnerabilities
+Seal OS delivers long-term support for a wide range of Linux distributions, encompassing Red Hat Enterprise Linux, CentOS, Oracle Linux, Debian, Ubuntu, Alpine and more.
+Feb. 25, 2025
+2 min read
+Add Us On Google
+67be1af4ef8aac0639089288 67967d2d6a87f3564bf706a7 Image 114 1
+Seal Security, a leader in open source vulnerability remediation, today announced the launch of Seal OS, the first holistic solution designed to automatically fix vulnerabilities in both Linux operating systems and application code.
+Seal OS delivers long-term support for a wide range of Linux distributions, encompassing Red Hat Enterprise Linux, CentOS, Oracle Linux, Debian, Ubuntu, Alpine, and more. This support extends to various deployment models, including containers, virtual machines, and bare metal installations. By addressing 99% of Linux vulnerabilities and application code issues, Seal OS provides a robust solution that saves developers time, reduces operational risk, and enables enterprises to bolster their security posture without sacrificing operational efficiency.
+"Organizations today face mounting challenges in securing their Linux environments, particularly when dealing with end-of-life systems and legacy applications," said Itamar Sher, CEO and co-founder, Seal Security. "Our new solution transforms this complex challenge into a simple one-line solution, enabling companies to maintain security and compliance without disrupting their operations."
+Key features of Seal OS include automatic vulnerability remediation, which allows users to fix vulnerabilities without upgrading their environment. It also provides end-of-life and legacy support, ensuring compliance and security even after a Linux distribution reaches end-of-life. The solution makes it easy to secure legacy and third-party applications by addressing vulnerabilities in hard-to-patch systems. Additionally, Seal OS helps organizations meet SLA requirements and pass compliance audits, including FedRAMP, PCI DSS 4.0, NYDFS500, and others.
+Case Study: Major Railway Operator Secures Legacy Systems with Seal OS
+A large North American railway company recently leveraged Seal OS to address critical security vulnerabilities in their locomotive control systems running on end-of-life Red Hat Enterprise Linux 6. Facing strict Transportation Security Administration (TSA) compliance requirements and the complexity of upgrading safety-critical systems, the company turned to Seal Security for a solution.
+Seal OS enabled the railway operator to backport critical security patches to their existing RHEL 6 installations, effectively addressing vulnerabilities without the need for a full OS upgrade. This approach significantly reduced operational disruption, ensured TSA compliance, and provided substantial cost savings compared to a complete system overhaul.
+Seal OS is now available for enterprises looking to vulnerability-proof their Linux operating systems. For more information or to book a demo, visit
+seal.security
+.
+Sign up for our eNewsletters
+Get the latest news and updates
+Sign Up
+Related
+Seal Security launches Seal Base Images to eliminate container vulnerabilities
+Cybersecurity
+Seal Security launches Seal Base Images to eliminate container vulnerabilities
+istockphoto1020187160170667a
+Cybersecurity
+The Linux Foundation and OpenSSF release report on the state of education in secure software development
+You May Also Like
+Cybersecurity
+Endor Labs Introduces Autonomous Remediation for Open Source Vulnerabilities
+Cybersecurity
+Endor Labs unveils a new way to remediate application security risks
+Cybersecurity
+Tenable launches suite of new product features to deliver full lifecycle cloud-native security
+Load More Content
+footer logo Security Info Watch
+SecurityInfoWatch is the security industry's premier, trusted source for breaking news, in-depth reporting, product insights and expert analysis across physical and cybersecurity sectors.
+Newsletters
+The top stories, industry insights and relevant research, assembled by our editors and delivered to your inbox.
+Sign Up
+Connect
+Follow us for the latest industry news and insights.
+http://www.facebook.com/SecInfoWatch
+https://www.linkedin.com/company/securityinfowatch-com
+http://www.twitter.com/SecInfoWatch
+https://www.youtube.com/channel/UCa5qCB1F3aeH6Z20aBxbrlQ
+Affiliated Brands
+SECURITY EXECUTIVE MAGAZINE
+SECURITY BUSINESS MAGAZINE
+LOCKSMITH LEDGER INTERNATIONAL
+About Us
+Advertise
+Do Not Sell or Share
+Privacy Policy
+Terms & Conditions
+© 2026 All rights reserved.

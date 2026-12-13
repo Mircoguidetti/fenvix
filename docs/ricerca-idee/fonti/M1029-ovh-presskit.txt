@@ -1,0 +1,208 @@
+URL: https://corporate.ovhcloud.com/en/newsroom/press-kit/global/
+Scaricata: 2026-12-13 21:09 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Data Centre Geography | Resources
+Open menu
+OVHcloud
+Webmail
+Notifications
+Back to menu
+No pending order
+No pending ticket
+My customer account
+Back to menu
+My customer account
+My bills
+My products and services
+My payment methods
+My orders
+My contacts
+My support tickets
+Contact Sales
+Support
+Back to menu
+Support
+Help center
+Support levels
+Professional Services
+Communities
+Back to menu
+OVHcloud Community
+OVHcloud Blog
+Events
+Learn
+Back to menu
+Documentation
+Tutorials
+Use cases
+Developer Centre
+Compliance
+Case Studies
+Videos
+Stories
+Training
+World [$]
+Back to menu
+Country
+Currency
+Select
+<div class="odss-dropdown__content"></div>
+Website (language)
+Select
+<div class="odss-dropdown__content"></div>
+Go to website
+Open login menu
+Welcome to OVHcloud.
+Log in to order, manage your products and services, and track your orders.
+My customer account
+Webmail
+Group
+Back to menu
+Group
+Group
+Our purpose
+Why OVHcloud
+Governance
+History
+Trusted Cloud
+Back to menu
+Trusted Cloud
+Trusted Cloud
+Our cloud universes
+Security and Certifications
+Ethics and Compliance
+Industry Analysts
+Ecosystem
+Back to menu
+Ecosystem
+Ecosystem
+Programs
+Ecosystem experience
+Innovation
+Sustainability
+Back to menu
+Sustainability
+Sustainability
+Environment
+Supply chain
+Newsroom
+Back to menu
+Newsroom
+Newsroom
+News
+Events
+Asset library
+Press Kit
+Careers
+Investor relations
+Back to menu
+Investor relations
+Investor relations
+About OVHcloud
+Financial Results
+Public Share Buyback Offer
+Debt
+Agenda & Events
+Retail shareholders and employees
+News
+Universal Registration Document & CSR
+Annual General Meeting
+Shareholders & Governance
+Regulated information
+Contacts
+Shop OVHcloud
+Geographies
+Sovereignty
+Innovation
+Global
+Solutions
+References
+Sustainability
+Ecosystem
+Newsroom
+Geographies
+Discover the Summit 2025 press release
+Global footprint, multi-local approach
+Around the world, organizations are seeking to get the most out of the cloud to support their digital transformation projects. They need high-performance infrastructure to support their growth, flexibility to adapt to local specificities, and sovereignty to guarantee security and control of their data, regardless of the market in which they operate.
+OVHcloud’s globalized industrial model gives it the power to meet these needs by adapting its solutions to the specific business and geographic requirements of its customers. Ever since 2012, the international expansion of OVHcloud has made it possible to offer cloud solutions in more than 140 countries on all continents. The Group uses a multi-local approach, deploying regional infrastructures and operational teams as close as possible to its customers. OVHcloud now supports more than half of its customers outside France, and in 2025 recorded growth of 14.3% in markets outside Europe.
+Today, the Group is investing both in high-availability multi-zone infrastructures (3-AZ) in key geographies – Europe, North America and Asia-Pacific – and in the rapid deployment of modular Local Zones to gain agility and enable a growing number of customers to benefit from its services.
+Through OVHcloud, customers keep strict control over their data and services, ensured by a sovereign model compliant with regulations and supported by independent European governance, while benefiting from open technologies that guarantee the absence of vendor lock-in.
++ 140
+countries served by OVHcloud solutions
+52%
+of revenue generated internationally in 2025
+2
+server production factories, including one in North America
+3 000
+employees of
+60
+different nationalities, present in
+28
+offices around the world
+« Our customers expect cloud solutions that are high-performance, agile, and sovereign, and OVHcloud's independence provides organizations with genuine strategic autonomy. Thanks to our global presence — with 46 datacenters and 31 Local Zones — we offer cloud solutions that adapt to their needs, regardless of their size and location. »
+CAROLINE COMET-FRAIGNEAU, CHIEF REVENUE OFFICER
+Highlights
+Combining low latency and maximum security with the new European 3-AZ regions
+- OVHcloud continues the development of highly redundant cloud infrastructures (3-AZ regions) in Europe: Paris is already operational with Milan scheduled for early 2026. These regions include three Availability Zones, independent datacenters located a short distance from each other, with separate power supplies and network connections, thus ensuring low latency and maximum security. The extension of this model is planned in North America and Asia-Pacific.
+Access to OVHcloud performance around the world with Local Zones
+- Since 2024, OVHcloud has deployed Local Zones worldwide. These modular public cloud environments allow the Group to establish itself in new regions in just a few weeks and to offer its services to new customers. OVHcloud Local Zones are available in 31 regions, from Seattle to Bucharest, to Rabat and Dublin, with new openings scheduled in Latin America, Africa, Asia and Oceania.
+An alternative to hyperscalers in the United States
+- The rest of the world accounts for 23% of the Group's total revenue in 2025, up 14.3% YoY, partially due to OVHcloud’s rapid momentum and growth in the United States.
+Ressources
+Press Release - 3AZ region in Germany
+OVHcloud a global leader in the cloud - Video
+Back to top
+Entreprise
+Company
+Our purpose
+Why OVHcloud
+Leadership Team
+History
+Solutions
+Trusted Cloud
+Our cloud universes
+Security and Certifications
+Ethics and Compliance
+Industry Analysts
+Create an account
+Commitments
+Ecosystem
+Sustainability
+Programs
+Ecosystem experience
+Open innovation
+Environment
+Supply chain
+Press
+News
+Newsroom
+Events
+Asset library
+Jobs
+Careers
+US Careers Site
+Group Careers Site
+Social media
+Join the adventure to build an open, trusted and sustainable cloud: our positions are open to all, regardless of social or ethnic origin, creed, gender, disabilities, age!
+© Copyright 1999-2026 OVH SAS.
+Terms and conditions
+Contracts
+Manage my cookies
+Terms of service
+You seem to be located in [country]
+If you want to order from [country], you'll need to browse and create an account on the appropriate website.
+Go to [website] website
+fr
+or
+Stay on current website
+Select another website
+Country
+Currency
+Select
+<div class="odss-dropdown__content"></div>
+Website (language)
+Select
+<div class="odss-dropdown__content"></div>
+Go to website
+Close

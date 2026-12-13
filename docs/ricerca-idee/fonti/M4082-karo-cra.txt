@@ -1,0 +1,23 @@
+URL: https://karo-electronics.github.io/docs/cra-support/index.html
+Scaricata: 2026-12-13 21:11 UTC
+HTTP: 404 text/html; charset=utf-8 
+---
+Page not found · GitHub Pages
+404
+File not found
+The site configured at this address does not
+contain the requested file.
+If this is your site, make sure that the filename case matches the URL
+as well as any file permissions.
+For root URLs (like
+http://example.com/
+) you must provide an
+index.html
+file.
+Read the full documentation
+for more information about using
+GitHub Pages
+.
+GitHub Status
+—
+@githubstatus

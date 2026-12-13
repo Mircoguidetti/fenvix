@@ -1,0 +1,1459 @@
+URL: https://lenovopress.lenovo.com/lp2585.pdf
+Scaricata: 2026-12-13 21:09 UTC
+HTTP: 200 application/pdf 
+---
+   NVMe Memory Tiering with VMware Cloud Foundation
+   9.x on Lenovo ThinkAgile VX V4
+   Planning / Implementation
+
+
+
+
+                                      Click here to check for updates
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4   1
+   Each processor generation adds cores. An Intel Xeon 6 server now offers up to 86 performance cores per
+   socket, but the memory needed to keep those cores busy has become much more expensive. As memory
+   manufacturers move wafer capacity toward high bandwidth memory for AI accelerators, DDR5 prices and
+   lead times have climbed, and DRAM is now one of the most expensive components in a typical
+   virtualization server. Many hosts run out of memory long before they run out of CPU, because virtual
+   machines are allocated far more memory than they actively use at any moment.
+   VMware Cloud Foundation (VCF) 9.x addresses this with enhancements to NVMe Memory Tiering, a
+   capability first introduced as a technology preview in vSphere 8.0 Update 3. ESX uses an NVMe device as
+   a second tier of memory alongside DRAM, keeping frequently accessed pages in DRAM and moving
+   inactive pages to NVMe flash, transparently to guest operating systems and applications. At the default
+   ratio (1:1), tiering doubles the memory each host can present to virtual machines without adding DIMMs.
+   The feature became production ready in VCF 9.0, and VCF 9.1 added software NVMe mirroring, a single-
+   step configuration workflow, deeper observability, and broader virtual machine compatibility. Memory
+   Tiering is a hypervisor-level feature of ESX, so it is fully available whether a deployment is licensed as
+   VMware vSphere Foundation (VVF) or VCF, with no separate license.
+   Lenovo ThinkAgile VX Series is a co-engineered solution, purpose-built to deliver an enterprise-grade
+   private cloud. It is fully tested and validated on Lenovo server platforms and factory configured for
+   customers deploying VCF.
+   Lenovo ThinkAgile VX650 V4 and VX630 V4 systems are well suited to this design. They are factory
+   integrated for VCF, pair Intel Xeon 6 processors with 32 DIMM slots and up to 24 direct-attach PCIe 5.0
+   NVMe bays, and support mixed-use NVMe SSDs as the memory tier, including the Micron 7600 MAX used
+   in Lenovo testing. In Lenovo testing, a ThinkAgile VX V4 host with 512 GB of DRAM plus a 512 GB tier ran
+   twice the knowledge worker desktops and twice the SQL Server virtual machines of a 512 GB DRAM-only
+   host. Compared with a host with 1 TB of DRAM, desktop user experience stayed above the satisfactory
+   threshold and SQL Server retained 68 to 87 percent of throughput; MongoDB retained 76 to 82 percent of
+   the 1 TB host's throughput. In each case, results tracked active memory closely.
+   This paper is a practical guide to that solution, from workload assessment through design, sizing,
+   deployment, validation, and day-to-day operations.
+   Purpose and scope
+   Lenovo summarized the business case for Memory Tiering in the Lenovo solution brief "Optimizing VCF
+   Private Cloud Economics with NVMe Memory Tiering on ThinkAgile VX" (LP2518), available at
+   https://lenovopress.lenovo.com/LP2518. This paper is the technical companion to that brief: where
+   LP2518 explains why Memory Tiering matters, this paper explains how to plan, build, and operate it.
+   The paper covers:
+          The Memory Tiering architecture in VCF 9.0 and 9.1, and how it differs from traditional memory
+          overcommitment.
+          The solution components: ThinkAgile VX650 V4 and VX630 V4, Intel Xeon 6 processors, and Micron
+          7600 MAX NVMe SSDs.
+          Workload qualification, design decisions, and sizing guidance with worked examples.
+          Deployment procedures for VCF 9.1 and VCF 9.0, performance validation results, and cost
+          considerations.
+          Monitoring, Day 2 operations, troubleshooting, and best practices.
+   Out of scope: CXL attached memory, ThinkAgile VX V3 systems with AMD EPYC processors (supported
+   for Memory Tiering, but not used in the testing this paper documents), and general vSAN ESA design
+   beyond its interaction with the memory tier.
+   Intended audience
+   Readers should be familiar with vSphere resource management, vSAN, and Lenovo ThinkAgile VX
+   deployment. The architecture, components, assessment, design, and sizing sections suit architects and
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                 2
+   pre-sales engineers; the deployment, validation, monitoring, and troubleshooting sections suit
+   implementation and operations teams.
+   Versions covered
+   The following table lists the software and hardware versions covered in this paper.
+
+   Table 1. Software and hardware versions
+
+    Component         Versions or Model
+    VMware Cloud      9.0 and 9.1 (vCenter and ESX 9.0 or later required); 9.1 recommended
+    Foundation
+    Lenovo platform   ThinkAgile VX650 V4 (2U) and VX630 V4 (1U) Hyperconverged Systems
+    Processor         Intel Xeon 6 6700P series and 6500P series (P-cores)
+    Memory tier       Micron 7600 MAX Mixed Use NVMe PCIe 5.0 SSD (Lenovo ThinkSystem option; product guide
+    device            "ThinkSystem 7600 MAX Mixed Use NVMe PCIe 5.0 x4 SSDs", LP2447). Any mixed-use NVMe
+                      drive in the ThinkAgile VX V4 bill of materials is supported.
+    Lenovo tools      XClarity Controller 3 version 2.00 (build IHX428L), as tested. Memory Tiering does not depend on
+                      ThinkAgile VX Deployer or XClarity Integrator for vCenter, and neither was part of this test.
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                          3
+   Business and technical drivers
+   Three pressures make memory the deciding factor in virtualization infrastructure today: the rising cost and
+   constrained supply of DRAM, hosts that run out of memory while CPU sits idle, and the limits of the
+   traditional ways vSphere stretches memory. This section explains each one, and why a planned NVMe
+   memory tier addresses them where overcommitment does not.
+
+   DRAM cost and supply pressure
+   The Lenovo solution brief "Optimizing VCF Private Cloud Economics with NVMe Memory Tiering on
+   ThinkAgile VX" (LP2518) quantifies the pressure: server DRAM prices rose more than 90 percent quarter
+   over quarter in early 2026, constrained DDR5 supply pushed per-node prices up roughly 1.7 times, and
+   lead times for memory-dense servers stretched to between 4 and 16 weeks. Broadcom estimates that
+   memory can account for up to 80 percent of the cost of a new virtualization server.
+   Memory-bound consolidation
+   Hosts are sized for the memory that virtual machines are allocated, not the memory they actively use, so a
+   cluster can show high consumed memory, modest active memory, and idle cores at the same time. The
+   result is a server count driven by DRAM capacity rather than by workload demand, and paid-for cores that
+   never do useful work.
+   Limits of classic overcommitment
+   vSphere has long offered memory reclamation techniques, but each trades capacity for risk:
+          Ballooning depends on guest cooperation and can push the guest into its own paging.
+          Memory compression consumes CPU and only defers the problem.
+          Host swapping writes to a datastore with no awareness of page temperature, and latency spikes
+          are hard to predict.
+          Ongoing administrative effort: overcommitment requires continual tuning and monitoring to avoid
+          degrading production workloads.
+          Overprovisioned capacity: to stay safe, teams size DRAM to each virtual machine's peak, leaving
+          memory underused off peak while paying for capacity that is rarely needed.
+   Because these mechanisms engage under pressure and degrade unpredictably, most teams avoid
+   overcommitting production memory at all, which brings back the cost problem. Memory Tiering works
+   differently: it is a planned, always-on second tier with a defined DRAM to NVMe ratio, page temperature
+   tracking, and hardware chosen for the job.
+   Upgrade granularity
+   DRAM upgrades are rarely incremental. With eight channels per socket, balanced memory population
+   means adding capacity in steps of 16 DIMMs per two-socket server, typically 512 GB or 1 TB at a time.
+   Moving from one DIMM per channel to two also lowers memory speed on Xeon 6 platforms from 6400
+   MT/s to 5200 MT/s. NVMe tier capacity, by contrast, is added one drive or one mirrored pair at a time, with
+   no effect on DRAM bandwidth. The result is a familiar imbalance: adding a large DRAM increment to put
+   idle CPU capacity to use can itself leave memory underused, while not adding it leaves paid-for cores idle.
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                  4
+   VCF 9.x Memory Tiering architecture
+   Tier 0, Tier 1, and logical memory
+   Memory Tiering lets an ESX host use an NVMe device as a second tier of memory alongside DRAM.
+   DRAM is Tier 0 and holds frequently accessed (hot) pages; the NVMe partition is Tier 1 and holds
+   infrequently accessed (cold) pages. Virtual machines consume logical memory, a single pool that spans
+   both tiers. vCenter reports the combined capacity as host memory, and the guest operating system and
+   applications are unaware of where any individual page resides.
+   The following conceptual workflow illustrates the architecture:
+
+
+
+
+   Figure 1. Memory Tiering on a ThinkAgile VX650 V4 node (recommended design)
+   The following subsections detail each of these:
+          Page classification and movement
+          Reservations, pinned memory, and ratio effects
+          Security of the NVMe tier
+          Cluster services: DRS, vMotion, and HA
+          What changed in VCF 9.1
+   Page classification and movement
+   The ESX memory scheduler tracks how recently and how frequently each virtual machine page is
+   accessed. Pages that cool down are demoted to Tier 1; a Tier 1 page that is touched again is promoted
+   back to DRAM. Two rules shape this behavior:
+          Only virtual machine pages are tiered. VMkernel and other host pages always remain in DRAM, so a
+          Tier 1 device failure never takes down the host itself.
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                              5
+          Tiering is pressure driven. Per Broadcom KB 449016, the VMkernel begins demoting cold pages
+          only when host DRAM consumption reaches approximately 80 percent. Below that point Tier 1
+          shows little or no consumption, which is expected behavior and not a fault. Scan and migration
+          rates scale with memory pressure and are deliberately conservative just above the threshold. The
+          threshold is fixed and not tunable.
+   Reservations, pinned memory, and ratio effects
+   A memory reservation guarantees that memory is available to a virtual machine, but in a tiered host the
+   guarantee can be satisfied from either tier. Memory that must stay in DRAM, such as pages for virtual
+   machines with tiering disabled or other pinned memory, is drawn from Tier 0 only. This shifts the effective
+   ratio for the remaining tiered virtual machines: in a host with 512 GB DRAM and 512 GB NVMe, one 256
+   GB virtual machine pinned to DRAM leaves only 256 GB of DRAM for all tiered workloads, while the NVMe
+   tier remains 512 GB. Account for opted-out virtual machines before choosing a ratio.
+   Security of the NVMe tier
+   Because Tier 1 is non-volatile, VCF 9.x can encrypt every page written to it. Encryption is optional and
+   disabled by default. When enabled, at host level or per virtual machine, ESX generates a random 256-bit
+   key at virtual machine power-on and uses AES-XTS to encrypt pages as they are demoted and decrypt
+   them on promotion. No key management server or Native Key Provider is required. During vMotion, pages
+   travel over the encrypted vMotion channel and the destination host generates its own key. Micron 7600
+   MAX drives also provide FIPS 140-3 Level 2 self-encrypting drive capability as a second hardware layer of
+   protection.
+   Cluster services: DRS, vMotion, and HA
+   DRS is aware of tiered memory when placing and balancing virtual machines.
+          vMotion works normally but takes longer for virtual machines with pages in Tier 1, because those
+          pages are read back into DRAM before transfer. In Broadcom testing, four concurrent migrations
+          took 82 seconds tiered versus 23.5 seconds DRAM only, with switchover downtime under one
+          second in both cases. On the destination host, all pages start in DRAM and cool down again over
+          time.
+          HA handles Tier 1 device loss. Without redundancy, a virtual machine that accesses a page on a
+          failed device is restarted by HA, much as it would be after a DIMM failure; virtual machines with no
+          pages on the device are unaffected.
+   What changed in VCF 9.1
+   The following table lists the Memory Tiering comparisons for both versions.
+
+   Table 2. Memory Tiering in VCF 9.0 compared with VCF 9.1
+
+    Capability      VCF 9.0                                      VCF 9.1
+    Tier            Hardware RAID only (tri-mode controller or   Native software NVMe mirroring in vSphere; no RAID
+    redundancy      Intel VROC)                                  controller required
+    Configuration   Manual partition creation (ESXCLI or         Single vSphere Configuration Profiles workflow;
+                    PowerCLI), then enablement; host reboot      automatic partitioning; maintenance mode only, no
+                    required                                     reboot
+    Performance     Baseline                                     Up to 16% higher HammerDB results and 12% lower
+                                                                 CPU in VMmark versus 9.0 (Broadcom)
+    Observability   Host memory counters                         Host and cluster summary cards, per-tier and per-VM
+                                                                 bandwidth and latency, VCF Operations dashboard
+                                                                 with What-If analysis
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                        6
+    Capability      VCF 9.0                                      VCF 9.1
+    VM              FT, latency-sensitive, security (SEV, SGX,   These VMs can power on (some do not participate in
+    compatibility   TDX), monster, and nested VMs not            tiering); nested virtualization fully supported
+                    supported on tiered hosts
+   For new ThinkAgile VX V4 deployments, VCF 9.1 is strongly recommended. As the Design considerations
+   section explains, software mirroring is the only way to protect the memory tier on VX V4 hardware.
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                       7
+   Solution components
+   The following subsections detail solution components for each of these:
+           Lenovo ThinkAgile VX650 V4 and VX630 V4
+           Intel Xeon 6 processors
+           Micron 7600 MAX NVMe SSD
+           Lenovo deployment and lifecycle tooling
+
+   Lenovo ThinkAgile VX650 V4 and VX630 V4
+   ThinkAgile VX V4 systems are factory integrated hyperconverged systems designed and validated for
+   VMware Cloud Foundation, delivered with validated firmware, drivers, and ThinkAgile Premier single point
+   of support. Two characteristics make them well suited to Memory Tiering: high DIMM counts that support
+   either large DRAM capacity or fast one DIMM per channel configurations, and onboard PCIe 5.0 NVMe
+   ports with 1:1 lane mapping, so tier devices connect directly to the processors with no switch or RAID
+   controller in the data path.
+
+   Table 3. ThinkAgile VX V4 platform characteristics relevant to Memory Tiering
+
+    Attribute      ThinkAgile VX650 V4 (2U)                                  ThinkAgile VX630 V4 (1U)
+    Processors     1 or 2 Xeon 6 6700P or 6500P; up to 86 cores per          1 or 2 Xeon 6 6700P or 6500P; up to 86
+                   processor; up to 350 W                                    cores per processor; up to 350 W
+    Memory         32 DIMM slots (8 channels, 2 DPC per processor);          32 DIMM slots; up to 8 TB
+                   up to 8 TB with 256 GB 3DS RDIMMs
+    Memory speed 6400 MT/s at 1 DPC; 5200 MT/s at 2 DPC; MRDIMM 6400 MT/s at 1 DPC; 5200 MT/s at 2 DPC;
+                 up to 8000 MT/s at 1 DPC                       MRDIMM up to 8000 MT/s at 1 DPC
+    NVMe           Up to 24 front 2.5-inch or E3.S bays; up to 24            Up to 12 2.5-inch (10 front, 2 rear) or 16 E3.S
+    connectivity   onboard NVMe ports with no oversubscription               bays; up to 16 NVMe drives without
+                                                                             oversubscription
+    RAID for       Intel VROC and tri-mode NVMe RAID not offered;            Intel VROC and tri-mode NVMe RAID not
+    NVMe           RAID adapter for boot only. vSAN ESA does not             offered. vSAN ESA does not require
+                   require hardware RAID.                                    hardware RAID.
+    Boot           2x M.2 with RAID 1                                        2x M.2 with RAID 1
+    Cooling        Air, or Lenovo Neptune Core direct water cooling for      Air, or Lenovo Neptune Core direct water
+                   processors                                                cooling for processors
+    Management     XClarity Controller 3, XClarity Administrator, XClarity   XClarity Controller 3, XClarity Administrator,
+                   Integrator for vCenter                                    XClarity Integrator for vCenter
+
+
+   Source: Lenovo product guides "Lenovo ThinkAgile VX650 V4 Hyperconverged System" and "Lenovo
+   ThinkAgile VX630 V4 Hyperconverged System". Specifications change with new options; verify against the
+   current product guide when configuring.
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                                8
+   Intel Xeon 6 processors
+   Xeon 6 6700P and 6500P processors (formerly code named Granite Rapids) provide up to 86 performance
+   cores per socket, eight DDR5 memory channels, and up to 88 lanes of PCIe 5.0. Three features matter for
+   Memory Tiering:
+          Memory bandwidth for Tier 0. DDR5-6400 RDIMMs at one DIMM per channel, or MRDIMMs at up
+          to 8000 MT/s, keep the hot working set fast; ThinkAgile VX V4 supports MRDIMMs with both Xeon
+          6500P and 6700P processors. Intel announced in July 2026 that select 6700P SKUs will also
+          support DDR5-8000 RDIMMs at one DIMM per channel through BIOS updates. The VX V4 product
+          guide does not name a minimum BIOS level for memory options, so consult the latest ThinkAgile VX
+          Best Recipe for your model for code levels and BIOS settings, and check the current product guide
+          before ordering. Tiering makes one DIMM per channel configurations more attractive, because
+          capacity that once required two DIMMs per channel can come from NVMe instead.
+          PCIe 5.0 lanes for Tier 1. Each NVMe device has a dedicated x4 Gen5 link to the processor, which
+          keeps tier read latency low and consistent.
+          CPU headroom. Page scanning, demotion, promotion, and optional encryption consume CPU.
+          Higher core counts absorb this overhead and leave room to run more virtual machines per host. .
+
+   Micron 7600 MAX NVMe SSD
+   The Micron 7600 MAX is a mixed-use PCIe 5.0 x4 NVMe SSD built on Micron G9 TLC NAND and rated for
+   3 drive writes per day over five years. Lenovo offers it as a ThinkSystem option in 2.5-inch U.2 form factor,
+   with FIPS 140-3 Level 2 self-encrypting drive capability on all capacities.
+
+   Table 4. ThinkSystem Micron 7600 MAX options
+
+             Part           4K random read    4K random write Seq. read / write    Latency read /
+    Capacity number         IOPS              IOPS            (MBps)               write            Endurance
+    1.6 TB    4XB7B15546 1,800,000            300,000           12,000 / 3,300     55 / 15 µs       8,700 TBW
+    3.2 TB    4XB7B15547 2,100,000            560,000           12,000 / 6,500     55 / 15 µs       17,500
+                                                                                                    TBW
+    6.4 TB    4XB7B15548 2,100,000            675,000           12,000 / 7,000     55 / 15 µs       35,000
+                                                                                                    TBW
+    12.8 TB   4XB7B15549 2,100,000            675,000           12,000 / 7,000     55 / 15 µs       70,000
+                                                                                                    TBW
+
+
+   Note: source for above table is: Lenovo product guide "ThinkSystem 7600 MAX Mixed Use NVMe PCIe
+   5.0 x4 SSDs"
+   Broadcom recommends memory tier devices in endurance Class D or higher (at least 7,300 TBW) and
+   performance Class F (100,000 to 349,999 writes per second) or Class G (350,000 or more), or, where a
+   vendor does not use these classes, enterprise mixed-use drives of at least 3 DWPD. Every 7600 MAX
+   capacity meets the endurance and write requirements, and the 3.2 TB and larger models reach Class G
+   write performance. Micron also cites latency consistency under mixed workloads as a design goal of the
+   7600 family, which matters because tier latency, not peak throughput, governs virtual machine
+   performance. The 7600 MAX is orderable for ThinkAgile VX V4 in the Lenovo Data Center Solution
+   Configurator (DCSC), and the Broadcom Compatibility Guide lists 7600 MAX models.
+   Lenovo validated Memory Tiering with the Micron 7600 MAX, but the feature is not tied to one drive
+   vendor. Any mixed-use NVMe drive in the ThinkAgile VX V4 bill of materials is supported for the memory
+   tier, including the vendor-agnostic (VA) mixed-use options listed in DCSC and the ThinkAgile VX V4
+   product guides. The drives in this bill of materials are vSAN certified, meet Broadcom's requirements, and
+   are listed in the Broadcom Compatibility Guide.
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                    9
+   Lenovo deployment and lifecycle tooling
+   Administrators should evaluate the following:
+          ThinkAgile VX Deployer automates cluster bring-up with validated firmware, drivers, and a tested
+          bill of materials. Leave the memory tier drives out of the vSAN disk claim; the Design considerations
+          section covers drive allocation.
+          XClarity Integrator for vCenter brings hardware health, drive wear, and firmware updates into
+          vCenter and lifecycle workflows.
+          Lenovo Data Center Solution Configurator (DCSC) and the Top Choice Express program provide
+          validated, quickly shipped configurations.
+          ThinkAgile Premier Support gives a single point of contact for hardware and VMware software.
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                   10
+   Workload assessment and qualification
+   Memory Tiering works best where virtual machines are allocated far more memory than they actively
+   touch. Start with an assessment. It is quick, needs no hardware change, and determines both whether to
+   tier and which ratio to use.
+
+   The following subsections detail each of these:
+          Qualification criteria
+          Measuring active memory
+          Workload-specific factors from Lenovo testing
+
+   Qualification criteria
+   Broadcom guidance is that good candidates have high consumed memory (above 50 percent of host
+   DRAM) but low active memory (50 percent or less of host DRAM) at the default 1:1 ratio. Higher ratios
+   require proportionally lower active memory, because the whole active working set must still fit in DRAM.
+   The following two tables highlight memory guidance and workloads:
+
+   Table 5. Active memory guidance (sources: Broadcom VCF 9.0 Memory Tiering performance study;
+   Lenovo testing)
+
+    Active memory as
+    % of DRAM        Expected outcome
+    50% or less           Recommended. Broadcom measured under 10% loss across most workloads; Lenovo SQL
+                          Server at about 49% nominal active memory retained 87% of the throughput of a 1 TB DRAM
+                          host
+    50% to 75%            Test and monitor; results depend on workload access patterns
+    Above 75%             Significant performance loss expected in most cases; do not tier, or add DRAM
+
+
+   Table 6. Workload fit for Memory Tiering
+    Fit                  Workloads                               Notes
+    Strong               Knowledge worker VDI, general         Large idle or low-activity memory footprints
+                         virtualization, dev and test, web and
+                         application servers
+    Good, validate       SQL Server OLTP, MySQL, Oracle          Expect a measurable tradeoff. Lenovo SQL Server testing
+                         with moderate activity                  showed 13% lower throughput with active memory near
+                                                                 the 50% guideline, rising to 32% when active memory
+                                                                 approached all of DRAM
+    Validate carefully   MongoDB and other databases that 18% to 24% lower throughput in Lenovo testing, with
+                         keep most of their working set in active memory near the 50% guideline; Broadcom has not
+                         memory                            tested MongoDB with Memory Tiering
+    Exclude or isolate SAP HANA and other in-memory              Disable tiering per VM or place on non-tiered hosts
+                       databases, high-frequency trading,
+                       latency-sensitive VMs
+    Unsupported or       FT VMs, security VMs (SEV, SGX,         In 9.1 these can power on but may not tier
+    non-participating    TDX), very large VMs (512 GB or
+                         more, or 128 vCPUs in 9.0)
+    VM compatibility     FT, latency-sensitive, security (SEV,   These VMs can power on (some do not participate in
+                         SGX, TDX), monster, and nested          tiering); nested virtualization fully supported
+                         VMs not supported on tiered hosts
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                            11
+   Measuring active memory
+   Capture peaks such as month-end processing, VDI login storms, and batch windows. A cluster that
+   averages 30 percent active memory but peaks at 70 percent should be sized for the peak.
+          vCenter: VM, Monitor, Performance, Advanced, Memory view, Active counter. Active memory is a
+          Level 1 real-time statistic; longer history requires statistics Level 2, which can significantly grow the
+          vCenter database.
+          VCF Operations: active memory trends and, in VCF 9.1, the Memory Tiering What-If analysis, which
+          models capacity and cost savings before tiering is enabled.
+          Memory Tiering Assessment Tool (MTAT): an open source Broadcom tool that compares virtual
+          machine active memory with host DRAM and reports which workloads qualify
+          (https://github.com/GreatWhiteTec/memtier_planner).
+          RVTools: run during peak business periods, not quiet hours.
+
+   Workload-specific factors from Lenovo testing
+   The following are Lenovo testing scenarios:
+          VDI personas: Lenovo validated the knowledge worker profile only. Power users, developers,
+          engineering and CAD users, media and graphics users, and AI-assisted desktops typically have
+          larger active memory footprints; validate each persona before applying knowledge worker density
+          ratios.
+          SQL Server: consolidation and performance depend on the relationship between database size,
+          active working set, available DRAM, and tier capacity. Lenovo tested a 1,000-warehouse database
+          (about 80 to 100 GB) with a 70 percent read, 30 percent write mix; larger databases and more write-
+          intensive workloads need their own validation.
+          MongoDB: throughput tracks working-set residency in the WiredTiger cache and operating system
+          page cache more than CPU. Lenovo tested standalone instances; replica sets, sharded clusters,
+          aggregation, analytics, and vector search workloads have different memory access patterns and
+          need separate testing.
+          Very large virtual machines: as virtual machine memory grows, DRAM gives more predictable
+          latency. Validate large memory-intensive database servers individually before tiering them. .
+
+
+   Design considerations
+   The following subsections detail design considerations:
+          Selecting the DRAM to NVMe ratio
+          Protecting the NVMe tier
+          Drive bay allocation and vSAN coexistence
+          Processor affinity of tier devices
+          vSAN ESA overhead and networking
+          Cluster design
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                       12
+   Selecting the DRAM to NVMe ratio
+   The ratio sets how much NVMe each host presents as Tier 1, expressed as a percentage of DRAM through
+   the host advanced setting Mem.TierNVMePct. The default is 100 (1:1), which doubles host memory, and
+   supported values range from 1 to 400 percent. Broadcom recommends starting at 1:1 and moving to a
+   higher ratio only when assessment shows all active memory fits comfortably in DRAM.
+   Lenovo testing used 1:1, but 1:1 is not a fixed standard: the right split also depends on the relative cost of
+   DRAM and NVMe and on processor core count, as described in Sizing guidance.
+
+   Table 7. DRAM to NVMe ratio options
+
+                          Logical memory with 1 TB
+    Mem.TierNVMePct Ratio DRAM                     Typical use
+    50                   2:1         1.5 TB                        Conservative start; workloads with active memory near
+                                                                   60%
+    100 (default)        1:1         2 TB                          Default and starting point; basis for Lenovo validation
+    200                  1:2         3 TB                          VDI and dev/test with consistently low active memory
+                                                                   (about 30% or less)
+    400                  1:4         5 TB                          Only for very low active memory (about 10%); validate
+                                                                   carefully
+
+
+   On a 1 TB DRAM host, ratios above 1:1 exceed the 2 TB logical memory guideline in Sizing guidance. Use
+   higher ratios only on hosts with less DRAM, and only after assessment.
+
+   Protecting the NVMe tier
+   The memory tier holds only cold virtual machine pages, so a device failure never crashes the host, but it
+   can force HA restarts of virtual machines with pages on the failed device. Choose a protection approach
+   based on how disruptive those restarts would be.
+
+   Table 8. Tier redundancy options on ThinkAgile VX V4
+                               VCF
+    Option                     version        Failure behavior                Fit on VX V4
+    Single device, no          9.0 and        VMs that access pages on the Acceptable for dev/test and non-critical VDI
+    redundancy                 9.1            failed device restart through
+                                              HA; host stays up
+    Hardware RAID 1 (Intel     9.0 and        VMs continue on the surviving   Not available: ThinkAgile VX V4 does not offer
+    VROC or tri-mode           9.1            device                          Intel VROC or tri-mode NVMe RAID, and vSAN
+    controller)                                                               ESA does not require them
+    Software NVMe              9.1            VMs continue; reads are         Recommended. Uses direct-attach onboard
+    mirroring                                 distributed across both         NVMe ports; no controller cost or firmware to
+                                              devices                         manage
+
+
+   Note that two unmirrored tier devices in one host are not a redundancy design: in VCF 9.0 only one device
+   is mounted at boot. Use a mirrored pair, or a single device. Because ThinkAgile VX V4 offers no hardware
+   NVMe RAID, VCF 9.0 deployments on VX V4 have no tier redundancy option; VCF 9.1 software mirroring is
+   the only way to protect the tier.
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                                13
+   Drive bay allocation and vSAN coexistence
+   vSAN ESA does not support RAID controllers and claims NVMe devices for its storage pool, so memory
+   tier devices must be dedicated and kept out of vSAN.
+   On ThinkAgile VX V4, reserve a fixed pair of front bays for the memory tier on every node in the cluster and
+   document the bay numbers in the build standard. Because tier drives are mixed-use 3 DWPD devices,
+   they may differ from the read-intensive drives commonly used for vSAN ESA capacity; plan the drive mix in
+   DCSC rather than repurposing a vSAN device. Leave the tier drives unclaimed by vSAN during
+   deployment, and check in vCenter that vSAN has not claimed them before you enable tiering.
+
+   Processor affinity of tier devices
+   Onboard NVMe ports are wired to specific processors. The memory tier is a host-wide resource, so pages
+   from virtual machines on either socket can land on a tier device attached to the other socket and cross the
+   UPI link. Broadcom publishes no per-socket placement guidance for tier devices.
+
+   vSAN ESA overhead and networking
+   vSAN ESA consumes host CPU and about 50 GB of memory per host in the Lenovo test configuration,
+   growing by about 1 GB during test runs. That memory comes from DRAM and must be subtracted before
+   calculating the DRAM available to tiered virtual machines.
+   Lenovo database testing used 25 GbE networking. vSAN ESA benefits from higher bandwidth, and 100
+   GbE may improve results in larger, highly consolidated clusters; weigh the gain against the added network
+   cost.
+
+   Cluster design
+   This section covers the cluster design deployments
+          Homogeneous tiered clusters are simplest: every host has the same DRAM, tier capacity, and
+          ratio, so DRS sees consistent capacity.
+          Mixed clusters can host workloads that must stay in DRAM by disabling tiering per virtual machine,
+          but remember that pinned memory reduces the DRAM available to tiered virtual machines.
+          Dedicated non-tiered hosts or clusters suit SAP HANA and other in-memory or latency-critical
+          workloads.
+          HA admission control should reserve enough failover capacity that, after a host fails, the surviving
+          hosts still keep active memory at or below 50 percent of DRAM.
+          Per virtual machine variability: at high consolidation, Lenovo observed 5 to 10 percent throughput
+          variation between individual database virtual machines, caused by scheduling, NUMA placement,
+          memory placement, and storage access. Build this into service level expectations.
+          VCF management domain: management virtual machines do not need tiering. In a consolidated
+          architecture, where the management domain also runs workloads, tiering can be used for those
+          workloads, sized as described in this paper.
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                   14
+   Sizing guidance
+   Sizing a tiered host means deciding three things together: how much DRAM to install, which DRAM to
+   NVMe ratio to run, and how large the tier devices should be. This section gives a four-step method, a
+   worked example, reference configurations for ThinkAgile VX650 V4, and the guardrails that keep tiered
+   hosts within validated.
+
+   The following subsections detail sizing guidance:
+          Sizing method
+          Worked example
+          Reference configurations
+          Guardrails
+
+   Sizing method
+   Size Memory Tiering hosts in four steps:
+          Step 1: Required logical memory. Sum the configured memory of the virtual machines planned per
+          host, plus headroom for HA failover and growth.
+          Step 2: DRAM. DRAM must hold the active working set with margin. At 1:1, DRAM is half the logical
+          memory, and peak active memory must stay at or below 50 percent of DRAM, which is 25 percent
+          of logical memory. Subtract host overheads, including approximately 50 GB for vSAN ESA, before
+          applying this rule. Choose a balanced one DIMM per channel population where possible.
+          Step 3: NVMe tier used. Tier used = DRAM x (Mem.TierNVMePct / 100), capped by the tier
+          partition, which is limited to 4 TB.
+          Step 4: Tier device capacity. Select a device (or mirrored pair) at least as large as the tier used.
+          Larger devices extend drive life through wear leveling across unused cells and leave room to raise
+          the ratio later without changing hardware.
+
+
+
+
+   Figure 2. Logical memory presented to virtual machines at each ratio for a host with 1 TB DRAM
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                  15
+   Worked example
+   A customer plans 2 TB of logical memory per host for general virtualization. Assessment shows peak
+   active memory at about 20 percent of allocated memory, or 400 GB.
+           DRAM: 16x 64 GB DDR5-6400 RDIMMs (one DIMM per channel, full speed) = 1 TB. Peak active
+           memory is 40 percent of DRAM, within the 50 percent guideline.
+           Ratio: default 1:1, so the tier used is 1 TB and logical memory is 2 TB.
+           Tier devices: 2x Micron 7600 MAX 1.6 TB in a VCF 9.1 software mirror, for 1.6 TB usable. The
+           spare capacity beyond the 1 TB in use extends drive life through wear leveling.
+           Comparison: an all-DRAM 2 TB host needs 32x 64 GB DIMMs at two DIMMs per channel, which
+           drops memory speed to 5200 MT/s, or 16x 128 GB DIMMs at a higher cost per gigabyte.
+           Endurance check: a 1.6 TB 7600 MAX is rated for 3 drive writes per day, roughly 4.8 TB of writes
+           per day for five years. In Lenovo testing, runs lasted about 30 minutes and tier data grew by
+           gigabytes, far below this rating, so daily tier write volume was not measured.
+
+   Reference configurations
+   Lenovo recommends logical memory sizes of 512 GB to 2 TB per tiered host. Above 2 TB, many
+   workloads become memory bound and gain little from tiering. Within that range, do not treat 1:1 as a fixed
+   standard; set the split between DRAM and NVMe using three factors:
+           Cost of DRAM versus NVMe. In Lenovo's estimate, 256 GB of DRAM costs about the same as two
+           7600 MAX drives. Small tiers therefore save little, and tiering pays off on hosts that need more
+           logical memory, not on small footprints that are not consolidation targets.
+           Processor core count. 32-core processors suit normal consolidation. 48-core and 64-core
+           processors can consolidate more virtual machines and, when regular and tiered workloads are
+           mixed, may justify more DRAM and a smaller tier.
+           Mirror device. Broadcom requires the mirror to be a different device of equivalent capacity. A
+           lower-cost supported drive of equivalent capacity can reduce cost. Lenovo did not test mirroring,
+           and Broadcom has not published mirroring performance figures.
+
+   Table 9. Example ThinkAgile VX650 V4 memory tier configurations at the default 1:1 ratio (two processors)
+
+    Logical                   Tier      Tier devices
+    memory           DRAM     used      (mirrored)              Fit
+    512 GB           256      256 GB    2x 7600 MAX 1.6 TB      Little cost benefit; adding DRAM costs about the
+                     GB                                         same
+    768 GB           384      384 GB    2x 7600 MAX 1.6 TB      Limited cost benefit
+                     GB
+    1 TB             512      512 GB    2x 7600 MAX 1.6 TB      Tested configuration; cost benefit grows with tier
+                     GB                                         size
+    1.5 TB           768      768 GB    2x 7600 MAX 1.6 TB      Good fit for consolidation
+                     GB
+    2 TB             1 TB     1 TB      2x 7600 MAX 1.6 TB      Good fit; upper end of the recommended range
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                      16
+   Guardrails
+   The following guardrails are listed below:
+          Keep host CPU utilization below 75 percent to leave headroom for tiering overhead. In Lenovo SQL
+          Server testing, about 70 percent or less gave the best balance of throughput and response time.
+          For memory-bound workloads with low CPU use, such as the MongoDB CRUD workloads Lenovo
+          tested at 8 to 15 percent CPU, scale memory (DRAM plus tier) before adding cores.
+          Keep tiered hosts at or below 2 TB of logical memory; above that, many workloads become
+          memory bound and gain little from tiering.
+          Avoid tiered virtual machines larger than 32 vCPUs or 512 GB of memory.
+          Use 3 DWPD or higher NVMe devices validated for the platform.
+          Change the ratio only after re-measuring active memory, and change it on all hosts in a cluster
+          together.
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                              17
+   Deployment and configuration
+   Enabling Memory Tiering takes minutes once the hardware is in place and the workload assessment is
+   complete. This section lists the prerequisites, then walks through configuration in VCF 9.1 with vSphere
+   Configuration Profiles and in VCF 9.0 from the command line, followed by the per virtual machine settings
+   and a checklist to confirm the host is tiering as intended.
+
+   The following subsections detail each of these:
+          Prerequisites
+          VCF 9.1: vSphere Configuration Profiles
+          VCF 9.0: partition, enable, reboot
+          Per virtual machine settings
+          Verification checklist
+
+   Prerequisites
+   Key prerequisites include:
+          vCenter and ESX at 9.0 or later; 9.1 recommended for software mirroring and simplified
+          configuration.
+          ThinkAgile VX V4 firmware and drivers at the Lenovo validated baseline for the VCF release. Lenovo
+          testing used ThinkAgile VX Best Recipe Release 26.3 (BMC 2.51, UEFI 1.40, LXPM 5.03.01, LXUM
+          1.15).
+          Tier devices installed in the reserved bays, visible to ESX, not claimed by vSAN, and with any
+          existing partitions removed.
+          Active memory assessment completed and the ratio decided.
+          For VCF 9.0 command-line steps, SSH access to hosts; PowerCLI is optional for scripting.
+
+   VCF 9.1: vSphere Configuration Profiles
+   VCF 9.1 combines partitioning and enablement in a single workflow. NVMe partitions are created
+   automatically, and hosts need only maintenance mode, not a reboot. Broadcom reports more than 50
+   percent reduction in configuration time compared with 9.0.
+          In vCenter, select the cluster, then Configure > vSphere Configuration Profiles.
+          Select Draft > Create a new Draft, open memtier > nvme, and select Configure Settings.
+          Set the toggle to TRUE, select View host-specific details, and choose the tier device for each host.
+          To mirror the tier, also select a second, different device of equivalent capacity.
+          Set Encryption as required, and set Size Percentage (default 100, a 1:1 ratio with DRAM).
+          Save the draft, then select Apply Changes and Remediate. Hosts enter maintenance mode one at a
+          time while DRS evacuates virtual machines; no reboot is required.
+   These steps follow the Broadcom blog "More Memory, Less Effort: Configuring Memory Tiering in VCF
+   9.1" (May 2026). Menu names can change between builds, so check the Broadcom documentation for the
+   installed build. For individual hosts or scripting, VCF 9.1 also provides ESXCLI commands. Lenovo
+   confirmed the following on a VCF 9.1 test host:
+
+     # List NVMe devices to find the tier device
+     esxcli storage core device list | grep -i nvme
+
+
+     # Enable Memory Tiering on the device (default 1:1 ratio)
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                  18
+     esxcli memtier enable -d /dev/disks/
+
+
+     # Confirm the tier device and the configuration
+     esxcli memtier device list
+     esxcli memtier config get
+
+
+   To set a different ratio, Broadcom documents a ratio option, for example esxcli memtier enable -d
+   /dev/disks/ -r 200. This option was not part of the Lenovo test. The value is a number with no percent sign.
+   On a VCF 9.1 host, the VCF 9.0 commands in the next section no longer enable tiering; use esxcli memtier
+   enable, with the host in maintenance mode.
+   The screenshots below show the commands on the test host.
+
+
+
+
+   Figure 3. ESXCLI: listing NVMe devices to identify the memory tier device
+
+
+
+
+   Figure 4. ESXCLI: enabling Memory Tiering and listing the tier device
+
+
+
+
+   Figure 5. ESXCLI: confirming the Memory Tiering configuration (tier size 100 percent of DRAM)
+
+
+   VCF 9.0: partition, enable, reboot
+   In VCF 9.0, create the tier partition first, then enable the kernel setting and reboot. Place each host in
+   maintenance mode before starting.
+
+     # 1. Identify the NVMe device
+     esxcli storage core device list | grep -i nvme
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                   19
+     # 2. Create the tier partition (uses the whole device up to 4 TB)
+     esxcli system tierdevice create -d /vmfs/devices/disks/
+
+
+     # 3. Enable Memory Tiering (boot-time setting)
+     esxcli system settings kernel set -s MemoryTiering -v TRUE
+
+
+     # 4. Reboot the host, then exit maintenance mode
+     reboot
+
+
+   Alternatively, set VMkernel.Boot.memoryTiering to TRUE in host advanced settings, or use a cluster
+   configuration draft with vmkernel, options, memory_tiering set to true so that hosts reboot in a rolling
+   sequence.
+
+   Per virtual machine settings
+   Compliance status should be reviewed regularly to identify deviations from the desired image. Figure 6
+   shows an example Image Compliance view in the vSphere Client. It displays the desired image (ESX
+   version, Lenovo Vendor Add-On, and firmware and drivers add-on), the compliance status of each host,
+   and the Check Compliance, Run Pre-check, Stage and Remediate actions.
+
+   Table 10. Virtual machine and host advanced settings for Memory Tiering
+
+    Setting                                Scope    Purpose
+    sched.mem.enableTiering = FALSE        VM       Keep all of this VM's pages in DRAM (opt out of tiering)
+    sched.mem.EncryptTierNVMe = TRUE       VM       Encrypt this VM's pages written to Tier 1
+    Mem.EncryptTierNvme = 1                Host     Encrypt all VM pages written to Tier 1 on this host
+    Mem.TierNVMePct = 100                  Host     DRAM to NVMe ratio as a percentage of DRAM (default 100)
+
+
+   Verification checklist
+   Key checklist include:
+          vCenter host Summary shows total memory equal to DRAM plus the tier (for example, 2 TB for 1 TB
+          DRAM at 1:1).
+          esxcli memtier config get reports Enable as True and the expected tier size percent.
+          In VCF 9.1, the Memory Tiering summary card shows the configured state, both tier devices healthy,
+          and the mirror active.
+          XClarity Integrator shows the tier drives healthy at the expected firmware level.
+          Opted-out virtual machines carry sched.mem.enableTiering = FALSE.
+          A baseline of active memory, CPU, and tier latency is recorded before production workloads are
+          moved.
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                20
+   Performance validation
+   Lenovo and Intel engineering validated VCF 9.1 Memory Tiering with three representative workloads at the
+   default 1:1 DRAM to NVMe ratio. The tests compare a host with 512 GB of DRAM plus a 512 GB NVMe
+   tier against DRAM-only hosts:
+
+          VDI: 60 or 80 desktops ran on 512 GB of DRAM, then twice as many ran on 1 TB of DRAM and on
+          the tiered host. The 2x density gain is measured, and user experience on the tiered host is
+          compared with both DRAM-only hosts.
+          SQL Server: in Scenarios 1 and 2, 6 virtual machines ran on 512 GB of DRAM, and 12 ran on 1 TB
+          of DRAM and on the tiered host. Throughput on the tiered host is compared with the 1 TB DRAM
+          host at the same virtual machine count; the objective is to show that 512 GB of DRAM plus a 512
+          GB tier performs comparably to 1 TB of DRAM.
+          MongoDB: the same 7 virtual machines ran on the tiered host and on DRAM-only hosts with 512
+          GB and 1 TB of DRAM. The DRAM-only results in Table 18 are from the 1 TB host.
+   All results are single-node characterizations; actual results vary with workload and configuration.
+
+   Table 11. Summary of Lenovo validation results
+
+    Workload       Benchmark          Test method                      Result with Memory Tiering
+    Knowledge      Login Enterprise   60 or 80 desktops on 512 GB      Steady-state EUX 8.7 and 7.9, above the 7.6
+    worker VDI                        DRAM; twice as many on 1 TB      threshold; 0.97 and 0.88 of the 512 GB
+                                      DRAM and on the tiered host      DRAM-only baseline
+    SQL Server     HammerDB           6 VMs on 512 GB DRAM; 12 VMs     68% to 87% of the 1 TB DRAM host's TPM
+    2025 OLTP      (TPC-C derived)    on 1 TB DRAM and on the tiered   at the same VM count; retention falls as
+                                      host (Scenarios 1 and 2)         active memory rises from 250 GB to 500 GB
+    MongoDB 8.0    YCSB               Same 7 VMs on the tiered host    76% to 82% of 1 TB DRAM-only throughput
+    CRUD                              and on a DRAM-only host          across four read and write mixes
+
+
+   The following subsections detail each of these:
+          Knowledge worker VDI with Login Enterprise
+          Database test bed
+          SQL Server 2025 OLTP with HammerDB
+          MongoDB CRUD operations with YCSB
+          Comparison with Broadcom results
+
+   Knowledge worker VDI with Login Enterprise
+   Benchmark
+   Login Enterprise from Login VSI simulates real users performing typical tasks and measures the response
+   time of each interaction. The knowledge worker profile, the most widely used, runs nine applications
+   including Microsoft Word, PowerPoint, Excel, Outlook, the Edge browser, and video streaming. The End
+   User Experience (EUX) score rates performance on a scale of 0 to 10 as experienced by the virtual user, as
+   a weighted average of individual timer scores. The baseline EUX is the average of the best five minutes of
+   the test, representing the system unstressed. The steady-state EUX is the average from five minutes after
+   all sessions have logged in until the end of the test. Scores above 7 are acceptable, and scores above 7.6
+   indicate above-average, satisfactory performance.
+   Test configuration
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                      21
+   Table 12. VDI test configuration
+
+    Component     Specification
+    Server        1x Lenovo ThinkAgile VX650 V4 with local NVMe drives
+    Processors    2x Intel Xeon 6745P, 32 cores each; Hyper-Threading and Turbo on; 2 NUMA nodes
+    DRAM          512 GB (16x 32 GB DDR5-6400), or 1 TB for the DRAM-only comparison
+    Memory tier   512 GB NVMe tier at 1:1 on 1x ThinkSystem 2.5-inch U.2 7600 MAX 1.6 TB Mixed Use NVMe PCIe
+                  5.0 x4
+    vSAN          8x 3.84 TB U.3 NVMe
+    storage
+    Network       1x Intel Ethernet E810-CQDA2
+    Software      VMware ESXi 9.1.0 (build 25370933); Omnissa Horizon 2512; Login Enterprise 6.7.6; Windows 11
+                  24H2; Microsoft Office 2021
+    Desktops      4 vCPU and 100 GB disk, with either 8 GB or 6 GB of memory
+
+
+   Results
+
+   Table 13. VDI density and EUX results
+
+                                          Allocated        EUX           EUX          Norm.          Norm.
+    Desktop Memory config             VMs memory           baseline      steady       baseline       steady
+    8 GB       DRAM 512 GB            60    480 GB         9.0           9.0          1.00           1.00
+    8 GB       DRAM 1 TB              120   960 GB         9.0           8.9          1.00           0.99
+    8 GB       DRAM 512 GB +          120   960 GB         8.8           8.7          0.98           0.97
+               tiering
+    6 GB       DRAM 512 GB            80    480 GB         9.0           9.0          1.00           1.00
+    6 GB       DRAM 1 TB              160   960 GB         9.0           8.8          1.00           0.98
+    6 GB       DRAM 512 GB +          160   960 GB         8.8           7.9          0.98           0.88
+               tiering
+
+
+   With 512 GB of DRAM plus tiering, desktop density doubled from 60 to 120 for the 8 GB profile and from
+   80 to 160 for the 6 GB profile, matching the density of a 1 TB DRAM host. Compared with the 1 TB DRAM
+   host at the same density, steady-state EUX was 2 percent lower for the 8 GB profile and 10 percent lower
+   for the 6 GB profile, and every configuration stayed above the 7.6 threshold.
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                  22
+   Figure 6. Steady-state Login Enterprise EUX score by configuration; tiered hosts run twice the baseline
+   desktop count
+   In the Login Enterprise timelines, 6 GB desktops show an EUX dip after all sessions log in, as more pages
+   move to the tier, then recover to a steady state near 8. With 8 GB desktops EUX stays nearly flat, because
+   each desktop has more memory headroom and fewer pages need to move. Results in this paper use EUX
+   scores only; VSImax was not used in the analysis.
+   Observations
+          Knowledge worker desktops spend much of their time idle or lightly active, so large portions of
+          allocated memory tier cleanly while active user tasks stay in DRAM.
+          The measured EUX reduction reflects overall end-user responsiveness, not a direct measure of
+          application or storage latency.
+          Size VDI by end-user experience scores rather than infrastructure metrics alone, and validate each
+          user persona separately.
+          Further consolidation beyond 2x may be possible depending on user behavior and application mix,
+          but was not tested.
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                 23
+   Database test bed
+   SQL Server and MongoDB testing used a four-node ThinkAgile VX650 V4 vSAN cluster, with all database
+   virtual machines running on a single node to characterize per-node throughput. Load generators ran on a
+   separate node in the same cluster. The memory tier on the test node was a single, unmirrored 1.6 TB
+   device rather than the mirrored pair this paper recommends for production. Mirroring was not tested, and
+   Broadcom has not published performance figures for it.
+
+   Table 14. ThinkAgile VX650 V4 database test cluster
+
+    Component Specification
+    Servers      4x Lenovo ThinkAgile VX650 V4 (2U, two sockets)
+    Processors   2x Intel Xeon 6730P per node, 32 cores, 250 W
+    DRAM         1 TB per node (16x ThinkSystem 64 GB TruDDR5 6400 MHz 2Rx4 RDIMM, one DIMM per channel) for
+                 the DRAM-only runs; 512 GB for the tiered runs
+    Memory tier 1x Micron 7600 MAX 1.6 TB PCIe 5.0 NVMe SSD per node (single device, no mirroring)
+    vSAN ESA     8x Micron 7600 1.92 TB NVMe per node
+    Boot         2x ThinkSystem M.2 7450 PRO 480 GB NVMe
+    Network      2x Mellanox ConnectX-6 Lx 10/25 GbE SFP28 2-port adapters (25 GbE)
+    Hypervisor   VMware ESXi 9.1.0 (build 25370933)
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                24
+   SQL Server 2025 OLTP with HammerDB
+   HammerDB is an open source database benchmarking tool whose OLTP workload is derived from the
+   TPC-C specification. It simulates a high-concurrency order-entry system with warehouses, districts,
+   customers, orders, and stock transactions. Results are not comparable to published TPC-C results and do
+   not comply with TPC-C benchmark standards.
+
+   Table 15. SQL Server workload configuration
+
+    Parameter              Value
+    Database               Microsoft SQL Server 2025 Enterprise on Windows Server 2025 Datacenter
+    Database size          1,000 warehouses (about 80 to 100 GB)
+    Disks per VM           512 GB each for OS and TempDB, data, log, and backup (2 TB total)
+    Read and write mix     About 70% read, 30% write
+    Test duration          15 minute ramp-up, 10 minute steady state
+
+
+   Table 16. SQL Server 2025 results on one ThinkAgile VX650 V4 node
+
+    Metric                                Scenario 1               Scenario 2             Scenario 3
+    VMs                                   12x (6 vCPU, 80 GB)      12x (6 vCPU, 64 GB)    6x (10 vCPU, 150 GB)
+    Allocated memory                      960 GB                   768 GB                 900 GB
+    Users; warehouses per user            35; 1                    70; 1                  50; 20
+    Host CPU                              75%                      76%                    55%
+    Active memory                         250 GB                   450 GB                 500 GB
+    1 TB DRAM: TPM / NOPM                 9.55M / 4.11M            9.54M / 4.11M          7.9M / 3.5M
+    512 GB DRAM + tier: TPM / NOPM        8.35M / 3.59M            7.69M / 3.30M          5.4M / 2.7M
+    Retained TPM / NOPM                   87% / 87%                81% / 80%              68% / 77%
+
+
+   Retained percentages compare the tiered host with the 1 TB DRAM host at the same virtual machine
+   count, calculated from the reported TPM and NOPM. The Lenovo report summarizes the tradeoff as about
+   10 to 12 percent, 15 to 20 percent, and more than 20 percent for the three scenarios.
+   Observations
+          Active memory drives the result. Throughput retention falls steadily as active memory grows from
+          250 GB to 500 GB. The tiered runs used 512 GB of DRAM, so active memory was about 49, 88,
+          and 98 percent of DRAM respectively. Only Scenario 1 sat near the Broadcom 50 percent guideline,
+          and after allowing about 50 GB for vSAN ESA it was about 54 percent of the DRAM available to
+          virtual machines. Of the three tests, this one shows most clearly why active memory assessment
+          matters.
+          CPU: host CPU stayed between 55 and 76 percent. About 70 percent or below gave the best
+          balance of throughput and response time; above that, CPU contention and Hyper-Threading
+          overhead reduce efficiency. Scenario 3, with 20 warehouses per user, used less CPU but more
+          memory, showing a memory-bound rather than CPU-bound profile.
+          Variability: individual virtual machines varied by 5 to 10 percent in throughput, which is expected at
+          high consolidation.
+          Scope: results apply to standalone SQL Server with a 70/30 read and write mix. Larger databases
+          (10,000 warehouses or more), different schemas and indexes, more write-intensive workloads,
+          faster networks, and different vSAN data placement may produce different results.
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                    25
+   MongoDB CRUD operations with YCSB
+   The Yahoo Cloud Serving Benchmark (YCSB) evaluates NoSQL and cloud-serving databases by
+   simulating application access patterns. A load phase populates the database; a run phase executes a
+   defined mix of read, update, insert, and scan operations, measuring throughput and latency.
+
+   Table 17. MongoDB workload configuration
+    Component                 Specification
+    Database                  MongoDB 8.0.26 on Ubuntu 22.04.5 LTS; standalone instances
+    VMs                       7x (6 vCPU, 64 GB memory, 600 GB disk); 448 GB allocated
+    WiredTiger cache          16 GB per instance
+    Dataset                   50 million 1 KB records (about 50 GB) per instance, Zipfian distribution
+    Client threads            2
+    Test duration             30 minute ramp-up, 10 minute steady state
+
+
+   Table 18. MongoDB YCSB results on one ThinkAgile VX650 V4 node
+
+    Metric                        100% read    95% read, 5% write       80% read, 20% write        50% read, 50% write
+    Host CPU                      8%           9%                       11%                        15%
+    Active memory                 250 GB       250 GB                   250 GB                     250 GB
+    DRAM only, 1 TB (ops/s)       65,542       59,678                   54,700                     50,498
+    Tiered (ops/s)                50,052       48,124                   44,308                     41,239
+    Retained throughput           76%          81%                      81%                        82%
+
+
+   Observations
+          Memory-bound, not CPU-bound: host CPU stayed between 8 and 15 percent, and throughput
+          tracked memory residency. Real-world workloads with aggregations, secondary indexes, analytics,
+          vector search, or higher concurrency can use far more CPU.
+          Predictable overhead: the tiering tradeoff stayed between 18 and 24 percent across all read and
+          write mixes, so memory access patterns, not the write ratio, dominated. Throughput fell as writes
+          increased in both configurations because of journaling, cache management, and storage activity.
+          Why the tradeoff exceeds the Broadcom bands: about 250 GB active on 512 GB of DRAM is 49
+          percent nominally, but vSAN ESA consumes about 50 GB of the same DRAM, so active memory
+          was about 54 percent of the DRAM available to virtual machines, inside the 50 to 75 percent test-
+          and-monitor band rather than the recommended band. The workload was also deliberately
+          memory-bound: each instance's 50 GB dataset is about three times its 16 GB WiredTiger cache, so
+          page promotions from the tier sit directly on the request path. Treat these results as a near worst
+          case for a workload that nominally qualifies.
+          Headroom for consolidation: with CPU largely idle, a larger configuration such as 1 TB DRAM plus
+          a 1 TB tier (2 TB of logical memory) is likely to raise consolidation further. This was not tested.
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                          26
+   Comparison with Broadcom results
+   Broadcom published its own Memory Tiering performance study for VCF 9.0
+   (https://www.vmware.com/docs/memtier-vcf9-perf). It tested VDI with Login Enterprise, VMmark, SQL
+   Server with HammerDB, Oracle with DVD Store, and MySQL, on servers with 4th and 5th Gen Intel Xeon
+   and AMD EPYC processors, at the same default 1:1 ratio.
+   That study shows the same pattern: 2x virtual machine density with performance loss under 10 percent
+   across VDI, VMmark, SQL Server, Oracle, and MySQL when active memory stays at or below 50 percent
+   of DRAM, with significant loss expected above 75 percent. The Lenovo SQL Server scenarios map closely
+   onto those bands.
+   The Lenovo solution brief "Optimizing VCF Private Cloud Economics with NVMe Memory Tiering on
+   ThinkAgile VX" (LP2518) reports the subset of these results presented at VMware Explore, and cites more
+   than 90 percent performance retention. That figure applies to workloads with low active memory. Across
+   all scenarios in this paper, throughput was 13 to 32 percent lower for SQL Server and 18 to 24 percent
+   lower for MongoDB, and the difference grew with active memory.
+
+
+   Cost considerations
+   Because NVMe costs roughly four to six times less per gigabyte than DDR5 DRAM (Lenovo solution brief
+   "Optimizing VCF Private Cloud Economics with NVMe Memory Tiering on ThinkAgile VX", LP2518),
+   reaching a given logical memory capacity with tiering costs substantially less than reaching it with DIMMs
+   alone. Savings compound when the higher density allows fewer hosts.
+
+   Table 19. Published cost and consolidation outcomes
+
+    Component                                                  Specification
+    Up to 45% lower infrastructure total cost of acquisition   Lenovo solution brief "Optimizing VCF Private Cloud
+    for the same VM capacity                                   Economics with NVMe Memory Tiering on ThinkAgile VX"
+                                                               (LP2518)
+    2x VM density per host (the solution brief cites more      Lenovo solution brief "Optimizing VCF Private Cloud
+    than 90% performance retention, which applies to           Economics with NVMe Memory Tiering on ThinkAgile VX"
+    workloads with low active memory)                          (LP2518)
+    Up to 50% fewer physical servers                           Lenovo solution brief "Optimizing VCF Private Cloud
+                                                               Economics with NVMe Memory Tiering on ThinkAgile VX"
+                                                               (LP2518)
+    Up to 40% lower TCO; 20% to 30% better CPU                 Broadcom, VCF 9.1 blog
+    efficiency
+    2 TB effective memory per node: about $205,000 tiered      VMware example cited in the Lenovo solution brief
+    (1 TB DRAM plus 1 TB NVMe) versus about $318,000           "Optimizing VCF Private Cloud Economics with NVMe
+    all-DRAM, close to 40% less                                Memory Tiering on ThinkAgile VX"
+
+
+   Building a customer TCO model
+   A defensible comparison holds logical memory and virtual machine count constant and compares:
+          Hardware: server count, DIMM population, tier devices, and vSAN drives.
+          Software: VCF is licensed per core, so fewer hosts with the same core count per host reduces
+          subscription cost.
+          Facilities: power, cooling, and rack space for the hosts removed.
+          Support: ThinkAgile Premier Support per node.
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                       27
+   Monitoring and Day 2 operations
+   Memory Tiering needs little ongoing tuning, but its health depends on two numbers staying in range:
+   active memory as a share of DRAM, and Tier 1 read latency. This section lists the metrics to watch and
+   their thresholds, where to find them in vCenter, VCF Operations, and Lenovo XClarity, and how routine
+   operations such as maintenance, firmware updates, and drive replacement change on a tiered host.
+
+   What to monitor
+
+   Table 20. Key Memory Tiering metrics and thresholds
+
+    Metric                  Where                           Guidance
+    Active memory as % of   vCenter, VCF Operations         Keep at or below 50%; investigate above 50%; act above
+    DRAM                                                    75%
+    Tier 1 read latency     vCenter: Memory type read       Below 200 µs good; 200 to 400 µs investigate; above 400
+                            latency                         µs impact expected
+    Tier 1 read bandwidth   vCenter: Memory type read       Sustained reads above about 200 MB/s: check latency
+                            bandwidth                       and active memory
+    Tier 1 consumed per VM VCF 9.1 summary cards;           Identify VMs that dominate the tier
+                           memstats
+    Host CPU utilization    vCenter, VCF Operations         Keep below 75%
+    Tier drive wear and     XClarity Integrator, XClarity   Alert on percentage used and media errors
+    health                  Controller
+
+
+   n VCF 9.1, the vCenter host and cluster summary cards and the VCF Operations Memory Tiering
+   dashboard bring these metrics together. For per virtual machine detail from the command line:
+
+     memstats -r vmtier-stats -u mb -s name:memSize:active:tier1Target:tier1Consumed
+
+
+   The following table displays VCF Operations Memory Tiering dashboard.
+
+
+
+
+   Figure 7. Dashboard showing tiered vCenters, clusters, hosts, and VMs, with Tier 0 and Tier 1 capacity
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                       28
+   Routine operations
+   Routine operations as follows:
+          Maintenance mode: DRS migrates virtual machines as usual; expect longer migrations for virtual
+          machines with pages in Tier 1, because pages are recalled to DRAM before transfer.
+          Firmware updates: update tier drive firmware with the Lenovo validated baseline through vSphere
+          Lifecycle Manager and XClarity Integrator, one host at a time.
+          Drive replacement: VCF 9.1 raises the alarm "NVMe Memory Tiering device is not healthy" when a
+          tier device degrades. Device health also appears under Monitor > Memory Tiering in vCenter and in
+          the output of esxcli system health report get -r vmw.memTierHealth. Plan a replacement when
+          available spare reaches 10 percent, and follow Broadcom support guidance for the replacement
+          procedure. Without a mirror, place the host in maintenance mode, replace the device, and recreate
+          the tier.
+          Ratio changes: a ratio change does not require recreating the partition; apply it consistently across
+          the cluster after re-measuring active memory.
+          Capacity reviews: review active memory trends quarterly, and before onboarding large new
+          workloads.
+
+   Troubleshooting and best practices
+   Most issues reported with Memory Tiering trace back to expected behavior, such as an idle tier below the
+   activation threshold, or to sizing, such as active memory outgrowing DRAM. The table below maps
+   common symptoms to their likely cause and the corrective action, and the summary that follows collects
+   the recommendations from across this paper into a single checklist.
+
+   Table 21. Common issues
+    Symptom                          Likely cause                                   Action
+    Tier 1 shows no consumption      Host DRAM use below the approximately          Expected behavior; confirm with
+                                     80% activation threshold                       memstats as load grows
+    Host memory not doubled          9.0 host not rebooted, partition missing, or   Check kernel setting, partition, and
+    after enablement                 device claimed by vSAN                         device ownership
+    Only one of two tier devices in Two unmirrored devices in VCF 9.0               Use a mirrored pair (9.1) or a single
+    use                                                                             device
+    Rising Tier 1 latency and slow   Active memory exceeds DRAM headroom;           Lower the ratio, move VMs, or add
+    VMs                              ratio too aggressive                           DRAM
+    Long vMotion times               VM pages resident in Tier 1                    Expected; schedule evacuations with
+                                                                                    extra time
+    VM restarted by HA after a       Single unprotected tier device                 Adopt software mirroring for critical
+    drive fault                                                                     clusters
+
+
+   Best practices summary
+          Assess active memory before enabling tiering, including peak periods.
+          Use VCF 9.1, with software mirroring on ThinkAgile VX V4 for production clusters.
+          Use mixed-use NVMe devices from the ThinkAgile VX V4 bill of materials, such as the Micron 7600
+          MAX or the vendor-agnostic options, dedicated to the tier.
+          Start at the default 1:1 ratio, and change it only after weighing DRAM and NVMe cost, processor
+          core count, and measured active memory.
+          Keep active memory at or below 50 percent of DRAM and Tier 1 latency below 200 microseconds.
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                             29
+          Keep host CPU below 75 percent and avoid tiered virtual machines above 32 vCPUs or 512 GB.
+          Opt out in-memory databases and latency-critical virtual machines, and account for their DRAM
+          use.
+          Prefer one DIMM per channel DRAM populations to keep Tier 0 at full speed.
+          Validate each VDI persona; knowledge worker results do not transfer to power, developer, CAD, or
+          graphics users.
+          Validate write-intensive, very large, and clustered database deployments separately.
+          Subtract vSAN ESA memory overhead from DRAM before sizing.
+          Monitor tier latency, active memory, and drive wear from day one.
+
+   Conclusion
+   NVMe Memory Tiering lets a host present more memory to virtual machines than it has DRAM, by moving
+   inactive pages to NVMe flash. VCF 9.1 makes the feature easier to adopt, with configuration through
+   vSphere Configuration Profiles, better monitoring, and software mirroring to protect the tier.
+   ThinkAgile VX V4 systems provide what the feature needs: direct-attach PCIe 5.0 NVMe bays for the tier,
+   enough DIMM slots for fast one DIMM per channel DRAM, Intel Xeon 6 core counts that absorb the tiering
+   overhead, and lifecycle management with a single point of support. With Micron 7600 MAX drives, a
+   Lenovo test host with 512 GB of DRAM plus a 512 GB tier ran twice the desktops and SQL Server virtual
+   machines of a 512 GB DRAM-only host. Against a 1 TB DRAM host, desktop EUX stayed above the
+   satisfactory threshold and SQL Server retained 68 to 87 percent of throughput; MongoDB retained 76 to
+   82 percent of the 1 TB host's throughput. In each test, throughput retention depended on how much of the
+   workload's memory was active.
+   To get started, run MTAT or the VCF Operations What-If analysis against your current clusters, then work
+   with Lenovo to size a ThinkAgile VX V4 configuration and ratio for your workloads.
+
+   Appendix A. Migration Checklist
+   Verify all commands against Broadcom documentation for the installed build.
+
+     # List NVMe devices
+     esxcli storage core device list | grep -i nvme
+
+
+     # VCF 9.0: create tier partition, enable, reboot (does not enable tiering on 9.1)
+     esxcli system tierdevice create -d /vmfs/devices/disks/
+     esxcli system settings kernel set -s MemoryTiering -v TRUE
+
+
+     # VCF 9.1: enable, then confirm (tested by Lenovo)
+     esxcli memtier enable -d /dev/disks/
+     esxcli memtier device list
+     esxcli memtier config get
+
+
+     # VCF 9.1: explicit ratio (documented by Broadcom; not tested by Lenovo)
+     esxcli memtier enable -d /dev/disks/ -r 200
+
+
+     # Per-VM tier consumption
+     memstats -r vmtier-stats -u mb -s name:memSize:active:tier1Target:tier1Consumed
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                               30
+   Appendix B: Memory tier components
+   The following table lists the Micron 7600 MAX drives from the Lenovo product guide "ThinkSystem 7600
+   MAX Mixed Use NVMe PCIe 5.0 x4 SSDs" (LP2447). Quantity is per node for a mirrored pair. The
+   recommended design uses the 1.6 TB drive; larger drives leave room to raise the ratio and extend drive
+   life. The vendor-agnostic mixed-use NVMe drives described in the Micron 7600 MAX section are also
+   available in DCSC and the ThinkAgile VX V4 product guides. Build the full node configuration, including
+   processors, memory, vSAN ESA drives, and boot drives, in DCSC.
+
+   Table 22. Micron 7600 MAX memory tier drives for ThinkAgile VX V4
+
+    Part                                                                                          Feature
+    Number        Description                                                                     Code        Qty
+    4XB7B15546 ThinkSystem 2.5-inch U.2 7600 MAX 1.6 TB Mixed Use NVMe PCIe 5.0 x4 HS             CGSM        2
+               SSD (recommended design)
+    4XB7B15547 ThinkSystem 2.5-inch U.2 7600 MAX 3.2 TB Mixed Use NVMe PCIe 5.0 x4 HS             CGSL        2
+               SSD
+    4XB7B15548 ThinkSystem 2.5-inch U.2 7600 MAX 6.4 TB Mixed Use NVMe PCIe 5.0 x4 HS             CGSK        2
+               SSD
+    4XB7B15549 ThinkSystem 2.5-inch U.2 7600 MAX 12.8 TB Mixed Use NVMe PCIe 5.0 x4 HS            CGSJ        2
+               SSD
+
+
+   Appendix C: Advanced settings reference
+   Memory Tiering advanced settings are listed below.
+
+   Table 23. Memory Tiering advanced settings
+
+    Part Number                   Description Feature Code Qty
+    VMkernel.Boot.memoryTiering   Host         FALSE           Enables Memory Tiering (VCF 9.0; reboot required)
+    Mem.TierNVMePct               Host         100             Tier size as % of DRAM; 1 to 400
+    Mem.EncryptTierNvme           Host         0               1 encrypts all Tier 1 pages on the host
+    sched.mem.enableTiering       VM           TRUE            FALSE keeps the VM entirely in DRAM
+    sched.mem.EncryptTierNVMe     VM           FALSE           TRUE encrypts this VM's Tier 1 pages
+
+
+   Appendix D: Glossary
+          Active memory: memory a virtual machine has recently touched; the working set that must fit in
+          DRAM.
+          Consumed memory: host memory backing a virtual machine, whether or not recently used.
+          DPC: DIMMs per channel. One DPC runs DDR5 at full rated speed on Xeon 6.
+          DRS: vSphere Distributed Resource Scheduler, which places and balances virtual machines across
+          hosts.
+          DWPD: drive writes per day over the warranty period; an endurance measure.
+          EUX: End User Experience score in Login Enterprise, rated 0 to 10; 7.6 or above is satisfactory.
+          HA: vSphere High Availability, which restarts virtual machines after a host or device failure.
+          HCI: hyperconverged infrastructure, combining compute and software-defined storage in each
+          node.
+          Logical memory: the combined DRAM and NVMe tier capacity presented to virtual machines.
+          MRDIMM: multiplexed rank DIMM, a higher bandwidth DDR5 module supported by Xeon 6.
+          MTAT: Memory Tiering Assessment Tool, an open source Broadcom utility for qualifying workloads.
+          NOPM: new orders per minute, the HammerDB metric for completed order transactions.
+          Tier 0 and Tier 1: DRAM and NVMe memory tiers respectively.
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                     31
+          TPM: transactions per minute, the HammerDB metric for total database transaction throughput.
+          VROC: Intel Virtual RAID on CPU, processor-based NVMe RAID.
+          vSAN ESA: vSAN Express Storage Architecture, the all-NVMe storage architecture used by
+          ThinkAgile VX V4.
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                          32
+   References
+   To learn more about NVMe Memory Tiering with VMware Cloud Foundation on Lenovo ThinkAgile VX V4,
+   contact your Lenovo representative or Lenovo Business Partner, or visit the resources below:
+
+   References:
+          Lenovo Press, Optimizing VCF Private Cloud Economics with NVMe Memory Tiering on ThinkAgile
+          VX:
+          https://lenovopress.lenovo.com/LP2518
+          Lenovo Press, ThinkAgile VX650 V4 Hyperconverged System Product Guide:
+          https://lenovopress.lenovo.com/lp2135
+          Lenovo Press, ThinkAgile VX630 V4 Hyperconverged System Product Guide:
+          https://lenovopress.lenovo.com/lp2134
+          Lenovo Press, ThinkSystem 7600 MAX Mixed Use NVMe PCIe 5.0 x4 SSDs:
+          https://lenovopress.lenovo.com/lp2447-thinksystem-7600-max-mixed-use-nvme-pcie-50-x4-ssds
+          Lenovo Press, Implementing Memory Tiering over NVMe using VMware ESXi 9.0:
+          https://lenovopress.lenovo.com/lp2288
+          Broadcom, Advanced Memory Tiering Enhancements in VCF 9.1:
+          https://blogs.vmware.com/cloud-foundation/2026/05/07/advanced-memory-tiering-enhancements-
+          in-vmware-cloud-foundation-9-1/
+          Broadcom, More Memory, Less Effort: Configuring Memory Tiering in VCF 9.1:
+          https://blogs.vmware.com/cloud-foundation/2026/05/19/more-memory-less-effort-configuring-
+          memory-tiering-in-vcf-9-1/
+          William Lam, VCF 9.1: Are You Using the Correct ESXCLI Command to Enable NVMe Tiering?:
+          https://williamlam.com/2026/06/vcf-9-1-are-you-using-the-correct-esxcli-command-to-enable-
+          nvme-tiering.html
+          William Lam, Quick Tip: Improved NVMe Tiering Device Health Monitoring in VCF 9.1:
+          https://williamlam.com/2026/09/quick-tip-improved-nvme-tiering-device-health-monitoring-in-vcf-
+          9-1.html
+          Broadcom, Memory Tiering Performance: VMware Cloud Foundation 9.0:
+          https://www.vmware.com/docs/memtier-vcf9-perf
+          Broadcom TechDocs, Memory Tiering over NVMe:
+          https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/9-0/vsphere-resource-
+          management/memory-tiering-over-nvme.html
+          Broadcom, NVMe Memory Tiering Design and Sizing on VCF 9, Part 1:
+          https://blogs.vmware.com/cloud-foundation/2025/11/04/nvme-memory-tiering-design-and-sizing-
+          on-vmware-cloud-foundation-9-part-1/
+          Broadcom, NVMe Memory Tiering Design and Sizing on VCF 9, Part 2:
+          https://blogs.vmware.com/cloud-foundation/2025/11/18/nvme-memory-tiering-design-and-sizing-
+          on-vmware-cloud-foundation-9-part-2/
+          Broadcom, NVMe Memory Tiering Design and Sizing on VCF 9, Part 3:
+          https://blogs.vmware.com/cloud-foundation/2025/12/02/nvme-memory-tiering-design-and-sizing-
+          on-vmware-cloud-foundation-9-part-3/
+          Broadcom, Deployment Considerations of Memory Tiering in VCF 9.0:
+          https://blogs.vmware.com/cloud-foundation/2025/07/24/deployment-considerations-of-memory-
+          tiering-in-vmware-cloud-foundation-9-0/
+          Broadcom, VMware Advanced Memory Tiering Tips for Success:
+          https://blogs.vmware.com/cloud-foundation/2026/04/07/vmware-advanced-memory-tiering-tips-
+          for-success/
+          Broadcom KB 449016, NVMe Memory Tiering Activation Thresholds and Monitoring:
+          https://knowledge.broadcom.com/external/article/449016/understanding-nvme-memory-tiering-
+          activa.html
+          Broadcom Memory Tiering Resource Hub:
+          http:// https://blogs.vmware.com/cloud-foundation/vcf-advanced-memory-tiering/
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                             33
+          Memory Tiering Assessment Tool (MTAT):
+          https://github.com/GreatWhiteTec/memtier_planner
+          Micron 7600 Data Center SSD:
+          https://www.micron.com/products/storage/ssd/data-center-ssd/7600-ssd
+
+
+   Author
+   Chris Honoré is a Solutions Product Manager at Lenovo with deep expertise in datacenter products and
+   solution offerings. He has a strong background in consulting and solution development, helping customers
+   design and support on-premises and hybrid environments. Chris has spent the past 15 years with IBM and
+   Lenovo, specializing in x86 server and data center solutions. Prior to that, he built two decades of
+   experience in the telecommunications industry, serving in both technical and business leadership roles.
+   Markesha Parker is the WW Technical Leader for ThinkgAgile VX Hyper-Converged solutions at Lenovo.
+   In this role, she works to deliver quality solutions integrating Lenovo and third party hardware and
+   software. She defines the technical requirements to enable manufacturing, support, and technical sales.
+   Markesha has worked in the IT industry for over 17 years and is currently based in Morrisville, NC.
+   Chandrakandh Mouleeswaran is a Solution Architect with 18+ years of experience in software
+   development, performance testing and engineering, having worked on designing and architecting many
+   scalable enterprise applications. He has spent a decade in technical enablement and partner solution
+   development for VMware, Nutanix, Oracle and other ISVs across industries and technologies. He
+   specializes in architecting infrastructure solutions for virtualization, VDI, database, cloud, data science,
+   AI/ML solutions and various enterprise workloads.
+   Cristian Ghetau is an Advisory Engineer for Lenovo in Romania and has experience in Cloud
+   Infrastructure technologies. He has had more than 13 years of experience working with virtual
+   environments from VMware, Microsoft, Oracle, and Linux.
+   Catherine Maina is a Senior Product Manager for ThinkAgile VX at Lenovo, where she leads portfolio
+   strategy and market direction for VMware based hyperconverged and software defined infrastructure
+   platforms. She works across engineering, sales, marketing, and ecosystem partners to shape co
+   engineered solutions that support modern hybrid cloud architectures, balancing scalability and operational
+   simplicity for enterprise customers.
+   Thanks to the following people for their contributions to this project:
+          Bran Gavino, Intel
+          Richard Chuang, Intel
+          Arvind Jagannath, Broadcom
+          Praveen Vegulla, Broadcom
+
+
+   Related product families
+   Product families related to this document are the following:
+          Intel Alliance
+          ThinkAgile VX Series for VMware
+          VMware vSphere
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                   34
+   Notices
+   Lenovo may not offer the products, services, or features discussed in this document in all countries. Consult your local
+   Lenovo representative for information on the products and services currently available in your area. Any reference to a
+   Lenovo product, program, or service is not intended to state or imply that only that Lenovo product, program, or
+   service may be used. Any functionally equivalent product, program, or service that does not infringe any Lenovo
+   intellectual property right may be used instead. However, it is the user's responsibility to evaluate and verify the
+   operation of any other product, program, or service. Lenovo may have patents or pending patent applications
+   covering subject matter described in this document. The furnishing of this document does not give you any license to
+   these patents. You can send license inquiries, in writing, to:
+
+   Lenovo (United States), Inc.
+   8001 Development Drive
+   Morrisville, NC 27560
+   U.S.A.
+   Attention: Lenovo Director of Licensing
+
+   LENOVO PROVIDES THIS PUBLICATION ”AS IS” WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESS OR
+   IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF NON-INFRINGEMENT,
+   MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE. Some jurisdictions do not allow disclaimer of
+   express or implied warranties in certain transactions, therefore, this statement may not apply to you.
+
+   This information could include technical inaccuracies or typographical errors. Changes are periodically made to the
+   information herein; these changes will be incorporated in new editions of the publication. Lenovo may make
+   improvements and/or changes in the product(s) and/or the program(s) described in this publication at any time without
+   notice.
+
+   The products described in this document are not intended for use in implantation or other life support applications
+   where malfunction may result in injury or death to persons. The information contained in this document does not affect
+   or change Lenovo product specifications or warranties. Nothing in this document shall operate as an express or
+   implied license or indemnity under the intellectual property rights of Lenovo or third parties. All information contained
+   in this document was obtained in specific environments and is presented as an illustration. The result obtained in other
+   operating environments may vary. Lenovo may use or distribute any of the information you supply in any way it
+   believes appropriate without incurring any obligation to you.
+
+   Any references in this publication to non-Lenovo Web sites are provided for convenience only and do not in any
+   manner serve as an endorsement of those Web sites. The materials at those Web sites are not part of the materials for
+   this Lenovo product, and use of those Web sites is at your own risk. Any performance data contained herein was
+   determined in a controlled environment. Therefore, the result obtained in other operating environments may vary
+   significantly. Some measurements may have been made on development-level systems and there is no guarantee that
+   these measurements will be the same on generally available systems. Furthermore, some measurements may have
+   been estimated through extrapolation. Actual results may vary. Users of this document should verify the applicable
+   data for their specific environment.
+
+   © Copyright Lenovo 2026. All rights reserved.
+
+
+
+   This document, LP2585, was created or updated on December 4, 2026.
+   Send us your comments in one of the following ways:
+          Use the online Contact us review form found at:
+          https://lenovopress.lenovo.com/LP2585
+          Send your comments in an e-mail to:
+          comments@lenovopress.com
+   This document is available online at https://lenovopress.lenovo.com/LP2585.
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                                                35
+   Trademarks
+   Lenovo and the Lenovo logo are trademarks or registered trademarks of Lenovo in the United States,
+   other countries, or both. A current list of Lenovo trademarks is available on the Web at
+   https://www.lenovo.com/us/en/legal/copytrade/.
+   The following terms are trademarks of Lenovo in the United States, other countries, or both:
+   Lenovo®
+   Neptune™
+   ThinkAgile®
+   ThinkSystem®
+   XClarity®
+   The following terms are trademarks of other companies:
+   AMD®, AMD EPYC®, and EPYC® are trademarks of Advanced Micro Devices, Inc.
+   Intel®, the Intel logo and Xeon® are trademarks of Intel Corporation or its subsidiaries.
+   Microsoft®, Excel®, Microsoft Office®, PowerPoint®, SQL Server®, Windows 11™, Windows Server®,
+   and Windows® are trademarks of Microsoft Corporation in the United States, other countries, or both.
+   TPC® and TPC-C® are trademarks of Transaction Processing Performance Council.
+   Other company, product, or service names may be trademarks or service marks of others.
+
+
+
+
+NVMe Memory Tiering with VMware Cloud Foundation 9.x on Lenovo ThinkAgile VX V4                           36
+
