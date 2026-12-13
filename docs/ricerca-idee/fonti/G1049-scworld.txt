@@ -1,0 +1,113 @@
+URL: https://www.scworld.com/brief/autonomous-orchestration-addresses-rising-cloud-costs-for-ai-agents
+Scaricata: 2026-12-13 19:19 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Autonomous orchestration addresses rising cloud costs for AI agents | SC Media
+CISO Stories
+Topics
+Topic Hubs
+Events
+Podcasts
+Research
+Awards
+About
+Open
+Search Bar
+Cloud Security
+,
+AI/ML
+,
+Threat Intelligence
+Autonomous orchestration addresses rising cloud costs for AI agents
+November 18, 2026
+Share
+By
+SC
+Staff
+(Adobe Stock Image)
+Autonomous orchestration is emerging as a critical solution for managing the unpredictable resource demands of AI agents, as first reported by Silicon Angle.
+AI agents are fundamentally changing cloud infrastructure economics by creating erratic, high-intensity compute spikes that traditional static resource management cannot handle. According to Yodar Shafrir, founder and chief executive officer of ScaleOps Inc., these agentic workloads are 80% more likely to crash than traditional microservices due to resource shortages. This instability forces teams to over-provision, leading to significant waste. ScaleOps addresses this by implementing real-time, autonomous resource allocation that adjusts replicas and node placement dynamically. By utilizing memory swapping and allowing idle resources to be repurposed, the platform reportedly reduces cloud costs by 70% to 80%. Major enterprises, including Adobe Inc. and Salesforce Inc., have begun adopting these automated strategies to maintain reliability. Shafrir argues that manual configuration is no longer viable in an era where AI agents operate with such high volatility. By leveraging historical patterns and real-time data, autonomous orchestration ensures that compute resources are available precisely when needed, effectively mitigating the financial and operational risks associated with always-on AI infrastructure.
+Source:
+Silicon Angle
+An In-Depth Guide to Cloud Security
+Get essential knowledge and practical strategies to fortify your cloud security.
+Learn More
+SC
+Staff
+Related
+Cloud Security
+Tuta launches quantum-resistant cloud storage service
+SC
+Staff
+December 10, 2026
+Tuta has introduced Tuta Drive, a new end-to-end encrypted cloud storage platform designed to defend user data against both current cyber threats and future quantum computing risks, according to a recent report by Cyber Insider.
+AI/ML
+Cybersecurity researchers use video games to distract AI hacking agents
+SC
+Staff
+December 10, 2026
+Cloud Security
+Cloud provider Latitude.sh suspends services following security incident
+SC
+Staff
+December 8, 2026
+According to The Hacker News, cloud infrastructure provider Latitude.sh has suspended customer access to its virtual machines and taken its management services offline to investigate a security incident.
+Related Events
+Cybercast
+From prompt to exploit: How LLMs are changing API attacks
+On-Demand Event
+Cybercast
+Cloud Security: The AI Effect and How to Proceed
+On-Demand Event
+Get daily email updates
+SC Media's daily must-read of the most current and pressing daily news
+Business Email
+By clicking the Subscribe button below, you agree to
+SC Media
+Terms of Use
+and
+Privacy Policy
+.
+Subscribe
+Related Terms
+Botnet
+Cloud Computing
+DNS Spoofing
+Denial of Service
+Disruption
+Distributed Scans
+DumpSec
+Dumpster Diving
+Fault Line Attacks
+Google Hacking
+You can skip this ad in
+5
+seconds
+About Us
+SC Media
+CyberRisk Alliance
+Contact Us
+Careers
+Privacy
+Get Involved
+Subscribe
+Contribute/Speak
+Attend an event
+Join a peer group
+Partner With Us
+Explore
+Product reviews
+Research
+White papers
+Webcasts
+Podcasts
+Copyright © 2026 CyberRisk Alliance, LLC All Rights Reserved.
+This material may not be published, broadcast, rewritten or redistributed
+in any form without prior authorization.
+Your use of this website constitutes acceptance of CyberRisk Alliance
+Privacy Policy
+,
+Editorial Policy
+, and
+Terms of Use
+.

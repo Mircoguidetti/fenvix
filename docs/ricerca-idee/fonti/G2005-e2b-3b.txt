@@ -1,0 +1,162 @@
+URL: https://dealroom.co/news/174941-e2b-passes-3b-agent-sandboxes-on-120m-revenue-run-rate/
+Scaricata: 2026-12-13 19:16 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+E2B passes 3B agent sandboxes on $120M revenue run rate | Dealroom News
+Product
+Reports
+Resources
+Pricing
+Login
+Book a demo
+Demo
+News
+›
+E2B passes 3B agent sandboxes on $120M revenue run rate
+Milestone
+Nov 23, 2026, 10:13 UTC
+E2B passes 3B agent sandboxes on $120M revenue run rate
+What's the deal?
+Czech-founded startup
+E2B
+says it has crossed 3 billion cumulative sandbox launches, the virtual machines that let AI agents run code safely. The milestone marks sharp acceleration: the first billion took about three years, while the most recent billion arrived in roughly a month.
+What does E2B do?
+It provides AI agents with secure, instant-on machines built on open-source
+Firecracker
+microVMs, which spin up in milliseconds. The company pitches itself as a cloud layer purpose-built for agents, and says 94 of the Fortune 100 have signed up.
+Why now?
+AI agents write and run their own code at runtime, work that older tools like
+Docker
+and
+Kubernetes
+were never designed for. A sandbox isolates that code on a separate machine, keeping it away from company networks and data.
+By the numbers:
+E2B reported cumulative launches at 1 billion in June, 2 billion in October, and 3 billion about a month later. Monthly SDK downloads now top 15 million, up from under a million a month in mid-2025. The company separately disclosed roughly $120 million in annualised recurring revenue in October, up 15x from $8 million a year earlier.
+What could go wrong?
+Sandbox counts measure usage, not durable paid demand, and the market is crowding fast.
+Modal
+, which raised at a $15.75 billion valuation, calls its own Sandboxes product a "$300M run rate product just on its own," while
+Daytona
+hit a $1 billion valuation;
+DigitalOcean
+, Docker, Google, Render, Railway, and AWS have all launched agent sandboxes this year.
+The signal:
+The surge in sandbox launches shows how quickly agent infrastructure is scaling. But with the underlying technology mostly free and open source, the competition is shifting to what sits around the box — and E2B's exponential usage growth alone won't settle who wins.
+Read more:
+lupa.cz
+Image credit: Generated with Gemini
+Knowledge graph
+Companies and investors this story names, and Dealroom research on the same subject.
+In this story
+E2B
+$32M raised
+·
+Signal 93
+→
+Docker
+$526M raised
+·
+Signal 78
+→
+Modal
+$1.2B raised
+·
+Signal 96
+→
+Daytona
+$91M raised
+·
+Signal 93
+→
+DigitalOcean
+$173M raised
+·
+Signal 76
+→
+Go deeper
+AI Tech Stack: Agents & Orchestration Landscape 2026
+A live map of the companies building the agent stack, the frameworks, execution runtimes, tool and MCP layers…
+The Rebel Alliance & The Emerging Agent Stack
+This market map illustrates the fragmented ecosystem of open-source and alternative AI infrastructure compani…
+Intelligence for tech ecosystems
+Want direct live access?
+The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+Explore Platform
+Premium Access
+Source deals, spot trends, measure an ecosystem.
+API
+The same graph, inside your own systems.
+MCP server
+Dealroom in Claude, Cursor and VS Code.
+Live
+defence tech · Europe
+HQ Europe
+Series A+
+H
+Helsing
+Munich
+95
+Q
+Quantum Systems
+Munich
+91
+T
+Tekever
+Lisbon
+88
+2,431 companies
+Export CSV ↓
+just founded · AI agents
+Founded <30d
+Has team
+S
+Stealth
+ex-DeepMind
+Day 6
+S
+Stealth
+ex-Stripe
+Day 11
+S
+Stealth
+ex-Revolut
+Day 19
+184 this week
+Set alert ⚡
+climate tech · Series B+
+Stage B+
+Europe
+1
+1KOMMA5°
+Hamburg
+93
+E
+Enpal
+Berlin
+90
+A
+Aira
+Stockholm
+87
+1,908 companies
+Export CSV ↓
+More top stories
+14h ago
+Chart of the day: UK startups raised $33.2B in 2026, more than France and Germany combined
+Yesterday
+Avere lands $820M to back once-weekly oral psoriasis drug
+Yesterday
+OpenAI opens Shanghai unit to build AI hardware supply chain
+We use cookies for analytics and marketing, only with your consent. You can choose per category. See our
+cookie policy
+.
+Strictly necessary
+Security and remembering your choice. Always on.
+Analytics
+Google Analytics, to see how the site is used.
+Marketing
+HubSpot, to recognise returning visitors and link visits to our contact records.
+Save choices
+Reject all
+Choose
+Accept all

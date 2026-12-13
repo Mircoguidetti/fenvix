@@ -1,0 +1,4 @@
+URL: https://docs.scaleops.com/getting-started
+Scaricata: 2026-12-13 19:17 UTC
+HTTP: 307 text/plain; charset=utf-8 curl: (47) Maximum (50) redirects followed
+---

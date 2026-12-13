@@ -1,0 +1,230 @@
+URL: https://scaleops.com/blog/agentic-workload-optimization-autonomous-orchestration-for-bursts-failures-and-idle-time/
+Scaricata: 2026-12-13 19:19 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Agentic Workload Optimization: Autonomous Orchestration for Bursts, Failures and Idle Time - ScaleOps
+Skip to content
+AWS re:Invent
+Our Chief Product Officer Gilad Elyashar on
+Autonomous Orchestration for AI Infrastructure
+Autonomous Orchestration for AI Infrastructure
+Watch now
+Product
+ScaleOps Core
+Autonomously orchestrate CPU and memory for every agent and application, tool and service.
+Workload Rightsizing
+Replicas Optimization
+Pod Placement Optimization
+Cluster Reliability & Performance
+JVM Memory Optimization
+Agentic Workload Optimization
+Node Optimization
+Spot Optimization
+Karpenter Optimization
+Reliability & Cost Monitoring
+ScaleOps GPU
+Autonomously orchestrate GPUs for self-hosted inference models.
+Automated Fractional GPUs
+GPU Memory Optimization
+Batch Inference Optimization
+GPU Replicas Optimization
+GPU Reliability & Cost Monitoring
+Ask ScaleOps
+AI-native tools connecting ScaleOps to your agentic workflows
+AI SRE Agent
+ScaleOps MCP
+Deployment Options
+Self-hosted by design, deployable anywhere you run Kubernetes
+Self-Hosted
+ScaleOps Cloud
+Air-Gapped
+Get a Platform Tour
+Pricing
+Customers
+Resources
+Resources
+Blog
+Events
+News
+Videos
+Documentation
+Featured Article
+→
+Agentic Workload Optimization: Autonomous Orchestration for Bursts, Failures and Idle Time
+→
+EKS Auto Mode Resource Optimization: Benefits, Limits and How It Compares
+→
+vLLM KV Cache and Prefix Cache: Reclaiming Reserved GPU Memory
+See all
+→
+Company
+Company
+About ScaleOps
+Careers
+Partners
+Contact Us
+Book a Demo
+Get Started
+Sign In
+All articles
+Agentic Workload Optimization: Autonomous Orchestration for Bursts, Failures and Idle Time
+Tom Rahav & Gilad Elyashar
+Nov 26, 2026
+Featured
+Table of contents
+Why agentic workloads are hard to size
+Agentic Workload Optimization with ScaleOps
+Provision for bursts without reserving the peak
+Swap idle memory out of RAM until it's needed
+Fix the dependency that makes the agent fail
+How Agentic Workload Optimization compares to Agent Substrate
+Summary
+Frequently asked questions
+What do we have to change to use Agentic Workload Optimization?
+What access does ScaleOps need in our clusters?
+How do we confirm the savings?
+How does ScaleOps decide which workloads get these policies?
+What if two spiky pods burst on the same node at once?
+Agents running in production are changing the shape of the load on the clusters beneath them, because they don’t use resources the way conventional microservices do.
+Here is what that looks like: an agent waits on a model, works hard for a few seconds while it reads files and calls tools, then goes idle again. The MCP servers, tools, and sandboxes around it burst and idle in lockstep, since the agent triggers them too.
+Now we’re expanding our platform to include new capabilities that address how agentic workloads behave in production and where they fail.
+Agentic Workload Optimization:
+Absorbs spikes by placing bursty workloads on nodes chosen for them, so spikes stop ending in CPU throttling or an out-of-memory kill. It also swaps idle workloads’ unused memory out of RAM, so they stop holding capacity they aren’t using.
+Agentic Reliability:
+Orchestrates sufficient resources for the agent itself and for the MCP servers and microservices it calls, providing the extra headroom they need, so tool calls stop failing and the agent stops answering without its data.
+With these capabilities on, engineers can stop tuning the resources for agentic workloads by hand. ScaleOps keeps orchestrating them autonomously for the workloads you turn on, with no changes to code, images or SDKs.
+This post explains why agentic workloads are hard to size, how each capability works, and how they compare with Agent Substrate.
+Why agentic workloads are hard to size
+It starts with a Kubernetes resource request: one number that assumes a workload needs roughly the same CPU and memory all day. That assumption often fails for ordinary workloads. For an agent it breaks completely, because it needs almost nothing while it waits, then bursts to high CPU load for a few seconds of work. Meanwhile, the memory allocation stays high the whole time.
+Figure 1. Each burst runs past the resource request and gets throttled or killed.
+That burst is almost always shorter than the interval your monitoring samples. And it throws a wrench into resource allocation. Size the resource request for the quiet periods and the burst gets throttled or killed for running out of memory.
+What’s worse, undersizing causes cascading issues. An agent calls MCP servers, tools, vector databases and APIs, each a workload with its own resources. When one runs short on memory it gets killed or evicted, and the agent gets a failed tool call while its own pod looks healthy.
+Figure 2. The agent crashes, the run restarts.
+That failed call triggers a retry, and the agent sometimes retries the action or starts from scratch, resending its context to the model and
+paying the token cost twice
+. And if the tool still doesn’t answer, the model may fill the gap and hallucinate the result.
+And beyond the reliability issues, sizing for the burst wastes resources around the clock, and the waste shows up at the node level. The scheduler places pods by their resource requests, and your node autoscaler (Cluster Autoscaler or Karpenter) adds nodes to fit them. Every peak you reserve becomes node capacity you pay for, even while the pod sits idle.
+Idle time makes that cost even worse, since agentic workloads spend much of their time waiting, holding on to their memory. Warm sandboxes and agents holding conversation state between turns stay loaded for seconds, or for hours while a person replies.
+Figure 3. Every pod reserves its peak, so nodes fill with wasted capacity
+instead of work.
+What it all adds up to is more complexity than any platform team can handle manually. At agentic scale, manual tuning is not just difficult to sustain, it is practically impossible.
+Agentic Workload Optimization with ScaleOps
+ScaleOps closed the gap between how resources are allocated and how workloads behave, with autonomous orchestration that runs continuously. Our solutions already cover classic microservices and GPU workloads, and now extend into agentic workloads.
+For agentic workloads, ScaleOps starts with  detecting  agents, sandboxes, MCP servers, tools and microservices across your clusters, and assigning each workload with a policy that fits its specific behavior and needs. That lets it take on the most critical issues, starting with bursts, then idle memory and failed tool calls.
+Provision for bursts without reserving the peak
+With Agentic Workload Optimization, ScaleOps learns each agentic workload’s idle and burst pattern and sets its resource request for the idle periods. It then puts these workloads on the Spiky policy, where they share larger nodes with enough headroom for their bursts.
+Together, these steps let ScaleOps autonomously absorb a burst without CPU throttling and nodes stop filling with wasted capacity.
+Burst handling runs on a standard install, without eBPF, and changes nothing in your code or images.
+Figure 4. Each workload is sized for its idle periods. Spiky pods share a larger node.
+Swap idle memory out of RAM until it’s needed
+Taking things a step further, Agentic Workload Optimization tracks each workload’s idle and active pattern.  Whenever a workload goes idle, ScaleOps moves the memory pages it isn’t using to swap on the same node, which frees the RAM. ScaleOps then lowers the workload’s memory request to match its active memory.
+When the workload wakes up, ScaleOps immediately brings its memory back into RAM before work resumes, so it picks up where it left off without a restart. Active workloads keep running from RAM, and only the memory of idle ones moves to swap.
+Idle agents, sandboxes and tools stay up and ready while ScaleOps autonomously frees the memory they aren’t using. Warm sandbox pools keep their size and their fast start, and the cluster needs fewer nodes to hold them.
+Swapping idle memory, like Agentic Reliability, needs eBPF enabled for ScaleOps, and it starts on Amazon EKS.
+Figure 5. ScaleOps swaps idle memory out of RAM and brings it back when work resumes.
+Note:
+Node swap, stable in Kubernetes since 1.34, reacts to memory pressure without knowing which workload is idle, so it can swap out memory an active workload still needs. It also never lowers a resource request, so the scheduler fits no more pods than before. Agentic Workload Optimization closes the gap by adding both decisions: which workload is idle, and how far its request can drop.
+Fix the dependency that makes the agent fail
+With Agentic Reliability, ScaleOps learns which MCP servers, tools and microservices each agent depends on, and which of those calls fail. It then matches each failure to the dependency that ran short and gives that workload alone the headroom it needs.
+This is how ScaleOps autonomously stops the failed tool calls, retries and made-up answers that start in an agent’s dependencies. Your team stops debugging the model and the prompt for a failure that started one or two hops away.
+It needs eBPF enabled for ScaleOps and leaves the agent’s code and prompts as they are.
+Figure 6. ScaleOps traces a failed call to the dependency that ran short and adds headroom.
+How Agentic Workload Optimization compares to Agent Substrate
+Agent Substrate is an open-source project from Google, at 1.0 and donated to the CNCF, that runs each agent session in a sandbox. When an agent goes idle, Substrate saves its memory and files to storage and frees the sandbox. On the agent’s next turn, it restores them into a pre-started sandbox, so an idle agent holds none of its memory.
+But getting there means adopting its model: agents run as Actors on pools of pre-started Workers and reconnect their open network connections after each resume, requiring some adjustments on the application as well, and adding another layer that needs to be configured and managed.
+ScaleOps Agentic Workload Optimization takes the opposite approach. It works autonomously on the agents, sandboxes, tools and MCP servers you already run in your clusters, without changing them or requiring new configurations, so you resolve the agentic capacity challenge  without a migration project.
+Summary
+Agentic workloads change faster than any team can size them by hand. ScaleOps autonomously orchestrates the resources under them, continuously and in production, with no code changes.
+We recently showed how ScaleOps frees memory on idle agents on the KubeCon North America main stage.
+Watch the keynote
+here.
+To see the ScaleOps platform and the latest Agentic Workload Optimization features,
+book a demo with a ScaleOps expert
+.
+FAQs
+Frequently asked questions
+What do we have to change to use Agentic Workload Optimization?
+Nothing in the  code, images or SDKs. ScaleOps finds the agentic workloads, recommends a policy for each and acts only on the ones you turn on. Burst handling runs on any Kubernetes, including EKS, GKE, AKS and on-premises clusters.
+Turning automation off for a workload returns its resources to their original values. Burst handling runs on a standard ScaleOps install, while swapping idle memory and Agentic Reliability also need eBPF enabled for ScaleOps. Swapping idle memory starts on Amazon EKS with Karpenter.
+What access does ScaleOps need in our clusters?
+ScaleOps is self-hosted. It installs in your clusters with Helm and keeps its data there. Swapping idle memory and Agentic Reliability use eBPF. Swapping idle memory also creates its own swap-enabled node pool.
+How do we confirm the savings?
+For each workload, ScaleOps shows its memory request, its usage and how much moved to swap, next to its health. Compare that with your node count before and after.
+How does ScaleOps decide which workloads get these policies?
+ScaleOps detects agents, MCP servers, sandboxes, tools and microservices from how they behave and gives each one a policy that fits. If your team already set a policy on a workload, ScaleOps keeps it, and you can change any decision for a workload with special needs.
+What if two spiky pods burst on the same node at once?
+Spiky workloads share larger nodes with room for their bursts. ScaleOps sizes each node’s reserved headroom to cover overlapping bursts, based on the full context on how the workloads on it behave.
+Related Articles
+EKS Auto Mode Resource Optimization: Benefits, Limits and How It Compares
+Tom Rahav
+Nov 25, 2026
+This post looks under the hood of AWS Resource Optimization, weighs its benefits and limits,…
+Read more >>
+The Complete Guide to Kubernetes Management in 2025: 7 Pillars for Production Scale
+Nic Vermandé
+Oct 20, 2025
+Managing Kubernetes in 2025 starts with one simple truth: the control plane governs your infrastructure.…
+Read more >>
+Book a Demo
+Analyze your clusters live with our engineers.
+Book a Demo
+ScaleOps Core
+Agentic Workload Optimization
+Cluster Reliability & Performance
+Workload Rightsizing
+JVM Memory Optimization
+Replicas Optimization
+Pod Placement Optimization
+Node Optimization
+Spot Optimization
+Karpenter Optimization
+Reliability & Cost Monitoring
+ScaleOps GPU
+Automated Fractional GPUs
+GPU Memory Optimization
+Batch Inference Optimization
+GPU Replicas Optimization
+GPU Reliability & Cost Monitoring
+Ask ScaleOps
+AI SRE Agent
+ScaleOps MCP
+Resources
+Blog
+Customers
+Videos
+Events
+News
+Company
+About Us
+Pricing
+Careers
+Hiring
+Contact Us
+Deployment Options
+Self-Hosted
+ScaleOps Cloud
+Air-Gapped
+SOC 2 Type II
+CNCF Member
+Linux Foundation
+FinOps Certified
+AWS Marketplace
+Microsoft Azure
+Google Cloud
+© 2026 ScaleOps Inc.
+Privacy Policy
+Terms of Use
+Book a Demo
+Schedule your demo
+Submit the form and schedule your 1:1 demo with a ScaleOps platform expert.
+Schedule your demo
+Submit the form and schedule your 1:1 demo with a ScaleOps platform expert.
+<strong>Start Optimizing K8s Resources in Minutes!</strong>
+Schedule your 1:1 demo with a ScaleOps expert and start your free trial today.
+Schedule your demo
+Submit the form and schedule your 1:1 demo with a ScaleOps platform expert.
+Schedule your demo
+Submit the form and schedule your 1:1 demo with a ScaleOps platform expert.
+Close
+Previous
+Next

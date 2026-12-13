@@ -1,0 +1,202 @@
+URL: https://www.cloudbolt.io/blog/introducing-pay-as-you-go-pricing-on-aws-marketplace/
+Scaricata: 2026-12-13 19:17 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Introducing Pay-as-You-Go Pricing on AWS Marketplace | CloudBolt
+Products
+Products
+CloudBolt CMP
+StormForge
+CMP use cases
+Rethinking VMware
+Enable self-service
+Orchestration beyond the cloud
+For service providers
+Managing your cloud stack
+StormForge use cases
+Kubernetes rightsizing
+Reducing COGS
+Java heap optimization
+Karpenter + StormForge
+Kubernetes cost allocation
+GPU optimization
+Pricing
+Resources
+Resources
+All resources
+Blog
+Industry Research
+Events
+Support center
+Documentation
+Free tools
+Cloud infrastructure complexity calculator
+Kubernetes utilization benchmark calculator
+VMware benchmark calculator
+Interactive cloud architecture builder
+Company
+COMPANY
+About us
+Press
+Careers
+Contact us
+SUPPORT
+Service offerings
+Documentation
+Support center
+PARTNERS
+CloudBolt Partner Program
+Register a deal
+Become a partner
+MSP/CSPs
+Products
+Products
+CloudBolt CMP
+StormForge
+CMP use cases
+Rethinking VMware
+Enable self-service
+Orchestration beyond the cloud
+For service providers
+Managing your cloud stack
+StormForge use cases
+Kubernetes rightsizing
+Reducing COGS
+Java heap optimization
+Karpenter + StormForge
+Kubernetes cost allocation
+GPU optimization
+Pricing
+Resources
+Resources
+All resources
+Blog
+Industry Research
+Events
+Support center
+Documentation
+Free tools
+Cloud infrastructure complexity calculator
+Kubernetes utilization benchmark calculator
+VMware benchmark calculator
+Interactive cloud architecture builder
+Company
+COMPANY
+About us
+Press
+Careers
+Contact us
+SUPPORT
+Service offerings
+Documentation
+Support center
+PARTNERS
+CloudBolt Partner Program
+Register a deal
+Become a partner
+MSP/CSPs
+Schedule demo
+Choose a product to explore
+CloudBolt CMP
+|  Get started for free
+Hybrid-cloud governance and provisioning
+StormForge
+|  Start your free-trial
+Kubernetes rightsizing and reliability
+Schedule demo
+Get started
+Choose a product to explore
+CloudBolt CMP
+|  Get started for free
+Hybrid-cloud governance and provisioning
+StormForge
+|  Start your free-trial
+Kubernetes rightsizing and reliability
+Popular Searches
+Cloud Management Platform
+Kubernetes Rightsizing
+Why Cloudbolt
+Resources
+Support Center
+Close
+BACK
+Blogs
+Introducing Pay-as-You-Go Pricing on AWS Marketplace
+by:
+CloudBolt                                    / April 3, 2025
+We hear from our customers everyday that managing Kubernetes resources effectively is extremely challenging. Teams either over-provision resources—leading to unnecessary costs—or under-provision, risking performance issues and outages.
+StormForge Optimize Live addresses this challenge by dynamically rightsizing resources at the pod level, continuously adjusting CPU and memory allocations based on actual application needs.
+This means your applications always have exactly what they need—no more, no less—ensuring optimal performance without wasteful spending.
+By automating the complex task of resource management, Optimize Live frees your developers and platform teams from tedious manual tuning, allowing them to focus on innovation rather than infrastructure.
+The result?
+Better-performing applications, happier teams, and significantly lower cloud costs.
+Available on AWS Marketplace
+To help deliver these benefits to even more organizations, we are thrilled to now offer Optimize Live through a flexible, usage-based billing model on
+AWS Marketplace
+.
+With pay-as-you-go pricing, you only pay for what you actually use—no upfront commitments or rigid contracts required. This model gives you the freedom to scale your usage up or down as your needs change, without overcommitting or overpaying.
+Transacting through AWS Marketplace also simplifies procurement. Your usage is consolidated into a single monthly invoice alongside your existing AWS services, reducing administrative overhead and making it easier to manage cloud costs.
+And because StormForge is built on AWS, purchasing through AWS Marketplace lets you apply existing AWS credits or discount programs—so you can unlock even more value from your cloud investment.
+If you’re ready to get started, this
+step-by-step guide
+walks you through exactly how to subscribe to Optimize Live with pay-as-you-go pricing on AWS Marketplace.
+A Smarter Way to Optimize Kubernetes
+StormForge Optimize Live already takes the guesswork out of Kubernetes resource management by dynamically rightsizing CPU and memory at the pod level.
+Now, with pay-as-you-go pricing on AWS Marketplace, it’s easier than ever to get started—no friction, no barriers, just smarter optimization from day one.
+Start your free trial on
+AWS Marketplace
+and see the difference for yourself.
+Sign up for our newsletter
+Exclusive insights and strategies for cloud pros. Delivered straight to your inbox.
+SHARE
+AUTHOR
+AUTHOR
+CloudBolt
+Learn more
+Related Blogs
+Why You Need an Amazon Cloud Management Platform and What to Look For
+Amazon Web Services ships a lot of management tooling with the platform. AWS Organizations, Control Tower, Systems Manager, Config and…
+Cloud Governance Guide: Framework, Models & Best Practices
+Cloud governance decides how your organization uses the cloud. Who can create resources, where they can run, what they have…
+Enterprise Cloud Management Best Practices
+Most enterprises don’t run on one cloud. They run a hybrid cloud environment, with two or three public cloud service…
+Get started
+Powered by
+Cloud management
+CloudBolt CMP
+How it works
+Why CloudBolt?
+Rethinking VMware
+Kubernetes rightsizing
+StormForge
+How it works
+Why StormForge
+Reselling and distribution
+Cloud reselling
+Partners
+MSP/CSP
+CloudBolt Partner Program
+Register a deal
+Become a partner
+Resources
+Resources center
+Blog
+Industry research
+Events
+Company
+About Us
+News
+Careers
+Support
+Service offerings
+Contact us
+Documentation
+Support center
+© 2026 CloudBolt Software, Inc. All Rights Reserved.
+Privacy Policy (Updated: March 4, 2024)
+Legal
+Accessiblity
+CloudBolt CMP
+Experience CloudBolt for yourself.
+Govern, automate, and optimize your cloud infrastructure with the no-cost edition of CloudBolt CMP.
+Get started for free

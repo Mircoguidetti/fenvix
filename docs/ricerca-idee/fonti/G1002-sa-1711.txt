@@ -1,0 +1,268 @@
+URL: https://siliconangle.com/?p=853972
+Scaricata: 2026-12-13 19:16 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Autonomous orchestration helps Kubernetes keep up with AI agents - SiliconANGLE
+Skip to content
+[the voice of enterprise and emerging tech]
+OUR NETWORK
+search
+Search SiliconANGLE
+search
+Submit search
+THE SILICONANGLE 120
+Market Data Provided by
+Search SiliconANGLE
+search
+Submit search
+Home
+TechForward
+Cloud
+Cloud Native
+AI
+Security
+Infra
+Blockchain
+Big Data
+Emerging Tech
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+More
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+Sign In
+THE SILICONANGLE 120
+Market Data Provided by
+SHARE
+Coverage from SiliconANGLE's livestreaming video studio
+UPDATED 15:35 EST / NOVEMBER 17 2026
+AI
+Idle, then spiking: Why AI agents are breaking Kubernetes resource planning
+by
+Jonathan Anthony
+AI agents are changing the economics of cloud infrastructure, and autonomous orchestration is becoming the way platform teams keep up. Agentic workloads sit idle and then spike without warning. That pattern leaves static resource settings either wasteful or likely to fail.
+Container orchestration for AI
+is fast becoming the backbone of production AI, and agents are adding a new layer of strain. Compute costs are climbing and reliability problems are harder to contain because everything an agent does ultimately runs on CPU and memory, according to
+Yodar Shafrir
+(pictured), founder and chief executive officer of ScaleOps Inc.
+“Agents and all the agent workloads pretty much made everything way more complex when managing infrastructure,” Shafrir said. “Eventually, all the complexity that existed before just got much worse. Today, the compute cost has grown dramatically. Everything that agents execute eventually runs on compute.”
+Shafrir spoke with theCUBE Research’s
+Paul Nashawaty
+and
+Rebecca Knight
+at
+KubeCon + CloudNativeCon NA
+, during an exclusive broadcast on theCUBE, SiliconANGLE Media’s livestreaming studio. They discussed how autonomous orchestration lets ScaleOps adjust resources in real time as AI agents spike, cutting both costs and crashes.
+(* Disclosure below.)
+Why autonomous orchestration fits the agentic era
+Agents behave differently from traditional microservices. An agent waits for a human or another agent, checks with a large language model and then runs its task in a burst. Teams must provision for the highest spike while the agent holds its memory the whole time, Shafrir explained. When resources fall short, a crashed step has to rerun and burns tokens all over again.
+“We actually see that agents crash due to not having enough resources 80% more often compared with traditional microservices,” Shafrir said. “The reliability is much harder to manage.”
+For ScaleOps, the answer is to make resource decisions in real time. It adjusts allocations, replicas and node placement for every application, agent and Model Context Protocol server, which the company says cuts cloud costs by 70% to 80%. Customers such as Adobe Inc. and Salesforce Inc. build trust by first running the platform in read-only mode on their hardest environments, according to Shafrir.
+“We understand for every application: What is it connected to? What does it communicate with? What is the business state of every application?” Shafrir said. “We learn from historical patterns.”
+ScaleOps has also added a capability that lets other workloads use an agent’s resources while it sits idle. It also uses memory swap so an agent gets memory only when it needs it. The company says this makes running agents 90% more cost-efficient without moving off Kubernetes. Given the
+cost of always-on agents
+, Shafrir sees autonomous orchestration as the only workable model.
+“We are now in a phase where humans and all the traditional scaling capabilities that existed in the past are pretty much irrelevant for today’s world because they’re too static and they require a human to go and configure them,” Shafrir said. “When things are so dynamic, it no longer works the same way.”
+Here’s the complete video interview, part of SiliconANGLE’s and theCUBE’s coverage of
+KubeCon + CloudNativeCon NA
+:
+(* Disclosure: ScaleOps sponsored this segment of theCUBE. Neither ScaleOps nor other sponsors have editorial control over content on theCUBE or SiliconANGLE.)
+Photo: SiliconANGLE
+A message from John Furrier, co-founder of SiliconANGLE:
+Support our mission to keep content open and free by engaging with theCUBE community.
+Join theCUBE’s Alumni Trust Network
+, where technology leaders connect, share intelligence and create opportunities.
+15M+ viewers of theCUBE videos
+, powering conversations across AI, cloud, cybersecurity and more
+11.4k+ theCUBE alumni
+— Connect with more than 11,400 tech and business leaders shaping the future through a unique trusted-based network
+Are you an AWS customer?
+Support SiliconANGLE financially by buying your AWS services from our
+Marketplace portal page and links:
+https://siliconangle.com/aws-marketplace/
+About SiliconANGLE Media
+SiliconANGLE Media is a recognized leader in digital media innovation, uniting breakthrough technology, strategic insights and real-time audience engagement. As the parent company of
+SiliconANGLE
+,
+theCUBE Network
+,
+theCUBE Research
+,
+CUBE365
+,
+theCUBE AI
+and theCUBE SuperStudios — with flagship locations in Silicon Valley and the New York Stock Exchange — SiliconANGLE Media operates at the intersection of media, technology and AI.
+Founded by tech visionaries John Furrier and Dave Vellante, SiliconANGLE Media has built a dynamic ecosystem of industry-leading digital media brands that reach 15+ million elite tech professionals. Our new proprietary theCUBE AI Video Cloud is breaking ground in audience interaction, leveraging theCUBEai.com neural network to help technology companies make data-driven decisions and stay at the forefront of industry conversations.
+LATEST STORIES
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+LATEST STORIES
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+EMERGING TECH
+- BY
+DAVE VELLANTE
+.
+22 HOURS AGO
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+AI
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+AI
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+INFRA
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+AI
+- BY
+SAM WESTON
+.
+2 DAYS AGO
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+CLOUD
+- BY
+VICTORIA GAYTON
+.
+2 DAYS AGO
+CUBE EVENT COVERAGE
+help_outline
+LATEST FROM THECUBE
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+Oracle wants the database, not the model, to be the trust layer for agentic AI
+What to expect during the GSA Awards Celebration: Join theCUBE Dec. 15 for post-event coverage
+As telecom connectivity becomes a commodity, GPU rentals offer a new revenue stream
+DIVE INTO DAVE VELLANTE’S BREAKING ANALYSIS SERIES
+help_outline
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+AWS and the economics of expertise
+Predictions 2027 and beyond: Amazon's Werner Vogels on the human advantage in AI
+Sovereign AI: Where control becomes an architectural requirement
+Sovereign or not? The 2026 Hyperscaler Buyer’s Guide
+Sign Up for Our Weekly Newsletter
+SUBSCRIBE
+UPCOMING CUBE EVENTS
+SEE MORE
+RECENT CUBE EVENTS
+AWS re:Invent 2026
+SC26
+Dell at SC26
+KubeCon + CloudNativeCon NA 2026
+Oracle AI World 2026
+PRIVACY POLICY
+TERMS
+ABOUT US
+CONTACT US
+BRAND GUIDELINES
+Send us a News tip
+Join our community
+theCUBE
+theCUBE Research
+© 2026 SiliconANGLE Media Inc. All rights reserved.
+×
+Send us a news tip
+Send us a News Tip
+Instagram
+This field is for validation purposes and should be left unchanged.
+Name
+*
+First
+Last
+Type of Pitch
+*
+Consumer or Enterprise?
+Enterprise
+Startup News
+Emerging Technology
+Email
+*
+What's your story?
+*
+File
+Max. file size: 244 MB.
+CAPTCHA
+×
+Sign in
+SIGN IN
+...
+Remember me
+LOGIN
+Forgot Password?
+×
+Bio
+Ethics statement
+×
+Extract the signal from the noise
+Get SiliconANGLE updates and analysis.
+×
+Contact us
+Inquire about guest posts
+All other inquiries
+×
+Partner with us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+×
+Contact us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+×
+Guest inquiry
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+We use cookies for analytics and measurement. You can accept or reject tracking cookies. See our
+Privacy Policy
+.
+Accept
+Reject

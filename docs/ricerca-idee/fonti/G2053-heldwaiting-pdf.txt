@@ -1,0 +1,747 @@
+URL: https://arxiv.org/pdf/2611.26480
+Scaricata: 2026-12-13 19:19 UTC
+HTTP: 200 application/pdf 
+---
+                                                Held While Waiting: What LLM Agent Sessions Reserve on
+                                                            Serverless and Agent Runtimes
+                                                                                                      Mekhala Hithyshini Sreenivasa∗
+                                                                                                                 Amazon Web Services
+                                                                                                                    Seattle, USA
+                                                                                                                 mekhal@amazon.com
+                                         Abstract                                                                               runtimes give each session a dedicated, isolated environment for its
+                                         LLM agents spend nearly all their time waiting for the model. On                       whole life [16, 36], and count it against a session quota whether it is
+                                         Amazon Bedrock AgentCore, our agents waited a median of 2.7                            busy or idle [11]. On these runtimes, what limits an agent workload
+                                                                                                                                is therefore less what it pays for processor time than how many
+arXiv:2611.26480v1 [cs.PF] 19 Nov 2026
+
+
+
+
+                                         seconds for each model reply, then computed for an estimated 5
+                                         to 40 milliseconds. AgentCore does not charge for CPU during the                       isolated environments it holds, and for how long.
+                                         wait. But it reserves a separate environment, a virtual machine with                       This paper characterises agent steps on serverless and agent
+                                         its own memory, for every conversation, and keeps it reserved until                    runtimes, and measures that capacity. It makes four contributions.
+                                         the conversation is closed. So 1,000 conversations reserve 1,000                           Agent runtimes, characterised (Sections 4, 5 and 6). First, we
+                                         environments to do the work of 2 to 15 processor cores. A service                      observe 3,549 steps of LangGraph and Strands agents serving a pub-
+                                         runs out of environments long before it runs out of processing                         lic benchmark, deployed on AgentCore and self-hosted. Second, we
+                                         power.                                                                                 run our own CPU benchmark inside AgentCore and AWS Lambda,
+                                             The shortage has two causes, and each has a fix. An environment                    on the platforms’ own processors. Of the time a deployed agent step
+                                         stays reserved after its conversation ends: in the customer-service                    takes, only 0.2 to 1.5 per cent is computation; the rest is waiting on
+                                         benchmark we ran, a conversation lasts 33 seconds on average,                          the model. A platform that gives each session its own environment
+                                         but its environment is held for 15 minutes more unless the client                      holds that environment through the wait. At any moment, then,
+                                         closes it. And an environment serves only one conversation, which                      only 2 to 15 of every 1,000 held environments are using a processor,
+                                         is mostly waiting: in our simulation, 64 conversations sharing one                     so for each core of work actually done the platform holds roughly 70
+                                         environment need 59 times fewer environments, and 99 of every                          to 600 environments. A direct measurement of up to 400 concurrent
+                                         100 replies are delayed by at most 40 milliseconds.                                    sessions checks this calculation. A survey of nine platforms’ public
+                                             The milliseconds are an estimate because they are hard to mea-                     documentation (our own; Section 6) shows where that ratio applies:
+                                         sure: a stubbed model, a timer around the model call, and steps run                    the agent runtimes of AWS and Microsoft dedicate an environment
+                                         back to back each gave a plausible number that was too low. We                         per session, and Google’s shares one only when the agent’s code is
+                                         show how to avoid all three. Of the two fixes, closing needs only                      asynchronous, while every runtime that shares environments by
+                                         the client. Sharing needs the platform, and of the agent runtimes                      default is a general-purpose one [12, 16, 24, 25, 36].
+                                         we surveyed only one allows it, in part. They keep conversations                           What isolation costs, and the cheapest fix (Section 7). In a
+                                         apart because an agent runs tools, and sometimes code, chosen by                       simulation driven by the deployed workload, sharing 64 sessions
+                                         a model. The open problem is to keep them apart without reserving                      per environment holds 59 times fewer environments than isolating
+                                         an environment for each while it waits.                                                each one, for at most 40 ms of added latency per step at the 99th
+                                                                                                                                percentile, against a 2.7 s model call. That fix needs the platform
+                                         1    Introduction                                                                      to change; the next needs only the client. A session left to the
+                                                                                                                                default 15-minute idle timeout, instead of being closed when its
+                                         Serverless platforms charge only while code runs. LLM agents fit
+                                                                                                                                conversation ends, keeps its environment for the whole timeout,
+                                         that model poorly. An agent session spends almost all of its time
+                                                                                                                                and the same traffic then holds 28 times more environments than
+                                         waiting on a model, yet it holds an execution environment while
+                                                                                                                                when sessions are closed promptly. The multiple is simply the time
+                                         it waits. A session proceeds in steps, each one model call plus
+                                                                                                                                an unclosed session is held over the time a closed one is, 933/33 = 28
+                                         the framework work around it. In our deployment, a step waits a
+                                                                                                                                for our 33-second conversations, but it is the largest factor a client
+                                         median of 2.7 s on the model and computes for an estimated 5 to 40
+                                                                                                                                controls.
+                                         milliseconds.
+                                                                                                                                    A measurement method, and three ways to get it wrong
+                                            One of the platforms built specifically for agents over the last two
+                                                                                                                                (Section 3). To measure a framework’s CPU per step without pay-
+                                         years, Amazon Bedrock AgentCore Runtime, stops billing for CPU
+                                                                                                                                ing for thousands of model calls, and so that every run replays
+                                         while a session waits on I/O [3]. That addresses the cost of waiting,
+                                                                                                                                the same conversation with no seconds of network wait around
+                                         which was small to begin with: at published prices we calculate
+                                                                                                                                each millisecond of computation, the model must be replaced with
+                                         compute to be a few per cent of the model-token bill (Section 5).
+                                                                                                                                something fake. How it is replaced decides what is measured. Three
+                                         It does not, however, change what a waiting session holds. Agent
+                                                                                                                                mistakes each give a plausible but wrong number. (1) Replacing the
+                                         ∗ The author is employed by Amazon Web Services, which provides two of the platforms
+                                                                                                                                model object with a stub skips the work of serialising the growing
+                                         studied here (Amazon Bedrock AgentCore Runtime and AWS Lambda). This work was
+                                         done independently, outside that employment, using the author’s own accounts and
+                                                                                                                                conversation, so framework CPU looks flat as conversations grow;
+                                         funds. It uses no non-public Amazon information, and the views expressed are the       faking only the network socket keeps that work. (2) Timing “the
+                                         author’s own and do not necessarily reflect those of Amazon.
+                                                                                                                     Mekhala Hithyshini Sreenivasa
+
+
+model call” in a deployed agent counts the client’s own serialisation   Table 1: The five instruments. The first four isolate one quan-
+and parsing as model time; by our estimate that hid most of the         tity each, with the network removed to measure CPU and
+framework’s CPU in our deployed data. (3) Benchmarking steps            present to measure wait; the fifth observes both in a deploy-
+back to back understates CPU: on our desktop, a step run after a        ment, but not cleanly (Section 3.3).
+wait of deployed length cost 1.9 to 4.7 times as much. Measured
+with the socket mock, framework CPU per step is linear in conversa-     Instrument           Gives   How                         Scale
+tion size in both frameworks and on every processor we measured,
+                                                                        Transport mock,      𝑐       socket faked; Apple M5      4,800 steps per
+though its constants vary more than fivefold.                           LangGraph                    and Intel x86               machine
+   Open problems for platform builders (Section 8). The main            Transport mock,      𝑐       socket faked; Intel x86     4,800 steps
+one is how to keep each session confined, as agent runtimes do          Strands
+today by giving it an environment of its own, without that en-          Transport mock,      𝑐       socket faked; both frame-   4,800 steps per
+vironment sitting reserved while the session waits on the model.        on platform                  works, inside AgentCore     configuration
+Today’s platforms offer one or the other, at least among the nine                                    and Lambda
+we surveyed: the agent runtimes confine each session in its own         Calibrated latency   𝑤       real calls to Bedrock and   50 model, 30 tool
+environment, and the runtimes that share environments confine                                        two HTTP endpoints          calls
+                                                                        Deployed agents      𝑤,      real agents on a public     3,549 steps, 384
+per tenant rather than per session. Isolates and per-tool sandboxes
+                                                                                             and     benchmark                   sessions
+point toward a middle ground (Section 8).
+                                                                                             part
+   Two scoping statements frame everything that follows. First,                              of 𝑐
+the multiples we report count what the customer holds and pays
+for: environments, quota slots and billed memory. They are not
+the provider’s cost. A provider can pack many idle microVMs onto
+one machine, so a thousand held environments cost it far less than      until the client closes it, an idle timeout passes, or a maximum life-
+a thousand machines’ worth; by how much, we cannot see from             time is reached [16, 36]. Second, billing distinguishes active from
+outside. Our claims are about the customer’s side. Second, we do        blocked time: AgentCore, for example, stops charging for CPU
+not argue that per-session isolation is a mistake. Agents run tools,    while a session waits on I/O [3]. Section 6 examines what these
+and sometimes code, chosen by a model on a user’s behalf, and           changes do and do not alter. The first lengthens the reservation
+confining each session has real value. We measure its price.            from one request to a whole conversation. The second removes
+                                                                        most of the bill for waiting but not the reservation itself.
+                                                                            Prior work, and the gap. That serverless platforms reserve
+                                                                        capacity for functions blocked on I/O is established [34, 43]. What
+2   Background                                                          has not been measured is the agent case on the platforms built
+Terms. An LLM agent runs a loop. Each pass around it is a step:         for it: how much of an agent step is waiting, what a per-session
+the agent calls a model with the conversation so far, and the model     runtime holds during that wait, and what a customer can do about
+either answers or requests one or more tool calls, which are exe-       it (Section 10 reviews the related work).
+cuted and appended to the conversation. A turn is one run of the
+loop, from a user’s message until the agent replies; it usually takes   3     Method
+several steps. A session is the sequence of turns that share one con-
+                                                                        The capacity results rest on two numbers per step: how long the
+versation’s state. A step’s wall-clock time divides into time blocked
+                                                                        step waits on the model, which we call 𝑤, and how much processor
+on a remote service, the model or a tool, and time spent computing
+                                                                        time the framework spends around that call, 𝑐. Section 5 divides one
+in the framework that runs the loop. This paper measures both,
+                                                                        by the other. The two differ by two to three orders of magnitude, a
+per step, and asks what a hosting platform reserves while the first
+                                                                        wait being seconds and the computation milliseconds. Measured
+dominates.
+                                                                        together, with a real model on the network, the milliseconds would
+   What function platforms assume. Function-as-a-service was
+                                                                        be lost in the variation of the seconds, so we measure each with an
+designed for short, largely CPU-bound request handling multi-
+                                                                        instrument built for it (Table 1) and then check the combination
+plexed across tenants. Several design decisions follow from that,
+                                                                        against agents running in a real deployment. This section describes
+and each is sound for that workload [26, 28]. One request occupies
+                                                                        the instruments and the reason for each design choice.
+one execution environment, which makes isolation simple and re-
+source use easy to attribute [15]. Billing is per millisecond of the
+environment’s lifetime, on the assumption that an environment
+                                                                        3.1    Framework CPU per step: faking the
+that is held is being used [5]. And capacity is limited by counting            network, not the model
+concurrent environments. All three treat an invocation as a unit of     Measuring what a framework does around a model call requires
+work. For an agent step, an invocation is mostly a unit of waiting.     running the agent without a real model, for three reasons. Cost:
+   What agent runtimes changed. Managed agent runtimes, in-             each 40-step run makes 41 model calls, and we make over 2,500
+troduced by the major cloud providers over the last two years, adapt    runs across machines and platforms. Repeatability: a real model’s
+this model to agents in two ways. First, the unit of reservation be-    replies vary from run to run, so no two runs would carry the same
+comes the session: a client-chosen session identifier pins every        conversation, and the request sizes we regress against would dif-
+request of a conversation to the same environment, which is kept        fer. Isolation: with a real model, each millisecond of framework
+Held While Waiting: What LLM Agent Sessions Reserve on Serverless and Agent Runtimes
+
+
+work sits between seconds of network wait, and the two must be                         and after-model-call hooks. Its loop is strictly sequential, so nothing
+separated before the former can be measured at all.                                    else runs in that interval. All runs are synchronous, because under
+   How the model is removed decides what is measured. Our first                        Python’s asyncio a coroutine that suspends hands its thread to
+attempt replaced the model object inside the framework with a stub                     another, and per-thread attribution stops meaning anything.
+that returns scripted tool calls, and CPU per step appeared flat as                       Design of a sweep. A sweep is 120 runs of 40 steps, 4,800 steps,
+the conversation grew: the stub skips exactly the work that grows,                     on one machine or platform configuration. The repeated runs av-
+converting the history to the provider’s wire format, serialising                      erage out scheduler and allocator noise, and the per-step medians
+and encoding the request, and parsing the reply back into message                      across them are what Section 4 fits. For LangGraph the 120 runs
+objects.                                                                               are split, 40 each, across three configurations of its checkpointer,
+   We therefore keep the model client, so that the serialisation work                  the component that persists the graph’s state after each step so
+the stub skipped is executed and counted, and fake only the layer                      that a run can be resumed later: none, in-memory, and SQLite. The
+beneath it, the network. Both frameworks reach Amazon Bedrock                          three form a ladder that adds one cost at a time, separating the
+through the AWS SDK for Python, which lets a program register                          framework’s own cost from the cost of persisting state. Strands has
+a handler on its before-send event. The SDK calls the handler                          no checkpointer as such; its counterpart is an optional session man-
+“when the operation has been fully serialized, signed, and is ready                    ager that saves each message as it is added [2], and an agent built
+to be sent over the wire”, and if the handler returns a response, that                 without one, the default, persists nothing. We measured Strands in
+response “fulfills the request” [6]. Our handler returns a scripted                    that default only, which matches LangGraph’s none configuration,
+reply in Bedrock’s own wire format (a tool call for 40 steps, then                     so all 120 of its runs are in one configuration.
+a final answer), so every byte of request building, signing and                           Machines and platforms. Constants measured on one machine
+response parsing executes, and only the socket is absent. Before                       say little about another, so we measure on several, and inside the
+each sweep the harness checks the one thing this design depends                        platforms the paper is about. LangGraph ran on an Apple M5 laptop
+on, that the serialised request grows as the conversation grows, and                   (CPython 3.9.6) and both frameworks on an Intel Core i5-8500T
+aborts otherwise. It grew from 1.1 KB at the first step to 19.6 KB at                  desktop (CPython 3.14.4). We then ran the same transport-mock
+the fortieth in every run.                                                             sweep inside Amazon Bedrock AgentCore Runtime, deployed as
+   Two frameworks. We measure LangGraph [30] (version 0.6.11),                         a code package [8] into the microVMs the runtime provisions per
+which calls Bedrock through LangChain’s ChatBedrockConverse                            session [16], and inside AWS Lambda on both of its processor archi-
+client, and Strands [13] (1.55.0), AWS’s agent SDK, which ships                        tectures, arm64 and x86-64. Lambda allocates CPU in proportion to
+its own Bedrock client. We chose them because they take oppo-                          memory, with a full vCPU at 1,769 MB [7], so on Lambda we also
+site positions on who owns the agent loop (LangGraph lets the                          swept memory (512, 1,024, 1,769 and 3,008 MB) to see whether a
+developer define it; Strands runs it) and because they are the two                     smaller function changes the CPU a step uses or only how long it
+frameworks of the deployed study in Section 3.3. To make their                         takes. On both platforms we forced a fresh environment for each of
+measurements comparable, both agents register the same three                           four groups of 30 replicates, so that the results span more than one
+tools with the same names, argument schemas and return values,                         host, and we recorded each host’s processor; the platforms placed
+use no system prompt, and keep the whole conversation. Strands                         us on several. Library versions are pinned identically everywhere.
+by default keeps only a sliding window of recent messages, which                       The interpreter is not (CPython 3.12 on the platforms), so differ-
+would stop the request from growing; we replace that manager                           ences in constants between machines include the interpreter’s. The
+with one that keeps everything. Each run drives the agent through                      socket is faked there too, so the cloud runs cost a few dollars and
+40 steps of one model call and one tool call. Forty steps take the re-                 no tokens.
+quest to 19.6 KB (19,617 bytes for LangGraph, 19,627 for Strands, on
+every machine and platform), the low end of the sizes the deployed
+agents send (Section 3.3). With payloads this close, a difference in                   3.2    Blocked time: calibrated latency
+CPU is a difference in code.                                                           The transport mock of Section 3.1 measures CPU with the network
+   Two clocks. CPU time is what the operating system charges                           removed, so the wait it removes must be measured separately. We
+to a thread or a process while it is running on a processor; time spent                recorded 50 model calls to Amazon Bedrock (Anthropic’s Claude
+blocked is not charged. We read it through Python’s time.thread_time                   Haiku 4.5, through Bedrock’s Converse API, in the us-east-1 region)
+and time.process_time, which return “the sum of the system and                         on 3 September 2026, from a client about 200 ms of round trip
+user CPU time” of the current thread or process and do “not in-                        from the endpoint. Model latency is governed by the number of
+clude time elapsed during sleep” [39]. Which clock to read depends                     tokens generated rather than consumed [29, 45], so we drew each
+on where a framework puts its work. LangGraph runs the model                           call’s max_tokens log-uniformly between 48 and 1,536, which gives
+path on the calling thread but dispatches tools through a pool of                      short replies as much weight as long ones, and recorded the realised
+worker threads, so we read per-thread CPU and add the worker’s                         output length with each latency. We also recorded 30 calls to two
+CPU explicitly. Strands runs the SDK call on a worker thread and                       public HTTP endpoints as stand-in tools; the only property of a
+processes the reply on its event-loop thread, splitting one model                      tool call that matters here is that it blocks. A warm-up call to each
+call across two threads (its Bedrock model class hands the SDK                         endpoint was discarded, to exclude connection and TLS set-up. The
+call to a worker thread and posts each reply event back to the                         medians are 4.23 s per model call and 0.97 s per tool call. These
+loop [14]), so per-thread CPU would miss part of it; we instead read                   waits define the laboratory scenario in Section 5; Section 4 shows
+process-wide CPU over the interval between Strands’ own before-                        that the deployed agents’ waits are shorter.
+                                                                                                                                                Mekhala Hithyshini Sreenivasa
+
+
+3.3    A deployed anchor, and what it cannot see                                                        16                    ms per KB
+
+
+
+
+                                                                         model-path CPU per step (ms)
+The instruments above measure 𝑐 and 𝑤 separately: 𝑐 on a lap-                                                     LangGraph, M5 laptop: 0.08
+top, a desktop, and inside AgentCore and Lambda, always with                                            14        LangGraph, x86 desktop: 0.17
+                                                                                                                  LangGraph, AgentCore (Graviton3): 0.22
+the model faked; 𝑤 on real calls with no agent around them. Sec-                                        12        Strands, x86 desktop: 0.23
+tion 5 combines them by calculation. To check that calculation, we                                                Strands, AgentCore (Graviton3): 0.32
+use a dataset collected in September 2026 for a separate study: the                                     10        Strands, AgentCore (Graviton2): 0.45
+same two frameworks serving 𝜏 2 -bench [18], a public benchmark                                          8
+in which a simulated user and an agent complete retail customer-
+service tasks through tools, against Claude Sonnet 4.5, deployed                                         6
+three ways. LangGraph ran in a self-hosted container and on Agent-                                       4
+Core Runtime; Strands ran on AgentCore Runtime. The dataset
+holds 384 sessions of 7 to 19 steps. We use its 3,549 warm steps,                                        2
+those served by an already-running process, because a cold step’s
+                                                                                                         0
+server time includes process start-up, a different quantity from the
+per-step cost measured here.
+                                                                                                                 2.5    5.0     7.5 10.0 12.5 15.0 17.5 20.0
+   Each deployed step records server time, model time and their                                                        serialised request body (KB)
+difference, which that study called overhead. One property of this
+split matters. Model time was measured around the model-client                   Figure 1: Model-path CPU per step against the size of the
+call: around litellm.completion for LangGraph, whose deployed                    request it serialises, under the transport mock. Each point is
+agent reached Bedrock through LiteLLM [19], a library that trans-                the median across runs at one of the 40 step positions; each
+lates between model APIs, and between Strands’ model-call hooks.                 line is the least-squares fit of Table 2. Blue is LangGraph and
+That interval contains the client’s own request serialisation and                green Strands; line style marks where the code ran: laptop,
+response parsing, which is the work Section 3.1 measures as frame-               desktop, or inside AgentCore on two processor generations.
+work CPU. The deployed overhead therefore covers only the frame-                 Every series is linear; no two share constants.
+work and server work outside the model client. It omits client seri-
+alisation, and it is wall time rather than CPU. It bounds deployed
+CPU in neither direction.                                                       input adds nothing (−15 to −51 ms per thousand tokens). Model
+   We therefore bracket deployed CPU per step rather than claim                 servers explain why: they read the whole input in one parallel pass
+to measure it. The low end is the measured overhead outside the                 (prefill), then write the answer one token at a time (decode), so the
+client. The high end adds the client serialisation that the transport-          slow part, and with it the wait, scales with the answer [29, 45].
+mock fit for the same framework, measured on the same platform,                 Our deployment is consistent with this over the 5k to 10k inputs it
+predicts at the deployed request size: a deployed request carries a             covers.
+median of 6.9k input tokens, which at an assumed 3 to 5 bytes per                  Our calibration calls (Section 3.2) waited longer, a median of
+token is 20 to 34 KB. Section 4 reports the bracket. The lesson is              4.23 s, though their answers were about as long (median 137 tokens).
+that timing “the model call” quietly hides the client’s own work.               The same regression places the gap in a fixed delay per call: about
+                                                                                3.5 s, against 0.9 to 1.2 s in deployment. The two sets differ in model
+4     The cost of a step                                                        (Haiku 4.5 against Sonnet 4.5), client location and date, and 50 calls
+Section 3 built the instruments; this section reports what they read:           cannot tell these causes apart. We therefore use the deployed waits
+the wait 𝑤, the framework CPU 𝑐 on each machine and platform,                   wherever a realistic value is needed, and keep the calibrated ones
+the checkpointer’s extra CPU, and, since deployed CPU per step                  as the laboratory scenario.
+cannot be measured directly, a low and a high estimate of it that
+Section 5 rests on.                                                              4.2                         Framework CPU grows linearly with the
+                                                                                                             request
+4.1    Wait tracks the answer’s length, not the
+                                                                                The transport mock splits each step’s CPU into two parts. The
+       conversation’s                                                           model path is everything the framework does around the model
+How long an agent waits for the model depends on how long the                   call: converting the message history to the provider’s format, seri-
+model’s answer is, not on how long the conversation has grown. On               alising and signing the request, parsing the reply, and updating its
+every step the agent sends the whole conversation so far as input,              own state. Tool dispatch is everything it does around the tool call:
+5k to 10k tokens in our deployment, and gets back a short output,               validating the arguments the model produced, running the tool,
+the answer: a median of 99 to 113 tokens. A model call waited a                 and appending the result. Figure 1 plots the model path against the
+median of 2.74 s for LangGraph and 2.59 s for Strands, and 90% of               size of the request it serialises, for every framework and machine
+the 3,549 steps waited between 1.7 and 6.5 s.                                   we measured off Lambda.
+   If the wait grew with the input, a conversation would wait longer               We model the model path as a fixed cost per step plus a cost
+at every step. It does not. Regressing each step’s wait on both to-             proportional to the request,
+ken counts, separately for the three deployed configurations (Sec-
+tion 3.3), each extra output token adds 19.3 to 19.5 ms, while extra                                                      cpu = 𝑐 fixed + 𝑐 KB · KB,
+Held While Waiting: What LLM Agent Sessions Reserve on Serverless and Agent Runtimes
+
+
+Table 2: Model-path CPU fits under the transport mock: CPU                             Table 3: Model-path CPU per step on AWS Lambda, as fitted
+per step = 𝑐 fixed + 𝑐 KB · KB, over requests of 1.1 to 19.6 KB.                       at a 19.6 KB request (ms), and the client-measured wall time
+AgentCore rows ran inside the runtime’s own microVMs, on                               of a group of 30 runs relative to 1,769 MB (one vCPU), by
+the Graviton3 (G3) or Graviton2 (G2) processors it placed us                           memory size.
+on. The last column is tool dispatch, which is per step and
+does not grow.                                                                          Memory             arm64                  x86-64               Wall
+                                                                                          (MB)       LangGraph Strands      LangGraph Strands          time
+      Framework, machine             𝑐 fixed       𝑐 KB    𝑅2    Tool                          512          7.0      10.1           7.6      10.8   3.2–3.6×
+                                      (ms)     (ms/KB)           (ms)                        1,024          6.7       9.6           6.0      10.4   1.6–1.7×
+      LangGraph, Apple M5              0.43      0.081    0.96    0.22                       1,769          6.8       9.4           6.3       9.6         1×
+      LangGraph, Intel x86             1.36      0.173    0.97    0.78                       3,008          6.8       7.6           6.7       9.6   0.8–1.0×
+      LangGraph, AgentCore G3          1.35      0.220    0.96    0.73
+      Strands, Intel x86               1.39      0.229    0.98    0.29
+      Strands, AgentCore G3            1.41      0.324    0.98    0.30
+      Strands, AgentCore G2            1.85      0.454    0.98    0.39
+                                                                                       handed the new checkpoint together with “new channel versions as
+                                                                                       of this write”, and the in-memory saver stores a serialised copy of
+and fit it by least squares through the median at each of the 40 step                  exactly those channels [31]. In an agent loop, though, the channel
+positions (Table 2). The line fits every configuration closely (𝑅 2 of                 that changes on every step is the message history, an append-only
+0.96 to 0.98). It also holds for single steps, which are noisy: fitted                 log held in one channel. It has a new version every step, so every
+through all 4,800 individual M5 steps, it gives the same slope.                        step serialises the whole of it again, and the step serialises the same
+    The form transfers; the constants do not. Every machine                            growing object twice: once into the model request, once into the
+gives a straight line, but each gives its own constants. The same                      checkpoint. The in-memory checkpointer’s CPU per step (median
+LangGraph code costs twice as much per KB on the x86 desktop                           across runs) grows from under 0.1 ms at the first step to 0.56 ms at
+as on the M5, and nearly three times as much inside AgentCore.                         the fortieth on the M5, and from 0.2 to 0.99 ms on the desktop. The
+Even one runtime has no single set: AgentCore placed our Strands                       SQLite checkpointer shows a per-step median of zero with spikes
+sessions on two processor generations, and the older one cost 1.4                      of up to 1.8 ms, the pattern of batched writes; we did not measure
+times as much per KB. On the same desktop, the two frameworks                          where the flushed work is charged, so report no total for it. On a
+spend in different places. Strands’ model path is steeper, while                       serverless host the process does not survive between invocations,
+LangGraph’s tool dispatch costs nearly three times as much, because                    so production agents checkpoint to a remote store, and each write
+it checks the model’s arguments with Pydantic, a data-validation                       adds a network round trip: blocked time, the quantity this paper is
+library, and runs each call on a thread pool. Tool dispatch does not                   about. Our checkpoint figures are therefore a lower bound.
+grow over the 40 steps in either framework: it handles one call,
+whatever came before. The model path grows because a framework                         4.4    Deployed CPU per step, bracketed
+re-serialises the whole conversation on every step.                                    As Section 3.3 explained, the deployed data cannot give CPU per
+    Inside Lambda, memory size changes how fast a step com-                            step directly. The deployed agents spent a median of 4.48 ms (Lang-
+putes, not how much. We repeated the transport-mock bench-                             Graph on AgentCore) and 4.49 ms (Strands) per step outside the
+mark in AWS Lambda at four memory sizes on both processor                              model client. For LangGraph that overhead also grows with the
+architectures, 16 configurations in all (Table 3). In every one the                    conversation, at about 0.25 ms per thousand input tokens (𝑅 2 = 0.99
+model path again grows in a straight line with the request (𝑅 2 0.95                   over medians binned by thousand tokens). For Strands it does not,
+to 0.98), and its CPU per step hardly changes with memory. What                        because Strands performs its serialisation inside the model-call
+memory changes is speed. Lambda gives a function a share of a                          window, which the deployed overhead excludes.
+processor in proportion to its memory, reaching one full vCPU                             We therefore bracket. The low end is the measured overhead,
+(virtual CPU: one processor core, as a cloud platform allocates it)                    4.5 ms. The high end adds the client serialisation that the Agent-
+at 1,769 MB [7]. At 512 MB the same work therefore took 3.2 to 3.6                     Core fits predict at the deployed request size, 20 to 34 KB. For
+times as long. Above 1,769 MB it took no less, because the agent                       LangGraph that is the AgentCore row of Table 2; for Strands it is
+loop runs on one thread, and a thread can use at most one vCPU. A                      one fit through the runs on both processor generations together
+small function thus holds its environment a few times longer while                     (1.73 ms + 0.41 ms/KB). This gives 4.5 to 13.2 ms for LangGraph
+it computes, but that is still tens of milliseconds against a wait of                  and 4.5 to 20.3 ms for Strands. The high end overstates the CPU of
+seconds. Lambda also placed us on mixed hardware: three Graviton                       steps run back to back, for two reasons: the overhead is wall time,
+generations on arm64, and Xeons of two clock speeds on x86.                            which is at least the CPU inside it, and for LangGraph the message
+                                                                                       conversion that the overhead already contains is counted again by
+4.3    Checkpointing serialises the same history a                                     the fit. Against the 2.6 to 2.7 s median wait, computation is between
+       second time                                                                     0.16% (4.5/2,740) and 0.8% (20.3/2,590) of the time a deployed step
+A checkpointer (Section 3.1) saves the graph’s state after each step.                  takes. Section 5 starts from this bracket and then finds, by direct
+LangGraph keeps that state in named channels, one of which is                          measurement, that a step costs more CPU after a wait of deployed
+the message history, and it already saves incrementally: a saver is                    length than back to back, which raises the upper end to about 1.5%.
+                                                                                                                             Mekhala Hithyshini Sreenivasa
+
+
+Table 4: Environments held per busy core. The first four rows                    cores directly. On the x86 desktop we ran 50, 100, 200 and 400
+are calculated from the formula with the median deployed                         sessions at once, spread over five processes. Each session was the
+wait; the last two are measured directly, with waits drawn                       transport-mocked agent of Section 3.1, and every model call blocked
+from the deployed calls.                                                         for a wait drawn from that framework’s deployed calls. Over five-
+                                                                                 minute windows, the CPU that the processes consumed grew with
+Framework,                   𝑤       𝑐    Busy cores per     Environments        the number of sessions. Scaled to 1,000 sessions, LangGraph kept
+CPU                         (s)    (ms)    1,000 sessions     per busy core      3.8 to 5.0 cores busy and Strands 4.8 to 9.3 (the last two rows of
+LangGraph, low            2.74      4.5                1.6                 610   Table 4): 200 to 260 and 110 to 210 environments per busy core,
+LangGraph, high           2.74     23.4                8.5                 120   both inside the calculated ranges.
+Strands, low              2.59      4.5                1.7                 580      The direct measurement also shows more CPU per step than
+Strands, high             2.59     38.9                15                   68   the same agents run back to back in the same harness: 13 to 17 ms
+LangGraph, measured     drawn     13–17            3.8–5.0          200–260
+                                                                                 for a LangGraph step instead of 6.8 ms (1.9 to 2.5 times), and 16 to
+Strands, measured       drawn     16–31            4.8–9.3          110–210      31 ms for a Strands step instead of 6.4 ms (2.4 to 4.7 times, falling
+                                                                                 as sessions were added). Concurrency is not the cause: one session
+                                                                                 alone in its process, with the same waits, cost 14.8 ms (LangGraph)
+5    Capacity, not cost                                                          and 27 ms (Strands) per step. Nor is garbage collection: with the
+The quantity that matters. Section 4 gave a step’s two durations,                collector disabled, LangGraph still cost 16.5 ms. That leaves the
+the wait 𝑤 and the CPU 𝑐; this section turns them into capacity.                 wait itself: on our desktop, a step that ran after seconds of idleness
+Consider a platform that dedicates an environment to each session                cost 1.9 to 4.7 times the CPU of the same step run back to back. We
+in progress. Each environment is then on a processor for a fraction              did not separate the causes. The likely ones are a processor that has
+𝑐/(𝑤 + 𝑐) of the time, so by Little’s law [32] 𝑁 held environments               lowered its clock and caches that have gone cold, costs every woken
+keep 𝑁 · 𝑐/(𝑤 + 𝑐) processor cores busy on average. Equivalently,                thread pays; Strands’ model call crosses two threads (Section 3.1),
+the platform holds                                                               which would explain its larger penalty. The deployed overhead of
+                                 𝑤 +𝑐                                            Section 4 was measured in place and already includes this effect.
+                                    𝑐                                            The serialisation predicted by the fit does not, which is why the
+environments for every core of work it performs. This ratio is                   high estimates multiply that part by 2.2, LangGraph’s factor. We
+a property of the workload: it does not depend on the quota or                   use it for Strands too. Strands’ own factor is larger (27/6.4 ≈ 4.2)
+the arrival rate. Figure 2 shows why it is so large for agents. One              and would push its high estimate higher still, but there is no need:
+deployed session, drawn to scale, holds its environment for 28                   measured directly, a Strands step costs at most 31 ms, already below
+seconds and computes for at most 0.7% of them.                                   the 38.9 ms high estimate.
+    Our deployed agents hold tens to hundreds of environ-                           What these numbers count. They count what a customer holds
+ments per core of work. We apply the formula with each frame-                    and plans against: environments, quota and billed memory. They do
+work’s median deployed wait 𝑤 from Section 4: 2.74 s for LangGraph               not count what the provider spends: a provider can oversubscribe
+and 2.59 s for Strands. Section 4 could only bracket the CPU per step            idle microVMs [1], so an idle session costs it less, by an amount we
+𝑐, so we apply it twice, once at the low estimate and once at the high           cannot observe.
+one. For LangGraph at the low estimate, 𝑐 = 4.5 ms, the platform                    Why compute cost is the wrong lens. An agent step incurs
+holds (2,740 + 4.5)/4.5 ≈ 610 environments per busy core. Put the                two bills: one for the model’s tokens, and one for the compute that
+other way round, 1,000 held sessions keep 1,000 × 4.5/2,744.5 ≈ 1.6              hosts the agent, waiting included. At published prices, we calculate
+cores busy. Table 4 gives all four cases: roughly 70 to 600 environ-             the compute bill to be a few per cent of the token bill where wall-
+ments per busy core.                                                             clock time is billed [5], and less where waiting CPU is not. So cost is
+    The low estimate is the overhead measured outside the model                  a weak argument against serverless agents. Not billing waiting CPU,
+client. The high estimate adds the client serialisation that the fit of          as AgentCore does, lowers that bill further but does not reduce the
+Table 2 predicts, multiplied by 2.2. That factor is the extra CPU a step         environments held. Nor does a higher session quota, which moves
+costs after a real wait: one LangGraph session alone in its process,             the limit without changing the ratio; the quota is also account-wide,
+with deployed waits, cost 14.8 ms per step, against 6.8 ms back to               shared with every other workload.
+back (14.8/6.8; measured below). This gives 4.5+ (14.8/6.8) × (13.2−                The ratio narrows as context grows. Model wait does not
+4.5) = 23.4 ms for LangGraph and 4.5 + (14.8/6.8) × (20.3 − 4.5) =               grow with context (Section 4), but framework CPU does, so longer
+38.9 ms for Strands. The two frameworks span almost the same                     conversations hold fewer environments per busy core. Extrapolat-
+range, so its width is our uncertainty about deployed CPU, not a                 ing the AgentCore-measured CPU fit, a 50k-token context would
+difference between them. Two smaller points. Because the waits                   hold about 26 to 47 environments per busy core, and a 250k-token
+are right-skewed, the mean wait, 3.3 s, would give about 1.2 times               context about 6 to 11, the lower figures including the extra CPU
+more environments per core than the median. And the laboratory                   a step costs after a wait. These are extrapolations far outside the
+benchmark, with less CPU per step and the longer calibrated waits,               5k to 10k tokens we observed, and they hold the wait at its short-
+keeps only 0.14 to 0.45 cores busy per 1,000 sessions: thousands of              context median, which prefill over 250k tokens would lengthen.
+environments per core.                                                           The direction is the useful finding: the mismatch between what is
+    Checking the calculation by direct measurement. The num-                     held and what is used is largest for short conversations.
+bers above are calculated. To check them, we also measured busy
+Held While Waiting: What LLM Agent Sessions Reserve on Serverless and Agent Runtimes
+
+
+
+                    One real deployed session: 8 steps, 28 s. The platform holds an isolated environment for all of it.
+                    Computing: 0.1–0.7% of the session (orange slivers, marked ▼). Waiting on the model: the rest.
+
+
+
+                   0s                     5s                     10 s                  15 s                   20 s                    25 s
+                                               zoom: step 3
+
+                    One step, zoomed: 3.3 s waiting on the model, 4.5–23 ms computing (the orange sliver at the left edge).
+                                                                      waiting on the model: 3.3 s
+                  0.0 s               0.5 s              1.0 s             1.5 s              2.0 s                  2.5 s             3.0 s
+
+                      zoom: first 60 ms
+                    Its first 60 ms, zoomed again.                                 computing, low estimate (4.5 ms/step)
+                         computing           waiting                               computing, high estimate (to 23 ms/step)
+                                                                                   waiting on the model (environment held, CPU idle)
+                    0         20 ms           40 ms      60 ms                     marks each step's computing (too thin to see at full-session scale)
+
+
+Figure 2: One real deployed LangGraph session on AgentCore Runtime, drawn to scale: the session closest to the median in
+both step count and total model wait. Blue is time spent waiting on the model, during which the session’s environment is held
+and its CPU idle; orange is framework computation, drawn at our low and high estimates of CPU per step (Section 4), and
+marked with a triangle in the top row, where it is too thin to see. The lower rows zoom into the third step and then into its first
+60 ms, where the computation first becomes visible.
+
+
+6    What platforms bill, hold and limit                                               own, can be suspended when idle. A suspended MicroVM pays
+Sections 4 and 5 measured what an agent step does. This section asks                   only for snapshot storage, but it still counts against the memory
+what platforms do with it: what each bills while a step waits, what                    quota, which covers MicroVMs “in the RUNNING or SUSPENDED
+it holds, and what it limits. We surveyed the public documentation                     state” [10]. Suspension also happens only after a configured period
+of nine platforms on 27 October 2026 (Table 5): the managed agent                      without traffic, never in the middle of a request, so it cannot re-
+runtimes of AWS, Microsoft and Google; AWS Lambda in its four                          claim the time a step spends waiting on a model. Durable functions,
+current forms; and two runtimes long built on sharing, Cloud Run                       Lambda’s feature for long-running workflows, do release their con-
+and Cloudflare Workers. Several of these pages changed during                          currency slot during a wait [4]. The waits they mean, though, are
+2026.                                                                                  timers and callbacks; by our reading of the documentation, a model
+    AgentCore does not bill waiting CPU; the reservation re-                           call made inside a step holds the slot for its duration.
+mains. AgentCore does not charge for processor time while an                              Sharing is already offered, outside agent runtimes. Letting
+agent waits: “CPU scales to zero during I/O wait (waiting for LLM                      one environment serve many requests in progress removes the
+responses, tool / API calls, or database queries)” [3]. That addresses                 per-session reservation. What usually limits sharing is contention
+the cost of the waiting, which Section 5 found to be a small share of                  for CPU, and a workload that waits for more than 98% of the time,
+the bill. It does not address what the waiting holds. First, the environ-              as ours does (Section 5), creates little. This observation is not new.
+ment: each AgentCore session receives a dedicated microVM [16],                        MXFaaS [43] and later work [34] make the general point, Cloud Run
+and our deployed data shows it kept between steps: in all 256 Agent-                   has shipped it for years [25], and in 2025 and 2026 AWS shipped it
+Core sessions, every step ran in the same process, whose age rose                      in Lambda, through Managed Instances and web functions [9, 12].
+steadily across idle gaps of up to 10 s, and no step after the first                   The pattern in Table 5 is that every surveyed runtime that shares
+started cold. Second, memory is billed across the session, “from                       an environment among requests is a general-purpose one, while the
+microVM ready, initialization, active processing, idle periods, until                  agent runtimes isolate per session. Vertex AI Agent Engine is the
+session termination”; the pricing page’s example charges 60 seconds                    partial exception: an instance accepts several concurrent requests,
+of CPU and 600 seconds of memory for a ten-minute session [3].                         nine by default, but only if the agent’s code is asynchronous [24].
+Third, every session, idle or not, counts against an account quota                        Per-session isolation is a choice, and it has a reason. An
+of 5,000 active sessions, 2,500 in most regions [11]. Microsoft’s                      agent executes tools and sometimes code chosen by a model, on
+Foundry hosted agents hold in the same way, “each session gets a                       behalf of one user. A dedicated microVM per session confines what-
+dedicated sandbox” [36], and Microsoft’s guide to serving several                      ever that session does. Section 7 asks what that choice costs at a
+users from one session states that “one session per user doesn’t                       fixed level of traffic, and what sharing would recover.
+scale” [37].
+    Suspension removes the cost of idle time, not its capac-
+ity. Lambda MicroVMs, which give each session a microVM of its
+                                                                                                                                     Mekhala Hithyshini Sreenivasa
+
+
+Table 5: What nine platforms bill, hold and limit while an agent waits on a model. From public documentation, accessed 27
+October 2026. “Blocked” is waiting on the model. “One session” is a dedicated environment for each conversation; “many” is
+one environment serving concurrent requests. Durable functions are a feature of Lambda functions, listed separately because
+they hold differently.
+
+Platform                      Billed while blocked                 Held while blocked                     Default limit                        Per  environ-
+                                                                                                                                               ment
+Agent runtimes
+AgentCore Runtime [3, 11,     CPU: no. Memory: yes, for the        a dedicated microVM                    5,000 active sessions (2,500 in      one session
+16]                           whole session                                                               most regions)
+Foundry hosted agents [35,    CPU and memory of active ses-        a dedicated sandbox, until idle        1,000–2,000 sessions per region      one session
+36]                           sions                                timeout (15 min default)
+Vertex AI Agent En-           allocated vCPU and memory; idle      instances (1 to 100 by default)        1,000 instances max                  9 by default; 1
+gine [24]                     time between turns not billed                                                                                    for synchronous
+                                                                                                                                               code
+Function platforms
+Lambda functions [5, 15]      wall-clock memory-time               an environment per request             1,000 concurrent per region          one request
+Lambda MicroVMs [10]          running: compute; suspended: stor-   a MicroVM, running or suspended,       400 GB memory per region             one session
+                              age                                  against a memory quota
+Lambda      durable   func-   no compute during waits; steps       waits release the slot; a model call   1,000 concurrent                     one request
+tions [4]                     billed                               inside a step does not
+Multiplexed runtimes
+Lambda web functions [12]     active CPU                           a shared environment                   account vCPU quota                   many
+Lambda Managed In-            instance-hours                       the customer’s instance fleet          instance quotas                      many
+stances [9]
+Cloud Run [25]                while ≥1 request in flight           a shared instance                      100 instances per region             80 (up to 1,000)
+Cloudflare Workers [21]       CPU time only                        a shared isolate                       no general limit                     many
+
+
+7   Evaluating the remedy                                                         after its idle timeout, 15 minutes by default on AgentCore [16]. Un-
+Section 6 found that the agent runtimes hold one environment                      der multiplexing, an environment of 2 vCPUs hosts up to 𝑘 sessions.
+per session. This section puts numbers on that choice: how many                   A new session goes to the first environment with a free slot, and a
+environments 1,000 concurrent sessions hold under isolation, and                  new environment starts only when none has one. When more steps
+how many they would hold if sessions shared. Every result here is                 need CPU than an environment has vCPUs, they queue in arrival
+simulated, from measured inputs.                                                  order, so the cost of sharing appears as delay added to a step.
+   Workload. Rather than run thousands of agents, we simulate                        Isolation holds an environment per session; sharing needs
+them, replaying the deployed sessions of Section 3.3 as a sequence                a few. Figure 3 shows the result. With sessions closed promptly,
+of events: a session arrives, a step waits on the model, the step com-            isolation holds 1,008 environments on average, one for each session
+putes, the session ends (a discrete-event simulation). Each simulated             in progress. Multiplexing 64 sessions per environment holds 17,
+session takes its number of steps from one of the 384 deployed ses-               which is 59 times fewer (1,008/17); at 256 per environment it holds 5.
+sions (median 9, range 7 to 19), and each step’s wait from one of                 These counts are the same at every CPU level, with one exception
+the 1,094 deployed LangGraph model calls (median 2.74 s). CPU per                 below. Memory depends on a footprint we can only assume: at
+step is fixed within a run at one of four values: the low and high                0.5 GB per environment plus 10 MB per session, it falls from 514 GB
+estimates of Section 4, 4.5 and 20.3 ms; LangGraph’s midpoint be-                 to 18.5 GB at 𝑘 = 64.
+tween them, 11.7 ms; and the highest estimate of Section 5, 38.9 ms.                 Sharing adds little delay up to 𝑘 = 64. The delay beside each
+New sessions arrive at random, independently of one another (a                    bar is what sharing adds to a step in the slowest 1% of steps (the
+Poisson process), at about 30 per second; since a session lasts 33 s on           99th percentile, p99). At 𝑘 = 64 it is 13 ms at 20.3 ms of CPU per
+average, that keeps about 1,000 in progress at any moment (30 × 33).              step and 40 ms at 38.9 ms, at most 1.5 per cent of the 2.74 s median
+Each run covers 40 minutes and discards the first 20, so that sessions            model wait, with the vCPUs at most 35% busy. At 𝑘 = 256 it is
+left to the 15-minute idle timeout (below) have time to build up                  79 ms at 20.3 ms of CPU, with the vCPUs 63% busy; at 38.9 ms the
+before we count. As a check, the simulated environment counts                     sessions ask for more CPU than the two vCPUs have, steps queue
+agree with Little’s law [32] to within 1%.                                        for seconds, and a sixth environment is needed. Up to 𝑘 = 64 the
+   Policies. Under isolation, each session holds its own environ-                 environments are far from saturated: as Section 5 found, there is
+ment, with a vCPU to itself, from its first step to its end. We model             very little computation to share.
+two endings. Either the client closes the session when the conversa-                 Unclosed sessions hold 28 times as many environments.
+tion ends, or it does not, and the platform reclaims the environment              The top bar of Figure 3 leaves sessions to the idle timeout instead.
+                                                                                  Each then holds its environment for 933 s rather than 33 s, so the
+Held While Waiting: What LLM Agent Sessions Reserve on Serverless and Agent Runtimes
+
+
+                                              one environment per session (isolated)
+                                              sessions share an environment                                                each session is held, including any time it sits idle before it is closed
+                                                                                                                           or times out.
+                   One per session,                                                    28,432
+    left to the 15-min idle timeout                                                    no extra delay                         Choose isolation deliberately. Where an agent’s tools and
+                 One per session,                                     1,008                                                code do not require a sandbox per session, a multiplexed runtime,
+closed when the conversation ends                                     no extra delay
+                                                                                                                           in our simulation, holds 59 times fewer environments for the same
+              Shared: 16 sessions
+                 per environment
+                                                         65
+                                                         up to +8 ms per step
+                                                                                                                           traffic, at a latency cost of at most 40 ms per step at the 99th per-
+                                                                                                                           centile (Section 7). Where they do, the price of isolation is a known
+              Shared: 64 sessions                 17
+                                                                                                                           quantity and can be budgeted.
+                 per environment                  up to +40 ms per step
+                                                                                                                              Benchmark with the socket faked, not the model. Replacing
+             Shared: 256 sessions           5
+                 per environment            +3–79 ms per step;                                                             the model object with a stub removes exactly the framework work
+                                            overloaded at 38.9 ms of CPU per step
+                                      1      10         100       1,000      10,000 100,000                                that grows with the conversation (Section 3.1). And when timing
+                            environments needed for 1,000 concurrent sessions (log scale)                                  a model call in a deployed agent, decide in advance whether the
+                          Delay: extra time a step waits for CPU when sharing, in the slowest 1% of steps,
+                          across the estimated CPU range (4.5 to 38.9 ms per step). A typical model call takes 2,741 ms.   client’s own serialisation counts as model time or framework time.
+                                                                                                                           In our deployed data it was counted as model time, which by our
+Figure 3: Environments needed to serve 1,000 concurrent                                                                    estimate hid most of the framework’s CPU per step (Section 3.3).
+agent sessions under each hosting choice, simulated with                                                                   Finally, measure CPU per step with realistic waits between steps:
+the deployed workload. Orange: one environment per ses-                                                                    a step that follows seconds of idleness cost 1.9 to 4.7 times the
+sion, either closed when the conversation ends or left to the                                                              CPU of the same step benchmarked back to back, on our desktop
+platform’s 15-minute idle timeout. Blue: sessions sharing                                                                  (Section 5).
+environments of 2 vCPUs. Beside each bar is the extra delay
+sharing adds to a step, in the slowest 1% of steps, across those
+four CPU values.
+                                                                                                                           8.2    Open problems
+                                                                                                                           Table 6 sums up which established serverless techniques carry over
+                                                                                                                           to agent workloads, and why. The problems below are the gaps it
+same traffic holds 28,432 environments, 28 times as many (933/33).                                                         leaves.
+The fix is one call by the client. Against AgentCore’s largest default                                                        Isolation without an environment per session. Agent run-
+quota, 5,000 sessions, it is the difference between about 150 new                                                          times dedicate an environment per session for isolation; multiplexed
+conversations per second (5,000/33) and about 5 (5,000/933). Agent-                                                        runtimes share one for capacity. No platform in Table 5 offers both.
+Core’s newer runtime lowers the memory an idle session is billed                                                           Candidate mechanisms exist: per-session sandboxes inside a shared
+for after 120 s, but the session, and its place in the quota, stays held                                                   host process, lightweight isolates (separate sandboxes within one
+until the timeout [3, 11].                                                                                                 process, as in Cloudflare Workers), and snapshot-and-suspend that
+   What the simulation does not show. It prices isolation; it                                                              also releases the quota slot. Which of them preserves the confine-
+does not argue that isolation is unnecessary. Sessions sharing a                                                           ment agents need, at the density their idleness allows, is open.
+process share its memory and its failures, and an agent that runs                                                             A scheduling signal for blocked work. Autoscalers observe
+tools or code chosen by a model may need more confinement than                                                             request rate, queue depth and CPU utilisation, all nearly uninfor-
+that. The simulation also has no think time between steps, as in an                                                        mative for agents: a thousand blocked sessions and a thousand
+autonomous agent; with a human pausing between turns, sessions                                                             computing ones look the same by request rate, and both look idle
+would be longer and the idle timeout a smaller multiple of them.                                                           by CPU. What predicts the resources an agent workload holds is
+It gives each isolated session a whole vCPU, so it is generous to                                                          the number of in-flight sessions blocked on a remote call. None of
+isolation. And it counts what the customer holds, environments                                                             the surveyed platforms documents making that number available
+and quota slots, not the provider’s physical cost (Section 5).                                                             to its scheduler or its tenants.
+                                                                                                                              Quotas in the right unit. Session quotas count environments.
+8 Lessons and open problems                                                                                                An agent session’s real demand is memory held over time, with
+                                                                                                                           almost no CPU. A quota on memory-time, the memory a session
+8.1 For teams deploying agents                                                                                             holds multiplied by how long it holds it, would charge each session
+Close sessions explicitly. On a per-session runtime, a conversa-                                                           for what it actually reserves, rather than counting every session as
+tion that ends without its client closing the session keeps its envi-                                                      one whole environment.
+ronment until the idle timeout. The multiple is 28 for our 33-second                                                          Saving only what changed. LangGraph saves an agent’s state
+conversations against a 15-minute default (933/33; Section 7). It is                                                       after every step, but it treats the whole message history as a single
+the one factor a team can remove without changing platform.                                                                item, so each save writes out the entire conversation again, although
+   Size against quotas, not CPU. In our deployment, 1,000 con-                                                             only the latest messages are new (Section 4). If the history were kept
+current sessions keep only 1.6 to 15 cores busy, by our calculation,                                                       as a log to which each step only appends its new messages, each
+yet hold 1,000 environments and 1,000 quota slots (Section 5). A                                                           save would stay small however long the conversation grew. Shared-
+plan that watches CPU utilisation will therefore show plenty of                                                            log serverless systems already provide such logs [27]. Whether
+headroom while the session quota is already used up. Forecast con-                                                         agent frameworks can save state this way without changing how
+current sessions instead: the arrival rate multiplied by how long                                                          agents are written is open.
+                                                                                                                               Mekhala Hithyshini Sreenivasa
+
+
+Table 6: Which serverless techniques transfer to agent work-               synchronous wait operations” [43], and concurrency-informed or-
+loads, in our assessment.                                                  chestration examines how concurrent requests should share con-
+                                                                           tainers [34]. Hellerstein et al. [26] and the Berkeley view [28] cata-
+ Technique                      Transfers?   Why                           logued where serverless fits data-intensive work poorly; we take
+                                                                           these as given. Our contribution is to measure the agent case, on
+ Per-instance       concur-     Yes          removes the reservation;
+ rency [34, 43]                              agent runtimes do not use     platforms built for it.
+                                             it                               Serverless and LLMs. Samanta and Nguyen study serverless
+ Lightweight isolation [1,      Yes          density is the right goal     LLM inference serving [40]; we study agent orchestration, where the
+ 38, 41]                                     when most sessions idle       unit is a multi-step session and the blocked time is spent waiting
+ Workflow         orchestra-    Yes          externalises control flow     on inference rather than performing it.
+ tion [33]                                   across long waits                Cold start and isolation. Snapshot-restore [17, 20, 22], light-
+ Snapshot and restore [17,      Partly       cuts start-up, not the wait   weight isolation [1, 38, 41] and the survey of cold-start work [23]
+ 20, 22]                                                                   address start-up cost and density. They bear on the open prob-
+ Stateful serverless [27, 42,   Partly       right abstraction, wrong
+                                                                           lem of Section 8, isolating sessions without giving each its own
+ 44]                                         granularity today
+                                                                           environment, more than on the wait itself.
+ Suspension when idle           Partly       frees cost between turns,
+                                             not the quota slot               Stateful serverless. Cloudburst [42], Boki [27] and Beldi [44]
+ Warm pools                     No           pays to hold more idle en-    supply durable state and exactly-once semantics to functions; work-
+                                             vironments                    flow systems such as Unum [33] externalise long-running control
+ Autoscaling on request rate    No           blind to blocked versus ac-   flow. None has been applied to agent state, whose access pattern,
+                                             tive sessions                 an append-only conversation, fits a shared log more naturally than
+                                                                           the key-value model current checkpointers assume.
+
+                                                                           11     Conclusion
+                                                                           AgentCore, a managed agent runtime, does not bill CPU while a
+9    Threats to validity
+                                                                           session waits. Each session still holds an isolated environment, its
+Construct. Deployed CPU per step is bracketed rather than mea-             memory and a quota slot for its whole life. In our deployment, a
+sured (Section 3.3); its upper end may double-count work that its          session computes for between 0.2 and 1.5 per cent of that life, so
+two instruments both include.                                              the platform holds tens to hundreds of environments for every
+   Internal. The transport mock removes the network but keeps              core of work it performs. That is the price of isolating each session.
+every other operation, which we verify by requiring the request            This paper measures it, and its simulation indicates that sharing
+to grow with the conversation. It does not reproduce response              environments would recover most of it at a cost of milliseconds.
+sizes beyond the scripted ones, so response-parsing cost is that of        Sharing needs the platform to change. Closing each session when
+short replies. On AgentCore, health-check pings arrive about every         its conversation ends, rather than leaving it to the platform’s idle
+two seconds and fall in Strands’ process-time windows; each costs          timeout, needs only the client. Measuring the framework’s CPU
+microseconds.                                                              per step, the small number this price rests on, took care: a stubbed
+   External. We deployed one workload, 𝜏 2 -bench retail, whose            model, a timer around the model call, or steps run back to back each
+tools are executed by the benchmark rather than the agent, so              gave a plausible number that understated it. The open problem is
+deployed steps contain no tool wait; an agent that runs its own            for platform builders: to confine each session as these runtimes do,
+tools is more blocked, not less. We used one model family from one         without reserving an environment for the time it spends waiting.
+provider and two frameworks at pinned versions, and measured                   Data availability. The harness, deployment code, raw measure-
+contexts only up to 10k tokens. CPU constants vary more than               ments, the 3,549 deployed steps and the scripts for every figure and
+fivefold across the six processor types we measured, and within            table are at https://github.com/MEKHALA/agent-runtime-capacity
+one platform (Section 4); only the linear form is claimed to transfer.     (Apache 2.0).
+The extra CPU a step costs after an idle wait was measured on                  AI tool use. The author used a generative AI tool, Claude (An-
+one desktop machine, for both frameworks; we did not separate              thropic), to help write the text and the code, and is responsible for
+its causes, and did not measure it on the cloud platforms, whose           all of the content.
+processors a hypervisor manages.
+   Affiliation. The author works for Amazon Web Services, whose
+                                                                           References
+platforms are among those measured. All platform facts come from
+                                                                            [1] Alexandru Agache, Marc Brooker, Andreea Florescu, Alexandra Iordache, An-
+public documentation as of 27 October 2026, and will change. All                thony Liguori, Rolf Neugebauer, Phil Piwonka, and Diana-Maria Popa. 2020. Fire-
+measurements ran on a personal account at public prices.                        cracker: Lightweight Virtualization for Serverless Applications. In 17th USENIX
+                                                                                Symposium on Networked Systems Design and Implementation (NSDI 20).
+                                                                            [2] Amazon Web Services. [n. d.]. Persist state across sessions (Strands Agents
+                                                                                documentation). https://strandsagents.com/latest/documentation/docs/user-
+10    Related work                                                              guide/concepts/agents/session-management/. Accessed 3 November 2026.
+Serverless and blocked work. That serverless platforms reserve              [3] Amazon Web Services. 2026. Amazon Bedrock AgentCore pricing. https://aws.
+                                                                                amazon.com/bedrock/agentcore/pricing/. Accessed 27 October 2026.
+capacity for functions blocked on I/O is established. MXFaaS ob-            [4] Amazon Web Services. 2026. AWS Lambda FAQs: durable functions. https:
+serves that function execution is “most of the time blocked on                  //aws.amazon.com/lambda/faqs/. Accessed 27 October 2026.
+Held While Waiting: What LLM Agent Sessions Reserve on Serverless and Agent Runtimes
+
+
+ [5] Amazon Web Services. 2026. AWS Lambda pricing. https://aws.amazon.com/                    of California, Berkeley.
+     lambda/pricing/. Accessed 27 October 2026.                                           [29] Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng,
+ [6] Amazon Web Services. 2026. Boto3 documentation: Events. https://docs.aws.                 Cody Hao Yu, Joseph E. Gonzalez, Hao Zhang, and Ion Stoica. 2023. Efficient
+     amazon.com/boto3/latest/guide/events.html. Accessed 1 November 2026.                      Memory Management for Large Language Model Serving with PagedAttention.
+ [7] Amazon Web Services. 2026. Configure Lambda function memory. https://docs.                In SOSP. 611–626. doi:10.1145/3600006.3613165
+     aws.amazon.com/lambda/latest/dg/configuration-memory.html. AWS Lambda                [30] LangChain, Inc. 2026. LangGraph. https://github.com/langchain-ai/langgraph.
+     Developer Guide. Accessed 1 November 2026.                                                Version 0.6.11.
+ [8] Amazon Web Services. 2026. Direct code deployment for Python (AgentCore              [31] LangChain, Inc. 2026. langgraph-checkpoint: BaseCheckpointSaver.put
+     Runtime). https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/                  and InMemorySaver.put. https://github.com/langchain-ai/langgraph/tree/
+     runtime-get-started-code-deploy-python.html. Amazon Bedrock AgentCore                     checkpoint==2.1.2/libs/checkpoint/langgraph/checkpoint. Version 2.1.2 source,
+     Developer Guide. Accessed 27 October 2026.                                                libs/checkpoint/langgraph/checkpoint/base/__init__.py line 207 and
+ [9] Amazon Web Services. 2026. Lambda Managed Instances. https://docs.aws.                    memory/__init__.py lines 339–351, at tag checkpoint==2.1.2. Accessed 4
+     amazon.com/lambda/latest/dg/lambda-managed-instances.html. AWS Lambda                     November 2026.
+     Developer Guide. Accessed 27 October 2026.                                           [32] John D. C. Little. 1961. A Proof for the Queuing Formula: 𝐿 = 𝜆𝑊 . Operations
+[10] Amazon Web Services. 2026. Launching and managing Lambda MicroVMs.                        Research 9, 3 (1961), 383–387. doi:10.1287/opre.9.3.383
+     https://docs.aws.amazon.com/lambda/latest/dg/microvms-launching.html. AWS            [33] David H. Liu, Amit Levy, Shadi Noghabi, and Sebastian Burckhardt. 2023. Doing
+     Lambda Developer Guide. Accessed 27 October 2026.                                         More with Less: Orchestrating Serverless Applications without an Orchestrator.
+[11] Amazon Web Services. 2026.              Quotas for Amazon Bedrock Agent-                  In 20th USENIX Symposium on Networked Systems Design and Implementation
+     Core. https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-              (NSDI 23). System name: Unum. NOT ATC..
+     agentcore-limits.html. Amazon Bedrock AgentCore Developer Guide. Accessed            [34] Qichang Liu, Yue Cheng, Haiying Shen, Ao Wang, and Bharathan Balaji. 2025.
+     27 October 2026.                                                                          Concurrency-Informed Orchestration for Serverless Functions. In Proceedings of
+[12] Amazon Web Services. 2026. Scaling for Lambda web functions. https://docs.                the 30th ACM International Conference on Architectural Support for Programming
+     aws.amazon.com/lambda/latest/dg/web-functions-scaling.html. AWS Lambda                    Languages and Operating Systems, Volume 2 (ASPLOS ’25). doi:10.1145/3676641.
+     Developer Guide. Accessed 27 October 2026.                                                3716253
+[13] Amazon Web Services. 2026. Strands Agents SDK. https://github.com/strands-           [35] Microsoft. 2026. Azure AI Foundry Agent Service: limits, quotas and re-
+     agents/sdk-python. Version 1.55.0.                                                        gions. https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/limits-
+[14] Amazon       Web       Services.    2026.              Strands     Agents   SDK,          quotas-regions. Accessed 27 October 2026.
+     strands-py/src/strands/models/bedrock.py,                  BedrockModel.stream.      [36] Microsoft. 2026. Hosted agents in Azure AI Foundry Agent Service. https://learn.
+     https://github.com/strands-agents/sdk-python/blob/python/v1.55.0/strands-                 microsoft.com/en-us/azure/foundry/agents/concepts/hosted-agents. Accessed
+     py/src/strands/models/bedrock.py.         Source at tag python/v1.55.0, lines             27 October 2026.
+     1363–1421. Accessed 3 November 2026.                                                 [37] Microsoft. 2026.        Multiplex users across sessions in hosted agents.
+[15] Amazon Web Services. 2026. Understanding Lambda function scaling. https:                  https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/multiplex-
+     //docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html.             AWS           session-users. Accessed 27 October 2026.
+     Lambda Developer Guide. Accessed 27 October 2026.                                    [38] Edward Oakes, Leon Yang, Dennis Zhou, Kevin Houck, Tyler Harter, Andrea C.
+[16] Amazon Web Services. 2026. Use isolated sessions for agents (AgentCore                    Arpaci-Dusseau, and Remzi H. Arpaci-Dusseau. 2018. SOCK: Rapid Task Provi-
+     Runtime). https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/                  sioning with Serverless-Optimized Containers. In 2018 USENIX Annual Technical
+     runtime-sessions.html. Amazon Bedrock AgentCore Developer Guide. Accessed                 Conference (USENIX ATC 18).
+     27 October 2026. VERIFY page title.                                                  [39] Python Software Foundation. [n. d.]. time — Time access and conversions:
+[17] Lixiang Ao, George Porter, and Geoffrey M. Voelker. 2022. FaaSnap: FaaS Made              process_time() and thread_time(). https://docs.python.org/3/library/time.
+     Fast Using Snapshot-based VMs. In EuroSys. doi:10.1145/3492321.3524270                    html. Python 3 documentation. Accessed 3 November 2026.
+[18] Victor Barres, Honghua Dong, Soham Ray, Xujie Si, and Karthik Narasimhan.            [40] Amit Samanta and Tri Gia Nguyen. 2025. Illuminating the Hidden Challenges
+     2025. 𝜏 2 -Bench: Evaluating Conversational Agents in a Dual-Control Environ-             of Serverless LLM Systems. In Proceedings of the 11th International Workshop on
+     ment. arXiv:2506.07982 VERIFY author list against arXiv:2506.07982 before                 Serverless Computing (WoSC ’25). doi:10.1145/3774899.3775017 Co-located with
+     submission.                                                                               ACM/IFIP Middleware 2025.
+[19] BerriAI. 2026. LiteLLM: call every LLM API like the OpenAI format. https:            [41] Simon Shillaker and Peter Pietzuch. 2020. Faasm: Lightweight Isolation for Effi-
+     //github.com/BerriAI/litellm. Version 1.82.6.                                             cient Stateful Serverless Computing. In 2020 USENIX Annual Technical Conference
+[20] James Cadden, Thomas Unger, Yara Awad, Han Dong, Orran Krieger, and                       (USENIX ATC 20).
+     Jonathan Appavoo. 2020. SEUSS: Skip Redundant Paths to Make Serverless               [42] Vikram Sreekanti, Chenggang Wu, Xiayue Charles Lin, Johann Schleier-Smith,
+     Fast. In EuroSys. doi:10.1145/3342195.3392698                                             Joseph E. Gonzalez, Joseph M. Hellerstein, and Alexey Tumanov. 2020. Cloud-
+[21] Cloudflare. 2026. Workers limits. https://developers.cloudflare.com/workers/              burst: Stateful Functions-as-a-Service. Proceedings of the VLDB Endowment 13,
+     platform/limits/. Accessed 27 October 2026. VERIFY URL.                                   12 (2020), 2438–2452.
+[22] Dong Du, Tianyi Yu, Yubin Xia, Binyu Zang, Guanglu Yan, Chenggang Qin,               [43] Jovan Stojkovic, Tianyin Xu, Hubertus Franke, and Josep Torrellas. 2023. MXFaaS:
+     Qixuan Wu, and Haibo Chen. 2020. Catalyzer: Sub-millisecond Startup for                   Resource Sharing in Serverless Environments for Parallelism and Efficiency. In
+     Serverless Computing with Initialization-less Booting. In ASPLOS. doi:10.1145/            Proceedings of the 50th Annual International Symposium on Computer Architecture
+     3373376.3378512                                                                           (ISCA ’23). doi:10.1145/3579371.3589069
+[23] Muhammed Golec, Guneet Kaur Walia, Mohit Kumar, Felix Cuadrado, Sukh-                [44] Haoran Zhang, Adney Cardoza, Peter Baile Chen, Sebastian Angel, and Vincent
+     pal Singh Gill, and Steve Uhlig. 2025. Cold Start Latency in Serverless Computing:        Liu. 2020. Fault-tolerant and Transactional Stateful Serverless Workflows. In
+     A Systematic Review, Taxonomy, and Future Directions. Comput. Surveys 57, 3,              14th USENIX Symposium on Operating Systems Design and Implementation (OSDI
+     Article 65 (2025), 65:1–65:36 pages. doi:10.1145/3700875                                  20). System name: Beldi.
+[24] Google Cloud. 2026. Agent Platform pricing (Vertex AI Agent Engine / Agent           [45] Yinmin Zhong, Shengyu Liu, Junda Chen, Jianbo Hu, Yibo Zhu, Xuanzhe Liu,
+     Runtime). https://cloud.google.com/products/gemini-enterprise-agent-platform/             Xin Jin, and Hao Zhang. 2024. DistServe: Disaggregating Prefill and Decoding for
+     pricing. Accessed 27 October 2026.                                                        Goodput-optimized Large Language Model Serving. In 18th USENIX Symposium
+[25] Google Cloud. 2026. Maximum concurrent requests for services (Cloud Run).                 on Operating Systems Design and Implementation (OSDI 24).
+     https://cloud.google.com/run/docs/about-concurrency. Accessed 27 October
+     2026.
+[26] Joseph M. Hellerstein, Jose M. Faleiro, Joseph E. Gonzalez, Johann Schleier-
+     Smith, Vikram Sreekanti, Alexey Tumanov, and Chenggang Wu. 2019. Serverless
+     Computing: One Step Forward, Two Steps Back. In 9th Biennial Conference on
+     Innovative Data Systems Research (CIDR). https://www.cidrdb.org/cidr2019/
+     papers/p119-hellerstein-cidr19.pdf
+[27] Zhipeng Jia and Emmett Witchel. 2021. Boki: Stateful Serverless Computing
+     with Shared Logs. In SOSP. doi:10.1145/3477132.3483541
+[28] Eric Jonas, Johann Schleier-Smith, Vikram Sreekanti, Chia-Che Tsai, Anurag
+     Khandelwal, Qifan Pu, Vaishaal Shankar, Joao Carreira, Karl Krauth, Neeraja
+     Yadwadkar, Joseph E. Gonzalez, Raluca Ada Popa, Ion Stoica, and David A.
+     Patterson. 2019. Cloud Programming Simplified: A Berkeley View on Serverless
+     Computing. Technical Report UCB/EECS-2019-3. EECS Department, University
+

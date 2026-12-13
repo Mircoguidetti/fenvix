@@ -1,0 +1,295 @@
+URL: https://developers.cloudflare.com/sandbox/platform/pricing/
+Scaricata: 2026-12-13 19:19 UTC
+HTTP: 200 text/html 
+---
+Pricing (Sandbox SDK 0.x) · Cloudflare Sandboxes docs
+Skip to content
+Documentation Index
+Fetch the complete documentation index at: https://developers.cloudflare.com/sandbox/llms.txt
+Use this file to discover all available pages before exploring further.
+Docs
+Directory
+API
+SDKs
+Changelog
+Search
+Ctrl
+K
+Log in
+Dashboard
+Home
+/
+Sandboxes
+/
+…
+Sandbox SDK 0.x
+/
+Platform
+/
+Pricing
+Pricing
+Last updated
+Sep 30, 2026
+|
+Copy as Markdown
+|
+View as Markdown
+|
+Agent setup
+Overview
+Containers Pricing
+Related Pricing
+Note
+This page documents Sandbox SDK 0.x for existing applications. For new applications, refer to
+Sandboxes
+. To move an existing application to
+@cloudflare/sandbox
+1.0, refer to
+Migrate from Sandbox SDK 0.x
+.
+Sandbox SDK pricing is determined by the underlying
+Containers
+platform it's built on.
+Containers Pricing
+Refer to
+Containers pricing
+for complete details on:
+vCPU, memory, and disk usage rates
+Network egress pricing
+Instance types and their costs
+Related Pricing
+When using Sandbox, you'll also be billed for:
+Workers
+- Handles incoming requests to your sandbox
+Durable Objects
+- Powers each sandbox instance
+Workers Logs
+- Optional observability (if enabled)
+Previous
+Overview
+Next
+Limits
+Was this helpful?
+Yes
+No
+Edit page
+Report issue
+On this page
+Overview
+Containers Pricing
+Related Pricing
+Edit page
+Report issue
+Sandboxes
+/
+Overview
+Get started
+Run a Linux command
+Run JavaScript
+Build an AI code interpreter
+Build a coding agent runner
+Concepts
+Choose an environment
+Lifetime
+Security
+Run commands
+Overview
+Run Python code
+Run tests from a Git repository
+Stream command output
+Run background processes
+Follow a background process
+Run a server in the background
+Open a terminal
+Work with files
+Overview
+Move files
+Save and restore a workspace
+Beta
+Save a sandbox automatically
+Beta
+Back up a directory to R2
+Mount an R2 bucket
+Preview applications
+Preview a web application
+Preview on separate hostnames
+Credentials and network
+Overview
+Call an authenticated API
+Clone a private repository
+Manage sandboxes
+Overview
+List a user's sandboxes
+Run code when a sandbox stops
+Coding agents
+Overview
+Claude Code
+Codex
+OpenCode
+Pi
+Devin
+Cursor
+Claude Managed Agents
+OpenAI Agents API
+Gemini API managed agents
+Reference
+@cloudflare/sandbox
+Files
+S3Mount
+DirectoryBackup
+Sandbox SDK 0.x
+Overview
+Migrate to 1.0
+Overview
+Changes in 1.0
+Plan the move
+Move sandboxes side by side
+Replace the Sandbox class
+Change command calls
+Change file calls
+Move background processes
+Move preview URLs
+Move tunnels
+Move browser terminals
+Move outbound rules
+Move bucket mounts
+Move backups
+Move other 0.x features
+Replace the code interpreter
+API map
+Getting started
+Tutorials
+Overview
+Build an AI code executor
+Analyze data with AI
+Build an AI coding agent with OpenAI Agents SDK
+Build a code review bot
+Code interpreter with Workers AI
+Automated testing pipeline
+Data persistence with R2
+How-to guides
+Overview
+Execute commands
+Manage files
+Run background processes
+Watch filesystem changes
+Expose services
+Use code interpreter
+WebSocket connections
+Work with Git
+Stream output
+Browser terminals
+Deploy a Sandbox application
+Configure preview URLs on a custom domain
+Mount buckets
+Run Docker-in-Docker
+Backup and restore
+Handle outbound traffic
+Connect to Workers bindings
+API reference
+Overview
+Lifecycle
+Commands
+Files
+Code interpreter
+File watching
+Storage
+Backups
+Ports
+Sessions
+Tunnels
+Terminal
+Concepts
+Overview
+Architecture
+Sandbox lifecycle
+Container runtime
+Session management
+Preview URLs
+Terminal connections
+Security model
+Directory backups
+Configuration
+Overview
+Wrangler configuration
+Dockerfile reference
+Environment variables
+Sandbox options
+Transport modes
+Sandbox bridge
+Overview
+HTTP API reference
+Platform
+Overview
+Pricing
+Limits
+Agent resources
+Agent setup ↗︎
+Cloudflare Skills ↗︎
+Code Mode MCP Server ↗︎
+Domain-specific MCP Servers ↗︎
+MCP
+Sandboxes llms.txt ↗︎
+Sandboxes llms-full.txt ↗︎
+Cloudflare Docs llms.txt ↗︎
+Cloudflare Docs llms-full.txt ↗︎
+Getting started
+Plans
+Contact sales
+Partners
+Find a partner
+Startups
+Under attack?
+Domain name search
+Company
+About
+Careers
+Investors
+Press
+Press kit
+Global network
+Public interest
+Project Galileo
+Athenian Project
+Cloudflare for Campaigns
+Project Fairshot
+Impact/ESG
+Compliance
+Compliance resources
+Trust Hub
+Data Protection
+Responsible AI
+Transparency report
+Report abuse
+Resources
+App innovation report
+Cloudflare Radar
+Case studies
+Status
+Support
+Events
+Blog
+Developers
+Documentation
+Learning center
+Community
+Solutions
+SSE and SASE platform
+Cloudflare AI Cloud
+AI Security
+Frontend Development Platform
+Multi-Tenant Platform Development
+Web Security Platform
+Start Building
+Log In
+© 2026 Cloudflare, Inc.
+Privacy policy
+|
+Report security issues
+|
+Terms of use
+|
+Trademark
+|
+Your privacy choices
+Docs

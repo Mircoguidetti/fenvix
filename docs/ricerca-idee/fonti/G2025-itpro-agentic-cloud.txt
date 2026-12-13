@@ -1,0 +1,231 @@
+URL: https://www.itpro.com/cloud/cloud-computing/agentic-ai-is-spurring-a-fundamental-shift-in-cloud-infrastructure-consumption
+Scaricata: 2026-12-13 19:17 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Agentic AI is spurring a ‘fundamental shift’ in cloud infrastructure consumption | IT Pro
+IT Pro
+US Edition
+US
+Australia
+UK
+×
+Search
+NEWSLETTER
+Business
+Cloud
+Hardware
+Infrastructure
+Security
+Content hubs
+Advertise
+More
+More
+About
+About
+View all More
+About us
+Advertise with us
+Contact us
+Newsletters
+Policies
+Policies
+View all More
+Terms of Service
+Privacy policy
+Cookie policy
+Copyright Preferences
+Additional Resources
+Additional Resources
+View all More
+AI
+Zero Trust
+Software
+Technology
+Resources
+Webinars
+Brand Highlights
+Product Offerings
+Case Studies
+Get the ITPro daily newsletter
+Sign up today and you will receive a free copy of our Future Focus 2026 report - the leading resource for IT decision-maker insight on priorities and investment areas in AI, security and more.
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+You are now subscribed
+Your newsletter sign-up was successful
+An account already exists for this email address, please log in.
+Trending
+Subscribe to the ITPro newsletter
+AI in business
+Reviews and how tos
+The ITPro Podcast
+Laying the foundations for tomorrow's AI today
+Home
+IT Infrastructure
+Cloud Computing
+Agentic AI is spurring a ‘fundamental shift’ in cloud infrastructure consumption
+Surging inference demands mean enterprises are flocking to AI-optimized infrastructure to keep pace
+By
+Ross Kelly
+Published
+17 August 2026
+In
+News
+4 min read
+When you purchase through links on our site, we may earn an affiliate commission.
+Here’s how it works
+.
+(Image credit: Getty Images)
+Share
+Copy link
+Facebook
+X
+Linkedin
+Bluesky
+Newsletter
+Share this article
+Join the conversation
+Follow us
+Add us as a preferred source on Google
+Newsletter
+Subscribe to our newsletter
+New figures from Gartner point to a surge in AI-optimized infrastructure spending over the next year. A senior analyst at the firm told
+ITPro
+it underlines how it is driving a “fundamental shift” in cloud consumption and design.
+Recent analysis from the firm found spending on this front is projected to grow 96% across 2026, reaching a total of $42 billion as enterprises look to overhaul infrastructure with the specific aim of dealing with cumbersome AI workloads.
+Hardeep Singh, senior principal research analyst at Gartner, told
+ITPro
+the consultancy expects this trend to continue as adoption rates rise. Indeed, Gartner projects the market to “sustain high growth” and reach $66 billion in spending.
+“There is a fundamental shift in how cloud infrastructure is being designed and consumed,” Singh told
+ITPro
+. “We are transforming from traditional general purpose cloud computing towards purpose-built AI infrastructure designed specifically for
+large language models (LLMs)
+and agentic workloads”.
+Latest Videos From
+IT Pro
+Watch full video here:
+A key factor behind the optimized infrastructure push lies in the changing shape of AI use, Singh noted. The technology is maturing and operationalization of AI, particularly agentic AI, is “accelerating inference demand” across the board.
+Agentic AI has a far larger token consumption rate compared to traditional chatbot-based AI interactions, which in turn increases inference demand.
+Research from Signal65
+, for example, found agentic workloads consume “orders of magnitude more tokens”, with consumption rates anywhere between four to 15-times more.
+Get the ITPro daily newsletter
+Sign up today and you will receive a free copy of our Future Focus 2026 report - the leading resource for IT decision-maker insight on priorities and investment areas in AI, security and more.
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+“You see [with] agentic AI it has a variable consumption,” Singh told
+ITPro
+. “It would be one prompt triggering autonomous model calls, and that would lead to a huge amount of compute consumption.”
+Gartner projects that inference demands will surge over the next year on the back of increased agentic AI adoption. Indeed, the consultancy noted that spending on this front will reach $23.3 billion, surpassing the $19 billion spent on AI inference.
+The fact that inference spending will exceed training for the first time is noteworthy, Singh told
+ITPro
+. Many enterprises are still in the early stages of agentic AI adoption though. As projects mature, this is certainly expected to drive inference demands even further.
+Gartner ranks AI use based on a level system, with basic chatbots at the first level, and fully autonomous at level five, the highest rating. Most businesses aren’t even close to that level, he said.
+“It will still take some time to go and reach the autonomous side,” Singh told
+ITPro
+.
+“We are still in that L1, L2, L3 kind of scenario where experimentations are happening, trying to understand which use cases fit in which scenario, and then how the agents [are] going to solve the complex business problems.”
+Given the current state of agentic adoption and projected advances on this front, AI-optimized infrastructure will be even critical for meeting demand.
+Gartner figures show that 55% of spending on this front will directly support inference. This is set to reach 59% by 2027.
+Changing priorities
+According to Gartner, the growing volume of inference workloads will ultimately “reshape cloud investment priorities”. Singh noted that this can already be observed in cloud strategies across a range of industries.
+Research from IDC
+in late 2025 predicted a sharpened focus on hybrid and even private cloud models due to a combination of factors, most notably “more predictable cost models”.
+Singh told
+ITPro
+he expects this focus to continue as agentic adoption accelerates, particularly with the rise of multi-agent frameworks in which they rely on several separate underlying AI models.
+“The important thing will be how enterprises want to use multi-agents backed by multiple models, so multimodality and multi-models,” he said.
+“Both these things are important in the context where some of the data workloads [are] moving to the cloud, training the large language model, then deploying on the edge on prem to get the inference and real-time monitoring.”
+“
+Hybrid and multi-cloud
+will be more picked up in these scenarios, because some enterprises know that it is difficult to train the model on-prem because of the amount of capacity it needs.”
+FOLLOW US ON SOCIAL MEDIA
+Follow ITPro on Google News
+and
+add us as a preferred source
+to keep tabs on all our latest news, analysis, views, and reviews.
+You can also
+follow ITPro on LinkedIn
+,
+X
+,
+Facebook
+, and
+BlueSky
+.
+TOPICS
+Gartner
+CATEGORIES
+Agentic AI
+Artificial Intelligence
+Ross Kelly
+Social Links Navigation
+News and Analysis Editor
+Ross Kelly is ITPro's News & Analysis Editor, responsible for leading the brand's news output and in-depth reporting on the latest stories from across the business technology landscape. Ross was previously a Staff Writer, during which time he developed a keen interest in cyber security, business leadership, and emerging technologies.
+He graduated from Edinburgh Napier University in 2016 with a BA (Hons) in Journalism, and joined ITPro in 2022 after four years working in technology conference research.
+For news pitches, you can contact Ross at ross.kelly@futurenet.com, or on
+Twitter
+and
+LinkedIn
+.
+Latest
+‘You can be sure that criminals and hostile states are looking for the exact same gaps’: Cyber experts sound alarm after immigration system flaws expose passport info on royals, ex-PMs
+News
+Researcher reveals immigration system flaws at a recent security conference
+Self-driving, self-healing, self-protecting: This is HPE’s vision for the future of networks
+Insight
+Networking EVP Rami Malik tells ITPro what an agent-powered network looks like, how it can benefit networking professionals, and why interoperability is still part of his game plan
+You might also like
+IBM & AWS are teaming up to create a new transformation unit – here’s what enterprises can expect
+News
+Systems modernization, AI integration support, and post-quantum readiness are all on the table for IATG customers
+'The technology is advancing quickly, but many of the management structures surrounding it haven't changed': Gartner says 35% of firms are still 'locked in the pilot phase' with AI – here are three tips for IT leaders to drive success
+News
+Gartner outlines three ways IT leaders can scale agentic AI – but they'll have to be ready to change how they work
+IT leaders are bracing for an inevitable agentic AI security incident
+News
+CIOs are growing increasingly concerned about agent security
+Nvidia, OpenAI, and Microsoft team up on agent interoperability consortium
+News
+The Interoperable Context working group calls for specific types of "context" data to be interoperable in the future
+AI infrastructure spending to top $2 trillion next year
+News
+Rising memory prices and inference demand will push AI server costs up
+Gartner says CIOs must apply the brakes on AI to balance value and risk
+News
+Careless AI consumption is having the biggest drag on AI momentum, according to Gartner analysts
+‘This is a massive change’: PagerDuty wants to supercharge incident response with a new SRE agent and command center
+News
+The new Paige agent from PagerDuty will act as a digital assistant for teams battling incidents
+Former GitHub CEO Thomas Dohmke’s startup just unveiled a GitHub alternative – and AI agents are front and center
+News
+The new platform from Entire offers the staple features found in GitHub, but with an agentic AI twist
+View More ▸
+IT Pro is part of Future US Inc, an international media group and leading digital publisher.
+Visit our corporate site
+.
+Add as a preferred source on Google
+Connect With Us
+RSS
+Contact Future's experts
+About us
+Contact us
+Terms and conditions
+Privacy policy
+Web notifications
+Cookies policy
+Newsletters
+Careers
+Contact Future's B2B experts
+©
+Future US, Inc. Full 7th Floor, 130 West 42nd Street,
+New York,
+NY 10036.

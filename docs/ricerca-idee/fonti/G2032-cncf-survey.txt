@@ -1,0 +1,308 @@
+URL: https://www.cncf.io/announcements/2026/01/20/kubernetes-established-as-the-de-facto-operating-system-for-ai-as-production-use-hits-82-in-2025-cncf-annual-cloud-native-survey/
+Scaricata: 2026-12-13 19:17 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Kubernetes Established as the De Facto ‘Operating System’ for AI as Production Use Hits 82% in 2025 CNCF Annual Cloud Native Survey | CNCF
+Skip to content
+Accessibility
+help
+KubeCon + CloudNativeCon Europe 2027 · 15-18 March · Barcelona ·
+REGISTER NOW
+About
+Discover CNCF
+Membership Hub – For Current Members
+Learn about all the benefits of being a CNCF Member
+Technical Oversight Committee
+The TOC defines CNCF’s technical vision and provides experienced technical leadership to the cloud native community
+Governing Board
+The GB is responsible for marketing, business oversight, and budget decisions for CNCF
+End User Technical Advisory Board
+The End User TAB serves as the voice of the end users in CNCF community decisions
+Ambassadors
+Meet our Ambassadors—experienced practitioners passionate about helping others learn about cloud native technologies
+Additional Info
+Who We Are
+Member Listing
+Code of Conduct
+Policies
+Staff
+FAQ
+Contact Us
+Featured Reads
+Annual Report
+CNCF Annual Report 2025
+February 24, 2026
+Conference Transparency Report
+Observability Summit EU 2026
+December 5, 2026
+Barcelona, Spain
+Next Event
+KubeCon + CloudNativeCon Europe 2027
+March 15-18, 2027
+Projects
+CNCF Projects
+Graduated
+Projects considered stable, widely adopted, and production ready, attracting thousands of contributors
+Incubating
+Projects used successfully in production by a small number users with a healthy pool of contributors
+Sandbox
+Experimental projects not yet widely tested in production on the bleeding edge of technology
+Archived
+Projects that have reached the end of their lifecycle and have become inactive
+Project Metrics
+View metrics of CNCF projects moving through maturity levels
+Get Involved
+Contribute
+Join the 150K+ folx in #TeamCloudNative who’ve contributed their expertise to CNCF hosted projects
+Services for CNCF Projects
+CNCF services for our open source projects – from marketing to legal services
+Cloud Native Landscape
+A comprehensive categorical overview of projects and product offerings in the cloud native space
+Project Journey Reports
+Showing how CNCF has impacted the progress and growth of various graduated projects
+Project Tools
+Quick links to tools and resources for your CNCF project
+Latest Project Journey Reports
+Project Journey Report
+Cilium Project Journey Report – Japanese translation
+November 11, 2024
+Project Journey Report
+Cilium Project Journey Report
+November 11, 2024
+Project Journey Report
+etcd Project Journey Report
+September 25, 2024
+Training
+Become an expert
+Training Overview
+Find your path to cloud native success with training and certificates from the pioneer of cloud-native technology
+Certifications
+Get certified by the only authoritative source for cloud-native certification accepted by industry
+Courses
+Learn the basics of cloud native or train for a certification with training courses built in collaboration with the Linux Foundation
+Kubestronaut Program
+Uplevel your Kubernetes skills
+Additional Resources
+Kubernetes Training Partners
+Find a qualified KCNTP to prepare for your next certification
+Certified Kubernetes
+Software conformance ensures your versions of CNCF projects support the required APIs
+Cloud Native Network Function Certification (Beta)
+CNF Certification ensures applications demonstrate cloud native best practices
+Kubernetes Certified Service Provider
+KCSPs have deep experience helping enterprises successfully adopt cloud native technologies
+Recommended Links
+Save $10K on Cloud Native
+Enroll your company as a CNCF End User and save more than $10K in training and conference costs
+Become an End User
+Community
+Take Part
+End User Community
+Join our vendor-neutral community using cloud native technologies to build products and services
+Events
+Meet #TeamCloudNative and CNCF staff at events around the world
+Case Studies
+Read real-world case studies about the impact cloud native projects are having on organizations around the world
+Humans of Cloud Native
+Read stories of amazing individuals and their contributions
+The Cloud Native Heroes Challenge
+Be a cloud native hero! Help us defeat patent trolls to earn swag and prizes
+Community Content
+Online Programs
+Watch our free online programs for the latest insights into cloud native technologies and projects
+Community Groups
+Join #TeamCloudNative at events and meetups near you
+Phippy & Friends
+Phippy explains core cloud native concepts in simple terms through stories perfect for all ages
+Cloud Native Glossary
+Explore cloud native concepts in clear and simple language – no technical knowledge required!
+Additional Resources
+Job Board
+Slack
+Mailing Lists
+Store
+Calendar
+Blog &
+News
+All the news
+Blog
+Catch up on the latest happenings and technical insights from #TeamCloudNative
+Announcements
+Media releases and official CNCF announcements
+News
+CNCF projects and #TeamCloudNative in the media
+Reports
+Read transparent, in-depth reports on our organization, events, and projects
+Media Resources
+Brand Guidelines
+Project Logos
+Videos
+Pictures
+Latest Blog Posts
+Member Post
+How to trace multi-stage AI agent workflows with OpenTelemetry
+December 11, 2026
+More than fake nodes: Who uses KWOK and how
+December 10, 2026
+Member Post
+Federated anchors: Simplifying Linkerd multicluster trust and certificate rotation
+December 10, 2026
+Join
+Search
+CNCF
+Announcements
+Kubernetes Established as the De Facto ‘Operating System’ for AI as Production Use Hits 82% in 2025 CNCF Annual Cloud Native Survey
+New CNCF Annual Cloud Native Survey reveals near-universal adoption of Kubernetes
+Key highlights:
+The CNCF Annual Cloud Native Survey reveals that Kubernetes has solidified its role as the de facto ‘operating system’ for AI, with 82% of container users now running it in production environments.
+It confirms that Kubernetes is no longer an emerging technology but the established, reliable foundation for modern enterprise infrastructure, enabling companies to confidently scale and operationalize critical AI workloads.
+Enterprises and organizations, AI/ML and development teams, platform engineers, and the broader CNCF community benefit from the established, standardized platform Kubernetes provides for scaling modern and AI workloads.
+The full survey results are now available on the CNCF website, and an upcoming webinar will provide further details.
+The CNCF survey highlights the adoption of cloud native technologies like Kubernetes and AI infrastructure, emphasizing modern scalable systems.
+SAN FRANCISCO, CA, January 20, 2026
+—
+The Cloud Native Computing Foundation
+® (CNCF®), which builds sustainable ecosystems for cloud native software, today released its
+Annual Cloud Native Survey
+results, revealing that Kubernetes has solidified its role as the ‘operating system’ for AI, with 82% of container users now running Kubernetes in production. The findings illustrate how Kubernetes has become the common denominator for cloud native scale, stability, and innovation, especially as organizations bring AI workloads into production environments.
+Kubernetes has evolved beyond orchestration to become the backbone of enterprise infrastructure. Its role in scaling AI workloads demonstrates how integral it has become to modern production environments. Cloud native technologies are core to production environments, especially as companies look to operationalize AI.
+“Over the past decade, Kubernetes has become the foundation of modern infrastructure,” said Jonathan Bryce, executive director of CNCF. “Now, as AI and cloud native converge, we’re entering a new chapter. Kubernetes isn’t just scaling applications; it’s becoming the platform for intelligent systems. This community has the expertise to shape how AI runs at scale, and we have a massive opportunity to build something open, powerful, and impactful for the next ten years.”
+Infrastructure Maturity is Near-Universal
+98% of surveyed organizations reported that they have adopted cloud native techniques, demonstrating how the technology has clearly moved beyond the “early adopter” phase and is establishing itself as the enterprise standard for deploying and managing modern applications at scale. This shift reflects increased confidence in Kubernetes and related tools, with most organizations now treating cloud native approaches as foundational rather than experimental.
+Production Kubernetes usage has surged
+: 82% of container users now run Kubernetes in production, up from 66% in 2023.
+Cloud native practices are the norm
+: 59% of organizations report that “much” or “nearly all” of their development and deployment is now cloud native.
+New adoption is slowing
+: 10% of organizations are in early stages or not using cloud native at all.
+Kubernetes as the AI Platform
+The survey highlights a major convergence between AI and cloud native infrastructure, positioning Kubernetes as the preferred platform for running inference workloads at scale.
+Kubernetes adoption for AI inference
+: 66% of organizations hosting generative AI models use Kubernetes to manage some or all of their inference workloads.
+AI deployment frequency remains cautious
+: While infrastructure is ready, only 7% of organizations deploy models daily; 47% deploy occasionally.
+Most organizations are still AI consumers
+: 44% report they do not yet run AI/ML workloads on Kubernetes, underscoring the early stage of AI production maturity.
+GitOps and Platform Engineering Define ‘Innovators’
+The survey identifies a clear link between operational maturity and the use of standardized platforms, as teams increasingly adopt GitOps workflows and internal developer platforms to manage scale and complexity.
+GitOps is a hallmark of maturity
+: 58% of “cloud native innovators” use GitOps principles extensively, compared to only 23% of “adopters.”
+Developer platforms are accelerating
+: The Backstage project (Internal Developer Portals) ranks as the #5 CNCF project by velocity.
+Observability is the Second Most Active Frontier
+OpenTelemetry has emerged as a dominant force in the ecosystem, reflecting how observability is evolving from a siloed tooling decision into a strategic pillar of cloud native operations.
+OpenTelemetry leads project velocity
+: It is now the second-highest-velocity CNCF project, with more than 24,000 contributors and widespread community support.
+Profiling adoption signals new priorities
+: Nearly 20% of respondents now report using profiling as part of their observability stack.
+Cultural Challenges Have Overtaken Technical Complexity
+For the first time, the primary challenge to cloud native adoption is not technical—it’s organizational. As more teams standardize on cloud native tools, the biggest obstacles have shifted from tool complexity and training to internal communication, team dynamics, and leadership alignment.
+Culture outpaces technical hurdles
+: “Cultural changes with the development team” is now the top challenge, cited by 47% of respondents.
+Traditional blockers take a back seat
+: In 2025, respondents ranked lack of training (36%), security (36%), and complexity (34%) lower than in previous years.
+What’s Next for Cloud Native
+As Kubernetes becomes the platform of choice for AI workloads and organizations scale their deployments, the next wave of innovation will hinge on resolving cultural adoption barriers, investing in platform engineering, and evolving security and observability standards.
+“Enterprises are aligning around Kubernetes because it has proven to be the most effective and reliable platform for deploying modern, production-grade systems at scale—including AI—and because of the ecosystem and community that support it,” said Hilary Carter, senior vice president of research at Linux Foundation Research. “This year’s data shows that the next phase of cloud native evolution will be as much about people and platforms as it is about the tech itself. Organizations that invest in both will have a clear advantage.”
+For more details, you can read the full survey results
+here
+. You can also join the upcoming webinar,
+Cloud Native Live: The CNCF Annual Cloud Native Survey — Infrastructure of AI’s Future
+,
+on February 3, 2026, to hear Carter and a special guest analyst discuss the results of the survey and what that means for the future of the cloud native ecosystem.
+About Cloud Native Computing Foundation
+Cloud native computing empowers organizations to build and run scalable applications with an open source software stack in public, private, and hybrid clouds. The Cloud Native Computing Foundation (CNCF) hosts critical components of the global technology infrastructure, including Kubernetes, Prometheus, and Envoy. CNCF brings together the industry’s top developers, end users, and vendors and runs the largest open source developer conferences in the world. Supported by nearly 800 members, including the world’s largest cloud computing and software companies, as well as over 200 innovative startups, CNCF is part of the nonprofit Linux Foundation. For more information, please visit
+www.cncf.io
+.
+About the Linux Foundation
+The Linux Foundation is the world’s leading home for collaboration on open source software, hardware, standards, and data. Linux Foundation projects are curtailed to the world’s infrastructure including Linux, Kubernetes, Node.js, ONAP, OpenChain, OpenSSF, PyTorch, RISC-V, SPDX, Zephyr, and more. The Linux Foundation focuses on leveraging best practices and addressing the needs of contributors, users, and solution providers to create sustainable models for open collaboration. For more information, please visit us at linuxfoundation.org. The Linux Foundation has registered trademarks and uses trademarks.
+For a list of trademarks of the Linux Foundation, please see its trademark usage page:
+https://www.linuxfoundation.org/legal/trademark-usage
+. Linux is a registered trademark of Linus Torvalds.
+Media Contact
+Kaitlin Thornhill
+The Linux Foundation
+pr@cncf.io
+Share
+The latest from our blog
+How to trace multi-stage AI agent workflows with OpenTelemetry
+December 11, 2026
+More than fake nodes: Who uses KWOK and how
+December 10, 2026
+Federated anchors: Simplifying Linkerd multicluster trust and certificate rotation
+December 10, 2026
+Subscribe
+for updates, event info, webinars, and the latest community news
+By submitting this form, I consent to receive marketing emails from the LF and its projects regarding their events, training, research, developments, and related announcements. I understand that I can unsubscribe at any time using the links in the footers of the emails I receive.
+Privacy Policy
+.
+About Us
+Membership Hub – For Current Members
+Technical Oversight Committee
+Governing Board
+End User TAB
+Ambassadors
+Who We Are
+Member Listing
+Code of Conduct
+Policies
+Staff
+FAQ
+Contact Us
+Projects
+Contribute
+Services for CNCF Projects
+Cloud Native Landscape
+Project Journey Reports
+Project Tools
+Graduated
+Incubating
+Sandbox
+Archive
+Project Metrics
+Training
+Training Overview
+Certifications
+Courses
+Kubestronaut Program
+KCNTP
+Certified Kubernetes
+CNF
+KCSP
+Community
+End User Community
+Events We’ll Be At
+Case Studies
+Humans of Cloud Native
+The Cloud Native Heroes Challenge
+Online Programs
+Community Groups
+Phippy & Friends
+Cloud Native Glossary
+Job Board
+Slack
+Mailing Lists
+Store
+Calendar
+Blog & News
+Blog
+Announcements
+News
+Reports
+Brand Guidelines
+Project Logos
+Videos
+Pictures
+Join Now
+All
+CNCF Sites
+Copyright © 2026 The Linux Foundation®. All rights reserved. The Linux Foundation has registered trademarks and uses trademarks. For a list of trademarks of The Linux Foundation, please see our
+Trademark Usage
+page. Linux is a registered trademark of Linus Torvalds.
+Privacy Policy
+and
+Terms of Use
+.
+Cookie Settings
+Accessibility Statement
+Submit an issue with this page

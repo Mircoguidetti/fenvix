@@ -1,0 +1,461 @@
+URL: https://aws.amazon.com/marketplace/pp/prodview-xqekqy2ylmwyo
+Scaricata: 2026-12-13 19:17 UTC
+HTTP: 200 text/html;charset=UTF-8 
+---
+Zesty Kubernetes Optimization Platform | AWS Marketplace
+Agent Mode
+English
+Sign in
+or
+Create a new account
+About
+Categories
+Delivery Methods
+Solutions
+Resources
+Become a Channel Partner
+Sell in AWS Marketplace
+Amazon Web Services Home
+Help
+AWS Marketplace
+...
+Cloud Financial Management
+Software as a Service (SaaS)
+Zesty Kubernetes Optimization Platform
+AWS Marketplace
+Cloud Financial Management
+Software as a Service (SaaS)
+Zesty Kubernetes Optimization Platform
+Zesty Kubernetes Optimization Platform
+Info
+Sold by:
+Zesty
+Deployed on AWS
+Free Trial
+AWS Free Tier
+Zesty Kubernetes Optimization Platform combines vertical rightsizing, horizontal scaling, storage, and commitment optimization to increase cluster efficiency.
+4.8
+(79)
+View purchase options
+Try for free
+Request demo
+Overview
+Features
+Pricing
+Compliance -
+new
+Legal
+Usage
+Resources
+Support
+Similar products
+Reviews
+Overview
+Try agent mode
+Create proposal
+Ask question
+Product video
+Kubernetes environment are getting more complex as clusters multiply, workloads need keeps changing, and AI brings less predictable demand. The result is underutilized clusters, rising infrastructure costs, performance instability, and constant manual tuning.
+Zesty Autonomous Kubernetes Optimization Platform addresses these inefficiencies by continuously optimizing resources across compute, GPU, storage, and cloud commitments in real time.
+Multi-dimensional autoscaling simultaneously optimize horizontal and vertical autoscaling to ensure peak performance while eliminating resource stranding.
+Adaptive pod placement groups pods on fewer nodes to reduce fragmentation and improve node utilization, without risking stability.
+Automated Fractional GPUs adjusts memory allocation and workload placement in real time as demand changes, enabling more workloads to share each GPU within your performance policies and guardrails.
+Persistent Volume autoscaling rightsizes storage up or down based on real-time cluster demand to reduce overprovisioning while keeping applications available.
+FastScaler accelerates application boot time by up to 5x with FastScaler technology, to maintain stability during unpredictable traffic spikes.
+Cloud commitment optimization adapts to actual usage with a dynamic blend of micro-commitments for compute and databases, ensuring high coverage while minimizing lock-in risk.
+Highlights
+Cut infrastructure costs by continuously matching capacity to workload demand.
+Protect Performance. Monitor and remediate CPU throttling and OOM pressure before they impact performance.
+Automate the work and keep control. Free engineers from constant monitoring, rightsizing, and resource tuning. Let automation continuously optimize within your guardrails.
+Details
+Sold by
+Zesty
+Categories
+Cloud Financial Management
+Cloud Operations
+Delivery method
+Software as a Service (SaaS)
+Deployed on AWS
+Yes
+Features and programs
+Financing for AWS Marketplace purchases
+AWS Marketplace now accepts line of credit payments through the PNC Vendor Finance program. This program is available to select AWS customers in the US, excluding NV, NC, ND, TN, & VT.
+View financing details
+Pricing
+Free trial
+Try for free
+Try this product free according to the free trial terms set by the vendor.
+Zesty Kubernetes Optimization Platform
+Info
+View purchase options
+Pricing is based on the duration and terms of your contract with the vendor, and additional usage. You pay upfront or in installments according to your contract terms with the vendor. This entitles you to a specified quantity of use for the contract duration. Usage-based pricing is in effect for overages or additional usage not covered in the contract. These charges are applied on top of the contract price. If you choose not to renew or replace your contract before the contract end date, access to your entitlements will expire.
+Additional AWS infrastructure costs may apply. Use the
+AWS Pricing Calculator
+to estimate your infrastructure costs.
+1-month contract
+12-month contract
+- save up to 17%
+24-month contract
+- save up to 17%
+1-month contract
+(1)
+Info
+Dimension
+Cost/month
+Overage cost
+Zesty Platform
+$5,000.00
+$1.00
+/unit
+AI Insights
+Info
+Dimensions summary
+Zesty Platform bills through a single contract dimension measured in units. You buy the platform as one offering rather than picking among separate tiers or instance sizes. Pricing ties to actual usage and the infrastructure savings the platform delivers, so your cost scales with the value realized rather than a fixed seat or capacity count. Onboarding connects your cloud account with read-only access, and coverage adjusts automatically as your usage changes. You can request a savings projection before committing, and longer contract terms are available.
+Top-of-mind questions for buyers
+What counts as one unit for billing on the Zesty Platform?
+Pricing ties to the infrastructure savings the platform delivers, not fixed seats or capacity. Your bill reflects a percentage of the cost reductions realized on your linked cloud account. Units track this success-based measure, so charges rise or fall with the value produced.
+What happens to my cost when my cloud usage drops?
+Coverage adjusts automatically as usage changes. Commitment plans expire without renewal when usage drops, and new plans are purchased when it grows. Because billing is success-based, your charges follow the savings realized. When savings decline, the amount billed declines with them.
+Do I need to install an agent or change my applications to use the platform?
+Commitment management requires no agent and does not access your instances. You link your cloud account to the Zesty dashboard with read-only permissions. Resource optimization uses a lightweight Helm chart. No application code changes are required, and only metadata and usage metrics are collected.
+zesty.co
++2
+Helpful?
+Vendor refund policy
+No Refund Policy
+How can we make this page better?
+Tell us how we can improve this page, or report an issue with this product.
+Give us feedback
+Report a problem with this product or seller
+Compliance
+Compliance information
+Review this vendor's certifications, security documents, and policies before you buy. You can find them on the vendor's trust center, where it publishes its security and compliance information.
+View Trust Center
+Legal
+Vendor terms and conditions
+Upon subscribing to this product, you must acknowledge and agree to the terms and conditions outlined in the vendor's
+End User License Agreement (EULA)
+.
+Content disclaimer
+Vendors are responsible for their product descriptions and other product content. AWS does not warrant that vendors' product descriptions or other product content are accurate, complete, reliable, current, or error-free.
+Usage information
+Info
+Request demo
+Delivery details
+Software as a Service (SaaS)
+SaaS delivers cloud-based software applications directly to customers over the internet. You can access these applications through a subscription model. You will pay recurring monthly usage fees through your AWS bill, while AWS handles deployment and infrastructure management, ensuring scalability, reliability, and seamless integration with other AWS services.
+Resources
+Vendor resources
+Links
+Videos
+Zesty Technical Documentation
+Zesty Kubernetes Academy
+Zesty K8s Optimization Platform - Solution Brief
+Support
+Vendor support
+Email address:
+info@zesty.co
+https://zesty.co/contact-us/?support
+Ticket Milestones and support:
+Severity: Low
+Target Response: Up to 2 business hours
+Support:  A minor incident with no direct impact on usability or effectiveness that may include non-critical feature malfunctions, UI issues or low priority user issues. This will also apply to general inquiries.
+Severity: Medium
+Target Response: Up to 1 business hour
+Example: A moderate incident which may include minor service disruptions. Typically impacts non-critical functionalities or data visibility, or applies to a small number of users only
+Severity: High
+Target Response: Up to 15 minutes
+Support: A major incident which significantly impacts customer business operations. This includes partial system disruptions that impact the customers production systems. Will also apply to incidents impacting 5-10% of the Zesty customer base.
+Severity: Critical
+Target Response: Up to 15 minutes
+Examples: A critical incident with major impact to the customer. Includes issues such as complete system outages, customer production data loss, major security breaches or critical infrastructure failures. Will also apply to incidents impacting 10% or more of the Zesty customer base.
+AWS infrastructure support
+AWS Support is a one-on-one, fast-response support channel that is staffed 24x7x365 with experienced and technical support engineers. The service helps customers of all sizes and technical abilities to successfully utilize the products and features provided by Amazon Web Services.
+Get support
+Similar products
+PV Autoscaling
+By
+Zesty
+EBS Auto Scaler that proactively shrinks and expands EBS volumes according to realtime application needs
+View product
+Commitment Optimization
+By
+Zesty
+Zesty Commitment Manager automates AWS commitment management for compute and databases. Instead of locking you into large, long-term commitments, it continuously buys small Savings Plans and Reserved Instances that grow and shrink with your actual usage. You get high coverage and savings, less lock-in risk, and no manual planning. You pay only a share of what Zesty saves you.
+View product
+Pepperdata Automated Resource Optimization for Kubernetes and Amazon EMR
+By
+Pepperdata, Inc.
+Pepperdata Capacity Optimizer is enterprise software that automatically increases utilization by up to 80%, improving performance and delivering 30% average cost savings on Amazon EMR. Pepperdata Capacity Optimizer eliminates the need for manual tuning by optimizing compute and memory in real time with no application code changes. Pepperdata Capacity Optimizer pays for itself, immediately decreasing instance hours/waste, and freeing developers from manual tuning to focus on revenue-generating innovation.
+View product
+ScaleOps - Autonomous Kubernetes Optimization Platform
+By
+ScaleOps
+Autonomous Kubernetes optimization that reduces cloud compute costs by up to 80% through real-time pod rightsizing and node optimization - with zero disruption.
+View product
+Customer reviews
+Leave a review
+Ratings and reviews
+Info
+4.8
+79 ratings
+5 star
+4 star
+3 star
+2 star
+1 star
+91%
+9%
+0%
+0%
+0%
+0 AWS reviews
+|
+79 external reviews
+External reviews are from
+G2
+.
+Marketing and Advertising
+Awesome
+Reviewed on
+Aug 02, 2024
+Review provided by G2
+What do you like best about the product?
+Very easy to use, almost no time / effort and big cost saving
+What do you dislike about the product?
+Renewal method, could be simpler, maybe limited by AWS Marketplace
+What problems is the product solving and how is that benefiting you?
+Cost saving in AWS without having to deal with long period contract term for reserved instances
+Jorge  M.
+Zesty allows us to improve our instance coverage and save costs.
+Reviewed on
+Jul 03, 2024
+Review provided by G2
+What do you like best about the product?
+The Zesty setup was quick, and on the dashboard, we can see the savings provided as well as the resources that are over-provisioned. Zesty handles contracting the CRIs to achieve 99% instance coverage, while we manage the SRIs. With their help, we have been able to reduce our AWS Compute Cost monthly bill by an additional 40%.
+What do you dislike about the product?
+Initially, the communication was not very smooth, but after we had an online meeting, they were able to resolve all our questions, and we were assigned Spanish-speaking staff, which improved communication.
+What problems is the product solving and how is that benefiting you?
+It allows us to see the compute cost and reduce it by an additional 40% on top of the SRIs we already had contracted.
+Angel L.
+Easy savings for AWS
+Reviewed on
+Jun 26, 2024
+Review provided by G2
+What do you like best about the product?
+The integration and implementation was very easy and we had full support all the way. The platform is very easy to use. The new features seem very helpful as well and I can't wait to test them.
+What do you dislike about the product?
+I don't have any complaints about Zesty since we started working with them.
+What problems is the product solving and how is that benefiting you?
+We are a growing company and the costs in AWS are increasing exponentially. Zesty is helping us to save as much money as we can in EC2 AWS.
+Angel R.
+Zesty helped us manage the entire instance reservation process allowing us to focus on other areas
+Reviewed on
+Jun 08, 2024
+Review provided by G2
+What do you like best about the product?
+The automation and peace of mind of delegating that responsibility for reservations to Zesty is fabulous, we were able to greatly optimize our reservation spending. In less than a year we managed to reduce the monthly cost by 3000 USD on average, having recurring meetings with Zesty helps us understand the status and evolution of the reservations as well as define new workloads and start with additional reservations from day zero.
+What do you dislike about the product?
+I have not experienced any issues with the use of Zesty or support of their other equipment
+What problems is the product solving and how is that benefiting you?
+Zesty helps us be sure of the reservation amounts that our workloads need, as well as reservation opportunities and control the number of instances running in our infrastructure
+Aumkar P.
+A great tool to cut down on extra AWS costs!
+Reviewed on
+May 30, 2024
+Review provided by G2
+What do you like best about the product?
+The support team and onboarding team were phenomenal when we first started using Zesty, getting signed up and brought on was a breeze. Continued support has been very good and they have been very forthcoming with any information we requested. We make use of Zesty's dashboards pretty regularly as well and also make good use of the metrics they provide us directly. Getting this integrated into our AWS accounts was also a breeze. Cost savings are very good with this platform and nothing needs to be done after onboarding is complete, it's set and forget.
+What do you dislike about the product?
+Their dashboards could use a bit more work, providing more granular views, maybe even breaking down resources that could be totally removed. Perhaps an expansion on the tool to provide something relevant to Kubernetes cost cutting would be nice too like some competitors have.
+What problems is the product solving and how is that benefiting you?
+We have an excess of EC2 instances that we don't cover with our own savings plans or reserved instances and Zesty has helped a lot to manage that excess cost and reduce it by a very good amount. It's helping us cut down on costs we'd otherwise be losing money on.
+View all reviews
+Loading content
+AWS Marketplace Blog
+AWS Partners LinkedIn
+AWS on X
+Solutions
+AI Agents & Tools
+AWS Well-Architected
+Business Applications
+CloudOps
+Data & Analytics
+Data Products
+DevOps
+Digital Sovereignty
+Generative AI
+Infrastructure Software
+Internet of Things
+Machine Learning
+Managed Services Providers
+Migration
+Security
+Advertising & Marketing
+Energy
+Financial Services
+Healthcare
+Industrial
+Life Sciences
+Media & Entertainment
+Nonprofit
+Public Health
+Public Sector
+Retail
+Sustainability
+Telecommunications
+AWS Control Tower
+AWS PrivateLink
+Pre-trained Amazon SageMaker Models
+Ad Tech
+Ad Verification
+Brand Safety
+Curation
+Data Enrichment
+Fraud Detection
+Traffic Shaping
+AI Agents & Tools
+AI Security
+Content Creation
+Customer Experience Personalization
+Customer Support
+Data Analysis
+Finance & Accounting
+IT Support
+Legal & Compliance
+Observability
+Procurement & Supply Chain
+Quality Assurance
+Research
+Sales & Marketing
+Scheduling & Coordination
+Software Development
+Business Applications
+Blockchain
+Collaboration & Productivity
+Contact Center
+Content Management
+CRM
+eCommerce
+eLearning
+Human Resources
+IT Business Management
+Project Management
+Cloud Operations
+Cloud Financial Management
+Cloud Governance
+Data Products
+Automotive Data
+Environmental Data
+Financial Services Data
+Gaming Data
+Healthcare & Life Sciences Data
+Manufacturing Data
+Media & Entertainment Data
+Public Sector Data
+Resources Data
+Retail, Location & Marketing Data
+Telecommunications Data
+DevOps
+Agile Lifecycle Management
+Application Development
+Application Servers
+Application Stacks
+Continuous Integration and Continuous Delivery
+Infrastructure as Code
+Issue & Bug Tracking
+Log Analysis
+Monitoring
+Source Control
+Testing
+Industries
+Automotive
+Education & Research
+Energy
+Financial Services
+Healthcare & Life Sciences
+Industrial
+Media & Entertainment
+Infrastructure Software
+Backup & Recovery
+Data Analytics
+High Performance Computing
+Migration
+Network Infrastructure
+Operating Systems
+Security
+Storage
+IoT
+Analytics
+Applications
+Device Connectivity
+Device Management
+Device Security
+Industrial IoT
+Smart Home & City
+Machine Learning
+Audio
+Computer Vision
+Data Labeling Services
+Generative AI
+Human Review Services
+Image
+Intelligent Automation
+ML Solutions
+Natural Language Processing
+Speech Recognition
+Structured
+Text
+Video
+Professional Services
+Assessments
+Implementation
+Managed Services
+Premium Support
+Training
+Resources
+All resources
+Developer tools & tutorials
+Blog
+Events & webinars
+Analyst reports
+Customer success stories
+Buyer guide
+Frequently asked questions
+Sell in AWS Marketplace
+Management Portal
+Sign up as a Seller
+Seller Guide
+Partner Application
+Partner Success Stories
+About
+What is AWS Marketplace?
+Why AWS Marketplace?
+Get started in AWS Marketplace
+Procurement options
+Cost management tools
+Governance & control features
+Free trials
+Sell in AWS Marketplace
+Featured Categories
+SaaS Subscriptions
+Windows Server
+Manage Your Account
+Management Console
+Billing & Cost Management
+Subscribe to Updates
+Personal Information
+Payment Method
+AWS Identity & Access Management
+Security Credentials
+Request Service Limit Increases
+Contact Us
+AWS Marketplace is hiring!
+Amazon Web Services (AWS) is a dynamic, growing business unit within Amazon.com. We are currently hiring Software Development Engineers, Product Managers, Account Managers, Solutions Architects, Support Engineers, System Engineers, Designers and more. Visit our
+Careers page
+to learn more.
+Amazon Web Services is an Equal Opportunity Employer.
+AWS Terms
+Privacy Policy
+Cookie Consent
+©2012-2026, Amazon Web Services, Inc. or its affiliates. All rights reserved.

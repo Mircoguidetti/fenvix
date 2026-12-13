@@ -1,0 +1,3342 @@
+URL: https://arxiv.org/html/2509.09525v1
+Scaricata: 2026-12-13 19:17 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+TrEnv: Transparently Share Serverless Execution Environments Across Different Functions and Nodes
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract.
+1
+Introduction
+1.1
+Motivation
+1.2
+Contribution
+2
+Case Study: Agent
+2.1
+Basics of Agents.
+2.2
+Serverless for Agents
+2.3
+Costs of Serverless for Agents
+2.4
+Limitation of Serverless for Agents
+3
+Background and Motivation
+3.1
+Dissaggregated Memory
+3.2
+Serverless Computing
+3.3
+Existing Research
+4
+Overview of the Container-Based Platform
+4.1
+Challenge on Reusing Isolated Sandbox
+4.2
+Challenge on Implementing mm-template
+5
+Design of Container-based Platform
+5.1
+Memory Template Design
+5.2
+Repurpose Isolated Sandbox
+5.2.1
+Rootfs Reconfiguration
+5.2.2
+New Cgroup Feature Utilization
+6
+Extending the Design to VM-Based Agent Execution
+6.1
+Challenge of Agents on VM-based Platforms
+6.2
+Browser Sharing
+6.3
+Page Cache Mitigation
+7
+Implementation
+8
+Discussion
+8.1
+Security
+8.1.1
+Reused Kernel Objects
+8.1.2
+Security Limitations
+8.1.3
+Applying
+TrEnv
+to VMs
+8.2
+Deployment Cost
+9
+Evaluations
+9.1
+Methodology
+9.2
+Representative Workload
+9.2.1
+Comparing with CRIU and faasd
+9.2.2
+Comparing with REAP+ and FaaSnap+
+9.2.3
+The effect of function characteristics
+9.3
+Real-world Workload.
+9.4
+Breakdown of Optimization Steps
+9.5
+TrEnv
+-CXL vs.
+TrEnv
+-RDMA
+9.6
+The Enhancement of
+TrEnv
+over VM-based Agent Platform
+9.6.1
+The Efficiency for Lightweight Agents.
+9.6.2
+Browser sharing.
+9.6.3
+Mitigation of duplicated page cache.
+10
+Related Work
+11
+Conclusion
+Acknowledgements
+References
+License: CC BY-SA 4.0
+arXiv:2509.09525v1 [cs.DC] 11 Sep 2025
+TrEnv
+: Transparently Share Serverless Execution Environments Across Different Functions and Nodes
+Note:
+This paper is a substantial extension of our previous work accepted at SOSP 2024 under the same title. In this journal version, we focus on LLM agents as an emerging serverless workload and provide a comprehensive workload characterization and cost analysis. We introduce new techniques such as browser sharing, extend
+TrEnv
+to support VM-based deployments, and redesign memory sharing mechanisms using virtio-pmem. We also modify the Cloud Hypervisor restore path to support our design. Finally, we significantly expand the evaluation, demonstrating
+TrEnv
+’s advantages over state-of-the-art systems like E2B.
+DOI:
+XXXXXXX.XXXXXXX
+CCS:
+Computer systems organization Cloud computing
+CCS:
+Software and its engineering Memory management
+Jialiang Huang
+email:
+huangjl22@mails.tsinghua.edu.cn
+Affiliation:
+Tsinghua University and Alibaba Group
+,
+Beijing
+,
+China
+,
+Teng Ma
+Affiliation:
+Alibaba Group
+,
+Beijing
+,
+China
+email:
+sima.mt@alibaba-inc.com
+,
+Zheng Liu
+Affiliation:
+Alibaba Group and Zhejiang University
+,
+China
+,
+Sixing Lin
+Affiliation:
+Tsinghua University
+,
+Beijing
+,
+China
+,
+Kang Chen
+Affiliation:
+Tsinghua University
+,
+Beijing
+,
+China
+,
+Jinlei Jiang
+Affiliation:
+Tsinghua University
+,
+Beijing
+,
+China
+,
+Xia Liao
+Affiliation:
+Tsinghua University
+,
+Beijing
+,
+China
+,
+Yingdi Shan
+Affiliation:
+Tsinghua University
+,
+Beijing
+,
+China
+,
+Yongwei Wu
+Affiliation:
+Tsinghua University
+,
+Beijing
+,
+China
+,
+Ning Zhang
+Affiliation:
+Alibaba Group
+,
+Beijing
+,
+China
+,
+Mengting Lu
+Affiliation:
+Alibaba Group
+,
+Beijing
+,
+China
+,
+Tao Ma
+Affiliation:
+Alibaba Group
+,
+Beijing
+,
+China
+,
+Haifeng Gong
+Affiliation:
+Intel
+,
+Beijing
+,
+China
+and
+Mingxing Zhang
+Affiliation:
+Tsinghua University
+,
+Beijing
+,
+China
+email:
+zhang_mingxing@mail.tsinghua.edu.cn
+Abstract.
+Serverless computing provides dynamic scalability, but its infrastructure overhead becomes a bottleneck for emerging workloads such as LLM agents, which exhibit unpredictable invocation patterns and variable resource demands.
+Our analysis shows that for these agents, the cost of running on serverless platforms can reach up to 70% of the cost of LLM API calls. This finding motivates the need for a more efficient, high-density serverless platform.
+We present
+TrEnv
+, a co-designed serverless platform that supports both container- and VM-based environments, optimized for the unique demands of LLM agents.
+TrEnv
+reduces startup latency and memory usage through repurposable sandboxes and memory templates, which enable fast reuse and restoration of execution environments. To further reduce overhead in VM-based agent workloads,
+TrEnv
+leverages browser sharing and a page cache bypassing mechanism.
+Evaluations show that
+TrEnv
+reduces P99 latency by up to 7
+×
+\times
+and memory usage by 48% in container-based settings, and achieves up to 58% lower P99 latency and 61% memory savings for VM-based agents compared to state-of-the-art systems like E2B.
+Keywords:
+Serverless, Agent, CXL, Cold Start
+1.
+Introduction
+1.1.
+Motivation
+Agent workloads powered by large language models (LLMs) are rapidly emerging as a foundational paradigm for modern AI applications. These agents integrate LLMs with external tools, task planners, and memory modules to enable context-aware, goal-oriented tasks.
+Their capabilities span a wide range of tasks, from question answering and data analysis to more complex workflows, such as automated research (e.g., DeepResearch
+(
+ChatGPT, 2025
+)
+), website generation (e.g., Manus
+(
+Liang et al., 2025
+)
+), and game development (e.g., MGX
+(
+mgx, 2025
+)
+).
+Like other modern cloud-based applications, agent workloads exhibit highly dynamic and event-driven invocation patterns. They are inherently heterogeneous, encompassing both lightweight, interactive applications (e.g., question-answering agents) and more complex, tool-intensive tasks (e.g., research assistants invoking browsers or search engines). This diversity imposes stringent performance and efficiency requirements on the underlying serving infrastructure:
+(1)
+For lightweight agent applications, minimizing end-to-end execution latency is critical. For instance, the Blackjack application completes its core task in just 4.1 seconds, meaning that any added overhead, such as cold-start delays, can severely degrade user experience.
+(2)
+For more complex agents, execution often involves waiting for LLM outputs or external API responses, resulting in low CPU utilization. However, due to extensive tool usage (e.g., browsers
+(
+Müller and Žunič, 2024
+)
+, code interpreters
+(
+E2B, 2025
+)
+), memory consumption remains high even during I/O-bound periods. To improve overall CPU utilization, these agents benefit from high-density deployment and aggressive resource overcommitment, making it crucial to reduce memory overhead and redundancy across concurrently running agent instances.
+Given the dynamic nature and fluctuating resource demands of agent workloads, serverless computing presents a natural deployment choice. Serverless platforms offer fine-grained resource allocation and billing, enabling applications to scale elastically while maximizing efficiency. These advantages have led to the widespread adoption of serverless computing across major cloud providers
+(
+Alibaba, 2025a
+;
+Amazon, 2025a
+;
+Google, 2025b
+)
+and various application domains
+(
+Amazon, 2025b
+;
+Ao et al., 2018
+;
+Carreira et al., 2019
+;
+Jonas et al., 2017
+;
+Pu et al., 2019
+)
+.
+Despite the utopian vision of serverless computing, its real-world implementations face many practical limitations.
+Although serverless models suggest that functions could be transparently scheduled across data centers to maximize resource utilization, this idealized elasticity is often compromised by the functions’ need for efficient access to local and dedicated background environments.
+This contradiction between computational elasticity and environment localization poses challenges to the realization of serverless computing’s full potential.
+Precisely, the execution of a serverless function typically unfolds in three phases.
+(1)
+The sandbox creation phase establishes an isolated sandbox, e.g., a container or virtual machine (VM);
+(2)
+The bootstrapping phase initializes the function, which may involve steps like launching Python/Java virtual machines;
+(3)
+Finally, the execution phase executes instance-specific logic according to the inputs of this invocation.
+The first two phases are essential for setting up an execution environment for each function invocation. However, they do not directly contribute to processing user inputs, thus their overheads (in both CPU time and memory consumption) should be minimized.
+Unfortunately, studies show that the time required to create such dedicated environments can significantly exceed the actual execution time of a function
+(
+Du et al., 2020
+;
+Silva et al., 2020
+)
+, leading to the notorious “cold start” problem in serverless computing.
+The requirement for execution environments also gives rise to resource utilization issues, such as “memory stranding”
+(
+Li et al., 2023
+)
+and “state duplication”
+(
+Saxena et al., 2022
+)
+.
+Memory stranding occurs when a server’s computational resources are fully engaged, but its memory remains underutilized.
+State duplication arises when concurrent serverless functions require but cannot efficiently share identical states due to existing isolation mechanisms.
+Recent studies have indicated that these challenges lead to significant memory inefficiencies, with up to 50% of memory resources being underutilized in the cloud
+(
+Fuerst et al., 2022
+;
+Javadi et al., 2019
+)
+and an 80% occurrence of state duplication
+(
+Saxena et al., 2022
+)
+.
+These limitations collectively hinder the elastic scaling of applications on existing serverless platforms.
+Our further measurements indicate that infrastructure overhead, i.e., the cost incurred by the serverless platform, can account for more than 40% of the total cost of running typical agent applications, comparable to the cost of LLM API calls.
+This underscores the urgent need for serverless platforms to evolve in response to the unique requirements of serverless workloads including LLM-centric agents, in order to improve cost efficiency and scalability.
+Table 1
+.
+The core components in current containers.
+Unit
+Description
+Overhead
+TrEnv
+’s Solution
+Sandbox
+Network
+Isolated network environment, such as
+independent ports, including a network
+namespace and a virtual ethernet device.
+80 ms
+∼
+\sim
+10 s
+Direct reuse as it does not
+leak any data produced
+during processing (§
+8.1.1
+).
+Rootfs
+Root filesystem for containers, including a
+mount namespace and necessary
+filesystems such as sysfs under /sys.
+10
+∼
+\sim
+800 ms
+Reuse with reconfigurations,
+at a lower cost than creating
+(§
+5.2
+).
+Cgroup
+Resource isolation, such as CPU and
+memory usage control.
+30
+∼
+\sim
+400 ms
+Other
+Other isolated resources, such as time and
+pid namespaces.
+<1 ms
+Create with low overhead.
+Process
+Memory
+Post-initialized state of functions,
+including loaded language runtime,
+imported libraries and user code.
+>300 ms
+Introduce new kernel
+interfaces, bypass costly
+memory copy (§
+5.1
+).
+Other
+Multi-thread context, registers, sockets,
+open file descriptors, etc.
+3
+∼
+\sim
+15 ms
+Handled by CRIU with
+strong generality.
+1.2.
+Contribution
+To address these challenges, we propose
+TrEnv
+, an optimized platform tailored for agent and serverless workloads that crafted to minimize CPU time and memory costs associated with the execution environments.
+Existing serverless platforms generally fall into two categories:
+(1)
+Container-based platforms (e.g., OpenFaaS
+(
+OpenFaaS, 2025b
+)
+), which utilize Linux namespaces and cgroups for lightweight isolation.
+(2)
+VM-based platforms (e.g., Cloud Hypervisor
+(
+Intel, 2025
+)
+), , which offer stronger isolation at the cost of higher startup overhead. These are commonly adopted by major public cloud providers
+(
+Li et al., 2022a
+;
+Agache et al., 2020
+)
+.
+Considering the existing two types of serverless platform,
+TrEnv
+introduces targeted optimizations for container- and VM-based platforms to improve startup efficiency and reduce memory overhead, thereby enabling high-density, high-performance execution of serverless and agent applications.
+The main idea is to share components of these environments across different functions and nodes as much as possible.
+Rather than discarding this execution environment upon the completion of a function instance,
+TrEnv
+cleanses and reallocates it to a repurposable sandbox pool.
+Subsequent functions can reuse these sandboxes by attaching function-specific memory states, which are offloaded to a shared CXL or RDMA-based memory pool.
+Through innovative enhancements at the operating system (OS), hypervisor and core libraries like Checkpoint/Restore In Userspace (CRIU)
+(
+CRIU, 2025
+)
+,
+this procedure typically takes less than 10 ms for containers and 40 ms for VMs.
+Only updated (writable) memory pages are instantiated per invocation, while read-only pages are transparently shared across multiple instances and nodes.
+TrEnv
+’s approach of container repurposing, while bearing similarities to existing caching solutions
+(
+Shahrad et al., 2020
+;
+Fuerst and Sharma, 2021
+)
+, distinguishes itself in two significant ways.
+First,
+TrEnv
+enables the transparent reuse of sandboxes not only across invocations of the same function, but also across different function types, whether the function executes directly in a container or runs within a VM sandbox (sometimes referred to as a “jailer”
+(
+Agache et al., 2020
+)
+).
+Both runtime environments rely on Linux isolation primitives (e.g., namespaces, cgroups).
+TrEnv
+performs a systematic decomposition of sandbox creation overhead to determine which components are safely reusable and which require lightweight reconfiguration.
+Table
+1
+outlines these components, with further discussions in §
+4.1
+, §
+5.2
+and §
+8.1
+.
+Secondly,
+TrEnv
+offloads function-specific memory states to a shared memory pool. This strategy shares the states across multiple nodes, effectively amortizing the overall expense.
+However, operating system modifications are required to rapidly instantiate serverless functions from snapshots stored in remote memory pools.
+This process resembles performing a “fork” but includes capabilities beyond those offered by current operating systems. To support this, we have extended the kernel with an
+mm-template API
+, enabling the creation of custom memory templates for each serverless function.
+These templates consist of reserved page tables that map to remote, potentially overlapping, non-contiguous memory segments within the pool.
+Figure 1
+.
+Multi-layer architecture of mm-template.
+The flexibility of our design is one of its key strengths. As demonstrated in Figure
+1
+,
+TrEnv
+integrates mm-templates with both CXL and RDMA memory pools, each offering distinct advantages.
+Notably, to leverage the byte-addressable capabilities of CXL, mm-templates enable direct reads for read-only pages, which introduces zero additional software-level overhead during execution.
+Given our analysis showing that 24% to 90% of memory accesses are to read-only pages in serverless functions, this technique substantially accelerates processing times by avoiding unnecessary data copying or page faults, thereby significantly reducing latency.
+Despite this, existing OS primarily utilizes CXL for memory expansion as per the capabilities of CXL 1.1, thus lacking support for memory sharing and deduplication required in multi-node environments introduced since CXL 2.0.
+This limitation hinders us from achieving transparent memory state sharing in container-based platforms, especially when dealing with memory areas that grow dynamically, e.g., heaps.
+We have enhanced the OS to allow precise control over the mapping between virtual and physical addresses in CXL memory and supported both file-backed and anonymous memory mappings to maintain a process’s complete state.
+Different from CXL, integrating RDMA-based remote memory follows a lazy paging strategy, where any access to remote memory triggers a major page fault that fetches a 4KB block online.
+Since all states in the memory pool are read-only, with write operations managed through copy-on-write mechanisms, a multi-layered architecture integrates seamlessly with our approach.
+This allows for the strategic placement of hot pages in the upper layers, such as CXL or even local memory, and cold pages in the lower layers, such as RDMA or even network-attached storage.
+The specific number of layers, as well as the cache eviction or page promotion strategies, are orthogonal to our core implementation.
+Additionally, RunD
+(
+Li et al., 2022a
+)
+previously proposed a container rootfs mapping scheme that reduces page cache duplication and improves density for VM-based platforms. However, its method breaks the copy-on-write (CoW) semantics, making it incompatible with safe memory state sharing across nodes. To address this,
+TrEnv
+combines virtio pmem devices with the mm-template API, enabling fast VM startup, state sharing, and page cache deduplication simultaneously.
+This paper makes the following key contributions:
+•
+We analyze the performance bottlenecks and characteristics of agent and serverless applications on both container- and VM-based platforms.
+•
+We propose a repurposable sandbox design that enables transparent sharing across heterogeneous function types, reducing per-invocation overhead.
+•
+We design and implement the mm-template API, which facilitates remote memory state sharing with minimal restoration latency and reduced memory duplication.
+•
+We introduce two optimizations for agent applications on VM-based platforms: (1) extending our sharing mechanism to browser processes to reduce execution latency, and (2) integrating virtio-pmem with mm-template to enable memory state sharing while mitigating page cache duplication.
+•
+We develop
+TrEnv
+, a serverless platform built atop faasd
+(
+OpenFaaS, 2025a
+)
+and Cloud Hypervisor
+(
+Intel, 2025
+)
+, supporting both container and VM runtimes.
+•
+Our evaluation on container-based workloads demonstrates that:
+(1) For prior serverless workloads,
+TrEnv
+achieves up to
+7
+×
+7\times
+and
+16
+×
+16\times
+speedup in P99 end-to-end latency under concurrent loads compared with REAP
+(
+Ustiugov et al., 2021
+)
+and FaaSnap
+(
+Ao et al., 2022
+)
+, two state-of-the-art (SOTA) lazy restoration methods, respectively;
+TrEnv
+reduces peak memory usage by 48% on average;
+(2) A detailed comparison between real-world CXL and RDMA memory pools reveals that CXL provides more stable performance, particularly at P99, and offers up to a
+3.51
+×
+3.51\times
+speedup on execution time over RDMA.
+•
+Our evaluation on VM-based agent workloads demonstrates
+TrEnv
+achieves at most 61% memory savings and 58% P99 latency reduction compared with the SOTA system, E2B, after adopting our optimizations, while keeping the same efficient startup latency.
+2.
+Case Study: Agent
+2.1.
+Basics of Agents.
+Large language models (LLMs) have demonstrated substantial capabilities across a range of tasks, including natural language understanding and content generation
+(
+DeepSeek-AI et al., 2025
+;
+OpenAI et al., 2024
+)
+.
+These advances have catalyzed the emergence of a new class of LLM-driven applications for autonomous task completion, commonly referred to as agents (e.g.,
+(
+LangChain, 2025
+;
+Hu et al., 2025
+;
+Hong et al., 2024
+)
+).
+An agent is a system or program that leverages an LLM to solve user-defined tasks, incorporating capabilities such as reasoning, planning, and external tool usage.
+Table 2
+.
+The characteristic of representative agents evaluated on Firecracker.
+Agent
+Framework
+Description
+E2E Lat
+∗
+Memory
+CPU Time
+Blackjack
+LangChain
+Play the Blackjack game.
+3.2 s
+74 MB
+411 ms
+Bug fixer
+LangChain
+Fix the bugs in given code.
+36.5 s
+95 MB
+809 ms
+Map reduce
+LangChain
+Split and summary a document.
+56.5 s
+199 MB
+1.2 s
+Shop assistant
+Browser-Use
+Select the ideal products on a website.
+140.7 s
+1080 MB
+10.3 s
+Blog summary
+OWL
+Collect and summary blogs.
+193.1 s
+1246 MB
+56.8 s
+Game design
+OpenManus
+Implement a html-based game.
+107.0 s
+1389 MB
+7.5 s
+∗
+End-to-end latency.
+We evaluate representative agents from widely-used open-source frameworks, including LangChain
+(
+LangChain, 2025
+)
+, Browser-Use
+(
+Müller and Žunič, 2024
+)
+, OWL
+(
+Hu et al., 2025
+)
+and OpenManus
+(
+Liang et al., 2025
+)
+.
+LangChain offers the greatest flexibility for constructing agent applications, enabling users to compose custom workflows by integrating modular components. However, it typically requires manual programming to assemble an agent.
+In contrast, Browser-Use integrates robust browser automation into the agent design. OWL and OpenManus provide out-of-the-box agents equipped with built-in tools, such as browsers and search engines.
+Table
+2
+summarizes the resource requirements of these agents on a VM-based platform. Notably, we observe substantial variation in execution time and memory consumption across agents. Based on their resource profiles and structural complexity, these agents can be broadly categorized into two types:
+(1)
+These agents use a minimal set of tools and exhibit low memory consumption and short end-to-end execution times. For example, the “Bug Fixer” agent follows a simple workflow: (1) it executes erroneous code using a Python interpreter, and (2) sends the output to an LLM API to obtain fix suggestions.
+(2)
+These agents often adopt the ReAct strategy
+(
+Yao et al., 2023
+)
+and are equipped with a diverse set of tools. For instance, the OWL agent employs a dynamic execution graph and integrates search engines, web browsers, and document parsers (e.g., for PDF files). Unlike lightweight agents, their execution is governed by real-time LLM decisions rather than a pre-defined static workflow.
+(a)
+Bug fixer’s static workflow.
+(b)
+Map reduce workflow.
+(c)
+ReAct Agent with tool using.
+Figure 2
+.
+Typical workflow of agent applications.
+2.2.
+Serverless for Agents
+In the serverless computing model, applications are structured as individual
+functions
+, each deployed independently and triggered by configurable events. The number of concurrently running function instances automatically scales in or out based on workload demands.
+Furthermore, cloud providers typically charge only for the actual execution time of each function, often at sub-second granularity. This paradigm has gained widespread adoption, particularly for applications with dynamic workloads and variable resource requirements.
+Agent-based applications naturally exhibit dynamic execution characteristics, making them well-suited for serverless deployment. First, their execution times are highly variable. The execution of an agent involves multiple steps that can be represented as a directed acyclic graph (DAG). As illustrated in Figure
+2
+, agents can follow diverse execution paths, depending on factors such as the task definition, user input, tool availability, LLM-generated content, and LLM runtime performance. For instance, in our experiments, the end-to-end latency of the "MapReduce" agent ranges from 42 to 60 seconds. Despite using a fixed execution DAG and identical input across runs, the inherent non-determinism of LLM generation introduces significant variation in runtime.
+Second, agent memory demands vary widely. Some agents utilize only lightweight tools, resulting in minimal memory usage. For example, the "MapReduce" agent only relies on a simple external tool to parse PDF documents. In contrast, other agents require more complex tools, such as web browsers, which lead to higher memory consumption. For instance, the "Blog Summary" agent launches a browser to capture snapshots of web pages when searching for blog content on specified topics.
+Given these execution-time fluctuations and diverse resource requirements, serverless platforms offer a compelling infrastructure for hosting agent applications, leveraging their elastic scalability and fine-grained, usage-based billing.
+2.3.
+Costs of Serverless for Agents
+Our detailed analysis reveals that deploying agents on serverless platforms can incur substantial costs, sometimes comparable to the cost of LLM API calls. This finding is somewhat counterintuitive, as LLM invocation is typically considered the primary cost concern.
+However, recent advances in LLM inference techniques, such as batching
+(
+Yu et al., 2022
+)
+and disaggregation
+(
+Zhong et al., [n. d.]
+)
+, have significantly reduced the cost of LLM usage. For instance, the price of GPT-4o was halved between 2024 and 2025.
+LLM billing is based on tokens, which are also the fundamental processing unit for LLMs. Depending on the tokenizer, a token may represent a word, part of a word, or a phrase. Each LLM call incurs costs based on the number of input tokens (prompt tokens) and output tokens (completion tokens), which are typically priced separately.
+Given an input token length
+L
+i
+​
+n
+L_{in}
+and output token length
+L
+o
+​
+u
+​
+t
+L_{out}
+, the total cost of an LLM call is calculated as:
+(1)
+C
+L
+​
+L
+​
+M
+=
+L
+i
+​
+n
+×
+P
+i
+​
+n
++
+L
+o
+​
+u
+​
+t
+×
+P
+o
+​
+u
+​
+t
+C_{LLM}=L_{in}\times P_{in}+L_{out}\times P_{out}
+where
+P
+i
+​
+n
+P_{in}
+and
+P
+o
+​
+u
+​
+t
+P_{out}
+denote the prices per input and output token, respectively. Table
+3
+reports the token usage across various agents.
+Table 3
+.
+The LLM token usage in representative agents.
+Agent
+Input Tok
+Output Tok
+Blackjack
+1690
+8
+Bug fixer
+1557
+530
+Map reduce
+8640
+2644
+Shop assistant
+43185
+1494
+Blog summary
+49398
+2703
+Game design
+75121
+2098
+Most existing public serverless platforms (e.g., AWS Lambda, Alibaba Function Compute and Google Cloud Run
+(
+Amazon, 2025a
+;
+Alibaba, 2025a
+;
+Google, 2025b
+)
+) charge based on execution time and allocated resources.
+For example, AWS Lambda bills at $
+1.67
+×
+10
+−
+8
+1.67\times 10^{-8}
+per millisecond per GB of memory.
+For a single function invocation with end-to-end execution time
+T
+T
+and memory allocation
+M
+M
+, the cost is computed as:
+(2)
+C
+s
+=
+T
+×
+P
+s
+×
+M
+C_{s}=T\times P_{s}\times M
+where
+P
+s
+P_{s}
+refers to the unit price per second per GB.
+Figure 3
+.
+Relative cost of Serverless (
+C
+s
+C_{s}
+) compared with LLM (
+C
+L
+​
+L
+​
+M
+C_{LLM}
+)
+Using this cost model, we analyze the total cost of running various agents (as summarized in Table
+2
+), and present the results in Figure
+3
+. We observe two key findings:
+First, serverless costs can be substantial, reaching up to 71% of the corresponding LLM call cost for some agents.
+Second, complex agents incur higher serverless costs. Their latency is typically split between (1) waiting for LLM outputs and (2) using external tools (e.g., web browsers). Unlike lightweight agents, which spend most of their time waiting on LLM responses, complex agents perform significant non-LLM operations, thereby accumulating longer active execution time and higher serverless charges.
+As user tasks grow more complex, we expect the prevalence of complex agents to increase. Therefore, optimizing serverless cost efficiency, especially for agent-centric applications, is becoming increasingly important.
+2.4.
+Limitation of Serverless for Agents
+Further analysis of agent workloads reveals two primary contributors to the high cost of serverless deployment.
+First, CPU utilization is generally low. Although one of the key advantages of serverless computing is its pay-as-you-go pricing model, users are still billed for CPU resource allocation over the entire execution duration. However, agent workloads typically do not require exclusive CPU usage throughout their runtime. In fact, as shown in Table
+2
+, agents often utilize less than 25% of allocated CPU resources during execution. This inefficiency is largely due to I/O-bound behavior, where agents spend a significant portion of their time waiting for external I/O operations rather than actively performing computation.
+Second, memory consumption remains high for certain (especially complex) agents, even though the measurements reported in Table
+2
+already adopt snapshotting techniques. Specifically, memory that is (1) unused after initialization or (2) read-only is excluded from the usage statistics. Thus, the reported memory footprint reflects only the dynamic memory allocated during runtime.
+A major contributor to this runtime memory usage is
+page cache duplication between the guest and host operating systems.
+For example, in the “Blog Summary” agent, approximately 500 MB is consumed by the guest kernel’s page cache and another 500 MB by the host kernel’s page cache. This duplication arises from the para-virtualized storage device used in Firecracker.
+When a file is accessed by an application inside the guest, the data is cached in the guest page cache. The access is then emulated by the host hypervisor, causing the identical data to be cached again in the host page cache. This redundant caching during execution leads to inefficient memory utilization, as both the guest and host maintain separate copies of the same content.
+3.
+Background and Motivation
+3.1.
+Dissaggregated Memory
+CXL
+Compute Express Link (CXL)
+(
+Consortium., 2025
+;
+Das Sharma et al., 2024
+)
+is emerging as a promising technology in the realm of high-speed server interconnects, notable for its low latency
+(
+Zhang et al., 2023
+)
+, high bandwidth
+(
+Sun et al., 2023
+;
+Tang et al., 2024
+)
+, and ability to enable shared memory access between servers.
+Its adoption by industry giants
+(
+Li et al., 2023
+;
+Maruf et al., 2023
+)
+also underscores its increasing significance and application in modern computing infrastructure.
+Our research primarily concentrates on CXL’s capability of sharing memory across different machines, which has been supported by multi-headed devices (MHD) even with CXL 2.0
+(
+Jain et al., 2024
+)
+. Real-world support for this capability has been demonstrated in previous research
+(
+Zhang et al., 2023
+)
+.
+Collaborations between many companies
+(
+Samsung, 2023
+;
+Xconn, 2023
+;
+MemVerge, 2023
+;
+H3, 2023
+)
+have also led to a commercial solution that enabled up to 7.5 TB CXL-attached memory pool shared by up to 12 servers
+(
+cxl, 2023
+)
+.
+We only need read-only sharing capabilities, so a Type-3 device with multiple CXL 2.0 interfaces (MHD) is sufficient without the hardware coherency introduced in CXL 3.0.
+CXL’s fine-grained and efficient access capability means only the needed cache lines are retrieved, not entire pages. Thus, it provides a potentially faster alternative to RDMA.
+RDMA
+Prior to CXL, RDMA was the standard protocol for building disaggregated memory pools, which can be grouped into two main categories:
+Firstly, solutions such as Infiniswap
+(
+Gu et al., 2017
+)
+and Fastswap
+(
+Amaro et al., 2020
+)
+enable efficient swapping over RDMA.
+Secondly, frameworks and runtimes like AsymNVM
+(
+Ma et al., 2020
+)
+and FaRM
+(
+Dragojević et al., 2014
+)
+offer coarse-grained abstractions that resemble key-value stores or file interfaces.
+TrEnv
+tries to implement transparent and extensible in-kernel functionality to support various remote memory, including but not limited to RDMA.
+3.2.
+Serverless Computing
+The very idea of serverless is fragmenting applications into smaller, independent tasks that can be dispatched to whichever node has available CPU resources, thereby enhancing resource utilization. However, the pursuit of this optimal elasticity often encounters two predominant barriers:
+(1)
+A target node may sometimes lack sufficient memory, preventing task dispatch, due to the tight coupling between computational and memory resources.
+(2)
+Additional overheads introduced by this fragmentation, such as cold starts and memory duplication.
+The adoption of disaggregated memory has emerged as a viable solution to the first issue, with studies like Fastswap
+(
+Amaro et al., 2020
+)
+and Pond
+(
+Li et al., 2023
+)
+exploring its benefits.
+Our research pivots towards harnessing CXL/RDMA-based shared memory pool to tackle the second barrier.
+Referring to the “Cold Start” bar in Figure
+4
+, we identify two significant costs:
+(1)
+The preparation of an isolated sandbox, including tasks like creating the rootfs.
+(2)
+The cost involved in bootstrapping the function’s processes, such as launching interpreters and importing libraries.
+These ancillary overheads overshadow the proportion of the function’s actual productive execution time, given that many studies report that most serverless functions execute in less than one second
+(
+Shahrad et al., 2020
+;
+Joosen et al., 2023
+)
+.
+Besides, the same cold start problem exists in agents, especially for ones with short end-to-end latency like Blackjack in Table
+2
+.
+In addition, due to the auto scaling in serverless, there will be many instances of functions, even across different nodes.
+They may have similar memory contents, including runtime (e.g., python interpreter), library and memory buffers.
+As mentioned in §
+2.4
+, there will be duplication even within the same instance.
+These memory redundancies have led to low memory efficiency, which hinders the deployment density for cloud provides and increases the application cost for users.
+Figure 4
+.
+Breakdown of the latency for a Python-based function, highlighting the overhead associated with the sandbox.
+3.3.
+Existing Research
+Cold start overhead.
+Historically, caching mechanisms have been extensively studied and deployed to mitigate cold start overheads
+(
+Fuerst and Sharma, 2021
+;
+Roy et al., 2022
+;
+Shahrad et al., 2020
+)
+.
+However, as discussed earlier, they introduce a trade-off between expediting initialization and reserving resources, which in turn impedes system elasticity.
+Prior research efforts have thus been directed towards reducing the cost of caching by eschewing the reservation of active containers.
+Instead, they created snapshots or templates of a function’s complete state immediately after initialization and stored them as files
+(
+Silva et al., 2020
+;
+gVisor, 2025
+;
+Firecracker, 2025
+)
+.
+When a new instance needed to be started, it was restored from the snapshot, bypassing the bootstrapping phase.
+Nevertheless, these strategies fail to fully conquer the aforementioned challenges. As highlighted by the CRIU bar in Figure
+4
+:
+(1)
+The need to establish a new isolated sandbox still exists, thereby sustaining the associated overheads. Our findings also indicate that isolation costs escalate with concurrent cold starts. For example, concurrently initiating 15 instances results in a network setup time of 400 ms, aligning with prior studies
+(
+Mohan et al., 2019
+;
+Oakes et al., 2018
+)
+.
+(2)
+the memory restoration overhead (“Mem” in Figure
+4
+) is still non-negligible due to costly data copying.
+In Figure
+4
+, we store the snapshot files in a local DRAM-based tmpfs to avoid the overhead of disk or network I/O.
+However, as we can see from the figure, memory copying alone takes over 60 ms during container bootstrapping, even for its small 60MB memory image. This overhead scales with the size of the memory image.
+For instance, a 360MB memory image would take over 220 ms to restore.
+Further optimizations have been suggested to alleviate
+these challenges. But, according to our investigation, a holistic solution remains elusive.
+Lightweight container technologies
+(
+Oakes et al., 2018
+)
+, for instance, mitigate the overhead of sandbox setup but do so at the cost of compromised isolation, making them unsuitable in multi-tenant contexts.
+In practice, serverless platforms, such as OpenWhisk
+(
+ope, 2025
+)
+, still resort to standard containers for a better level of isolation, or even opt for secure containers (i.e., VM)
+(
+gVisor, 2025
+;
+Agache et al., 2020
+;
+Li et al., 2022a
+)
+, which could entail higher initialization costs.
+Additionally, several “lazy restore” techniques have been proposed to hide the latency of data copying, such as recording and prefetch-based replay
+(
+Ao et al., 2022
+;
+Ustiugov et al., 2021
+)
+or restoring state through efficient RDMA reads in a manner akin to a remote on-demand “fork”
+(
+Wei et al., 2023
+)
+.
+Nonetheless, these methodologies (1) merely defer the restoration overhead to the execution phase rather than reduce it, (2) do not leverage the potential of various remote memory pools, (3) focus on memory restoration but overlook the overhead associated with isolated sandboxes, such as namespaces and cgroups.
+Duplicated page cache.
+Prior work has addressed similar issues by implementing exclusive caching between the storage cache (e.g., RAM on disk arrays) and the OS page cache
+(
+Jones et al., 2006
+;
+Bairavasundaram et al., 2004
+)
+.
+These solutions estimate the contents of the guest OS page cache based on file metadata or access patterns, and use this information to guide which blocks should be cached in a secondary storage layer. However, such gray-box approaches require the hypervisor to infer guest page cache behavior from indirect signals (e.g., VM exits), which often leads to inaccurate decisions.
+Alternatively, content-based deduplication has been proposed to mitigate cache redundancy
+(
+Sharma and Kulkarni, 2012
+)
+. This method avoids inference by directly scanning memory for duplicate content. However, it incurs significant CPU overhead and introduces latency due to the time required for scanning and matching duplicated pages.
+More recently, Rund
+(
+Li et al., 2022a
+)
+adopts a para-virtualization method using virtiofs
+(
+vir, 2025b
+)
+with DAX (Direct Access) support, which maps the host page cache directly into the guest’s physical address space, bypassing the guest page cache entirely.
+While this design avoids duplication, it suffers from several limitations:
+(1) The current virtiofs architecture relies on a separate daemon that serves guest file requests via a FUSE interface. This design mandates the use of shared memory (e.g.,
+memfd
+) to back guest memory, which conflicts with copy-on-write mechanisms that are essential for offloading memory state across distributed remote memory pools.
+(2) The DAX feature in virtiofs is not yet stable in official implementations. For example, virtiofsd
+(
+vir, 2025a
+)
+removed DAX support in 2024, and Cloud Hypervisor deprecated its DAX-based virtiofs support as early as 2022.
+4.
+Overview of the Container-Based Platform
+Figure 5
+.
+TrEnv
+’s view of a container. It consists of two parts: a repurposable sandbox, which is comprised of isolation resources such as the root filesystem (rootfs); and a group of processes, the critical component of which is the memory state.
+Figure 6
+.
+Overview of
+TrEnv
+. Steps A1-A2 refer to offline preprocessing, while steps B1-B4 refer to online repurposing.
+The key idea of
+TrEnv
+is an innovative repurposing strategy for reusing sandboxes and memory states of functions.
+In a traditional caching strategy, the cached instance is limited to being reused by the same function.
+TrEnv
+diverges from this by enabling an efficient transition from an idle function instance to any one of the pending functions, regardless of its type. Thus, it achieves a universal sandbox pool.
+By moving away from the rigid, function-type-specific model to a more flexible, function-type-agnostic one, our design substantially enhances the elasticity of serverless computing.
+Crucially,
+TrEnv
+accomplishes this with the same or stronger level of security and isolation compared with previous systems.
+Implementing such a transparent and efficient state transition necessitates OS kernel changes and updates to vital serverless infrastructures, such as CRIU.
+To further elucidate our concept and its accompanying challenges, Figure
+8
+and Figure
+6
+present a detailed comparison of the function initialization workflows between current C/R (checkpoint and restore) systems and
+TrEnv
+.
+Figure 7
+.
+Two phases of CRIU in current container runtime. Step A
+′
+is the preprocessing phase, while step B1
+′
+-B2
+′
+are the online restoration phase.
+Figure 8
+.
+Three highlights in mm-template compared to the
+mm_struct
+in Linux.
+The current workflow involves two phases: a preprocessing phase and an online restoration phase.
+As depicted in step A
+′
+of Figure
+8
+, the preprocessing phase involves creating snapshots for each function and storing them as files. These snapshots, representing the post-initialization state of a function, are used for subsequent restorations.
+When a function is invoked, the system performs two steps to start a new container: (B1
+′
+) it recreates a new sandbox (e.g., rootfs and cgroup) based on metadata in the snapshot image;
+and then (B2
+′
+) it restores the processes states. A significant challenge in step B2
+′
+is restoring the memory state, which requires numerous
+mmap()
+system calls to recover virtual memory layouts and costly data copying to reload memory contents.
+While maintaining both phases,
+TrEnv
+introduces improvements to streamline the restoration phase into the more efficient repurposing phase.
+In the preprocessing phase,
+TrEnv
+generates snapshots for each function (step A1 in Figure
+6
+) akin to the original CRIU.
+Yet, rather than saving memory states as files,
+TrEnv
+first deduplicates them into consolidated images stored on remote memory pools, then constructs one memory template (mm-template)
+per Linux process
+in the function, based on these snapshots (step A2).
+As shown in Figure
+8
+, each mm-template is an in-kernel object that has a structure similar to how traditional memory state is maintained by the kernel for each process (i.e.,
+mm_struct
+).
+It has three unique features.
+Not bound to a particular process but can be attached dynamically into any active process.
+Treat all remote memory read-only and enable copy-on-write.
+Fine-grained control over page tables to map virtual address (VA) to physical address (PA) on remote memory.
+It only contains the metadata of the memory state, such as a page table and virtual memory layouts (i.e.,
+vm_area_struct
+). Hence, its size is small (e.g., < 1 MB).
+By only copying this metadata instead of large memory images during function restoration, the overhead is largely reduced.
+Additionally, copying from the same mm-template enables seamless memory sharing among the instances of the same function and even across different hosts.
+TrEnv
+leverages these mm-templates to expedite function transitions.
+As shown in Figure
+6
+, the online restoration phase in
+TrEnv
+consists of four steps.
+(B1)
+Upon completion of an instance of function X,
+TrEnv
+cleans its sandbox and puts it into a pool instead of discarding it. This step includes terminating existing processes within the container, ensuring any residual state from the predecessor will not be kept for security reasons.
+(B2)
+When a function Y’s invocation is pending,
+TrEnv
+selects a sandbox from the pool and repurposes it into the pending type Y.
+This includes applying a unique overlay filesystem of function Y (more in §
+5.2.1
+) and restoring the corresponding cgroup limits.
+Note that
+TrEnv
+still offers all isolation components (e.g., cgroup and namespaces) as with a standard Docker container to every function instance.
+(B3)
+TrEnv
+issues a “repurpose” request to CRIU.
+CRIU helps the restored processes of function Y to join the repurposed sandbox and recover other process states except for the memory state, such as calling
+clone()
+to restore multi-thread context. This repurpose-and-join pattern allows efficient reuse of sandbox units like namespaces and cgroups.
+(B4)
+TrEnv
+attaches the mm-template to the restored process of function Y, efficiently restoring its memory state.
+Note that
+TrEnv
+executes the aforementioned steps
+transparently
+, requiring no code modifications or recompilation from users.
+However, the implementation of the above steps each has its challenges.
+4.1.
+Challenge on Reusing Isolated Sandbox
+As shown by the breakdown analysis in Figure
+4
+, the cost of creating a new sandbox predominantly consists of three parts,
+namely for the rootfs, network environment, and cgroup.
+While network namespaces and virtual network devices can be safely reused without leaking private data from execution, reusing other resources presents unique challenges.
+Each function comes with unique dependencies in its rootfs, such as specific libraries or files.
+This diversity, along with the requirement of isolation, complicates the possibility of a universal sandbox that can be seamlessly repurposed across functions.
+Consequently, there is a need for a mechanism that allows rapid filesystem transitions to accommodate these varying dependencies while minimizing storage overhead.
+Previous work
+(
+Li et al., 2022b
+)
+proposed to mount the dependencies of different functions into the sandbox in a read-only manner.
+However, it is essential to ensure
+write access
+to all paths in the rootfs, which is crucial for a practical serverless platform, as emphasized by Alibaba
+(
+Li et al., 2022a
+)
+and Amazon
+(
+Brooker et al., 2023
+)
+.
+Cgroups play a critical role for resource isolation, including limiting the usage CPU, memory and block device.
+Its typical workflow involves three steps: (1) create a cgroup for each sandbox (2) spawn container or VMM processes, and (3) move the processes into the newly created cgroup. The third step is referred to as cgroup migration in Linux.
+Prior studies focused on alleviating the bottlenecks in the first step, such as maintaining a cgroup pool to amortize the creation overhead
+(
+Oakes et al., 2018
+;
+li_rund_nodate
+)
+.
+Our investigations reveal that the cgroup migration typically incurs latency ranging from 10 to 50 ms, while the cgroup creation latency ranges from 16 ms to 32 ms.
+Therefore, there is a significant need to address and minimize the overhead stemming from cgroup migration.
+4.2.
+Challenge on Implementing mm-template
+The implementation of memory templates necessitates substantial modifications to existing OS memory management interfaces.
+In this section, we highlight three challenges associated with the implementation.
+First, mm-template must be extensible and capable of
+transparently
+supporting access interfaces of different types of remote memory.
+For example, CPUs can directly access CXL memory via load/store instructions, RDMA employs a message queue model, and NAS uses a block-based I/O interface.
+The mm-template should accommodate these different interfaces, establishing an extensible framework that can utilize multi-layer memory pools.
+Second, the system should
+minimize
+additional overhead. Traditional memory systems often adopt a lazy or on-demand approach, triggering memory loading during execution via page faults
+(
+Amaro et al., 2020
+)
+or a userspace daemon
+(
+Ustiugov et al., 2021
+)
+via userfaultfd.
+These approaches are acceptable in previous implementations because the predominant component of their latency remains in I/O (e.g., 60 µs for SSD and 6 µs for RDMA).
+However, the low-latency, byte-addressable features of CXL memory make it crucial to avoid additional overheads, such as page faults, which could drastically degrade performance and obscure its advantages.
+Finally, the OS needs to be extended to
+support shared CXL memory
+.
+Current OS memory interfaces are designed primarily for single-host memory expansion (as for CXL 1.1) and hence fall short in supporting cross-host sharing and diverse memory mappings that
+TrEnv
+requires.
+Presently, two main approaches are used for incorporating CXL memory in Linux:
+(1)
+Expose the CXL memory as a CPU-less NUMA node
+(
+Sun et al., 2023
+;
+Li et al., 2023
+)
+.
+(2)
+Designate CXL memory as a special device file (e.g.,
+/dev/dax0.1
+) and pass it to
+mmap()
+, with the help of direct access (DAX)
+(
+dax, 2025
+)
+drivers.
+The CPU-less NUMA approach is typically suitable only for memory expansion. Due to the Linux memory allocator’s design for physical address transparency, it prevents the specification of physical addresses during allocation. Hence, it is challenging to coordinate multiple hosts to share CXL memory pages.
+Although the DAX method permits setting physical offsets on CXL memory devices via
+mmap
+, it has its own set of limitations:
+(1)
+The DAX driver does not support private mappings, which means it does not support copy-on-write for CXL memory pages.
+(2)
+DAX is incompatible with regular-file-backed and some anonymous memory mappings, which are essential for critical process regions like heap and stack.
+As in Figure
+9(a)
+, enforcing mm-template to restore heap areas through the DAX method could inadvertently cause heap growth (e.g.,
+brk
+) to jump into adjacent CXL memory ranges, posing risks of memory disclosure or data corruption.
+(a)
+Vanilla DAX
+(b)
+TrEnv
+Figure 9
+.
+The result of heap growth during execution after restoring the heap area of function X on CXL memory.
+5.
+Design of Container-based Platform
+In this section, we describe how
+TrEnv
+solves the challenges described in §
+4
+.
+5.1.
+Memory Template Design
+To enhance transparency, we have implemented the mm-template within the OS kernel and integrated it into CRIU. This integration allows serverless applications to leverage the advantages of memory pools without the need for code modifications or recompilation.
+For extensibility, the mm-template supports various memory pool backends including CXL and RDMA.
+During the preprocessing phase, CRIU creates and fills an mm-template for each process in the serverless function.
+There is a built-in page table in the mm-template, which can be manipulated directly by its interface, i.e.,
+mmt_setup_pt
+.
+The semantics of this interface is to set up page table entries (PTEs) in the mm-template, to point to a particular memory region on remote memory.
+The PTEs saves essential information including remote addresses and a special bit that identifies the type of memory pool.
+For slower backends like RDMA,
+TrEnv
+adopts a lazy approach, marking the corresponding PTEs as invalid. Thus, page faults are triggered during execution, allowing the kernel to identify these pages via the special bit in the PTE and route them to appropriate memory pool backends. These backends then allocate local pages and use the remote address in the PTE to load content from remote pools through their specific interfaces and implementations.
+In contrast to remote memory pools like RDMA that are not directly accessible and incur page faults during execution,
+TrEnv
+leverages low-latency, byte-addressable CXL memory to eliminate software-level overheads for read access.
+During preprocessing, mm-template preconfigures valid page table entries (PTEs) that directly map to shared snapshot images in CXL memory. This enables the CPU to access data via standard load instructions, avoiding context switches and minor page faults. By shifting the overhead of on-demand paging to the preprocessing phase,
+TrEnv
+achieves zero-cost read access during execution.
+To enable memory sharing across function instances without duplicating the entire memory image,
+TrEnv
+adopts a copy-on-write (CoW) strategy. When setting up PTEs for CXL-backed memory, write protection is applied during preprocessing. A write access at runtime triggers a page fault, at which point the page is copied to local RAM, preserving isolation across instances.
+To assess the potential for read-only sharing and the cost of CoW, we evaluate the functions listed in Table
+4
+.
+For each function, we take a snapshot after initialization, restore a single instance from the snapshot, and then execute a complete invocation. After execution, we count the number of memory pages that were read and written, respectively. The results, shown in Figure
+10
+, demonstrate that a significant portion of memory remains read-only, indicating that CoW can preserve efficiency while maintaining the integrity of single copy of remote memory images.
+Figure 10
+.
+The read-only and write memory ratio of serverless functions in Table
+4
+, using snapshotting.
+Figure 11
+.
+Core API of mm-template.
+TrEnv
+also introduces a custom kernel driver to remove the limitations of the standard DAX driver, which requires all CXL mappings to be associated with a device file (e.g.,
+/dev/dax0.1
+). This requirement conflicts with anonymous mappings (such as heap memory), which are inherently file-independent, and prohibits mapping CXL memory to other files, such as the
+.data
+section of executables.
+These restrictions stem from the design of the device-DAX driver, which configures PTEs at run time via callbacks functions associated with memory mappings during creation (i.e.,
+mmap
+).
+In the absence of a callback function association, the kernel defaults to allocating local memory pages, making transparent offloading to CXL infeasible.
+The new driver in
+TrEnv
+enables flexible memory management by allowing mm-template to explicitly set PTEs in advance.
+As the core mm-template API illustrated in Figure
+11
+, the preprocessing phase uses
+mmt_add_map
+to create virtual memory areas, followed by
+mmt_setup_pt
+to (1) translate offsets to physical CXL addresses, (2) set valid write-protected PTEs, and (3) pin the corresponding pages.
+This mechanism eliminates reliance on the DAX device and allows memory regions to be configured ahead of execution.
+Thus, mm-template can support both anonymous and regular-file-backed mappings on CXL memory. As shown in Figure
+9(b)
+, heap areas reside in CXL memory after being attached via
+mmt_attach
+, while subsequent heap expansion will default to local memory allocation, avoiding interference with other shared CXL regions.
+Usage example of mm-template.
+Due to the transparency of mm-template, using CXL and RDMA only differs in the `
+pool
+` argument passed to
+mmt_setup_pt
+for PTE preconfiguration.
+Most of the complexity is hidden in the kernel.
+Figure
+12
+shows the workflow to use mm-template, involving two single-process functions.
+Initially, during the
+offline
+preprocessing phase, the system generates a snapshot for each function using CRIU.
+TrEnv
+then deduplicates these snapshots, resulting in a consolidated image stored in memory pools (step
+in Fig
+12
+).
+As shown in Fig
+12
+, the snapshots for functions X and Y include a duplicated region (R2 and R2
+′
+, respectively) mapped to the same Block 2 on remote memory. Additionally,
+TrEnv
+logs the physical start offset of each memory block on the memory pool, such as 0x88000 for Block 2, which comprises, for example, 4 pages.
+This physical offset acts as a machine-independent pointer.
+Figure 12
+.
+A simplified example of using mm-template.
+Subsequently, each host constructs one mm-template for each process in the function (step
+).
+For example,
+TrEnv
+calls
+mmt_create(&X)
+to initiate a memory template for function X.
+This template is then populated with specific virtual memory mappings using the
+mmt_add_map
+API (step
+).
+For example, to allocate the private read-only anonymous mapping R2 in X’s template,
+TrEnv
+executes
+mmt_add_map(X, 0x7FFF4000, 4*PAGE_SIZE, PROT_READ, MAP_PRIVATE, -1, 0)
+.
+The address 0x7FFF4000, derived from the snapshot image, represents the original virtual memory address of R2 in the checkpointed process of X.
+The virtual memory mappings are then linked to the remote memory pool via
+mmt_setup_pt
+API (step
+).
+For example,
+mmt_setup_pt(X, 0x7FFF4000, 4*PAGE_SIZE, 0x88000, CXL)
+associates R2 in X’s template with Block 2 on CXL memory.
+Our new kernel driver helps to convert the offset 0x88000 to the corresponding physical address on CXL memory and install valid PTEs.
+For the RDMA pool, such as R3 in mm-template Y, it installs invalid PTEs with the address in the RDMA memory pools, then loads memory pages in subsequent page faults.
+During the repurposing phase (i.e., critical path),
+TrEnv
+attaches the mm-template to the process to be restored, via
+mmt_attach
+API (step
+).
+Each mm-template can be attached
+multiple times
+, and it only copies the metadata, e.g., page tables, instead of the memory pages.
+For instance, to restore the memory state of a process of function Y whose process ID (PID) is 666,
+TrEnv
+executes
+mmt_attach(Y, 666)
+.
+5.2.
+Repurpose Isolated Sandbox
+Two challenges related to isolated sandbox were mentioned in §
+4.1
+. The first is that varying functions require different dependencies, making the reuse of rootfs non-trivial. The second is that the overhead of cgroup migration is non-negligible and cannot be solved by current approaches.
+5.2.1.
+Rootfs Reconfiguration
+The standard container rootfs typically consists of multiple mountpoints within a per-container mount namespace (mntns), often using a base union filesystem like overlayfs for the root directory.
+Notably, many dependencies (e.g., glibc and language interpreters) are common across functions. Instead of switching the entire rootfs, our approach focuses on swapping only the function-specific dependencies.
+By exploiting the flexibility of Linux mountpoints, we overmount another union filesystem atop an existing path, effectively “replacing” its contents, as shown in Figure
+13
+.
+More precisely, there are three steps to reconfigure the rootfs between two different functions.
+First,
+TrEnv
+purges file modifications from previous instances. As overlayfs is a copy-on-write filesystem, all modified files are recorded in the upper directory. The purging process involves deleting all the files in the upper directory and remounting the overlayfs to flush stale inode cache.
+Second,
+TrEnv
+unmounts the function-specific overlayfs of previous function from the mntns.
+Third,
+TrEnv
+mounts the function-specific overlayfs of new function into the mntns.
+TrEnv
+further enhances this procedure by (1) executing the first step asynchronously, and (2) maintaining a pool of function-specific overlayfs, instead of discarding them after unmounting.
+Figure 13
+.
+An example of rootfs reconfiguration. The red box indicates the mountpoint.
+Compared with Cold Start
+. Typically, preparing a rootfs for containers from scratch requires many system calls, including more than 9
+mount
+, 6
+mkdev
+, 6
+mknod
+and 1
+pivot_root
+calls to Linux.
+For example, it involves mounting a sysfs under
+/sys
+and making a character device under
+/dev/null
+.
+TrEnv
+, in contrast, requires only 2
+mount
+at minimum for function-specific dependencies and
+/proc
+, efficiently reusing other mountpoints.
+Compared with Lightweight Container
+. Many prior studies have adopted lightweight containers to overcome the isolation bottleneck.
+For example, SOCK
+(
+Oakes et al., 2018
+)
+has proposed a
+lean container
+, using
+chroot
+and read-only bind mounts to set up its rootfs rapidly. However, according to the Linux manual page
+(
+Edge, 2015
+)
+,
+chroot
+is not intended for full process sandboxing, and
+Sun
+et al.
+(
+Sun et al., 2018
+)
+have underscored its security limitations, which is susceptible to several potential “escape” attacks.
+In contrast,
+TrEnv
+still adopts the mount namespace as standard containers, which provides more robust isolation.
+Compared with Zygote Container
+. Prior research, such as Pagurus
+(
+Li et al., 2022b
+)
+, suggests a “zygote” container that can help various functions.
+In Pagurus, each function-specific directory is assigned a unique owner, and the user ID of the function process is dynamically adjusted to access the corresponding directory.
+However, it merely provides
+read-only
+access, a limitation also found in lightweight containers.
+TrEnv
+, conversely, leverages the copy-on-write feature of overlayfs to emulate an ideal single-tenant environment with no restrictions on writable paths.
+While zygote containers improve the hit ratio of idle containers compared with conventional caching strategies, one zygote can only help certain types of functions with similar dependencies and the same language.
+TrEnv
+, on the other hand, supports seamless transitions to arbitrary functions, even in different languages.
+Moreover, zygote containers require additional initialization steps when helping other functions, such as loading unique libraries and user codes, leading to longer latency than
+TrEnv
+.
+5.2.2.
+New Cgroup Feature Utilization
+As discussed in §
+4.1
+, cgroup migration suffers from significant latency.
+To understand the root cause of this latency, we employed ftrace
+(
+Bird, 2009
+)
+to analyze the call graph in Linux during cgroup migration.
+Our analysis reveals that the involvement of two global read-write semaphores in the critical path,
+as shown in Figure
+14
+, is the main cause.
+The underlying RCU (Read-Copy Update) synchronization, integral to semaphore implementation, is inherently time-consuming as it necessitates waiting for a grace period to ensure successful write locking.
+Figure 14
+.
+Call graph of the cgroup migration.
+TrEnv
+employs the
+CLONE_INTO_CGROUP
+feature, a recent Linux enhancement for task creation.
+It significantly speeds up the procedure by assigning a specific cgroup to a process at the time of spawning, rather than post-creation.
+Now the workflow in
+TrEnv
+is:
+(1) create the cgroup and (2) assign the cgroup directly while spawning container processes.
+Since the process is still invisible to other OS components while spawning, the kernel can bypass the costly synchronization in cgroup migration.
+Despite its efficiency, this feature has yet to be adopted in mainstream container runtimes (e.g., runc).
+In our evaluation, it typically takes only 100 to 300 µs.
+6.
+Extending the Design to VM-Based Agent Execution
+As a representative implementation of serverless computing platforms, containers are widely adopted in many open-source systems and private clouds. However, in public cloud environments, virtual machines (VMs) remain the dominant solution due to their stronger isolation and security guarantees.
+To evaluate the applicability of repurposable sandboxes and mm-template beyond container-based systems, we extend
+TrEnv
+to support VM-based platforms and focus on a representative serverless application: LLM agents.
+While some techniques proposed in earlier sections can be reused in the VM context, others require dedicated adaptations and optimizations.
+On public clouds, the most widely adopted virtualization backend is KVM, where the hypervisor runs as a host process responsible for device emulation, lifecycle management, and more. To enhance security, the hypervisor itself is often sandboxed using Linux namespaces and cgroups.
+Building on this design, we extend the repurposable sandbox mechanism to support VMs by maintaining a pool of sandboxes that can be recycled across hypervisors. However, LLM agents running in VMs exhibit distinct workload characteristics, introducing challenges that cannot be fully addressed by the optimizations presented in the previous sections alone.
+6.1.
+Challenge of Agents on VM-based Platforms
+Figure 15
+.
+The architecture of virtiofs. VMM means virtual machine monitor.
+As discussed in §
+2.4
+, two primary obstacles hinder cost-efficient serverless execution for agents: low CPU utilization and redundant page cache across guest and host kernels. A common strategy to address low CPU utilization is CPU overcommitment
+(
+Alibaba, 2025b
+)
+, which consolidates multiple VMs onto the same set of physical cores.
+However, overcommitment overcommitment introduces two key challenges.
+First, it increases the end-to-end execution latency of agents, particularly for complex agents that rely on browsers. Although the average CPU utilization is low (e.g., only 7% for “Game design”), the CPU demand can exhibit significant short-term spikes (e.g., exceeding 40% for “Game design”).
+Overcommitment exacerbates resource contention among co-located instances. For example, when 200 instances of the “Game design” agent are scheduled on 20 physical cores, the average execution latency increases by 25% (from 107 seconds to 134 seconds).
+Second, overcommitment amplifies the impact of redundant page caches. As the number of concurrently running VMs increases, so does the degree of memory redundancy.
+Recent hypervisors
+(
+Li et al., 2022a
+)
+employ virtiofs
+(
+vir, 2025b
+)
+, a shared virtualized filesystem, to mitigate this issue. However, we find it challenging to integrate virtiofs with our mm-template mechanism.
+As illustrated in Figure
+15
+, the official virtiofs architecture delegates guest file operations to a separate userspace daemon called virtiofsd on the host.
+This architectural decision is explicitly made to enhance isolation and security, as the guest accesses files mounted on the host kernel. To achieve efficient data transfer, the daemon shares memory with the hypervisor.
+Unfortunately, this shared memory model is fundamentally incompatible with our CXL-based memory sharing design, which depends on private memory mappings to enable safe copy-on-write (CoW) semantics across instances.
+6.2.
+Browser Sharing
+To mitigate the execution time overhead introduced by overcommitment,
+TrEnv
+amortizes resource usage across multiple agents. Many complex agents rely on web browsers to render content or interact with websites, yet browsers are inherently memory- and CPU-intensive, often spawning multiple utility and rendering processes. Following the same sharing principle underlying
+TrEnv
+’s design, we extend resource sharing to include browser instances.
+Specifically, we allow multiple agents (e.g., 10) to concurrently share a single browser instance, with each agent operating within its own set of tabs. Since many browser components, such as the main process, network stack, and renderer subprocesses, can be reused or multiplexed internally, this approach reduces redundant resource usage.
+6.3.
+Page Cache Mitigation
+To address the issue of page cache duplication, we reexamine the storage architecture. As discussed in §
+6.1
+, the virtiofs-based design in RunD is incompatible with copy-on-write memory sharing on CXL, due to its reliance on a separate filesystem emulation daemon and shared memory communication.
+In contrast,
+TrEnv
+employs the same block device model as Firecracker, allowing storage emulation to be integrated within the hypervisor itself and removing the need for shared memory.
+To bypass the guest page cache, we use the virtio-pmem device, a virtualized, byte-addressable persistent memory.
+However, simply assigning a dedicated virtio-pmem device to each VM introduces two drawbacks. First, each device occupies substantial host storage (typically tens of gigabytes), as it must store the full VM filesystem. Second, since Linux maintains the page cache at the file level, identical files across different devices result in
+duplicated host page caches
+.
+Figure 16
+.
+The method to mitigate duplicated page cache.
+To overcome this,
+TrEnv
+employs a union filesystem strategy, illustrated in Figure
+16
+. Each VM is provisioned with two types of storage devices: a read-only base device containing shared files (e.g., libc, browsers), and a writable device for recording per-VM file modifications. The base device is shared among all VMs and mapped as a read-only virtio-pmem device, ensuring a single copy is cached in the host and bypassing the guest page cache.
+The writable device is exclusive to each VM and opened with the
+O_DIRECT
+flag in the hypervisor, thereby avoiding host page cache duplication. These two types of devices are combined using a union filesystem (e.g., overlayfs) within the guest, enabling efficient storage isolation and compatibility with the copy-on-write.
+7.
+Implementation
+We have implemented the mm-template mechanism in
+TrEnv
+based on Linux v6.1, with support for both CXL and RDMA memory pools. The functionality is exposed to users via a pseudo-device under
+/dev
+, using a set of
+ioctl
+interfaces as illustrated in Figure
+11
+.
+Each mm-template is assigned a unique identifier upon creation, which must be provided for subsequent operations. Internally, all templates are managed using an XArray, indexed by their identifiers. The implementation consists of approximately 3,500 lines of code (LoC) modifications to the kernel and 700 lines for the RDMA memory server.
+To optimize existing checkpoint/restore (C/R) workflows,
+TrEnv
+introduces both mm-template and repurposable sandbox mechanisms into CRIU. Rather than reconstructing the mount namespace and cgroup from scratch,
+TrEnv
+enables joining an existing environment. The memory remapping and data copy typically involved in CRIU restore operations are replaced by the efficient
+mmt_attach
+call. Furthermore, we extend CRIU to support the transformation of traditional CRIU checkpoints into mm-templates. This integration involves approximately 2,900 LoC modifications to CRIU.
+TrEnv
+integrates CRIU with faasd
+(
+OpenFaaS, 2025a
+)
+, a widely-used serverless computing platform, to support container-based function execution. The management of sandbox pools, function-specific overlayfs, and cgroups is delegated to the serverless platform, which possesses sufficient application-level context. For function scheduling,
+TrEnv
+adopts a simple yet effective policy: if available sandboxes exist in the pool, new function instances are launched via repurposing; otherwise,
+TrEnv
+falls back to cold start or vanilla CRIU-based startup.
+We also extend
+TrEnv
+to support a VM-based agent execution platform, enabling both lightweight agents for rapid startup and complex agents for high-density workloads. Our survey revealed a lack of open-source microVMs meeting all of
+TrEnv
+’s requirements. Specifically, efficient C/R support is often missing, e.g., Kata Containers lacks native C/R support, and gVisor requires costly memory copying.
+Moreover, support for DAX (Direct Access) to bypass the guest page cache is essential; however, Firecracker does not support DAX.
+Although DAX feature is standardized in the virtiofs specification, its official implementation
+(
+vir, 2025a
+)
+has removed support due to instability in the memory mapping command within the vhost-user protocol.
+To address these limitations, we enhance Cloud Hypervisor (CH) to satisfy all requirements. While CH supports virtio-pmem, its default restore mechanism relies on full memory copies. Inspired by the mm-template design, we extend CH to restore memory state via
+mmap
+from either a modified DAX device or a regular memory image file.
+The VM-based platform implementation consists of 6,000 LoC, with CH enhancements requiring an additional 100 lines.
+8.
+Discussion
+In this section, we further discuss the security and deployment costs of
+TrEnv
+.
+(1)
+Security:
+TrEnv
+involves reusing or repurposing certain container components, as outlined in Table
+1
+. It is essential to assess the extent to which this reuse may introduce potential security vulnerabilities.
+(2)
+Deployment Costs:
+TrEnv
+optimizes memory restoration and utilization by leveraging emerging hardware technologies (e.g., CXL and RDMA). This approach presents a tradeoff between the benefits gained and the additional deployment costs incurred.
+8.1.
+Security
+The mm-template API is implemented through a set of
+ioctl
+calls on a pseudo-device driver. To ensure its usage is controlled, only users with root privileges can access that device.
+For repurposable sandboxes, the design aims to provide a level of security and isolation that is equivalent to or exceeds that of existing container-based systems.
+In the following, we first examine the security implications associated with the reused kernel objects (i.e., container components).
+We then analyze other security limitations inherent in the current implementation of
+TrEnv
+.
+Finally, we explore the potential for extending
+TrEnv
+to work with the VM to meet the higher security requirement in production systems.
+8.1.1.
+Reused Kernel Objects
+Network namespace
+(netns).
+Lightweight containers (e.g., used in Mitosis
+(
+Wei et al., 2023
+)
+) do not employ netns, leading all instances to share the same network environment.
+In contrast,
+TrEnv
+assigns a separate netns to each instance. During repurposing, the previously opened network connections will be forcibly terminated to prevent data leakage.
+However, certain states, including the network configurations (e.g., firewall rules and routing tables) and statistics (e.g., received bytes of the veth interfaces), are preserved.
+Many serverless functions, including all evaluated in our study, do not modify network configurations.
+Therefore, these residual states do not expose data generated during function execution.
+For other functions that customized the network, these states can be reset as needed to ensure security.
+Rootfs
+.
+Each rootfs contains a mount namespace and a union filesystem. Its security implications has been discussed in §
+5.2.1
+. During repurposing,
+TrEnv
+first kills the processes, and then purges the file modifications of the previous instance. Thus,
+TrEnv
+does not leak any data, including memory or files, produced by the processing of the last function.
+Cgroup
+.
+The reuse of cgroup is confirmed and adopted by production systems like Rund
+(
+Li et al., 2022a
+)
+. Still,
+TrEnv
+provides a cgroup per instance, as standard Docker containers.
+A “share” strategy has been proposed by Pagurus
+(
+Li et al., 2022b
+)
+. A pool of zygote containers is maintained to mitigate cold start overhead.
+Nevertheless, all child containers forked from the same zygote container share the isolated components (e.g., rootfs and netns), resulting in poorer isolation compared with
+TrEnv
+.
+8.1.2.
+Security Limitations
+Although
+TrEnv
+prevents data leakage and enforces the proper level of isolation during repurposing, there are other potential security limitations.
+(1)
+ASLR (Address Space Layout Randomization).
+In
+TrEnv
+, all restored container instances share the same memory layout (e.g., the virtual address of the stack) as the mm-template they are attached during restoring, preventing ASLR from introducing randomness.
+This issue is prevalent in all Checkpoint/Restore and fork-based schemes, where restored or forked containers inherit the virtual address layout of the snapshot or parent process.
+(2)
+Side-channel attacks related to memory deduplication across functions
+(
+Yarom and Falkner, 2014
+)
+. A possible solution is to only enable it for functions from the same users.
+(3)
+Data protection during transfer. For CXL, the 2.0 specification propose security features, such as IDE (Integrity and Data Encryption). For RDMA, it is possible to encrypt the memory images during transfers.
+8.1.3.
+Applying
+TrEnv
+to VMs
+Containers are generally considered less secure than (micro-)VMs, due to their reliance on a shared kernel across all execution environments and the host.
+As demonstrated in §
+6
+,
+TrEnv
+attempts to adopt the methodology of repurposable sandbox and mm-template to VMs.
+Due to the two dimensional paging in modern virtualization technology (e.g., extended page tables in Intel), it is much easier to implement memory sharing for CXL in VMs.
+The mappings to CXL can be established in second-level paging, i.e., translation from guest physical address (GPA) to host physical address (HPA).
+For example, in KVM-based VMs, this second-level paging can be a file-backed mappings to the DAX device, with minor modifications to kernel to make it enable copy-on-write.
+There is a potential future work for
+TrEnv
+to further optimize VM’s lazy restore approach.
+TrEnv
+can pre-populate the two dimensional page tables for hot memory regions with the help of mm-templates.
+This avoids triggering a VM exit due to a page fault on read access, thereby enhancing execution efficiency.
+8.2.
+Deployment Cost
+For RDMA-based deployment, there is no additional cost since cloud providers already offer RDMA devices (e.g., eRD-MA
+(
+Cao et al., 2024
+)
+, EFA
+(
+Ziegler et al., 2022
+)
+) in production.
+For CXL-based deployment, a quantitative cost analysis is currently not feasible because CXL 2.0 switches are still in the demo phase. However, we are confirmed from manufacturers that memory expanders’ and switches’ price will be comparable to DDR5 DIMMs and IB switches, respectively.
+Previous works
+(
+Berger et al., 2023
+)
+showed that the cost of switches and multi-headed memory controllers are within 5% of the original servers, at the scale of 16 sockets.
+Thus, we anticipate rack-level deployment of CXL memory pools will be available at an acceptable cost in the near future, motivating our work.
+A rack-level mini-cluster with around 10 machines and 20TB memory would be sufficient to capitalize on the benefits of
+TrEnv
+.
+Regarding the energy cost for occupying DRAM and the comparison with pre-warm/keep-alive approaches,
+TrEnv
+reduces the overall memory footprint by enabling cross-machine-intra-rack deduplication. Only one copy is needed per rack if it is read-only, reducing the cost by a factor of the number of machines (~10). In contrast, each kept-warm container requires an independent copy, leading to excessive duplication and memory costs.
+For larger clusters, it is possible to blend CXL (intra-rack) and RDMA (inter-rack), by adjusting the mm-template, to further enhance the scalability.
+9.
+Evaluations
+In this section, we present the experimental evaluation of
+TrEnv
+. §
+9.1
+to §
+9.5
+focus on container-based platforms, assessing the effectiveness of repurposable sandboxes and mm-template.
+§
+9.6
+extends the evaluation to VM-based agent platforms, highlighting
+TrEnv
+’s enhancements for browser sharing and mitigation of duplicated page cache.
+9.1.
+Methodology
+Testbed
+.
+We conducted evaluations of
+TrEnv
+using memory pools based on both CXL and RDMA technologies,
+termed T-CXL and T-RDMA in the following sections, respectively.
+The test platform was equipped with dual 32-core Intel Xeon Gold 6454S CPUs, 256 GB of RAM, and a 7 TB Samsung PM9A3 SSD. Additionally, the platform was connected to a 128 GB experimental Samsung CXL memory device and a Soft-RoCE RDMA device.
+In our tests, the latency for accessing remote memory was 641.1 ms for CXL and 6 µs for RDMA.
+Table 4
+.
+The evaluated functions. The last column shows the number of threads that need to be restored.
+Func
+Lang
+Description
+Mem Size
+# Thread
+DH
+Python
+Dynamic web pages generating.
+50.4 M
+14
+JS
+Python
+Deserialize and serialize json.
+94.9 M
+14
+PR
+Python
+Pagrank algorithm.
+116 M
+395
+IR
+Python
+Deep learning (ResNet).
+855 M
+141
+IP
+Python
+Image rotating and flipping.
+67.1 M
+15
+VP
+Python
+Gray-scale effect on video.
+324 M
+204
+CH
+Python
+HTML tables rendering.
+94.9 M
+38
+CR
+Nodejs
+AES encryption algorithm.
+124 M
+16
+JJS
+Nodejs
+Similar to JS.
+111 M
+21
+IFR
+Nodejs
+Similar to IP.
+253 M
+21
+Evaluated Functions
+.
+Our method is universally applicable across diverse language runtimes and is able to handle multi-threaded and multi-process scenarios.
+Thus, for our evaluation, we selected a wide range of applications from SeBS
+(
+Copik et al., 2021
+)
+and Function-Bench
+(
+Kim and Lee, 2019
+)
+(Table
+4
+).
+Given the prevalent use of Node.js and Python by AWS Lambda developers
+(
+Datadog, 2023
+)
+,
+we also ported several Python (Py) functions to Node.js (Node).
+This further highlights
+TrEnv
+’s ability to repurpose between heterogeneous languages.
+Baselines
+.
+TrEnv
+is based on
+faasd
+, a widely used serverless platform that not only provides a baseline for our comparative analysis but also supports
+CRIU
+natively.
+Additionally, the current predominant approach to mitigating cold start issues in serverless computing is “lazy restoration”, which prioritizes the recovery of essential states and delays other tasks (e.g., memory content restoration) until necessary.
+Thus, we also compare
+TrEnv
+with
+REAP
+and
+FaaSnap
+, two state-of-the-art lazy restoration methods that utilize Firecracker.
+Notably, FaaSnap builds on top of REAP by introducing an asynchronous prefetch policy.
+Each guest for FaaSnap and REAP has 2 vCPUs and 2 GB memory.
+During our evaluation, we noted that the network configuration phase during Firecracker initialization introduces significant overhead, which can reach up to 600 ms under scenarios of high load and concurrency.
+This overhead allows
+TrEnv
+to outperform them substantially.
+To facilitate a more meaningful comparison, we developed a network namespace pool for both REAP and FaaSnap.
+After a VM is terminated, its network environment is recycled into this pool for later reuse, analogous to our repurposable sandbox pool.
+We refer to these enhanced implementations as
+REAP+
+and
+FaaSnap+
+, respectively.
+Schedule Policy
+.
+We implement a widely used scheduling policy across all evaluated methods. After the invocation, instances are retained in a container pool for a fixed duration (e.g., 10 minutes) akin to Openwhisk
+(
+ope, 2023
+)
+, commonly referred to as keep-alive.
+This approach allows for the immediate reutilization of cached instances for new invocations of the
+same function
+.
+The container pool works as a Least Recently Used (LRU) list, organized by the most recent activity.
+Workloads
+.
+We assessed the performance of
+TrEnv
+using both synthetic and real-world workload traces.
+Specifically, bursty loads and diurnal patterns are the two most commonly observed patterns in real-world serverless platforms
+that lead to load instability and thus diminish the effectiveness of the keep-alive strategy
+(
+Shahrad et al., 2020
+;
+Fuerst and Sharma, 2021
+;
+Roy et al., 2022
+;
+Li et al., 2022b
+;
+Wang et al., 2021
+;
+Singhvi et al., 2021
+)
+.
+To accurately simulate these conditions, we designed two specific workloads: W1 and W2.
+W1 replicates bursty traffic patterns, with intervals between consecutive bursts
+longer than the keep-alive threshold
+.
+In contrast, W2 emulates diurnal traffic fluctuations, cycling through various functions under
+tight memory limits
+(a soft memory cap of 32GB is applied in W2, compared to the 64GB used in other tests).
+To further substantiate
+TrEnv
+’s utility in practical scenarios, we also incorporated industry traces from Azure
+(
+Shahrad et al., 2020
+)
+and Huawei
+(
+Joosen et al., 2023
+)
+into our evaluations.
+To ensure the effectiveness of traditional caching mechanisms, all tests include a warm-up phase of about 5 minutes.
+Additionally, snapshot images of CRIU, REAP, and FaaSnap are stored on a CXL-memory-backed tmpfs to eliminate disk overhead, ensuring a fair comparison with T-CXL.
+In the following evaluation, we focus on the following aspects.
+(1)
+Performance
+(§
+9.2
+, §
+9.3
+, §
+9.6.1
+, §
+9.6.2
+): What is the benefit of
+TrEnv
+on
+end-to-end
+latency, especially under concurrency and the P99 latency?
+(2)
+Memory utilization
+(§
+9.2
+, §
+9.3
+, §
+9.6.3
+): What is the benefit of
+TrEnv
+on the reduction of
+memory usage
+?
+(3)
+Optimization Breakdown
+(§
+9.4
+): What is the contribution of each optimization proposed by
+TrEnv
+?
+(4)
+Memory Pool Comparison
+(§
+9.5
+): What is the difference between CXL and RDMA memory pool?
+9.2.
+Representative Workload
+(a)
+W1: bursty loads with intervals longer than the keep-alive threshold.
+(b)
+W2: diurnal and heavy traffic under tight memory limits.
+Figure 17
+.
+CDF of different functions’ E2E latency under two representative workloads, W1 and W2. The vertical dotted line indicates the P99 E2E latency. Note that x-axis denotes the E2E latency in milliseconds on a logarithmic scale with a base of 2.
+Figure
+17
+displays the cumulative distribution function (CDF) of end-to-end (E2E) latency for functions within the W1 and W2 workloads, capturing over 4k invocations in 30 minutes.
+For clarity, the x-axis shows the logarithmic scale (base 2) latency, and the results for CRIU and faasd are partially truncated due to their relatively longer latencies.
+As a summary, in terms of tail latency, T-CXL consistently outperforms all other solutions, achieving a speedup ranging from 1.11
+×
+\times
+-5.69
+×
+\times
+(1.17
+×
+\times
+-18
+×
+\times
+) for P99 latency and up to 5.9
+×
+\times
+(8.6
+×
+\times
+) for median latency, compared with REAP+ (FaaSnap+).
+The superior performance primarily stems from T-CXL’s reduced execution time, as FaaSnap+ and REAP+ incur more context switches and on-demand restoration overheads, particularly under conditions of high concurrency.
+T-RDMA also shows promising performance; however, it does not perform as well in certain scenarios due to the higher latency associated with RDMA access compared to the CXL-backed tmpfs used in REAP+ and FaaSnap+.
+Figure 18
+.
+(a) Peak memory usage during four workload tests. (b) The memory usage when starting 50 instances of IR and IFR, respectively.
+Figure 19
+.
+Normalized E2E latency without concurrency, while the hatched region denotes the startup time.
+Regarding memory utilization, as detailed in Figure
+18
+a,
+T-CXL achieves an average reduction in memory usage relative to faasd, CRIU, REAP+, and FaaSnap+ in W1 and W2 by 37.4%, 61.2%, 58.2%, and 51.5%, respectively.
+T-RDMA exhibits a comparable level of memory savings.
+These improvements are attributed to memory sharing, deduplication, and reduced number of instances to keep in memory, thanks to our repurposing technique that allows for the effective share of execution environments across various functions.
+9.2.1.
+Comparing with CRIU and faasd
+The suboptimal performance of CRIU and faasd stems from their high startup latency.
+As given in Table
+1
+,
+creating isolation environments can take over one second
+under conditions of heavy loads and high concurrency.
+Additionally, faasd encounters delays due to application initialization during cold starts, whereas CRIU’s restoration process is hampered by the expensive copy-based memory restoration.
+For instance, launching a CR instance takes 1.7 s at P99, whereas its execution time is only about 500 ms.
+Thanks to our repurposable sandboxes and mm-templates,
+TrEnv
+significantly reduces the costs associated with isolation environment creation and memory restoration.
+It takes merely 15 milliseconds for T-CXL to start the same CR instance at P99, representing a reduction of more than 100
+×
+\times
+.
+In §
+9.4
+, we will explore the individual contributions of the repurposing and mm-template techniques.
+T-CXL relies on CXL, which has higher latency than local DRAM, resulting in degraded execution performance.
+This explains CRIU’s better P50 IR performance in Fig
+17
+.
+For instance, T-CXL nearly doubles the execution time of DH and IR due to their short runtimes (<100 ms), while other functions see about a 10% increase on average.
+However, during cold starts, T-CXL’s E2E latency is significantly lower than CRIU’s, thanks to its efficient startup process.
+Additionally, performance can be improved by configuring mm-templates to store hot regions of memory image in local DRAM.
+9.2.2.
+Comparing with REAP+ and FaaSnap+
+Both REAP+ and FaaSnap+ are based on Firecracker. While the primary focus is on enhancing security, the additional layer of the hypervisor facilitates efficient state restoration.
+Despite the reduced gap,
+TrEnv
+, which is container-based, still achieves better start latency.
+For example, it takes only 13 ms to start an instance of CH at P99, compared to 49 (90) ms for FaaSnap+ (REAP+).
+Moreover, Firecracker leads to significantly higher memory consumption (as shown in Figure
+18
+a) than containers, due to each guest OS maintaining exclusive resources, such as page caches.
+A microbenchmark, illustrated in Figure
+18
+b, further highlights this issue.
+When starting 50 function instances, we observed that FaaSnap and REAP even doubled the memory usage compared to T-CXL.
+In addition to startup latency,
+TrEnv
+achieves lower tail latency than both REAP+ and FaaSnap+ due to its much more stable and
+shorter execution time
+.
+REAP and FaaSnap use a lazy restore approach that only delays, rather than eliminates, restoration overheads during execution, especially for memory.
+For instance, handling each page fault still requires several microseconds by the OS, even when their snapshots are stored on a CXL-based tmpfs.
+In contrast,
+TrEnv
+eagerly restores most states instead of on-demand, such as opened files.
+Further, by leveraging CXL’s byte addressability, mm-template avoids page faults for read-only pages.
+According to our investigations, about 24% to 90% of the pages used during execution are read-only.
+Thus, as illustrated in Figure
+19
+, the execution time for
+TrEnv
+is considerably shorter than that for REAP+ and FaaSnap+.
+9.2.3.
+The effect of function characteristics
+Different applications exhibit distinct characteristics that influence their performance. The functions we evaluated can be categorized into three groups.
+(1)
+Memory-insensitive applications, such as compute-intensive (like VP and IP) and I/O-intensive (like CH) applications. The latency for these applications does not show a significant disparity among different methods, as they are primarily CPU-bound or I/O-bound rather than memory-bound.
+As a result, the differences in E2E latency between CXL, RDMA, and even userfaultfd-based page faults (used in REAP) are not evident.
+(2)
+Applications with a large memory footprint and complex memory access patterns, including IR, PR, and IFR. They lead to more minor page faults in REAP+ and FaaSnap+, resulting in longer execution time than T-CXL. T-RDMA can also experiences longer tail latency, especially during burst, due to unstable P99 latency of RDMA under high request rates.
+(3)
+Applications with brief execution time, which is common in serverless scenarios, including DH, JS, CR and JJS. Any extra overhead, such as minor page faults in FaaSnap or REAP, and longer latency for RDMA, significantly impacts their E2E latency. The shorter startup latency and zero cost for read accesses in T-CXL demonstrate more pronounced effects for these functions.
+(a)
+Azure workload
+(b)
+Huawei workload
+Figure 20
+.
+P99 E2E latency for read-world workloads, normalized against REAP latency. Each bar is divided into two segments: the upper un-hatched represents execution time, and the lower hatched indicates startup time. Top numbers are the speedup of T-CXL compared to REAP+.
+9.3.
+Real-world Workload.
+To further justify the effectiveness of our designs, we tested
+TrEnv
+under two industrial and complex workloads (Figure
+20
+).
+As both datasets only record the number of invocations per minute,
+we randomly distributed those within each minute, with a probability of creating skew or bursty loads to imitate real-world conditions.
+In summary, for tail latency, T-CXL achieves speedups ranging from 1.06
+×
+\times
+-7.00
+×
+\times
+and 1.16
+×
+\times
+-9.25
+×
+\times
+compared with REAP+ and FaaSnap+, due to our shorter execution time under heavy loads.
+T-RDMA falls behind REAP+ and FaaSnap+ in JS, VP, CH, CR, and PR.
+The unstable P99 memory access latency of RDMA still incurs a delay in these heavy-load scenarios.
+Nevertheless, T-RDMA still achieves a speedup of 1.29
+×
+\times
+-4.28
+×
+\times
+and 1.11
+×
+\times
+-4.64
+×
+\times
+against REAP+ and FaaSnap+ for other functions.
+As shown in Figure
+18
+, T-CXL and T-RDMA reduce memory usage by over 25% compared to all baselines in both workloads.
+Specifically, T-CXL reduces memory usage by up to 49% relative to REAP+ and FaaSnap+.
+T-RDMA consumes, on average, 10% more memory than T-CXL.
+9.4.
+Breakdown of Optimization Steps
+To delve deeper into the contribution of each optimization, we analyzed the E2E latency by enabling different optimizations in
+TrEnv
+step by step.
+Figure 21
+.
+Optimization steps and its effects to E2E latency. The green line indicates the E2E latency of FaaSnap+.
+Figure 22
+.
+Normalized execution latency of T-CXL and T-RDMA. The hatched bar indicates P75 latency, while the un-hatched bar indicates P99 latency.
+In Figure
+21
+, the “Reconfig” optimization applies sandbox repurposing without cgroup optimization,
+reducing startup latency by approximately 200 ms.
+Regarding rootfs reconfiguration, one subtask of the repurpose,
+it takes more than 30 ms to restore the rootfs and mount namespace in CRIU.
+In contrast,
+TrEnv
+’s reconfiguration process involves only two system calls and typically completes rootfs preparation in less than 1 ms.
+Additionally, the “Cgroup” optimization employs the
+CLONE_INTO_CGROUP
+to bypass synchronization delays within the kernel, further reducing startup latency by 49 ms for IR and 13 ms for JS.
+After that, the function’s startup latency is predominantly governed by memory restoration (>85%).
+TrEnv
+reduces this cost through mm-template.
+First, it only needs to copy a small amount of metadata rather than the memory pages. For example, the metadata is less than 400 KB, while the memory contents exceed 70 MB for JS.
+Second, it eliminates the need for reconstructing the virtual memory layout since it is already preserved in the mm-template, thus avoiding numerous
+mmap()
+system calls in CRIU.
+The larger the memory footprint, the greater the reduction in startup latency achieved by mm-template.
+The mm-template alone reduces startup latency by 290 ms for IR and 67 ms for JS, allowing
+TrEnv
+to launch an IR and JS instance in just 18 ms and 8 ms, respectively.
+Utilizing the mm-template with a remote memory pool leads to a slight increase in execution time compared to when local DRAM is used, because of the inherently longer access latencies associated with CXL and RDMA memory.
+Specifically, an additional 24 ms (88 ms) for IR and 11 ms (25 ms) for JS, are observed for T-CXL (T-RDMA), compared to CRIU.
+Nonetheless, the overall E2E latency still experiences a substantial reduction.
+We also evaluated the “Cgroup” (i.e., enable repurposable sandboxes but without mm-template) with industrial workloads: T-CXL still outperforms “Cgroup” in all functions, achieving the speedup ranging from 1.04
+×
+\times
+to 2.32
+×
+\times
+.
+9.5.
+TrEnv
+-CXL vs.
+TrEnv
+-RDMA
+The flexibility of
+TrEnv
+enables it to leverage various interconnect technologies.
+However, the differing physical characteristics of CXL and RDMA lead to disparities in execution time.
+As shown in Figure
+22
+, T-CXL outperforms T-RDMA across all functions, with speed increases ranging from 1.04
+×
+\times
+to 3.51
+×
+\times
+for P75 latency.
+This improvement is attributed to (1) the faster access latency of CXL memory, and (2) the utilization of CXL’s byte-addressable feature.
+The zero additional software-level cost for read accesses with mm-templates allows T-CXL to eliminate page faults that T-RDMA encounters for read-only pages.
+Analysis of our evaluated functions reveals that a significant portion of the memory pages are read-only, ranging from 24% to 90%.
+Furthermore, the disparity in P99 latency between T-CXL and T-RDMA is even more pronounced than at P75.
+Under extreme loads at P99, the heavy RDMA traffic exacerbates CPU load and flow interference, and increases contention for network resources such as the switch
+(
+Zhu et al., 2015
+)
+and RDMA NIC
+(
+Chen et al., 2019
+)
+.
+Several works report similar observations, with this performance cliff being nearly fivefold in instances of burst traffic
+(
+Kong et al., 2023
+)
+.
+In contrast, CXL memory offers higher IOPS and more stable latency at P99.
+CPU usage monitored during two industrial tests with
+mpstat
+shows that T-RDMA’s total CPU usage is 1.24
+×
+\times
+and 1.23
+×
+\times
+higher than T-CXL for Azure and Huawei traces, respectively.
+Figure
+18
+b also demonstrates that for read-heavy functions like IR, T-CXL primarily accesses remote memory directly, avoiding the allocation of local pages. It substantially saves memory (43.5%) compared to T-RDMA.
+Conversely, for write-heavy functions like IFR, T-CXL shows lesser memory gains (13%) as both trigger COW for write access.
+Nonetheless, since all states in the memory pool are read-only, a multi-layered architecture that strategically places hot pages in CXL and cold pages in RDMA,
+integrates seamlessly with our approach.
+The specific cache eviction strategies are orthogonal to our core implementation.
+9.6.
+The Enhancement of
+TrEnv
+over VM-based Agent Platform
+Evaluated Agents.
+We evaluate a set of representative agents listed in Table
+2
+, covering both lightweight and complex designs.
+Agent execution exhibits substantial non-determinism. First, identical user inputs may yield different execution paths due to the inherent randomness of LLM outputs. Second, runtime variability in the LLM inference backend may impact execution latency.
+To ensure fair and reproducible evaluation, we collect execution traces from real LLM runs, including the exact outputs and corresponding response times. During benchmarking, agents interact with a simulated inference server that replays the recorded outputs and enforces the same response latency. This methodology ensures deterministic execution across repeated runs, enabling reliable comparisons.
+Configurations.
+The first three agents in Table
+2
+(i.e., Blackjack, Bug Fixer, and MapReduce) are deployed in VMs provisioned with 1 vCPU, 2 GB of memory, and 5 GB of storage. The remaining agents, which rely on a browser runtime, are allocated 4 GB of memory, with other configurations remaining the same.
+To evaluate
+TrEnv
+’s optimization effectiveness under overcommitment, we concurrently launch 200 agent instances across 20 physical cores in the following experiments.
+Baselines.
+To the best of our knowledge, there is no open-source cloud platform specifically designed for serving LLM-based agents. A closely related paradigm is the code interpreter, where code generated by an LLM is executed in an isolated environment, and the results are returned to the agent.
+Representative platforms, such as E2B
+(
+E2B, 2025
+)
+, commonly leverage microVMs to provide strong isolation and predictable performance. We adopt E2B as our baseline system. Notably, E2B already incorporates checkpoint/restore (C/R) techniques to reduce startup latency. To improve its efficiency further, we enhance E2B with a key modification: the adoption of the root filesystem (rootfs) mapping scheme from RunD. We refer to this enhanced version as E2B+ in the remainder of the evaluation.
+9.6.1.
+The Efficiency for Lightweight Agents.
+Lightweight agents, similar to traditional serverless functions, have short execution durations and are therefore highly sensitive to startup latency.
+Figure
+23
+presents the startup latency of the Blackjack agent under two scenarios: (a) launching a single instance sequentially (low contention), and (b) launching 10 instances concurrently.
+TrEnv
+reduces startup latency by approximately 40% compared to E2B and 45% compared to E2B+, demonstrating its effectiveness in minimizing launch overhead.
+The performance improvement of
+TrEnv
+primarily stems from its efficient creation of isolated sandboxes. For example, E2B introduces significant startup overhead, requiring approximately 97 ms for network environment setup and an additional 63 ms for cgroup migration.
+To further assess the benefits of the mm-template mechanism in VM-based environments, we also evaluate the startup latency of vanilla Cloud Hypervisor (CH), which restores the VM’s memory state by performing a full memory copy—resulting in latency exceeding 700 ms.
+In contrast,
+TrEnv
+employs mm-template to restore memory using a single system call, avoiding full copying of memory. Instead, memory pages are populated lazily at runtime. This design significantly reduces memory restoration overhead and, in turn, startup latency, making
+TrEnv
+particularly well-suited for lightweight agent workloads.
+Figure 23
+.
+The startup latency of Blackjack agent. CH means the vanilla Cloud Hypervisor.
+9.6.2.
+Browser sharing.
+(a)
+Shop assistant.
+(b)
+Blog summary.
+(c)
+Game design.
+Figure 24
+.
+The CDF of different agents’ E2E latency. The x-axis denotes the E2E latency in seconds. The vertical dotted line indicates the P99 E2E latency, while numbers in the legend denotes average E2E latency.
+As described in §
+6.2
+, our first optimization, browser sharing, is designed to mitigate performance degradation under CPU overcommitment. We evaluate this technique using the last three agents listed in Table
+2
+, as only these agents utilize a browser during execution.
+Figure
+24
+presents the results, where TrEnv-S denotes the
+TrEnv
+system augmented with browser sharing.
+Browser sharing reduces the P99 and average end-to-end latencies by 2%–58% and 1%–26%, respectively, depending on the agent. The performance gains vary significantly across agents. For instance, the Game Design agent shows minimal improvement compared to the other two. As shown in Table
+2
+, this agent has a low CPU utilization of approximately 6%, indicating infrequent browser usage. As a result, the benefits of browser sharing have limited impact on its latency.
+In contrast, agents with more frequent browser interactions, such as Blog Summary, experience substantial performance improvements. In this case, browser sharing reduces the P99 latency by up to 58%, demonstrating the effectiveness of this optimization for browser-intensive workloads.
+9.6.3.
+Mitigation of duplicated page cache.
+Figure 25
+.
+The peak memory usages of different agents.
+Figure 26
+.
+The memory usage during execution of Map reduce and Blog summary agent.
+To address the issue of duplicated page cache,
+TrEnv
+leverages the virtio-pmem device in combination with a union filesystem. This design allows multiple VMs to share common file contents in memory, reducing redundant caching across instances.
+As shown in Figure
+25
+,
+TrEnv
+reduces peak memory usage by approximately 10%–61% compared to E2B, and up to 48% compared to E2B+. The extent of memory savings varies across agents, primarily depending on the proportion of file access during execution. For instance, agents such as Blackjack and Bug Fixer perform minimal file I/O, resulting in limited memory optimization benefits.
+In addition to peak memory usage, we also track memory utilization throughout the agent’s execution, as illustrated in Figure
+26
+. If memory cost is modeled as the product of usage and duration,
+TrEnv
+achieves over 50% savings in overall memory cost, highlighting its effectiveness in reducing resource consumption across time.
+10.
+Related Work
+Sandboxing techniques
+. Prior research has explored various sandboxing techniques like microVMs
+(
+Agache et al., 2020
+;
+Google, 2025a
+;
+Li et al., 2022a
+)
+, lightweight containers
+(
+Oakes et al., 2018
+)
+, unikernels
+(
+Cadden et al., 2020
+)
+, and WebAssembly-based sandboxes
+(
+Gadepalli et al., 2020
+;
+Zhang et al., 2019
+;
+Shillaker and Pietzuch, 2020
+)
+.
+The current implementation of
+TrEnv
+primarily focuses on containers and microVMs.
+Caching and pre-warm.
+Prior studies have sought to reduce the overhead of cold starts by employing caching or pre-warming techniques.
+After execution, the platform may keep the container alive for a certain duration, reusing it if the same function is invoked again within that period.
+Besides, the platform may pre-start containers for functions that are likely to be executed soon.
+Some platforms utilize fixed keep-alive times or static pre-warm strategies
+(
+ope, 2023
+;
+Wang et al., 2018
+)
+, while recent research has explored heuristic approaches
+(
+Shahrad et al., 2020
+;
+Roy et al., 2022
+;
+Fuerst and Sharma, 2021
+)
+, including the use of machine learning models
+(
+Xu et al., 2019
+)
+.
+TrEnv
+takes a different approach by directly reducing cold start overhead, thereby eliminating the need for designing those complex strategies.
+Groundhog
+(
+Alzayat et al., 2023
+)
+, a lightweight sequential request isolation system, restores memory to a “clean” state before reuse in its caching strategy.
+In contrast,
+TrEnv
+focuses on mitigating cold start overhead by sharing resources across different functions and hosts.
+Additionally,
+TrEnv
+is capable of providing functionality similar to Groundhog by fully restoring the container state after each execution.
+Utilization of “fork”
+.
+Several studies have investigated the use of the OS ‘fork’ primitive for efficiently initiating new instances from a cached container or zygote
+(
+Du et al., 2022
+;
+Du et al., 2020
+;
+Li et al., 2022b
+;
+Oakes et al., 2018
+)
+.
+Moreover, MITOSIS
+(
+Wei et al., 2023
+)
+enhances the OS by implementing a remote fork primitive that enables the use of states from remote machines.
+While
+TrEnv
+shares some similarities with MITOSIS, there are significant differences.
+Firstly, MITOSIS utilizes less-isolated, lightweight containers to reduce isolation costs, which results in compromised isolation levels, as discussed in Section
+5.2.1
+and
+8.1.1
+.
+Secondly, MITOSIS is currently limited to supporting single-thread functions. Overcoming this limitation typically requires specialized solutions that involve both the language runtime and the OS levels, complicating the development of a universal “fork” solution.
+In contrast,
+TrEnv
+is built upon CRIU, which supports the restoration of multi-threaded and multi-process environments more robustly.
+Although MITOSIS achieves startup latencies of less than 4 ms for many single-threaded functions, initializing real-world serverless functions that involve multiple processes and threads is inherently more complex and costly.
+Furthermore, while both MITOSIS and
+TrEnv
+utilize kernel-space RDMA, MITOSIS depends on a single container (i.e., the parent) to fork from, thus focusing primarily on optimizing RDMA’s scalability.
+In contrast,
+TrEnv
+leverages disaggregated memory, focusing on how memory is transparently shared.
+Moreover,
+TrEnv
+is designed to accommodate various types of disaggregated memory technologies, including RDMA and CXL.
+Storage Systems.
+Many researchers have tried to optimize serverless computing by enabling more efficient state transfer
+(
+Romero et al., 2021
+;
+Sreekanti et al., 2020
+;
+Wang et al., 2020
+)
+. They build scalable and distributed storage or cache systems.
+These works are orthogonal to
+TrEnv
+and can be integrated to enhance
+TrEnv
+’s I/O performance.
+11.
+Conclusion
+We presented
+TrEnv
+, a serverless platform that achieves extreme elasticity by sharing resources. It reduces isolation overhead through repurposable sandboxes and enables fast memory restoration via mm-templates.
+Evaluating LLM-based agents, a representative serverless workload, observe that their execution cost on existing serverless platforms is comparable to that of LLM inference.
+To address this,
+TrEnv
+is extended to support VM-based agents, and introduce optimizations such as browser sharing and DAX, which enable fast startup and high-density deployment.
+In our evaluation,
+TrEnv
+in a container-based setup reduces memory usage by 48% and improves P99 latency by up to 7
+×
+\times
+, when compared against prior systems like FaaSnap and REAP.
+For VM-based scenarios,
+TrEnv
+reduces agents’ memory usage by up to 61% and P99 latency by 58% compared to E2B.
+Acknowledgements.
+This work is supported by National Key Research & Development Program of China (2022YFB4502004), Natural Science Foundation of China (62141216) and Tsinghua University Initiative Scientific Research Program, Young Elite Scientists Sponsorship Program by CAST (2022QNRC001).
+References
+ope (2023)
+2023.
+Openwhisk Warmed Containers.
+https://github.com/apache/openwhisk/blob/master/docs/warmed-containers.md
+cxl (2023)
+2023.
+Samsung, MemVerge, H3 Platform, and XConn Demonstrate Memory Pooling and Sharing for “Endless Memory”
+.
+Retrieved May 15, 2025 from
+https://memverge.com/samsung-memverge-h3-platform-and-xconn-demonstrate-memory-pooling-and-sharing-for-endless-memory/
+ope (2025)
+2025.
+Apache OpenWhisk.
+https://openwhisk.apache.org/
+dax (2025)
+2025.
+DAX (Direct Access).
+https://www.kernel.org/doc/Documentation/filesystems/dax.txt
+mgx (2025)
+2025.
+MetaGPT X (MGX).
+https://mgx.dev/
+vir (2025a)
+2025a.
+Vhost-user virtio-fs device backend written in Rust.
+https://gitlab.com/virtio-fs/virtiofsd
+vir (2025b)
+2025b.
+Virtiofs.
+https://virtio-fs.gitlab.io/
+Agache et al
+.
+(2020)
+Alexandru Agache, Marc Brooker, Alexandra Iordache, Anthony Liguori, Rolf Neugebauer, Phil Piwonka, and Diana-Maria Popa. 2020.
+Firecracker: Lightweight virtualization for serverless applications. In
+17th USENIX symposium on networked systems design and implementation (NSDI 20)
+. 419–434.
+Alibaba (2025a)
+Alibaba. 2025a.
+Alibaba Cloud Function Compute
+.
+Retrieved May 15, 2025 from
+https://www.alibabacloud.com/en/product/function-compute
+Alibaba (2025b)
+Alibaba. 2025b.
+Configure the CPU overcommit ratio.
+https://www.alibabacloud.com/help/en/dedicated-host/user-guide/configure-the-cpu-overcommit-ratio
+Alzayat et al
+.
+(2023)
+Mohamed Alzayat, Jonathan Mace, Peter Druschel, and Deepak Garg. 2023.
+Groundhog: Efficient Request Isolation in FaaS. In
+18th European Conference on Computer Systems
+. ACM, Rome Italy, 398–415.
+doi:
+10.1145/3552326.3567503
+Amaro et al
+.
+(2020)
+Emmanuel Amaro, Christopher Branner-Augmon, Zhihong Luo, Amy Ousterhout, Marcos K. Aguilera, Aurojit Panda, Sylvia Ratnasamy, and Scott Shenker. 2020.
+Can far memory improve job throughput?. In
+15th European Conference on Computer Systems
+. ACM, Heraklion Greece, 1–16.
+doi:
+10.1145/3342195.3387522
+Amazon (2025a)
+Amazon. 2025a.
+AWS Lambda
+.
+Retrieved May 15, 2025 from
+https://aws.amazon.com/lambda/
+Amazon (2025b)
+Amazon. 2025b.
+AWS Lambda Customer Case Studies
+.
+Retrieved May 15, 2025 from
+https://aws.amazon.com/lambda/resources/customer-case-studies/
+Ao et al
+.
+(2018)
+Lixiang Ao, Liz Izhikevich, Geoffrey M. Voelker, and George Porter. 2018.
+Sprocket: A Serverless Video Processing Framework. In
+2018 ACM Symposium on Cloud Computing
+. ACM, Carlsbad CA USA, 263–274.
+doi:
+10.1145/3267809.3267815
+Ao et al
+.
+(2022)
+Lixiang Ao, George Porter, and Geoffrey M. Voelker. 2022.
+FaaSnap: FaaS made fast using snapshot-based VMs. In
+17th European Conference on Computer Systems
+. ACM, Rennes France, 730–746.
+doi:
+10.1145/3492321.3524270
+Bairavasundaram et al
+.
+(2004)
+L.N. Bairavasundaram, M. Sivathanu, A.C. Arpaci-Dusseau, and R.H. Arpaci-Dusseau. 2004.
+X-RAY: a non-invasive exclusive caching mechanism for RAIDs. In
+31st Annual International Symposium on Computer Architecture (ISCA’04)
+. 176–187.
+doi:
+10.1109/ISCA.2004.1310773
+Berger et al
+.
+(2023)
+Daniel S. Berger, Daniel Ernst, Huaicheng Li, Pantea Zardoshti, Monish Shah, Samir Rajadnya, Scott Lee, Lisa Hsu, Ishwar Agarwal, Mark D. Hill, and Ricardo Bianchini. 2023.
+Design Tradeoffs in CXL-Based Memory Pools for Public Cloud Platforms.
+IEEE Micro
+43, 2 (March 2023), 30–38.
+doi:
+10.1109/MM.2023.3241586
+Bird (2009)
+Tim Bird. 2009.
+Measuring function duration with ftrace. In
+Proceedings of the Linux Symposium
+, Vol. 1. Citeseer.
+Brooker et al
+.
+(2023)
+Marc Brooker, Mike Danilov, Chris Greenwood, and Phil Piwonka. 2023.
+On-demand container loading in AWS lambda. In
+2023 USENIX Annual Technical Conference (USENIX ATC 23)
+. 315–328.
+Cadden et al
+.
+(2020)
+James Cadden, Thomas Unger, Yara Awad, Han Dong, Orran Krieger, and Jonathan Appavoo. 2020.
+SEUSS: skip redundant paths to make serverless fast. In
+15th European Conference on Computer Systems
+. ACM, Heraklion Greece, 1–15.
+doi:
+10.1145/3342195.3392698
+Cao et al
+.
+(2024)
+Hang Cao, Cheng Xu, Yunqi Han, Muhui Lin, Kai Shen, Geng Wang, Jinhu Li, Xiangzheng Sun, Ronghui He, Liang You, et al
+.
+2024.
+An efficient cloud-based elastic RDMA protocol for HPC applications.
+CCF Transactions on High Performance Computing
+6, 1 (2024), 45–53.
+Carreira et al
+.
+(2019)
+Joao Carreira, Pedro Fonseca, Alexey Tumanov, Andrew Zhang, and Randy Katz. 2019.
+Cirrus: a Serverless Framework for End-to-end ML Workflows. In
+2019 ACM Symposium on Cloud Computing
+. ACM, Santa Cruz CA USA, 13–24.
+doi:
+10.1145/3357223.3362711
+ChatGPT (2025)
+ChatGPT. 2025.
+Introducing Deep Research
+.
+Retrieved May 15, 2025 from
+https://openai.com/index/introducing-deep-research/
+Chen et al
+.
+(2019)
+Youmin Chen, Youyou Lu, and Jiwu Shu. 2019.
+Scalable RDMA RPC on reliable connection with efficient resource sharing. In
+14th European Conference on Computer Systems
+. 1–14.
+Consortium. (2025)
+Compute Express Link Consortium. 2025.
+CXL Specification
+.
+Retrieved May 15, 2025 from
+https://computeexpresslink.org/cxl-specification/
+Copik et al
+.
+(2021)
+Marcin Copik, Grzegorz Kwasniewski, Maciej Besta, Michal Podstawski, and Torsten Hoefler. 2021.
+SeBS: a serverless benchmark suite for function-as-a-service computing. In
+22nd International Middleware Conference
+. ACM, Québec city Canada, 64–78.
+doi:
+10.1145/3464298.3476133
+CRIU (2025)
+CRIU. 2025.
+Checkpoint/Restore In Userspace
+.
+Retrieved May 15, 2025 from
+https://criu.org/
+Das Sharma et al
+.
+(2024)
+Debendra Das Sharma, Robert Blankenship, and Daniel Berger. 2024.
+An Introduction to the Compute Express Link (CXL) Interconnect.
+Comput. Surveys
+56, 11 (Nov. 2024), 1–37.
+doi:
+10.1145/3669900
+Datadog (2023)
+Datadog. 2023.
+The State of Serverless.
+https://www.datadoghq.com/state-of-serverless/
+DeepSeek-AI et al
+.
+(2025)
+DeepSeek-AI, Aixin Liu, Bei Feng, Bing Xue, Bingxuan Wang, Bochao Wu, Chengda Lu, Chenggang Zhao, Chengqi Deng, Chenyu Zhang, Chong Ruan, Damai Dai, Daya Guo, Dejian Yang, Deli Chen, Dongjie Ji, Erhang Li, Fangyun Lin, Fucong Dai, Fuli Luo, Guangbo Hao, Guanting Chen, Guowei Li, H. Zhang, Han Bao, Hanwei Xu, Haocheng Wang, Haowei Zhang, Honghui Ding, Huajian Xin, Huazuo Gao, Hui Li, Hui Qu,
+J. L. Cai, Jian Liang, Jianzhong Guo, Jiaqi Ni, Jiashi Li, Jiawei Wang, Jin Chen, Jingchang Chen, Jingyang Yuan, Junjie Qiu, Junlong Li, Junxiao Song, Kai Dong, Kai Hu, Kaige Gao, Kang Guan, Kexin Huang, Kuai Yu, Lean Wang, Lecong Zhang, Lei Xu, Leyi Xia, Liang Zhao, Litong Wang, Liyue Zhang, Meng Li, Miaojun Wang, Mingchuan Zhang, Minghua Zhang, Minghui Tang, Mingming Li, Ning Tian, Panpan Huang, Peiyi
+Wang, Peng Zhang, Qiancheng Wang, Qihao Zhu, Qinyu Chen, Qiushi Du, R. J. Chen, R. L. Jin, Ruiqi Ge, Ruisong Zhang, Ruizhe Pan, Runji Wang, Runxin Xu, Ruoyu Zhang, Ruyi Chen, S. S. Li, Shanghao Lu, Shangyan Zhou, Shanhuang Chen, Shaoqing Wu, Shengfeng Ye, Shengfeng Ye, Shirong Ma, Shiyu Wang, Shuang Zhou, Shuiping Yu, Shunfeng Zhou, Shuting Pan, T. Wang, Tao Yun, Tian Pei, Tianyu Sun, W. L. Xiao, Wangding Zeng,
+Wanjia Zhao, Wei An, Wen Liu, Wenfeng Liang, Wenjun Gao, Wenqin Yu, Wentao Zhang, X. Q. Li, Xiangyue Jin, Xianzu Wang, Xiao Bi, Xiaodong Liu, Xiaohan Wang, Xiaojin Shen, Xiaokang Chen, Xiaokang Zhang, Xiaosha Chen, Xiaotao Nie, Xiaowen Sun, Xiaoxiang Wang, Xin Cheng, Xin Liu, Xin Xie, Xingchao Liu, Xingkai Yu, Xinnan Song, Xinxia Shan, Xinyi Zhou, Xinyu Yang, Xinyuan Li, Xuecheng Su, Xuheng Lin, Y. K. Li,
+Y. Q. Wang, Y. X. Wei, Y. X. Zhu, Yang Zhang, Yanhong Xu, Yanhong Xu, Yanping Huang, Yao Li, Yao Zhao, Yaofeng Sun, Yaohui Li, Yaohui Wang, Yi Yu, Yi Zheng, Yichao Zhang, Yifan Shi, Yiliang Xiong, Ying He, Ying Tang, Yishi Piao, Yisong Wang, Yixuan Tan, Yiyang Ma, Yiyuan Liu, Yongqiang Guo, Yu Wu, Yuan Ou, Yuchen Zhu, Yuduan Wang, Yue Gong, Yuheng Zou, Yujia He, Yukun Zha, Yunfan Xiong,
+Yunxian Ma, Yuting Yan, Yuxiang Luo, Yuxiang You, Yuxuan Liu, Yuyang Zhou, Z. F. Wu, Z. Z. Ren, Zehui Ren, Zhangli Sha, Zhe Fu, Zhean Xu, Zhen Huang, Zhen Zhang, Zhenda Xie, Zhengyan Zhang, Zhewen Hao, Zhibin Gou, Zhicheng Ma, Zhigang Yan, Zhihong Shao, Zhipeng Xu, Zhiyu Wu, Zhongyu Zhang, Zhuoshu Li, Zihui Gu, Zijia Zhu, Zijun Liu, Zilin Li, Ziwei Xie, Ziyang Song, Ziyi Gao, and Zizheng Pan.
+2025.
+DeepSeek-V3 Technical Report.
+arXiv:2412.19437 [cs.CL]
+https://arxiv.org/abs/2412.19437
+Dragojević et al
+.
+(2014)
+Aleksandar Dragojević, Dushyanth Narayanan, Orion Hodson, and Miguel Castro. 2014.
+FaRM: fast remote memory. In
+11th USENIX Conference on Networked Systems Design and Implementation
+(Seattle, WA)
+(NSDI’14)
+. USENIX Association, USA, 401–414.
+Du et al
+.
+(2022)
+Dong Du, Qingyuan Liu, Xueqiang Jiang, Yubin Xia, Binyu Zang, and Haibo Chen. 2022.
+Serverless computing on heterogeneous computers. In
+Proceedings of the 27th ACM International Conference on Architectural Support for Programming Languages and Operating Systems
+. ACM, Lausanne Switzerland, 797–813.
+doi:
+10.1145/3503222.3507732
+Du et al
+.
+(2020)
+Dong Du, Tianyi Yu, Yubin Xia, Binyu Zang, Guanglu Yan, Chenggang Qin, Qixuan Wu, and Haibo Chen. 2020.
+Catalyzer: Sub-millisecond Startup for Serverless Computing with Initialization-less Booting. In
+Proceedings of the Twenty-Fifth International Conference on Architectural Support for Programming Languages and Operating Systems
+. ACM, Lausanne Switzerland, 467–481.
+doi:
+10.1145/3373376.3378512
+E2B (2025)
+E2B. 2025.
+Code Interpreting for AI Apps
+.
+Retrieved May 15, 2025 from
+https://e2b.dev/
+Edge (2015)
+Jake Edge. 2015.
+chroot(2) — Linux manual page.
+https://man7.org/linux/man-pages/man2/chroot.2.html
+Firecracker (2025)
+Firecracker. 2025.
+Firecracker Snapshotting.
+https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/snapshot-support.md
+Fuerst et al
+.
+(2022)
+Alexander Fuerst, Stanko Novaković, Íñigo Goiri, Gohar Irfan Chaudhry, Prateek Sharma, Kapil Arya, Kevin Broas, Eugene Bak, Mehmet Iyigun, and Ricardo Bianchini. 2022.
+Memory-harvesting VMs in cloud platforms. In
+27th ACM International Conference on Architectural Support for Programming Languages and Operating Systems
+. ACM, Lausanne Switzerland, 583–594.
+doi:
+10.1145/3503222.3507725
+Fuerst and Sharma (2021)
+Alexander Fuerst and Prateek Sharma. 2021.
+FaasCache: keeping serverless computing alive with greedy-dual caching. In
+26th ACM International Conference on Architectural Support for Programming Languages and Operating Systems
+. ACM, Virtual USA, 386–400.
+doi:
+10.1145/3445814.3446757
+Gadepalli et al
+.
+(2020)
+Phani Kishore Gadepalli, Sean McBride, Gregor Peach, Ludmila Cherkasova, and Gabriel Parmer. 2020.
+Sledge: a Serverless-first, Light-weight Wasm Runtime for the Edge. In
+21st International Middleware Conference
+. ACM, Delft Netherlands, 265–279.
+doi:
+10.1145/3423211.3425680
+Google (2025a)
+Google. 2025a.
+The Container Security Platform.
+https://gvisor.dev/
+Google (2025b)
+Google. 2025b.
+Google Cloud Run Functions
+.
+Retrieved May 15, 2025 from
+https://cloud.google.com/functions
+Gu et al
+.
+(2017)
+Juncheng Gu, Youngmoon Lee, Yiwen Zhang, Mosharaf Chowdhury, and Kang G Shin. 2017.
+Efficient memory disaggregation with infiniswap. In
+14th USENIX Symposium on Networked Systems Design and Implementation (NSDI 17)
+. 649–667.
+gVisor (2025)
+gVisor. 2025.
+Checkpoint/Restore.
+https://gvisor.dev/docs/user_guide/checkpoint_restore/
+H3 (2023)
+H3. 2023.
+CXL 2.0 Memory Pooling Solution
+.
+Retrieved May 15, 2025 from
+https://www.h3platform.com/product-detail/overview/35
+Hong et al
+.
+(2024)
+Sirui Hong, Mingchen Zhuge, Jonathan Chen, Xiawu Zheng, Yuheng Cheng, Jinlin Wang, Ceyao Zhang, Zili Wang, Steven Ka Shing Yau, Zijuan Lin, Liyang Zhou, Chenyu Ran, Lingfeng Xiao, Chenglin Wu, and Jürgen Schmidhuber. 2024.
+MetaGPT: Meta Programming for A Multi-Agent Collaborative Framework. In
+12th International Conference on Learning Representations
+.
+https://openreview.net/forum?id=VtmBAGCN7o
+Hu et al
+.
+(2025)
+Mengkang Hu, Yuhang Zhou, Wendong Fan, Yuzhou Nie, Bowei Xia, Tao Sun, Ziyu Ye, Zhaoxuan Jin, Yingru Li, Zeyu Zhang, Yifeng Wang, Qianshuo Ye, Ping Luo, and Guohao Li. 2025.
+OWL: Optimized Workforce Learning for General Multi-Agent Assistance in Real-World Task Automation.
+https://github.com/camel-ai/owl
+Intel (2025)
+Intel. 2025.
+Cloud Hypervisor
+.
+Retrieved May 15, 2025 from
+https://www.cloudhypervisor.org/
+Jain et al
+.
+(2024)
+Sunita Jain, Nagaradhesh Yeleswarapu, Hasan Al Maruf, and Rita Gupta. 2024.
+Memory Sharing with CXL: Hardware and Software Design Approaches.
+doi:
+10.48550/arXiv.2404.03245
+arXiv:2404.03245 [cs].
+Javadi et al
+.
+(2019)
+Seyyed Ahmad Javadi, Amoghavarsha Suresh, Muhammad Wajahat, and Anshul Gandhi. 2019.
+Scavenger: A Black-Box Batch Workload Resource Manager for Improving Utilization in Cloud Environments. In
+2019 ACM Symposium on Cloud Computing
+. ACM, Santa Cruz CA USA, 272–285.
+doi:
+10.1145/3357223.3362734
+Jonas et al
+.
+(2017)
+Eric Jonas, Qifan Pu, Shivaram Venkataraman, Ion Stoica, and Benjamin Recht. 2017.
+Occupy the cloud: distributed computing for the 99%. In
+2017 Symposium on Cloud Computing
+. ACM, Santa Clara California, 445–451.
+doi:
+10.1145/3127479.3128601
+Jones et al
+.
+(2006)
+Stephen T. Jones, Andrea C. Arpaci-Dusseau, and Remzi H. Arpaci-Dusseau. 2006.
+Geiger: monitoring the buffer cache in a virtual machine environment. In
+12th International Conference on Architectural Support for Programming Languages and Operating Systems
+(San Jose, California, USA)
+(ASPLOS XII)
+. Association for Computing Machinery, New York, NY, USA, 14–24.
+doi:
+10.1145/1168857.1168861
+Joosen et al
+.
+(2023)
+Artjom Joosen, Ahmed Hassan, Martin Asenov, Rajkarn Singh, Luke Darlow, Jianfeng Wang, and Adam Barker. 2023.
+How Does It Function? Characterizing Long-term Trends in Production Serverless Workloads. In
+2023 ACM Symposium on Cloud Computing
+. ACM, Santa Cruz CA USA, 443–458.
+doi:
+10.1145/3620678.3624783
+Kim and Lee (2019)
+Jeongchul Kim and Kyungyong Lee. 2019.
+FunctionBench: A Suite of Workloads for Serverless Cloud Function Service. In
+2019 IEEE 12th International Conference on Cloud Computing (CLOUD)
+. IEEE, Milan, Italy, 502–504.
+doi:
+10.1109/CLOUD.2019.00091
+Kong et al
+.
+(2023)
+Xinhao Kong, Jingrong Chen, Wei Bai, Yechen Xu, Mahmoud Elhaddad, Shachar Raindel, Jitendra Padhye, Alvin R Lebeck, and Danyang Zhuo. 2023.
+Understanding RDMA microarchitecture resources for performance isolation. In
+20th USENIX Symposium on Networked Systems Design and Implementation (NSDI 23)
+. 31–48.
+LangChain (2025)
+LangChain. 2025.
+The platform for reliable agents.
+https://www.langchain.com/
+Li et al
+.
+(2023)
+Huaicheng Li, Daniel S. Berger, Lisa Hsu, Daniel Ernst, Pantea Zardoshti, Stanko Novakovic, Monish Shah, Samir Rajadnya, Scott Lee, Ishwar Agarwal, Mark D. Hill, Marcus Fontoura, and Ricardo Bianchini. 2023.
+Pond: CXL-Based Memory Pooling Systems for Cloud Platforms. In
+28th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 2
+. ACM, Vancouver BC Canada, 574–587.
+doi:
+10.1145/3575693.3578835
+Li et al
+.
+(2022a)
+Zijun Li, Jiagan Cheng, Quan Chen, Eryu Guan, Zizheng Bian, Yi Tao, Bin Zha, Qiang Wang, Weidong Han, and Minyi Guo. 2022a.
+RunD: A Lightweight Secure Container Runtime for High-density Deployment and High-concurrency Startup in Serverless Computing. In
+2022 USENIX Annual Technical Conference (USENIX ATC 22)
+. USENIX Association, Carlsbad, CA, 53–68.
+https://www.usenix.org/conference/atc22/presentation/li-zijun-rund
+Li et al
+.
+(2022b)
+Zijun Li, Linsong Guo, Quan Chen, Jiagan Cheng, Chuhao Xu, Deze Zeng, Zhuo Song, Tao Ma, Yong Yang, Chao Li, et al
+.
+2022b.
+Help rather than recycle: Alleviating cold startup in serverless computing through
+{
+\{
+Inter-Function
+}
+\}
+container sharing. In
+2022 USENIX annual technical conference (USENIX ATC 22)
+. 69–84.
+Liang et al
+.
+(2025)
+Xinbin Liang, Jinyu Xiang, Zhaoyang Yu, Jiayi Zhang, Sirui Hong, Sheng Fan, and Xiao Tang. 2025.
+OpenManus: An open-source framework for building general AI agents.
+doi:
+10.5281/zenodo.15186407
+Ma et al
+.
+(2020)
+Teng Ma, Mingxing Zhang, Kang Chen, Zhuo Song, Yongwei Wu, and Xuehai Qian. 2020.
+AsymNVM: An Efficient Framework for Implementing Persistent Data Structures on Asymmetric NVM Architecture. In
+25th International Conference on Architectural Support for Programming Languages and Operating Systems
+. ACM, Lausanne Switzerland, 757–773.
+doi:
+10.1145/3373376.3378511
+Maruf et al
+.
+(2023)
+Hasan Al Maruf, Hao Wang, Abhishek Dhanotia, Johannes Weiner, Niket Agarwal, Pallab Bhattacharya, Chris Petersen, Mosharaf Chowdhury, Shobhit Kanaujia, and Prakash Chauhan. 2023.
+TPP: Transparent Page Placement for CXL-Enabled Tiered-Memory. In
+28th ACM International Conference on Architectural Support for Programming Languages and Operating Systems, Volume 3
+. ACM, Vancouver BC Canada, 742–755.
+doi:
+10.1145/3582016.3582063
+MemVerge (2023)
+MemVerge. 2023.
+MemVerge CXL Technology
+.
+Retrieved May 15, 2025 from
+https://memverge.com/cxl-technology/
+Mohan et al
+.
+(2019)
+Anup Mohan, Harshad Sane, Kshitij Doshi, Saikrishna Edupuganti, Naren Nayak, and Vadim Sukhomlinov. 2019.
+Agile Cold Starts for Scalable Serverless. In
+11th USENIX Workshop on Hot Topics in Cloud Computing (HotCloud 19)
+. USENIX Association, Renton, WA.
+https://www.usenix.org/conference/hotcloud19/presentation/mohan
+Müller and Žunič (2024)
+Magnus Müller and Gregor Žunič. 2024.
+Browser Use: Enable AI to control your browser
+.
+https://github.com/browser-use/browser-use
+Oakes et al
+.
+(2018)
+Edward Oakes, Leon Yang, Dennis Zhou, Kevin Houck, Tyler Harter, Andrea Arpaci-Dusseau, and Remzi Arpaci-Dusseau. 2018.
+SOCK: Rapid task provisioning with serverless-optimized containers. In
+2018 USENIX annual technical conference (USENIX ATC 18)
+. 57–70.
+OpenAI et al
+.
+(2024)
+OpenAI, Josh Achiam, Steven Adler, Sandhini Agarwal, Lama Ahmad, Ilge Akkaya, Florencia Leoni Aleman, Diogo Almeida, Janko Altenschmidt, Sam Altman, Shyamal Anadkat, Red Avila, Igor Babuschkin, Suchir Balaji, Valerie Balcom, Paul Baltescu, Haiming Bao, Mohammad Bavarian, Jeff Belgum, Irwan Bello, Jake Berdine, Gabriel Bernadett-Shapiro, Christopher Berner, Lenny Bogdonoff, Oleg Boiko, Madelaine Boyd, Anna-Luisa Brakman, Greg Brockman, Tim Brooks, Miles Brundage,
+Kevin Button, Trevor Cai, Rosie Campbell, Andrew Cann, Brittany Carey, Chelsea Carlson, Rory Carmichael, Brooke Chan, Che Chang, Fotis Chantzis, Derek Chen, Sully Chen, Ruby Chen, Jason Chen, Mark Chen, Ben Chess, Chester Cho, Casey Chu, Hyung Won Chung, Dave Cummings, Jeremiah Currier, Yunxing Dai, Cory Decareaux, Thomas Degry, Noah Deutsch, Damien Deville, Arka Dhar, David Dohan, Steve Dowling, Sheila Dunning, Adrien Ecoffet, Atty Eleti,
+Tyna Eloundou, David Farhi, Liam Fedus, Niko Felix, Simón Posada Fishman, Juston Forte, Isabella Fulford, Leo Gao, Elie Georges, Christian Gibson, Vik Goel, Tarun Gogineni, Gabriel Goh, Rapha Gontijo-Lopes, Jonathan Gordon, Morgan Grafstein, Scott Gray, Ryan Greene, Joshua Gross, Shixiang Shane Gu, Yufei Guo, Chris Hallacy, Jesse Han, Jeff Harris, Yuchen He, Mike Heaton, Johannes Heidecke, Chris Hesse, Alan Hickey, Wade Hickey, Peter Hoeschele,
+Brandon Houghton, Kenny Hsu, Shengli Hu, Xin Hu, Joost Huizinga, Shantanu Jain, Shawn Jain, Joanne Jang, Angela Jiang, Roger Jiang, Haozhun Jin, Denny Jin, Shino Jomoto, Billie Jonn, Heewoo Jun, Tomer Kaftan, Łukasz Kaiser, Ali Kamali, Ingmar Kanitscheider, Nitish Shirish Keskar, Tabarak Khan, Logan Kilpatrick, Jong Wook Kim, Christina Kim, Yongjik Kim, Jan Hendrik Kirchner, Jamie Kiros, Matt Knight, Daniel Kokotajlo, Łukasz Kondraciuk, Andrew Kondrich,
+Aris Konstantinidis, Kyle Kosic, Gretchen Krueger, Vishal Kuo, Michael Lampe, Ikai Lan, Teddy Lee, Jan Leike, Jade Leung, Daniel Levy, Chak Ming Li, Rachel Lim, Molly Lin, Stephanie Lin, Mateusz Litwin, Theresa Lopez, Ryan Lowe, Patricia Lue, Anna Makanju, Kim Malfacini, Sam Manning, Todor Markov, Yaniv Markovski, Bianca Martin, Katie Mayer, Andrew Mayne, Bob McGrew, Scott Mayer McKinney, Christine McLeavey, Paul McMillan, Jake McNeil, David
+Medina, Aalok Mehta, Jacob Menick, Luke Metz, Andrey Mishchenko, Pamela Mishkin, Vinnie Monaco, Evan Morikawa, Daniel Mossing, Tong Mu, Mira Murati, Oleg Murk, David Mély, Ashvin Nair, Reiichiro Nakano, Rajeev Nayak, Arvind Neelakantan, Richard Ngo, Hyeonwoo Noh, Long Ouyang, Cullen O’Keefe, Jakub Pachocki, Alex Paino, Joe Palermo, Ashley Pantuliano, Giambattista Parascandolo, Joel Parish, Emy Parparita, Alex Passos, Mikhail Pavlov, Andrew Peng, Adam
+Perelman, Filipe de Avila Belbute Peres, Michael Petrov, Henrique Ponde de Oliveira Pinto, Michael, Pokorny, Michelle Pokrass, Vitchyr H. Pong, Tolly Powell, Alethea Power, Boris Power, Elizabeth Proehl, Raul Puri, Alec Radford, Jack Rae, Aditya Ramesh, Cameron Raymond, Francis Real, Kendra Rimbach, Carl Ross, Bob Rotsted, Henri Roussez, Nick Ryder, Mario Saltarelli, Ted Sanders, Shibani Santurkar, Girish Sastry, Heather Schmidt, David Schnurr, John Schulman, Daniel Selsam,
+Kyla Sheppard, Toki Sherbakov, Jessica Shieh, Sarah Shoker, Pranav Shyam, Szymon Sidor, Eric Sigler, Maddie Simens, Jordan Sitkin, Katarina Slama, Ian Sohl, Benjamin Sokolowsky, Yang Song, Natalie Staudacher, Felipe Petroski Such, Natalie Summers, Ilya Sutskever, Jie Tang, Nikolas Tezak, Madeleine B. Thompson, Phil Tillet, Amin Tootoonchian, Elizabeth Tseng, Preston Tuggle, Nick Turley, Jerry Tworek, Juan Felipe Cerón Uribe, Andrea Vallone, Arun Vijayvergiya, Chelsea Voss,
+Carroll Wainwright, Justin Jay Wang, Alvin Wang, Ben Wang, Jonathan Ward, Jason Wei, CJ Weinmann, Akila Welihinda, Peter Welinder, Jiayi Weng, Lilian Weng, Matt Wiethoff, Dave Willner, Clemens Winter, Samuel Wolrich, Hannah Wong, Lauren Workman, Sherwin Wu, Jeff Wu, Michael Wu, Kai Xiao, Tao Xu, Sarah Yoo, Kevin Yu, Qiming Yuan, Wojciech Zaremba, Rowan Zellers, Chong Zhang, Marvin Zhang, Shengjia Zhao, Tianhao Zheng, Juntang Zhuang,
+William Zhuk, and Barret Zoph. 2024.
+GPT-4 Technical Report.
+arXiv:2303.08774 [cs.CL]
+https://arxiv.org/abs/2303.08774
+OpenFaaS (2025a)
+OpenFaaS. 2025a.
+faasd - a lightweight and portable version of OpenFaaS
+.
+Retrieved May 15, 2025 from
+https://github.com/openfaas/faasd
+OpenFaaS (2025b)
+OpenFaaS. 2025b.
+OpenFaaS
+.
+Retrieved May 15, 2025 from
+https://www.openfaas.com/
+Pu et al
+.
+(2019)
+Qifan Pu, Shivaram Venkataraman, and Ion Stoica. 2019.
+Shuffling, fast and slow: Scalable analytics on serverless infrastructure. In
+16th USENIX symposium on networked systems design and implementation (NSDI 19)
+. 193–206.
+Romero et al
+.
+(2021)
+Francisco Romero, Gohar Irfan Chaudhry, Íñigo Goiri, Pragna Gopa, Paul Batum, Neeraja J. Yadwadkar, Rodrigo Fonseca, Christos Kozyrakis, and Ricardo Bianchini. 2021.
+Faa$T: A Transparent Auto-Scaling Cache for Serverless Applications. In
+2021 ACM Symposium on Cloud Computing
+. ACM, Seattle WA USA, 122–137.
+doi:
+10.1145/3472883.3486974
+Roy et al
+.
+(2022)
+Rohan Basu Roy, Tirthak Patel, and Devesh Tiwari. 2022.
+IceBreaker: warming serverless functions better with heterogeneity. In
+27th ACM International Conference on Architectural Support for Programming Languages and Operating Systems
+. ACM, Lausanne Switzerland, 753–767.
+doi:
+10.1145/3503222.3507750
+Samsung (2023)
+Samsung. 2023.
+Samsung Develops Industry’s First CXL DRAM Supporting CXL 2.0
+.
+Retrieved May 15, 2025 from
+https://news.samsung.com/global/samsung-develops-industrys-first-cxl-dram-supporting-cxl-2-0
+Saxena et al
+.
+(2022)
+Divyanshu Saxena, Tao Ji, Arjun Singhvi, Junaid Khalid, and Aditya Akella. 2022.
+Memory deduplication for serverless computing with Medes. In
+17th European Conference on Computer Systems
+. ACM, Rennes France, 714–729.
+doi:
+10.1145/3492321.3524272
+Shahrad et al
+.
+(2020)
+Mohammad Shahrad, Rodrigo Fonseca, Inigo Goiri, Gohar Chaudhry, Paul Batum, Jason Cooke, Eduardo Laureano, Colby Tresness, Mark Russinovich, and Ricardo Bianchini. 2020.
+Serverless in the wild: Characterizing and optimizing the serverless workload at a large cloud provider. In
+2020 USENIX annual technical conference (USENIX ATC 20)
+. 205–218.
+Sharma and Kulkarni (2012)
+Prateek Sharma and Purushottam Kulkarni. 2012.
+Singleton: system-wide page deduplication in virtual environments. In
+21st international symposium on High-Performance Parallel and Distributed Computing
+. ACM, Delft The Netherlands, 15–26.
+doi:
+10.1145/2287076.2287081
+Shillaker and Pietzuch (2020)
+Simon Shillaker and Peter Pietzuch. 2020.
+Faasm: Lightweight isolation for efficient stateful serverless computing. In
+2020 USENIX Annual Technical Conference (USENIX ATC 20)
+. 419–433.
+Silva et al
+.
+(2020)
+Paulo Silva, Daniel Fireman, and Thiago Emmanuel Pereira. 2020.
+Prebaking Functions to Warm the Serverless Cold Start. In
+21st International Middleware Conference
+. ACM, Delft Netherlands, 1–13.
+doi:
+10.1145/3423211.3425682
+Singhvi et al
+.
+(2021)
+Arjun Singhvi, Arjun Balasubramanian, Kevin Houck, Mohammed Danish Shaikh, Shivaram Venkataraman, and Aditya Akella. 2021.
+Atoll: A Scalable Low-Latency Serverless Platform. In
+2021 ACM Symposium on Cloud Computing
+. ACM, Seattle WA USA, 138–152.
+doi:
+10.1145/3472883.3486981
+Sreekanti et al
+.
+(2020)
+Vikram Sreekanti, Chenggang Wu, Xiayue Charles Lin, Johann Schleier-Smith, Joseph E. Gonzalez, Joseph M. Hellerstein, and Alexey Tumanov. 2020.
+Cloudburst: stateful functions-as-a-service.
+Proceedings of the VLDB Endowment
+13, 12 (Aug. 2020), 2438–2452.
+doi:
+10.14778/3407790.3407836
+Sun et al
+.
+(2018)
+Yuqiong Sun, David Safford, Mimi Zohar, Dimitrios Pendarakis, Zhongshu Gu, and Trent Jaeger. 2018.
+Security Namespace: Making Linux Security Frameworks Available to Containers. In
+27th USENIX Security Symposium (USENIX Security 18)
+. USENIX Association, Baltimore, MD, 1423–1439.
+https://www.usenix.org/conference/usenixsecurity18/presentation/sun
+Sun et al
+.
+(2023)
+Yan Sun, Yifan Yuan, Zeduo Yu, Reese Kuper, Chihun Song, Jinghan Huang, Houxiang Ji, Siddharth Agarwal, Jiaqi Lou, Ipoom Jeong, et al
+.
+2023.
+Demystifying cxl memory with genuine cxl-ready systems and devices. In
+56th Annual IEEE/ACM International Symposium on Microarchitecture
+. 105–121.
+Tang et al
+.
+(2024)
+Yupeng Tang, Ping Zhou, Wenhui Zhang, Henry Hu, Qirui Yang, Hao Xiang, Tongping Liu, Jiaxin Shan, Ruoyun Huang, Cheng Zhao, Cheng Chen, Hui Zhang, Fei Liu, Shuai Zhang, Xiaoning Ding, and Jianjun Chen. 2024.
+Exploring Performance and Cost Optimization with ASIC-Based CXL Memory. In
+19th European Conference on Computer Systems
+. ACM, Athens Greece, 818–833.
+doi:
+10.1145/3627703.3650061
+Ustiugov et al
+.
+(2021)
+Dmitrii Ustiugov, Plamen Petrov, Marios Kogias, Edouard Bugnion, and Boris Grot. 2021.
+Benchmarking, analysis, and optimization of serverless function snapshots. In
+26th ACM International Conference on Architectural Support for Programming Languages and Operating Systems
+. ACM, Virtual USA, 559–572.
+doi:
+10.1145/3445814.3446714
+Wang et al
+.
+(2021)
+Ao Wang, Shuai Chang, Huangshi Tian, Hongqi Wang, Haoran Yang, Huiba Li, Rui Du, and Yue Cheng. 2021.
+FaaSNet: Scalable and fast provisioning of custom serverless container runtimes at alibaba cloud function compute. In
+2021 USENIX Annual Technical Conference (USENIX ATC 21)
+. 443–457.
+Wang et al
+.
+(2020)
+Ao Wang, Jingyuan Zhang, Xiaolong Ma, Ali Anwar, Lukas Rupprecht, Dimitrios Skourtis, Vasily Tarasov, Feng Yan, and Yue Cheng. 2020.
+InfiniCache: Exploiting Ephemeral Serverless Functions to Build a Cost-Effective Memory Cache. In
+18th USENIX Conference on File and Storage Technologies (FAST 20)
+. USENIX Association, Santa Clara, CA, 267–281.
+https://www.usenix.org/conference/fast20/presentation/wang-ao
+Wang et al
+.
+(2018)
+Liang Wang, Mengyuan Li, Yinqian Zhang, Thomas Ristenpart, and Michael Swift. 2018.
+Peeking Behind the Curtains of Serverless Platforms. In
+2018 USENIX Annual Technical Conference (USENIX ATC 18)
+. USENIX Association, Boston, MA, 133–146.
+https://www.usenix.org/conference/atc18/presentation/wang-liang
+Wei et al
+.
+(2023)
+Xingda Wei, Fangming Lu, Tianxia Wang, Jinyu Gu, Yuhan Yang, Rong Chen, and Haibo Chen. 2023.
+No Provisioned Concurrency: Fast RDMA-codesigned Remote Fork for Serverless Computing. In
+17th USENIX Symposium on Operating Systems Design and Implementation (OSDI 23)
+. USENIX Association, Boston, MA, 497–517.
+https://www.usenix.org/conference/osdi23/presentation/wei-rdma
+Xconn (2023)
+Xconn. 2023.
+Xconn Technologies
+.
+Retrieved May 15, 2025 from
+https://www.xconn-tech.com/
+Xu et al
+.
+(2019)
+Zhengjun Xu, Haitao Zhang, Xin Geng, Qiong Wu, and Huadong Ma. 2019.
+Adaptive Function Launching Acceleration in Serverless Computing Platforms. In
+2019 IEEE 25th International Conference on Parallel and Distributed Systems (ICPADS)
+. 9–16.
+doi:
+10.1109/ICPADS47876.2019.00011
+Yao et al
+.
+(2023)
+Shunyu Yao, Jeffrey Zhao, Dian Yu, Nan Du, Izhak Shafran, Karthik Narasimhan, and Yuan Cao. 2023.
+ReAct: Synergizing Reasoning and Acting in Language Models. In
+International Conference on Learning Representations (ICLR)
+.
+Yarom and Falkner (2014)
+Yuval Yarom and Katrina Falkner. 2014.
+FLUSH+RELOAD: A high resolution, low noise, l3 cache side-channel attack. In
+23rd USENIX security symposium (USENIX security 14)
+. 719–732.
+Yu et al
+.
+(2022)
+Gyeong-In Yu, Joo Seong Jeong, Geon-Woo Kim, Soojeong Kim, and Byung-Gon Chun. 2022.
+Orca: A distributed serving system for transformer-based generative models. In
+16th USENIX Symposium on Operating Systems Design and Implementation (OSDI 22)
+. 521–538.
+Zhang et al
+.
+(2023)
+Mingxing Zhang, Teng Ma, Jinqi Hua, Zheng Liu, Kang Chen, Ning Ding, Fan Du, Jinlei Jiang, Tao Ma, and Yongwei Wu. 2023.
+Partial Failure Resilient Memory Management System for (CXL-based) Distributed Shared Memory. In
+29th Symposium on Operating Systems Principles
+. ACM, Koblenz Germany, 658–674.
+doi:
+10.1145/3600006.3613135
+Zhang et al
+.
+(2019)
+Tian Zhang, Dong Xie, Feifei Li, and Ryan Stutsman. 2019.
+Narrowing the Gap Between Serverless and its State with Storage Functions. In
+2019 ACM Symposium on Cloud Computing
+. ACM, Santa Cruz CA USA, 1–12.
+doi:
+10.1145/3357223.3362723
+Zhong et al
+.
+([n. d.])
+Yinmin Zhong, Shengyu Liu, and Jianbo Hu. [n. d.].
+DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving.
+([n. d.]).
+Zhu et al
+.
+(2015)
+Yibo Zhu, Haggai Eran, Daniel Firestone, Chuanxiong Guo, Marina Lipshteyn, Yehonatan Liron, Jitendra Padhye, Shachar Raindel, Mohamad Haj Yahia, and Ming Zhang. 2015.
+Congestion control for large-scale RDMA deployments.
+ACM SIGCOMM Computer Communication Review
+45, 4 (2015), 523–536.
+Ziegler et al
+.
+(2022)
+Tobias Ziegler, Dwarakanandan Bindiganavile Mohan, Viktor Leis, and Carsten Binnig. 2022.
+EFA: A Viable Alternative to RDMA over InfiniBand for DBMSs?. In
+18th International Workshop on Data Management on New Hardware
+(Philadelphia, PA, USA)
+(DaMoN ’22)
+. Association for Computing Machinery, New York, NY, USA, Article 10, 5 pages.
+doi:
+10.1145/3533737.3538506
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+methods listed below:
+Click the "Report Issue"
+(
+)
+button, located in the page header.
+Tip:
+You can select the relevant text first, to include it in your report.
+Our team has already identified
+the following issues
+. We appreciate your time reviewing and reporting rendering errors we
+may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a
+list of packages that need conversion
+, and welcome
+developer contributions
+.
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+,
+and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)

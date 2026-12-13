@@ -1,0 +1,126 @@
+URL: https://thenextweb.com/news/scaleops-130m-series-c
+Scaricata: 2026-12-13 19:19 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+ScaleOps raises $130M to autonomously manage cloud and AI infrastructure
+Skip to content
+Toggle Navigation
+News
+Events
+TNW Conference
+All Events
+Newsletters
+Advertise with us
+Jobs
+Contact
+News
+News
+News
+News
+Latest
+Deep tech
+Sustainability
+Ecosystems
+Data and security
+Fintech and ecommerce
+Future of work
+More
+Startups and technology
+Investors and funding
+Government and policy
+Corporates and innovation
+This article was published on
+March 30, 2026 GMT
+Investors and funding
+ScaleOps raises $130M to autonomously manage cloud and AI infrastructure
+March 30, 2026 - 6:40 pm GMT
+Add as a preferred source
+Read more TNW news
+The New York and Israel-based startup, founded by a former Run:ai engineer and professional triathlete, has grown 350%+ year-on-year and counts Adobe, Wiz, DocuSign, and Salesforce among its customers. Insight Partners led the Series C.
+ScaleOps has raised $130 million
+in a Series C round at a valuation of more than $800 million, led by Insight Partners with participation from all existing investors: Lightspeed Venture Partners, NFX, Glilot Capital Partners, and Picture Capital.
+The round brings total funding to $210 million, and includes a secondary transaction worth tens of millions of dollars that allows employees to realise some of their equity. The company has grown more than 350% year-on-year and counts Adobe, Wiz, DocuSign, Salesforce, and Coupa among its enterprise customers.
+ScaleOps makes software that does something deceptively difficult: it manages
+Kubernetes infrastructure
+autonomously in real time. Kubernetes is the container orchestration system that runs the vast majority of modern cloud applications, and it is excellent at what it was designed for. The problem is that it was designed for a world of relatively stable workloads.
+Today, with AI models being invoked constantly, traffic patterns shifting by the second, and GPU demand spiking unpredictably, the static resource configurations that Kubernetes relies on fall apart.
+Engineering teams end up doing constant manual tuning to avoid either performance failures or ballooning costs, a task that is simply not tractable when managing hundreds or thousands of workloads simultaneously. ScaleOps replaces that manual work with continuous, context-aware automation, adjusting compute and GPU resources in real time without human intervention.
+Yodar Shafrir, the company’s CEO and co-founder, came to the problem with an unusual background. Before founding ScaleOps in 2022, he was an engineer at Run:ai, the GPU orchestration startup that Nvidia acquired.
+He also spent 15 years as a professional triathlete competing internationally for Israel, winning national championships, a background that perhaps explains the methodical approach to a problem most of his competitors were ignoring.
+The company was founded in the months before the
+AI infrastructure
+buildout that would make the problem impossible to ignore. Now, with AI compute demand growing at triple-digit rates year-on-year and most enterprises still using pre-AI infrastructure management tools, the timing has aligned with ScaleOps’ bet.
+The platform covers Kubernetes pod rightsizing, replica optimisation, node management, spot instance optimisation, and, increasingly, GPU and AI model resource management.
+It is available on AWS Marketplace, Azure Marketplace, and Google Cloud Marketplace, and is FIPS-compatible for FedRAMP-regulated environments. The company has more than 120 employees across Israel, North America, and Europe, having tripled its team in the past 12 months; it expects to triple again by year-end.
+Competitors in the space include Cast AI, Kubecost, and Spot, though Shafrir argues that most automation tools still operate without full application context, a limitation that causes performance issues in production and limits enterprise trust.
+Story by
+Cristian Dina
+Cristian Dina is the CRO at The Next Web. He has interviewed 300+ industry leaders and authored the book King of Networking, establishing hi
+(show all)
+Cristian Dina is the CRO at The Next Web. He has interviewed 300+ industry leaders and authored the book King of Networking, establishing himself as one of the most connected and respected voices in the ecosystem. At just 23 years old, Cristian was included in the Forbes 30 Under 30 2025 list, representing a new generation of tech builders, bold thinkers who move fast, build with purpose, and create real impact.
+Get the TNW newsletter
+Get the most important tech news in your inbox each week.
+Email address
+Subscribe
+Website
+Thanks! Check your inbox to confirm your subscription.
+By subscribing you agree to our
+Privacy Statement
+.
+Published
+March 30, 2026 - 6:40 pm UTC
+Back to top
+Get more TNW on Google
+Add as a preferred source
+Read more TNW news
+Follow on Google
+@thenextweb
+Story by a
+Cristian Dina
+Popular articles
+1
+Magnific passes $300M ARR and may raise outside money next year
+2
+Everful raises $48.5M for AI agents that source products from factories
+3
+Model ML raises $250m at a $1.5bn valuation for bankers’ AI agents
+4
+Anthropic shares jump 34% at open in record Nasdaq debut
+5
+Orange adds €250m to Orange Ventures to back AI and cybersecurity startups
+Get the TNW newsletter
+✕
+Close
+Get the TNW newsletter
+Get the most important tech news in your inbox each week.
+Email address
+Subscribe
+Website
+Thanks! Check your inbox to confirm your subscription.
+By subscribing you agree to our
+Privacy Statement
+.
+Related Articles
+artificial-intelligence
+Magnific passes $300M ARR and may raise outside money next year
+artificial-intelligence
+Everful raises $48.5M for AI agents that source products from factories
+investors-funding
+Model ML raises $250m at a $1.5bn valuation for bankers’ AI agents
+anthropic
+Anthropic shares jump 34% at open in record Nasdaq debut
+investors-funding
+Orange adds €250m to Orange Ventures to back AI and cybersecurity startups
+The heart of tech
+More TNW
+Media
+Events
+Newsletters
+About TNW
+Advertise with us
+Terms & Conditions
+Cookie Statement
+Privacy Statement
+Consent Preferences
+A Tekpon Company
+Copyright © 2006—2026, Cogneve, INC. Made with <3 in Amsterdam.

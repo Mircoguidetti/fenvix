@@ -1,0 +1,169 @@
+URL: https://cloud.google.com/blog/products/containers-kubernetes/bringing-you-agent-sandbox-on-gke-and-agent-substrate
+Scaricata: 2026-12-13 19:16 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Bringing you Agent Sandbox on GKE and Agent Substrate | Google Cloud Blog
+Jump to Content
+Cloud
+Blog
+Contact sales
+Get started for free
+Cloud
+Blog
+Solutions & technology
+AI & Machine Learning
+API Management
+Application Development
+Application Modernization
+Chrome Enterprise
+Compute
+Containers & Kubernetes
+Data Analytics
+Databases
+DevOps & SRE
+Maps & Geospatial
+Security
+Security & Identity
+Threat Intelligence
+Infrastructure
+Infrastructure Modernization
+Networking
+Productivity & Collaboration
+SAP on Google Cloud
+Storage & Data Transfer
+Sustainability
+Ecosystem
+IT Leaders
+Industries
+Financial Services
+Healthcare & Life Sciences
+Manufacturing
+Media & Entertainment
+Public Sector
+Retail
+Supply Chain
+Telecommunications
+Partners
+Startups & SMB
+Training & Certifications
+Inside Google Cloud
+Google Cloud Next & Events
+Google Cloud Consulting
+Google Maps Platform
+Google Workspace
+Developers & Practitioners
+Transform with Google Cloud
+Contact sales
+Get started for free
+Containers & Kubernetes
+Agent Sandbox on GKE is now available for everyone, and a first look at Agent Substrate
+May 20, 2026
+Brandon Royal
+Senior Product Manager
+Tim Hockin
+Engineer
+Try Gemini today
+The front door to AI in the workplace
+Try now
+I
+n just a short time, we’ve seen AI transition from simple chat interfaces to autonomous agents capable of function calling, code execution, and persistent terminal use. But to orchestrate these capabilities securely, agents need more than just intelligence — they need a robust, hyper-scalable, secure compute environment in which to execute code.
+Since our
+preview announcement
+of
+GKE Agent Sandbox
+at KubeCon NA in November 2025, the community
+adoption has rapidly accelerated: we have seen
+more than 16x growth in sandboxes on Google Kubernetes Engine (GKE) in less than 5 months
+.
+We’ve
+worked with key customers like
+Langchain
+and
+Lovable
+, and many others
+who are rapidly deploying millions of agents into production. Since its unveiling, Agent Sandbox has evolved rapidly, moving from a new project to a mature product with stable APIs. This stability is now fueling its integration into the broader agent ecosystem, where it serves as a critical infrastructure layer.
+Today, we are excited to build on this momentum in two ways:
+GKE Agent Sandbox is now generally available
+, giving you a secure, scalable foundation for your agent workloads
+Introducing Agent Substrate, a new open source project
+aimed at continuing to push the limits of agentic infrastructure density
+Secure, low-latency execution at scale
+Agent Sandbox is an
+open-source
+, cloud-native execution environment built on Kubernetes, designed specifically for the unique demands of AI agents. It provides the foundational infrastructure to empower builders to safely and securely execute untrusted logic on top of their own infrastructure with industry-leading speed and efficiency.
+With this release, we are delivering on the core requirements of modern agent workloads:
+Reduce idle compute with pod snapshots:
+Agents often have short bursty cycles followed by longer idle periods. Instead of wasting valuable compute to keep the agent running, GKE Agent Sandbox integrates with
+Pod Snapshots
+to suspend your idle agent workloads and resume them in seconds upon request.
+Low latency sandbox provisioning:
+Initializing a new sandbox instance for every request introduces unwanted seconds of cold start latency. GKE Agent Sandbox introduces a Sandbox API with an integrated
+warm pool
+. The Agent Sandbox API's integrated warm pool enables GKE to allocate 300 sandboxes per second, per cluster, at sub second latency, with 90% of allocations completing in 200 milliseconds.
+Cost-effective warm pool
+: GKE Agent Sandbox warm pools keep pre-provisioned replicas ready to minimize sandbox startup latency. To minimize the cost of maintaining a sandbox warm pool, Agent Sandbox is
+integrated with standby capacity buffers
+(suspended VMs) to provide a cold pool of suspended sandboxes that can quickly replenish the warm pool for a fraction of the cost.
+Ironclad security & isolation:
+Agent Sandbox natively supports
+gVisor
+and default-deny Kubernetes network policy. Agent Sandbox provides pluggable interfaces for open source sandboxes like Kata Containers, enabling users to customize their kernel isolation.
+As the demand for compute continues to rise, this release ensures our customers have access to the broad range of Google Cloud compute options. GKE Agent Sandbox delivers up to
+30% better price-performance
+when running on Axion processors than comparable hyperscaler cloud providers.
+The next revolutionary step forward in agentic infrastructure
+Agentic workloads are simultaneously scaling up to the 10s to 100s of millions of instances while at the same time becoming increasingly idle, waiting for human interactions, events or triggers. These workloads continue to demand strong kernel and network isolation, making dense scheduling a challenge. Handling this level of scale and rapid suspend-and-resume is pushing the limits of the Kubernetes control plane.
+That’s why we are introducing
+Agent Substrate
+, a new open source project aimed at addressing the performance and density needs of ultra scale agents.
+Agent Substrate introduces a new level of abstraction that moves agents onto and off of ready compute capacity (running in Kubernetes, of course) in real-time. Agent Substrate takes the core secure runtime and snapshotting capabilities of Agent Sandbox and pairs them with a minimal control plane designed to bypass some of the limitations of Kubernetes, without reinventing the rest of it.
+This lets Agent Substrate optimize the critical paths to offer lower latency with higher scale and efficiency. While standard Kubernetes is optimized to handle thousands of long-running services, Agent Substrate is designed for the chatter of millions of sub-second tool calls that would otherwise overwhelm a standard control plane. It provides the perfect foundation for Agents, Agent Harnesses and Agent Runtimes, including the new
+Agent Executor
+project.
+Agent Substrate’s goal is to explore every opportunity to make things move faster and scale bigger. Achieving this level of scale and efficiency is going to push the bounds of what current compute infrastructure can do, and no rock will be left unturned. One such exploration is to bring data locality into the core of the scheduler, ensuring that agent state and scheduling work together to shave off every possible millisecond of overhead.
+Building the future in the open
+In the
+early days of Kubernetes
+, the feedback and perspective from diverse contributors solving similar challenges was critical to setting the project up for success. We believe that agent infrastructure is at a similar inflection point. Today, we're hoping to recreate that magic of radically open and collaborative innovation to shape the future of agent infrastructure together.
+By kicking off the Agent Substrate project in the open, we are inviting the community to help design and build this critical next mode of infrastructure.
+Get started today
+As we look toward a future of autonomous agents, we are excited to continue to build the critical layers of the stack. We invite you to use Agent Sandbox to power your workloads today, and join us in the open-source community to collaborate on Agent Substrate – the next chapter in agent-native infrastructure.
+Try
+Agent Sandbox
+on GKE
+Contribute:
+Join the Agent Sandbox
+open-source community
+Explore
+Agent Substrate
+Posted in
+Containers & Kubernetes
+AI & Machine Learning
+AI infrastructure
+Related articles
+AI infrastructure
+How to choose the right architecture for your AI agents
+By Drake Williams • 8-minute read
+Containers & Kubernetes
+How GKE customers use Managed Lustre to keep accelerators busy during AI training and inference
+By Nishtha Jain • 7-minute read
+Containers & Kubernetes
+Announcing GKE self-service scaling to 5,000 nodes, in five minutes or less
+By Bo Fu • 4-minute read
+Networking
+Bridge app-to-network diagnostics with Network Services Monitoring
+By Mary Colley • 4-minute read
+Footer Links
+Follow us
+Google Cloud
+Google Cloud Products
+Privacy
+Terms
+Cookies management controls
+Help
+Language
+‪English‬
+‪Deutsch‬
+‪Français‬
+‪한국어‬
+‪日本語‬

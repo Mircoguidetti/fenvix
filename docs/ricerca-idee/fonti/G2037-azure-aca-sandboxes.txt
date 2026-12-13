@@ -1,0 +1,375 @@
+URL: https://techcommunity.microsoft.com/blog/appsonazureblog/azure-container-apps-sandboxes-now-generally-available/4559125
+Scaricata: 2026-12-13 19:18 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Azure Container Apps Sandboxes, Now Generally Available | Microsoft Community Hub
+Open Side Menu
+Skip to content
+Tech Community
+Community Hubs
+Products
+Topics
+Blogs
+Events
+Skills Hub
+Community
+Register
+Sign In
+Microsoft Community Hub
+Communities
+Products
+Azure
+Apps on Azure Blog
+Blog Post
+Apps on Azure Blog
+10 MIN READ
+Azure Container Apps Sandboxes, Now Generally Available
+JanKalis
+Microsoft
+Sep 23, 2026
+Hardware-Isolated microVMs for AI Agents
+Agents Act. You Set the Limits.
+Your platform needs to run untrusted code. Agents choose actions at runtime, from installing packages to calling APIs. In a multi-tenant service, you have to support both without letting one customer's code reach another customer's data. That requires an execution environment you control for each tenant, session, or task.
+Azure Container Apps Sandboxes
+is that execution environment, as a service
+.
+Each sandbox is a hardware-isolated microVM with its own Linux kernel. It starts in under a second, and you decide per sandbox what it can reach, how large it is, and how long it lives.
+For each user, controlling which
+credentials
+their agent can use and what it can reach is key. Untrusted code must stay
+isolated
+from other workloads and the host kernel. Preserving a
+session state
+without giving up scale to zero or instant startup is important, as is
+visibility
+into what each agent did. Let's unpack these one at a time.
+Control What Your Agents Can Reach
+The first question about an agent is not what it can do, but what it can reach.
+Per-sandbox egress policies
+answer that: an external proxy evaluates every outbound request against rules you set - by host, domain pattern, or CIDR.
+You can start with a default 'Deny' action
+and allow only the endpoints the task needs, so a prompt injection or a compromised dependency has nowhere to go. Network Audit shows you what was allowed and what was denied.
+Approved endpoints usually need credentials, and handing an API key to an agent means the key can be logged, echoed into a response, or carried off somewhere you did not intend.
+Transform rules can inject authentication headers outside the sandbox
+. The agent sends a request with no secret in it, the proxy adds the credential outside the sandbox, and the call goes through. The agent gets access to the service without ever getting the API key.
+When a static allowlist cannot express the rule you need,
+an egress webhook hands each request to your own service
+before it leaves. You can build a service that reviews all outbound calls, approves some and rejects others.
+Good results depend on the agent reaching the right data, and the data that matters usually sits on your private network. Outbound,
+VNet integration
+places the sandbox group on a dedicated subnet, so agents can reach internal APIs, databases, and services behind private endpoints. Egress rules are still enforced: routing is chosen per rule, so a call to an internal database is filtered, transformed, and recorded in Network Audit exactly like a call to the open internet. Inbound,
+a Private Endpoint brings the sandbox service into your VNet
+, so your own applications reach into your sandboxes without crossing the public internet.
+Run Untrusted Code Without Sharing a Kernel
+Each sandbox runs in a
+hardware-isolated microVM with its own Linux kernel
+and virtual hardware, with memory separation enforced through CPU virtualization. In contrast, typical container runtimes isolate processes while sharing the host kernel. In a sandbox, code calls into its own guest kernel, so the blast radius of a kernel exploit is one sandbox. You get that boundary with ACA Sandboxes.
+Inside that boundary, the filesystem is yours to choose. The quickest way to start is by creating a sandbox based on a
+platform-provided disk image:
+Public image
+Ready for
+ubuntu
+General-purpose Linux execution and development tools
+nginx
+Running a web server
+copilot, claude
+GitHub Copilot CLI or Claude Code workflows
+azure-dev
+Azure development with CLI tools and multiple language runtimes
+python-3.12-code-interpreter
+Isolated Python execution through REST and MCP
+python-3.11 to python-3.14
+Python workloads
+node-22, node-24
+Node.js workloads
+dotnet-8 to dotnet-10
+.NET workloads
+php-8.3, php-8.4
+PHP-FPM workloads
+Availability and versions change over time, please check the portal's catalog for the current list. Images are provided as is.
+For a custom environment with your own code and dependencies, you can
+bring a container image from a public or private registry
+. The platform converts it into an optimized, bootable disk image containing your application, agent harness, runtimes, and toolchain. For a private registry, you authenticate with registry credentials or a managed identity for Azure Container Registry.
+You can also start from a sandbox you already have running.
+A disk snapshot captures the filesystem as a new disk image
+, while
+a memory snapshot captures disk and memory together
+, so a sandbox created from it resumes where the original left off. Installed dependencies, or a cloned repo, are set up once, and every sandbox created from the snapshot starts with them.
+Give Every Task Its Own Sandbox
+A sandbox starts in
+under a second
+, and that is why it is practical to give every task its own machine. When a machine takes minutes to come up, everything ends up sharing that same space. When it starts instantly, each task, user, or tool call runs in isolation, and gets deleted when the work is done. Thousands at a time.
+Sandboxes are sized when created by selecting a
+resource tier
+. These range from
+0.25 vCPU with 0.5 GiB of memory and a 5 GiB disk
+, enough for a short script or a quick evaluation, to
+4 vCPU with 8 GiB of memory and an 80 GiB disk
+for compilation and heavier analysis, with multiple steps in between. Programmatically you can go up to
+16 vCPU with 32 GiB of memory and a 320 GiB disk
+for the most demanding work.
+Sandboxes do not have to be discarded by hand.
+Lifecycle policies stop a sandbox once it goes idle
+, capturing the disk and optionally the memory. It can
+resume
+on a start command or automatically on arriving network traffic. A policy can also
+auto-delete
+a sandbox that has been stopped long enough, so abandoned work does not linger.
+Keep State and Bring Your Data
+Most agent tasks are short - run a script, or return a result. That is not the limit. A long-running agent needs state that outlives single runs, and
+volumes attach persistent storage to a sandbox at a path you choose
+. Code reads and writes to it through ordinary filesystem calls, and the data stays after the sandbox is deleted. There are three kinds:
+A
+Data Disk
+mounts to one sandbox at a time and gives it a fast, fully POSIX-compatible filesystem on local disk, which suits a working database, a build cache, or an agent's accumulated memory.
+An
+Azure Blob volume
+mounts to many sandboxes at once, for sharing a large read-heavy dataset rather than supporting concurrent writers.
+Azure Blob BYO
+volume
+(bring your own) does the same for blob storage you already own, referenced by resource ID.
+See What Your Sandboxes Are Doing
+Observability is how you know what a fleet of short-lived sandboxes did.
+Telemetry is opt-in and configured per sandbox when you create it
+, and it streams out while the sandbox runs, so you can go back to a run that finished hours ago. A sandbox emits four categories of data, and you choose which of them to collect:
+Category
+What it carries
+Console logs
+The stdout and stderr streams from each sandbox
+Sandbox metrics (platform)
+Platform-managed CPU usage, memory consumption, and network I/O per sandbox, sampled on an interval you set
+OpenTelemetry
+Signals emitted by your own application; the sandbox injects the OTLP endpoint, so an SDK you already use exports with no extra configuration
+Network egress decisions
+One record per outbound request, with the allow or deny decision the egress policy made
+Each category is then pointed at a destination: any OTLP-compatible collector, Log Analytics through the Logs Ingestion API, or Application Insights. They mix freely, so console logs can go to your collector while egress decisions go to Log Analytics.
+The credential that writes to the destination never enters the sandbox.
+OTLP resolves their from a sandbox-group secret, Log Analytics authenticates with a managed identity on the group.
+Separate from what a sandbox exports,
+the platform publishes cores and memory to Azure Monitor
+on the sandbox group, and that is what the portal shows for a Sandbox group. Sandbox group totals come by default, and you can opt-in for per sandbox details if you need that level of granularity.
+Use It From Code, a Shell, or a Browser
+Every one of these operations is available from
+code
+,
+a shell
+,
+a template
+, or
+a browser
+, so the choice comes down to what you are doing at the time.
+When the sandbox is part of your application, use an
+SDK. Today available for Python and TypeScript, with .NET on the way
+. An app or service you build creates sandboxes, writes and reads files, runs commands, mounts volumes, and captures snapshots as native objects in the language you use.
+When the work is scripted, the
+ACA CLI
+covers the same surface from Bash or PowerShell:
+aca sandbox create --disk ubuntu
+or
+aca sandbox snapshot
+. Commands accept label selectors, so automation and CI act on
+-l name=build-agent
+instead of tracking generated IDs.
+When the group itself is managed in source control,
+define it as infrastructure as code
+.
+Microsoft.App/sandboxGroups
+is a first-class ARM resource, so a Bicep template attaches a managed identity, links a delegated VNet subnet, and assigns data-plane roles. An
+ACA Terraform provider (Preview)
+covers the same group-level controls for teams standardized on Terraform.
+Sandboxes portal
+Designing a new resource type from scratch let us rethink the
+portal experience
+along with it.
+The creation flow asks the minimal set of questions
+- a disk image and resource tier - and you have a running sandbox. The
+Advanced
+section allows you to go deeper to ports, volumes, lifecycle policies, egress policies, logging and more. All there when you need it.
+What you see afterward is tailored the same way.
+A sandbox group gives you the overview of all sandboxes in that group
+: how many exist and how many are running, cores and memory in use over time. The most recent sandboxes with their state and size, and the disk images and snapshots the group can build from.
+A single sandbox gives you the machine
+: a terminal, live CPU, memory, storage, and network, a log stream, running processes, the files on disk, mounted volumes, and the egress traffic it generated with each request marked allowed or denied.
+You get that same experience wherever you start.
+Reach sandboxes from the
+Azure portal
+, alongside the rest of your resources and under the same subscriptions, RBAC, and policies, or go straight to the standalone
+ACA Sandboxes portal
+. It is the same experience either way, so there is nothing to relearn and nothing you can only do in one of them.
+How Much Does It Cost?
+Three types of charges:
+vCPU
+, per core-second while the sandbox runs.
+Memory
+, per GiB-second while the sandbox runs.
+Storage
+, per GiB stored, for as long as you keep it.
+The resource tier of the sandbox determines the amount of vCPU and GiB of memory. These rates are on the
+Container Apps pricing page
+.
+Storage is charged (coming soon) at
+Premium Azure Blob ZRS rates
+and covers:
+Custom Disk Images
+, including Disk Snapshots. The platform converts your OCI container image into a bootable disk image. You pay to store one copy of that image for as long as you keep it, regardless of how many sandboxes boot from it. The OS disk each of those sandboxes runs on is not billed.
+Snapshots
+are the combined memory and disk snapshots of your sandboxes, including those taken automatically when a sandbox stops.
+Optional
+Data Disk Volumes
+and
+Azure Blob Volumes
+that can be attached to sandboxes.
+Thank You and What Comes Next
+General availability is not the destination, it is where many more of you get to start. During public preview that we announced in June 2026, the usage surpassed quickly
+a million sandboxes created every day
+. Our team worked closely with early customers that provided valuable feedback that shaped the product as it's today. From teams running real workloads on sandboxes ranging from cloud-native SaaS companies like
+Templafy
+to global organizations like
+KPMG
+and
+Cognite
+. KPMG built their Cowork AI Agent for their global workforce on ACA Sandboxes. Cognite uses ACA Sandboxes in their industrial
+Atlas AI system
+. Lastly,
+the Department for Education, South Australia
+- uses ACA sandboxes to power their EdChat -
+A safe place for every learner.
+We run the EdChat so students can learn by writing code and exploring data alongside AI, across 60,000 students and more than 40,000 staff. That model only works if every student gets an environment of their own, with clear guardrails, and can come back later to find their work exactly as they left it. Building that in house meant owning the machinery behind it. We estimate that moving to Azure Container Apps Sandboxes lets us retire close to 50,000 lines of code written to manage custom code interpreter and state ourselves. It is the per-user execution model that scales for our school system, and a lower maintenance burden for us.
+Cody Little
+, AI Technical Lead, Department for Education, South Australia
+In addition, many internal customers at Microsoft adopted ACA Sandboxes to build and enhance their products for their customers. Among those
+Microsoft Foundry
+built
+hosted agents
+,
+Copilot Studio
+hosts
+agents you create
+- both on ACA Sandboxes and – our very own
+Azure Container Apps Express
+built a modern and fast serverless container platform on sandboxes. Their feedback and your feedback set the next priorities, and we are grateful to you for it.
+Three focus areas of work that follow:
+Sandbox groups get more control and visibility
+, so a platform team can observe sandboxes, audit and enforce policies at the sandbox group level. Broad extensibility with more
+SDKs
+and tighter integration with
+VS Code.
+Lastly, extensive interoperability with
+Connectors and Triggers
+(now in preview) that will provide even larger customizability and on-behalf-of authentication (OBO), so agents securely reach the systems needed to do their job.
+Next Steps
+Open the
+ACA Sandboxes portal
+and create a group with a sandbox.
+Clone the
+samples repo
+and start with the working code.
+Read the
+documentation
+for the quick starts and the reference behind everything above.
+We appreciate your feedback, please submit it in the
+ACA Sandboxes portal
+, or open an issue in the Azure Container Apps repo
+Issues · microsoft/azure-container-apps
+.
+Updated
+Oct 15, 2026
+Version 5.0
+azure container apps
+azure paas
+cloud native
+microservices
+modern apps
+serverless
+Like
+Comment
+JanKalis
+Microsoft
+Joined
+September 13, 2016
+Send Message
+View Profile
+Apps on Azure Blog
+Follow this blog board to get notified when there's new activity
+Sign in to reply
+Share this page
+LinkedIn
+Facebook
+X
+Reddit
+Bluesky
+RSS
+Email
+What's new
+Surface Laptop Ultra
+Surface Pro
+Surface Laptop
+Surface RTX Spark Dev Box
+Explore Copilot
+Explore Microsoft products
+Windows 11 apps
+Microsoft Store
+Account profile
+Download Center
+Microsoft Store support
+Returns
+Order tracking
+Certified Refurbished
+Flexible Payments
+Education
+Microsoft in education
+Devices for education
+Microsoft Teams for Education
+Microsoft 365 Education
+How to buy for your school
+Educator training and development
+Deals for students and parents
+AI for education
+Business
+Microsoft AI
+Microsoft Security
+Dynamics 365
+Microsoft 365
+Microsoft Power Platform
+Microsoft Teams
+Microsoft Copilot
+Small Business
+Developer & IT
+Azure
+Microsoft Developer
+Microsoft Learn
+Support for AI marketplace apps
+Microsoft Tech Community
+Microsoft Marketplace
+Software companies
+Visual Studio
+Company
+Careers
+About Microsoft
+Company news
+Privacy at Microsoft
+Investors
+Diversity and inclusion
+Accessibility
+Sustainability
+Your Privacy Choices
+Consumer Health Privacy
+Sitemap
+Contact Microsoft
+Privacy
+Manage cookies
+Terms of use
+Trademarks
+Safety & eco
+Recycling
+About our ads
+©
+Microsoft
+Share this page
+Share on LinkedIn
+Share on Facebook
+Share on X
+Share on Reddit
+Share on Bluesky
+Subscribe via RSS
+Share via email

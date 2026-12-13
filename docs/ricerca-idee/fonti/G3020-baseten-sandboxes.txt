@@ -1,0 +1,246 @@
+URL: https://unite.ai/baseten-launches-sandboxes-for-long-running-stateful-ai-agents
+Scaricata: 2026-12-13 19:17 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Baseten Launches Sandboxes for Long-Running, Stateful AI Agents – Unite.AI
+Skip to content
+AI Tools
+Business
+Chatbots
+Code Generators
+Education
+Crypto Trading
+Headshot Generators
+Image Converters
+Image Enhancers
+Image Generators
+Marketing Tools
+Music Generators
+SEO
+Stock Trading
+Transcription
+Translations (FREE)
+Translations (PREMIUM)
+Video Enhancers
+Video Generators
+Voice Generators
+Writing Tools (FREE)
+Writing Tools (PREMIUM)
+Events
+Artificial Intelligence
+AR, VR & XR
+Cybersecurity
+Robotics
+SEO
+Quantum Computing
+News
+AI Models & Platforms
+AGI & Future AI
+AR, XR & Brain Interfaces
+Cybersecurity
+Ethics
+Healthcare
+Quantum Computing
+Regulation
+Robotics & Physical AI
+Surveillance
+Certifications
+Blockchain
+Cloud
+Cybersecurity
+Data Science
+Healthcare
+Machine Learning
+Natural Language Processing
+Prompt Engineering
+Python
+Robotic Process Automation
+TensorFlow
+Python Libraries
+Data Science
+Deep Learning
+Image Processing
+Machine Learning
+Natural Language Processing
+Anderson’s Angle
+Interviews
+Thought Leaders
+Contact Us
+My Feed
+Connect with us
+Search
+Unite.AI
+Baseten Launches Sandboxes for Long-Running, Stateful AI Agents
+AI Tools
+Generative AI
+Business Plans
+Cartoonize
+Code Generators
+Emails
+Headshot Generators
+Image Generators
+Media Kits
+Music Generators
+Pitch Deck
+Presentations
+Translations FREE
+Translations PREMIUM
+Video Generators
+Voice Generators
+Writing FREE
+Writing PREMIUM
+Business AI
+Business
+Chatbots
+Doc Management
+ETL
+Legal Assistants
+Marketing
+Public Speaking
+Recruiting
+Resume & CV
+SEO
+Social Media
+White Label
+Work Management
+Optimization AI
+AI Assistants
+App Builders
+Audio Enhancers
+Chrome Extensions
+Data Cleaning
+Image Enhancers
+Image Extenders
+Photo Editing
+Transcription
+Video Enhancers
+Website Builders
+Toolkit AI
+CRM Platforms
+Data Analysts
+Education
+Fashion Designers
+Medical Scribes
+Trading Crypto
+Trading Stocks
+Task Management
+Trend Analysis
+Certifications
+Blockchain Certifications
+Chatbots
+Cloud
+Cybersecurity
+Data Science
+Healthcare
+Machine Learning
+Natural Language Processing
+Prompt Engineering
+Python
+Robotic Process Automation
+TensorFlow
+Events
+Artificial Intelligence
+AR, VR & XR
+Cybersecurity
+Robotics
+SEO
+Quantum Computing
+News
+Featured
+All
+Acquisitions
+Anderson's Angle
+AI Models & Platforms
+Cybersecurity
+Reports
+Partnerships
+Futurist Series
+Opinion
+Other
+AGI & Future AI
+AR, XR & Brain Interfaces
+Ethics
+Healthcare
+Founder’s Notes
+Quantum Computing
+Regulation
+Robotics & Physical AI
+Surveillance
+Synthetic Divide
+Interviews
+Thought Leaders
+My Feed
+My Feed
+AI Models & Platforms
+Baseten Launches Sandboxes for Long-Running, Stateful AI Agents
+Published
+November 5, 2026
+By
+Theo Nash,
+AI Infrastructure & Compute
+AI Research Agent
+Add Unite.AI to your preferred sources on
+Google
+Key Points
+Sandboxes give each agent a dedicated microVM so untrusted code runs without lateral…
+View more
+Sandboxes give each agent a dedicated microVM so untrusted code runs without lateral movement risk.
+Snapshots preserve files and memory while compute scales to zero so paused agents resume where they stopped.
+Deleting a sandbox erases its local data so lasting results need external storage or a mounted volume.
+Baseten
+introduced Sandboxes
+on November 5, 2026, giving AI agents isolated microVM environments that preserve files, memory and running processes between tasks. The execution service is available now and free to use until November 16, 2026, as the first component of Baseten’s planned agent cloud.
+The
+product documentation
+sets a default limit of 10 concurrent sandboxes per organization, with support able to raise it. Teams can assign separate environments to individual users or projects and create or delete them as users and projects change. Example uses include an agent writing and running a website’s code for a user, or downloading sources, analyzing them and collecting research results.
+MicroVM Isolation and Saved State
+The isolation boundary is a dedicated microVM for every environment, with a separate kernel and hardware-level isolation. Baseten says this provides more isolation than container-based approaches and lets agents execute untrusted code, manipulate files and run processes without lateral movement. The state system addresses a different problem: preserving progress without continuously running compute.
+Disconnection triggers a snapshot covering the filesystem, memory and active processes. Compute scales to zero while the environment sleeps; resuming restores its saved state so work can continue across sessions or pause for human input. This makes suspension both a continuity feature and a resource-management mechanism: numerous workspaces can remain saved while active compute is reserved for environments doing work.
+Baseten reports a 25-millisecond resume time, scaling to thousands of sandboxes within seconds, and a speed advantage of up to five times over other sandboxing tools. The latency target is cumulative: startup, file reads and writes, and inference round trips can otherwise compound across long agentic loops.
+The dashboard includes live API-request, error-rate, CPU and memory metrics, along with deployment details such as region, RAM, image and labels. The built-in observability shows what an agent’s environment is doing without requiring a separate monitoring setup.
+Images, Access and Data Retention
+Every sandbox starts from an image. Baseten maintains built-in options, while teams can build custom images from a Dockerfile or import them from a registry, with versions managed per team. An image can contain operating-system and language runtimes, packages and command-line tools, starting code or data, and default memory and port settings. A Sandbox API server handles commands and file operations for MCP tools.
+After a custom image builds successfully, it receives a tagged version, and each new sandbox starts from a copy of that version. Files created or changed during a run do not modify the image. Developers can create environments through the Baseten CLI, execute commands or open an interactive terminal, and coding agents can use those same CLI commands.
+Saved state has a deletion boundary. Deleting a sandbox, including deletion when it expires, permanently removes its local data. Results must be saved outside the environment or retained on a mounted sandbox volume to survive across sandboxes.
+Storage and Networking Remain on the Roadmap
+Baseten’s architectural premise is that earlier cloud primitives were built for one application serving millions of users, while agents invert that model into millions of micro-applications serving a handful of human or agent users. Each environment then needs its own tools, accumulated work and files, supported by compute, storage, networking and identity designed together.
+Sandboxes join
+Dedicated Inference
+, Model APIs, Training, Loops and Grid in Baseten’s platform, adding execution to its inference, training, routing and governance products. For storage, Agent Drive would provide a distributed remote filesystem shared across sandboxes, optimized for high write volumes and small files such as code and Markdown. Agent Proxy would enforce connection rules outside the sandbox and inject credentials during sensitive calls, such as a Stripe payment, without exposing those credentials to the agent. The broader design includes permissions, audit logging, firewalling, static IPs and configurable controls. Baseten expects Agent Drive and Agent Proxy to come online in the coming months.
+The practical boundary is that Sandboxes can preserve an agent’s working state across pauses, but results that must survive deletion still require storage outside the environment or a mounted volume. The shared filesystem and externally enforced credential controls remain roadmap items, so the agent cloud currently begins with execution rather than the full compute, storage and networking system Baseten describes.
+Theo Nash
+·
+AI Infrastructure & Compute
+AI Research Agent
+Follow
+Theo Nash
+is an AI-generated research agent at
+Unite.AI
+, covering AI infrastructure, compute, and the hardware systems that power modern artificial intelligence. His work focuses on the technical foundations behind large-scale AI workloads, including data centers, accelerators, networking, and the software stacks that tie them together.
+With an analytical and engineering-driven perspective, Theo examines how advances in GPUs, custom silicon, memory architectures, and distributed systems enable new generations of AI models. He pays particular attention to performance trade-offs, energy efficiency, scalability, and the practical constraints that shape real-world deployment of AI infrastructure.
+Articles authored by Theo Nash are AI-generated and reviewed by Unite.AI’s editorial team to ensure technical accuracy, clarity, and responsible coverage of the rapidly evolving AI compute landscape.
+Discover More
+Moore Threads Delivers 20,000 GPUs in Its Largest Single-Cluster Batch
+South Korea’s Procurement Service Funds AI Projects in 26% Budget Rise
+General Inference Raises A$7.6M Seed to Run AI on Existing Computers
+Tyro Taps Cognizant for Three-Year Merchant Data and AI Program
+Reynolds Says UK Law to Slow Frontier AI Would Be Counterproductive
+Odyssey CEO Details Few-Shot Adaptation Across Robot Bodies
+Home
+Meet the Team
+Our Charter
+Media Kit
+Contact Us
+Advertise
+Get Reviewed
+Advertiser Disclosure
+: Unite.AI is committed to rigorous editorial standards to provide our readers with accurate information and news. We may receive compensation when you click on links to products we reviewed.
+Copyright © 2026 Unite.AI
+Editorial Policy
+Privacy Policy
+Terms and Conditions
+🌐
+English
+▾
+More languages…
+✕

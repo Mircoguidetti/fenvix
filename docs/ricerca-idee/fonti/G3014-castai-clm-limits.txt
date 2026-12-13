@@ -1,0 +1,683 @@
+URL: https://docs.cast.ai/docs/clm-requirements-and-limitations
+Scaricata: 2026-12-13 19:17 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Requirements and Limitations | Container Live Migration | Cast AI Docs
+For AI agents: the docs index is at https://docs.cast.ai/llms.txt. Append .md to any documentation page URL to get its markdown version.
+Jump to Content
+Guides
+API Reference
+Release Notes
+Log In
+Guides
+Search
+Ask AI
+Log In
+Guides
+API Reference
+Release Notes
+Requirements and limitations
+Introducing Cast AI
+Getting started
+About the read-only agent
+Connecting your cluster
+Connect using the castctl CLI
+Connect using the Cast AI console
+Connect clusters with separate Kubernetes and cloud owners
+Take a snapshot of your AWS account
+CastPilot Connect
+GCP Private Service Connect
+Connect AKS through Azure Private Link
+AWS PrivateLink
+Legacy onboarding script reference
+Node Autoscaler preparation checklist
+Troubleshooting cluster onboarding
+Platform permissions & data privacy
+Kubernetes permissions
+Cloud permissions
+AKS workload identity impersonation
+GKE service account impersonation
+Data collection and storage
+Cast AI MCP Privacy and Data Handling
+Communication requirements
+Cast AI Anywhere
+Overview
+Getting started
+API access
+Component management
+Hosted components
+Cluster controller
+Spot Handler
+Helm charts
+Terraform provider
+GKE via GitOps
+EKS via GitOps
+AKS via GitOps
+Terraform troubleshooting
+castctl
+Import and apply cluster configuration with castctl
+Migrate standalone Helm charts with castctl
+Migrate GitOps and IaC installations with castctl
+castctl command reference
+Component control
+Cast AI Operator
+Open source components
+Audit log exporter
+egressd (deprecated)
+GPU metrics exporter (deprecated)
+Troubleshooting Cast AI components
+Disconnect your cluster
+CastPilot
+CastPilot Assistant
+Connect AI tools to Cast AI MCP
+Karpenter Enterprise suite
+Overview
+Getting started
+Feature reference
+Kentroller
+Commitments in Karpenter Enterprise
+Scheduled rebalancing for Karpenter clusters
+Continuous rebalancing
+Node Autoscaling
+Autoscaling
+Node templates
+Node configuration
+Spot Instances
+Spot interruption prediction API
+GPU Instances
+Storage-optimized nodes
+TPU Instances (GKE)
+AWS Neuron Instances (EKS)
+GPU sharing
+Time-slicing
+Multi-Instance GPU (MIG)
+Multi-Process Service (MPS)
+Fractional GPUs (AWS)
+Dynamic Resource Allocation (DRA)
+Pod placement
+Pod Pinner
+Subnets
+Network bandwidth
+Commitments
+Enterprise commitments
+AWS capacity reservations
+GCP capacity reservations
+Autoscaler settings
+Autoscaler Node Labels and Taints
+Managing DaemonSets with Cast AI
+Troubleshooting node autoscaling
+Downscaling
+Evictor
+Evictor Configuration
+Evictor configuration ownership
+Evictor vs. Rebalancer
+Rebalancing
+Workload preparation
+Scheduled rebalancing
+Paused drain configuration
+Cluster hibernation
+Cluster hibernation (Legacy)
+Migration from Karpenter
+Upgrading Kubernetes version
+Cluster certificate rotation
+Container Live Migration
+Overview
+Probe and lifecycle behavior
+Reference
+Requirements and limitations
+Labels, Annotations, Taints, and Events
+TCP migration modes
+Workload eligibility
+Traffic Control
+AWS VPC CNI
+Cloud providers
+AWS EKS
+GCP GKE
+Azure AKS
+Tutorials
+Using Container Live Migration with Evictor and Rebalancer
+Using Container Live Migration with Spark
+Pod mutations
+Quickstart
+Overview
+Tutorials
+Enable Workload Autoscaler with pod mutations
+Reference
+Using ARM nodes with Cast AI
+Business continuity
+Watchdog
+Workload Autoscaling
+Overview
+Workload Autoscaler configuration
+Available settings
+Annotations reference
+Legacy annotations reference (deprecated)
+Scaling policies
+How-to: Create a scaling policy
+How-to: Manage scaling policies
+How-to: Generate scaling policies with CastPilot Assistant
+Custom metrics
+JVM workload optimization
+In-Place Pod Resizing
+Scale workloads by node size
+DaemonSet recommendation groups
+Pod startup recommendations
+Horizontal Pod Autoscaling
+Tutorials
+How-to: Configure HPA on a workload
+How-to: HPA in scaling policies
+How-to: Migrate from legacy horizontal scaling to HPA
+Reference
+KEDA compatibility
+Vertical & horizontal workload autoscaling
+Legacy horizontal scaling (v1) (deprecated)
+Event log
+Storage Autoscaling
+Introduction
+How it works
+Installation
+Configuration
+Troubleshooting
+OMNI Edge Provisioning
+Overview
+Getting started
+Custom edge locations
+Bring your own network (BYO VPC)
+Edge configuration
+Custom MIG configurations
+Manual edge provisioning
+Cast Radar
+Overview
+Savings
+Available savings
+Realized savings
+Savings calculations
+Cost monitoring
+Cluster cost report
+Organization cost report
+Workload costs
+Namespace costs
+Network cost
+Storage cost
+GPU utilization
+Cluster efficiency
+Cost comparison
+Idle resources
+Budgets
+Create and manage budgets
+Allocation groups
+Cluster allocation groups
+Organizational allocation groups
+Custom dashboards
+Create a custom dashboard
+Metrics and dimensions
+Cluster insights
+Cluster score
+Optimization constraints
+Reliability metrics
+Reference
+Metrics
+Prometheus and Grafana
+Integrating Prometheus Metrics with New Relic
+Kvisor
+Installation & upgrading
+Configuring Kvisor features
+Cloud network context
+Private image scanning
+Network intelligence
+Security insights (deprecated)
+Vulnerabilities
+Compliance
+Database Optimizer
+Introduction
+Getting started
+AWS RDS & Aurora quick start
+Cloud SQL
+Cloud SQL quick start
+Configure Cloud SQL Proxy for DBO
+Isolate application identities for Cloud SQL
+Onboard a single instance manually
+DBO through MCP
+How DBO is organized
+How does it work?
+Access requirements and permissions
+Security and compliance
+Supported platforms
+Features
+Performance Advisor
+Installing the agent for PostgreSQL
+Installing the agent for MySQL
+Caching
+Auto vs. Manual mode and override rules
+Performance estimation and cost savings
+Connection Pooling Overview
+PostgreSQL
+MySQL
+Dashboards and monitoring
+Organization overview
+Instance dashboard
+Database dashboard
+Connecting and configuring applications
+Connecting client applications
+Application failover configuration
+Troubleshooting
+Pause DBO for troubleshooting
+Audit log
+FAQ
+AutoLifecycle
+Introduction
+How it works
+Configuration
+Kubernetes version upgrades
+Supported components
+Troubleshooting
+Administration
+Single Sign-On (SSO)
+Email domain verification
+IdP user group sync
+Okta: Set up IdP user group sync
+Okta: Managing IdP user group sync
+Azure AD: Set up IdP user group sync
+Organization management
+Enterprise organizations
+Manage child organizations
+Manage Enterprise users
+Role-Based Access Control (RBAC)
+Users
+How-to: Inviting users to organization
+How-to: Changing user roles and access
+How-to: Removing users
+User Groups
+How-to: Creating and configuring user groups
+How-to: Managing existing user groups
+Service Accounts
+How-to: Creating service accounts
+How-to: Managing service accounts
+IP-Based Access Control
+AWS Marketplace subscription setup
+Price adjustments
+Overview
+Getting started
+Notifications
+Tutorials
+Set up Slack notifications
+Set up webhook notifications
+Webhook integration examples
+Audit log
+Cluster and node status
+Platform usage
+Application Performance Automation (APA)
+Overview
+Getting started
+Runbooks
+Fix container image vulnerabilities
+Synchronize Workload Autoscaler recommendations
+FAQ
+General
+API
+Arm and Graviton
+Autoscaler
+Evictor
+CUD, Savings Plans, and reservations
+egressd, network and VPC
+Helm
+Kubernetes
+Logs, alerts, and metrics
+Node templates, node configuration, and labels
+Permissions, users, Orgs, and SSO
+Reports and UI/UX
+Storage
+Terraform
+Updates and images
+Node Autoscaling
+Container Live Migration
+Reference
+Requirements and limitations
+Before enabling container live migration in your cluster, ensure your infrastructure meets the specific requirements for successful pod migration between nodes. This capability requires particular node configurations, compatible instance types, and specific Kubernetes versions to function reliably.
+System requirements
+Cloud platform support
+Platform
+Support status
+Details
+AWS EKS
+Supported
+TCP preservation via AWS VPC CNI, Traffic Control, or Calico as full CNI. See
+AWS EKS
+.
+GCP GKE
+Supported
+TCP preservation via Traffic Control. See
+GCP GKE
+.
+Azure AKS
+Supported
+TCP preservation via Traffic Control or Calico as full CNI (BYO CNI). See
+Azure AKS
+.
+For a cross-cloud comparison of node images, TCP preservation paths, ARM64 support, and PVC zone rules, see
+Cloud providers
+.
+Kubernetes version
+Container live migration requires
+Kubernetes 1.30 or later
+. This minimum version ensures compatibility with the container runtime enhancements and custom resource definitions that enable live migration functionality.
+Earlier Kubernetes versions lack the necessary API stability and container runtime features required for reliable checkpoint and restore operations. In Kubernetes 1.30 (2024), the checkpoint/restore support graduated to the Beta phase.
+Node infrastructure requirements
+Cast AI management
+: Both source and destination nodes must be managed by Cast AI. Live migration cannot occur between Cast AI-managed nodes and nodes managed by other provisioners or cloud provider native node groups.
+Node image requirements
+: Supported node images vary by cloud provider. Node images are configured in the cluster's
+node configuration
+.
+Cloud
+Supported node images
+Notes
+EKS
+Amazon Linux 2023 (standard and NVIDIA/Neuron)
+Bottlerocket and Amazon Linux 2 are not supported
+GKE
+Container-Optimized OS (COS), Ubuntu
+COS recommended for TC (kernel 6.6+)
+AKS
+Ubuntu 22.04, Ubuntu 24.04, Azure Linux 3.0
+Ubuntu 24.04 or Azure Linux 3.0 needed for TC
+For kernel requirements and TCP preservation path availability per image, see the
+cloud provider guide
+.
+Container runtime
+: Nodes must use
+containerd
+v2+ as the container runtime engine. Other runtimes are not supported due to specific integration requirements for checkpoint and restore functionality.
+Network topology
+: Networking requirements depend on the cloud provider and the TCP preservation path in use. The most constrained path is the AWS VPC CNI path on EKS, which requires source and destination nodes to be in the same subnet. The Traffic Control (TC) path has no subnet or AZ constraint on any cloud. For full details, see
+Cloud providers
+.
+When using the AWS VPC CNI path on EKS, the following networking constraints apply:
+Standard configuration
+(
+ENABLE_PREFIX_DELEGATION=false
+):
+Single subnet per Node and Pod
+No cross-subnet migrations (validated by checking node
+topology.cast.ai/subnet-id
+label)
+Dedicated subnet for Pods
+:
+ENIConfig CRD must be configured in the cluster
+ENIConfig is per availability zone only
+No cross-AZ migration (validated by
+topology.kubernetes.io/zone
+)
+Source node must have
+live.cast.ai/custom-network
+label set
+Subnet discovery must not be configured
+:
+kubernetes.io/role/cni
+tag must not be configured on any subnets
+Subnet IP capacity
+: Migrations occur within the same subnet. If a subnet's available IP addresses are exhausted, migrations may fail or become stuck waiting for IP allocation. Monitor subnet IP utilization in clusters with frequent migration activity, particularly in smaller subnets or during large-scale rebalancing operations, where many migrations would be triggered at once.
+The TC path and the Calico-as-full-CNI path have no subnet or AZ constraint. See
+AWS EKS
+for the full comparison of TCP preservation paths.
+Instance type and CPU compatibility
+CPU architecture consistency
+: CPU architecture consistency is critical for successful live migration. Node templates used for live migration must be configured for a single processor architecture—either AMD64 or ARM64, but not both (any). Attempting to migrate workloads between nodes with different architectures (e.g., from AMD64 to ARM64) will fail. Cloud providers may also provision different CPU models within the same instance type, creating compatibility issues with migration.
+Node template configuration requirements
+: Instance families in your
+node templates
+must belong to the same generation set for migration compatibility:
+Compatible sets
+: m3 with c3, or c5 with r5, m5, etc.
+Incompatible
+: c3 with c5, or mixing different generation families
+Configure your node templates to include only instance types from the same generation family via instance constraints. Migration between nodes with different CPU architectures or generation sets will fail.
+Architecture support
+: Container live migration supports both AMD64 and ARM64 architectures, but node templates must be configured for a single architecture. You cannot mix architectures within a live migration-enabled node template.
+When configuring your node template:
+Set processor architecture to
+either
+AMD64
+or
+ARM64
+Do not select "Any"
+All nodes provisioned from the template will use the selected architecture
+There are also functional differences between architectures:
+AMD64
+: Full incremental memory transfer
+ARM64
+: Non-iterative memory transfer
+The architectural difference on ARM64 affects the approach to memory dumping during the checkpoint process. This limitation cannot be overcome.
+Container Network Interface (CNI)
+TCP preservation during migration is handled differently depending on the cloud provider and CNI in use. There are three TCP preservation paths:
+Path
+Pod IP after migration
+Available on
+Kernel requirement
+VPC CNI
+(forked AWS VPC CNI)
+Same IP (preserved)
+EKS only
+None
+Traffic Control (TC)
+New IP (peers rewrite packets)
+EKS, GKE, AKS
+Linux kernel 6.6+
+Calico as full CNI
+(VXLAN overlay)
+Same IP (annotation pinned)
+EKS, AKS
+None
+On EKS, a
+forked version of the AWS VPC CNI
+is automatically installed on Cast AI-managed, live-enabled nodes when the VPC CNI path is active. It enables IP address preservation across nodes and TCP session continuity during migration. This fork maintains compatibility with standard AWS VPC networking while adding the necessary features for live migration.
+On GKE and AKS (and optionally on EKS), the
+Traffic Control (TC)
+path uses a privileged DaemonSet that rewrites packets on peer nodes via eBPF so established TCP connections survive migration even though the pod gets a new IP. TC requires Linux kernel 6.6 or later.
+On EKS and AKS,
+Calico as the full CNI
+with VXLAN overlay preserves the pod IP via annotation pinning, without the subnet constraint of the VPC CNI path and without the kernel requirement of TC.
+For per-cloud setup instructions and CNI configuration details, see:
+AWS EKS
+GCP GKE
+Azure AKS
+For detailed configuration reference for each TCP preservation path, see:
+Traffic Control
+AWS VPC CNI
+Supported workload types
+Container live migration supports the following Kubernetes workload types:
+Workload type
+Support status
+Notes
+StatefulSets
+Supported
+Deployments
+Supported
+Bare pods
+Supported
+Jobs
+Supported
+CronJobs
+Supported
+GitHub Actions Runner Controller (ARC)
+Supported with limitations
+castai-live
+v0.155.0 or later supports pods directly owned by
+EphemeralRunner
+in
+actions.github.com
+when they do not use Docker-in-Docker (DinD). See
+Workload eligibility
+.
+Custom controllers
+Limited support
+Unsupported by default. See
+Workload eligibility
+for documented exceptions, or contact Cast AI to assess another controller.
+DaemonSets
+Not supported
+Cannot be migrated by design.
+Multi-container support
+: Pods with multiple containers are fully supported. All containers within a pod are migrated together,
+except Init containers
+: Init containers are skipped during migration by default and will not be rerun on the restored pod.
+Storage compatibility
+Supported storage types
+Storage type
+Support scope
+Persistent Volume Claims (PVCs)
+Zonal PVs: same zone required; Regional PVs: any zone in PV's allowed list (all clouds)
+Network File System (NFS)
+Cross-node
+EmptyDir volumes
+Supported
+ConfigMap volumes
+Supported
+Secret volumes
+Supported
+Host path volumes
+Experimental support only. Contact Cast AI for specific use cases.
+Host path volumes
+: Host path volumes present unique challenges because they access node-local storage. Limited support exists for some use cases.
+PVC reattachment timing
+: When migrating workloads with Persistent Volume Claims, the PVC must be detached from the source node and reattached to the destination node. On EKS, the average reattachment duration is approximately 9 seconds, though this varies by volume type, size, and current cloud API latency. Factor this additional time into migration planning for PVC-backed workloads and test in your environment to establish baseline expectations.
+Unsupported storage types
+Storage type
+Reason
+FUSE-based volumes and mounts
+The state of the userspace FUSE daemon and its kernel connection cannot be checkpointed and restored.
+PVCs backed by local node storage
+Live migration reattaches the PVC on the destination node and does not transfer volume data. Data stored on the source node's local disk is not available on the destination node.
+FUSE-based storage includes volumes mounted by CSI drivers or sidecars that use FUSE, such as Cloud Storage FUSE, Mountpoint for Amazon S3,
+s3fs
+, and
+rclone mount
+. Workloads that use FUSE mounts are not supported for live migration.
+PVCs backed by local node storage include
+local
+PersistentVolumes and volumes provisioned by CSI drivers that use node-local disks, such as
+local-path-provisioner
+, OpenEBS LocalPV, and TopoLVM. Live migration supports only PVCs backed by network-attached storage that can be detached from the source node and attached to the destination node.
+Host path volumes compared to local PVCs
+: Host path volumes have experimental support, as described in
+Supported storage types
+. Local PersistentVolumes and node-local CSI volumes are not supported.
+Current limitations
+Hardware and performance constraints
+GPU workloads
+: Not currently supported due to the complexity of checkpointing and restoring GPU memory and compute.
+For maximizing the efficiency of GPU workloads on a given node, Cast AI offers sophisticated alternative approaches in the forms of
+MIG and GPU time-slicing
+.
+Memory transfer performance
+: Migration time increases with workload memory usage. Large memory footprints may experience naturally longer migration times.
+Spot Instance compatibility
+: When used with Spot Instances, container live migration cannot guarantee successful migration before the CSP terminates the node. Spot interruption notices provide limited time windows that may be insufficient for completing the migration.
+Before enabling container live migration on Node templates configured for Spot Instances, contact Cast AI support to assess your workloads and determine the appropriate configuration
+.
+Problematic workloads
+Certain workload types may have an increased rate of failure during migration, even when labeled as eligible. The live controller cannot detect all incompatible configurations, so test these workload types thoroughly before production use.
+Workload type
+Issue
+Mitigation
+Applications using
+io_uring
+The
+io_uring
+async I/O interface state cannot be checkpointed
+Disable at kernel level via node configuration init script (see below)
+Applications using MPTCP
+Multipath TCP connection state cannot be checkpointed
+Disable MPTCP in your application (see below)
+eBPF programs
+eBPF program state is not checkpointed
+Not currently supported for live migration
+Privileged containers
+Multiple checkpoint incompatibilities
+Avoid privileged containers for CLM-enabled workloads
+Docker-in-Docker (DinD)
+The nested Docker daemon and the containers it runs cannot be checkpointed
+Add the
+autoscaling.cast.ai/live-migration-disabled=true
+label to DinD pods. They then use traditional eviction. To also prevent eviction, add the
+autoscaling.cast.ai/removal-disabled=true
+label. See
+Labels and annotations
+Disabling
+io_uring
+for CLM compatibility:
+Add the following to your
+node configuration
+init script to disable
+io_uring
+at the kernel level:
+Shell
+sudo sysctl -w kernel.io_uring_disabled=2
+This setting prevents applications from using the
+io_uring
+interface, which cannot be checkpointed by CRIU.
+Disabling MPTCP for CLM compatibility:
+For Go applications, disable MPTCP by setting the following environment variable:
+Shell
+GODEBUG=multipathtcp=0
+Add this to your container's environment variables in the pod spec. Other languages and frameworks may have similar configuration options to disable MPTCP.
+Scheduling constraints set by admission webhooks
+Live migration plans the destination from the scheduling constraints (
+nodeSelector
+, affinity, tolerations) that are part of the pod's spec, including constraints an admission webhook injected when the pod was created.
+Admission policies whose scheduling outcome is decided when each pod is created are not supported. The decision is made again for the pod created by the migration and can differ from the source pod, so the migrated pod can be unschedulable on the planned destination. This limitation applies to third-party admission policies, such as Kyverno policies that inject scheduling constraints.
+This limitation does not apply to Pod Mutator. The pod created by a migration keeps the source pod's scheduling constraints and fits the planned destination. This requires
+castai-live
+v0.141.0 or later and
+castai-pod-mutator
+v0.17.10 or later.
+📘
+Eligibility vs. success
+The
+live.cast.ai/migration-enabled=true
+label indicates a workload meets basic eligibility criteria. It does not guarantee successful migration. Always validate specific workload types in a test environment before production rollout.
+Automatic workload assessment
+Cast AI automatically evaluates workloads for migration eligibility:
+Automatic labeling
+: The live controller scans your cluster and applies migration-eligible labels (
+live.cast.ai/migration-enabled=true
+) to workloads that meet all requirements.
+Continuous assessment
+: As workloads change (storage additions, security context modifications, etc.), the controller updates eligibility labels accordingly.
+Checking workload eligibility
+The simplest way to check if workloads are eligible for live migration is to look for the migration label:
+Shell
+# Check all pods with live migration enabled
+kubectl get pods -A -l live.cast.ai/migration-enabled=true
+Do note that this will only work once container live migration is enabled and the live controller is operating in the cluster.
+See also
+Cloud Providers
+Per-cloud setup guides for EKS, GKE, and AKS — node images, TCP preservation, ARM64, and PVC support.
+Probe and Lifecycle Behavior
+How Kubernetes probes and lifecycle hooks behave during migration.
+Labels, Annotations, and Events
+Reference for all CLM labels, annotations, and migration events.
+Updated 3 days ago
+Probe and lifecycle behavior
+Labels, Annotations, Taints, and Events
+Did this page help you?
+Yes
+No
+Copy Page
+System requirements
+Cloud platform support
+Kubernetes version
+Node infrastructure requirements
+Instance type and CPU compatibility
+Container Network Interface (CNI)
+Supported workload types
+Storage compatibility
+Supported storage types
+Unsupported storage types
+Current limitations
+Hardware and performance constraints
+Problematic workloads
+Scheduling constraints set by admission webhooks
+Automatic workload assessment
+Checking workload eligibility
+See also

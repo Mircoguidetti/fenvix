@@ -1,0 +1,592 @@
+URL: https://docs.aws.amazon.com/eks/latest/userguide/create-node-class.md
+Scaricata: 2026-12-13 19:20 UTC
+HTTP: 200 text/markdown; charset=utf-8 
+---
+**Help improve this page**
+To contribute to this user guide, choose the **Edit this page on GitHub** link that is located in the right pane of every page.
+# Create a Node Class for Amazon EKS
+Amazon EKS Node Classes are templates that offer granular control over the configuration of your EKS Auto Mode managed nodes. A Node Class defines infrastructure-level settings that apply to groups of nodes in your EKS cluster, including network configuration, storage settings, and resource tagging. This topic explains how to create and configure a Node Class to meet your specific operational requirements.
+When you need to customize how EKS Auto Mode provisions and configures EC2 instances beyond the default settings, creating a Node Class gives you precise control over critical infrastructure parameters. For example, you can specify private subnet placement for enhanced security, configure instance ephemeral storage for performance-sensitive workloads, or apply custom tagging for cost allocation.
+## Considerations for pod-sparse or high-scale workloads
+EKS Auto Mode uses prefix delegation (`/28` prefixes) by default. Each node reserves 16 pod IPs, which is efficient for pod-dense workloads that fill those slots. For pod-sparse workloads (a few pods per node, common in ML or GPU workloads, or anti-affinity-heavy workloads) targeting more than a few hundred nodes per Availability Zone, secondary IP mode (`"32"`) is a more optimized configuration. It allocates one IP per pod rather than reserving 16 per node, which extends the effective capacity of `/20` pod subnets.
+For more information, see [Secondary IP Mode for Pods](#secondary-IP-mode). To keep pods in a separate subnet from nodes (independent of allocation mode), see [Separate subnets and security groups for Pods](#pod-subnet-selector).
+## Create a Node Class
+To create a `NodeClass`, follow these steps:
+1. Create a YAML file (for example, `nodeclass.yaml`) with your Node Class configuration
+1. Apply the configuration to your cluster using `kubectl`
+1. Reference the Node Class in your Node Pool configuration. For more information, see [Create a Node Pool for EKS Auto Mode](create-node-pool.md).
+You need `kubectl` installed and configured. For more information, see [Set up to use Amazon EKS](setting-up.md).
+### Basic Node Class Example
+Here’s an example Node Class:
+```yaml
+apiVersion: eks.amazonaws.com/v1
+kind: NodeClass
+metadata:
+name: private-compute
+spec:
+subnetSelectorTerms:
+- tags:
+Name: "private-subnet"
+kubernetes.io/role/internal-elb: "1"
+securityGroupSelectorTerms:
+- tags:
+Name: "eks-cluster-sg"
+ephemeralStorage:
+size: "160Gi"
+```
+This NodeClass increases the amount of ephemeral storage on the node.
+Apply this configuration by using:
+```bash
+kubectl apply -f nodeclass.yaml
+```
+Next, reference the Node Class in your Node Pool configuration. For more information, see [Create a Node Pool for EKS Auto Mode](create-node-pool.md).
+## Create node class access entry
+If you create a custom node class, you need to create an EKS Access Entry to permit the nodes to join the cluster. EKS automatically creates access entries when you use the built-in node class and node pools.
+For information about how Access Entries work, see [Grant IAM users access to Kubernetes with EKS access entries](access-entries.md).
+When creating access entries for EKS Auto Mode node classes, you need to use the `EC2` access entry type.
+### Create access entry with CLI
+**To create an access entry for EC2 nodes and associate the EKS Auto Node Policy:**
+Update the following CLI commands with your cluster name, and node role ARN. The node role ARN is specified in the node class YAML.
+```bash
+# Create the access entry for EC2 nodes
+aws eks create-access-entry \
+--cluster-name
+\
+--principal-arn
+\
+--type EC2
+# Associate the auto node policy
+aws eks associate-access-policy \
+--cluster-name
+\
+--principal-arn
+\
+--policy-arn arn:aws:eks::aws:cluster-access-policy/AmazonEKSAutoNodePolicy \
+--access-scope type=cluster
+```
+### Create access entry with CloudFormation
+**To create an access entry for EC2 nodes and associate the EKS Auto Node Policy:**
+Update the following CloudFormation with your cluster name, and node role ARN. The node role ARN is specified in the node class YAML.
+```yaml
+EKSAutoNodeRoleAccessEntry:
+Type: AWS::EKS::AccessEntry
+Properties:
+ClusterName:
+PrincipalArn:
+Type: "EC2"
+AccessPolicies:
+- AccessScope:
+Type: cluster
+PolicyArn: arn:aws:eks::aws:cluster-access-policy/AmazonEKSAutoNodePolicy
+DependsOn: [
+] # previously defined in CloudFormation
+```
+For information about deploying CloudFormation stacks, see [Getting started with CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/GettingStarted.html)
+## Node Class Specification
+```yaml
+apiVersion: eks.amazonaws.com/v1
+kind: NodeClass
+metadata:
+name: my-node-class
+spec:
+# Required fields
+# role and instanceProfile are mutually exclusive fields.
+role: MyNodeRole  # IAM role for EC2 instances
+# instanceProfile: eks-MyNodeInstanceProfile  # IAM instance-profile for EC2 instances
+subnetSelectorTerms:
+- tags:
+Name: "private-subnet"
+kubernetes.io/role/internal-elb: "1"
+# Alternative using direct subnet ID
+# - id: "subnet-0123456789abcdef0"
+securityGroupSelectorTerms:
+- tags:
+Name: "eks-cluster-sg"
+# Alternative approaches:
+# - id: "sg-0123456789abcdef0"
+# - name: "eks-cluster-security-group"
+# Optional: Pod subnet selector for advanced networking
+podSubnetSelectorTerms:
+- tags:
+Name: "pod-subnet"
+kubernetes.io/role/pod: "1"
+# Alternative using direct subnet ID
+# - id: "subnet-0987654321fedcba0"
+# must include Pod security group selector also
+podSecurityGroupSelectorTerms:
+- tags:
+Name: "eks-pod-sg"
+# Alternative using direct security group ID
+# - id: "sg-0123456789abcdef0"
+# Optional: Selects on-demand capacity reservations and capacity blocks
+# for EKS Auto Mode to prioritize.
+capacityReservationSelectorTerms:
+- id: cr-56fac701cc1951b03
+# Alternative Approaches
+- tags:
+Name: "targeted-odcr"
+# Optional owning account ID filter
+owner: "012345678901"
+# Optional fields
+snatPolicy: Random  # or Disabled
+networkPolicy: DefaultAllow  # or DefaultDeny
+networkPolicyEventLogs: Disabled  # or Enabled
+ephemeralStorage:
+size: "80Gi"    # Range: 1-59000Gi or 1-64000G or 1-58Ti or 1-64T
+iops: 3000      # Range: 3000-16000
+throughput: 125 # Range: 125-1000
+# Optional KMS key for encryption
+kmsKeyID: "arn:aws:kms:region:account:key/key-id"
+# Accepted formats:
+# KMS Key ID
+# KMS Key ARN
+# Key Alias Name
+# Key Alias ARN
+advancedNetworking:
+# Optional: Controls whether public IP addresses are assigned to instances that are launched with the nodeclass.
+# If not set, defaults to the MapPublicIpOnLaunch setting on the subnet.
+associatePublicIPAddress: false
+# Optional: Forward proxy, commonly requires certificateBundles as well
+# for EC2, see https://repost.aws/knowledge-center/eks-http-proxy-containerd-automation
+httpsProxy: http://192.0.2.4:3128 #commonly port 3128 (Squid) or 8080 (NGINX) #Max 255 characters
+#httpsProxy: http://[2001:db8::4]:3128 # IPv6 address with port, use []
+noProxy: #Max 50 entries
+- localhost #Max 255 characters each
+- 127.0.0.1
+#- ::1 # IPv6 localhost
+#- 0:0:0:0:0:0:0:1 # IPv6 localhost
+- 169.254.169.254 # EC2 Instance Metadata Service
+#- [fd00:ec2::254] # IPv6 EC2 Instance Metadata Service
+# Domains to exclude, put all VPC endpoints here
+- .internal
+- .eks.amazonaws.com
+# ipv4PrefixSize is default to Auto which is prefix and fallback to secondary IP. "32" is the secondary IP mode.
+ipv4PrefixSize: Auto # or "32"
+# enableV4Egress is default to true. Setting it to false when using network policy or blocking IPv4 traffic in IPv6 clusters
+enableV4Egress: false
+# Optional: Static network interface configuration for EFA workloads
+networkInterfaces:
+# The primary ENI (networkCardIndex 0, deviceIndex 0) must use interfaceType: interface
+# secondaryIPv4Count and secondaryIPv4PrefixCount are only supported on networkCardIndex 0
+- deviceIndex: 0
+interfaceType: interface
+networkCardIndex: 0
+secondaryIPv4Count: 10
+- deviceIndex: 1
+interfaceType: interface
+networkCardIndex: 0
+secondaryIPv4PrefixCount: 2 # Only one of secondaryIPv4Count or secondaryIPv4PrefixCount per ENI
+- deviceIndex: 0
+interfaceType: efa-only
+networkCardIndex: 1
+advancedSecurity:
+# Optional, US regions only: Specifying `fips: true` will cause nodes in the nodeclass to run FIPS compatible AMIs.
+fips: false
+# Optional: Custom certificate bundles.
+certificateBundles:
+- name: "custom-cert"
+data: "base64-encoded-cert-data"
+# Optional: EC2 Placement Group
+placementGroupSelector:
+name: "targeted-pg"
+# Alternative use direct placement group ID
+# id: "pg-02465754522cda020"
+# Optional: Additional EC2 tags (with restrictions)
+tags:
+Environment: "production"
+Team: "platform"
+# Note: Cannot use restricted tags like:
+# - kubernetes.io/cluster/*
+# - karpenter.sh/provisioner-name
+# - karpenter.sh/nodepool
+# - karpenter.sh/nodeclaim
+# - karpenter.sh/managed-by
+# - eks.amazonaws.com/nodeclass
+```
+## Considerations
++ If you want to verify how much local storage an instance has, you can describe the node to see the ephemeral storage resource.
++  **Volume Encryption** - EKS uses the configured custom KMS key to encrypt the read-only root volume of the instance and the read/write data volume.
++  **Replace the node IAM role** - If you change the node IAM role associated with a `NodeClass`, you will need to create a new Access Entry. EKS automatically creates an Access Entry for the node IAM role during cluster creation. The node IAM role requires the `AmazonEKSAutoNodePolicy` EKS Access Policy. For more information, see [Grant IAM users access to Kubernetes with EKS access entries](access-entries.md).
++  **maximum Pod density** - EKS limits the maximum number of Pods on a node to 110. This limit is applied after the existing max Pods calculation. For more information, see [Choose an optimal Amazon EC2 node instance type](choosing-instance-type.md).
++  **Tags** - If you want to propagate tags from Kubernetes to EC2, you need to configure additional IAM permissions. For more information, see [Learn about identity and access in EKS Auto Mode](auto-learn-iam.md).
++  **Default node class** - Do not name your custom node class `default`. This is because EKS Auto Mode includes a `NodeClass` called `default` that is automatically provisioned when you enable at least one built-in `NodePool`. For information about enabling built-in `NodePools`, see [Enable or Disable Built-in NodePools](set-builtin-node-pools.md).
++  ** `subnetSelectorTerms` behavior with multiple subnets** - If there are multiple subnets that match the `subnetSelectorTerms` conditions or that you provide by ID, EKS Auto Mode creates nodes distributed across the subnets.
++ If the subnets are in different Availability Zones (AZs), you can use Kubernetes features like [Pod topology spread constraints](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#pod-topology-spread-constraints) and [Topology Aware Routing](https://kubernetes.io/docs/concepts/services-networking/topology-aware-routing/) to spread Pods and traffic across the zones, respectively.
++ If there are multiple subnets *in the same AZ* that match the `subnetSelectorTerms`, EKS Auto Mode creates Pods on each node distributed across the subnets in that AZ. EKS Auto Mode creates secondary network interfaces on each node in the other subnets in the same AZ. It chooses based on the number of available IP addresses in each subnet, to use the subnets more efficiently. However, you can’t specify which subnet EKS Auto Mode uses for each Pod; if you need Pods to run in specific subnets, use [Separate subnets and security groups for Pods](#pod-subnet-selector) instead.
++  **Placement group strategy restrictions** — Each placement group strategy (cluster, partition, spread) has specific limitations on instance types, AZs, and capacity. For details, see [Placement group strategies](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-strategies.html) in the Amazon EC2 User Guide.
++  **Spread placement group — 7-instance limit** — A rack-level spread placement group allows a maximum of 7 running instances per Availability Zone per group. This creates the following edge cases:
++  **Drift replacement blocked at capacity** — EKS Auto Mode launches a replacement node before terminating the old one. When a spread PG has 7 instances in an AZ, the replacement launch fails and the drifted node remains running until a slot frees up.
++  **All AZs at capacity** — If every AZ in the spread PG is at its 7-instance limit, no replacements can be scheduled. Drifted or consolidation-candidate nodes stay running indefinitely.
++  **No fallback outside the placement group** — EKS Auto Mode does not attempt to launch replacement instances outside the placement group.
++  **Workaround** — Use `WhenEmpty` consolidation policy (`consolidationPolicy: WhenEmpty`). Nodes are deleted only after all non-daemonset pods drain off, freeing a PG slot without needing a replacement launch first. Note that drift always uses replace-then-delete regardless of consolidation policy, so drift remains blocked at capacity.
++  **Cluster placement group AZ pinning** — Once the first instance launches into a cluster placement group, the PG is pinned to that AZ. If your NodePool allows multiple AZs, parallel launches during initial scale-up may race: one succeeds and pins the AZ, the rest fail with capacity errors. Pin the AZ in your NodePool requirements to avoid transient failures.
++  **Partition placement group** — Partition placement groups are supported with no additional constraints beyond the standard EC2 limits.
++  **Consolidation can move pods out of a placement group** — If a pod has no placement-group scheduling constraints (such as a `nodeSelector` on `eks.amazonaws.com/placement-group-id`), consolidation may move it to a node outside the PG. Applications that require placement group membership should express this via pod-level constraints.
++  **Nonexistent or deleted placement group** — If a `NodeClass` references a placement group that does not exist or has been deleted, no instances are launched. The placement group ID format is validated at admission, but existence is checked only at launch time. If a placement group is deleted while nodes are running, existing nodes are marked as drifted and remain running indefinitely because drift replacement launches are also blocked.
++  **Hugepages** — For information about configuring hugepages on nodes, see [Configure hugepages on nodes](#hugepages).
++  **Kubelet settings** — For information about overriding kubelet settings such as Pod density, eviction thresholds, log rotation, and CPU and topology manager policies, see [Configure kubelet settings on nodes](#kubelet-config).
++  **Kernel sysctls** – For information about configuring kernel sysctls on nodes, see [Configure kernel sysctls on nodes](#sysctls).
+## Separate subnets and security groups for Pods
+The `podSubnetSelectorTerms` and `podSecurityGroupSelectorTerms` fields enable advanced networking configurations by allowing Pods to use different subnets and security groups than their nodes. Both fields must be specified together. This separation provides enhanced control over network traffic routing and security policies.
+**Note**
+`podSubnetSelectorTerms` and `podSecurityGroupSelectorTerms` apply one set of subnets and security groups to **every** Pod on nodes using that `NodeClass`. To assign **different** security groups to different Pods on the same node, selected by Pod or service account labels, use a `SecurityGroupPolicy` resource instead. For more information, see [Assign security groups to individual Pods in EKS Auto Mode](auto-sgp.md).
+### How it works
+When you configure `podSubnetSelectorTerms` and `podSecurityGroupSelectorTerms`:
+1. The node’s primary ENI uses the subnets and security groups from `subnetSelectorTerms` and `securityGroupSelectorTerms`. Only the node’s own IP address is assigned to this interface.
+1. EKS Auto Mode creates secondary ENIs in the subnets matching `podSubnetSelectorTerms`, with the security groups from `podSecurityGroupSelectorTerms` attached. Pod IP addresses are allocated from these secondary ENIs using /28 prefixes by default, with automatic fallback to secondary IPs (/32) when a contiguous prefix block is not available. If `ipv4PrefixSize` is set to `"32"` in `advancedNetworking`, only secondary IPs are used.
+1. The security groups specified in `podSecurityGroupSelectorTerms` apply to Pod traffic within the VPC. For traffic destined outside the VPC, Pods use the node’s primary ENI (and its security groups) because source network address translation (SNAT) translates the Pod IP to the node IP. You can modify this behavior with the `snatPolicy` field in the `NodeClass`.
+### Use cases
+Use `podSubnetSelectorTerms` and `podSecurityGroupSelectorTerms` when you need to:
++ Apply different security groups to control traffic for nodes and Pods separately.
++ Separate infrastructure traffic (node-to-node communication) from application traffic (Pod-to-Pod communication).
++ Apply different network configurations to node subnets than Pod subnets.
++ Configure reverse proxies or network filtering specifically for node traffic without affecting Pod traffic. Use `advancedNetworking` and `certificateBundles` to define your reverse proxy and any self-signed or private certificates for the proxy.
+### Example configuration
+```yaml
+apiVersion: eks.amazonaws.com/v1
+kind: NodeClass
+metadata:
+name: advanced-networking
+spec:
+role: MyNodeRole
+# Subnets and security groups for EC2 instances (nodes)
+subnetSelectorTerms:
+- tags:
+Name: "node-subnet"
+kubernetes.io/role/internal-elb: "1"
+securityGroupSelectorTerms:
+- tags:
+Name: "eks-cluster-sg"
+# Separate subnets and security groups for Pods
+podSubnetSelectorTerms:
+- tags:
+Name: "pod-subnet"
+kubernetes.io/role/pod: "1"
+podSecurityGroupSelectorTerms:
+- tags:
+Name: "eks-pod-sg"
+```
+### Considerations for separate Pod subnets and security groups
++  **Security group scope**: The security groups from `podSecurityGroupSelectorTerms` are attached to the secondary ENIs and apply to Pod traffic within the VPC. When SNAT is enabled (the default `snatPolicy: Random`), traffic leaving the VPC is translated to the node’s primary ENI IP address, so the node’s security groups from `securityGroupSelectorTerms` apply to that traffic instead. If you set `snatPolicy: Disabled`, Pods use their own IP addresses for all traffic, and you must ensure that routing and security groups are configured accordingly.
++  **NodeClass-level granularity**: The Pod security groups apply to all Pods scheduled on nodes using the `NodeClass`. To apply different security groups to different workloads, create separate `NodeClass` and `NodePool` resources and use taints, tolerations, or node selectors to schedule workloads to the appropriate nodes.
++  **Reduced Pod density**: Fewer Pods can run on each node because the primary network interface of the node is reserved for the node IP and can’t be used for Pods.
++  **Subnet selector limitations**: The standard `subnetSelectorTerms` and `securityGroupSelectorTerms` configurations don’t apply to Pod subnet or security group selection.
++  **Network planning**: Ensure adequate IP address space in both node and Pod subnets to support your workload requirements.
++  **Routing configuration**: Verify that the route table and network Access Control List (ACL) of the Pod subnets are properly configured for communication between node and Pod subnets.
++  **Availability Zones**: Verify that you’ve created Pod subnets across multiple AZs. If you are using a specific Pod subnet, it must be in the same AZ as the node subnet AZ.
+## Secondary IP Mode for Pods
+The `ipv4PrefixSize` field enables advanced networking configurations by allocating only secondary IP addresses to nodes. This feature doesn’t allocate prefixes (/28) to nodes and maintains only one secondary IP as MinimalIPTarget.
+`advancedNetworking.ipv4PrefixSize` accepts two values: `Auto` (default; prefix delegation; higher pod-creation velocity; reserves a minimum of 16 IPs per node) and `"32"` (secondary IP mode; 1 IP per pod; adds per-pod `AssignPrivateIpAddresses` calls; pods-per-node capped by the instance type’s ENI IP-limit).
+In `Auto` mode, EKS Auto Mode allocates a `/28` prefix (16 IPs) to each node up front and adds another `/28` when pod demand exceeds the current block’s capacity, so 16 is a per-node minimum rather than a cap.
+Use the following numbers for planning; real clusters vary. When the pod subnet becomes fragmented and no contiguous `/28` is free, `Auto` mode falls back to per-IP allocation on that node. Per-node IP counts then sit below the 16-per-prefix pattern shown below.
+**Example A — 1 pod on the node**
++ Secondary IP mode: 1 pod IP \+ 1 node IP = 2 IPs in use.
++ Prefix mode: 1 node IP \+ 16 IPs from the first `/28` prefix (of which 1 is used by the pod, 15 are held for future pods) = 17 IPs allocated, 2 in use.
+**Example B — 18 pods on the node**
++ Secondary IP mode: 18 pod IPs \+ 1 node IP = 19 IPs in use.
++ Prefix mode: 1 node IP \+ 2 × `/28` prefixes (32 IPs total, first `/28` full at 16 pods, second `/28` holds pods 17-18 with 14 held for future pods) = 33 IPs allocated, 19 in use.
+To switch to secondary IP mode (1 IP per pod, no prefix reservation) for a pod-sparse workload, create a custom `NodeClass` with `advancedNetworking.ipv4PrefixSize: "32"` and point a custom `NodePool` at it. The built-in `general-purpose` and `system` node pools use the automatically provisioned `default` NodeClass; overriding `ipv4PrefixSize` requires a custom NodeClass paired with a custom NodePool.
+### Use cases
++ Better subnet IP address utilization
++ No prefix fragmentation
+### Example configuration
+```yaml
+apiVersion: eks.amazonaws.com/v1
+kind: NodeClass
+metadata:
+name: advanced-networking
+spec:
+role: MyNodeRole
+advancedNetworking:
+ipv4PrefixSize: "32"
+```
+### Considerations for secondary IP mode
++  **Reduced Pod creation velocity**: Since only one secondary IP is warmed up, the IPAM service needs more time to provision IPs when more pods are created.
+## Disable IPv4 egress from IPv6 pods in IPv6 clusters.
+The `enableV4Egress` field is `true` by default. For Auto Mode IPv6 clusters, the feature can be disabled so that Auto Mode won’t create an egress-only IPv4 interface for IPv6 pods. This is important because the IPv4 egress interface is not subject to Network Policy enforcement. Network policies are only enforced on the Pod’s primary interface (eth0).
+### Use cases
+Use `enableV4Egress` when you need to:
++  **Use IPv6 Cluster**: IPv4 egress traffic is allowed by default.
++  **Use Network Policy**: Currently EKS Network Policy doesn’t support dual stack. Disabling `enableV4Egress` can prevent pod traffic from egressing over IPv4 unexpectedly.
+### Example configuration
+```yaml
+apiVersion: eks.amazonaws.com/v1
+kind: NodeClass
+metadata:
+name: advanced-networking
+spec:
+role: MyNodeRole
+advancedNetworking:
+enableV4Egress: false
+```
+### Considerations for disabling enableV4Egress
++  **Network Policy in IPv6 Cluster**: IPv6 clusters allow IPv4 traffic by default. Setting `enableV4Egress: false` blocks IPv4 egress traffic, providing enhanced security especially when used with Network Policies.
+## Static Network Interface Configuration
+The `networkInterfaces` field under `advancedNetworking` enables you to statically define the network interfaces attached to instances at launch. This is primarily used to configure [Elastic Fabric Adapter (EFA)](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html) devices for high-performance inter-node communication in distributed training and inference workloads. This feature can be paired with [static capacity node pools](auto-static-capacity.md) to maintain pre-warmed, EFA-ready nodes. For more information about EFA device management in EKS, see [Manage EFA devices on Amazon EKS](device-management-efa.md). For the recommended EFA configuration for specific instance types, see [Maximize network bandwidth for EFA-enabled instance types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa-acc-inst-types.html) in the *Amazon EC2 User Guide*.
+### How it works
+Each entry in `networkInterfaces` defines a network interface that is attached to the instance during launch. Each entry specifies a `networkCardIndex` (the network card, where `0` is the primary), a `deviceIndex` (the device position on that card), and an `interfaceType` (`interface` for standard IP-based traffic, or `efa-only` for EFA interfaces dedicated to RDMA traffic without IP addresses). The primary ENI (`networkCardIndex: 0`, `deviceIndex: 0`) must use `interfaceType: interface` to support IP-based node communication. The `efa-only` interfaces support only EFA device capabilities for RDMA and cannot be configured with IP addresses.
+You can assign IP capacity to interfaces on the primary network card (`networkCardIndex: 0`) using `secondaryIPv4Count` (each unit provides 1 IP address) or `secondaryIPv4PrefixCount` (each unit provides a /28 prefix with 16 IP addresses). Only one of these can be used per interface, and they are only supported on `networkCardIndex: 0`. They cannot be used on `efa-only` interfaces.
+**Important**
+When `networkInterfaces` is configured, EKS Auto Mode does not attach additional IPs, prefixes, or ENIs after instance launch. Only the interfaces and IP addresses configured at launch are available to Pods. You must plan your pod density based on the number of IPs configured.
+### Considerations
+IPv6 is not supported with statically defined network interfaces. `associatePublicIPAddress` is not compatible when more than one network interface is defined, so nodes using multiple interfaces cannot have public IPs (either in public-only clusters or mixed public/private clusters).
+When using `podSubnetSelectorTerms` and `podSecurityGroupSelectorTerms` with static network interfaces, configure the primary ENI with 0 secondary IPs. The primary ENI uses the node subnet and security groups, while Pod traffic uses the pod subnet configuration on secondary ENIs.
+### Example: EFA-only interfaces for GPU training
+The following example shows a `NodeClass` configured with EFA-only interfaces for a GPU instance used in distributed training. The primary interface has a /28 prefix (16 pod IPs) and 4 additional EFA-only interfaces provide RDMA connectivity. This configuration can be paired with a [static capacity node pool](auto-static-capacity.md) to maintain pre-warmed, EFA-ready nodes.
+```yaml
+apiVersion: eks.amazonaws.com/v1
+kind: NodeClass
+metadata:
+name: efa-training
+spec:
+role: MyNodeRole
+subnetSelectorTerms:
+- tags:
+Name: "private-subnet"
+securityGroupSelectorTerms:
+- tags:
+Name: "efa-security-group"
+placementGroupSelector:
+name: "ml-training-pg"
+advancedNetworking:
+networkInterfaces:
+- deviceIndex: 0
+interfaceType: interface
+networkCardIndex: 0
+secondaryIPv4PrefixCount: 1
+- deviceIndex: 1
+interfaceType: efa-only
+networkCardIndex: 0
+- deviceIndex: 0
+interfaceType: efa-only
+networkCardIndex: 1
+- deviceIndex: 0
+interfaceType: efa-only
+networkCardIndex: 2
+- deviceIndex: 0
+interfaceType: efa-only
+networkCardIndex: 3
+```
+## Configure hugepages on nodes
+With the `advancedCompute.hugepages` field, you can configure hugepages on nodes in the `NodeClass`. Hugepages improve memory-access performance for latency-sensitive workloads such as high-performance computing (HPC), databases, and network-intensive applications. You can use two independent hugepages configurations separately or together:
++  **Static hugepages** – Use the `pages` field to pre-allocate a fixed number of `2Mi` or `1Gi` hugepages on each node, or a mix of both sizes. Static hugepages are a schedulable node resource. To consume them, configure your Pods to explicitly request hugepage resources such as `hugepages-2Mi` or `hugepages-1Gi`. For more information, see [Manage HugePages](https://kubernetes.io/docs/tasks/manage-hugepages/scheduling-hugepages/) in the Kubernetes documentation.
++  **Transparent hugepages (THP)** – Use the `transparent` field to configure the kernel’s THP policy. THP is a kernel-wide policy rather than an allocatable resource. It does not affect scheduling or node capacity, and Pods do not request it. For more information, see [Transparent Hugepage Support](https://docs.kernel.org/admin-guide/mm/transhuge.html) in the Linux kernel documentation.
+### Example configuration
+```yaml
+apiVersion: eks.amazonaws.com/v1
+kind: NodeClass
+metadata:
+name: hugepages-compute
+spec:
+role: MyNodeRole
+subnetSelectorTerms:
+- tags:
+Name: "private-subnet"
+securityGroupSelectorTerms:
+- tags:
+Name: "eks-cluster-sg"
+advancedCompute:
+hugepages:
+# Static hugepage reservations: up to one entry for each size
+pages:
+- size: "2Mi"
+count: 512
+- size: "1Gi"
+count: 2
+# Transparent hugepages (THP) kernel policy
+transparent:
+enabled: always  # or madvise, never
+defrag: defer    # or always, defer+madvise, madvise, never
+```
+### Transparent hugepage settings
+Both `transparent` settings are optional. If you omit a setting, the node uses the kernel default (`madvise`).
++  ** `enabled` ** – Use `enabled` to control the THP allocation policy. Set this to `always` to apply THP system-wide. Set it to `madvise` to apply THP only to memory regions that opt in with `madvise(MADV_HUGEPAGE)`. Set it to `never` to disable THP.
++  ** `defrag` ** – Use `defrag` to control how aggressively the kernel compacts memory to satisfy a THP allocation. Valid values are `always`, `defer`, `defer+madvise`, `madvise`, and `never`.
+To disable THP, such as for database workloads that recommend turning it off, set `enabled: never`. When `enabled` is `never`, leave `defrag` unset or set it to `never`; NodeClass validation rejects any other combination.
+### Hugepages considerations
+Consider the following when configuring hugepages on a NodeClass:
++  **Static hugepage sizes** – Use the `pages` field to specify up to one entry for each hugepage size (`2Mi` and `1Gi`). You can reserve both sizes on the same nodes.
++  **Memory reservation** – Static hugepages count against the instance’s total memory. Amazon EKS marks instance types as incompatible with the NodeClass when the combined hugepages reservation across all page sizes would exceed 80% of total memory.
++  **EFA mutual exclusion** – Elastic Fabric Adapter (EFA) and static hugepages cannot coexist on the same NodeClass. If you set `interfaceType: efa-only` together with `pages`, NodeClass validation fails. Amazon EKS does not provision Pods that request `vpc.amazonaws.com/efa` from a NodeClass with static hugepages. Use a separate NodeClass for EFA workloads. Transparent hugepages do not conflict with EFA; you can configure `transparent` on a NodeClass that uses EFA interfaces.
+## Configure kubelet settings on nodes
+Use the `advancedCompute.kubelet` field to override kubelet settings on nodes in the `NodeClass`. With these overrides, you can tune Pod density, resource-pressure eviction, container log rotation, and out-of-memory (OOM) behavior. You can also align CPU and memory resources with the NUMA topology of the node. Amazon EKS applies default kubelet settings to Auto Mode nodes, so configure this field only when your workloads require different behavior. For more information about the underlying settings, see [Kubelet Configuration](https://kubernetes.io/docs/reference/config-api/kubelet-config.v1beta1/) in the Kubernetes documentation.
+The following kubelet settings are available:
++  `maxPods`: The maximum number of Pods that can run on a node.
++  `podPidsLimit`: The maximum number of process IDs (PIDs) per Pod.
++  `idsPerPod`: The number of UIDs and GIDs the kubelet allocates to each Pod’s user namespace.
++  `singleProcessOOMKill`: Whether the kubelet OOM kills processes in a container individually instead of as a group.
++  `eviction`: Hard and soft eviction thresholds for resource-pressure signals.
++  `logging`: Container log rotation size and file count.
++  `cpuManager`: The CPU manager policy and policy options, which control CPU pinning for Pods with guaranteed quality of service (QoS).
++  `topologyManager`: The topology manager policy and scope, which control NUMA-aware resource alignment.
++  `allowedUnsafeSysctls`: A list of unsafe sysctls, or namespaced patterns ending in `*`, that Pods scheduled on the node are permitted to set.
+### Example configuration
+```yaml
+apiVersion: eks.amazonaws.com/v1
+kind: NodeClass
+metadata:
+name: kubelet-compute
+spec:
+role: MyNodeRole
+subnetSelectorTerms:
+- tags:
+Name: "private-subnet"
+securityGroupSelectorTerms:
+- tags:
+Name: "eks-cluster-sg"
+advancedCompute:
+kubelet:
+# Range: 1-110
+maxPods: 60
+# -1 disables the limit, or specify 100 or greater
+podPidsLimit: 4096
+# Multiple of 65536, range: 65536-4294967295. Requires
+# advancedCompute.kernel.sysctl.user.max_user_namespaces > 0.
+idsPerPod: 65536
+singleProcessOOMKill: false
+eviction:
+# Valid signals: memory.available, nodefs.available, nodefs.inodesFree,
+# imagefs.available, imagefs.inodesFree, pid.available
+hard:
+memory.available: "100Mi"
+nodefs.available: "10%"
+soft:
+memory.available: "500Mi"
+nodefs.available: "15%"
+# Required when soft thresholds are set
+softGracePeriod:
+memory.available: "1m30s"
+nodefs.available: "2m"
+# 0 uses each Pod's terminationGracePeriodSeconds
+maxPodGracePeriod: 60
+logging:
+containerLogMaxSize: "10Mi"
+# Minimum: 2
+containerLogMaxFiles: 5
+cpuManager:
+# none or static
+policy: static
+# Only valid when policy is static
+policyOptions:
+- full-pcpus-only
+topologyManager:
+# none, best-effort, restricted, or single-numa-node
+policy: single-numa-node
+# container (default) or pod
+scope: pod
+# Up to 64 entries. Allowed patterns: kernel.shm*, kernel.msg*,
+# kernel.sem, fs.mqueue.*, net.*
+allowedUnsafeSysctls:
+- "net.core.somaxconn"
+- "kernel.shm*"
+```
+### CPU and topology manager policies
+Use `cpuManager` and `topologyManager` for latency-sensitive workloads that benefit from dedicated CPUs and NUMA-local memory, such as real-time processing, telecommunications network functions, and high-performance databases.
+Set `cpuManager.policy` to `static` to give containers exclusive access to whole CPU cores. This applies to containers in Pods with guaranteed QoS, which have equal CPU requests and limits expressed as whole integers. The default policy, `none`, gives all containers the default CFS quota-based CPU sharing. You can refine the `static` policy with `policyOptions`:
++  `full-pcpus-only`: Allocates only whole physical cores, so that a container never shares a physical core with another workload through simultaneous multithreading (SMT).
++  `distribute-cpus-across-numa`: Spreads CPUs evenly across NUMA nodes instead of packing them into as few NUMA nodes as possible.
++  `prefer-align-cpus-by-uncorecache`: Prefers CPUs that share the same last-level (uncore) cache.
++  `strict-cpu-reservation`: Reserves the CPUs set aside for system daemons exclusively, so workloads can’t use them.
+`topologyManager.policy` controls how strictly the kubelet aligns CPUs, memory, and devices to the same NUMA node:
++  `none`: No topology alignment. This is the default.
++  `best-effort`: Prefers aligned resources but admits the Pod when alignment isn’t possible.
++  `restricted`: Rejects the Pod when the requested resources can’t be aligned.
++  `single-numa-node`: Rejects the Pod unless all of its resources come from a single NUMA node.
+`topologyManager.scope` sets the granularity of the alignment. The default value, `container`, aligns each container individually. The `pod` value aligns all containers in a Pod together. The `policy` field is required for both `cpuManager` and `topologyManager`.
+To size Pods that request NUMA-aligned resources, use the per-NUMA node labels that Amazon EKS sets on Auto Mode nodes. Each label reports the capacity of the smallest NUMA node on the instance. A Pod that fits the label value fits on any NUMA node. The values are plain integers, with memory in mebibytes, so you can compare them with the `Gt` and `Lt` node affinity operators. These labels report physical capacity, not allocatable capacity. Amazon EKS reserves part of the node for system components. Keep Pods with guaranteed QoS below these values to fit on a single NUMA node. For more information, see [EKS Auto Mode Supported Labels](create-node-pool.md#auto-supported-labels).
+For more information, see [Control CPU Management Policies on the Node](https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/) and [Control Topology Management Policies on a Node](https://kubernetes.io/docs/tasks/administer-cluster/topology-manager/) in the Kubernetes documentation.
+### Kubelet settings considerations
+Consider the following when configuring kubelet settings on a NodeClass:
++  **Node replacement**: Changing kubelet settings on an existing `NodeClass` marks the nodes that use it as drifted. Amazon EKS replaces those nodes with new nodes that use the updated configuration. Amazon EKS does not apply kubelet settings to running nodes in place.
++  ** `maxPods` clamping**: The value you set is an upper bound, not a guarantee. At runtime, Amazon EKS applies the lowest of three values. These are your `maxPods` value, the IP addresses available for the instance type, and the Auto Mode limit of 110 Pods per node. On IPv6 clusters, the IP address limit doesn’t apply, so Amazon EKS applies the lower of your `maxPods` value and 110. For more information, see [Choose an optimal Amazon EC2 node instance type](choosing-instance-type.md).
++  ** `podPidsLimit` values**: Specify `-1` to disable the limit, or a value of `100` or greater. `NodeClass` validation rejects values between `0` and `99`.
++  ** `idsPerPod` requirements**: The value must be a multiple of `65536` between `65536` and `4294967295`. Setting `idsPerPod` requires `advancedCompute.kernel.sysctl.user.max_user_namespaces` to be set to a positive value on the same `NodeClass`; `NodeClass` admission rejects configurations that set `idsPerPod` without also setting `user.max_user_namespaces` to a value greater than `0`. For more information about `user.max_user_namespaces`, see [Supported sysctls](#sysctls-supported).
++  **Soft eviction thresholds**: A soft threshold must be less aggressive than the hard threshold for the same signal, meaning it triggers earlier. If you set soft thresholds, you must also set `softGracePeriod` for each signal. A soft threshold and hard threshold can use different units, such as a percentage and an absolute quantity. In that case, Amazon EKS resolves both values for each instance type. Amazon EKS then marks instance types that violate the comparison as incompatible with the `NodeClass`.
++  ** `singleProcessOOMKill` version requirement**: This setting requires Kubernetes version 1.32 or later. On earlier versions, Amazon EKS emits a warning event on the `NodeClass` and the setting has no effect.
++  ** `cpuManager.policyOptions` requirements**: You can set `policyOptions` only when `cpuManager.policy` is `static`. Two options also have minimum Kubernetes version requirements. `strict-cpu-reservation` requires version 1.33 or later, and `prefer-align-cpus-by-uncorecache` requires version 1.34 or later. On earlier versions, Amazon EKS omits the unsupported option from the nodes that it launches and emits a warning event on the `NodeClass`. The rest of the `NodeClass` configuration still applies.
++  **CPU and topology manager conflicts**: You can’t use the `distribute-cpus-across-numa` CPU manager policy option with the `single-numa-node` topology manager policy. These settings have opposing goals, so `NodeClass` validation fails.
++  **Reduced schedulable capacity**: With the `static` CPU manager policy, CPUs allocated exclusively to Pods with guaranteed QoS are unavailable to other Pods on the node. The `restricted` and `single-numa-node` topology manager policies can also fail Pod admission with a `TopologyAffinityError` when Amazon EKS can’t align the requested resources. Validate your Pod resource requests against your chosen instance types before you apply these policies broadly.
++  ** `allowedUnsafeSysctls` restrictions**: You can specify up to 64 entries, and each entry must match one of the allowed patterns: `kernel.shm*`, `kernel.msg*`, `kernel.sem`, `fs.mqueue. `, or `net.`. Allowing an unsafe sysctl on the node only permits Pods to request it. Each Pod must still list the sysctl in its `securityContext.sysctls`. For more information, see [Using sysctls in a Kubernetes Cluster](https://kubernetes.io/docs/tasks/administer-cluster/sysctl-cluster/) in the Kubernetes documentation.
+## Configure kernel sysctls on nodes
+Use the `advancedCompute.kernel.sysctl` field to set Linux kernel sysctls on nodes in the `NodeClass`. Sysctls tune runtime kernel behavior for workloads that need higher networking limits, different memory-management policies, or specific TCP settings. Property names on the `sysctl` field exactly match the underlying kernel sysctl name (for example, `vm.swappiness` and `net.core.somaxconn`). Amazon EKS applies sysctl values at node boot. If you change a sysctl on an existing NodeClass, Amazon EKS begins replacing nodes for the new values to take effect.
+### Example configuration
+```yaml
+apiVersion: eks.amazonaws.com/v1
+kind: NodeClass
+metadata:
+name: tuned-compute
+spec:
+role: MyNodeRole
+subnetSelectorTerms:
+- tags:
+Name: "private-subnet"
+securityGroupSelectorTerms:
+- tags:
+Name: "eks-cluster-sg"
+advancedCompute:
+kernel:
+sysctl:
+vm.swappiness: 30
+net.core.somaxconn: 4096
+net.ipv4.tcp_congestion_control: "cubic"
+vm.dirty_background_ratio: 10
+vm.dirty_ratio: 20
+```
+### Supported sysctls
+Amazon EKS supports only the sysctls in the following table. Each numeric sysctl enforces the minimum and maximum shown, and NodeClass admission rejects values outside that range. String sysctls accept only the listed values.
+| Sysctl | Description | Allowed values |
+| --- | --- | --- |
+|  `fs.aio-max-nr`  | The maximum number of asynchronous I/O requests. |  `65536`–`4194304`  |
+|  `fs.inotify.max_user_instances`  | The maximum number of inotify instances per real user ID. |  `8192`–`1048576`  |
+|  `fs.inotify.max_user_watches`  | The maximum number of inotify watches per real user ID. |  `8192`–`1048576`  |
+|  `fs.nr_open`  | The maximum number of file handles a process can allocate. |  `1048576`–`2147483584`  |
+|  `kernel.perf_event_paranoid`  | Controls unprivileged access to performance event systems. |  `-1`–`2`  |
+|  `net.core.netdev_max_backlog`  | The maximum number of packets queued on the INPUT side per CPU. |  `1000`–`3240000`  |
+|  `net.core.rmem_max`  | The maximum receive socket buffer size, in bytes. |  `212992`–`134217728`  |
+|  `net.core.somaxconn`  | The maximum value for the backlog argument in the listen syscall. |  `4096`–`3240000`  |
+|  `net.core.wmem_max`  | The maximum send socket buffer size, in bytes. |  `212992`–`134217728`  |
+|  `net.ipv4.neigh.default.gc_thresh1`  | Minimum ARP-cache entries before garbage collection can run. |  `0`–`262144`  |
+|  `net.ipv4.neigh.default.gc_thresh2`  | Soft maximum number of ARP-cache entries. |  `512`–`524288`  |
+|  `net.ipv4.neigh.default.gc_thresh3`  | Hard maximum number of ARP-cache entries. |  `1024`–`1048576`  |
+|  `net.ipv4.tcp_congestion_control`  | The TCP congestion-control algorithm for new connections. |  `cubic`, `reno`  |
+|  `net.ipv4.tcp_fin_timeout`  | The length of time, in seconds, an orphaned connection remains in the FIN\_WAIT\_2 state before it is aborted at the local end. |  `5`–`120`  |
+|  `net.ipv4.tcp_keepalive_time`  | How often, in seconds, TCP sends out keepalive messages when keepalive is enabled. |  `30`–`432000`  |
+|  `net.ipv4.tcp_max_syn_backlog`  | The maximum number of outstanding SYN requests that are allowed. Requests beyond this value are dropped by the kernel. |  `128`–`3240000`  |
+|  `net.ipv4.tcp_tw_reuse`  | Enable reuse of TIME-WAIT sockets for new connections when it is safe from a protocol viewpoint. `0` disables, `1` enables globally, `2` enables for loopback only. |  `0`–`2`  |
+|  `user.max_user_namespaces`  | The maximum number of user namespaces creatable by a user. A value of `0` disables user namespaces. |  `0`–`2147483647`  |
+|  `vm.dirty_background_ratio`  | Percent of available memory at which kernel flusher threads begin writing dirty pages back to disk. |  `1`–`20`  |
+|  `vm.dirty_expire_centisecs`  | Hundredths of a second before a dirty page becomes eligible for writeback. |  `0`–`6000`  |
+|  `vm.dirty_ratio`  | Percent of available memory at which writing programs are forced to block on writes. |  `5`–`40`  |
+|  `vm.dirty_writeback_centisecs`  | Hundredths of a second between flusher-thread invocations. |  `0`–`1000`  |
+|  `vm.max_map_count`  | The maximum number of memory map areas a single process may have. |  `65530`–`2147483647`  |
+|  `vm.swappiness`  | Relative IO cost of swapping vs. filesystem paging. |  `0`–`200`  |
+|  `vm.watermark_scale_factor`  | Memory reclaim watermark ratio in fractions of 10,000. |  `10`–`3000`  |
+### Sysctls considerations
+Consider the following when configuring kernel sysctls on a NodeClass:
++  **Supported sysctls** – Only the sysctls listed in [Supported sysctls](#sysctls-supported) are supported. Each field enforces a documented minimum and maximum, and NodeClass admission rejects values outside that range.
++  **Applied at boot** – Sysctls are written to Bottlerocket’s `[settings.kernel.sysctl]` at node boot. Runtime changes to `spec.advancedCompute.kernel.sysctl` mark existing nodes as drifted; the new values take effect only on replacement nodes.
++  ** `vm.dirty_background_ratio` and `vm.dirty_ratio` ** – These two fields must both be set or both be omitted, and `vm.dirty_background_ratio` must be strictly less than `vm.dirty_ratio`. NodeClass admission rejects configurations that violate either rule.
++  ** `net.ipv4.neigh.default.gc_thresh1`, `gc_thresh2`, and `gc_thresh3` ** – The three ARP-cache thresholds must all be set together or all omitted, and their values must satisfy `gc_thresh1 < gc_thresh2 < gc_thresh3`. NodeClass admission rejects configurations that violate either rule.
++  ** `net.ipv4.tcp_congestion_control` ** – Only `cubic` and `reno` are accepted.
+## Network policy event logs
+When you set `networkPolicyEventLogs: Enabled`, the network policy agent on each EKS Auto Mode node writes a log entry for each network policy decision to the following local file. Each entry’s message starts with `Flow Info`. Each entry includes the source and destination IP address and port, the protocol, the direction, and a `Verdict` of `ACCEPT` or `DENY`.
+```
+/var/log/aws-routed-eni/network-policy-agent.log
+```
+**Important**
+EKS Auto Mode does not automatically export these logs to Amazon CloudWatch Logs.
+### How to access the logs
+EKS Auto Mode nodes don’t support direct SSH or AWS Systems Manager (SSM) access. To view the logs, use one of the following methods:
++  `NodeDiagnostic`: Collect node logs through Amazon S3. In the log archive, the file is `var_log/aws-routed-eni/network-policy-agent.log`. For more information, see [Retrieve node logs using kubectl and Amazon S3](auto-get-logs.md).
++  `kubectl debug`: Access the node filesystem directly using a debug container. Replace `
+` with the name of the EKS Auto Mode node that you want to inspect.
+```bash
+kubectl debug node/
+\
+--image=public.ecr.aws/amazonlinux/amazonlinux:2023 \
+--profile=sysadmin -it
+```
+Then, from within the debug container, show the network policy decisions:
+```bash
+grep Verdict /host/var/log/aws-routed-eni/network-policy-agent.log
+```

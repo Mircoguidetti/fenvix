@@ -1,0 +1,582 @@
+URL: https://scaleops.com/blog/eks-auto-mode-resource-optimization-benefits-limits-and-how-it-compares/
+Scaricata: 2026-12-13 19:17 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+EKS Auto Mode Resource Optimization: Benefits, Limits and How It Compares - ScaleOps
+Skip to content
+AWS re:Invent
+Our Chief Product Officer Gilad Elyashar on
+Autonomous Orchestration for AI Infrastructure
+Autonomous Orchestration for AI Infrastructure
+Watch now
+Product
+ScaleOps Core
+Autonomously orchestrate CPU and memory for every agent and application, tool and service.
+Workload Rightsizing
+Replicas Optimization
+Pod Placement Optimization
+Cluster Reliability & Performance
+JVM Memory Optimization
+Agentic Workload Optimization
+Node Optimization
+Spot Optimization
+Karpenter Optimization
+Reliability & Cost Monitoring
+ScaleOps GPU
+Autonomously orchestrate GPUs for self-hosted inference models.
+Automated Fractional GPUs
+GPU Memory Optimization
+Batch Inference Optimization
+GPU Replicas Optimization
+GPU Reliability & Cost Monitoring
+Ask ScaleOps
+AI-native tools connecting ScaleOps to your agentic workflows
+AI SRE Agent
+ScaleOps MCP
+Deployment Options
+Self-hosted by design, deployable anywhere you run Kubernetes
+Self-Hosted
+ScaleOps Cloud
+Air-Gapped
+Get a Platform Tour
+Pricing
+Customers
+Resources
+Resources
+Blog
+Events
+News
+Videos
+Documentation
+Featured Article
+→
+Agentic Workload Optimization: Autonomous Orchestration for Bursts, Failures and Idle Time
+→
+EKS Auto Mode Resource Optimization: Benefits, Limits and How It Compares
+→
+vLLM KV Cache and Prefix Cache: Reclaiming Reserved GPU Memory
+See all
+→
+Company
+Company
+About ScaleOps
+Careers
+Partners
+Contact Us
+Book a Demo
+Get Started
+Sign In
+All articles
+EKS Auto Mode Resource Optimization: Benefits, Limits and How It Compares
+Tom Rahav
+Nov 25, 2026
+Featured
+Table of contents
+What is EKS Auto Mode resource optimization?
+How ScaleOps compares
+Workload rightsizing
+Karpenter optimization
+Node optimization
+Replicas optimization
+Pod placement optimization
+Workload-based Spot optimization
+GPU optimization
+Java resource management
+Agentic workloads management
+Platform hosting and deployment
+Troubleshooting
+Cost Monitoring and Cloud Integration
+Platform and access management
+Summary
+Does ScaleOps replace EKS Auto Mode?
+Do we need Auto Mode to use pod rightsizing?
+Is EKS Auto Mode resource optimization ready for production use?
+How do AWS Auto Mode and ScaleOps work with HPA and KEDA?
+On November 17, AWS released an early version of resource optimization for Amazon EKS Auto Mode, available currently in preview mode. It recommends CPU and memory resource requests based on observed usage and, when a team allows it, resizes running pods in place.
+The feature is built for teams that already run EKS Auto Mode and want rightsizing inside the platform. Today it covers Deployments and StatefulSets, uses one profile and has no automatic rollback.
+This post looks under the hood of AWS Resource Optimization, weighs its benefits and limits, and compares it with ScaleOps platform.
+Key takeaways
+What it does:
+recommends CPU and memory resource requests from observed usage and, when a team allows it, resizes running pods in place.
+Benefits:
+no GitOps drift from in-place resizing, and a Recommend mode that lets teams review before anything changes.
+Limits:
+sized from usage history rather than live signals, one Balanced profile, no Pod Disruption Budget awareness, Deployments and StatefulSets on Auto Mode clusters only, and a ~12% fee on the On-Demand price of every node.
+What ScaleOps adds:
+real-time reaction to bursts, a policy detected per workload from live context, HPA and KEDA coordination, DaemonSets and custom workloads, and orchestration beyond rightsizing across Spot, GPU, Karpenter and nodes, on any Kubernetes environment.
+What is EKS Auto Mode resource optimization?
+EKS Auto Mode resource optimization is AWS’s built-in way to rightsize running Kubernetes pods. It recommends CPU and memory resource requests based on the usage it observes for each container and, when a team allows it, resizes running pods to match.
+The feature addresses a common problem: teams usually set requests once, at deploy time, and rarely revisit them, while Auto Mode provisions EC2 instances to fit whatever the requests say, so oversized requests mean more or larger instances.
+To activate it, a team creates a policy that selects namespaces and workloads. The policy starts in Recommend mode, which only produces recommendations. In Apply mode it also resizes running pods in place, using Kubernetes in-place pod resize, without editing the Deployment or StatefulSet template, so Argo CD and Flux see no drift.
+Recommendations follow the Balanced profile, which sizes resource requests from observed usage. The setting leaves more headroom for memory than for CPU, because a container that runs out of memory is stopped while one that runs short of CPU is “only” throttled.
+This approach makes sense for traditional microservices, whose load tends to be steady. It may be a weaker fit for bursty workloads, including agentic ones, because recommendations are built from usage history and do not react in real time.
+Other key details, from our comparison and the
+AWS documentation
+:
+Clusters:
+EKS Auto Mode on Kubernetes 1.36 or later.
+Workload kinds:
+Deployments and StatefulSets only. DaemonSets, Jobs, CronJobs and custom controllers are not managed.
+Resources:
+CPU and memory only. GPU and ephemeral storage are not sized, and replica counts are not changed.
+Sizing from history:
+recommendations come from usage history, not live signals, and the first one needs about 12 hours of data.
+Autoscalers:
+skips any resource an HPA scales on and has no other HPA integration.
+Operations:
+heals only out-of-memory (OOM) issues, scales limits with requests and has no Pod Disruption Budget (PDB) awareness.
+Preview mode:
+no automatic rollback, applied values stay after a policy is removed, does not show calculated savings figures.
+Availability:
+available in 7 of 39 AWS Regions.
+Price:
+charges a ~12% fee on the On-Demand price of every node. For customers paying up to 70% below On-Demand through Savings Plans, that same fee works out to ~40% on top of what they actually pay for compute.
+How ScaleOps compares
+Pod Rightsizing
+is one capability of ScaleOps Core, which also
+scales replicas
+and
+consolidates nodes
+, and sits alongside ScaleOps GPU for models. Together they orchestrate the compute under every application, agent and model. Compared with EKS Auto Mode, that difference shows up in five key areas:
+1) Scope.
+ScaleOps resizes running pods in place through Kubernetes in-place pod resize, and coordinates vertical and horizontal scaling without conflict alongside HPA and KEDA, which Auto Mode cannot do because it does not support CPU or memory metrics managed by HPA or KEDA. Beyond rightsizing it also covers Spot, GPU, Karpenter and node optimization, troubleshooting and cost management. Auto Mode rightsizes pod CPU and memory only.
+2) Context.
+ScaleOps builds deep context for each workload from its live behavior, its dependencies and real-time production demands, then uses that context to set policy autonomously, with no configuration. It detects each workload’s type, accounts for cluster conditions like node stress, noisy neighbors and image updates, and respects PDBs and zero-downtime rules. Auto Mode has no policy auto-detection and applies one Balanced profile to everything.
+3) Resilience.
+Auto Mode recovers from OOM. ScaleOps reacts to bursts in real time and auto-heals CPU stress and throttling, OOM, liveness-probe failures and stressed nodes.
+4) Maturity.
+ScaleOps is generally available and runs production environments for hundreds of customers, on any Kubernetes version, in any region. Auto Mode is a Preview, requires Kubernetes 1.36+, and is available in 7 of 39 regions.
+5) Rollout.
+ScaleOps works with Argo CD and Flux and goes on with one Helm command, or through Claude Code, Cursor and other agents. It runs on your existing clusters with no migration. Auto Mode requires migrating to Auto Mode clusters.
+For a feature-by-feature comparison, see the table below.
+Workload rightsizing
+Feature
+ScaleOps
+EKS Auto Mode
+HPA Integration
+Yes.
+Seamlessly integrates HPA and KEDA. Vertical and horizontal scaling work together.
+No,
+it doesn’t support CPU or memory. HPA and KEDA scale by utilization.
+Auto-Healing Reaction
+Yes.
+Heals pods suffering from CPU stress, OOM issues, and liveness probe failures in milliseconds.
+Partial.
+Only OOM. Short CPU is throttled, not healed.
+Pod-level automation
+Yes.
+Resources are applied directly at the pod spec via admission controller, no Deployment patches, no rolling restarts, no GitOps conflicts. Full support in in-place resizing.
+Partial.
+Preview. Requires manual configuration. Limits scale with requests.
+Burst Reaction
+Yes.
+Reacts instantly to demand spikes and bursts in real-time.
+No.
+Relies on a 12 hour history window and does not react in real time.
+Policy Auto Detect
+Yes.
+Automatically identifies what type of workload each pod is, and applies the right optimization behavior for that workload type, with no manual configuration needed
+No.
+One Balanced profile. Manually select namespaces and workloads.
+Cluster Context-Awareness
+Yes.
+Considers node stress, noisy neighbors, image updates, API server events to keep clusters reliable.
+No.
+High Availability Constraints
+Yes.
+Respects Pod Disruption Budgets, safe-to-evict annotations, rollout strategies. Never breaks availability.
+No.
+Custom Workload Support
+Yes.
+Out-of-the-box support for Spark, Flink, GitHub Runners, Kafka, Airflow, Argo Rollouts.
+No.
+Limits Management
+Yes.
+Dynamically manages CPU and memory limits using multiple strategies, allowing teams to control workload behavior and policy.
+Partial.
+Limits always scale with requests, not configurable.
+DaemonSet Optimization by Node Size
+Yes.
+Generate tailored resource recommendations for each DaemonSet and node size combination to balance cost savings and performance.
+No.
+Ephemeral Storage Rightsizing
+Yes.
+Automatically rightsize ephemeral storage requests to ensure performance, reliability and cost efficiency.
+No.
+Boot Time Optimization
+Yes.
+Rightsizes startup resource bursts to cut pod boot times without overprovisioning steady-state requests.
+Partial.
+Requires manually configuring the boot time CPU request.
+Karpenter optimization
+Feature
+ScaleOps
+EKS Auto Mode
+Node provisioning and scaling
+Yes.
+Optimizes Cluster Autoscaler, self-managed Karpenter and managed Karpenter node pools
+Yes.
+Managed Karpenter.
+Smart Instance Type Selection
+Yes.
+Automatically picks efficient EC2 families (including reserved instances & savings plans) and sizes at node-pool level.
+No.
+Default node pools only.
+Optimize Disruption Budgets
+Yes.
+Manages disruption thresholds and consolidation timing for reliability and cost.
+No.
+One static budget for the default node pools.
+Visibility into Karpenter
+Yes.
+Real-time insight into inefficiencies and configuration gaps.
+No.
+Node optimization
+Feature
+ScaleOps
+EKS Auto Mode
+Enhanced Node Consolidation
+Yes.
+Proactively replaces underutilized nodes with efficient types, works with any autoscaler.
+No.
+Continuous Node Management
+Yes.
+Continuously optimizes node pools, auto-aligns CPU and memory.
+No.
+Scheduled Node Consolidation
+Yes.
+Schedule ongoing node consolidation to reduce wasted node capacity and drive higher savings across the cluster.
+No.
+Commitment Awareness
+Yes.
+Optimization is savings plans and reserved instances aware, prioritizing node types that are part of commitments.
+No.
+Cluster Headroom
+Yes.
+Granular management of cluster headroom, to ensure fast startup on demand bursts.
+No.
+Replicas optimization
+Feature
+ScaleOps
+EKS Auto Mode
+Predictive HPA Optimization
+Yes.
+Dynamically manages HPA min replica counts.
+No.
+Policy-Based Configuration
+Yes.
+Configurable HPA optimization tailored to specific workload requirements.
+No.
+Replica Downscale
+Yes.
+Schedule reduction of workload replicas during defined time periods such as off hours or weekends.
+No.
+Replica Threshold Optimization
+Yes.
+Tunes HPA target thresholds to balance responsiveness with cost efficiency.
+No.
+Pod placement optimization
+Feature
+ScaleOps
+EKS Auto Mode
+Smart Pod Placement
+Yes.
+Optimize pod placement without disruptions, for workloads with PDB constraints, safe-to-evict annotations and pods with no owners.
+No.
+Scheduling Constraints Insights
+Yes.
+Surfaces scheduling issues that block scale-down with actionable insights.
+No.
+Pod Scheduling Optimization
+Yes.
+Resolves self anti-affinity conflicts to unblock nodes and maximize workload placement efficiency.
+No.
+Workload-based Spot optimization
+Feature
+ScaleOps
+EKS Auto Mode
+Pod-Level Spot Optimization
+Yes.
+Dynamically moves pods to spot instances with fine-grained control.
+No.
+Auto-Detected Spot Friendly Workloads
+Yes.
+Automatically identifies Spot-friendly workloads and applies Spot optimization tailored to each workload’s behaviour.
+No.
+Policy Based Configuration
+Yes.
+Rules and guardrails balancing savings with reliability.
+No.
+GPU optimization
+Feature
+ScaleOps
+EKS Auto Mode
+Automated GPU-Based Workload Rightsizing
+Yes.
+Rightsizes GPU compute and memory according to real-time usage.
+No.
+Dynamic GPU Sharing
+Yes.
+Shares GPUs between multiple pods with dynamic allocation.
+No.
+Context-Aware Scheduling
+Yes.
+Smart pod scheduling to optimize bin-packing and maximize utilization.
+No.
+MPS-based GPU Optimization
+Yes.
+Optimizes real-time and online GPU workloads with NVIDIA MPS-based sharing to improve GPU utilization.
+No.
+GPU Memory Optimization
+Yes.
+Rightsizes GPU memory allocation to actual usage to maximize utilization across workloads.
+No.
+Inference-Server Aware
+Yes.
+Optimizes GPU workloads based on live inference behavior and serving requirements.
+No.
+GPU Auto-Healing
+Yes.
+Automatically detects and recovers unhealthy pods to maintain availability.
+No.
+GPU Node Consolidation
+Yes.
+Packs GPU workloads efficiently to reduce idle capacity and GPU spend
+No.
+Java resource management
+Feature
+ScaleOps
+EKS Auto Mode
+JVM Heap Visibility
+Yes.
+Provides full visibility into JVM heap parameters and usage.
+No.
+Automated Java Memory Rightsizing
+Yes.
+Automatically rightsize the heap memory allocation according to actual application usage.
+No.
+Agentic workloads management
+Feature
+ScaleOps
+EKS Auto Mode
+Sandboxes Optimization
+Yes.
+Rightsizes Micro VMs & gVisor.
+No.
+Smart AI Agents Policies
+Yes.
+Auto-detects AI agents and assigns an out-of-the-box policy built for agentic behavior.
+No.
+Agentic Workloads Observability
+Yes.
+Visibility into agentic workflows.
+No.
+Platform hosting and deployment
+Feature
+ScaleOps
+EKS Auto Mode
+Self-Hosted
+Yes.
+All data remains in your clusters. Optional ScaleOps architecture to host dashboards on the cloud, without processing or saving any data outside your cluster.
+Yes.
+AWS-managed only.
+Air-Gapped
+Yes.
+Fully supports air-gapped environments with no external metrics.
+No.
+On-Premise
+Yes.
+Full support.
+No.
+Requires an EKS Auto Mode cluster.
+No Cloud Permission Needed
+Yes.
+(Except for Cloud Cost Integration and Cloud Node Integration).
+Yes.
+Kubernetes Environments
+Yes.
+Runs anywhere: EKS, GKE, AKS, on-premise, multi-cloud, hybrid. Truly environment-agnostic.
+No.
+EKS Auto Mode only. Limited Rightsizing availability: Kubernetes 1.36+ and only 7 regions out of 39.
+Installation Simplicity
+Yes.
+Easy install with a single helm command, takes only a few minutes
+Partial.
+Only on EKS Auto Mode clusters, install with a single command. Non Auto mode clusters require migration.
+Troubleshooting
+Feature
+ScaleOps
+EKS Auto Mode
+Cluster-Level Troubleshooting
+Yes.
+Profile-based dashboards (Performance, Cost, Health) with comprehensive visibility.
+Partial.
+EKS Observability Dashboard
+Workload-Level Troubleshooting
+Yes.
+In-depth workload performance analysis and detailed event timelines.
+Partial.
+CloudWatch Container Insights and CloudWatch Application Signals
+Node-Level Troubleshooting
+Yes.
+Identifies and resolves node-specific issues like resource contention.
+No.
+Node Scale-Down Blockers Troubleshooting
+Yes.
+Provides visibility and actionable insights for scale-down issues.
+No.
+AI SRE Agent
+Yes.
+Cluster-aware AI agent that delivers actionable recommendations to increase savings and troubleshoot faster.
+Partial.
+Amazon Q Developer
+AI SRE Agent in Slack
+Yes.
+Interact with ScaleOps AI SRE in Slack, via DMs and tags
+Partial.
+Amazon Q Developer
+Cost Monitoring and Cloud Integration
+Feature
+ScaleOps
+EKS Auto Mode
+Detailed Cost Breakdown
+Yes.
+Granular visibility by namespace, label, and workload.
+Yes.
+Cost Forecasting
+Yes.
+Predicts future expenses based on usage trends.
+Yes.
+Network Cost Analysis
+Yes.
+Visibility into network-related expenses and transfer costs.
+Yes.
+Cloud Cost Billing Integration
+Yes.
+Integrates AWS, Azure, GCP with actual costs including savings plans.
+Partial.
+AWS-only
+Network Monitoring
+Yes.
+Visibility to how workloads and external services communicate across your cluster, so you can quickly understand traffic patterns and spot inefficiencies.
+Yes.
+API Observability
+Yes.
+Real-time visibility into the performance and reliability of your workload’s HTTP/HTTPS traffic.
+Partial.
+Amazon CloudWatch Application Signals
+Platform and access management
+Feature
+ScaleOps
+EKS Auto Mode
+Real-Time Alerts
+Yes.
+Sends immediate notifications to identify and respond to critical issues.
+Partial.
+Amazon EventBridge
+Multi-Cluster Dashboards
+Yes.
+Consolidated views across clusters for streamlined management.
+Yes.
+SSO and User Authentication
+Yes.
+Secure, centralized access management with enterprise-grade authentication.
+Yes.
+User Authorization
+Yes.
+Role-based access control (Viewers, Operators, Admins) with granular namespace-level permissions.
+Yes.
+Full GitOps Control
+Yes.
+Define policies as CRDs, support automation, exclusion annotations, seamless GitOps integration.
+No.
+MCP Server
+Yes.
+Allow AI tools to access the product via MCP.
+Yes.
+Summary
+EKS Auto Mode resource optimization gives Auto Mode teams a built-in way to size CPU and memory resource requests, with no GitOps drift from in-place resizing. Its current scope includes Deployments and StatefulSets on Auto Mode clusters, sized from usage history under a single profile. It doesn’t include real-time sizing, DaemonSets, Jobs, custom workloads or clusters outside Auto Mode.
+ScaleOps Pod Rightsizing sets resource requests in real time from live context, for every workload type and on any Kubernetes environment.
+To see the ScaleOps platform, Pod Rightsizing and our other autonomous capabilities in action,
+book a demo with a ScaleOps expert
+.
+FAQs
+Does ScaleOps replace EKS Auto Mode?
+No. Auto Mode provisions the nodes. ScaleOps sets the CPU and memory resource requests of the pods running on them, from live context, so Auto Mode provisions nodes that fit what workloads actually need.
+Do we need Auto Mode to use pod rightsizing?
+For AWS’s feature, yes: it needs an EKS Auto Mode cluster on Kubernetes 1.36 or later. ScaleOps Pod Rightsizing runs on EKS, AKS, GKE, OpenShift, on-premises and air-gapped clusters.
+Is EKS Auto Mode resource optimization ready for production use?
+AWS calls it a preview release that is subject to change. For now there is no automatic rollback, and applied values stay in place after a policy is removed until the workload is restarted.
+How do AWS Auto Mode and ScaleOps work with HPA and KEDA?
+AWS Auto Mode skips any resource an HPA scales on and has no other HPA integration. ScaleOps runs alongside HPA and KEDA with no configuration and sizes both CPU and memory.
+Related Articles
+Agentic Workload Optimization: Autonomous Orchestration for Bursts, Failures and Idle Time
+Tom Rahav & Gilad Elyashar
+Nov 26, 2026
+We’re expanding the platform with two new capabilities for agentic workloads in production: Agentic Workload…
+Read more >>
+The Complete Guide to Kubernetes Management in 2025: 7 Pillars for Production Scale
+Nic Vermandé
+Oct 20, 2025
+Managing Kubernetes in 2025 starts with one simple truth: the control plane governs your infrastructure.…
+Read more >>
+Book a Demo
+Analyze your clusters live with our engineers.
+Book a Demo
+ScaleOps Core
+Agentic Workload Optimization
+Cluster Reliability & Performance
+Workload Rightsizing
+JVM Memory Optimization
+Replicas Optimization
+Pod Placement Optimization
+Node Optimization
+Spot Optimization
+Karpenter Optimization
+Reliability & Cost Monitoring
+ScaleOps GPU
+Automated Fractional GPUs
+GPU Memory Optimization
+Batch Inference Optimization
+GPU Replicas Optimization
+GPU Reliability & Cost Monitoring
+Ask ScaleOps
+AI SRE Agent
+ScaleOps MCP
+Resources
+Blog
+Customers
+Videos
+Events
+News
+Company
+About Us
+Pricing
+Careers
+Hiring
+Contact Us
+Deployment Options
+Self-Hosted
+ScaleOps Cloud
+Air-Gapped
+SOC 2 Type II
+CNCF Member
+Linux Foundation
+FinOps Certified
+AWS Marketplace
+Microsoft Azure
+Google Cloud
+© 2026 ScaleOps Inc.
+Privacy Policy
+Terms of Use
+Book a Demo
+Schedule your demo
+Submit the form and schedule your 1:1 demo with a ScaleOps platform expert.
+Schedule your demo
+Submit the form and schedule your 1:1 demo with a ScaleOps platform expert.
+<strong>Start Optimizing K8s Resources in Minutes!</strong>
+Schedule your 1:1 demo with a ScaleOps expert and start your free trial today.
+Schedule your demo
+Submit the form and schedule your 1:1 demo with a ScaleOps platform expert.
+Schedule your demo
+Submit the form and schedule your 1:1 demo with a ScaleOps platform expert.

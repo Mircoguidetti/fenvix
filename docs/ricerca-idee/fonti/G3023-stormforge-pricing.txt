@@ -1,0 +1,274 @@
+URL: https://stormforge.io/pricing
+Scaricata: 2026-12-13 19:17 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+StormForge by CloudBolt: Kubernetes Automation Platform | CloudBolt
+Products
+Products
+CloudBolt CMP
+StormForge
+CMP use cases
+Rethinking VMware
+Enable self-service
+Orchestration beyond the cloud
+For service providers
+Managing your cloud stack
+StormForge use cases
+Kubernetes rightsizing
+Reducing COGS
+Java heap optimization
+Karpenter + StormForge
+Kubernetes cost allocation
+GPU optimization
+Pricing
+Resources
+Resources
+All resources
+Blog
+Industry Research
+Events
+Support center
+Documentation
+Free tools
+Cloud infrastructure complexity calculator
+Kubernetes utilization benchmark calculator
+VMware benchmark calculator
+Interactive cloud architecture builder
+Company
+COMPANY
+About us
+Press
+Careers
+Contact us
+SUPPORT
+Service offerings
+Documentation
+Support center
+PARTNERS
+CloudBolt Partner Program
+Register a deal
+Become a partner
+MSP/CSPs
+Products
+Products
+CloudBolt CMP
+StormForge
+CMP use cases
+Rethinking VMware
+Enable self-service
+Orchestration beyond the cloud
+For service providers
+Managing your cloud stack
+StormForge use cases
+Kubernetes rightsizing
+Reducing COGS
+Java heap optimization
+Karpenter + StormForge
+Kubernetes cost allocation
+GPU optimization
+Pricing
+Resources
+Resources
+All resources
+Blog
+Industry Research
+Events
+Support center
+Documentation
+Free tools
+Cloud infrastructure complexity calculator
+Kubernetes utilization benchmark calculator
+VMware benchmark calculator
+Interactive cloud architecture builder
+Company
+COMPANY
+About us
+Press
+Careers
+Contact us
+SUPPORT
+Service offerings
+Documentation
+Support center
+PARTNERS
+CloudBolt Partner Program
+Register a deal
+Become a partner
+MSP/CSPs
+Schedule demo
+Choose a product to explore
+CloudBolt CMP
+|  Get started for free
+Hybrid-cloud governance and provisioning
+StormForge
+|  Start your free-trial
+Kubernetes rightsizing and reliability
+Schedule demo
+Get started
+Choose a product to explore
+CloudBolt CMP
+|  Get started for free
+Hybrid-cloud governance and provisioning
+StormForge
+|  Start your free-trial
+Kubernetes rightsizing and reliability
+Popular Searches
+Cloud Management Platform
+Kubernetes Rightsizing
+Why Cloudbolt
+Resources
+Support Center
+Close
+StormForge
+Overview
+How it works
+Use cases
+Kubernetes rightsizing
+Reducing COGS
+Java heap optimization
+Karpenter + StormForge
+Kubernetes cost allocation
+GPU Optimization
+Why StormForge?
+Get started
+Choose a product to explore
+CloudBolt CMP
+|  Get started for free
+Hybrid-cloud governance and provisioning
+StormForge
+|  Start your free-trial
+Kubernetes rightsizing and reliability
+Autonomous Kubernetes rightsizing
+Achieve up to 80% savings AND increased reliability in 30 days. Guaranteed.
+Request a demo
+Try it in our sandbox
+StormForge by CloudBolt
+Continuous Kubernetes rightsizing engineers can trust
+See how it works
+KNOWLEDGE IS POWER
+See where waste or dangers are
+Surface hidden risks and wasted resources in your Kubernetes workloads, giving teams clear visibility into where performance issues and excess spend are likely to occur.
+Need to optimize Java Virtual Machines?
+No overprovisioning tax
+See how your K8s utilization compares to your peers
+INCREASED RELIABILITY
+Address developer concerns
+Give devs control and confidence around the recommended values by validating every optimization against real performance data, ensuring changes improve efficiency without risking application stability.
+Worried about OOMkills?
+Harmonizing HPA and VPA
+Building trust with your developers
+UNDERSTAND THE OUTCOMES
+Calculate impact of taking action
+Know the impact of every recommended change before taking action: learn how actions will affect cost, performance, and reliability before you apply them.
+ML-powered optimization
+Bi-dimensional autoscaling
+NO MORE MANUAL TOIL
+Apply recommendations automatically
+Automatically apply validated optimizations in real time, continuously improving cost and performance without manual intervention while safeguarding application reliability, with built in health checks and rollback.
+Watch 5-minute demo
+Using Karpenter?
+RIGHTSIZING WITH NO DOWNSIDES
+Balance performance and cost
+Continuously balance reliability and cost by intelligently optimizing resources to meet performance requirements at the lowest possible spend.
+See how Acquia optimized their K8s enviroment
+Bill-accurate cost allocation
+Up to 80% reduction in waste, guaranteed
+NEXT STEPS
+Ready to put Kubernetes rightsizing on autopilot?
+Start reducing your Kubernetes costs without sacrificing performance. See it work with your actual workloads—risk-free.
+*Free trial includes full optimization on 1 cluster for 30 days.
+Start free trial
+TESTIMONIALS
+What our customers say
+Post implementation of [StormForge by CloudBolt], we were able to reduce our cost and the size our infrastructure by over 65% for our web nodes.
+Ed Brennan
+Chief Architect, Acquia
+Ed Brennan
+Chief Architect, Acquia
+What truly sets Stormforge apart is their incredible team—not only is the tool easy to use, but the people behind it are professional, knowledgeable, and genuinely supportive. In a world of over-promising and under-delivering, Stormforge is a company that actually delivers on their promise. It’s a refreshing and valuable partnership.
+Will Spencer
+Custom Ink
+Will Spencer
+Custom Ink
+StormForge has added immediate gains by overall net-capacity savings due to overprovisioned workloads.
+Mark Piersak
+VP Container Platform Solutions, US Bank
+Mark Piersak
+VP Container Platform Solutions, US Bank
+Great product – StormForge is great to help to rightsize workloads. Some sizing will save you a ton of money, but I really like that it will also “upsize” a workload as well!
+Global Financial Services Company
+Global Financial Services Company
+In tackling OOMs, we realized: why treat requests and limits as static when they should adapt to real-time production behavior? Workloads and traffic change, and manual tuning doesn’t scale. With the right tooling and automated recommendations, OOMkills dropped—and cost improvement followed.
+Global Media Company
+Global Media Company
+Related resources
+Videos, demos, webinars
+How Acquia cut web node infrastructure by 65% with continuous Kubernetes rightsizing
+Acquia modernized a platform that previously ran on roughly 26,000 EC2 nodes by moving to Kubernetes. The goal wasn’t just containerization—it was elastic scaling for traffic spikes without relying on fixed “small/medium/large” sizing. Results at a glance 65% reduction in web node footprint 99.99% availability delivered consistently 26,000 EC2 nodes as the legacy baseline modernized […]
+Tools
+Kubernetes utilization benchmark calculator
+Kubernetes utilization benchmark How does your Kubernetes utilization compare? See how your cluster’s CPU and memory utilization stack up against your industry, and find out where idle spend is hiding. Avg CPU utilization Cluster-wide, last 30 days % Avg memory utilization Cluster-wide, last 30 days % Industry vertical Select an industry…Technology / SaaSFinancial ServicesRetail / […]
+ebooks and whitepapers
+The Kubernetes Automation Trust Gap No One Talks About
+CloudBolt Research Report — March 2026 The Kubernetes Automation Trust Gap No One Talks About The selective distrust of autonomous Kubernetes rightsizing, and how to overcome it. 321 Respondents| Enterprise Orgs (1,000+)| 100% Kubernetes Practitioners 00Executive summary 01Automation is doctrine 02The moment trust breaks 03High belief, low delegation to automation 04This isn’t irrational 05Scale vs. […]
+FAQs
+Is StormForge delivered as a SaaS solution or available for on-premises deployment?
+StormForge uses a hybrid architecture. The StormForge Agent runs entirely within your Kubernetes cluster (on-premises), collecting metrics and applying recommendations locally. The web application and machine learning control plane are SaaS-hosted, accessible at
+app.stormforge.io
+. This gives you the security of keeping your workload data within your environment while providing the convenience of a managed service for analysis and recommendations.
+How is StormForge hosted within Kubernetes environments?
+The StormForge Agent is deployed as a Helm chart directly into your Kubernetes cluster in the
+stormforge-system
+namespace. It runs alongside your applications, collecting metrics every 15 seconds and applying recommendations locally. The SaaS control plane processes the machine learning analysis and provides the web interface for viewing recommendations and configuring optimization settings. No application data leaves your cluster – only anonymized usage metrics are transmitted.
+How can recommendations from StormForge be applied?
+You have complete flexibility in how you apply recommendations. During the initial 7-day learning period, you can only apply recommendations manually for review. After that, you can: 1) Apply recommendations on-demand through the web UI with “Apply Now”, 2) Enable automatic deployment by setting the
+live.stormforge.io/auto-deploy
+annotation to “Enabled” for hands-free optimization, or 3) Integrate recommendations into your CI/CD workflow by downloading patches from the UI or using the StormForge CLI. You can also configure deployment thresholds to ensure only impactful changes trigger pod restarts.
+What is the difference between autoscaling and rightsizing, and how does StormForge support both?
+Yes, StormForge provides bi-dimensional autoscaling that combines both approaches.
+Horizontal autoscaling
+(like HPA) adds or removes pod replicas in seconds to handle traffic spikes, while
+vertical rightsizing
+continuously optimizes the CPU and memory requests and limits for each container over hours, days, and weeks. Unlike basic VPA tools that conflict with HPA, StormForge uses forecast-based machine learning to harmonize both dimensions. We optimize the resource settings of the pods that sit on your nodes (requests/limits), while tools like Karpenter optimize the nodes themselves. This gives you the best of both worlds – rapid scaling for performance and intelligent rightsizing for cost efficiency.
+How do I know the savings numbers are accurate?
+Unlike tools that estimate savings using public list prices, CloudBolt connects your optimization recommendations directly to your actual cloud bills. Savings projections reflect your negotiated rates, committed use discounts, and credits—so the numbers you see are the numbers you’ll actually realize.
+Get started
+Powered by
+Cloud management
+CloudBolt CMP
+How it works
+Why CloudBolt?
+Rethinking VMware
+Kubernetes rightsizing
+StormForge
+How it works
+Why StormForge
+Reselling and distribution
+Cloud reselling
+Partners
+MSP/CSP
+CloudBolt Partner Program
+Register a deal
+Become a partner
+Resources
+Resources center
+Blog
+Industry research
+Events
+Company
+About Us
+News
+Careers
+Support
+Service offerings
+Contact us
+Documentation
+Support center
+© 2026 CloudBolt Software, Inc. All Rights Reserved.
+Privacy Policy (Updated: March 4, 2024)
+Legal
+Accessiblity
+CloudBolt CMP
+Experience CloudBolt for yourself.
+Govern, automate, and optimize your cloud infrastructure with the no-cost edition of CloudBolt CMP.
+Get started for free

@@ -1,0 +1,1236 @@
+URL: https://arxiv.org/pdf/2611.31118
+Scaricata: 2026-12-13 19:19 UTC
+HTTP: 200 application/pdf 
+---
+                                                 T IDE S AND : P ERFORMANCE -ACCURATE S ANDBOX M ULTIPLEXING
+                                                                        FOR LLM AGENTS
+
+
+
+                                             Shulu Li * 1 Hanchen Li * 1 Xiaokun Chen 2 Qiuyang Mang 1 Hanfei Chen 3 Jacky Kwok 4 Hanfei Yu 1
+                                                               Alvin Cheung 1 Edward A. Lee 1 Joseph E. Gonzalez 1 Ion Stoica 1
+
+
+                                                                                                 A BSTRACT
+                                              As large language model (LLM) agents are deployed for increasingly long-horizon and complex tasks such as
+arXiv:2611.31118v1 [cs.OS] 23 Nov 2026
+
+
+
+
+                                              software engineering, performance tuning, and auto research, the demand for sandboxes that provide isolated
+                                              execution environments for them grows rapidly. A typical sandbox allocates a fixed amount of resources for the
+                                              lifetime of each agent, even when an LLM agent is waiting for inference, during which the sandbox is mostly
+                                              idle. This causes resource utilization to be low. Prior work leverages statistical multiplexing by overcommitting
+                                              resources to exceed the host’s capacity since not all sandboxes are active at the same time. However, several
+                                              challenges arise when the host resource is multiplexed to multiple sandboxes. Most importantly, agent sandboxes
+                                              are bursty, and when bursts of multiple sandboxes overlap, contention can leave sandboxes with fewer resources
+                                              than promised, slowing down tool calls. This compromises tool-call fidelity, which we define as sandboxes’ ability
+                                              to preserve tool-call execution times and results. For emerging agent workloads that rely on accurate performance
+                                              measurements, sandbox systems need to maximize resource utilization while preserving tool-call fidelity to better
+                                              serve the workload.
+                                              We propose TideSand, a sandbox system that intelligently multiplexes resources for performance-sensitive LLM
+                                              agents, such as auto research agents working on system measurement tasks. TideSand combines three key ideas:
+                                              agent-aware scheduling, which schedules sandbox execution intelligently at the tool call level to avoid resource
+                                              contention; speculative swapping, which offloads the memory of sandboxes waiting on inference and restores it
+                                              before their next tool call; and selective rollback, which checkpoints selected sandboxes when contention occurs
+                                              and restores them when machines are idle. We evaluate TideSand across six model-workload pairs on AlgoTune,
+                                              Terminal-Bench 4.0, and Terminal-Bench Science. TideSand achieves 3.8–10× higher throughput than strict
+                                              reservation while maintaining tool-call fidelity, or 7–44% higher fidelity than overcommit baselines at similar
+                                              throughput. Moreover, TideSand reduces the evaluation error on Algotune by 19× through improved tool-call
+                                              fidelity. We hope the work motivates future research to maintain tool call fidelity while keeping resource utilization
+                                              high through statistical multiplexing. We open-source our code at https://github.com/TideSand/tidelet.
+
+                                         1    I NTRODUCTION                                                 memory for these sandboxes can become a growing frac-
+                                                                                                            tion of the total cost. Reducing this cost requires adapting
+                                         The cost of serving large language model (LLM) agents              sandbox management to the workflow of the agents.
+                                         extends beyond inference. Agents also need execution en-
+                                         vironments in which to edit code, run tests, analyze data,         Agent sandboxes are unique in their workload characteris-
+                                         and conduct experiments (Yang et al., 2024; Wang et al.,           tics: tool execution is often bursty. For example, a compila-
+                                         2025; Chen et al., 2025). These environments, or sandboxes,        tion task might require several CPUs to run, and then wait
+                                         isolate tool execution and retain files, processes, and mem-       for an LLM inference call to process its output. To facilitate
+                                         ory state across successive calls (Huang et al., 2026b; Dong       the requirements of the compilation phase, a sandbox is
+                                         et al., 2026). Unlike an individual tool call, a sandbox can       often allocated a fixed set of resources during its lifetime.
+                                         remain allocated for an entire agent task, including intervals     However, this causes resource utilization to be low, since re-
+                                         spent waiting for model inference (Huang et al., 2026b; Li         sources remains allocated and sits idle while the agent waits
+                                         et al., 2026b). As inference costs at a given capability have      for inference. A natural solution to improve utilization is to
+                                         fallen in recent years (Maslej et al., 2025), the CPU and          leverage statistical multiplexing (i.e., not all environments
+                                           *
+                                                                                                            are active at the same time) by over-subscribing resources.
+                                             Equal contribution. 1 University of California, Berkeley.      Assume a trivial example in which we have two agent sand-
+                                         2
+                                          Harbor Framework. 3 Georgia Institute of Technology. 4 Stanford
+                                         University.
+                                                                                                            boxes. Both sandboxes require one CPU every other second,
+
+
+
+                                                                                                            1
+                                                          TideSand: Performance-Accurate Sandbox Multiplexing for LLM Agents
+
+                                                                                     0.06
+                                                                                                            vCPU (per vCPU-hour)   This requirement leads to an objective of maximizing sand-
+USD per 1M tokens
+
+
+
+                                                                                     0.05                   RAM (per GB-hour)
+
+
+
+
+                                                                 USD per unit-hour
+                    10
+                                                                                     0.04
+                                                                                                                                   box goodput: the rate of successfully completed agent tasks
+                                                                                     0.03
+                                                                                                                                   whose tool calls satisfy a specified fidelity requirement. We
+                     1
+                                                                                     0.02                                          assess fidelity by comparing tool outcomes and execution-
+                            Proprietary
+
+                    0.1
+                            Open-weight                                              0.01                                          time distributions against a reference with the configured
+                            Cheapest available
+
+                      Oct       Jan        Apr    Jul      Oct
+                                                                                     0.00
+                                                                                         Oct     Jan      Apr      Jul       Oct
+                                                                                                                                   resources and no contention from other sandboxes. Us-
+                     2025      2026       2026   2026     2026                          2025    2026     2026     2026      2026
+
+                               (a) LLM token list price                                        (b) CPU sandbox list price
+                                                                                                                                   ing distributions accounts for the variation present even in
+                                                                                                                                   uncontended executions. Goodput therefore captures the
+Figure 1. Equal-Intelligence LLM Token prices plummet while                                                                        benefit of serving more agents together with the cost of
+CPU sandboxes cost stay relatively flat over the last year.
+                                                                                                                                   retries, failures, and distorted observations.
+                                                                                                                                   To maximize goodput, we propose TideSand, which over-
+and spend the idle second waiting for remote LLM inference.                                                                        subscribes sandbox resources while protecting tool-call fi-
+If we allocate one CPU per sandbox, the utilization is 50%.                                                                        delity. Using agent-loop signals together with resource
+Instead, we can multiplex two sandboxes and run them on                                                                            observations, it applies three mechanisms:
+a single CPU, cutting the resource need by half. Current
+systems such as DeepSeek Elastic Compute (DSec) (Huang                                                                             • Agent-aware Scheduling admits additional work only
+et al., 2026b) and AgentZip (Li et al., 2026b) improve sand-                                                                         when sufficient resource headroom is available in CPU,
+box density through this multiplexing approach.                                                                                      memory, and bandwidth, reducing resource thrashing and
+                                                                                                                                     thus preserving tool call fidelity.
+However, resource multiplexing raises several challenges.
+                                                                                                                                   • Speculative Swapping moves memory in idle sandboxes
+First, admission control. If not enough resources are avail-
+                                                                                                                                     to disk during inference intervals when there is no active
+able for the sandbox to resume, we might need to delay its
+                                                                                                                                     tool execution. When a tool call is about to be executed,
+execution until some resources are freed to prevent thrash-
+                                                                                                                                     it restores memory from swap before so that reclaiming
+ing. Second, each sandbox has state associated with it. In
+                                                                                                                                     memory does not simply shift recovery costs into tool
+order for another sandbox to utilize the same resource, we
+                                                                                                                                     execution.
+must first offload its state and, before resuming it, restore its
+                                                                                                                                   • Selective Rollback handles sudden spikes in resource re-
+state. Yet the overhead associated with offload and restore
+                                                                                                                                     quirements and residual contention by selectively check-
+might negate the advantages of multiplexing, so we need to
+                                                                                                                                     pointing sandboxes before tool call execution, and shut-
+choose carefully when to do so.
+                                                                                                                                     ting down sandboxes when resources are saturated to
+Most importantly, in many scenarios, agents aim to improve                                                                           release headroom. These tool calls are re-executed after
+the performance of a system. In this case, accurate resource                                                                         resources are available for execution.
+provision and measurement is crucial, as this is the signal
+the agent depends on to iterate. Consider a profiling task                                                                         We evaluate TideSand across six model-workload pairs on
+that requests ten CPU cores but receives only six for most                                                                         AlgoTune, Terminal-Bench 4.0, and Terminal-Bench Sci-
+of its execution. The tool call response may reflect interfer-                                                                     ence with Sonnet 5.5 and DeepSeek V4.1 Flash. TideSand
+ence from other sandboxes rather than the behavior of the                                                                          achieves 3.8–10× higher throughput than strict reservation
+implementation. An agent acting on this report will mistake                                                                        while maintaining tool-call fidelity, or 7–44% higher fidelity
+a change in resource availability for a change in program                                                                          than baselines including overcommit at similar throughput.
+performance.                                                                                                                       Moreover, by improving tool-call fidelity, TideSand reduces
+                                                                                                                                   the evaluation error on AlgoTune, measured against the
+To measure this effect, we use tool-call fidelity to describe                                                                      agent’s task reward under strict reservation by 19×.
+how well the execution timing and results are preserved
+when executing in a multiplexed sandbox. Practically, we                                                                           This paper makes three contributions:
+run the same tool call in a resource guaranteed sandbox, and                                                                       • We define tool-call fidelity as a metric for capturing re-
+again in a multiplexed sandbox, and compare their tool call                                                                          source fairness in agent sandboxes, and formulate goodput
+timing and results. A sandbox system with high tool-call                                                                             as the overarching goal for sandbox systems for serving
+fidelity should have similar results between the two.                                                                                agents.
+A unique opportunity here is to schedule the agent tool-                                                                           • We design TideSand, a sandbox system that combines
+calls intelligently. Delaying the LLM response slightly has                                                                          agent-aware scheduling, speculative swapping, and selec-
+no effect on the agent, since this is indistinguishable from                                                                         tive rollback to exploit idle resources while protecting
+slower LLM inference. This allows a scheduler to defer tool-                                                                         tool-call fidelity.
+calls until sufficient resources are available, while being                                                                        • We show TideSand achieves 3.8–10× higher throughput
+totally transparent to the sandbox. This adds a queuing                                                                              than strict reservation or 7–44% higher fidelity than base-
+delay, but preserves tool-call fidelity.
+
+
+
+                                                                                                                                   2
+                            TideSand: Performance-Accurate Sandbox Multiplexing for LLM Agents
+
+                                                                                                                                           CPU + RAM                               Inference
+    lines at similar throughput. It also reduces the task-reward
+                                                                                                                                                                             100
+    error by 19× from fidelity improvement.
+
+
+
+
+                                                                       Cost per attempt (USD)
+                                                                                                              316.89
+                                                                                                320                                                                                                            25.8%
+
+
+
+
+                                                                                                                                                            Cost share (%)
+                                                                                                                                                                              75
+                                                                                                240                                                                                              66.5%
+                                                                                                                                                                                    83.6%
+
+2     BACKGROUND                                                                                160                            127.91
+                                                                                                                                                                              50
+                                                                                                                                                                                                               74.2%
+
+                                                                                                 80   62.37            64.42                                                  25
+                                                                                                                                        48.57
+2.1    Emerging Agent Workloads                                                                                                                 16.92                               16.4%
+                                                                                                                                                                                                 33.5%
+
+                                                                                                  0                                                                            0
+                                                                                                      GPT-6 Sol        GPT-6.1 Sol      GPT-6 Luna                                 GPT-6 Sol   GPT-6.1 Sol   GPT-6 Luna
+LLM agents perform tasks in software engineering (Yang                                                            (a) Absolute cost                                                      (b) Cost composition
+
+et al., 2024; Wang et al., 2025), scientific data analysis (Chen
+                                                                   Figure 2. End-to-end agent cost breakdown across models at max
+et al., 2025), and web automation (Zhou et al., 2024). Plat-       effort for Terminal-Bench 4.0, excluding GPU tasks
+forms such as OpenHands execute tools for editing files,
+running tests, and driving a browser inside an isolated exe-
+cution environment known as a sandbox (Wang et al., 2025).         Table 1. Sandbox mechanisms and objectives: ✓ denotes an ex-
+                                                                   plicit focus; – denotes otherwise.
+Because an agent task unfolds over multiple turns where
+later actions build on earlier ones, a stateful sandbox retains                                                        Oversub- Memory Inference-                                                      Fidelity-
+                                                                   System
+filesystem, process, and memory state across the trajec-                                                               scription reclamation aware                                                     preserving
+tory (Huang et al., 2026b; Dong et al., 2026).                     DSec                                                        ✓                        ✓                                 –                   –
+More recently, people have explored using agents to conduct        SpecBox                                                      –                       –                                ✓                    –
+autoresearch (Mang et al., 2025; 2026; Press et al., 2025). In     AgentZip                                                    ✓                        ✓                                ✓                    –
+these workflows, agents will usually be given a research en-       AgentCgroup                                                 ✓                        –                                ✓                    –
+vironment and an end goal. The agent will conduct profiling,
+                                                                   TideSand                                                    ✓                        ✓                                ✓                    ✓
+analysis, and tuning to come up with innovative solutions
+to more practical and open-ended tasks. Notably, because
+these tasks target practical systems such as databases, they
+require substantially more resources.                              respectively. TrEnv-X (Huang et al., 2026a) reduces startup
+                                                                   and memory costs through reusable sandboxes and memory
+2.2    Increasing Sandbox Cost                                     templates backed by CXL/RDMA pools. DeltaBox (Dong
+To serve these agents, systems need to consider both LLM           et al., 2026) accelerates checkpoint and rollback through
+inference and sandbox costs. And sandbox costs are surpris-        incremental state capture and frozen process templates, over-
+ingly becoming more and more important. Figure 1 com-              lapping checkpoint work with inference. These mechanisms
+pares October 2026 listed token prices for models scoring          provide building blocks for efficient sandbox scheduling.
+at least 50% on Terminal-Bench 2.1 (The Terminal-Bench             Workload-Aware Optimizations: Recent systems increas-
+Team, 2026b), grouped by release date. The minimum plot-           ingly tailor these mechanisms to agent workloads, often
+ted price falls from $4.50 for the November 2025 release           using oversubscription to share resources left idle between
+cohort to $0.111 per million tokens for July 2026 releases, a      tool calls. DeepSeek Elastic Compute (DSec) (Huang
+roughly 40× difference (assuming a 3:1 input/output blend          et al., 2026b) combines oversubscription, memory recla-
+as in Table 2). For reference, AWS Fargate’s Linux/x86             mation, and RL-coordinated sandbox lifecycles, while
+on-demand rates in US-east-1 stay stable on the right.             CPU priorities and core scheduling protect latency-sensitive
+Moreover, sandboxes already account for a substantial share        work. SpecBox (Zhang et al., 2026) predicts sandbox re-
+of agent serving costs. Figure 2 shows CPU and memory              quests from streaming model output and tool transitions to
+accounting for 16.4%, 33.5%, and 74.2% of total cost for           overlap preparation with ongoing inference or execution.
+GPT-6 Sol, GPT-6.1 Sol, and GPT-6 Luna respectively when           AgentZip (Li et al., 2026b) compresses memory using tem-
+we run them at max effort for Terminal-Bench 4.0 even after        plate and cross-sandbox redundancy, schedules compression
+excluding tasks requiring GPUs. This staggering compari-           during inference, and prefetches pages to reduce restoration
+son, especially how models are getting increasingly cheap          stalls. AgentCgroup (Zheng et al., 2026) handles contention
+even for the same model type, demonstrates sandbox could           in oversubscription by throttling competing tool calls, but it
+soon become the biggest bottleneck in agent serving.               comes at the cost of slowing down tool calls for too long.
+                                                                   DSec, SpecBox, AgentZip, and AgentCgroup adapt re-
+2.3    Prior Work on Agent Sandboxes                               source sharing and oversubscription to agent workloads,
+                                                                   while prior works provide valuable primitives for sandbox
+System Mechanisms: Firecracker (Agache et al., 2020) and
+                                                                   scheduling. TideSand builds on the system primitives and
+gVisor (The gVisor Authors, 2026) isolate execution through
+                                                                   invents new workload-aware scheduling policies to better
+lightweight microVMs and a userspace application kernel,
+                                                                   support emerging performance sensitive agent workloads.
+
+
+
+                                                                   3
+                                                         TideSand: Performance-Accurate Sandbox Multiplexing for LLM Agents
+
+                                      CPU (cores)         Memory (GiB)       Model call
+                   sylvester-solver                          minimum-volume-ellipsoid                                                                          Agent A (LLM inference)                        Agent B
+              8                                                                                1.25                                                                CPU                                  CPU
+
+
+
+
+                                                                                                 Memory (GiB)
+CPU (cores)
+
+
+
+              6                                                                                1.00
+                                                                                               0.75
+              4
+                                                                                               0.50                                         DRAM                          A                                          B
+              2                                                                                0.25
+                                                                                                                                                                                                 spills to swap
+              00         10       20       30       40      0        10        20         30   0.00
+                                Time (min)                                Time (min)                                                            Swap       A                                                  B
+
+   Figure 3. Measured CPU usage (cores) and memory usage (GiB)
+                                                                                                                      Figure 4. Under naive multiplexing, agent A not yet doing a tool
+   over time for two tasks. Shaded intervals indicate model calls.
+                                                                                                                      call is using sandbox resources from active agent B.
+   CPU usage is bursty, while memory remains resident between
+   execution bursts.
+                                                                                                                                      15                  2 CPUs, 4 GB                 103                                  Strict
+
+
+
+
+                                                                                                                Probability density
+                                                                                                                                                                                                 0.2x
+                                                                                                                                                          4 CPUs, 8 GB                                                      Overcommit
+                                                                                                                                                          8 CPUs, 16 GB                102                  0.87x
+
+
+
+
+                                                                                                                                                                              Reward
+                                                                                                                                      10
+                                                                                                                                                                                                        0.037x       1.3x
+                                                                                                                                                                                       101
+                                                                                                                                      5                                                                                        0.45x
+    3                S ANDBOX FOR P ERFORMANCE                                                                                                                                         100
+                                                                                                                                                                                         0
+                     S ENSITIVE AGENTS                                                                                                0                                                         g m in p e e lv lx n p
+                                                                                                                                            1     1.5 2        3    4     6                  dlo lti-si wste msim prun d-tre sy igcp elau bts
+                                                                                                                                       Slowdown over the recorded time                                     cu l1 k             e d
+
+   While prior work in sandbox overcommitting increases re-                                                                            (a) Tool-call slowdown.                    (b) Final benchmark reward.
+   source utilization, multiplexing alone is insufficient for pro-
+                                                                                                                      Figure 5. Resource contention causes tool execution time to deviate
+   viding performance-accurate sandboxes.
+                                                                                                                      from the reference and affects final benchmark reward.
+    3.1               Workload Characteristics and Multiplexing
+   Agent sandboxes have bursty demand for CPU and mem-                                                                 3.3                 Tool Call Fidelity
+   ory. Tool calls can require several CPU cores, while infer-                                                         Most importantly, resource contention caused by multiplex-
+   ence leaves those cores largely idle and memory resident                                                            ing can cause a more severe consequence for the emerg-
+   (Figure 3). Provisioning each sandbox for peak demand                                                               ing performance-sensitive sandboxes such as auto research
+   throughout a task wastes capacity that could serve other                                                            agents. Autoresearch agents conduct experiments and use
+   agents. When tool execution is staggered across agents, a                                                           the observations to guide further investigation (Lu et al.,
+   host can oversubscribe: accommodate sandboxes whose                                                                 2024). For example, AlgoTune’s agent profiles candidate
+   aggregate configured resources exceed its physical capacity.                                                        programs and uses their measured runtimes to select faster
+    For example, DSec (Huang et al., 2026b) overcommits by                                                             correct implementations (Press et al., 2025). If the sandbox
+    admitting a sandbox when the node still has measured CPU                                                           receives fewer CPU cores or less resident memory than the
+    and memory capacity, so the sandboxes’ configured limits                                                           experiment assumes, the observation can be distorted by re-
+    can sum to more than the host’s physical capacity.                                                                 source contention. The need to keep a tool call’s result and
+                                                                                                                       execution time consistent with a reference run on its con-
+                                                                                                                       figured CPU and memory motivates a property of sandbox
+    3.2               Resource Contention under Multiplexing
+                                                                                                                       execution, which we call tool-call fidelity. In other words,
+    Multiplexing faces challenges in predicting future demand.                                                         even if the call returns the correct output, it can still lose
+    Several admitted agents may finish inference at the same                                                           fidelity when CPU sharing or memory pressure changes its
+    time and launch resource-intensive tools, creating con-                                                            runtime.
+    tention even when average host utilization is moderate. For
+                                                                                                                      We show the effect of resource contention on tool execu-
+    example, DSec checks local resource capacity before cre-
+                                                                                                                      tion time and final benchmark reward in Figure 5. The left
+    ating a sandbox and combines CPU priorities with core
+                                                                                                                      figure compares execution-time distributions for 10 tool
+    scheduling to limit interference (Huang et al., 2026b). These
+                                                                                                                      calls each repeated for 10 times under three CPU and mem-
+    controls operate at sandbox-level granularity, which cannot
+                                                                                                                      ory allocations, normalized to the recorded time with 8
+    ensure that resources are ready for these bursts.
+                                                                                                                      CPUs and 16 GB. Reducing the allocation increases both
+    On the other hand, the agent loop offers an opportunity for                                                       execution time and its variation. The right figure compares
+    speculative preparation. As a tool call streams, the sched-                                                       final benchmark rewards under strict reservation and a naive
+    uler can anticipate execution and begin restoring reclaimed                                                       overcommitment policy based on resource usage. Rewards
+    memory while the model generates the remaining arguments.                                                         change in both directions, showing that resource contention
+    Moving restoration into this interval can reduce overhead                                                         can change the agent’s outcome even on the same task. A
+    for the tool call. Conversely, retaining inactive pages from                                                      higher reward under overcommitment does not imply bet-
+    idle sandboxes from agents doing inference can force active                                                       ter fidelity: in either direction, the result differs from the
+    tools to spill to swap as shown in Figure 4.                                                                      reference execution.
+
+
+
+                                                                                                                4
+                                 TideSand: Performance-Accurate Sandbox Multiplexing for LLM Agents
+
+
+            Manager
+                                                                                          API layer                  Client interfaces
+
+               TideSand Policy
+                                                                                                                             gRPC
+
+
+                                                                                             Controller
+                 Agent-aware 
+       Speculative
+          Selective
+                                                         CLI
+                  scheduling          swapping              rollback
+
+
+                                  execute                        monitor                                                    k8s API
+                                                                            Hold /
+
+               Runtime                                                     Release
+
+                               containerd / runc · cgroup v2
+                                 CNI networking · IO hub
+                                                                                             LLM proxy
+                                                                             LLM
+
+                Agent sandboxes
+                                                                            calls
+
+                                                       …
+                                                                                                                        LLM API
+                 Sandbox1      Sandbox2     Sandbox3         Sandboxn
+                                                                                               tideletd
+
+                                                           Figure 6. System overview of TideSand.
+
+Given the impact of resource contention on experimental                             netes. The system operates transparently to the sandbox.
+results, tool-call fidelity is the first priority in sandbox sys-                   The only configuration change required is to direct its LLM
+tems for autoresearch agents. It is therefore even preferable                       endpoint to the LLM Proxy managed by tideletd, al-
+to delay a tool call rather than run it immediately with insuf-                     lowing TideSand to observe and schedule tool calls with-
+ficient resources and distort its results, since queueing delay                     out modifying the agent harness. The manager hosts the
+is indistinguishable for LLM inference delay. On the other                          scheduling policy, which makes scheduling decisions and
+hand, slowdown from contention during execution becomes                             controls the runtime. Our runtime uses containers managed
+part of the measurement and can mislead the agent’s next                            through cgroups, but it can be replaced by another sandbox
+steps.                                                                              technology, such as microVMs, provided that it supports the
+                                                                                    operations required by the manager.
+3.4   Improving Sandbox Goodput                                                     The manager comprises three components. The resource
+The opportunity for statistical multiplexing therefore comes                        monitor communicates with the runtime implementation
+with a requirement to preserve execution conditions when                            and reports per-sandbox CPU usage, memory traffic, and
+those calls run. Increasing sandbox concurrency is useful                           tool-call activity. The scheduler decides when to admit
+only when it does not compromise tool-call fidelity. We cap-                        sandboxes, execute tool calls, swap memory, and checkpoint
+ture this goal as sandbox goodput: the rate of successfully                         sandboxes. It passes these decisions to the action executor,
+completed agent tasks whose tool calls satisfy a specified                          which issues the corresponding commands to the LLM Proxy
+fidelity requirement. Improving goodput requires reclaim-                           and the runtime.
+ing resources during inference, restoring them before the
+next tool call, and controlling concurrent execution when                           4.2    Agent-aware Scheduling
+demand exceeds host capacity.
+                                                                                    LLM Proxy: TideSand observes the agent’s inference–
+                                                                                    execution loop and controls tool-call delivery through an
+4     S YSTEM D ESIGN                                                               LLM proxy. The agent directs its model API requests to the
+                                                                                    proxy, which preserves request and response contents while
+4.1   System Overview
+                                                                                    controlling response timing; no changes to the agent harness
+TideSand is a sandbox control plane that statistically multi-                       are required beyond configuring the endpoint. A model re-
+plexes host resources across multiple agent sandboxes. This                         quest signals a transition to inference, while a tool-bearing
+sharing improves utilization because sandbox demand is                              response identifies the next execution interval. Before de-
+bursty during tool execution and typically falls to a frac-                         livering that response, the proxy reports the tool names
+tion of the requested resources while agents wait for LLM                           to the scheduler. Responses containing only recognized
+responses. The key insight of TideSand is to schedule indi-                         lightweight tools, such as file reads and edits, bypass CPU
+vidual tool calls rather than solely at sandbox admission.                          admission; those containing external execution tools, such
+                                                                                    as shell commands, wait until the scheduler admits them.
+Figure 6 shows the architecture of our system. TideSand                             For streaming responses, the proxy forwards the text pre-
+runs as a policy inside tideletd, a host-local daemon                               ceding the first tool-call event and buffers that event and
+with four components. The controller exposes interfaces                             the remaining response, preventing the agent from starting
+for managing sandboxes through gRPC, a CLI, and Kuber-                              a tool before admission while allowing model generation
+
+
+
+                                                                                5
+                            TideSand: Performance-Accurate Sandbox Multiplexing for LLM Agents
+
+to continue. Responses without tool calls are not held for       appears in a sample. Responses that do not fit wait in a
+resource admission.                                              queue ordered by arrival. The scheduler considers the oldest
+                                                                 response first but lets a younger response pass when it fits
+Statistical Resource Prediction: A tool call’s resource
+                                                                 and the older one does not, avoiding unnecessary idling
+requirements are unknown before execution. High-fidelity
+                                                                 behind a large reservation. A new sandbox starts when its
+execution requires sufficient resources to be available on the
+                                                                 boot allowance satisfies Equation 3 and its expected memory
+host, but reserving the sandbox’s full configured allocation
+                                                                 fits the admission target,
+for every call wastes capacity when demand is lower.
+To balance fidelity and utilization, TideSand predicts each                   M + m̂ + Mswapped ≤ µMmax ,                  (4)
+call’s resource usage before execution and reserves the pre-
+dicted amount. The prediction is learned from the sandbox’s      with µ = 0.8, where M is the memory in use and Mswapped
+recent calls. Let ui (t) be the measured CPU use of sandbox      is the memory that swapped-out sandboxes with waiting
+i and Li its configured CPU limit. During each heavy call k,     responses will take back.
+the scheduler tracks an exponential average of ui (t) with a
+time constant of 10 seconds and records its peak pi,k when       4.3   Speculative Swapping
+the call ends. The predicted demand dˆi of the next call is      Memory Swapping: Memory cannot be multiplexed as
+the largest peak of the last three calls; a sandbox without      readily as CPU capacity because it holds persistent sandbox
+history uses the median peak observed on the host, or Li         state. Reusing that capacity requires offloading the state and
+before any call has completed. The reservation is                restoring it before the sandbox accesses it again. Offloading
+                                                                 state to disk consumes bandwidth that active tool calls may
+                                    if dˆi ≥ Li /2,
+                 
+             c       Li                                          also need. For CPU-intensive workloads, this cost may be
+           ri =             ˆ                            (1)
+                     max(di , gi ) otherwise,                    unnecessary because CPU capacity is the bottleneck rather
+                                                                 than memory. TideSand therefore initiates proactive swap-
+where gi is the sandbox’s background use between calls. A        ping only under memory pressure. Admission stops at 80%
+call predicted at half its limit or more reserves the whole      of memory capacity (Equation 4), but the sandboxes already
+limit, to preserve the parallelism available to CPU-intensive    admitted keep growing. When their growth pushes the mem-
+jobs in the reference run. Memory traffic is predicted the       ory in use past 90%, the scheduler selects sandboxes waiting
+same way from each call’s sustained traffic b̂i , with the       for model responses, prioritizing those with the largest resi-
+reservation rib = min(b̂i , BLi /C) capped at the sandbox’s      dent working sets. For each selected sandbox, the scheduler
+share of the host bandwidth B by its CPU limit. A new            asks the kernel to reclaim 80% of the sandbox’s resident
+sandbox is expected to use m̂ bytes of memory, the median        memory to swap, without stopping its processes.
+resident memory of existing sandboxes.
+                                                                 Speculative Prefetch: A swapped-out sandbox must re-
+Fine-grained Admission: TideSand admits work at two              cover its working set before its next tool call to avoid swap-
+granularities: a tool call is released when its reservation      in page faults during execution. The LLM proxy tells the
+fits the host’s headroom, and a sandbox is started when its      scheduler when that moment comes: the next tool-bearing
+expected memory fits. Let C be the host’s cores and B its        model response signals that the agent is about to resume
+sustainable memory bandwidth, and let Uc and Ub be the           execution. When that response arrives at the proxy, the
+measured CPU use and memory traffic of all sandboxes.            scheduler holds it and issues a prefetch for the sandbox. The
+Measurements can lag newly released calls. The scheduler         prefetch asks the kernel to read the sandbox’s swapped pages
+therefore adds a pending term over calls released within the     back into memory, after which the response can proceed;
+last 10 seconds, denoted by R, accounting for the portion        heavy responses remain subject to tool-call admission, but
+of each reservation not yet reflected in measured use:           memory swap-in is now overlapped with waiting admission.
+                      X
+                 Pc =     max(0, rjc − uj ),             (2)
+                                                                 4.4   Selective Rollback
+                      j∈R
+                                                                 Resource prediction is statistical: it reserves what a sand-
+and likewise Pb for traffic. A heavy response from sandbox       box’s recent calls indicated, not what its next call may do. A
+i is released when                                               tool call can use more resources than its predicted resource
+                 Uc + Pc + ric    ≤ αC,                          allocation, and several admitted calls can burst beyond their
+                                                           (3)   predictions at the same time. If the burst exceeds the head-
+                 Ub + Pb + rib    ≤ βB.
+                                                                 room, the host saturates, which decreases tool-call fidelity.
+with budget thresholds of α = 0.7 and β = 0.8. Without           A simple solution to reduce the chances of such spikes is to
+the pending term, a burst of responses would be released         leave a large headroom below capacity, but doing so reduces
+against the same apparent headroom before any of them            resource utilization. TideSand instead runs close to the ca-
+
+
+
+                                                                 6
+                           TideSand: Performance-Accurate Sandbox Multiplexing for LLM Agents
+
+pacity and treats saturation as a rare event to recover from      lifecycle events, and returns actions such as release or hold
+rather than a state to prevent. Selective rollback removes se-    a response, admit or queue a sandbox, reclaim or prefetch
+lected calls from execution so that the remaining calls retain    memory, checkpoint, roll back, and restore. Strict reserva-
+sufficient resources, then retries the stopped calls once the     tion, threshold overcommit, and TideSand are policies of
+spike has passed.                                                 this interface; the TideSand policy is about 1,500 lines and
+                                                                  is selected by a daemon flag.
+Checkpointing Sandboxes: A call can be undone only if
+its sandbox can be returned to the state before it started.       LLM proxy: The daemon runs a pass-through proxy for
+TideSand takes a whole-sandbox checkpoint at the moment           the model API that the agent reaches through its base-URL
+the agent sends the model request that precedes the tool call,    setting, so Claude Code runs unmodified in the sandbox.
+capturing the state of its processes and its filesystem. Taking   The proxy forwards streamed tokens until the response car-
+the checkpoint at the request rather than at the response over-   ries a tool call and buffers the remainder; it then reports the
+laps checkpointing with model inference, reducing the delay       tool names to the policy and delivers the buffered part when
+exposed to the agent. A rollback stops the sandbox, restores      the policy releases it. The proxy also records every request
+the checkpoint, and resumes the agent at the point of the         and response, which gives the scheduler each sandbox’s
+request; the agent re-sends the request and the response car-     execution and inference intervals without instrumenting the
+ries the same tool call, which the scheduler now admits like      agent.
+any other. However, checkpointing occupies valuable re-
+                                                                  Memory and checkpoints: Speculative swapping uses the
+sources that could be used for running other tasks. TideSand
+                                                                  kernel’s reclaim and process_madvise interfaces on
+therefore checkpoints only selected calls.
+                                                                  the sandbox’s processes, so swapping out and prefetch
+Choosing Checkpoints and Restores: A call is selected for         happen outside the agent. Selective rollback uses whole-
+checkpointing only when it could cause a spike and its esti-      container checkpoints: the daemon freezes the sandbox’s
+mated checkpoint cost is low relative to its duration: it must    cgroup, dumps its processes with CRIU, and snapshots the
+reserve at least half its CPU limit, the host must be loaded      writable layer of its filesystem; a rollback restores both
+enough for a spike to matter, and the expected checkpoint         and the agent re-issues the model request that preceded
+time, estimated from earlier checkpoints, must be a small         the checkpoint. Checkpoint images live on a RAM-backed
+fraction of the sandbox’s typical call duration. Rollback is      filesystem and are discarded when the call completes.
+triggered when the measured CPU use or memory traffic has
+                                                                  Replay harness: To compare policies on identical agent
+stayed above 85% of the host’s capacity for three seconds.
+                                                                  behavior we built TideBox, about 6K lines of Python. It
+The scheduler then stops the checkpointed calls whose mea-
+                                                                  records an agent run once, capturing every model request
+sured use exceeds their reservation by the most, until their
+                                                                  and response with its timing together with the sandbox
+removal is expected to bring demand below the threshold.
+                                                                  telemetry, and replays the recording in a fresh sandbox:
+A stopped call is restored at the head of the queue as soon
+                                                                  a per-sandbox controller answers the agent’s model requests
+as its reservation fits. Across the workloads in §6, fewer
+                                                                  from the tape through the proxy while the tool calls execute
+than 3% of calls are checkpointed and fewer than 0.5% are
+                                                                  for real in the sandbox. The replay driver paces sandbox
+rolled back, with a CPU overhead under 2% (Figure 14).
+                                                                  arrivals, repeats each recording a configurable number of
+5 I MPLEMENTATION                                                 times, and compares every tool call’s output and execution
+                                                                  time with the recording and with reference replays.
+Sandbox daemon: TideSand is implemented as a policy of
+tideletd, a host-local sandbox daemon written in about
+21K lines of Go. The daemon owns the sandbox table, runs          6     E VALUATIONS
+containers through containerd and runc under cgroup v2,
+                                                                  6.1   Experiment Setup
+exposes a gRPC API and a command-line client, and can
+register the host as a Kubernetes node through a virtual-         Models and agent: We use two models: Claude Sonnet
+kubelet provider so that a Pod maps to a sandbox. Each            5.5 and DeepSeek V4.1 Flash. The harness is Claude Code
+sandbox is created with the CPU and memory limits its task        (versions 2.1.300–2.1.309), which runs unmodified inside
+specifies; the limits bound the sandbox but are not reserved      each sandbox with the model reached through the TideSand
+on the host. The daemon samples every sandbox at 250 ms           proxy. Each task was run with the agent’s default settings
+intervals, recording its cumulative CPU time, resident work-      for the benchmark (effort max for AlgoTune and Terminal-
+ing set, swap, and pressure-stall information, and reads the      Bench Science, medium for Terminal-Bench 4.0 on Sonnet),
+host’s memory traffic from the hardware last-level-cache          and every experiment replays these recordings as described
+miss counter. A policy is implemented behind a small event        in §5 to compare on identical agent behavior.
+interface: it receives resource samples, model-request and
+                                                                  Hardware: Each experiment runs on an AWS c7g.metal
+model-response events from the LLM proxy, and sandbox
+
+
+
+                                                                  7
+                                                   TideSand: Performance-Accurate Sandbox Multiplexing for LLM Agents
+
+                                                              Strict          Overcommit        AgentCgroup                 TideSand (Ours)
+                                            AlgoTune                                  Terminal-Bench 4.0                              Terminal-Bench Science
+                         100                                              100                                               100
+Tool Call Fidelity (%)
+
+
+
+
+                                                                                                                                                                                 Claude Sonnet 5.5
+                          90                                                                              0.6
+                                                                           95                             0.8               90
+                          80                                               90                                               80
+                          70                          0.6                  85                                                                                        0.6
+                                                                                                                                                                           1.0
+                                                                                                                      1.0   70                                     0.8
+                          60                                               80
+                                                                1.0                                                         60
+                          50                              0.8              75
+                                                              better →↑                                         better →↑                                        better →↑
+                          40                                               70                                               50
+                               0   1500       3000        4500                0      5000       10000      15000                  0   2000       4000      6000
+                         100                                              100                                            100
+
+
+
+
+                                                                                                                                                                                 DeepSeek V4.1 Flash
+Tool Call Fidelity (%)
+
+
+
+
+                          90                   0.6                         90                                   0.8  0.6 95
+                                                                                                                                                           0.6
+                          80                      0.8                      80                                             90                                        0.8
+                          70                                               70                                             85
+                                                                                                                 1.0
+                          60                                          1.0 60                                              80                                              1.0
+
+                          50                                               50                                             75
+                                                              better →↑                                     better →↑                                            better →↑
+                          40                                               40                                             70
+                               0     2500          5000        7500           0      6000       12000      18000             0         3000       6000       9000
+                                   Throughput (tool calls/hr)                       Throughput (tool calls/hr)                        Throughput (tool calls/hr)
+       Figure 7. TideSand achieves better tradeoff on throughput and fidelity across six model-workload pairs. Higher throughput and fidelity is
+       better.
+
+      bare-metal instance: 64 Arm Neoverse-V1 cores (Gravi-                                        measured CPU and memory use are both below a frac-
+      ton3), 128 GB of DRAM, gp3 storage, Ubuntu with Linux                                        tion θ of capacity, with θ ∈ {0.6, 0.8, 1.0}; once ad-
+      6.17. The sandboxes run in a cgroup of 56 cores and                                          mitted, sandboxes run without further control. This is
+      112 GiB; the remaining 8 cores run the replay driver and the                                 similar to the threshold-based overcommit of DeepSeek’s
+      daemon. A 64 GB swap file backs speculative swapping and                                     DSec (Huang et al., 2026b).
+      the memory overcommitment of the baselines.                                                • AgentCgroup (Zheng et al., 2026): the tool-call resource
+       Workloads: We use three agent benchmarks with resource-                                     controller of AgentCgroup, ported as its cgroup-v2 con-
+       intensive tools.                                                                            trol loop (Appendix B). Each tool call is classed by a hint
+                                                                                                   and given a memory allowance and a CPU weight; under
+      • AlgoTune (Press et al., 2025): the agent optimizes the                                     memory pressure, high-class sandboxes are protected and
+        runtime of an algorithm while preserving correctness,                                      the rest are throttled.
+        profiling candidate implementations in the sandbox; 50
+        tasks, each with 8 CPUs and 16 GB.                                                        Metrics: We evaluate on the following metrics:
+      • Terminal-Bench 4.0 (Merrill et al., 2026; The Terminal-                                  • Throughput: tool calls completed per host-hour. We mea-
+        Bench Team, 2026c): terminal tasks verified by task-                                       sure until 80% of the run’s tool calls have completed to
+        specific tests; 50 recorded tasks , with 2–16 CPUs and                                     prevent stragglers dominating delay.
+        4–16 GB each.                                                                            • Tool-call fidelity: the fraction of tool calls whose delay
+      • Terminal-Bench Science (Terminal-Bench-Science Team,                                       inflation is less than 10% of their reference time, which is
+        2026): data-analysis and simulation tasks derived from                                     the slowest of five strict replays of the same recording on
+        published research; a random 50 of the 62 recorded tasks,                                  strictly reserved host. We only measure fidelity for calls
+        with 1–4 CPUs and 2–16 GB each.                                                            with a reference time of at least one second.
+        Every task is capped at two hours of agent time. To load the                             • Replay-reward error: the percentage change in tasks’ ver-
+        host with enough load, the driver offers the recorded tasks                                ifier score running in new sandbox system against the
+        at a fixed arrival rate and repeats each recording: AlgoTune                               strict replay of the same recording.
+        at ×2 (100 sandboxes, one every 15 s), Terminal-Bench at
+                                                                                                  6.2   End-to-End Results
+        ×8 (400 sandboxes, one every 3 s), and Terminal-Bench
+        Science at ×2 (100 sandboxes, one every 15 s).                                           Throughput and Fidelity: Figure 7 shows the throughput
+                                                                                                 and fidelity of the four policies on the six model-workload
+        Baselines: We compare TideSand with three policies imple-
+                                                                                                 pairs. Strict keeps fidelity but runs at a significantly lower
+        mented in the same daemon:
+                                                                                                 throughput. On the other hand, TideSand achieves higher
+      • Strict reservation: a sandbox is admitted only when its                                  throughput while maintaining similar fidelity with strict,
+        configured CPU and memory fit in the physical capacity.                                  achieving better tradeoff compared with baselines. AgentC-
+      • Overcommit-θ: a sandbox is admitted whenever the host’s                                  group’s performance is close to overcommit-1.0 on every
+
+
+
+                                                                                                8
+                                                   TideSand: Performance-Accurate Sandbox Multiplexing for LLM Agents
+
+                                                                                                                                              Sonnet 5.5                   DeepSeek V4.1 Flash
+Task Reward Error (%)
+                         300                                                                                                                                                            6
+
+
+
+
+                                                                                                                                                                  CPU variance / mean
+                                                                                                       60                   25×           8× 16×       4×
+
+
+
+
+                                                                                     CPU peak / mean
+                                                                                                                                                             6×
+                         200                                                                           40                                                                               4       2.4 1.4
+                         100         +77 %                                                             20
+                                                                                                                                  8×
+                                                                                                                                                                                        2                                  1.0
+                                                                                                                                                                                                                                 0.6
+                           0                                               +1 %                                                                                                                                0.5 0.5
+                                                        -4 %                                               0
+                                                                                                                           AlgoTune Terminal-
+                                                                                                                                                                                        0
+                                                                                                                                                                                               AlgoTune Terminal-
+                                                                                                                                              TB                                                                  TB
+                        −100                                                                                                          Bench Science                                                       Bench Science
+                                                                                                                                       (a) Spikiness                                                      (b) Dispersion
+                        −200
+                                  Overcommit          TideSand             Strict        Figure 10. CPU burstiness of each workload under strict reserva-
+                                                                                         tion (a) each sandbox’s peak-to-mean CPU; (b) the variance-to-
+      Figure 8. TideSand reduces the actual reward error on AlgoTune                     mean ratio of each sandbox’s CPU, in cores. AlgoTune Sonnet has
+      compared to using overcommit policy during actual evaluations.                     the highest spikiness and dispersion.
+                                  Strict       Overcommit            TideSand                                                     Overcommit                AgentCgroup                                TideSand (Ours)
+                        100                                                                                                100                                                                                            all
+                                                                                                                                                                                                           defer only
+                         75                                                                                                90
+
+
+
+
+                                                                                                  Tool Call Fidelity (%)
+CPU (%)
+
+
+
+
+                         50                                                                                                80
+                         25                                                                                                70                  0.6
+                          0                                                                                                                                                                                     rollback only
+                                                                                                                           60                                                                        none speculate only
+                        100                                                                                                                                                                    0.8
+                                                                                                                           50
+DRAM (%)
+
+
+
+
+                                                                                                                                                                                            0.8         1.0
+                         75                                                                                                                                                                                         better →↑
+                         50                                                                                                40
+                                                                                                                                  3200                  4000                                     4800                    5600
+                         25                                                                                                                        Throughput (tool calls/hr)
+                          0                                                              Figure 11. Ablation of TideSand on AlgoTune (×2). We compare
+                                                                                         individual mechanisms of TideSand against the full policy.
+                        15
+Swap (GiB)
+
+
+
+
+                        10                                                                the host. TideSand admits a tool call only when it fits the
+                         5                                                                measured headroom, so the more dispersed the workload,
+                                                                                          the more it gains over baselines.
+                         0
+                              0       50     100      150      200   250      300        Task-Score Error: We measure the significance of
+                                                   Time (min)                            TideSand’s fidelity increase in Figure 8. We replay the
+                                                                                         same recorded trace of AlgoTune under Sonnet of each
+      Figure 9. Time series of host CPU, DRAM, and swap use during                       task and re-score the identical final solution with the bench-
+      Terminal-Bench Science runs with Claude Sonnet 5.5 under strict                    mark’s verifier under different sandbox policies. Against
+      reservation, overcommit-0.8, and TideSand.                                         the strict replay, overcommit changes the reward by +77%
+                                                                                         on average with a standard deviation of 278% over the 32
+      workload: its throughput stays within 11% of overcommit-                           scored tasks, while TideSand changes it by −4% ± 14%,
+      1.0’s, and its fidelity ranges from 52% to 84%, 9–42% below                        significantly reducing the error. Notice that a second strict
+      TideSand’s. Notice that sometimes Overcommit achieves                              run differs from the first by +1% ± 5%, which is almost
+      better throughput than TideSand despite having a worse                             indistinguishable from TideSand’s error.
+      tradeoff curve. We did not extend TideSand to that trade-
+      off point because in practice low fidelity (e.g., under 80%)                       Resource Utilization: Figure 9 shows how the host’s
+      could lead to a failed agent.                                                      CPU, DRAM, and swap use changes over time during the
+                                                                                         Terminal-Bench Science’s Sonnet runs. Strict reservation
+      Workload Burstiness: TideSand’s advantage is largest on                            keeps the host at 23% CPU on average for six hours and
+      AlgoTune with Sonnet, and Figure 10 shows why: its sand-                           never exceeds a fifth of its DRAM. Overcommit-0.8 admits
+      boxes are the spikiest (peak 25× the mean CPU, against                             the workload within its first hour and holds the host at 100%
+      4–16× in other workloads) and the most dispersed. Disper-                          CPU for the next hour while resident memory and swap
+      sion, the variance of a sandbox’s CPU use over its mean,                           climbs. This damages the fidelity of the task running during
+      measures how much the CPU demand fluctuates for each                               this period. TideSand runs the same workload at below
+      sandbox. The baselines do not predict bursts when admit-                           80% CPU and 60% DRAM utilization, resulting in tool call
+      ting sandboxes, so when several burst at once they saturate                        fidelity preservation.
+
+
+                                                                                     9
+                                                                              TideSand: Performance-Accurate Sandbox Multiplexing for LLM Agents
+                                      CPU Threshold                     Bandwidth Threshold                                         Rollback Threshold
+                                                                     95.0
+                                                                                                                                                                    along its throughput-fidelity tradeoff curve, but does not
+       Tool Call Fidelity (%)
+
+
+
+                                96     0.55                                               0.8                                95.5
+                                                                     94.9     0.6                                                           0.7
+                                                                                                                                                                    dampen the design’s superiority over baselines.
+                                                  0.7
+                                95
+                                                                     94.8                                o   ff              95.0                    0.85           Microbenchmarking: Figure 14 measures how often selec-
+                                94                                   94.7
+                                                                                                                                                                    tive rollback acts and what it costs across the six end-to-end
+                                                         0.85        94.6
+                                                                                                                             94.5           o   ff          1.0
+                                93
+                                                                     94.5           1.0                                                                             runs. Only 0.6–2.9% of calls are checkpointed, and roll-
+                                      5200      5600                        5450     5475                         5500                     5400      5550
+                                                                                                                                                                    backs are rare: at most 0.44% of calls, on Terminal-Bench
+                                       Throughput                               Throughput                                               Throughput                 Science with Sonnet. Counting both checkpoint freezes and
+                                      (tool calls/hr)                          (tool calls/hr)                                          (tool calls/hr)
+                                                                                                                                                                    discarded execution, the CPU overhead stays below 2% on
+      Figure 12. TideSand remains robust across different hyperparame-
+      ter setups on AlgoTune dataset running under Sonnet 5.5.
+                                                                                                                                                                    every workload. This shows that TideSand rarely falls back
+                                                                                                                                                                    to rollback and the cost is minimal.
+                                              AlgoTune                      Terminal-Bench Terminal-Bench Science
+                                400
+                                                                                                                                                                    7    R ELATED W ORK
+Tool Call Delay (%)
+
+
+
+
+                                300
+                                                                                                                                                                    LLM Inference: LLM serving systems improve inference
+                                200                                                                                                                                 through memory management and attention kernels (Kwon
+                                                                                                                                                                    et al., 2023; Zheng et al., 2024; Ye et al., 2025), prefill-
+                                100                                                                                                                                 decode disaggregation (Zhong et al., 2024; Qin et al., 2026),
+                                      Strict Overcommit TideSand            Strict Overcommit TideSand                           Strict Overcommit TideSand         and KV-cache compression, reuse, and offloading (Liu et al.,
+      Figure 13. TideSand keeps tool-call distributions similar to Strict                                                                                           2024b; Yao et al., 2026; Gao et al., 2024; Liu et al., 2025).
+      across workloads                                                                                                                                              For agent workloads, Agentix (Luo et al., 2026) sched-
+                                                                Sonnet 5.5             DeepSeek V4.1 Flash                                                          ules calls using program-level history, Continuum (Li et al.,
+Calls rolled back (%)
+
+
+
+
+                                                                                                                                                                    2026a) retains KV caches during tool calls with bounded
+                                                                                      CPU overhead (%)
+
+
+
+
+                                                                      0.44%                                               Rollback
+                                                                                                                                           2.0%
+                                0.4                                                                      2                Checkpoint
+                                                                                                                                                                    time-to-live, and MORI (Xia et al., 2026) uses relative
+                                                                                                                                                     1.6%
+                                          0.23%                                                                                                                     idleness to place caches across GPU and CPU memory.
+                                0.2                                                                      1                0.8%
+                                                             0.06%
+                                                                                                                   0.5%                                             ThunderAgent (Kang et al., 2026) coordinates program-
+                                                                            0.03%                                                                           0.2%
+                                      0.01%             0.00%                                                                       0.0%                            aware inference scheduling with tool-resource management.
+                                0.0                                                                      0
+                                      AlgoTune Terminal-                TB                                        AlgoTune Terminal-                   TB
+                                                 Bench                Science                                                Bench                   Science        TideSand addresses the complementary challenge of sharing
+                                          (a) Rollback frequency                                                      (b) Rollback overhead                         CPU and memory for sandboxes.
+                                                                                                                                                                    Serverless Container and Sandbox: Serverless systems
+      Figure 14. TideSand rolls back few tool calls, with CPU overhead                                                                                              reduce environment startup and memory costs through
+      under 2% across workloads.
+                                                                                                                                                                    caching, prefetching, and reclamation. Catalyzer (Du et al.,
+       6.3                            Extended Evaluation                                                                                                           2020) reuses initialized state for fast sandbox startup, and
+                                                                                                                                                                    MITOSIS (Wei et al., 2023) enables RDMA-based re-
+      Tool-Call Distributions: Figure 13 shows each tool call’s                                                                                                     mote fork without provisioning cached instances on each
+      execution time relative to its reference for the three Sonnet                                                                                                 host. RainbowCake (Yu et al., 2024) shares container
+      workloads. Strict concentrates tightly around the reference,                                                                                                  layers, REAP (Ustiugov et al., 2021) prefetches snap-
+      while overcommit develops a long tail of heavily slowed                                                                                                       shot working sets, and FaaSMem (Xu et al., 2024) and
+      calls. TideSand stays close to strict and removes most of                                                                                                     Squeezy (Lagkas Nikolos et al., 2026) improve memory
+      this tail. Terminal-Bench shows the smallest gap because                                                                                                      efficiency through offloading and reclamation. Jiagu (Liu
+      its calls are short and rarely saturate the host.                                                                                                             et al., 2024a) combines performance-aware scheduling and
+       Mechanism Ablation: Figure 11 runs TideSand with one                                                                                                         staged scaling to improve utilization while maintaining QoS.
+       mechanism at a time on AlgoTune with Sonnet. Each mech-                                                                                                      TideSand complements these mechanisms by exploiting
+       anism alone moves above the overcommit curve, with defer                                                                                                     agent specific improvements by efficient sharing while con-
+       only lands close to full policy but sacrifices throughput.                                                                                                   trolling contention for fidelity to preserve autoresearch agent
+       Speculative swapping and rollback are slightly above over-                                                                                                   measurements.
+       commit for their ability to clear more spaces to reduce con-                                                                                                 Commercial Sandbox: We describe the oversubscription
+       tention. However, no single mechanism is able to achieve                                                                                                     policies of two leading commercial sandbox providers:
+       the best tradeoff as TideSand does.                                                                                                                          E2B supports memory oversubscription through userfaultfd-
+       Parameter Sensitivity: Figure 12 varies one parameter at                                                                                                     based lazy memory loading, allocating physical memory
+       a time from the default configuration on AlgoTune with                                                                                                       only as sandbox pages are accessed (E2B, 2026b;a). Modal
+       Sonnet. Across all these settings, fidelity stays between 93%                                                                                                supports CPU oversubscription by separating guaranteed
+       and 96%, and no setting causes a sharp drop in either metric.                                                                                                CPU reservations from maximum usage limits, allowing
+       Changing these parameters only slightly shifts TideSand                                                                                                      sandboxes to burst beyond their reserved capacity when
+
+
+
+                                                                                                                                                                   10
+                          TideSand: Performance-Accurate Sandbox Multiplexing for LLM Agents
+
+spare resources are available (Modal, 2026b;a). However,          4%. We hope this work motivates the development of more
+both policies are designed to improve execution time rather       performance-accurate sandbox systems for LLM agents that
+than fidelity. Our focus is preserving that criterion for au-     operate with high resource utilization.
+toresearch measurements while sharing idle resources.
+                                                                  R EFERENCES
+8   F UTURE W ORK
+                                                                  Agache, A., Brooker, M., Iordache, A., Liguori, A., Neuge-
+Extension to More Sandbox Types: Extending TideSand                 bauer, R., Piwonka, P., and Popa, D.-M. Firecracker:
+to GPU or TPU sandboxes requires tracking and reclaiming            Lightweight Virtualization for Serverless Applications. In
+accelerator state alongside CPU memory. Tools may load             17th USENIX Symposium on Networked Systems Design
+model weights, allocate device buffers, or launch kernels, so       and Implementation (NSDI 20), pp. 419–434. USENIX
+restoring a sandbox must preserve consistency between host         Association, 2020. URL https://www.usenix.o
+and device state while weighing transfer costs against ex-          rg/conference/nsdi20/presentation/ag
+pected idle intervals. While utilities like NVIDIA’s CUDA           ache.
+checkpoint (NVIDIA, 2026) support saving and restoring
+GPU state alongside CPU checkpoints, arbitrary accelera-          Artificial Analysis. Terminal-Bench 2.1 Benchmark, 2026.
+tor workloads and other backends (such as TPUs) require             URL https://artificialanalysis.ai/ev
+assessing backend-specific runtime and driver capabilities.         aluations/terminalbench- 2-1. Accessed
+                                                                    October 25, 2026.
+Co-design with Inference System: Sandbox and infer-
+ence systems can coordinate in both directions: inference         Chen, Z., Chen, S., Ning, Y., Zhang, Q., Wang, B., Yu, B.,
+progress can guide sandbox restoration, while tool execu-           Li, Y., Liao, Z., Wei, C., Lu, Z., Dey, V., Xue, M., Baker,
+tion signals can inform KV-cache retention. For example,            F. N., Burns, B., Adu-Ampratwum, D., Huang, X., Ning,
+Continuum uses tool-aware time-to-live policies to keep an          X., Gao, S., Su, Y., and Sun, H. ScienceAgentBench:
+agent’s KV cache in GPU memory across short tool calls (Li          Toward Rigorous Assessment of Language Agents for
+et al., 2026a). A joint scheduler could refine these decisions      Data-Driven Scientific Discovery. In International Con-
+using live signals, such as evicting KV cache when sandbox          ference on Learning Representations, volume 2025, pp.
+server is already under contention, or reclaiming sandbox           96934–96990, 2025. URL https://proceeding
+memory during extended inference waits.                             s.iclr.cc/paper_files/paper/2025/fil
+                                                                    e/f12b4df26344f3be803c06b555252efe-P
+Better Mechanism Support: Our main contribution in
+                                                                    aper-Conference.pdf.
+TideSand is outlining three key ideas for obtaining perfor-
+mance accurate sandboxes. However, the mechanisms that            Dong, Y., He, J., Liu, S., Hou, Y., Du, D., Xu, Z., Yu,
+implement these ideas, can be made more efficient and left          S., Yang, B., Xia, Y., and Chen, H. DeltaBox: Scal-
+as future work. For example, we found no good preexisting           ing Stateful AI Agents with Millisecond-Level Sandbox
+read-to-use methods for implementing memory bandwidth               Checkpoint/Rollback. arXiv preprint arXiv:2605.22781,
+isolation between sandboxes, and this made perfect tool-call        2026. URL https://arxiv.org/abs/2605.2
+fidelity hard to obtain. Checkpoint and restore overhead            2781v2.
+can also be further reduced with more efficient mechanisms
+such as (Dong et al., 2026).                                      Du, D., Yu, T., Xia, Y., Zang, B., Yan, G., Qin, C., Wu,
+                                                                    Q., and Chen, H. Catalyzer: Sub-millisecond Startup for
+9   C ONCLUSION                                                     Serverless Computing with Initialization-less Booting. In
+                                                                   Proceedings of the Twenty-Fifth International Conference
+Agent sandboxes introduce new opportunities for sandbox             on Architectural Support for Programming Languages
+management: bursty tool execution allows resource mul-              and Operating Systems, pp. 467–481. ACM, 2020. doi:
+tiplexing for more efficient resource utilization. However,        10.1145/3373376.3378512. URL https://doi.or
+resource contention can distort the measurements that guide         g/10.1145/3373376.3378512.
+subsequent agent decisions, compromising tool-call fidelity
+and task quality. We present TideSand, which combines             E2B. E2B Infrastructure Architecture, 2026a. URL https:
+agent-aware scheduling, speculative swapping, and selec-            //github.com/e2b-dev/runtime/blob/ma
+tive rollback to obtain performance accurate sandbox multi-         in/docs/ARCHITECTURE.md. Accessed October
+plexing. Across six model-workload pairs, our evaluation            25, 2026.
+shows that TideSand achieves 3.8–10× the throughput of            E2B. E2B Embed with Docker Compose, 2026b. URL ht
+strict reservation while preserving tool-call fidelity, 7–44%       tps://github.com/e2b-dev/runtime/blo
+higher fidelity than overcommitting at similar throughput,          b/main/embed/compose/README.md. Accessed
+and reduces the error in the agent’s task reward from 77% to        October 25, 2026.
+
+
+
+                                                                 11
+                           TideSand: Performance-Accurate Sandbox Multiplexing for LLM Agents
+
+Gao, B., He, Z., Sharma, P., Kang, Q., Jevdjic, D., Deng, J.,          URL https://arxiv.org/abs/2609.11294
+  Yang, X., Yu, Z., and Zuo, P. Cost-Efficient Large Lan-              v1.
+  guage Model Serving for Multi-turn Conversations with
+  CachedAttention. In 2024 USENIX Annual Technical                 Liu, Q., Yang, Y., Du, D., Xia, Y., Zhang, P., Feng, J.,
+  Conference (USENIX ATC 24), pp. 111–126. USENIX                    Larus, J. R., and Chen, H. Harmonizing Efficiency
+  Association, 2024. URL https://www.usenix.o                        and Practicability: Optimizing Resource Utilization in
+  rg/conference/atc24/presentation/gao                               Serverless Computing with Jiagu. In 2024 USENIX
+ -bin-cost.                                                          Annual Technical Conference (USENIX ATC 24), pp.
+                                                                     1–17. USENIX Association, 2024a. URL https:
+Huang, J., Ma, T., Liu, Z., Lin, S., Chen, K., Jiang, J., Liao,      //www.usenix.org/conference/atc24/pr
+ X., Shan, Y., Wu, Y., Zhang, N., Lu, M., Ma, T., Gong, H.,          esentation/liu-qingyuan.
+  and Zhang, M. TrEnv-X: Transparently Share Serverless
+  Execution Environments Across Different Functions and            Liu, Y., Li, H., Cheng, Y., Ray, S., Huang, Y., Zhang, Q.,
+  Nodes. ACM Transactions on Computer Systems, 44(3):                Du, K., Yao, J., Lu, S., Ananthanarayanan, G., Maire, M.,
+ 1–39, 2026a. doi: 10.1145/3805475. URL https:                       Hoffmann, H., Holtzman, A., and Jiang, J. CacheGen:
+ //doi.org/10.1145/3805475.                                          KV Cache Compression and Streaming for Fast Large
+                                                                     Language Model Serving. In Proceedings of the ACM
+Huang, J., Tang, H., Chen, J., Liu, Y., Chen, Y., Cheng, Y.,
+                                                                     SIGCOMM 2024 Conference, pp. 38–56. ACM, 2024b.
+ Tao, Y., Zhou, J., Chen, Y., Chen, H., et al. DeepSeek
+                                                                     doi: 10.1145/3651890.3672274. URL https://doi.
+  Elastic Compute (DSec): A Sandbox Infrastructure for
+                                                                     org/10.1145/3651890.3672274.
+  Effective Agentic Training at Scale. arXiv preprint
+  arXiv:2609.22978, 2026b. URL https://arxiv.
+                                                                   Liu, Y., Cheng, Y., Yao, J., An, Y., Chen, X., Feng, S.,
+  org/abs/2609.22978v1.
+                                                                     Huang, Y., Shen, S., Zhang, R., Du, K., and Jiang, J.
+Kang, H., Li, Z., Xu, W., Yang, X., Chen, Y., Wang, J., Chen,        LMCache: An Efficient KV Cache Layer for Enterprise-
+  B., Krishna, T., Xu, C., and Arora, S. ThunderAgent:               Scale LLM Inference. arXiv preprint arXiv:2510.09665,
+  A Simple, Fast and Program-Aware Agentic Inference                 2025. URL https://arxiv.org/abs/2510.0
+  System. arXiv preprint arXiv:2602.13692, 2026. URL                 9665v2.
+  https://arxiv.org/abs/2602.13692v3.
+                                                                   Lu, C., Lu, C., Lange, R. T., Foerster, J., Clune, J., and Ha, D.
+Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu,              The AI Scientist: Towards Fully Automated Open-Ended
+ C. H., Gonzalez, J., Zhang, H., and Stoica, I. Efficient            Scientific Discovery. arXiv preprint arXiv:2408.06292,
+ Memory Management for Large Language Model Serv-                    2024. URL https://arxiv.org/abs/2408.0
+ ing with PagedAttention. In Proceedings of the 29th                 6292v3.
+ Symposium on Operating Systems Principles, pp. 611–
+ 626. ACM, 2023. doi: 10.1145/3600006.3613165. URL                 Luo, M., Shi, X., Cai, C., Zhang, T., Wong, J., Wang, Y.,
+ https://doi.org/10.1145/3600006.3613                                Wang, C., Huang, Y., Chen, Z., Gonzalez, J. E., and Sto-
+ 165.                                                                ica, I. Agentix: An Efficient Serving Engine for LLM
+                                                                     Agents as General Programs. In 23rd USENIX Sympo-
+Lagkas Nikolos, O., Alverti, C., Psomadakis, S., Goumas,             sium on Networked Systems Design and Implementation
+  G., and Koziris, N. Squeezy: Rapid VM Memory Recla-                (NSDI 26), pp. 2443–2459. USENIX Association, 2026.
+  mation for Serverless Functions. In Proceedings of the             URL https://www.usenix.org/conference/
+  21st European Conference on Computer Systems, pp.                  nsdi26/presentation/luo.
+  1467–1482. ACM, 2026. doi: 10.1145/3767295.3769357.
+  URL https://doi.org/10.1145/3767295.                             Mang, Q., Chai, W., Li, Z., Mao, H., Zhou, S., Du, A., Li,
+  3769357.                                                          H., Liu, S., Chen, E., Wang, Y., Chu, X., Cheng, Z., Xu,
+Li, H., He, R., Mang, Q., Zhang, Q., Mao, H., Chen,                 Y., Xia, T., Wang, Z., Shi, T., Yao, J., Zhao, Y., Zhang,
+  X., Zhou, H., Zhang, H., Cheung, A., Gonzalez, J.,                Q., Ruan, C., Shen, Z., Liu, K., He, R., Xing, D., Li, Z.,
+  and Stoica, I. Continuum: Efficient and Robust Multi-             Zeng, Z., Jiang, Y., Cheng, L., Zhao, Z., Sun, Y., Zheng,
+  Turn LLM Agent Scheduling with KV Cache Time-to-                  W., Zhang, M., Ji, R., Tu, X., Zheng, Z., Chen, Z., Zhou,
+  Live. arXiv preprint arXiv:2511.02230, 2026a. URL                 K., Wang, Z., Chen, J., Korolova, A., Henderson, P.,
+  https://arxiv.org/abs/2511.02230v7.                               Viswanath, P., Ganesh, V., Xie, S., Liu, Z., Song, D., Min,
+                                                                    S., Stoica, I., Gonzalez, J. E., Shang, J., and Cheung, A.
+Li, M., XU, C., Zhang, Q., Yu, J., Sun, X., Mai, H., and            Frontiercs: Evolving challenges for evolving intelligence,
+  Xie, Z. Memory Compression for High-Fanout Agent                  2025. URL https://arxiv.org/abs/2512.1
+  Sandboxes. arXiv preprint arXiv:2609.11294, 2026b.                5699.
+
+
+
+                                                                  12
+                           TideSand: Performance-Accurate Sandbox Multiplexing for LLM Agents
+
+Mang, Q., Chai, W., He, R., Li, D., Zheng, Z., He, Y., Zhou,           Storage, 22(4):1–38, 2026. doi: 10.1145/3773772. URL
+ X., Wang, H., Ray, S., Peng, B., Ji, R., Yang, S., Xi, H.,            https://doi.org/10.1145/3773772.
+ Chen, B., Han, X. D., Pan, M., Mishra, M., Yu, B., Liu,
+ S., Akillioglu, K., Pan, Y., Wang, Z., Cemri, M., Antunes,        Terminal-Bench-Science Team. Terminal-Bench-Science:
+ D., Wang, Y., Zhang, A. I., Chen, Z., Zhang, Q., Liu, K.,           Evaluating AI agents on research workflows across scien-
+ Huang, W., Ruan, S., Liu, S., Li, D., Cheng, Z., Shen, Z.,          tific domains. Computer software, 2026. URL https:
+ Zhou, S., Chen, H., Zhang, Y., Lyu, B., Ao, Q., Zheng,              //doi.org/10.5281/zenodo.22110253.
+ H., Jiang, C., Hu, J., Chen, X., Li, K., Zhong, Z., Tian,
+ H., Zhao, T., He, Y., Li, H., Press, O., Jiao, J., Olukotun,      The gVisor Authors. What is gVisor?, 2026. URL https:
+ K., Narasimhan, K. R., Shang, J., Sen, K., Zaharia, M.,             //gvisor.dev/docs/. Accessed October 25, 2026.
+ Dimakis, A., Stoica, I., Gonzalez, J. E., and Cheung, A.
+                                                                   The Terminal-Bench Team. Terminal-Bench 2.1 Leader-
+ Frontiercs 2: A benchmark for computer science r&d,
+                                                                     board, 2026a. URL https://www.tbench.ai/
+ 2026. URL https://arxiv.org/abs/2610.2
+                                                                     leaderboard/terminal-bench/2.1. Accessed
+ 9932.
+                                                                     October 25, 2026.
+Maslej, N., Fattorini, L., Perrault, R., Gil, Y., Parli, V.,
+                                                                   The Terminal-Bench Team. Terminal-Bench 2.1, 2026b.
+ Kariuki, N., Capstick, E., Reuel, A., Brynjolfsson, E.,
+                                                                     URL https://www.tbench.ai/news/termi
+ Etchemendy, J., et al. Artificial Intelligence Index Report
+                                                                     nal-bench-2-1. Accessed October 25, 2026.
+ 2025. arXiv preprint arXiv:2504.07139, 2025. URL
+ https://arxiv.org/abs/2504.07139v3.                               The Terminal-Bench Team. Terminal-Bench 4.0, 2026c.
+                                                                     URL https://www.tbench.ai/news/termi
+Merrill, M., Shaw, A., Carlini, N., Li, B., Raj, H., Bercovich,
+                                                                     nal-bench-4-0. Accessed October 25, 2026.
+ I., Shi, L., Shin, J., Walshe, T., Buchanan, E. K., et al.
+ Terminal-Bench: Benchmarking Agents on Hard, Re-                  Ustiugov, D., Petrov, P., Kogias, M., Bugnion, E., and Grot,
+ alistic Tasks in Command Line Interfaces. In Inter-                 B. Benchmarking, analysis, and optimization of server-
+ national Conference on Learning Representations, vol-               less function snapshots. In Proceedings of the 26th ACM
+ ume 2026, pp. 40903–40986, 2026. URL https:                         International Conference on Architectural Support for
+ //proceedings.iclr.cc/paper_files/pa                                Programming Languages and Operating Systems, pp.
+ per/2026/file/444a3737adaee10d86ad2e                                559–572. ACM, 2021. doi: 10.1145/3445814.3446714.
+ f5f74468e6-Paper-Conference.pdf.                                    URL https://doi.org/10.1145/3445814.
+Modal. Configuring CPU, Memory, and Disk, 2026a. URL                 3446714.
+ https://modal.com/docs/guide/resourc
+                                                                   Vals AI. Terminal-Bench 2.1 Leaderboard and Methodol-
+ es. Accessed October 25, 2026.
+                                                                     ogy, 2026. URL https://vals-ai.com/benchm
+Modal. Sandbox, 2026b. URL https://modal.co                          arks/terminal-bench-2-1. Accessed October
+ m/docs/sdk/py/latest/Sandbox. Accessed                              25, 2026.
+ October 25, 2026.
+                                                                   Wang, X., Li, B., Song, Y., Xu, F. F., Tang, X., Zhuge, M.,
+NVIDIA. CUDA Checkpoint and Restore Utility, 2026.                  Pan, J., Song, Y., Li, B., Singh, J., et al. OpenHands: An
+ URL https://github.com/NVIDIA/cuda-c                               Open Platform for AI Software Developers as Generalist
+ heckpoint. Accessed October 25, 2026.                              Agents. In International Conference on Learning Repre-
+                                                                    sentations, volume 2025, pp. 65882–65919, 2025. URL
+Press, O., Amos, B., Zhao, H., Wu, Y., Ainsworth, S.,               https://proceedings.iclr.cc/paper_fi
+  Krupke, D., Kidger, P., Sajed, T., Stellato, B., Park,            les/paper/2025/file/a4b6ad6b48850c0c
+  J., et al. AlgoTune: Can Language Models Speed Up                 331d1259fc66a69c-Paper-Conference.pd
+  General-Purpose Numerical Programs? In Advances                   f.
+  in Neural Information Processing Systems, volume 38,
+  Main Conference. Curran Associates, Inc., 2025. doi:             Wei, X., Lu, F., Wang, T., Gu, J., Yang, Y., Chen, R., and
+  10.52202/085713-3585. URL https://doi.org/                        Chen, H. No Provisioned Concurrency: Fast RDMA-
+  10.52202/085713-3585.                                             codesigned Remote Fork for Serverless Computing. In
+                                                                    17th USENIX Symposium on Operating Systems Design
+Qin, R., Li, Z., He, W., Cui, J., Tang, H., Ren, F., Ma, T.,        and Implementation (OSDI 23), pp. 497–517. USENIX
+  Cai, S., Zhang, Y., Zhang, M., Wu, Y., Zheng, W., and             Association, 2023. URL https://www.usenix.o
+  Xu, X. Mooncake: A KVCache-centric Disaggregated                  rg/conference/osdi23/presentation/we
+  Architecture for LLM Serving. ACM Transactions on                 i-rdma.
+
+
+
+                                                                  13
+                           TideSand: Performance-Accurate Sandbox Multiplexing for LLM Agents
+
+Xia, T., Li, H., Li, Z., Chen, X., Kang, H., Qiao, Y., Xu, Y.,      Zheng, L., Yin, L., Xie, Z., Sun, C., Huang, J., Yu, C. H.,
+  and Stoica, I. Idleness is Relative: Exploiting Tool-Call           Cao, S., Kozyrakis, C., Stoica, I., Gonzalez, J. E., Bar-
+  Idle Windows for Offloading in Agentic Systems with                 rett, C., and Sheng, Y. SGLang: Efficient Execution
+  MORI. arXiv preprint arXiv:2606.00866, 2026. URL                    of Structured Language Model Programs. In Advances
+  https://arxiv.org/abs/2606.00866v1.                                 in Neural Information Processing Systems, volume 37,
+                                                                      pp. 62557–62583. Curran Associates, Inc., 2024. doi:
+Xu, C., Liu, Y., Li, Z., Chen, Q., Zhao, H., Zeng, D., Peng,          10.52202/079017-2000. URL https://doi.org/
+  Q., Wu, X., Zhao, H., Fu, S., and Guo, M. FaaSMem:                  10.52202/079017-2000.
+  Improving Memory Efficiency of Serverless Comput-
+  ing with Memory Pool Architecture. In Proceedings                 Zheng, Y., Fan, J., Fu, Q., Yang, Y., Zhang, W., and Quinn,
+  of the 29th ACM International Conference on Archi-                  A. AgentCgroup: Understanding and Controlling OS
+  tectural Support for Programming Languages and Op-                  Resources of AI Agents. arXiv:2602.09345, 2026.
+  erating Systems, Volume 3, pp. 331–348. ACM, 2024.
+  doi: 10.1145/3620666.3651355. URL https:                          Zhong, Y., Liu, S., Chen, J., Hu, J., Zhu, Y., Liu, X.,
+ //doi.org/10.1145/3620666.3651355.                                   Jin, X., and Zhang, H. DistServe: Disaggregating Pre-
+                                                                      fill and Decoding for Goodput-optimized Large Lan-
+Yang, J., Jimenez, C., Wettig, A., Lieret, K., Yao, S.,               guage Model Serving. In 18th USENIX Symposium on
+  Narasimhan, K., and Press, O. SWE-agent: Agent-                     Operating Systems Design and Implementation (OSDI
+  Computer Interfaces Enable Automated Software Engi-                 24), pp. 193–210. USENIX Association, 2024. URL
+  neering. In Advances in Neural Information Process-                 https://www.usenix.org/conference/os
+  ing Systems, volume 37, pp. 50528–50652. Curran Asso-               di24/presentation/zhong-yinmin.
+  ciates, Inc., 2024. doi: 10.52202/079017-1601. URL
+                                                                    Zhou, S., Xu, F. F., Zhu, H., Zhou, X., Lo, R., Srid-
+  https://doi.org/10.52202/079017-1601.
+                                                                      har, A., Cheng, X., Ou, T., Bisk, Y., Fried, D., Alon,
+Yao, J., Li, H., Liu, Y., Ray, S., Cheng, Y., Zhang, Q., Du, K.,      U., and Neubig, G. WebArena: A Realistic Web En-
+  Lu, S., and Jiang, J. CacheBlend: Fast Large Language               vironment for Building Autonomous Agents. In Inter-
+  Model Serving for RAG with Cached Knowledge Fusion.                 national Conference on Learning Representations, vol-
+  ACM Transactions on Computer Systems, 2026. doi:                    ume 2024, pp. 15585–15606, 2024. URL https:
+  10.1145/3790254. URL https://doi.org/10.1                           //proceedings.iclr.cc/paper_files/pa
+  145/3790254.                                                        per/2024/file/4410c0711e9154a7a2d26f
+                                                                      9b3816d1ef-Paper-Conference.pdf.
+Ye, Z., Chen, L., Lai, R., Lin, W., Zhang, Y., Wang, S.,
+  Chen, T., Kasikci, B., Grover, V., Krishnamurthy, A., and
+  Ceze, L. FlashInfer: Efficient and Customizable Attention         10    AI U SAGE D ISCLOSURE
+  Engine for LLM Inference Serving. In Proceedings of
+  Machine Learning and Systems, volume 7. MLSys, 2025.              We mainly used coding agents to help generate code. We
+  URL https://proceedings.mlsys.org/pa                              also used AI tools to proofread, correct grammar, and refine
+  per_files/paper/2025/file/dbf02b21d7                              sentences for writing.
+  7409a2db30e56866a8ab3a-Paper-Confere
+  nce.pdf.
+
+Yu, H., Basu Roy, R., Fontenot, C., Tiwari, D., Li, J.,
+  Zhang, H., Wang, H., and Park, S.-J. RainbowCake:
+  Mitigating Cold-starts in Serverless with Layer-wise
+  Container Caching and Sharing. In Proceedings of
+  the 29th ACM International Conference on Architec-
+  tural Support for Programming Languages and Oper-
+  ating Systems, Volume 1, pp. 335–350. ACM, 2024.
+  doi: 10.1145/3617232.3624871. URL https:
+  //doi.org/10.1145/3617232.3624871.
+
+Zhang, Y., Wo, T., Wang, J., Sun, X., Zhang, M., Yuan, C.,
+  Li, L., Hu, C., Zomaya, A. Y., and Yang, R. SpecBox:
+  Speculative Sandbox Scheduling for Efficient LLM Agent
+  Serving. arXiv preprint arXiv:2607.23933, 2026. URL
+  https://arxiv.org/abs/2607.23933v2.
+
+
+
+                                                                   14
+                             TideSand: Performance-Accurate Sandbox Multiplexing for LLM Agents
+
+A     LLM P RICE DATA
+
+Table 2. Models scoring at least 50% on Terminal-Bench 2.1, as plotted in Figure 1(a). Scores are the best independent result recorded in
+our data: T is the official tbench.ai leaderboard (The Terminal-Bench Team, 2026a), V is Vals AI (Terminus 2 harness) (Vals AI, 2026),
+and A is Artificial Analysis (Artificial Analysis, 2026). Prices are listed input/output rates in USD per 1M tokens compiled in October
+2026; blended weights input and output 3:1. Bold rows set a new lowest blended price.
+                Model                    Developer           Release       Open    TB2.1 (%)   Src   Input   Output   Blended
+                Gemini 3 Pro             Google              2025-11-18              73.9      T      2.00    12.00     4.500
+                Gemini 3 Flash           Google              2025-12-17              53.9      V      0.50     3.00     1.125
+                Claude Sonnet 4.6        Anthropic           2026-02-17              57.3      V      3.00    15.00     6.000
+                Gemini 3.1 Pro           Google              2026-02-19              70.8      V      2.00    12.00     4.500
+                GPT-5.4 mini             OpenAI              2026-03-17              54.7      V      0.75     4.50     1.688
+                GLM-5.1                  Zhipu               2026-03-27        ✓     58.6      T      1.00     3.20     1.550
+                Qwen3.6 Plus             Alibaba             2026-03-31              53.2      V      0.50     3.00     1.125
+                Claude Opus 4.7          Anthropic           2026-04-16              68.9      T      5.00    25.00    10.000
+                Kimi K2.6                Moonshot            2026-04-20        ✓     53.6      V      0.95     4.00     1.712
+                MiMo V2.5                Xiaomi              2026-04-22        ✓     60.7      V      0.14     0.28     0.175
+                MiMo V2.5 Pro            Xiaomi              2026-04-22        ✓     57.3      V     0.435     0.87     0.544
+                GPT-5.5                  OpenAI              2026-04-23              83.2      T      5.00    30.00    11.250
+                DeepSeek V4              DeepSeek            2026-04-24        ✓     50.2      V      1.32     3.96     1.980
+                Composer 2.5             Cursor              2026-05-18              58.4      V      0.50     2.50     1.000
+                Gemini 3.5 Flash         Google              2026-05-19              74.2      V      1.50     9.00     3.375
+                Qwen3.7 Max              Alibaba             2026-05-19              61.0      V      2.50     7.50     3.750
+                Claude Opus 4.8          Anthropic           2026-05-28              78.9      T      5.00    25.00    10.000
+                MiniMax-M3               MiniMax             2026-06-01        ✓     65.2      A      0.60     2.40     1.050
+                Qwen3.7 Plus             Alibaba             2026-06-02              52.8      V      0.40     1.60     0.700
+                Nemotron 3 Ultra         NVIDIA              2026-06-03        ✓     50.9      V      0.60     2.40     1.050
+                Claude Fable 5           Anthropic           2026-06-09              83.8      T     10.00    50.00    20.000
+                Kimi K2.7 Code           Moonshot            2026-06-12        ✓     67.0      V      0.95     4.00     1.712
+                GLM-5.2                  Zhipu               2026-06-16        ✓     67.8      V      1.40     4.40     2.150
+                Claude Sonnet 5          Anthropic           2026-06-30              74.6      T      2.00    10.00     4.000
+                Grok 4.5                 xAI                 2026-07-08              79.3      T      2.00     6.00     3.000
+                GPT-5.6 Luna             OpenAI              2026-07-09              79.0      V      0.20     1.20     0.450
+                GPT-5.6 Sol              OpenAI              2026-07-09              89.5      A      4.00    20.00     8.000
+                GPT-5.6 Terra            OpenAI              2026-07-09              78.4      T      2.00    12.00     4.500
+                Muse Spark 1.1           Meta                2026-07-09              76.2      T      1.25     4.25     2.000
+                Inkling                  Thinking Machines   2026-07-15        ✓     55.1      A      1.00     4.05     1.762
+                Kimi K3                  Moonshot            2026-07-16        ✓     85.0      A      3.00    15.00     6.000
+                Gemini 3.5 Flash-Lite    Google              2026-07-21              50.2      V      0.30     2.50     0.850
+                Gemini 3.6 Flash         Google              2026-07-21              73.8      V      1.50     7.50     3.000
+                Ling 3.0 Flash           InclusionAI         2026-07-23        ✓     50.2      V     0.075     0.22     0.111
+                Claude Opus 5            Anthropic           2026-07-24              84.6      V      5.00    25.00    10.000
+                Inkling Small            Thinking Machines   2026-07-30        ✓     55.1      V      0.30     1.20     0.525
+                DeepSeek V4 Flash 0731   DeepSeek            2026-07-31        ✓     67.0      V      0.44     1.32     0.660
+                Qwen3.8 Max              Alibaba             2026-08-02              67.4      V      2.00     6.00     3.000
+                Muse Spark 1.2           Meta                2026-08-05              69.7      V      1.25     4.25     2.000
+                Grok 4.6                 xAI                 2026-08-12              78.3      V      2.00     6.00     3.000
+                DeepSeek V4 Pro 0813     DeepSeek            2026-08-13        ✓     54.7      V      1.32     3.96     1.980
+                Gemini 3.7 Flash         Google              2026-08-13              77.5      V      1.50     7.50     3.000
+                Qwen3.8 27B              Alibaba             2026-08-14        ✓     79.8      A      0.50     3.00     1.125
+                GLM-5.3                  Zhipu               2026-08-18        ✓     83.9      A      1.40     4.40     2.150
+                GLM-5.3-Flash            Zhipu               2026-08-26        ✓     84.3      A     0.075     0.25     0.119
+                Hy4 Preview              Tencent             2026-08-27        ✓     55.1      V     0.834    2.501     1.251
+                Claude Fable 5.1         Anthropic           2026-09-01              91.4      A     10.00    50.00    20.000
+                Gemini 3.8 Flash         Google              2026-09-02              87.6      A      1.50     7.50     3.000
+                Muse Spark 1.3           Meta                2026-09-02              79.0      V      1.25     4.25     2.000
+                Qwen3.8 Max 0902         Alibaba             2026-09-02              88.8      A      2.00     6.00     3.000
+                GPT-6 Astra              OpenAI              2026-09-03              89.9      A     10.00    50.00    20.000
+                DeepSeek V4.1 Flash      DeepSeek            2026-09-09        ✓     74.5      V      0.30     1.20     0.525
+                Grok 4.7                 xAI                 2026-09-21              73.4      V      2.00     6.00     3.000
+                MiMo V2.6 Flash          Xiaomi              2026-09-21        ✓     76.4      V      0.14     0.28     0.175
+                MiMo V2.6 Pro            Xiaomi              2026-09-21        ✓     67.8      V     0.435     0.87     0.544
+                Claude Opus 5.5          Anthropic           2026-09-22              87.6      V      4.00    20.00     8.000
+                GPT-6 Luna               OpenAI              2026-09-22              73.0      V      0.10     0.50     0.200
+                GPT-6 Sol                OpenAI              2026-09-22              83.2      V      2.00    10.00     4.000
+                Claude Sonnet 5.5        Anthropic           2026-09-28              83.2      V      2.00    10.00     4.000
+                Gemini 4 Argon           Google              2026-09-30              57.7      V      4.00    20.00     8.000
+                Muse Spark Open          Meta                2026-10-15        ✓     76.4      A      1.25     4.25     2.000
+
+
+
+
+B     AGENT C GROUP BASELINE
+The AgentCgroup baseline in §6 is a port of the tool-call resource controller of AgentCgroup (Zheng et al., 2026), run as its
+cgroup-v2 control loop inside the same daemon as the other policies.
+
+
+
+                                                                          15
+                          TideSand: Performance-Accurate Sandbox Multiplexing for LLM Agents
+
+Each tool call, delimited by the sandbox’s model requests, opens a resource domain. A hint derived from the call (file tools
+and light shell commands low, package fetches medium, everything else high) sets the sandbox’s memory.high to the
+call’s allowance over the sandbox’s memory at the call’s start (256 MiB, 1 GiB, or the limit) and its CPU weight to its class’s
+(150 high, 50 low). Memory pressure, from host memory use above 85%, memory PSI above 10%, or a high-class call
+stalling on memory, opens one-second protection windows in which high-class sandboxes are protected with memory.low
+and low-class sandboxes are squeezed to their current use plus 256 MiB and frozen after three seconds over their cap. The
+controller’s per-call child cgroups cannot be created on the container’s exec path, so the domain is the sandbox’s cgroup, and
+the agent’s response to the controller’s throttling feedback, re-issuing the call with a higher hint, is replayed as a promotion
+of the hint after 30 seconds of throttling.
+
+
+
+
+                                                                16
+

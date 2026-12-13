@@ -1,0 +1,390 @@
+URL: https://www.infoq.com/news/2026/03/qcon-million-sandboxes-server
+Scaricata: 2026-12-13 19:19 UTC
+HTTP: 200 text/html;charset=utf-8 
+---
+QCon London 2026: Fixing the AI Infra Scale Problem by Stuffing 1M Sandboxes in a Single Server - InfoQ
+BT
+InfoQ Software Architects' Newsletter
+A monthly overview of things you need to know as an architect or aspiring architect.
+View an example
+Enter your e-mail address
+Select your country
+Select a country
+I consent to InfoQ.com handling my data as explained in this
+Privacy Notice
+.
+We protect your privacy.
+Close
+QCon AI Boston (July 8-9, 2027): Agents. Context. Evals. Security. See how other teams make decisions.
+Register Now
+Close
+Toggle Navigation
+Facilitating the Spread of Knowledge and Innovation in Professional Software Development
+English edition
+English edition
+Chinese edition
+Japanese edition
+French edition
+Write for InfoQ
+Search
+Register
+Sign in
+Unlock the full InfoQ experience
+Unlock the full InfoQ experience by logging in! Stay updated with your favorite authors and topics, engage with content, and download exclusive resources.
+Log In
+or
+Don't have an InfoQ account?
+Register
+Stay updated on topics and peers that matter to you
+Receive instant alerts on the latest insights and trends.
+Quickly access free resources for continuous learning
+Minibooks, videos with transcripts, and training materials.
+Save articles and read at anytime
+Bookmark articles to read whenever youre ready.
+Logo - Back to homepage
+News
+Articles
+Presentations
+Podcasts
+Guides
+Topics
+Development
+Java
+Kotlin
+.Net
+C#
+Swift
+Go
+Rust
+JavaScript
+Featured in  Development
+Not Just I/O: Using Async/Await for Computational Scheduling
+Orson Peters shares how Polars challenges standard systems dogma by applying async/await to compute-heavy workloads. He discusses isolating CPU and I/O into two distinct executors, implementing custom user-space scheduling primitives, and leveraging morsel-driven parallelism with LIFO task queues to maximize cache locality and achieve predictable, high-throughput data processing.
+All in  development
+Architecture & Design
+Architecture
+Enterprise Architecture
+Scalability/Performance
+Design
+Case Studies
+Microservices
+Service Mesh
+Patterns
+Security
+Featured in  Architecture & Design
+Architecture as Code for the Agentic AI Era: Lessons from FINOS CALM
+FINOS CALM treats software architecture as versioned JSON validated by JSON Schema and Spectral rules, instead of hand-drawn diagrams that go stale. This lets AI coding agents check changes against organizational patterns and controls. Current limitations include schema authoring effort, experimental tooling, and unresolved cross-repository reference conventions.
+All in  architecture-design
+AI Infrastructure
+Big Data
+Machine Learning
+NoSQL
+Database
+Data Analytics
+Streaming
+Featured in  AI, ML & Data Engineering
+Article Series: Engineering on Shifting Ground: Building Dependable AI Systems
+This series presents QCon AI Engineering capstone projects on building dependable AI systems despite variable outputs and changing models. Three articles cover adverse drug event extraction, suspicious activity report drafting, and Form I-9 reviews. They address reliability checks, evidence grounding, release gates, human review, and tamper-evident decision records.
+All in  ai-ml-data-eng
+Culture & Methods
+Agile
+Diversity
+Leadership
+Lean/Kanban
+Personal Growth
+Scrum
+Sociocracy
+Software Craftmanship
+Team Collaboration
+Testing
+UX
+Featured in  Culture & Methods
+The Hidden Power of Boring Problems
+Yinka Omole discusses why predictions of programming's demise miss the mark. Drawing lessons from Postgres, WhatsApp, and Netscape, he explains how senior engineers and architects can leverage innovation tokens, resist hype-driven rewrites, and invest in durable problem layers - like state machines and idempotency - that compound career leverage and technical resilience across shifting paradigms.
+All in  culture-methods
+DevOps
+Infrastructure
+Continuous Delivery
+Automation
+Containers
+Cloud
+Observability
+Featured in  DevOps
+AI-Assisted Software Delivery: from Code to Production
+The panelists explore how engineering teams adapt delivery architectures, pipelines, security, and governance for AI-assisted development. They share practical strategies for verifying AI-generated code, solving testing and deployment bottlenecks, maintaining human oversight, and measuring AI’s true impact on software velocity, quality, reliability, and operational cost.
+All in  devops
+Events
+Helpful links
+About InfoQ
+InfoQ Editors
+Write for InfoQ
+About C4Media
+Diversity
+Choose your language
+En
+中文
+日本
+Fr
+Jan
+12,
+2027
+High-Performing Teams Certification
+Compare team design, delivery flow, AI roles, and metrics with experienced practitioners.
+Online. Register Now.
+Jan
+21,
+2027
+AI Engineering Certification
+Work through your production AI decisions with senior engineers from other companies. Apply their perspectives to challenges from your own work.
+Online. Register Now.
+Jan
+22,
+2027
+AI Engineering Certification
+Building RAG pipelines or AI agents? Work through retrieval, context, evals, and reliability decisions with experienced practitioners.
+Online. Register Now.
+Jan
+22,
+2027
+Architect Certification
+Distributed systems, decentralized decisions, platform engineering, and AI architecture.
+Online. Register Now.
+Dec
+15-16,
+2026
+QCon AI New York
+Production AI across agents, context, evals, security, and infrastructure, from the senior engineers building it.
+Register.
+Apr
+13-16,
+2027
+QCon London
+What early-adopter teams have proven in production, across 15 engineering tracks.
+Register. Early bird ends Jan 12.
+Jul
+8-9,
+2027
+QCon AI Boston
+Learn from the decisions and trade-offs behind AI systems already running in production.
+Register. Early bird ends Jan 12.
+InfoQ Homepage
+News
+QCon London 2026: Fixing the AI Infra Scale Problem by Stuffing 1M Sandboxes in a Single Server
+Development
+QCon Architect Certification (online, Jan 22): Strengthen how you make & communicate architecture decisions.
+QCon London 2026: Fixing the AI Infra Scale Problem by Stuffing 1M Sandboxes in a Single Server
+Mar 23, 2026
+4
+min read
+by
+Steef-Jan Wiggers
+Follow us on
+Youtube
+232K Followers
+Linkedin
+26K Followers
+Instagram
+New
+RSS
+19K Readers
+X
+57.1k Followers
+Facebook
+21K Likes
+Bluesky
+New
+Listen to this article -
+0:00
+Audio ready to play
+Your browser does not support the audio element.
+0:00
+0:00
+Normal
+1.25x
+1.5x
+Like
+Reading list
+At QCon London 2026,
+Felipe Huici
+, CEO and co-founder of Unikraft, stood before an audience and woke up virtual machine number 1,000,000 on a commodity server. It responded with "
+Kubernetes rocks
+" in about ten milliseconds. The demo capped a talk that traced a decade-long journey from academic research into unikernels to a cloud platform that can cold-boot and respond from a VM in single-digit milliseconds, and cram over a million of those VMs scaled to zero onto off-the-shelf hardware.
+Huici started with a primer on isolation primitives, cutting through what he called "
+isolation soup:
+"
+Containers
+, VMs, microVMs,
+unikernels
+, and language-level isolates. The industry has plenty of options, and most people have stopped caring about the distinctions. But the distinctions matter. His argument centred on the
+trusted computing base
+: the shared software everything sits on top of. For VMs, that's the hypervisor, small and purpose-built. For containers, it's the entire Linux kernel, tens of millions of lines of code. For language runtimes, larger still. A microVM, he pointed out, is just a VM launched by
+Firecracker;
+the name is marketing, not architecture. A unikernel is still a VM too, but with a custom OS that includes only what the application needs. Sticking a container inside a VM gives you VM-grade isolation, regardless of whether you can make that efficient.
+That question has been the thread running through Huici's career. As a PhD student at UCL, he worked on virtualized packet processing, building custom VMs on top of the Xen hypervisor's Mini-OS. That work led to
+ClickOS
+, published at NSDI 2014, which demonstrated VMs booting in thirty milliseconds and processing packets at ten gigabits per second. When Docker arrived and everyone declared containers the silver bullet, his team published "My VM is Lighter (and Safer) than Your Container" at SOSP 2017, showing that with careful engineering, you could pack 8,000 VMs onto a server, achieving millisecond boot times that matched container performance while retaining VM-grade isolation.
+The trouble was that each of those specialised VMs was handcrafted. Every new application meant starting over. So Huici's team created
+Unikraft
+, a Linux Foundation open-source project that provides an SDK for building unikernels, stripped-down, single-purpose VMs with only the OS components the application actually needs. The project won the Best Paper Award at
+EuroSys 2021
+and has been under development for seven years, with the core goal of achieving sufficient Linux API compatibility for unmodified applications to run on it.
+Getting a fast image was only part of the problem, though. Huici described the moment of naivety when he deployed one of these lean images to AWS, expecting ten-millisecond boot times and getting thirty seconds instead. The image was fast, but everything around it was not: load balancers, proxies, controllers, and the virtual machine monitor. The team had to apply unikernel-style efficiency thinking to the entire stack, rebuilding components with shared-memory communication and stripping out unnecessary layers. They chose Firecracker as the VMM, but rejected both QEMU (too slow) and Intel Cloud Hypervisor (too much CPU jitter at high VM counts).
+The real breakthrough was VM snapshots. Instead of cold-booting an application every time, the platform takes a snapshot once the application has finished initialising. From then on, every new instance resumes from that pre-warmed state in milliseconds. This enables stateful scale-to-zero: a VM goes to sleep when idle, consuming no CPU and minimal memory, and wakes up exactly where it left off when a request arrives. Huici showed that for a typical workload where maybe twenty out of a thousand users are active at any moment, the other 980 can be sleeping, turning server density from a hardware constraint into a scheduling problem.
+Scaling up required solving a string of Linux kernel headaches: limits on tap devices and bridge ports, TCP lock contention at tens of thousands of VMs, and snapshot storage that grows linearly. The team developed compressed and differential snapshots, bringing storage for a million sleeping VMs to roughly twelve terabytes, feasible with commodity NVMe drives.
+In the live demo, Huici spun up scaled-to-zero NGINX instances, ran AI agent sandboxes powered by Claude that resumed from sleep to answer questions in milliseconds, then demonstrated the million-VM box responding on demand. He also showed a virtual kubelet integration that presents microVMs as Kubernetes pods, always reporting "running" to the scheduler while silently sleeping and waking underneath, preserving Kubernetes semantics without sacrificing millisecond performance.
+During Q&A, an audience member asked about resource exhaustion when many tenants spike at once. Huici's answer was pragmatic: you dimension for peak concurrency, not total tenant count, and queue what you can't serve. The whole point of scale-to-zero is that you're no longer provisioning for every tenant simultaneously, just for the ones that are actually active. Another asked about credential exfiltration from agent VMs. Huici was blunt: never put good credentials inside the agent. An agent that cracks through the user/kernel boundary only gets root on its own kernel, not anyone else's. But the real defence is architectural: keep secrets in a host-side proxy that injects them into requests with firewall rules, where the agent itself has no access to the proxy or the credentials it holds.
+His closing message: speed, scale, and strong isolation used to be a pick-two trade-off in cloud infrastructure. With enough engineering care, he argued, you can have all three.
+About the Author
+Steef-Jan Wiggers
+Show more
+Show less
+Rate this Article
+Adoption
+Style
+Author Contacted
+This content is in the
+DevOps
+topic
+Related Topics:
+Development
+Architecture & Design
+DevOps
+AI, ML & Data Engineering
+Artificial Intelligence
+microkernel
+QCon London 2026
+Virtual Machines
+Related Editorial
+Related Sponsors
+AI Security Playbook: Move Faster with AI, Without Compromising Security
+Related Sponsor
+Equal Experts helps organizations harness AI, modernize technology, and build better software through expert engineering, collaboration, and innovative delivery practices.
+Learn more
+.
+The InfoQ
+Newsletter
+A round-up of last week’s content on InfoQ sent out every Tuesday. Join a community of over 250,000 senior developers.
+View an example
+Enter your e-mail address
+Select your country
+Select a country
+I consent to InfoQ.com handling my data as explained in this
+Privacy Notice
+.
+We protect your privacy.
+Development
+C++26 Draft Reopened Over Contracts Objections, Now Finalized Again
+Not Just I/O: Using Async/Await for Computational Scheduling
+Google Open-Sources ABFS to Accelerate Development in Large Git Repositories
+Architecture & Design
+Canva Adds Adaptive Backpressure to Queue Workers to Limit Dependency Overload
+Architecture as Code for the Agentic AI Era: Lessons from FINOS CALM
+PayPal MCP Gateway Handles 3.6M Tool Calls across Nearly 200 Servers
+Culture & Methods
+How Software Developers Can Invest in Fundamentals to Grow and Remain Effective
+Getting Heard When Reporting Bugs to Make an Impact
+The Hidden Power of Boring Problems
+AI, ML & Data Engineering
+DuckLabs Extends DuckDB Across Many Nodes with DuckDB Scales
+Anthropic Urges Developers to Strip Outdated Structure from Agent Harnesses
+Hugging Face Introduces Container Repos to Host OCI Images alongside Models
+DevOps
+Cloudsmith Launches AI Skills Registry for Agent Skills Governance
+GitLab 19.6 Expands Agentic Development with Greater AI Governance and Automated Security
+LinkedIn Runs Self-Managed Kubernetes Across 500,000 Bare-Metal Servers
+The InfoQ
+Newsletter
+A round-up of last week’s content on InfoQ sent out every Tuesday. Join a community of over 250,000 senior developers.
+View an example
+Get a quick overview of content published on a variety of innovator and early adopter technologies
+Learn what you don’t know that you don’t know
+Stay up to date with the latest information from the topics you are interested in
+Enter your e-mail address
+Select your country
+Select a country
+I consent to InfoQ.com handling my data as explained in this
+Privacy Notice
+.
+We protect your privacy.
+Building AI systems for production?
+Test your approach against the decisions and trade-offs of senior practitioners running agents, evals, model serving, and AI-assisted engineering in production.
+See what worked, what failed, and what they would do differently. Bring those lessons back to your team to make better-informed architecture and delivery decisions.
+REGISTER NOW
+QCon AI New York · December 15–16, 2026
+Menu
+Home
+About InfoQ
+Create account
+About C4Media
+Log In
+Media Kit
+QCon Conferences
+Events
+Diversity
+Write for InfoQ
+InfoQ Editors
+InfoQ Developer Marketing Blog
+Online Certifications
+QCon High-Performing Teams Certification
+Next cohort: Jan 12, 2027
+QCon AI Engineering Certification
+Next cohort: Jan 21, 2027 · Americas
+QCon AI Engineering Certification
+Next cohort: Jan 22, 2027 · EMEA
+QCon Architect Certification
+Next cohort: Jan 22, 2027
+QCon AI Engineering Certification
+Next cohort: Feb 27, 2027 · Americas
+All certifications
+→
+QCon Conferences
+QCon AI New York 2026
+Dec 15–16, 2026 · New York
+QCon London 2027
+Apr 13–16, 2027 · London
+QCon AI Boston 2027
+Jul 8–9, 2027 · Boston
+QCon San Francisco 2027
+Nov 15–19, 2027 · San Francisco
+All conferences
+→
+Podcasts and Newsletters
+The InfoQ Podcast
+Listen
+→
+Engineering Culture Podcast
+Listen
+→
+The Software Architects’ Newsletter
+Subscribe
+→
+Follow us on
+YouTube
+232K Followers
+LinkedIn
+26K Followers
+Instagram
+New
+X
+57K Followers
+Facebook
+21K Likes
+Bluesky
+New
+RSS
+19K Readers
+Contact
+General Feedback
+feedback@infoq.com
+Advertising
+sales@infoq.com
+Editorial
+editors@infoq.com
+Marketing
+marketing@infoq.com
+InfoQ.com and all content copyright © 2006-2026 C4Media Inc.
+Privacy Notice
+Terms and Conditions
+Cookie Policy
+Cookie Settings
+BT

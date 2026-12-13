@@ -1,0 +1,1220 @@
+URL: https://docs.cloud.google.com/kubernetes-engine/docs/how-to/node-memory-swap?hl=en
+Scaricata: 2026-12-13 19:18 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Configure nodes to use disk space as virtual memory  |  Google Kubernetes Engine (GKE)  |  Google Cloud Documentation
+Skip to main content
+Documentation
+close
+Get Started
+Get Started with Google Cloud
+Product List
+Cloud Customer Care
+Featured Products
+Agent Platform
+Apigee API Management
+BigQuery
+Compute Engine
+Cloud CDN
+Cloud Run
+Cloud Storage
+Cloud SQL
+Gemini Enterprise
+Google Kubernetes Engine
+Looker
+Cross-product Tools
+Access and resources management
+Costs and usage management
+Infrastructure as code
+SDK, languages, frameworks, and tools
+Technology Areas
+AI and ML
+Application development
+Application hosting
+Compute
+Data analytics and pipelines
+Databases
+Distributed, hybrid, and multicloud
+Industry solutions
+Migration
+Networking
+Observability and monitoring
+Security
+Storage
+/
+Console
+English
+Deutsch
+Español
+Español – América Latina
+Français
+Indonesia
+Italiano
+Português
+Português – Brasil
+עברית
+中文 – 简体
+中文 – 繁體
+日本語
+한국어
+Sign in
+Google Kubernetes Engine (GKE)
+Start free
+Overview
+Guides
+Reference
+Samples
+Resources
+Documentation
+More
+Overview
+Guides
+Reference
+Samples
+Resources
+Console
+Discover
+Product overview
+Explore GKE documentation
+Overview
+Main GKE documentation
+GKE AI/ML documentation
+GKE networking documentation
+GKE security documentation
+GKE fleet management documentation
+Use GKE or Cloud Run?
+Try it
+Create a cluster in the console
+Create a cluster with Terraform
+Explore your cluster
+Fine-tune GKE services with Gemini assistance
+Learn fundamentals
+Start learning about GKE
+Learn Kubernetes fundamentals
+Start learning about Kubernetes
+Introducing containers
+Kubernetes comic
+Kubernetes.io
+Video playlist: Learn Kubernetes with Google
+Learn GKE essentials
+GKE modes of operation
+Video playlist: GKE Essentials
+Common GKE user roles and tasks
+Get started
+Cluster lifecycle
+Cluster administration overview
+Cluster configuration
+Deploying workloads
+GKE cluster architecture
+Workflows and tools
+gcloud CLI overview
+GKE in the Google Cloud console
+Provision GKE resources with Terraform
+Install kubectl and configure cluster access
+Simplify deployment using your IDE
+Use the GKE remote MCP server
+Learning path: Containerize your app
+Overview
+Understand the monolith
+Modularize the monolith
+Prepare for containerization
+Containerize the modular app
+Deploy the app to a cluster
+Learning path: Scalable apps
+Overview
+Create a cluster
+Monitor with Prometheus
+Scale workloads
+Simulate failure
+Centralize changes
+Production considerations
+Design and plan
+Code samples
+Best practices for GKE
+Architectures
+Develop and deliver apps with Cloud Code, Cloud Build, and Google Cloud Deploy
+Address continuous delivery challenges
+Set up GKE clusters
+Plan clusters for running your workloads
+Compare features in GKE Autopilot and Standard
+About regional clusters
+About feature gates
+About alpha clusters
+About machine support with GKE clusters
+Design your GKE cluster with Gemini
+Design for capacity flexibility and efficiency with Gemini
+Set up Autopilot clusters
+About GKE Autopilot
+Create Autopilot clusters
+Extend the run time of Autopilot Pods
+Set up Standard clusters
+Create a zonal cluster
+Create a regional cluster
+Create an alpha cluster
+Create a cluster using Windows node pools
+Set up Standard clusters to use Autopilot mode
+Prepare to use clusters
+Use labels to organize clusters
+Manage GKE resources using Tags
+Configure node pools
+About node pools
+Add and manage node pools
+About node images
+About Containerd images
+Specify a node image
+About Arm workloads on GKE
+Create Standard clusters and node pools with Arm nodes
+Plan GKE Standard node sizes
+About Spot VMs
+About Windows Server containers
+Auto-repair nodes
+Automatically bootstrap GKE nodes with DaemonSets
+Update Kubernetes node labels and taints for node pools
+Use nested VMs with GKE clusters
+Set up clusters for multi-tenancy
+About cluster multi-tenancy
+Plan a multi-tenant environment
+Set up multi-tenant logging
+Use fleets to simplify multi-cluster management
+About fleets
+Create fleets
+Enhance scalability for clusters
+About GKE scalability
+Plan for scalability
+Plan for large GKE clusters
+Plan for large workloads
+Strategies to reduce startup latency
+About capacity buffers
+Configure capacity buffers
+Configure capacity buffers in custom ComputeClasses
+Provision extra compute capacity for rapid Pod scaling
+Consume reserved zonal resources
+About quicker workload startup with fast-starting nodes
+Reduce and optimize costs
+Design and configure GKE clusters for cost optimization
+Configure autoscaling for workloads
+Scaling deployed applications
+Autoscale workloads horizontally
+About horizontal Pod autoscaling
+Autoscale deployments using horizontal Pod autoscaling
+Collect horizontal Pod autoscaler event logs
+About autoscaling workloads based on metrics
+Autoscale Pods by using custom or external metrics
+Configure autoscaling for LLM workloads on GPUs
+Configure autoscaling for LLM workloads on TPUs
+Scale to and from zero using HPA
+Scale to zero using KEDA
+Autoscale workloads vertically
+About vertical Pod autoscaling
+Scale container resource requests and limits
+Rightsize HPA workloads with VPA
+Collect vertical Pod autoscaler event logs
+Configure multidimensional Pod autoscaling
+Accelerate application startup using CPU startup boost
+Configure autoscaling for infrastructure
+About cluster autoscaling
+Configure cluster autoscaling
+View cluster autoscaling events
+About node pool auto-creation
+Configure node pool auto-creation
+Configure granular resource limits
+Deploy a self-hosted cluster autoscaler
+Run fault-tolerant workloads at lower costs
+Use Spot Pods on Autopilot clusters
+Use Spot VMs to run workloads on GKE Standard clusters
+Use preemptible VMs to run workloads
+View GKE costs
+View cluster costs breakdown
+View cost-related optimization metrics
+Optimize GKE costs
+Right-size your GKE workloads at scale
+Reduce costs by scaling down GKE clusters during off-peak hours
+Identify underprovisioned and overprovisioned GKE clusters
+Identify idle GKE clusters
+Identify underprovisioned and overprovisioned workloads
+Provision storage
+About storage for GKE clusters
+Use Kubernetes features, primitives, and abstractions for storage
+Use persistent volumes and provisioning
+Use StatefulSets
+About volume snapshots
+Use volume expansion
+Populate volumes with data from Cloud Storage
+About the GKE Volume Populator
+Automate data transfer to Hyperdisk ML
+Block storage
+Provision and use Persistent Disks
+Using the Compute Engine Persistent Disk CSI driver
+Persistent volume attach limits
+Using pre-existing persistent disks
+Manually install a CSI driver
+Using persistent disks with multiple readers (ReadOnlyMany)
+Persistent disks backed by SSD
+Regional persistent disks
+Increase stateful app availability with Stateful HA Operator
+Provision and use Hyperdisk
+About Hyperdisk
+Scale your storage performance using Hyperdisk
+Optimize storage performance and cost with Hyperdisk Storage Pools
+Accelerate AI/ML data loading using Hyperdisk ML
+Provision and use GKE Data Cache
+Accelerate read performance of stateful workloads with GKE Data Cache
+Manage your persistent storage
+Configure a boot disk for node file systems
+Clone persistent disks
+Back up and restore Persistent Disk storage using volume snapshots
+Optimize disk performance
+About optimizing disk performance
+Monitor disk performance
+Local SSD and ephemeral storage
+About Local SSD storage for GKE
+Provision Local SSD-backed ephemeral storage
+Provision Local SSD-backed raw block storage
+Provision and use mixed Local SSDs for raw block and ephemeral storage
+Create a Deployment using an EmptyDir Volume
+Use dedicated Persistent Disks as ephemeral volumes
+File storage
+Provision and use Lustre volumes
+About Managed Lustre for GKE
+Create and use a volume backed by Managed Lustre
+Access existing Managed Lustre instances
+Expand Managed Lustre volumes
+Provision Managed Lustre on GKE using Cluster Toolkit
+Provision and use Filestore
+About Filestore support for GKE
+Access Filestore instances
+Deploy a stateful workload with Filestore
+About Filestore multishares for GKE
+Optimize multishares for GKE
+Back up and restore Filestore storage using volume snapshots
+Object storage
+Quickstart: Cloud Storage FUSE CSI driver for GKE
+About the Cloud Storage FUSE CSI driver for GKE
+Set up the Cloud Storage FUSE CSI driver
+Mount Cloud Storage buckets as ephemeral volumes
+Mount Cloud Storage buckets as persistent volumes
+Configure the Cloud Storage FUSE CSI driver sidecar container
+Optimize Cloud Storage FUSE performance
+Automate performance tuning with performance profiles
+Manual performance tuning
+Deploy and manage workloads
+Deploy Autopilot workloads
+Plan resource requests for Autopilot workloads
+About Autopilot workloads in GKE Standard
+Run Autopilot workloads in Standard clusters
+Configure node attributes with ComputeClasses
+About GKE ComputeClasses
+About built-in ComputeClasses in GKE
+About custom ComputeClasses
+Control autoscaled node attributes with custom ComputeClasses
+Configure capacity buffers in custom ComputeClasses
+Apply ComputeClasses to Pods by default
+About Balanced and Scale-Out ComputeClasses in Autopilot clusters
+Choose predefined ComputeClasses for Autopilot Pods
+Best practices for ComputeClasses
+Deploy workloads on optimized hardware
+Minimum CPU platforms for compute-intensive workloads
+Configure Pod bursting in GKE
+Analyze CPU performance using the PMU
+Run high performance computing (HPC) workloads with H4D
+Best practices for running HPC workloads
+Deploy workloads that have special security requirements
+About privileged workload admission in Autopilot mode
+Create allowlists for privileged workloads in Autopilot mode
+GKE Autopilot partners
+Privileged open source workloads in Autopilot mode
+Restrict privileged Autopilot workloads in organizations
+Control privileged workload admission in Autopilot mode
+Troubleshoot privileged Autopilot workloads and allowlists
+Deploy workloads that require specialized devices
+About dynamic resource allocation (DRA) in GKE
+Prepare your GKE infrastructure for DRA
+Deploy DRA workloads
+Snapshot and restore workloads with Pod snapshots
+About Pod snapshots
+Prepare for Pod snapshots
+Trigger a Pod snapshot
+Restore a workload from a Pod snapshot
+Troubleshoot Pod snapshots
+Migrate workloads
+Identify Standard clusters to migrate to Autopilot
+Prepare to migrate to Autopilot clusters from Standard clusters
+Manage workloads
+Place GKE Pods in specific zones
+Simulate zone failure
+Improve workload efficiency using NCCL Fast Socket
+About container image digests
+Using container image digests in Kubernetes manifests
+Improve workload initialization speed
+Use streaming container images
+Use secondary boot disks to preload data or container images
+Isolate your workloads using namespaces
+Continuous integration and delivery
+Plan for continuous integration and delivery
+Create a CI/CD pipeline with Azure Pipelines
+GitOps-style continuous delivery with Cloud Build
+Modern CI/CD with GKE
+A software delivery framework
+Build a CI/CD system
+Apply the developer workflow
+Deploy workloads by application types
+AI/ML workloads
+AI/ML orchestration on GKE
+About GKE Hypercluster
+Databases, caches, and data streaming workloads
+Data on GKE
+Plan your database deployments on GKE
+Managed databases
+Deploy an app using GKE Autopilot and Spanner
+Deploy WordPress on GKE with Persistent Disk and Cloud SQL
+Kafka
+Deploy Apache Kafka to GKE using Strimzi
+Deploy Apache Kafka to GKE using Confluent
+Redis
+Create a multi-tier web application with Redis and PHP
+Deploy a Redis cluster on GKE
+Deploy Redis to GKE using Redis Enterprise
+Optimize Redis performance on GKE
+MySQL
+Deploy a stateful MySQL cluster
+Migrate your MySQL data from Persistent Disk to Hyperdisk using snapshots
+Migrate your MySQL data from Persistent Disk to Hyperdisk using Backup for GKE
+Optimize MySQL performance on GKE
+PostgreSQL
+Deploy PostgreSQL to GKE using Zalando
+Deploy PostgreSQL to GKE using CloudNativePG
+SQL Server
+Deploy single instance SQL Server 2017 on GKE
+Memcached
+Deploy Memcached on GKE
+Vector databases
+Build a RAG chatbot using GKE and Cloud Storage
+Deploy a Qdrant database on GKE
+Deploy an Elasticsearch database on GKE
+Deploy a PostgreSQL vector database on GKE
+Deploy a Weaviate vector database on GKE
+Web servers and applications
+Plan for serving websites
+Deploy a stateful app
+Ensure workloads are disruption-ready
+Deploy a stateless app
+Allow direct connections to Autopilot Pods using hostPort
+Run Django
+Deploy an application from Cloud Marketplace
+Run full-stack workloads at scale on GKE
+Deploy a containerized web server app
+Game Servers
+Get support for Agones and Game Servers issues
+Isolate the Agones controller in your GKE cluster
+Deploy Arm workloads
+Prepare an Arm workload for deployment to Standard clusters
+Build multi-arch images for Arm workloads
+Deploy Autopilot workloads on Arm architecture
+Migrate x86 application on GKE to multi-arch with Arm
+Microsoft Windows
+Deploy a Windows Server application
+Build Windows Server multi-arch images
+Deploy ASP.NET apps with Windows Authentication in GKE Windows containers
+Manage and optimize clusters
+Manage cluster lifecycle changes to minimize disruption
+Optimize your usage of GKE with insights and recommendations
+Manage a GKE cluster
+Configure a cluster and workload for staging
+Optimize workload performance
+Upgrade clusters and node pools
+About GKE cluster upgrades
+Plan for cluster upgrades
+About release channels
+Use release channels
+About Autopilot cluster upgrades
+About Standard cluster upgrades
+Auto-upgrade nodes
+Manually upgrade a cluster's control plane or node pools
+About node upgrade strategies
+Configure node upgrade strategies
+About maintenance windows and exclusions
+Configure maintenance windows and exclusions
+About rollout sequencing with custom stages
+Sequence the rollout of cluster upgrades with custom stages
+About cluster upgrades with rollout sequencing
+Sequence the rollout of cluster upgrades
+Control the frequency of disruption from auto-upgrades
+Get notifications for cluster events
+About cluster notifications
+Receive cluster notifications through Pub/Sub
+Configure cluster to receive email notifications
+Configure cluster notifications for third-party services
+Get visibility into cluster upgrades
+Manage nodes
+Ensure resources for node upgrades
+Resize clusters by adding or removing nodes
+Define compact placement for nodes
+Migrate nodes to a different machine type
+Manage host maintenance
+Understand how to do host maintenance on GKE
+Monitor maintenance events
+Perform host maintenance for nodes running training and inference workloads
+Migrate nodes to Linux cgroupv2
+Configure writable cgroups for containers
+Customize containerd configuration
+Customize node system configuration
+Configure nodes to use disk space as virtual memory
+Configure Windows Server nodes to join a domain
+Simultaneous multi-threading (SMT) for high performance compute
+Delete clusters
+Use Kubernetes beta APIs with GKE clusters
+Ensure control plane stability when using webhooks
+Use Backup for GKE
+Monitor
+Observability for GKE
+Set up Google Cloud Managed Service for Prometheus
+Use Managed OpenTelemetry
+Managed OpenTelemetry overview
+Deploy Managed OpenTelemetry
+Monitor clusters and workloads
+Configure metrics collection
+Configure automatic application monitoring for workloads
+View observability metrics
+Collect and view observability metrics
+Collect and view control plane metrics
+Collect and view kube state metrics
+Collect and view cAdvisor/Kubelet metrics
+Collect and view DCGM metrics
+Use application performance metrics
+Collect specific Prometheus metrics from Kubernetes
+Monitor startup latency metrics
+Understand cluster usage profiles with GKE usage metering
+Application observability with Prometheus on GKE
+Set up Elastic Stack on GKE
+View and process logs
+About GKE logs
+View GKE logs
+Control log ingestion
+Adjust log throughput
+Set up multi-tenant logging
+Troubleshooting
+Overview
+Introduction to troubleshooting
+Overview
+Review service health and incidents
+Assess cluster and workload health
+Investigate a cluster's state
+Conduct historical analysis
+Perform proactive monitoring
+Accelerate diagnosis
+Example troubleshooting scenario
+Cluster setup
+Cluster creation
+Autopilot clusters
+Kubectl command-line tool
+Standard node pools
+Node NotReady status
+Node registration
+Container runtime
+Windows Server node pools
+Autoscaling
+Cluster autoscaler not scaling down
+Cluster autoscaler not scaling up
+Horizontal Pod autoscaling
+Vertical Pod autoscaling
+Custom ComputeClass
+Capacity buffers
+Storage
+Storage in GKE
+GKE Volume Populator
+Cluster security
+Networking
+Workloads
+Deployed workloads
+Image pulls
+CrashLoopBackOff events
+OOM events
+Arm workloads
+TPUs
+GPUs
+Privileged workloads on Autopilot
+Cluster management
+Upgrades
+Concurrent operations
+Webhooks
+Namespace stuck in the Terminating state
+Scalability
+Monitoring
+System metrics
+Monitoring dashboards
+Missing logs
+4xx errors
+Known issues
+Deprecations
+Feature and API deprecations
+Viewing deprecation insights and recommendations
+Migrate from Policy Controller
+Identity Service for GKE deprecation
+Configure exec probe timeouts before upgrading to GKE version 1.35
+Posture management feature deprecations
+Transition from Container Registry to Artifact Registry in GKE
+Migrate nodes to containerd 2
+Workload vulnerability scanning removal in GKE standard edition
+Deprecated authentication plugin for Kubernetes clients
+PodSecurityPolicy deprecation
+About the Docker node image deprecation
+Ensure compatibility of TLS certificates before upgrading to GKE 1.29
+Ensuring compatibility of webhook certificates before upgrading to v1.23
+Kubernetes API deprecations
+Kubernetes 1.32 deprecated APIs
+Kubernetes 1.29 deprecated APIs
+Kubernetes 1.27 deprecated APIs
+Kubernetes 1.26 deprecated APIs
+Kubernetes 1.25 deprecated APIs
+Kubernetes Ingress Beta APIs removed in GKE 1.23
+Kubernetes 1.22 deprecated APIs
+Archive
+Setting up automated deployments
+Get Started
+Get Started with Google Cloud
+Product List
+Cloud Customer Care
+Featured Products
+Agent Platform
+Apigee API Management
+BigQuery
+Compute Engine
+Cloud CDN
+Cloud Run
+Cloud Storage
+Cloud SQL
+Gemini Enterprise
+Google Kubernetes Engine
+Looker
+Cross-product Tools
+Access and resources management
+Costs and usage management
+Infrastructure as code
+SDK, languages, frameworks, and tools
+Technology Areas
+AI and ML
+Application development
+Application hosting
+Compute
+Data analytics and pipelines
+Databases
+Distributed, hybrid, and multicloud
+Industry solutions
+Migration
+Networking
+Observability and monitoring
+Security
+Storage
+Home
+Documentation
+Application hosting
+Google Kubernetes Engine (GKE)
+Guides
+Send feedback
+Configure nodes to use disk space as virtual memory
+Stay organized with collections
+Save and categorize content based on your preferences.
+Standard
+Google Kubernetes Engine (GKE) node memory swap lets GKE nodes use disk
+space as virtual memory when physical memory is exhausted. Node memory swap can
+help improve application resilience and prevent out-of-memory (OOM) errors for
+certain workloads.
+When to use node memory swap
+Use node memory swap to provide a buffer against OOM errors for memory-intensive
+applications, especially during unexpected usage spikes. Node memory swap can
+help improve your workload resilience, such as in the following scenarios:
+Run workloads with unpredictable memory patterns.
+Reduce the risk of applications crashing because of node memory exhaustion.
+Optimize costs by avoiding the need to overprovision memory for occasional
+peaks.
+How node memory swap works
+When you enable node memory swap, GKE configures the node's
+operating system to use disk space as virtual memory. This process provides a
+buffer for applications that experience temporary memory pressure.
+GKE calculates
+container swap limits
+based on the container's memory
+resource limits and the node's total memory.
+You can configure swap on different storage types to balance performance and
+cost:
+Boot disk
+: uses the node's boot disk for swap space.
+Ephemeral Local SSD
+: uses a Local SSD that is also shared with Pod
+ephemeral storage. If the node uses
+mixed Local SSD capacity
+,
+swap uses only the ephemeral storage portion of the Local SSDs.
+Dedicated Local SSD
+: reserves one or more Local SSDs exclusively for
+swap.
+To protect sensitive data, GKE encrypts swap space by default using an ephemeral
+key.
+Requirements and limitations
+Node memory swap has the following requirements and limitations:
+GKE clusters must be version
+1.34.1-gke.1341000
+or
+later.
+Only Pods that have the
+Burstable
+Quality of Service (QoS) class can use
+node memory swap. For more information about QoS classes, see the Kubernetes
+documentation for
+Pod quality of service classes
+.
+To resize the memory resources of containers, you must set the
+container resize policy
+to
+RestartContainer
+.
+If you configure node memory swap to use a boot disk, the swap size cannot
+exceed 50% of the boot disk's total capacity.
+If you configure node memory swap to use a Local SSD, you must ensure the following
+requirements are met:
+The machine type must support Local SSDs. You can only use Local SSDs provisioned as
+ephemeral storage
+or
+mixed storage
+. You can't use Local SSD provisioned as raw block device storage. For a list of supported swap profiles in this mode, see
+Node memory swap with mixed Local SSD capacity
+.
+Nodes must be provisioned with Local SSDs. The provisioning method depends on
+the machine series:
+For first or second generation machine series, set the
+--ephemeral-storage-local-ssd=count
+flag.
+For third or fourth generation machine series, choose a machine type
+that bundles Local SSDs.
+The default
+e2-medium
+machine type does not support Local SSDs, so you
+must select a different machine type.
+For instructions on how to create or update a cluster so it provisions Local
+SSDs, see
+Provision and use Local SSD-backed ephemeral storage
+.
+Best practices
+Node memory swap is intended as a safety net for unpredictable memory spikes,
+not a replacement for sufficient physical memory. For guidance on optimizing
+workloads, see
+Right-size your GKE workloads at scale
+.
+You should also consider the following best practices when using node memory
+swap:
+Isolate node memory swap-enabled nodes by
+applying a taint to the node pool
+, for example,
+gke-swap=enabled:NoSchedule
+, and adding a corresponding toleration to the
+workloads intended to use swap.
+Size your node memory swap space appropriately. Insufficient node memory
+swap space might not prevent OOM errors, and excessive use can degrade
+performance.
+Monitor node memory swap use on your workloads. Frequent use of node memory
+swap can be an indicator of memory pressure.
+Before you begin
+Before you start, make sure that you have performed the following tasks:
+Enable
+the Google Kubernetes Engine API.
+Enable Google Kubernetes Engine API
+To use the Google Cloud CLI for this task,
+install
+and then
+initialize
+the
+gcloud CLI. If you previously installed the gcloud CLI, get the latest
+version by running the
+gcloud components update
+command. Earlier gcloud CLI versions might not support running the commands in this document.
+Note:
+For existing gcloud CLI
+installations, make sure to set the
+compute/region
+property
+. If you use primarily zonal clusters,  set the
+compute/zone
+instead. By setting a default location,
+you can avoid errors in the gcloud CLI like the following:
+One of [--zone, --region] must be supplied: Please specify location
+. You might need to specify the location in certain commands if the location of your cluster differs from the default that you set.
+Enable node memory swap
+You can enable node memory swap on a cluster or node pool basis. To enable
+node memory swap, create or update a
+system-config.yaml
+file that contains
+the node memory swap configuration that you want. The following example
+enables node memory swap with default settings:
+linuxConfig
+:
+swapConfig
+:
+enabled
+:
+true
+There are additional settings that you can configure. This example configures
+unencrypted swap to use 30% of an ephemeral Local SSD's storage:
+linuxConfig
+:
+swapConfig
+:
+enabled
+:
+true
+encryptionConfig
+:
+disabled
+:
+true
+ephemeralLocalSsdProfile
+:
+swapSizePercent
+:
+30
+For a list of optional fields that you can configure, see the
+LinuxNodeConfig
+API documentation
+.
+Enable node memory swap on a cluster
+To enable node memory swap on a cluster, complete one of the following steps:
+To create a new cluster with node memory swap enabled, run the following
+command:
+gcloud
+container
+clusters
+create
+CLUSTER_NAME
+\
+--location
+=
+LOCATION
+\
+--cluster-version
+=
+1
+.34.1-gke.1341000
+\
+--system-config-from-file
+=
+system-config.yaml
+Replace the following:
+CLUSTER_NAME
+: the name of your new cluster.
+LOCATION
+: the region or zone for your cluster.
+Note:
+For Local SSDs on first and second generation machine types, pass the
+--ephemeral-storage-local-ssd
+flag
+.
+To update an existing cluster to enable node memory swap, run the following
+command:
+gcloud
+container
+clusters
+update
+CLUSTER_NAME
+\
+--location
+=
+LOCATION
+\
+--system-config-from-file
+=
+system-config.yaml
+Replace the following:
+CLUSTER_NAME
+: the name of your new cluster.
+LOCATION
+: the region or zone for your cluster.
+Enable node memory swap on a node pool
+To enable node memory swap on a node pool, complete one of the following steps:
+To create a new node pool with node memory swap enabled, run the following
+command:
+gcloud
+container
+node-pools
+create
+NODEPOOL_NAME
+\
+--cluster
+=
+CLUSTER_NAME
+\
+--location
+=
+LOCATION
+\
+--node-version
+=
+1
+.34.1-gke.1293000
+\
+--system-config-from-file
+=
+system-config.yaml
+\
+--machine-type
+=
+MACHINE_TYPE
+Replace the following:
+NODEPOOL_NAME
+: the name of your new node pool.
+CLUSTER_NAME
+: the name of your cluster.
+LOCATION
+: the region or zone for your cluster.
+MACHINE_TYPE
+: a compatible machine type. For Local SSDs, ensure that you choose a machine type that
+bundles Local SSDs
+, for example
+n1-standard-1
+.
+Note:
+For Local SSDs on first and second generation machine types, pass the
+--ephemeral-storage-local-ssd
+flag
+.
+To update an existing node pool to enable node memory swap, run the following
+command:
+gcloud
+container
+node-pools
+update
+NODEPOOL_NAME
+\
+--cluster
+=
+CLUSTER_NAME
+\
+--location
+=
+LOCATION
+\
+--system-config-from-file
+=
+system-config.yaml
+Replace the following:
+NODEPOOL_NAME
+: the name of your node pool.
+CLUSTER_NAME
+: the name of your cluster.
+LOCATION
+: the region or zone for your cluster.
+Verify the configuration
+To verify that node memory swap is enabled, complete the following steps:
+Verify that the
+system-config.yaml
+is applied with the
+swapConfig
+settings
+by running the following command:
+gcloud
+container
+node-pools
+describe
+NODEPOOL_NAME
+\
+--cluster
+=
+CLUSTER_NAME
+\
+--location
+=
+LOCATION
+\
+--format
+=
+'yaml(config.linuxNodeConfig.swapConfig)'
+Verify the kubelet configuration exists on the node by running the following
+command:
+kubectl
+get
+--raw
+"/api/v1/nodes/
+NODE_NAME
+/proxy/configz"
+|
+jq
+.kubeletconfig.memorySwap
+Monitor memory swap use
+You can monitor node memory with Cloud Monitoring or
+kubectl
+.
+Monitoring
+The following system metrics are available by default for observing swap
+usage:
+kubernetes.io/node/memory/swap_used_bytes
+kubernetes.io/container/memory/swap_used_bytes
+GKE also provides container-level swap usage metrics through cAdvisor. To
+use these metrics,
+enable cAdvisor on the cluster
+:
+prometheus.googleapis.com/container_memory_swap/gauge
+kubectl
+Monitor swap usage with
+kubectl
+commands by completing the following steps:
+Check the
+SwapDetected
+condition on the node object by running the following command:
+kubectl
+get
+node
+NODE_NAME
+-o
+jsonpath
+=
+'{.status.conditions[?(@.type=="Swap")]}'
+|
+jq
+.
+The output is similar to the following:
+{
+"lastHeartbeatTime"
+:
+"2025-07-11T00:14:52Z"
+,
+"lastTransitionTime"
+:
+"2025-06-25T05:20:10Z"
+,
+"message"
+:
+"Swap is active: Total=49Gi Used=0B Free=49Gi"
+,
+"reason"
+:
+"SwapDetected"
+,
+"status"
+:
+"True"
+,
+"type"
+:
+"Swap"
+}
+Check the swap capacity by running the following command:
+kubectl
+get
+node
+NODE_NAME
+-o
+jsonpath
+=
+'{.status.nodeInfo.swap}'
+The output is similar to the following:
+{
+"capacity"
+:
+53687087104
+}
+Node memory swap with mixed Local SSD capacity
+Note:
+To use mixed Local SSD capacity for swap, your nodes must be running GKE version 1.37.0-gke.3570000 or later.
+You can enable node memory swap on node pools that
+provision mixed Local SSDs
+.
+GKE supports the following swap profiles:
+Boot disk (
+bootDiskProfile
+)
+Ephemeral Local SSD (
+ephemeralLocalSsdProfile
+)
+: GKE allocates swap
+space from the ephemeral storage portion of the Local SSDs, not from
+the raw block partitions.
+GKE does not support the dedicated Local SSD swap profile
+(
+dedicatedLocalSsdProfile
+) with mixed Local SSDs.
+If you use the ephemeral Local SSD profile, note the following:
+The
+swapSizePercent
+field is a percentage of the ephemeral capacity that
+you set with the
+capacity
+subfield, not the total physical Local SSD
+capacity. For example, with settings like
+capacity=200GB
+and
+swapSizePercent: 20
+,
+GKE allocates 40 GiB of swap.
+Swap space reduces the ephemeral storage available to your Pods.
+GKE calculates the
+reserved ephemeral storage
+from the ephemeral capacity minus the swap size.
+The swap size can't exceed 80% of the ephemeral capacity minus the ephemeral
+storage that GKE reserves for system use. If the ephemeral
+capacity is too small to fit swap, the request fails.
+The following example
+system-config.yaml
+file allocates 20% of the ephemeral
+capacity to swap:
+linuxConfig
+:
+swapConfig
+:
+enabled
+:
+true
+ephemeralLocalSsdProfile
+:
+swapSizePercent
+:
+20
+To create a node pool with mixed Local SSD capacity and node memory swap, run the
+following command:
+gcloud
+container
+node-pools
+create
+POOL_NAME
+\
+--cluster
+=
+CLUSTER_NAME
+\
+--machine-type
+=
+MACHINE_TYPE
+\
+--ephemeral-storage-local-ssd
+count
+=
+NUMBER_OF_DISKS
+,capacity
+=
+CAPACITY
+\
+--system-config-from-file
+=
+system-config.yaml
+Replace the following:
+POOL_NAME
+: the name of the new node pool you want to
+create.
+CLUSTER_NAME
+: the name of the cluster.
+MACHINE_TYPE
+: the machine type to use. You cannot use
+Local SSDs with the default
+e2-medium
+machine type, because
+shared-core machine types
+don't
+support them.
+NUMBER_OF_DISKS
+: the number of Local SSD disks to
+provision on each node.
+CAPACITY
+: the total Local SSD capacity to format for
+ephemeral storage. This value must be greater than 0 and strictly less than
+the total physical Local SSD capacity (disk count × per-disk size), for
+example,
+200GB
+.
+Disable node memory swap
+To disable node memory swap, update your
+system-config.yaml
+file by completing the following steps:
+Update the
+system-config.yaml
+file to set
+swapConfig.enabled
+to
+false
+:
+linuxConfig
+:
+swapConfig
+:
+enabled
+:
+false
+Update the node pool with the new configuration:
+gcloud
+container
+node-pools
+update
+NODEPOOL_NAME
+\
+--cluster
+=
+CLUSTER_NAME
+\
+--location
+=
+LOCATION
+\
+--system-config-from-file
+=
+system-config.yaml
+What's next
+Learn more about
+customizing node system configuration
+.
+Learn more about
+GKE storage options
+.
+Send feedback
+Except as otherwise noted, the content of this page is licensed under the
+Creative Commons Attribution 4.0 License
+, and code samples are licensed under the
+Apache 2.0 License
+. For details, see the
+Google Developers Site Policies
+. Java is a registered trademark of Oracle and/or its affiliates.
+Last updated 2026-12-03 UTC.
+Products and pricing
+See all products
+Google Cloud pricing
+Google Cloud Marketplace
+Contact sales
+Support
+Community forums
+Support
+Release Notes
+System status
+Resources
+GitHub
+Getting Started with Google Cloud
+Code samples
+Cloud Architecture Center
+Training and Certification
+Builders Hub
+Engage
+Blog
+Events
+X (Twitter)
+Google Cloud on YouTube
+Google Cloud Tech on YouTube
+Android
+Chrome
+Firebase
+Google AI
+About Google
+Privacy
+Site terms
+Google Cloud terms
+Manage cookies
+Our third decade of climate action: join us
+Sign up for the Google Cloud newsletter
+Subscribe
+English
+Deutsch
+Español
+Español – América Latina
+Français
+Indonesia
+Italiano
+Português
+Português – Brasil
+עברית
+中文 – 简体
+中文 – 繁體
+日本語
+한국어

@@ -1,0 +1,4 @@
+URL: https://try.scaleops.com/playground
+Scaricata: 2026-12-13 19:19 UTC
+HTTP: 302 text/plain; charset=utf-8 curl: (47) Maximum (50) redirects followed
+---

@@ -1,0 +1,172 @@
+URL: https://tianpan.co/blog/2026/07/02/the-warm-sandbox-pool
+Scaricata: 2026-12-13 19:16 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+The Warm Sandbox Pool: Infrastructure Economics When Every Agent Task Gets Its Own Machine
+Skip to main content
+TianPan.co
+Courses
+All Courses
+Browse every course, free and Insider.
+System Design & Architecture
+Learn how to design scalable systems and crack system design interviews.
+Product Management
+Master the skills needed to excel as a product manager in tech.
+Break into Web3
+Learn the fundamentals of Web3 and blockchain technology.
+Polishing UI
+Master the art of creating beautiful and functional user interfaces.
+Rebooting the Soul
+Explore the intersection of technology, mindfulness, and personal growth.
+Blog
+Products
+Forum
+Search
+English
+Blog
+The Warm Sandbox Pool: Infrastructure Economics When Every Agent Task Gets Its Own Machine
+July 2, 2026
+10 min read
+Tian Pan
+insider
+ai-agents
+infrastructure
+microvms
+sandboxing
+Ask AI
+If you run coding agents at any real scale, you own a fleet of ephemeral virtual machines. You may not have signed up for that. It happened the moment you decided — correctly — that untrusted, model-generated code should never execute inside your application's trust boundary. Every task gets its own sandbox, every sandbox is a microVM or hardened container, and suddenly the platform team that thought it was building "an agent product" is operating something that looks suspiciously like a miniature AWS Lambda: pool warming, snapshot pipelines, bin-packing schedulers, and a reaper process for the environments nobody came back for.
+The trap is assuming your container orchestration instincts transfer cleanly. Some do. But Kubernetes grew up scheduling long-lived, homogeneous services, and agent sandboxes are the opposite: short-lived, wildly heterogeneous, and created at rates that make a deployment rollout look leisurely. The teams that struggle are the ones that treat sandbox infrastructure as "just containers with extra steps." The interesting engineering — and almost all of the cost — lives in four problems: cold starts, filesystem state, packing density, and abandonment.
+Why Every Task Gets Its Own Machine
+​
+The per-task isolation model won for a simple reason: an agent is an untrusted code generator wired to an execution loop. OpenAI's Codex runs each task in its own cloud container, preloaded with the repository, destroyed when the task completes, with network access off by default. Anthropic's cloud offerings and every serious sandbox vendor — E2B, Daytona, Modal, Fly.io — converged on the same shape. Session-scoped, isolated, disposable.
+Shared environments fail in two directions at once. Security: model-generated code can
+rm -rf
+, exfiltrate credentials, or corrupt state that a later task depends on. Correctness: two agents installing conflicting dependency versions into a shared environment produce failures no one can reproduce. Per-task isolation eliminates both classes of problems by construction, which is why nobody serious argues against it anymore.
+But it moves the cost somewhere else. A service handling 10,000 agent tasks a day is now booting 10,000 machines a day. The unit economics of that fleet — how fast machines start, how much memory each one idles at, how tightly you pack them — become product-level concerns. A sandbox that takes 30 seconds to provision is a 30-second tax on every task, and agent loops that spin up sandboxes for a single tool call pay it dozens of times per session.
+Cold Starts: The Pool Is a Bet on Your Traffic
+​
+The raw numbers explain the entire warm-pool industry. A Firecracker microVM cold boot — minimal kernel, userspace init, network setup — lands around 110–200ms at the median, with p99s past 300ms. That's before you've cloned a repo, installed dependencies, or started a language server. A realistic "cold" agent environment, built from scratch, is tens of seconds. Restoring the same environment from a memory snapshot takes single-digit milliseconds for the VM itself; Lambda SnapStart's production numbers are around 3ms at p50. Providers quote end-to-end figures like Daytona's sub-90ms sandbox creation from warm pools and Fly.io's ~300ms checkpoint/restore for its agent-focused machines.
+That's a three-orders-of-magnitude spread between "fully cold" and "restored from snapshot," and the pool is how you buy the fast end. You pre-boot N environments to a checkpoint — OS up, runtime installed, common dependencies present — then either keep them running (paying for idle RAM) or snapshot and park them (paying for storage and a restore penalty).
+The sizing problem is where it gets interesting, because it's a bet on traffic you don't control:
+Too small
+, and burst traffic falls through to cold path. Cold-start latency compounds under concurrency — a queue of tasks each waiting 30 seconds isn't a latency problem, it's an outage.
+Too large
+, and you're paying for idle memory around the clock. Unlike CPU, RAM doesn't oversubscribe gracefully; a warm-but-idle pool is nearly pure cost.
+Too generic
+, and warmth doesn't help. A pre-booted Ubuntu image saves you 200ms of kernel boot but not the 40 seconds of
+npm install
+that dominates the actual start time.
+That last point is the one teams miss. The valuable snapshot isn't "a booted VM" — it's "a booted VM with
+this repo's
+dependency tree already installed." Which means your warm pool isn't one pool; it's a cache keyed by environment fingerprint, with all the cache-management problems that implies: invalidation when the lockfile changes, popularity-based retention, and a long tail of environments that are never worth pre-warming. Suspend/resume pricing models — where a parked machine bills like storage instead of compute, as Fly's suspended machines do — exist precisely to make a large, mostly-idle cache affordable.
+Filesystem State: Copy-on-Write Is the Whole Game
+​
+The second cost center is getting a working tree into the sandbox. Naive approach:
+git clone
+plus dependency install on every task. For a large monorepo that's minutes, and it's minutes of wasted work because 10,000 tasks a day are materializing nearly identical filesystems.
+Every production sandbox platform ends up at the same answer: copy-on-write layering. A read-only base image holds the OS, toolchain, and dependency tree; each sandbox gets a thin writable overlay capturing only what that task changes. OverlayFS is the workhorse — one vendor documented cutting per-sandbox memory 75% by sharing the read-only base across sandboxes on the same host, because page cache for shared layers is paid once, not per-VM. Block-level approaches (ZFS or device-mapper snapshots) buy the same thing one layer down: a "checkout" becomes a metadata operation measured in milliseconds regardless of repo size.
+This is also where snapshot taxonomy matters more than vendor marketing suggests. Filesystem-only snapshots (Daytona's model) restore your files instantly but rebuild process state — your language server re-indexes, your REPL restarts, your half-finished test run is gone. Memory-plus-filesystem snapshots (E2B, Modal, Together's approach) restore the running processes too, which is the difference between "the agent's environment is back" and "the agent's environment never noticed it was paused." For multi-hour agent sessions with expensive in-memory state, that distinction dominates the choice of platform.
+The subtle failure mode: restored memory snapshots clone
+everything
+, including things that must be unique — random seeds, TLS session state, machine IDs, cached timestamps. Two sandboxes restored from one snapshot are identical twins in ways that can break cryptography and confuse anything that assumed uniqueness. The Firecracker documentation is blunt about this; platforms handle it with post-restore re-seeding hooks, and if you build your own snapshot pipeline, you inherit that checklist.
+Bin-Packing When Tasks Range From Seconds to Hours
+​
+Density is where microVMs earn their keep on paper: Firecracker's overhead is under 5MiB per VM and hosts can theoretically run thousands. In practice, the binding constraint is guest memory, and the scheduling problem is nastier than anything Kubernetes bin-packing guides prepared you for.
+Container bin-packing lore assumes services: long-lived, predictable resource curves, known replica counts. You pack them tight, cut node count, save 30–50% — the standard playbook. Agent tasks break the assumptions one by one:
+Duration is bimodal and unknown at admission.
+A task might be a five-second lint run or a three-hour migration. You can't ask the scheduler to plan around a duration nobody knows, and long tasks landing on the same host create stranded capacity that short tasks can't backfill.
+Resource usage is spiky and self-inflicted.
+An agent that decides to run the full test suite goes from near-idle to saturating four cores instantly. Correlated spikes — many agents on one host all compiling at once — defeat oversubscription math that works fine for uncorrelated web traffic.
+There's no graceful eviction.
+Kubernetes can reschedule a stateless pod to defragment a node. Killing an agent's sandbox mid-task throws away potentially hours of paid model tokens. Every sandbox is effectively a pod with a do-not-evict annotation — and that's exactly the configuration the bin-packing literature identifies as the thing that ruins packing efficiency.
+What transfers from the container era: request/limit discipline, priority tiers, and the observation that packing is a forecasting problem. What misleads: any strategy that assumes you can move work after placement. Practical fleets converge on segregation by expected duration — interactive short tasks on tightly packed, oversubscribed hosts where a bad spike hurts briefly; long-running tasks on conservatively packed hosts where stranding matters more than density — plus aggressive oversubscription of CPU (agents mostly wait on the model anyway) and honest provisioning of RAM.
+The Reaper: Abandonment Is the Default, Not the Exception
+​
+The final problem is the one nobody designs for up front: most sandboxes don't end, they get abandoned. The user closes the tab. The orchestrator crashes. The agent finishes but the "done" signal is lost. A retry spawns a second sandbox while the first still runs. Without an active reclamation policy, your fleet monotonically grows a layer of zombie machines that bill until someone notices the invoice.
+Idle detection is genuinely hard for agent workloads because idle-looking sandboxes are often just waiting on a model response, and a long reasoning call can look exactly like abandonment. Naive CPU-based idle timeouts kill sandboxes mid-thought. Workable reapers combine signals: no attached client
+and
+no in-flight model call
+and
+no filesystem writes for N minutes — with a suspend-first policy instead of kill-first, so a false positive costs a resume (milliseconds, cheap) instead of lost work (hours of tokens, expensive).
+This is also where the billing model feeds back into architecture. Per-second billing with automatic suspend — the direction the entire vendor field has moved — makes the reaper's job forgiving: park early, park often, resume on demand. VM-style always-on billing makes every reaper false-negative a real dollar leak. If you're evaluating platforms, "what happens to a sandbox nobody comes back for" is a more revealing question than any benchmark.
+You're Running a Cloud Now — Budget Like It
+​
+The honest summary: per-task isolation is the right call, and it turns every agent platform into a small cloud provider whether or not the org chart says so. The four problems — warm pools as a traffic bet, copy-on-write as the filesystem strategy, duration-aware packing, and reaping as a first-class subsystem — are the actual product surface of that cloud. The vendors (E2B, Daytona, Modal, Fly) are competing precisely on how much of this they absorb for you, and the per-CPU-second price differences between them are 50x, so the build-vs-buy math deserves real attention rather than a default.
+If you're building it yourself, steal shamelessly from the serverless generation — Firecracker snapshots, SnapStart's restore discipline, Lambda's pool-management patterns — and distrust your container instincts on scheduling. If you're buying, evaluate on the boring axes: snapshot type (memory or filesystem-only), suspend pricing, restore latency under concurrency, and reaper behavior. Either way, the sandbox fleet is no longer an implementation detail. For agent products, it
+is
+the infrastructure bill — and the teams that price it early are the ones that get to keep shipping when usage grows 10x.
+For members
+The rest is for members.
+Members get the rest — the frameworks, decisions, and reasoning behind every idea I publish in public.
+Complete essays, including the parts I keep off the public archive
+Working frameworks with the trade-offs spelled out
+Early access to new pieces before they go public
+Sign in to continue
+Cancel anytime · One subscription, every essay
+References
+https://firecracker-microvm.github.io/
+https://github.com/firecracker-microvm/firecracker/blob/main/docs/snapshotting/snapshot-support.md
+https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html
+https://modal.com/blog/top-code-agent-sandbox-products
+https://fly.io/docs/reference/suspend-resume/
+https://developers.openai.com/codex/cloud/environments
+https://northflank.com/blog/how-to-sandbox-ai-agents
+https://blaxel.ai/blog/how-to-slash-sandbox-memory-usage-by-75-using-overlayfs
+https://www.infoq.com/articles/kubernetes-bin-packing/
+https://northflank.com/blog/e2b-vs-modal
+Let's stay in touch and follow me for more
+Twitter
+LinkedIn
+Telegram
+Discord
+小红书
+Related articles
+9 min read
+The Agent Scratch Directory: The Unowned Filesystem PII Surface Nobody Inventoried
+Agent workers accumulate ephemeral filesystem state — extracted PDFs, transcribed audio, cached attachments — on disks no one classified. The fix is naming the…
+insider
+ai-agents
+9 min read
+Your LLM Bill Is Half Your Agent's COGS — The Other Half Is The Part Nobody Is Monitoring
+Inference is 40-60% of an agent's true cost. The other half hides in vector DB, retrieval embeddings, telemetry, retries, evals, and human review — owned by no…
+insider
+ai-agents
+12 min read
+When Your CLI Speaks English: Least Authority for Promptable Infrastructure
+The principle of least authority breaks when your CLI accepts English. Every wrapper that translates intent into commands becomes a confused deputy. Patterns…
+insider
+security
+10 min read
+Point-in-Time Restore for Systems That Learn: The Backup Nobody Takes
+Your database has snapshots and your code has git, but your agent's brain is smeared across five stores that version independently. Why 'restore to yesterday…
+insider
+ai-agents
+11 min read
+The Internal Capacity Market: Rationing Scarce Inference Between Teams
+One team's eval sweep can starve another team's production chat when both draw from a shared inference pool. Borrowing from mainframe time-sharing and Borg's…
+insider
+ai-agents
+Back to All Posts
+TianPan.co
+Building the trust layer for AI agents.
+Live
+Content
+Blog
+Courses
+RSS
+中文 RSS
+Community
+GitHub
+Twitter/X
+Telegram
+Discord
+Connect
+LinkedIn
+Forum
+Direct Message
+Products
+Legal
+Privacy Policy
+Terms of Service
+2008 - 2026 TianPan.co. Made with heart in San Francisco
+dark mode
