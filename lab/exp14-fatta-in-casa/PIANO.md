@@ -196,11 +196,20 @@ Totale: circa un giorno e mezzo. La misura parte dopo la costruzione, quindi pro
 1. **Protocollo:** uno script prova ogni demone H. Controlla i 5 comandi, un comando sbagliato (deve rispondere `{"errore": ...}` e restare vivo) e il modo `nulla` (nessuna azione). Il controllo fallisce se il demone si chiude o se risponde senza JSON.
 2. **Diff:** `diff banco.py banco_h.py` deve mostrare solo i blocchi elencati sopra (5 punti), ognuno spiegato.
 3. **Funzione copiata:** il testo di `massimo` deve essere identico in `esegui2.py` e in `esegui_h.py`.
-4. **Fuga di informazioni:** grep sul banco di prova ripulito (`fenvixd|congel|svuot|force_empty|pageout|aree_anon|rilettura|exp9|/home/user/fenvix`) deve dare zero righe, anche negli `import`.
+4. **Fuga di informazioni:** `ripulisci.py` cerca nel banco di prova ripulito `fenvix`, le forme di "congelare" diverse dal comando `congelate` del protocollo, `svuot`, `force_empty`, `pageout`, `aree_anon`, `rilettura`, `exp9`, `exp3`, `/home/user`, "prova 6" e "giro 2". Devono dare zero righe, anche negli `import`. Nella copia, l'immagine si chiama `devapp:1` e lo swap sta in `/var/swapfile16`.
 5. **Isolamento:**
    - grep sul codice dei costruttori per i nomi del prototipo;
    - lettura delle fonti che hanno dichiarato.
 6. **Prova breve:** `banco_h.py` con K e con H a 2 sandbox sul banco di prova. Deve finire e scrivere un JSON con versione, CPU e picco di RAM del demone.
+
+## Stato del banco di prova (13/12, dopo il sì di Mirco alle 17:33 UTC)
+- Docker 29.9.3 avviato (driver cgroupfs, cgroup v1). Immagine `exp3app:1` (e `devapp:1`) rifatta con la ricetta del thread della prova 6: `node:20` (v20.20.2), app `Cripry/p-5833` al commit `ddc38c9`. L'app ha un `package-lock.json`, quindi `npm install` usa le versioni bloccate. Per scaricare i pacchetti il container di costruzione ha usato il proxy della macchina; le variabili del proxy restano nell'ambiente dell'immagine. Vite non le usa (serve solo in locale), ma è una differenza dall'immagine della prova 6: dichiarata.
+- Swap su file da 16 GiB acceso da `banco_h.py` (`/home/user/exp3/swapfile16`). KSM spento, zswap spento, THP `madvise`, come sulla macchina della prova 6 (letti dal suo thread il 13/12).
+- Prove brevi (2 sandbox, 60 s, seme 3), tutte con 0 errori e 0 campi di integrità cambiati:
+  - `banco_h.py` con S: p99 0,22 s; picco del demone 34,1 MiB dal cgroup contro 35,5 di `rss_max_mib`;
+  - banco ripulito con H, dove H è un adattatore che lancia fenvixd in modo S, solo per la prova: p99 0,18 s.
+- `controlla_protocollo.py` provato su fenvixd: con l'adattatore passa; senza, il modo H non esiste e il controllo lo trova (NON PASSA), come deve.
+- `osserva.py` provato: registra le aperture di file del repo.
 
 ## Revisione del piano: gstack `plan-eng-review` (13/12), decisioni di Claude da rivedere
 Il report è questo file. Non c'è un design doc: l'offerta di `office-hours` è saltata perché il passo era già approvato da Mirco (deciso da Claude).
