@@ -1,0 +1,680 @@
+URL: https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-finalizes-acquisition-of-ai-software-firm-run-ai-takes-software-open-source-company-reportedly-cost-usd700-million
+Scaricata: 2026-12-13 19:07 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Nvidia finalizes acquisition of AI software firm Run:ai, takes software open source – company reportedly cost $700 million | Tom's Hardware
+Skip to main content
+Become a member for free
+Join for quick access. Enter your email below and we'll send confirmation plus sign you up to our newsletter.
+Contact me with news and offers from
+tomshardware
+and other Future brands.
+Sign Up
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+Join Tom’s Hardware today
+Upgrade to Tom’s Hardware Premium
+Explore
+GO PREMIUM
+Choose how you want to join Tom’s Hardware
+MEMBER
+Get started with free access to reviews, badges and discussions.
+Become a member
+Premium member
+Unlock exclusive tools and insights for enthusiasts who want more.
+Bench Database
+Exclusive Features
+Roadmaps
+Deep Analysis
+Become a premium member
+Go beyond the headlines with Tom’s Hardware Premium
+Access Bench, Roadmaps, deep analysis and other exclusive tools.
+Explore PREMIUM
+Bench Performance Database
+Dive into our proprietary testing data and compare hardware with detailed benchmarks.
+Deep-Dive Analysis
+Go beyond the headlines with expert reporting on the hardware industry.
+Hardware Roadmaps
+Track upcoming CPUs, GPUs and tech releases before they arrive.
+Exclusive Long-Form Features
+In-depth features, interviews and insider stories from the world of hardware.
+Uptime Premium Newsletter
+Expert insights and analysis delivered to your inbox.
+of
+Bench Performance Database
+Dive into our proprietary testing data and compare hardware with detailed benchmarks.
+1
+of
+5
+Deep-Dive Analysis
+Go beyond the headlines with expert reporting on the hardware industry.
+2
+of
+5
+Hardware Roadmaps
+Track upcoming CPUs, GPUs and tech releases before they arrive.
+3
+of
+5
+Exclusive Long-Form Features
+In-depth features, interviews and insider stories from the world of hardware.
+4
+of
+5
+Uptime Premium Newsletter
+Expert insights and analysis delivered to your inbox.
+5
+of
+5
+Explore PREMIUM
+Welcome
+to
+Tom's Hardware club
+!
+Hi
+,
+Your membership journey starts here.
+Keep exploring and earning more as a member.
+MY ACCOUNT
+Earn your first
+badge
+Read 1 article to unlock your first badge.
+Keep earning badges
+Explore ways to get more involved as a member.
+Latest on CPUs
+News, reviews, and technical insights.
+Explore
+GPU Insights
+Reviews, benchmarks, and updates on current GPUs.
+Explore
+See what you’ve unlocked.
+Explore your membership
+benefits.
+Explore
+Unlock Premium
+Limited-time Premium offer
+Cancel anytime
+Explore premium
+Sign Out
+Premium Member
+Hi
+,
+Keep exploring with your premium access.
+GO TO PREMIUM HUB
+Premium Tools
+Bench Database
+Exclusive Features
+Roadmaps
+Deep Analysis
+My Account
+Sign Out
+Become a member for free
+Join for quick access. Enter your email below and we'll send confirmation plus sign you up to our newsletter.
+Contact me with news and offers from
+tomshardware
+and other Future brands.
+Sign Up
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+Tom's Hardware
+US Edition
+UK
+US
+Australia
+Canada
+RSS
+Sign in
+View Profile
+Sign out
+Search
+Search Tom's Hardware
+Best Picks
+CPU Buying Advice
+CPU Best Picks
+CPU Reviews
+GPU Buying Advice
+GPU Best Picks
+GPU Reviews
+Laptop Buying Advice
+Laptop Best Picks
+Laptop Reviews
+More Buying Advice
+Keyboard Best Picks
+Gaming Monitor Best Picks
+Gaming Headset Best Picks
+3D Printer Best Picks
+Webcam Best Picks
+Mice Best Picks
+How We Test
+CPUs
+CPU Brands
+Nvidia RTX Spark
+AMD Ryzen
+Intel Core Ultra
+Qualcomm Snapdragon X
+Apple Silicon (M-Series)
+Platforms
+X86
+RISC-V
+ARM
+Zen 5
+AM5
+Oryon
+Chipmaking
+DUV
+EUV
+Rare Earth Metals
+Photonics
+GPUs
+GPU Brands
+Nvidia Blackwell
+Nvidia GeForce
+AMD Radeon
+Intel Arc
+Memory Tech
+GDDR7
+GDDR8
+HBM
+AI Architecture
+Nvidia Vera Rubin
+Meta MTIA
+Google TPU
+AMD Instinct
+Microsoft Maia
+Drivers
+PC Components
+Memory
+RAM
+DRAM
+DDR5
+Storage
+HDDs
+SSDs
+Cooling
+Air Cooling
+Liquid Cooling
+Thermal Paste
+Networking
+Routers
+Motherboards
+Overclocking
+PC Cases
+PC Building
+Power Supplies
+News
+Tech Industry News
+CPU News
+GPU News
+Chips Act
+Semiconductors
+Cybersecurity
+Supercomputers
+Quantum Computing
+Company News
+AMD
+Intel
+Nvidia
+Microsoft
+TSMC
+IBM
+ASML
+Newsletters
+Laptops
+Gaming Laptops
+Ultrabooks
+Processors
+Intel Lunar Lake
+Intel Panther Lake
+AMD Strix Point
+AMD Gorgon Point
+Qualcomm Snapdragon X
+Qualcomm Snapdragon X2
+Laptop Brands
+Apple
+Asus
+HP
+Lenovo
+Microsoft
+MSI
+Razer
+Desktops
+PC Building
+PC Cases
+Gaming PCs
+Monitors
+Gaming Monitors
+Peripherals
+Keyboards
+Mice
+3D Printers
+Headphones
+Desktop Brands
+Acer
+Alienware
+Corsair
+CyberPowerPC
+Gigabyte
+MSI
+Software & AI
+Artificial Intelligence
+Machine Learning
+R&D
+Intel Gaudi
+Cerebras
+xAI
+LLMs
+OpenAI
+Anthropic
+DeepSeek
+Gemini
+Grok
+Operating Systems
+Windows
+MacOS
+iOS
+ChromeOS
+Linux
+Software
+Programming
+Applications
+Microsoft Office
+Web Browsers
+Coupons
+Laptop and PC Coupons
+Dell Coupon Codes
+Asus Coupon Codes
+Logitech Promo Codes
+Samsung Promo codes
+Hardware Coupons
+Newegg Promo Codes
+Corsair Discount Codes
+Razer Promo Codes
+Anycubic Discount codes
+Software Coupons
+Bitdefender Coupons
+Simplisafe Coupons
+MacPaw Coupons
+Squarespace Coupon Codes
+Gaming Coupons
+Kinguin Discount Codes
+Loaded Discount Codes
+Logitech G Promo Codes
+SteelSeries Coupons
+More
+Premium
+Forums
+Home
+Best Picks
+View Best Picks
+CPU Buying Advice
+CPU Best Picks
+CPU Reviews
+GPU Buying Advice
+GPU Best Picks
+GPU Reviews
+Laptop Buying Advice
+Laptop Best Picks
+Laptop Reviews
+More Buying Advice
+Keyboard Best Picks
+Gaming Monitor Best Picks
+Gaming Headset Best Picks
+3D Printer Best Picks
+Webcam Best Picks
+Mice Best Picks
+How We Test
+CPUs
+View CPUs
+CPU Brands
+Nvidia RTX Spark
+AMD Ryzen
+Intel Core Ultra
+Qualcomm Snapdragon X
+Apple Silicon (M-Series)
+Platforms
+X86
+RISC-V
+ARM
+Zen 5
+AM5
+Oryon
+Chipmaking
+View Chipmaking
+DUV
+EUV
+Rare Earth Metals
+Photonics
+GPUs
+View GPUs
+GPU Brands
+Nvidia Blackwell
+Nvidia GeForce
+AMD Radeon
+Intel Arc
+Memory Tech
+GDDR7
+GDDR8
+HBM
+AI Architecture
+Nvidia Vera Rubin
+Meta MTIA
+Google TPU
+AMD Instinct
+Microsoft Maia
+Drivers
+PC Components
+View PC Components
+Memory
+RAM
+DRAM
+DDR5
+Storage
+View Storage
+HDDs
+SSDs
+Cooling
+View Cooling
+Air Cooling
+Liquid Cooling
+Thermal Paste
+Networking
+View Networking
+Routers
+Motherboards
+Overclocking
+PC Cases
+PC Building
+Power Supplies
+News
+View News
+Tech Industry News
+View Tech Industry News
+CPU News
+GPU News
+Chips Act
+Semiconductors
+Cybersecurity
+Supercomputers
+Quantum Computing
+Company News
+AMD
+Intel
+Nvidia
+Microsoft
+TSMC
+IBM
+ASML
+Newsletters
+Laptops
+View Laptops
+Gaming Laptops
+Ultrabooks
+Processors
+Intel Lunar Lake
+Intel Panther Lake
+AMD Strix Point
+AMD Gorgon Point
+Qualcomm Snapdragon X
+Qualcomm Snapdragon X2
+Laptop Brands
+Apple
+Asus
+HP
+Lenovo
+Microsoft
+MSI
+Razer
+Desktops
+View Desktops
+PC Building
+View PC Building
+PC Cases
+Gaming PCs
+Monitors
+View Monitors
+Gaming Monitors
+Peripherals
+View Peripherals
+Keyboards
+Mice
+3D Printers
+Headphones
+Desktop Brands
+Acer
+Alienware
+Corsair
+CyberPowerPC
+Gigabyte
+MSI
+Software & AI
+View Software & AI
+Artificial Intelligence
+View Artificial Intelligence
+Machine Learning
+R&D
+Intel Gaudi
+Cerebras
+xAI
+LLMs
+View LLMs
+OpenAI
+Anthropic
+DeepSeek
+Gemini
+Grok
+Operating Systems
+View Operating Systems
+Windows
+MacOS
+iOS
+ChromeOS
+Linux
+Software
+View Software
+Programming
+Applications
+Microsoft Office
+Web Browsers
+Coupons
+View Coupons
+Laptop and PC Coupons
+View Laptop and PC Coupons
+Dell Coupon Codes
+Asus Coupon Codes
+Logitech Promo Codes
+Samsung Promo codes
+Hardware Coupons
+View Hardware Coupons
+Newegg Promo Codes
+Corsair Discount Codes
+Razer Promo Codes
+Anycubic Discount codes
+Software Coupons
+View Software Coupons
+Bitdefender Coupons
+Simplisafe Coupons
+MacPaw Coupons
+Squarespace Coupon Codes
+Gaming Coupons
+View Gaming Coupons
+Kinguin Discount Codes
+Loaded Discount Codes
+Logitech G Promo Codes
+SteelSeries Coupons
+Premium
+Forums
+Stay On the Cutting Edge: Get the Tom's Hardware Newsletter
+Get Tom's Hardware's best news and in-depth reviews, straight to your inbox.
+Become a Member in Seconds
+Unlock instant access to exclusive member features.
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+You are now subscribed
+Your newsletter sign-up was successful
+Join the club
+Get full access to premium articles, exclusive features and a growing list of member rewards.
+Explore
+An account already exists for this email address, please log in.
+Trending
+Go Ad-free
+Gift Guides
+RTX Spark Deals
+AI Data Centers
+TH App
+AMD Venice
+Nova Lake
+Vera Rubin
+RAM Shortage
+Tom's 30th Anniversary
+RAM Combo Deals
+Tech Industry
+Artificial Intelligence
+Nvidia finalizes acquisition of AI software firm Run:ai, takes software open source – company reportedly cost $700 million
+News
+By
+Matthew Connatser
+Published
+30 December 2024
+Almost pocket change for Nvidia nowadays.
+When you purchase through links on our site, we may earn an affiliate commission.
+Here’s how it works
+.
+(Image credit: Shutterstock)
+Copy link
+Facebook
+X
+Whatsapp
+Reddit
+Pinterest
+Flipboard
+Email
+Instagram
+Share this article
+3
+Join the conversation
+Follow us
+Add us as a preferred source on Google
+Newsletter
+Subscribe to our newsletter
+Nvidia has finally completed its acquisition of Run:ai, which has been in the works since April when the GPU giant announced it wanted to purchase the AI software company. Run:ai offers GPU orchestration software to organize groups of GPUs more efficiently and has been a close partner with Nvidia since 2020; in fact, the only GPUs Run:ai currently supports are those made by Nvidia. The company was founded in 2018, around the same time Nvidia started dipping its toes into artificial intelligence with technologies like deep learning supersampling. The company says it will open-source its software.
+Neither company has confirmed the deal's worth, but Nvidia reportedly spent around $700 million to acquire Run:ai.
+Given that Nvidia has been so crucial for the AI industry with respect to hardware, it’s not surprising that the green giant is also emphasizing software, which represents vertical integration for Nvidia’s business. However, the GPU company already has a pretty good grip on software, thanks to its closed-source CUDA software, which has been around since 2007. CUDA has been a major advantage for Nvidia thanks to its entrenchment in the industry, and open-source competitors like
+AMD’s ROCm
+have struggled to find an opening.
+Latest Videos From
+Tom's Hardware
+Watch full video here:
+The Run:ai acquisition could have increased the size of Nvidia’s walled garden even further, but Run:ai founders Omri Geller and Ronen Dar say that won’t be happening.
+“True to our open-platform philosophy, as part of NVIDIA, we will keep empowering AI teams with the freedom to choose the tools, platforms, and frameworks that best suit their needs,” a press release written by the duo reads. “We will continue to strengthen our partnerships and work alongside the ecosystem to deliver a wide variety of AI solutions and platform choices.”
+You may like
+Dept of Justice reportedly probes Nvidia over $13 billion Hugging Face AI platform acquisition
+Nvidia discusses $2,000-per-GPU annual fee for software that 'runs agents on AI factories'
+Nvidia amassed $530 billion in financial guarantees to corner the AI market
+The two say they also plan on making Run:ai’s software open source, but no hard details were given with respect to what that would actually look like and when it would happen.
+Why Nvidia would make Run:ai open source only after it completed the acquisition is unclear. It might have been a condition set by Run:ai itself since Geller and Dar cite their “open-platform philosophy” in their joint statement. Open-sourcing the software might also have helped convince regulators to allow the acquisition to go through, as Nvidia faced heavy scrutiny in both the US and the EU.
+Stay On the Cutting Edge: Get the Tom's Hardware Newsletter
+Get Tom's Hardware's best news and in-depth reviews, straight to your inbox.
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+However, there might be a caveat to open-source Run:ai software: It isn’t clear whether Nvidia will offer expanded services with open source Run:ai software.
+No matter how it goes, however, it seems Nvidia has expanded its influence in AI even further. That could pressure AMD and Intel, the two main rivals of Nvidia in the GPU space, to respond in some way, perhaps with their own acquisitions or partnerships.
+TOPICS
+Nvidia
+AMD
+See all comments (3)
+Matthew Connatser
+Social Links Navigation
+Matthew Connatser is a freelancing writer for Tom's Hardware US. He writes articles about CPUs, GPUs, SSDs, and computers in general.
+Read more
+Artificial Intelligence
+Dept of Justice reportedly probes Nvidia over $13 billion Hugging Face AI platform acquisition
+GPUs
+Nvidia discusses $2,000-per-GPU annual fee for software that 'runs agents on AI factories'
+Artificial Intelligence
+Nvidia amassed $530 billion in financial guarantees to corner the AI market
+Artificial Intelligence
+Nvidia debuts new AI models at GTC Washington, including Nemotron 4 Super and Jev-like decision model
+Artificial Intelligence
+Nvidia launches Open Agent Safety Platform to physically restrain rogue AI agents
+Artificial Intelligence
+AMD acquires AI legend Fei-Fei Li's World Labs for $8.2 billion
+Latest in Artificial Intelligence
+Artificial Intelligence
+$107 million lawsuit claims Anthropic CEO Dario Amodei admitted to authorizing torrented music for use training AI
+Artificial Intelligence
+Microsoft says AI is 'veering off course' and 'will not save itself'
+Artificial Intelligence
+AI trained on thousands of Counter-Strike 2 matches defeats Elite game bots using only human-visible info
+Artificial Intelligence
+Nvidia CEO Jensen Huang's open-weight AI push, not a sex scandal, sparked takedown effort, open-source pioneer claims
+Artificial Intelligence
+AI lab develops generative AI for creating Minecraft worlds at block resolution
+Artificial Intelligence
+MiniMax open-sources MFlashKV, software that lets AI chips read SSDs directly
+Latest in News
+Policy
+Lawmakers say Jensen Huang should not be Nvidia CEO after another closed-door hearing
+Software
+Vintage PC software collection kept pristine in locked Kansas vault hits eBay for just $999, dates back to 1979 and VisiCalc spreadsheet software
+Tech Industry
+Computing legend Chris Curry passes away at 80
+Networking
+Cloudflare set to remove 1.1.1.1 DNS resolver from Belgium following complaints from soccer streaming firms
+Cybersecurity
+North Korean fake job interview hackers leave keylogger database open — security researchers discover GitHub containing source code revealing how operation worked
+Policy
+Nvidia warns it may face export control fines over shipments to Taiwan customer
+3 Comments
+Comment from the forums
+jp7189
+They will open source it because it allows people to use more Nvidia GPUs, and also shows how to integrate the principals in other software that will allow people to use more Nvidia GPUs.
+Reply
+hotaru251
+jp7189
+said:
+They will open source it because it allows people to use more Nvidia GPUs, and also shows how to integrate the principals in other software that will allow people to use more Nvidia GPUs.
+likely not.
+NVIDIA's already under multiple accusations of monopolistic charges.
+open source means someone "could" make it run w/ non Nvidia gpu's. (same way that guy got amd gpu to run CUDA).
+Likely open source as a part of deal (understandable if the owner of the company actually cared..which is unlikely but possible) but more likely thing is NVIDIA doesn't want to risk adding another potential monopoly accusation in future which being open source would prevent happening.
+Reply
+3ogdy
+Very simple principle :
+My proprietary software is "closed source", which is an inconvenient according to my competitors.
+Let me put this open-source software out there to fully compete with those who use open - source software (AMD) and I'll grab even more market share from AMD.
+Plus, it's an entrance ticket to my ecosystem. Maybe people end up switching to nVidia and using proprietary software, further reducing AMD's and Intel's market share
+Reply
+View All 3 Comments
+Tom's Hardware is part of Future US Inc, an international media group and leading digital publisher.
+Visit our corporate site
+.
+Add as a preferred source on Google
+Terms and conditions
+Contact Future's experts
+Privacy policy
+Cookies policy
+Accessibility Statement
+Advertise with us
+About us
+Coupons
+Careers
+©
+Future US, Inc. Full 7th Floor, 130 West 42nd Street,
+New York,
+NY 10036.

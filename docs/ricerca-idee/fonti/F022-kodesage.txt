@@ -1,0 +1,186 @@
+URL: https://tech.eu/2026/06/04/kodesage-raises-66m-for-ai-powered-legacy-software-modernisation/
+Scaricata: 2026-12-13 19:08 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Kodesage raises $6.6M for AI-powered legacy software modernisation - Tech.eu
+News
+News
+Videos
+Insights: Premium articles
+Subscribe to Newsletters
+Topics
+Fintech
+Healthtech
+SaaS
+Deeptech
+Mobility
+Sustainability
+Artificial Intelligence
+Insights
+Tech.eu Insights
+Premium articles
+Reports
+Podcasts
+Funding Explorer
+NOTIFICATIONS
+Sign in to your account, or Sign up to stay up to date with the hottest European tech startup news.
+Sign in
+Sign up
+Search on Tech.eu...
+News
+News
+Videos
+Insights: Premium articles
+Funding Explorer
+Subscribe to Newsletters
+Topics
+Fintech
+Healthtech
+SaaS
+Deeptech
+Mobility
+Sustainability
+Artificial Intelligence
+Tech.eu
+About
+Authors
+Contribute
+Contact
+Pitch Your Startup
+Advertise
+Sign in to your account, or Sign up to stay up to date with the hottest European tech startup news.
+Sign in
+Sign up
+FUNDING
+EXPLORER
+Tech.eu Funding Explorer is a free and open platform built to help founders, investors, operators, researchers and ecosystem builders explore European tech funding data more easily.
+Tech.eu Insights creates insight and guides strategies with its comprehensive content and reports.
+Tech.eu Reports stand out with their comprehensive content and in-depth research reports.
+Tech.eu Events connects the global tech and startup ecosystem through real conversations and meaningful connections at the Tech.eu Summit London.
+RECENT POSTS
+ChainCraft raises €158M, Black Forest Labs buys Mimic Robotics, and challenging an industry built on greenwashing
+From guilds to GPUs, Ghent is getting its glow-up
+Beyond the traditional agency: Superson’s blueprint for the future of work
+Dutch startup noew raises €400K for data-driven supplement personalisation
+Meet the founder challenging healthcare's blind spot when it comes to jaw pain
+Keep the pulse of the technology world with the Tech.eu Newsletter.
+Subscribe
+Dark Theme
+Tech.eu Insights creates insight and guides strategies with its comprehensive content and reports. Browse popular Insights content.
+Europe’s tech funding cools in April as investors grow more selective
+Fewer deals, bigger bets: Europe’s venture market resets in Q1 2026
+Funding dips, but fundamentals hold: European tech raises €7.5B in March
+February funding rebounds to €7.8B as UK startups capture the lion’s share of European capital
+Cloover’s billion-dollar round headlines a fintech-heavy month led by Germany
+Software development
+Kodesage raises $6.6M for AI-powered legacy software modernisation
+The new funding will support Kodesage’s expansion across the US and Europe as it develops AI tools that help enterprises understand, maintain and modernise legacy software systems while meeting strict compliance requirements.
+Tamara Djurickovic
+04 June 2026
+Share
+Facebook
+Twitter
+Linkedin
+Share
+Send email
+Copy link
+Kodesage
+, a startup developing an
+on-premise AI platform for legacy software modernisation, has raised $6.6
+million in a seed funding round led by
+VentureFriends
+. Existing investor
+Portfolion also participated in the round, alongside angel investors including
+Christian Szegedy, co-founder of xAI, and German footballer Mario Götze.
+Founded in 2024 by
+Gergely Dombi
+,
+Miklos Szurdi
+and
+Gyorgy Szilagyi
+, Kodesage helps enterprises understand,
+document and modernise complex legacy software systems. Its platform extracts
+information from source code and documentation to create a continuously updated
+knowledge layer that enables teams to maintain, migrate and support
+mission-critical applications with greater efficiency and lower risk.
+Kodesage is primarily focused on
+highly regulated industries, including banking, insurance, energy,
+transportation, telecommunications and the public sector, where critical
+business operations often continue to rely on software built decades ago. While
+these systems remain essential to day-to-day operations, modernising them can
+be costly and complex, particularly as experienced engineers retire and
+institutional knowledge becomes harder to access.
+The platform is designed to analyse
+both modern and legacy technology stacks, including Oracle Forms, PL/SQL,
+COBOL, PowerBuilder and RPG. It automates tasks such as codebase discovery,
+documentation generation, context-aware code conversion, test creation and
+AI-assisted production support.
+To address data residency and
+compliance requirements, Kodesage operates entirely within customer-controlled
+environments, whether on-premise, in a virtual private cloud or in fully
+air-gapped deployments. This approach allows organisations to use AI-powered
+tooling while keeping source code, databases and business-critical information
+within their own infrastructure.
+Software modernisation is rarely
+straightforward, particularly in regulated industries where legacy and modern
+systems often need to coexist for years. As institutional knowledge gradually
+disappears, the burden of maintaining these systems continues to grow. Our goal
+is to help organisations modernise faster, reduce operational complexity and
+improve support through AI-assisted tooling,
+said Gergely Dombi, co-founder and CEO
+of
+Kodesage
+.
+The company plans to use the new
+funding to expand its go-to-market efforts across the US and Europe, while
+continuing to invest in product development and engineering. Kodesage said its
+long-term vision is to enable self-healing enterprise applications capable of
+continuously learning, testing and validating improvements with human oversight.
+Artificial Intelligence
+Kodesage
+Write Comment
+Kodesage raises $6.6M for AI-powered legacy software modernisation
+Comments
+Would you like to write the first comment?
+Login to post comments
+Follow the developments in the technology world. What would you like us to deliver to you?
+Weekly Newsletter
+Daily Newsletter
+Event Announcements
+Save my choices
+Your subscription registration has been successfully created.
+Next news
+NEXT
+Cambridge Enterprise builds London launchpad for next generation of deeptech founders
+A new Cambridge Enterprise Initiative called…
+Cate Lawrence
+News
+News
+Insights: Premium articles
+Subscribe to Newsletters
+Topics
+Fintech
+Healthtech
+SaaS
+Deeptech
+Mobility
+Sustainability
+Artificial Intelligence
+Tech.eu
+About
+Authors
+Contribute
+Advertise
+Pitch Your Startup
+Contact
+Events
+Cookie Settings
+Privacy Policy
+Terms & Conditions
+A
+webrazzi
+company
+A
+webrazzi
+company
+All Rights Reserved. © 2026

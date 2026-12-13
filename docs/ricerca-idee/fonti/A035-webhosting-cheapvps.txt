@@ -1,0 +1,271 @@
+URL: https://webhosting.today/2026/05/12/the-cheap-vps-era-is-over-ai-hardware-demand-repriced-the-market/
+Scaricata: 2026-12-13 19:09 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+The End of Cheap VPS Hosting - webhosting.today
+Skip to content
+News
+Web Hosting M&A
+Jobs
+Buzz
+Podcast
+More
+▾
+Experts
+Events 2026
+About us
+Sponsor us
+Market Insights
+→
+Search
+News
+Web Hosting M&A
+Experts
+Jobs
+Buzz
+Podcast
+Events 2026
+About us
+Sponsor us
+Market Insights →
+© webhosting.today
+All Rights Reserved.
+News
+›
+Industry reports
+Industry reports
+The Cheap VPS Era Is Over. AI Hardware Demand Repriced the Market.
+by
+Natalia Nowak
+May 12, 2026
+13 min read
+Six of Europe’s largest hosting and cloud providers have raised prices since the start of 2026. Some by as much as 49%. Not all: one of the biggest budget providers launched an improved product line at lower prices instead, explicitly betting that competitors’ increases open a market gap. Across the Atlantic, the picture diverges: hyperscalers are posting record cloud growth, protected by long-term supply contracts, while mid-tier US providers have held or improved their pricing. Below is the full map, what the hardware market is doing, what each strategy implies, and which side of the market is winning.
+The European Price Map: Six Providers, One Spring
+Hetzner
+announced in February 2026 that cloud server prices in Germany and Finland would rise by
+30% to 37%
+from April 1. Object storage increased by approximately
+30%
+. Hetzner’s official statement attributed the change to “dramatically increased” infrastructure and hardware procurement costs. A Hetzner CX43, priced at
+€8.99 per month
+in early 2026, costs
+€11.99
+from April. A CCX13 moved from
+€11.99 to €15.99
+.
+OVHcloud
+applied increases of
+43% to 49%
+across its VPS 2026 range from April 1:
+VPS-1:
+€4.49 → €6.49
+VPS-3:
+€13.99 → €19.99
+VPS-6:
+€48.99 → €72.99
+IPv4 add-on:
+€1.50 → €2.00
+Legacy infrastructure deployed before 2025 saw increases capped at
+2% to 6%
+. New cloud deployments for 2026 to 2028 average
+9% to 11%
+higher. OVHcloud was the most explicit of the group about the cause: “Globally, the three major memory manufacturers have redirected a significant portion of their production capacity to meet the massive demand for GPUs.”
+Netcup
+applied a
+24.33% increase
+to new orders from March 19 and an
+18.51% increase
+to existing contracts from May 1. The VPS 500 G12 moved from
+€4.09 to €4.85
+, the VPS 1000 G12 from
+€7.10 to €8.41
+. Storage add-ons increased uniformly by
+21.52%
+. In a post to the netcup community forum, management stated directly: “The memory market is being bought out by large AI corporations, manufacturers are prioritising the highest-margin buyers, and everyone else is left waiting.”
+Scaleway
+announced increases effective
+June 1, 2026
+, citing global inflation, an “ongoing hardware crisis” affecting RAM and storage costs, and a growing shortage of IP address resources. The increases vary significantly by product:
+Compute instances:
++2% to +11%
+depending on series
+Block storage:
++10%
+GPU instances:
++5% to +10%
+Public IP addresses and load balancer IPs:
++25%
+Serverless memory:
++100%
+Entry-level STARDUST1-S instance:
++300%
+DNS zone pricing:
++600%
+IONOS
+announced a 2026 price adjustment communicated only by individual customer email with an attached PDF listing affected contracts. The company cited “constantly improving the quality of our products and services” and investment in artificial intelligence as reasons. IONOS did not publish a breakdown of increases by product or percentage. This follows a
+2025 mid-contract increase
+in which VPS customers were charged an additional
+£5 per month per Plesk licence
+, attributed to higher licence fees from WebPros International.
+Contabo
+took the opposite position. In
+May 2025
+, the German provider launched a fully revised VPS lineup delivering more CPU cores, RAM, and NVMe storage at prices starting under
+$5 per month
+, with the VPS 20 (6 vCPU, 12 GB RAM, 100 GB NVMe) priced under
+$8
+. No price increases have been announced. Contabo stated the revision was driven by customer feedback and operational improvements at its Hub Europe facility. The timing is deliberate: as Hetzner’s and OVHcloud’s prices rise, Contabo’s value-per-dollar gap widens.
+Akamai Up 26%, Cloudflare Down 16%. Q1 Earnings Show Where AI Value Lives.
+The American Market: Hyperscalers Gain, Mid-Tier Holds
+The picture in the United States is structurally different. The same memory shortage that forced European providers into spring price rounds is, for the hyperscalers, a tailwind.
+AWS, Google, and Microsoft buy memory components under long-term supply contracts negotiated years in advance, giving them a buffer from the spot-market spikes that exposed mid-tier European providers. During the Q1 2026 earnings call, AWS CEO Andy Jassy argued the shortage is doing what years of cloud migration pitches could not: businesses that cannot procure server memory at viable prices are bringing forward plans to move to managed infrastructure. The numbers support the framing. AWS posted
+28% revenue growth year-over-year in Q1 2026
+, reaching $37.59 billion. Google Cloud grew
+63%
+, its fastest recorded rate, with Sundar Pichai noting that “our cloud revenue would have been higher if we were able to meet demand.” Azure hit
+40%
+.
+Among mid-tier US providers, the response has been the opposite of the European round:
+Vultr
+launched its VX1 Cloud Compute line in
+October 2025
+, built on AMD EPYC processors and priced at rates claimed to be
+33% lower per vCPU
+than efficiency-optimised hyperscaler plans. The timing placed the launch directly against the period when European providers were preparing their April increases.
+DigitalOcean
+introduced per-second billing across all Droplets from
+January 1, 2026
+, alongside new Droplet tiers with BYOIP and NAT gateway support. The billing change meaningfully reduces cost for workloads billed in short bursts.
+Linode (Akamai)
+kept core compute pricing stable while expanding GPU capacity through Akamai Inference Cloud, built on NVIDIA Blackwell hardware.
+None of the three announced headline percentage increases comparable to those seen across Europe.
+The structural difference is not that US providers are immune to the same hardware cost pressures. It is that procurement scale, contract structures, and hardware refresh timing interact differently at each tier of the market. Hyperscalers lock in supply years ahead and absorb the shortage into expanding margins. European VPS providers buying at smaller volumes and on shorter cycles are absorbing the spot-market movement in real time and passing it to customers. The divergence between the two markets is, in that sense, a direct illustration of what procurement scale is worth in a constrained supply environment.
+What Happened to the Server Memory Market
+The cause shared by all five providers that raised prices is the same shift in how Samsung, SK Hynix, and Micron, the manufacturers that collectively produce most of the world’s DRAM, allocate their production capacity. AI accelerators, specifically the GPUs used to train and run large language models, require High Bandwidth Memory (HBM), a type of chip that commands significantly higher margins than standard server DRAM. All three manufacturers have redirected production toward HBM, leaving the standard DDR5 market in structural undersupply.
+The scale of the shift is visible in the numbers:
+Standard DRAM contract prices:
++58% to +63% quarter-over-quarter in Q2 2026
+(TrendForce)
+NAND Flash (underlying server SSDs):
++70% to +75%
+in the same period (TrendForce)
+Data centre share of global memory production in 2026:
+70%
+Projected RAM price increase by end of 2026 vs September 2025:
++250% to +300%
+(OVHcloud, citing supplier projections)
+TrendForce projects no meaningful supply expansion before late 2027 or 2028.
+SK Hynix has confirmed it expects to sell out its entire 2026 HBM production capacity; the company told investors to anticipate an HBM revenue run-rate of around $8 billion annually. Both Samsung and SK Hynix have warned publicly that “significant shortages” across memory products are expected to continue through at least 2027. Hosting providers must commit to component orders
+12 months in advance
+, which means the prices set today reflect costs locked in months ago, and the next procurement round will reflect costs that have risen further since.
+Who Bears the Cost
+The most direct impact falls on developers, early-stage startups, and small businesses that built their operations on budget European VPS plans. An entry-level plan priced around €5 per month has moved to €7 to €8 at most major providers, with no change in what the customer receives. For teams running multiple servers in parallel, the increase compounds quickly across the entire infrastructure bill.
+For hosting providers, the problem is structural. A company that set its VPS pricing in 2020 or 2021 based on hardware costs from that period is now procuring replacement hardware at significantly higher prices. Margins collapse. The available responses are limited: absorb the loss, raise customer prices, reduce plan specifications without raising prices, or shift the business away from commodity VPS entirely.
+Resellers face the same pressure compounded. Their own procurement costs rise, and their ability to retain price-sensitive customers is constrained by what the large providers charge. The floor that made budget reselling viable has shifted upward across the entire market.
+The segment that benefits is managed hosting. Customers moving from unmanaged VPS to managed environments encounter a higher base price that is now easier to justify relative to the commodity alternative. The gap between managed and unmanaged pricing has narrowed significantly, strengthening the value case for managed services without any change in the managed product itself.
+Mullenweg Calls WordPress “Mediocre Crap” and Overrules Core Committers on 7.0
+How Providers Are Repositioning Their Product Lines
+The price increases are only part of what is happening. Across the industry, providers are simultaneously launching new products that point toward where they see future revenue. Several trends are visible across multiple companies at once.
+GPU servers are becoming standard catalogue items.
+In December 2025, Hetzner launched the GEX131, a dedicated GPU server featuring an NVIDIA RTX PRO 6000 Blackwell with 96 GB of GDDR7 memory, priced at
+€889 per month
+or
+€1.42 per hour
+. Hetzner positions the product explicitly for “AI model training, data science, and 3D rendering.” Scaleway has offered H100 and L40S GPU instances, with the H100 seeing a 10% price increase in the June 2026 adjustment. Akamai Cloud (formerly Linode) lists NVIDIA RTX 4000 Ada and Quadro RTX 6000 GPU instances on hourly billing. DigitalOcean offers GPU Droplets alongside its standard infrastructure. The pattern is consistent: providers raising commodity VPS prices are simultaneously launching GPU products at several hundred euros per month, targeting AI workloads where hardware cost sensitivity is lower and the customer base is willing to pay a premium for availability.
+Managed hosting acquisitions signal where the margin is.
+DigitalOcean acquired Cloudways, a managed WordPress and application hosting provider, to move further up the value chain. CloudLinux’s 2026 industry survey found that
+29% of VPS providers now differentiate through fully managed service
+and
+22% through superior support
+. Raw compute is being commoditised from above by hyperscalers and from below by the RAM shortage. Managed services are where providers can sustain margins regardless of hardware cost movements, because pricing reflects expertise and service level rather than cost of memory per gigabyte.
+Bundling replaces unbundling.
+Security scanning, staging environments, developer tools, and performance caching are appearing in standard hosting plans at providers that previously charged for each separately. The WebPros 2026 Web Hosting Trends Report found that the dominant industry approach is “to include value-added services within hosting plans, rather than treating everything as separate a la carte upsells.” Bundling raises the effective cost floor for comparable plans while making direct price comparison harder, which protects margin without requiring a headline price increase.
+Specification cuts are the least transparent response.
+Hostinger reduced Business plan limits in stages starting April 2025, without changing the published monthly price:
+Storage:
+200 GB → 50 GB
+Email mailboxes:
+100 → 5
+Sites:
+100 → 50
+Customers running workloads close to the previous limits notice immediately. Others do not, which is the appeal of this approach: it protects the headline number at the expense of delivery.
+Contabo’s counter-move is the clearest test of the market.
+While Hetzner, OVHcloud, and Netcup raised prices by 18% to 49%, Contabo launched better-specified plans at the same or lower prices, citing infrastructure efficiency improvements at its Hub Europe facility. The VPS 20 now offers 6 vCPU, 12 GB RAM, and 100 GB NVMe storage for under $8 per month at a time when a comparable Hetzner plan costs significantly more. Contabo is absorbing the hardware cost increase rather than passing it to customers, betting on market share gains from price-sensitive customers migrating away from Hetzner and OVHcloud. Whether the margin pressure is sustainable at scale is the open question. If hardware costs remain elevated through 2027, that bet becomes increasingly expensive to maintain.
+GoDaddy Has 20 Million Customers and Barely Added Any. That Might Be the Strategy.
+Performance Keeps Customers. Price Wars Don’t.
+Performance is why customers stay; price is why they leave.
+CloudLinux’s 2026 industry survey found that
+55% of hosting customers cite website speed and performance as the primary reason they chose their current provider
+, while
+56% of providers identify price sensitivity as the top driver of churn
+. Providers investing in faster hardware can justify higher prices on grounds other than cost, which matters when direct price comparisons have become unfavourable across the board.
+Transparent explanations of price increases reduce churn.
+Four of the five providers that raised prices in spring 2026 published public explanations. OVHcloud’s blog post included memory market projections and a breakdown by product category. Netcup published a formal price adjustment page attributing the increase specifically to AI-driven memory market conditions. Customer forums suggest that clear attribution, explaining what the memory market did and why the provider had no alternative, produces better retention outcomes than silent specification reductions or unexplained price letters. IONOS, whose 2026 adjustment was communicated only via individual email with no public explanation, received significantly more negative coverage than providers that published detailed rationales.
+Black Friday and annual prepayment promotions drive acquisition, not retention.
+Hosting providers offered discounts of up to
+90% off
+on annual plans during Black Friday 2025, with Hostinger running promotional pricing from October through December 2025. These promotions are effective at acquiring new customers committed to an annual or multi-year term. The structural problem is that they are intro pricing for new customers, not for renewals. Providers that charge full rate at renewal see measurable churn at the end of the promotional period. Providers that lock the promotional rate in for the lifetime of the subscription, as some smaller providers do, retain customers at the cost of lower per-customer revenue. The math changes significantly when hardware costs rise: a customer acquired at 90% off and renewed at 40% off on a plan whose underlying cost has risen 30% may no longer be margin-positive.
+Competing on the lowest published price no longer has a floor.
+When base hardware costs rise 18% to 49% across all major European providers simultaneously, a rate set 20% below market may now sit at or above cost. Contabo has chosen to absorb the hardware increase and compete on value-per-dollar. Whether that position holds through 2027 depends on how long the memory market remains disrupted. For providers that cannot absorb the cost, the choice is between raising prices and accepting churn from customers who will discover that no cheaper alternative on the same quality tier remains in the market.
+When This Ends
+TrendForce projects no normalisation of server DRAM or NAND Flash prices in 2026. Enterprise SSD supply constraints are expected to persist until late 2027 or 2028. The fundamental driver, AI infrastructure buildout consuming production capacity faster than manufacturers can expand it, is not a shortage that resolves in a product cycle. Semiconductor manufacturers are expanding HBM capacity in response to AI demand, and that expansion takes years to build, qualify, and bring to volume production.
+OVHcloud noted that cloud providers must order components twelve months in advance without knowing final costs. That planning horizon means prices set today reflect hardware costs locked in months ago, and the next procurement round will reflect costs that have risen further since. The providers that raised prices in spring 2026 are not done adjusting.
+The providers that priced their VPS offerings on 2020 to 2022 hardware assumptions are now operating against a permanently higher cost floor. Based on current supply projections, the market will not return to those levels before 2027 at the earliest. For any hosting company still running a model built on the old floor, the relevant question is no longer whether prices will return to where they were. They will not. What matters now is what the business looks like once that assumption is removed.
+Sources
+Statement on Price Adjustment as of April 1st 2026 - Hetzner (official)
+Hetzner Price Adjustment Details - Hetzner Docs (official)
+Hetzner Presents GPU Server GEX131 with NVIDIA RTX PRO 6000 Blackwell - Hetzner (official)
+Pricing Evolution of Public Cloud, Bare Metal and VPS at OVHcloud - OVHcloud Blog (official)
+Price Adjustment Information - netcup (official)
+A Transparent Update on Scaleway Pricing - Scaleway Blog (official)
+Information on the 2026 IONOS Price Adjustment - IONOS Help (official)
+Introducing the New Contabo Cloud VPS Lineup - Contabo Blog (official)
+AI Server Demand to Drive Memory Contract Price Increases in 2Q26 - TrendForce
+AI Reportedly to Consume 20% of Global DRAM Wafer Capacity in 2026 - TrendForce
+Data Centers Will Consume 70% of Memory Chips Made in 2026 - Tom's Hardware
+Scaling Hosting in 2026: Where Growth Meets Its Limits - CloudLinux Blog
+Navigating the Shift Upmarket: 2026 Web Hosting Trends Report - WebPros
+New Web and Cloud Hosting Limits at Hostinger - Hostinger Support (official)
+Ionos Customers Fume at Mid-Contract Plesk Hike - The Register
+AWS Says Server Memory Shortage Is Pushing Customers to Cloud - The Register
+Vultr Introduces VX1 Cloud Compute Plans - Business Wire (official press release)
+Announcing Per-Second Billing, New Droplet Plans, BYOIP, and NAT Gateway - DigitalOcean Blog (official)
+Google Cloud Growth Tops Microsoft and Amazon as All Three Beat Estimates - CNBC
+RAMpocalypse: We Need to Talk About Pricing - netcup Community Forum (official)
+Samsung and SK Hynix Warn AI-Driven Memory Shortages Could Last Until 2027 - Tom's Hardware
+Written by
+Natalia Nowak
+Exploring the web hosting industry through writing - panels, providers, and everything that runs behind the scenes.
+Share this article
+In this article
+The European Price Map: Six Providers, One Spring
+The American Market: Hyperscalers Gain, Mid-Tier Holds
+What Happened to the Server Memory Market
+Who Bears the Cost
+How Providers Are Repositioning Their Product Lines
+Performance Keeps Customers. Price Wars Don’t.
+When This Ends
+Stay ahead of the hosting industry
+1,000+ hosting pros read it weekly. News, M&A, market moves and security alerts. No BS, minimal ads.
+Subscribe
+More on Industry reports
+See all →
+Industry reports
+Hosts Get First Shot at Selling .web to Their .com Customers
+by Natalia Nowak · 11 Dec 2026 · 3 min read
+For 12 weeks, only a .com's owner will be able to register the matching .web, and only through the registrar that holds the .com.
+Industry reports
+New .com Registrations Rose 17% in a Year. Cloudflare’s Nearly Tripled
+by Natalia Nowak · 10 Dec 2026 · 6 min read
+Cloudflare registered about one new .com name for every two at GoDaddy.com in August, up from one for every eight a year earlier.
+Industry reports
+Will AI Agents Replace WordPress? WP Engine’s Thierry Muller Expects the Opposite
+by Natalia Nowak · 9 Dec 2026 · 6 min read
+WP Engine's Thierry Muller has AI agents rebuild apps on WordPress core APIs and explains what serving those agents asks of hosting.
+Home
+Podcast
+About us
+Terms of service
+Privacy Policy
+© 2024-2026 webhosting.today
+All Rights Reserved.

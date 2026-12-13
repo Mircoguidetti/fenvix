@@ -1,0 +1,290 @@
+URL: https://cryptobriefing.com/venturebeat-survey-enterprises-idle-gpus/
+Scaricata: 2026-12-13 19:07 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+VentureBeat survey finds 79% of enterprises report GPUs idle half the time or more
+Skip to content
+Crypto
+Bitcoin
+Ethereum
+Altcoins
+DeFi
+Stablecoins
+Regulation
+Security
+Stocks
+Prediction markets
+AI
+Tech
+Data
+API
+Newsletter
+System
+Light
+Dark
+Log in
+Create account
+Fear & Greed
+7
+Extreme Fear
+Crypto market
+$1.78T
++2%
+24h breadth
+131 up
+116 down
+Bitcoin
+$47,809
++2.7%
+Ethereum
+$1,463
++1.9%
+Solana
+$58
++2.5%
+XRP
+$0.782
++1.5%
+BNB
+$450
++1.7%
+Top gainers
+PONS
+$0.150
++29.3%
+MON
+$0.0072
++11.2%
+QNT
+$126
++10.7%
+Top losers
+KITE
+$0.075
+−18.6%
+SECZ
+$4.88
+−8.8%
+EXOD
+$2.83
+−7.8%
+Stocks
+NVDA
+$128
++1.6%
+TSLA
+$349
++0.4%
+AAPL
+$339
+−0.8%
+MSFT
+$440
+−0.4%
+COIN
+$98
+−3%
+Fear & Greed
+7
+Extreme Fear
+Crypto market
+$1.78T
++2%
+24h breadth
+131 up
+116 down
+Bitcoin
+$47,809
++2.7%
+Ethereum
+$1,463
++1.9%
+Solana
+$58
++2.5%
+XRP
+$0.782
++1.5%
+BNB
+$450
++1.7%
+Top gainers
+PONS
+$0.150
++29.3%
+MON
+$0.0072
++11.2%
+QNT
+$126
++10.7%
+Top losers
+KITE
+$0.075
+−18.6%
+SECZ
+$4.88
+−8.8%
+EXOD
+$2.83
+−7.8%
+Stocks
+NVDA
+$128
++1.6%
+TSLA
+$349
++0.4%
+AAPL
+$339
+−0.8%
+MSFT
+$440
+−0.4%
+COIN
+$98
+−3%
+Advertisement
+Menu
+Search Crypto Briefing
+Crypto
+Stocks
+Prediction markets
+AI
+Tech
+Data
+API
+Newsletter
+Crypto sections
+Bitcoin
+Ethereum
+Altcoins
+DeFi
+Stablecoins
+Regulation
+Security
+Create account
+Log in
+Appearance
+System
+System
+Light
+Dark
+Español
+VentureBeat survey finds 79% of enterprises report GPUs idle half the time or more
+Most companies running AI in production say their chips sit underused, yet a majority still plan to add or switch compute platforms within a year
+by
+Diego Almada Lopez
+Fri 23 Oct 2026 · 13:09 EDT
+·
+3 min read
+In
+AI
+Share
+Follow on Google
+Enterprises are buying AI compute the way some people buy gym memberships. The commitment is real. The attendance is optional.
+New data from VentureBeat Intelligence shows that
+79% of 218 respondents
+who shared GPU utilization figures said their GPUs are busy half the time or less. The finding comes from three monthly VB Pulse surveys spanning July through September. These are companies already running AI in production, not ones still kicking the tires.
+Underuse is not slowing the shopping spree. Among the companies reporting low utilization,
+70%
+said they plan to adopt a new, additional or replacement AI compute platform within the next 12 months.
+The numbers behind the idle hardware
+The September wave of the VB Pulse survey found that
+81% of 68 production AI enterprises
+reported GPU utilization at or below 50%. Earlier monthly surveys landed in a similar range, with 80-83% reporting utilization of 50% or less.
+Some
+31%
+of respondents said their GPUs do useful work only 25% of the time or less.
+Advertisement
+In the September data,
+71%
+of respondents with low GPU utilization said they plan to adopt new AI compute platforms within 12 months. Across all
+102
+qualified respondents in that wave,
+63%
+signaled intent to switch or add platforms.
+Only
+10%
+of the 102 qualified respondents have a finance-reviewed return on investment for their existing infrastructure.
+AI, tech, and the markets they move, in one daily briefing.
+Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+Email address
+Subscribe free
+We respect your privacy. Unsubscribe anytime.
+Where the compute actually lives
+Only
+12%
+of production AI enterprises reported using specialized AI clouds such as CoreWeave or Lambda.
+Why enterprises keep buying anyway
+One reading is that the 70% figure reflects dissatisfaction rather than appetite. The survey question covered new, additional
+or replacement
+platforms. A company sitting on underused hardware might be looking to swap it for something that fits its workloads better, not stack more capacity on top.
+With only 10% of respondents holding a finance-reviewed ROI, some of this spending may be running on strategic conviction rather than measured results.
+What this means for the AI infrastructure market
+The research notes that the gap between low usage and continued investment may create an opening for tools that optimize existing deployments or offer alternative compute structures.
+The 12% figure for specialized AI clouds is worth watching. Providers like CoreWeave and Lambda currently serve a small slice of production AI enterprises in this sample, and a market where 70% of underutilizing companies plan to change platforms is not a static one.
+The research flags that the 10% finance-reviewed ROI result raises questions about how AI performance gets measured. Companies that build utilization tracking and cost review into their AI programs before adding more compute may avoid paying twice for idle capacity.
+The thing to monitor is whether utilization climbs in future VB Pulse waves. If the 80% range holds while purchase intent stays near 70%, the disconnect between what enterprises own and what they use will only widen.
+Advertisement
+Disclosure:
+This article was edited by Diego Almada Lopez. For more information on how we create and review content, see our
+Editorial Policy
+.
+Next in AI
+Sam Altman warns AI models can find flaws that simple patches cannot fix
+Crypto and stocks news, every morning.
+Sections
+Crypto
+Bitcoin
+Ethereum
+Altcoins
+DeFi
+Stablecoins
+Regulation
+Security
+Stocks
+Predictions
+AI
+Tech
+Data
+Newsletter
+Company
+About us
+Team
+Contact
+Advertising
+News API
+Follow
+X
+Facebook
+Telegram
+LinkedIn
+All content is for informational purposes only and does not constitute investment advice. CryptoBriefing does not provide recommendations to buy, sell, or hold any asset or contract. See our
+Disclaimer & risk disclosure
+.
+© Decentral Media and Crypto Briefing® 2026.
+Editorial policy
+Disclaimer
+Press release disclaimer
+Privacy policy
+RSS
+Español
+System
+Light
+Dark
+AI, tech, and the markets they move, in one daily briefing.
+Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+Email address
+Subscribe free
+×
+Free daily briefing
+Email address
+Join
+×
+Crypto Briefing Pro
+The news about what you hold
+Follow your stocks and crypto. Read the news about them from hundreds of publishers in Pro.
+Create account
+Not now
+Privacy policy

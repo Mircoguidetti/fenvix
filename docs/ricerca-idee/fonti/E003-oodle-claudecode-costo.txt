@@ -1,0 +1,423 @@
+URL: https://www.oodle.ai/articles/claude-code-and-codex-cost
+Scaricata: 2026-12-13 19:06 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Claude Code cost and Codex spend by developer and repository
+New
+Beyond ClickHouse
+See where ClickHouse breaks for observability at scale, with our benchmark.
+Product
+All products
+→
+Agents
+Oodle Intelligence
+Agent Observability
+AI Cost Management
+Observability
+Metrics
+Logs
+Traces
+APM
+Real User Monitoring
+Synthetics
+Kubernetes
+Platform
+Bring Your Own Cloud
+Technology
+93% of queries now come from AI agents. Why that needs a new architecture.
+How it works
+→
+Customers
+Compare
+See all comparisons
+→
+Metrics and logs
+Datadog
+Dash0
+Elasticsearch
+OpenSearch
+Agent observability
+Langfuse
+LangSmith
+Arize AI
+Braintrust
+Grafana and Prometheus
+Grafana Cloud Loki
+Grafana Cloud Metrics
+Self-Hosted Loki
+Self-Hosted Mimir
+Self-Hosted Prometheus
+Amazon Managed Prometheus
+Pricing
+Company
+Docs
+Blog
+Resources
+Solutions
+Use Cases
+Migration Guides
+Security & Trust
+Reliability
+University
+Talks
+Case Studies
+TCO Calculator
+LLM Cost Calculator
+Discord
+Status
+Login
+US1 Region
+AP1 Region
+Try Playground
+Schedule Demo
+Product
+Customers
+Compare
+Pricing
+Company
+Docs
+Blog
+Resources
+Login
+Try Playground
+Schedule Demo
+Articles
+Pricing and cost
+Claude Code and Codex cost for your team, by person and repository
+Claude Code costs about $13 per developer per active day, or $150 to $250 per developer a month. Track it and Codex spend by person and repository.
+Oodle Engineering
+Published
+December 8, 2026
+7
+min read
+←
+All articles
+On this page
+Claude Code and Codex cost by plan
+Why the number shows up late
+Turn on Claude Code and Codex usage tracking for everyone
+Tag every session with team and repository
+Turn tokens into dollars
+Get warned before the cap or the bill
+What goes wrong
+Tracking Claude Code and Codex spend with Oodle
+Common questions
+Sources
+Share
+On this page
+Claude Code and Codex cost by plan
+Why the number shows up late
+Turn on Claude Code and Codex usage tracking for everyone
+Tag every session with team and repository
+Turn tokens into dollars
+Get warned before the cap or the bill
+What goes wrong
+Tracking Claude Code and Codex spend with Oodle
+Common questions
+Sources
+TL;DR
+Turn on each tool's OpenTelemetry export for every developer, for Claude Code tag team and repository, and alert on each person's daily spend.
+On a seat plan the surprise is the cap in the middle of a task, and on an API key it is the bill.
+Claude Code averages about $13 per developer per active day across enterprise deployments, as of November 2026.
+Claude Code ignores OpenTelemetry variables in a repository's settings file, so put them in managed settings or each developer's user settings.
+Claude Code reports estimated dollars at list price, and Codex reports token counts, not dollars.
+For Claude Code, divide spend by each person's commits and pull requests, so heavy use that ships is not treated like heavy use that goes nowhere.
+Many teams pay for Claude Code and Codex through a mix of seats, personal subscriptions and API keys, and each of those shows Claude Code cost or Codex cost somewhere different and late. Both tools already export usage over OpenTelemetry. Claude Code puts the
+user and the model on every data point, and Codex puts them on each conversation. Per-person numbers are a settings
+change away, as long as the settings reach every developer. Managed settings are the way to be sure.
+Claude Code and Codex cost by plan
+Each tool is billed one of two ways, and the way decides what surprises you. On a seat or subscription, usage draws
+from an allowance, and you find out when someone hits the cap in the middle of a task. On an API key or on usage
+credits past the allowance, usage is billed per token, and you find out from the bill. Usage credits let a member keep
+working past the allowance, billed at API rates. Prices as of November 2026, from
+Anthropic's pricing page
+for Claude Code and
+OpenAI's Codex pricing page
+:
+Plan
+Claude Code
+Codex
+Individual subscription
+Pro $20 a month ($17 billed annually), Max $100, Ultra $200
+Plus $20 a month, Pro from $100
+Team seats
+$20 a seat a month, or $100 for a premium seat, billed annually
+Business $20 a user a month, billed annually
+Enterprise
+$20 a seat a month plus usage at API rates
+Contact sales, with usage on credits under flexible pricing
+API key
+Billed per token to your organization
+Billed at API pricing
+Scroll sideways to see every column
+On Claude's Team and Enterprise plans, each member's allowance
+resets on a rolling five-hour window and a weekly window. Codex's Plus and
+Business plans work the same way, with an allowance per
+five-hour period and weekly limits that may also apply.
+For a budget,
+Anthropic's Claude Code cost guide
+publishes a range. Across enterprise deployments, Claude Code averages
+about $13 per developer per active day and $150 to $250 per developer per month,
+and 90% of users stay below $30 per active day. OpenAI publishes no
+equivalent figure for Codex.
+Why the number shows up late
+Claude's own views are daily at best, and cost per session swings widely. Claude's spend report for
+Team and Enterprise is
+updated daily, and usage inside the seat allowance
+isn't metered in dollars at all. A personal subscriber's session cost
+isn't relevant for billing purposes, because the plan covers it.
+The cost of the same kind of task also varies. Per-developer cost depends on
+model selection, codebase size, and usage patterns such as running several
+instances at once. On Codex,
+tasks that look similar can consume different amounts of an
+allowance. So last month's average helps a budget but says little about who is spending what this week. For that you
+need the numbers as they happen.
+Turn on Claude Code and Codex usage tracking for everyone
+OpenTelemetry is the path that gives you per-person numbers as they happen. For Claude Code, it is the only option
+that streams per-user token and cost metrics into your own stack in near real time.
+For Claude Code, set the variables where every developer gets them. Claude Code
+ignores OpenTelemetry exporter variables in a repository's
+.claude/settings.json
+, as
+Claude Code's monitoring docs
+note,
+so committing them to the repository does nothing. Use managed settings, which an admin pushes to every machine, or
+each developer's
+~/.claude/settings.json
+.
+json
+{
+"env": {
+"CLAUDE_CODE_ENABLE_TELEMETRY": "1",
+"OTEL_METRICS_EXPORTER": "otlp",
+"OTEL_LOGS_EXPORTER": "otlp",
+"OTEL_EXPORTER_OTLP_PROTOCOL": "http/protobuf",
+"OTEL_EXPORTER_OTLP_ENDPOINT": "<your OTLP endpoint>",
+"OTEL_RESOURCE_ATTRIBUTES": "team.id=payments,cost_center=eng-123",
+"OTEL_METRICS_INCLUDE_REPOSITORY": "true"
+}
+}
+To check that it works, look in your backend for
+claude_code.session.count
+, which arrives when a session starts.
+For Codex, telemetry goes in the
+[otel]
+block of each developer's
+~/.codex/config.toml
+. A project's own
+.codex/config.toml
+cannot set
+otel
+, and admins can
+enforce the exporters for everyone, both covered in
+Codex's advanced configuration docs
+.
+toml
+[otel]
+environment = "production"
+exporter = { otlp-http = { endpoint = "<your OTLP logs endpoint>", protocol = "binary" } }
+To check that it works, look in your backend for
+codex.conversation_starts
+, the event a new conversation sends.
+Tag every session with team and repository
+Splits by person need no extra setup in Claude Code, which puts
+user.email
+on every metric and event whenever the developer is signed in. Codex's
+events carry the conversation ID and model, and its
+conversation-start event carries the user's email, so a per-person
+split for Codex joins later events to it on the conversation ID.
+Team and repository need a tag. In Claude Code,
+OTEL_RESOURCE_ATTRIBUTES
+adds
+custom attributes such as team or cost center to every metric, and
+OTEL_METRICS_INCLUDE_REPOSITORY=true
+adds, from Claude Code v2.1.269,
+the repository's name and URL, read from its
+origin
+remote.
+Codex's documented metadata has no repository field, so for Codex, plan on splits by person and model. For agents you build yourself,
+LLM cost tracking
+splits spend by agent, step and customer.
+Keep the number of distinct tag values small. Cardinality is the number of distinct values a label takes, and every
+distinct combination of labels is a separate time series. So
+high-cardinality values increase storage cost in your metrics backend. A team name is fine, and a ticket number is not.
+Turn tokens into dollars
+The two tools report cost differently. Claude Code exports
+claude_code.cost.usage
+in US dollars, an
+approximation. It is
+computed at list price unless an admin sets the
+modelPricing
+managed setting
+(Claude Code v2.1.242 or later) to your contracted rates. Codex reports
+token counts on each completed response, not dollars. On an API
+key, multiply those tokens by your model's API rates. On a plan, OpenAI says API prices
+should not be used to estimate what the plan includes, so track the
+tokens against the allowance instead. Token counts show how much was used, not how much of the allowance is left.
+For Claude Code on seat plans, the dollar figure answers a different question. It tells you what the usage would cost at API rates,
+which is useful for choosing between seats and keys, and for spotting who will hit the cap first.
+Get warned before the cap or the bill
+With per-person usage arriving as it happens, set up three things.
+An alert on each person's daily spend.
+Anthropic's figure of
+under $30 per active day for 90% of users is a reasonable first threshold
+for Claude Code. Alert per person and per day, so one
+runaway agent session
+shows up the same day, not on the bill.
+A hard cap where the vendor has one.
+Claude's Team and Enterprise plans take spend limits for usage credits
+at the organization, group or member level, and on the Claude Console, where API-key
+usage is billed, workspaces take workspace spend limits.
+Cost against output.
+Claude Code also exports
+commit and pull request counts. Divide spend by them per person
+and per repository, so a developer who spends a lot and ships a lot is not treated like one who spends a lot on
+sessions that go nowhere.
+Per-person numbers are for finding outliers and broken setups. Budgets are set on the team and repository splits.
+What goes wrong
+Telemetry in the repository's settings file.
+It is ignored, so half the team reports and half does not. Check
+the session count per person against your seat list.
+Numbers that do not match the invoice.
+Claude Code's figures are list-price estimates until
+modelPricing
+is
+set, and seat usage inside the allowance is not billed in dollars at all.
+Sessions that split.
+Claude Code's
+session.id
+changes when someone runs
+/clear
+, so count sessions per person
+and day, not per id.
+A tag on everything.
+Every extra label value multiplies the series in your metrics backend.
+Tracking Claude Code and Codex spend with Oodle
+Oodle's AI cost management
+tracks Claude Code and Codex sessions from one
+OpenTelemetry config change. For Claude Code it shows
+spend by user, model, team, repository and session, and cost per pull request. For Codex it shows token use by user,
+model and conversation. With prompt logging switched on, every session opens as a
+turn-by-turn log of prompts, API calls and tool results, so the log
+shows what the agent did in an outlier session. The
+Oodle playground
+shows the platform on live data, with no signup.
+See your own telemetry in Oodle
+Start debugging in minutes.
+Start free
+Book a demo
+Common questions
+How do I track what coding agents like Claude Code and Codex cost my team?
+Turn on each tool's OpenTelemetry export for every developer through managed or user settings, not the repository.
+Tag sessions with team (and repository for Claude Code), price Codex tokens at API rates on an API key, and alert on
+each person's daily spend.
+What does Claude Code cost per developer per month?
+Anthropic puts the average across enterprise deployments at
+$150 to $250 per developer per month, about $13 per active day, as of
+November 2026. Seats on the Team plan start at $20 a month billed annually, with usage
+drawn from an allowance.
+Can I see Claude Code spend per repository?
+Yes. Set
+OTEL_METRICS_INCLUDE_REPOSITORY=true
+(Claude Code v2.1.269 or later), and Claude Code tags metrics with
+the repository's identity from its
+origin
+remote. Codex's
+documented telemetry has no repository field.
+Why don't Claude Code's cost numbers match our invoice?
+They are computed at list price by default, and usage inside a seat allowance
+is not billed in dollars. Set
+modelPricing
+in managed settings to your contracted rates.
+Sources
+Anthropic, "Plans & Pricing"
+, read November 3, 2026
+OpenAI, "Codex pricing", OpenAI developer documentation
+, read November 3, 2026
+Anthropic, "Manage costs effectively", Claude Code documentation
+, read November 3, 2026
+Anthropic, "Monitoring", Claude Code documentation
+, read November 3, 2026
+Anthropic, "Settings reference", Claude Code documentation
+, read November 4, 2026
+Prometheus, "Metric and label naming"
+, read November 4, 2026
+OpenAI, "Advanced configuration", Codex documentation
+, read November 3, 2026
+Oodle, "AI Cost Management"
+, read November 4, 2026
+Oodle, "OpenAI Codex" (cost tracking), Oodle docs
+, read November 4, 2026
+Oodle, playground
+, read November 4, 2026
+Share
+Written by
+Oodle Engineering
+Expert-led insights from the Oodle engineering team. We build observability for AI agents, with logs, metrics, traces and agent sessions on one platform, and write about running agents in production: tracing, evals, debugging and the cost of keeping the data. Every article lists the sources it draws on.
+Expert-led insights in your inbox
+Engineering write-ups on observability and AI agents.
+Subscribe
+Expert-led insights in your inbox
+Engineering write-ups on observability and AI agents.
+Subscribe
+Related articles
+December 8, 2026
+LLM cost tracking: attributing spend to each agent, step and customer
+For LLM cost tracking, spend per agent, step or customer is a sum over trace spans, once each model call's span carries its cost and those labels.
+November 11, 2026
+LLM cost monitoring for agents: catch a runaway session before it runs up the bill
+Check a per-session budget in your own code before every model and tool call. Spend alerts, provider limits and traces report LLM cost after it is spent.
+December 8, 2026
+What does Claude Code need from your observability backend to debug production?
+Claude Code production debugging works when your observability backend kept the data, returns results that fit, and takes many queries at once.
+See all articles
+Agents debug apps, infra and other agents at 80% lower cost.
+Go Live in 15 Minutes
+Get Started
+Why Switch?
+Use your cloud commits via cloud marketplace:
+Oodle
+Pricing
+Customers
+Blog
+Contact
+Technology
+Company
+Docs
+Guides
+Product
+Agent Observability
+Agent Debugging
+Metrics
+Logs
+Traces
+APM
+Real User Monitoring
+Synthetics
+Why Switch
+Datadog
+OpenSearch
+Elasticsearch
+Grafana Labs
+ELK Stack
+See all comparisons
+Community
+Discord
+LinkedIn
+X (Twitter)
+YouTube
+Resources
+Security
+Reliability
+Trust Center
+Case Studies
+University
+Observability built for agents. Powered by object storage and serverless compute. Trusted by AI-native companies and public enterprises to process petabytes of telemetry and billions of agent traces at radically lower cost.
+©
+2026
+Oodle. All rights reserved.
+Status
+Privacy Policy
+Support Policy
+Privacy Choices
+Terms of Service

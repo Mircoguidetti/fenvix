@@ -1,0 +1,246 @@
+URL: https://www.prosperops.com/pricing/
+Scaricata: 2026-12-13 19:06 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Pricing - ProsperOps
+Why ProsperOps
+Products
+Rate Optimization
+Autonomous Discount Management
+Amazon Web Services
+Google Cloud
+Microsoft Azure
+WORKLOAD Optimization
+Autonomous Resource Management
+Scheduler
+CAPABILITIES
+Intelligent Showback
+Effective Savings Rate
+Commitment Lock-In Risk
+Data Export
+Solutions
+Solutions
+Finance
+Platform and SRE
+FinOps
+Private Equity
+Request a free savings analysis
+Sign Up
+Resources
+Learn & Meet
+Library
+Blog
+Podcast
+Success Stories
+Events
+Webinars
+Using ProsperOps
+Help Center
+Legal
+Video Series
+FinOps Automation
+Learn how to implement automated FinOps tools within your cloud financial management practice
+Pricing
+Company
+Company
+About Us
+News
+Careers
+Partners
+Get In Touch
+Video Series
+FinOps Automation
+Learn how to implement automated FinOps tools within your cloud financial management practice
+2025 AWS Compute Rate Optimization Insights
+Learn more
+Log in
+Get a demo
+Pricing
+ProsperOps returns cloud spend to your budget
+Free
+RATE OPTIMIZATION EVALUATION
+Free Savings Analysis
+Quantify your current and historical rate optimization outcomes and see your incremental savings with ProsperOps. Minimal IAM permissions are required and results are available in as little as 24 hours.
+Detailed view of your savings potential
+No commitment, 100% free
+See how you compare to industry peers
+Get my Savings Analysis
+Share of savings
+RATE OPTIMIZATION
+Autonomous Discount Management (ADM)
+ProsperOps takes a small percentage of the realized savings, as determined by your provider’s billing system — not a percentage of your cloud spend.
+Pays for itself from savings generated
+Adds dollars back to your cloud budget
+Intelligent Showback included
+Contact Sales
+Price per resource
+WORKLOAD OPTIMIZATION
+Autonomous Resource Management (ARM)
+ProsperOps charges a flat fee per managed resource, per month.
+ProsperOps Scheduler is currently available for AWS Compute ADM customers.
+Flat fee per resource
+Native integration with ADM
+Ask about ARM support for Azure and Google Cloud
+Contact Sales
+ProsperOps saves sophisticated FinOps teams millions on their cloud spend
+$
+1,767,430
+Lifetime Savings with ProsperOps
+Top 3 Global Systems Integrator
+$
+67,970,287
+Lifetime Savings with ProsperOps
+Leading Consumer Email Provider
+$
+248,266,577
+Lifetime Savings with ProsperOps
+Leading Application Performance Monitoring Company
+$
+51,788,029
+Lifetime Savings with ProsperOps
+Leading Cloud Storage Company
+$
+7,806,538
+Lifetime Savings with ProsperOps
+Leading Financial Technology Platform
+$
+6,541,767
+Lifetime Savings with ProsperOps
+Leading Content Localization Company
+$
+3,953,795
+Lifetime Savings with ProsperOps
+Online Ticket Marketplace
+$
+14,703,673
+Lifetime Savings with ProsperOps
+Leading Cloud Services Provider
+Outcome-based pricing for automated cloud cost optimization
+ProsperOps pays for itself
+Unlike cost optimization tools that charge based on cloud spend, the “price” you pay for Autonomous Discount Management (ADM) is a small percentage of the savings generated and returned to your cloud budget.
+Synchronize ADM rate optimizations with automated workload schedules and increase your cloud savings while simultaneously avoiding unnecessary costs.
+Start Saving
+Save more as consumption increases
+Immediately, our software reduces your cloud spend. As usage grows and as time goes on, your portfolio matures and we automatically unlock greater savings while reducing commitment risk, returning incrementally more savings to your cloud budget over time.
+Intelligent automation continuously maximizes your cloud savings—24×7—keeping discount coverage aligned to usage as it increases and decreases.
+Start Saving
+What customers say about ProsperOps
+“ProsperOps has provided untold amounts of information and value to us. Absolutely cannot think of a service provider that has been this easy to work with and that provides me this kind of ROI.”
+Chris Maier
+Director of SRE at Inspired eLearning
+"ProsperOps puts machines to good use. It tracks our AWS compute usage and adapts Reserved Instances to usage changes, increasing our Effective Savings Rate to the absolute maximum possible and reducing financial liability."
+VP of Infrastructure Engineering
+CleverTap
+Action-oriented managed service—we set parameters for coverage and risk, and ProsperOps take actions with the best AWS financial instruments to meet our goals. Other platforms just make recommendations vs taking action.
+Enterprise Customer
+FinOps
+Truly a set-and-save solution. Not only did our Effective Savings Rate increase significantly, but the amount of time we spend buying and managing commitments has been reduced substantially.
+Eric M.
+FinOps Lead
+Would highly recommend using ProsperOps. The assessment is free and minimally intrusive. We have been using the service for close to a year now and are saving a substantial amount of AWS costs. Amazing team to work with and set up was easy.
+Kyle Hirai
+Head of IT&Security, Moveworks
+Saves a considerable amount of money automating a mind-numbing task and the pricing is % of savings so it is basically free.
+Maurice Butler
+CTO, Psychwire
+ProsperOps delivers ongoing savings benefits to us, without any work.
+Quang L.
+DevOps
+ProsperOps creates time and space for our team to focus on higher priority FinOps capabilities that enable the business to utilize our financial resources more effectively.
+Stephen Arthur
+Software Engineer, Coinbase
+“ProsperOps saves Drift a ton of money, and my team a ton of time on reservations management, so when they offered to take over RDS reservations, it was a no brainer - better reservation coverage, more savings, and less effort!"
+SRE Manager
+Drift, a Salesloft company
+Frequently Asked Questions
+Answers to the questions FinOps, engineering, and finance teams ask most when evaluating ProsperOps. Don’t see yours? Our team can help.
+Do Customers approve ProsperOps actions?
+By design, our service operates automatically in the background, executing thousands of real-time optimizations that respond to evolving usage patterns, architectural changes, and business demands. However, the platform is governed by customer-defined controls to ensure transparency, flexibility, and alignment with organizational policies.
+Is ProsperOps a tool for engineering or finance?
+Many teams benefit from ProsperOps, including Finance, Engineering, Product, and Operations. ProsperOps sits at the intersection of DevOps and FinOps, where fragmented management of commitment-based discounts (such as RIs, SPs, and CUDs) often leads to misalignment. ProsperOps helps bridge that gap through automated, data-driven optimization that aligns cost efficiency with operational agility.
+How does ProsperOps bill?
+The ProsperOps pricing model is different than most SaaS products and is directly tied to cloud savings generated (versus cloud spend):
+Organic usage growth notwithstanding, your cloud budget will benefit from a lower cloud bill.
+In addition, the savings generated from the cloud bill more than offset the ProsperOps fee.
+With a term commitment, ProsperOps offers tiered pricing that delivers scalable economics as your savings increase.
+The ProsperOps charge is called the Savings Share and is a function of savings calculated in dollars, driven by the rates applied against Inherited Savings, Base Savings, Flex Savings and Smart Savings.
+For AWS
+Inherited Savings are the monthly savings generated from all customer-procured Reserved Instances and Compute Savings Plans.
+Base Savings are the monthly savings generated from batch-purchased Compute Savings Plans that ProsperOps has purchased.
+Smart Savings are the monthly savings generated from Reserved Instances and/or Adaptive-Laddered Compute Savings Plans that ProsperOps has purchased or optimized as part of the Services.
+For Google Cloud
+Inherited Savings are the monthly savings generated from all customer-procured compute discount instruments (e.g., Committed Use Discounts (CUDs) and Compute Flexible CUDs).
+Base Savings are the monthly savings generated from a Spend-based Compute Flexible CUD that ProsperOps has purchased as part of the Services.
+Smart Savings are the monthly savings generated from a Resource-based CUD that ProsperOps has purchased or optimized as part of the Services.
+For Microsoft Azure
+Inherited Savings are the monthly savings generated from all customer-procured Reservations and Compute Savings Plans.
+Base Savings are the monthly savings generated from Azure Compute Savings Plans.
+Smart Savings are the monthly savings generated from Reservations that ProsperOps has purchased or optimized as part of the Services.
+What type of IAM permissions does your software need?
+ProsperOps only needs least-privilege access to actively manage your commitment discount portfolio and passively monitor your billing data across your multi-cloud estate. No agent is required, only an IAM role or Service Principal (Azure). For our Commitment Management offering, that role prevents us from manipulating (i.e., launching, starting, stopping, terminating) your engineering resources, and we cannot access your AWS, Azure, or Google Cloud resources or services. As such, ProsperOps cannot impact application performance, availability, etc. But, for ProsperOps Scheduler, we require additional permissions to start and stop resources as part of its automation.
+We’re firm believers in the security principle of
+least privilege
+, so our permission set includes only the minimum access required to optimize your cloud costs.
+Learn more about the specific permission levels required for each of our services:
+For AWS:
+Limited IAM Permissions for an AWS Savings Analysis
+Limited IAM Permissions for AWS Compute Active Discount Management
+IAM Permissions for Enabling ProsperOps Scheduler
+For Azure:
+Limited IAM Permissions for an Azure Savings Analysis
+Limited IAM Permissions for AWS Compute Active Discount Management
+For Google Cloud:
+Limited IAM Permissions for a Google Cloud Savings Analysis
+Limited IAM Permissions for Google Cloud Compute Engine Autonomous Discount Management
+What if I want to cancel?
+While we hope to save you money for the long term, you can cancel your subscription at any time.
+If you cancel the subscription, you will be billed the Saving Share charge for the current month-to-date. Since the Savings Share includes savings over the contract term of managed commitment-based discounts, you will also be billed a final Savings Share charge for future-to-be-realized savings of all ProsperOps managed commitments on AWS, Azure, and Google Cloud. See our
+service terms
+for additional details.
+How long is a subscription? Are different subscription term lengths available?
+Subscriptions are monthly by default. If you are interested in a longer term plan, please
+contact our team
+.
+Can I set a budget to govern the use of All or Partial Commitments in ProsperOps?
+Yes. For any prepayment our service deploys beyond monthly spend, customers must first approve a quarterly budget that acts as an additional constraint for our service (when applicable, this shows up as an additional setting in our Console). In that model, we produce a projected quarterly budget just before the beginning of each quarter, which you review, adjust if you want, and approve. Once approved, our algorithms will only deploy prepayment in that quarter if it’s within the approved budget.
+What are unrealized fees referenced in the contract?
+Upon a customer’s termination, ProsperOps will immediately bill the savings share charge for Services provided month-to-date.
+Suppose a customer terminates a ProsperOps-managed discount instrument before its term expires. In that case, the unrealized savings share charges are due for the remaining reserved instance term, up to a maximum of 12 months.
+Estimated unrealized fees vary across agreements. If you have specific questions around unique scenarios related to unrealized savings share fees,
+schedule a demo
+to speak with our team.
+Can ProsperOps Scheduler help me find and shut off unused or idle resources?
+No, in Early Access, customers can use ProsperOps Scheduler to automate resource state changes on weekly schedules to reduce waste and decrease cloud spend.
+I already hired a FinOps team to do this work. Why do I need ProsperOps?
+While having an in-house FinOps team is helpful, manual handling of commitments becomes more complex as scale and complexity increase. FinOps teams must analyze workload patterns, predict usage trends, align purchases and renewals, coordinate across Engineering and Finance, and balance flexibility with savings—all while navigating different discount instruments, terms, and rules across multiple cloud providers.
+ProsperOps automates this entire process and executes in near real-time, transforming it from a manual, error-prone effort into a precise, proactive system that ensures consistent savings and allows FinOps teams to focus on higher-value initiatives that need human expertise.
+Why should we use ProsperOps instead of building our own solution?
+Building an in-house FinOps tool may seem viable, but it comes with significant engineering, financial, and operational complexity. ProsperOps automates this entire process by continuously adapting to cloud changes, optimizing for cyclical workloads, and delivering higher savings than most self-built systems can sustain. Even after accounting for our fee, customers consistently achieve better financial outcomes without the burden of maintaining complex internal infrastructure. In short, ProsperOps lets your team focus on strategic initiatives while we handle the precision and scale of automatic cost management.
+Request a Free Savings Analysis
+Get a deeper understanding of your current cloud spend to see an increase in your savings.
+Submit the form to request your free cloud savings analysis.
+Home
+Why ProsperOps
+Pricing
+Partners
+About Us
+News
+FinOps Podcast 🎙️
+Get a Demo
+Start for Free
+Cloud Savings Analysis
+Become a Partner
+For Private Equity
+Effective Savings Rate
+Resource Center
+Contact Us
+Careers
+Legal
+Status
+Log In
+Help Center
+Trust Center
+© 2026                     ProsperOps, Inc. All rights reserved.
+Website Terms
+Privacy Policy
+Submit the form to request your free cloud savings analysis.

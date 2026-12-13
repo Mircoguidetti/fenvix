@@ -1,0 +1,564 @@
+URL: https://www.deployhq.com/blog/free-github-repos-for-claude-code
+Scaricata: 2026-12-13 19:09 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+7 Free GitHub Repos That Cut Claude Code Token Usage
+Skip to main content
+Skip to navigation
+Ready to streamline your deployments?
+Start deploying with confidence today.
+Get Started
+Header
+Primary Navigation
+Features
+DEPLOYMENTS
+Zero Downtime Deployments
+Deploy without interruption
+Turbo Deployments
+Lightning fast deploys
+Docker Builds
+Container-based builds
+Automatic Deployment
+Deploy on every push
+Deploy Behind Firewalls
+Secure private deployments
+SSH Deployment
+Deploy to any SSH server
+Scheduled Deployments
+Ship at off-peak times
+Deployment Availability
+Block deploys during freezes
+FEATURES
+One-Click Rollback
+Instant rollback capability
+Build Pipelines
+Custom build workflows
+Build Cache
+Cut build times by 90%
+Deployment Checks
+Gate deploys with checks
+Deployment Targets
+Multi-environment deploys
+Deployment Templates
+Reusable configurations
+Deployment Zones
+Geographic distribution
+Team & Permissions
+Role-based access
+Single Sign-On
+SAML for any IdP
+Audit Log
+Tamper-evident record
+INTEGRATIONS
+Deploy from GitHub
+GitHub integration
+Deploy from GitLab
+GitLab integration
+Deploy from Bitbucket
+Bitbucket integration
+Deploy to VPS
+Any virtual private server
+Deploy WordPress
+WordPress deployments
+Deploy to Shopify
+Shopify deployments
+Game Servers
+Deploy to game servers
+DEVELOPER TOOLS
+REST API
+Full API access
+DeployHQ AI
+AI-powered assistance
+MCP Server
+Ask AI about your deployments
+PR Radar
+Pull request dashboard
+CLI
+Deploy from the terminal
+AI Agents
+Deployment layer for agents
+AI PageSpeed
+Performance insights
+Powerful Integrations
+Connect your tools
+Hosting
+Hosting overview
+All hosting options at a glance
+Managed VPS Hosting
+Fully-managed Linux VPS with CI/CD
+Static Hosting
+Cloudflare edge, atomic deploys
+Bring Your Own Server
+Deploy to any VPS, SSH, FTP or S3
+Pricing
+Testimonials
+Blog
+Help
+Ask AI
+Instant AI-powered answers
+Support Centre
+Browse help articles
+Learn Git
+Git tutorials & guides
+Deployment Guides
+Step-by-step instructions
+Cheatsheets
+Quick-reference docs
+Changelog & Updates
+Latest product updates
+Service Status
+System health & uptime
+Contact Us
+Get in touch with us
+Login
+Start deploying free →
+Toggle Menu
+Close Menu
+7 Free GitHub Repos That Cut Claude Code Token Usage
+By Alex M
+·
+Updated on
+3rd November 2026
+AI
+and
+Tips & Tricks
+If you use
+Claude Code
+seriously, your token budget is the new bottleneck. A long session blows past the context window, an unfiltered
+npm install
+dumps thousands of lines into Claude's view, and the Max plan suddenly feels less generous. The good news: the open-source community has been quietly shipping repos that solve exactly this — compressing terminal output before it reaches the model, building knowledge graphs so Claude reads only what matters, and giving you a real-time view of where your tokens go.
+Here are seven free GitHub repos worth installing this week. Four of them cut your token usage directly. Two help you see where the tokens are going so you can act on it. The seventh answers the question a lot of people actually search for —
+is there a free Claude Code?
+— honestly. For a Max-plan user pushing daily, the first four mean fewer limit hits and less upgrade pressure. For a Pro user, you mostly get longer sessions and faster context — still worth the install.
+The seven repos at a glance
+Star counts and licences checked on 3 November 2026. All seven are active (none archived).
+Repo
+What it does
+Stars
+Licence
+rtk-ai/rtk
+Compresses shell output before Claude reads it
+~85k
+Apache-2.0 (CLI) + BUSL-1.1 (engine)
+JuliusBrussee/caveman
+Terse output voice, plus input compression in v4
+~117k
+Apache-2.0
+tirth8205/code-review-graph
+Code graph over MCP so Claude reads only affected files
+~33k
+MIT
+vercel-labs/agent-browser
+Browser CLI for agents with reusable auth state
+~45k
+Apache-2.0
+phuryn/claude-usage
+Local dashboard for tokens, costs, and sessions
+~2.3k
+MIT
+Maciek-roboblog/Claude-Code-Usage-Monitor
+Terminal monitor with limit predictions
+~8.8k
+MIT
+Alishahryar1/free-claude-code
+Runs Claude Code against free or cheaper non-Anthropic models
+~66k
+AGPL-3.0
+Cut your token bill
+1. rtk — compress terminal output before it hits Claude
+rtk
+is a Rust CLI proxy that filters and compresses command output before it ever reaches your AI assistant's context. It covers 100+ commands:
+git status
+comes back as a compact stat grouped by state,
+cargo test
+and
+npm test
+show failures only with passing tests collapsed to a count,
+git log
+is trimmed to hash, author, and subject. Across common dev commands, the maintainers report up to 90% reduction in the shell output your agent reads.
+The trick is straightforward: instead of running
+git status
+directly, Claude runs
+rtk git status
+, and only the meaningful part hits the context window. You don't have to change your prompts —
+rtk init
+installs a Claude Code
+PreToolUse
+hook that rewrites Bash commands transparently.
+# macOS / Linux
+brew
+install
+rtk
+# Wire it into Claude Code (global hook), then restart Claude Code
+rtk init
+-g
+# Confirm you got the right binary
+rtk gain
+Three gotchas worth knowing before you rely on it:
+It compresses shell output, not everything Claude reads.
+The hook rewrites Bash commands, so Claude Code's built-in
+Read
+,
+Grep
+, and
+Glob
+tools likely bypass it. If most of your context is file reads rather than shell output, expect savings smaller than the headline number.
+There's another crate called
+rtk
+on crates.io.
+If
+rtk gain
+returns
+command not found
+instead of a savings dashboard, you installed the wrong package. Stick to Homebrew, the install script, or the repo's own install guide.
+The licence changed after launch.
+rtk was MIT when it went viral; the CLI is now Apache-2.0 and the compression engine is BUSL-1.1. Production use is free, but offering rtk to third parties as a commercial service is not covered — and there's an Apache-only
+rtk-oss
+edition if your legal team cares.
+Single Rust binary, under 10ms overhead per command. If you only install one tool from this list, install this one.
+2. caveman — make Claude talk like a caveman
+caveman
+started as a Claude Code skill that rewrites the model's own output to be terse. The spec is exactly what it sounds like: respond like a smart caveman. Cut articles, pleasantries, and filler. Keep all technical substance. Code blocks, commands, paths, and error messages stay character-for-character.
+The result reads weird at first —
+fix bug, line 42, null check missing, add `if user`
+— but once you adjust, you stop noticing. It works across 30+ agents, including Claude Code,
+Codex
+,
+Cursor
+,
+Windsurf
+,
+Cline
+, and
+Aider
+.
+Version 4.0 turned caveman into six parts (
+rocks
+): the terse voice, input compression for logs/JSON/test output, model routing, script reuse, a compressed web-page reader, and waste detection. Install the whole thing, or just the skill:
+# Full v4 install (needs Node.js 22.13+)
+npx @caveman-ai/cli@latest
+# Just the output-voice skill, no proxy
+npx skills add JuliusBrussee/caveman
+-g
+# Or as a Claude Code plugin
+claude plugin marketplace add JuliusBrussee/caveman
+&&
+claude plugin
+install
+caveman@caveman
+What makes caveman unusually trustworthy is that the maintainer publishes the unflattering numbers. Against a plain
+Answer concisely.
+instruction — which modern models already follow well —
+/caveman
+cuts only about 3% more output at the median, while
+/ultracave
+cuts about 35% more. JetBrains' paired A/B test on 86 real coding tasks found no measurable quality loss and 8.5% fewer output tokens. The bigger win in v4 is on the input side: the maintainer measured 33.2% fewer input tokens across whole Claude Code sessions. Two more caveats from the README: the rules themselves cost about 1,160 input tokens, and if you pay per request rather than per token (GitHub Copilot), shorter answers save nothing.
+Also note that the v4 CLI sends usage stats by default (commands run, token counts, a random install ID, OS, and IP — never your prompts, code, or file paths). Turn it off with
+caveman telemetry off
+or
+DO_NOT_TRACK=1
+.
+If verbose Claude prose and noisy tool output are what's chewing through your daily limit, this is still one of the fastest fixes on the list — just expect tens of percent, not miracles. Its
+/caveman-compress
+command is also worth running on bloated
+CLAUDE.md and AGENTS.md files
+, which Claude re-reads every session.
+3. code-review-graph — let Claude read only what matters
+code-review-graph
+tackles a different problem: when Claude has to review a PR or work in a large codebase, it ends up reading half the repo to understand the call graph. This tool parses your repository into an AST with Tree-sitter, stores it as a graph of nodes (functions, classes, imports) and edges (calls, inheritance, test coverage), and at review time computes the minimal set of files Claude actually needs to read.
+pip
+install
+code-review-graph
+# or: pipx install code-review-graph
+code-review-graph
+install
+# detects your AI tools and writes MCP config for each
+code-review-graph build
+# parse the codebase
+The
+install
+command auto-detects Claude Code, Cursor, Codex, Windsurf, and a dozen other tools, writes an MCP server entry for each, and installs hooks where supported. Restart your editor afterwards. A cold build of a ~3,000-file repo takes about 40 seconds; after that, hooks and watch mode re-parse only changed files (about 2.5 seconds for a two-file edit on Django, per the maintainer's measurements).
+On savings, read the benchmark section carefully. The headline is a ~63× median per-question reduction across six repos — but that's measured against feeding Claude the whole corpus, which the README itself calls
+an upper bound no real agent pays
+, since real agents grep first. On small commits, the review-context benchmark can even come out
+larger
+than just reading the changed files, because it includes the blast radius. The real value shows up on large repos and wide-reaching changes, not two-line fixes. If you're building out your MCP setup, it pairs well with the other
+MCP servers worth adding to Claude Code
+.
+4. agent-browser — stop re-authenticating every session
+agent-browser
+is a browser automation CLI for AI agents, built by Vercel Labs. It's not a token compressor in the same league as rtk or caveman, but it solves a workflow that wastes more tokens than people realize: re-running the auth flow every time Claude needs to inspect a deployed site, a staging environment, or a third-party dashboard. Because it's a CLI rather than an MCP server, it also avoids loading a stack of tool definitions into every session — the trade-off we dig into in
+CLIs vs MCP for coding agents
+.
+# Global install
+npm
+install
+-g
+agent-browser
+agent-browser
+install
+# downloads Chrome for Testing (first time only)
+# Or as a Claude Code skill
+npx skills add vercel-labs/agent-browser
+Save the auth state once (start Chrome with remote debugging and log in first):
+agent-browser
+--auto-connect
+state save ./my-auth.json
+Then reuse it across every future session:
+agent-browser
+--state
+./my-auth.json open https://app.example.com/dashboard
+One security note the docs are explicit about:
+state files contain session tokens in plaintext.
+Add them to
+.gitignore
+, delete them when you're done, and set
+AGENT_BROWSER_ENCRYPTION_KEY
+(a 64-character hex key) to encrypt them at rest with AES-256-GCM. The same discipline you'd apply to
+keeping API keys out of your Git repository
+applies here — a committed
+my-auth.json
+is a logged-in session for anyone who clones the repo.
+Add it to a Claude Code workflow that drives a browser to verify a
+deployment you automated with Claude Code
+, check a staging URL, or scrape a logged-in dashboard, and you stop burning tokens on the same login dance over and over.
+Closing the loop:
+once Claude has checked the staging build, shipping it shouldn't need another copy-paste session. With
+DeployHQ
+, Claude Code can
+deploy from your terminal
+through the CLI, and a
+one-click rollback
+covers you if the browser check missed something.
+Start deploying free
+— 10 days, no credit card.
+See where your tokens go
+The next two repos don't reduce your usage — they tell you what your usage actually is. That sounds boring until you realise most Claude Code users have no idea which sessions cost them the most or how close they are to a hard limit until the warning hits mid-task.
+5. claude-usage — a local dashboard for tokens, costs, and history
+claude-usage
+is a single-page dashboard that runs on
+localhost:8080
+, reads your Claude Code JSONL logs locally, and renders Chart.js views of token usage, costs, and session history. It auto-refreshes every 30 seconds and supports model filtering and date ranges, so you can see at a glance whether your costs are coming from Sonnet runs, Opus reasoning, or cache reads. It works on API, Pro, and Max plans, and also picks up sessions from the Claude Code VS Code extension. One blind spot: Cowork sessions run server-side and don't write local logs, so they won't show up.
+It uses only the Python standard library —
+sqlite3
+,
+http.server
+,
+json
+,
+pathlib
+— so there's no pip install, no virtualenv to manage, no dependency updates to track. Clone, run, look.
+git clone https://github.com/phuryn/claude-usage
+cd
+claude-usage
+python3 cli.py dashboard
+# Or install it as a command
+uv tool
+install
+git+https://github.com/phuryn/claude-usage
+claude-usage dashboard
+If you're on a Pro or Max plan, the dashboard adds a progress bar showing where you are against the limit. Instead of
+the model started warning me at 4pm
+, you see the burn rate building all morning. If you'd rather not leave your editor, the same UI ships as a VS Code extension.
+6. claude-usage-monitor — real-time terminal predictions
+claude-usage-monitor
+is the other half of the visibility story. Where claude-usage is a browser dashboard, this is a terminal-resident monitor with live progress bars, current session data, burn-rate analysis, and — the real value — predictions about when you'll hit your session limit.
+By default it uses a
+custom
+plan that learns your limits from a 90th-percentile (P90) analysis of your sessions over the last 192 hours (eight days). You can pin a plan with
+--plan pro
+,
+max5
+, or
+max20
+instead. The newer feature worth enabling is
+--statusline
+: run as a Claude Code statusline hook, it captures Claude Code's official
+rate_limits
+data and labels every number as either
+official
+or
+local_estimate
+, so you know when you're looking at a guess. For a Max-plan user running multiple agents in parallel, it's the difference between
+session ends mid-refactor with no warning
+and seeing your remaining headroom at the current burn rate.
+# Recommended (uv)
+uv tool
+install
+claude-monitor
+# Or pip / pipx
+pip
+install
+claude-monitor
+# Run it (aliases: cmonitor, ccmonitor)
+claude-monitor
+If
+pip
+installs it but the command isn't found, add
+~/.local/bin
+to your
+PATH
+. It runs in a side terminal pane and gets out of the way. After a week, you start pacing your day around it.
+Looking for a
+free
+or
+unlimited
+Claude Code?
+A lot of people arrive at this page searching for a GitHub repo that gives them free or unlimited Claude tokens. To be direct: no repo legitimately gives you unlimited Claude models for nothing. Anthropic bills for Opus, Sonnet, and Haiku, and anything promising otherwise deserves a hard look at where the tokens are actually coming from and whose terms it's breaking.
+What
+does
+exist — and is genuinely useful — is keeping the Claude Code harness while swapping the model behind it.
+7. free-claude-code — run the Claude Code harness on free models
+free-claude-code
+is the most popular project doing this. It runs a local proxy that Claude Code (and Codex, Cline, Aider, OpenCode, and others) talks to, and routes the requests Claude Code would send to Opus, Sonnet, or Haiku to models from other providers instead. NVIDIA NIM's free API tier is the default setup; OpenRouter's free models, DeepSeek, Gemini, and 50+ other providers are supported, as are local Ollama, LM Studio, and llama.cpp servers.
+# macOS / Linux
+curl
+-fsSL
+"https://raw.githubusercontent.com/Alishahryar1/free-claude-code/main/scripts/install.sh"
+| sh
+The installer asks which coding agents to wire up, and optionally enables rtk (number 1 above) for supported agents. Then you add a provider key in its Admin UI and pick a model — it shows up in Claude Code's native
+/model
+picker.
+Go in clear-eyed about what you're getting:
+You get Claude Code's agent loop, tools, and UX — not Claude.
+Output quality is whatever the routed model delivers. The README itself recommends tool-capable models with enough context for Claude Code's system prompt and tool definitions; small local models often struggle with both.
+Free
+depends on providers.
+The project advertises 1.3B+ free tokens a month across providers, but notes that free-tier availability and limits are set by each provider and may change.
+Your code goes wherever you route it.
+Check the provider's data-retention policy before pointing it at a client codebase.
+It's AGPL-3.0 and not affiliated with Anthropic.
+Fine for personal use; check with legal before building it into a product.
+If you'd rather pay-as-you-go across models with a mainstream gateway instead of a proxy, our comparison of
+usage-based AI coding routers
+covers OpenRouter, LiteLLM, and five others. And if
+free
+means
+runs on my own GPU
+, start with our
+hardware guide for self-hosted coding models
+before you download a 70B model your laptop can't hold.
+How these stack
+If you only install one, install rtk — terminal output is the cheapest and biggest source of wasted tokens. If you install two, add code-review-graph if you work in large codebases; for review-heavy workflows on big repos it's a step-change, not a marginal improvement. Caveman is the most polarising of the four cost-cutters, and its own benchmarks are refreshingly honest that the voice alone is a modest win — the v4 input compression is where most of its savings now come from.
+The two visibility tools are complementary, not redundant. claude-usage is the analytical view you check at end of day to understand spend. claude-usage-monitor is the heads-up display you keep open while working. Run both for a week and you'll have a much sharper sense of which prompting habits are expensive and which aren't. And if you're mainly here because you've hit your plan limit and want to keep working, free-claude-code is the honest version of
+free Claude Code
+— just remember you've swapped the model.
+A cleaner token budget also frees up runway for ambitious workflows that previously hit the wall — like having Claude
+deploy from Claude Code, Cursor, or Codex
+once the work is done,
+generating production SQL queries
+, or
+comparing AI CLIs
+on real codebase tasks. If you're new to Claude Code itself, start with our
+terminal AI assistant primer
+, and keep our
+Claude Code cheatsheet
+handy for slash commands, hook events, and MCP patterns while installing the tools above. If your sessions are spawning noisy commits, our
+Co-Authored-By guide
+shows how to keep history clean. And to keep the model grounded in real, current docs instead of hallucinated APIs,
+layer in Context7
+.
+A word on the savings claims
+Token-savings posts attract clickbait math, and the maintainers of these tools are more careful than most of the posts written about them. rtk's own docs point out that shell output is only one part of your input tokens (alongside the system prompt, your prompt, and conversation history), and input is only part of the bill — so a 90% cut on
+git status
+output does not mean a 90% smaller bill. code-review-graph's biggest multiples are measured against a whole-corpus baseline no real agent pays. Caveman publishes every case where it loses.
+The honest version: if you're a Max-plan user running multi-hour sessions on large codebases — the kind of user who hits the weekly limit before Wednesday — rtk plus code-review-graph can plausibly be the difference between staying on your current tier and being pushed to the next one. If you're a Pro user occasionally asking Claude to write a unit test, you'll see longer sessions and faster context loading, but you won't recover real cash because you weren't spending it in the first place.
+Either way, all seven repos are free and open source (check the licence table above if you're using them at work), and each takes minutes to install. The downside is small. Try the cost-cutters for a week, run the two monitors alongside, and let the data —
+rtk gain
+and the usage dashboards — tell you what stuck.
+When those leaner sessions turn into code that's ready to ship,
+automate the deploy
+with
+DeployHQ
+— build pipelines, zero-downtime releases, and rollbacks, triggered from Git or straight from your agent.
+Questions or want to share which combo worked for you? Email
+support@deployhq.com
+or hit us up on
+@deployhq
+.
+Tell us how you feel about this post?
+0
+0
+0
+0
+0
+Enjoy this?
+Share it!
+Share on
+LinkedIn
+Share on
+X
+Share on
+Bluesky
+Share on
+Mastodon
+Written by
+Alex M
+Alex is a content specialist on the DeployHQ team, focused on helping developers streamline their deployment workflows. With a background in DevOps and technical writing, Alex enjoys breaking down complex topics into actionable guides for the DeployHQ and DeployBot communities.
+More posts
+→
+About DeployHQ
+DeployHQ automates your deployment workflow — push code to your repository and let DeployHQ build, test, and deploy to any server. Supports Git, SSH/SFTP, cloud providers, and integrations with the tools you already use.
+Start deploying for free
+Back to top
+All systems operational
+Deploy faster with confidence.
+From idea to production in minutes.
+Product
+Features
+Pricing
+Testimonials
+Documentation
+API Reference
+Integrations
+For Developers
+For Agencies
+For Engineering Teams
+Resources
+Blog
+Support Center
+Guides and tutorials
+Free tools
+Status Page
+Changelog
+Learn Git
+AI PageSpeed
+DeployHQ AI
+DeployHQ MCP Server
+DeployHQ CLI
+AI Agents
+PR Radar
+Single Sign-On
+Audit Log
+Ask AI
+Solutions
+Deploy from GitHub
+Deploy from GitLab
+Deploy from Bitbucket
+Deploy from Slack
+Hosting
+Managed VPS Hosting
+Static Hosting
+Shared Hosting Deployments
+VPS Deployments
+WordPress Deployments
+Zero Downtime
+Turbo Deployments
+Game Server Deployments
+Company
+About
+Careers
+Contact
+Terms of Service
+Privacy Policy
+Security
+Cookie Policy
+Compare
+DeployHQ vs Buddy
+DeployHQ vs Jenkins
+DeployHQ vs GitHub Actions
+DeployHQ vs CircleCI
+DeployHQ vs Laravel Forge
+All comparisons
+2026 DeployHQ (saas.group LLC). All rights reserved.
+Running on 100% renewable energy

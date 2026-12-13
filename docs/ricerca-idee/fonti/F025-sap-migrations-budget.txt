@@ -1,0 +1,230 @@
+URL: https://www.theregister.com/2026/02/05/sap_migrations_research/
+Scaricata: 2026-12-13 19:08 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Most SAP migrations bust budgets and deadlines, study finds
+Jump to main content
+Search
+TOPICS
+Security
+All Security
+Cyber-crime
+Patches
+Research
+CSO
+Off-Prem
+All Off-Prem
+Edge and IoT
+Channel
+PaaS and IaaS
+SaaS
+On-Prem
+All On-Prem
+Systems
+Storage
+Networks
+HPC
+Personal Tech
+Cx0
+Public Sector
+Software
+All Software
+AI and ML
+Applications
+Databases
+DevOps
+OS Platforms
+Virtualization
+Offbeat
+All Offbeat
+Columnists
+BOFH
+Legal
+Site News
+About Us
+Special Features
+All Special Features
+SC 26
+Supercomputing Month 2026
+Nvidia GTC Berlin 2026
+Cybersecurity Month 2026
+VMware Explore 2026
+Cloud Infrastructure Month 2026
+HPE: AI Explainers
+Agentic AI
+The Future of the Datacenter
+Nvidia GTC
+Computex 2026
+AI Infrastructure Month 2026
+The State of Storage 2026
+RSA Conference
+Vendor Voice
+All Vendor Voice
+Modernizing Financial Services with FIS and AWS
+Barco
+Infinidat
+Everpure
+Rubrik
+Make it real with Capgemini and AWS
+Money Movement Hub
+ZTE
+Nutanix: Scale Kubernetes. Not Chaos.
+AWS New Horizon
+Digicert
+Netscout
+Resources
+Intelligence
+Webinars & Events
+Newsletters
+Search
+Sign in
+AI
+Security
+Software
+Microsoft
+DevOps
+Open Source
+BOFH
+Who, Me?
+On Call
+Podcasts
+REG AD
+Databases
+Most SAP migrations bust budgets and project timelines, research finds
+As 2027 ECC support cliff looms, half choose not to re-engineer processes in critical ERP upgrade
+Lindsay Clark
+Lindsay
+Clark
+Published
+thu 5 Feb 2026 // 17:03 UTC
+Make us preferred on Google
+Nearly 60 percent of SAP migration projects are delayed and over budget as organizations underestimate complexity, allow expansion of scope, and fail to understand internal constraints, according to research from ISG.
+The survey of 200 senior decision-makers in large global companies also found that fewer than one in five organizations reimplement SAP processes and technology when they move to the latest platform, S/4HANA.
+Nearly half (49 percent) carry out little or no re-engineering, choosing instead to preserve legacy processes and data.
+REG AD
+The research comes as SAP users face the support deadline for ECC, the legacy ERP platform still used by thousands of the world's largest businesses. By the end of 2027, mainstream support is stopping while extended support at a 2 percent premium will be available until the end of 2030. SAP has also discussed another support option beyond 2030 so long as customers sign up to its migration commercials ahead of that date.
+REG AD
+Gartner data shows 39 percent of SAP's 35,000 ECC customers worldwide had yet to migrate as of Q4 2024, nearly a decade after S/4HANA launched in 2015.
+Yet the majority of the largest organizations are still failing to stick to budgets and timelines with migration to S/4HANA.
+Michael Dornan, ISG principal analyst, said even simply moving their current processes to a new platform, organizations struggled with making a plan and sticking to it.
+"Some of them are trying to do this quickly, a lift-and-shift as fast and cheap as possible. This group often underestimated the complexity, scope and the constraints they have. They also suffer from scope creep and changing requirements as they go through. A lot of the delays are caused by people, not necessarily the technology."
+According to the research, 34 percent of organizations were opting for "brownfield" migrations. Eighteen percent wanted to adopt a greenfield strategy, embracing standard processes in SAP's preferred "clean core" approach. Nearly half, however, were mixing the two approaches, so-called "bluefield." A muddy field,
+The Register
+might suggest.
+Dornan said more than half the survey respondents agreed they had over-customized legacy ERP to the point where standardization now feels risky to the business.
+"That's the fear they go through. If you standardize, then you just start that whole process again. There are a lot of stakeholders in the business that actually felt that their old ERP was doing the job that they wanted to, which creates inertia," he said.
+The report states that brownfield and hybrid approaches might limit long-term benefits and make it more difficult to adopt newer technologies such as AI.
+REG AD
+MORE CONTEXT
+SAP refuses to budge on renewal discounts despite cloud growth slowdown
+Airbus exec: Most CIOs in Europe will not finish SAP ECC6 migration by 2030
+SAP users in the dark about vendor's plan for data analytics
+UK SAP users say they're baffled by Business Suite reboot licensing maze
+"Fragmented processes, extensive customizations, and legacy data structures often constrain which AI use cases can be effectively deployed after go-live. By contrast, environments with standardized processes and well-governed data are better positioned to realize the automation, forecasting, and operational efficiency gains enterprises expect."
+However, businesses are carefully weighing up the risks and refusing to be dictated by the vendors' timelines.
+Of the total sample of SAP ERP users, eight percent planned to stay on ECC beyond 2027 while around two-thirds were still in the planning stage for migration, making it unlikely they would make the cutoff for mainstream support.
+The trend is borne out elsewhere.
+Airbus
+, for example, currently runs a patchwork of SAP versions, including legacy SAP R/3 4.6 and ECC 6.0 systems. While some divisions – finance, materials management, and parts of Airbus Helicopters – have already moved to S/4HANA, the bulk of the migration lies ahead. The company told
+The Register
+it may not be finished by 2030.
+Like thousands of other SAP users, it is trying to find the right balance between the risks of changing and the risks of staying the same. ®
+software
+databases
+enterprise
+erp
+sap
+Make us preferred on Google
+REG AD
+Rustifarians or cRustacean? Rust grows ever more important in Linux
+Rust in peace – Linux completely replaces its C Binder driver with a safer Rust version
+Meta, Nvidia team up to juice PyTorch training performance for Muse
+Tech titans claim up to 2x uplift in performance through software optimization alone. Up to 4x the perf on latest gen Vera Rubin GPUs
+AWS European Sovereign Cloud: architecture, assurance, and compliance
+PARTNER CONTENT: How to evaluate sovereign cloud infrastructure beyond certifications
+Crypto-wizards beg OpenAI and Anthropic for access to latest super-models
+New limits on AI-assisted cryptanalysis hinder legitimate security research, signatories say in open letter
+Claude and chums' math-mangling antics will change, not kill encryption and mathematics itself
+It might sting a bit. Let's pray they nobble the blockchain, though. Worth a trillion of anyone's capex
+Another critical Microsoft IIS zero-day under attack as crims keep hammering NemesIIS
+'One of the most dangerous vulnerabilities I’ve seen in my career,' ThreatLocker CEO tells The Reg
+TOP STORIES
+Pour one out for TensorFlow as Google stops working on its groundbreaking ML library
+Google doubles API prices for Gemini coding models
+Updated
+Critical Microsoft NemesIIS bug under widespread attack just hours after disclosure
+Newly approved P802.3dj standard spins Ethernet to 1.6 terabits per second
+Claude likes to silently change your contracts
+Cloudflare to ditch Belgian DNS service rather than play copyright cop
+AI
+Meta, Nvidia team up to juice PyTorch training performance for Muse
+Tech titans claim up to 2x uplift in performance through software optimization alone. Up to 4x the perf on latest gen Vera Rubin GPUs
+1 day ago
+Disgruntled Claude user gins up benchmark to nab nerfing AIs
+Biotech CEO tries to prove Claude is sabotaging his code, a charge Anthropic denies
+4 days ago
+AI companies are trying to avoid scrutiny by banning benchmark tests
+Academic researchers say the prevalence of benchmark gag clauses has surged
+5 days ago
+UPDATED
+Now we’re starting to see AI bots fake sign-in credentials after learning from past attacks
+AI agent helps intruder raid a logistics firm and two insurers in 5 days
+5 days ago
+AI giants try to solve problem of too many agent standards by creating yet another standards group
+Another competing standard? More like the IEEE of agentic AI
+5 days ago
+Infosec
+Crypto-wizards beg OpenAI and Anthropic for access to latest super-models
+New limits on AI-assisted cryptanalysis hinder legitimate security research, signatories say in open letter
+1 day ago
+Another critical Microsoft IIS zero-day under attack as crims keep hammering NemesIIS
+'One of the most dangerous vulnerabilities I’ve seen in my career,' ThreatLocker CEO tells The Reg
+1 day ago
+GitLab caught prompt-injecting its users with instructions to use its tools, follow rules
+Repo slinger softens prompt language but leaves admins without an opt-out
+1 day ago
+ShinyHunters FBI data raid affected 100,000+ people, congressman reveals
+Jamie Raskin tears into director Kash Patel for litany of failures related to cybersecurity and broader conduct
+2 days ago
+VIP passports exposed by Swiss cheese border security
+Researcher accessed millions of records from 6 countries, including docs of world leaders, tech bosses, and royals
+2 days ago
+FOSS
+LibreOffice downloads and donations surge as Europe grows wary of US tech
+Maybe threats, tariffs, and capricious policies aren't great for business
+4 days ago
+SQLite 3.55.0 ends the database's entirely human-written run
+Creator turns to coding assistants as AI-generated bug reports swamp small team
+4 days ago
+LLMs are driving Lisp OS experimentation
+Claude and kin lend a hand to computing's more unconventional projects
+4 days ago
+Alpine Linux gives the all clear for AI-assisted code
+New contribution policy bars chatbot credits in commits, while downstream Nura maintains its ban
+5 days ago
+Good news, everyone! Fortnite on Linux is in beta
+Commercial reality pushes for signed, sealed kernels and more
+9 days ago
+Microsoft techie recreates 365 companion apps destined for the Redmond scrapheap
+Scott Hanselman's open source Calendar and People alternatives offer somewhere to go after December 16 retirement
+9 days ago
+Biting the hand that feeds IT
+About Us
+Contact us
+Advertise with us
+Who we are
+Newsletter
+Our Websites
+The Next Platform
+DevClass
+Blocks and Files
+Situation Publishing
+Your Privacy
+Cookies Policy
+Privacy Policy
+Ts & Cs
+Do not share my personal information
+Your Consent Options
+Archives
+27 years of articles
+Copyright. All rights reserved © 1998-2026.

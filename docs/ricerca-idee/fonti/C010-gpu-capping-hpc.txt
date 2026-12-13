@@ -1,0 +1,560 @@
+URL: https://arxiv.org/pdf/2402.18593
+Scaricata: 2026-12-13 19:07 UTC
+HTTP: 200 application/pdf 
+---
+                                             Sustainable Supercomputing for AI: GPU Power
+                                                          Capping at HPC Scale
+                                                                        Dan Zhao† § , Siddharth Samsi∗ § , Joseph McDonald∗ , Baolin Li‡ ,
+                                                                       David Bestor∗ , Michael Jones∗ , Devesh Tiwari‡ , Vijay Gadepally∗
+                                                                                  ∗ MIT, † NYU, ‡ Northeastern University
+
+
+
+                                            Abstract—As research and deployment of AI grows, the com-          search engines can be a massive source of energy use as
+                                         putational burden to support and sustain its progress inevitably      millions of users use these tools daily. While large language
+                                         does too. To train or fine-tune state-of-the-art models in NLP,       models (LLMs) are currently attracting significant amounts of
+arXiv:2402.18593v1 [cs.AR] 25 Feb 2024
+
+
+
+
+                                         computer vision, etc., some form of AI hardware acceleration
+                                         is virtually a requirement. Recent large language models re-          attention, considerable resources are also used to power train-
+                                         quire considerable resources to train and deploy, resulting in        ing and inference of various machine/deep learning systems in
+                                         significant energy usage, potential carbon emissions, and massive     other domains with applications in object recognition, recom-
+                                         demand for GPUs and other hardware accelerators. However,             mendation engines, autonomous driving, bio-informatics, etc.
+                                         this surge carries large implications for energy sustainability at    The race towards realizing further advances in AI has also
+                                         the HPC/datacenter level. In this paper, we study the aggregate
+                                         effect of power-capping GPUs on GPU temperature and power             spurred many large, key players to construct new AI research
+                                         draw at a research supercomputing center. With the right              supercomputing centers [6] with massive amounts of compute
+                                         amount of power-capping, we show significant decreases in both        and storage geared towards enabling ever larger computational
+                                         temperature and power draw, reducing power consumption and            workloads for AI research. The overall AI research ecosystem
+                                         potentially improving hardware life-span with minimal impact          itself can also induce a considerable carbon footprint aside
+                                         on job performance. While power-capping reduces power draw
+                                         by design, the aggregate system-wide effect on overall energy         from compute in the form of travel (to/from conferences),
+                                         consumption is less clear; for instance, if users notice job per-     concentration of conference deadlines in warmer months, and
+                                         formance degradation from GPU power-caps, they may request            more [7].
+                                         additional GPU-jobs to compensate, negating any energy savings           At the core of these intensive resource needs is the issue
+                                         or even worsening energy consumption. To our knowledge, our           of sustainability: these systems will not only continue to
+                                         work is the first to conduct and make available a detailed analysis
+                                         of the effects of GPU power-capping at the supercomputing scale.      grow in complexity and dimensionality to achieve increasingly
+                                         We hope our work will inspire HPCs/datacenters to further             impressive milestones, but they will also see increasing pro-
+                                         explore, evaluate, and communicate the impact of power-capping        liferation and adoption across various domains. These factors
+                                         AI hardware accelerators for more sustainable AI.                     can increasingly impact the climate, stressing the sustainability
+                                                                I. I NTRODUCTION                               of energy sources, as well as other resources, as the power
+                                                                                                               needs and carbon emissions of these systems grow. Therefore,
+                                            Recent advances in the capabilities AI systems have de-
+                                                                                                               finding ways to enable optimal trade-offs between perfor-
+                                         livered stunning achievements ranging from realistic natural
+                                                                                                               mance, efficiency, and sustainability becomes a question of
+                                         language generation to facilitating drug discovery and winning
+                                                                                                               first-order importance for the climate and the sustainability
+                                         complex, strategic games—but not without cost. For exam-
+                                                                                                               of continued AI development. Substantial progress has been
+                                         ple, training large-scale NLP models can emit CO2 amounts
+                                                                                                               made in improving model efficiency through techniques like
+                                         commensurate with the lifetime emission of up to five cars
+                                                                                                               model pruning [8], model distillation [9], model sparsifica-
+                                         [1]. Many of these models are commonly characterized by
+                                                                                                               tion [10], quantization [11], and data-centric approaches that
+                                         having hundreds of millions of parameters or even more
+                                                                                                               can enable model training on smaller representative datasets
+                                         (e.g., GPT-4, Stable Diffusion) sometimes requiring weeks
+                                                                                                               [12]. However, many of these approaches rely primarily on
+                                         to months [2]–[5] of training on specialized hardware and
+                                                                                                               a reduction in the size of the model or data which can
+                                         petabytes of data to realize such impressive performance.
+                                                                                                               require specialized knowledge or significant modifications to
+                                         At the same time, these large-scale models are also seeing
+                                                                                                               the training/deployment process.
+                                         widespread adoption and application from commercial usage
+                                                                                                                  One potential path for academic HPC and commercial cloud
+                                         to non-traditional domains such as information retrieval and
+                                                                                                               datacenter operators to reduce AI’s energy consumption at
+                                         drug discovery. If current trends continue, these models will
+                                                                                                               scale is to leverage the ability to limit the power drawn by
+                                         require ever-growing resources in the form of training data,
+                                                                                                               the hardware itself. In this vision paper, we present empirical
+                                         compute resources, time, and energy.
+                                                                                                               observations and a statistical analysis of the effect of power
+                                            Along with training on large datasets, deploying models can
+                                                                                                               capping GPUs at an academic supercomputing center where
+                                         also require significant energy consumption. Models like GPT-
+                                                                                                               we deployed a 60% power cap on GPUs. We show that limiting
+                                         3/4 that power applications such as ChatGPT and existing
+                                                                                                               the power used by GPUs across the datacenter has the potential
+                                           § Corresponding authors : dz1158@nyu.edu, samsi.1@osu.edu           to reduce GPU energy consumption at the datacenter while
+also reducing operating temperatures. We argue that power-            32 GB of RAM and 384 GB of system memory. Each node
+capping should be adopted in data centers to help extend the          on the system has two independent back-end fabrics: a 100
+lifetime of hardware, amortize the embodied carbon of data            Gb/s Intel Omnipath and a 25 Gb/s Ethernet interconnect using
+centers, and more.                                                    Mellanox ConnectX-4 adapters with all servers connected to
+                                                                      a single, non-blocking Arista DCS-7516 Ethernet core switch.
+                       II. P RIOR W ORK                               The GPUs, Omnipath, and Ethernet cards are all connected to
+   The idea of power limiting hardware to realize energy effi-        PCIe slots that route directly to the Xeon processors without
+ciency is not new and has been studied extensively. However,          any intermediary PCIe switches. The system also has 480 Intel
+to the best of our knowledge a significant amount of previous         Xeon Platinum 8260 nodes with 194 GB of RAM. This system
+work on studying the effect of power capping on hardware              uses the Slurm scheduler for resource management. Data was
+performance has focused primarily on CPUs. For example,               collected via Slurm for transparent, lightweight and automated
+[13] analyzed the effect of power caps on numerical appli-            system monitoring. The scheduler provides the ability to use
+cations and [14] developed a power capping architecture for           a job prologue to start data collection and a job epilogue to
+controlling the power consumption of large scale clusters. [15]       terminate data collection at the end of a job. All experiments
+developed a power-aware algorithm to change CPU voltage               exclusively used the 25 Gb/s Ethernet interconnect and run
+and frequency to reduce power consumption while minimizing            exclusively on NVIDIA GPUs.
+the impact on compute performance. [16] showed that power                For each job that requested a GPU, we used the
+capping resulted not only in lower hardware operating tem-            nvidia-smi utility to collect fine-grained GPU utilization
+peratures but also had the effect of increasing the mean time         data on every GPU allocated to a job. This monitoring data was
+between failures. As GPUs have become widely deployed for             collected on a 100 ms interval. The data sample used for this
+AI workloads, there has been a renewed interest in studying           analysis was collected at a point shortly before system-wide
+the effect of power capping on GPU performance, specifically          implementation of power caps, consisting of a total of 123,204
+with the goal of quantifying energy savings.                          GPU jobs of which 19,676 were subject to power-caps and the
+   For example, [17] showed that pre-training the BERT [18]           remaining were not. Features include the job’s run-time and
+model at 150W or 60% of peak power required 8.5% addi-                the minimum, maximum, variance, average, and percentiles of
+tional compute time but saved 12.5% in energy consumed.               the job’s GPU utilization, GPU temperatures, power draw, etc.
+Similarly, [19] studied the performance of natural language           over the job’s run time. We summarize the data used in our
+models, computer vision models and graph neural networks              analysis for some of the most relevant variables in Table I.
+and showed that power limiting GPUs for AI workloads offers           Since each job is itself a multi-variate time-series of different
+an effective way for saving energy. Finally, [20] showed              features relating to energy, utilization, etc., the statistics in
+energy savings of at least 22% on two commonly used                   Table I are taken over the entirety of the job’s runtime time
+NVIDIA GPU accelerators and also developed an optimizer               series.
+for such workloads. Meanwhile, other institutions have also              Our analysis focuses primarily on the job-level hardware
+experimented with power capping GPUs in efforts to improve            utilization due to user privacy concerns. The HPC cluster
+the energy efficiency of their supercomputing resources; the          consists primarily of V100 GPUs and a very limited number
+Flatiron Institute [21] has experimented with lowering the peak       of A100s. Given the shared nature of the cluster and its heavy
+power GPUs of one of their clusters from 400W per GPU to              utilization, it is difficult to vary power-cap levels too frequently
+225W, saving energy while preserving 90% of performance.              due to disruption risks for users of the system, limiting our
+However, these larger-scale experiments with power caps and           ability to systematically experiment with a wider range of
+their effects, if performed, have not always been made publicly       power-capping levels across all GPUs. As users of the HPC
+available or received rigorous statistical analysis of the results.   cluster can run highly diverse workloads, detailed collection
+Others [22] have examined the effects of power-capping on a           of data on specific jobs can also be difficult given low user
+more limited scale, restricting their attention to the effect of      response-rates to surveys and our desire to protect user privacy.
+power-capping a single or handful of GPUs on the efficiency
+and performance of a few deep vision models. Finally, other                                     IV. R ESULTS
+works [23], [24] have taken a broader scope, examining
+themes such as flexible optimization of datacenters in the               With power caps implemented on a system-wide level, we
+face of climate change, renewable energy opportunities, and           empirically observed improvements in energy usage especially
+the future implications of continued trends in compute/carbon         via reduced power draw and temperatures of these GPUs. At
+optimization.                                                         the same time, we found minimal impact on job performance
+                                                                      under these caps in a way consistent with others [17], [19],
+                III. DATA & M ETHODOLOGY                              [21]. While power-capping naturally reduces power draw by
+  We conducted our experiments on the MIT Supercloud                  design, the aggregate effect system-wide in the context of
+high-performance computing (HPC) system [25]: a 7-petaflop            overall energy consumption is less clear; for instance, if users
+heterogeneous system that consists of 224 Intel Xeon Gold             notice job performance degradation from GPU power-caps,
+6284 nodes each with two NVIDIA Volta V100 GPUs with                  they may request additional GPU-jobs to compensate, negating
+ Metrics                     Time (minutes)            Util. (%)                        Temp. (C)            Power (W)         In Figure 1, we see that the power-capped jobs have lower
+ mean                                   595.08                31.79                            39.66                69.58   GPU temperatures than those on un-capped jobs across the
+ s.d.                                  1794.42                31.81                            10.14                43.75   whole distribution—both lower on average temperatures as
+ min                                      1.02                 0.00                            18.95                21.89   well as lower temperatures across the 10th, 50th, and 90th
+ 25%                                     20.58                 0.26                            32.00                34.05   percentiles. We also see from Figure 2 that the variance or
+ 50%                                    145.36                24.84                            37.43                53.99
+ 75%                                    610.42                55.88                            45.12                94.70   standard deviation of GPU temperatures, on average, is also
+ max                                  65023.47               100.00                            81.99               237.33   lower on power capped jobs when compared against un-capped
+                                                                                                                            ones. In Figure 3, we see a similar trend for GPU power
+TABLE I: Summary statistics of selected features/variables relevant                                                         draw which we expect—power capping decreases power draw
+to all the jobs analyzed in this paper. “s.d.” denotes the sample                                                           across the distribution. However, we also see in Figure 4 a
+standard deviation while 25% / 50% / 75% denote the 25th, 50th,
+and 75th percentiles, respectively. “Time” refers to job runtime in                                                         decline in average variance of GPU power draw with power-
+minutes, “Util.” refers to GPU utilization as a percentage, “Temp.”                                                         capped jobs. These changes—decreases in temperature and
+to temperature in Celsius, and “Power” to power draw in Watts.                                                              power draw across the distribution along with more stable
+                                                                                                                            behavior in temperature and power draw fluctuations (i.e., less
+                                                                                                                            variance)—under GPU power-capping may hold implications
+any energy savings from power-capping in the first place (or                                                                for prolonging the lifespan of GPUs and sustainable hardware
+even worsening energy consumption).                                                                                         strategies in the operational management of HPC/data-centers.
+   As such, a more rigorous treatment and analysis of these
+effects on power draw and temperatures across jobs can help
+determine how effective power capping is to a degree of
+statistical certainty. Doing so can help inform whether power                                                                                                                                     Power Cap Off
+                                                                                                                                                                                                  Power Cap On
+capping produced significant changes, different from random                                                                                   104
+
+chance, in improving energy sustainability and whether the
+magnitude of said change is sufficient to be worth such an                                                                                    103
+                                                                                                                              Log Frequency
+
+
+intervention (i.e., implementing power caps) in the first place.
+                                                                                                                                              102
+
+A. An Empirical Analysis of Power Capping
+                                                                                                                                              101
+   Figure 1 and Figure 3 provide a bird-eye’s view of our
+empirical observations on GPU temperatures and power draw
+                                                                                                                                              100
+between power-capped and un-capped jobs. Figure 1 shows
+                                                                                                                                                   0           5           10          15          20          25
+the distributions of GPU temperatures from jobs with and                                                                                      GPU Temperature (C∘, avg. standard deviation of temperature across jobs)
+without GPU power caps across a range of percentiles. The
+underlying data contains statistics of individual jobs that track                                                           Fig. 2: Distribution of average standard deviation of GPU
+features throughout each job’s run; for instance, these include                                                             temperatures from jobs with and without power capping. Shown
+                                                                                                                            here are the distribution of average standard deviation of GPU
+the highest and lowest GPU temperatures and power draw of                                                                   temperatures of individual jobs with and without power caps. We
+each job, average and percentiles of GPU utilization rates of                                                               note that power-capped jobs show a smaller and more stable range
+each job, etc.                                                                                                              of temperature fluctuations than uncapped jobs.
+
+                                              Power Cap Off                         Power Cap On
+
+                                                                              104
+                                                                                                                            B. Hypothesis Testing & Inference
+                       104
+       Log Frequency
+
+
+
+
+                                                              Log Frequency
+
+
+
+
+                                                                                                                               We also attempt to quantify the effect size of reduced GPU
+                       102
+                                                                              102                                           temperature and power draw more rigorously. The empirical
+                                                                                                                            distributions show support for the hypothesis that, from the
+                            20     40        60      80                           20      40        60      80              samples collected for our analysis, GPU power capping is as-
+                        GPU Temperature (C∘, 10th Percentile)                  GPU Temperature (C∘, 50th Percentile)
+
+                                                                              104
+                                                                                                                            sociated with lower GPU temperatures and lower GPU power
+                       104
+                                                                                                                            draw on average. To help determine how significant these
+       Log Frequency
+
+
+
+
+                                                              Log Frequency
+
+
+
+
+                                                                              102
+                                                                                                                            temperature/power differences are between power-capped and
+                       102
+                                                                                                                            un-capped jobs and how likely these conclusions extend be-
+                             20      40       60       80                         20     40        60       80
+                                                                                                                            yond our data sample, we use hypothesis testing to assess the
+                             GPU Temperature (C∘, Average)                     GPU Temperature (C∘, 90th Percentile)        degree to which reductions in temperature and power draw
+                                                                                                                            from power capping are meaningfully different from random
+Fig. 1: Distribution of GPU temperatures (Celsius) from jobs with
+and without power capping. Shown here are the empirical distribution                                                        chance.
+of average temperatures as well as distributions of temperatures of                                                            To do so, we employ a one-sided Welch’s t-test with non-
+the 10th, 50th, and 90th percentiles across individual jobs with and                                                        equal variance [26] to determine the statistical significance and
+without power caps. Note that the y-axis for frequency is on log scale.                                                     likelihood that there exists a difference between the means of
+                                                             Power Cap Off                       Power Cap On                     can represent our hypothesis test as follows:
+                       Log Frequency
+
+
+
+
+                                                                           Log Frequency
+                                       103                                                 103                                                     H0 : Y¯1 = Y¯0 ,     Hα : Y¯1 < Y¯0                (1)
+
+                                       101                                                 101                                       Put differently, given the data/sample on hand, we want
+                                                                                                                                  to see how likely the null hypothesis is true (no difference
+                                              50   100   150    200                              50    100 150 200 250
+                                        GPU Power Draw (W, 10th Percentile)                 GPU Power Draw (W, 50th Percentile)   between the capped and un-capped group so the outcomes are
+                                                                                           104                                    roughly the same) when put against our alternative hypothesis
+                       Log Frequency
+
+
+
+
+                                                                           Log Frequency
+                                       103                                                                                        Hα : that the average outcome (GPU temperature, power draw)
+                                                                                           102                                    of the power capped group is less than the un-capped. In Table
+                                       101
+                                                                                                                                  II, we see that differences in GPU power draw and temper-
+                                               50   100 150 200                                      100        200               atures are statistically significant between power-capped and
+                                             GPU Power Draw (W, Average)                    GPU Power Draw (W, 90th Percentile)
+                                                                                                                                  uncapped jobs across the distribution: in other words, our null
+Fig. 3: Distribution of GPU power draw (Watts) from jobs                                                                          hypothesis of no effect between capped and un-capped jobs
+with and without power capping. Shown here are the distribution                                                                   is likely false (i.e., the probability of observing the data we
+of average temperatures as well as distributions of temperatures of                                                               do if the null hypothesis—no significant difference between
+the 10th, 50th, and 90th percentiles across individual jobs with and
+without power caps.
+                                                                                                                                  capped and uncapped jobs—were true is less than 0.01%).
+                                                                                                                                  As such, the observed decrease in both GPU power draw and
+                                                                                                                                  temperature across the entire distribution in power-capped jobs
+                                                                                                                                  are highly significant, statistically and economically.
+
+                                                                                                                Power Cap Off     Variable                            α = 1%   α = 0.1%      α = 0.01%
+                                                                                                                Power Cap On
+                  10   4
+                                                                                                                                  GPU Power Draw (Mean)                 ✓           ✓             ✓
+                                                                                                                                  GPU Power Draw (50th)                 ✓           ✓             ✓
+                                                                                                                                  GPU Power Draw (90th)                 ✓           ✓             ✓
+  Log Frequency
+
+
+
+
+                  103
+                                                                                                                                  GPU Temperature (Mean)                ✓           ✓             ✓
+                                                                                                                                  GPU Temperature (50th)                ✓           ✓             ✓
+                  102                                                                                                             GPU Temperature (90th)                ✓           ✓             ✓
+
+                                                                                                                                  TABLE II: Results from a one-sided Welch’s t-test with non-
+                  101                                                                                                             equal variance and Mann-Whitney U-test, testing whether power
+                                                                                                                                  capped jobs have lower temperature and power draw than
+                                                                                                                                  uncapped jobs on average, at the 50th percentile, and the 90th
+                        0         20          40        60           80       100                                                 percentile under different significance levels α: 1%, 0.1%, and
+                  GPU Power Draw (Watts, avg. standard deviation of power draw across jobs)                                       0.01%. Differences in temperature and power draw between power-
+                                                                                                                                  capped and un-capped jobs are highly and statistically significant with
+Fig. 4: Distribution of average standard deviation of GPU power                                                                   p-values virtually at zero. The null hypothesis of no effect (i.e., no
+draw from jobs with and without power capping. Shown here are                                                                     difference in average outcomes between capped and uncapped jobs)
+the distribution of average standard deviation of GPU temperatures                                                                can be rejected with high likelihood—in other words, the alternative
+of individual jobs with and without power caps.                                                                                   hypothesis that power capping is associated with power draw and
+                                                                                                                                  temperature is very likely to be true even beyond our sample.
+
+
+two groups (capping vs. no capping). If power-capping does                                                                        C. Average Treatment Effect (ATE) Estimation
+induce meaningful reductions in temperature and power draw,                                                                          Hypothesis testing can be useful, but several issues can still
+then we would see evidence from our data that rejects the null                                                                    arise. First, because GPU power-capping was not instituted in
+hypothesis of capping having no effect.                                                                                           a randomly balanced way, potential selection bias can skew
+   We define Ȳ1 as the sample mean of the outcome variable                                                                       our analysis. Secondly, although our hypothesis testing has
+for power-capped jobs and Ȳ0 as the sample mean outcome                                                                          detected a significant difference between the two groups, it
+for un-capped jobs. For instance, Ȳ1 can be the average GPU                                                                      does not fully address the question of how much of said effect
+temperature (or power draw) of power-capped jobs and Ȳ0 the                                                                      is attributable to, or caused by, power capping itself. To address
+same quantity but for un-capped jobs. The null hypothesis H0                                                                      these issues, we attempt to estimate the average treatment
+is our “no effect” hypothesis, which represents the possibility                                                                   effect of power capping on GPU temperatures and power draw
+that power-capping produces no significant effect on outcome                                                                      via a causal inference approach that tries to mitigate potential
+variables (e.g., temperature) relative to un-capped jobs so that                                                                  problems with bias and attribution.
+outcomes between capping vs. no capping are roughly equal.                                                                           One way to estimate the effects of power capping on
+The alternative hypothesis Hα represents the possibility that                                                                     outcome variables like GPU power draw and GPU temperature
+outcomes under power-capping are smaller than under no                                                                            is through calculating an average treatment effect (ATE). The
+capping (e.g., lower power draw, temperature). Formally, we                                                                       ATE measures the average difference in outcomes between
+groups/observations that have received some treatment (e.g.,      Response                        ATE      p-value        95% CI
+medication, policy change). The estimation of ATEs sees           GPU Power Draw (Watts)        −10.10       0.00     [−10.77, −9.44]
+widespread usage in evaluating policies, medical therapies,       GPU Temperature (◦ C)         −4.78        0.00      [−4.93, −4.62]
+product launches, and more. Here, we can consider the treat-
+ment to be power capping; some jobs with GPUs are power-          TABLE III: The average treatment effect (ATE) of power
+                                                                  capping on average GPU power draw and temperature along
+capped (i.e., receiving the treatment) while others are not.      with their associated p-values and 95% confidence intervals. A
+Within this framework, we may be interested in the ATE            direct estimate of the treatment effect of power-capping shows a size-
+of power capping GPUs on GPU temperatures and power               able and statistically significant effect on reducing GPU power draw
+draw—in both the direction of the effect as well as its           and temperature—reducing per job’s power draw by about 10 W and
+size and statistical significance. Ideally, we hope that power    4.8 degrees Celsius on average. Values are estimated via OLS.
+capping will decrease temperatures and power draw as a means
+of improving energy sustainability. If the ATE is properly
+estimated, negative, and statistically robust, then we can more   estimation of these effects also show decreases in power draw
+confidently conclude that the act of power capping induces a      and temperature for GPUs for the average efficient job: about
+decrease in temperature and power draw.                           13.3 W and 7.5 degrees Celsius on average. The effect of
+   More formally, we define Y1 = (Y |T = 1) to be the             reduced temperature/power draw is higher for more efficient
+response of the treated group. Equivalently, Y1 is the response   jobs likely due to the fact that jobs with higher GPU utilization
+or outcome Y of the group that has received treatment             will be impacted more from changes to the GPU such as power
+T ∈ {0, 1} where T = 1 corresponds to having received             capping.
+treatment/power capping and T = 0 corresponds to no
+treatment/capping. We can similarly define Y0 = (Y |T = 0)        Response                       ATE       p-value         95% CI
+to be the outcome of the group that did not receive treatment.    GPU Power Draw (Watts)        −13.30      0.000     [−14.61, −12.00]
+Finally, we can formally express the average treatment effect     GPU Temperature (◦ C)         −7.48       0.000      [−7.80, −7.17]
+as AT E = E(Y |T = 1) − E(Y |T = 0) where E(·) is the
+                                                                  TABLE IV: The average treatment effect (ATE) of power cap-
+expectation operator. In other words, we are interested in the    ping on average GPU power draw and temperature for “efficient”
+expected or average effect of the treatment by comparing the      jobs (defined as GPU utilization greater than 70%) along with
+outcome of the treated group with that of the untreated.          their associated p-values and 95% confidence intervals. A direct
+   One common way [27] to estimate this is through linear         estimate of the treatment effect of power-capping shows a sizeable
+regression or ordinary least squares (OLS):                       and statistically significant effect on reducing GPU power draw and
+                                                                  temperature—reducing per job’s power draw by about -13 Watts and
+                     Y = β̂0 + β̂1 T + ε                    (2)   7.5 degrees Celsius on average. Values are estimated via OLS.
+
+   where Y is our response variable of interest (e.g., GPU           However, since assignment of power-caps was not dis-
+power draw or temperature), T ∈ {0, 1} is a binary variable       tributed randomly across jobs and GPUs, there is the risk of
+indicating whether an observation received treatment (i.e.,       selection bias and other confounding effects which may mis-
+power-capped), with one corresponding to having treatment         characterize the true effect of GPU power-capping on GPU
+and zero to no treatment, and ε is a nuisance parameter that      temperatures and power draw—as might be the case with ob-
+accounts for noise or other variation not accounted for by our    servational data. When the treatment is not randomly assigned,
+model. Our parameter of interest β̂1 will be our estimate of      estimating a causal effect requires caution especially around
+the ATE of power-capping on our response Y . To see this,         potentially confounding variables. We attempt to mitigate these
+note that AT E = E(Y |T = 1) − E(Y |T = 0) = β̂1 where            biases in our estimates in the next section.
+the first equality follows from the definition of the ATE and
+the second equality follows from straight-forward calculation
+                                                                  D. Bias Mitigation & Matching for ATE
+by substituting Eq. 2 into the definition.
+   From the results in Table III, we see that a direct estimate      To try and mitigate the confounding effect of non-random
+of the effect of power-capping on GPU power draw and              assignment of GPU power-capping in estimating its causal
+temperatures are not only statistically significant from the p-   effect on GPU temperatures and power draw, we also estimate
+values, but also economically significant: power-capping can      the ATE through matching and bias-adjusted matching [27].
+reduce GPU power draw by 10.1 W and GPU temperature by            Matching attempts to address the potential biases of non-
+about 4.8 degrees Celsius on average.                             random assignment through finding groups within the data
+   In Table IV, we repeat the same estimation procedure but       that contain both control and treatment group members. These
+only for “efficient” jobs—which we define as those that have      smaller groups are formed from observations that are very
+an average GPU utilization above 70%. In other words, these       similar to one another (i.e., similar covariate/feature values)
+jobs are characterized as ones that use GPUs efficiently by       with the exception that some received treatment and others
+utilizing as much of the GPU as possible. The goal is to          do not. The idea is that by grouping observations together
+see if these efficient jobs see different impacts from capping    this way, we can implicitly control for confounding biases
+relative to the capped cohort. Indeed, we see that the direct     and instead focus on estimating the effect of the treatment.
+Further bias-adjustments can also be made atop the matching              E. Performance Impact
+estimator for ATE to help reduce bias further.                              Having analyzed the effects of GPU power-capping on GPU
+   More formally, we define our estimate of the average                  power draw and temperatures on the job-level, we briefly
+treatment effect (ATˆ E) through matching as:                            examine the impact of power-capping on job performance. In
+                    1 X
+                       N                                                 analyzing performance vs. energy trade-offs, we consider a
+            ATˆ E =       (2Ti − 1)(Yi − Yj,m (i))                (3)    power-cap to be optimal if it reduces energy by at least 10%
+                    N i=1
+                                                                         but limits performance impact to single digits (i.e., < 10%).
+where Ti ∈ {0, 1} again indicates the treatment of observation              1) Model Training: We first examine power capping im-
+i, N is the total number of observations in our sample, Yi is            pacts on the performance of deep learning training jobs where
+the response of observation i (i.e., GPU power draw or GPU               performance is measured in terms of speed or how quickly
+temperature), and Yj,m (i) represents the sample or observation          training completes (i.e., the inverse of runtime; longer runtime
+from the other treatment group m that is most similar to                 translates into slower speed and vice versa). These training
+Yi from the matching. To find the closest matches between                jobs are not only common, but almost always require GPUs
+observations in treatment and those in control, we employ a k-           as part of training. In Figure 5, we show the effects of
+nearest neighbors approach with k = 1 and Euclidean distance.            power-capping on training speed and energy for three models
+We also estimate a bias-adjusted variant of the matching ATE.            (relative to no capping)—BERT (transformer-based encoder),
+From Table V, we see that both estimates of the ATE of                   ResNet50 (convolutional neural network), and DimeNet (graph
+GPU power-capping on GPU temperatures and power draw                     neural network)—representative of three common domains
+still indicate that power-capping produces sizable reductions            of deep learning: NLP, computer vision, and graph learning,
+in both power draw and temperature.                                      respectively.
+
+ Response                      ATE (Matching)      Bias-Adj. ATE
+ GPU Power Draw (Watts)             −4.56              −4.71
+ GPU Temperature (◦ C)              −2.60              −2.04
+
+TABLE V: The average treatment effect (ATE) of power capping
+on average GPU power draw and temperature after matching
+and bias-adjustments. Even after adjusting our estimates of ATE
+in light of potential bias stemming from non-random assignment of
+power-caps, we see that power caps still induce a size-able effect on    Fig. 5: Optimal power-capping GPUs can decrease energy ex-
+reducing GPU power draw and temperature—a reduction of about             penditure with minimal adverse impact on training speed. Stricter
+4.6 to 4.7 Watts and 2 to 2.6 degrees Celsius on average. Values         power caps (100W) can further reduce energy but disproportionately
+are estimated via the matching estimator and its bias-adjusted variant   degrades training speed. Speed and energy values are normalized to
+(Eq. 3).                                                                 training speed and energy without power capping (e.g., a value of 0.8
+                                                                         corresponds to a 20% decrease in speed/energy relative to no power
+                                                                         caps).
+ Response                      ATE (Matching)      Bias-Adj. ATE
+ GPU Power Draw (Watts)             −10.43             −11.98               Overall, we see that power caps can produce consider-
+ GPU Temperature (◦ C)              −5.02              −2.73             able reductions in average training energy consumed for a
+                                                                         variety of deep learning model architectures/domains under
+TABLE VI: The average treatment effect (ATE) of power capping            consideration with little to no impact on performance (i.e.,
+on average GPU power draw and temperature for “efficient” jobs
+(defined as jobs with average GPU utilization greater than 70%)          training speed). Under the 200W cap, we see at least a 10%
+after matching and with bias-adjustments. Even after adjusting our       reduction in energy across the board but only single-digit
+estimates of ATE in light of potential bias stemming from non-           adverse impacts (< 5%) on training speed with training speeds
+random assignment of power-caps, we see that power caps still induce     close to speeds under no caps (values of 1.0).
+a size-able effect on reducing GPU power draw and temperature—a
+                                                                            More specifically, for BERT training under a 200W cap, we
+reduction of about 10.4 to 12 Watts in power draw and about 2.7 to
+5 degrees Celsius on average. Values are estimated via the matching      see approximately a 15% reduction in energy but barely any
+ATE estimator and its bias-adjusted variant (Eq. 3).                     degradation in training speed. We also see similar results for
+                                                                         our graph neural network, DimeNet, and convolutional neural
+   We also repeat our matching and bias-corrected matching               network, ResNet50: the former sees about a 15-20% decrease
+ATE estimates on efficient jobs to examine if power-capping              in energy and the latter sees about a 10% decrease. In either
+affected different types of jobs un-evenly. We implement the             case, we also see negligible adverse impact on training speed
+same procedure as before but, in an attempt to estimate the              relative to training speed without power capping.
+effects of power-capping on more efficient jobs, we do so on                Although stricter power caps can naturally reduce energy
+jobs whose GPU utilization exceed 70%. From Table VI, we                 expenditure further, they produce worse energy vs. perfor-
+see that the effects are slightly more pronounced; a reduction           mance trade-offs. In Figure 5, we see that under the stricter
+of about 10 to 12 Watts and 2.7 to 5 degrees on average.                 cap of 100W, training speed exhibits noticeable degradation
+across all three models/domains. While we see about a larger            the GPU power cap has the potential to enable AI researchers
+40% to 60% reduction in energy relative to no capping, we               and developers to actively make a choice to reduce energy
+also see a 30% to 40% reduction in training speed across the            used for AI compute. In future work, we hope to release
+board. In terms of finding a suitable or optimal power cap              more detailed analysis of even more data to study the effects
+that best balances performance against energy savings, we see           of power capping on power usage effectiveness (PUE) and
+that there exist “sweet spots” that can produce relatively large        the longer-term impacts, behavioral and otherwise, of power
+energy savings with minimal impact on job performance as                capping alongside additional factors like variations external
+measured by training speed.                                             temperature and seasonality, weather, system utilization, and
+   2) Model Inference: Though less commonly studied, infer-             more.
+ence is receiving more attention due to how large language                 Several important questions nonetheless remain. For
+models (LLMs) conduct inference. Previous deep learning                 instance, how do differences between academic HPC
+model architectures typically perform inference via a single            and commercial cloud provider workloads impact the
+pass of inputs: a batch of inputs go through the model                  implementation or effects of power-capping? On the system
+once to produce a batch of corresponding outputs. However,              level, what job-scheduler or multiplexing challenges exist
+LLMs generate output auto-regressively where each preceding             for GPU power-capping? With current GPU shortages,
+token is fed back into the model to produce the next token.             if power-capping can help extend hardware lifetime, can
+This semi-recursive property lends an additional layer of               commercial cloud providers get more out of existing/older or
+complexity to LLMs in addition to their size, making them               heterogeneous hardware? What savings, if any, are there in
+an interesting subject of study.                                        using a GPU with an extended life-time due to power-capping
+                                                                        versus purchasing a new GPU? Another avenue that can build
+          Output          Speed                Energy                   off of our work is the development of dynamically adaptive
+          length    (rel. to no cap)      (rel. to no cap)              GPU power caps that can adjust power caps for scheduled
+                    175W      150W        175W      150W                jobs based on different workload characteristics. An adaptive
+          256        0.948    0.847        0.782    0.672               or variable power-capping system may further improve the
+          512        0.935    0.783        0.761    0.653               energy efficiency of HPC/datacenters by finding more precise
+          1024       0.926    0.782        0.761    0.654               or optimal efficiency vs. performance trade-offs. We hope
+                                                                        our future work will continue to inform better strategies to
+                                                                        improve the sustainability of hardware accelerators and other
+TABLE VII: Effects of GPU power capping on LLaMA 65B
+inference: This table shows the relative performance of the LLaMA       resources required by AI development.
+65B model on output lengths of 256, 512, 1024 using four NVIDIA
+A100 GPUs. Results are shown for power caps at 175W/150W and            Acknowledgments: Research was sponsored by the United
+are relative to performance without power caps (i.e., no caps = 1.0).   States Air Force Research Laboratory and the Department
+                                                                        of the Air Force Artificial Intelligence Accelerator and was
+   As such, we study LLaMA 65B [28], the largest variant of             accomplished under Cooperative Agreement Number FA8750-
+one of Meta AI’s LLMs and how power-capping can impact                  19-2-1000. The views and conclusions contained in this docu-
+inference performance/energy. Given the significant memory              ment are those of the authors and should not be interpreted as
+requirements for this LLM, we use this opportunity to examine           representing the official policies, either expressed or implied,
+the potential effects with our limited number of A100s in               of the Department of the Air Force or the U.S. Government.
+contrast to the V100s used for our earlier analyses. In Table           The U.S. Government is authorized to reproduce and dis-
+VII, we see results similar to those on the V100s for model             tribute reprints for Government purposes notwithstanding any
+training; capping at 175W produces a good trade-off that                copyright notation herein. The authors acknowledge the MIT
+reduces inference speed by only 5-8% but can reduce energy              SuperCloud team: William Arcand, David Bestor, William
+by about 22-24% across all output lengths. Stricter capping             Bergeron, Chansup Byun, Daniel Burrill, Matthew Hubbell,
+at 150W reduces energy further, but by a diminishing amount             Michael Houle, Hayden Jananthan, Mike Jones, Jeremy Kep-
+while also resulting in noticeable speed degradation.                   ner, Anna Klein, Guillermo Morales, Peter Michaleas, Lauren
+                                                                        Milechin, Julie Mullen, Andrew Prout, Albert Reuther, Anto-
+                        V. C ONCLUSION
+                                                                        nio Rosa, and Charles Yee.
+   We presented an analysis of the effects of power capping
+GPUs at an HPC/datacenter scale. Our analysis shows a                                                R EFERENCES
+reduction in GPU operating temperature and GPU energy
+usage attributable to power capping. These reductions may                [1] E. Strubell, A. Ganesh, and A. McCallum, “Energy and policy consid-
+                                                                             erations for deep learning in NLP,” in Proceedings of the 57th Annual
+hold the potential to improve hardware reliability and increase              Meeting of the Association for Computational Linguistics. Association
+the mean time between failures; by increasing hardware life,                 for Computational Linguistics, Jul. 2019.
+datacenter operators have the potential to reduce the embodied           [2] D. Narayanan, M. Shoeybi, J. Casper, P. LeGresley, M. Patwary,
+                                                                             V. Korthikanti, D. Vainbrand, P. Kashinkunti, J. Bernauer, B. Catanzaro
+carbon costs of hardware manufacturing and deployment. In                    et al., “Efficient large-scale language model training on gpu clusters
+addition, providing HPC and cloud users the ability to control               using megatron-lm,” in Proceedings of the International Conference for
+     High Performance Computing, Networking, Storage and Analysis, 2021,               power-capping, temperature, reliability, performance, and energy,” in
+     pp. 1–15.                                                                         2016 46th Annual IEEE/IFIP International Conference on Dependable
+ [3] B. Workshop, “Bloom: A 176b-parameter open-access multilingual                    Systems and Networks (DSN). IEEE, 2016, pp. 311–322.
+     language model,” 2023.                                                       [17] J. McDonald, B. Li, N. Frey, D. Tiwari, V. Gadepally, and S. Samsi,
+ [4] M. Shoeybi, M. Patwary, R. Puri, P. LeGresley, J. Casper, and B. Catan-           “Great power, great responsibility: Recommendations for reducing
+     zaro, “Megatron-lm: Training multi-billion parameter language models              energy for training language models,” in Findings of the Association
+     using model parallelism,” 2020.                                                   for Computational Linguistics: NAACL 2022. Seattle, United States:
+ [5] H. Touvron and T. S. et. al. (2023) Llama 2: Open foundation and fine-            Association for Computational Linguistics, Jul. 2022, pp. 1962–1970.
+     tuned chat models. [Online]. Available: https://ai.meta.com/research/             [Online]. Available: https://aclanthology.org/2022.findings-naacl.151
+     publications/llama-2-open-foundation-and-fine-tuned-chat-models              [18] J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova, “BERT: Pre-training
+ [6] M. AI, “Introducing the ai research supercluster — meta’s cutting-edge            of deep bidirectional transformers for language understanding,” in
+     ai supercomputer for ai research,” Meta AI Research Blog, 2022.                   Proceedings of the 2019 Conference of the North American Chapter
+ [7] D. Zhao, N. C. Frey, J. McDonald, M. Hubbell, D. Bestor, M. Jones,                of the Association for Computational Linguistics: Human Language
+     A. Prout, V. Gadepally, and S. Samsi, “A green(er) world for a.i.” in 2022        Technologies, Volume 1 (Long and Short Papers). Minneapolis,
+     IEEE International Parallel and Distributed Processing Symposium                  Minnesota: Association for Computational Linguistics, Jun. 2019, pp.
+     Workshops (IPDPSW), 2022, pp. 742–750.                                            4171–4186. [Online]. Available: https://aclanthology.org/N19-1423
+ [8] M. Xia, Z. Zhong, and D. Chen, “Structured pruning learns                    [19] N. C. Frey, B. Li, J. McDonald, D. Zhao, M. Jones, D. Bestor, D. Tiwari,
+     compact and accurate models,” in Proceedings of the 60th Annual                   V. Gadepally, and S. Samsi, “Benchmarking resource usage for efficient
+     Meeting of the Association for Computational Linguistics (Volume                  distributed deep learning,” in 2022 IEEE High Performance Extreme
+     1: Long Papers). Dublin, Ireland: Association for Computational                   Computing Conference (HPEC), 2022, pp. 1–8.
+     Linguistics, May 2022, pp. 1513–1528. [Online]. Available: https:            [20] A. Krzywaniak, P. Czarnul, and J. Proficz, “Dynamic gpu power
+     //aclanthology.org/2022.acl-long.107                                              capping with online performance tracing for energy efficient gpu
+ [9] G. Hinton, O. Vinyals, and J. Dean, “Distilling the knowledge in a neural         computing using depo tool,” Future Gener. Comput. Syst., vol.
+     network,” stat, vol. 1050, p. 9, 2015.                                            145, no. C, p. 396–414, may 2023. [Online]. Available: https:
+[10] T. Hoefler, D. Alistarh, T. Ben-Nun, N. Dryden, and A. Peste, “Sparsity           //doi.org/10.1016/j.future.2023.03.041
+     in deep learning: Pruning and growth for efficient inference and training    [21] M. Johnson-Groh, “Achieving more with less: Optimizing efficiency in
+     in neural networks,” J. Mach. Learn. Res., vol. 22, no. 1, jan 2021.              supercomputing,” Flatiron Institute, Flatiron Scientist Spotlight, 2023.
+[11] C. N. Coelho Jr, A. Kuusela, S. Li, H. Zhuang, J. Ngadiuba, T. K.            [22] A. Krzywaniak, P. Czarnul, and J. Proficz, “Gpu power capping for
+     Aarrestad, V. Loncar, M. Pierini, A. A. Pol, and S. Summers, “Automatic           energy-performance trade-offs in training of deep convolutional neural
+     heterogeneous quantization of deep neural networks for low-latency in-            networks for image recognition,” ICCS, 2022.
+     ference on the edge for particle detectors,” Nature Machine Intelligence,    [23] A. A. Chien, C. Zhang, L. Lin, and V. Rao, “Beyond pue: Flexible
+     vol. 3, no. 8, pp. 675–686, 2021.                                                 datacenters empowering the cloud to decarbonize,” in 1st Workshop
+[12] M. Paul, S. Ganguli, and G. K. Dziugaite, “Deep learning on                       on Sustainable Computer Systems Design and Implementation (HotCar-
+     a data diet: Finding important examples early in training,” in                    bon), 2022.
+     Advances in Neural Information Processing Systems, M. Ranzato,               [24] N. Bashir, D. Irwin, P. Shenoy, and A. Souza, “Sustainable computing –
+     A. Beygelzimer, Y. Dauphin, P. Liang, and J. W. Vaughan,                          without the hot air,” in 1st Workshop on Sustainable Computer Systems
+     Eds., vol. 34.        Curran Associates, Inc., 2021, pp. 20 596–                  Design and Implementation (HotCarbon), 2022.
+     20 607. [Online]. Available: https://proceedings.neurips.cc/paper files/     [25] A. Reuther, J. Kepner, C. Byun, S. Samsi, W. Arcand, D. Bestor,
+     paper/2021/file/ac56f8fe9eea3e4a365f29f0f1957c55-Paper.pdf                        B. Bergeron, V. Gadepally, M. Houle, M. Hubbell, M. Jones, A. Klein,
+[13] A. Haidar, H. Jagode, P. Vaccaro, A. YarKhan, S. Tomov, and                       L. Milechin, J. Mullen, A. Prout, A. Rosa, C. Yee, and P. Michaleas,
+     J. Dongarra, “Investigating power capping toward energy-efficient                 “Interactive supercomputing on 40,000 cores for machine learning and
+     scientific applications,” Concurrency and Computation: Practice and               data analysis,” in 2018 IEEE High Performance extreme Computing
+     Experience, vol. 31, no. 6, p. e4485, 2019, e4485 cpe.4485. [Online].             Conference (HPEC). IEEE, 2018, pp. 1–6.
+     Available: https://onlinelibrary.wiley.com/doi/abs/10.1002/cpe.4485          [26] B. L. Welch, “The generalisation of studentś problems when
+[14] Y. Liu, H. Zhu, K. Lu, and Y. Liu, “A power provision and capping                 several different population variances are involved,” Biometrika,
+     architecture for large scale systems,” in 2012 IEEE 26th International            vol. 34, no. 1-2, pp. 28–35, Jan. 1947. [Online]. Available:
+     Parallel and Distributed Processing Symposium Workshops & PhD                     https://doi.org/10.1093/biomet/34.1-2.28
+     Forum, 2012, pp. 954–963.                                                    [27] M. Hernán and J. Robins, in Causal Inference: What If, 2020.
+[15] C. hsing Hsu and W. chun Feng, “A power-aware run-time system                [28] H. Touvron, T. Lavril, G. Izacard, X. Martinet, M.-A. Lachaux,
+     for high-performance computing,” in SC ’05: Proceedings of the 2005               T. Lacroix, B. Rozière, N. Goyal, E. Hambro, F. Azhar, A. Rodriguez,
+     ACM/IEEE Conference on Supercomputing, 2005, pp. 1–1.                             A. Joulin, E. Grave, and G. Lample, “Llama: Open and efficient
+[16] K. Tang, D. Tiwari, S. Gupta, P. Huang, Q. Lu, C. Engelmann, and                  foundation language models,” 2023.
+     X. He, “Power-capping aware checkpointing: On the interplay among
+

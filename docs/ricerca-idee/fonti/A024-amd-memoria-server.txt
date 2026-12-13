@@ -1,0 +1,572 @@
+URL: https://www.amd.com/en/blogs/2026/-moving-it-forward--managing-the-server-memory-market-challenge-.html
+Scaricata: 2026-12-13 19:08 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Moving IT Forward: Managing the Server Memory Market Challenge of 2026
+Skip to main content
+AMD Website Accessibility Statement
+Products
+Processors
+Accelerators
+Graphics
+Adaptive SoCs, FPGAs, & SOMs
+Software, Tools, & Apps
+Processors
+Server CPUs
+EPYC CPU Portfolio
+Data Center, Cloud & AI
+Network & Edge
+Small Business & Hosting
+Server CPU Specifications
+Business Systems
+Ryzen PRO Laptops
+Ryzen PRO Desktops
+Workstations
+PRO Technologies
+Ryzen AI for Business
+Personal & Gaming
+Ryzen Laptops
+Ryzen Desktops
+Advantage Gaming Laptops
+Advantage Gaming Desktops
+Ryzen Z Series Handhelds
+Ryzen AI for Consumer
+Embedded
+EPYC and Ryzen
+Partner Directory
+Resources
+Product Specifications
+Enterprise Blogs & Insights
+Accelerators
+GPU Accelerators
+Instinct GPUs
+Documentation
+Cloud Graphics
+Adaptive Accelerators
+Alveo Data Center Accelerator Cards
+Telco Accelerator Cards
+DPU Accelerators
+Pensando Salina
+Ethernet Adapters
+Pensando AI NICs
+Alveo X3 Series
+Solarflare Adapters
+Graphics
+Workstations
+Radeon PRO
+Desktops
+AMD Advantage Premium
+Radeon RX
+Laptops
+AMD Advantage Premium
+Radeon Mobile Graphics
+Resources
+Product Specifications
+Documentation
+Adaptive SoCs, FPGAs, & SOMs
+Adaptive SoCs & FPGAs
+Versal Portfolio
+SoC Portfolio
+FPGA Portfolio
+System-on-Modules (SOMs)
+Kria SOMs
+Kria AI Solutions
+Kria K24 SOM
+Kria K26 SOM
+Technologies
+AI Engine
+Design Security
+Digital Signal Processing
+Functional Safety
+High Speed Serial
+Memory Solutions
+Power Efficiency
+Resources
+Intellectual Property
+Design Hubs
+Developer Hub
+Customer Training
+Evaluation Boards & Kits
+Evaluation Boards
+Boards & Kits Accessories
+Software, Tools, & Apps
+Processor Tools
+MEXT Predictive Memory Software
+PRO Technologies
+Ryzen AI Software
+Ryzen Master Overclocking Utility
+StoreMI
+Zen Software Studio
+Graphics Tools & Apps
+AMD Software: Adrenalin Edition
+AMD Software: PRO Edition
+FidelityFX
+Radeon ProRender
+Adaptive SoC & FPGA Tools
+Design Tools
+AMD Ross
+Vivado Software
+Vitis Software
+Vitis Model Composer
+Vitis HLS
+Vitis AI
+Embedded Software
+Power Design Manager
+Intellectual Property & Apps
+Pre-Built IP Cores
+Alveo Accelerator App Store
+Kria SOM App Store
+GPU Accelerator Tools & Apps
+ROCm Open Software
+Infinity Hub Software Containers
+Enterprise AI Reference Stack
+Ethernet Adapter Tools
+Solarflare Onload Software
+Solutions
+AI
+Industries
+Workloads
+Gaming
+AI
+Overview
+AI Solutions
+Advancing Science
+AMD Silo AI
+Physical AI
+Sovereign AI
+For Data Center & Cloud
+GPU Accelerators
+Helios Rackscale Solutions
+Server Processors
+For Edge & Endpoints
+Ryzen AI for Business
+Ryzen AI for Consumer
+Ryzen AI for Embedded
+Radeon Graphics Cards
+Adaptive SoCs for Edge
+Adaptive SoCs for Embedded
+System-on-Modules (SOMs)
+For Developers
+ROCm AI Developer Hub
+Vitis AI Developer Hub
+ZenDNN Inference Libraries
+Ryzen AI Software
+AI Developer Program
+AI Academy
+Ryzen AI Halo
+Industries
+Industries
+Industries
+Aerospace & Defense
+Architecture, Engineering, & Construction
+Automotive
+Broadcast & Pro AV
+Data Center
+Energy
+Industries
+Emulation & Prototyping
+Financial Services
+Healthcare
+High-Performance Computing
+Home & Lifestyle
+Industries
+Industrial
+Manufacturing
+Media & Entertainment
+Product Design
+Public Sector
+Industries
+Retail & E-Commerce
+Robotics
+Semiconductor
+Telco & Networking
+Test & Measurement
+Workloads
+Workloads
+AI
+Cloud Computing
+Database & Analytics
+Embedded Computing
+HCI & Virtualization
+Infrastructure Acceleration
+Networking Solutions
+Quantum Computing
+Gaming
+Gaming
+Gaming with AMD
+Featured Games
+Systems
+Advantage Gaming Systems
+Gaming Desktops
+Gaming Laptops
+Gaming Handhelds
+Technologies
+Smart Technologies
+AMD FSR
+FreeSync
+HYPR-RX
+Resources
+AMD Gaming Community
+AMD Software: Adrenalin Edition
+Resources & Support
+Downloads
+Developer Resources
+Partner Resources
+Support
+Downloads
+EPYC Processors
+Client & Data Center Tech Docs
+EPYC White Papers & Briefs
+EPYC Tuning Guides
+Radeon Graphics & AMD Chipsets
+Drivers
+Radeon ProRender Plug-ins
+PRO Certified ISV Applications
+Adaptive SoCs & FPGAs
+AMD Ross
+Vivado Design Suite
+Vitis Software Platform
+Vitis Accelerated Libraries
+Vitis Embedded Platforms
+Embedded Software
+Device Models
+Package Pinout Files
+Power Design Manager
+Alveo Accelerators & Kria SOMs
+Alveo Package Files
+Alveo App Store
+Kria App Store
+Ryzen Processors
+Ryzen Master Overclocking Utility
+StoreMI
+PRO Manageability Tools for IT Administrators
+Ethernet Adapters
+Solarflare Software & Downloads
+Developer Resources
+Overview
+Developer Central
+AI Developer Program
+AI Academy
+AI Playbooks
+Processors
+Zen Software Studio
+EPYC Tuning Guides
+EPYC Whitepapers & Briefs
+Ryzen AI Software
+Accelerators
+ROCm AI Developer Hub
+ROCm Documentation
+Enterprise AI Reference Stack
+Infinity Hub Software Containers
+Pensando DPUs
+Embedded Products
+Vivado Design Suite
+Vitis Software Developer Tools
+Vitis AI Developer Hub
+Documentation
+Product Training
+Embedded Partner Solutions
+Graphics
+GPUOpen Open Source Tools
+Documentation
+Partner Resources
+Overview
+Partner Hub Home
+AMD Partner Network
+Resources by Product
+AMD Instinct
+EPYC
+Ryzen PRO
+Ryzen
+Ryzen Threadripper
+Radeon PRO
+Radeon
+Resources by Type
+Partner Insights Articles
+AMD Arena Training
+Meet the Experts Webinars
+Marketing Materials
+Partner FAQs
+About Our Partners
+Partner Ecosystems & Solutions
+Authorized Distributors
+Support
+AMD Global Support
+Support Home
+Technical Information Portal
+Warranty Services
+Product Specifications
+Product Security (PSIRT)
+Processors & Graphics
+Product Support
+Knowledge Base
+Technical & Warranty Help
+PC & Processors Community
+Drivers & Software Downloads
+Accelerators
+Alveo Product Support
+Pensando Product Support
+Solarflare Product Support
+Adaptive SoCs & FPGAs
+Product Support
+Knowledge Base
+Community Forums
+Design Hubs
+Product Return
+Shop
+Shop AMD
+Shop AMD
+Gaming & Personal Computing
+Ryzen Processors
+Promotions & Bundles
+Shop All
+Adaptive & Embedded Computing
+System-on-Modules (SOMs)
+Data Center Accelerator Cards
+Adaptive SoC & FPGA Evaluation Kits
+Get AMD Fan Gear
+Visit the Store
+Shop Our Retail Partners
+Ryzen Processors
+Radeon Graphics Cards
+Advantage Laptops
+Advantage Desktops
+Gaming Handhelds
+My Account
+Create Account
+EN
+English
+简体中文
+繁體中文
+Français
+Deutsch
+日本語
+한국어
+Português
+Español
+Blogs
+HOME  >  Blogs  >  Managing the Server Memory Market Challenge of 2026
+Managing the Server Memory Market Challenge of 2026
+Jul 06, 2026
+Introduction
+This is the first in a short series of blogs meant to share insights from AMD experts to help customers address the challenges of the server memory market. The series will share insights on ways to reduce the need for and expense of memory, while retaining server performance. Subsequent blogs on this topic will drill down a bit further into memory optimization options and discuss how AMD and other enterprise management tools can help assess savings opportunities and modelling financial impact of IT procurement options.
+Since late 2025 price increases and supply constraints have made planning and executing server acquisitions more challenging. While it is far from the only component with supply and price concerns, server memory has been an oft-cited example of a technology that is disrupting customer plans. The three leading memory vendors (Samsung, SK hynix and Micron) have acknowledged that rapidly growing demand for AI data centers has led to significant supply shortages, extended lead times and rising prices for standard DDR5 memory despite intense efforts to shift manufacturing capacity towards building the DDR5 and HBM used in AI servers.
+In 2024 and early 2025, the practice of overprovisioning memory was relatively common in many businesses, the incremental costs were nominal, the memory was readily available and having robustly configured servers gave IT great flexibility in where they could deploy workloads. In today’s market, memory has transitioned from a secondary component cost to one of the primary drivers of overall server BOM cost. Pricing increases, constrained supply and extended lead times are directly impacting procurement decisions.
+The combination of scarcity and cost may lead some IT managers to re-think the viability of new IT deployments. It is not unheard of for a system configuration that cost approximately $25,000 nine months ago to now be quoted in the $35-40,000 range, largely without corresponding performance gains. After all, increased cost while keeping performance and other aspects the same seems like a deal-breaker. Perhaps waiting until the supply/demand scenario improves is the smarter choice?
+Worth Waiting?
+What may seem like a prudent stand in isolation becomes less compelling in the dynamic business environment, and particularly so when the memory market constraints are expected to persist for several quarters (not weeks or even months). Companies invest in IT to provide robust, reliable infrastructure needed to support the innovation and growth. Companies have found tremendous economic value through IT—with modernization and consolidation projects that can pay for themselves and deliver compelling return on investment in months. While higher cost systems would make the economics seem less compelling, it is important to recognize that not investing also carries a cost. Deferred infrastructure investment can result in lost productivity, diminished competitiveness, reduced uptime and missed opportunities for consolidation and efficiency gains.
+At the same time, organizations may want to avoid over-investing in a challenging market. As a result, defining deployment strategies that mitigate the current memory-related headwinds is essential. Given past tendencies toward over-provisioning and the wide variability in how memory affects workload performance, right-sizing configurations and selecting appropriate systems offer a practical path forward which still delivers business value. After all, system decisions extend beyond upfront cost: they can impact utilization, performance, and energy efficiency over the lifetime of the infrastructure.
+One Size Does Not Fit All: How Do You Compare?
+AMD analysis as well as some of the leading independent testing sites such as Phoronix and Serve the Home (STH) indicate that there is wide variability in how memory impacts workload performance. This variability reinforces that memory sizing should be workload-specific, not procurement-policy driven. And the high component costs and limited availability mean that overprovisioning of memory can be wasteful. To demonstrate how diverse memory needs are, consider Figure 1 showing some general recommendations from the AMD performance engineering experts that develop tuning and optimization guides with some of the world’s leading software vendors.
+[Figure 1 — insert chart image, 1200px wide. Data table below for reference.]
+Figure 1: AMD Rule of Thumb Guidance on Mainstream Enterprise Server Configurations. Memory per core represents the recommended GB of RAM per CPU core. Total system memory is calculated as cores × memory per core.
+Application Category
+# Processor Ideal
+Optimal Cores/Processor
+Optimal Memory / Core (GB)
+Optimal Memory Capacity / System (Total GB)
+AI Inference
+2
+96
+12
+2304
+CRM
+2
+64
+16
+2048
+ERM
+2
+64
+16
+2048
+SCM
+2
+64
+16
+2048
+General Virtualization and HCI
+2
+32
+32
+2048
+HPC - Open Source
+2
+64
+12
+1536
+VDI (Core)
+2
+64
+12
+1536
+Collaborative applications
+2
+64
+8
+1024
+HPC - Commercial ISV
+2
+32
+12
+768
+Media streaming
+2
+64
+6
+768
+Application development and testing
+2
+64
+4
+512
+Structured data analytics
+1
+64
+24
+1536
+Structured data management (Lg)
+1
+64
+24
+1536
+Content applications
+1
+64
+16
+1024
+Structured data management (Med)
+1
+32
+24
+768
+Unstructured data analytics
+1
+32
+16
+512
+Web serving
+1
+32
+12
+384
+File and print
+1
+16
+8
+128
+Networking
+1
+16
+8
+128
+Security
+1
+16
+8
+128
+Systems management
+1
+16
+8
+128
+VDI (Edge)
+1
+16
+8
+128
+As you can see, application memory needs can vary from the very modest to the quite large. On the other hand, nearly all applications and workloads have some baseline need for memory capacity to deliver acceptable performance and stability. Certainly, these figures should be considered as general guidance points and not as final guidance on equipping your data center. This data is intended to provide a quick reference and estimate to help identify workload configurations where your organization may be over-investing in memory configurations. If application tuning experts often identify these as “sweet spot” configuration points, they are worthy of some consideration in many customer environments.
+Moving IT Forward
+This is just the first rock to turn over to look for opportunities to move IT forward despite current memory market headwinds. Our next blog will share additional methods and tools to evaluate memory provisioning decisions and “right size” IT infrastructure.
+Share:
+Article By
+Jim Greene
+Director, AMD EPYC Technology Marketing
+Related Blogs
+View All Blogs
+Building Trust in AI with AMD Instinct™ GPUs and AMD Helios™
+Building Trust in AI with AMD Instinct™ GPUs and AMD Helios™
+See how AMD Instinct™ MI455X GPUs and AMD Helios™ help teams verify devices, protect data and models in use and apply their own security policies.
+December 10, 2026
+Accelerating Data Movement Between Storage and AI Compute
+Accelerating Data Movement Between Storage and AI Compute
+Faster Storage-to-GPU Data Movement for AI | AMD See how AMD Pensando™ Pollara 400 AI NIC and Salina DPU keep GPUs fed with data, offload the CPU, and are validated with leading AI storage platforms.
+December 02, 2026
+Re-Provisioning and Un-Provisioning an AIM-T System
+Re-Provisioning and Un-Provisioning an AIM-T System
+re-provision to change settings (you need the original crypto key); un-provision to wipe provisioning entirely (you need the currently provisioned credentials). When in doubt on a mixed fleet, the DASH unown command is the portable way to un-provision.
+December 01, 2026
+Scaling Private Research AI with AMD and Liqid
+Scaling Private Research AI with AMD and Liqid
+AMD and Liqid help research teams scale private, on-premises AI with composable GPU infrastructure, open software and parallel model serving
+December 01, 2026
+Collecting Logs for the AMD Manageability Solution
+Collecting Logs for the AMD Manageability Solution
+Where the AMD manageability logs live — AMS, ACMS, AMA, DASH CLI logs — and exactly what to collect and send with a support request.
+November 30, 2026
+Bringing Enterprise Knowledge to AI with Cohere Compass, advanced by AMD
+Bringing Enterprise Knowledge to AI with Cohere Compass, advanced by AMD
+AMD and Cohere connect AI to enterprise knowledge with private search and retrieval, supporting data control and evolving AI workflows
+November 19, 2026
+Is Your Enterprise Data Infrastructure Ready for Agentic AI?
+Is Your Enterprise Data Infrastructure Ready for Agentic AI?
+After consolidating data, the next test is whether enterprise data infrastructure is ready for a big increase in requests from at-scale agentic AI.
+November 18, 2026
+More AI. More Control. AMD Instinct MI350P Comes to Windows Server.
+More AI. More Control. AMD Instinct MI350P Comes to Windows Server.
+AMD Instinct MI350P brings AI inference to Windows Server with simplified deployment, flexible GPU partitioning and control over enterprise data
+November 17, 2026
+Feedback
+AMD.com Feedback
+Subscribe to the latest news from AMD
+Linkedin
+AMD
+AI
+Server
+Ryzen
+Radeon
+Embedded
+Gaming
+Instagram
+AMD
+Developers
+Gaming
+Facebook
+Developers
+Gaming
+Subscriptions
+Company
+About AMD
+Management Team
+Corporate Responsibility
+Careers
+Contact Us
+News & Events
+Newsroom
+Events
+Media Library
+Resources
+Developer Central
+Blogs
+Case Studies
+Webinars
+Explore Resources
+Partners
+AMD Partner Hub
+Authorized Distributors
+AMD University Program
+Investors
+Investor Relations
+Financial Information
+Board of Directors
+Governance Documents
+SEC Filings
+Terms and Conditions
+Privacy
+Trademarks
+Supply Chain Transparency
+Fair & Open Competition
+UK Tax Strategy
+Cookies Policy
+Cookie Settings
+© 2026 Advanced Micro Devices, Inc.

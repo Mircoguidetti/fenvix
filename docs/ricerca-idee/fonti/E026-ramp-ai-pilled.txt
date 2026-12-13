@@ -1,0 +1,453 @@
+URL: https://ramp.com/data/ai-index-june-2026
+Scaricata: 2026-12-13 19:08 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+How much does it cost to be AI-pilled?
+Products
+Customers
+Partners
+Resources
+Pricing
+Sign in
+See a demo
+Get started
+Back
+Back to Ramp Economics Lab
+Table of contents
+OpenAI vs. Anthropic: OpenAI holds flat
+The cost of being AI-pilled? $7,449 per employee per month.
+Don't miss key shifts in business spend from Ramp Economics Lab.
+Subscribe on Substack
+Subscribe
+June 26, 2026
+How much does it cost to be AI-pilled?
+Ara Kharazian
+Lead Economist, Ramp
+Today, we launched a new and improved version of our flagship research:
+Ramp AI Index
+.
+What’s new
+: Since inception, Ramp AI Index has focused on tracking simple business adoption — are firms using AI? — but the share of businesses using AI is rapidly approaching 100%. Our focus at Ramp Economics Lab is shifting to tracking
+intensity of adoption
+. Our index now tracks:
+Spend per employee.
+Business spend on subscriptions vs. coding agents vs. tokens and APIs.
+More granular filters, like state, sector, business size, and funding background.
+What defines the firms furthest along the adoption curve, where the rest of the market may end up, and more in development.
+We also made methodological updates to better track AI adoption across vendors. Our research uses aggregated and anonymized card and bill pay spend from more than 70K U.S. businesses on Ramp. You can download and explore the data
+here
+.
+OpenAI vs. Anthropic: OpenAI holds flat
+Add this chart to your website.
+Copy embed code
+OpenAI was essentially flat, declining 0.1 percentage points to 39.5% of businesses. Anthropic rose 2.5 percentage points to 41%, remaining the leader in business adoption. We made methodological updates to our tracking to better capture enterprise spend on OpenAI and Anthropic. Anthropic now leads OpenAI by 1.5 percentage points.
+The cost of being AI-pilled? $7,449 per employee per month.
+Geoff Charles, Ramp’s head of product, recently published “
+How to get your company AI pilled
+.” The post described 8 ways Ramp achieved 99.5% AI adoption across its employee-base. It also sparked questions on the cost of AI adoption while ensuring ROI for firms.
+So, What distinguishes the firms that use AI a lot versus the firms that are just starting out, and what can we learn from them about advanced AI adoption, and where the rest of the market might go? We used Ramp AI Index to identify AI pilled companies, the top 1% by AI spend per employee. Here’s what we found.
+Finding 1: AI-pilled firms have significantly higher budgets per employee, but it’s still a fraction of payroll spend.
+Add this chart to your website.
+Copy embed code
+The top 1% of firms spend $7.45K per employee per month. The top 10% spend $611 per employee per month. The median firm spends just $11.38 – about the cost of a seat on an enterprise ChatGPT or Claude subscription.
+And while several high-profile proclamations have said you should be spending as much on AI as you do on a software engineer’s salary…no one is actually doing that. For the top 1% of spenders, per employee AI spend is still less than half the typical monthly salary for an engineer. Not to say that won’t change – AI spend is still rising – but very few firms, if any, are actually doing that.
+Finding 2: AI spend is rising despite cost pressures.
+Add this chart to your website.
+Copy embed code
+The top 1% of firms grew spend per employee 14.1% last month. That said, we
+previously
+found evidence firms are increasingly opting for cheaper AI models, including ones from DeepSeek, the Chinese competitor to OpenAI and Anthropic. So while firms are applying cost discipline on the margin, that’s a function of total spend rising, and rising faster than firms’ willingness to switch to cheaper solutions.
+Finding 3: No vendor lock-in. AI-pilled firms use multiple AI vendors.
+Add this chart to your website.
+Copy embed code
+Advanced usage of AI means using 1) multiple frontier models, 2) platforms that supply access to open-source models, 3) verticalized solutions like voice agents and other AI-native SaaS. For this analysis, we used a fairly narrow definition of “AI vendor” (essentially just the main LLM providers, AI infrastructure providers, and some highly specialized AI-native vendors).
+For more data on spending trends across AI and other categories, follow Ara Kharazian on
+X
+,
+LinkedIn
+, and
+Substack
+.
+Don't miss key shifts in business spend from Ramp Economics Lab.
+Subscribe on Substack
+Subscribe
+Ara Kharazian
+•
+Lead Economist, Ramp
+Ara Kharazian is the lead economist at Ramp and writes the weekly newsletter
+Econ Lab on Substack
+. His writing and analysis of AI, business spend, and the economy has been covered in the New York Times, Wall Street Journal, Financial Times, NBC News, ABC News, NPR's Planet Money, Bloomberg, the Guardian and more. Ara previously led economic research at Square and was an economic consultant at Cornerstone Research.
+Ramp is dedicated to helping businesses of all sizes make informed decisions. We adhere to strict
+editorial guidelines
+to ensure that our content meets and maintains our high standards.
+Don't miss these
+Top SaaS Vendors on Ramp (June 2026)
+Ramp economist Ara Kharazian analyzes June Ramp data showing DeepSeek’s breakout growth, rising spend on open-source model access platforms.
+Anthropic beats OpenAI on business adoption
+Anthropic just passed OpenAI in paid adoption rate for the first time, according to the latest Ramp AI Index. But Anthropic faces three underrated risks ahead.
+How Ramp data works
+We set out to make Ramp the most credible source on how companies spend and operate. Learn how our research works, what our data captures, and where it leans.
+About us
+Careers
+Emerging talent
+Customers
+Help center
+Product releases
+Ramp for Agents
+Ramp Labs
+API documentation
+Versus
+Products
+Products
+Corporate cards
+Expense management
+Spend management
+Budgets
+Banking
+Travel
+Reimbursements
+Procurement
+Accounts payable
+Vendor management
+Approvals
+Security
+Trust
+Mobile app
+Ramp Sheets
+Partners
+Partners
+Accounting firms
+Private equity
+Venture capital
+System integrators
+Technology partners
+Spend and payroll partners
+Reseller partners
+Franchise partners
+Products
+Products
+Corporate cards
+Expense management
+Spend management
+Budgets
+Banking
+Travel
+Reimbursements
+Procurement
+Accounts payable
+Vendor management
+Approvals
+Security
+Trust
+Mobile app
+Ramp Sheets
+Solutions
+Solutions
+Startups
+Small business
+Mid market
+Enterprise
+Platform
+Platform
+Platform overview
+Accounting automation
+Intelligence
+Reporting
+Savings
+Integrations
+Multi-entity
+Global
+AI Spend Management
+Router
+Partners
+Partners
+Accounting firms
+Private equity
+Venture capital
+System integrators
+Technology partners
+Spend and payroll partners
+Reseller partners
+Franchise partners
+Platform
+Platform
+Platform overview
+Accounting automation
+Intelligence
+Reporting
+Savings
+Integrations
+Multi-entity
+Global
+AI Spend Management
+Router
+Free tools and resources
+Free tools and resources
+Perks and rewards
+Find an accountant
+Find a services partner
+Savings calculator
+Mission statement generator
+Charge finder
+Per diem calculator
+Mileage reimbursement calculator
+Card comparison tool
+Investor database
+Expense categorization
+Expense policy builder
+Vendor directory
+Virtual cards
+Answers Hub
+Solutions
+Solutions
+Startups
+Small business
+Mid market
+Enterprise
+Free tools and resources
+Free tools and resources
+Perks and rewards
+Find an accountant
+Find a services partner
+Savings calculator
+Mission statement generator
+Charge finder
+Per diem calculator
+Mileage reimbursement calculator
+Card comparison tool
+Investor database
+Expense categorization
+Expense policy builder
+Vendor directory
+Virtual cards
+Answers Hub
+Join the
+85,000
++ businesses
+simplifying their finances with Ramp.
+Email
+Get started for free
+LinkedIn
+X
+Facebook
+Ramp Business Corporation
+28 West 23rd Street, Floor 2
+New York, NY 10010
+Terms of Service
+Editorial Guidelines
+Privacy Policy
+Your Privacy Choices
+©
+2026
+Ramp Business Corporation. "Ramp" and the Ramp logo are registered trademarks of the company.
+Ramp Support:
++1-855-206-7283
+The Ramp Visa Corporate Card is issued in the U.S. by Celtic Bank, and to U.S. corporations operating globally by Column N.A., Member FDIC, and is subject to credit approval. The Ramp Visa Commercial Card is issued by Sutton Bank, Member FDIC. The Ramp Visa Business Card is issued by Lead Bank, Member FDIC. Each card is issued pursuant to a license from Visa USA Inc.
+Ramp Visa Business Cards are issued in Canada by Peoples Trust Company, pursuant to license by Visa* International. Visa Int./Peoples Trust Company, Licensed User. Card Balance not insured by the Canada Deposit Insurance Corporation. Ramp Business Corporation is registered as a Payment Service Provider with the Bank of Canada.
+Ramp cards are issued in the UK by Stripe Payments UK Limited, an electronic money institution authorized by the Financial Conduct Authority (firm reference number: 900461). Ramp cards are issued in the EEA by Stripe Technology Europe Limited, an electronic money institution authorized by the Central Bank of Ireland (firm reference number: C187865). Cards are issued under the Visa card scheme pursuant to a license from Visa Europe Limited.
+Visa is a registered trademark of Visa International Service Association. All other trademarks and service marks belong to their respective owners.
+Ramp Payments Corporation - NMLS 2371465
+Disclosures
+, Ramp Financing Corporation - NMLS 2431387
+Join the
+85,000
++ businesses
+simplifying their finances with Ramp.
+Email
+Get started for free
+Ramp Business Corporation
+28 West 23rd Street, Floor 2
+New York, NY 10010
+LinkedIn
+X
+Facebook
+Products
+Customers
+Partners
+Resources
+Pricing
+Sign in
+See a demo
+Get started
+Back
+Sign in
+About us
+Careers
+Emerging talent
+Customers
+Help center
+Product releases
+Ramp for Agents
+Ramp Labs
+API documentation
+Versus
+Products
+Products
+Corporate cards
+Expense management
+Spend management
+Budgets
+Banking
+Travel
+Reimbursements
+Procurement
+Accounts payable
+Vendor management
+Approvals
+Security
+Trust
+Mobile app
+Ramp Sheets
+Partners
+Partners
+Accounting firms
+Private equity
+Venture capital
+System integrators
+Technology partners
+Spend and payroll partners
+Reseller partners
+Franchise partners
+Products
+Products
+Corporate cards
+Expense management
+Spend management
+Budgets
+Banking
+Travel
+Reimbursements
+Procurement
+Accounts payable
+Vendor management
+Approvals
+Security
+Trust
+Mobile app
+Ramp Sheets
+Solutions
+Solutions
+Startups
+Small business
+Mid market
+Enterprise
+Platform
+Platform
+Platform overview
+Accounting automation
+Intelligence
+Reporting
+Savings
+Integrations
+Multi-entity
+Global
+AI Spend Management
+Router
+Partners
+Partners
+Accounting firms
+Private equity
+Venture capital
+System integrators
+Technology partners
+Spend and payroll partners
+Reseller partners
+Franchise partners
+Platform
+Platform
+Platform overview
+Accounting automation
+Intelligence
+Reporting
+Savings
+Integrations
+Multi-entity
+Global
+AI Spend Management
+Router
+Free tools and resources
+Free tools and resources
+Perks and rewards
+Find an accountant
+Find a services partner
+Savings calculator
+Mission statement generator
+Charge finder
+Per diem calculator
+Mileage reimbursement calculator
+Card comparison tool
+Investor database
+Expense categorization
+Expense policy builder
+Vendor directory
+Virtual cards
+Answers Hub
+Solutions
+Solutions
+Startups
+Small business
+Mid market
+Enterprise
+Free tools and resources
+Free tools and resources
+Perks and rewards
+Find an accountant
+Find a services partner
+Savings calculator
+Mission statement generator
+Charge finder
+Per diem calculator
+Mileage reimbursement calculator
+Card comparison tool
+Investor database
+Expense categorization
+Expense policy builder
+Vendor directory
+Virtual cards
+Answers Hub
+Join the
+85,000
++ businesses
+simplifying their finances with Ramp.
+Email
+Get started for free
+LinkedIn
+X
+Facebook
+Ramp Business Corporation
+28 West 23rd Street, Floor 2
+New York, NY 10010
+Terms of Service
+Editorial Guidelines
+Privacy Policy
+Your Privacy Choices
+Manage Preferences
+©
+2026
+Ramp Business Corporation. "Ramp" and the Ramp logo are registered trademarks of the company.
+Ramp Support:
++1-855-206-7283
+The Ramp Visa Corporate Card is issued in the U.S. by Celtic Bank, and to U.S. corporations operating globally by Column N.A., Member FDIC, and is subject to credit approval. The Ramp Visa Commercial Card is issued by Sutton Bank, Member FDIC. The Ramp Visa Business Card is issued by Lead Bank, Member FDIC. Each card is issued pursuant to a license from Visa USA Inc.
+Ramp Visa Business Cards are issued in Canada by Peoples Trust Company, pursuant to license by Visa* International. Visa Int./Peoples Trust Company, Licensed User. Card Balance not insured by the Canada Deposit Insurance Corporation. Ramp Business Corporation is registered as a Payment Service Provider with the Bank of Canada.
+Ramp cards are issued in the UK by Stripe Payments UK Limited, an electronic money institution authorized by the Financial Conduct Authority (firm reference number: 900461). Ramp cards are issued in the EEA by Stripe Technology Europe Limited, an electronic money institution authorized by the Central Bank of Ireland (firm reference number: C187865). Cards are issued under the Visa card scheme pursuant to a license from Visa Europe Limited.
+Visa is a registered trademark of Visa International Service Association. All other trademarks and service marks belong to their respective owners.
+*Ramp Business Corporation is a financial technology company and is not a bank. Bank deposit services provided by First Internet Bank of Indiana, Member FDIC.
+†Investment account with portfolios managed by Moment Advisors, LLC. Investing involves risk, including possible loss of principal. Asset allocation does not guarantee profit or protect against loss. Past performance does not guarantee future results. Additional information can be found
+here
+. Securities products offered by Apex Clearing Corporation, member FINRA, SIPC. The Investment Account is not insured by the FDIC, not a deposit product, and may lose value.
+Ramp Payments Corporation - NMLS 2371465
+Disclosures
+, Ramp Financing Corporation - NMLS 2431387
+Join the
+85,000
++ businesses
+simplifying their finances with Ramp.
+Email
+Get started for free
+Ramp Business Corporation
+28 West 23rd Street, Floor 2
+New York, NY 10010
+LinkedIn
+X
+Facebook
+Sign in

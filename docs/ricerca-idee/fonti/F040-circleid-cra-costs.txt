@@ -1,0 +1,275 @@
+URL: https://circleid.com/posts/eu-cyber-resilience-act-costs-and-economic-impact
+Scaricata: 2026-12-13 19:09 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+EU Cyber Resilience Act Costs and Economic Impact
+Welcome:
+Login
+|
+Sign Up
+|
+About CircleID
+Follow:
+|
+|
+Home
+Topics
+Access Providers
+Artificial Intelligence
+Blockchain
+Brand Protection
+Broadband
+Censorship
+Cloud Computing
+Cyberattack
+Cybercrime
+Cybersecurity
+Data Center
+DDoS Attack
+DNS
+DNS Security
+Domain Management
+Domain Names
+Email
+Enum
+Gaming
+ICANN
+Internet Governance
+Internet of Things
+Internet Protocol
+IPv4 Markets
+IPTV
+IPv6 Transition
+Law
+Malware
+Mobile Internet
+Multilinguism
+Net Neutrality
+Networks
+New TLDs
+P2P
+Policy & Regulation
+Privacy
+Regional Registries
+Registry Services
+Satellite Internet
+Spam
+Telecom
+Threat Intelligence
+UDRP
+VoIP
+VPN
+Web
+White Space
+Whois
+Wireless
+Display Options:
+List by Popularity
+Chart by Popularity
+Blogs
+Latest
+Recently Discussed
+Most Discussed
+Most Viewed
+News
+Latest
+Recently Discussed
+Most Discussed
+Most Viewed
+Community
+Recently Featured
+Most Featured
+Most Active
+Most Read
+Recent Members
+Top 100 Leaderboard
+Alphabetical View
+Random View
+Recent Comments
+Industry
+Latest Posts
+Most Viewed
+Leaderboard
+CircleID Members:
+CSC
+Brand Registry Group
+DigiCert
+DNIB.com
+Hello Registry
+i2Coalition
+Godaddy Registry
+Internet Commerce Association
+IPv4.Global
+Radix Registry
+Threat Intelligence Platform (TIP)
+Verisign
+WhoisXML API
+Home
+/
+Blogs
+EU Cyber Resilience Act Costs and Economic Impact
+By
+Anthony Rutkowski
+Principal, Netmagic Associates LLC
+September 24, 2026
+Views: 6,077
+Add Comment
+The EU Cyber Resilience Act is being
+publicly promoted
+by the European Commission “to make sure all digital products are safe from cyber threats.” Initial reporting obligations came into effect a few weeks ago. The remainder will apply from December next year. The
+vast mandatory obligations
+with severe non-compliance penalties apply to all producers and distributors of all the world’s “digital elements” including remote processes that may potentially enter the EU market. The economic impacts of the requirements are enormous—potentially in hundreds of billions of Euros.
+The endgame of the CRA is the imposition of an
+EU CRA Compliance Firewall
+around the Union’s geopolitical boundaries to prevent the delivery of digital elements that have not complied with the thousands of still evolving, ever expanding costly requirements. Aside from the blatant human rights abridgements, lack of transparency and ludicrous impossible assertions about the benefits of the CRA, the unlawful economic effects have only been lightly treated. That is beginning to change.
+The European Commission’s only treatment of CRA economic costs were superficially undertaken almost five years ago prior to availability of the original proposal. To sell the world’s most expansive cybersecurity regulatory regime in September 2022, the
+EC CRA Proposal
+asserted that the estimated global annual cost of cyber crime was EUR 5.5 trillion in 2021, that aggregated compliance costs would be about EUR 29 billion, and would “lead to a cost reduction” of EUR 180 to 290 in saved incident reduction costs. No details were provided, and the amounts appeared to be simply made up as vague assertions to advance the proposal.
+No other economic analysis appears to have been undertaken, and 2021 was before a considerable number of impacting technology, market evolution, and amendments to the CRA were made. Nor was any analysis or rationale given for singling out 38 “critical product” markets enumerated for extensive costly requirements—many of them utterly vague—other than the assertion that they were “high risk”. It is apparent, however, that most of these markets are those largely occupied by U.S. vendors.
+The fundamental economic norms of the European Union are primarily implemented at the highest level through the
+formative EU treaty provisions known as the TFEU
+regarding proportionality and competition. However, the only treatment of proportionality in the original CRA proposal consists of several vague assertions—plus one that is plainly false. Notably, the EC asserted that “the intervention considered would ensure that products with digital elements would be secured throughout their whole life cycle…” It is simply not possible to ensure digital products are secured because of their inherent complexities and degree of security that is constantly evolving is primarily dependent on the context and end user.
+Notwithstanding the enormous monies involved and the questionable efficacy of many of the requirements, the EC summarises its proportionality assertion with the hand-waiving remark that “any compliance costs for businesses would be outweighed by the benefits brought by a higher level of security of products with digital elements and ultimately an increase of trust of users in these products.”
+The EU treaty provisions on competition are extensive and prohibit “practices…that prevent, restrict, or distort competition within the internal market.” However, the potential significant adverse impacts on competition of the CRA practices were simply brushed away with meaningless comments that competition will be monitored and that “the impact on SMEs would depend on their presence in the market of these specific product categories.” A
+key EU legislator recently noted
+the potential exclusion of U.S. companies from the EU market if they “didn’t have a good track record in following EU rules.”
+It gets worse
+Over the past four years as the attempt to implement the CRA’s provisions have unfolded, no subsequent analysis or even attempts to meet the fundamental economic norms in the EU Treaty have occurred. This omission has ensued even as the scores of requirements in the enacted CRA regulations have grown to many thousands of requirements by serial references via the EC employing specification writers who toil away in obscure groups under
+CEN/CENELEC
+and
+ETSI
+. The 41 specifications now contain thousands of constantly recurrent testing, certification, and notification requirements that are imposed on every new digital product/remote process or significant iteration for its lifetime.
+There is no differentiation among the requirements that address the significant variances in available product provider resources required for compliance—thus significantly skewing competition and potentially putting SMEs out of business. The requirements come into effect in December 2027 - enforced through broad surveillance powers and enormous non-compliance penalties.
+The
+EC implementing instrument
+for this enormous undertaking requires the deliverables are “in conformity with the legal framework of the Union and its objectives and values” and “builds consensus among all interested parties” and “the utmost transparency”. Yet no proportionality cost-benefit analysis, consideration of resources of those required to comply, or effects on competition has occurred or enforced.
+Economic Effects of the CRA
+As the CRA’s implementation dates have grown closer, a number of quantitative analyses of the economic effects as well as costs of specific actions have emerged from diverse parties.
+In April 2023, the
+UK Parliament in a report on the CRA
+flagged multiple concerns—noting that “there is also a likely, and potentially costly, impact of the CRA for British businesses exporting digital products to the EU”.
+In July 2023, one of the world’s largest regulatory research firms, UK based Frontier Economics Ltd., published an extensive 46-page research report—
+Assessing the Economic Impact of EU Initiatives on Cybersecurity
+. Covering both the NIS2 and CRA, it treated costs, impacts on prices, trade implications, enforcement costs, and impacts on innovation and competition. Notably, the report also considered the negative economic effects on the EU resulting from inhibiting transfer of technology, innovation, competition from overseas supplier investment. Without having access to the full expanded array of thousands of additional requirements, the report was unable to develop an estimate of CRA compliance costs. However, NIS2 compliance costs were estimated at Euros 31 billion and a negative effect on European GDP of Euros 9 billion.
+In July 2025, the Computer & Communications Industry Association (CCIA),
+published a report from its research center
+that even in advance of the CRA specifications, the costs and revenue loss for American companies alone for new EU digital services regulation could approach 100 billion dollars annually.
+In January 2026, the Spanish company CRA Evidence published its exhaustive
+Framework for CRA Compliance Cost
+. The Framework was based on baseline CRA requirements rather than the full suite of 7,000 extended requirements yet to be finalised. Its summary notes that “CRA compliance costs range from € 20K (simple product, self-assessment) to over € 500K (complex product, third-party assessment)”. “An industrial firewall requiring a Notified Body will spend € 200,000—500,000 before you count ongoing obligations.” The CRA Evidence Framework provides a useful structure for analysing one-time and ongoing costs with breakdowns of the variations in different European countries. Even original CRA baseline self-assessment costs of simple IoT sensor was estimated at an initial cost up to EUR 80,000 and annual ongoing costs of up to EUR 90,000.
+Several years ago, the Czech company I46.S.R.O began analysing CRA compliance costs and providing implementation advisories. It now hosts the site CyberResilienceAct.EU to provide a
+CRA compliance cost calculator
+and blog. Its estimates, however, are not based on the thousands of extended harmonised standards. It estimates a default one-off cost of € 78,300 for a basic digital product and an ongoing per year cost of € 13,500 for maintaining compliance. A critical product class—which includes a large number of ordinary products—raises the amounts to € 147,900 and € 37,000, respectively.
+Conclusion
+The EC has a record for spending large sums of money
+for grand cybersecurity schemes that do not work
+. However, the CRA involves compelled spending of enormous sums of other people’s money. The only assured significant benefactors are the approved European certification authorities who get to charge for their services forever at the expense of all the world’s digital product manufacturers.
+The new third-party economic analyses—some of which are quite detailed—underscore the lack of a credible excuse for the EC and their contractors who have produced nearly 4,000 pages of extended CRA requirements, not also doing due diligence analysis of the cost-effectiveness and competitive effects of the deliverables they are authoring. Long-standing economic norms long established in fundamental European law, international treaty instruments and equivalents in other nations should not be ignored.
+By
+Anthony Rutkowski
+, Principal, Netmagic Associates LLC
+—
+The author is a leader in many international cybersecurity bodies developing global standards and legal norms over many years.
+Visit Page
+Filed Under
+Cybersecurity
+Policy & Regulation
+Comments
+COMMENT PREVIEW
+Notify me of follow-up comments
+We encourage you to post comments and engage in discussions that advance this post through relevant opinion, anecdotes, links and data. If you see a comment that you believe is irrelevant or inappropriate, you can report it using the link at the end of each comment. Views expressed in the comments do not represent those of CircleID. For more information on our comment policy, see
+Codes of Conduct.
+CircleID Newsletter
+The Weekly Wrap
+More and more professionals are choosing to publish critical posts on CircleID from all corners of the Internet industry. If you find it hard to keep up daily, consider subscribing to our weekly digest. We will provide you a convenient summary report once a week sent directly to your inbox. It's a quick and easy read.
+Related
+Who Is the Domain Trust Badge For? A Reaction from an Asia Pacific Practitioner
+Alban Kwan
+Dec 12, 2026 8:47 AM MST
+Views: 1,139
+Cryptographers Urge OpenAI and Anthropic to Restore AI Access for Cryptographic Research
+CircleID Reporter
+Dec 12, 2026 8:31 AM MST
+Views: 1,408
+Vibe-Coded Phishing Kits: The DNS Trail of BlackApex and SPY
+WhoisXML API
+Dec 11, 2026 11:39 AM MST
+Views: 3,978
+Cloudflare to Withdraw 1.1.1.1 DNS Resolver From Belgium Over Court-Ordered Blocking
+CircleID Reporter
+Dec 10, 2026 8:37 AM MST
+Views: 2,169
+AI Agents Can Already Buy Domains, but Who Sets the Rules?
+Helen He
+Dec 09, 2026 8:33 AM MST
+Views: 2,242
+AI, Cryptography and the Future of Internet Security
+Simone Catania
+Dec 07, 2026 5:10 PM MST
+Views: 2,135
+An Expired DMARC Reporting Domain Exposed the Security Telemetry of 80 Organizations
+Alex Shakhov
+Dec 07, 2026 9:35 AM MST
+Views: 1,703
+What the NSA’s New Cryptographic Advisory Means for Internet Security
+Steven Bellovin
+Dec 06, 2026 6:06 AM MST
+Views: 2,085
+Anthropic and OpenAI Report Cryptographic Weaknesses Found During AI Model Testing
+CircleID Reporter
+Dec 05, 2026 3:22 PM MST
+Views: 3,094
+FBI Calls for Faster Cyber Defenses as AI Accelerates Attacks
+CircleID Reporter
+Dec 05, 2026 9:29 AM MST
+Views: 3,240
+More
+Topics
+IPv4 Markets
+Sponsored by
+IPv4.Global
+DNS
+Sponsored by
+DNIB.com
+New TLDs
+Sponsored by
+Radix
+DNS Security
+Sponsored by
+WhoisXML API
+Domain Names
+Sponsored by
+Verisign
+Cybersecurity
+Sponsored by
+Verisign
+Brand Protection
+Sponsored by
+CSC
+View All Topics
+A World-Renowned Source for Internet Developments. Serving Since 2002.
+FOLLOW
+CIRCLEID:
+About
+|
+Contact Us
+SECTIONS:
+Home
+|
+Topics
+|
+Featured Blogs
+|
+News Briefs
+|
+Industry Updates
+|
+Community
+TERMS OF USE:
+Codes of Conduct
+|
+Privacy Policy
+|
+Terms of Use
+Copyright © 2002-2026 CircleID. All rights reserved unless where otherwise noted.
+Local Time: Sunday, December 13, 2026 12:09 PM MST – Page Load: 0.1577 Sec.

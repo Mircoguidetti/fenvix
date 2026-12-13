@@ -1,0 +1,257 @@
+URL: https://siliconangle.com/?p=720311
+Scaricata: 2026-12-13 19:09 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Majestic Labs launches with $100M to build memory-dense AI servers - SiliconANGLE
+Skip to content
+[the voice of enterprise and emerging tech]
+OUR NETWORK
+search
+Search SiliconANGLE
+search
+Submit search
+THE SILICONANGLE 120
+Market Data Provided by
+Search SiliconANGLE
+search
+Submit search
+Home
+TechForward
+Cloud
+Cloud Native
+AI
+Security
+Infra
+Blockchain
+Big Data
+Emerging Tech
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+More
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+Sign In
+THE SILICONANGLE 120
+Market Data Provided by
+SHARE
+UPDATED 16:04 EST / NOVEMBER 10 2025
+AI
+Majestic Labs launches with $100M to build memory-dense AI servers
+by
+Maria Deutscher
+Artificial intelligence infrastructure startup Majestic Labs Inc.
+launched
+today with $100 million in initial funding.
+The company raised the bulk of the capital, $71 million, through a Series A round led by Bow Wave Capital. Lux Capital led Majestic Labs’ earlier seed investment. The hardware maker is also backed by SBI, Upfront, Grove Ventures, Hetz Ventures, QP Ventures, Aidenlair Global and TAL Ventures.
+Majestic Labs is led by chip engineering executives Ofer Schacham, Masumi Reynders and Sha Rabii. Schacham, the company’s chief executive, earlier led the Google LLC team that develops chips for the search giant’s consumer devices. Reynders and Rabii also held senior roles in the Alphabet Inc. unit’s semiconductor group.
+Large language models generate a significant volume of temporary data while processing prompts. As a result, they have to be deployed on servers with a large memory pool that can accommodate their data. Moreover, LLMs require the ability to move data between a server’s memory pool and graphics cards at high speed.
+Increasing an AI cluster’s memory capacity often requires companies to add servers, which in turn necessitates deploying more supporting equipment such as cooling systems. That significantly increases hardware costs. Majestic Labs is tackling the challenge with a server that it says will include as much memory as 10 racks. A server requires a small fraction of the cooling equipment as a rack, which decreases procurement costs and power usage.
+Majestic Labs says that its system contains a “custom accelerator” chip and a likewise internally developed memory interface module. The server can be equipped with up to 128 terabytes of RAM. Majestic Labs didn’t specify what variety of RAM its system contains but described the technology as “extremely fast, power-efficient, high-bandwidth memory,” which hints it might be using HBM memory. HBM is a particularly high-performance type of RAM that is ubiquitous in AI clusters.
+A standard RAM chip comprises a single layer of memory cells. An HBM module, in turn, contains upwards of a dozen memory cell layers that are stacked atop one another. The layers are linked together by millions of microscopic, copper-filled electric wires called through-silicon vias.
+Increasing the amount of memory in an AI cluster’s servers can boost LLM performance. However, the size of the performance gain varies based on the inference task that the model performs. The computations an LLM carries between the moment a user enters a prompt and the first output token are more influenced by graphics card performance than memory speed. In contrast, the calculations that are used to generate subsequent output tokens can be
+significantly accelerated
+by adding more memory to an AI cluster.
+Majestic Labs’ server can not only run inference workloads but also train new LLMs. “Our systems support vastly more users per server and shorten training time, lifting AI workloads to new heights both on-premises and in the cloud,” Rabii said.
+CNBC
+reported
+that Majestic Labs plans to sell its hardware to hyperscale data center operators, financial institutions and pharmaceutical companies. The startup plans to ship its first servers in 2027. In the meantime, it will work to grow its engineering team, enhance the software stack that ships with its server and raise additional funding.
+Photo:
+Unsplash
+A message from John Furrier, co-founder of SiliconANGLE:
+Support our mission to keep content open and free by engaging with theCUBE community.
+Join theCUBE’s Alumni Trust Network
+, where technology leaders connect, share intelligence and create opportunities.
+15M+ viewers of theCUBE videos
+, powering conversations across AI, cloud, cybersecurity and more
+11.4k+ theCUBE alumni
+— Connect with more than 11,400 tech and business leaders shaping the future through a unique trusted-based network
+Are you an AWS customer?
+Support SiliconANGLE financially by buying your AWS services from our
+Marketplace portal page and links:
+https://siliconangle.com/aws-marketplace/
+About SiliconANGLE Media
+SiliconANGLE Media is a recognized leader in digital media innovation, uniting breakthrough technology, strategic insights and real-time audience engagement. As the parent company of
+SiliconANGLE
+,
+theCUBE Network
+,
+theCUBE Research
+,
+CUBE365
+,
+theCUBE AI
+and theCUBE SuperStudios — with flagship locations in Silicon Valley and the New York Stock Exchange — SiliconANGLE Media operates at the intersection of media, technology and AI.
+Founded by tech visionaries John Furrier and Dave Vellante, SiliconANGLE Media has built a dynamic ecosystem of industry-leading digital media brands that reach 15+ million elite tech professionals. Our new proprietary theCUBE AI Video Cloud is breaking ground in audience interaction, leveraging theCUBEai.com neural network to help technology companies make data-driven decisions and stay at the forefront of industry conversations.
+LATEST STORIES
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+LATEST STORIES
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+EMERGING TECH
+- BY
+DAVE VELLANTE
+.
+21 HOURS AGO
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+AI
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+AI
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+INFRA
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+AI
+- BY
+SAM WESTON
+.
+2 DAYS AGO
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+CLOUD
+- BY
+VICTORIA GAYTON
+.
+2 DAYS AGO
+CUBE EVENT COVERAGE
+help_outline
+LATEST FROM THECUBE
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+Oracle wants the database, not the model, to be the trust layer for agentic AI
+What to expect during the GSA Awards Celebration: Join theCUBE Dec. 15 for post-event coverage
+As telecom connectivity becomes a commodity, GPU rentals offer a new revenue stream
+DIVE INTO DAVE VELLANTE’S BREAKING ANALYSIS SERIES
+help_outline
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+AWS and the economics of expertise
+Predictions 2027 and beyond: Amazon's Werner Vogels on the human advantage in AI
+Sovereign AI: Where control becomes an architectural requirement
+Sovereign or not? The 2026 Hyperscaler Buyer’s Guide
+Sign Up for Our Weekly Newsletter
+SUBSCRIBE
+UPCOMING CUBE EVENTS
+SEE MORE
+RECENT CUBE EVENTS
+AWS re:Invent 2026
+SC26
+Dell at SC26
+KubeCon + CloudNativeCon NA 2026
+Oracle AI World 2026
+PRIVACY POLICY
+TERMS
+ABOUT US
+CONTACT US
+BRAND GUIDELINES
+Send us a News tip
+Join our community
+theCUBE
+theCUBE Research
+© 2026 SiliconANGLE Media Inc. All rights reserved.
+×
+Send us a news tip
+Send us a News Tip
+Name
+This field is for validation purposes and should be left unchanged.
+Name
+*
+First
+Last
+Type of Pitch
+*
+Consumer or Enterprise?
+Enterprise
+Startup News
+Emerging Technology
+Email
+*
+What's your story?
+*
+File
+Max. file size: 244 MB.
+CAPTCHA
+×
+Sign in
+SIGN IN
+...
+Remember me
+LOGIN
+Forgot Password?
+×
+Bio
+Ethics statement
+×
+Extract the signal from the noise
+Get SiliconANGLE updates and analysis.
+×
+Contact us
+Inquire about guest posts
+All other inquiries
+×
+Partner with us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+×
+Contact us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+×
+Guest inquiry
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+We use cookies for analytics and measurement. You can accept or reject tracking cookies. See our
+Privacy Policy
+.
+Accept
+Reject

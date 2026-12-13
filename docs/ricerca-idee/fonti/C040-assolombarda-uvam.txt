@@ -1,0 +1,610 @@
+URL: https://www.assolombarda.it/servizi/energia/documenti/presentazione-roberto-colicchio-servizi-di-flessibilita-per-consumatori-e-produttori-oggi-e-domani-uvam-e-mobilita-elettrica
+Scaricata: 2026-12-13 19:10 UTC
+HTTP: 200 application/pdf 
+---
+                                                PROGETTI UVAM - “VIRTUAL POWER PLANTS”
+“Servizi di flessibilità per consumatori e produttori. Oggi e domani: Uvam e mobilità elettrica”
+                                                          Fondo di investimento con focus tecnologico,
+                                                              infrastrutturale e mobilità elettrica
+
+
+
+
+                                                                                                                                 DIGITAL UTILITY
+
+
+
+STRUTTURA DEL
+GRUPPO
+
+                Installazione e gestione di infrastrutture di ricarica di                      Trading energia avanzato e sviluppo progetti di
+                                       proprietà                                                            demand / response
+
+
+
+
+                                                   Finanziamento di lungo termine per
+                                                 sviluppo infrastruttura mobilità elettrica
+ENERGIA - POSIZIONAMENTO DI MERCATO
+
+
+                                                               LA CATENA DEL VALORE DEL MERCATO DELL’ENERGIA ELETTRICA
+
+
+                                     UPSTREAM                                         MIDSTREAM                                  DOWNSTREAM
+
+
+                              Impianti                  Distributori              Trasmissione Nazionale                              Distributori locali
+      CENTRALI ELETTRICHE
+
+
+
+
+                                                                                                                                                                CLIENTI FINALI
+                              Operatori Integrati                             Mercato Elettrico                       Operatori Integrati
+
+
+                             Produttori                                                              Grossisti /                                     Reseller
+                                                                                                                              Venditori
+                            indipendenti                                                             Trader
+
+
+
+
+                                                                                                              Flusso fisico energia
+                                                      ACQUISTO ENERGIA DA
+                                                    PRODUTTORI INDIPENDENTI
+                                                                                                            Flussi commerciali / partite
+                                              PROGETTI DI DEMAND RESPONSE                                           economiche
+                                                         (UVAM)
+
+                                                                                                               Flussi informativi
+    ATTIVITÀ DI DEMAND / REPONSE (UVAM)
+
+    4energia è uno dei principali operatori in Italia per lo sviluppo di progetti di demand response a favore di produttori indipendenti e grandi consumatori
+    industriali attraverso l’utilizzo di tecnologie proprietarie per la partecipazione al mercato altamente remunerativo della flessibilità gestito da Terna (progetti
+    UVAM ex del. 300/2017)
+
+
+                                                                              TEAM DEDICATO UVAM
+
+                                                                                                                    PORTALE CLIENTI
+                                                                                                                    • Dati misura
+                                                                                                                    • Invio programmi
+                                                                        CENTRAL                                     • Verifica comandi
+                                                                       DATABASE                                     • Fatture
+
+
+
+
+                                                                       CONCENTRATORE
+                                                                       • Acquisisce misure dalla centrale
+                                                                       • Invia misure a Terna e database
+                                                                       • Trasmette comandi da ottimizzatore ad
+                    SOFTWARE:                                            attuatore e da Terna a centrale
+                    • Dispacciamento ottimale
+                    • Algoritmi e strategie di trading
+
+
+                                                                                                PRODUTTORE /
+                                                                                                CONSUMATORE
+
+                                                                     ATTUATORI
+
+
+4
+PARTECIPAZIONE MSD – CRITERI DI PARTECIPAZIONE
+
+ Per poter partecipare con successo ai mercati dei servizi di dispacciamento un impianto di produzione deve:
+
+       1.    Aggregarsi all’unità di 4energia in qualità di Balance Service Provider (BSP) nei confronti di Terna;
+
+       2.    A seconda dei propri vincoli di produzione e flessibilità comunicare a 4energia:
+              a.    Un proprio programma di produzione standard (‘‘baseline’’)
+              b.    La propria flessibilità ad aumentare o diminuire la produzione di energia (espressa in MWh) in un arco temporale di 15 minuti dall’eventuale
+                    richiesta di Terna e per un periodo di almeno 3 ore consecutive
+
+       3.    In base alla flessibilità comunicata, rispettare gli ordini di dispacciamento di Terna:
+              a.    L’aumento o diminuzione di produzione avverrà in modo automatico attraverso le infrastrutture hardware che 4energia installerà presso la
+                    centrale e collegate in tempo reale al software di gestione
+              b.    Il non rispetto degli ordini di dispacciamento di Terna comporta penali economiche
+              c.    Il produttore rimarrà in totale controllo della propria centrale e potrà imporre in ogni caso programmi diversi rispetto a quelli eseguito in
+                    automatico dagli attuatori
+
+
+
+                             La partecipazione ai progetti UVAM è volontaria.          La partecipazione ai progetti UVAM è remunerativa.
+
+                           Il produttore può quindi scegliere liberamente quando       L’energia immessa in rete o trattenuta sul mercato del
+                               fornire flessibilità a salire e/o a scendere e per la       MSD è energia ‘‘pregiata’’ e ha un valore molto
+                                         quantità di energia desiderata.                        superiore a quello presente su MGP
+PARTECIPAZIONE MSD – COME FUNZIONA
+
+
+                      4energia e il produttore definiscono congiuntamente, per ogni centrale analizzata:
+  FASE PRELIMINARE
+                             •   Le opzioni di flessibilità differenziato per assetti di produzione (ad es. estate / inverno) in base a vincoli tecnici, carico termico,
+                                 consumo sottostante, incentivi etc etc
+      ANALISI DI             •   I parametri economici minimi (in €/MWh) per attivare risorse di flessibilità a salire o a scendere (costo variabile combustibile,
+     FATTIBILITÀ                 minimi di standby, etc etc)
+
+
+       FASE 1         •   Le centrali compatibili con il progetto UVAM sono inserite da 4energia all’interno della propria unità di aggregazione in qualità di Balance
+                          Service Provider (BSP)
+  INSERIMENTO UP +    •   Ad una data concordata Terna effettua un test per verificare la potenziale flessibilità dichiarata
+         TEST
+
+
+                      •   4energia, rispettando i vincoli definiti, ed utilizzando i propri algoritmi proprietari che tengono in considerazioni le aspettative di prezzo e
+        FASE 2            le necessità di Terna, propone una programmazione ottimale
+                      •   Il produttore/consumatore comunica a 4energia su base settimanale (con possibilità di modificare fino a un giorno prima) il proprio
+     DEFINIZIONE
+                          programma di produzione orario standard (baseline) e la flessibilità a salire e/o a scendere
+    FLESSIBILITA’ E
+     PROGRAMMI        •   Rispettando quanto comunicato dal produttore/consumatore, 4energia opera sul mercato MSD con l’obiettivo di massimizzare il ritorno
+                          economico, sulla base dei propri algoritmi di trading proprietari
+
+        FASE 3
+                      •   In caso di ricezione di ordine di dispacciamento, il sistema combinato di hardware (attuatore) e software di 4energia eseguirà quanto
+                          richiesto da Terna
+      ORDINE
+  DISPACCIAMENTO      •   Il produttore/consumatore, pur in presenza di un ordine di dispacciamento, potrà sempre modificare l’assetto di produzione/consumo a
+       TERNA              suo discrezione mantenendo il totale controllo della centrale.
+PARTECIPAZIONE MSD – LE OPZIONI CONTRATTUALI
+
+       ASTE DI CAPACITA’            Fino a 30.000 €/MW/ANNO
+
+  MODULAZIONE IN TEMPO REALE            Fino a 400 €/MWh
+
+
+
+                               •   Modulazione in aumento produzione / diminuzione carico per un periodo di massimo 3 ore rispetto alle baseline dichiarata e
+            SUPERAMENTO
+                                   rispettata delle 2 ore precedenti
+                 TEST
+             ABILITAZIONE      •   Fascia oraria del test predefinita e concordata con Terna
+              CON TERNA        •   Per aste di capacità controllo ex-post da parte di Terna della possibilità teorica di modulazione della potenza aggiudicata in
+                                   asta (se ad es. asta 1 MW, ci deve essere stata almeno 1 MW di capacità a salire per il 70% di ore del periodo di asta)
+
+                                    a carico di 4energia
+             PENALI PER
+             MANCATA
+                                    condivise
+            MODULAZIONE
+             IMPIANTO
+                                   a carico produttore
+
+            CONDIVISIONE
+            MARGINALITA’            % tra 4energia e cliente
+             PROGETTO
+              (FISSO +
+             VARIABILE)
+                                   €/MW ed €/MWh predefiniti a favore del cliente
+PARTECIPAZIONE MSD – ESEMPIO
+
+
+                                   + PRODUTTORE
+                                                                                                                           PRODUTTORE / CONSUMATORE
+                                   / CONSUMATORE
+
+                 •    Dati tecnici                                •   Analisi prezzi MGP e          Interlocuzione e
+                 •    Prezzo combustibile                             MSD                             suggerimenti              •     Programma di
+                 •    Vincoli di                                                                        4energia                      produzione baseline
+                                                                  •   Algoritmi di trading
+                      produzione                                  •   Previsioni su                                             •     Comunicazione
+                 •    Minimi di                                       fabbisogno rete                                                 flessibilità a salire e
+                      avviamento                                  •   Strategie di bidding                                            scendere
+                 •    Incentivi
+                 •    Etc. etc
+
+
+
+            (esempio giorno invernale)                                                                                                               (esempio giorno estivo)
+
+     6                                                                                       6
+                                           flessibilità                                                                               flessibilità
+
+     4                                                                                       4
+
+
+
+
+                                                                                             (MW)
+     (MW)
+
+
+
+
+     2                                                                                       2
+
+
+     0                                                                                       0
+            1     3     5      7     9   11 (ora)
+                                              13 15 17 19 21 23                                      1    3    5       7    9       11(ora)
+                                                                                                                                         13 15 17 19 21 23
+IL «VPP» DI 4 ENERGIA – VANTAGGI PER CHI PARTECIPA
+
+  Gli investimenti effettuati da 4energia nelle infrastrutture di telecomunicazione con Terna, negli apparati di telecontrollo degli impianti di produzione e nei nuovi sistemi di ottimizzazione e di
+  bidding sui mercati, consentiranno ai produttori selezionati di valorizzare al meglio flessibilità dei loro impianto mediante i più remunerativi prezzi dell’energia offerti dal Mercato MSD, in caso
+  di chiamata da parte del gestore di rete.
+
+                          VANTAGGI                                                        DESCRIZIONE
+
+                   A      NESSUN COSTO A CARICO DEL                                       Nella fase pilota, gli impianti di produzione le cui caratteristiche di flessibilità saranno ritenute
+                          PRODUTTORE                                                      idonee alla partecipazione al progetto non sosterranno i costi di installazione dell’apparato di
+                                                                                          telecontrollo da remoto dell’impianto (RTU*), che saranno interamente a carico di 4energia.
+                   B      VALUTAZIONE AD HOC DELLE RISORSE DI                             Per ciascun impianto verrà effettuata una valutazione ad hoc per individuare il livello di
+                          FLESSIBILITA’                                                   flessibilità ottimale, in modo da massimizzare i profitti e minimizzare l’impatto sull’eventuale
+                                                                                          processo produttivo cui l’impianto stesso può essere asservito.
+
+                   C      ACCESSO AI MARGINI AGGIUNTIVI DEL                               La partecipazione al network VPP di 4energia consentirà al produttore di valorizzare la
+                          MERCATO MSD, IN CASO DI CHIAMATE DA                             flessibilità del proprio impianto accedendo ai prezzi del mercato MSD, più interessanti di quelli
+                          PARTE DI TERNA                                                  Zonali del mercato del giorno prima MGP.
+
+                   D      OTTIMIZZAZIONE DELLA PRODUZIONE                                 La possibilità di telecontrollare l’impianto da remoto potrà consentire anche una strategia di
+                          ANCHE SUI MERCATI DELL’ENERGIA                                  ottimizzazione «attiva» dello stesso anche sui mercati dell’energia, tenendo in considerazione
+                                                                                          nel modello di funzionamento ottimale, la flessibilità consentita dall’eventuale processo
+                                                                                          produttivo cui l’impianto può essere asservito.
+                   E      RIDUZIONE DEI COSTI DI SBILANCIAMENTO                           La possibilità di inseguire in maniera automatica e continua un eventuale target di Potenza
+                                                                                          predeterminato minimizza automaticamente gli eventuali oneri di sbilanciamento derivanti da
+                                                                                          una gestione «passiva» dell’impianto.
+
+                   F      REPORTISTICA E ALLARMI IN TEMPO REALE                           L’apparato di telecontrollo consente il monitoraggio in tempo reale dello stato di
+                          SULLO STATO DELL’IMPIANTO                                       funzionamento dell’impianto, azzerando il tempo intercorrente tra la rilevazione di un
+                                                                                          problema sull’impianto e la sua risoluzione e minimizzando, pertanto, le perdite per la mancata
+                                                                                          produzione.
+                   * l’apparto RTU è indispensabile per a fornitura delle misure di produzione richieste da Terna ogni 4 secondi e alla modulazione della Potenza dell’impianto per raggiungere il livello target richiesto
+                   in caso di accettazione delle offerte presentate dall’aggregatore (4energia) sull’MSD (entro 15 minuti dalla ricezione dell’ordine di dispacciamento e per un minimo di 3 ore consecutive).
+             Tipologia impianto: Cogeneratore al servizio di un TLR
+CASE STUDY
+             Ubicazione: Borgaro Torinese (TO)
+UVAM
+             Flessibilità: 3 MW
+TEST DI ABILITAZIONE CON TERNA
+
+ Giorno del test concordato con il cliente e con Terna: 18 aprile 2019
+ Periodo di disponibilità del cliente (3 ore): 14:00 → 17:00
+ Periodo del test (2 ore): 14:00 → 16:00
+ Potenza del test = Flessibilità a salire = 3 MW → accensione del cogeneratore fino a full load
+
+                                                                               Andamento potenze durante il test
+                 3,5
+
+                 3,0
+
+                 2,5
+                                                                                                                                                                                              Misura UVAM
+  Potenza [MW]
+
+
+
+
+                 2,0
+                                                                                                                                                                                              Baseline Terna
+                 1,5
+                                                                                                                                                                                              Target
+                 1,0                                                                                                                                                                          Target min
+                 0,5                                                                                                                                                                          Target max
+
+                  0,0
+                     12:00   12:15   12:30   12:45     13:00     13:15        13:30   13:45    14:00     14:15     14:30      14:45      15:00     15:15     15:30      15:45   16:00
+                 -0,5
+                                                                                      Rampa: Accensione del cogeneratore       Verifica della modulazione         Derampa: Fine modulazione
+
+
+                                         2 ore precedenti: Cogeneratore OFF                                                Test di abilitazione UVAM: Cogeneratore ON
+                                                                                                             Misura UVAM [MW]
+
+
+
+
+                                                                                     -0,50
+                                                                                                 0,00
+                                                                                                            0,50
+                                                                                                                     1,00
+                                                                                                                              1,50
+                                                                                                                                      2,00
+                                                                                                                                             2,50
+                                                                                                                                                    3,00
+                                                                                                                                                            3,50
+                                                                               1/8/20 0.00
+                                                                              1/8/20 20.15
+                                                                              2/8/20 16.30
+                                                                              3/8/20 12.45
+                                                                               4/8/20 9.00
+                                                                               5/8/20 5.15
+                                                                               6/8/20 1.30
+                                                                              6/8/20 21.45
+                                                                              7/8/20 18.00
+                                                                              8/8/20 14.15
+                                                                              9/8/20 10.30
+                                                                              10/8/20 6.45
+                                                                              11/8/20 3.00
+                                                                             11/8/20 23.15
+                                                                             12/8/20 19.30
+           Misura UVAM [MW]                                                  13/8/20 15.45
+                                                                             14/8/20 12.00
+                                                                              15/8/20 8.15
+
+
+
+
+         -0,50
+          0,00
+          0,50
+          1,00
+          1,50
+          2,00
+          2,50
+          3,00
+          3,50
+                                                                              16/8/20 4.30
+ 7/8/20 0.00                                                                  17/8/20 0.45
+ 7/8/20 1.00                                                                 17/8/20 21.00
+ 7/8/20 2.00                                                                 18/8/20 17.15
+                                                                             19/8/20 13.30
+                                                                                                                                                                                                                                                                                                                                                                                                                                               Estate
+
+
+
+
+ 7/8/20 3.00
+                                                                              20/8/20 9.45
+                                                                                                                                                                   ESTATE - Dettaglio mensile: Agosto
+ 7/8/20 4.00                                                                  21/8/20 6.00
+ 7/8/20 5.00                                                                  22/8/20 2.15
+ 7/8/20 6.00                                                                 22/8/20 22.30
+                                                                                                                                                                                                                                                                  Nessuna azione correttiva
+
+
+
+
+                                                                             23/8/20 18.45
+                                                                                                                                                                                                                                                                                                                                                                              Fabbisogno termico assente
+
+
+
+
+ 7/8/20 7.00                                                                 24/8/20 15.00
+ 7/8/20 8.00                                                                 25/8/20 11.15
+                                                                                                                                                                                                                                                                                                                                                                                                                 Periodo: maggio – settembre
+
+
+                                                                                                                                                                                                                                                                                                                              Cogeneratore OFF (accensioni rare)
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                          SERVIZIO A REGIME
+
+
+
+
+                                                                              26/8/20 7.30
+                                                                                                                                                                                                                Flessibilità di 3 MW sempre garantita
+
+
+
+
+ 7/8/20 9.00
+                                                                              27/8/20 3.45
+7/8/20 10.00
+                                                                              28/8/20 0.00
+7/8/20 11.00                                                                 28/8/20 20.15
+7/8/20 12.00                                                                 29/8/20 16.30
+7/8/20 13.00                                                                 30/8/20 12.45
+                                                                              31/8/20 9.00
+7/8/20 14.00
+7/8/20 15.00
+7/8/20 16.00
+7/8/20 17.00
+
+                              ESTATE - Dettaglio giornaliero: 7 Agosto
+7/8/20 18.00
+7/8/20 19.00
+7/8/20 20.00
+7/8/20 21.00
+7/8/20 22.00
+7/8/20 23.00
+
+
+
+
+           Misura UVAM [MW]
+               -0,50
+                0,00
+                0,50
+                1,50
+                2,00
+                2,50
+                3,00
+                3,50
+
+
+
+
+                1,00
+
+
+
+
+ 12/11/20 0.00
+ 12/11/20 1.00
+ 12/11/20 2.00
+ 12/11/20 3.00
+ 12/11/20 4.00
+ 12/11/20 5.00
+ 12/11/20 6.00
+ 12/11/20 7.00                                                                                                Misura UVAM [MW]
+ 12/11/20 8.00
+                                                                                             -0,50
+                                                                                                     0,00
+                                                                                                                       1,00
+                                                                                                                               1,50
+                                                                                                                                      2,00
+                                                                                                                                             2,50
+                                                                                                                                                    3,00
+                                                                                                                                                           3,50
+
+
+
+
+                                                                                                              0,50
+
+
+
+
+ 12/11/20 9.00
+                                                                               1/11/20 0.00
+12/11/20 10.00                                                                1/11/20 19.00
+12/11/20 11.00                                                                2/11/20 14.00
+12/11/20 12.00                                                                 3/11/20 9.00
+                                                                               4/11/20 4.00
+12/11/20 13.00                                                                4/11/20 23.00
+12/11/20 14.00                                                                5/11/20 18.00
+12/11/20 15.00                                                                6/11/20 13.00
+                                                                               7/11/20 8.00
+12/11/20 16.00
+                                                                               8/11/20 3.00
+12/11/20 17.00                                                                8/11/20 22.00
+12/11/20 18.00                                                                9/11/20 17.00
+                              INVERNO - Dettaglio giornaliero: 12 Novembre
+
+
+
+
+                                                                             10/11/20 12.00
+12/11/20 19.00
+                                                                              11/11/20 7.00
+12/11/20 20.00                                                                12/11/20 2.00
+                                                                                                                                                                                                                                                                                                                                                                                                                                               Inverno
+
+
+
+
+12/11/20 21.00                                                               12/11/20 21.00
+12/11/20 22.00                                                               13/11/20 16.00
+                                                                             14/11/20 11.00
+12/11/20 23.00                                                                15/11/20 6.00
+                                                                                                                                                                                                                                                                                                                                                                                                                Periodo: ottobre – aprile
+
+
+
+
+                                                                              16/11/20 1.00
+                                                                                                                                                                                                                                                                                                                                                                                Fabbisogno termico vincolante
+
+
+
+
+                                                                             16/11/20 20.00
+                                                                             17/11/20 15.00
+                                                                             18/11/20 10.00
+                                                                              19/11/20 5.00
+                                                                                                                                                                                                                  Flessibilità di 3 MW «quasi» sempre garantita
+
+
+
+
+                                                                              20/11/20 0.00
+                                                                                                                                                                                                                                                                                                                                Cogeneratore ON mediamente per 10÷12 ore/gg
+
+
+
+
+                                                                             20/11/20 19.00
+                                                                                                                                                                        INVERNO - Dettaglio mensile: Novembre
+
+
+
+
+                                                                             21/11/20 14.00
+                                                                              22/11/20 9.00
+                                                                                                                                                                                                                                                                   Stoccaggio termico, caldaie di backup e riprogrammazione
+
+
+
+
+                                                                              23/11/20 4.00
+                                                                             23/11/20 23.00
+                                                                             24/11/20 18.00
+                                                                             25/11/20 13.00
+                                                                                                                                                                                                                                                                                                                                                                                                                                                         Flessibilità: Potenza contrattualizzata: 3 MW
+
+
+
+
+                                                                              26/11/20 8.00
+                                                                              27/11/20 3.00
+                                                                                                                                                                                                                                                                                                                                                                                                                                                         Orario di prestazione del servizio: 14:00 – 18:00
+
+
+
+
+                                                                             27/11/20 22.00
+                                                                             28/11/20 17.00
+                                                                                                                                                                                                                                                                                                                                                                                                                                                         Giorni di prestazione del servizio: lunedì - venerdì
+
+
+
+
+                                                                             29/11/20 12.00
+                                                                              30/11/20 7.00
+CONDIZIONI DI PARTECIPAZIONE DEL CLIENTE
+
+                                  Ripartizione dei profitti sulla remunerazione fissa [€/MW/anno] e variabile [€/MWh]:
+       CONDIVISIONE
+       MARGINALITÀ
+                                  •   Quota di competenza di 4Energia: xx%
+                                  •   Quota di competenza del cliente: xx%
+                                  • Il cliente riceve la UPM (Unità Periferica di Monitoraggio) in comodato d’uso gratuito
+      VANTAGGI PER IL
+         CLIENTE
+                                  • Nessun costo sostenuto dal cliente per l’abilitazione dell’impianto al progetto UVAM
+                                  • Aumento consapevolezza delle potenzialità del proprio impianto
+
+       PENALI PER                 • In caso di mancata o parziale modulazione la penale è a carico del cliente o 4energia a
+       MANCATA                      seconda degli accordi contrattuali
+      MODULAZIONE                 • Il cliente ha sempre la possibilità di dichiarare un’indisponibilità dell’impianto a livello
+                                    giornaliero → azzeramento della remunerazione fissa giornaliera e della penale
+                                                                             Ipotesi di prezzo di aggiudicazione su asta capacità
+                        Ricavo annuo cliente
+                         Fisso                    X k€    3 MW * 28.000 €/MW/anno * xx%
+
+                      Variabile                   X k€    3 MW * 1 h * 12 modulazioni/anno * 100 €/MWh * xx%
+
+                        Totale                    X k€                                                  Ipotesi di offerta su MSD
+
+
+                                                                              Ipotesi di durata di modulazione e di modulazioni all’anno
+L’OPPORTUNITA’: UVAM E MOBILITA’ ELETTRICA
+
+ 4energia è parte integrante e motore principale del disegno strategico di ‘‘Digital Utility’’ elaborato dal gruppo Be Power. Il cliente finale è
+ protagonista: con un impianto di produzione di energia a servizio del ciclo industriale e con le batterie del parco auto aziendale può offrire
+ flessibilità al sistema ed esserne remunerato vantaggiosamente.
+
+
+
+
+                                                                                                                                                      USERS – CUSTOMERS
+
+
+
+
+                                                                                                                                                                                    V2G
+                                  ENERGY TRADING                                                           INFRASTRUCTURE
+
+
+
+
+                                                                                                                               V2G
+                 VPP
+
+
+
+
+                                                                                                                                                             EV CARS
+
+                             La “Digital Utility” utilizza i flussi informativi derivanti dalle varie attività di business per creare ed offrire servizi ad alto valore aggiunto”
+
+
+                                              Fase 1                                                                             Fase 2
+Per contattarci e per richieste
+Edoardo.deleo@bepower.com
+

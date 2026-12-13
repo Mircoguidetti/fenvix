@@ -1,0 +1,162 @@
+URL: https://tech.eu/2026/07/07/gyre-energy-raises-13m-to-cut-industrial-cooling-costs-with-ai-and-thermal-storage/
+Scaricata: 2026-12-13 19:09 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Gyre Energy raises $1.3M to cut industrial cooling costs with AI and thermal storage - Tech.eu
+News
+News
+Videos
+Insights: Premium articles
+Subscribe to Newsletters
+Topics
+Fintech
+Healthtech
+SaaS
+Deeptech
+Mobility
+Sustainability
+Artificial Intelligence
+Insights
+Tech.eu Insights
+Premium articles
+Reports
+Podcasts
+Funding Explorer
+NOTIFICATIONS
+Sign in to your account, or Sign up to stay up to date with the hottest European tech startup news.
+Sign in
+Sign up
+Search on Tech.eu...
+News
+News
+Videos
+Insights: Premium articles
+Funding Explorer
+Subscribe to Newsletters
+Topics
+Fintech
+Healthtech
+SaaS
+Deeptech
+Mobility
+Sustainability
+Artificial Intelligence
+Tech.eu
+About
+Authors
+Contribute
+Contact
+Pitch Your Startup
+Advertise
+Sign in to your account, or Sign up to stay up to date with the hottest European tech startup news.
+Sign in
+Sign up
+FUNDING
+EXPLORER
+Tech.eu Funding Explorer is a free and open platform built to help founders, investors, operators, researchers and ecosystem builders explore European tech funding data more easily.
+Tech.eu Insights creates insight and guides strategies with its comprehensive content and reports.
+Tech.eu Reports stand out with their comprehensive content and in-depth research reports.
+Tech.eu Events connects the global tech and startup ecosystem through real conversations and meaningful connections at the Tech.eu Summit London.
+RECENT POSTS
+ChainCraft raises €158M, Black Forest Labs buys Mimic Robotics, and challenging an industry built on greenwashing
+From guilds to GPUs, Ghent is getting its glow-up
+Beyond the traditional agency: Superson’s blueprint for the future of work
+Dutch startup noew raises €400K for data-driven supplement personalisation
+Meet the founder challenging healthcare's blind spot when it comes to jaw pain
+Keep the pulse of the technology world with the Tech.eu Newsletter.
+Subscribe
+Dark Theme
+Tech.eu Insights creates insight and guides strategies with its comprehensive content and reports. Browse popular Insights content.
+Europe’s tech funding cools in April as investors grow more selective
+Fewer deals, bigger bets: Europe’s venture market resets in Q1 2026
+Funding dips, but fundamentals hold: European tech raises €7.5B in March
+February funding rebounds to €7.8B as UK startups capture the lion’s share of European capital
+Cloover’s billion-dollar round headlines a fintech-heavy month led by Germany
+Energy
+Gyre Energy raises $1.3M to cut industrial cooling costs with AI and thermal storage
+Gyre Energy is deploying its platform with one of the world's largest cold chain logistics operators as rising temperatures and electricity demand strain cooling infrastructure.
+Cate Lawrence
+07 July 2026
+Share
+Facebook
+Twitter
+Linkedin
+Share
+Send email
+Copy link
+Gyre Energy
+an Oxford-founded energy tech company using AI and thermal energy storage to cut the cost and energy demand of industrial cooling, has secured over $1.3 million in investment and grant funding as it expands work with larger enterprise customers.
+Founded in 2024 by three Oxford MBAs, the company combines physics-based AI with thermal energy storage to optimise cooling for cold storage, logistics, grocery retail, and other cooling-intensive commercial facilities. Gyre’s platform is deployed across the UK, Africa, and the Caribbean, with expansion underway in the Middle East, Asia Pacific, and Europe.
+The Pre-Seed round, led by
+Speedinvest
+with participation from Rule 30 and
+Plug and Play
+, has funded Gyre's growth into large-scale cold chain environments including one of the world’s largest logistics companies responsible for moving and storing temperature-sensitive goods across global supply chains.*
+Gyre will install its AI-driven cooling optimisation and thermal energy storage platform within a chamber of a 140,000 square foot cold chain operation, with performance measured against an IPMVP baseline.
+Gyre's AI analyses site behaviour, forecasts cooling demand, and optimises the system to reduce overall energy use while maintaining temperature stability. Its thermal energy storage then stores cooling capacity when energy is cheaper and greener, releasing it during expensive peak periods so the equipment runs less when power costs most.
+The deployment is Gyre's most significant to date, its first with a global logistics leader, and comes as heatwaves across Europe and other regions place growing pressure on cold chains, buildings, power grids and cooling infrastructure.
+The extreme temperatures are driving higher demand for cooling technologies and increasing electricity use, with the International Energy Agency (IEA)
+warning
+that cooling demand is already straining power grids worldwide.
+Global electricity demand is expected to grow around 50 per cent faster over 2026 to 2030 than the previous decade, driven by HVAC, data centres and electrification; the very loads Gyre's platform is built to optimise.
+Dougald Coulson, co-founder and CEO of Gyre Energy, said:
+“Cooling already accounts for around a fifth of global electricity demand, and it's rapidly growing. For the operators we work with, energy is one of their largest costs and cooling is the part they've had the least control over.
+What's really resonating with our customers is that the same infrastructure that has historically been a cost line can become an energy asset.“
+Gyre Energy has already demonstrated the commercial impact of its platform with a large UK chilled and frozen distribution business with a nationwide depot network. In its first published commercial deployment, Gyre cut electricity costs by 38% and daily energy consumption by 35%, with a payback period under 1.5 years, at a 2,900 sq ft frozen cold storage facility.
+The company’s approach allows cold storage operators and industrial cooling operators to optimise cooling performance without major infrastructure replacement. As cooling demand rises across the economy, Gyre Energy sees future applications beyond cold storage, including data centres, where operators face increasing pressure to control energy use, manage heat and maintain uptime as AI workloads grow.
+According to Alex Davis, an Investor at Speedinvest, cooling is one of the most fundamental yet overlooked problems in the energy transition, and Gyre is tackling it head-on:
+“This is AI applied to the real world, delivering real outcomes in the shape of lower energy consumption and more resilient supply chains. In the twelve months since we invested, Dougald, Tom, Mike and the team have executed exceptionally, moving from proven-first commercial deployment to working with one of the world's most sophisticated cold chain operators.
+Gyre is building a core layer of the energy stack of the future, and we're delighted to be on this journey with a team that is global by nature and unbounded in its ambition.”
+Following its early backing, Gyre Energy is now preparing for its next phase of commercial growth, with a focus on larger customer deployments across cold storage, food logistics, industrial cooling and future data centre applications.
+Gyre Energy
+energy
+Speedinvest
+Rule 30
+Plug and Play
+cooling
+Write Comment
+Gyre Energy raises $1.3M to cut industrial cooling costs with AI and thermal storage
+Comments
+Would you like to write the first comment?
+Login to post comments
+Follow the developments in the technology world. What would you like us to deliver to you?
+Weekly Newsletter
+Daily Newsletter
+Event Announcements
+Save my choices
+Your subscription registration has been successfully created.
+Next news
+NEXT
+Klarna applies for US banking licence
+Klarna, the Swedish financial company best known for its BNPL (Buy Now, Pay Later) products today said it had applied for a US banking licence.…
+John Reynolds
+News
+News
+Insights: Premium articles
+Subscribe to Newsletters
+Topics
+Fintech
+Healthtech
+SaaS
+Deeptech
+Mobility
+Sustainability
+Artificial Intelligence
+Tech.eu
+About
+Authors
+Contribute
+Advertise
+Pitch Your Startup
+Contact
+Events
+Cookie Settings
+Privacy Policy
+Terms & Conditions
+A
+webrazzi
+company
+A
+webrazzi
+company
+All Rights Reserved. © 2026

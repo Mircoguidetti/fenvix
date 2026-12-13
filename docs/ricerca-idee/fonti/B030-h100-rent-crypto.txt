@@ -1,0 +1,271 @@
+URL: https://cryptobriefing.com/nvidia-h100-gpu-rental-costs-surge/
+Scaricata: 2026-12-13 19:08 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Nvidia H100 GPU rental costs surge 50% in six months as AI demand outpaces supply
+Skip to content
+Crypto
+Bitcoin
+Ethereum
+Altcoins
+DeFi
+Stablecoins
+Regulation
+Security
+Stocks
+Prediction markets
+AI
+Tech
+Data
+API
+Newsletter
+System
+Light
+Dark
+Log in
+Create account
+Fear & Greed
+7
+Extreme Fear
+Crypto market
+$1.79T
+−0.1%
+24h breadth
+132 up
+110 down
+Bitcoin
+$47,890
+−0.5%
+Ethereum
+$1,483
++0.7%
+Solana
+$58
+−0.6%
+XRP
+$0.783
+−0.4%
+BNB
+$452
+0%
+Top gainers
+CFX
+$0.030
++13.7%
+PONS
+$0.150
++11.2%
+EUL
+$0.762
++10%
+Top losers
+AT
+$0.067
+−55.9%
+GWEI
+$0.0096
+−10.2%
+GRASS
+$0.308
+−8.2%
+Stocks
+NVDA
+$128
++1.6%
+TSLA
+$349
++0.4%
+AAPL
+$339
+−0.8%
+MSFT
+$440
+−0.4%
+COIN
+$98
+−3%
+Fear & Greed
+7
+Extreme Fear
+Crypto market
+$1.79T
+−0.1%
+24h breadth
+132 up
+110 down
+Bitcoin
+$47,890
+−0.5%
+Ethereum
+$1,483
++0.7%
+Solana
+$58
+−0.6%
+XRP
+$0.783
+−0.4%
+BNB
+$452
+0%
+Top gainers
+CFX
+$0.030
++13.7%
+PONS
+$0.150
++11.2%
+EUL
+$0.762
++10%
+Top losers
+AT
+$0.067
+−55.9%
+GWEI
+$0.0096
+−10.2%
+GRASS
+$0.308
+−8.2%
+Stocks
+NVDA
+$128
++1.6%
+TSLA
+$349
++0.4%
+AAPL
+$339
+−0.8%
+MSFT
+$440
+−0.4%
+COIN
+$98
+−3%
+Advertisement
+Menu
+Search Crypto Briefing
+Crypto
+Stocks
+Prediction markets
+AI
+Tech
+Data
+API
+Newsletter
+Crypto sections
+Bitcoin
+Ethereum
+Altcoins
+DeFi
+Stablecoins
+Regulation
+Security
+Create account
+Log in
+Appearance
+System
+System
+Light
+Dark
+Español
+Nvidia H100 GPU rental costs surge 50% in six months as AI demand outpaces supply
+Via intuitionlabs.ai
+On-demand capacity is effectively sold out across providers, with even small clusters becoming difficult to secure
+by
+Editorial Team
+Sun 16 Aug 2026 · 13:36 EDT
+·
+3 min read
+In
+Technology
+Share
+Follow on Google
+Renting
+Nvidia
+’s workhorse AI chip just got a lot more expensive. The cost of H100 GPU rentals climbed roughly 40% between October 2025 and March 2026, according to data from SemiAnalysis, with average rates jumping from $1.70 per GPU-hour to $2.35 per GPU-hour. And if you want to actually get your hands on a cluster of these chips, you’re looking at 12 to 18 months of waiting.
+The price spike represents a sharp reversal from the trend that defined much of 2025, when GPU rental prices dropped more than 60% from their 2023-2024 peaks.
+What’s driving the squeeze
+Inference workloads and multi-agent AI systems have pushed compute requirements well beyond what the existing supply base can handle. On-demand H100 capacity is effectively sold out across Neoclouds and hyperscalers alike.
+Even modest deployments have become hard to secure. Clusters as small as 8 nodes, or 64 GPUs, are increasingly difficult to procure on short notice.
+Advertisement
+February 2026 saw particularly aggressive price moves, with 15-20% increases recorded in a single month as providers adjusted to the new demand reality.
+The broader market for on-demand H100 rentals now spans a wide range, from $2.19 to over $4 per GPU-hour depending on the provider and whether the capacity is reserved in advance or purchased on the spot.
+AI, tech, and the markets they move, in one daily briefing.
+Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+Email address
+Subscribe free
+We respect your privacy. Unsubscribe anytime.
+Blackwell backlog deepens the problem
+Lead times for B200 and GB200 deployments have stretched into mid-2026, with the majority of available 2026 capacity already spoken for.
+Some operators have locked in their current H100 contracts at legacy rates, with renewals happening at previously agreed-upon pricing. A few have even extended their commitments through 2028. That kind of four-year contract length was nearly unheard of in cloud GPU markets just 18 months ago.
+A market that forgot how to cool off
+Prices spiked during the initial generative AI boom in 2023-2024, then came a 60%-plus price decline in 2025, driven by aggressive capacity buildouts from Neocloud specialists like CoreWeave, Lambda, and others, alongside expanded offerings from the major hyperscalers.
+By mid-2026, pricing showed some early signs of stabilization, though at levels well above where they sat six months prior.
+What this means for the AI ecosystem
+For GPU cloud providers, higher utilization rates and rising prices translate to improved revenue per rack. Companies that locked in long-term supply agreements with Nvidia at favorable terms are sitting on what amounts to a spread trade: cheap wholesale, expensive retail.
+Hyperscalers like AWS, Google Cloud, and Azure have the balance sheets to absorb temporary margin compression, but smaller Neoclouds may find themselves in a stronger negotiating position than expected. When every GPU is spoken for, the provider with available capacity has leverage regardless of brand name.
+Advertisement
+Disclosure:
+This article was edited by Editorial Team. For more information on how we create and review content, see our
+Editorial Policy
+.
+Next in Technology
+OpenAI faces staff unrest amid executive exits and listing plans
+Crypto and stocks news, every morning.
+Sections
+Crypto
+Bitcoin
+Ethereum
+Altcoins
+DeFi
+Stablecoins
+Regulation
+Security
+Stocks
+Predictions
+AI
+Tech
+Data
+Newsletter
+Company
+About us
+Team
+Contact
+Advertising
+News API
+Follow
+X
+Facebook
+Telegram
+LinkedIn
+All content is for informational purposes only and does not constitute investment advice. CryptoBriefing does not provide recommendations to buy, sell, or hold any asset or contract. See our
+Disclaimer & risk disclosure
+.
+© Decentral Media and Crypto Briefing® 2026.
+Editorial policy
+Disclaimer
+Press release disclaimer
+Privacy policy
+RSS
+Español
+System
+Light
+Dark
+AI, tech, and the markets they move, in one daily briefing.
+Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+Email address
+Subscribe free
+×
+Free daily briefing
+Email address
+Join
+×
+Crypto Briefing Pro
+The news about what you hold
+Follow your stocks and crypto. Read the news about them from hundreds of publishers in Pro.
+Create account
+Not now
+Privacy policy

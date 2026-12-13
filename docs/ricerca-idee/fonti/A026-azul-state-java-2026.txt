@@ -1,0 +1,5 @@
+URL: https://vmblog.com/news/azul-2026-state-of-java-survey-report-62-of-enterprises-now-leverage-java-to-power-ai-functionality-41-rely-on-high-performance-java-platforms-to-reduce-cloud-compute-costs/
+Scaricata: 2026-12-13 19:08 UTC
+HTTP: 403 text/plain 
+---
+Your request was blocked.

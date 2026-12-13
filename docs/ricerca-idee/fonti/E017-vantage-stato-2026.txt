@@ -1,0 +1,210 @@
+URL: https://www.vantage.sh/blog/state-of-cloud-and-ai-cost-management-2026
+Scaricata: 2026-12-13 19:07 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Vantage
+Features
+Reporting
+Cost Reports
+Canvas
+Virtual Tagging
+FinOps Agent
+Budgets
+Unit Costs
+LLM Token Allocation
+Tokenomics
+Kubernetes
+Network Cost Visibility
+Asset Inventory
+Optimization
+Automated Waste Detection
+Autopilot for AWS Savings Plans
+Platform
+Team Management
+MCP
+Data Exports
+Terraform
+Solutions
+By Persona
+For Developers
+For Finance
+For Management
+For MSPs
+By Use Case
+Cost Allocation
+Commitment Coverage
+Accountability
+AI Workflows
+Integrations
+Cloud
+AWS
+Azure
+Google Cloud
+Cloudflare
++4 more
+AI
+OpenAI
+Anthropic
+Cursor
+Anyscale
++9 more
+SaaS
+Datadog
+Grafana
+New Relic
+Twilio
++7 more
+Data & Infrastructure
+Kubernetes
+Snowflake
+MongoDB
+Databricks
++6 more
+Integrations Library (43)
+Docs
+Pricing
+Company
+About us
+Blog
+Customers
+Careers
+Partners
+Search...
+Sign In
+Get started
+Book a demo
+Open menu
+Blog
+/
+Content
+The State of Cloud and AI Cost Management in 2026
+The FinOps Summer Camp webinar series kicks off with Session 1, featuring Ben Schaechter, CEO and co-founder of Vantage, and Jean Atelsek, Senior Analyst at 451 Research by S&P Global.
+Author
+:
+Vantage Team
+Updated
+JUL 23, 2026
+FinOps Summer Camp
+started off strong with a look at where cloud and AI cost management stands in 2026. Jean Atelsek, a senior analyst at 451 Research by S&P Global, and Ben Schaechter, CEO and co-founder of Vantage, walked through new data from IT decision-makers and FinOps practitioners. Jean's summary of the year so far is that the cost management discipline is in flux. Here are the four insights behind that statement.
+Insight 1: First-party cost management tools still top the list, but vendor-agnostic/multi-vendor alternatives are gaining
+First-party cost tools from AWS, Google Cloud, and Azure are still the most widely used. They sit inside the cloud environment and are often free. But between 2025 and 2026, every alternative gained ground: commercial platforms, open source, even spreadsheets.
+Jean's analysis is that teams want one vendor-agnostic view across cloud usage, software spend on Databricks and Snowflake, model usage, and anything else that can be pulled in. That beats running a separate tool per vendor. This is a familiar pattern that she sees often: a team starts with a native tool, finds it too limited, tries to build its own, and eventually buys a more capable third party.
+Ben added this take from the Vantage perspective. Native tool usage is falling even as bill scrutiny rises, which he attributes to the surge in AI tooling that native billing views were slow to cover.
+Insight 2: FinOps integration with adjacent management tools (including observability) is growing across the board
+FinOps is integrating with adjacent tools, including asset management, service management, and observability. The changes were small but consistent across every category.
+Jean tied it to two forces. AI costs are now material enough to track everywhere, and people across every department use the AI tools driving those costs. The FinOps Foundation has seen the same thing. Teams that proved out cloud cost savings get asked to apply the same discipline to adjacent areas.
+Ben pointed to pricing as evidence. Seat-based and contract-based models are rotating toward consumption and token-based pricing, and that spend comes from across the whole organization. He also flagged MCP, the model context protocol, as a lighter way to pull adjacent data into cost tooling, from revenue systems to HR org charts, so token consumption can be tied back to specific teams.
+Insight 3: GenAI-related usage was the top cause of overspending in 2025
+In the 2025 survey, GenAI usage was the top cause of companies overspending their budgets by more than 10%. Jean expects the 2026 answer to shift toward agent experimentation, which can burn tokens fast when it runs ungoverned.
+One number stood out. At the FinOps X conference, practitioners with mature FinOps programs said they now spend about 80% of their time managing AI spend, after years focused on right-sizing and rate optimization. The upheaval even shows up in naming: the community launched a Tokenomics Foundation, and the conference is being renamed Tokonomicon.
+Ben described where the pressure lands. AI gateways and routers have become a new source of black-box spend, governance features are only now reaching provider APIs, and token cost is shifting from COGS into R&D. On anomaly detection, prompted by an audience question, his point was speed: an engineer can run up token spend within an hour, so near real-time data matters more than the old daily billing lag.
+Insight 4: AI is accelerating a need for Cost Management tooling
+For the fourth insight, Ben shared Vantage's own numbers: annualized infrastructure cost tracked on the platform, plotted against each new provider integration.
+That figure has roughly tripled since the start of the year, across about 30 providers. Ben called it a Cambrian explosion of AI providers, naming OpenAI and Anthropic alongside newer entrants like ElevenLabs, a voice model company already at a $600 million run rate. A class of AI-native companies now runs on stacks that barely existed two years ago, and for some the AI bill is the largest line in COGS.
+The harder problem is scale. Where a cloud bill lists an EC2 instance, an AI bill can carry a line item for every inference request. Processing and attributing that volume is part of why large enterprises turn to third-party tooling, which loops back to the first insight. Ben said attribution today relies on customer invocation logs and provider request metadata, and pointed toward a system of record that syncs budgets and governance across every gateway.
+The state of play, and what's next
+Even though everything is changing faster than ever, we can all agree that cloud and AI cost management is being rewritten in real time, and visibility and governance for AI spend are the open frontier. Most teams are early.
+FinOps Summer Camp runs through the summer. Session 2 features the Make.com platform team on how they instrument AI cost in production, Thursday, July 30 at 11am ET.
+Register for the rest of the series here
+.
+Sign up for a free trial.
+Get started with tracking your cloud costs.
+Sign up
+Read more
+Content
+AUG 13, 2026
+How to Manage AI Budgets in the Age of Tokenmaxxing
+Author
+:
+Content
+AUG 11, 2026
+How to Allocate OpenRouter Costs by Customer, Agent, or Workload
+Author
+:
+Content
+MAY 26, 2026
+Build vs Buy in the Age of AI: Cloud Cost Management Tools
+Author
+:
+Content
+MAY 11, 2026
+Token Budgeting: How To Think About AI Cost Control
+Author
+:
+On this page
+Insight 1: First-party cost management tools still top the list, but vendor-agnostic/multi-vendor alternatives are gaining
+Insight 2: FinOps integration with adjacent management tools (including observability) is growing across the board
+Insight 3: GenAI-related usage was the top cause of overspending in 2025
+Insight 4: AI is accelerating a need for Cost Management tooling
+The state of play, and what's next
+Request a Vantage Demo
+Learn how you can observe and optimize your cloud spend.
+Schedule Now
+Take
+Ctrl
+of Your
+Cloud Costs
+Talk to an expert
+Sign up for free
+You've probably burned $0 just thinking about it. Time to act.
+Vantage
+Tools for developers to analyze, report on and reduce cloud costs.
+©
+2026
+VNTG, Inc.
+Follow us on Twitter
+Follow us on LinkedIn
+Follow us on GitHub
+Follow us on YouTube
+All systems operational
+©
+2026
+Vantage Inc.
+Solutions
+Cost Allocation
+Commitment Coverage
+Accountability
+AI Workflows
+For Developers
+For Finance
+For Management
+For MSPs
+Documentation
+API Docs
+Changelog
+Product Docs
+Vantage University
+Integrations Library
+Features Library
+Pricing
+Community
+Events
+Slack Community
+EC2Instances.info
+LLM Models
+cur.vantage.sh
+Cloud Cost Reports
+Cloud Cost Handbook
+Company
+About
+Blog
+Brand
+Careers
+Customers
+Partners
+Newsroom
+Podcasts and Talks
+Security
+Legal
+Privacy Policy
+Cookie Policy
+Website Terms of Use
+VNTG Service Agreement
+Autopilot Service Agreement
+Authorized Sub-Processors
+Trust Center
+All systems operational
+©
+2026
+Vantage Inc.
+The State of Cloud and AI Cost Management in 2026 | Vantage

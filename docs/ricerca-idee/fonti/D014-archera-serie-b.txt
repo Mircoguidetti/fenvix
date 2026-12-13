@@ -1,0 +1,4 @@
+URL: https://insurtech.ffnews.com/newsarticle/funding/archera-announces-series-b-funding-and-100-million-reinsurance-and-lending-capacity-to-transform-cloud-purchasing-and-management/
+Scaricata: 2026-12-13 19:07 UTC
+HTTP: 000 curl: (56) CONNECT tunnel failed, response 502
+---

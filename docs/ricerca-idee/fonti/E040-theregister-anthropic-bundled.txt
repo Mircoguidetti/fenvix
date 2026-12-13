@@ -1,0 +1,244 @@
+URL: https://www.theregister.com/2026/04/16/anthropic_ejects_bundled_tokens_enterprise/
+Scaricata: 2026-12-13 19:09 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Anthropic ejects bundled tokens from enterprise seat deal
+Jump to main content
+Search
+TOPICS
+Security
+All Security
+Cyber-crime
+Patches
+Research
+CSO
+Off-Prem
+All Off-Prem
+Edge and IoT
+Channel
+PaaS and IaaS
+SaaS
+On-Prem
+All On-Prem
+Systems
+Storage
+Networks
+HPC
+Personal Tech
+Cx0
+Public Sector
+Software
+All Software
+AI and ML
+Applications
+Databases
+DevOps
+OS Platforms
+Virtualization
+Offbeat
+All Offbeat
+Columnists
+BOFH
+Legal
+Site News
+About Us
+Special Features
+All Special Features
+SC 26
+Supercomputing Month 2026
+Nvidia GTC Berlin 2026
+Cybersecurity Month 2026
+VMware Explore 2026
+Cloud Infrastructure Month 2026
+HPE: AI Explainers
+Agentic AI
+The Future of the Datacenter
+Nvidia GTC
+Computex 2026
+AI Infrastructure Month 2026
+The State of Storage 2026
+RSA Conference
+Vendor Voice
+All Vendor Voice
+Modernizing Financial Services with FIS and AWS
+Barco
+Infinidat
+Everpure
+Rubrik
+Make it real with Capgemini and AWS
+Money Movement Hub
+ZTE
+Nutanix: Scale Kubernetes. Not Chaos.
+AWS New Horizon
+Digicert
+Netscout
+Resources
+Intelligence
+Webinars & Events
+Newsletters
+Search
+Sign in
+AI
+Security
+Software
+Microsoft
+DevOps
+Open Source
+BOFH
+Who, Me?
+On Call
+Podcasts
+REG AD
+AI + ML
+Anthropic squeezes enterprises by ejecting bundled tokens from seat deal
+Large organizations pushed toward metered pricing
+Thomas Claburn
+Thomas
+Claburn
+Published
+thu 16 Apr 2026 // 21:25 UTC
+Make us preferred on Google
+UPDATED
+More bad news for Claude users. Anthropic has revised its seat-based pricing for enterprise customers, shifting them to a new pricing plan upon contract renewal.
+The transition began in November 2025, according to a company spokesperson, when Anthropic began renewing companies under a usage-based plan. In February, the company introduced a single $20-per-employee monthly fee that covered various Claude services – Code, Cowork, chat – on a usage-based plan.
+At some point after that (no later than March 8), company documentation changed to say that the legacy enterprise plan would no longer be available.
+REG AD
+Current support documentation says, “Chat-only seats and Standard/Premium seats are no longer available for new contracts – both legacy plan types are transitioning to the single Enterprise seat at their next renewal.”
+REG AD
+The change comes at a time of turmoil for the company, which in the
+run-up to a rumored IPO
+has seen demand for Claude AI services outpace capacity, resulting in adjustments to terms of service and
+rate
+limits
+designed to ensure availability.
+Anthropic offers three individual subscription tiers (Free, Pro at $20 per month, and Max at $100 or $200 per month), a Team tier for small organizations ($25 per month or $125 per month), and an Enterprise tier for large organizations (negotiated).
+Individual and seat-based subscriptions impose time and usage limits but keep the price flat, with extra usage beyond those limits on a pay-as-you-go basis.
+Anthropic also sells pay-as-you-go API access, metered at varying token rates, which the company refers to as "consumption billing."
+Buying Claude through the API has been significantly more expensive than buying it through subscription plans, an ongoing source of friction with customers who resent recent policy changes that have
+disallowed subscription plans with third-party tools
+.
+What's changed is that the seat-based component – the flat monthly fee and associated token pool – for Enterprise no longer comes with subsidized tokens. The company's
+legacy documentation
+used to say, "Some Enterprise organizations are on seat-based plans with per-seat usage limits rather than consumption billing ... Seat-based plans charge a flat monthly fee per seat and include usage limits."
+MORE CONTEXT
+If you want into Anthropic's Claude club, you may have to show ID
+Make crappy moves around AI and face voter backlash, govts warned
+Claude is getting worse, according to Claude
+Google Chrome lacks protection against one of the most basic and common ways to track users online
+IntuitionLabs, an AI consultancy for the pharmaceutical industry, previously published
+an analysis
+of Anthropic's pricing options. CEO Adrien Laurent told
+The Register
+in an email that the restructured pricing only applied to enterprise customers.
+"In our experience at IntuitionLabs, our Enterprise clients were already spending significantly on overage," said Laurent. "Most users were in extra usage territory anyway, well beyond what the base seat fee covered.
+REG AD
+"What's actually changing is that the seat fee no longer bundles any usage allowance at all. Every token gets billed at standard API rates on top of the base seat. For some of our clients, the base seat was only about 20 percent of their total bill, and the other 80 percent was already metered API usage. For them, the shift won't feel dramatic. For lighter users who stayed inside the bundle, it will."
+Asked whether AI pricing needs to be more predictable, Laurent said it already is, if you pay published API rates.
+"What hasn't been predictable are the 'buffet' subscription packages," he said. "The rules around those seem to change every other week. Session caps, weekly quotas, what counts as usage, which third-party tools are allowed. That's where the unpredictability lives."
+The flat-rate plans, Laurent said, effectively subsidize usage.
+"It's well known that the $200 Max plan gives you several thousand dollars worth of API-rate credits if you actually push it," he said. "Unfortunately, enterprises don't have access to Max. It's a consumer plan. But even at that level of effective consumption per seat, the business value is clearly there. Most users are enjoying a real discount."
+Laurent expects AI tooling and models to improve in ways that reduce token expenditures, through better compression, smarter document conversion, and improved routing.
+"That should relieve some of the pressure," he said. "But it's also very possible that Anthropic is acquiring customers faster than it can scale capacity, and the unit economics simply don't work at the old prices. The subsidy has to come down somewhere."
+The danger, Laurent argues, is that Anthropic may lose interest in serving small organizations and individuals if enterprise spending gets large enough. "At that point, they could move toward a billing model that only works for enterprises, and the flat-rate consumer and prosumer plans that got the whole ecosystem here could quietly go away," he said. ®
+REG AD
+Correction:
+An earlier story mistakenly gave the impression that the changes are brand new, when in fact they occurred in February.
+software
+development
+anthropic
+ai and ml
+ai
+Make us preferred on Google
+REG AD
+Rustifarians or cRustacean? Rust grows ever more important in Linux
+Rust in peace – Linux completely replaces its C Binder driver with a safer Rust version
+Meta, Nvidia team up to juice PyTorch training performance for Muse
+Tech titans claim up to 2x uplift in performance through software optimization alone. Up to 4x the perf on latest gen Vera Rubin GPUs
+AWS European Sovereign Cloud: architecture, assurance, and compliance
+PARTNER CONTENT: How to evaluate sovereign cloud infrastructure beyond certifications
+Crypto-wizards beg OpenAI and Anthropic for access to latest super-models
+New limits on AI-assisted cryptanalysis hinder legitimate security research, signatories say in open letter
+Claude and chums' math-mangling antics will change, not kill encryption and mathematics itself
+It might sting a bit. Let's pray they nobble the blockchain, though. Worth a trillion of anyone's capex
+Another critical Microsoft IIS zero-day under attack as crims keep hammering NemesIIS
+'One of the most dangerous vulnerabilities I’ve seen in my career,' ThreatLocker CEO tells The Reg
+TOP STORIES
+Pour one out for TensorFlow as Google stops working on its groundbreaking ML library
+Google doubles API prices for Gemini coding models
+Updated
+Critical Microsoft NemesIIS bug under widespread attack just hours after disclosure
+Newly approved P802.3dj standard spins Ethernet to 1.6 terabits per second
+Claude likes to silently change your contracts
+Cloudflare to ditch Belgian DNS service rather than play copyright cop
+AI
+Meta, Nvidia team up to juice PyTorch training performance for Muse
+Tech titans claim up to 2x uplift in performance through software optimization alone. Up to 4x the perf on latest gen Vera Rubin GPUs
+1 day ago
+Disgruntled Claude user gins up benchmark to nab nerfing AIs
+Biotech CEO tries to prove Claude is sabotaging his code, a charge Anthropic denies
+4 days ago
+AI companies are trying to avoid scrutiny by banning benchmark tests
+Academic researchers say the prevalence of benchmark gag clauses has surged
+5 days ago
+UPDATED
+Now we’re starting to see AI bots fake sign-in credentials after learning from past attacks
+AI agent helps intruder raid a logistics firm and two insurers in 5 days
+5 days ago
+AI giants try to solve problem of too many agent standards by creating yet another standards group
+Another competing standard? More like the IEEE of agentic AI
+5 days ago
+Infosec
+Crypto-wizards beg OpenAI and Anthropic for access to latest super-models
+New limits on AI-assisted cryptanalysis hinder legitimate security research, signatories say in open letter
+1 day ago
+Another critical Microsoft IIS zero-day under attack as crims keep hammering NemesIIS
+'One of the most dangerous vulnerabilities I’ve seen in my career,' ThreatLocker CEO tells The Reg
+1 day ago
+GitLab caught prompt-injecting its users with instructions to use its tools, follow rules
+Repo slinger softens prompt language but leaves admins without an opt-out
+1 day ago
+ShinyHunters FBI data raid affected 100,000+ people, congressman reveals
+Jamie Raskin tears into director Kash Patel for litany of failures related to cybersecurity and broader conduct
+2 days ago
+VIP passports exposed by Swiss cheese border security
+Researcher accessed millions of records from 6 countries, including docs of world leaders, tech bosses, and royals
+2 days ago
+FOSS
+LibreOffice downloads and donations surge as Europe grows wary of US tech
+Maybe threats, tariffs, and capricious policies aren't great for business
+4 days ago
+SQLite 3.55.0 ends the database's entirely human-written run
+Creator turns to coding assistants as AI-generated bug reports swamp small team
+4 days ago
+LLMs are driving Lisp OS experimentation
+Claude and kin lend a hand to computing's more unconventional projects
+4 days ago
+Alpine Linux gives the all clear for AI-assisted code
+New contribution policy bars chatbot credits in commits, while downstream Nura maintains its ban
+5 days ago
+Good news, everyone! Fortnite on Linux is in beta
+Commercial reality pushes for signed, sealed kernels and more
+9 days ago
+Microsoft techie recreates 365 companion apps destined for the Redmond scrapheap
+Scott Hanselman's open source Calendar and People alternatives offer somewhere to go after December 16 retirement
+9 days ago
+Biting the hand that feeds IT
+About Us
+Contact us
+Advertise with us
+Who we are
+Newsletter
+Our Websites
+The Next Platform
+DevClass
+Blocks and Files
+Situation Publishing
+Your Privacy
+Cookies Policy
+Privacy Policy
+Ts & Cs
+Do not share my personal information
+Your Consent Options
+Archives
+27 years of articles
+Copyright. All rights reserved © 1998-2026.

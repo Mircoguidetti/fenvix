@@ -1,0 +1,331 @@
+URL: https://www.cio.com/article/4236116/it-leaders-still-on-the-hunt-for-vmware-alternatives.html
+Scaricata: 2026-12-13 19:07 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+IT leaders still on the hunt for VMware alternatives | CIO
+Topics
+News
+Opinion
+Newsletters
+Resources
+Buyer's Guides
+Events
+Editions
+Search
+Menu
+Topics
+Close
+Analytics
+Artificial Intelligence
+Business Operations
+Careers
+CIO 100
+Cloud Computing
+Commercial Content
+Data Center
+Data Management
+Digital Transformation
+Diversity and Inclusion
+Emerging Technology
+Enterprise Applications
+Enterprise Buyer’s Guides
+Generative AI
+Industry
+Innovation
+IT Leadership
+IT Management
+IT Operations
+IT Strategy
+Networking
+Project Management
+Security
+Software Development
+Vendors and Providers
+Back
+Close
+Search
+US
+-
+EN
+Topics
+News
+Opinion
+Newsletters
+Resources
+Buyer's Guides
+Events
+More
+Awards
+Blogs
+BrandHubs
+BrandPosts
+CXO Outlook
+DEMO
+Enterprise Spotlights & Buyer’s Guides
+Events
+Podcasts
+Videos
+Topics
+Topics
+Analytics
+Artificial Intelligence
+Business Operations
+Careers
+CIO 100
+Cloud Computing
+Commercial Content
+Data Center
+Data Management
+Digital Transformation
+Diversity and Inclusion
+Emerging Technology
+Enterprise Applications
+Enterprise Buyer’s Guides
+Generative AI
+Industry
+Innovation
+IT Leadership
+IT Management
+IT Operations
+IT Strategy
+Networking
+Project Management
+Security
+Software Development
+Vendors and Providers
+Africa
+Africa
+Americas
+Canada
+United States
+Asia
+ASEAN
+India
+Middle East
+日本 (Japan)
+대한민국(Korea)
+Europe
+Deutschland (Germany)
+España (Spain)
+Ireland
+Italia (Italy)
+Netherlands
+United Kingdom
+Oceania
+Australia
+New Zealand
+Home
+Data Center
+Virtualization
+Server Virtualization
+by
+Grant Gross
+Senior Writer
+IT leaders still on the hunt for VMware alternatives
+News Analysis
+Oct 16, 2026
+6 mins
+Facing price hikes and end of perpetual license support, nearly every CIO wants a way out of VMware’s grip on their enterprise. But the reality of re-platforming is complex.
+Credit: 															DC Studio
+Nearly three years after Broadcom purchased VMware, IT leaders still aren’t convinced they will stick with the leading virtualization technology provider over the long term.
+Ninety percent of current VMware customer CIOs are
+considering alternatives
+to VMware due to higher licensing costs since the Broadcom acquisition, according to a recent survey, with over half saying that Broadcom’s decision to end perpetual license support is a major reason they are evaluating other options.
+The survey
+, commissioned by third-party support vendor Rimini Street, also finds 60% of VMware customers considering multiple-hypervisor strategies, to create more flexible virtualization environments.
+Since taking over VMware in late 2023, Broadcom has
+revamped its pricing models
+, often leading to cost increases of
+50% to 200%
+. In some cases, customers have reported quotes that would result in
+price hikes of 1,500%
+.
+Keith Costello, Rimini Street’s EVP and COO, says his company has heard widespread dissatisfaction about the price increases, including the transition from perpetual licenses to a subscription model, as well as the push to adopt
+VMware Cloud Foundation
+, an integrated software platform for deploying and managing private and hybrid cloud environments.
+“What I’m hearing is that they’re not dissatisfied with the product at all,” he says. “VMware’s customers love their product, but the terms under which VMware is providing alternatives, in terms of migration for their customers, doesn’t work with their timelines, doesn’t work with their economics.”
+A VMware spokesman declined to respond to the survey results.
+The long road to cost recovery when switching vendors
+Widespread dissatisfaction doesn’t necessarily mean IT leaders will abandon VMware, adds Joe Locandro, Rimini Street’s CIO. Alternatives have emerged, but VMware has long been a market leader for virtualization, he notes, and switching to new vendors can be expensive, even considering VMware’s price hikes.
+The cost of switching to a new vendor can take three to five years to recover, even when users factor in the price increases, and many CIOs don’t consider the costs of retraining staff in new products and the lost opportunity costs created by a long-term transition to a new vendor with major upfront costs, Locandro says.
+“You don’t want to jump from one frying pan to another,” he says. “At the end of the day switching is not a competitive advantage; it’s a bit of the infrastructure and plumbing, and there’s the opportunity cost of investment to other AI initiatives and other things that require capital and expenditure.”
+Still, many CIOs want more vendor flexibility and control over their virtualization spending, Costello says.
+“One thing clients don’t like, and it’s not unique to VMware software and virtualization capabilities, is that they don’t like being forced into a corner to make a choice,” he adds. “CIOs feel a lack of control over their estate, when, all of a sudden, the price for this big technology that they’ve been relying on for 15 years goes up 3x.”
+The survey also finds about two-thirds of IT leaders are considering third-party support for end-of-support versions of VMware’s vSphere virtualization product, a service Rimini Street specializes in.
+Rethinking VMware as the default — before renewal removes leverage
+While Rimini Street has a huge interest in VMware customers exploring alternatives such as third-party support, other observers of the virtualization market also see broad dissatisfaction with the price increases.
+Many CIOs and CFOs have been reevaluating VMware in the wake of Broadcom’s licensing changes, says Thomas Cloud, founder of Vertex CIO Advisory and 48 Technologies and director of IT for an MSP.
+But leaving VMware immediately is rarely the right approach, he adds.
+“The right answer is to understand which workloads still justify the platform, quantify the real cost of staying, understand the cost and risk of moving, and make the decision before the renewal deadline removes your leverage,” he says. “A VMware renewal should be treated like any other material technology dependency: Understand it before the deadline, quantify the alternatives, and don’t let the renewal date make the decision for you.”
+A good approach is to separate the workloads that justify staying on VMware from workloads that can move to other providers, Cloud says. “The biggest mistake I see is treating it as an all-or-nothing migration question,” he adds.
+Third-party VMware support can also be a useful bridge, he says. “It can give the company time to avoid making a rushed infrastructure decision simply because a renewal date is approaching,” he explains. “But it should be part of an intentional transition or support strategy, not just a way to postpone the same decision indefinitely.”
+In addition to advising clients on potential migrations, Cloud’s organizations are reevaluating their use of VMware as well, he says.
+“We’re not looking at it as, ‘VMware is now bad; therefore everything has to move,’” he adds. “We’re looking at where VMware still makes operational and economic sense versus where other platforms such as Hyper-V or Azure may be a better fit going forward. The Broadcom changes have definitely made us more willing to challenge the assumption that VMware should automatically remain the default.”
+A defector’s tale
+Over at the Swiss National Supercomputing Center, engineers and IT leaders began exploring alternatives to VMware in 2021, before the Broadcom acquisition. The center’s transition to
+SUSE Virtualization
+was driven more by technical needs, but the price changes at VMware have reinforced the center’s decision, says Maria Grazia Giuffreda, associate director at the center.
+The center is also a big supporter of open-source software, and that philosophy drove the organization to seek alternatives, she adds. The center is opposed to paying for software licenses, she notes.
+“Cost always has an impact, because you want to reduce your cost wherever possible,” she says. “You sometimes start looking at alternative solutions for reducing the amount of money that you invest, and licenses are an eternal discussion.”
+The new solution has reduced the time the center manages infrastructure by 70%, says Dino Conciatore, a systems engineer at the center.
+“When we saw the licensing change, we thought, ‘Oh, we’re so lucky, we never liked closed products,’” he adds.
+IT leaders seeking options should check out Networkworld’s “
+5 alternatives to VMware vSphere virtualization platform
+” and its deeper look at
+how enterprises are reevaluating their virtualization strategies
+.
+Server Virtualization
+Virtualization
+Data Center
+by
+Grant Gross
+Senior Writer
+X
+Grant Gross, a senior writer at CIO, is a long-time IT journalist who has focused on AI, enterprise technology, and tech policy.
+Read full bio
+More from this author
+feature
+IT leaders: Skip the AI context layer at your peril
+Dec 10, 2026
+7 mins
+feature
+IT leaders consider offshore talent to fill skills gap
+Dec 3, 2026
+6 mins
+feature
+Who will dominate the agentic AI market? Early signs point to chaos
+Nov 30, 2026
+6 mins
+feature
+IT leaders aren’t sold on outcome-based software pricing
+Nov 23, 2026
+7 mins
+news analysis
+FAA ground stop offers IT leaders stark modernization lessons
+Nov 19, 2026
+6 mins
+news analysis
+CEOs have had enough of incremental AI
+Nov 12, 2026
+8 mins
+feature
+IT leaders seek alternatives for SAP, VMware, and Java
+Nov 10, 2026
+9 mins
+feature
+AI agent autonomy remains an elusive work in progress
+Nov 5, 2026
+6 mins
+Show me more
+Popular
+Articles
+Podcasts
+Videos
+brandpost
+Sponsored by CrowdStrike
+What CIOs need to know about AI safety
+By CrowdStrike
+Dec 11, 2026
+7 mins
+Artificial Intelligence
+commercial content
+KNOWIDEA uses AI to help leaders make decisions they can defend
+By Emma Clapp
+Dec 11, 2026
+7 mins
+Commercial Content
+opinion
+14 reasons to ignore computer science degrees
+By Author Anonymous
+Dec 11, 2026
+14 mins
+Careers
+Hiring
+podcast
+Sponsored by AWS and partners
+How Valpak integrated complex data using AI to drive business results
+Dec 9, 2026
+21 mins
+Artificial Intelligence
+podcast
+Sponsored by AWS and partners
+AI changes constantly: Your governance setup has to keep pace
+Nov 30, 2026
+23 mins
+Artificial Intelligence
+podcast
+Sponsored by AWS and partners
+Understand recent Claude changes to keep AI transformation on the right track
+Nov 18, 2026
+22 mins
+Artificial Intelligence
+video
+How Edgescale AI helps enterprises move industrial AI from pilot to production
+Dec 10, 2026
+19 mins
+Artificial Intelligence
+Edge Computing
+Manufacturing Industry
+video
+How Ataccama helps enterprises build trust in AI agent responses
+Dec 2, 2026
+13 mins
+Artificial Intelligence
+Generative AI
+video
+Ivalua uses single AI agent to automate procurement, invoice processing
+Nov 18, 2026
+18 mins
+Artificial Intelligence
+Finance and Accounting Systems
+Procurement Software
+Sponsored Links
+Enterprise Business Tools | Spectrum Business
+See Why Five9’s AI-Powered CX Platform Drives Real Results
+Is your AI strategy creating “dark zombies”? IT leaders need a holistic and detailed understanding of their infrastructure to thrive in the AI era.
+Build AI agents on trusted data and governed workflows, helping your business move faster without adding risk.
+From pilots to performance: AI‑driven growth with EY Consulting.
+Govern, build and connect AI agents across systems and workflows - while converting fragmented innovation into interoperable, measurable ROI.
+Unlock the full potential of agentic AI in an environment that provides governance, interoperability and scale.
+Govern and orchestrate every AI agent with MuleSoft Agent Fabric
+About
+About Us
+Advertise
+Contact Us
+Editorial Ethics Policy
+Foundry Careers
+Reprints
+Newsletters
+Add CIO as a Preferred Source in Google Search
+Policies
+Terms of Service
+Privacy Policy
+Cookie Policy
+Copyright Notice
+Member Preferences
+About AdChoices
+Your California Privacy Rights
+Privacy Settings
+Licensing & Eprints
+More
+Awards
+Blogs
+BrandHubs
+BrandPosts
+CXO Outlook
+DEMO
+Enterprise Spotlights & Buyer’s Guides
+Events
+Podcasts
+Videos
+Our Network
+Computerworld
+CSO
+InfoWorld
+Network World
+Facebook
+X
+YouTube
+Google News
+LinkedIn
+© 2026  FoundryCo, Inc. All Rights Reserved.

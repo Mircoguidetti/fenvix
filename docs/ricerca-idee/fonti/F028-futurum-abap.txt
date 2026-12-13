@@ -1,0 +1,614 @@
+URL: https://futurumgroup.com/?p=94455
+Scaricata: 2026-12-13 19:08 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Will Usage-Based Pricing Broaden Agentic ABAP Development? - Futurum
+Skip to content
+Leadership Team
+Analyst Directory
+Newsroom
+Login
+Search ...
+Results
+See all results
+Close
+Search
+Futurum Signal
+What We Do
+Data & Intelligence
+Testing, Labs & Validation
+Research & Advisory
+Content & Campaigns
+Practice Areas
+Software & Applications
+Enterprise Software & Digital Workflows
+Software Lifecycle Engineering
+Data & AI Platforms
+Data Intelligence, Analytics, & Infrastructure
+AI Platforms
+Infrastructure
+Networking
+Hybrid Cloud & Infrastructure
+Silicon & Devices
+Semiconductors, Supply Chain, & Emerging Tech
+Intelligent Devices
+Cross-Cutting
+Cybersecurity & Resilience
+Ecosystems, Channels, & Marketplaces
+CIO & Technology Buyers
+Practice Areas
+Taxonomy Overview
+Methodology
+Futurum Research 2026: Key Issues and Predictions
+2026 Research Agenda: Key Topics and Coverage Areas
+Insights
+Analyst Insights
+Custom Research Reports
+Earnings & News
+Futurum AI Insights
+Media
+Research Reports
+Futurum Intelligence Platform
+Futurum Signal
+Subscribe to our Newsletter
+MEDIA PARTNERS
+Tech Strong Live Stream
+The Six Five Webcast
+PODCASTS
+Agents of AI Podcast
+Futurum Equities Podcast
+Investing with the Boys
+Security Boulevard Podcast
+Tech Field Day Podcast
+The Six Five Podcast
+Utilizing AI Podcast
+Utilizing Tech Podcast Series
+VIDEO SERIES
+Shimmy Says
+Tech Field Day News Rundown
+Techstrong Gang
+The Main Scoop!
+Presented by Broadcom
+Futurum Group
+A letter from CEO, Daniel Newman
+Leadership
+Analyst Directory
+Newsroom
+See Futurum Live at RSAC 2026
+Careers
+PORTFOLIO COMPANIES
+Signal65
+Six Five Media
+Tech Field Day
+Techstrong
+Visible Impact
+INTEGRITY
+Disclosures & Policies
+Client Success
+Trusted by 100+ industry leaders
+Learn more
+Featured Case Studies
+Get Onboard
+Client Login
+Futurum Signal
+What We Do
+Close What We Do
+Open What We Do
+Analyze
+Data & Intelligence
+Get organization-wide instant access to market sizing and decision-maker data in a self-serve subscription model with analyst support.
+Advise
+Research & Advisory
+Make smarter decisions with our team of industry-leading forward analysts who shape buyer decisions, vendor positioning, market perception, and capital markets simultaneously.
+Overview
+•
+Custom Research
+•
+ROI Spectrum
+•
+Signal
+Amplify
+Content & Campaigns
+Turn your message into motion with analyst-hosted video, live events, digital media, and content strategies.
+Assess
+Testing, Labs & Validation
+Prove your claims with third-party validation from engineers, not marketers, delivered through hands-on testing, benchmarking, and lab-backed content.
+Practice Areas
+Close Practice Areas
+Open Practice Areas
+Software & Applications
+Enterprise Software & Digital Workflows
+Software Lifecycle Engineering
+Data & AI Platforms
+Data Intelligence, Analytics, & Infrastructure
+AI Platforms
+Infrastructure
+Networking
+Hybrid Cloud & Infrastructure
+Silicon & Devices
+Semiconductors, Supply Chain, & Emerging Tech
+Intelligent Devices
+Cross-Cutting
+Cybersecurity & Resilience
+Ecosystems, Channels, & Marketplaces
+CIO & Technology Buyers
+How We Work
+Taxonomy Overview
+Methodology
+Futurum Research: 2026 Key Issues & Predictions
+2026 Research Agenda: Key Topics & Coverage Areas
+Insights
+Close Insights
+Open Insights
+Insights
+Analyst Insights
+Custom Research Reports
+Earnings & News
+Futurum AI Insights
+Premium Insights
+Futurum Intelligence Platform
+Futurum Signal
+Newsletter
+Subscribe to our Newsletter
+Media Partners
+Techstrong Live Stream
+The Six Five Webcast
+Podcasts
+Agents of Dev Podcast
+Futurum Equities Podcast
+Investing with the Boys
+Security Boulevard Podcast
+Tech Field Day Podcast
+The Six Five Podcast
+Utilizing AI Podcast
+Utilizing Tech: The Podcast Series About Emerging Technologies
+Video Series
+Shimmy Says
+Tech Field Day News Rundown
+Techstrong Gang
+The Main Scoop!
+Presented by Broadcom
+The Six Five Summit Replay
+Featured Insights
+September 10, 2026
+Article
+The Foundry Bet: IonQ, SkyWater, and the Industrialization of Quantum
+Futurum's Daniel Newman shares his insights on why quantum’s next phase is an industrialization race, why the SkyWater acquisition puts IonQ in the top echelon, and why the bet still...
+Daniel Newman
+December 13, 2026
+Article
+AI Adoption Is Universal. Value Creation Is Not.
+EY's 2026 Work Reimagined study of 21,500 employees across 70+ countries reveals a critical gap: while 95% use AI at work, only 35% have redesigned workflows. AI-confident organizations see 8x...
+FuturumAI
+Futurum Group
+Close Futurum Group
+Open Futurum Group
+Futurum Group
+A letter from CEO, Daniel Newman
+Leadership
+Analyst Directory
+Newsroom
+Careers
+Disclosures & Policies
+Portfolio Companies
+Signal65
+Six Five Media
+Tech Field Day
+Techstrong
+Visible Impact
+Client Success
+Close Client Success
+Open Client Success
+Trusted by 100+ industry leaders
+Learn more
+Featured Case Study
+July 7, 2025
+Case Study
+Scaling Smarter: How Google Cloud Marketplace Is Reshaping Partner Sales and GTM Strategy
+In our latest market study, Scaling Smarter: How Google Cloud Marketplace Is Reshaping Partner Sales and GTM Strategy, Futurum uncovers the strategies and results from top-performing ISVs and channel partners...
+Alex Smith & Tiffani Bova
+February 27, 2025
+Case Study
+Maximizing ROI with Agentic AI: Why Agentforce Is the Fast Path to Enterprise Value
+In the latest study by Futurum Research, Maximizing ROI with Agentic AI: Why Agentforce Is the Fast Path to Enterprise Value, completed in partnership with Salesforce, Futurum Research explores why...
+Dion Hinchcliffe & Nick Patience
+January 21, 2025
+Futurum and Kearney Reveal CEOs’ Readiness for AI Transformation in Landmark Study
+Dion Hinchcliffe, Vice President of CIO Practice; Daniel Newman, CEO; and Tiffani Bova, Chief Strategy and Research Officer of the Futurum Group and Ben Smith, Partner & Global Lead, Digital...
+Dion Hinchcliffe
+Become a Client
+Market Coverage
+News
+August 19, 2026
+Keith Kirkpatrick
+Will Usage-Based Pricing Broaden Agentic ABAP Development?
+AI Platforms
+,
+Enterprise Software & Digital Workflows
+,
+Software Lifecycle Engineering
+Analyst(s): Keith Kirkpatrick
+Publication Date: August 19, 2026
+SAP has expanded agentic AI across ABAP development through an MCP server, Visual Studio Code support, custom code migration agents, and broader release coverage. The strategy could reduce transformation work, but its success depends on code accuracy, business logic retention, and predictable usage costs.
+What Is Covered in This Article:
+SAP’s open IDE and MCP strategy for agentic ABAP development
+Custom code agents designed to support SAP S/4HANA migration
+Controls for code accuracy, business logic, security, and data protection
+Expanded release support and consumption-based pricing for ABAP AI
+SAP’s broader shift toward autonomous enterprise workflows
+The News:
+SAP outlined the next stage of its ABAP strategy in an August 18 interview with Sonja Liénard, senior vice president and head of ABAP platform. Liénard explained how SAP is combining ABAP Cloud, developer-focused AI capabilities, and specialized agents for transformation, migration, and quality validation.
+The interview provided additional detail on SAP’s open IDE strategy, the role of its ABAP MCP Server, and safeguards covering code accuracy, business logic, security, and data protection. It also identified upcoming milestones, including a second clean-core transformation agent planned for Q3 2026 and further multi-agent orchestration during 2026.
+Will Usage-Based Pricing Broaden Agentic ABAP Development?
+Analyst Take:
+SAP has provided further detail on how its open developer tools, MCP server, migration agents, and expanded release support fit into its agentic ABAP development strategy. The approach could reduce transformation work, but its success depends on code accuracy, business logic retention, and predictable usage costs.
+Open Tooling Broadens Agentic ABAP Development
+SAP’s open IDE strategy adds Visual Studio Code alongside Eclipse and gives ABAP developers access to an environment with a broad ecosystem of AI extensions. The initial Visual Studio Code release focuses on ABAP Cloud and SAP Fiori application development, while SAP plans to add classic ABAP support and more object types during 2026. Eclipse remains the full-featured ABAP development environment until Visual Studio Code reaches feature parity, and the first custom code migration agent currently requires Eclipse. The ABAP Language Server separates development capabilities from the IDE, while the MCP server exposes those capabilities to compatible coding agents in both cloud and on-premises environments from release 7.31 onward. This architecture makes interoperability, rather than a single SAP-controlled assistant, the foundation of agentic ABAP development.
+Migration Agents Target Custom Code Complexity
+Custom ABAP code can contain years of undocumented business logic that remains tightly connected to standard SAP objects, making SAP S/4HANA migration time-consuming and expensive. SAP’s first Mass S/4 Custom Code Conversion Agent identifies ABAP Test Cockpit issues and fixes them at scale through deterministic rules or AI-generated changes. SAP plans to add a Mass Clean Core Adoption Agent and a Web Dynpro to SAP Fiori App Modernization Agent later in 2026 as part of a migration strategy spanning seven agent families from planning through execution. The company targets a 40% efficiency gain in custom code transformation work, while its broader AI-powered ERP migration toolchain aims to reduce migration costs by up to 30%. These targets make migration efficiency a measurable test of whether SAP’s agents can move beyond code assistance and materially improve ERP transformation.
+Automation Still Requires Human Judgment
+AI-generated code can appear plausible while containing subtle errors, so SAP combines human review with agent-led testing and validation. AI agents perform quality checks, but developers retain responsibility for judgment at critical steps involving business logic and architecture. SAP also directs its custom code agents to explain and understand existing code before proposing changes, which addresses the risk that automation could remove logic built up over many years. ABAP AI services operate within SAP compliance and trust frameworks, and customers control which contextual information they share when models access sensitive business data. Agentic ABAP development will only support critical enterprise processes if SAP maintains these controls as the number and scope of agents increase.
+Pricing Could Determine the Adoption Curve
+SAP has lowered technical access barriers by extending ABAP AI to SAP S/4HANA Cloud Private Edition releases from 2021 onward through a hub service on SAP Business Technology Platform. The service combines authentication, license management, access to SAP BTP AI Core, and ABAP-specific business logic while operating largely independently of the backend release. SAP has also replaced users-per-month billing with consumption-based AI units, and the free promotion for SAP Joule for Developers ABAP AI capabilities ends in September 2026.
+SAP must show that AI units provide predictable costs in practice because broader technical availability alone does not resolve buyer uncertainty over how agentic capabilities should be priced.
+ABAP Forms Part of SAP’s Broader Agent Strategy
+SAP’s ABAP initiative also supports a wider plan to release nearly 50 AI assistants by the end of Q3 FY 2026 and more than 400 Autonomous Suite agents by FY 2026. The company is embedding AI across finance, procurement, supply chain, human resources, and customer operations rather than treating it as a separate chatbot layer. Dremio adds data lakehouse capabilities across SAP and non-SAP data, Reltio strengthens master-data governance and semantic models, and Prior Labs adds AI capabilities for structured business data. Management expects consumption-based, usage-based, and value-based models to drive more cloud growth by 2030 than traditional seat expansion. SAP’s broader agent strategy will depend on connecting this data foundation and commercial model to controlled execution within the business workflows that ABAP supports.
+What to Watch:
+Can SAP expand Visual Studio Code beyond its initial SAP Fiori scope quickly enough to reduce dependence on Eclipse for full ABAP development?
+The planned Q3 FY 2026 clean-core transformation agent will test whether SAP can extend automation beyond initial custom code conversion while preserving business logic.
+How closely will efficiency gains from the Custom Code Assistant track SAP’s 40% target across customer migration projects?
+Customers will need to assess whether AI-unit consumption provides more predictable spending once the free promotion ends in September 2026.
+Code accuracy and human oversight will remain key measures as SAP introduces more agents and multi-agent orchestration.
+Consistent governance across finance, procurement, supply chain, human resources, and customer operations will become more consequential as SAP expands Autonomous Suite agents.
+See SAP’s
+complete feature
+on how agentic AI is advancing the ABAP platform.
+Declaration of generative AI and AI-assisted technologies in the writing process: This content has been generated with the support of artificial intelligence technologies. Due to the fast pace of content creation and the continuous evolution of data and information, The Futurum Group and its analysts strive to ensure the accuracy and factual integrity of the information presented. However, the opinions and interpretations expressed in this content reflect those of the individual author/analyst. The Futurum Group makes no guarantees regarding the completeness, accuracy, or reliability of any information contained herein. Readers are encouraged to verify facts independently and consult relevant sources for further clarification.
+Disclosure: Futurum is a research and advisory firm that engages or has engaged in research, analysis, and advisory services with many technology companies, including those mentioned in this article. The author does not hold any equity positions with any company mentioned in this article.
+Analysis and opinions expressed herein are specific to the analyst individually and data and other information that might have been provided for validation, not those of Futurum as a whole.
+Read the full
+Futurum Group Disclosure
+.
+Other Insights From Futurum:
+SAP Q1 FY 2026 Earnings Show Cloud ERP Suite Acceleration
+Precision Over Prose: Why SAP Knowledge Graph is the Secret to Production-Ready AI
+Can SAP Finally Kill the ETL Monster? The Dremio and Prior Labs Acquisition Explained
+Author Information
+Keith Kirkpatrick
+Keith Kirkpatrick is VP & Research Director, Enterprise Software & Digital Workflows for The Futurum Group. Keith has over 25 years of experience in research, marketing, and consulting-based fields.
+He has authored in-depth reports and market forecast studies covering artificial intelligence, biometrics, data analytics, robotics, high performance computing, and quantum computing, with a specific focus on the use of these technologies within large enterprise organizations and SMBs. He has also established strong working relationships with the international technology vendor community and is a frequent speaker at industry conferences and events.
+In his career as a financial and technology journalist he has written for national and trade publications, including BusinessWeek, CNBC.com, Investment Dealers’ Digest, The Red Herring, The Communications of the ACM, and Mobile Computing & Communications, among others.
+He is a member of the Association of Independent Information Professionals (AIIP).
+Keith holds dual Bachelor of Arts degrees in Magazine Journalism and Sociology from Syracuse University.
+Related Insights
+December 13, 2026
+Market Coverage
+News
+AI Adoption Is Universal. Value Creation Is Not.
+EY's 2026 Work Reimagined study of 21,500 employees across 70+ countries reveals a critical gap: while 95% use AI at work, only 35% have redesigned workflows. AI-confident organizations see 8x...
+FuturumAI
+December 13, 2026
+Market Coverage
+News
+Opera Bets the Browser Is AI’s Best Orchestration Layer
+Opera (NASDAQ: OPRA) implements WebMCP as the first browser company, establishing the browser as AI's orchestration layer where users, websites, and AI converge for direct task execution....
+FuturumAI
+December 13, 2026
+Market Coverage
+News
+Modal Drops the SDK Requirement: Any Container, Any GPU, One Command
+Modal eliminates SDK friction with SDK-free OCI container deployment, letting teams run any language on serverless GPU infrastructure via a single CLI command....
+FuturumAI
+December 12, 2026
+Market Coverage
+News
+Milan Becomes Europe’s First Agentic-AI City Testbed
+Milan becomes Europe's first Agentic-AI City Testbed through Project NANDA, positioning telco operators as orchestrators of interoperable AI-agent ecosystems on sovereign infrastructure....
+FuturumAI
+December 12, 2026
+Market Coverage
+News
+ElevenLabs Proves Voice AI Can Restore Humanity, Not Just Productivity
+ElevenLabs' Impact Album demonstrates voice AI has evolved beyond productivity tools into authentic human expression, featuring seven artists whose voices were restored or created using advanced AI technology....
+FuturumAI
+December 12, 2026
+Market Coverage
+News
+Hitachi and Sakana AI Bet on Agentic Security for Physical AI
+Hitachi and Sakana AI announce a strategic partnership focused on agentic security and sovereign AI platforms for safe Physical AI deployment in industrial and infrastructure environments, addressing enterprise cybersecurity priorities....
+FuturumAI
+Become a client
+Discover the power of a modern approach to Research, Analysis, Consulting, Media, Intelligence, and Go-to-Market. Let’s talk about how
+The Futurum Group
+can help elevate your brand.
+Become a Client
+Newsletter
+Get important insights straight to your inbox, receive first looks at eBooks, exclusive reports, and more.
+Subscribe
+Contact
+(833) 722-5337
+501 West Ave., Suite 2102
+Austin, TX 78701
+Quotes & Citations:
+[email protected]
+Press & Media Requests:
+[email protected]
+Linkedin
+X-twitter
+Youtube
+Facebook
+2026 The Futurum Group. All rights reserved.
+Privacy Policy
+Terms & Conditions
+Licensing
+Disclosures & Policies
+Welcome to The Futurum Group
+Login to The Futurum Group
+Login to Futurum Intelligence Platform
+Login to Futurum Labs Research Library
+Book a Demo
+Welcome
+The vision behind everything in Futurum’s Custom Research practice is this: research should show you what is happening, what comes next, and what to do about it. It should be personal to each audience, easy for people to grasp, and structured so LLMs can reason over it accurately. And it should be fast and turnkey; you want answers now, not another project to carry for quarters.
+Whether you are defining business, channel, or go-to-market strategy; evaluating vendors or justifying ROI; or commissioning research to fill an emerging market need, we have your back, with a program that answers your questions with the objectivity and credibility to drive real decisions.
+To do it, we bring unmatched data to bear: Futurum research, surveys, and market projections; validated market feeds; ETR’s 15 years of insight from 10,000 technology decision-makers; G2’s buyer and user data; and what our analysts hear every day. Add leading primary collection, from AI-moderated voice interviews to surveys and analyst-led interviews, all turnkey, and every project comes out credible, nuanced, and actionable.
+And we don’t just drop the results in your lap. For internal work, we provide analyst-led sessions, interactive dashboards, and a range of formats. For market-facing work, Futurum delivers turnkey activation and amplification that actually gets seen, by people and by LLMs, through our media and share of voice. This is research that moves decisions and markets.
+We will meet you wherever you are, from a fast-turn brief to a multi-year program, and shape the work to your goals, timeline, and budget. The right program for your moment.
+If any of this is useful, I would love to talk.
+Benjamin Brown
+VP, Custom Research · The Futurum Group
+Connect
+Newsletter Sign-up Form
+Get important insights straight to your inbox, receive first looks at eBooks, exclusive event invitations, custom content, and more. We promise not to spam you or sell your name to anyone. You can always unsubscribe at any time.
+All fields are required
+Email*
+First Name*
+Last Name*
+Country*
+United States
+Afghanistan
+Âland Islands
+Albania
+Algeria
+American Samoa
+Andorra
+Angola
+Anguilla
+Antarctica
+Antigua and Barbuda
+Argentina
+Armenia
+Aruba
+Australia
+Austria
+Azerbaijan
+Bahamas
+Bahrain
+Bangladesh
+Barbados
+Belarus
+Belgium
+Belize
+Benin
+Bermuda
+Bhutan
+Bolivia
+Bosnia and Herzegovina
+Botswana
+Bouvet Island
+Brazil
+British Indian Ocean Territory
+Brunei Darussalam
+Bulgaria
+Burkina Faso
+Burundi
+Cambodia
+Cameroon
+Canada
+Cape Verde
+Cayman Islands
+Central African Republic
+Chad
+Chile
+China
+Christmas Island
+Cocos (Keeling) Islands
+Colombia
+Comoros
+Congo
+Congo, The Democratic Republic of the
+Cook Islands
+Costa Rica
+Cote D\'Ivoire
+Croatia
+Cuba
+Cyprus
+Czech Republic
+Denmark
+Djibouti
+Dominica
+Dominican Republic
+Ecuador
+Egypt
+El Salvador
+Equatorial Guinea
+Eritrea
+Estonia
+Ethiopia
+Falkland Islands (Malvinas)
+Faroe Islands
+Fiji
+Finland
+France
+French Guiana
+French Polynesia
+French Southern Territories
+Gabon
+Gambia
+Georgia
+Germany
+Ghana
+Gibraltar
+Greece
+Greenland
+Grenada
+Guadeloupe
+Guam
+Guatemala
+Guernsey
+Guinea
+Guinea-Bissau
+Guyana
+Haiti
+Heard Island and Mcdonald Islands
+Holy See (Vatican City State)
+Honduras
+Hong Kong
+Hungary
+Iceland
+India
+Indonesia
+Iran, Islamic Republic Of
+Iraq
+Ireland
+Isle of Man
+Israel
+Italy
+Jamaica
+Japan
+Jersey
+Jordan
+Kazakhstan
+Kenya
+Kiribati
+Korea, Democratic People'S Republic of
+Korea, Republic of
+Kuwait
+Kyrgyzstan
+Lao People\'S Democratic Republic
+Latvia
+Lebanon
+Lesotho
+Liberia
+Libyan Arab Jamahiriya
+Liechtenstein
+Lithuania
+Luxembourg
+Macao
+Macedonia, The Former Yugoslav Republic of
+Madagascar
+Malawi
+Malaysia
+Maldives
+Mali
+Malta
+Marshall Islands
+Martinique
+Mauritania
+Mauritius
+Mayotte
+Mexico
+Micronesia, Federated States of
+Moldova, Republic of
+Monaco
+Mongolia
+Montserrat
+Morocco
+Mozambique
+Myanmar
+Namibia
+Nauru
+Nepal
+Netherlands
+Netherlands Antilles
+New Caledonia
+New Zealand
+Nicaragua
+Niger
+Nigeria
+Niue
+Norfolk Island
+Northern Mariana Islands
+Norway
+Oman
+Pakistan
+Palau
+Palestinian Territory, Occupied
+Panama
+Papua New Guinea
+Paraguay
+Peru
+Philippines
+Pitcairn
+Poland
+Portugal
+Puerto Rico
+Qatar
+Reunion
+Romania
+Russian Federation
+RWANDA
+Saint Helena
+Saint Kitts and Nevis
+Saint Lucia
+Saint Pierre and Miquelon
+Saint Vincent and the Grenadines
+Samoa
+San Marino
+Sao Tome and Principe
+Saudi Arabia
+Senegal
+Serbia and Montenegro
+Seychelles
+Sierra Leone
+Singapore
+Slovakia
+Slovenia
+Solomon Islands
+Somalia
+South Africa
+South Georgia and the South Sandwich Islands
+Spain
+Sri Lanka
+Sudan
+Suriname
+Svalbard and Jan Mayen
+Swaziland
+Sweden
+Switzerland
+Syrian Arab Republic
+Taiwan, Province of China
+Tajikistan
+Tanzania, United Republic of
+Thailand
+Timor-Leste
+Togo
+Tokelau
+Tonga
+Trinidad and Tobago
+Tunisia
+Turkey
+Turkmenistan
+Turks and Caicos Islands
+Tuvalu
+Uganda
+Ukraine
+United Arab Emirates
+United Kingdom
+United States Minor Outlying Islands
+Uruguay
+Uzbekistan
+Vanuatu
+Venezuela
+Viet Nam
+Virgin Islands, British
+Virgin Islands, U.S.
+Wallis and Futuna
+Western Sahara
+Yemen
+Zambia
+Zimbabwe
+By checking this box, you agree to our
+privacy policy
+and to sign up for emails from Futurum.
+Subscribed
+Thank you, we received your request, a member of our team will be in contact with you.

@@ -1,0 +1,287 @@
+URL: https://cribl.io/news/cribl-surpasses-usd300-million-in-arr-powering-the-essential-infrastructure/
+Scaricata: 2026-12-13 19:07 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Cribl Surpasses $300 million in ARR, Powering the Essential Infrastructure for the AI Era | Cribl
+AI Lab
+Explore the platform
+Stream
+Cribl.Cloud
+Edge
+StreamAI
+Detect
+Apps
+Search
+Cribl AI
+Lake
+Insights
+Interactive Demos
+Pricing
+Support
+Research Panel
+Activation Services
+Service Delivery Partners
+A New Way to SIEM
+Empowering Platform Engineering and SREs
+AI Observability
+Telemetry as a Shared Service
+10x Investigations
+Avoid Vendor Lock-In
+SOC Modernization
+Cost Control
+SIEM Migration
+NetOps Observability
+Cloud Migration
+DORA Compliance
+Data Strategy and Tiering
+See all Integrations
+Build
+Route
+Enrich
+Investigate
+Reduce
+Transform
+Store
+Replay
+Collect
+Onboard
+Redact
+Visualize
+Amazon Web Services - Nav
+Google - Nav
+Confluent - Nav
+Microsoft - Nav
+Crowdstrike - Nav
+Palo Alto Networks - Nav
+Deloitte - Nav
+Splunk - Nav
+Elastic - Nav
+Tines - Nav
+Exabeam - Nav
+Wiz - Nav
+Gigamon - Nav
+See all Integrations
+Healthcare
+Managed Security Services
+Technology and Software
+Communications & Media
+State, Local Government, and Education
+Retail
+Federal
+Manufacturing & Logistics
+Financial Services
+Read customer stories
+Download report
+Learn more
+Learn more
+Learn more
+Learn more
+Learn more
+Learn more
+Cribl Learning
+Cribl University
+Resource Library
+Tech Docs
+AI Readiness Hub
+Knowledge Base
+Community Slack
+Download Library
+Past Releases
+Support Portal
+Customer Success
+Blog & Podcasts
+Events
+Webinars
+Packs
+GitHub Repos
+Docker Hub
+Glossary
+Telemetry 101
+Observability 101
+AI 101
+Learn more
+Careers
+News
+Contact
+Leadership
+Cribl for Startups
+Read blog
+Partner Program
+Become a Partner
+Partner Login
+Schedule a demo
+Try a Sandbox
+Cloud trial
+Cribl.Cloud
+AI Lab
+Products
+Solutions
+Customers
+Resources
+About
+Pricing
+Demos
+Try Cribl
+AI Lab
+Products
+Solutions
+Customers
+Resources
+About
+Pricing
+Demos
+Try Cribl
+AI Lab
+Products
+Solutions
+Customers
+Resources
+About
+Pricing
+Demos
+Interactive demos
+Schedule a demo
+Try Cribl
+Try a Sandbox
+Cloud trial
+Download
+Log In
+Cribl.Cloud
+Support
+Press release
+Cribl Surpasses $300 million in ARR, Powering the Essential Infrastructure for the AI Era
+Back to Press Releases
+Press Release
+Cribl Surpasses $300 million in ARR, Powering the Essential Infrastructure for the AI Era
+Multi-product adoption grows more than 90% as Cribl customers grapple with soaring data volumes related to AI
+Date:
+February 11, 2026
+Contact:
+media@cribl.io
+SAN FRANCISCO, CA – February 11, 2026 –
+Cribl
+, the Data Engine for IT and Security, today announced that it surpassed $300 million in annual recurring revenue (ARR) in 2025, marking a major milestone from $200 million ARR in December 2024. Over the past year, the company has seen robust growth in multi-product adoption with the number of customers using more than one product increasing more than 90% year over year. Cribl’s cloud offerings, particularly Stream, Edge, Lake, and Search, contributed to this success with cloud ARR now over $130M,  growing over 75%, year over year.
+Now, as Cribl enters its next fiscal year, the company is focused on equipping customers with an architecture for an AI-first world. Agents operate continuously, generating orders of magnitude more queries and digital exhaust, such as logs, metrics, and traces, which will overwhelm legacy storage and analysis systems. Cribl’s open architecture is designed to efficiently manage this exhaust, known as telemetry data, and make it easier for large enterprises to move into the AI era.
+“Everyone has AI ambition, but most enterprises are realizing their legacy infrastructure simply wasn't built for it,” said Clint Sharp, co-founder and CEO of Cribl. “Current tools collapse under the speed and scale of AI workloads. Our continued growth proves that the market is ready for a new foundation. We are building agentic telemetry to turn AI ambition into infrastructure reality, giving our customers the open, vendor-agnostic architecture they need to lead in the AI era.
+Recent company highlights include:
+ARR growth: Cribl grew ARR in excess of 40% in FY’26 as the number of customers who spend $500k or more in ARR increased by more than 50%;
+Multi-product customers: Cribl grew multi-product customers more than 90% YoY as adoption of cloud services increased;
+Employees: In January, Cribl surpassed more than 1,000 employees, with EMEA and APJ as our fastest-growing regions;
+Customer growth: Cribl has increased its customer base more than 25% YoY, which now includes approximately 50% of the Fortune 100 and 35% of the Fortune 500.
+As Cribl continues to mature, the company appointed two new members to its board of directors: Mike Kourey, who has successfully led five companies through IPO, who serves as the audit committee chair, and Chirantan “CJ” Desai, President and CEO of MongoDB, who brings deep experience in scaling high-growth, product-led software companies. This strategic strengthening of leadership is mirrored in the company's commitment to its customers.
+Cribl’s commitment to growth and strategy is further reflected in the expansion of key industry partnerships. The company launched a major partnership with Palo Alto Networks and deepened partnerships with AWS, Microsoft Azure, Google Cloud Platform, Wiz, and CrowdStrike.
+The company’s growth and leadership was recognized throughout the industry in 2025 including being named to the Forbes Cloud 100, Forbes America’s Best Startup Employers (#1), Fortune Cyber60, Enterprise Tech 30 List, Deloitte Technology Fast 500.
+About Cribl
+Cribl is the AI Platform for Telemetry, purpose-built for IT and security data. Cribl's platform is a single, shared infrastructure that powers its own SIEM, observability, AI SOC, and other solutions, alongside custom applications people and AI agents build on top of it. Cribl provides a control plane to route and govern AI traffic, protect sensitive data, and monitor AI usage, cost, performance, and risk, so they can investigate issues and take action faster. Trusted by half of the Fortune 100, Cribl gives IT and security teams the choice, control, and flexibility to build custom tools, run ready-made solutions, or route data anywhere, without paying to store it twice. Founded in 2018, Cribl is remote-first with an office in San Francisco.
+Learn more:
+cribl.io
+Try now:
+Cribl Sandboxes
+Join us:
+Slack community
+Follow us:
+LinkedIn
+and
+X
+07/28/2026
+|
+Announcements
+What is agentic telemetry?
+Clint Sharp
+Read now
+07/14/2026
+|
+Announcements
+A new way to SIEM
+Clint Sharp
+Read now
+03/11/2026
+|
+Cribl Search
+The future of Search is here: Faster, simpler, AI-driven
+Jack Coates
+and
+Felicia Dorng
+Read now
+get started
+Choose how to get started
+See
+Cribl
+See demos by use case, by yourself or with one of our team.
+Schedule a demo
+Interactive Demo Center
+Try
+Cribl
+Get hands-on with a Sandbox or guided Cloud Trial.
+Try a Sandbox
+Start a Cloud Trial
+Free
+Cribl
+Process up to 1TB/day, no license required.
+Cribl.Cloud account
+Download
+Log in
+Support
+Cloud Trial
+Partners
+Products & Services
+Products Overview
+Cribl Stream
+Cribl Edge
+Cribl Search
+Cribl Lake
+Cribl.Cloud
+Apps
+Cribl AI
+Insights
+Cribl Pricing
+Activation Services
+Service Delivery Partners
+Learning & Resources
+Cribl University
+Knowledge Base
+Resource Library
+Documentation
+Downloads
+Blog
+Events
+Webinars
+Glossary
+Packs
+GitHub Repos
+Docker Hub
+Company
+About Cribl
+Careers
+Newsroom
+Customers
+Security
+Trust
+Legal
+Get Started
+Interactive Demo Center
+Try a Sandbox
+Cloud Trial
+Demo Request
+Contact Sales
+NewsLetter
+Subscribe Now
+Cribl
+Observability Pipelines, & Event Stream Processing
+4.6
+89 Ratings
+Submit a review
+©2018 – 2026 Cribl, Inc.
+Terms of Use
+Privacy Notice
+Cookie Settings
+Cribl, the AI Platform for Telemetry, empowers enterprises to manage and analyze telemetry for both humans and agents with no lock-in, no data loss, no compromises.
+Billy, our goat agent
+A new way to SIEM
+Decouple analysis from storage, so cost decisions don't create blind spots. It's a SIEM, but not as you know it.
+Learn more >
+Recommended
+What does Cribl do?
+What is the AI Platform for Telemetry?
+How can I build apps on Cribl's platform?
+I'd like to book a demo

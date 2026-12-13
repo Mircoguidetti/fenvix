@@ -1,0 +1,272 @@
+URL: https://www.cfo.com/news/cfos-report-a-lack-of-control-over-agentic-ai-related-costs/876715/
+Scaricata: 2026-12-13 19:08 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+CFOs report a lack of control over agentic AI-related costs | CFO.com
+Skip to main content
+CONTINUE TO SITE ➞
+Don't miss tomorrow's CFO.com industry news
+Let CFO.com's free newsletter keep you informed, straight from your inbox.
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Informa TechTarget
+|
+CFO Dive
+Explore our brands
+An Informa TechTarget Publication
+Opinion
+Library
+Events
+Press Releases
+Topics
+Sign up
+Search
+Sign up
+Search
+Searching our publications…
+People also ask
+Loading questions...
+Corporate Finance
+Human Capital
+People
+Regulation & Compliance
+Risk
+Strategy
+Tax
+Technology
+Series
+An article from
+CFOs report a lack of control over agentic AI-related costs
+Long-term reliance on human oversight of autonomous agents may not be sustainable as deployments multiply, a Bain & Co. report suggests.
+Published Dec. 9, 2026
+David McCann
+Contributing Editor
+Share
+Copy link
+Email
+LinkedIn
+X/Twitter
+Facebook
+Print
+License
+Add us on Google
+Getty Images
+While autonomous AI agents appear to show promise in some circumstances,
+they’re also making independent spending decisions over which finance chiefs have little control.
+In a recent Bain & Co.
+survey
+of 150 CFOs and other finance leaders, 77% reported unexpected or unbudgeted agentic AI costs. At the same time, though, just 17% said they were very or extremely concerned about controlling that spending.
+“That disconnect could become costly as companies scale agentic AI,” Bain wrote in its survey report. “Their costs depend not only on vendor prices and user demand, but also on decisions the technology makes as it works.”
+So far, most of the unexpected costs have been relatively minor, but 19% of survey respondents characterized them as significant. At the same time, a mere 17% said their companies can automatically slow or stop AI agents when they reach spending limits.
+Among respondents who are piloting or deploying agentic AI, only 10% said they capture nearly all related spending in formal cost reporting, the report noted. Additionally, just 16% can forecast next quarter’s costs within 10%. And only 6% consistently measure cost per transaction or workflow across most deployments.
+Bain speculated that one reason CFOs aren’t more concerned with controlling these costs is that most companies are employing human oversight of AI agents. Among the 74% of surveyed companies that have deployed agents, 87% require human review of consequential actions or those above spending or risk thresholds.
+“That protection may prove difficult to sustain,” Bain wrote. “As companies move from dozens of agents to hundreds or thousands, relying on people to review routine decisions could undermine the productivity gains that justified the investment.”
+However, even now, the report noted, there’s a striking difference in returns from agentic AI between companies that measure what agents cost or the value they deliver, and those that don’t.
+Among those that measure unit economics, whether broadly or for certain use cases, 75% reported returns meeting or exceeding expectations, versus 45% for companies that do not measure.
+With regard to costs, the most relevant metric, according to Bain, is the fully loaded cost of a business outcome, such as resolving a customer inquiry or processing an invoice. “That includes integration, infrastructure, licensing and human oversight, not simply the cost of running an AI model,” the report stressed.
+In fact, the surveyed CFOs cited model-usage charges less frequently as a source of AI costs (24% of respondents) than systems integration, premium AI models, software licenses or data infrastructure (36%, 32%, 29% and 29%, respectively).
+Add us on Google
+Share
+Copy link
+Email
+LinkedIn
+X/Twitter
+Facebook
+Print
+License
+Filed Under:
+Strategy
+,
+Technology
+Subscribe to The Balance
+Get the free daily newsletter with financial industry insights and practical advice for CFOs.
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Editors' picks
+Getty Images
+CFO crimes, litigation, financial control failures, ethics violations and more
+A collection of stories on CFOs who are in litigation, have failed to adhere to the law or failed ethics class.
+By CFO Editorial Staff •
+Updated Aug. 19, 2026
+Getty Images
+The CFO Peer Audit Series
+A collection of the Peer Audit series, where CFOs from different industries provide a take on the same question.
+By CFO Editorial Staff •
+Updated July 31, 2026
+Keep up with the story. Subscribe to the CFO.com free daily newsletter
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Subscribe to The Balance
+Get the free daily newsletter with financial industry insights and practical advice for CFOs.
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Take your
+knowledge further with
+Sign up for the free
+newsletter.
+Interested? Explore more of what
+has to offer.
+One-click newsletter signup
+You're all set
+Thanks for signing up!
+Please keep an eye out for a confirmation email from
+[email protected]
+To ensure we make it into your inbox regularly,
+add us to your allow list, mark us as a safe sender, or add us to your address book.
+Check out more from
+Most Popular
+CFOs On the Move: Week ending Dec. 11
+CFOs struggle to show AI’s impact in finance, survey finds
+Uncle Nearest founders arrested in the wake of ex-CFO’s guilty plea
+CFOs report a lack of control over agentic AI-related costs
+Library resources
+Webinar - on demand
+Controlling AI Spend:  Lessons from 1Password
+Custom content for
+1Password
+Webinar - on demand
+The AI Blueprint for Finance Teams
+Custom content for
+Snowflake
+Playbook
+AI-Powered Payments: Building Trust Through Smarter Data
+Custom content for
+Wex
+View all
+Company Announcements
+View all
+|
+Post a press release
+Events
+View all
+|
+Promote an event
+Subscribe to The Balance
+Get the free daily newsletter with financial industry insights and practical advice for CFOs.
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Company Announcements
+View all
+|
+Post a press release
+Anakai AI Appoints Dr. John Sachtouras CEO, Bringing Nearly Five Decades of Human Relationship…
+From Anakai AI
+December 08, 2026
+Younium Report Finds Half of European B2B SaaS Companies Losing Existing Customer Revenue
+From Younium
+November 25, 2026
+Want to share a company announcement with your peers?
+Get started
+➔
+Editors' picks
+Getty Images
+Tracker
+CPA requirements by state
+A resource to help finance leaders track the state-by-state changes to CPA requirements.
+By Adam Zaki •
+Updated March 5, 2026
+Spencer Platt via Getty Images
+The CFO Earnings Dispatch
+Monthly updates on interesting takes from CFOs on their company's earnings calls.
+By Adam Zaki •
+Updated Dec. 11, 2025
+Latest in Strategy
+AI needs a capital allocator
+By Atif Zaim
+CFOs report a lack of control over agentic AI-related costs
+By David McCann
+How to build AP capacity: Metric of the Month
+By Perry D. Wiggins
+The capitalization trap
+By Jared Andhamo
+Explore
+About
+Editorial Team
+Contact Us
+Newsletter
+Purchase Licensing Rights
+Press Releases
+CFO Magazine
+Reach our audience
+Advertising
+Post a press release
+Submit an opinion piece
+Promote an event
+Related Publications
+CFO Dive
+This website is owned and operated by
+Informa TechTarget
+,
+a global network that informs, influences and connects the world's technology buyers and sellers.
+© 2026 TechTarget, Inc. or its subsidiaries. All rights reserved. An Informa PLC company.
+Privacy policy
+|
+Terms of use
+|
+Take down policy
+|
+Cookie Preferences / Do Not Sell
+Search
+Searching our publications…
+Home
+Topics
+Corporate Finance
+Human Capital
+People
+Regulation & Compliance
+Risk
+Strategy
+Tax
+Technology
+Series
+Opinion
+Library
+Events
+Press Releases
+Get CFO.com in your inbox
+The free newsletter covering the top industry headlines
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.

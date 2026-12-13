@@ -1,0 +1,510 @@
+URL: https://us.ovhcloud.com/resources/blog/cloud-infrastructure-pricing-in-2026/
+Scaricata: 2026-12-13 19:09 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Cloud Infrastructure Pricing in 2026
+Open menu
+OVHcloud
+Notifications
+Back to menu
+No pending order
+No pending ticket
+My Account
+Back to menu
+My Account
+My bills
+My products and services
+My payment methods
+My orders
+My support tickets
+Contact Sales
+Support
+Back to menu
+Support
+Help Center
+Documentation
+Professional Services
+Support Levels
+Resources
+Back to menu
+Case Studies
+OVHcloud Videos
+API
+Tutorials
+Use Cases
+White Papers
+Solution Briefs
+OVHcloud Blog
+Open login menu
+Welcome to OVHcloud.
+Log in to order, manage your products and services, and track your orders.
+My Account
+Bare Metal & VPS
+Back to menu
+Bare Metal & VPS
+Dedicated Servers
+Back to menu
+Dedicated Servers
+Products
+All OVHcloud dedicated servers
+Advance Servers
+For companies looking to invest in versatile servers.
+Game Servers
+For video games and streaming platforms.
+Scale Servers
+Specifically designed for complex, high-resilience infrastructures.
+High Grade Servers
+The most powerful servers, optimized for critical loads.
+Dedicated server availability by region
+The availability of our bare-metal servers in various regions around the world
+Use Cases
+Website Business Application
+Hyperconverged Infrastructure
+Software Defined Storage
+Big Data & Analytics
+Archiving, Backup & Recovery
+Infrastructure Built for Blockchain
+Confidential Computing
+Databases on Bare Metal
+Gaming on Bare Metal
+High Performance Computing
+Eco Dedicated Servers
+Back to menu
+Eco Dedicated Servers
+Eco Dedicated Servers
+Explore our Dedicated Servers
+Kimsufi Servers
+Low-cost servers to get you started
+So you Start Servers
+A range of dedicated servers that are perfect for startups and very small businesses
+Rise Servers
+Tried-and-tested Intel and AMD platforms for competitive performance and price
+Operating systems and distributions
+Find the versions compatible with your Eco server
+VPS - Virtual Private Servers
+Back to menu
+VPS - Virtual Private Servers
+Virtual Private Servers – VPS
+Our VPS
+Our new VPS offers maximum resources, competitive pricing, enhanced security, and easy scaling — available across all our global data centers.
+Distributions and Licenses
+See all our distributions and licenses.
+Options
+Customize your VPS with our advanced options.
+VPS guides
+Use Cases
+Automated Workflows with n8n
+New
+WordPress Multisite Platform
+Game Hosting VPS
+Test Server with VPS
+Storage and backup
+Back to menu
+Storage and backup
+Storage and backup
+Explore all our solutions
+Backup Agent
+New
+Daily managed backup solution at a great price.
+Veeam Enterprise Plus
+A backup management solution, managed by OVHcloud and based on Veeam Backup & Replication.
+HYCU for OVHcloud
+Simplified data protection and disaster recovery for Nutanix environments
+Storage Servers
+Dedicated servers with more disk space for archiving, backup and distributed storage.
+Network
+Back to menu
+Network
+Network
+Additional IP
+Assign and move dynamic IP addresses from one service to another
+OVHcloud Load Balancer
+Balance your application load across multiple backend servers
+Private Network (vRack)
+Connect all your OVHcloud services together with an isolated private network
+OVHcloud Link Aggregation
+Get a redundant, high-bandwith private network
+OVHcloud Connect
+Connect your data center to OVHcloud.
+Public Bandwith
+Upgrade your default guaranteed bandwidth
+Bring Your Own IP (BYOIP)
+Bring your IP addresses and simplify your migration to OVHcloud
+Network Security
+Back to menu
+Network Security
+Network Security
+Anti DDoS infrastructure
+Keep your infrastructures protected against DDoS attacks
+Game DDoS Protection
+Protect your gaming and e-sport business with best-in-class security solution
+Identity, Security & Operations
+Back to menu
+Identity, Security & Operations
+Identity, Security & Operations
+Identity and Access Management (IAM)
+Secure your access management and enhance your productivity
+Logs Data Platform
+Complete platform to collect, store and view your logs
+Key Management Service (KMS)
+Secure your data across all your OVHcloud services from one central place.
+Service Logs
+Monitor your cloud environment’s performance and security.
+Public Cloud
+Back to menu
+Public Cloud
+Public Cloud
+Back to menu
+Public Cloud
+Public Cloud
+Discover Public Cloud
+Ecosystem of Services
+Automate your setup, propel your business.
+Pricing
+View our simple, accessible pricing.
+Public Cloud Free Trial
+Try out our cloud solutions at no cost!
+Savings Plans
+Choose a 12 or 36 month subscription and save on your Public Cloud resources.
+The Advantages of the OVHcloud Public Cloud Solution
+Discover the Benefits of OVHcloud Public Cloud Solutions For Your Business.
+Cloud Computing
+Find out more about this growing practice.
+Certification & Compliance
+Explore how OVHcloud builds trusted solutions.
+Availability by Region
+Explore our catalog coverage by region.
+Local Zones
+Deploy cloud services closer to your users.
+Our Documentation
+Read our guides and tutorials.
+Compute
+Back to menu
+Compute
+Compute
+Explore all our Compute Products
+Virtual Machine Instances
+Get versatile instances that can be adapted to suit all your needs.
+Cloud GPU
+Speed up your workloads with high-performance GPU instances.
+Our Documentation
+Browse our documentation and tutorials for the Compute range.
+Local Zone
+Deploy cloud services closer to your users.
+Storage
+Back to menu
+Storage
+Storage
+Explore all our Storage Products
+Block Storage
+Create storage volumes, which can be used as additional disks.
+Object Storage
+Get unlimited on-demand storage, accessible via the S3™ Compatible API.
+File Storage
+Secure, scalable, and cost-effective File Storage
+Local Zone
+Deploy cloud services closer to your users.
+Our Documentation
+Browse our documentation and tutorials for the Storage range.
+Network
+Back to menu
+Network
+Network
+Explore all our Network Products
+Private Network
+Deploy private networks via the OVHcloud vRack.
+Load Balancer
+Manage variable traffic by spreading it across multiple resources.
+Floating IP
+Assign and move your public IP from one service to another.
+Gateway
+Manage a single connection point between your private network & internet.
+Our Documentation
+View our documentation and tutorials for the Network range.
+Containers & Orchestration
+Back to menu
+Containers & Orchestration
+Containers & Orchestration
+Explore all our Containers & Orchestration Products
+Managed Kubernetes Service
+Orchestrate your containerized applications with a CNCF-certified Kubernetes cluster.
+Managed Private Registry
+Manage your images of containers and helmchart on a secure private registry.
+Our Documentation
+View our documentation and tutorials for the Containers & Orchestration Range.
+Databases
+Back to menu
+Databases
+Databases
+Discover all our Database Products
+MongoDB®
+Document-oriented NoSQL engine.
+MySQL®
+Popular relational database that adapts to your usage.
+PostgreSQL®
+The top open-source relational database engine.
+Valkey
+Smart in-memory storage.
+Our Documentation
+View our documentation and tutorials for the Databases Range
+Analytics
+Back to menu
+Analytics
+Analytics
+Explore all our Analytics Products
+Kafka®
+Queueing solution for deploying your event-driven architectures.
+Kafka® Connect
+Extension simplifying the ingestion of your sources to Apache Kafka®.
+Kafka® MirrorMaker
+Replication ensuring high availability for your Kafka® clusters.
+Logs Data Platform
+Complete platform to collect, store and view your logs.
+OpenSearch™
+A dedicated engine for indexing, searching and analyzing data.
+Dashboards
+Grafana® platform for creating dashboards.
+Our Documentation
+View our documentation and tutorials for the Data Analytics Range
+AI & Machine Learning
+Back to menu
+AI & Machine Learning
+AI & Machine Learning
+Explore Our AI & Machine Learning Products
+AI Notebooks
+Start up your Jupyter or VS Code notebooks in the cloud.
+AI Training
+Train your AI models.
+AI Deploy
+Deploy machine learning models & get your predictions.
+Our Documentation
+Browse our documentation for the AI & Machine Learning range.
+Identity, Security & Operations
+Back to menu
+Identity, Security & Operations
+Identity, Security & Operations
+Discover Our Identity, Security & Operations Products
+Identity and Access Management (IAM)
+Secure your access management and improve your productivity.
+Logs Data Platform
+Complete platform to collect, store and view your logs.
+Key Management Service (KMS)
+Secure your data across all your OVHcloud services from one place.
+Service Logs
+Monitor the performance and security of your cloud environment.
+Hosted Private Cloud
+Back to menu
+Hosted Private Cloud
+VMware
+Back to menu
+VMware
+VMware on OVHcloud
+Discover VMware on OVHcloud
+Managed VMware vSphere solutions
+Explore the flexibility of the cloud with our single-tenant Managed VMware starter packs.
+Public VCF as a Service
+Multi-tenant and fully managed VMware solution, powered by VMware Cloud Foundation
+Veeam option for VMware backup
+Minimize disruptions with our managed backup solution for virtual machines.
+Disaster Recovery Plan (Zerto DRP)
+Protect your organization with our powerful and reliable disaster recovery solution.
+Veeam Enterprise platform for all your backups
+Transform your existing on-premises infrastructure.
+Resources
+Compare VMware solutions
+Business continuity
+Data center extension and migration
+Veeam Enterprise Plus
+Nutanix
+Back to menu
+Nutanix
+Hosted Private Cloud
+NC2 on OVHcloud
+Nutanix Cloud Clusters (NC2) on OVHcloud
+Nutanix on OVHcloud
+Our scalable, hyperconverged platform (HCI), ready-to-use in just a few hours
+HYCU for OVHcloud
+Simplify backup and migration for your Nutanix® workloads
+Use cases
+Hybrid Multicloud
+Disaster Recovery Plan (DRP)
+Hyperconvergence, savings and ecology
+Disaster Recovery (DRaaS)
+Storage & Backup
+Back to menu
+Storage & Backup
+Storage and backup
+Veeam Backup as-a-Service
+Minimize disruptions with our managed backup solution for virtual machines.
+Disaster Recovery Plan (Zerto DRP)
+Stay one step ahead protecting your data.
+Veeam Backup for Public VCF
+Secure and fully managed backup solution for VMware Cloud Foundation.
+Veeam Enterprise - Licences
+A dedicated Veeam Backup Replication solution for all your backups
+HYCU for OVHcloud
+Simplified data protection and disaster recovery for Nutanix environments
+Object Storage
+Get S3-compatible unlimited storage on demand
+Network
+Back to menu
+Network
+Network
+Additional IP
+Assign and move dynamic IP addresses from one service to another
+OVHcloud Load Balancer
+Balance your application load across multiple backend servers
+Private Network (vRack)
+Connect all your OVHcloud services together with an isolated private network
+OVHcloud Connect
+Connect your data center to OVHcloud.
+Bring Your Own IP (BYOIP)
+Bring your IP addresses and simplify your migration to OVHcloud
+Network Security
+Back to menu
+Network Security
+Network Security
+Anti-DDoS infrastructure
+Keep your infrastructures protected against DDoS attacks
+Identity, Security & Operations
+Back to menu
+Identity, Security & Operations
+Identity, Security & Operations
+Identity and Access Management (IAM)
+Secure your access management and enhance your productivity
+Logs Data Platform
+Complete platform to collect, store and view your logs
+Key Management Service (KMS)
+Secure your data across all your OVHcloud services from one central place.
+Service Logs
+Monitor your cloud environment’s performance and security.
+Attestations & Certifications
+Back to menu
+Attestations & Certifications
+Attestations & Certifications
+Full list of standards and regulations
+HIPAA and HITECH
+Hosting healthcare data in the US
+PCI DSS
+Financial data hosting
+ISO/IEC 27001, 27017 and 27018
+Information Security Management
+ISO/IEC 27701
+Managing the security of personal data processing
+SOC 1, 2 and 3
+AICPA SSAE 16/ISAE 3402 type II attestation and reports
+Enterprise
+Back to menu
+Enterprise
+Enterprise
+Find out more about Enterprise
+Datacenter Extensions with Cloud Solutions
+Prepare to transform your on-site infrastructure.
+Attestations & Certifications
+List of OVHcloud attestations and certifications and the compliance standards we meet
+Quick Access
+View our solutions
+Ecosystem
+Back to menu
+Ecosystem
+Partner Program
+An initiative dedicated to our reseller partners, integrators, administrators and consultants.
+Startup Program
+A support program for startups and scaleups to accelerate their growth
+Quick Access
+Sign up for the OVHcloud Partner Program
+Sign up for the OVHcloud Startup Program
+About
+Back to menu
+About
+About
+Company Overview
+Press
+Global infrastructure
+Contact Us
+Our Local Zones
+Backbone Network
+Careers
+Patent Pledge
+Legal
+Leadership Team
+Quick Access
+Privacy Policy
+Attestations & Certifications
+Cloud Infrastructure Pricing in 2026
+Cloud Hosting Blog
+Cloud Infrastructure Pricing in 2026
+Cloud Infrastructure Pricing in 2026: What's Driving It, What to Evaluate, and How to Choose
+If your infrastructure budget for 2026 looks different from what you planned twelve months ago, you're not imagining it. This is the year cloud infrastructure teams are re-examining pricing assumptions that held steady for the better part of a decade. A global memory market disruption that began in fall 2025 has touched nearly every cloud and hosting provider, and the ripple effects are now showing up in invoices.
+If your cloud costs have already increased, or you're weighing whether to shop around, this guide walks through what's driving the change, what to evaluate before you move any workloads, and how OVHcloud approaches the moment differently.
+What's driving cloud price increases industry-wide
+The root cause is a global shortage of RAM and flash storage. Since the AI boom accelerated in 2025, memory manufacturers have redirected a large share of production capacity toward high-bandwidth memory for GPUs, without a corresponding drop in demand for the conventional DRAM and NAND that ordinary servers use. The result: independent analyst firm TrendForce reports that DDR4 prices climbed 158% and DDR5 prices surged 307% since September 2025 (
+source
+), and OVHcloud's projections suggest RAM prices could rise 250% to 300% by the end of 2026 compared to September 2025 (
+source
+), with pricing not expected to normalize before 2028.
+No provider is exempt from this. The real differences are in how each one communicates and absorbs the shock. OVHcloud has been notably transparent, publishing a
+dedicated blog post
+that walks through the market dynamics and states plainly that OVHcloud has chosen not to automatically pass on the full component cost increase, targeting an average price increase of 9% to 11% for Public Cloud, Private Cloud, and Bare Metal hardware deployed between 2026 and 2028 (VPS pricing was addressed separately, in its own update). Other providers have taken different paths. Publicly reported pricing data shows Hetzner raised cloud server prices by 30% to 37% in its Germany and Finland regions effective April 1, 2026, as part of a broader increase that also touched its US and Singapore infrastructure (
+source
+). A subsequent adjustment effective mid-June 2026 pushed further, with US VPS prices reportedly surging 107% to 204%, hitting budget servers using shared CPU cores hardest (
+source
+).
+What to evaluate when re-choosing a cloud provider
+A sticker-price comparison won't tell you much in this market. Here's what matters when stress-testing a provider decision in 2026.
+Total cost, not just the VM price. The monthly instance rate is only one line item. Data egress charges, storage fees, bandwidth caps, and API call fees can quietly double a bill once a workload scales. Model your total cost at 2x and 5x of your current usage, not just at today's footprint.
+How the provider handles market pressure. Ask whether a provider owns its infrastructure — from server manufacturing to data center operations — or whether it resells capacity sourced through third-party supply chains. Vertically integrated providers like OVHcloud generally have more levers to pull (procurement timing, hardware lifecycle management) before they need to pass costs straight through to customers.
+Infrastructure transparency. Does the provider publish pricing publicly and explain changes when they happen, or do you find out via a support email after the fact? In a volatile hardware market, a provider's communication style during a price change is a useful signal about how they'll treat you as a customer going forward.
+Growth path. Can you start on a VM, move to bare metal as workloads mature, and eventually run Kubernetes — all without re-architecting or switching providers? Provider sprawl adds operational overhead and makes future price shocks harder to absorb, since you're now managing risk across multiple vendors instead of one.
+US data residency. If you run regulated workloads — healthcare, finance, government contracts — verify where your data lives, not just where the provider is headquartered. "US region" and "US-owned infrastructure" aren't always the same thing.
+The OVHcloud case
+Running that checklist against OVHcloud surfaces a few concrete data points.
+On pricing transparency, OVHcloud publishes its rates openly. At the 4 vCore tier, for example, VPS-2 with 4 vCores, 8 GB RAM, and 75 GB NVMe SSD storage,
+starting from $8.50/month on us.ovhcloud.com
+— published, no quote required.
+On total cost, OVHcloud
+doesn't charge ingress or egress fees
+, which matters for any data-intensive workload — backups, analytics pipelines, multi-cloud replication — where transfer fees elsewhere tend to be the line item nobody budgeted for.
+On growth path, OVHcloud runs one catalog spanning cloud VMs, Bare Metal, Public Cloud, and Kubernetes, so scaling up doesn't require a provider switch.
+On infrastructure ownership and US residency, OVHcloud operates its own US data centers rather than reselling third-party capacity, giving infrastructure teams a clearer line of sight into where workloads and data really sit.
+None of this makes any provider immune to the memory market — it just changes how the pressure gets distributed.
+See how OVHcloud compares
+The clearest way to evaluate a provider in this market is side by side, with real numbers.
+See how OVHcloud compare
+s to review published pricing across compute, storage, and bandwidth. Ready to test it on a real workload?
+Explore VPS options
+and spin up an instance in minutes.
+Ready to Get Started?
+Contact us
+Back to top
+Tools
+My Account
+API
+Network Status
+Service Status
+Report Abuse
+Support
+Help Center
+OVHcloud US Documentation
+Learning Center
+Glossary
+Professional Services
+Support Levels
+Contact us
+New orders, technical advice, questions?
+Contact Sales
+Talk to an Expert
+News
+Press
+Blog
+Events
+Deals
+Articles
+Social Networks
+Newsletter Signup
+Copyright ©2026 OVH US LLC and affiliated companies all rights reserved. OVHcloud, the OVHcloud logo and all other OVH marks contained herein are registered trademarks of OVH SAS.
+All other marks contained herein are the property of their respective owners.
+Terms of Service
+Privacy policy
+About OVHcloud
+OVHcloud Careers

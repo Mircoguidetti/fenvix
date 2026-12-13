@@ -1,0 +1,718 @@
+URL: https://cast.ai/pricing/
+Scaricata: 2026-12-13 19:08 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Cast AI Pricing for Automated Kubernetes Management – Cast AI
+CAST RADAR
+: Kubernetes context for your team and AI agents.
+Learn more →
+Skip to content
+Pricing request
+Get a custom quote
+Cast AI’s pricing model depends on a few factors that are specific to your environment, so we’ll need to get in touch to give accurate pricing information.
+4.8/5
+262 reviews
+Name
+This field is for validation purposes and should be left unchanged.
+Work email
+(Required)
+Which product you are interested in?
+(Required)
+Pick a product
+Kubernetes Workload Optimization
+Standard Cluster Optimization
+Karpenter Cluster Optimization
+GPU Optimization (OMNI)
+Database Optimization
+Storage Optimization
+Coding Platform (Kimchi)
+Other
+How many clusters do you have?
+(Required)
+1-4
+5-10
+10+
+I don't know
+Do you use GPU?
+(Required)
+Yes
+No
+I don’t know
+How did you hear about us?
+(Required)
+By submitting this form, you acknowledge and agree that Cast AI will process your personal information in accordance with the
+Privacy Policy
+.
+UTM Source Current
+UTM Medium Current
+UTM Campaign Current
+UTM Term Current
+UTM Content Current
+Ref ID Current
+gclid Current
+Current URL
+Get quote
+Trusted by 2100+ companies globally
+Book a demo
+See how Cast AI can transform your cloud-native operations and maximize Kubernetes cost savings.
+First name
+(Required)
+Last name
+(Required)
+Work email
+(Required)
+Job title
+(Required)
+Which product you are interested in?
+(Required)
+Pick a product
+Workload Autoscaler
+Node Autoscaler
+Karpenter Enterprise Suite
+CAST RADAR
+OMNI Compute
+Database Optimizer
+Storage Autoscaler
+Kimchi
+Other
+Country
+(Required)
+Select country
+United States
+Canada
+Israel
+United Kingdom
+India
+Germany
+Albania
+Algeria
+Andorra
+Angola
+Anguilla
+Antarctica
+Antigua and Barbuda
+Argentina
+Armenia
+Aruba
+Australia
+Austria
+Azerbaijan
+Bahamas
+Bahrain
+Bangladesh
+Barbados
+Belarus
+Belgium
+Belize
+Benin
+Bermuda
+Bhutan
+Bolivia
+Bonaire
+Bosnia and Herzegovina
+Botswana
+Bouvet Island
+Brazil
+British Indian Ocean Territory
+Brunei Darussalam
+Bulgaria
+Burkina Faso
+Burundi
+Cambodia
+Cameroon
+Cayman Islands
+Central African Republic
+Chad
+Chile
+China
+Christmas Island
+Cocos (Keeling) Islands
+Colombia
+Comoros
+Congo
+Congo,
+Cook Islands
+Costa Rica
+Croatia
+Cuba
+Curaçao
+Cyprus
+Czech Republic
+Côte d'Ivoire
+Denmark
+Djibouti
+Dominica
+Dominican Republic
+Ecuador
+Egypt
+El Salvador
+Equatorial Guinea
+Eritrea
+Estonia
+Ethiopia
+Falkland Islands (Malvinas)
+Faroe Islands
+Fiji
+Finland
+France
+French Guiana
+French Polynesia
+French Southern Territories
+Gabon
+Gambia
+Georgia
+Ghana
+Gibraltar
+Greece
+Greenland
+Grenada
+Guadeloupe
+Guam
+Guatemala
+Guernsey
+Guinea
+Guinea-Bissau
+Guyana
+Haiti
+Heard Island and McDonald Islands
+Holy See
+Honduras
+Hong Kong
+Hungary
+Iceland
+Indonesia
+Iran
+Iraq
+Ireland
+Isle of Man
+Italy
+Jamaica
+Japan
+Jersey
+Jordan
+Kazakhstan
+Kenya
+Kiribati
+Kuwait
+Kyrgyzstan
+Lao People's Democratic Republic
+Latvia
+Lebanon
+Lesotho
+Liberia
+Libya
+Liechtenstein
+Lithuania
+Luxembourg
+Macao
+Madagascar
+Malawi
+Malaysia
+Maldives
+Mali
+Malta
+Marshall Islands
+Martinique
+Mauritania
+Mauritius
+Mayotte
+Mexico
+Micronesia
+Moldova
+Monaco
+Mongolia
+Montenegro
+Montserrat
+Morocco
+Mozambique
+Myanmar
+Namibia
+Nauru
+Nepal
+Netherlands
+New Caledonia
+New Zealand
+Nicaragua
+Niger
+Nigeria
+Niue
+Norfolk Island
+Macedonia
+Norway
+Oman
+Pakistan
+Palau
+Palestine
+Panama
+Papua New Guinea
+Paraguay
+Peru
+Philippines
+Pitcairn
+Poland
+Portugal
+Qatar
+Romania
+Russian Federation
+Rwanda
+Réunion
+Saint Barthélemy
+Saint Helena, Ascension and Tristan da Cunha
+Saint Kitts and Nevis
+Saint Lucia
+Saint Martin (French part)
+Saint Pierre and Miquelon
+Saint Vincent and the Grenadines
+Samoa
+San Marino
+Sao Tome and Principe
+Saudi Arabia
+Senegal
+Serbia
+Seychelles
+Sierra Leone
+Singapore
+Sint Maarten (Dutch part)
+Slovakia
+Slovenia
+Solomon Islands
+Somalia
+South Africa
+South Georgia and the South Sandwich Islands
+South Korea
+South Sudan
+Spain
+Sri Lanka
+Sudan
+Suriname
+Svalbard and Jan Mayen
+Sweden
+Switzerland
+Syrian Arab Republic
+Taiwan
+Tajikistan
+Tanzania
+Thailand
+Timor-Leste
+Togo
+Tokelau
+Tonga
+Trinidad and Tobago
+Tunisia
+Turkmenistan
+Turks and Caicos Islands
+Tuvalu
+Turkey
+US Minor Outlying Islands
+Uganda
+Ukraine
+United Arab Emirates
+Uruguay
+Uzbekistan
+Vanuatu
+Venezuela
+Viet Nam
+Virgin Islands, British
+Wallis and Futuna
+Western Sahara
+Yemen
+Zambia
+Zimbabwe
+Aland Islands
+State
+(Required)
+Alabama
+Alaska
+American Samoa
+Arizona
+Arkansas
+California
+Colorado
+Connecticut
+Delaware
+District of Columbia
+Florida
+Georgia
+Guam
+Hawaii
+Idaho
+Illinois
+Indiana
+Iowa
+Kansas
+Kentucky
+Louisiana
+Maine
+Maryland
+Massachusetts
+Michigan
+Minnesota
+Mississippi
+Missouri
+Montana
+Nebraska
+Nevada
+New Hampshire
+New Jersey
+New Mexico
+New York
+North Carolina
+North Dakota
+Northern Mariana Islands
+Ohio
+Oklahoma
+Oregon
+Pennsylvania
+Puerto Rico
+Rhode Island
+South Carolina
+South Dakota
+Tennessee
+Texas
+Utah
+U.S. Virgin Islands
+Vermont
+Virginia
+Washington
+West Virginia
+Wisconsin
+Wyoming
+Armed Forces Americas
+Armed Forces Europe
+Armed Forces Pacific
+Canada State
+(Required)
+Alberta
+British Columbia
+Manitoba
+New Brunswick
+Newfoundland and Labrador
+Nova Scotia
+Ontario
+Quebec
+Saskatchewan
+India State
+(Required)
+Andaman and Nicobar
+Andhra Pradesh
+Arunachal Pradesh
+Assam
+Bihar
+Chandigarh
+Chhattisgarh
+Dadra and Nagar Haveli
+Delhi
+Goa
+Gujarat
+Haryana
+Himachal Pradesh
+Jammu and Kashmir
+Jharkhand
+Karnataka
+Kerala
+Ladakh
+Lakshadweep
+Madhya Pradesh
+Maharashtra
+Manipur
+Meghalaya
+Mizoram
+Nagaland
+Odisha
+Puducherry
+Punjab
+Rajasthan
+Sikkim
+Tamil Nadu
+Telangana
+Tripura
+Uttar Pradesh
+Uttarakhand
+West Bengal
+Daman and Diu
+Germany State
+(Required)
+Berlin
+Brandenburg
+Bremen
+Hamburg
+Hesse
+Mecklenburg-Vorpommern
+Lower Saxony
+North Rhine-Westphalia
+Saxony-Anhalt
+Saxony
+Schleswig-Holstein
+Thuringia
+Baden-Württemberg
+Bavaria
+Rhineland-Palatinate
+Saarland
+UK Location
+(Required)
+Aberdeen City
+Abergavenny
+Aberystwyth
+Abingdon
+Accrington
+Addlestone
+Alderley Edge
+Alnwick
+Altrincham
+Amersham
+Andover
+Ashby de la Zouch
+Ashford
+Aylesbury
+Ayr
+Bagshot
+Banbury
+Barnsley
+Basildon
+Basingstoke
+Bath
+Bedford
+Belfast
+Bescot
+Beverley
+Birmingham
+Blackpool
+Blaenau Gwent
+Bolton
+Borehamwood
+Bracknell
+Bradford
+Brentford
+Brentwood
+Bridgwater
+Brighton
+Bristol
+Burnley
+Bury
+Bury Saint Edmunds
+Caerdydd
+Camberley
+Cambridge
+Cardiff
+Carlisle
+Ceredigion
+Cheadle
+Chelmsford
+Cheltenham
+Chertsey
+Chester
+Chichester
+Chippenham
+Christchurch
+Cirencester
+Clifton
+Coalville
+Colchester
+Cossington
+Coventry
+Craigavon
+Crawley
+Crewe
+Cumbria
+Datchet
+Denham
+Derby
+Derbyshire
+Derry
+Didcot
+Diss
+Doncaster
+Dorchester
+Dundee
+Dunstable
+Durham
+Eastleigh
+Edinburgh
+Egham
+Elland
+Ely
+Enderby
+Epsom
+Ewell
+Exeter
+Farnborough
+Farnham
+Feltham
+Fleet
+Folkestone
+Frimley
+Glasgow
+Gloucester
+Gloucestershire
+Godalming
+Goole
+Goonhavern
+Goring-by-Sea
+Great Malvern
+Guildford
+Gurgaon
+Halton
+Hampshire
+Handforth
+Harpenden
+Harrogate
+Havant
+Haywards Heath
+Hemel Hempstead
+Hereford
+Hertford
+Hertfordshire
+High Wycombe
+Hinckley
+Hook
+Horley
+Horsforth
+Huddersfield
+Hungerford
+Huntingdon
+Hythe
+Inverness
+Ipswich
+Keele
+Kent
+Kingston upon Hull
+Knowsley District (B)
+Krakow
+Lancashire
+Lancaster
+Larbert
+Lasswade
+Leeds
+Leicester
+Leicestershire
+Leominster
+Lewes
+Lichfield
+Lincoln
+Liverpool
+Livingston
+Loughborough
+London
+Lowestoft
+Luton
+Maidenhead
+Maidstone
+Malmesbury
+Manchester
+Marlow
+Melton Mowbray
+Milton Keynes
+Mold
+Motherwell
+Nelson
+Newbury
+Newcastle upon Tyne
+Newport
+Newry
+Newtownabbey
+Normanton
+North Yorkshire
+Northampton
+Norwich
+Nottingham
+Oakham
+Oxford
+Oxfordshire
+Paisley
+Perth
+Peterborough
+Petersfield
+Pontypridd
+Poole
+Preston
+Purfleet
+Reading
+Redditch
+Redhill
+Reigate
+Renfrewshire
+Rickmansworth
+Rochdale
+Rode
+Royal Leamington Spa
+Royal Tunbridge Wells
+Royston
+Runcorn
+Saint Albans
+Sale
+Salford
+Sandwell
+Sevenoaks
+Sheffield
+Shirebrook
+Shrewsbury
+Skipton
+Slough
+Smethwick
+Snodland
+Solihull
+Somerset
+Southampton
+Southport
+Stafford
+Staffordshire
+Staines-upon-Thames
+Stevenage
+Stockton-on-Tees
+Stoke-on-Trent
+Stone
+Stroud
+Suffolk
+Sunderland
+Surrey
+Swindon
+Taunton
+Telford and Wrekin
+Thames Ditton
+Trafford
+Trowbridge
+Truro
+Twyford
+Wakefield
+Walsall
+Warrington
+Warwick
+Warwickshire
+Welwyn Garden City
+West Bromwich
+West End
+West Malling
+Weston-super-Mare
+Weybridge
+Winchester
+Windermere
+Windsor
+Witney
+Wokingham
+Worcester
+Worcestershire
+Yate
+York
+Consent
+Allow email activity tracking
+Which Kubernetes cloud services do you use?
+(Required)
+EKS
+GKE
+AKS
+OpenShift on AWS
+Migrating to Kubernetes
+How did you hear about us?
+(Required)
+By submitting this form, you acknowledge and agree that Cast AI will process your personal information in accordance with the
+Privacy Policy
+.
+UTM Source Current
+UTM Medium Current
+UTM Campaign Current
+UTM Term Current
+UTM Content Current
+Ref ID Current
+gclid Current
+Current URL
+Select time and date

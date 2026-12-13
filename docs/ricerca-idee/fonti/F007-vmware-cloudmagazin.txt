@@ -1,0 +1,200 @@
+URL: https://www.cloudmagazin.com/en/2026/03/18/vmware-cost-trap-2026-it-teams-examine-alternatives/
+Scaricata: 2026-12-13 19:07 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+VMware Cost Trap 2026: IT Teams Examine Alternatives
+Sunday, December 13, 2026 · Week 50
+DE
+·
+EN
+·
+FR
+·
+ES
+Dark
+News
+Guides
+Expert Opinions
+Artificial Intelligence
+Data Centers
+Reboot Germany
+Success Stories
+Security
+Search
+What are you looking for?
+Search
+News
+Guides
+Expert Opinions
+Artificial Intelligence
+Data Centers
+Reboot Germany
+Success Stories
+Security
+Search articles
+DE
+·
+EN
+·
+FR
+·
+ES
+Dark mode
+Subscribe to the MBF Media Newsletter
+Data Centers
+News
+VMware Cost Trap 2026: IT Teams Examine Alternatives
+AT&T is suing over a sharp price rise, while Gartner expects VMware migrations to accelerate. Which alternative fits IT teams?
+By
+Benedikt Langer
+March 18, 2026
+7 min read
+AT&T sues Broadcom over a 1,050 percent price increase. An Austrian SME saves 83 percent after migrating to Proxmox. Gartner predicts that by 2028, approximately 70 percent of enterprise VMware customers will migrate at least half of their virtual workloads. The VMware cost trap is no longer an abstract issue; it is a concrete decision that IT teams will need to make in the next twelve months.
+Key Takeaways
+📊 AT&T documents a VMware price increase of 1,050 percent by Broadcom. European cloud providers report increases of up to 1,500 percent (The Register, CISPE 2026).
+🔄 Broadcom has completely revamped its licensing model: only subscriptions now, reducing 8,000 SKUs to 4, and eliminating perpetual licenses.
+🛠️ Proxmox VE grows to 1.5 million hosts and 200,000 community members. A DACH company (CIIT Software, 79 VMs) saves 83 percent after migration.
+📈 Gartner predicts: 70 percent of VMware enterprise customers will migrate at least 50 percent of their workloads by 2028 (Gartner Market Guide 2025). By 2028, half of their workloads will be migrated (Market Guide, November 2025).
+⚖️ CISPE filed a competition complaint against Broadcom with the EU Commission on March 19, 2026.
+What Broadcom Has Changed
+Since early 2024, Broadcom has fundamentally transformed VMware’s licensing model. Perpetual licenses are no longer available. Existing customers can continue to use their current licenses, but support renewals (SnS) are no longer possible. The entire portfolio has been reduced from approximately 8,000 SKUs to four core products: VMware Cloud Foundation (VCF), vSphere Foundation, vSphere Standard, and vSphere Essential Plus.
+For many customers, this consolidation means a significant cost increase. Those who previously licensed individual VMware components must now purchase complete bundles. AT&T documented in a court filing a price increase of 1,050 percent. The European Cloud Provider Association CISPE reports increases between 800 and 1,500 percent among its members.
+1,050 %
+AT&T Price Increase (Court Filing)
+8,000 → 4
+Reduced to 4 Bundles
+70 %
+Migration by 2028 (Gartner)
+Sources: The Register (10/2024), Gartner Market Guide (11/2025), Broadcom
+Key Metric
+50 %
+An Austrian SME saves after migration
+Key Metric
+83 %
+Gartner predicts that by 2028, approximately 70% of
+Key Metric
+70 %
+enterprise VMware customers will have migrated half of their virtual workloads
+Why the Migration Moment is Now
+Before the acquisition closed, Broadcom CEO Hock Tan answered the question of higher VMware prices in December 2022: “The answer is simple: No.” Broadcom’s reading today is that the bundles include more features than the old single licenses. What customers experience: They pay for features they don’t need and can no longer license the old configuration.
+On March 19, 2026, CISPE filed a competition complaint against Broadcom with the EU Commission. The trigger: Broadcom ended the VMware Cloud Service Provider Program (VCSP) in January 2026. Most European cloud providers were excluded from the partner program. The ECCO (European Cloud Competition Observatory) rated Broadcom’s practices as “red.”
+Gartner analyst Julia Palmer summarized it at the IT Symposium in September 2025: The server virtualization market is experiencing the most significant disruption in decades. The forecast: By 2028, 70 percent of enterprise VMware customers will shift 50 percent of their virtual workloads to alternatives.
+”
+// Quote
+In essence: What have we learned? We have learned that some don’t want to pay for some of the great things that are part of our great products.
+Hock Tan
+· CEO Broadcom, VMware Explore Barcelona (2024)
+The Four Alternatives Compared
+The market has reacted to the VMware crisis. Four alternatives have crystallized, each with a different profile:
+Proxmox VE
+is the open-source alternative from Austria. 1.5 million installed hosts, 200,000 community members, native VMware import wizard since version 8.1. Co-founder Martin Maurer estimates that about 95 percent of VMware setups can be easily converted. The costs range from zero Euro (Community Edition) to 10,980 Euro per year (Premium with Backup Server). In the DACH region, Proxmox is the most commonly cited alternative.
+Nutanix AHV
+is the enterprise alternative. 40 percent of Nutanix bookings in fiscal year 2025 were direct VMware replacements. 82 percent of Nutanix customers already use the AHV hypervisor. In September 2025, Nutanix announced an Azure Arc integration. The disadvantage: Nutanix is also a proprietary stack with its own lock-in risks.
+Red Hat OpenShift Virtualization
+targets companies that want to run containers and VMs on a platform. The new product OpenShift Virtualization Engine (OVE) is a VMware-only alternative without container overhead. Red Hat promises up to 77 percent TCO improvement on AMD hardware. The downside: Kubernetes complexity is real, even if Red Hat abstracts it.
+Microsoft Azure Local
+(formerly Azure Stack HCI) fits for companies already deeply in the Microsoft stack. Hyper-V as a hypervisor is mature and included in most Windows Server licenses. For pure virtualization without cloud attachment, Hyper-V remains a pragmatic choice.
+DACH Practical Example: CIIT Software Migrates 79 VMs
+CIIT Software GmbH from Austria operated VMware for nearly 20 years: 148 cores, 6 sockets, 79 virtual machines. After the Broadcom acquisition, the VMware minimum license increased to about 10,548 Euro per year. The alternative Proxmox Basic: 1,770 Euro per year. An 83 percent saving.
+The migration took several months including evaluation. The team first tested non-critical workloads, then production systems. According to CIIT, the technical migration was simpler than expected. The biggest challenge: adapting internal processes and documentation.
+For a typical mid-sized company with 50 to 200 VMs, migration consultants estimate the effort at 8 to 12 weeks with structured planning. Complex enterprise environments with thousands of VMs require 6 to 18 months.
+Decision Matrix: Which Alternative Fits Whom?
+The right choice depends on three factors: budget, team size, and cloud strategy.
+Proxmox VE
+is suitable when the budget is limited, the team has Linux experience, and enterprise support SLAs are not necessary. Ideal for medium-sized businesses with 20 to 200 VMs.
+Nutanix AHV
+is the right choice when enterprise support is essential, the budget is available, and a unified platform for compute, storage, and networking is desired. Ideal for enterprises with over 200 VMs and dedicated IT teams.
+OpenShift Virtualization
+is the best fit when both containers and VMs need to run on the same platform and Kubernetes expertise is present or planned. Ideal for cloud-native teams looking to gradually migrate VMware legacy VMs.
+Azure Stack HCI / Hyper-V
+is the right choice when Microsoft licenses are already in place and a strategic hybrid cloud connection to Azure is desired. Minimal transition effort for Microsoft-centric environments.
+Checklist: 5 Steps to a VMware Exit Strategy
+Clarify Contractual Situation:
+When does the current VMware contract expire? What terms does Broadcom offer for renewal? Note: A 20% surcharge applies for late renewal.
+Create Workload Inventory:
+Identify which VMs are running, which are critical, and which can be consolidated or retired. Tools like RVTools or vRealize can assist in this assessment.
+Pilot with 10 to 20 VMs:
+Migrate a non-critical environment to the target alternative. Proxmox offers a native VMware Import Wizard, Nutanix provides Move, and Red Hat offers MTV.
+Calculate TCO Over 3 Years:
+Consider not only licensing costs but also training, migration, support, and any hardware requirements (Nutanix appliances vs. standard servers).
+Migration Timeline with Buffer:
+Allow 8 to 12 weeks for medium-sized businesses and 6+ months for enterprises. Avoid making rushed decisions due to time pressure, but also do not wait until the Broadcom contract expires.
+Conclusion: The Question Is Not Whether, but When
+The VMware cost trap is real, documented, and affects businesses of all sizes. Broadcom is prioritizing margins over customer retention. The alternatives are more mature than they were two years ago. Proxmox for medium-sized businesses, Nutanix for enterprises, OpenShift for cloud-native teams. The only mistake IT leaders can make now is to do nothing and hope that the next contract renewal will be more favorable. The numbers tell a different story.
+Frequently Asked Questions
+How significant are the VMware price increases by Broadcom?
+Documented cases range from 150 percent to 1,500 percent. AT&T has complained of a 1,050 percent increase (court documents). The European CISPE reports 800 to 1,500 percent increases for cloud providers. For medium-sized customers, typical increases range from 300 to 600 percent during contract renewal.
+Can I continue using my existing VMware licenses?
+While perpetual licenses remain technically valid, support extensions are no longer available. Without support, there are no security patches or compatibility guarantees. Practically, this forces migration or a subscription transition.
+How long does a VMware-to-Proxmox migration take?
+For medium-sized environments (50 to 200 VMs): 8 to 12 weeks with structured planning. Proxmox VE 8.1 offers a native VMware Import Wizard. CIIT Software (79 VMs) required several months including evaluation. Enterprise environments with thousands of VMs: 6 to 18 months.
+Is Proxmox suitable for enterprise deployment?
+Proxmox VE is deployed on 1.5 million hosts and offers enterprise support subscriptions. The limitations include no dedicated sales team, no consulting, and no hardware bundles. Those needing enterprise SLAs and a dedicated contact should consider evaluating Nutanix AHV.
+What happens to VMware partners and resellers in Germany?
+Broadcom has transformed the partner program to an invitation-only model. Many MSPs and smaller resellers have been excluded. The VCSP program will be fully terminated in January 2026. CISPE subsequently filed a competition complaint with the EU Commission on March 19, 2026. Large system houses (Bechtle, Computacenter) remain partners but have limited negotiation flexibility.
+Related Articles
+Sovereign Cloud as a Board Decision
+– Strategic Perspective on Cloud Infrastructure (Digital Chiefs)
+SAP Migration 2026: Medium-Sized Enterprises Under Pressure
+– Parallels to the VMware Situation (MyBusinessFuture)
+Multi-Cloud Strategy 2026: Exit Lock-in
+– Avoiding Vendor Dependency (cloudmagazin)
+More from the MBF Media Network
+SBOM Practical Check: Implementing the Software Bill of Materials
+– Supply Chain Security in Infrastructure Transitions (SecurityToday)
+CSRD Omnibus 2026: What the EU Reform Changes
+– Regulatory Relief for Medium-Sized Enterprises (MyBusinessFuture)
+Source Title Image: Brett Sayles / Pexels
+Translated from the
+German original
+using artificial intelligence. The German version is authoritative.
+Also available in
+Français
+Español
+Deutsch
+MBF Media Newsletter
+The monthly briefing for decision-makers
+Once a month, the MBF Media Newsletter gathers what matters from cloudmagazin, MyBusinessFuture, Digital Chiefs and SecurityToday, curated by the editorial team.
+Around 23,500 newsletter subscribers from business and IT
+read this newsletter. Read along.
+Subscribe for free
+The specialist magazine for cloud, SaaS and IT infrastructure in the DACH region. Editorial contact: cloudmagazin@evernine-media.com
+Sections
+News
+Guides
+Expert Opinions
+Data Centers
+Success Stories
+Topics
+Artificial Intelligence
+Reboot Germany
+Security
+Cloud Status
+MBF Media Network
+MyBusinessFuture
+Digital Chiefs
+SecurityToday
+MBF Media Newsletter
+© 2026 Evernine Media GmbH, München
+About us
+·
+Imprint
+·
+Privacy
+·
+Media Kit
+English
+Français
+(
+French
+)
+Deutsch
+(
+German
+)
+Español
+(
+Spanish
+)
+A magazine by
+Evernine Media GmbH

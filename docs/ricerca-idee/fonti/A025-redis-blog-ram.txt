@@ -1,0 +1,490 @@
+URL: https://redis.io/blog/your-data-is-growing-your-ram-bill-doesnt-have-to/
+Scaricata: 2026-12-13 19:08 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Scale your workloads without paying all-RAM prices | Redis
+Skip to:
+Home
+Content
+Footer navigation
+Five bets on AI in 2027. Get a first look at our predictions and tell us where we’re off.
+Save your seat
+Redis Iris
+Platform
+Platform
+Redis Iris
+Real-time context for agents
+Intent Router
+[New]
+Classify on intents
+Agent Playbooks
+Reuse answers & procedures
+Redis Agent Memory
+Agentic memory for consistent experiences
+Context Gateway
+Leverage context from anywhere
+Lens
+[New]
+See inside your agents
+Redis Agent Mesh
+[New]
+Keep agents communicating
+Caching
+Sub-ms read/write at scale
+Streaming
+Event-driven messaging & data pipelines
+Session management
+Fast, persistent storage for sessions
+Search
+Search & query for structured data
+Feature store
+Real-time ML feature pipeline for apps & agents
+Redis Data Integration
+CDC across your structured data
+Redis Flex
+More data, more speed, less cost
+Latest
+From one agent to many: Building memory that scales
+Dec. 10, 2026
+Get Redis
+Downloads
+Deploy
+Deploy
+Redis Cloud
+Fully managed, fully flexible
+Redis Software
+On-prem
+Redis open source framework
+Redis 8.12
+Pricing
+Let’s talk numbers
+Redis on AWS
+Buy with cloud commits
+Azure Managed Redis
+Microsoft-supported Redis
+Redis on Google Cloud
+Redis from the marketplace
+saw a 40% increase in revenue generation through their new Redis powered online experience.
+See how
+uses Redis for 100+ vector search queries per second.
+See how
+achieved 37% faster API response times while having a 15% lower memory footprint with Redis.
+See how
+saw over a billion API requests per month with Redis.
+See how
+Tools
+Redis Insight
+UI to visualize, query, & debug
+RIOT
+Get data into Redis from anywhere
+Client libraries
+Python, Node, Java, Go, .Net, & more
+SDKs
+Connect Redis to your apps
+Get Redis
+Downloads
+Solutions
+AI & ML Apps
+Scale agent & agentic systems
+Everything you need to be successful
+RAG
+Understand how Redis powers RAG
+Semantic search
+Right answers, right now
+ML
+Leverage your features, fast
+Token optimization
+All the AI without all the cost
+AI cost optimization
+Control AI costs without compromise
+Core Workloads
+Fraud detection
+Stop fraud, protect customers
+Real-time decisions
+Act on data in real time
+Caching & performance
+Our bread & butter
+Real-time messaging
+Streams at the speed of thought
+Session management
+Consistent experiences everywhere
+Leaderboards
+Know who’s winning
+Industries
+Financial services
+E-commerce & retail
+Gaming
+Healthcare
+Telco
+Get Redis
+Downloads
+Devs
+Docs
+Redis Cloud
+The nitty gritty
+Welcome to the community
+Join the largest open source community in cache
+Dev Hub
+All the tools to build
+Training
+University
+Become a Redis expert
+Tutorials
+How-to for whatever you’re trying to do
+Quick starts
+Go 0 to 1: Redis fast
+Knowledge base
+Get support
+saw a 40% increase in revenue generation through their new Redis powered online experience.
+See how
+uses Redis for 100+ vector search queries per second.
+See how
+achieved 37% faster API response times while having a 15% lower memory footprint with Redis.
+See how
+saw over a billion API requests per month with Redis.
+See how
+Learning
+Blog
+All the words
+Resource center
+Everything you need, in one place
+Demo center
+Anything & everything, in action
+Reference architectures
+No guessing, just deploy
+Resources
+Customers
+Resource Center
+Customer stories
+Support
+Professional services
+Events
+Virtual & live events
+Come say hello
+Partners
+Join the Redis Partner Network
+Find a partner
+AWS
+Google
+Microsoft
+saw a 40% increase in revenue generation through their new Redis powered online experience.
+See how
+uses Redis for 100+ vector search queries per second.
+See how
+achieved 37% faster API response times while having a 15% lower memory footprint with Redis.
+See how
+saw over a billion API requests per month with Redis.
+See how
+Latest
+Five bets on AI in 2027: Trends & predictions
+Jan. 13, 2027
+Register now
+Learn how to Build
+Visit our dev hub
+Search
+Book a meeting
+Try Redis
+Redis Iris
+Platform
+Platform
+Redis Iris
+Real-time context for agents
+Intent Router
+[New]
+Classify on intents
+Agent Playbooks
+Reuse answers & procedures
+Redis Agent Memory
+Agentic memory for consistent experiences
+Context Gateway
+Leverage context from anywhere
+Lens
+[New]
+See inside your agents
+Redis Agent Mesh
+[New]
+Keep agents communicating
+Caching
+Sub-ms read/write at scale
+Streaming
+Event-driven messaging & data pipelines
+Session management
+Fast, persistent storage for sessions
+Search
+Search & query for structured data
+Feature store
+Real-time ML feature pipeline for apps & agents
+Redis Data Integration
+CDC across your structured data
+Redis Flex
+More data, more speed, less cost
+Get Redis
+Downloads
+Deploy
+Deploy
+Redis Cloud
+Fully managed, fully flexible
+Redis Software
+On-prem
+Redis open source framework
+Redis 8.12
+Pricing
+Let’s talk numbers
+Redis on AWS
+Buy with cloud commits
+Azure Managed Redis
+Microsoft-supported Redis
+Redis on Google Cloud
+Redis from the marketplace
+Tools
+Redis Insight
+UI to visualize, query, & debug
+RIOT
+Get data into Redis from anywhere
+Client libraries
+Python, Node, Java, Go, .Net, & more
+SDKs
+Connect Redis to your apps
+Get Redis
+Downloads
+Solutions
+AI & ML Apps
+Scale agent & agentic systems
+Everything you need to be successful
+RAG
+Understand how Redis powers RAG
+Semantic search
+Right answers, right now
+ML
+Leverage your features, fast
+Token optimization
+All the AI without all the cost
+AI cost optimization
+Control AI costs without compromise
+Core Workloads
+Fraud detection
+Stop fraud, protect customers
+Real-time decisions
+Act on data in real time
+Caching & performance
+Our bread & butter
+Real-time messaging
+Streams at the speed of thought
+Session management
+Consistent experiences everywhere
+Leaderboards
+Know who’s winning
+Industries
+Financial services
+E-commerce & retail
+Gaming
+Healthcare
+Telco
+Get Redis
+Downloads
+Devs
+Docs
+Redis Cloud
+The nitty gritty
+Welcome to the community
+Join the largest open source community in cache
+Dev Hub
+All the tools to build
+Training
+University
+Become a Redis expert
+Tutorials
+How-to for whatever you’re trying to do
+Quick starts
+Go 0 to 1: Redis fast
+Knowledge base
+Get support
+Learning
+Blog
+All the words
+Resource center
+Everything you need, in one place
+Demo center
+Anything & everything, in action
+Reference architectures
+No guessing, just deploy
+Resources
+Customers
+Resource Center
+Customer stories
+Support
+Professional services
+Events
+Virtual & live events
+Come say hello
+Partners
+Join the Redis Partner Network
+Find a partner
+AWS
+Google
+Microsoft
+Register now
+Learn how to Build
+Visit our dev hub
+Try Redis
+Book a meeting
+Resource Center
+Events & webinars
+Blog
+Videos
+Glossary
+Resources
+Architecture Diagrams
+Demo Center
+Resource Center
+Events & webinars
+Blog
+Videos
+Glossary
+Resources
+Architecture Diagrams
+Demo Center
+Back to blog
+Blog
+Scale your workloads without paying all-RAM prices
+September 30, 2026
+3 minute read
+Simran Regmi
+Summarize with AI
+AI is pushing memory prices up, fast
+For decades, memory got cheaper every year. In late 2025 that reversed. Memory makers shifted capacity to the high-bandwidth memory AI accelerators need, cloud providers locked up the rest, and server DRAM prices roughly doubled in early 2026. For some teams the constraint isn't price anymore; it's getting an allocation at all.
+If you run an in-memory database, this hits you directly. RAM you already own doesn't get pricier. Adding capacity, replicating it, or scaling for growth does.
+Storing less isn't a real answer
+When RAM gets expensive, growth is where it hurts. Every new user, feature, or agent adds data that has to stay fast, and now every gigabyte of it costs more.
+So teams scale back instead:
+Shorter history.
+Fewer signals to decide with.
+A smaller cache.
+More requests fall through to a slower database.
+Data pushed to other systems.
+More lookups, more to maintain.
+Each one lowers the bill by lowering what the application can do.
+Fraud and recommendation systems feel this most.
+They make hundreds of thousands of decisions per second with a few milliseconds each, and every decision is only as good as the features you can afford to serve.
+Agents compound it.
+A single task fans out into dozens of steps, each pulling context, memory, and real-time signals. Trim any of them and the agent gets worse.
+The problem isn't that data grows. It's that scaling it while maintaining real-time performance now costs more than it should, and the fixes on offer all mean settling for less. What teams need is a way to keep scaling without paying RAM prices for everything.
+Scale agents without scaling RAM costs
+Join us as we look at areas where this problem shows up & how to design for them as your agentic architecture scales.
+Watch now
+How tiering should work
+Pair RAM with SSD. Hot data stays in memory; everything else lives on SSD at a fraction of the cost.
+Both keys and values move to SSD, so RAM is reserved for the data your app touches constantly. When a request comes in for something on SSD, it's pulled into RAM, served, and kept there while it stays busy. Your application still sees one database and one API.
+How much RAM you need depends on the workload:
+Huge dataset, small hot slice.
+Runs on a low RAM share.
+Touches most of its data.
+Needs more.
+Sub-millisecond on every request.
+Stays all-RAM.
+Capacity becomes a dial you control rather than a bill you absorb.
+Put this into practice
+Dial in your RAM and SSD ratio so you can run terabyte-scale datasets without keeping everything in memory.
+Learn more
+Put this into practice with Redis Flex
+Redis Flex combines RAM and SSD in a single Redis database. Hot data stays in RAM; less frequently used keys and values move to SSD. You choose a RAM ratio from 10% to 50% per workload and change it as your needs or memory prices change.
+Redis Flex costs
+up to 80% less per gigabyte
+than RAM alone, on the same Redis you already use, with no code changes.
+Flex now supports Redis Search too, with large indexes stored on SSD (in preview on Redis Cloud Pro).
+If you're growing a feature store, expanding a cache, or giving your agents more to remember, Flex lets you keep more useful data while buying less of the most expensive resource in the data center.
+Talk with a solutions architect
+about using Redis Flex to meet your performance, scale, and cost goals.
+Sections
+AI is pushing memory prices up, fast
+Storing less isn't a real answer
+How tiering should work
+Put this into practice with Redis Flex
+View as Markdown
+Share
+Related Posts
+Blog
+Oct. 09, 2026
+How we built the Redis Docs MCP for agents
+Read now
+Blog
+Oct. 08, 2026
+Redis OSS Is Now Available on AWS Marketplace
+Read now
+Blog
+Sep. 29, 2026
+Redis expands strategic collaboration agreement with AWS to accelerate real-time data and AI apps
+Read now
+Blog
+Sep. 24, 2026
+The official FastAPI Redis SDK is now available
+Read now
+Get started with Redis today
+Speak to a Redis expert and learn more about enterprise-grade Redis today.
+Try for free
+Talk to sales
+Trust
+Privacy
+Terms of use
+Legal notices
+Cookie preferences
+English
+Español
+Français
+Deutsch
+한국어
+Italiano
+Português
+Use cases
+Vector database
+Feature Form
+Semantic cache
+Caching
+NoSQL database
+Leaderboards
+Data deduplication
+Messaging
+Authentication token storage
+Fast data ingest
+Redis Search
+All solutions
+Industries
+Financial Services
+Gaming
+Healthcare
+Retail
+Telco
+All industries
+Compare
+Redis vs. ElastiCache
+Redis vs. Memcached
+Redis vs. Memorystore
+Redis vs. Redis Open Source
+Company
+Mission & values
+Careers
+News
+Connect
+Community
+Events & Webinars
+Partners
+Amazon Web Services
+Google Cloud
+Azure
+All partners
+Support
+Professional Services
+Support
+Redis for Agents Documentation
+English
+Español
+Français
+Deutsch
+한국어
+Italiano
+Português
+Trust
+Privacy
+Terms of use
+Legal notices
+Cookie preferences

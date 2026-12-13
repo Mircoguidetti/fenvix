@@ -1,0 +1,545 @@
+URL: https://apmdigest.com/index.php/sawmills-exits-stealth-10m-seed-funding
+Scaricata: 2026-12-13 19:08 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Sawmills Exits Stealth with $10M in Seed Funding | APMdigest
+Skip to main content
+Network Heroes: The Phantom Malware
+Featured Webinar
+Getting started with Kibana: Investigate errors and act fast
+Featured Report
+Packet Loss Uncovered: The CxO Guide to Boost Remote Network Performance
+Featured Report
+Broadband Testing Summary
+Featured Webinar
+An introduction to Elastic Workflows
+Featured Webinar
+Mastering Observability Challenges with Dynatrace and OpenTelemetry
+Featured eBook
+The CISO Blueprint: How to Build Strong Security from Strong IT Practices
+Featured Webinar
+AI in DevOps: Transforming the Developer Experience and Expanding the Security Perimeter
+Featured Webinar
+Exploring user journeys with Embrace
+Featured Webinar
+All In Technology PizzaCast: AI Sprawl & Hot to Regain Control, Visibility, and Cost Management
+Featured Report
+State of Observability 2025
+Featured Free Trial
+Simplifying IPAM with ManageEngine OpUtils - Free Trial
+Featured Webinar
+Predictive Analytics: Putting AI to work improving application performance
+Featured Free Trial
+Elastic Cloud Free Trial
+Featured Free Trial
+ManageEngine MSP Central - Free Trial
+Featured Webinar
+Automox Virtual Summit 2023
+How GenAI and OpenTelemetry are reinventing log analytics and observability
+Featured Free Trial
+Ensure Uninterrupted Availability and Maximum Application Performance
+Featured Webinar
+The Future of IT Operations - AIOps, Observability and Beyond
+Featured Webinar
+From Splunk to Elastic - Faster Than You Think
+Featured eBook
+How Mature Is Your Endpoint Management Strategy?
+Featured Webinar
+Getting started with Web RUM
+Featured Free Tool
+Time Savings Calculator - How Much Will You Save When You Automate Endpoint Patching?
+Featured Webinar
+Tales from the trenches: Security leaders share insights on protecting higher education
+Featured Webinar
+Observability Trends: Key Considerations for Modern Observability
+Featured Report
+The Landscape of Observability in 2026: Balancing Cost and Innovation
+Featured Webinar
+Mastering Observability Challenges with Dynatrace and OpenTelemetry
+Featured Webinar
+2024 Security Trends: How Generative AI Is Changing the Threat Landscape
+Featured Free Tool
+Free Cloudbrink Packet Loss Tool for Windows
+Featured Webinar
+Unifying observability with modern log management
+Featured Webinar
+From Frontend to Backend: Complete Visibility, Zero Blind Spots
+Featured Webinar
+Puzzled by Patching: Solve Endpoint Pains On-Demand
+Featured Webinar
+Getting Started with Mobile RUM and OpenTelemetry
+Featured Webinar
+End-to-end mobile observability with Embrace and Grafana Cloud
+Featured Free Trial
+Get High-Performance ZTNA for free with Cloudbrink's Personal SASE
+Featured Report
+US Next-Gen Government IT: AI and Observability Insights
+Featured Webinar
+Unlock the hidden power of your telemetry data for Business Observability
+Featured Webinar
+Maximizing Customer Lifetime Value: Transforming Ecommerce with AI-Powered Search
+Featured Free Trial
+Automate Any Task with Automox Worklets
+Featured Webinar
+Mission: Scalable — Elastic Cloud Serverless Meets Azure OpenAI
+Featured Webinar
+Winter Edition: Getting the most out of Elastic Observability and new features
+Featured Webinar
+Automate and Save Time
+Featured Webinar
+Unlocking the Future of Observability: OpenTelemetry's Role in IT Performance and Innovation
+Featured Webinar
+Cloud Trends and How Observability Enables Hybrid Cloud and Operational Efficiency
+Featured Webinar
+2025 Observability trends: Maturing beyond the hype and delivering results
+Featured Webinar
+Unified End-to-End Monitoring for Business Services – Beyond Siloed Observability
+PKI, Certificates and What Breaks When Trust Fail
+Featured Free Trial
+Elastic Observability Free Trial
+Featured Report
+The New Office is Anywhere
+Featured Webinar
+Navigating Today's I&O Landscape: Leveraging Cloud, Hyper-Convergence and Observability
+Featured eBook
+Observability maturity: From firefighting to forward-thinking
+Featured eBook
+Smarter observability with AIOps, generative AI, and machine learning
+Featured Webinar
+How UWM Uses RUM to Drive Better User Experiences
+Featured Webinar
+Getting the Most Out of Elastic Observability & New Features
+Featured Webinar
+Mastering the basics for adaptive IT leadership
+Featured Free Trial
+Automox Free Trial
+Featured Webinar
+Getting the Most Out of Elastic Observability & New Features
+Featured Webinar
+Supercharge Your IT Resources
+Featured Webinar
+Harnessing the Power of Generative AI in Retail
+Featured Webinar
+Monitoring Your Digital Experience with Dynatrace
+Featured Webinar
+From Complexity to Opportunity with TELUS​
+Featured Webinar
+Unified End-to-End Monitoring for Business Services – Beyond Siloed Observability
+Featured Webinar
+Observability Interactive Session
+Featured Webinar
+Beyond the VPN: Why ZTNA Alone Isn't Enough - and What's Next
+Featured Webinar
+Beyond the VPN: Why ZTNA Alone Isn't Enough & What's Next
+Featured Webinar
+Building & Monitoring Lighting Fast, Cloud Native Payment Experiences
+Featured Webinar
+The IT Admin's Guide to Safe Automation
+Featured Webinar
+Visibility is Velocity: Bridging Insight and Action in ITOps
+Featured Webinar
+Bridging Visibility Gaps in Your Multi-Cloud Infrastructure
+Featured Webinar
+Gaining App-Centric Visibility Into Your IT Infrastructure
+Featured Webinar
+Getting started with OpenTelemetry: Planning and tips for observability teams
+Featured Webinar
+2026 Autumn Edition:  Getting the most out of Elastic Observability & new features
+Featured Webinar
+Introduction to Kubernetes management with Elastic and agentic AI
+IT Budgeting Checklist
+Featured Webinar
+The Impact of AIOps and GAI on Modern Observability
+Featured Webinar
+Delivering ROI on AI: How AI transforms customer support efficiency
+Featured Webinar
+Agentic AI and the Future of AIOps
+Featured White Paper
+From alerts to action: How agentic AI will change your ITOps
+Featured Webinar
+Virtual Summit 2025: IT by the Numbers
+Featured Webinar
+Equinox levels up its observability fitness with Elastic
+Featured Webinar
+Can Your Security Strategy Keep Up With AI-Powered Attacks?
+Featured White Paper
+Your Fastest Path to Endpoint Management Success
+Featured Webinar
+2024 Tech Trends: 10 Predictions for Tomorrow's IT Evolution
+Featured Webinar
+An OTel Carol: Past, present, and future of OpenTelemetry
+Featured Webinar
+All In Technology PizzaCast: Cloudbrink (Apr 2026)
+Featured Webinar
+Implementing AI Observability with Dynatrace
+Featured Free Trial
+FREE TRIAL: Lightweight Remote Collector for distributed networks
+Featured Webinar
+Context engineering that works: Production-grade RAG with Contextual AI and Elastic
+Featured Free Trial
+Elastic Stack Free Trial
+Featured Report
+Introduction to Moving Target Defense
+Featured Webinar
+What's New in Application Monitoring: Maximizing Operational Efficiency with Enhanced Performance Insights
+Featured Webinar
+Getting started with OpenTelemetry and Embrace for mobile
+Featured Webinar
+Secure IT Podcast: Mythos, Claude, and AI Risk Reality
+Featured Report
+State of Monitoring & Observability Report 2026
+A Prompt Engineering Deep Dive with Henry Smith
+Featured Free Trial
+OpUtils Network IP Scanner - Free Trial
+Featured Webinar
+This Holiday Season, Make It DAM...Different
+Featured Report
+State of Endpoint Management 2026
+Featured Webinar
+How to Effectively Manage and Automate the Evolving Landscape of Patch Management
+Featured Webinar
+Deliver seamless digital experiences with a new era of Real User Monitoring
+Featured Webinar
+The Future of AIOps: How Agentic AI is Transforming IT Resilience
+Featured Free Trial
+Elastic Cloud Serverless Free Trial
+Featured Webinar
+Observability Interactive Session
+Featured Webinar
+Don't Let Your AI Run Blind: Observability for Azure AI Foundry
+Live & Unfiltered: A Brutally Honest IT Forecast for 2026
+Featured Free Tool
+Endpoint Management Maturity Assessment
+Featured Free Trial
+FREE TRIAL: Network Configuration Manager, the best Cisco DNA Center (DNAC) alternative
+Featured Report
+2026 State of ITSM Report: From AI Potential to Real Payoff
+Featured Webinar
+Advancing GTM efficiency with AI: Best practices from revenue and IT leaders
+Featured White Paper
+The Composition Point: The Way IT and Security Work Gets Done Is Broken
+Featured White Paper
+IT Trends Report 2026
+Featured Webinar
+AI Meets Search: Powering a New Generation of Insights
+Featured Webinar
+Designing IT for Reliability, Regulation, and Scale: IT Operations in MEA
+Featured Free Trial
+OpManager Plus - Free Trial
+Featured Webinar
+Winter Edition: Getting the most out of Elastic Observability & new features
+Main menu
+Home
+Features
+Podcast
+Blog
+Forum
+News
+Events
+Reports
+Papers
+Webinars
+Videos
+Tools
+Buyers Guide
+DEVOPSdigest
+Sawmills Exits Stealth with $10M in Seed Funding
+February 19, 2025
+Sawmills, a smart telemetry data management platform, emerged from stealth with $10M in seed funding.
+The highly oversubscribed round was led by Team8, with participation from Mayfield and Alumni Ventures. Founded by enterprise software veterans who were previously executives at New Relic, CloudBees, and Tricentis. Sawmills' AI-powered platform allows enterprises to manage the data flowing from engineering teams to their observability tools, identifying opportunities for cost reduction while enhancing critical monitoring capabilities.
+"Engineering teams are grappling with both cost and quality challenges in their observability data," said Ronit Belson, CEO of Sawmills, who founded the company alongside Amir Jakoby and Erez Rusovsky. "Missing data points, inconsistent formats, and duplicate data drive up costs and make root cause analysis unreliable and time-consuming. Observability has become the second-largest expense after cloud costs for most companies. In our conversations with VPs of Engineering at leading companies, they consistently tell us that up to 90% of their observability data is useless - yet they're still paying to collect, process, and store all of it. Unpredicted spikes are another major challenge. We recently spoke with one company where a single developer's mistake led to $250,000 in additional fees in just one day. Engineering teams need intelligent telemetry data management that not only improves data quality but also prevents costly mistakes before they happen. Sawmills automatically identifies optimization opportunities and implements guardrails to protect against unexpected cost spikes while ensuring you capture the data that matters."
+Sawmills enables companies to optimize their observability practices through intelligent data management. The platform uses AI models to analyze telemetry data as it streams through the system, automatically identifying opportunities to reduce spending, improve data quality, and prevent observability system outages. Companies can implement Sawmills' recommendations with a single click and set automated policies to prevent unexpected cost spikes and availability issues. The platform's intelligent routing capabilities not only direct data to cost-effective storage solutions but also provide organizations with the freedom to switch between observability vendors without disrupting their monitoring infrastructure.
+The impact of Sawmills' approach is already evident among early adopters. Edi Buslovich, a VP of Engineering at Via, said: "Partnering with Sawmills has set us on a path toward optimizing our telemetry data—paving the way for streamlined costs, improved observability resource allocation aligned with our business needs, and enhanced data governance."
+"Telemetry data management is emerging as a critical new category in enterprise cloud infrastructure," said Liran Grinberg, Managing Partner at Team8. "The Sawmills team has a deep understanding of the problem and a comprehensive vision that perfectly positions them to own this new category. This isn't just about cost reduction; we believe Sawmills' approach to intelligent telemetry data management will massively improve observability and become essential infrastructure for modern enterprises."
+Built on the OpenTelemetry Collector, Sawmills enhances this widely adopted open-source standard with advanced AI-powered capabilities to deliver:
+Real-time Processing: The platform's AI-powered engine processes logs, metrics, and traces as they stream in, automatically detecting and fixing issues like missing data points and inconsistent formats while optimizing costs through smart sampling, routing, dropping, aggregation and more.
+Comprehensive Control: Organizations gain complete control over their observability strategy through smart policies that automatically enrich telemetry data, improve data quality, and protect against unplanned data spikes and system outages.
+Vendor Flexibility: Sawmills' architecture ensures enterprises can maintain robust observability while having the freedom to adapt and switch between observability vendors as their needs evolve.
+The Latest
+2027 Observability Predictions - Part 5
+December 11, 2026
+Industry experts offer thoughtful, insightful, and often controversial predictions on how Observability and related technologies will evolve and impact business in 2027. Part 5 covers OpenTelemetry ...
+2027 Observability Predictions - Part 4
+December 10, 2026
+Industry experts offer thoughtful, insightful, and often controversial predictions on how Observability and related technologies will evolve and impact business in 2027. Part 4 covers AI's impact on Observability and ITSM ...
+2027 Observability Predictions - Part 3
+December 09, 2026
+Industry experts offer thoughtful, insightful, and often controversial predictions on how Observability and related technologies will evolve and impact business in 2027. Part 3 covers AIOps and AI's impact on observability ...
+2027 Observability Predictions - Part 2
+December 08, 2026
+Industry experts offer thoughtful, insightful, and often controversial predictions on how Observability and related technologies will evolve and impact business in 2027 ...
+2027 Observability Predictions - Part 1
+December 07, 2026
+The Holiday Season means it is time for APMdigest's annual list of predictions, covering Observability and other IT performance topics. Industry experts — from analysts and consultants to the top vendors — offer thoughtful, insightful, and often controversial predictions on how Observability and related technologies will evolve and impact business in 2027 ...
+Beyond Failover: Why Application Resilience Is Becoming an APM Problem
+December 04, 2026
+For years, organizations have tended to put application performance and application availability into separate boxes. Application performance management teams watched response times, user experience, and system performance. High availability and disaster recovery teams focused on what happened when something failed. If an application slowed down, that was a performance issue. If it stopped running altogether, that was an availability issue. That distinction is becoming harder to maintain ...
+AI Is Making Software Faster to Build, but Harder to Run: 5 Findings from the 2026 Observability Forecast
+December 03, 2026
+There has been a ton of talk about how AI tools make it easier than ever to create software. But writing the code was always just a small piece. As teams ship code faster, the burden of managing and troubleshooting it in production only grows. Are we really getting anywhere? We call this phantom velocity: teams appear to move rapidly on paper, but those productivity gains are quietly erased by downtime and emergency fixes. This friction is a central theme in the
+2026 Observability Forecast
+... Here are five key findings ...
+Data Observability: The Discipline You Need Before Deploying Agentic Systems
+December 02, 2026
+Agentic AI toolchains are maturing, the use cases multiplying. Trust in AI remains a real, omnipresent risk, but as organizations scale AI workloads, a question keeps surfacing in post-mortems and incident reviews: What was the data doing when AI didn't perform as expected? In most cases, nobody can answer that question ...
+How Many Millions Will It Cost You to Find Out Why Your AI Agent Failed?
+December 01, 2026
+How many millions will it cost you to find out why your AI agent failed? That's not a rhetorical question anymore. AI agents will undoubtedly fail — in fact, a new UC Berkeley benchmark found that even today's best AI agents complete only 26.2% of real-world, multi-step work tasks correctly, meaning roughly 3 out of 4 fail. As enterprises move from AI that answers questions (chatbots) to AI that takes action (agents), the risk of not knowing why something went wrong, and preventing it from happening again, is becoming a threat that organizations can't afford to ignore ...
+AI Is Moving Beyond the Cloud and Enterprise Infrastructure Is Getting Complicated
+November 29, 2026
+Imagine a manufacturing plant where cameras inspect products moving along an assembly line, using AI to identify defects before they reach customers. The system processes thousands of images, comparing them against learned patterns and flagging abnormalities. Then the network connection slows, and suddenly a process designed to operate in milliseconds is waiting for responses from a distant data center. For companies running AI applications in factories, warehouses, transportation networks, and connected devices, this scenario exposes a growing infrastructure problem ...
+Sign up for APMdigest Email
+Search
+Upcoming Webinars
+On-Demand Webinars
+2026 Autumn Edition:  Getting the most out of Elastic Observability & new features
+Getting started with Kibana: Investigate errors and act fast
+All In Technology PizzaCast: AI Sprawl & Hot to Regain Control, Visibility, and Cost Management
+Don't Let Your AI Run Blind: Observability for Azure AI Foundry
+From Splunk to Elastic - Faster Than You Think
+Introduction to Kubernetes management with Elastic and agentic AI
+An introduction to Elastic Workflows
+Secure IT Podcast: Mythos, Claude, and AI Risk Reality
+Can Your Security Strategy Keep Up With AI-Powered Attacks?
+Beyond the VPN: Why ZTNA Alone Isn't Enough & What's Next
+All Webinars ...
+Analyst Reports
+Cloudbrink: Fast, Secure Connectivity for Hybrid Workers
+2026 Gartner Magic Quadrant for Observability Platforms
+IDC Business Value Snapshot - The Business Value of Automox Patch and Endpoint Management Software
+IDC MarketScape: Worldwide Client Endpoint Management Software for Windows Device Management 2025/26 Report
+The Business Value of Automox Patch and Endpoint Management Software
+2025 Gartner Critical Capabilities for Observability Platforms Report
+Taking Observability to the Next Level: OpenTelemetry’s Emerging Role in IT Performance and Reliability
+All Analyst Reports ...
+White Papers
+The New Office is Anywhere
+2026 State of ITSM Report: From AI Potential to Real Payoff
+Introduction to Moving Target Defense
+The Composition Point: The Way IT and Security Work Gets Done Is Broken
+Broadband Testing Summary
+From alerts to action: How agentic AI will change your ITOps
+How Mature Is Your Endpoint Management Strategy?
+Your Fastest Path to Endpoint Management Success
+How GenAI and OpenTelemetry are reinventing log analytics and observability
+Packet Loss Uncovered: The CxO Guide to Boost Remote Network Performance
+US Next-Gen Government IT: AI and Observability Insights
+State of Monitoring & Observability Report 2026
+IT Trends Report 2026
+Network Heroes: The Phantom Malware
+The CISO Blueprint: How to Build Strong Security from Strong IT Practices
+All White Papers ...
+APMdigest
+About
+Navigating APMdigest
+Sponsors
+Sponsor Program
+Editorial Guidelines
+Vendor Forum Rules
+Sponsor Blog Guidelines
+PR Tips
+Contact
+Videos
+Why Direct Feedback Culture Is Harder Than It Sounds
+The Biggest AI Risk Nobody Is Talking About
+The Most Dangerous Assumption in Cybersecurity
+AWS Monitoring Tools from ManageEngine Applications Manager
+This AI-Powered Network Can Be 30x Faster Than VPNs
+Zero Trust Made Easy with Cloudbrink
+Secure AI Adoption with Cloudbrink
+"Free" VPNs Aren't Reallt Free
+Connected Isn't the Same as Working Well
+The Security Upgrade Every Board Should Demand: mTLS 1.3
+Microsoft Azure Monitoring Tools from ManageEngine Applications Manager
+Application Performance Monitoring (APM) - ManageEngine Applications  Manager Overview
+Cloudbrink Safe AI: Securing the Rise of Personal AI Assistants
+Cloud Monitoring Tool & Solution with ManageEngine Applications Manager
+Cloud VPN Isn't Enough and Here's Why
+The Weekend an AI Agent Walked Through an Entire Company Undetected
+Why identity and access management is the foundation of security
+Hot Topics
+AI Observability
+AI Workloads
+AI/ML
+AIOps
+Alerting
+Analytics
+APM
+Automation
+Cloud
+CMDB
+Cybersecurity
+Data Centers
+DataOps
+DevOps
+Digital Transformation
+Downtime/Outages
+E-Commerce
+Employee Experience - DEX
+End User Experience
+FinOps
+Incident Management
+IT Culture
+ITSM
+Logs
+Mobile
+Monitoring
+NetOps/NPM
+Observability
+OpenTelemetry
+Remote Work
+SaaS
+SDN
+SRE
+Testing
+Website Performance
+Sign up for APMdigest Email
+Search
+Upcoming Webinars
+On-Demand Webinars
+2026 Autumn Edition:  Getting the most out of Elastic Observability & new features
+Getting started with Kibana: Investigate errors and act fast
+All In Technology PizzaCast: AI Sprawl & Hot to Regain Control, Visibility, and Cost Management
+Don't Let Your AI Run Blind: Observability for Azure AI Foundry
+From Splunk to Elastic - Faster Than You Think
+Introduction to Kubernetes management with Elastic and agentic AI
+An introduction to Elastic Workflows
+Secure IT Podcast: Mythos, Claude, and AI Risk Reality
+Can Your Security Strategy Keep Up With AI-Powered Attacks?
+Beyond the VPN: Why ZTNA Alone Isn't Enough & What's Next
+All Webinars ...
+Analyst Reports
+Cloudbrink: Fast, Secure Connectivity for Hybrid Workers
+2026 Gartner Magic Quadrant for Observability Platforms
+IDC Business Value Snapshot - The Business Value of Automox Patch and Endpoint Management Software
+IDC MarketScape: Worldwide Client Endpoint Management Software for Windows Device Management 2025/26 Report
+The Business Value of Automox Patch and Endpoint Management Software
+2025 Gartner Critical Capabilities for Observability Platforms Report
+Taking Observability to the Next Level: OpenTelemetry’s Emerging Role in IT Performance and Reliability
+All Analyst Reports ...
+White Papers
+The New Office is Anywhere
+2026 State of ITSM Report: From AI Potential to Real Payoff
+Introduction to Moving Target Defense
+The Composition Point: The Way IT and Security Work Gets Done Is Broken
+Broadband Testing Summary
+From alerts to action: How agentic AI will change your ITOps
+How Mature Is Your Endpoint Management Strategy?
+Your Fastest Path to Endpoint Management Success
+How GenAI and OpenTelemetry are reinventing log analytics and observability
+Packet Loss Uncovered: The CxO Guide to Boost Remote Network Performance
+US Next-Gen Government IT: AI and Observability Insights
+State of Monitoring & Observability Report 2026
+IT Trends Report 2026
+Network Heroes: The Phantom Malware
+The CISO Blueprint: How to Build Strong Security from Strong IT Practices
+All White Papers ...
+APMdigest
+About
+Navigating APMdigest
+Sponsors
+Sponsor Program
+Editorial Guidelines
+Vendor Forum Rules
+Sponsor Blog Guidelines
+PR Tips
+Contact
+Sawmills Exits Stealth with $10M in Seed Funding
+February 19, 2025
+Sawmills, a smart telemetry data management platform, emerged from stealth with $10M in seed funding.
+The highly oversubscribed round was led by Team8, with participation from Mayfield and Alumni Ventures. Founded by enterprise software veterans who were previously executives at New Relic, CloudBees, and Tricentis. Sawmills' AI-powered platform allows enterprises to manage the data flowing from engineering teams to their observability tools, identifying opportunities for cost reduction while enhancing critical monitoring capabilities.
+"Engineering teams are grappling with both cost and quality challenges in their observability data," said Ronit Belson, CEO of Sawmills, who founded the company alongside Amir Jakoby and Erez Rusovsky. "Missing data points, inconsistent formats, and duplicate data drive up costs and make root cause analysis unreliable and time-consuming. Observability has become the second-largest expense after cloud costs for most companies. In our conversations with VPs of Engineering at leading companies, they consistently tell us that up to 90% of their observability data is useless - yet they're still paying to collect, process, and store all of it. Unpredicted spikes are another major challenge. We recently spoke with one company where a single developer's mistake led to $250,000 in additional fees in just one day. Engineering teams need intelligent telemetry data management that not only improves data quality but also prevents costly mistakes before they happen. Sawmills automatically identifies optimization opportunities and implements guardrails to protect against unexpected cost spikes while ensuring you capture the data that matters."
+Sawmills enables companies to optimize their observability practices through intelligent data management. The platform uses AI models to analyze telemetry data as it streams through the system, automatically identifying opportunities to reduce spending, improve data quality, and prevent observability system outages. Companies can implement Sawmills' recommendations with a single click and set automated policies to prevent unexpected cost spikes and availability issues. The platform's intelligent routing capabilities not only direct data to cost-effective storage solutions but also provide organizations with the freedom to switch between observability vendors without disrupting their monitoring infrastructure.
+The impact of Sawmills' approach is already evident among early adopters. Edi Buslovich, a VP of Engineering at Via, said: "Partnering with Sawmills has set us on a path toward optimizing our telemetry data—paving the way for streamlined costs, improved observability resource allocation aligned with our business needs, and enhanced data governance."
+"Telemetry data management is emerging as a critical new category in enterprise cloud infrastructure," said Liran Grinberg, Managing Partner at Team8. "The Sawmills team has a deep understanding of the problem and a comprehensive vision that perfectly positions them to own this new category. This isn't just about cost reduction; we believe Sawmills' approach to intelligent telemetry data management will massively improve observability and become essential infrastructure for modern enterprises."
+Built on the OpenTelemetry Collector, Sawmills enhances this widely adopted open-source standard with advanced AI-powered capabilities to deliver:
+Real-time Processing: The platform's AI-powered engine processes logs, metrics, and traces as they stream in, automatically detecting and fixing issues like missing data points and inconsistent formats while optimizing costs through smart sampling, routing, dropping, aggregation and more.
+Comprehensive Control: Organizations gain complete control over their observability strategy through smart policies that automatically enrich telemetry data, improve data quality, and protect against unplanned data spikes and system outages.
+Vendor Flexibility: Sawmills' architecture ensures enterprises can maintain robust observability while having the freedom to adapt and switch between observability vendors as their needs evolve.
+The Latest
+2027 Observability Predictions - Part 5
+December 11, 2026
+Industry experts offer thoughtful, insightful, and often controversial predictions on how Observability and related technologies will evolve and impact business in 2027. Part 5 covers OpenTelemetry ...
+2027 Observability Predictions - Part 4
+December 10, 2026
+Industry experts offer thoughtful, insightful, and often controversial predictions on how Observability and related technologies will evolve and impact business in 2027. Part 4 covers AI's impact on Observability and ITSM ...
+2027 Observability Predictions - Part 3
+December 09, 2026
+Industry experts offer thoughtful, insightful, and often controversial predictions on how Observability and related technologies will evolve and impact business in 2027. Part 3 covers AIOps and AI's impact on observability ...
+2027 Observability Predictions - Part 2
+December 08, 2026
+Industry experts offer thoughtful, insightful, and often controversial predictions on how Observability and related technologies will evolve and impact business in 2027 ...
+2027 Observability Predictions - Part 1
+December 07, 2026
+The Holiday Season means it is time for APMdigest's annual list of predictions, covering Observability and other IT performance topics. Industry experts — from analysts and consultants to the top vendors — offer thoughtful, insightful, and often controversial predictions on how Observability and related technologies will evolve and impact business in 2027 ...
+Beyond Failover: Why Application Resilience Is Becoming an APM Problem
+December 04, 2026
+For years, organizations have tended to put application performance and application availability into separate boxes. Application performance management teams watched response times, user experience, and system performance. High availability and disaster recovery teams focused on what happened when something failed. If an application slowed down, that was a performance issue. If it stopped running altogether, that was an availability issue. That distinction is becoming harder to maintain ...
+AI Is Making Software Faster to Build, but Harder to Run: 5 Findings from the 2026 Observability Forecast
+December 03, 2026
+There has been a ton of talk about how AI tools make it easier than ever to create software. But writing the code was always just a small piece. As teams ship code faster, the burden of managing and troubleshooting it in production only grows. Are we really getting anywhere? We call this phantom velocity: teams appear to move rapidly on paper, but those productivity gains are quietly erased by downtime and emergency fixes. This friction is a central theme in the
+2026 Observability Forecast
+... Here are five key findings ...
+Data Observability: The Discipline You Need Before Deploying Agentic Systems
+December 02, 2026
+Agentic AI toolchains are maturing, the use cases multiplying. Trust in AI remains a real, omnipresent risk, but as organizations scale AI workloads, a question keeps surfacing in post-mortems and incident reviews: What was the data doing when AI didn't perform as expected? In most cases, nobody can answer that question ...
+How Many Millions Will It Cost You to Find Out Why Your AI Agent Failed?
+December 01, 2026
+How many millions will it cost you to find out why your AI agent failed? That's not a rhetorical question anymore. AI agents will undoubtedly fail — in fact, a new UC Berkeley benchmark found that even today's best AI agents complete only 26.2% of real-world, multi-step work tasks correctly, meaning roughly 3 out of 4 fail. As enterprises move from AI that answers questions (chatbots) to AI that takes action (agents), the risk of not knowing why something went wrong, and preventing it from happening again, is becoming a threat that organizations can't afford to ignore ...
+AI Is Moving Beyond the Cloud and Enterprise Infrastructure Is Getting Complicated
+November 29, 2026
+Imagine a manufacturing plant where cameras inspect products moving along an assembly line, using AI to identify defects before they reach customers. The system processes thousands of images, comparing them against learned patterns and flagging abnormalities. Then the network connection slows, and suddenly a process designed to operate in milliseconds is waiting for responses from a distant data center. For companies running AI applications in factories, warehouses, transportation networks, and connected devices, this scenario exposes a growing infrastructure problem ...
+Videos
+Why Direct Feedback Culture Is Harder Than It Sounds
+The Biggest AI Risk Nobody Is Talking About
+The Most Dangerous Assumption in Cybersecurity
+AWS Monitoring Tools from ManageEngine Applications Manager
+This AI-Powered Network Can Be 30x Faster Than VPNs
+Zero Trust Made Easy with Cloudbrink
+Secure AI Adoption with Cloudbrink
+"Free" VPNs Aren't Reallt Free
+Connected Isn't the Same as Working Well
+The Security Upgrade Every Board Should Demand: mTLS 1.3
+Microsoft Azure Monitoring Tools from ManageEngine Applications Manager
+Application Performance Monitoring (APM) - ManageEngine Applications  Manager Overview
+Cloudbrink Safe AI: Securing the Rise of Personal AI Assistants
+Cloud Monitoring Tool & Solution with ManageEngine Applications Manager
+Cloud VPN Isn't Enough and Here's Why
+The Weekend an AI Agent Walked Through an Entire Company Undetected
+Why identity and access management is the foundation of security
+Hot Topics
+AI Observability
+AI Workloads
+AI/ML
+AIOps
+Alerting
+Analytics
+APM
+Automation
+Cloud
+CMDB
+Cybersecurity
+Data Centers
+DataOps
+DevOps
+Digital Transformation
+Downtime/Outages
+E-Commerce
+Employee Experience - DEX
+End User Experience
+FinOps
+Incident Management
+IT Culture
+ITSM
+Logs
+Mobile
+Monitoring
+NetOps/NPM
+Observability
+OpenTelemetry
+Remote Work
+SaaS
+SDN
+SRE
+Testing
+Website Performance

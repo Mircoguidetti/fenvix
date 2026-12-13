@@ -1,0 +1,193 @@
+URL: https://heise.de/-11333037
+Scaricata: 2026-12-13 19:07 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Up to 200 percent: Cloud hoster Hetzner adjusts prices again | heise online
+heise+ entdecken
+Suchen
+Abo
+Suchen
+Alle Magazine im Browser lesen
+IT News
+Newsticker
+Hintergründe
+Ratgeber
+Testberichte
+Meinungen
+Online-Magazine
+heise
++
+Telepolis
+heise autos
+bestenlisten
+tipps+tricks
+Services
+heise shop
+heise jobs
+heise academy
+heise download
+heise preisvergleich
+Tarifrechner
+heise compaliate
+Abo bestellen
+Mein Abo
+Netzwerktools
+iMonitor
+Loseblattwerke
+Spiele
+Über uns
+heise medien
+heise regioconcept
+heise business services
+Sponsoring
+Mediadaten
+Karriere
+Presse
+Newsletter
+heise-Bot
+Push
+-Nachrichten
+Newsticker
+Security
+IT & Tech
+Adventskalender
+Developer
+KI
+Entertainment
+Wissenschaft
+Digital Health
+Bestenlisten
+Foren
+Alle Themen
+Advertisement
+Up to 200 percent: Cloud hoster Hetzner adjusts prices again
+Since the morning of June 15, new prices for cloud and dedicated servers have been in effect. However, the price increases do not affect all Hetzner customers.
+listen
+Print view
+(Image: IM Imagery/Shutterstock.com)
+Jun 15, 2026
+at  4:33 pm CEST
+2 min. read
+By
+Dr. Christopher Kunz
+Advertisement
+Cloud hoster Hetzner is once again significantly increasing its server prices after a price round in February. At the same time, the provider is streamlining its product portfolio and saying goodbye to individual hardware configurations for dedicated servers. But virtual servers are also becoming considerably more expensive – monthly prices are sometimes tripling.
+Continue after ad
+Announced at the end of May, now implemented: Hetzner presents the new prices in a
+table
+, tiered by server location, type, and currency. While comparative prices for servers with dedicated hardware are missing, they are transparently listed for cloud servers. The percentage price changes are most drastic in the two US data centers of the Gunzenhausen-based company: the CPX41 server price is tripling, costing a hefty €120.49 per month instead of €38.99. On average, Hetzner is adding 158 percent to the price of US servers and still 99 percent in Germany. The price increases in Singapore seem almost moderate: prices are going up by an average of just under 78 percent. The costs for a dedicated IPv4 address are not yet included, but they are also not changing.
+Videos by heise
+mehr Videos
+heise online Mediathek
+Peertube
+Existing customers and many products spared
+The increased prices apply to newly ordered servers and, for cloud servers, to “rescales” – changes to the virtual operating parameters – made from June 15, 2026, at 8:00 AM. Existing customers are exempt and are well advised not to touch their existing machines from now on. Those who order a new server at the higher price will at least benefit from lower setup fees. Web hosting products, managed and exchange servers, IP addresses, as well as additional services such as storage and load balancers, are also exempt from the price increases.
+The reason for the price increases is the still extremely high procurement costs for new hardware. This was also the reason for the
+previous price round
+in February of this year. In the
+announcement
+of the price increase, Hetzner expresses the claim to offer “customers stable and fair prices in the long term.”
+(
+cku
+)
+Don't miss any news – follow us on
+Facebook
+,
+LinkedIn
+or
+Mastodon
+.
+This article was originally published in
+German
+.
+It was translated with technical assistance and editorially reviewed before publication.
+Dieser Link ist leider nicht mehr gültig.
+Links zu verschenkten Artikeln werden ungültig,
+wenn diese älter als 7 Tage sind oder zu oft aufgerufen wurden.
+Sie benötigen ein heise+ Paket, um diesen Artikel zu lesen. Jetzt eine Woche unverbindlich testen – ohne Verpflichtung!
+Wochenpass bestellen
+Sie haben heise+ bereits abonniert?
+Hier anmelden.
+Oder benötigen Sie
+mehr Informationen zum heise+ Abo
+Home
+Anzeige
+Advertisement
+So lassen sich Routineaufgaben automatisieren
+Was ist Addressable TV und wie funktioniert es?
+Zu viel Macht? So werden KI-Agenten beschränkt
+Wie Sie HR- und Finanzdaten aus Silos befreien
+Wenn KI-Agenten selbstständig handeln
+Ein Tablet, das keine Wünsche offenlässt
+Der ideale Einstieg ins digitale Lesen
+3D-Modelle per Prompt umbauen
+Datenhoheit und -sicherheit im Mittelstand
+Wie moderne Flughäfen auf KI setzen
+Share this article
+Shortlink:
+https://heise.de/-11333037
+Beliebte Bestenlisten
+Alle bestenlisten
+Top 10: Die beste Heißluftfritteuse ab 50 € im Test – Cosori Airfryer vor Ninja
+bestenlisten
+Xtool O1 Omni Printer im Test: UV-Drucker sind „the next big thing“
+bestenlisten
+Die besten Mini-Bluetooth-Lautsprecher im Test: Preistipp für 20 Euro
+bestenlisten
+Alle bestenlisten
+Advertisement
+Advertisement
+Alle Angebote
+IT News
+Newsticker
+Hintergründe
+Ratgeber
+Tests
+Meinungen
+Online-Magazine
+heise
++
+Telepolis
+heise autos
+bestenlisten
+tipps+tricks
+Services
+heise shop
+heise jobs
+heise academy
+heise download
+heise preisvergleich
+Tarifrechner
+heise compaliate
+Abo bestellen
+Mein Abo
+Netzwerktools
+iMonitor
+Loseblattwerke
+Spiele
+Über Uns
+heise medien
+heise regioconcept
+heise business services
+Sponsoring
+Mediadaten
+Karriere
+Presse
+Newsletter
+heise-Bot
+Push
+Push-Nachrichten
+Back to top
+Kontakt
+Impressum
+Barrierefreiheit
+Verträge kündigen
+Cookies & Tracking
+Datenschutz
+Mediadaten
+5100826
+Content Management by InterRed
+Hosted by Plus.line
+Copyright © 2026 heise medien
+Vertrag widerrufen
+kopieren

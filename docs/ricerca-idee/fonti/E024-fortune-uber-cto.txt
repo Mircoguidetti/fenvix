@@ -1,0 +1,183 @@
+URL: https://fortune.com/2026/08/07/uber-ai-spending-tokenmaxxing-is-over-cto
+Scaricata: 2026-12-13 19:08 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+After blowing through AI budget in a matter of months, Uber CTO says tokenmaxxing era is over | Fortune
+Search
+Subscribe
+Home
+Latest
+Fortune 500
+Finance
+Tech
+Leadership
+Lifestyle
+Rankings
+Multimedia
+For Subscribers
+Trending
+now
+1
+Texas Gov. Greg Abbott lost his job over $4 trillion of unbuilt data centers. His new audit exposes a lot more than missing customers
+2
+Mike Rowe met data center electricians under 30 earning up to $290,000. His advice for college grads: ‘Learn to weld’
+3
+Anthropic, OpenAI employees want to build family compounds with their newfound wealth, often with $10M–$20M budgets, real estate agents say
+1
+Texas Gov. Greg Abbott lost his job over $4 trillion of unbuilt data centers. His new audit exposes a lot more than missing customers
+2
+Mike Rowe met data center electricians under 30 earning up to $290,000. His advice for college grads: ‘Learn to weld’
+3
+Anthropic, OpenAI employees want to build family compounds with their newfound wealth, often with $10M–$20M budgets, real estate agents say
+AI
+Uber Technologies
+After blowing through its entire 2026 AI budget in months, Uber CTO says, ‘We’re coming to the end of the so-called tokenmaxxing era’
+By
+Sasha Rogelberg
+Sasha Rogelberg
+Reporter
+By
+Sasha Rogelberg
+Sasha Rogelberg
+Reporter
+August 7, 2026, 1:48 PM ET
+Uber CTO Praveen Neppalli Naga said the company has decreased its cost per token after blowing through its annual AI budget in a matter of months.
+Big Event Media/Getty Images for HumanX Conference
+Add Fortune on Google for similar content.
+Add us on Google
+Add us on Google
+Uber
+believes it’s found a solution to its AI spending problem after it blew through its budget for the technology in just the first few months of the year.
+Recommended Video
+In an
+interview
+with
+The Information earlier this year, Uber chief technology officer Praveen Neppalli Naga admitted he went “back to the drawing board” on allotted spending after the rideshare giant encouraged employees to use its tools, particularly Anthropic’s Claude Code, as much as possible, even devising “leaderboards” to rank software engineers on their usage.
+The blitz was part of a trend in “tokenmaxxing,” or companies incentivizing workplace AI use, only for many to
+back off from the practice
+as they found it wasn’t offering the returns on investment to justify the rapid spending. While Uber was no exception, Naga said the company has now figured out a better way to deploy AI without breaking the bank.
+“We’re seeing some very interesting trends on AI costs,” he wrote in an
+X post
+on Wednesday. “I think it’s another signal that we’re coming to the end of the so-called tokenmaxxing era.”
+Uber quadrupled the number of employees who use frontier AI tools, Naga explained, which brought down the cost per token. It was able to do this by improving prompt caching, as well as adjusting its default model setting, evaluating new models for efficiency, and allowing engineers to see their AI usage and costs per hour.
+“You might expect costs to rise as adoption accelerates,” Naga continued. “We’ve seen the opposite. Not because we’ve restricted access, but because we’ve treated efficiency as an engineering problem rather than a budget problem.”
+AI’s rising ROI stakes
+The stakes are increasing for companies to deliver on their massive AI investments. Last month, Jim Reid,
+Deutsche Bank
+Research Institute’s global head of macro and thematic research, warned AI productivity gains were
+still years away
+.
+Profit margins for the Magnificent Seven swelled from 15% to 25% between the first quarters of 2023 to 2026, while the rest of the S&P 500 index saw only 10% margin growth over the same period, indicating
+little widespread returns on investment
+in AI outside of the immediate tech sector.
+As of May, Uber was still trying to unlock the innovation AI promised.
+“That link is not there yet,” Uber president and chief operating officer Andrew Macdonald said in an
+interview
+on the
+Rapid Response
+podcast at the time. “Maybe implicitly there’s more that is getting shipped, but it’s very hard to draw a line between one of those stats and ‘Okay, now we’re actually producing like 25% more useful consumer features.’”
+The threat of Jevons paradox
+Even as Uber unlocks strategies to lower the cost per token to make its AI use more sustainable, it risks falling into a trap economists have warned about:
+Jevons paradox
+, in which spending on a resource, in this case tokens, actually increases even as its cost decreases.
+Named for 19th-century economist William Stanley Jevons, the phenomenon originally referred to his observation of coal consumption skyrocketing in 1865, despite the Watt steam engine making coal use more efficient.
+The same dynamic is playing out today with AI: According to the
+Silicon Data Token Expenditure Index
+, the price of a single token dropped more than 90% since 2023, but large language model spending has doubled since late last year.
+“As tokens get cheaper, companies don’t spend less but instead run more AI agents, automate more workflows, and generate more code, pushing aggregate expenditure higher even as the unit cost of intelligence collapses,”
+Apollo
+chief economist Torsten Slok wrote in a recent
+blog post
+.
+A
+Bain & Co. brief
+published in June punctuated Slok’s claim. It found that token costs halved from December 2024 to 2025, but tokens consumed grew by 450% over the same period as companies upgraded AI tools.
+Naga, for his part, noted a shift in company philosophy to put quality over quantity when it comes to token spending, but did not say if Uber was using more or less computing than earlier this year.
+“This is the future of applied AI at enterprise scale,” he concluded. “The next phase, whatever we call it, will not be characterized by who spends the most tokens, but about how people use them as efficiently as possible.”
+Fortune Daily
+breaks the traditional barrier between audience and newsroom. The show transforms
+Fortune
+’s trusted reporting into actionable, conversational, and entertaining insights for an emerging class of business leaders.
+Watch here.
+About the Author
+By
+Sasha Rogelberg
+Reporter
+Sasha Rogelberg is a reporter and former editorial fellow on the news desk at
+Fortune
+, covering retail and the intersection of business and popular culture.
+See full bio
+Add Fortune on Google for similar content.
+Add us on Google
+Latest in AI
+Most Popular
+Rankings
+100 Best Companies
+Fortune 500
+Global 500
+Fortune 500 Europe
+Most Powerful Women
+World's Most Admired Companies
+See All Rankings
+Lists Calendar
+Sections
+Finance
+Fortune Crypto
+Features
+Leadership
+Health
+Commentary
+Success
+Retail
+Mpw
+Tech
+Lifestyle
+CEO Initiative
+Asia
+Politics
+Conferences
+Europe
+Newsletters
+Personal Finance
+Environment
+Magazine
+Education
+Customer Support
+Frequently Asked Questions
+Customer Service Portal
+Privacy Policy
+Terms Of Use
+Single Issues For Purchase
+International Print
+Commercial Services
+Advertising
+Fortune Brand Studio
+Fortune Analytics
+Fortune Conferences
+Business Development
+Group Subscriptions
+About Us
+About Us
+Press Center
+Work At Fortune
+Terms And Conditions
+Site Map
+Rankings
+Sections
+Customer Support
+Commercial Services
+About Us
+Press Center
+Work At Fortune
+Terms And Conditions
+Site Map
+Recommended For You
+© 2026 Fortune Media IP Limited. All Rights Reserved. Use of this site constitutes acceptance of our
+Terms of Use
+and
+Privacy Policy
+|
+CA Notice at Collection and Privacy Notice
+|
+Do Not Sell/Share My Personal Information
+FORTUNE is a trademark of Fortune Media IP Limited, registered in the U.S. and other countries. FORTUNE may receive compensation for some links to products and services on this website. Offers may be subject to change without notice.

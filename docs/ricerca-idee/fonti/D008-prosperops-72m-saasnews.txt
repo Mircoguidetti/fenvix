@@ -1,0 +1,107 @@
+URL: https://www.thesaasnews.com/news/prosperops-raises-72-million-in-funding/
+Scaricata: 2026-12-13 19:06 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+ProsperOps Raises $72 Million in Funding
+The SaaS News
+Sign in
+Subscribe
+Home
+Funding News
+Database
+Sign In
+About
+Home
+Funding News
+Database
+Sign In
+About
+Sign in
+Sign up
+Privacy Policy
+Terms & Conditions
+Subscribe to Our Newsletter
+Subscribe
+Success! Now Check Your Email
+To complete Subscribe, click the confirmation link in your inbox. If it doesn’t arrive within 3 minutes, check your spam folder.
+Ok, Thanks
+Growth Round
+ProsperOps Raises $72 Million in Funding
+ProsperOps, an Austin, TX-based startup developing cloud optimization software with the goal of decreasing spend, raised $72 million in funding.
+by
+Ben Murray
+Updated
+February 26, 2023
+Link copied!
+Copy failed!
+ProsperOps
+, an Austin, TX-based startup developing cloud optimization software with the goal of decreasing spend, raised $72 million in funding.
+The round was led by H.I.G. Growth Partners, with participation from Active Capital and other unnamed investors.
+With this funding, ProsperOps will expand its operations by growing its engineering and go-to-market teams. The company will also expand beyond AWS and integrate other cloud service providers into its platform.
+“Cloud waste is rampant and holistic optimization requires an automated approach. The scale and complexity of this problem necessitate an algorithmic rather than a human solution,” Chris Cochran, CEO of ProsperOps, said in a statement. “We’ve been profitably growing the business by triple digits, and the backing from our investors enables us to fully pursue the market opportunity. We look forward to expanding our customer reach and cost optimization platform so every business can prosper in the cloud.”
+ProsperOps enables clients to manage Amazon Web Services (AWS) discounts automatically. According to the company, it helps its clients reduce their costs for cloud services and maximize their return on investment with those services.
+Company:
+ProsperOps Inc.
+Raised:
+$72.0M
+Round:
+Growth Round
+Funding Month:
+February 2023
+Lead Investors:
+H.I.G. Growth Partners
+Additional Investors:
+Active Capital
+Company Website:
+https://www.prosperops.com/
+Software Category:
+Cloud Optimization Software
+About the Company:
+Founded in 2018 by Chris Cochran, Chris Kuehl, and Erik Carlin, ProsperOps is a developer of an autonomous cloud cost optimization platform that manages reserved instances (RIs) to optimize cloud spending. It includes usage monitoring, configurable controls, automated RI actions, a performance dashboard, and other features. The company aims to provide full value and savings outcomes, providing companies with an intuitive and autonomous cloud cost optimization experience that automatically manages discount instruments to maximize compute savings and minimize commitment risk.
+Source:
+https://www.builtinaustin.com/2023/02/23/prosperops-raises-72m-cloud
+by
+Ben Murray
+Updated
+February 26, 2023
+Link copied!
+Copy failed!
+Subscribe to New Posts
+Learn what companies and software categories are raising!
+Subscribe
+Success! Now Check Your Email
+To complete Subscribe, click the confirmation link in your inbox. If it doesn’t arrive within 3 minutes, check your spam folder.
+Ok, Thanks
+Read More
+Growth Round
+Xage Security Raises $65M Growth Capital
+by
+Ben Murray
+December 10, 2026
+Growth Round
+Sonera Raises $126M Growth Capital
+by
+Ben Murray
+December 08, 2026
+Growth Round
+FinalForms Secures Growth Investment
+by
+Ben Murray
+December 04, 2026
+Growth Round
+InSpace Raises €7.5M Growth Capital
+by
+Ben Murray
+December 03, 2026
+The SaaS News
+Copyright ©
+2026
+The SaaS News. Published with
+Ghost
+and
+The SaaS News
+.
+Sign up
+Privacy Policy
+Terms & Conditions
+Subscribe

@@ -1,0 +1,227 @@
+URL: https://www.crusoe.ai/resources/blog/neuralwatt-increases-ai-inference-throughput-by-33-on-crusoe-cloud
+Scaricata: 2026-12-13 19:10 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Neuralwatt boosts AI inference throughput 33% | Crusoe
+Fast tier is here for DeepSeek V4.1 Flash. Same model, 2.5x faster output.
+Try now
+Fast tier is here for DeepSeek V4.1 Flash. Same model, 2.5x faster output.
+Try now
+GLM-5.4 is here. Try Z.ai’s latest model on Serverless Inference today.
+Learn more
+GLM-5.4 is here. Try Z.ai’s latest model on Serverless Inference today.
+Learn more
+Dwarkesh listeners. Try Crusoe Cloud today.
+Get started
+Dwarkesh listeners. Try Crusoe Cloud today.
+Get started
+Crusoe Cloud
+AI Cloud Platform
+Cloud Overview
+Managed Kubernetes
+Command Center
+Crusoe Edge Zones
+Managed AI
+Managed Inference
+Serverless Fine-Tuning
+Managed Post-Training
+Preview
+Managed MLflow
+Preview
+Models
+See all
+GPT-OSS 120B
+DeepSeek V4.1 Flash
+GLM 5.4
+Gemma 4 31B
+Qwen3.8 27B
+Nemotron 3.5 Super VL
+GPUs
+NVIDIA Vera Rubin
+NVIDIA GB300
+NVIDIA B300
+NVIDIA H200
+NVIDIA H100
+AMD MI355X
+AMD MI300X
+Solutions
+Physical AI
+Data Prep
+Model Training
+Model Inference
+Ecosystem
+Cloud Partners
+Cloud
+Pricing
+AI Infrastructure
+Data Centers
+Manufacturing
+Energy
+Cloud
+About
+Company
+Impact
+Communities
+Leadership
+Board of Directors
+Careers
+Open Roles
+Life at Crusoe
+Early Careers
+Resources
+Blog
+Newsroom
+Events & Webinars
+Learning Hub
+Customers
+Support
+Developers
+Developer Hub
+Documentation
+Engineering Blog
+Login
+Login
+Login
+Get started
+Contact sales
+Contact sales
+Talk to us
+Talk to us
+Customers
+/
+Neuralwatt
+Neuralwatt increases AI inference throughput by 33% on Crusoe Cloud
+July 8, 2026
+Energy
+Written
+Increase in inference throughput
+33%
+Reduction in GPU idle power draw
+40%+
+Improvement in GPU density
+33%
+Table of contents
+This is some text inside of a div block.
+Share:
+About Neuralwatt: the Intelligent AI Power management software
+Founded by industry veterans with deep expertise in energy-efficient computing, Neuralwatt is on a mission to solve one of the AI industry's biggest challenges: reducing the environmental impacts of its staggering power needs.
+The startup provides intelligent AI power management software that allows customers to dramatically reduce their energy consumption and associated greenhouse gas emissions. How? By increasing their AI server density and efficiency without sacrificing performance.
+The challenge: proving a power-management thesis on a bootstrapped budget
+As a new, bootstrapped startup with a visionary software solution, Neuralwatt faced a classic chicken-and-egg problem. They needed to create a compelling, data-driven demo in order to prove its value and attract early design partners and investors. This would require significant GPU compute resources, a major expense for an early-stage company. As co-founder Scott Chamberlin noted, for a startup at their stage, the cost of compute is a huge consideration, making the choice of a cloud partner a potential make-or-break decision.
+Beyond cost, their software also needed deep, unrestricted access to GPU hardware-level telemetry to work its magic — a level of control that many cloud providers limit or do not offer. And as a company committed to the climate, they also wanted an AI cloud partner that was not only cost-effective but also deeply aligned with their values.
+The solution: climate-aligned compute and unrestricted hardware access
+Neuralwatt was selected as one of nine companies in the Climate Collective's AI x Climate accelerator program. To provide access to advanced computing resources for AI companies developing innovative climate-positive solutions, Crusoe supported the accelerator program by giving participating companies Crusoe Cloud credits. This gave Neuralwatt access to the GPUs they needed to run their demo and pre-train their power optimization models. They were immediately able to spin up NVIDIA H100 clusters on Crusoe Cloud in a data center in Iceland that ran on 100% geothermal and hydro power.
+‍
+“On Crusoe, we’ve had access to everything we needed," says Chad Gibson, co-founder of Neuralwatt. "We have access to all of the NVIDIA System Management Interface (SMI)... nothing has been restricted or unavailable to us, which isn't the case with a lot of the other providers we've tried. The ease of access to the NVIDIA hardware has been instrumental.”
+This combination of cost-effective access, climate alignment, and technical freedom enabled Neuralwatt to
+quickly build a demo
+that brought their vision to life, turning abstract ideas into tangible proof of performance.
+The results: a demo that changed the conversation
+The impact of Neuralwatt’s software, unlocked by Crusoe Cloud, was immediate and dramatic. Their demo showcased a monumental leap in AI efficiency. By running their software on a DGX H100 system on Crusoe Cloud, Neuralwatt was able to:
+Increase inference throughput by 33% while consuming less peak power.
+Improve GPU density by 33%, making it possible to run eight GPUs in the same power envelope that would ordinarily only support six GPUs with stock operation.
+Reduce idle GPU power draw by over 40%, from 125 watts down to 73 watts.
+Crusoe’s support was a critical turning point for Neuralwatt. They were able to show concrete, game-changing performance gains. As co-founder Scott Chamberlin noted, "It was the credits that really enabled us to do that... it's made a lot of our conversations with investors and customers so much easier."
+Looking Ahead: the future of efficient AI
+With a powerful demo and proven results, Neuralwatt is now focused on scaling its impact. Their vision is to optimize thousands of compute units across the AI industry.
+“At some point, the models that were trained in Crusoe will be responsible for gigawatts of power savings down the road,” Gibson explains.
+Jack Policar of the Climate Collective agrees. "Seeing a company like Neuralwatt create this kind of breakthrough is exactly why we put the accelerator together," he says. "This is the story we want to tell: innovative founders using resources like Crusoe Cloud to tackle the massive challenge of AI's energy footprint. It’s the future of sustainable AI."
+The partnership between Neuralwatt and Crusoe is a perfect example of how an AI-native infrastructure company can empower a visionary startup. By providing a reliable, cost-effective, and technically open platform, Crusoe enabled Neuralwatt to build the software that will help the entire AI ecosystem run more efficiently and unlock maximal GPU performance per watt of power — a win for innovation, economics, and the climate.
+“On Crusoe, we've had access to everything we needed. Nothing has been restricted or unavailable to us, which isn't the case with a lot of the other providers we've tried. The ease of access to the NVIDIA hardware has been instrumental.”
+Chad Gibson
+Co-founder, Neuralwatt
+Trusted by:
+Related stories
+Climate
+How Jua is tackling climate change with AI on Crusoe Cloud
+See how Jua trains its Large Physics Model for global weather prediction 5x faster on Crusoe Cloud's climate-aligned, energy-first infrastructure.
+Climate
+Read the story
+Developer tools
+How Windsurf reduced inference costs with Crusoe Cloud
+Uncover how Windsurf cut GPU costs 50% and held 99.98% uptime on Crusoe Cloud, scaling to support 800,000+ developers on its AI code assistant.
+Developer tools
+Read the story
+Media and entertainment
+Linum built a text-to-video model on Crusoe with very real savings
+Find out how Linum, a two-person team, trained a frontier text-to-video model on Crusoe Cloud and cut training costs 25%.
+Media and entertainment
+Read the story
+Ready to build
+on Crusoe?
+Talk to our team about your workload.
+Contact sales
+Crusoe Cloud
+Cloud Overview
+Managed Inference
+Serverless Fine-Tuning
+Crusoe Edge Zones
+Command Center
+Pricing
+Cloud Partners
+GPUs
+NVIDIA Vera Rubin NVL72
+NVIDIA GB300 NVL72
+NVIDIA HGX B300
+NVIDIA GB200 NVL72
+NVIDIA HGX B200
+NVIDIA H200
+NVIDIA H100
+AMD MI355X
+AMD MI300X
+Model Providers
+Alibaba
+DeepSeek
+Google
+Meta
+NVIDIA
+OpenAI
+Reflection
+Thinking Machines Lab
+Z.ai
+Solutions
+Physical AI
+Data Prep
+Model Training
+Model Inference
+AI Infrastructure
+Data Centers
+Manufacturing
+Energy
+Developers
+Developer Hub
+Documentation
+GitHub
+Cookbook
+Changelog
+Resources
+Blog
+Newsroom
+Media Kit
+Customers
+Support
+Learning Hub
+Events & Webinars
+About
+Company
+Leadership
+Board of Directors
+Impact
+Communities
+Careers
+Legal
+Trust Center
+Legal Center
+Report Abuse
+Ethics Helpline
+Subscribe for updates
+Thank you for your interest in Crusoe
+Add as a preferred
+source on Google
+2026 Crusoe, Inc, All rights reserved.
+Privacy Policy
+Do Not Sell or Share My Personal Information
+Log in
+Contact us
+Privacy Policy
+Do Not Sell or Share My Personal Information

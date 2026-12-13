@@ -1,0 +1,283 @@
+URL: https://www.cfo.com/technology/2022/11/saas-software-contracts-negotiation-vendors/
+Scaricata: 2026-12-13 19:07 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+90% of SaaS Buyers Are Overpaying — Are You? | CFO.com
+Skip to main content
+CONTINUE TO SITE ➞
+Don't miss tomorrow's CFO.com industry news
+Let CFO.com's free newsletter keep you informed, straight from your inbox.
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Informa TechTarget
+|
+CFO Dive
+Explore our brands
+An Informa TechTarget Publication
+Opinion
+Library
+Events
+Press Releases
+Topics
+Sign up
+Search
+Sign up
+Search
+Searching our publications…
+People also ask
+Loading questions...
+Corporate Finance
+Human Capital
+People
+Regulation & Compliance
+Risk
+Strategy
+Tax
+Technology
+Series
+An article from
+90% of SaaS Buyers Are Overpaying — Are You?
+Published Nov. 2, 2022
+Adam Zaki
+Reporter
+Share
+Copy link
+Email
+LinkedIn
+X/Twitter
+Facebook
+Print
+License
+Add us on Google
+AmnajKhetsamtip
+The process of buying, selling, and implementing software-as-a-service products is forcing companies to allocate excessive amounts of capital toward those types of services, according to new data. The research, from SaaS purchasing platform
+Vertice
+, found many companies are overpaying for products  from an industry that has seen drastic increases in costs.
+Eldar Tuvey, founder and CEO of Vertice, shared exclusive thoughts with
+CFO
+on not only his firm’s findings but how executives should gauge and value technology products
+.
+Although there is no formula to assessing software’s potential value to his business he said, it is a process that can pay major dividends if done correctly and efficiently.
+SaaS is a Fundamental of Modern Business
+“SaaS has become a necessary cost of doing business, especially in the hybrid era of working,” said Tulvey. “Legacy tools are typically unable to support the agility required to get work done in a distributed workplace. Like many other areas of business, such as payroll or rent, placing a hard value on SaaS, in general, is a challenge and can depend on the specific software. In practice, however, avoiding it altogether is simply no longer an option.”
+A large majority (80%) of software providers surveyed by Vertice reported raising prices over the past two years. Annually, provider prices are increasing up to 10%. Given the increases, Tulvey explained the importance of setting a hard budget for SaaS allocations. “Organizations are spending somewhere between 5% to 15% of their net expenditure on SaaS. That is a huge share of wallet, and is rarely optimized effectively,” he said.
+72% of vendors report they have clauses in their contracts that allow them to change the prices of their services at any time.
+“Decentralized buying, shadow IT, and a one-sided buying cycle mean the majority of businesses are spending much more than they should be on software,” Tulvey continued. “Getting better pricing insights and coordinating a more strategic approach to purchasing, renewing, and evaluating SaaS is critical to getting the best value on SaaS.”
+According to the Vertice survey, 72% of vendors report they have clauses i
+n their contracts
+that allow them to change the prices of their services at any time. For executives who wish to get the most out of their services, fluid dialogue with sales representatives about the business's particular needs, along with a little give and take, can be a major money saver.
+Negotiating the Fairest Deal
+There needs to be a lot of preparation before going to bat for the best price of a software product. “It comes down to the energy, effort, and research that a leader is willing to put into the process,” said Tulvey. By knowing things like a commitment to
+price equilibrium
+, differences between auto-renewals and price increases, and the demand for pricing transparency, executives can go to the negotiating table armed with everything they need.
+Vertice’s dive into pricing models found that organizations can find savings by opting for longer-term contracts. Currently, for example, 89% of project collaboration software vendors offer discounts based on term length. Combine that with the findings that show only 14% of project collaboration software vendors reveal their full pricing list online, well below the SaaS industry average, executives must be sure they know exactly what they are buying.
+The survey went on to share outside
+research
+that suggested only 45% of vendors list pricing online, while 55% of vendors “obscured” their prices from potential customers. Further analysis showed most price increases by SaaS providers over time were entirely automated.
+In Vertice's analysis of pricing, it found 100% of SaaS providers reported settling for cheaper rates for those who chose to negotiate. Negotiation provided savings ranging from 15% to 34% per user. With rates in the $10 to $25 per user range, that is a significant amount of monthly savings for companies with lots of staff.
+“Hiring a job candidate at the best market rate requires a lengthy recruitment process and an investigation into industry salaries for the role,” Tulvey said. “Purchasing software is similar, meaning it takes a lot of hours and a lot of data to get the best possible deal.”
+Only Buy What You Need
+“Shelfware is rampant,” said Tulvey, when asked about the rate at which companies are only using parts of technology they pay for. “So, too, is product duplication, where multiple tools are used to solve for the same use cases. These issues are both unintended consequences of SaaS sprawl, which has been [caused] by the ease of implementation and self-provisioned software within departments,” he said. "[This] creates a company-wide lack of visibility into the tech stack.”
+Vertice’s top tip on how to get SaaS spending under control involves evaluating the tech stack. Companies must “determine how potential new products will fit in with [their] existing stack to uncover any tool overlap and minimize duplication,” according to Vertice.
+Add us on Google
+Share
+Copy link
+Email
+LinkedIn
+X/Twitter
+Facebook
+Print
+License
+Filed Under:
+Technology
+Subscribe to The Balance
+Get the free daily newsletter with financial industry insights and practical advice for CFOs.
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Editors' picks
+Getty Images
+The CFO Peer Audit Series
+A collection of the Peer Audit series, where CFOs from different industries provide a take on the same question.
+By CFO Editorial Staff •
+Updated July 31, 2026
+Spencer Platt via Getty Images
+The CFO Earnings Dispatch
+Monthly updates on interesting takes from CFOs on their company's earnings calls.
+By Adam Zaki •
+Updated Dec. 11, 2025
+Keep up with the story. Subscribe to the CFO.com free daily newsletter
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Subscribe to The Balance
+Get the free daily newsletter with financial industry insights and practical advice for CFOs.
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Take your
+knowledge further with
+Sign up for the free
+newsletter.
+Interested? Explore more of what
+has to offer.
+One-click newsletter signup
+You're all set
+Thanks for signing up!
+Please keep an eye out for a confirmation email from
+[email protected]
+To ensure we make it into your inbox regularly,
+add us to your allow list, mark us as a safe sender, or add us to your address book.
+Check out more from
+Most Popular
+CFOs On the Move: Week ending Dec. 11
+CFOs struggle to show AI’s impact in finance, survey finds
+Uncle Nearest founders arrested in the wake of ex-CFO’s guilty plea
+CFOs report a lack of control over agentic AI-related costs
+Library resources
+Webinar - on demand
+Controlling AI Spend:  Lessons from 1Password
+Custom content for
+1Password
+Webinar - on demand
+The AI Blueprint for Finance Teams
+Custom content for
+Snowflake
+Playbook
+AI-Powered Payments: Building Trust Through Smarter Data
+Custom content for
+Wex
+View all
+Company Announcements
+View all
+|
+Post a press release
+Events
+View all
+|
+Promote an event
+Subscribe to The Balance
+Get the free daily newsletter with financial industry insights and practical advice for CFOs.
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Company Announcements
+View all
+|
+Post a press release
+Anakai AI Appoints Dr. John Sachtouras CEO, Bringing Nearly Five Decades of Human Relationship…
+From Anakai AI
+December 08, 2026
+Younium Report Finds Half of European B2B SaaS Companies Losing Existing Customer Revenue
+From Younium
+November 25, 2026
+Want to share a company announcement with your peers?
+Get started
+➔
+Editors' picks
+Getty Images
+The CFO Peer Audit Series
+A collection of the Peer Audit series, where CFOs from different industries provide a take on the same question.
+By CFO Editorial Staff •
+Updated July 31, 2026
+Spencer Platt via Getty Images
+The CFO Earnings Dispatch
+Monthly updates on interesting takes from CFOs on their company's earnings calls.
+By Adam Zaki •
+Updated Dec. 11, 2025
+Latest in Technology
+AI needs a capital allocator
+By Atif Zaim
+CFOs struggle to show AI’s impact in finance, survey finds
+By Lauren Muskett
+CFOs report a lack of control over agentic AI-related costs
+By David McCann
+New tech fuels surge in commercial crime: report
+By Dan Niepow
+Explore
+About
+Editorial Team
+Contact Us
+Newsletter
+Purchase Licensing Rights
+Press Releases
+CFO Magazine
+Reach our audience
+Advertising
+Post a press release
+Submit an opinion piece
+Promote an event
+Related Publications
+CFO Dive
+This website is owned and operated by
+Informa TechTarget
+,
+a global network that informs, influences and connects the world's technology buyers and sellers.
+© 2026 TechTarget, Inc. or its subsidiaries. All rights reserved. An Informa PLC company.
+Privacy policy
+|
+Terms of use
+|
+Take down policy
+|
+Cookie Preferences / Do Not Sell
+Search
+Searching our publications…
+Home
+Topics
+Corporate Finance
+Human Capital
+People
+Regulation & Compliance
+Risk
+Strategy
+Tax
+Technology
+Series
+Opinion
+Library
+Events
+Press Releases
+Get CFO.com in your inbox
+The free newsletter covering the top industry headlines
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.

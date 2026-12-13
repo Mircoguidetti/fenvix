@@ -1,0 +1,11 @@
+URL: https://techcommunity.microsoft.com/blog/finopsblog/managing-azure-openai-costs/4286830
+Scaricata: 2026-12-13 19:10 UTC
+HTTP: 502 text/html; charset=iso-8859-1 
+---
+502 Proxy Error
+Proxy Error
+The proxy server received an invalid
+response from an upstream server.
+The proxy server could not handle the request
+Reason:
+Error reading from remote server

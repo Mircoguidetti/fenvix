@@ -1,0 +1,157 @@
+URL: https://techcrunch.com/2026/08/20/ramp-launches-its-own-ai-model-router-called-router/
+Scaricata: 2026-12-13 19:08 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Ramp launches its own AI model router, called Router | TechCrunch
+TechCrunch Desktop Logo
+TechCrunch Mobile Logo
+Latest
+Startups
+Venture
+Apple
+Security
+AI
+Apps
+Disrupt
+Events
+Podcasts
+Newsletters
+Search
+Submit
+Site Search Toggle
+Mega Menu Toggle
+Topics
+Latest
+AI
+Amazon
+Apps
+Biotech & Health
+Climate
+Cloud Computing
+Commerce
+Crypto
+Enterprise
+EVs
+Fintech
+Fundraising
+Gadgets
+Gaming
+Google
+Government & Policy
+Hardware
+Instagram
+Layoffs
+Media & Entertainment
+Meta
+Microsoft
+Privacy
+Robotics
+Security
+Social
+Space
+Startups
+TikTok
+Transportation
+Venture
+More from TechCrunch
+Staff
+Events
+Startup Battlefield
+StrictlyVC
+Newsletters
+Podcasts
+Videos
+Partner Content
+TechCrunch Brand Studio
+Contact Us
+Image Credits:
+Kelly Sullivan / Getty Images
+Fintech
+Ramp launches its own AI model router, called Router
+Ram Iyer
+9:46 AM PDT · August 20, 2026
+Corporate expense management platform Ramp is hot on the heels of
+Stripe in setting up toll houses for AI inference
+.
+Ramp on Wednesday evening launched its own AI model routing service, dubbed
+Router
+, that lets users and companies use and switch between various large language models through an API. The company says it has been using the router it built for its own AI usage needs over the past three years.
+The service is only available in the United States for now. It’s free to use for the remainder of 2026 (users will still have to pay for AI model inference costs), and it comes with a $26 credit launch offer. The company did not say how much the service will cost next year.
+Router functions similarly to OpenRouter, though the latter offers many more AI model options than Ramp’s current offerings.
+Router offers access to models from OpenAI, Anthropic, DeepSeek, Moonshot, Minimax, Nvidia, xAI, and Z.ai. It also provides several “strategies” to help its customers route AI requests to models based on their preferences. For example, one lets users set a preference for model providers’ flex usage tiers, while another lets Router choose which model to route queries to based on up to three user-specified benchmarks. Users can also choose to route only difficult problems to expensive models or test models easily without having to switch.
+Users get a dashboard, too, that lets them see token spend, cost, latency, fallback attempts, and other details.
+Notably, Router has an opt-out data retention policy: It will record model inputs, outputs, and tool calls for one year by default, though the company says it will remove “personally identifiable information before using that content to improve the product.”
+For Ramp, entering the model routing business offers a two-pronged opportunity: It gets to tap the booming AI inference market
+and
+offer its existing clients a model routing service that fits in neatly with its existing products, which includes AI token usage monitoring and token spend management.
+And, if Router proves as attractive of a model testing arena as OpenRouter has, Ramp may also be able to build long-standing relationships with AI labs and inference providers worldwide. That could help Ramp, which
+raised
+$750 million at a $44 billion valuation in June, gain new customers and a new point of entry for selling its expense management products.
+Topics
+AI
+,
+corporate expense management
+,
+Fintech
+,
+openrouter
+,
+Ramp
+When you purchase through links in our articles,
+we may earn a small commission
+. This doesn’t affect our editorial independence.
+Ram Iyer
+Editor
+Ram is a financial and tech reporter and editor. He covered North American and European M&A, equity, regulatory news and debt markets at Reuters and Acuris Global, and has also written about travel, tourism, entertainment and books.
+You can contact or verify outreach from Ram by emailing
+[email protected]
+.
+View Bio
+2027
+San Francisco
+Get an Early Peek at the Next TechCrunch Disrupt
+Disrupt, Startup Battlefield, and more will return next year, and you can be at the front of the line.
+Sign up for our waitlist
+Register Now
+Most Popular
+AI agent Instinct rolls out its own app ahead of WhatsApp removal
+Ivan Mehta
+Nvidia has reduced CEO Jensen Huang’s salary to $1
+Russell Brandom
+Google launches Gemini minis, cute assistants like Dots and Muse meant to help you with work
+Lucas Ropek
+Microsoft calls for AI laws, warning that agents are slipping out of human control
+Julie Bort
+The Commodore Callback is the coolest and most functional flip phone
+Amanda Silberling
+Allstate CEO says widespread tech outage was ‘necessary’ and done ‘intentionally’
+Sarah Perez
+Nvidia’s secret deal with Beijing regulators helped Chinese AI labs catch up
+Tim Fernholz
+Loading the next article
+Error loading the next article
+X
+LinkedIn
+Facebook
+Instagram
+youTube
+Mastodon
+Threads
+Bluesky
+TechCrunch
+Staff
+Contact Us
+Advertise
+Site Map
+Terms of Service
+Privacy Policy
+RSS Terms of Use
+Code of Conduct
+Jensen Huang
+Nvidia
+Trump
+Crowdstrike
+Anthropic
+Tech Layoffs
+ChatGPT
+© 2026 TechCrunch Media LLC.

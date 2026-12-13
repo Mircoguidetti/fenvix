@@ -1,0 +1,325 @@
+URL: https://www.eweek.com/news/sf-compute-ai-funding/
+Scaricata: 2026-12-13 19:08 UTC
+HTTP: 200 text/html 
+---
+SF Compute Raises $40M to Build Marketplace for AI Compute Capacity | eWEEK
+Latest News
+Resources
+Artificial Intelligence
+Video
+Big Data & Analytics
+Cloud
+Networking
+Cybersecurity
+Applications
+IT Management
+Storage
+Mobile
+Small Business
+Development
+Database
+Servers
+Android
+Apple
+Innovation
+PC Hardware
+Reviews
+Search Engines
+Virtualization
+Blogs
+Events
+Newsletter
+Back to Menu
+Articles
+View All
+Loading stories
+Resource Hubs
+Confident Compliance Starts Here
+Always-On Tax Compliance For a Changing World
+The Future of Corporate Payments
+Powering Enterprise Data Resilience
+Bring AI to Your Data
+Videos
+Partner Content
+Featured Resources
+Link to The Real AI Power Play: Who Controls Your Enterprise Data Layer?
+The Real AI Power Play: Who Controls Your Enterprise Data Layer?
+IT and data teams were promised that AI would make work easier. Instead, it's created new layers of complexity.
+Link to Building the Backbone of Agentic AI with Trusted, Context-Rich Data
+Building the Backbone of Agentic AI with Trusted, Context-Rich Data
+In this 10-minute take video, Reltio Principal Solutions Consultant Guy Vorster explains how organizations can overcome fragmented data challenges to power AI agents.
+Link to IHG scales real-time, trusted data across global brands
+IHG scales real-time, trusted data across global brands
+Accelerating time to value while powering data-driven engagement
+Link to Dell’s Vrashank Jain on Enterprise AI Data Readiness and AI Data Platform Infrastructure
+Dell’s Vrashank Jain on Enterprise AI Data Readiness and AI Data Platform Infrastructure
+AI success depends on whether enterprise data is ready, reachable, and close enough to the workloads that need it. In this eSpeaks episode, Dell Technologies’ Vrashank Jain explains why fragmented data, weak metadata, slow pipelines, and poor data locality can stall AI projects before models ever reach production.
+Link to BMC’s Jennifer Margules on Intelligent Enterprise Orchestration
+BMC’s Jennifer Margules on Intelligent Enterprise Orchestration
+In this episode of eSpeaks, Jennifer Margles, Director of Product Management at BMC Software, discusses the transition from traditional job scheduling to the era of the autonomous enterprise.
+Link to Global-First Finance: Building Scalable, Compliant Operations in an Uncertain World
+Global-First Finance: Building Scalable, Compliant Operations in an Uncertain World
+eSpeaks’ Corey Noles talks with Rob Israch, President of Tipalti, about what it means to lead with Global-First Finance and how companies can build scalable, compliant operations in an increasingly uncertain world. They explore how automation, AI, and integrated platforms are helping finance teams tackle today’s biggest challenges, from cross-border compliance and FX volatility to […]
+Articles
+View All
+Loading stories
+Articles
+View All
+Loading stories
+Articles
+View All
+Loading stories
+Articles
+View All
+Loading stories
+Articles
+View All
+Loading stories
+facebook
+linkedin
+youtube
+rss
+x
+Newsletter
+EN
+English
+Deutsch
+Français
+日本語
+Português
+Latest News
+Latest News
+Top Articles
+View All
+Loading stories
+Resources
+Resources
+Resource Hubs
+Confident Compliance Starts Here
+Always-On Tax Compliance For a Changing World
+The Future of Corporate Payments
+Powering Enterprise Data Resilience
+Bring AI to Your Data
+Videos
+Partner Content
+Featured Resources
+Link to The Real AI Power Play: Who Controls Your Enterprise Data Layer?
+The Real AI Power Play: Who Controls Your Enterprise Data Layer?
+IT and data teams were promised that AI would make work easier. Instead, it's created new layers of complexity.
+Link to Building the Backbone of Agentic AI with Trusted, Context-Rich Data
+Building the Backbone of Agentic AI with Trusted, Context-Rich Data
+In this 10-minute take video, Reltio Principal Solutions Consultant Guy Vorster explains how organizations can overcome fragmented data challenges to power AI agents.
+Link to IHG scales real-time, trusted data across global brands
+IHG scales real-time, trusted data across global brands
+Accelerating time to value while powering data-driven engagement
+Link to Dell’s Vrashank Jain on Enterprise AI Data Readiness and AI Data Platform Infrastructure
+Dell’s Vrashank Jain on Enterprise AI Data Readiness and AI Data Platform Infrastructure
+AI success depends on whether enterprise data is ready, reachable, and close enough to the workloads that need it. In this eSpeaks episode, Dell Technologies’ Vrashank Jain explains why fragmented data, weak metadata, slow pipelines, and poor data locality can stall AI projects before models ever reach production.
+Link to BMC’s Jennifer Margules on Intelligent Enterprise Orchestration
+BMC’s Jennifer Margules on Intelligent Enterprise Orchestration
+In this episode of eSpeaks, Jennifer Margles, Director of Product Management at BMC Software, discusses the transition from traditional job scheduling to the era of the autonomous enterprise.
+Link to Global-First Finance: Building Scalable, Compliant Operations in an Uncertain World
+Global-First Finance: Building Scalable, Compliant Operations in an Uncertain World
+eSpeaks’ Corey Noles talks with Rob Israch, President of Tipalti, about what it means to lead with Global-First Finance and how companies can build scalable, compliant operations in an increasingly uncertain world. They explore how automation, AI, and integrated platforms are helping finance teams tackle today’s biggest challenges, from cross-border compliance and FX volatility to […]
+Artificial Intelligence
+Artificial Intelligence
+Top Articles
+View All
+Loading stories
+Video
+Video
+Top Videos
+View All
+Loading stories
+Big Data & Analytics
+Big Data & Analytics
+Top Articles
+View All
+Loading stories
+Cloud
+Cloud
+Top Articles
+View All
+Loading stories
+Networking
+Networking
+Top Articles
+View All
+Loading stories
+Cybersecurity
+Cybersecurity
+Applications
+Applications
+IT Management
+IT Management
+Storage
+Storage
+Mobile
+Mobile
+Small Business
+Small Business
+Development
+Development
+Database
+Database
+Servers
+Servers
+Android
+Android
+Apple
+Apple
+Innovation
+Innovation
+PC Hardware
+PC Hardware
+Reviews
+Reviews
+Search Engines
+Search Engines
+Virtualization
+Virtualization
+More
+Blogs
+Blogs
+Events
+Events
+Home
+Latest News
+SHARE
+Add eWeek to favorites
+Read in:
+Deutsch
+,
+Français
+SF Compute Raises $40M to Build Marketplace for AI Compute Capacity
+Written By
+eWEEK Staff
+Nov 27, 2025
+·
+3 minute read
+Listen
+to this article
+Listening
+Image: Adobe Stock
+eWeek content and product recommendations are editorially independent. We may make money when you click on links to our partners.
+Learn More
+San Francisco–based startup SF Compute has secured $40 million in equity financing to expand its marketplace for AI computing power
+The company’s approach could help prevent systemic risk in the fast-growing AI sector. The new funding round values the company at $300 million and marks a growing push by investors to rethink how AI infrastructure is financed and consumed.
+The funding news was shared with the
+Wall Street Journal
+. SF Compute’s pitch arrives amid rising concern that AI developers, who typically charge customers based on usage, are increasingly on the hook for large, inflexible compute contracts that could leave them with expensive idle hardware. SF Compute argues that this mismatch has put pressure on startups’ balance sheets and could trigger failures if market conditions tighten.
+Contents
+AI’s expensive
+A marketplace model
+AI infrastructure funding surges
+New hires
+Protection against an AI downturn?
+AI’s expensive
+Advertisement
+AI developers must secure access to graphics processing units (GPUs)—the chips that power modern AI models—often signing deals that lock them into 12- to 36-month commitments. Although their own customers may use a service only sporadically, the startup must pay for peak capacity whether it is fully utilized or not.
+For readers from Google
+Make eWeek a Google favorite and our stories are more likely to appear in your Top Stories and Discover.
+Add eWeek to favorites
+Not now
+Investors have begun warning that the structure is creating hidden liabilities inside the AI ecosystem. If a downturn or a slowdown in demand arrives, many AI startups risk being saddled with costs far exceeding revenue.
+This is the backdrop in which SF Compute positions itself. By enabling buyers to resell unused capacity in a flexible marketplace, the company says it can reduce the likelihood of overbuilding data-center resources and limit exposure to fixed charges.
+A marketplace model
+SF Compute sells long-term compute contracts financed by outside investors, then gives buyers the option to sublease their spare capacity through a liquid, real-time marketplace.
+The company likens its model to Airbnb—managing rather than owning the underlying asset. Airbnb doesn’t own homes, and SF Compute doesn’t own GPUs.
+From The Neuron Academy
+Want to put this to work? The Neuron Academy turns
+the latest AI news into hands-on lessons you can
+apply at work.
+Try it free for 7 days
+The platform takes roughly 10 percent from each transaction. While CEO Evan Conrad declined to disclose revenue figures or user counts, the company says it manages more than $100 million in hardware, encompassing several thousand GPUs.
+Advertisement
+AI infrastructure funding surges
+The Series A round was led by DCVC and Wing Venture Capital, joined by previous backers Electric Capital and Jack Altman’s Alt Capital.
+The deal arrives during a major surge in cloud and AI infrastructure investment: PitchBook reports that $11.76 billion has flowed into cloud-computing startups so far in 2025, more than double the total for all of 2024. Companies such as Groq, Lambda, and Nscale have been among the year’s biggest fundraising winners.
+This momentum reflects the industry’s scramble to secure compute access as model training and inference demands rise. However, it also heightens the risk of oversupply—potentially leaving the market with unused clusters and unsustainable financing structures.
+SF Compute argues that a marketplace that recirculates unused compute could reduce pressure on data-center operators and curb speculative overbuilding.
+Advertisement
+New hires
+SF Compute now employs about 30 people. Recent executive hires include Eric Park, former CEO of cloud-computing provider Voltage Park, as chief technology officer. The startup also brought on Alan Butler, previously with Sun Microsystems and most recently vice president of partnerships at Lambda Labs, as chief business officer.
+The hires underscore how intensely competitive the GPU-provisioning market has become, as dozens of companies scramble to secure chips and offer differentiated infrastructure services.
+Protection against an AI downturn?
+While SF Compute seeks to reduce systemic risk, its model is not insulated from broader industry cycles. If demand falls, sellers could outnumber buyers, pushing prices down—and decreasing revenues on a percentage-based model.
+Still, Ali Tamaseb, a general partner at DCVC, who joined SF Compute’s board, argues that marketplaces tend to persist even in recessions, In an event like the dot-com bubble bursting, for example, he said SF Compute “would probably lose 80% of its value but it wouldn’t die, because it’s a marketplace.”
+Advertisement
+AI is infiltrating offices, factories, and call centers faster than many workers anticipated.
+A new McKinsey analysis
+suggests the shift could be more significant than initially thought.
+Listen to this article
+Found this on Google? Keep eWeek there
+Keep eWeek in your Google feed
+Add eWeek to your Google favorites and stories like this one are more likely to appear in your Top Stories, AI Mode and Discover.
+Add eWeek to your Google favorites and our reporting is more likely to appear in your Top Stories, AI Mode and Discover.
+Add eWeek to favorites
+Opens Google.
+eWEEK Staff
+Stay ahead of the tech moves that matter, from today's game-changers to tomorrow's breakthroughs.
+Get a free daily email with the tech trends and insights tech leaders need.
+ENTER YOUR EMAIL
+Join For Free
+By subscribing, you agree to receive emails from eWeek. You can unsubscribe at any time. View our
+Terms
+and
+Privacy Policy
+.
+More from eWEEK Staff
+What law firms keep in-house when they use cloud AI
+Which AI decisions belong on the factory floor?
+OpenAI Ends Self-Serve Fine-Tuning Dec. 15: What Developers Should Save Now
+Kimi K3.1 Pro Matches Claude Mythos 5 in Cyber Tests. Can Enterprises Trust Its Safeguards?
+Recommended for you...
+Latest News
+Salesforce Makes $15B AI Investment in San Francisco
+The five-year investment includes support for a new AI Incubator Hub on the Salesforce San Francisco campus.
+eWEEK Staff
+Oct 16, 2025
+Latest News
+Meta AI Compute Plans Raise Big Cloud Questions: What We Know So Far
+Meta may eventually sell AI compute capacity, but enterprise buyers still do not have a cloud product they can evaluate, price, or deploy.
+eWEEK Staff
+Jul 5, 2026
+Latest News
+AI Data Centers Are Fueling Demand for These $100K Jobs
+AI data center growth is boosting demand for six-figure engineering, construction, networking, and facilities roles across the US.
+Matt Gonzales
+Aug 14, 2026
+Artificial Intelligence
+How to Invest in Artificial Intelligence: A Comprehensive Guide
+Interested in investing in AI? Learn strategies and tips for successful investments in artificial intelligence today.
+Sam Rinko
+Nov 12, 2024
+Loading more content…
+The Neuron Academy
+You don’t need to be an AI expert.
+Build the skills and confidence to use AI in your work, one practical lesson at a time.
+No coding or technical background required
+Explore the Academy
+7-day free trial. Cancel anytime.
+eWeek has the latest technology news and analysis, buying guides, and product reviews for IT professionals and technology buyers. The site's focus is on innovative solutions and covering in-depth technical content. eWeek stays on the cutting edge of technology news and IT trends through interviews and expert analysis. Gain insight from top innovators and thought leaders in the fields of IT, business, enterprise software, startups, and more.
+facebook
+linkedin
+youtube
+rss
+x
+Company
+About us
+Contact us
+Advertise with us
+Editorial Policy
+Categories
+Latest News
+Resources
+Artificial Intelligence
+Video
+Big Data & Analytics
+Cloud
+Networking
+Property of TechnologyAdvice. ©  2026 TechnologyAdvice. All Rights Reserved
+Advertiser Disclosure: Some of the products that appear on this site are from companies from which TechnologyAdvice receives compensation. This compensation may impact how and where products appear on this site including, for example, the order in which they appear. TechnologyAdvice does not include all companies or all types of products available in the marketplace.
+Terms of Service
+Privacy Policy
+California - Do Not Sell My Information

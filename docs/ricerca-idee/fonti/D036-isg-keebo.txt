@@ -1,0 +1,193 @@
+URL: https://research.isg-one.com/analyst-perspectives/keebo-automates-cloud-data-warehouse-optimization
+Scaricata: 2026-12-13 19:09 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Keebo Automates Cloud Data Warehouse Optimization
+Skip to content
+Careers
+About Us
+Log In
+Search
+×
+Sourcing & Advisory
+Sourcing & Advisory
+Drive your transformation from a full set of target solutions.
+Articles
+Sourcing Powered by ISG Tango, The Sourcing Solution Platform
+Sourcing
+Powered by
+ISG Tango
+, The Sourcing Solution Platform
+Artificial Intelligence
+Benchmarking
+Business Process Transformation
+Cloud Transformation
+Contact Center
+Cost Optimization
+Cybersecurity
+Data & Analytics Transformation
+Digital Engineering
+Future of Work
+Global Capability Center
+HR Technology & Transformation
+M&A and Divestiture Services
+Marketing Advisory
+Network & Connectivity Services
+Operating Model
+Organizational Change Management
+SAP
+Software
+Training and Adoption Services
+Industries
+Industries
+Expertise and solutions tailored to specific industry challenges
+Articles
+Banking & Financial Services
+Chemicals
+Consumer Packaged Goods
+Power & Utilities
+Healthcare
+Higher Education
+Insurance
+Life Sciences
+Manufacturing
+Media, Technology and Communications
+Oil & Gas
+Private Equity
+Public Sector
+Retail
+Travel, Transportation and Hospitality
+Platforms
+Platforms
+Deploy our industry-leading data.
+ISG GovernX® SaaS platform to govern all third-party relationships and risk.
+ISG GovernX
+®
+SaaS platform to govern all third-party relationships and risk.
+ISG Inform™ Benchmark your entire IT landscape, from cost to service quality and team productivity.
+ISG Inform™
+Benchmark your entire IT landscape, from cost to service quality and team productivity.
+ISG ProBenchmark® Leverage the most in-depth price benchmarks for IT services.
+ISG ProBenchmark
+®
+Leverage the most in-depth price benchmarks for IT services.
+ISG OneSource™ AI-enabled provider intelligence for sharper positioning and growth decisions.
+ISG OneSource™
+AI-enabled provider intelligence for sharper positioning and growth decisions.
+Governance
+Governance
+Integrated governance for complex ecosystems and AI at scale
+Articles
+Governance Elevate performance, improve compliance and accelerate operational efficiency.
+Governance
+Elevate performance, improve compliance and accelerate operational efficiency.
+AI Governance Build visibility, accountability and measurable outcomes as AI scale across your enterprise.
+AI Governance
+Build visibility, accountability and measurable outcomes as AI scale across your enterprise.
+Research
+ISG Research
+Independent research to guide technology and provider decisions.
+ISG Research Empower your technology decisions.
+ISG Research
+Empower your technology decisions.
+Research Plan
+ISG Provider Lens
+®
+Reports
+ISG Buyers Guide™ Research
+ISG Market Lens™
+ISG Index™
+Analyst Perspectives
+Market Perspectives
+Special Reports
+Market Intelligence
+Service Provider Research
+Software Provider Research
+Pricing Research & Benchmarks
+Strategic Content & Research Solutions
+Research Subscription
+Briefings & Submissions
+Events
+Events
+ISG’s flagship events fuel learning, sharing and connecting.
+ISG Events
+ISG Events
+Speaker Bureau
+Speaker Bureau
+Webinars
+Webinars
+Thought Leadership
+Contact Us
+Keebo Automates Cloud Data Warehouse Optimization
+Wednesday, January 31, 2024
+Share:
+Matt Aslett
+In recent years, many enterprises have migrated
+data platform
+workloads from on-premises infrastructure to cloud environments, attracted by the promised benefits of greater agility and lower costs. The scale of cloud data platform adoption is illustrated by Ventana Research’s
+Data Lakes Dynamic Insights
+research: For two-thirds (66%) of participants, the primary data platform used for analytics is cloud based. As the quantity and importance of the data platform workloads deployed in the cloud increased, so did the number of data analysts and business leaders who rely on accessing and querying data in cloud environments.
+As adoption has grown, many enterprises have found that the theoretical advantages of data processing in the cloud can be more challenging to deliver in practice, with constant
+monitoring and manual intervention required to optimize resources and deliver potential savings. This has provided an opportunity for software providers, such as Keebo, to provide automated resource optimization and query acceleration capabilities for cloud-based data platforms.
+Keebo
+was founded in 2019 by CEO Barzan Mozafari to build a business based on academic research conducted as an associate professor at the University of Michigan. The core emphasis of the company is to combine expertise in machine learning and database systems to automate the optimization of data warehouse environments and improve query performance. The company’s proposition is that while the adoption of cloud data warehouses has helped reduce upfront capital expenditure on data warehouse hardware and software, it has increased ongoing operational expenditure on data engineering staff required to monitor and optimize cloud data warehouse deployments to ensure that they are running efficiently.
+Keebo provides robotic process automation software designed to automate the configuration of cloud data warehouse environments to optimize data warehouse performance and resource utilization, adapting in real time to workload changes and requirements. The company also offers a complementary service to monitor and improve the performance of business intelligence queries running against cloud data warehouses. Keebo officially launched the Warehouse Optimization product in October 2022 when it also
+announced
+that it had raised $15 million in funding from investors, including True Ventures, Neotribe, Pear, 406 Ventures and Uncorrelated Ventures.
+Cloud data warehouse services remove the requirement for upfront hardware and software licensing costs and, in theory, make it far simpler for organizations to scale data warehouses
+up and down in response to usage requirements to maximize the efficient use of resources. This is an attractive proposition. I assert that through 2026, 8 in 10 enterprises will migrate on-premises analytics and data workloads to cloud environments, shifting focus to improving innovation and efficiency rather than maintaining existing systems.
+However, failure to make the most efficient use of cloud infrastructure can result in unexpected costs. Data engineers require a thorough understanding of usage requirements, the ability to accurately predict future needs, the time and expertise to monitor data warehouse environments to ensure efficient operation and the skills to take corrective action to address any inefficiencies. Even if data engineers have all these attributes and are initially successful, operational complexity is likely to grow as more workloads and users are added to the cloud data warehouse environment, resulting in operational overheads that may not have been initially identified and budgeted for.
+Keebo’s products are designed to alleviate these challenges.
+Warehouse Optimization
+learns from an enterprise’s data warehouse telemetry metadata to detect usage patterns and train learning models to optimize warehouse size, clustering and memory. Users can define automation rules, including
+default warehouse sizes and expansion limitations, in addition to the desired balance between cost savings and query performance for each warehouse. The product’s user interface enables users to view query performance as well as projected credit savings resulting from the optimization.
+Keebo generates revenue by charging customers a percentage of the calculated savings. The company also offers
+Query Acceleration
+,
+which monitors the performance of queries against the data warehouse and uses learning models to automatically detect and rewrite low-performance queries on the fly. The service does not require changes to the warehouse or business intelligence tools and provides a dashboard through which users can set parameters for budget and data freshness requirements.
+Keebo is initially focused solely on
+Snowflake
+environments but might find it advantageous to expand its addressable market and differentiation by offering similar capabilities for other cloud or on-premises data warehouse or data lakehouse providers. The relationship with Snowflake is currently cordial: Keebo became a
+member
+of the Snowflake Partner Network in June 2023, and Snowflake is keen to promote options that enable customers to make efficient use of its cloud data warehouse. As such, Keebo could be an acquisition target for Snowflake. Or, Snowflake could potentially develop or acquire directly competitive capabilities. Keebo is not alone in seeing opportunities for cost containment. Nevertheless, I recommend that enterprises using Snowflake and concerned about cost containment evaluate Keebo and its potential to automate data warehouse optimization and query acceleration.
+Regards,
+Matt Aslett
+Share:
+About the author
+Matt Aslett
+Matt leads the expertise in Digital Technology covering applications and technology that improve the readiness and resilience of business and IT operations. His focus areas of expertise and market coverage include: analytics and data, artificial intelligence and machine learning, blockchain, cloud computing, collaborative and conversational computing, extended reality, Internet of Things mobile computing and robotic automation. Matt’s specialization is in operational and analytical use of data and how businesses can modernize their approaches to business to accelerate the value realization of technology investments in support of hybrid and multi-cloud architecture. Matt has been an industry analyst for more than a decade and has pioneered the coverage of emerging data platforms including NoSQL and NewSQL databases, data lakes and cloud-based data processing. He is a graduate of Bournemouth University.
+Related stories
+CLM is Dying, Long Live Contract Intelligence
+Learn More
+Research Agenda 2027: What's Next for the Office of the CMO?
+Learn More
+AI Agent Controls at KubeCon + CloudNativeCon North America 2026
+Learn More
+Do you have a question, comment or suggestion?
+Contact Us
+Company
+About Us
+Careers
+Investors
+Leadership Team
+Newsroom
+ISG
+Governance
+Sourcing
+Benchmarking
+Artificial Intelligence
+Helpful Links
+Thought Leadership
+Connection Center
+Unsubscribe page
+Privacy Policy
+Terms of Use
+Cookie Policy
+Other Policies
+Social Icon
+Social Icon
+Social Icon
+Social Icon
+Social Icon
+© ISG. 2026 All rights reserved.
+When you visit or interact with our sites, services or tools, we or our authorised service providers may use cookies for storing information to help provide you with a better, faster and safer experience and for marketing purposes.

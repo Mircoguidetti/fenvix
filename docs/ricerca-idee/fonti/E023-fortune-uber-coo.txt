@@ -1,0 +1,168 @@
+URL: https://fortune.com/2026/05/26/uber-coo-ai-spending-tokens-claude-code/
+Scaricata: 2026-12-13 19:08 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Uber's COO says it's getting harder to justify the company's AI spend: 'That link is not there yet' | Fortune
+Search
+Subscribe
+Home
+Latest
+Fortune 500
+Finance
+Tech
+Leadership
+Lifestyle
+Rankings
+Multimedia
+For Subscribers
+Trending
+now
+1
+Dutch Bros got 780,000 applications for only 19,000 jobs. Its CEO says Gen Z and Alpha staffers don’t want to be ‘micromanaged by 1,000 little rules’
+2
+Anthropic, OpenAI employees want to build family compounds with their newfound wealth, often with $10M–$20M budgets, real estate agents say
+3
+Mike Rowe met data center electricians under 30 earning up to $290,000. His advice for college grads: ‘Learn to weld’
+1
+Dutch Bros got 780,000 applications for only 19,000 jobs. Its CEO says Gen Z and Alpha staffers don’t want to be ‘micromanaged by 1,000 little rules’
+2
+Anthropic, OpenAI employees want to build family compounds with their newfound wealth, often with $10M–$20M budgets, real estate agents say
+3
+Mike Rowe met data center electricians under 30 earning up to $290,000. His advice for college grads: ‘Learn to weld’
+AI
+Tech
+Uber burned through its entire 2026 AI budget in four months. Now its COO is questioning whether it’s worth it
+By
+Jake Angelo
+Jake Angelo
+Former News Fellow
+By
+Jake Angelo
+Jake Angelo
+Former News Fellow
+May 26, 2026, 2:03 PM ET
+Uber COO Andrew Macdonald
+Zed Jameson/Bloomberg via Getty Images
+Add Fortune on Google for similar content.
+Add us on Google
+Add us on Google
+Uber’s business model is one of the most AI-forward in Silicon Valley. AI decides your ride price, optimizes your route, among other predictive features. But even with these advanced features, an Uber executive is sounding the alarm on the rideshare company’s AI spending.
+Recommended Video
+In a
+recent interview
+on the
+Rapid Response
+podcast, Uber president and chief operating officer Andrew Macdonald said it’s hard to draw a connection between the company’s rising use of Claude Code and innovations meant to serve consumers.
+“That link is not there yet,” he said. “Maybe implicitly there’s more that is getting shipped, but it’s very hard to draw a line between one of those stats and ‘Okay now we’re actually producing like 25% more useful consumer features.’”
+The comments follow reports that the firm had already burnt through its entire 2026 AI coding tools budget in just four months after incentivizing employees to adopt the technology through an internal leaderboard ranking teams by total AI tool usage. It’s the latest development in a complex quandary arising in enterprise AI adoption:
+increasing AI use comes with higher costs
+, even as per-unit AI pricing falls.
+“If you’re not actually able to draw a direct line to how [many] useful features and functionality you’re shipping to your users, that trade becomes harder to justify,” Macdonald said.
+Uber isn’t the only company facing this issue.
+Microsoft
+earlier this month reportedly began canceling most of its direct Claude Code licenses, according to
+The Verge
+, instead moving engineers toward using GitHub Copilot CLI. A number of other business leaders have walked back their initial bullish AI views. Duolingo CEO Luis von Ahn last year
+reversed
+his outlook on AI, saying he doesn’t see the tech replacing the tasks his employees perform.
+Uber didn’t immediately respond to
+Fortune
+’s request for comment.
+Can firms justify their AI spending?
+In an earnings call earlier this month, Uber CEO Dara Khosrowshahi said about 10% of the company’s committed code is built by autonomous agents. Though he added that the firm’s AI use extends beyond its software engineers.
+“We’re seeing uptake of these tools, whether it’s our legal team or marketing team or developers,” he said. “We think it’s creating employees with superpowers.”
+But with more AI use comes higher costs. A recent study from research firm
+Gartner
+found that by 2030, inference on highly sophisticated AI models will cost AI firms 90% less than 2025 costs. But the research also found cheaper tokens won’t translate to cheaper enterprise AI because agentic models require far more tokens per task than standard models, and because AI providers won’t fully pass through lower costs to consumers.
+Some AI firms are shifting pricing plans to capture increased AI usage. Anthropic changed its pricing model, moving away from a flat fee to a usage-based model, meaning autonomous agents are now charged per token of compute use. In March, OpenAI CEO Sam Altman
+articulated
+the industry’s broader direction during an interview.
+“We see a future where intelligence is a utility, like electricity or water, and people buy it from us on a meter,” he said.
+A separate Gartner study forecasts AI agent software spending will reach nearly $207 billion in 2026, up more than 139% from the $86.4 billion spent in 2025.
+Uber spent 3.4% on research and development in 2025, a 9% increase from 2024. The company spent $951 million on research and development in the first quarter of 2026 alone, a nearly 17% increase from the same time a year ago.
+Still, Uber isn’t shying away from technological innovation. Macdonald said the firm is going all in on autonomous driving, something he sees becoming the norm in under a couple decades.
+“I don’t think my daughters who are little kids today, I don’t think they will end up getting a driver’s license,” he said.
+Fortune Daily
+breaks the traditional barrier between audience and newsroom. The show transforms
+Fortune
+’s trusted reporting into actionable, conversational, and entertaining insights for an emerging class of business leaders.
+Watch here.
+About the Author
+By
+Jake Angelo
+Former News Fellow
+See full bio
+Add Fortune on Google for similar content.
+Add us on Google
+Latest in AI
+Most Popular
+Rankings
+100 Best Companies
+Fortune 500
+Global 500
+Fortune 500 Europe
+Most Powerful Women
+World's Most Admired Companies
+See All Rankings
+Lists Calendar
+Sections
+Finance
+Fortune Crypto
+Features
+Leadership
+Health
+Commentary
+Success
+Retail
+Mpw
+Tech
+Lifestyle
+CEO Initiative
+Asia
+Politics
+Conferences
+Europe
+Newsletters
+Personal Finance
+Environment
+Magazine
+Education
+Customer Support
+Frequently Asked Questions
+Customer Service Portal
+Privacy Policy
+Terms Of Use
+Single Issues For Purchase
+International Print
+Commercial Services
+Advertising
+Fortune Brand Studio
+Fortune Analytics
+Fortune Conferences
+Business Development
+Group Subscriptions
+About Us
+About Us
+Press Center
+Work At Fortune
+Terms And Conditions
+Site Map
+Rankings
+Sections
+Customer Support
+Commercial Services
+About Us
+Press Center
+Work At Fortune
+Terms And Conditions
+Site Map
+Recommended For You
+© 2026 Fortune Media IP Limited. All Rights Reserved. Use of this site constitutes acceptance of our
+Terms of Use
+and
+Privacy Policy
+|
+CA Notice at Collection and Privacy Notice
+|
+Do Not Sell/Share My Personal Information
+FORTUNE is a trademark of Fortune Media IP Limited, registered in the U.S. and other countries. FORTUNE may receive compensation for some links to products and services on this website. Offers may be subject to change without notice.

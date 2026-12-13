@@ -1,0 +1,451 @@
+URL: https://staging00.timesys.com/solutions/vigiles-vulnerability-management/options/
+Scaricata: 2026-12-13 19:08 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Embedded Vulnerability Management for SBOM and CVE Triage | Lynx Vigiles
+Solutions
+Products
+LYNX MOSA.ic.AI
+Deterministic infrastructure for integrating AI and advanced edge workloads into mission-critical systems.
+Safe & Secure Operating Environment (MOSA.ic)
+Discover a modular open system platform for mission-critical applications.
+Linux Solutions
+Leverage our secure, scalable Linux solutions tailored for critical industries.
+Tooling
+Streamline workflows using Virtual Integration Environment and Embedded Board Farm.
+Software Composition Analysis
+Secure your software supply chain with LYNX MOSA.ic™ SCA’s advanced vulnerability management.
+Vulnerability Mitigation & Management
+Simplify SBOM management and CVE monitoring for enhanced security.
+Safety-Critical Graphics & Edge Compute Solutions
+Integrate certifiable graphics and GPU compute into safety-critical applications.
+Services
+Architecture Assessment
+Optimize your system's architecture for performance, compliance, and scalability.
+Safety & Security Assessment
+Accelerate certification and mitigate risks with comprehensive safety and security assessments.
+Hardware Platform Enablement
+Ensure long-term success with expert hardware integration and lifecycle maintenance.
+Software Application Development
+Accelerate time-to-market with modular, safety-critical software development.
+Training & Mentoring
+Empower your team with tailored, hands-on training for safety-critical systems.
+Managed Services
+Tailored platform solutions with proactive monitoring and customized support for your unique needs.
+Graphics Processor Enablement
+Deploy high-reliability GPU capabilities in your applications with Lynx's tailored solutions.
+Use-Cases
+Business Problems
+Retrofit Legacy Systems
+Upgrade legacy systems cost-effectively using MOSA principles for seamless integration.
+De-Risk Projects
+Deliver mission-critical projects securely with VIE, Vigiles, and VigiShield for risk mitigation.
+Accelerate Program
+Optimize workflows and meet compliance faster with EBF, SpyKer, and certification-ready components.
+Secure & Protect
+Achieve compliance in aerospace, automotive, and IoT with industry-certified security solutions and protect embedded applications against evolving threats.
+Manage Obsolescence
+Maximize the lifespan of your edge devices and future-proof your deployments with our resilient, scalable solutions and expert support.
+Compliance & Regulations
+Stay ahead of evolving regulations with solutions designed for resilience and compliance with DO-178C, DO-356A, NIST 800-53, ISO 26262, and more.
+Technical Use Cases
+Build, Secure, Maintain Linux
+Develop, secure, and maintain embedded Linux systems with Lynx's comprehensive solutions.
+MOSA Platform
+Leverage open standards to enhance modularity and compliance in mission-critical platforms.
+Safety Certification
+Simplify safety certification with Lynx's modular, pre-certified solutions.
+Security & Cyber Compliance
+Safeguard mission-critical applications against evolving threats with Lynx's comprehensive security tools.
+Multi-Core and Mixed Criticality
+Optimize multi-core systems with Lynx's modular solutions for mixed criticality applications.
+Safety Critical Graphics & GPU Compute
+Integrate certifiable GPU solutions into mission-critical systems with Lynx's expertise.
+Industries
+Sub Menu 1
+Commercial Aerospace
+Optimize aircraft systems with Lynx's secure, modular platforms designed for the aerospace industry.
+Defense
+Ensure reliability and security in defense operations with Lynx's certified, scalable solutions.
+Medical
+Secure your medical devices throughout their lifecycle with Lynx's real-time vulnerability management and compliance expertise.
+Sub Menu 2
+Energy
+Secure IoT gateways and industrial control systems in the energy industry with Lynx's advanced cybersecurity tools.
+Industrial
+Achieve long-term device security and streamlined compliance in industrial settings with Lynx.
+Space
+Explore how Lynx ensures reliability and safety in space applications with our aerospace-grade software.
+Company
+Company
+About
+Discover Lynx’s mission to deliver secure, modular solutions for mission-critical edge platforms.
+Business Approach
+Learn how Lynx’s customer-centric approach accelerates innovation across industries.
+Management Team
+Meet the leadership team shaping the future of safety and security at the edge.
+Careers
+Build your career with cutting-edge technology and a collaborative, inclusive culture.
+Engage
+Partners
+Explore our partnerships driving innovation in safety-critical systems across various industries.
+Events
+Join Lynx at upcoming in-person and virtual events on safety-critical systems and edge technologies.
+Press Releases
+Stay updated with Lynx's latest news, from product launches and new solutions to key collaborations.
+Contact Us
+Connect with us to explore our products, services, or partnership opportunities.
+Our Growth Story
+Lynx has transformed over three years into a global leader in secure edge computing.
+Careers
+Resources
+Blog
+Datasheets
+News Features
+Skip to content
+Log In
+Contact Us
+Solutions
+Products
+LYNX MOSA.ic.AI
+LYNX MOSA.ic.AI is a deterministic AI platform unifying CPU and GPU computing to safely deploy, control, and govern mission-critical AI at the edge.
+Safe & Secure Operating Environment (MOSA.ic)
+Discover a modular open system platform for mission-critical applications.
+Linux Solutions
+Leverage our secure, scalable Linux solutions tailored for critical industries.
+Tooling
+Streamline workflows using Virtual Integration Environment and Embedded Board Farm.
+Software Composition Analysis
+Secure your software supply chain with LYNX MOSA.ic™ SCA’s advanced vulnerability management.
+Vulnerability Mitigation & Management
+Simplify SBOM management and CVE monitoring for enhanced security.
+Safety-Critical Graphics & Edge Compute Solutions
+Integrate certifiable graphics and GPU compute into safety-critical applications.
+Services
+Architecture Assessment
+Optimize your system's architecture for performance, compliance, and scalability.
+Safety & Security Assessment
+Accelerate certification and mitigate risks with comprehensive safety and security assessments.
+Hardware Platform Enablement
+Ensure long-term success with expert hardware integration and lifecycle maintenance.
+Training & Mentoring
+Empower your team with tailored, hands-on training for safety-critical systems.
+Managed Services
+Tailored platform solutions with proactive monitoring and customized support for your unique needs.
+Graphics Processor Enablement
+Deploy high-reliability GPU capabilities in your applications with Lynx's tailored solutions.
+Software Architecture and Design
+Our partners trust our expert team to deliver modern, certified solutions from design to deployment, resulting in reliable, field-ready products.
+Industries
+Commercial Aerospace
+Optimize aircraft systems with Lynx's secure, modular platforms designed for the aerospace industry.
+Defense
+Ensure reliability and security in defense operations with Lynx's certified, scalable solutions.
+Medical
+Secure your medical devices throughout their lifecycle with Lynx's real-time vulnerability management and compliance expertise.
+Energy
+Secure IoT gateways and industrial control systems in the energy industry with Lynx's advanced cybersecurity tools.
+Industrial
+Achieve long-term device security and streamlined compliance in industrial settings with Lynx.
+Space
+Explore how Lynx ensures reliability and safety in space applications with our aerospace-grade software.
+Company
+Company
+About
+Discover Lynx’s mission to deliver secure, modular solutions for mission-critical edge platforms.
+Business Approach
+Learn how Lynx’s customer-centric approach accelerates innovation across industries.
+Management Team
+Meet the leadership team shaping the future of safety and security at the edge.
+Careers
+Build your career with cutting-edge technology and a collaborative, inclusive culture.
+Office Locations
+See where Lynx operates around the world to support customers and partners globally.
+Engage
+Partners
+Explore our partnerships driving innovation in safety-critical systems across various industries.
+Events
+Join Lynx at upcoming in-person and virtual events on safety-critical systems and edge technologies.
+Press Releases
+Stay updated with Lynx's latest news, from product launches and new solutions to key collaborations.
+Contact Us
+Connect with us to explore our products, services, or partnership opportunities.
+Modernizing the Mission Critical Edge
+Modernizing AI at the mission edge goes beyond performance. Success depends on architectures engineered for determinism, assurance, and lasting trust.
+CAREERS
+Resources
+Blog
+Resource Library
+Case Studies
+News Features
+Standards and Compliance
+Use-Cases
+This is a search field with an auto-suggest feature attached.
+There are no suggestions because the search field is empty.
+Home
+Solutions
+Vulnerability mitigation management
+Embedded Vulnerability Management for SBOMs, CVEs, and Release Reporting
+Lynx Vigiles connects SBOMs, curated CVE intelligence, triage decisions, remediation tracking, and audit-ready reporting in one workflow built for embedded Linux, Yocto, Buildroot, containers, and custom BSPs.
+Monitor CVEs against the software actually shipped in each device release
+Reduce false positives from generic vulnerability scanners and public CVE data
+Track affected, fixed, deferred, and not-exploitable decisions across releases
+Export SBOM, VEX, and vulnerability reports for customers, auditors, and internal teams
+If you are unsure whether your current process will hold up under audit or incident pressure, start with the assessment. If you already know where it breaks, request a demo.
+Request a Demo
+Take the Security and Compliance Gap Self-Assessment
+Generic Vulnerability Tools Don’t Understand Embedded Software
+Embedded teams are not managing clean upstream packages in a standard IT environment. They are shipping modified kernels, custom BSP layers, vendor libraries, containers, and product-specific builds that often do not map cleanly to public vulnerability records.
+That creates three problems:
+CVE noise
+Generic scanners surface long lists of possible vulnerabilities without enough context to show what actually applies.
+SBOM drift
+SBOMs may exist, but they are not always tied to vulnerability status, remediation history, or release-specific evidence.
+Audit pressure
+When customers, regulators, or internal teams ask what was affected and how each CVE was handled, teams often have to reconstruct the answer from spreadsheets, build logs, tickets, and emails.
+Vigiles is built for the embedded vulnerability management workflow: identify what is in the product, match relevant CVEs, make defensible decisions, and preserve the evidence across releases.
+Why Vigiles Matters
+There is no shortage of vulnerability data. The problem is context.
+Most teams are not struggling to find CVEs – they are struggling to answer:
+Does this actually affect our device?
+Is it exploitable in our configuration?
+What needs to be fixed now vs later?
+Can we prove what we did about it six months from now?
+Without that context, teams fall into a familiar pattern:
+Generic scanners generate large volumes of low-signal alerts
+Public vulnerability data does not map cleanly to real component versions
+SBOMs exist, but are incomplete, inconsistent, or disconnected from triage
+Reporting becomes reactive when customers or regulators start asking questions
+Vigiles is built to close that gap between raw vulnerability data and real embedded system impact.
+Key Benefits
+85% Fewer CVEs
+: Reduce the analysis workload and spend less time sorting through irrelevant alerts with curated, actionable insights.
+95% Fewer False Positives
+: Eliminate distractions and focus only on the real threats and vulnerabilities that impact you.
+40% Higher Accuracy
+: Use curated CVE data for better decision-making than public databases.
+Built-in KEV Compliance
+: Prioritize Known Exploited Vulnerabilities (KEV) to align with NTIA standards.
+What Vigiles Helps You Do
+Vigiles turns vulnerability management into a continuous workflow instead of a periodic exercise. SBOM data, CVE matching, and remediation decisions stay connected across releases.
+Build and maintain SBOMs across releases
+Generate or ingest SBOMs from your build systems and keep them organized across products and versions.
+Match CVEs to what’s actually in your device
+Map vulnerabilities to the components and versions in your software, so you’re not chasing issues that don’t apply.
+Filter noise and prioritize real exposure
+Focus on relevant, exploitable risk instead of working through a flat list of alerts.
+Identify and track remediation decisions
+See available fixes and track whether issues are patched, deferred, or not exploitable.
+Track changes and support audit-ready reporting
+Understand what changed between releases and generate reports without reconstructing history.
+This is the difference between running scans and running a process.
+Built For Embedded Software Reality
+Embedded products create problems that generic vulnerability workflows don’t handle well.
+You’re not working with clean, upstream packages. You’re dealing with modified kernels, custom BSP layers, and low-level components that don’t map cleanly to public vulnerability data. At the same time, you’re supporting products for years and expected to maintain release-by-release documentation that proves how each CVE was handled.
+Vigiles is designed around those realities. It works with the software as it’s actually built and shipped, not how it appears in upstream ecosystems. That means you can track what’s in each release, understand how vulnerabilities apply, and answer questions about older versions without digging through build logs or reconstructing context from scratch.
+It fits into the environments you’re already using – including Yocto, Buildroot, Debian, containers, and custom BSPs – and integrates with embedded CI/CD workflows. Support for standard formats like CycloneDX and SPDX ensures your data stays usable across tools, not locked into a proprietary system.
+See Vigiles Ecosystem Coverage.
+Empowering Your Journey: Features of Embedded Vulnerability Management
+At Lynx, we know your mission requires more than features, it demands solutions that guide you every step of the way. From advanced SBOM management to seamless integration with your workflows, Vigiles equips you with the tools you need to safeguard your products and systems effectively.
+Manage SBOMs with Clarity
+Gain comprehensive visibility into your software supply chain with an intuitive dashboard designed to simplify SBOM management across multiple releases and products.
+Focus on What Matters
+Leverage curated CVE filtering tailored to your SBOM configuration, reducing noise, saving time, and improving decision-making.
+Meet and Exceed Regulatory Standards
+From VEX-enabled tracking to NTIA and EO 14028 compliance, Vigiles simplifies audits and ensures you're always ahead of evolving standards.
+Integrate with Ease
+Whether you use Yocto, Buildroot, or containerized solutions, Vigiles fits effortlessly into your CI/CD pipeline for real-time protection.
+Comprehensive Ecosystem Support for Embedded Vulnerability Management
+At Lynx, we understand that every project is unique. That’s why Vigiles is designed to integrate seamlessly into your existing workflows and support a broad range of environments, tools, and programming languages. Together, we ensure your team has the flexibility and confidence to innovate securely.
+Supported Build Systems
+: Work effortlessly with Yocto, Buildroot, Debian, containerized environments, and custom BSPs.
+Compatible Tools
+: Integrate Vigiles into your CI/CD pipelines and development workflows with tools such as Jenkins, GitLab CI, and more.
+Supported Programming Languages
+: Benefit from compatibility with C, C++, Python, Dart, Java, and other industry-standard languages.
+With Vigiles, you gain the power to adapt, innovate, and protect at the edge, no matter how complex your ecosystem.
+Explore how integrating SBOMs, CVE monitoring, and VEX intelligence into your embedded CI/CD pipeline can elevate your security posture and ensure compliance in defense and aerospace environments.
+Read Blog
+(opens in a new tab)
+Improve Compliance and Reporting Without Adding More Manual Work
+Vigiles doesn’t just surface vulnerabilities. It keeps the decisions around them connected to the software, so you can explain what happened later without rebuilding the story.
+When questions come up from customers, auditors, or internal teams, you’re not piecing together answers from multiple sources. You have a system of record that shows what’s in the product, which vulnerabilities applied, and how each one was handled.
+That shows up in a few key ways:
+Clear SBOM visibility tied to real releases
+Know exactly what software is in each version, with audit-ready exports when needed.
+Defensible vulnerability decisions
+Show which CVEs applied, which didn’t, and why – including VEX-based reasoning.
+Release-to-release traceability
+Understand what changed across versions without relying on memory or manual comparison.
+Documented remediation and risk handling
+Track what was fixed, deferred, or marked not exploitable, with context that holds up under scrutiny.
+This isn’t extra process layered on top of engineering work. It replaces spreadsheets, side channels, and one-off documentation with a workflow that captures the evidence as you go.
+Diagnose the Gap Before You Commit to a Tool Change
+If your team already has tooling in place but still struggles with triage noise, reporting gaps, or unclear ownership, adding another tool by itself usually doesn’t resolve the issue. The underlying problem is often how vulnerability data, decisions, and documentation fit together across the lifecycle.
+The Security and Compliance Gap Self-Assessment helps you see where your current approach is covered, missing, or unclear. It walks through the core capabilities required for embedded vulnerability management and highlights where your process and tooling are out of alignment.
+Once you can see the gaps, it becomes much clearer what needs to change – whether that’s improving the process, strengthening the workflow, or introducing the right tooling in the right place.
+Take The Security and Compliance Gap Self-Assessment
+See How Vigiles Fits Your Embedded Workflow
+We’ll walk through how Vigiles fits into your environment – how it connects to your build system, reduces CVE noise, and keeps vulnerability decisions and reporting aligned across releases.
+Request a Vigiles Demo
+Featured
+Protect Mission-Critical Systems with Real-Time CVE Monitoring
+Vulnerabilities pose a constant threat to embedded systems. Lynx Vigiles helps you safeguard the integrity of your systems with daily scans, curated alerts, and actionable insights tailored to your SBOM configuration. Spend less time chasing false positives and more time building secure products.
+350+ CVEs Weekly
+Stay on top of constant updates.
+95% Fewer False Positives
+Prioritize real, actionable vulnerabilities over noise.
+40% Higher Accuracy
+Compared to public vulnerability databases.
+Featured
+Built to Simplify Compliance & Reporting for Embedded Systems
+Navigating complex regulatory environments requires the right partner. Lynx Vigiles ensures compliance is never a barrier to progress, offering VEX-enabled reporting, KEV prioritization, detailed exploitability assessments, and audit-ready SBOM exports. Streamline your process for meeting standards such as EO 14028 and EU CRA while minimizing the time and effort required to document your cybersecurity efforts.
+Learn About Compliance Solutions
+Stats
+4 Weeks Faster Reporting
+Reduce reporting time with aggregated feeds.
+Export SBOMs
+In industry-standard formats such as CycloneDX, SPDX, and SPDX Lite.
+Built-in KEV Support
+Stay ahead of NTIA-aligned compliance requirements with audit-ready reports.
+Learn More
+Stay informed with our insights
+BLOG
+Integrating SBOM and CVE Monitoring into Embedded CI/CD: A Strategic Imperative for Defense & Aerospace
+BLOG
+Using Embedded Board Farms to De-Risk Hardware Bottlenecks
+BLOG
+Bringing DevSecOps to Embedded: What's Different from Enterprise Pipelines?
+BLOG
+Deploying Secure DevOps Workflows in Controlled Environments
+Innovate Securely, Confidently, and Together
+With Vigiles, you gain more than vulnerability management tools that simplify compliance, you gain a partner dedicated to helping you navigate the complexities of cybersecurity. Innovate securely, confidently, and Seize the Edge with Lynx by your side. Contact us today to schedule a demo or request a free trial to get started.
+Get Started With Vigiles
+Solutions
+Show submenu for Solutions
+Products
+Services
+Use-Cases
+Show submenu for Use-Cases
+Business Problems
+Technical Use Cases
+Industries
+Show submenu for Industries
+Commercial Aerospace
+Defense
+Medical
+Energy
+Industrial
+Space
+Company
+Show submenu for Company
+About
+Business Approach
+Management Team
+Careers
+Contact Us
+Terms and Conditions
+Resources
+Show submenu for Resources
+Blog
+Datasheet
+News
+Solutions
+Show submenu for Solutions
+Products
+Services
+Use-Cases
+Show submenu for Use-Cases
+Business Problems
+Technical Use Cases
+Industries
+Show submenu for Industries
+Commercial Aerospace
+Defense
+Medical
+Energy
+Industrial
+Space
+Company
+Show submenu for Company
+About
+Business Approach
+Management Team
+Careers
+Contact Us
+Terms and Conditions
+Resources
+Show submenu for Resources
+Blog
+Datasheet
+News
+© 2026 All rights reserved.
+Change Cookie Settings
+Privacy Policy
+Terms of Use
+Login
+Contact Us
+Privacy Policy
+Terms of Use
+Login
+Contact Us
+(opens in a new tab)
+(opens in a new tab)
+Solutions
+Show submenu for Solutions
+Products
+Services
+Use-Cases
+Show submenu for Use-Cases
+Business Problems
+Technical Use Cases
+Industries
+Show submenu for Industries
+Commercial Aerospace
+Defense
+Medical
+Energy
+Industrial
+Space
+Company
+Show submenu for Company
+About
+Business Approach
+Management Team
+Careers
+Contact Us
+Terms and Conditions
+Resources
+Show submenu for Resources
+Blog
+Datasheet
+News
+Solutions
+Show submenu for Solutions
+Products
+Services
+Use-Cases
+Show submenu for Use-Cases
+Business Problems
+Technical Use Cases
+Industries
+Show submenu for Industries
+Commercial Aerospace
+Defense
+Medical
+Energy
+Industrial
+Space
+Company
+Show submenu for Company
+About
+Business Approach
+Management Team
+Careers
+Contact Us
+Terms and Conditions
+Resources
+Show submenu for Resources
+Blog
+Datasheet
+News
