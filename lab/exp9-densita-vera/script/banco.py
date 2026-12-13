@@ -25,6 +25,9 @@ QUI = os.path.dirname(os.path.abspath(__file__))
 SESSIONI = json.load(open(f"{QUI}/../dati/sessioni.json"))
 CATTURA = "/home/user/fenvix/lab/exp3-contro-scaleops/script/cattura_url.cjs"
 SEME = int(os.environ.get("SEME", "0"))
+import hashlib  # noqa: E402
+VERSIONE = hashlib.sha256(b"".join(open(f"{os.path.dirname(os.path.abspath(__file__))}/{f}", "rb").read()
+                                   for f in ("banco.py", "fenvixd.py", "regola.py"))).hexdigest()[:12]
 ASSESTAMENTO = float(os.environ.get("ASSESTAMENTO", "60"))
 TIMEOUT = 30.0
 os.environ["no_proxy"] = os.environ["NO_PROXY"] = "127.0.0.1,localhost"
@@ -164,16 +167,36 @@ def anteprima(sb):
 
 
 # ---------------- rigioco ----------------
+# Giro 2 (revisione gstack completa, audit dei casi limite): solo sessioni lunghe almeno quanto la prova, così nessuna
+# sessione si ripete su sé stessa senza pause; ordine delle sessioni mescolato con il SEME; partenza a caso tra i punti
+# da cui la sessione basta fino alla fine. La sandbox i ha la sessione ORDINE[i] in tutte le condizioni dello stesso SEME.
+DURATA_TOT = ASSESTAMENTO + DURATA
+LUNGHE = [k for k, s in enumerate(SESSIONI) if sum(g[1] for g in s["segmenti"]) / COMP >= DURATA_TOT]
+ORDINE = random.Random(SEME).sample(LUNGHE, len(LUNGHE))
+
+
+def partenze(seg):
+    """Indici da cui la sessione dura almeno DURATA_TOT (compressa)."""
+    resto, ok = 0.0, []
+    for j in range(len(seg) - 1, -1, -1):
+        resto += seg[j][1] / COMP
+        if resto >= DURATA_TOT:
+            ok.append(j)
+    return ok
+
+
 def piano(i, t0):
     """Eventi a orario fisso per la sandbox i: (orario, tipo, dati)."""
-    seg = SESSIONI[i % len(SESSIONI)]["segmenti"]
-    rng = random.Random(1000 + i + 7919 * SEME)  # SEME 0 = griglia; 1, 2 = ripetizioni con un altro tratto di sessione
-    j = rng.randrange(len(seg))
+    seg = SESSIONI[ORDINE[i]]["segmenti"]
+    rng = random.Random(1000 + i + 7919 * SEME)
+    j = rng.choice(partenze(seg))
     ev, t = [], t0
     fine = t0 + ASSESTAMENTO + DURATA
     n = 0
     while t < fine:
-        s = seg[j % len(seg)]
+        if j >= len(seg):
+            break
+        s = seg[j]
         j += 1
         if s[0] == "lavoro":
             ev.append((t, "lavoro", dict(tipo=s[2], durata=s[1] / COMP, n=n)))
@@ -280,7 +303,8 @@ def main():
     assert len({len(sb["urls"]) for sb in sbs}) == 1, "liste di file diverse tra le sandbox"
     URLS = sbs[0]["urls"]
     SRC = [u for u in URLS if "/src/" in u and u.endswith((".tsx", ".ts"))]
-    ris = dict(seme=SEME, cond=COND, K=K, compressione=COMP, durata=DURATA, L_mib=L_MIB, swappiness=SWAPPINESS, lavori=[],
+    ECCEZIONI.clear()  # da qui solo le eccezioni della misura, non quelle dell'avvio
+    ris = dict(versione=VERSIONE, sessioni=[ORDINE[i] for i in range(K)], seme=SEME, cond=COND, K=K, compressione=COMP, durata=DURATA, L_mib=L_MIB, swappiness=SWAPPINESS, lavori=[],
                anteprima=[], n_url=len(URLS))
     t0 = time.time() + 2.0
     campioni, stop = [], threading.Event()
@@ -320,7 +344,9 @@ def main():
         fx.sveglia(sb["nome"])
     srv.kill()
     sh("docker ps -aq --filter name=fx | xargs -r docker rm -f >/dev/null", check=False)
-    json.dump(ris, open(OUT, "w"))
+    with open(OUT + ".tmp", "w") as h:  # scrittura atomica
+        json.dump(ris, h)
+    os.replace(OUT + ".tmp", OUT)
     lat = sorted(x[1] for x in ris["lavori"])
     err = errori(ris)
     print(COND, K, "lavori", len(lat), "p50", lat[len(lat) // 2] if lat else None,
