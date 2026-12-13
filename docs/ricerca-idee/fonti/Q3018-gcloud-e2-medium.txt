@@ -1,0 +1,570 @@
+URL: https://gcloud-compute.com/e2-medium.html
+Scaricata: 2026-12-13 23:00 UTC
+HTTP: 200 text/html 
+---
+e2-medium - Google Cloud Compute Machine
+Google Cloud Platform 💸 Pricing
+GCP 💸 Pricing
+More Tools
+Google Cloud Identity and Access Management (IAM)
+Google Compute Organization Policy Constraints
+Amazon EC2 Instance Type Comparison
+Amazon Machine Images (AMIs)
+STACKIT Compute Engine Pricing
+✅ Instance Picker
+💾 Download
+✅
+💾
+👋 Hi
+Machines
+Disks
+Images
+Regions
+Calculator
+Google Compute Engine Machine Type e2-medium
+General-purpose
+Google Compute Engine machine type e2-medium with 2 vCPU and 4 GB memory.
+Available in 42 Google Cloud regions.
+Not all CPU platforms are available in all regions.
+✅ Instance Picker with filter on machine type e2-medium
+Compare machine type e2-medium
+Google Cloud VM e2-medium
+Technical facts about the Google Compute Engine machine type e2-medium.
+Series
+E2
+Family
+General-purpose
+vCPU
+2
+Shared
+Memory
+4 GB
+CPU Manufactur
+Intel
+AMD
+CPU Platform
+Intel Broadwell
+Intel Haswell
+Intel Skylake
+AMD Rome
+CPU Base Frequency
+2.25 GHz
+CPU Turbo Frequency
+2.7 GHz
+CPU Max. Turbo Frequency
+3.3 GHz
+EEMBC CoreMark Benchmark (
+?
+)
+14529
+EEMBC CoreMark Standard Deviation
+6.35 %
+EEMBC CoreMark Sample Count
+18423
+SAP Standard Benchmark (
+?
+)
+-
+Network Bandwidth
+2 Gbps
+Network Tier 1
+-
+Max. Disk Size
+257 TB
+Max. Number of Disks
+128
+Local SSD
+❌
+Optional
+SAP Application
+❌
+SAP HANA
+❌
+Spot Provisioning Mode (Spot VM)
+✔️
+Sustained Use Discount (SUD)
+❌
+GCE API Description
+Efficient Instance, 2 vCPU (1/2 shared physical core) and 4 GB RAM
+Costs (Pricing) for e2-medium
+Cost and pricing across all regions for Google Cloud VM e2-medium.
+Price per Hour
+Min.
+Avg.
+Max.
+Standard price per hour
+0.0335
+0.0404
+0.0536
+Spot provisioning model (Spot VM)
+0.0052
+0.0183
+0.0322
+Price per Month
+Min.
+Avg.
+Max.
+Price per month
+24.46
+29.52
+39.13
+Spot provisioning model (Spot VM)
+3.8
+13.39
+23.48
+1 year commitment (CUD)
+15.41
+18.6
+24.65
+3 year commitment (CUD)
+11.01
+13.29
+17.61
+Operating System Licenses Costs
+Monthly costs for paid
+premium
+operating system licenses for Google Compute Engine machine type e2-medium.
+Operating System
+Month
+1Y CUD
+3Y CUD
+Microsoft Windows Server
+33.58
+SUSE Linux Enterprise Server
+80.3
+Red Hat Enterprise Linux
+10.51
+10.51
+10.51
+SUSE Linux Enterprise Server for SAP
+124.1
+50.01
+44.72
+Red Hat Enterprise Linux for SAP
+16.43
+16.43
+16.43
+Price per Region
+Costs and pricing for Google Compute Engine machine type e2-medium in Google Cloud regions in which the VM is available.
+Between the most expensive and the cheapest region is a price
+difference of 38%
+.
+Region
+Location
+#Zones
+#Platf.
+Hour
+Spot
+Month
+1Y CUD
+3Y CUD
+us-central1
+Iowa
+🍃
+4
+4
+0.0335
+0.0201
+24.46
+15.41
+11.01
+us-east1
+South Carolina
+3
+4
+0.0335
+0.0201
+24.46
+15.41
+11.01
+us-east5
+Columbus
+3
+4
+0.0335
+0.0168
+24.46
+15.41
+11.01
+us-west1
+Oregon
+🍃
+3
+4
+0.0335
+0.0201
+24.46
+15.41
+11.01
+europe-north2
+Stockholm
+🍃
+3
+3
+0.0352
+0.0099
+25.68
+16.18
+11.56
+northamerica-south1
+Mexico
+3
+3
+0.0365
+0.0112
+26.66
+16.8
+12
+africa-south1
+Johannesburg
+3
+3
+0.0369
+0.0136
+26.91
+16.95
+12.11
+europe-north1
+Finland
+🍃
+3
+4
+0.0369
+0.0117
+26.93
+16.97
+12.12
+europe-west1
+Belgium
+🍃
+3
+4
+0.0369
+0.0197
+26.91
+16.95
+12.11
+europe-west4
+Netherlands
+🍃
+3
+4
+0.0369
+0.0221
+26.93
+16.96
+12.12
+me-west1
+Tel Aviv
+3
+4
+0.0369
+0.0207
+26.91
+16.95
+12.11
+northamerica-northeast1
+Montréal
+🍃
+3
+4
+0.0369
+0.0131
+26.93
+16.96
+12.12
+northamerica-northeast2
+Toronto
+🍃
+3
+4
+0.0369
+0.0084
+26.93
+16.96
+12.12
+us-east4
+Northern Virginia
+3
+4
+0.0377
+0.0225
+27.55
+17.35
+12.4
+us-west4
+Las Vegas
+3
+4
+0.0377
+0.0052
+27.55
+17.35
+12.4
+asia-east1
+Taiwan
+3
+4
+0.0388
+0.0207
+28.32
+17.84
+12.74
+europe-west8
+Milan
+3
+4
+0.0389
+0.0201
+28.37
+17.87
+12.77
+europe-west9
+Paris
+🍃
+3
+4
+0.0389
+0.0218
+28.37
+17.87
+12.77
+europe-southwest1
+Madrid
+🍃
+3
+4
+0.0395
+0.0237
+28.86
+18.18
+12.99
+us-south1
+Dallas
+🍃
+3
+4
+0.0395
+0.0144
+28.86
+18.18
+12.99
+asia-south1
+Mumbai
+3
+4
+0.0402
+0.0241
+29.38
+18.51
+13.22
+asia-south2
+Delhi
+3
+4
+0.0402
+0.0217
+29.38
+18.51
+13.22
+us-west2
+Los Angeles
+3
+4
+0.0402
+0.0127
+29.38
+18.51
+13.22
+us-west3
+Salt Lake City
+3
+4
+0.0402
+0.0133
+29.38
+18.51
+13.22
+australia-southeast2
+Melbourne
+3
+4
+0.0404
+0.023
+29.5
+18.58
+13.27
+europe-central2
+Warsaw
+3
+4
+0.0405
+0.0206
+29.6
+18.65
+13.32
+me-central1
+Doha
+3
+4
+0.0407
+0.022
+29.72
+18.72
+13.37
+asia-southeast1
+Singapore
+3
+4
+0.0413
+0.0248
+30.17
+19.01
+13.58
+asia-northeast1
+Tokyo
+3
+4
+0.043
+0.0258
+31.38
+19.77
+14.12
+asia-northeast2
+Osaka
+3
+4
+0.043
+0.0128
+31.38
+19.77
+14.12
+asia-northeast3
+Seoul
+3
+4
+0.043
+0.0234
+31.38
+19.77
+14.12
+europe-west10
+Berlin
+3
+4
+0.0432
+0.0082
+31.51
+19.85
+14.18
+europe-west12
+Turin
+3
+4
+0.0432
+0.0128
+31.55
+19.88
+14.2
+europe-west2
+London
+🍃
+3
+4
+0.0432
+0.0179
+31.51
+19.85
+14.18
+europe-west3
+Frankfurt
+3
+4
+0.0432
+0.0259
+31.51
+19.85
+14.18
+europe-west6
+Zurich
+🍃
+3
+4
+0.0439
+0.0215
+32.04
+20.19
+14.42
+asia-southeast2
+Jakarta
+3
+4
+0.0451
+0.0102
+32.89
+20.72
+14.8
+asia-east2
+Hong Kong
+3
+4
+0.0469
+0.0147
+34.22
+21.56
+15.4
+australia-southeast1
+Sydney
+3
+4
+0.0475
+0.0277
+34.7
+21.86
+15.62
+southamerica-west1
+Santiago
+🍃
+3
+4
+0.0479
+0.0278
+34.98
+22.04
+15.74
+southamerica-east1
+São Paulo
+🍃
+3
+4
+0.0532
+0.011
+38.83
+24.46
+17.47
+me-central2
+Dammam
+3
+3
+0.0536
+0.0322
+39.13
+24.65
+17.61
+Copyright 2026
+Nils Knieling
+·
+All rights reserved
+The accuracy of the data is not guaranteed. Please
+report issues
+you see.
+Portions of this webapp are modifications based on work created and shared by
+Google
+and used according to terms described in the
+Creative Commons 4.0 Attribution License
+.
+Last Update: Sun Dec 13 02:51:21 2026 (GMT)
+·
+Imprint
+·
+Datenschutz

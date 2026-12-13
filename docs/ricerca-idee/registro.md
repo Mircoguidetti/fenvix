@@ -132,3 +132,12 @@ Schede in `temi/P1-*.md` ... `temi/P3-*.md`. Revisione: nel giro del memo aggior
 | P1 | memoria a livelli KVM: misure del kernel tarato | regge con condizioni | nessuna misura pubblica di KVM con swap NVMe sugli stessi benchmark di VMware (lo scrive Red Hat); il gratuito misurato fa 1,25-1,59x, VMware dichiara 2x; prova 1 a circa 40-185 $ a settimana di noleggio (serve il sì) |
 | P2 | candidati sfuggiti, terza passata | recupero somme pagate in più dalle fatture SdI: regge con condizioni; dazi UE e preferenze: debole, regge con condizioni (piccolo per cliente); corrieri, telecomunicazioni, turni infermieri, assicurazioni: deboli | vedi scheda |
 | P3 | Fenvix: novità | regge con condizioni, più debole | Google Agent Compute Engine fa la stessa nicchia dentro Google (anteprima annunciata nei prossimi mesi); Blaxel pausa dopo circa 5 s e riprende in 25 ms; AWS AgentCore; kubelet 1.37 riscrive memory.high; ScaleOps senza novità |
+
+## Giro 12 (14/12 notte)
+
+Schede in `temi/Q1-*.md` ... `temi/Q3-*.md`. Revisione: nel giro del memo aggiornato.
+| # | Candidato | Verdetto del ricercatore | Perché (in breve; prove nella scheda) |
+|---|---|---|---|
+| Q1 | recupero somme pagate in più ai fornitori dalle fatture SdI | regge con condizioni, debole come servizio a percentuale | corregge P2: lo 0,05% del Texas è il tasso di errore, il recuperato è lo 0,00038%; fatture nell'area AdE solo fino al 31/12 del secondo anno; delega solo a commercialisti e CAF; a noi 0,005-6 k€ per cliente mediano in 2 anni |
+| Q2 | perdite F-gas nei supermercati italiani | regge con condizioni | taglio quote 2027 verificato sul testo; Matelex già in Italia con Climalife; software "indiretto" accettato negli USA, in Italia non confermato; a noi 52-737 € a negozio dal basso, 589-2.227 € dall'alto (non coincidono) |
+| Q3 | memoria a livelli KVM: cosa vendere e a che prezzo | regge con condizioni | strumento "cosa succede se" per KVM non esiste (pilot naturale); nessun software per hosting a percentuale, precedente SPLA; proposta: pilot 10 host × 3 mesi a 431-5.825 €, poi 25% del valore verificato (GB liberati × listino pubblico − dischi), 172-2.330 € per host l'anno |

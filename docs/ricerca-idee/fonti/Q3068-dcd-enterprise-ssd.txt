@@ -1,0 +1,1636 @@
+URL: https://datacenterdisk.com/uk/enterprise-ssd
+Scaricata: 2026-12-13 23:04 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Enterprise SSD: Interface Choice & UK Server SSD Prices
+Datacenter
+Disk
+UK
+Tech deals
+Refurbished
+Enterprise SSDs
+Price per TB
+EN
+English
+Home
+/
+Enterprise SSD
+Enterprise SSD: Choosing the Interface, Then Pricing What Is in Stock
+Prices checked:
+13 December 2026, 22:39 UTC
+·
+Published:
+5 November 2026
+·
+Price tracking since 5 November 2026
+Quick answer
+An enterprise SSD comes in three interfaces: SATA, SAS and NVMe. Start from what your server or bay accepts, then compare endurance and power loss protection on the maker's sheet. Our Amazon.co.uk tables now hold 28 listings for NVMe, 19 listings for SATA and 1 listing for SAS. The lowest figure per TB across every row is £139.58/TB.
+Enterprise SSD or data center SSD: the interface is the first decision
+Enterprise SSD, server SSD and data center SSD get searched as if they were separate products. Maker pages name the interface for each range or model. Kioxia lists a PM Series on SAS and a CM Series on PCIe/NVMe. Samsung's PM893 is a SATA drive and its PM1653 a SAS one. Micron describes its 9650 as a PCIe Gen6 data centre SSD.
+So the search for data center SSD vs NVMe is not a true either-or. NVMe is one interface a data centre SSD can use. NVM Express describes it as the register interface and command set for PCI Express attached storage, designed for high bandwidth and low latency. The practical question is which of these your server, bay or controller takes. Lenovo's guide to its ThinkSystem SR650 V3 gives a worked example for one server: it lists combinations of SAS/SATA, NVMe or AnyBay backplanes, with AnyBay supporting SAS, SATA or NVMe. Lenovo's SR950 documentation describes two backplane types: one that controls only SAS drives and one that controls both SAS and NVMe drives. These are examples, so put the same question to your own server's documents.
+Feature
+What Lenovo's SR650 V3 guide states
+What that means when buying
+SAS/SATA backplane
+One of the combinations on offer
+Start with the SATA and SAS tables below
+NVMe backplane
+Available as PCIe Gen4 or PCIe Gen5, as listed in Lenovo's figures
+Note the backplane's generation before reading any drive's speed, then use the NVMe table below
+AnyBay backplane
+Supports SAS, SATA or NVMe, and also comes as Gen4 or Gen5
+The interface no longer narrows the search, so check the RAID adapter next
+To fit a server SSD to a bay, work through these checks in order. The Lenovo details describe that guide's one server:
+Find the backplane. Your server's own documents or configuration record should say which type it has.
+Check whether the RAID adapter runs in tri-mode. On the SR650 V3, Lenovo says the RAID 940 and RAID 9450 adapters support NVMe through a feature named Tri-Mode support, which requires an AnyBay backplane and supports U.3 NVMe drives, not U.2. As an alternative, it says the RAID 9450-32i adapter supports connectivity to either NVMe U.2 and U.3 drives.
+On an NVMe or AnyBay backplane, note the PCIe generation, since Lenovo lists Gen4 and Gen5 versions on that server.
+Check thickness. Samsung's U.2 PM9A3 is 7.0 mm and Micron's U.3/U.2 9400 is 15.00 mm, so take the figure from the maker's sheet to your server's manual.
+Choose capacity as the maker prints it. On Samsung's PM9A3 U.2 and Micron's 7450 PRO in M.2 22110, a server SSD search for 1TB, 2TB or 4TB points to 960GB, 1.92TB and 3.84TB. The Capacity column shows each listing's own figure.
+Take the exact part number to the maker's sheet for endurance and power loss protection, then read the Condition column and the seller's wording on Amazon.co.uk.
+Server SSD sizes also depend on which bay you mean. Lenovo's guide lists two 7mm drives at the rear of the server, in addition to any 2.5-inch or 3.5-inch drive bays, and says the server supports up to two externally accessible 7mm hot-swap drives for operating system boot functions. That is one server's statement. The rules for each NVMe shape are on
+U.2 SSDs
+and
+U.3 SSDs
+.
+What each interface looks like: a class example from one maker
+The Samsung figures in this section are a class example only: an illustration of what each interface looks like on a maker's page, not a description of any row in our tables.
+Feature
+SATA example: PM893
+SAS example: PM1653
+Interface
+6 Gb/s SATA
+24G SAS, dual port
+Sequential read
+Up to 550 MB/s
+4,300 MB/s
+Sequential write
+Up to 520 MB/s
+3,800 MB/s
+Largest capacity
+7.68 TB
+30.72 TB
+On those pages the SAS drive reads roughly eight times as fast as the SATA drive in a straight sequential test. The NVMe example, the PM9A3, is a PCIe 4.0 drive with sequential reads quoted at up to 6,800 MB/s, offered in E1.S, U.2 and M.2 form factors. A maker offering a form factor tells you what exists, not what you can buy here.
+Enterprise SSD prices on Amazon.co.uk
+The full table holds 48 listings for server SSDs in stock, sorted by pounds per TB inc VAT, with the lowest at £139.58/TB. Prices are for whatever Amazon.co.uk lists at the time shown at the top of the page. The Condition column separates new from used, so read it before treating two rows as comparable.
+Enterprise SSDs on Amazon.co.uk, all interfaces and conditions
+Product
+Part number
+Capacity
+Interface
+£/TB inc VAT
+Condition
+Price
+(
+inc VAT
+)
+Buy on Amazon
+Samsung MZ7LM3T8HCJM-00003
+MZ7LM3T8HCJM
+3.84 TB
+SATA
+£139.58/TB
+Used
+Seller
+:
+Techbuyer Ltd
+£535.99
+£535.99
+Buy on Amazon
+Intel 4TB SSD DC P4510 2.5 U.2 NVMe PCIe SSDPE2KX040T8 SSDPE2KX040T801 Solid...
+SSDPE2KX040T8
+4 TB
+NVMe
+£178.75/TB
+Used
+Seller
+:
+Techbuyer Ltd
+£714.99
+£714.99
+Buy on Amazon
+SOLIDIGM SSD/P5430 7.68TB U.2 PCIe 4.0 Sgl Pk
+n/s
+7.68 TB
+NVMe
+£286.33/TB
+New
+Seller
+:
+the manufacturer
+£2,199.00
+£2,199.00
+Buy on Amazon
+Samsung SM883 MZ7KH240HAHQ SSD 240 GB 2.5 Inch SATA  Internal Desktop
+MZ7KH240HAHQ
+0.24 TB
+SATA
+£295.79/TB
+Used
+Seller
+:
+Techbuyer Ltd
+£70.99
+£70.99
+Buy on Amazon
+Intel DC S3700 Series 2.5 inch 800GB SATA Solid State Drive
+SSDSC2BA800G301
+0.8 TB
+SATA
+£301.74/TB
+New
+Seller
+:
+88 TECH co uk
+£241.39
+£241.39
+Buy on Amazon
+Western Digital Ultrastar DC SS530 2.5" 3200 GB SAS 3D TLC
+0B40354
+3.2 TB
+SAS
+£313.95/TB
+Used
+Seller
+:
+SIMPLETEK-L'elettronica-low-cost
+£1,004.64
+£1,004.64
+Buy on Amazon
+Solidigm D7 Series D7-P5520
+SSDPF2KX038T11Z
+3.84 TB
+NVMe
+£416.41/TB
+New
+Seller
+:
+the manufacturer
+£1,599.00
+£1,599.00
+Buy on Amazon
+Solidigm D7 Series D7-P5520
+SSDPF2KX019T11Z
+1.92 TB
+NVMe
+£416.66/TB
+New
+Seller
+:
+the manufacturer
+£799.99
+£799.99
+Buy on Amazon
+Micron 5400 PRO 240GB SATA M.2 SSD
+MTFDDAV240TGA-1BC1ZABYYR
+0.24 TB
+SATA
+£439.67/TB
+New
+Seller
+:
+MoreCoCo
+£105.52
+£105.52
+Buy on Amazon
+Samsung SSD 2.5 7.6TB PM9A3 NVMe PCIe 4.0 x 4 bul
+MZQL27T6HBLA-00A07
+7.6 TB
+NVMe
+£442.56/TB
+New
+Seller
+:
+TINKERER-CO-UK
+£3,363.48
+£3,363.48
+Buy on Amazon
+Intel P4500 Series 2 TB 2.5 U.2 NVMe Solid State Drive
+950689
+2 TB
+NVMe
+£450.72/TB
+New
+Seller
+:
+Stuff-uk
+£901.44
+£901.44
+Buy on Amazon
+Intel SSD DC S3500 600GB 2.5 inch SATA Solid State Drive
+SSDSC2BB600G401
+0.6 TB
+SATA
+£462.00/TB
+New
+Seller
+:
+88 TECH co uk
+£277.20
+£277.20
+Buy on Amazon
+Micron 7450 12.8 TB
+MTFDKCC12T8TFS-1BC1ZABYYR
+12.8 TB
+NVMe
+£473.85/TB
+New
+Seller
+:
+Solution 4YOU
+£6,065.22
+£6,065.22
+Buy on Amazon
+Kingston DC600M SSD 2.5” Enterprise SATA SSD
+SEDC600M
+n/s
+SATA
+-
+New
+Seller
+:
+Scan Computers Intl Ltd
+£491.92
+£491.92
+Buy on Amazon
+Intel DC S3700 Series 2.5 inch 100GB SATA Solid State Drive
+SSDSC2BA100G301
+0.1 TB
+SATA
+£499.90/TB
+Used
+Seller
+:
+ServerPartsIT
+£49.99
+£49.99
+Buy on Amazon
+Intel SSD DC S3500 480GB 480GB
+SSDSC2BB480G4
+0.48 TB
+SATA
+£503.25/TB
+New
+Seller
+:
+88 TECH co uk
+£241.56
+£241.56
+Buy on Amazon
+Solidigm D3 Series D3-S4520
+SSDSC2KB038TZ1Z
+3.84 TB
+SATA
+£521.59/TB
+New
+Seller
+:
+Safira Glow
+£2,002.92
+£2,002.92
+Buy on Amazon
+Micron MTFDLAL7T6THG-1BP1DFCYYR 7600 Pro 7.68TB PCIe 5.0 x4 NVMe U.2 Enterpri...
+MTFDLAL7T6THG
+7.68 TB
+NVMe
+£613.69/TB
+New
+Seller
+:
+Solution 4YOU
+£4,713.14
+£4,713.14
+Buy on Amazon
+Micron 7450 PRO 3.84TB U.3 2.5" 7mm NVMe SSD
+BSA-HBMS-7450-3840GU3
+3.84 TB
+NVMe
+£628.08/TB
+New
+Seller
+:
+Solution 4YOU
+£2,411.81
+£2,411.81
+Buy on Amazon
+Solidigm D7-PS1010 Series
+SB5PH27X076T001
+7.68 TB
+NVMe
+£637.95/TB
+New
+Seller
+:
+SAPPHIRE GLOBAL
+£4,899.49
+£4,899.49
+Buy on Amazon
+Solidigm D7-PS1010 Series
+SB5PHA7X153T001
+15.36 TB
+NVMe
+£657.49/TB
+New
+Seller
+:
+the manufacturer
+£10,099.00
+£10,099.00
+Buy on Amazon
+Kingston DC600M SSD 2.5” Enterprise SATA SSD
+SEDC600M
+n/s
+SATA
+-
+New
+Seller
+:
+KitUP Limited
+£661.79
+£661.79
+Buy on Amazon
+Solidigm D7 Series D7-P5520
+SSDPF2KX153T11Z
+15.36 TB
+NVMe
+£669.12/TB
+New
+Seller
+:
+The Full-Cart
+£10,277.75
+£10,277.75
+Buy on Amazon
+Solidigm D7 Series D7-P5520
+SSDPF2KX076T11Z
+7.68 TB
+NVMe
+£684.40/TB
+New
+Seller
+:
+Safira Glow
+£5,256.22
+£5,256.22
+Buy on Amazon
+Solidigm D7 Series D7-P5620
+SSDPF2KE064T11Z
+6.4 TB
+NVMe
+£685.63/TB
+New
+Seller
+:
+the manufacturer
+£4,388.00
+£4,388.00
+Buy on Amazon
+Solidigm D7-Ps1010 7.68 Tb E3.s Pci Express 5.0 Nvme 3d Tlc Nand
+SB5PHA7X076T001
+7.68 TB
+NVMe
+£755.08/TB
+New
+Seller
+:
+the manufacturer
+£5,799.00
+£5,799.00
+Buy on Amazon
+Solidigm D3 Series D3-S4520
+SSDSC2KB019TZ1Z
+1.92 TB
+SATA
+£769.51/TB
+New
+Seller
+:
+Safira Glow
+£1,477.46
+£1,477.46
+Buy on Amazon
+Micron Technology 9400 Pro 7680GB NVME U.3
+MTFDKCC7T6TGH
+7.68 TB
+NVMe
+£807.92/TB
+New
+Seller
+:
+Safira Glow
+£6,204.80
+£6,204.80
+Buy on Amazon
+Solidigm D5 Series D5-P5316
+SSDPF2NV153TZ1Z
+15.36 TB
+NVMe
+£828.18/TB
+New
+Seller
+:
+SAPPHIRE GLOBAL
+£12,720.92
+£12,720.92
+Buy on Amazon
+Intel Solid-State Drive DC S3500 Series
+SSDSC2BB120G401
+0.12 TB
+SATA
+£841.67/TB
+New
+Seller
+:
+TeknoBits Ltd.
+£101.00
+£101.00
+Buy on Amazon
+Samsung PM9A3 SSD 2.5 U.2 NVME Gen 4 960GB
+MZ-QL296000
+0.96 TB
+NVMe
+£890.81/TB
+New
+Seller
+:
+Dealon
+£855.18
+£855.18
+Buy on Amazon
+Solidigm D7-PS1010 Series
+SB5PH27X038T001
+3.84 TB
+NVMe
+£898.31/TB
+New
+Seller
+:
+SAPPHIRE GLOBAL
+£3,449.50
+£3,449.50
+Buy on Amazon
+Kioxia CD8P-R Series KCD8XPUG3T84
+KCD8XPUG3T84
+3.84 TB
+NVMe
+£914.92/TB
+New
+Seller
+:
+Solution 4YOU
+£3,513.29
+£3,513.29
+Buy on Amazon
+Western Digital WD 2.5 Inch SSD Ultrastar SN650 7.68TB
+0TS2374
+7.68 TB
+NVMe
+£969.66/TB
+New
+Seller
+:
+AIMTECH
+£7,447.00
+£7,447.00
+Buy on Amazon
+Solidigm D3 Series D3-S4620
+SSDSC2KG038TZ1Z
+3.84 TB
+SATA
+£977.18/TB
+New
+Seller
+:
+Safira Glow
+£3,752.37
+£3,752.37
+Buy on Amazon
+Intel SSD DC S3520 150GB 6.35 cm 2.5 Inches SATA 6 Gb/
+SSDSC2BB150G701
+0.15 TB
+SATA
+£991.67/TB
+New
+Seller
+:
+88 TECH co uk
+£148.75
+£148.75
+Buy on Amazon
+Solidigm D3 Series D3-S4520
+SSDSC2KB960GZ1Z
+0.96 TB
+SATA
+£997.20/TB
+New
+Seller
+:
+Solution 4YOU
+£957.31
+£957.31
+Buy on Amazon
+Micron 5400 PRO 7.68 TB Solid State Drive
+MTFDDAK7T6TGA-1BC16ABYYR
+7.68 TB
+SATA
+£1,012.87/TB
+New
+Seller
+:
+Safira Glow
+£7,778.84
+£7,778.84
+Buy on Amazon
+Kioxia CD8-V 2.5" 3,2 To PCI Express 4.0 NVMe BiCS FLASH TLC
+KCD8XVUG3T20
+3.2 TB
+NVMe
+£1,045.97/TB
+New
+Seller
+:
+Solution 4YOU
+£3,347.12
+£3,347.12
+Buy on Amazon
+Solidigm D7-PS1030 Series
+SB5PHA7E016T001
+1.6 TB
+NVMe
+£1,177.35/TB
+New
+Seller
+:
+Stuff-uk
+£1,883.76
+£1,883.76
+Buy on Amazon
+Solidigm D7-PS1010 Series
+SB5PH27X153T001
+15.36 TB
+NVMe
+£1,216.99/TB
+New
+Seller
+:
+SAPPHIRE GLOBAL
+£18,692.93
+£18,692.93
+Buy on Amazon
+Western Digital WD 2.5 Inch SSD Ultrastar SN650 15.36TB
+0TS2375
+15.36 TB
+NVMe
+£1,289.76/TB
+New
+Seller
+:
+Aimact Ltd
+£19,810.77
+£19,810.77
+Buy on Amazon
+SAMSUNG Hard Drives Brand Model PM893 MZ7L3480HCHQ
+MZ7L3480HCHQ
+0.48 TB
+SATA
+£1,393.29/TB
+New
+Seller
+:
+MoreCoCo
+£668.78
+£668.78
+Buy on Amazon
+Kioxia CD8P-V Series KCD8XPUG1T60
+KCD8XPUG1T60
+1.6 TB
+NVMe
+£1,462.43/TB
+New
+Seller
+:
+Solution 4YOU
+£2,339.89
+£2,339.89
+Buy on Amazon
+SAMSUNG Hard Drives Brand Model PM893 MZ7L3240HCHQ
+MZ7L3240HCHQ
+0.24 TB
+SATA
+£1,500.00/TB
+New
+Seller
+:
+The Full-Cart
+£360.00
+£360.00
+Buy on Amazon
+Micron - SSD Enterprise 7450 Max 800GB NVME U.3 (15MM) MTFDKCC800TFS-1BC1ZABYYR
+MTFDKCC800TFS
+0.8 TB
+NVMe
+£2,579.92/TB
+New
+Seller
+:
+SAPPHIRE GLOBAL
+£2,063.94
+£2,063.94
+Buy on Amazon
+Solidigm D3 Series D3-S4520
+SSDSC2KB480GZ1Z
+0.48 TB
+SATA
+£2,601.06/TB
+New
+Seller
+:
+SAPPHIRE GLOBAL
+£1,248.51
+£1,248.51
+Buy on Amazon
+Micron - SSD Enterprise 7450 Max 1600GB NVME U.3 (15MM) MTFDKCC1T6TFS-1BC1ZABYYR
+MTFDKCC1T6TFS
+1.6 TB
+NVMe
+£3,127.58/TB
+New
+Seller
+:
+Safira Glow
+£5,004.12
+£5,004.12
+Buy on Amazon
+n/s = we could not read that value from the listing. Prices are in pounds sterling and include VAT.
+Two choices shape this table. A filter removes Micron 2400 M.2 and 2450 Series listings, which we do not class as enterprise drives. And a row with no stated interface can appear here without appearing in the interface tables below, so the NVMe and SATA counts need not add up to the total above.
+NVMe server SSD drives on Amazon.co.uk
+The NVMe table holds 28 listings right now. Lowest per TB: £178.75/TB. We do not split this table by form factor, so any U.2, U.3 or M.2 rows sit together. Look at the title of each row before comparing, because a server bay and a motherboard slot are different purchases even when the interface name is the same. The PCIe generation also needs confirming from the listing or the maker's sheet.
+NVMe enterprise SSDs on Amazon.co.uk
+Product
+Part number
+Capacity
+Interface
+£/TB inc VAT
+Condition
+Price
+(
+inc VAT
+)
+Buy on Amazon
+Intel 4TB SSD DC P4510 2.5 U.2 NVMe PCIe SSDPE2KX040T8 SSDPE2KX040T801 Solid...
+SSDPE2KX040T8
+4 TB
+NVMe
+£178.75/TB
+Used
+Seller
+:
+Techbuyer Ltd
+£714.99
+£714.99
+Buy on Amazon
+SOLIDIGM SSD/P5430 7.68TB U.2 PCIe 4.0 Sgl Pk
+n/s
+7.68 TB
+NVMe
+£286.33/TB
+New
+Seller
+:
+the manufacturer
+£2,199.00
+£2,199.00
+Buy on Amazon
+Solidigm D7 Series D7-P5520
+SSDPF2KX038T11Z
+3.84 TB
+NVMe
+£416.41/TB
+New
+Seller
+:
+the manufacturer
+£1,599.00
+£1,599.00
+Buy on Amazon
+Solidigm D7 Series D7-P5520
+SSDPF2KX019T11Z
+1.92 TB
+NVMe
+£416.66/TB
+New
+Seller
+:
+the manufacturer
+£799.99
+£799.99
+Buy on Amazon
+Samsung SSD 2.5 7.6TB PM9A3 NVMe PCIe 4.0 x 4 bul
+MZQL27T6HBLA-00A07
+7.6 TB
+NVMe
+£442.56/TB
+New
+Seller
+:
+TINKERER-CO-UK
+£3,363.48
+£3,363.48
+Buy on Amazon
+Intel P4500 Series 2 TB 2.5 U.2 NVMe Solid State Drive
+950689
+2 TB
+NVMe
+£450.72/TB
+New
+Seller
+:
+Stuff-uk
+£901.44
+£901.44
+Buy on Amazon
+Micron 7450 12.8 TB
+MTFDKCC12T8TFS-1BC1ZABYYR
+12.8 TB
+NVMe
+£473.85/TB
+New
+Seller
+:
+Solution 4YOU
+£6,065.22
+£6,065.22
+Buy on Amazon
+Micron MTFDLAL7T6THG-1BP1DFCYYR 7600 Pro 7.68TB PCIe 5.0 x4 NVMe U.2 Enterpri...
+MTFDLAL7T6THG
+7.68 TB
+NVMe
+£613.69/TB
+New
+Seller
+:
+Solution 4YOU
+£4,713.14
+£4,713.14
+Buy on Amazon
+Micron 7450 PRO 3.84TB U.3 2.5" 7mm NVMe SSD
+BSA-HBMS-7450-3840GU3
+3.84 TB
+NVMe
+£628.08/TB
+New
+Seller
+:
+Solution 4YOU
+£2,411.81
+£2,411.81
+Buy on Amazon
+Solidigm D7-PS1010 Series
+SB5PH27X076T001
+7.68 TB
+NVMe
+£637.95/TB
+New
+Seller
+:
+SAPPHIRE GLOBAL
+£4,899.49
+£4,899.49
+Buy on Amazon
+Solidigm D7-PS1010 Series
+SB5PHA7X153T001
+15.36 TB
+NVMe
+£657.49/TB
+New
+Seller
+:
+the manufacturer
+£10,099.00
+£10,099.00
+Buy on Amazon
+Solidigm D7 Series D7-P5520
+SSDPF2KX153T11Z
+15.36 TB
+NVMe
+£669.12/TB
+New
+Seller
+:
+The Full-Cart
+£10,277.75
+£10,277.75
+Buy on Amazon
+Solidigm D7 Series D7-P5520
+SSDPF2KX076T11Z
+7.68 TB
+NVMe
+£684.40/TB
+New
+Seller
+:
+Safira Glow
+£5,256.22
+£5,256.22
+Buy on Amazon
+Solidigm D7 Series D7-P5620
+SSDPF2KE064T11Z
+6.4 TB
+NVMe
+£685.63/TB
+New
+Seller
+:
+the manufacturer
+£4,388.00
+£4,388.00
+Buy on Amazon
+Solidigm D7-Ps1010 7.68 Tb E3.s Pci Express 5.0 Nvme 3d Tlc Nand
+SB5PHA7X076T001
+7.68 TB
+NVMe
+£755.08/TB
+New
+Seller
+:
+the manufacturer
+£5,799.00
+£5,799.00
+Buy on Amazon
+Micron Technology 9400 Pro 7680GB NVME U.3
+MTFDKCC7T6TGH
+7.68 TB
+NVMe
+£807.92/TB
+New
+Seller
+:
+Safira Glow
+£6,204.80
+£6,204.80
+Buy on Amazon
+Solidigm D5 Series D5-P5316
+SSDPF2NV153TZ1Z
+15.36 TB
+NVMe
+£828.18/TB
+New
+Seller
+:
+SAPPHIRE GLOBAL
+£12,720.92
+£12,720.92
+Buy on Amazon
+Samsung PM9A3 SSD 2.5 U.2 NVME Gen 4 960GB
+MZ-QL296000
+0.96 TB
+NVMe
+£890.81/TB
+New
+Seller
+:
+Dealon
+£855.18
+£855.18
+Buy on Amazon
+Solidigm D7-PS1010 Series
+SB5PH27X038T001
+3.84 TB
+NVMe
+£898.31/TB
+New
+Seller
+:
+SAPPHIRE GLOBAL
+£3,449.50
+£3,449.50
+Buy on Amazon
+Kioxia CD8P-R Series KCD8XPUG3T84
+KCD8XPUG3T84
+3.84 TB
+NVMe
+£914.92/TB
+New
+Seller
+:
+Solution 4YOU
+£3,513.29
+£3,513.29
+Buy on Amazon
+Western Digital WD 2.5 Inch SSD Ultrastar SN650 7.68TB
+0TS2374
+7.68 TB
+NVMe
+£969.66/TB
+New
+Seller
+:
+AIMTECH
+£7,447.00
+£7,447.00
+Buy on Amazon
+Kioxia CD8-V 2.5" 3,2 To PCI Express 4.0 NVMe BiCS FLASH TLC
+KCD8XVUG3T20
+3.2 TB
+NVMe
+£1,045.97/TB
+New
+Seller
+:
+Solution 4YOU
+£3,347.12
+£3,347.12
+Buy on Amazon
+Solidigm D7-PS1030 Series
+SB5PHA7E016T001
+1.6 TB
+NVMe
+£1,177.35/TB
+New
+Seller
+:
+Stuff-uk
+£1,883.76
+£1,883.76
+Buy on Amazon
+Solidigm D7-PS1010 Series
+SB5PH27X153T001
+15.36 TB
+NVMe
+£1,216.99/TB
+New
+Seller
+:
+SAPPHIRE GLOBAL
+£18,692.93
+£18,692.93
+Buy on Amazon
+Western Digital WD 2.5 Inch SSD Ultrastar SN650 15.36TB
+0TS2375
+15.36 TB
+NVMe
+£1,289.76/TB
+New
+Seller
+:
+Aimact Ltd
+£19,810.77
+£19,810.77
+Buy on Amazon
+Kioxia CD8P-V Series KCD8XPUG1T60
+KCD8XPUG1T60
+1.6 TB
+NVMe
+£1,462.43/TB
+New
+Seller
+:
+Solution 4YOU
+£2,339.89
+£2,339.89
+Buy on Amazon
+Micron - SSD Enterprise 7450 Max 800GB NVME U.3 (15MM) MTFDKCC800TFS-1BC1ZABYYR
+MTFDKCC800TFS
+0.8 TB
+NVMe
+£2,579.92/TB
+New
+Seller
+:
+SAPPHIRE GLOBAL
+£2,063.94
+£2,063.94
+Buy on Amazon
+Micron - SSD Enterprise 7450 Max 1600GB NVME U.3 (15MM) MTFDKCC1T6TFS-1BC1ZABYYR
+MTFDKCC1T6TFS
+1.6 TB
+NVMe
+£3,127.58/TB
+New
+Seller
+:
+Safira Glow
+£5,004.12
+£5,004.12
+Buy on Amazon
+n/s = we could not read that value from the listing. Prices are in pounds sterling and include VAT.
+Enterprise SSD SATA: data center SSD SATA listings
+The SATA table holds 19 listings, from £139.58/TB. The class example above reaches up to 550 MB/s on sequential reads on its 6 Gb/s interface, well short of the SAS and NVMe examples. If you are choosing SATA, the question to settle is whether your bay or controller calls for it. As with every row here, the maker's sheet for that exact part number is what counts.
+SATA enterprise SSDs on Amazon.co.uk
+Product
+Part number
+Capacity
+Interface
+£/TB inc VAT
+Condition
+Price
+(
+inc VAT
+)
+Buy on Amazon
+Samsung MZ7LM3T8HCJM-00003
+MZ7LM3T8HCJM
+3.84 TB
+SATA
+£139.58/TB
+Used
+Seller
+:
+Techbuyer Ltd
+£535.99
+£535.99
+Buy on Amazon
+Samsung SM883 MZ7KH240HAHQ SSD 240 GB 2.5 Inch SATA  Internal Desktop
+MZ7KH240HAHQ
+0.24 TB
+SATA
+£295.79/TB
+Used
+Seller
+:
+Techbuyer Ltd
+£70.99
+£70.99
+Buy on Amazon
+Intel DC S3700 Series 2.5 inch 800GB SATA Solid State Drive
+SSDSC2BA800G301
+0.8 TB
+SATA
+£301.74/TB
+New
+Seller
+:
+88 TECH co uk
+£241.39
+£241.39
+Buy on Amazon
+Micron 5400 PRO 240GB SATA M.2 SSD
+MTFDDAV240TGA-1BC1ZABYYR
+0.24 TB
+SATA
+£439.67/TB
+New
+Seller
+:
+MoreCoCo
+£105.52
+£105.52
+Buy on Amazon
+Intel SSD DC S3500 600GB 2.5 inch SATA Solid State Drive
+SSDSC2BB600G401
+0.6 TB
+SATA
+£462.00/TB
+New
+Seller
+:
+88 TECH co uk
+£277.20
+£277.20
+Buy on Amazon
+Kingston DC600M SSD 2.5” Enterprise SATA SSD
+SEDC600M
+n/s
+SATA
+-
+New
+Seller
+:
+Scan Computers Intl Ltd
+£491.92
+£491.92
+Buy on Amazon
+Intel DC S3700 Series 2.5 inch 100GB SATA Solid State Drive
+SSDSC2BA100G301
+0.1 TB
+SATA
+£499.90/TB
+Used
+Seller
+:
+ServerPartsIT
+£49.99
+£49.99
+Buy on Amazon
+Intel SSD DC S3500 480GB 480GB
+SSDSC2BB480G4
+0.48 TB
+SATA
+£503.25/TB
+New
+Seller
+:
+88 TECH co uk
+£241.56
+£241.56
+Buy on Amazon
+Solidigm D3 Series D3-S4520
+SSDSC2KB038TZ1Z
+3.84 TB
+SATA
+£521.59/TB
+New
+Seller
+:
+Safira Glow
+£2,002.92
+£2,002.92
+Buy on Amazon
+Kingston DC600M SSD 2.5” Enterprise SATA SSD
+SEDC600M
+n/s
+SATA
+-
+New
+Seller
+:
+KitUP Limited
+£661.79
+£661.79
+Buy on Amazon
+Solidigm D3 Series D3-S4520
+SSDSC2KB019TZ1Z
+1.92 TB
+SATA
+£769.51/TB
+New
+Seller
+:
+Safira Glow
+£1,477.46
+£1,477.46
+Buy on Amazon
+Intel Solid-State Drive DC S3500 Series
+SSDSC2BB120G401
+0.12 TB
+SATA
+£841.67/TB
+New
+Seller
+:
+TeknoBits Ltd.
+£101.00
+£101.00
+Buy on Amazon
+Solidigm D3 Series D3-S4620
+SSDSC2KG038TZ1Z
+3.84 TB
+SATA
+£977.18/TB
+New
+Seller
+:
+Safira Glow
+£3,752.37
+£3,752.37
+Buy on Amazon
+Intel SSD DC S3520 150GB 6.35 cm 2.5 Inches SATA 6 Gb/
+SSDSC2BB150G701
+0.15 TB
+SATA
+£991.67/TB
+New
+Seller
+:
+88 TECH co uk
+£148.75
+£148.75
+Buy on Amazon
+Solidigm D3 Series D3-S4520
+SSDSC2KB960GZ1Z
+0.96 TB
+SATA
+£997.20/TB
+New
+Seller
+:
+Solution 4YOU
+£957.31
+£957.31
+Buy on Amazon
+Micron 5400 PRO 7.68 TB Solid State Drive
+MTFDDAK7T6TGA-1BC16ABYYR
+7.68 TB
+SATA
+£1,012.87/TB
+New
+Seller
+:
+Safira Glow
+£7,778.84
+£7,778.84
+Buy on Amazon
+SAMSUNG Hard Drives Brand Model PM893 MZ7L3480HCHQ
+MZ7L3480HCHQ
+0.48 TB
+SATA
+£1,393.29/TB
+New
+Seller
+:
+MoreCoCo
+£668.78
+£668.78
+Buy on Amazon
+SAMSUNG Hard Drives Brand Model PM893 MZ7L3240HCHQ
+MZ7L3240HCHQ
+0.24 TB
+SATA
+£1,500.00/TB
+New
+Seller
+:
+The Full-Cart
+£360.00
+£360.00
+Buy on Amazon
+Solidigm D3 Series D3-S4520
+SSDSC2KB480GZ1Z
+0.48 TB
+SATA
+£2,601.06/TB
+New
+Seller
+:
+SAPPHIRE GLOBAL
+£1,248.51
+£1,248.51
+Buy on Amazon
+n/s = we could not read that value from the listing. Prices are in pounds sterling and include VAT.
+SAS enterprise SSDs: listings on Amazon.co.uk
+The SAS table holds 1 listing right now. Lowest per TB: £313.95/TB. It leaves out listings with M.2 in the title and can run short or empty, so read its Condition column before you treat any two rows as alternatives. Lenovo's SR650 V3 guide compares a 12Gbps SAS SSD with a 6Gbps SATA SSD. That is that guide's comparison: Kioxia lists its PM Series as dual-port 24G SAS SSDs, so read the rate from the drive's own sheet. If your server needs SAS, the decision between
+SAS vs NVMe
+depends on your backplane.
+SAS enterprise SSDs on Amazon.co.uk, any condition
+Product
+Part number
+Capacity
+Interface
+£/TB inc VAT
+Condition
+Price
+(
+inc VAT
+)
+Buy on Amazon
+Western Digital Ultrastar DC SS530 2.5" 3200 GB SAS 3D TLC
+0B40354
+3.2 TB
+SAS
+£313.95/TB
+Used
+Seller
+:
+SIMPLETEK-L'elettronica-low-cost
+£1,004.64
+£1,004.64
+Buy on Amazon
+n/s = we could not read that value from the listing. Prices are in pounds sterling and include VAT.
+Kioxia data center SSD: maker facts, no price table
+Kioxia lists its PM Series as dual-port 24G SAS SSDs in a 2.5-inch, 15 mm form factor, and gives the PM7 interface as SAS-4 at 22.5 Gbit/s. Its CM Series are PCIe/NVMe SSDs in E1.S, E3.S and 2.5-inch form factors. PM and CM both state PLP; the PM section also offers security and encryption options.
+Treat this section as orientation. Any Kioxia row would appear in the tables above; check its title for form factor.
+DWPD and power loss protection: what to confirm on the sheet
+Kioxia defines one drive write per day as writing and rewriting the drive to full capacity once a day. On the class example, Samsung's PM893 page gives 1.0 DWPD, which at its largest 7.68 TB would be 7.68 TB written a day on our arithmetic. This page makes no endurance comparison with consumer SSDs:
+enterprise SSD vs consumer SSD
+sets one named drive of each side by side.
+Before buying any row, take its exact part number to the maker's own document and confirm these points:
+Interface and form factor, against your server's bay or controller documents.
+DWPD, at the capacity you are buying, since endurance is stated per model.
+Power loss protection, which Kioxia states for its PM and CM Series and Samsung's PM893 page lists, but which you should not assume for another model.
+Warranty. The PM893 page lists a limited 5-year warranty for that product, and that says nothing about any listing in our tables.
+Condition, from the table, plus the seller's wording on Amazon.co.uk for any used row.
+Frequently asked questions
+What is the lowest enterprise SSD price right now?
+The lowest outlay in our table is £49.99, which may be a small drive. The lowest cost per terabyte is £139.58/TB. Both are pounds sterling inc VAT and may be new or used. A dash means no row at the time shown.
+Does DWPD mean the same amount of writing on every capacity?
+No. Kioxia's definition ties it to the drive's full capacity, so the same rating means more data on a larger drive. A 4 TB drive at 1 DWPD would take 4 TB a day, and an 8 TB drive at that rating 8 TB.
+Is a server SSD price comparable across SATA and NVMe rows?
+As a cost per terabyte, yes, and that is how the tables sort. As a measure of value, no. The interface decides what your machine can accept, and a lower figure on a drive your server cannot use is no saving.
+Can I use Samsung's figures for a Samsung drive listed here?
+Not without checking. We quote those pages only to illustrate the class. Match the row's exact part number to Samsung's document for that model before relying on any figure.
+Related
+SAS vs NVMe
+SAS vs SATA
+Enterprise hard drives
+Price per TB
+Where to buy enterprise hard drives
+Sources
+Samsung Semiconductor
+:
+PM893 data centre SSD
+,
+accessed 5 November 2026
+Samsung Semiconductor
+:
+PM1653 enterprise SSD
+,
+accessed 5 November 2026
+Samsung Semiconductor
+:
+PM9A3 data centre SSD
+,
+accessed 5 November 2026
+Kioxia America
+:
+Enterprise SSD
+,
+accessed 5 November 2026
+Micron Technology
+:
+Data centre SSDs
+,
+accessed 5 November 2026
+NVM Express
+:
+About NVM Express
+,
+accessed 5 November 2026
+Lenovo Press
+:
+Lenovo ThinkSystem SR650 V3 Server Product Guide (LP1601)
+,
+accessed 5 November 2026
+Lenovo
+:
+Drive backplane connectors, ThinkSystem SR950 (Lenovo Docs)
+,
+accessed 5 November 2026
+Samsung Semiconductor
+:
+PM9A3 Data Sheet, Revision 1.0
+,
+accessed 5 November 2026
+Micron Technology
+:
+9400 SSD Series Technical Product Specification, Rev. B 4/2025
+,
+accessed 5 November 2026
+Micron Technology
+:
+7450 SSD Series Technical Product Specification, Rev. C 02/2026
+,
+accessed 5 November 2026
+Black Friday
+Where to buy
+Cheapest per TB
+Best enterprise drives
+Refurbished
+Refurbished drives
+Used server drives
+SAS vs SATA
+All categories
+1.92TB enterprise SSD
+2TB enterprise HDD
+3.84 TB SSDs
+4TB enterprise hard drive
+6TB enterprise hard drives
+7.68 TB SSDs
+8TB enterprise hard drive
+10GbE network cards
+12Gb SAS
+12TB enterprise HDD
+14 TB enterprise hard drives
+15.36 TB SSDs
+16 TB enterprise hard drives
+16TB SAS drives
+18 TB enterprise hard drives
+18TB SAS drives
+20TB hard drives
+20TB SAS drives
+22TB hard drives
+22TB SAS drives
+24TB hard drives
+24TB SAS drives
+26TB hard drives
+26TB SAS drives
+28TB hard drives
+30.72TB SSD
+30TB hard drives
+32GB ECC server RAM
+64GB ECC server RAM
+512e vs 4Kn
+960GB enterprise SSD
+Amazon Renewed hard drives
+Amazon Resale hard drives
+Are refurbished drives reliable
+Are refurbished SSDs worth it?
+Backblaze drive stats
+Best server hard drives
+CCTV hard drives
+CCTV storage calculator
+Cheap enterprise hard drives
+Cheap NAS drives
+Cheap refurbished mini PC
+Cheap refurbished servers
+Cheapest hard drive per TB
+DAS vs NAS
+Data centre hard drives
+Dell PowerEdge hard drives
+Dell PowerEdge R640
+Dell PowerEdge R730
+Dell PowerEdge R740
+Dell PowerEdge R740xd
+Dell PowerEdge R750
+Dell PowerEdge SSDs
+Dell PowerEdge T440
+Dell R730 hard drives
+DVR hard drives
+E1.S SSD
+Enterprise hard drives
+Enterprise HDD 10TB
+Enterprise HDD lifespan
+Enterprise NVMe SSD
+Enterprise SSD
+Enterprise vs consumer SSD
+Exos 7E10
+Exos refurbished
+Exos vs IronWolf
+Exos vs IronWolf Pro
+Exos vs Ultrastar
+Exos vs WD Red
+Exos X16
+Exos X18
+Exos X20
+Exos X24
+HAMR hard drives
+Hard drive failure rates
+Hard drive reliability
+Hardware vs software RAID
+Helium hard drives
+Hikvision hard drives
+Home server hard drive
+Homelab storage
+HP DL380 Gen9 hard drives
+HPE 3.84TB SSDs
+HPE DL360 Gen10 hard drives
+HPE DL380 Gen10 hard drives
+HPE DL380 Gen11 hard drives
+HPE MicroServer hard drives
+HPE ML350 Gen10 hard drives
+HPE ProLiant DL360 Gen10
+HPE ProLiant DL380 Gen10
+HPE ProLiant hard drives
+HPE ProLiant MicroServer
+Intel enterprise SSD
+IronWolf Pro 24TB
+IronWolf refurbished
+IronWolf vs BarraCuda
+IronWolf vs IronWolf Pro
+IronWolf vs SkyHawk
+Kingston DC600M
+Kioxia CM7
+M.2 enterprise SSD
+Manufacturer recertified HDDs
+MG10 vs MG11
+Micron 9400
+Most reliable enterprise HDD
+N300 vs IronWolf
+N300 vs WD Red Plus
+N300 vs X300
+NVR hard drives
+PowerEdge R740 drives
+RAID 5 vs RAID 6
+Recertified hard drives
+Refurbished 2-bay NAS
+Refurbished 4-bay NAS
+Refurbished 4TB hard drive
+Refurbished 8TB hard drive
+Refurbished 10TB hard drive
+Refurbished 12TB hard drive
+Refurbished 14TB hard drive
+Refurbished 16TB
+Refurbished 18TB
+Refurbished 20TB
+Refurbished 22TB
+Refurbished 24TB
+Refurbished APC UPS
+Refurbished Cisco switches
+Refurbished Dell OptiPlex Micro
+Refurbished Dell PowerEdge
+Refurbished desktop PC
+Refurbished external drives
+Refurbished external SSD
+Refurbished hard drives
+Refurbished HP EliteDesk Mini
+Refurbished HPE ProLiant
+Refurbished Lenovo ThinkSystem
+Refurbished mini PC
+Refurbished mini PC 16GB RAM
+Refurbished mini PC 32GB RAM
+Refurbished mini PC for Linux
+Refurbished mini PC i5
+Refurbished mini PC i7
+Refurbished mini PC N100
+Refurbished mini PC with Windows 11
+Refurbished NAS
+Refurbished NAS drives
+Refurbished network switches
+Refurbished NVMe SSD
+Refurbished QNAP NAS
+Refurbished rack servers
+Refurbished SAS drives
+Refurbished SATA drives
+Refurbished SATA SSD
+Refurbished Seagate
+Refurbished server drives
+Refurbished server parts
+Refurbished servers
+Refurbished SSD
+Refurbished SSD 1TB
+Refurbished SSD 2TB
+Refurbished SSD 4TB
+Refurbished Synology NAS
+Refurbished ThinkCentre Tiny
+Refurbished tower servers
+Refurbished UGREEN NAS
+Refurbished UPS
+Refurbished vs recertified vs used
+Refurbished WD
+Refurbished WD Ultrastar
+Refurbished workstation PC
+Renewed vs Renewed Premium
+Samsung PM9A3
+Samsung PM893
+Samsung PM1733
+Samsung PM1743
+SAS cables
+SAS hard drives
+SAS SSD
+SAS SSD vs SATA SSD
+SAS vs NVMe
+SATA enterprise hard drives
+Seagate Exos
+Seagate Exos 16TB
+Seagate Exos 20TB
+Seagate Exos 24TB
+Seagate Exos SAS
+Seagate Exos SATA
+Seagate IronWolf
+Seagate IronWolf Pro
+Seagate refurbished warranty
+Seagate SkyHawk
+Server hard drives
+Solidigm D7
+Synology DS925+ drives
+Synology HAT3300
+Synology HAT5300
+Toshiba enterprise hard drives
+Toshiba MG refurbished
+Toshiba MG series
+Toshiba MG vs Exos
+Toshiba MG vs N300
+Toshiba MG vs Ultrastar
+Toshiba MG08
+Toshiba MG09
+Toshiba MG10
+Toshiba MG11
+Toshiba N300
+Toshiba N300 Pro
+Toshiba refurbished
+U.2 SSD
+U.3 SSD
+Ultrastar DC HC550
+Ultrastar DC HC560
+Ultrastar DC HC570
+Ultrastar DC HC580
+Ultrastar DC HC590
+Ultrastar DC HC690
+Ultrastar vs IronWolf Pro
+Ultrastar vs Red Pro
+Ultrastar vs WD Gold
+Used 10GbE switches
+Used 128GB server RAM
+Used DDR4 server RAM
+Used DDR5 server RAM
+Used enterprise SSD
+Used hard drive value
+Used hard drives
+Used HBA cards
+Used home server
+Used server racks
+Used server RAM
+WD Gold
+WD Gold refurbished
+WD Purple
+WD Purple 8TB
+WD Purple Pro
+WD Red Plus
+WD Red Pro
+WD Red Pro 24TB
+WD Red refurbished
+WD Ultrastar
+WD Ultrastar 24TB
+WD Ultrastar SAS
+WD Ultrastar SATA
+Wipe a used hard drive
+About
+Methodology
+Privacy
+Contact
+Security
+Sitemap
+RSS
+DatacenterDisk (global English)
+As an Amazon Associate we earn from qualifying purchases.
+Links on these pages go to Amazon.co.uk.
+All prices are in pounds sterling (GBP) and include VAT, as shown on Amazon.co.uk when we last checked. Prices and availability can change after that; the price on Amazon.co.uk at the time of purchase applies.
+We do not sell anything ourselves. The seller is Amazon.co.uk or the marketplace seller named there.

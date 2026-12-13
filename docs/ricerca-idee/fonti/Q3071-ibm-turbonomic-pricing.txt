@@ -1,0 +1,129 @@
+URL: https://www.ibm.com/products/turbonomic/pricing
+Scaricata: 2026-12-13 23:04 UTC
+HTTP: 200 text/html;charset=utf-8 
+---
+Purchase Options | Application Resource Management - IBM Turbonomic
+Home
+Products
+Turbonomic
+Pricing
+Turbonomic purchase options
+Connect with our team to get tailored pricing quote to fit your business needs
+Request a quote
+Product options
+If accessing on a mobile device, please scroll to the right to view pricing details.
+Trial
+Free for 30 days, no credit card required
+Get started with Turbonomic for a 30-day evaluation with unlimited optimization of your application resources and cloud costs for your AWS, Azure and GCP accounts.​
+Try it free
+Turbonomic Parking Edition
+Purpose-built for organizations looking to reduce cloud costs by automatically parking idle workloads across AWS, Microsoft Azure, and Google Cloud. Automate workload parking with schedules and policies through a streamlined SaaS experience.
+On-premise
+Turbonomic on-premises is a self-hosted offering that provides visibility, optimization and planning for cloud, Kubernetes and data center resources across hybrid cloud environments. You host and run the environment in your own data center or cloud-based Kubernetes cluster.
+SaaS
+Turbonomic SaaS provides visibility, optimization and planning for cloud, Kubernetes and data center resources across hybrid cloud environments. IBM hosts and manages the SaaS environment for you, with availability in multiple regions globally.
+Workload Parking
+Automatically stop and start non-production cloud workloads using schedules and policies to reduce unnecessary compute costs across AWS, Microsoft Azure, and Google Cloud.
+Public cloud optimization
+Connect AWS, Azure and GCP accounts and billing accounts for IaaS and storage optimization​.
+Kubernetes optimization​
+Connect container platforms including EKS, AKS and GKE.
+Application & database resource optimization​
+Connect APM tools, application servers, and cloud-based PaaS and database servers like RDS and SQL​.
+Datacenter Secure Connect tunnel​
+Securely connect to and optimize on-premises assets that sit behind your firewall.
+On-premises data center optimization​
+Connect hypervisors, storage and hyperconverged infrastructure​.
+SLO-driven optimization​
+Define and automate application service level objectives (SLOs)​.
+Enterprise SSO​
+Provide user access to Turbonomic through your organization’s IAM platform​.
+Unlimited for 30 days​
+Unlimited number of Managed Virtual Servers (MVS)
+No limits
+No limits
+No limits
+SaaS
+SaaS
+On-premise/self-hosted
+SaaS
+*Prices shown are indicative, may vary by country, exclude any applicable taxes and duties, and are subject to product offering availability in a locale.
+Expert guidance for every stage of your Turbonomic journey through Expert Labs Consultative Services
+Tailored services to help you plan, deploy, and optimize Turbonomic for your business needs.
+Streamline deployment, enhance performance, and extend automation across your hybrid cloud.
+Whether you are getting started or scaling advanced use cases, these flexible service offerings are designed to accelerate adoption and deliver continuous performance improvements.
+Accelerate your Turbonomic success with IBM experts
+Features
+Plan Turbonomic
+Build Turbonomic
+Perform Turbonomic
+Install/Configure Turbonomic
+Duration/Delivery
+Up to 8 hours of consultation, delivery, or training
+40 hours via virtual sessions (Project Management included)
+Up to 8 hours per month (remote delivery)
+40 person-hours via virtual sessions (Project Management included)
+Key Activities
+Validate and review requirements and existing APM solutions
+Validate systems, applications, and post-deployment use cases
+Review business case and documentation
+Identify success criteria and governance needs
+Discovery and Architecture
+Installation and Configuration
+Turbonomic platform launch
+Configure and operationalize installed software
+Enable automatic actions (superclusters, VM/storage moves)
+Implement advanced use cases (webhooks, SLO scaling, CI/CD, IaaC, ITSM, data streaming)
+Project-manage initial deployment
+Configure and enable Turbonomic platform
+Target supported hypervisor, hyperconverged infrastructure, and APM solutions
+Modify initial policies and review optimization readiness
+High-level training for users and stakeholders
+Deliverables
+Solution Discovery findings
+Agreed-upon data sources
+Network requirements
+Validated Turbonomic environment
+Operational workload placement and capacity management dashboards
+Business outcome mapping and best-practice deployment
+Hands-on workshops and progress updates
+Usage metrics review and roadmap guidance
+Deployed and enabled Turbonomic platform
+Advisement and configuration documentation
+Prerequisites
+N/A
+Entitlement to Turbonomic
+Entitlement to Turbonomic
+Entitlement to Turbonomic
+Exclusive offer: DigiTEL
+Accelerate your return on investment
+With comprehensive support from IBM Expert Labs, unlock the full potential of Turbonomic with an exclusive pricing on services.
+With DigiTEL, you receive the following:
+Hands-on sessions to accelerate digital transformation with Turbonomic
+Collaborate with experts to configure, execute and setup
+A clear path to improve performance while optimizing costs
+All this at a never seen before pricing!
+Get the offer
+Read more details
+89% of users recommend IBM Turbonomic
+See how Turbonomic compares to G2 averages and what real users say about the platform.
+Read 2025 G2 report
+Explore on marketplace
+Partner
+Buy from IBM or your preferred partner
+SaaS
+Buy on AWS Marketplace: SaaS
+Buy SaaS on AWS
+Software
+Buy on AWS Marketplace: Software
+Buy Software on AWS
+Take the next step
+Connect with our team for expert support and tailored solutions, or schedule a meeting to explore how we can help you achieve your business goals.
+Contact us
+More ways to explore
+Community
+Learning Academy
+Webinars
+Documentation
+Support
+Resources

@@ -1,0 +1,58 @@
+== 1. Soglie in kg (tCO2e * 1000 / GWP) ==
+R404A: 5 tCO2e = 1.3 kg
+R404A: 50 tCO2e = 12.7 kg
+R404A: 500 tCO2e = 127.5 kg
+R449A: 5 tCO2e = 3.6 kg
+R449A: 50 tCO2e = 35.8 kg
+R449A: 500 tCO2e = 357.9 kg
+== 2. Taglio quote HFC 2027 (all. VII) ==
+2025-26 = 24.3% della base; 2027-29 = 12.3%; taglio = 49.5%
+== 3. Prezzi al kg ==
+R449A: 61.9 EUR/kg
+R404A_rig: 81.9 EUR/kg
+== 4. Metodo A (dal basso): carica x perdita x riduzione x prezzo ==
+carica=150 perdita=0.08 rid=0.28 gas=R449A kg_salvati=3.4 gas_EUR=208 nostra_quota=52
+carica=150 perdita=0.08 rid=0.28 gas=R404A_rig kg_salvati=3.4 gas_EUR=275 nostra_quota=69
+carica=150 perdita=0.08 rid=0.40 gas=R449A kg_salvati=4.8 gas_EUR=297 nostra_quota=74
+carica=150 perdita=0.08 rid=0.40 gas=R404A_rig kg_salvati=4.8 gas_EUR=393 nostra_quota=98
+carica=150 perdita=0.15 rid=0.28 gas=R449A kg_salvati=6.3 gas_EUR=390 nostra_quota=97
+carica=150 perdita=0.15 rid=0.28 gas=R404A_rig kg_salvati=6.3 gas_EUR=516 nostra_quota=129
+carica=150 perdita=0.15 rid=0.40 gas=R449A kg_salvati=9.0 gas_EUR=557 nostra_quota=139
+carica=150 perdita=0.15 rid=0.40 gas=R404A_rig kg_salvati=9.0 gas_EUR=737 nostra_quota=184
+carica=300 perdita=0.08 rid=0.28 gas=R449A kg_salvati=6.7 gas_EUR=416 nostra_quota=104
+carica=300 perdita=0.08 rid=0.28 gas=R404A_rig kg_salvati=6.7 gas_EUR=550 nostra_quota=138
+carica=300 perdita=0.08 rid=0.40 gas=R449A kg_salvati=9.6 gas_EUR=594 nostra_quota=149
+carica=300 perdita=0.08 rid=0.40 gas=R404A_rig kg_salvati=9.6 gas_EUR=786 nostra_quota=197
+carica=300 perdita=0.15 rid=0.28 gas=R449A kg_salvati=12.6 gas_EUR=780 nostra_quota=195
+carica=300 perdita=0.15 rid=0.28 gas=R404A_rig kg_salvati=12.6 gas_EUR=1032 nostra_quota=258
+carica=300 perdita=0.15 rid=0.40 gas=R449A kg_salvati=18.0 gas_EUR=1114 nostra_quota=279
+carica=300 perdita=0.15 rid=0.40 gas=R404A_rig kg_salvati=18.0 gas_EUR=1474 nostra_quota=369
+carica=600 perdita=0.08 rid=0.28 gas=R449A kg_salvati=13.4 gas_EUR=832 nostra_quota=208
+carica=600 perdita=0.08 rid=0.28 gas=R404A_rig kg_salvati=13.4 gas_EUR=1101 nostra_quota=275
+carica=600 perdita=0.08 rid=0.40 gas=R449A kg_salvati=19.2 gas_EUR=1188 nostra_quota=297
+carica=600 perdita=0.08 rid=0.40 gas=R404A_rig kg_salvati=19.2 gas_EUR=1572 nostra_quota=393
+carica=600 perdita=0.15 rid=0.28 gas=R449A kg_salvati=25.2 gas_EUR=1560 nostra_quota=390
+carica=600 perdita=0.15 rid=0.28 gas=R404A_rig kg_salvati=25.2 gas_EUR=2064 nostra_quota=516
+carica=600 perdita=0.15 rid=0.40 gas=R449A kg_salvati=36.0 gas_EUR=2228 nostra_quota=557
+carica=600 perdita=0.15 rid=0.40 gas=R404A_rig kg_salvati=36.0 gas_EUR=2948 nostra_quota=737
+gas: min 208 max 2948 EUR/negozio/anno
+== 5. Metodo B (dall'alto): 2.500 t/anno perse dai vecchi supermercati IT ==
+negozi_HFC=9193 kg_persi/negozio=272 rid=0.28 gas=R449A gas_EUR=4713 nostra_quota=1178
+negozi_HFC=9193 kg_persi/negozio=272 rid=0.28 gas=R404A_rig gas_EUR=6236 nostra_quota=1559
+negozi_HFC=9193 kg_persi/negozio=272 rid=0.40 gas=R449A gas_EUR=6733 nostra_quota=1683
+negozi_HFC=9193 kg_persi/negozio=272 rid=0.40 gas=R404A_rig gas_EUR=8909 nostra_quota=2227
+negozi_HFC=18386 kg_persi/negozio=136 rid=0.28 gas=R449A gas_EUR=2357 nostra_quota=589
+negozi_HFC=18386 kg_persi/negozio=136 rid=0.28 gas=R404A_rig gas_EUR=3118 nostra_quota=780
+negozi_HFC=18386 kg_persi/negozio=136 rid=0.40 gas=R449A gas_EUR=3367 nostra_quota=842
+negozi_HFC=18386 kg_persi/negozio=136 rid=0.40 gas=R404A_rig gas_EUR=4454 nostra_quota=1114
+mercato gas ricaricato (2.500 t) a 61,9-81,9 EUR/kg: 155-205 M EUR/anno
+== 6. Controlli risparmiati (solo 50-500 tCO2e, se il software vale come sistema) ==
+circuiti=1 costo_controllo=150 risparmio=150 EUR/anno
+circuiti=1 costo_controllo=400 risparmio=400 EUR/anno
+circuiti=2 costo_controllo=150 risparmio=300 EUR/anno
+circuiti=2 costo_controllo=400 risparmio=800 EUR/anno
+circuiti=4 costo_controllo=150 risparmio=600 EUR/anno
+circuiti=4 costo_controllo=400 risparmio=1600 EUR/anno
+== 7. Totale caso medio (300 kg, 15%, 28%, R449A, 2 circuiti, 150 EUR, energia 0) ==
+gas=780 visite=300 totale=1080 nostra_quota=270
+catena da 300 negozi: totale=323982 nostra_quota=80996

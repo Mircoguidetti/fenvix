@@ -1,0 +1,25 @@
+== A) sconto
+AWS      sconto  13.3%
+Azure    sconto  13.3%
+GCP      sconto  31.0%
+netcup   sconto  36.1%
+VirMach $/GB-mese: 0.708 0.625 0.542
+== B) budget scrittura (DWPD x TB esposti)
+RI7500PRO    44.4 MB/s continui, TBW 5 anni   7008
+MU7500MAX   111.1 MB/s continui, TBW 5 anni  17520
+P5520        88.9 MB/s continui, TBW 5 anni  14016
+P5620       222.2 MB/s continui, TBW 5 anni  35040
+GBP/TB scritto: P5520 0.375  P5620 0.125
+sovrapprezzo MU/TB: Solidigm 0.2%  Kioxia 14.3%
+  1 MB/s:    2.2% RI,   0.9% MU; usura/anno RI   12 MU    4 GBP
+ 10 MB/s:   22.5% RI,   9.0% MU; usura/anno RI  118 MU   39 GBP
+ 50 MB/s:  112.5% RI,  45.0% MU; usura/anno RI  591 MU  197 GBP
+== C) software per host
+Proxmox 240-2200 EUR; Datadog 180 $; Tuxis 540 EUR; Turbonomic 22560 $; VCF 22400 $; MEXT 682 $
+== D) modelli (valore per GB-mese -> annuo)
+Contabo  0.34 EUR/GB-mese  M-C   172  M-A %valore  52.2  M-B %valore  74.3  pilot   431
+OVH      0.71 EUR/GB-mese  M-C   366  M-A %valore  24.6  M-B %valore  35.1  pilot   914
+Hetzner  1.24 EUR/GB-mese  M-C   637  M-A %valore  14.1  M-B %valore  20.1  pilot  1592
+netcup   1.67 EUR/GB-mese  M-C   859  M-A %valore  10.5  M-B %valore  14.9  pilot  2147
+DO       4.54 EUR/GB-mese  M-C  2330  M-A %valore   3.9  M-B %valore   5.5  pilot  5825
+host per 1 milione EUR/anno: Contabo 5797  DO 429

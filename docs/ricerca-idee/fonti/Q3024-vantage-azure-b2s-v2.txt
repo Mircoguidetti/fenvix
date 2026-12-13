@@ -1,0 +1,242 @@
+URL: https://instances.vantage.sh/azure/vm/b2s-v2
+Scaricata: 2026-12-13 23:01 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+B2s v2 pricing and specs - Vantage
+Instances
+Presented by Vantage
+AWS
+EC2
+RDS
+ElastiCache
+Redshift
+OpenSearch
+Azure
+GCP
+Get Notified
+MCP
+Star
+Azure
+VM
+B2s v2
+B2s v2
+The B2s v2 is in the Bsv2 series with 2 vCPUs and 8 GiB of memory starting at $0.0832 per hour on-demand or $0.07488 per hour with spot instances.
+Pricing
+$0.083
+On Demand
+$0.075
+Spot
+N/A
+1-Year Reserved
+N/A
+3-Year Reserved
+Australia Central
+Australia Central 2
+Australia East
+Australia Southeast
+Austria East
+Belgium Central
+Brazil South
+Brazil Southeast
+Canada Central
+Canada East
+Central India
+Central US
+Chile Central
+Denmark East
+East Asia
+East US
+East US 2
+East US 3
+France Central
+France South
+Germany North
+Germany West Central
+India South Central
+Indonesia Central
+Israel Central
+Italy North
+Japan East
+Japan West
+Korea Central
+Korea South
+Malaysia West
+Mexico Central
+New Zealand North
+North Central US
+North Europe
+Norway East
+Norway West
+Poland Central
+Qatar Central
+South Africa North
+South Africa West
+South Central US
+South India
+Southeast Asia
+Spain Central
+Sweden Central
+Sweden South
+Switzerland North
+Switzerland West
+Taiwan North
+UAE Central
+UAE North
+UK South
+UK West
+US Gov Arizona
+US Gov Texas
+US Gov Virginia
+West Central US
+West Europe
+West India
+West US
+West US 2
+West US 3
+Linux
+Windows
+Per Second
+Per Minute
+Hourly
+Daily
+Weekly
+Monthly
+Annually
+Reservation
+Reservation (Hybrid Benefit)
+Savings Plan
+Savings Plan (Hybrid Benefit)
+United States Dollar ($)
+Family Sizes
+Size
+vCPUs
+Memory (GiB)
+b2s
+2
+4
+b2s-v2
+2
+8
+Compare
+b2s-v2
+to other instances
+Instance Variants
+Variant
+b12ms
+b16als
+b16as
+b16ls
+b16ms
+b16pls
+b16ps
+b16s
+b1ls
+b1ms
+b1s
+b20ms
+b2als
+b2as
+b2ats
+b2ls
+b2ms
+b2pls
+b2ps
+b2pts
+b2s
+b2ts
+b32als
+b32as
+b32ls
+b32s
+b4als
+b4as
+b4ls
+b4ms
+b4pls
+b4ps
+b4s
+b8als
+b8as
+b8ls
+b8ms
+b8pls
+b8ps
+b8s
+Instance Details
+Compute
+Value
+vCPUs
+2
+Memory (GiB)
+8
+Memory per vCPU (GiB)
+4
+CPU Architecture
+x64
+GPU
+0
+Capacity Support
+true
+VM Generations Supported
+V1,V2
+Low Priority
+true
+vCPUs per Physical Core
+2
+VM Deployment Method
+IaaS
+Networking
+Value
+Accelerated Networking
+true
+Storage
+Value
+Local Temp Storage (GiB)
+0
+Cached Disk Size with Host Caching (GiB)
+0
+Cached/Temp Storage Throughput (IOPS)
+9000
+Cached/Temp Storage Read/Write Throughput (MBps)
+125
+Uncached Disk Throughput (IOPS)
+3750
+Uncached Disk Read/Write Throughput (MBps)
+85
+Premium I/O
+true
+Ultra Disks Supported
+false
+Encryption
+true
+Memory Maintenance
+true
+Azure
+Value
+Instance Type
+b2s-v2
+Instance Name
+B2s v2
+Name
+B2s v2
+Family
+b2s
+Confidential
+false
+RDMA
+false
+How to Save on Azure Virtual Machines
+Data shows Azure Virtual Machine users are not fully leveraging available cost optimization strategies. This guide goes over high-level strategies to save on VM costs.
+Azure Cost Recommendations
+Vantage launches support for additional Azure cost recommendations for services like Blob Storage Reserved Instances and Virtual Machine Rightsizing.
+Vantage Integrates with Microsoft Teams
+Receive daily, weekly, or monthly reports of cloud costs directly to your organization’s Microsoft Teams public or private channels.
+Updated
+12/13/2026, 4:33:34 PM
+EC2Instances.info - Easy Amazon
+EC2
+Instance Comparison
+Docs
+By
+Vantage
+Get API Key

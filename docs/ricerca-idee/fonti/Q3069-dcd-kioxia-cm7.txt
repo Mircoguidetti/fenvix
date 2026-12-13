@@ -1,0 +1,573 @@
+URL: https://datacenterdisk.com/uk/kioxia-cm7
+Scaricata: 2026-12-13 23:04 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Kioxia CM7 UK | Prices & Specs
+Datacenter
+Disk
+UK
+Tech deals
+Refurbished
+Enterprise SSDs
+Price per TB
+EN
+English
+Home
+/
+Kioxia CM7
+Kioxia CM7 Series: CM7-R and CM7-V Model Numbers, DWPD, Form Factors and UK Prices
+Prices checked:
+13 December 2026, 22:09 UTC
+·
+Published:
+5 November 2026
+·
+Price tracking since 5 November 2026
+Quick answer
+The Kioxia CM7 is scarce or out of stock on Amazon.co.uk right now. Our CM7 table holds no listings. The in-stock alternatives table below lists other enterprise NVMe drives that are available, including Kioxia's CD8P. None of those rows is a CM7, so check port count, connector and endurance against your server first.
+Kioxia CM7-R vs CM7-V: two series, two lists
+Kioxia publishes a separate product brief for each CM7 series, and they should stay separate. The R series is its read intensive drive and the V series its mixed use drive. They share an interface and a form factor but not their capacities, model numbers or endurance. Figures are the highest each brief's rows print, in single port (1x4) mode.
+Feature
+CM7-R Series
+CM7-V Series
+Kioxia's description
+Read intensive
+Mixed use
+Endurance
+1 DWPD
+3 DWPD
+2.5-inch capacities
+1,920GB to 30,720GB
+1,600GB to 12,800GB
+Random write, up to
+310K IOPS
+600K IOPS
+Random read, up to
+2,700K IOPS
+2,700K IOPS
+Sequential read, up to
+14,000 MB/s
+14,000 MB/s
+Sequential write, up to
+7,000 MB/s
+7,000 MB/s
+MTTF
+2,500,000 hours
+2,500,000 hours
+Warranty
+5 years
+5 years
+These are ceilings, and a given size can sit well under its headline. Some cells in the briefs span several capacities, so the two tables below assign each figure by where it sits on page 2 of each brief. All figures are 'up to', in single port (1x4) mode.
+Feature
+Sequential read, then write
+Random read, then write
+CM7-R 30,720GB
+10,000, 4,900 MB/s
+1,600K, 150K IOPS
+CM7-R 15,360GB
+14,000, 7,000 MB/s
+2,400K, 300K IOPS
+CM7-R 7,680GB
+14,000, 6,750 MB/s
+2,450K, 300K IOPS
+CM7-R 3,840GB
+14,000, 6,750 MB/s
+2,700K, 310K IOPS
+CM7-R 1,920GB
+14,000, 3,500 MB/s
+2,000K, 155K IOPS
+Feature
+Sequential read, then write
+Random read, then write
+CM7-V 12,800GB
+14,000, 7,000 MB/s
+2,400K, 550K IOPS
+CM7-V 6,400GB
+14,000, 6,750 MB/s
+2,450K, 550K IOPS
+CM7-V 3,200GB
+14,000, 6,750 MB/s
+2,700K, 600K IOPS
+CM7-V 1,600GB
+14,000, 3,500 MB/s
+2,000K, 310K IOPS
+Kioxia's series-level tech brief quotes up to 600K IOPS random write for the CM7 Series as a whole. That figure is the V series: the R brief's headline is 310K. A title that gives a CM7-R 600K is mixing the two.
+On the work each series suits, only the description sentences differ, and both include online transaction processing. The R brief's sentence adds business intelligence, software defined storage and virtualisation. The V brief's adds high performance computing, IoT and edge computing, and media streaming. Both briefs then print the same Key Applications list: software defined storage and virtualisation, data warehousing, online transaction processing, business intelligence, and artificial intelligence and machine learning.
+Kioxia CM7 SSD endurance: what 1 DWPD and 3 DWPD mean in terabytes
+Kioxia defines one full drive write per day as writing and rewriting the drive to full capacity once a day for the specified lifetime, and adds that actual results may vary. So a DWPD figure scales with size, and the series with less capacity can still take more data.
+Feature
+CM7-R, 1 DWPD
+CM7-V, 3 DWPD
+Largest model, writes a day
+30.72 TB at 30,720GB
+38.4 TB at 12,800GB
+Closest sizes, writes a day
+3.84 TB at 3,840GB
+9.6 TB at 3,200GB
+Smallest model, writes a day
+1.92 TB at 1,920GB
+4.8 TB at 1,600GB
+That grid is our arithmetic, capacity times DWPD, and not a Kioxia table. On those figures the largest CM7-V takes more writes a day than the largest CM7-R, at well under half the capacity. We have not found a Kioxia document stating a TBW figure for these models, so we print no lifetime total.
+Kioxia CM7-R and CM7-V model numbers by capacity
+Each 2.5-inch brief gives four model strings per capacity: base, SIE, SED and FIPS SED. Reading the grids below, the character after KCMY marks the option (1, X, D or F), the next letter the series (R or V), and the ending the capacity. That pattern is our reading of Kioxia's rows. In each cell the strings follow the order in the column heading.
+Feature
+CM7-R base, SIE
+CM7-R SED, FIPS SED
+30,720GB
+KCMY1RUG30T7, KCMYXRUG30T7
+KCMYDRUG30T7, KCMYFRUG30T7
+15,360GB
+KCMY1RUG15T3, KCMYXRUG15T3
+KCMYDRUG15T3, KCMYFRUG15T3
+7,680GB
+KCMY1RUG7T68, KCMYXRUG7T68
+KCMYDRUG7T68, KCMYFRUG7T68
+3,840GB
+KCMY1RUG3T84, KCMYXRUG3T84
+KCMYDRUG3T84, KCMYFRUG3T84
+1,920GB
+KCMY1RUG1T92, KCMYXRUG1T92
+KCMYDRUG1T92, KCMYFRUG1T92
+Feature
+CM7-V base, SIE
+CM7-V SED, FIPS SED
+12,800GB
+KCMY1VUG12T8, KCMYXVUG12T8
+KCMYDVUG12T8, KCMYFVUG12T8
+6,400GB
+KCMY1VUG6T40, KCMYXVUG6T40
+KCMYDVUG6T40, KCMYFVUG6T40
+3,200GB
+KCMY1VUG3T20, KCMYXVUG3T20
+KCMYDVUG3T20, KCMYFVUG3T20
+1,600GB
+KCMY1VUG1T60, KCMYXVUG1T60
+KCMYDVUG1T60, KCMYFVUG1T60
+For E3.S, Kioxia's product pages list CM7-R base models KCM71RJE15T3, KCM71RJE7T68, KCM71RJE3T84 and KCM71RJE1T92, and CM7-V base models KCM71VJE12T8, KCM71VJE6T40, KCM71VJE3T20 and KCM71VJE1T60. The same pages label rows SIE Model Number, SED Model Number and FIPS SED Model Number. Under those rows, for CM7-R, the stems KCM7XRJE, KCM7DRJE and KCM7FRJE each take the endings 15T3, 7T68, 3T84 and 1T92. For CM7-V, the stems KCM7XVJE, KCM7DVJE and KCM7FVJE each take the endings 12T8, 6T40, 3T20 and 1T60. Those come from Kioxia's E3.S web pages, checked 5 November 2026, not from a data sheet, so treat them as less firm than the briefs.
+Kioxia CM7 30TB and the CM7-R 15.36 TB
+On our reading, a Kioxia CM7 30TB means the 30,720GB CM7-R, base model KCMY1RUG30T7. Only the R series reaches that size: the V series stops at 12,800GB, so a 30TB CM7-V is not on these sheets. The strings we hold for E3.S stop at 15,360GB for the R series, so 30,720GB is a 2.5-inch model as far as this page can show. It is not the fast end of the R series: it lists the lowest R figures on sequential read, random read and random write, and only the 1,920GB is slower on sequential write.
+The CM7-R 15.36 TB is KCMY1RUG15T3 in the 2.5-inch form and KCM71RJE15T3 in E3.S. Kioxia counts a terabyte as 1,000,000,000,000 bytes and notes that an operating system reports less. On our arithmetic, using the tech brief's 1,099,511,627,776 bytes, a 30,720GB drive shows as about 27.9 TB in an operating system that counts that way.
+Kioxia CM7 security options and the export caveat
+SIE, the instant-erase option: supports Crypto Erase.
+SED: supports TCG Opal and Ruby SSCs, and Kioxia notes a few unsupported features of TCG Opal SSC.
+FIPS SED: uses a security module designed to comply with FIPS 140-3. Kioxia asks buyers to enquire for the latest validation status.
+Kioxia says security optional models are not available in all countries due to export and local regulations. We have not found a Kioxia document stating which of them are offered in the UK. If you need an SED or FIPS model, confirm with the seller that the exact model string is what you will receive, and take any validation question to Kioxia.
+Kioxia CM7 Series interface: PCIe 5.0, NVMe 2.0 and dual port
+Both briefs give PCIe 5.0 and NVMe 2.0, with a maximum interface speed of 128 GT/s as PCIe Gen5 single x4 or dual x2. The dual-port design is aimed at high availability, and the tech brief describes it as a second path of access to the same drive in case a path failure occurs. The speed figures above are for single port mode, and we have not found a Kioxia document giving them in dual x2.
+The briefs also list a proprietary Kioxia controller and firmware with 112-layer BiCS FLASH 3D TLC, and Open Compute Project Datacenter NVMe SSD specification v2.0 support, with the caveat 'not all requirements'. If your procurement depends on the OCP specification, that caveat is the line to ask about.
+Kioxia CM7 power loss protection, power and reliability
+Both 2.5-inch briefs list power loss protection (PLP) and end-to-end data protection among the key features, and both E3.S pages list the same line under Key Features. We have not found a Kioxia document describing how the CM7's PLP is built. For a maker's description of the mechanism, the
+Samsung PM9A3
+page prints Samsung's wording, which is about a different drive. The tech brief adds wear levelling, customisable end-of-life behaviour and die failure recovery, which it says are standard in Kioxia's enterprise and data centre PCIe NVMe SSDs.
+Supply: 12 V within 10% and 3.3 V within 15%.
+CM7-R active power, 2.5-inch: 25 W typ. at 30,720GB, 15,360GB, 7,680GB and 3,840GB, and 22 W typ. at 1,920GB only. The CM7-R E3.S page lists different values: 25, 24 and 21 W.
+CM7-V active power, 2.5-inch: 25 W typ. at 12,800GB, 6,400GB and 3,200GB, and 22 W typ. at 1,600GB. The tech brief gives an up to 25-watt power envelope for the series.
+Ready power: on the CM7-R, 5.5 W typ. at 30,720GB and 5 W typ. at the other four sizes. On the CM7-V, 5 W typ. at all four.
+CM7-R operating temperature, by the composite temperature SMART reports: 0 °C to 72 °C at 30,720GB, 0 °C to 73 °C at 15,360GB and 7,680GB, and 0 °C to 76 °C at 3,840GB and 1,920GB.
+CM7-V operating temperature, on the same measure: 0 °C to 73 °C at 12,800GB and 6,400GB, and 0 °C to 76 °C at 3,200GB and 1,600GB. Non-operating on both: -40 °C to 85 °C.
+Size and weight of the 2.5-inch drive: 15.0 mm thick, 69.85 mm wide, 100.45 mm long, 130 g maximum.
+Kioxia says MTTF is not a guarantee or estimate of product life, so read the 2,500,000 hours as a statistical value. The 5 year warranty is the briefs' statement about the product. We have not found a Kioxia document stating how it applies to a drive bought through a particular seller, so ask before you buy.
+Kioxia CM7 form factors: U.3 2.5-inch or E3.S
+The tech brief lists two form factors for the CM7 Series: U.3 (2.5-inch) and EDSFF E3.S. It also notes that 2.5-inch indicates the form factor and not its physical size. The briefs state SFF-TA-1001 conformance for the U.3 version.
+Feature
+2.5-inch (U.3)
+E3.S
+Thickness
+15.0 mm
+7.5 mm
+Width or height, and length
+69.85 x 100.45 mm
+76 x 112.75 mm (SNIA's E3.S module)
+Largest CM7-R string we hold
+30,720GB
+15,360GB
+Largest CM7-V string we hold
+12,800GB
+12,800GB
+Endurance, R then V
+1 DWPD, 3 DWPD
+1 DWPD, 3 DWPD
+Warranty
+5 years
+5 years
+SNIA's 2022 slides describe the 2.5-inch device evolving into PCI Express U.2, and the E3 family rebuilding that concept from the ground up. They place E3.S at up to 25 W, which is the form factor's ceiling and not a CM7 measurement.
+Quarch Technology, in a 2019 article, describes U.3 as a tri-mode standard that builds on the U.2 specification and uses the same SFF-8639 connector. It says U.3 drives are backward compatible with U.2, and that U.2 drives are not compatible with U.3 hosts. That is a general statement about the two standards. The
+U.3 SSD
+page goes further into the standard.
+The bay decides this, not a preference. A 15 mm 2.5-inch drive and a 7.5 mm E3.S module are different hardware. We have not found a Kioxia document stating how a U.3 CM7 behaves in a U.2 bay, and we hold no list of servers, so check your server's own documents for the form factor, the interface and the drive height.
+Kioxia CM7 price on Amazon.co.uk
+When the table holds rows, "Prices checked" at the top of the page gives the time of reading. Prices are pounds sterling inc VAT, sorted per TB, and each row shows its condition. The table holds no listings right now. That includes no listings in new condition. R and V can sit in one table, so check the model string before comparing rows.
+Kioxia CM7 on Amazon.co.uk
+No matching offer is in stock on Amazon.co.uk right now.
+The filter takes Kioxia titles naming CM7 or a KCMY model string, and leaves out CD8, CM6 and XD7P. Titles are the seller's wording, so match the model string to the grids above, and if a listing gives none, ask for it before you press Buy on Amazon. For the choice of interface before the model,
+enterprise SSD
+covers SATA, SAS and NVMe.
+In-stock alternatives
+None of these is the product this page covers: they are what is in stock on Amazon.co.uk beside it right now. Each row says why it is listed. Check the interface, form factor and part number against your system before buying.
+Product
+Why listed
+Part number
+Capacity
+Interface
+£/TB inc VAT
+Condition
+Price
+(
+inc VAT
+)
+Buy on Amazon
+Kioxia CD8P-R Series KCD8XPUG3T84
+Same maker, Kioxia CD8P-R, 3.84TB
+KCD8XPUG3T84
+3.84 TB
+NVMe
+£914.92/TB
+New
+Seller
+:
+Solution 4YOU
+£3,513.29
+£3,513.29
+Buy on Amazon
+Solidigm D7-PS1010 Series
+Rival enterprise NVMe family, 7.68TB
+SB5PH27X076T001
+7.68 TB
+NVMe
+£637.95/TB
+New
+Seller
+:
+SAPPHIRE GLOBAL
+£4,899.49
+£4,899.49
+Buy on Amazon
+Micron MTFDLAL7T6THG-1BP1DFCYYR 7600 Pro 7.68TB PCIe 5.0 x4 NVMe U.2 Enterpri...
+Rival enterprise NVMe family, 7.68TB
+MTFDLAL7T6THG
+7.68 TB
+NVMe
+£613.69/TB
+New
+Seller
+:
+Solution 4YOU
+£4,713.14
+£4,713.14
+Buy on Amazon
+n/s = we could not read that value from the listing. Prices are in pounds sterling and include VAT.
+Frequently asked questions
+Is the Kioxia CM7-V a CM7-R with more endurance?
+They are separate series with separate capacities: the V series offers 1,600GB to 12,800GB at 3 DWPD and the R series 1,920GB to 30,720GB at 1 DWPD. Their model strings differ too, so a CM7-R figure should not be read across to a CM7-V.
+Does the Kioxia CM7 need a PCIe 5.0 server?
+The briefs state the interface as PCIe 5.0 and NVMe 2.0. We have not found a Kioxia document stating how the drive runs on an older host, so confirm with your server's own documents and the seller.
+Can I buy the FIPS model of the Kioxia CM7 in the UK?
+Kioxia says security optional models are not available in all countries, and we have not found a Kioxia document stating which are offered in the UK. A FIPS SED string begins KCMYF on the 2.5-inch models and KCM7F on E3.S, so check for that in the listing and confirm it with the seller.
+Related
+Enterprise SSD
+Micron 9400
+Samsung PM1743
+U.3 SSD
+15.36TB SSD
+7.68TB SSD
+Sources
+KIOXIA
+:
+Enterprise SSD CM7-R Series 2.5-inch, Product Brief Rev.1.2 (file dated 25 June 2024)
+,
+accessed 5 November 2026
+KIOXIA
+:
+Enterprise SSD CM7-V Series 2.5-inch, Product Brief Rev.1.2
+,
+accessed 5 November 2026
+KIOXIA America
+:
+Data Loss Mitigation with KIOXIA Enterprise and Data Center NVMe SSDs, Technical Brief, April 2024, Rev. 3.0
+,
+accessed 5 November 2026
+SNIA / Flash Memory Summit
+:
+EDSFF Update: Industry Leaders Explain E1 and E3 Innovations and Specification Updates (SSDS-201-1, 2022 slides)
+,
+accessed 5 November 2026
+KIOXIA
+:
+CM7-R Series (E3.S) product page
+,
+accessed 5 November 2026
+KIOXIA
+:
+CM7-V Series (E3.S) product page
+,
+accessed 5 November 2026
+Quarch Technology
+:
+What you need to know about U.3
+,
+accessed 5 November 2026
+Black Friday
+Where to buy
+Cheapest per TB
+Best enterprise drives
+Refurbished
+Refurbished drives
+Used server drives
+SAS vs SATA
+All categories
+1.92TB enterprise SSD
+2TB enterprise HDD
+3.84 TB SSDs
+4TB enterprise hard drive
+6TB enterprise hard drives
+7.68 TB SSDs
+8TB enterprise hard drive
+10GbE network cards
+12Gb SAS
+12TB enterprise HDD
+14 TB enterprise hard drives
+15.36 TB SSDs
+16 TB enterprise hard drives
+16TB SAS drives
+18 TB enterprise hard drives
+18TB SAS drives
+20TB hard drives
+20TB SAS drives
+22TB hard drives
+22TB SAS drives
+24TB hard drives
+24TB SAS drives
+26TB hard drives
+26TB SAS drives
+28TB hard drives
+30.72TB SSD
+30TB hard drives
+32GB ECC server RAM
+64GB ECC server RAM
+512e vs 4Kn
+960GB enterprise SSD
+Amazon Renewed hard drives
+Amazon Resale hard drives
+Are refurbished drives reliable
+Are refurbished SSDs worth it?
+Backblaze drive stats
+Best server hard drives
+CCTV hard drives
+CCTV storage calculator
+Cheap enterprise hard drives
+Cheap NAS drives
+Cheap refurbished mini PC
+Cheap refurbished servers
+Cheapest hard drive per TB
+DAS vs NAS
+Data centre hard drives
+Dell PowerEdge hard drives
+Dell PowerEdge R640
+Dell PowerEdge R730
+Dell PowerEdge R740
+Dell PowerEdge R740xd
+Dell PowerEdge R750
+Dell PowerEdge SSDs
+Dell PowerEdge T440
+Dell R730 hard drives
+DVR hard drives
+E1.S SSD
+Enterprise hard drives
+Enterprise HDD 10TB
+Enterprise HDD lifespan
+Enterprise NVMe SSD
+Enterprise SSD
+Enterprise vs consumer SSD
+Exos 7E10
+Exos refurbished
+Exos vs IronWolf
+Exos vs IronWolf Pro
+Exos vs Ultrastar
+Exos vs WD Red
+Exos X16
+Exos X18
+Exos X20
+Exos X24
+HAMR hard drives
+Hard drive failure rates
+Hard drive reliability
+Hardware vs software RAID
+Helium hard drives
+Hikvision hard drives
+Home server hard drive
+Homelab storage
+HP DL380 Gen9 hard drives
+HPE 3.84TB SSDs
+HPE DL360 Gen10 hard drives
+HPE DL380 Gen10 hard drives
+HPE DL380 Gen11 hard drives
+HPE MicroServer hard drives
+HPE ML350 Gen10 hard drives
+HPE ProLiant DL360 Gen10
+HPE ProLiant DL380 Gen10
+HPE ProLiant hard drives
+HPE ProLiant MicroServer
+Intel enterprise SSD
+IronWolf Pro 24TB
+IronWolf refurbished
+IronWolf vs BarraCuda
+IronWolf vs IronWolf Pro
+IronWolf vs SkyHawk
+Kingston DC600M
+Kioxia CM7
+M.2 enterprise SSD
+Manufacturer recertified HDDs
+MG10 vs MG11
+Micron 9400
+Most reliable enterprise HDD
+N300 vs IronWolf
+N300 vs WD Red Plus
+N300 vs X300
+NVR hard drives
+PowerEdge R740 drives
+RAID 5 vs RAID 6
+Recertified hard drives
+Refurbished 2-bay NAS
+Refurbished 4-bay NAS
+Refurbished 4TB hard drive
+Refurbished 8TB hard drive
+Refurbished 10TB hard drive
+Refurbished 12TB hard drive
+Refurbished 14TB hard drive
+Refurbished 16TB
+Refurbished 18TB
+Refurbished 20TB
+Refurbished 22TB
+Refurbished 24TB
+Refurbished APC UPS
+Refurbished Cisco switches
+Refurbished Dell OptiPlex Micro
+Refurbished Dell PowerEdge
+Refurbished desktop PC
+Refurbished external drives
+Refurbished external SSD
+Refurbished hard drives
+Refurbished HP EliteDesk Mini
+Refurbished HPE ProLiant
+Refurbished Lenovo ThinkSystem
+Refurbished mini PC
+Refurbished mini PC 16GB RAM
+Refurbished mini PC 32GB RAM
+Refurbished mini PC for Linux
+Refurbished mini PC i5
+Refurbished mini PC i7
+Refurbished mini PC N100
+Refurbished mini PC with Windows 11
+Refurbished NAS
+Refurbished NAS drives
+Refurbished network switches
+Refurbished NVMe SSD
+Refurbished QNAP NAS
+Refurbished rack servers
+Refurbished SAS drives
+Refurbished SATA drives
+Refurbished SATA SSD
+Refurbished Seagate
+Refurbished server drives
+Refurbished server parts
+Refurbished servers
+Refurbished SSD
+Refurbished SSD 1TB
+Refurbished SSD 2TB
+Refurbished SSD 4TB
+Refurbished Synology NAS
+Refurbished ThinkCentre Tiny
+Refurbished tower servers
+Refurbished UGREEN NAS
+Refurbished UPS
+Refurbished vs recertified vs used
+Refurbished WD
+Refurbished WD Ultrastar
+Refurbished workstation PC
+Renewed vs Renewed Premium
+Samsung PM9A3
+Samsung PM893
+Samsung PM1733
+Samsung PM1743
+SAS cables
+SAS hard drives
+SAS SSD
+SAS SSD vs SATA SSD
+SAS vs NVMe
+SATA enterprise hard drives
+Seagate Exos
+Seagate Exos 16TB
+Seagate Exos 20TB
+Seagate Exos 24TB
+Seagate Exos SAS
+Seagate Exos SATA
+Seagate IronWolf
+Seagate IronWolf Pro
+Seagate refurbished warranty
+Seagate SkyHawk
+Server hard drives
+Solidigm D7
+Synology DS925+ drives
+Synology HAT3300
+Synology HAT5300
+Toshiba enterprise hard drives
+Toshiba MG refurbished
+Toshiba MG series
+Toshiba MG vs Exos
+Toshiba MG vs N300
+Toshiba MG vs Ultrastar
+Toshiba MG08
+Toshiba MG09
+Toshiba MG10
+Toshiba MG11
+Toshiba N300
+Toshiba N300 Pro
+Toshiba refurbished
+U.2 SSD
+U.3 SSD
+Ultrastar DC HC550
+Ultrastar DC HC560
+Ultrastar DC HC570
+Ultrastar DC HC580
+Ultrastar DC HC590
+Ultrastar DC HC690
+Ultrastar vs IronWolf Pro
+Ultrastar vs Red Pro
+Ultrastar vs WD Gold
+Used 10GbE switches
+Used 128GB server RAM
+Used DDR4 server RAM
+Used DDR5 server RAM
+Used enterprise SSD
+Used hard drive value
+Used hard drives
+Used HBA cards
+Used home server
+Used server racks
+Used server RAM
+WD Gold
+WD Gold refurbished
+WD Purple
+WD Purple 8TB
+WD Purple Pro
+WD Red Plus
+WD Red Pro
+WD Red Pro 24TB
+WD Red refurbished
+WD Ultrastar
+WD Ultrastar 24TB
+WD Ultrastar SAS
+WD Ultrastar SATA
+Wipe a used hard drive
+About
+Methodology
+Privacy
+Contact
+Security
+Sitemap
+RSS
+DatacenterDisk (global English)
+As an Amazon Associate we earn from qualifying purchases.
+Links on these pages go to Amazon.co.uk.
+All prices are in pounds sterling (GBP) and include VAT, as shown on Amazon.co.uk when we last checked. Prices and availability can change after that; the price on Amazon.co.uk at the time of purchase applies.
+We do not sell anything ourselves. The seller is Amazon.co.uk or the marketplace seller named there.

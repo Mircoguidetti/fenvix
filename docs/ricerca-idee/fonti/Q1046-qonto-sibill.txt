@@ -1,0 +1,180 @@
+URL: https://www.aziendabanca.it/notizie/fintech-insurtech/qonto-sibill
+Scaricata: 2026-12-13 23:04 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Qonto: fatturazione elettronica per imprese e professionisti
+Notizie
+Insurance
+Banking
+Tecno
+Investire
+XTech e Startup
+Carriere
+Human Factor
+Imprese PMI
+Educazione Finanziaria
+Educazione Digitale
+Rivista
+Pubblicità
+Shop
+Accedi
+Abbonati
+Notizie
+XTech e Startup
+Qonto: fatturazione elettronica per imprese e professionisti
+Scritto da
+S.V.
+il 13 Giugno 2022
+Mariano Spalletti, Country Manager di Qonto per l’Italia
+La piattaforma di Qonto integra una serie di servizi per facilitare la gestione dell’azienda. Dalla fatturazione elettronica alla contabilità, fino alla rendicontazione di incassi e pagamenti, oppure alle note spese.
+La disponibilità dei servizi dipende dal profilo sottoscritto e anche alcune funzionalità potrebbero essere limitate ai piani superiori
+Qonto Fatturazione Elettronica
+Qonto
+ha da poco rinnovato la propria funzionalità di fatturazione elettronica, disponibile per molti profili, tranne quello base per professionisti.
+I clienti possono generare e condividere le fatture ordinarie direttamente dal proprio account, inviandole poi al Sistema di Interscambio e ai clienti. Le fatture elettroniche Qonto rispettano la normativa italiana e possono essere personalizzate nella grafica.
+Allo stesso momento, nel proprio account Qonto si possono vedere le fatture ricevute e da pagare, disponendo un bonifico con un click.
+Il principale vantaggio è tracciare automaticamente lo stato delle fatture attive e passive, grazie ai dati sui pagamenti in entrata e in uscita. Risparmiando il tempo che prima si dedicava a riportare manualmente questi dati nel software di contabilità.
+Qonto
+CODICE PROMO
+NESSUNO
+COSTO
+da 9€ mese
+Apri il conto
+COSA È
+Conto per imprese e P. IVA
+CARTA
+Mastercard virtuale e/o fisica
+Altre informazioni
+Caratteristiche
+conto digitale online
+Carte fisiche e carte virtuali Mastercard incluse nel canone
+IBAN italiano
+Tap to Pay e POS per incassare i pagamenti con facilità
+Fatturazione integrata nel conto e collegata al SdI
+Strumenti per la gestione flusso di cassa
+Accesso in sola lettura per il commercialista e strumenti integrati, per delegare la contabilità
+Servizio clienti
+Gestione spese ricorrenti, budget e tasse con 4 sotto-conti
+Possibilità di richiedere un fido
+Pagamenti
+Bonifici SEPA e addebiti diretti in uscita
+Bonifici istantanei
+Bonifici SWIFT in entrata
+Bonifici internazionali
+Pagamenti multivaluta
+PagoPA
+Pagamenti RiBa
+Tap to Pay e POS
+Gestione del flusso di casa
+Analisi interattiva
+Calcolo stimato dell’IVA
+Pagamento fornitori
+Import automatico dal SdI
+Import e raccolta automatica delle fatture
+Compilazione automatizzata dei pagamenti
+Tracciamento dei pagamenti delle fatture
+Gestione dei fornitori
+Pagamento a rate delle fatture ai fornitori
+Un vantaggio anche per i commercialisti che possono accedere a Qonto in modalità “solo lettura” per reperire in maniera rapida e semplice tutte le fatture necessarie.
+Quali versioni integrano i diversi servizi
+La versione
+Basic
+per liberi professionisti
+non
+comprende la fatturazione elettronica
+La versione
+Smart
+comprende la fatturazione elettronica, oltre a diverse altre funzionalità, tra cui 60 bonifici istantanei o addebiti diretti al mese. Costa 228 euro l’anno o 23 euro al mese.
+La versione
+Premium
+comprende la fatturazione elettronica, 100 operazioni al mese tra bonifici istantanei e addebiti diretti. Costa 468 euro all’anno o 45 euro al mese.
+La versione
+Essential
+per imprese include la fatturazione elettronica e la gestione delle spese, con accesso ai dati per 2 persone dell’azienda e 1 contabile, anche esterno. Comprende la certificazione degli scontrini digitali e l’abbinamento automatico alla transazione corrispondente, con riconoscimento di partita IVA e dati del fornitore.
+Costa 348 euro l’anno o 34 al mese.
+Trovi qui più informazioni su tutte le versioni di Qonto
+La versione
+Business
+per imprese permette a 5 persone dell’azienda più 1 contabile di accedere ai servizi già inclusi nella versione Essential. Comprende anche uno strumento di gestione delle spese di rimborso con approvazione digitale in un clic. Le deleghe di ciascun membro possono essere personalizzate.
+Costa 1.188 euro l’anno o 119 euro al mese.
+Infine la versione
+Enterprise
+, per imprese di una certa complessità, estende ulteriormente le funzionalità e offre strumenti potenziati di gestione delle spese, con deleghe personalizzate per ogni membro del team. Oltre a moltissime operazioni include nel canone di 2.988 euro l’anno o 299 euro al mese.
+Trovi qui più informazioni su tutte le versioni di Qonto
+La collaborazione con TeamSystem
+Diverse le funzionalità utili anche per i clienti Qonto che usano le soluzioni di TeamSystem, grazie alla collaborazione tra le due aziende.
+TS Pay, la piattaforma di pagamento di TeamSystem, “dialoga” infatti con Qonto per inviare i dati relativi ai movimenti finanziari e permettere la riconciliazione automatica con i movimenti contabili. In pratica, si eliminano molte operazioni manuali, in piena sicurezza.
+L’associazione tra il movimento contabile e il suo corrispettivo finanziario avverrà in modo automatico, riducendo il rischio di errori e la necessità di controlli incrociati e revisioni.
+La collaborazione con Sibill
+Un’analoga collaborazione riguarda Sibill, una soluzione cloud per gestire la tesoreria aziendale. I clienti di Qonto possono sincronizzare con Sibill tutti i conti detenuti dall’azienda, i portafogli elettronici, gli strumenti di pagamento e i dati di fatturazione.
+Questo permette di riconciliare transazioni e fatture, ma anche di avere una grande visibilità sulle finanze aziendali, sulla liquidità disponibile, sui cash flow futuri. Funzionalità utili alle aziende per anticipare eventuali fabbisogni di liquidità e ottimizzarne la gestione.
+La collaborazione con PINV
+Anche la partnership con PINV offre strumenti di riconciliazione delle transazioni, sincronizzando automaticamente tutti i conti dell’azienda.
+Nello specifico, utilizzando PINV, un utente può sincronizzare il proprio conto Qonto agli altri conti aziendali in un'unica piattaforma, emettere e ricevere fatture elettroniche, integrando tutti i dati di fatturazione per semplificare la riconciliazione di entrate e uscite aziendali.
+La dashboard di PINV permette inoltre a PMI e startup (e ai loro commercialisti) di monitorare e gestire con precisione incassi e pagamenti, prevedere le disponibilità e, in caso di carenza di liquidità di cassa, di valutare eventuali soluzioni come l'anticipo fatture o la richiesta di finanziamento.
+Qonto e Stripe
+Molto interessante anche l’ingresso di Qonto nello Stripe Partner Program.
+Anche in questo caso, l’integrazione tra i dati delle due aziende permette di automatizzare molti aspetti della gestione della contabilità: si potranno identificare e collegare automaticamente le fatture e le ricevute delle transazioni effettuate tramite Stripe su Qonto.
+La gestione delle note spese su Qonto
+Uno strumento dedicato consente alle aziende clienti di Qonto di centralizzare le spese di team e mantenere così sotto controllo la gestione dei budget.
+Per la registrazione di una spesa, il dipendente deve presentare una richiesta di rimborso, scaricare il giustificativo e aggiungere il proprio IBAN personale. Completato il processo, l’approvatore riceve una notifica. La nota spese viene quindi respinta o approvata prima dell'invio del rimborso immediato.
+Grazie a questa soluzione, i reparti amministrativi possono inviare, visualizzare e approvare le richieste di rimborso spese direttamente nell'app Qonto. Questo va a velocizzare l’intero iter, evitando l'elaborazione manuale dei rimborsi e i solleciti ai dipendenti per la raccolta dei documenti giustificativi.
+Le aziende possono così centralizzare tutte le spese dei team in un unico luogo per gestire al meglio i flussi di cassa, razionalizzare i processi operativi e dare maggiore autonomia ai propri dipendenti.
+Iscriviti alla newsletter di AziendaBanca
+Il Gruppo RES lancia RES Prism per la consulenza in IT e Data Management
+BNL BNP Paribas cerca i private banker di domani: nasce il Talent Program 2027
+Iren: Sustainability-Linked Loan per 400 milioni complessivi con tre banche italiane
+La Rivista
+Atlas of Fintech 2027
+L'Atlas of Fintech è l'annuario di
+AziendaBanca
+che raccoglie una serie di Fintech, Insurtech, Regtech, Proptech, Paytech e Wealthtech selezionate dalla redazione di AziendaBanca. La versione digitale in PDF dell'Atlas è
+completamente gratuita fino alle 16 di venerdì 11 dicembre
+Tutti gli altri numeri
+Testata giornalistica registrata al Tribunale di Milano rif. numero 62
+Shop
+Accedi
+Abbonati
+Newsletter
+Podcast
+Immagini stock da
+Depositphotos
+Informazioni
+Abbonamenti
+Pubblicità
+Podcast
+Newsletter
+Chi Siamo
+Eventi
+English
+Pubblichiamo Anche
+topVendors
+Atlas of Fintech
+Atlas of Greentech
+EnergiaMercato
+Todo Magazine
+Seguici
+Notizie
+Insurance
+Banking
+Tecno
+Investire
+XTech e Startup
+Carriere
+Human Factor
+Imprese PMI
+Eventi
+Educazione Finanziaria
+Educazione Digitale
+Legal
+Notizie Flash
+Recensioni
+Blast21 Srl
+Via Aosta 4A
+20155 Milano, Italia
+P.IVA 08085190968
+Privacy Policy
+Termini e condizioni di Acquisto
+Cookie Policy
+Aggiorna le preferenze sui cookie
+Copyright © 2013 - 2026 Tutti i diritti riservati

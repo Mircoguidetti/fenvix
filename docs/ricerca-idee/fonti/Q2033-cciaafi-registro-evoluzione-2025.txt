@@ -1,0 +1,584 @@
+URL: https://www.fi.camcom.gov.it/sites/default/files/contenuto_redazione/eventi/uploads/documents/Il%20registro%20Fgas%20e%20la%20sua%20evoluzione%20normativa_09.10.2025_CCIAA%20FI.pdf
+Scaricata: 2026-12-13 23:04 UTC
+HTTP: 200 application/pdf 
+---
+Il Registro Fgas e la sua evoluzione
+             normativa
+
+
+
+
+                                   09 ottobre 2025
+Contenuti della sessione
+
+
+ 1. Il «Nuovo» Regolamento Fgas
+
+ 2. Cosa cambia per i soggetti obbligati
+
+ 3. Tempi e modalità di attuazione
+
+ 4. Quesiti
+1. Il «Nuovo» Regolamento Fgas
+    Il «Nuovo» Regolamento Fgas
+
+                                          REGOLAMENTO (UE) 2024/573
+                                                 del 7 febbraio 2024
+           sui gas fluorurati a effetto serra, che modifica la direttiva (UE) 2019/1937 e che abroga il
+                                          regolamento (UE) n. 517/2014
+
+                                     Obiettivo: Riduzione e prevenzione delle emissioni di F-gas
+La riduzione e la prevenzione delle emissioni può essere effettuata evitando che gli Fgas siano usati (ossia ridurre la domanda e la
+commercializzazione) e garantendo l'adozione di misure volte a prevenire le emissioni o le perdite quando i gas sono prodotti, usati e
+smaltiti ("contenimento").
+Pertanto, il nuovo Regolamento si pone i seguenti obiettivi specifici:
+➢scoraggiare l'uso di F-gas con elevato GWP
+➢incoraggiare l'uso di sostanze o tecnologie alternative senza compromettere la sicurezza, la funzionalità e l'efficienza energetica
+➢prevenire fughe dalle apparecchiature
+➢corretto trattamento di fine vita degli F-gas
+➢promuovere la crescita sostenibile, stimolare l'innovazione e sviluppare tecnologie verdi migliorando le opportunità di mercato per le
+tecnologie alternative e per i gas con basso GWP
+  Il «Nuovo» Regolamento Fgas
+                                                Ambito di applicazione
+
+    Regolamento (UE) n. 517/2014
+• ai gas fluorurati a effetto serra elencati nell’allegato I (HFC, PFC e SF6), da soli o come miscele contenenti tali sostanze;
+• ai prodotti e alle apparecchiature, e loro parti, che contengono gas fluorurati a effetto serra o il cui funzionamento
+  dipende da tali gas.
+
+
+
+
+     Regolamento (UE) 2024/573
+
+• ai gas fluorurati a effetto serra elencati negli allegati I (HFC, PFC e altri composti perfluorurati e nitrili fluorurati), II
+  (idro(cloro)fluorocarburi insaturi e altre sostanze fluorurate) e III (eteri, chetoni e altri composti fluorurati), da soli o
+  come miscele contenenti tali sostanze;
+• ai prodotti e alle apparecchiature, e loro parti, che contengono gas fluorurati a effetto serra o il cui funzionamento
+  dipende da tali gas.
+        Il «Nuovo» Regolamento Fgas
+                                                         Controllo periodico delle perdite
+
+         Regolamento (UE) n. 517/2014
+                                                                                                        A partire dal 12 marzo 2027
+             Si applica a:
+
+                                                                                                 •   unità di refrigerazione di veicoli leggeri
+                                                                                                     frigoriferi, container intermodali,
+    •    Apparecchiature fisse di refrigerazione
+                                                                                                     compresi i reefer, e vagoni ferroviari
+    •    Apparecchiature fisse di condizionamento d’aria
+                                                                 Regolamento (UE) 2024/573       •   apparecchiature di condizionamento
+    •    Pompe di calore fisse
+                                                                                                     d’aria e pompe di calore di veicoli
+    •    Apparecchiature fisse di protezione antincendio*
+                                                                    Estende l’obbligo anche a:       pesanti, furgoni, macchine mobili non
+    •    Celle frigorifero di autocarri e rimorchi frigorifero
+                                                                                                     stradali utilizzate in agricoltura, nelle
+    •    Commutatori elettrici*
+                                                                                                     miniere e in edilizia, treni,
+    •    Cicli Rankine a fluido organico
+                                                                                                     metropolitane, tram e aeromobili
+
+
+*Salvo particolari condizioni previste nel Regolamento
+   Il «Nuovo» Regolamento Fgas
+                                     Frequenza del Controllo periodico delle perdite
+
+     Regolamento (UE) n. 517/2014                                            Regolamento (UE) 2024/573
+• NON ermeticamente sigillate: 5 tonn. CO2 eq.                 • NON ermeticamente sigillate: 5 tonn. CO2 eq.
+• ermeticamente sigillate: 10 tonn. CO2 eq           Soglia    • ermeticamente sigillate: 10 tonn. CO2 eq o <2kg di Fgas
+                                                                 Allegato II, sezione I
+                                                                       DEROGA: se negli edifici residenziali sono installate apparecchiature
+                                                                       ermeticamente sigillate, esse non sono soggette a controllo delle
+                                                                       perdite se contengono meno di 3 kg di Fgas, a condizione che siano
+                                                                       etichettate come ermeticamente sigillate
+
+
+   • 12 mesi se 5 TCO2eq ≥ Fgas > 50 TCO2eq        Frequenza   • 12 mesi se Fgas < 50 TCO2eq o <10kg di Fgas All. II, sez. I
+   • 6 mesi se 50 TCO2eq ≥ Fgas > 500 TCO2eq                   • 6 mesi se 50 ≥ Fgas > 500 o 10Kg ≥ Fgas All. II, sez. I > 100Kg
+   • 3 mesi se Fgas ≥ 500 TCO2eq                               • 3 mesi se Fgas ≥ 500 TCO2eq o Fgas All. II, sez. I > 100 Kg
+
+   N.B. Se presente un sistema automatico di
+   controllo delle perdite le frequenze                        N.B. Se presente un sistema automatico di
+   diventano 24 mesi, 12 mesi e 6 mesi                         controllo delle perdite le frequenze
+                                                               diventano 24 mesi, 12 mesi e 6 mesi
+  Il «Nuovo» Regolamento Fgas
+                                               Tenuta dei Registri
+
+                           Ampliamento dell’obbligo di tenuta dei Registri (Banca Dati Interventi)
+
+
+
+• Apparecchiature fisse di refrigerazione                     • unità di refrigerazione di veicoli leggeri frigoriferi,
+• Apparecchiature fisse di condizionamento d’aria                container intermodali, compresi i reefer, e vagoni
+• Pompe di calore fisse                                          ferroviari
+• Apparecchiature fisse di protezione antincendio             • apparecchiature di condizionamento d’aria e
+• Celle frigorifero di autocarri e rimorchi frigorifero          pompe di calore di veicoli pesanti, furgoni,
+• Commutatori elettrici                                          macchine mobili non stradali utilizzate in
+• Cicli Rankine a fluido organico                                agricoltura, nelle miniere e in edilizia, treni,
+                                                                 metropolitane, tram e aeromobili
+      Il «Nuovo» Regolamento Fgas
+                                                                   Tenuta dei Registri
+                       Ampliamento di alcuni obblighi di comunicazione delle vendite (Banca Dati Venditori)
+     Vendita di Fgas + Fgas All. II, Sez. I                               Vendita di Apparecchiature contenenti Fgas + Fgas All. II, Sez. I
+ a) i numeri dei certificati delle imprese acquirenti                         a) tipologia di apparecchiatura;
+    o, laddove le imprese non siano soggette ad                               b) numero e data della fattura o dello scontrino di vendita;
+    obbligo di certificazione, i numeri dei certificati                       c) anagrafica dell’acquirente;
+    o degli attestati delle persone fisiche;                                  d) dichiarazione dell’acquirente recante l’impegno che l’installazione
+ b) le quantità e la tipologia di gas vendute.                                   sarà effettuata da un’impresa certificata a norma dell’articolo 10 del
+                                                                                 regolamento (UE) n. 517/2014; in alternativa, se l’acquirente coincide
+                                                                                 con l’impresa certificata, il numero di certificato della stessa e
+     Produzione, immissione sul mercato e                                        l’anagrafica dell’utilizzatore finale. Nei casi in cui il venditore offra
+     fornitura di Fgas per usi esenti (art. 16, § 2)                             all’utilizzatore finale il servizio di installazione dell’apparecchiatura
+a) il nome della sostanza o della miscela contente tale sostanza;
+                                                                                 venduta, la dichiarazione è rilasciata dal venditore.
+b) le quantità prodotte, importate, esportate, rigenerate o distrutte
+   durante l'anno civile in questione;                                        e) imprese certificate che effettueranno l'installazione
+c) le quantità fornite e ricevute durante l'anno civile in questione,
+   per singolo fornitore o destinatario;
+d) i nomi e i dati di contatto dei fornitori o dei destinatari;
+e) le quantità utilizzate durante l'anno civile in questione,
+   specificando l'uso effettivo; e
+f) le quantità stoccate al 1o gennaio e al 31 dicembre dell'anno civile
+   in questione.
+    Il «Nuovo» Regolamento Fgas
+                                                   Certificazione e Formazione
+
+  Oltre ad estendere il campo di applicazione delle
+    certificazioni, è previsto un ampliamento dei           Unità di refrigerazione di:
+programmi di certificazione per includere gli aspetti       - veicoli leggeri frigorifero
+  legati all’uso di sostanze alternative quindi sia la      - container intermodali, compresi i reefer
+ conoscenza delle loro caratteristiche e dei benefici       - vagoni ferroviari
+rispetto all'uso di F-gas sia della loro sicurezza per la
+ manipolazione durante gli interventi (installazione,
+       assistenza, manutenzione, riparazione e              Apparecchiature di condizionamento d’aria e pompe di
+                    smantellamento)                         calore di:
+                                                            - veicoli pesanti
+                                                            - furgoni
+                                                            - macchine mobili non stradali utilizzate in agricoltura,
+N.B. gli attuali certificati dovranno essere                  nelle miniere e nell’edilizia
+adeguati ai nuovi programmi di certificazione               - treni, metropolitane e tram
+entro 3 anni dall’entrata in vigore del                     - aeromobili
+Regolamento quindi entro il 12 marzo 2027
+       Il «Nuovo» Regolamento Fgas
+               Apparecchiature                                                                    Attività                                                Persona fisica      Impresa
+
+Apparecchiature fisse di refrigerazione,            Installazione, Assistenza, Manutenzione, Riparazione o Smantellamento                                Certificazione    Certificazione
+condizionamento d’aria e pompe di calore            Controllo delle perdite di apparecchiature contenenti ≥ 5 tonn CO2 eq di Fgas (≥ 10 tonn CO2 eq di   Certificazione
+Apparecchiature fisse di protezione                 Fgas se ermeticamente sigillate ed etichettate come tali)
+antincendio                                         Recupero di Fgas                                                                                     Certificazione
+                                                    Installazione, Assistenza, Manutenzione, Riparazione o Smantellamento                                Certificazione    Certificazione
+Celle frigorifero di autocarri e rimorchi
+                                                    Controllo delle perdite di apparecchiature contenenti ≥ 5 tonn CO2 eq di Fgas (≥ 10 tonn CO2 eq di   Certificazione
+frigorifero
+                                                    Fgas se ermeticamente sigillate ed etichettate come tali)
+                                                    Recupero di Fgas                                                                                     Certificazione
+
+Celle frigorifero di veicoli leggeri refrigerati,   Installazione, Assistenza, Manutenzione, Riparazione o Smantellamento                                Certificazione    Certificazione
+container intermodali, compresi i reefer,           Controllo delle perdite di apparecchiature contenenti ≥ 5 tonn CO2 eq di Fgas (≥ 10 tonn CO2 eq di   Certificazione
+vagoni ferroviari                                   Fgas se ermeticamente sigillate ed etichettate come tali)
+                                                    Recupero di Fgas                                                                                     Attestazione
+                                                    Installazione, Assistenza, Manutenzione, Riparazione o Smantellamento                                Certificazione
+Commutatori elettrici
+                                                    Recupero di Fgas
+Solventi a base di Fgas                             Recupero di Fgas                                                                                     Certificazione
+                                                    Assistenza, Manutenzione, Riparazione o Smantellamento                                               Attestazione
+Impianti di condizionamento d’aria dei
+                                                    Controllo delle perdite
+veicoli a motore (MAC)
+                                                    Recupero di Fgas
+Apparecchiature mobili condizionamento        Assistenza, Manutenzione, Riparazione o Smantellamento                                                     Attestazione
+d’aria e pompe di calore veicoli pesanti,     Controllo delle perdite
+furgoni, macchine mobili non stradali, treni, Recupero di Fgas
+metropolitane, tram
+Apparecchiature a ciclo Rankine a fluido            Installazione, Assistenza, Manutenzione, Riparazione, Smantellamento, Controllo dei sistemi di       Certificazione    Certificazione
+organico contenti Fgas                              rilevamento delle perdite
+  Il «Nuovo» Regolamento Fgas
+Regolamento di esecuzione (UE) 2024/2215
+    Il «Nuovo» Regolamento Fgas
+Regolamento di esecuzione (UE) 2024/2215
+a) Fisse di refrigerazione,
+b) Apparecchiature di condizionamento d’aria e
+   pompe di calore,                                    Si applica alle persone fisiche che svolgono le seguenti attività:
+c) Cicli Rankine a fluido organico,                    a) verifica delle perdite delle apparecchiature di cui all’Articolo 1 che contengono
+d) Celle frigorifero di autocarri e rimorchi               Fgas elencati nell’Allegato I e nella Sezione 1 dell’Allegato II del Regolamento
+   frigorifero,                                            2024/573;
+e) Celle frigorifero di veicoli leggeri refrigerati,   b) Installazione delle apparecchiature di cui all’Articolo 1 che contengono Fgas
+   container intermodali, vagoni ferroviari.               elencati nell’Allegato I e nella Sezione 1 dell’Allegato II del Regolamento
+                                                           2024/573 e le sostanze alternative ammoniaca (NH3), anidride carbonica (CO2)
+                                                           o idrocarburi;
+                                                       c) Riparazione, assistenza e manutezione, e smantellamento delle
+  Si applica anche alle persone giuridiche che             apparecchiature di cui all’Articolo 1 che contengono Fgas elencati nell’Allegato I
+  svolgono per terzi l’installazione, riparazione,         e nella Sezione 1 dell’Allegato II del Regolamento 2024/573 e le sostanze
+  manutenzione, assistenza e smantellamento delle          alternative ammoniaca (NH3), anidride carbonica (CO2) o idrocarburi;
+  apparecchiature di cui all’Articolo 1 che            d) recupero di Fgas dalle apparecchiature fisse di refrigerazione,
+  contengono Fgas elencati nell’Allegato I e nella         condizionamento d’aria e pompe di calore, dai cicli Rankine a fluido organico e
+  Sezione 1 dell’Allegato II del Regolamento               dalle celle frigorifero di autocarri e rimorchi frigorifero.
+  2024/573 e le sostanze alternative ammoniaca
+  (NH3), anidride carbonica (CO2) o idrocarburi.
+  Il «Nuovo» Regolamento Fgas
+Regolamento di esecuzione (UE) 2024/2215
+                                                          Persone fisiche
+
+                                               Certificati separati per tipologia o
+                                               combinazioni di tipologie
+
+
+                                           A
+                                                Tutte le attività per Fgas + HC
+                                           B
+                                                Tutte le attività per CO2
+                                           C
+                                                Tutte le attività per NH3
+                                           D    Solo recupero per apparecchiature
+                                                con Fgas < 1kg
+                                           E    Solo controllo perdite senza
+                                                intervenire sui circuiti refrigeranti
+                                                che contengono Fgas + All. II, sez. I
+Il «Nuovo» Regolamento Fgas
+                                     Certificati esistenti
+
+                              Resteranno validi alle seguenti condizioni
+
+
+
+                              Categorie I e II del Regolamento
+                              2015/2067 solo se aggiornati con le
+                              conoscenze richieste per il Certificato «A»
+
+
+                              Categoria III del Regolamento 2015/2067
+                              solo se aggiornati con le conoscenze
+                              richieste per il Certificato «D»
+
+                              Categoria IV del Regolamento 2015/2067
+                              solo se aggiornati con le conoscenze
+                              richieste per il Certificato «E»
+  Il «Nuovo» Regolamento Fgas
+Regolamento di esecuzione (UE) 2025/1893
+  Il «Nuovo» Regolamento Fgas
+Regolamento di esecuzione (UE) 2025/1893
+Si applica alle persone fisiche che svolgono le seguenti attività:
+
+a) Manutenzione, assistenza o riparazione di apparecchiature di condizionamento d'aria di veicoli a motore che rientrano nell'ambito di
+   applicazione della direttiva 2006/40/CE e di apparecchiature di condizionamento d'aria e pompe di calore di veicoli pesanti, furgoni,
+   macchine mobili non stradali utilizzate in agricoltura, miniere e operazioni di costruzione, treni, metropolitane e tram contenenti gas
+   fluorurati a effetto serra o sostanze alternative idrocarburi o biossido di carbonio (CO2);
+
+b) controlli delle perdite delle apparecchiature di condizionamento d'aria e delle pompe di calore di veicoli pesanti, furgoni, macchine
+   mobili non stradali utilizzate in agricoltura, miniere e operazioni di costruzione, treni, metropolitane, tram contenenti gas fluorurati a
+   effetto serra elencati nell'allegato I e nell'allegato II, sezione I, del regolamento (UE) 2024/573;
+
+c) recupero dei gas fluorurati a effetto serra dai circuiti di raffreddamento delle unità di refrigerazione dei veicoli leggeri refrigerati, dei
+   container intermodali, compresi i veicoli frigoriferi, e dei vagoni ferroviari e dai circuiti di raffreddamento delle apparecchiature di
+   condizionamento d'aria e delle pompe di calore dei veicoli pesanti, dei furgoni, delle macchine mobili non stradali utilizzate in
+   agricoltura, nelle miniere e nelle operazioni di costruzione, nei treni, nelle metropolitane e nei tram e dalle apparecchiature di
+   condizionamento dell'aria nei veicoli a motore che rientrano nell'ambito di applicazione della direttiva direttiva 2006/40/CE;
+
+d) recupero dei gas fluorurati a effetto serra elencati nell'allegato I e nell'allegato II, sezione I, del regolamento (UE) 2024/573 dalle
+   apparecchiature di condizionamento d'aria dei veicoli stradali, non contemplati alla lettera c), che non rientrano nell'ambito di
+   applicazione della direttiva 2006/40/CE.
+  Il «Nuovo» Regolamento Fgas
+Regolamento di esecuzione (UE) 2025/1893
+  Il «Nuovo» Regolamento Fgas
+Regolamento di esecuzione (UE) 2025/1893
+
+     Attestati esistenti
+     Resteranno validi alle seguenti condizioni
+   Il «Nuovo» Regolamento Fgas
+                                                              Articolo 9
+                                             Regimi di responsabilità estesa del produttore
+Fatti salvi i vigenti regimi di responsabilità estesa del produttore, gli Stati membri provvedono affinché, entro il 31 dicembre 2027, gli
+obblighi di finanziamento per i rifiuti di apparecchiature elettriche ed elettroniche di cui agli articoli 12 e 13 della direttiva
+2012/19/UE includano il finanziamento del recupero, e del riciclaggio, della rigenerazione o della distruzione dei gas fluorurati a
+effetto serra elencati negli allegati I e II del presente regolamento provenienti da prodotti e apparecchiature contenenti tali gas, che
+sono apparecchiature elettriche ed elettroniche ai sensi della direttiva 2012/19/UE e che sono stati immessi sul mercato a decorrere
+dal 11 marzo 2024.
+
+D.lgs. 152/2006, Art. 183, comma 1:
+                                                                                       Attività coinvolte
+lettera g-bis)
+"regime di responsabilità estesa del produttore": le
+misure volte ad assicurare che ai produttori di prodotti
+spetti la responsabilità finanziaria o la responsabilità
+finanziaria e organizzativa della gestione della fase del
+ciclo di vita in cui il prodotto diventa un rifiuto.
+                                                                           Smantellamento e Recupero di Fgas
+lettera g)
+"produttore del prodotto": qualsiasi persona fisica o
+giuridica che professionalmente sviluppi, fabbrichi,
+trasformi, tratti, venda o importi prodotti.
+ Il «Nuovo» Regolamento Fgas
+«smantellamento» è definito dal Regolamento (UE) n. 517/2014 come «la chiusura finale e
+l’interruzione dell’uso o del funzionamento di un prodotto o di una parte di apparecchiatura
+contenente gas fluorurati a effetto serra».
+
+«smantellamento» è definito dal Regolamento (UE) 2024/573 come «l’interruzione permanente del
+funzionamento o dell’uso di un prodotto o di un’apparecchiatura che contiene gas fluorurati a effetto
+serra, compresa la chiusura definitiva di un impianto».
+
+
+
+          Il Regolamento prevede che qualora l’apparecchiatura sia stata
+            smantellata devono essere registrate le misure adottate per
+            recuperare e smaltire i gas fluorurati a effetto serra in essa
+                                     contenuti.
+Il Nuovo Regolamento Fgas
+                                           Controllo dell’uso
+
+ ➢ dal 1° gennaio 2025: l'assistenza o la manutenzione delle apparecchiature fisse di refrigerazione con F-
+   gas con GWP pari o superiore a 2500. Per tali apparecchiature, fino al 1° gennaio 2030, sarà comunque
+   possibile utilizzare F-gas con GWP pari o superiore a 2500 solo se tali F-gas sono etichettati come riciclati
+   o rigenerati;
+ ➢ dal 1° gennaio 2026: l'assistenza o la manutenzione delle apparecchiature di condizionamento d'aria e
+   delle pompe di calore con F-gas con GWP pari o superiore a 2500. Per tali apparecchiature, fino al 1°
+   gennaio 2032, sarà comunque possibile utilizzare Fgas con GWP pari o superiore a 2500 solo se tali F-gas
+   sono etichettati come riciclati o rigenerati;
+ ➢ dal 1° gennaio 2032: l'assistenza o la manutenzione delle apparecchiature fisse di refrigerazione, esclusi i
+   chillers, con F-gas con GWP pari o superiore a 750. Per tali apparecchiature sarà comunque possibile
+   utilizzare F-gas con GWP pari o superiore a 750 solo se tali F-gas sono etichettati come riciclati o
+   rigenerati.
+    Il «Nuovo» Regolamento Fgas
+                           Riduzione della quantità di HFC immessa sul mercato e
+                                            scambi commerciali
+• solo i produttori e gli importatori che hanno maturato esperienza in attività commerciali di prodotti chimici o nella manutenzione di
+  apparecchiature di refrigerazione, condizionamento d'aria, protezione antincendio o pompe di calore per almeno tre anni consecutivi
+  prima del periodo di assegnazione delle quote, possono presentare la dichiarazione di cui all'articolo 17, paragrafo 3, del nuovo
+  Regolamento (UE) o ricevere un'assegnazione di quote su tale base. La Commissione chiederà ai produttori e agli importatori di
+  presentare prove in tal senso quando ritenuto necessario;
+• ai fini della presentazione di una dichiarazione di quota ai sensi dell'articolo 17, paragrafo 3, e del ricevimento di un'assegnazione di
+  quota ai sensi dell'articolo 17, paragrafo 4, nonché ai fini della determinazione dei valori di riferimento ai sensi dell'articolo 17, paragrafo
+  1, tutte le imprese che condividono lo stesso titolare effettivo sono considerate come un'unica impresa. Solo questa singola impresa, che
+  è quella registrata per prima nel Portale F-gas, a meno che non sia indicato diversamente dal titolare effettivo, ha diritto a un valore di
+  riferimento ai sensi dell'articolo 17, paragrafo 1, e a un'assegnazione di quote ai sensi dell'articolo 17, paragrafo 4;
+• la dichiarazione per il fabbisogno di quote aggiuntive può essere presentata solo in una determinata finestra temporale esclusivamente
+  tramite il portale europeo F-gas ogni 3 anni per i 3 anni successivi;
+• le quote assegnate nel 2025 per l'anno 2026 saranno soggette a un prezzo di 3 euro per ciascuna tonnellata di CO2 equivalente
+  assegnata;
+• i nuovi entranti (importatori e produttori che ad oggi non hanno un valore di riferimento), non potranno più trasferire o autorizzare la
+  loro quota ad altri soggetti;
+  Il «Nuovo» Regolamento Fgas
+                         Riduzione della quantità di HFC immessa sul mercato e
+                                          scambi commerciali
+• ai fini della registrazione sul Portale europeo F-Gas, i produttori e gli importatori devono indicare l'indirizzo fisico in cui l'impresa è
+  situata e in cui svolge la propria attività. Solo una singola impresa può essere registrata con lo stesso indirizzo fisico;
+• Messa a disposizione, per un determinato anno, tramite il Portale europeo F-Gas, dell’elenco dei detentori di quote e dell’elenco delle
+  imprese soggette agli obblighi di comunicazione
+• la rendicontazione nel 2024 per l'anno di attività 2023 è soggetta al Regolamento n. 517/2014 escluso il nuovo obbligo di presentare
+  entro il 31 marzo 2024 una relazione "NULLA" da parte delle aziende con quote ma che non hanno immesso idrofluorocarburi sul
+  mercato (art. 26 (1));
+• le disposizioni in materia di etichettatura e informazioni sui prodotti e sulle apparecchiature (art. 12) e di assegnazione delle quote
+  (art. 17, par. 5) si applicheranno a decorrere dal 1° gennaio 2025;
+• dal 12 marzo 2025 è vietata l’esportazione di schiume, aerosol tecnici, apparecchiature fisse di refrigerazione e condizionamento d’aria
+  e pompe di calore di cui all’allegato IV, che contengono Fgas con GWP pari o superiore a 1000 o il cui funzionamento dipende da tali
+  gas;
+• l’articolo 20, paragrafi 2 e 3, e l’articolo 23, paragrafo 5 (inerenti all’interconnessione del portale F-Gas con l’ambiente dello sportello
+  unico dell’UE per le dogane), si applicano a decorrere dal 3 marzo 2025 per l’immissione in libera pratica di cui all’articolo 201 del
+  regolamento (UE) n. 952/2013 nonché per tutti gli altri regimi di importazione e per l’esportazione.
+2. Cosa cambia per i soggetti
+          obbligati
+Cosa Cambia per i soggetti obbligati
+
+
+
+
+                                                 • Ampliamento delle apparecchiature soggette a
+• Estensione degli obblighi di iscrizione al       comunicazione di interventi
+  Registro Fgas a nuovi soggetti                 • Ampliamento dei gas e delle apparecchiature
+• Adeguamento delle attuali certificazioni dei     soggetti alle comunicazione di vendita
+  soggetti già presenti nel Registro Fgas        • Introduzione della comunicazione di produzione,
+                                                   immissione sul mercato e fornitura di Fgas per usi
+                                                   esenti
+Cosa Cambia per i soggetti obbligati
+I nuovi certificati e attestati verranno rilasciati alle persone fisiche e alle imprese che svolgono interventi sulle
+  diverse apparecchiature coinvolte che contengono F-gas ma anche le sostanze alternative agli F-gas, inclusi i
+                                                 refrigeranti naturali.
+
+
+
+                                           Obblighi di attestazione
+
+ Introduzione dell’obbligo di attestato alle persone fisiche che svolgono le attività di assistenza, riparazione e
+ manutenzione dei sistemi di condizionamento d’aria dei veicoli a motore della Direttiva 2006/40/CE oltre che
+ per il recupero di F-gas da tali apparecchiature.
+
+
+
+ Nuovo obbligo di attestato delle persone fisiche che svolgono le attività di assistenza, riparazione e
+ manutenzione, controllo delle perdite e recupero di F-gas dai circuiti frigoriferi dei sistemi di
+ condizionamento d'aria e pompe di calore di veicoli pesanti, furgoni, macchine mobili non stradali utilizzate
+ in agricoltura, nelle miniere e nell’edilizia, treni, metropolitane, tram.
+    Cosa Cambia per i soggetti obbligati
+                                                         Obblighi di certificazione
+
+            ATTIVITA’                                          APPARECCHIATURA                                    CERTIFICATO
+
+
+            installazione                           •   Apparecchiature fisse di refrigerazione
+                                                                                                                  Persone fisiche
+ manutenzione o assistenza                          •   Apparecchiature fisse di condizionamento d’aria
+            riparazione                             •   Pompe di calore fisse
+
+         smantellamento                             •   Apparecchiature fisse di protezione antincendio
+                                                                                                                     Imprese
+                                                    •   Celle frigorifero di autocarri e rimorchi frigorifero
+                                                    •   Commutatori elettrici*
+                                                    •   Cicli Rankine a fluido organico
+                                                    •   unità di refrigerazione di veicoli leggeri frigoriferi,
+                                                        container intermodali, compresi i reefer, e vagoni
+                                                        ferroviari
+
+*Obbligo di certificato solo della persona fisica
+Cosa Cambia per i soggetti obbligati
+                               Obblighi di certificazione
+
+    ATTIVITA’                        APPARECCHIATURA                                    CERTIFICATO
+
+
+                          •   Apparecchiature fisse di refrigerazione
+                          •   Apparecchiature fisse di condizionamento d’aria
+Controlli delle perdite
+                          •   Pompe di calore fisse                                     Persone fisiche
+                          •   Apparecchiature fisse di protezione antincendio
+                          •   Celle frigorifero di autocarri e rimorchi frigorifero
+                          •   Cicli Rankine a fluido organico
+                          •   unità di refrigerazione di veicoli leggeri frigoriferi,
+                              container intermodali, compresi i reefer, e vagoni
+                              ferroviari
+Cosa Cambia per i soggetti obbligati
+                               Obblighi di certificazione
+
+   ATTIVITA’                         APPARECCHIATURA                                       CERTIFICATO
+
+
+                       •   Apparecchiature fisse di refrigerazione
+                       •   Apparecchiature fisse di condizionamento d’aria
+    Recupero
+                       •   Pompe di calore fisse                                           Persone fisiche
+                       •   Apparecchiature fisse di protezione antincendio
+                       •   Celle frigorifero di autocarri e rimorchi frigorifero
+                       •   Commutatori elettrici
+                       •   Cicli Rankine a fluido organico
+                       •   unità di refrigerazione di veicoli leggeri frigoriferi,
+                           container intermodali, compresi i reefer, e vagoni ferroviari
+                       •   Apparecchiature contenenti solventi
+3. Tempi e modalità di attuazione
+  Tempi e modalità di attuazione
+                                                                     11 marzo 2024
+                                                                                                              Art. 288 del TFUE
+
+                                                                                                «Il regolamento ha portata generale.
+                                                                                                   Esso è obbligatorio in tutti i suoi
+                                                                                                 elementi e direttamente applicabile
+                                                                                                    in ciascuno degli Stati membri»
+
+
+
+I regolamenti spesso devono essere integrati con misure di esecuzione, che possono essere adottate sia dalla stessa
+     istituzione che ha emanato il regolamento, sia da un’altra istituzione dell’Unione (la Commissione), sia dalle
+                                                  autorità nazionali.
+
+
+  • D.P.R. (attuazione di specifici adempimenti)                                       • Atti di esecuzione (es. requisiti minimi di
+  • D.LGS. (disciplina sanzionatoria)                                                    certificazione…)
+                                                                                       • Atti delegati (es. modifiche assegnazioni
+Il DPR 146/2018 e il D.lgs. 163/2019 restano validi fino a modificazioni o
+abrogazioni!
+                                                                                         quote…)
+                                                                                     All implementing acts remain valid until repealed and replaced!
+    Tempi e modalità di attuazione
+Atti di esecuzione adottati nel 2024
+
+➢ laying down rules for the application of Regulation (EU) 2024/573 of the European Parliament and of the Council as regards the format of
+   the labels for certain products and equipment containing fluorinated greenhouse gases and repealing Commission Implementing
+   Regulation (EU) 2015/2068
+→ Regolamento di esecuzione (UE) 2024/2174
+
+➢ determining the format for submitting the reports of data referred to in Article 26 of Regulation (EU) 2024/573 on fluorinated greenhouse
+   gases of the European Parliament and of the Council and repealing Commission Implementing Regulation (EU) No 1191/2014
+→ Regolamento di esecuzione (UE) 2024/2195
+
+➢ establishing, pursuant to Regulation (EU) 2024/573 of the European Parliament and of the Council, minimum requirements for the
+   issuance of certificates to natural and legal persons and the conditions for the mutual recognition of such certificates, as regards
+   stationary refrigeration, air conditioning and heat pump equipment, organic Rankine cycles and refrigeration units of refrigerated trucks,
+   refrigerated trailers, refrigerated light-duty vehicles, intermodal containers and train wagons containing fluorinated greenhouse gases or
+   their alternatives, and repealing Commission Implementing Regulation (EU) 2015/2067
+→ Regolamento di esecuzione (UE) 2024/2215
+
+➢ laying down rules for the application of Regulation (EU) 2024/573 of the European Parliament and of the Council as regards the
+   registration in the F-gas Portal and repealing Commission Implementing Regulation (EU) 2019/661
+→ Regolamento di esecuzione (UE) 2024/2473
+    Tempi e modalità di attuazione
+Atti di esecuzione adottati nel 2025
+
+➢ establishing, pursuant to Regulation (EU) 2024/573 of the European Parliament and of the Council, minimum requirements for certificates
+   of natural and legal persons and the conditions for the mutual recognition of such certificates as regards stationary fire protection
+   equipment containing certain fluorinated greenhouse gases or relevant alternatives and repealing Commission Regulation (EC) No
+   304/2008
+→ Regolamento di esecuzione (UE) 2025/2174
+
+➢ establishing, pursuant to Regulation (EU) 2024/573 of the European Parliament and of the Council, minimum requirements for certificates
+   of natural persons and the conditions for the mutual recognition of such certificates, as regards the installation, maintenance or servicing,
+   repair or decommissioning of stationary electrical switchgear containing fluorinated greenhouse gases and recovery of fluorinated
+   greenhouse gases from stationary electrical switchgear and repealing Commission Implementing Regulation (EU) 2015/2066
+→ Regolamento di esecuzione (UE) 2025/2174
+
+➢ establishing, pursuant to Regulation (EU) 2024/573 of the European Parliament and of the Council minimum requirements for certificates
+   of natural persons and the conditions for the mutual recognition of such certificates as regards the recovery of fluorinated greenhouse
+   gas-based solvents from equipment and repealing Commission Regulation (EC) No 306/2008
+→ Regolamento di esecuzione (UE) 2025/2174
+
+➢ establishing, pursuant to Regulation (EU) 2024/573 of the European Parliament and of the Council, minimum requirements for training
+   attestations of natural persons and the conditions for the mutual recognition of such training attestations as regards certain mobile
+   equipment containing fluorinated greenhouse gases or their alternatives and repealing Commission Regulation (EC) No 307/2008
+→ Regolamento di esecuzione (UE) 2025/1893
+Tempi e modalità di attuazione
+                                 https://climate.ec.europa.eu/eu-action/fluorinated-greenhouse-
+                                 gases/documentation/documentation-f-gas-legislation_en
+  Tempi e modalità di attuazione
+
+Il nuovo D.P.R. dovrà prevedere:                               Il nuovo d.lgs. individuerà le sanzioni per la
+❖adeguamento del sistema di certificazione istituito con
+                                                               violazione degli obblighi in materia di:
+ il DPR n. 146/2018
+                                                               ▪ prevenzione delle emissioni di gas fluorurati a effetto serra;
+❖implementazione del Registro telematico nazionale             ▪ installazione e controllo del sistema di rilevamento delle perdite;
+ delle persone e delle imprese certificate (istituito con il   ▪ tenuta dei registri e Banca Dati;
+ DPR n. 43/2012)                                               ▪ certificazioni e Registro Fgas;
+❖Implementazione della Banca Dati per la raccolta e la         ▪ restrizioni all’immissione in commercio e alla vendita;
+ conservazione delle informazioni relative alle vendite di     ▪ etichettatura;
+ gas fluorurati a effetto serra e delle apparecchiature        ▪ controllo dell’uso;
+ che contengono tali gas, nonché alle attività di              ▪ riduzione della quantità di idrofluorocarburi immessa in
+ installazione, manutenzione, riparazione e                      commercio, di assegnazione delle quote, di trasferimento delle
+ smantellamento di dette apparecchiature, istituita con          quote e di autorizzazioni all’utilizzo delle quote;
+ il DPR n. 146/2018                                            ▪ precarica apparecchiature;
+                                                               ▪ Portale F-Gas per la gestione elettronica del sistema di quote, per
+❖Regime di responsabilità estesa del produttore,                 le licenze di importazione e esportazione e per gli obblighi europei
+ all’interno degli obblighi di finanziamento RAEE                di comunicazione;
+❖etichettatura delle apparecchiature        In progress….      ▪ controlli del commercio;                  Entro il 1° gennaio 2026
+                                                               ▪ comunicazione e raccolta dati.
+   Tempi e modalità di attuazione
+
+Entro il 12 marzo 2026 la Commissione Europea deve definire tutti gli atti di esecuzione in materia di certificazione
+Entro un anno dall’atto di esecuzione, quindi al massimo entro il 12 marzo 2027, gli SM devono adeguare il sistema di
+certificazione e notificarlo alla CE.
+
+Dal 12 marzo 2027 entra in vigore dell’obbligo di Controlli delle perdite e recupero sulle seguenti apparecchiature
+mobili:
+• unità di refrigerazione di veicoli leggeri frigoriferi, container intermodali, compresi i reefer, e vagoni ferroviari
+• apparecchiature di condizionamento d’aria e pompe di calore di veicoli pesanti, furgoni, macchine mobili non
+   stradali utilizzate in agricoltura, nelle miniere e in edilizia, treni, metropolitane, tram e aeromobili
+
+Entro il 12 marzo 2027, tutte le persone certificate ai sensi del Regolamento n. 517/2014 sono tenute a partecipare
+ad un corso di aggiornamento o a completare un processo di valutazione almeno ogni 7 anni e per la prima volta
+entro il 12 marzo 2029.
+
+         Le modalità con cui adempiere a tali obblighi dovranno essere disciplinati con un nuovo DPR o con la
+                                            modifica del DPR 146/2018 !!!
+4. Quesiti
+Grazie per l’attenzione!
+
+          CONTATTI:
+      assistenza@fgas.it
+

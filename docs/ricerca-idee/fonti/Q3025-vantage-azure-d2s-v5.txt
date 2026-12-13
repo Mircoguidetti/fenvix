@@ -1,0 +1,478 @@
+URL: https://instances.vantage.sh/azure/vm/d2s-v5
+Scaricata: 2026-12-13 23:01 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+D2s v5 pricing and specs - Vantage
+Instances
+Presented by Vantage
+AWS
+EC2
+RDS
+ElastiCache
+Redshift
+OpenSearch
+Azure
+GCP
+Get Notified
+MCP
+Star
+Azure
+VM
+D2s v5
+D2s v5
+The D2s v5 is in the Dsv5 series with 2 vCPUs and 8 GiB of memory starting at $0.096 per hour on-demand or $0.020266 per hour with spot instances.
+Pricing
+$0.096
+On Demand
+$0.020
+Spot
+N/A
+1-Year Reserved
+N/A
+3-Year Reserved
+Australia Central
+Australia Central 2
+Australia East
+Australia Southeast
+Austria East
+Belgium Central
+Brazil South
+Brazil Southeast
+Canada Central
+Canada East
+Central India
+Central US
+Chile Central
+Denmark East
+East Asia
+East US
+East US 2
+East US 3
+France Central
+France South
+Germany North
+Germany West Central
+India South Central
+Indonesia Central
+Israel Central
+Italy North
+Japan East
+Japan West
+Korea Central
+Korea South
+Malaysia West
+Mexico Central
+New Zealand North
+North Central US
+North Europe
+Norway East
+Norway West
+Poland Central
+Qatar Central
+South Africa North
+South Africa West
+South Central US
+South India
+Southeast Asia
+Spain Central
+Sweden Central
+Sweden South
+Switzerland North
+Switzerland West
+Taiwan North
+UAE Central
+UAE North
+UK South
+UK West
+US Gov Arizona
+US Gov Texas
+US Gov Virginia
+West Central US
+West Europe
+West India
+West US
+West US 2
+West US 3
+Linux
+Windows
+Per Second
+Per Minute
+Hourly
+Daily
+Weekly
+Monthly
+Annually
+Reservation
+Reservation (Hybrid Benefit)
+Savings Plan
+Savings Plan (Hybrid Benefit)
+United States Dollar ($)
+Family Sizes
+Size
+vCPUs
+Memory (GiB)
+d2s
+2
+7
+d2s-v3
+2
+8
+d2s-v4
+2
+8
+d2s-v5
+2
+8
+d2s-v6
+2
+8
+d2s-v7
+2
+8
+Compare
+d2s-v5
+to other instances
+Instance Variants
+Variant
+d1
+d11
+d11s
+d12
+d128ads
+d128alds
+d128als
+d128as
+d128ds
+d128lds
+d128ls
+d128nds
+d128nlds
+d128nls
+d128ns
+d128pds
+d128plds
+d128pls
+d128ps
+d128s
+d12s
+d13
+d13s
+d14
+d14s
+d15
+d15i
+d16
+d160ads
+d160alds
+d160als
+d160as
+d16a
+d16ads
+d16alds
+d16als
+d16as
+d16d
+d16ds
+d16lds
+d16ls
+d16nds
+d16nlds
+d16nls
+d16ns
+d16pds
+d16plds
+d16pls
+d16ps
+d16s
+d192ds
+d192lds
+d192ls
+d192s
+d1pds
+d1plds
+d1pls
+d1ps
+d1s
+d2
+d248ds
+d248lds
+d248ls
+d248s
+d2a
+d2ads
+d2alds
+d2als
+d2as
+d2d
+d2ds
+d2lds
+d2ls
+d2nds
+d2nlds
+d2nls
+d2ns
+d2pds
+d2plds
+d2pls
+d2ps
+d2s
+d3
+d32
+d32a
+d32ads
+d32alds
+d32als
+d32as
+d32d
+d32ds
+d32lds
+d32ls
+d32nds
+d32nlds
+d32nls
+d32ns
+d32pds
+d32plds
+d32pls
+d32ps
+d32s
+d372ds
+d372ids
+d372is
+d372s
+d3s
+d4
+d48
+d48a
+d48ads
+d48alds
+d48als
+d48as
+d48d
+d48ds
+d48lds
+d48ls
+d48nds
+d48nlds
+d48nls
+d48ns
+d48pds
+d48plds
+d48pls
+d48ps
+d48s
+d4a
+d4ads
+d4alds
+d4als
+d4as
+d4d
+d4ds
+d4lds
+d4ls
+d4nds
+d4nlds
+d4nls
+d4ns
+d4pds
+d4plds
+d4pls
+d4ps
+d4s
+d5
+d64
+d64a
+d64ads
+d64alds
+d64als
+d64as
+d64d
+d64ds
+d64lds
+d64ls
+d64nds
+d64nlds
+d64nls
+d64ns
+d64pds
+d64plds
+d64pls
+d64ps
+d64s
+d8
+d8a
+d8ads
+d8alds
+d8als
+d8as
+d8d
+d8ds
+d8lds
+d8ls
+d8nds
+d8nlds
+d8nls
+d8ns
+d8pds
+d8plds
+d8pls
+d8ps
+d8s
+d96
+d96a
+d96ads
+d96alds
+d96als
+d96as
+d96d
+d96ds
+d96lds
+d96ls
+d96nds
+d96nlds
+d96nls
+d96ns
+d96pds
+d96plds
+d96pls
+d96ps
+d96s
+dc128eds
+dc128es
+dc16ads
+dc16as
+dc16ds
+dc16eds
+dc16es
+dc16s
+dc1ds
+dc1s
+dc24ds
+dc24s
+dc2ads
+dc2as
+dc2ds
+dc2eds
+dc2es
+dc2s
+dc32ads
+dc32as
+dc32ds
+dc32eds
+dc32es
+dc32s
+dc48ads
+dc48as
+dc48ds
+dc48eds
+dc48es
+dc48s
+dc4ads
+dc4as
+dc4ds
+dc4eds
+dc4es
+dc4s
+dc64ads
+dc64as
+dc64eds
+dc64es
+dc8ads
+dc8as
+dc8ds
+dc8eds
+dc8es
+dc8s
+dc96ads
+dc96as
+dc96eds
+dc96es
+ds1
+ds11
+ds12
+ds13
+ds14
+ds15
+ds15i
+ds2
+ds3
+ds4
+ds5
+Instance Details
+Compute
+Value
+vCPUs
+2
+Memory (GiB)
+8
+Memory per vCPU (GiB)
+4
+CPU Architecture
+x64
+GPU
+0
+Capacity Support
+true
+VM Generations Supported
+V1,V2
+Low Priority
+true
+vCPUs per Physical Core
+2
+VM Deployment Method
+IaaS
+Networking
+Value
+Accelerated Networking
+true
+Storage
+Value
+Local Temp Storage (GiB)
+0
+Cached Disk Size with Host Caching (GiB)
+0
+Cached/Temp Storage Throughput (IOPS)
+9000
+Cached/Temp Storage Read/Write Throughput (MBps)
+125
+Uncached Disk Throughput (IOPS)
+3750
+Uncached Disk Read/Write Throughput (MBps)
+85
+Premium I/O
+true
+Ultra Disks Supported
+false
+Encryption
+true
+Memory Maintenance
+true
+Azure
+Value
+Instance Type
+d2s-v5
+Instance Name
+D2s v5
+Name
+D2s v5
+Family
+d2s
+Confidential
+false
+RDMA
+false
+How to Save on Azure Virtual Machines
+Data shows Azure Virtual Machine users are not fully leveraging available cost optimization strategies. This guide goes over high-level strategies to save on VM costs.
+Azure Cost Recommendations
+Vantage launches support for additional Azure cost recommendations for services like Blob Storage Reserved Instances and Virtual Machine Rightsizing.
+Vantage Integrates with Microsoft Teams
+Receive daily, weekly, or monthly reports of cloud costs directly to your organization’s Microsoft Teams public or private channels.
+Updated
+12/13/2026, 4:33:38 PM
+EC2Instances.info - Easy Amazon
+EC2
+Instance Comparison
+Docs
+By
+Vantage
+Get API Key

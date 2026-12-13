@@ -1,0 +1,183 @@
+URL: https://www.solusvm.com/pricing/
+Scaricata: 2026-12-13 23:00 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+SolusVM Pricing - Simple, Scalable VPS Management Plans
+Solus
+Product
+THE SOLUS PRODUCT FAMILY
+One brand.
+Two possibilities.
+Explore two solutions for building your hosting business: VPS management and private AI hosting.
+Two distinct products.
+One Solus family.
+VPS MANAGEMENT
+Solutions
+Scale VPS. Launch Faster. Earn More.
+Features
+Manage VPS. Simplify Operations.
+NEW
+PRIVATE AI HOSTING
+Explore Solus
+LM
+Discover smarter AI-powered VPS hosting.
+Use Cases
+AI VPS Hosting
+AI-ready VPS made simple.
+Gaming VPS Hosting
+Provision fast. Reach more. Stay secure.
+Trading VPS Hosting
+Sell trading VPS at a premium.
+OpenClaw Hosting
+Simplify. Standardize. Monetize.
+Start a Free Trial
+No risk. No credit card required.
+Resources
+Get Support
+Need help? Our team is here for you.
+Blog
+Insights, tips, and the latest updates.
+Roadmap
+See what’s next for our platform.
+Documentation
+Everything you need to set up and succeed.
+Knowledge Base
+Find quick answers and how-tos.
+Pricing
+Support
+Start Free Trial
+Login
+Start Free Trial
+Simple, Transparent VPS Control Panel Pricing
+Enterprise VPS management from $2.50/month. Built for hosting providers and cloud businesses.
+Choose Your SolusVM Plan
+Monthly
+Annual (Save up to 29%)
+Step 1: Select a Plan
+Management Node
+$
+21.25
+/year
+save up to 29%
+The central control plane that provides the UI, API endpoints, and orchestration logic. It manages a cluster of Compute Resources and lifecycle operations, but does not run virtual machines itself.
+Run a Management Node without any virtualization
+Instant Activation
+24x7 support
+Select this plan
+Management Node with Virtualization
+$
+102.00
+/year
+save up to 15%
+A deployment mode where the management node handles orchestration and also runs virtual machines on the same server. It acts as both control panel and compute resource, ideal for smaller, lab, or cost-efficient setups.
+Run a Management Node that can host virtual servers
+Instant Activation
+24x7 support
+Select this plan
+Step 2: Compute Resources
+A dedicated server (or node) that provides the actual compute power for virtual machines and containers. It connects to the Management Node, receives orchestration instructions, and handles the execution of workloads.
+Unlimited
+$
+132.50
+/year
+unlimited number of VPSes
+$
+0.00
+/total per year
+Mini
+$
+51.00
+/year
+up to 5 VPSes
+$
+0.00
+/total per year
+Micro
+$
+25.50
+/year
+up to 2 VPSes
+$
+0.00
+/total per year
+Step 3: Summary
+License:
+Compute Resources:
+Total:
+$
+0.00
+/annually
+Buy Now
+All prices exclude VAT (where applicable)
+Trusted by Hosting Providers Worldwide
+Validated by Experts
+Trusted Virtualization Management Platform for Host Nodes & Clusters
+SolusVM is an infrastructure management platform used by hosting providers and IT teams to run host nodes and clusters worldwide, supporting KVM and OpenVZ.
+Explore Features
+Proven Stability
+Established track record with hosting providers.
+Full Virtualization Support
+KVM and OpenVZ platform compatibility.
+Integrated Billing Systems
+WHMCS, cPanel and Plesk compatibility.
+Complete Automation
+API-first design for seamless management.
+Cillum Exercita Ullamco ad
+Infinitely Scaleable
+Bulletproof Security
+Fast Deployment
+Cillum Exercita Ullamco ad
+Infinitely Scaleable
+Bulletproof Security
+Fast Deployment
+Cillum Exercita Ullamco ad
+Infinitely Scaleable
+Smart Automation
+Bulletproof Security
+Fast deployment
+Cillum Exercita Ullamco ad
+Infinitely Scaleable
+Smart Automation
+Bulletproof Security
+Fast deployment
+Need Answers?
+Why SolusVM's Licensing Model Makes Perfect Sense for Scaling Virtual Machine Servers
+Built for hosting providers, cloud businesses and infrastructure teams running virtual machine servers at scale, with support you can actually count on.
+Is the $10 plan really unlimited VPS nodes?
+Yes. The Management Node with Virtualization is $10/month and includes unlimited virtual machine creation. Deploy 10 instances or 1,000, your cost stays the same. Add more compute resources whenever you need them, host nodes and clusters grow right along with your infrastructure.
+What virtualization technologies are supported?
+SolusVM runs full KVM virtualization for virtual machine server environments, plus OpenVZ support for container-based hosting, all managed from a single control plane.
+What's included in technical support?
+You get 24/7 expert assistance with free, unlimited technical support included in every SolusVM plan, at no extra cost as you scale.
+Ready to Get Started?
+Deploy.
+Scale.
+Succeed.
+Join 64,000+ deployments on the SolusVM VPS platform today.
+Start Free Trial
+Virtual Server Management for Web Hosts.
+Part of the WebPros   Family.
+SolusVM
+Solutions
+Features
+Pricing
+Start Free Trial
+Resources
+Documentation
+Knowledge Base
+Blog
+Get Support
+Compare
+SolusVM vs Proxmox
+SolusVM vs VMware
+SolusVM vs OpenStack
+Company
+About Us
+Privacy Policy
+Terms of Service
+Contact
+© Copyright 2026 WebPros International GmbH. All Rights Reserved.
+Part of the
+WebPros
+Family.
+✕

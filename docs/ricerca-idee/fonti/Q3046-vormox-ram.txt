@@ -1,0 +1,82 @@
+URL: https://vormox.com/tools/ram-calculator
+Scaricata: 2026-12-13 23:02 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Proxmox RAM Calculator — Free Tool | Vormox
+Skip to main content
+Features
+Pricing
+Templates
+Docs
+Blog
+Contact
+Search
+Sign In
+Get Started
+Features
+Pricing
+Templates
+Docs
+Blog
+Contact
+Sign In
+Get Started
+Home
+Tools
+Proxmox RAM Calculator
+// Free Tool
+Proxmox RAM Calculator
+Size the physical memory your Proxmox host needs for a set of VMs, including host reserve and overcommit.
+Number of VMs
+RAM per VM (GB)
+Host reserve (GB)
+Overcommit ratio
+—
+Guest RAM (effective)
+—
+Physical RAM needed
+—
+Fits in 128 GB host?
+How much RAM does a Proxmox host need?
+Physical memory is usually the first ceiling you hit on a Proxmox node. You need enough for every VM plus a reserve for the host itself — the kernel, Proxmox services and, if you use it, ZFS ARC. Unlike CPU, RAM overcommit is risky: this calculator lets you model it, but plan conservatively.
+The formula
+Physical RAM ≈ (number of VMs × RAM per VM ÷ overcommit ratio) + host reserve. An overcommit ratio of 1 means no overcommit (safest). Above 1 assumes ballooning or KSM reclaim some memory — only reliable if guests do not all use their full allocation at once.
+Leave a reserve
+Always reserve memory for the host. A common starting point is a few gigabytes plus roughly 1 GB per TB of ZFS storage if you run ZFS. Running a host to its memory limit invites the out-of-memory killer.
+Frequently asked questions
+Should I overcommit RAM on Proxmox?
+Cautiously. Overcommit only works if guests do not all use their full RAM simultaneously. Keep the ratio at 1 for critical workloads and rely on ballooning/KSM only where you can tolerate pressure.
+How much should I reserve for the host?
+A few gigabytes for the host and services, plus extra for ZFS ARC if used. Set it in the calculator to see the impact.
+Related
+Storage calculator
+CPU calculator
+VM management
+Stop sizing spreadsheets — automate it
+Vormox provisions, sizes and manages VMs across your Proxmox nodes automatically. Connect your cluster to get started, or book a live demo.
+Get Started
+Vormox is an independent virtualization management platform built on Proxmox VE. Proxmox® and Proxmox VE® are
+trademarks of Proxmox Server Solutions GmbH. Vormox is not affiliated with, endorsed by, or sponsored by Proxmox.
+The white-label Proxmox VPS panel for hosting providers — automated provisioning, billing and multi-node management on your own Proxmox VE nodes.
+Product
+VPS Panel
+Hosting Panel
+Billing
+White-Label
+Pricing
+Proxmox
+Automation
+Cluster Management
+API
+Templates
+Documentation
+Free Tools
+Company
+About Us
+Blog
+Compare Panels
+Changelog
+Contact
+Privacy
+Terms
+© 2026 Vormox. All rights reserved. Built for Proxmox hosting providers.

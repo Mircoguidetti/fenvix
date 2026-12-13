@@ -1,0 +1,254 @@
+URL: https://siliconangle.com/2023/06/27/virtuozzos-new-hybrid-cloud-offering-helps-msps-sell-services-lower-cost
+Scaricata: 2026-12-13 23:02 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Virtuozzo's new hybrid cloud offering helps MSPs sell services at lower cost - SiliconANGLE
+Skip to content
+[the voice of enterprise and emerging tech]
+OUR NETWORK
+search
+Search SiliconANGLE
+search
+Submit search
+THE SILICONANGLE 120
+Market Data Provided by
+Search SiliconANGLE
+search
+Submit search
+Home
+TechForward
+Cloud
+Cloud Native
+AI
+Security
+Infra
+Blockchain
+Big Data
+Emerging Tech
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+More
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+Sign In
+THE SILICONANGLE 120
+Market Data Provided by
+SHARE
+UPDATED 08:00 EDT / JUNE 27 2023
+CLOUD
+Virtuozzo’s new hybrid cloud offering helps MSPs sell services at lower cost
+by
+Mike Wheatley
+Hyperconverged infrastructure software firm
+Virtuozzo International GmbH
+announced the general availability of Virtuozzo Hybrid Cloud today, enabling managed service providers to offer cloud computing services at higher margins.
+Virtuozzo is the creator of a portable, flexible and elastic hyperconverged infrastructure software that merges system containers, a hypervisor and software-defined storage resources into a single, efficient platform. Its software is typically deployed atop virtual environments, and is widely used by hosting providers, independent software vendors and MSPs to provide high-density and high-performance cloud virtualization services at lower costs.
+Essentially, what Virtuozzo does is provide the backbone cloud infrastructure for other companies looking to offer cloud-based services.
+Virtuozzo Hybrid Cloud
+provides all of the core cloud services MSPs require within a single, easy-to-use web interface, enabling them to sell virtualization, infrastructure-as-a-service, S3-compatible storage-as-a-service, platform-as-a-service, Kubernetes-as-a-service and backup-as-a-service offerings in a simpler way. It’s a new cloud offering designed for channel partners, the company explains, hosted by Virtuozzo in locations across the Americas, Europe and Asia-Pacific regions.
+With the launch of Hybrid Cloud, the company reckons MSPs and other customers can now sell compute cloud services at a 20% margin, making it substantially more profitable than the 3% to 7% margins they get from selling on large public cloud platforms such as Amazon Web Services, Google Cloud and Microsoft Azure. At the same time, it reckons its platform enables MSPs to reduce customer costs by up to 25%.
+Hybrid Cloud also features OpenStack virtualization, auto-scaling and clustering of application containers, a self-service portal for MSPs and their customers, if required, together with flexible, pay-as-you-go pricing and instant activation.
+Virtuozzo Vice President of Cloud Joe Morgan said the company is offering MSPs an alternative to the “crazy public cloud prices” and complexity involved in trying to build your own cloud service on platforms such as AWS, Google Cloud and Azure. He said Hybrid Cloud was designed based on his own experiences as an MSP.
+“When I was an MSP, I went through these exact same challenges – nobody could give me a ready-to-sell solution for the cloud services my customers needed,” he explained. “I had to build everything myself, or lock my customers into one of the big hyperscale public cloud ecosystems. Virtuozzo Hybrid Cloud was built to overcome all of those problems. One cloud, designed for MSPs; all of the core cloud services an MSP’s customer needs; one easy-to-use interface; and pricing that actually makes sense for today’s economy.”
+Holger Mueller of Constellation Research Inc. told SiliconANGLE that businesses do not have to restrict themselves to using one of the “big three” cloud computing platforms, but can instead consume cloud services from alternative providers like Virtuozzo. “It’s good to see Virtuozzo’s innovative offering arriving from Europe, where cloud consumption is at an earlier stage than it is in North America, where companies have different, local governance concerns,” he said.
+Virtuozzo said its channel distribution partner Climb Channel Solutions Inc. is spearheading the rollout of Hybrid Cloud in North America. Gary Morris, chief technologist of the U.K. Climb Channel, said the offering gives MSPs and their customers greater choice and eliminates the risks of vendor lock-in. “All of this at a price point that is palatable to both the customer and provider,” he said.
+Image:
+svstudioart/Freepik
+A message from John Furrier, co-founder of SiliconANGLE:
+Support our mission to keep content open and free by engaging with theCUBE community.
+Join theCUBE’s Alumni Trust Network
+, where technology leaders connect, share intelligence and create opportunities.
+15M+ viewers of theCUBE videos
+, powering conversations across AI, cloud, cybersecurity and more
+11.4k+ theCUBE alumni
+— Connect with more than 11,400 tech and business leaders shaping the future through a unique trusted-based network
+Are you an AWS customer?
+Support SiliconANGLE financially by buying your AWS services from our
+Marketplace portal page and links:
+https://siliconangle.com/aws-marketplace/
+About SiliconANGLE Media
+SiliconANGLE Media is a recognized leader in digital media innovation, uniting breakthrough technology, strategic insights and real-time audience engagement. As the parent company of
+SiliconANGLE
+,
+theCUBE Network
+,
+theCUBE Research
+,
+CUBE365
+,
+theCUBE AI
+and theCUBE SuperStudios — with flagship locations in Silicon Valley and the New York Stock Exchange — SiliconANGLE Media operates at the intersection of media, technology and AI.
+Founded by tech visionaries John Furrier and Dave Vellante, SiliconANGLE Media has built a dynamic ecosystem of industry-leading digital media brands that reach 15+ million elite tech professionals. Our new proprietary theCUBE AI Video Cloud is breaking ground in audience interaction, leveraging theCUBEai.com neural network to help technology companies make data-driven decisions and stay at the forefront of industry conversations.
+LATEST STORIES
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+LATEST STORIES
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+EMERGING TECH
+- BY
+DAVE VELLANTE
+.
+1 DAY AGO
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+AI
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+AI
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+INFRA
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+AI
+- BY
+SAM WESTON
+.
+2 DAYS AGO
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+CLOUD
+- BY
+VICTORIA GAYTON
+.
+2 DAYS AGO
+CUBE EVENT COVERAGE
+help_outline
+LATEST FROM THECUBE
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+Oracle wants the database, not the model, to be the trust layer for agentic AI
+What to expect during the GSA Awards Celebration: Join theCUBE Dec. 15 for post-event coverage
+As telecom connectivity becomes a commodity, GPU rentals offer a new revenue stream
+DIVE INTO DAVE VELLANTE’S BREAKING ANALYSIS SERIES
+help_outline
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+AWS and the economics of expertise
+Predictions 2027 and beyond: Amazon's Werner Vogels on the human advantage in AI
+Sovereign AI: Where control becomes an architectural requirement
+Sovereign or not? The 2026 Hyperscaler Buyer’s Guide
+Sign Up for Our Weekly Newsletter
+SUBSCRIBE
+UPCOMING CUBE EVENTS
+SEE MORE
+RECENT CUBE EVENTS
+AWS re:Invent 2026
+SC26
+Dell at SC26
+KubeCon + CloudNativeCon NA 2026
+Oracle AI World 2026
+PRIVACY POLICY
+TERMS
+ABOUT US
+CONTACT US
+BRAND GUIDELINES
+Send us a News tip
+Join our community
+theCUBE
+theCUBE Research
+© 2026 SiliconANGLE Media Inc. All rights reserved.
+×
+Send us a news tip
+Send us a News Tip
+LinkedIn
+This field is for validation purposes and should be left unchanged.
+Name
+*
+First
+Last
+Type of Pitch
+*
+Consumer or Enterprise?
+Enterprise
+Startup News
+Emerging Technology
+Email
+*
+What's your story?
+*
+File
+Max. file size: 244 MB.
+CAPTCHA
+×
+Sign in
+SIGN IN
+...
+Remember me
+LOGIN
+Forgot Password?
+×
+Bio
+Ethics statement
+×
+Extract the signal from the noise
+Get SiliconANGLE updates and analysis.
+×
+Contact us
+Inquire about guest posts
+All other inquiries
+×
+Partner with us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+×
+Contact us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+×
+Guest inquiry
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+We use cookies for analytics and measurement. You can accept or reject tracking cookies. See our
+Privacy Policy
+.
+Accept
+Reject

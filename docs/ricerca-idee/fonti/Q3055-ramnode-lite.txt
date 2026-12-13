@@ -1,0 +1,259 @@
+URL: https://ramnode.com/lite-vps-hosting
+Scaricata: 2026-12-13 23:03 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Standard Cloud VPS from $4/mo — KVM SSD Hosting | RamNode®
+Products
+Deployment Guides
+Features
+Pricing
+Company
+Support
+Sign Up
+Login
+Sign Up
+Login
+Menu
+Toggle menu
+RamNode®
+Cloud VPS, RamNode Standard
+The most popular VMs in our fleet. Highly capable, great value, and resource steps that make it easy for you to right size.
+#1 in value with up to $500 in credit each year!
+Create Your Server →
+View Pricing
+Standard VPS
+Powerful virtual machines with great balance of performance and value
+Standard VPS – VPS Hosting
+Get a fully virtualized SSD compute instance with a great balance of price and performance.
+Memory
+CPU
+SSD
+Bandwidth
+Price, includes 1 IPv4
+512MB
+1 Core
+20GB
+1TB
+$4/mo
+($0.006/hr)
+1GB
+1 Core
+40GB
+2TB
+$5/mo
+($0.007/hr)
+2GB
+2 Cores
+80GB
+4TB
+$10/mo
+($0.015/hr)
+3GB
+2 Cores
+100GB
+6TB
+$15/mo
+($0.022/hr)
+4GB
+4 Cores
+120GB
+8TB
+$20/mo
+($0.030/hr)
+6GB
+4 Cores
+160GB
+10TB
+$30/mo
+($0.045/hr)
+8GB
+4 Cores
+180GB
+12TB
+$40/mo
+($0.060/hr)
+16GB
+8 Cores
+260GB
+14TB
+$80/mo
+($0.119/hr)
+Sign Up Now
+Lite Cloud VPS – Entry-Level from $2/mo
+IPv6 included · +$2/mo for IPv4
+Need something even smaller? Our Lite tier is built for lightweight jobs — VPNs, bots, dev/staging, jump boxes, and learning Linux. Currently available in EWR, LAX, and NLX (SEA coming soon).
+Memory
+CPU
+NVMe
+Bandwidth
+Price – IPv6, +$2/mo IPv4
+1GB
+1 Core
+15GB
+500GB
+$2/mo
+($0.003/hr)
+2GB
+1 Core
+20GB
+500GB
+$3/mo
+($0.004/hr)
+Spin Up a Lite VPS →
+Premium VPS
+Top speeds, low price, generous disk and egress + IPv4 included
+Latest Xeon, DDR4 and NVMe Drives, fastest
+Balanced cost/higher performance
+Starting at $14/mo
+Learn More
+Storage VPS
+Great for large storage applications
+Join multiple together for redundancy
+Starting at $4/mo
+Learn More
+Dedicated CPU VPS
+Dedicated CPU Cores/Threads
+Higher Cost/Predictable higher performance
+Starting at $50/mo
+Learn More
+Use Cases & Why It Fits
+Perfect for a wide range of applications and workloads
+Application Managers
+Dokploy
+,
+Coolify
+,
+CapRover
+,
+Dokku
+2vCPU / 3GB:
+Usually enough if you're managing a handful of apps with light/medium traffic. The RAM gives you headroom for Node/PHP-based apps plus a small database.
+4vCPU / 8GB:
+Makes sense if you'll host many apps, need smoother builds/deployments, or expect spikes — more CPU improves Docker image builds and parallel deploys.
+Control Panels
+RunCloud
+,
+ServerAvatar
+,
+Ploi
+,
+CloudPanel
+2vCPU / 3GB:
+Works well for running these control panels + a few apps. Great for agencies or devs managing client sites.
+4vCPU / 8GB:
+Better if you're hosting heavier stacks (e.g. multiple WordPress + DB + caching + monitoring), since management panels can consume RAM over time.
+AI Visual Coders
+Lovable
+,
+Bolt
+,
+Replit
+,
+Leap.New
+2vCPU / 3GB:
+Solid for static React sites or light traffic.
+4vCPU / 8GB:
+Better for SSR/Next.js or higher concurrency.
+Backend (Node.js API + Postgres)
+2vCPU / 3GB:
+Good for MVPs, testing, or low-traffic apps.
+4vCPU / 8GB:
+Recommended for production use, more API calls, and heavier Postgres workloads.
+Automation & AI
+n8n
+,
+Agent.Zero
+,
+OpenWebUI
+2vCPU / 3GB:
+Fine for light automation workflows or a few users.
+4vCPU / 8GB:
+If workflows grow complex, run in parallel, or integrate many APIs. OpenWebUI (depending on model use) especially benefits from more RAM.
+Coding Systems
+AI-powered coding assistants and CLI tools
+2vCPU / 3GB:
+Acceptable if these are run as command-line dev tools, mainly serving one user.
+4vCPU / 8GB:
+Preferred if you're running them continuously in a shared environment, compiling often, or using them as hosted coding assistants where concurrency matters.
+Docker & Containers
+Basics of Docker
+,
+Docker Compose/Stack/Engine
+2vCPU / 3GB:
+Enough to run a handful of containers (e.g., web + db + cache). Good for personal projects or small dev environments.
+4vCPU / 8GB:
+When running heavier stacks, multiple dev environments at once, or services like GitLab that need more resources.
+Kubernetes
+Container orchestration
+4vCPU / 8GB minimum recommended
+for a control-plane node or for any real workloads. With 2vCPU / 3GB you can only do learning/minikube/k3s single-node experiments.
+Databases
+Postgres
+,
+MariaDB
+,
+MySQL
+,
+Valkey (Redis fork)
+2vCPU / 3GB:
+Handles small/medium datasets or dev/test workloads. Enough memory to keep indexes/caches in RAM.
+4vCPU / 8GB:
+Better for production databases with higher concurrency, larger datasets, or when combining DB + app server on the same VM.
+Content Management
+WordPress
+,
+Drupal
+,
+PayloadCMS
+2vCPU / 3GB:
+Supports a single mid-sized site or a couple of low-traffic sites with caching enabled.
+4vCPU / 8GB:
+If hosting multiple CMS sites, expect plugins/themes that eat RAM, or need faster PHP/MySQL response under traffic.
+VPN Systems
+WireGuard
+,
+Tailscale
+,
+Netmaker
+,
+Netbird
+,
+ZeroTier
+,
+OpenVPN
+2vCPU / 3GB:
+Enough for personal VPN use, small teams, or light routing. WireGuard and Tailscale are especially efficient.
+4vCPU / 8GB:
+If you're routing many users, doing site-to-site mesh networking, or using OpenVPN (heavier on CPU for encryption).
+Deploy Your Cloud VPS Now
+Spin up a fully managed KVM VPS in under 60 seconds. Hourly billing, no contracts.
+Starting at $4/mo · DDoS protection included
+Create Your Server Now →
+Products
+Cloud VPS
+Premium NVMe VPS
+Storage VPS
+Dedicated CPU VPS
+cPanel Hosting
+Company
+About
+Contact Us
+Datacenter Locations
+InMotion Cloud Servers
+InMotion Hosting Dedicated Servers
+Support
+Documentation
+Network Status
+Cloud Panel
+Client Area
+Professional Services
+Legal
+Terms of Service
+Acceptable Use Policy
+Privacy Policy
+Cookie Policy
+Data Processing Agreement
+©
+2026
+RamNode. All rights reserved. RamNode® is a registered trademark of
+InMotion Hosting, Inc.

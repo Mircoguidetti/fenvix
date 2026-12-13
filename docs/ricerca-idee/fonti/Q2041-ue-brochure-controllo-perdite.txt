@@ -1,0 +1,119 @@
+URL: https://climate.ec.europa.eu/system/files/2016-11/technical_personnel_brochure_en.pdf
+Scaricata: 2026-12-13 23:05 UTC
+HTTP: 200 application/pdf 
+---
+Standard checking for leaks according to Commission                   Indirect measuring methods
+Regulation (EC) No 1516/2007                                          – Visual and manual checks of equipment parts, safety and
+                                                                        operational devices
+
+
+
+
+                                                                                                                                      ML-01-15-354-EN-N
+                                                                      – Analysis of the following parameters: pressure,
+                                                                        temperature, compressor current, liquid levels,
+                                                                        recharge volumes
+
+                                                                     If leakage is presumed, a direct measuring method must be
+                                                                     applied for further examination and to identify the exact
+                                                                     location (see Regulation (EC) No 1516/2007, Art. 7(3)).                                       Information for technical
+                                                                     When the above-mentioned parts of the equipment show no                                       personnel and companies
+                                                                     sign of leakage but a leak is suspected, other parts of the
+                                                                     system must also be checked.                                                                   working with equipment
+                                                                      Direct measuring methods                                                                       containing fluorinated
+                                                                      - Checks using gas detection devices, or
+                                                                      - Checks using proprietary bubble solutions/soapsuds, or
+                                                                                                                                                                       greenhouse gases
+                                                                      - Checks through the application of UV detection fluid (or
+                                                                        suitable dye) in the circuit (only if approved by the                                     Refrigeration, air conditioning and heat
+                                                                        manufacturer; to be undertaken by holders of category I
+                                                                                                                                                                             pump equipment
+1. Checking equipment records (logbook)
+Before carrying out leak checks, certified personnel must               certificates).                                                                         Regulation (EU) No 517/2014 on certain fluorinated
+check the equipment records. These should indicate the F-                                                                                                           greenhouse gases and implementing acts
+gas charge, preferably also in CO 2 equivalents. Pay attention       Before pressure testing with a suitable pressure testing gas
+to any recurring issues and problem areas!                           (e.g. Oxygen-Free-Nitrogen), the refrigerant must be
+
+
+
+
+                                                                                                                                      ISBN 978-92-79-48005-8
+                                                                     recovered from the whole system by personnel holding the
+2. Selection of measuring method                                     appropriate certificate.
+Indirect measuring methods should only be applied if the             4. Repairing leaks
+parameters analysed can be expected to give reliable                 Detected leaks must be repaired as soon as possible. Where
+information on the charge and the likelihood of leaks.               necessary, the repair must be preceded by a pump-down or
+Direct measuring methods are necessary to identify the               recovery and followed by a leakage test (see above).
+exact location of the leaks. They may always be applied.             The cause of the leak must be identified to avoid recurrence.
+Particular characteristics of the installation, e.g. ventilation
+of the environment, should be considered when selecting the          5. Follow-up check
+most appropriate method.                                             After leaks are repaired, a follow-up leak check has to be
+                                                                     carried out within one month and follow the above
+3. Checking for leaks using an indirect or direct                    requirements. Please consider especially areas where leaks
+method                                                               were found and any areas where stress was applied during
+
+
+
+
+                                                                                                                                      doi: 10.2834/042219
+The following equipment parts need to be systematically              the repair.
+checked: joints, valves (including stems), seals (including
+seals on replaceable driers and filters), any parts of the           6. Updating equipment records
+system subject to vibration and connections to safety or             Equipment records must be updated after each leak check.
+operational devices.
+                                                                     More information: http://ec.europa.eu/clima/policies/f-
+                                                                     gas/legislation/documentation_en.htm
+
+Photo credits: European Partnership for Energy and the Environment   © European Union, 2015                                                                                      Climate Action
+(EPEE)                                                               Reproduction is authorised provided the source is acknowledged
+             Stationary refrigeration, air conditioning (AC) and heat pump
+                  equipment containing fluorinated greenhouse gases
+
+Introduction                                                         Installation means joining two or more pieces of equipment         To obtain a certificate, personnel must pass a theoretical
+Fluorinated gases (F-gases) are potent greenhouse gases              or circuits containing or designed to contain F-gases              and practical examination organised by a designated
+and include hydrofluorocarbons (HFCs), which are commonly            irrespective of the need to charge the system after                evaluation body.
+used as refrigerants. Regulation (EU) No 517/2014 (the "EU           assembly. This includes joining gas carrying conductors to
+F-gas Regulation") came into force in 2015 and aims to               complete a circuit, with the intention to assemble a system        Companies
+strongly reduce emissions as a substantial contribution to           at the place of operation.                                         To obtain a certificate for installation, maintenance or
+the EU's efforts of reducing climate change.                                                                                            servicing activities, companies must fulfil certain minimum
+                                                                     Maintenance or servicing comprises all activities that entail      requirements:
+Who does this leaflet address?                                       breaking into the F-gas circuits, excluding the recovery and       – Employ certified personnel for the relevant activities in a
+This leaflet is intended for technical personnel and                 checks for leaks. This includes in particular:                     sufficient number to cover the expected volume of activities,
+companies working with F-gases in refrigeration, AC and              – supplying the system with F-gases,                               and
+heat pumps. It provides information and guidance on the              – removing one or more pieces of circuit or equipment,             – prove that the necessary tools and procedures are made
+most relevant obligations, but is not of any binding or legal        – reassembling two or more pieces of circuit or equipment,         available to the personnel.
+nature.                                                              – repairing leaks.
+                                                                                                                                        Certificates issued in one Member State are valid in all
+To account for the climate impact of F-gases, obligations are        Leak checking means the examination of the equipment for           Member States.
+based on CO 2 equivalents. A conversion tool from metric             leaks of F-gases.
+units is available (see below under "More information").                                                                                How to check for leaks
+                                                                     Recovery means the collection and storage of F-gases from          Stationary refrigeration, AC and heat pump equipment
+                                                                                                                                        containing 5 t CO 2 -eq of F-gases or more (10 t CO 2 -eq or
+Which are the relevant activities?                                   equipment during maintenance, servicing and prior to
+                                                                                                                                        more if hermetically sealed) must be regularly checked for
+The following activities concerning stationary refrigeration,        disposal.                                                          refrigerant leakage by certified personnel.
+AC and heat pump equipment as well as refrigerated trucks
+                                                                     Important: The operator is responsible for making
+and trailers can only be carried out by personnel and
+                                                                     arrangements so that the above described activities are
+companies holding the appropriate certificate.                       carried out by certified personnel. The certified personnel
+                                                                     (and company) are responsible for the proper execution of
+                                                                     the activities.
+
+                                                                     How to obtain a certificate
+                                                                     Personnel
+                                                                     There are 4 different categories of personnel certificates:
+
+
+
+*not needed for refrigerated trucks and trailers and work not done
+for third parties                                                                                                                       * Leak detection systems must be checked every 12 months to ensure
+                                                                                                                                        proper functioning.
+ Recovery of F-gases from AC in passenger cars and light
+ trucks requires a training attestation. Recovery of F-gases                                                                            Other mobile equipment such as refrigerated vehicles
+ from ACs of other road vehicles and refrigerated vehicles                                                                              (besides trucks and trailers) or ships as well as all mobile AC
+                                                                     L1 = Leakage check including breaking into refrigeration circuit
+ besides trucks and trailers requires appropriately qualified                                                                           are not required to be checked for leaks.
+                                                                     L2 = Leakage check without breaking into refrigeration circuit
+ personnel.                                                          R = Recovery, I = Installation, M = Maintenance or servicing
+

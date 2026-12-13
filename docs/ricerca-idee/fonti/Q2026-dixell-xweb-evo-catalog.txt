@@ -1,0 +1,4 @@
+URL: https://s1-live.copeland.com/documents/product-catalog-xweb-evo-en-sg-8741838.pdf
+Scaricata: 2026-12-13 23:03 UTC
+HTTP: 000 curl: (56) CONNECT tunnel failed, response 502
+---

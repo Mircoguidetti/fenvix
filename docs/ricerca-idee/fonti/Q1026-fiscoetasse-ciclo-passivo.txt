@@ -1,0 +1,257 @@
+URL: https://fiscoetasse.com/BusinessCenter/download/Ciclo-Passivo-Fornitori-obiettivi-rischi-e-controlli.pdf
+Scaricata: 2026-12-13 23:03 UTC
+HTTP: 200 application/pdf 
+---
+SUITE DEL REVISORE                                                                                       Pagina 1 di 5
+
+
+Ciclo Passivo (Fornitori): obiettivi, rischi e controlli
+
+L’obiettivo principale del ciclo acquisti è quello di acquistare merci e/o servizi al
+miglior rapporto costo-qualità e al conseguente utilizzo ottimale delle risorse
+finanziarie per il pagamento degli stessi.
+
+Le attività elaborate attraverso tale ciclo sono:
+
+         acquisti di beni e/o servizi;
+         pagamenti dei debiti per acquisti;
+         reso di merci ai fornitori.
+
+Per alcune imprese, altre tipologie di attività che possono avere luogo come parte
+del ciclo acquisti includono:
+
+         acquisti a società del gruppo;
+         acquisti a parti correlate.
+
+Il flusso documentale che provoca lo svolgersi di tale ciclo può essere così
+sintetizzato:
+
+         richiesta di acquisto;
+         modulo di approvazione della richiesta;
+         ordine di acquisto;
+         bolla di trasporto;
+         fattura di acquisto;
+         pagamento;
+         nota di addebito;
+         reso.
+
+A livello di contabilità i reports producibili per il monitoraggio di tale ciclo e flusso
+documentale sono:
+
+         bilancio di verifica;
+         partitario fornitori;
+         estratto conto fornitori;
+         scadenzario fornitori;
+         rapporto resi;
+         rapporto note debito.
+
+I saldi di bilancio più importanti influenzati dal ciclo acquisti per tipologia di
+operazione sono:
+
+         operazioni di acquisti di beni e/o servizi:
+          - debiti verso fornitori;
+          - magazzino;
+
+Riproduzione vietata   “Manuale pratico di revisione legale dei conti ” a cura di A. Cavaliere   www.fiscoetasse.com
+SUITE DEL REVISORE                                                                                          Pagina 2 di 5
+
+
+          - acquisti o costo del venduto;
+          - cespiti.
+         operazioni di pagamenti dei debiti per acquisti:
+          - cassa e c/c bancari;
+          - debiti verso fornitori;
+          - sconti.
+         reso di merci ai fornitori e premi/sconti quantità:
+          - resi su acquisti;
+          - sconti e premi attivi;
+          - debiti verso fornitori
+          - magazzino.
+
+I rischi inerenti a tale ciclo, possono derivare da:
+
+    a) condizioni macroeconomiche (crisi di settore, crisi di società, c risi politica);
+    b) complessità del flusso documentale e conseguentemente dei dati di bilancio
+       (stima delle fatture da ricevere, partite fornitori in più valute, ecc.);
+    c) esperienza maturata sul cliente (ad esempio lo “score sheet” dell’anno
+       prima).
+
+Per tale ciclo, il Sistema di Controllo Interno all’azienda dovrebbe assicurare:
+
+     1. che gli ordini siano confrontati con le offerte scritte del fornitore;
+     2. che le bolle di entrata siano comparate con gli ordini;
+     3. il controllo degli elementi formali della fattura;
+     4. che i debiti siano registrati tempestivamente;
+     5. che le scadenze siano prontamente rilevate e siano minimizzati i rischi di
+        contestazioni.
+
+                                Dati significativi del ciclo
+
+  Numero dei fornitori                                   Rotazione fornitori Numero
+  Importo degli acquisti annuali Importo                 di fatture mensili Valore
+  annuale delle note di credito Valore                   medio delle fatture Rischi
+  della voce fornitori                                   particolari
+
+
+Esempi di validi controlli interni su tale ciclo possono essere:
+
+    -   quadratura settimanale delle schede contabili, con il partitario fornitori e il
+        bilancio di verifica;
+    -   analisi mensile dell’andamento acquisti a consuntivo rispetto all’esercizio
+        precedente, al mese precedente e al budget con verifica degli scostamenti a
+        valore (prezzi) e quantità (lotti);
+    -   analisi mensile degli sconti e verifica degli scostamenti significativi sulla
+        media;
+    -   analisi mensile dei resi, delle puntualità di consegna e qualità e verifica degli
+        scostamenti significativi sulla media;
+
+Riproduzione vietata      “Manuale pratico di revisione legale dei conti ” a cura di A. Cavaliere   www.fiscoetasse.com
+SUITE DEL REVISORE                                                                                                     Pagina 3 di 5
+
+
+       -     analisi mensile di report/scadenzario che evidenzino l’aging (scaduto) dei
+             debiti rispetto all’anno precedente (tenuto conto del costo) e al budget;
+       -     indagine/analisi di un report mensile che raffronti gli acquisti con il livello di
+             magazzino me gli ordini inevasi.
+
+Il revisore accorto poi, oltre che ripercorrere tali controlli interni e far leva sulla
+propria personale esperienza, dovrebbe concentrare l’attenzione anche su quanto
+segue:
+
+       a) indici, parametri e reports utilizzati dalla direzione per monitorare tale ciclo
+          (costi,
+       b) debiti e pagamenti) e come vengono utilizzati;
+       c) se e come vengono confrontati i dati consuntivi con quelli a budget;
+       d) quali controlli esegue la direzione prima di acquisire nuovi fornitori (qualità,
+          tempestività
+       e) consegne, ecc.);
+       f) quali controlli esegue la direzione per monitorare il rischio resi e garanzia
+          sugli acquisti.
+
+
+                                                  Obiettivo di revisione:
+
+                           Tutti gli acquisti (resi) sono registrati e
+                          contabilizzati
+                   Rischio potenziale                                    Controlli di procedure
+   -       Mancata completezza delle                         -   Separazione delle funzioni ricevimento e
+           registrazioni contabili:                              contabilità
+   -       Entrate in magazzino senza                        -   Sicurezza fisica delle giacenze e legame tra
+           registrazioni del costo                               entrata in magazzino e contabilizzazione del
+   -       Mancata registrazione dell’esistenza                  costo
+           fisica delle merci                                -   Riconciliazione tra ricevimento, entrata in
+                                                                 magazzino e/o movimento dell’inventario e
+                                                                 registrazione del costo
+                                                             -   Prenumerazione del ricevimento
+                                                             -   Gestione degli ordini da ricevere in ordine
+                                                                 cronologico di data dell’ordine
+                                                             -   Gestione delle consegne non fatturate
+                                                             -   Gestione dei resi in attesa della relativa nota di
+                                                                 credito
+                                                             -   Gestione delle fatture in attesa di approvazione
+                                                             -   Identificazione e valutazione periodica degli
+                                                                 oneri accessori agli acquisti (spese di trasporto,
+                                                                 spese doganali, ecc.)
+
+
+
+
+Riproduzione vietata             “Manuale pratico di revisione legale dei conti ” a cura di A. Cavaliere       www.fiscoetasse.com
+SUITE DEL REVISORE                                                                                                 Pagina 4 di 5
+
+
+                                              Obiettivo di revisione:
+                    Tutte le fatture registrate corrispondono ad acquisti reali
+
+               Rischio potenziale                                         Controlli di procedure
+   -   Impegni d’acquisto senza relazione con i         -   Procedura che permetta di inventariare e gestire
+       bisogni effettivi dell’azienda:                      i bisogni effettivi dell’azienda
+   -   Stock in eccesso e rischio di                    -   Aggiornamento periodico del file fornitori
+       obsolescenza                                     -   Preventiva autorizzazione degli ordini e controllo
+   -   Rottura di stock                                     di detta autorizzazione; elenco delle persone
+                                                            abilitate a firmare gli ordini
+                                                        -   Legame tra ordine e/o entrata in
+                                                            magazzino e fattura
+
+
+              Rischio potenziale                                          Controlli di procedure
+   -   Registrazione di un costo senza la sua           -   Separazione delle funzioni ricevimento e
+       contropartita o doppia registrazione                 contabilizzazione
+                                                        -   Identificazione delle copie di fattura al loro
+                                                            ricevimento
+                                                        -   Contabilizzazione degli originali di fattura
+                                                            solo in presenza:
+                                                            dell’ordine
+                                                            del buono di ricevimento
+                                                        -   Riconciliazione delle quantità ordinate, ricevute
+                                                            e fatturate
+
+
+
+
+                                            Obiettivo di revisione:
+                       Tutti gli acquisti registrati sono correttamente valutati
+
+               Rischio potenziale                                  Controlli di procedure
+   -   Contenzioso con il fornitore                     -   Riconciliazione degli elementi della fattura con
+                                                            quelli dell’ordine (prezzi, quantità, calcolo, IVA)
+                                                        -   Gestione e controllo degli sconti commerciali
+                                                            e finanziari
+
+
+
+
+Riproduzione vietata        “Manuale pratico di revisione legale dei conti ” a cura di A. Cavaliere        www.fiscoetasse.com
+SUITE DEL REVISORE                                                                                                 Pagina 5 di 5
+
+
+
+                                             Obiettivo di revisione:
+                  Tutti gli acquisti e gli oneri collegati sono correttamente contabilizzati
+
+               Rischio potenziale                                    Controlli di procedure
+   -   Contenziosi con i fornitori irrisolti e            -   Regole chiare di imputazione comunicate alle
+       rischio di oneri ingiustificati                        persone incaricate della contabilizzazione ed in
+                                                              particolare:
+                                                          -   Codice del fornitore
+                                                          -   Piano contabile
+                                                          -   Distinzione tra costi di esercizio e costi
+                                                              capitalizzabili
+                                                          -   Codici analitici
+                                                          -   Controllo d’imputazione
+                                                          -   Riconciliazione fornitori
+                                                          -   Controllo periodico dei conti fornitori
+                                                          -   Verifica dell’esistenza di procedure interne
+                                                              che consentano una puntuale informazione
+                                                              fra i diversi servizi aziendali delle
+                                                              problematiche legate ai contenziosi con i
+                                                              fornitori
+
+
+
+
+                                         Obiettivo di revisione:
+                   Tutti i pagamenti sono autorizzati e correttamente registrati
+
+               Rischio potenziale                                    Controlli di procedure
+   -   Pagamenti non giustificati su fatture              -   Preventiva autorizzazione e controllo delle
+       riferite a forniture oggetto di                        condizioni di pagamento
+       contestazioni: rischio di mancata
+       restituzione (fornitori c/anticipi)                -   Controllo e gestione degli anticipi a
+                                                              fornitori
+                                                          -   Separazione delle funzioni tesoreria e
+                                                              contabilità fornitori
+                                                          -   Aggiornamento periodico delle firme
+                                                              autorizzate
+                                                          -   Prenumerazione degli ordini di pagamento e
+                                                              controllo delle sequenze sul giornale tesoreria
+                                                          -   Riconciliazione dei titoli di pagamento con i
+                                                              documenti giustificativi
+                                                          -   Abbinamento dei pagamenti con i conti
+                                                              fornitori
+
+
+
+
+Riproduzione vietata         “Manuale pratico di revisione legale dei conti ” a cura di A. Cavaliere       www.fiscoetasse.com
+

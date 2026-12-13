@@ -1,0 +1,160 @@
+URL: https://cloudlinux.com/pricing/
+Scaricata: 2026-12-13 23:00 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+CloudLinux Pricing: Flexible Plans for Enhanced Web Hosting
+Products
+Solutions
+Pricing
+Resources
+Support
+Login
+Get started
+CloudLinux
+Pricing
+Stability, security, and performance tools for hosting providers, agencies, and developers running shared, VPS, or dedicated servers. Choose a license tier based on how many hosting accounts you support.
+CloudLinux
+1 Hosting Account
+Formerly Solo edition
+Starting at, for 1 server:
+$
+7
+/server/mo
+For a VPS or dedicated server hosting one customer’s sites.
+Volume pricing
+per server / mo
+1 server
+$7 /mo
+2–4 servers
+$6 /mo
+5–49 servers
+$5 /mo
+50+ servers
+$4 /mo
+Buy now
+CloudLinux
+5 Hosting Accounts
+Formerly Admin Edition
+Starting at, for 1 server:
+$
+12
+/server/mo
+For agencies or developers managing a few client accounts per server.
+Volume pricing
+per server / mo
+1 server
+$12 /mo
+2–4 servers
+$10 /mo
+5–49 servers
+$9 /mo
+50+ servers
+$7 /mo
+Buy now
+CloudLinux
+Unlimited Hosting Accounts
+Formerly Shared Pro edition
+Starting at, for 1 server:
+$
+18
+/server/mo
+For shared hosting environments with unlimited accounts per server.
+Volume pricing
+per server / mo
+1 server
+$18 /mo
+2–4 servers
+$16 /mo
+5–49 servers
+$14 /mo
+50+ servers
+$13 /mo
+Buy now
+Not ready to commit? Try CloudLinux
+free for 30 days.
+Full access to all features. No risk, cancel anytime.
+Start free trial
+Feature Matrix
+by License Tier
+Feature
+1 Hosting Account
+5 Hosting Accounts
+Unlimited Hosting Accounts
+Resource limits (LVE)
+Caps the CPU, memory, I/O and processes each hosting account can use. A traffic spike on one account slows only that account, never its neighbors.
+Reseller limits
+Sets a resource ceiling for each reseller and all of their customers. You can sell reseller plans without one reseller taking over the server.
+CageFS
+Gives every hosting account its own isolated filesystem, with no view of the other accounts on the server. If one account is compromised, the attacker stays trapped inside it.
+MySQL Governor
+Tracks database CPU and disk usage per hosting account and throttles accounts that go over their limits. One heavy database can't slow MySQL down for everyone else.
+PHP Selector
+Lets each hosting account choose its own PHP version and extensions, with many versions installed side by side. Legacy and current sites run on the same server without conflicts.
+Ruby Selector
+Lets each hosting account run its Ruby applications on the Ruby version they need, with several versions available on the same server.
+Python Selector
+Lets each hosting account run its Python applications on the Python version they need, with several versions available on the same server.
+NodeJS Selector
+Lets each hosting account run its Node.js applications on the Node.js version they need, with several versions available on the same server.
+HardenedPHP
+Security-patched builds of end-of-life PHP versions (5.x, 7.x and 8.x). Sites that depend on an old PHP version stay protected without a forced upgrade or code changes.
+Apache mod_lsapi PRO
+A PHP handler for Apache that uses less memory than mod_php or suPHP. The same server handles more requests and rides out traffic spikes more smoothly.
+SecureLinks (symlink protection)
+Kernel-level protection that stops users from creating or following symlinks to files they don't own. It closes a common route to other accounts' configuration files and database passwords, with no setup needed.
+Website monitoring tool
+Checks every site on the server for availability, response time and errors, and emails you daily reports and alerts. You hear about a slow or unreachable site before your customer does.
+Slow site analyzer
+Tracks PHP requests across the server and sends you a daily report of the slowest domains and URLs. You know which sites need attention first.
+PHP X-Ray
+Traces requests to a slow PHP site and shows where the time goes: each plugin, database query and external call. You find the real cause of the slowdown instead of guessing.
+Centralized Monitoring
+One dashboard for server load and per-account resource usage across all your CloudLinux servers. From the same place you can switch on AccelerateWP for the whole fleet.
+AccelerateWP
+A WordPress optimization suite (caching, asset optimization and per-site SmartAdvice recommendations) that you turn on from the server for every site. Customers get faster WordPress sites without installing or configuring a plugin.
+MAx Cache
+Apache and Nginx modules that serve cached WordPress pages without running PHP. Cached pages load about 3x faster and cost around 75%-80% less CPU and memory.
+Support 24/7
+The CloudLinux support team is available around the clock, every day of the year, for help with your CloudLinux servers.
+Have
+Questions
+?
+Our team is ready to help you find the perfect plan for your business.
+Contact sales
+Find us on social
+Certified & tested
+products
+CloudLinux
+MAx Cache
+AccelerateWP
+VPS Bundle
+Imunify360
+ImunifyAV
+Imunify Security for WordPress
+KernelCare
+Endless Lifecycle Support
+Patchman
+Resources
+Documentation
+Product Roadmap
+Blog
+Success Stories
+Webinars
+FAQ
+Get in Touch
+Contact Sales
+Contact Support
+Submit Feature Request
+support
+Support Portal
+company
+About Us
+Careers
+Security and Privacy
+Vulnerability Reporting
+© All rights reserved. Imunify360 and CloudLinux are the registered trademarks of Cloud Linux Software, Inc.
+Legal
+Your Data
+Security & Privacy
+Vulnerability Reporting
+WordPress® is a registered trademark of the WordPress Foundation. Cloud Linux Software Inc. is not affiliated with, endorsed, or sponsored by the WordPress Foundation or the WordPress open-source project. Uses of the WordPress name, logos, or trademarks on this website are for identification and compatibility purposes only.

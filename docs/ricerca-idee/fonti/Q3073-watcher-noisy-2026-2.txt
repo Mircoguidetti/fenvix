@@ -1,0 +1,302 @@
+URL: https://docs.openstack.org/watcher/2026.2/strategies/noisy_neighbor.html
+Scaricata: 2026-12-13 23:04 UTC
+HTTP: 200 text/html 
+---
+Noisy neighbor — Watcher 17.0.2.dev4 documentation
+Toggle navigation
+Global Search
+Software
+Overview
+OpenStack Components
+SDKs
+Deployment Tools
+OpenStack Map
+Sample Configs
+Use Cases
+Users in Production
+Ironic Bare Metal
+Edge Computing
+Telecom & NFV
+Science and HPC
+Containers
+Enterprise
+User Survey
+Events
+OpenInfra Summit
+Project Teams Gathering
+OpenDev
+Community Events
+OpenStack & OpenInfra Days
+Summit Videos
+Community
+Welcome! Start Here
+OpenStack Technical Committee
+Speakers Bureau
+OpenStack Wiki
+Get Certified (COA)
+Jobs
+Marketing Resources
+Community News
+Superuser Magazine
+OpenInfra Foundation Supporting Organizations
+OpenInfra Foundation
+Marketplace
+Training
+Distros & Appliances
+Public Clouds
+Hosted Private Clouds
+Remotely Managed Private Clouds
+Consulting & Integrators
+Drivers
+Blog
+Docs
+Join
+Sign up for Foundation Membership
+Sponsor the Foundation
+More about the Foundation
+Log In
+Noisy neighbor
+Noisy neighbor
+¶
+Synopsis
+¶
+display name
+:
+Noisy
+Neighbor
+goal
+:
+noisy_neighbor
+Noisy Neighbor strategy using live migration
+Description
+This strategy can identify and migrate a Noisy Neighbor -
+a low priority VM that negatively affects performance of
+a high priority VM in terms of IPC by over utilizing
+Last Level Cache.
+Requirements
+To enable LLC metric, latest Intel server with CMT support is required.
+Limitations
+This is a proof of concept that is not meant to be used in production
+Spec URL
+http://specs.openstack.org/openstack/watcher-specs/specs/pike/implemented/noisy_neighbor_strategy.html
+Requirements
+¶
+Metrics
+¶
+The
+noisy_neighbor
+strategy requires the following metrics:
+metric
+service name
+plugins
+comment
+cpu_l3_cache
+ceilometer
+none
+Intel
+CMT
+is required
+Cluster data model
+¶
+Default Watcher’s Compute cluster data model:
+Nova cluster data model collector
+The Nova cluster data model collector creates an in-memory
+representation of the resources exposed by the compute service.
+Actions
+¶
+Default Watcher’s actions:
+action
+description
+migration
+Migrates a server to a destination nova-compute host
+This action will allow you to migrate a server to another compute
+destination host.
+Migration type ‘live’ can only be used for migrating active VMs.
+Migration type ‘cold’ can be used for migrating non-active VMs
+as well active VMs, which will be shut down while migrating.
+The action schema is:
+schema
+=
+Schema
+(
+{
+'resource_id'
+:
+str
+,
+# should be a UUID
+'migration_type'
+:
+str
+,
+# choices -> "live", "cold"
+'destination_node'
+:
+str
+,
+'source_node'
+:
+str
+,
+}
+)
+The
+resource_id
+is the UUID of the server to migrate.
+The
+source_node
+and
+destination_node
+parameters are respectively the
+source and the destination compute hostname.
+Note
+Nova API version must be 2.56 or above if
+destination_node
+parameter
+is given.
+Planner
+¶
+Default Watcher’s planner:
+Weight planner implementation
+This implementation builds actions with parents in accordance with weights.
+Set of actions having a higher weight will be scheduled before
+the other ones. There are two config options to configure:
+action_weights and parallelization.
+Limitations
+This planner requires to have action_weights and parallelization configs
+tuned well.
+Configuration
+¶
+Strategy parameter is:
+parameter
+type
+default
+Value description
+cache_threshold
+Number
+35.0
+Performance drop in L3_cache
+threshold for migration
+Efficacy Indicator
+¶
+None
+Algorithm
+¶
+For more information on the noisy neighbor strategy please refer to:
+http://specs.openstack.org/openstack/watcher-specs/specs/pike/implemented/noisy_neighbor_strategy.html
+How to use it ?
+¶
+$
+openstack
+optimize
+audittemplate
+create
+\
+at1
+noisy_neighbor
+--strategy
+noisy_neighbor
+$
+openstack
+optimize
+audit
+create
+-a
+at1
+\
+-p
+cache_threshold
+=
+45
+.0
+External Links
+¶
+None
+this page last updated: 2018-07-23 20:26:02
+Except where otherwise noted, this document is licensed under
+Creative Commons
+Attribution 3.0 License
+. See all
+OpenStack Legal Documents
+.
+found an error? report a bug
+OpenStack Documentation
+Guides
+Install Guides
+User Guides
+Configuration Guides
+Operations and Administration Guides
+API Guides
+Contributor Guides
+Languages
+Deutsch (German)
+Français (French)
+Bahasa Indonesia (Indonesian)
+Italiano (Italian)
+日本語 (Japanese)
+한국어 (Korean)
+Português (Portuguese)
+Türkçe (Türkiye)
+简体中文 (Simplified Chinese)
+Watcher 17.0.2.dev4
+System Architecture
+Contribution Guide
+Install Guide
+Administrator Guide
+Installing API behind mod_wsgi
+Guru Meditation Reports
+Policies
+Strategies
+Actions
+Datasources
+Notifications in Watcher
+Concurrency
+User Guide
+Configuration Guide
+Plugin Guide
+Integrations
+Watcher Manual Pages
+API Reference
+Watcher API Microversion History
+Glossary
+Page Contents
+Noisy neighbor
+Synopsis
+Requirements
+Metrics
+Cluster data model
+Actions
+Planner
+Configuration
+Efficacy Indicator
+Algorithm
+How to use it ?
+External Links
+OpenStack
+Projects
+OpenStack Security
+Blog
+News
+Community
+User Groups
+Events
+Jobs
+Companies
+Contribute
+Documentation
+OpenStack Manuals
+Getting Started
+API Documentation
+Wiki
+Branding & Legal
+Legal Docs
+Logos & Guidelines
+Trademark Policy
+Privacy Policy
+OpenInfra CLA
+Stay In Touch
+The OpenStack project is provided under the
+Apache 2.0 license
+. Docs.openstack.org is powered by
+Rackspace Cloud Computing
+.

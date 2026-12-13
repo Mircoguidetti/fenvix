@@ -1,0 +1,253 @@
+URL: https://ntchosting.com/vps-hosting/openvz
+Scaricata: 2026-12-13 23:03 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+OpenVZ VPS Hosting | NTC Hosting
+XMAS
+Deals
+:
+VPS @ up to
+50% OFF
+for 3 mos.
+Semi-Dedicated @ up to
+78% OFF
+for 3 mos.
+Dedicated @ up to
+54% OFF
+for 6 mos.
+Contact Us
+Log In
+Cart
+USD
+US Dollar USD ($)
+Great Britain Pound GBP (£)
+Euro EUR (€)
+Australian Dollar AUD (A$)
+Canadian Dollar CAD (C$)
+Web Hosting
+Cloud Hosting
+Speed optimized, secure & newbie-friendly.
+APP Hosting
+WordPress-, Joomla-, etc. optimized environment.
+Control Panel
+Drag&drop files, emails, domains, databases etc.
+Website Builder
+Drag&drop website creation, no design skills required.
+APP Installer
+For instant setup of blogs, CMS’s and more.
+Web Hosting
+Web hosting is a service that allows you to publish your website on the internet. When you sign up, you're essentially renting space on a powerful computer called a server. It stores all the files and data of your website, making it available for visitors to access anytime, anywhere.
+Helpful links about web hosting
+What is web hosting?
+What is cloud web hosting?
+What is a web hosting account?
+What is a hosting server?
+What is domain hosting?
+Email hosting
+VPS Hosting
+%
+OpenVZ VPS Hosting
+OS choices, full root access, dedicated IP, weekly data backups.
+%
+KVM Hosting
+%
+OS choices, full root access, dedicated IP,  weekly data backups.
+VPS Hosting
+VPS hosting is a virtualization technology that creates multiple virtual servers within a single server. Each VPS functions independently, with its own dedicated resources, OS & root access. This gives users a level of control that sits comfortably between shared hosting and dedicated server hosting.
+Helpful links about VPS hosting
+What is a virtual private server?
+Servers
+%
+%
+Dedicated Servers
+%
+Intel Xeon CPU, 99.9% uptime, full root access, dedicated IP, OS options, etc.
+%
+Semi-dedicated Servers
+%
+Higher CPU quotas and more database queries compared to standard shared hosting.
+Dedicated servers
+Dedicated servers are powerful machines that host websites and applications for a single client. Unlike shared hosting, they provide exclusive access to hardware and software resources, offering superior performance and control.
+Helpful links about dedicated servers
+What is a dedicated server?
+Domains
+Domain Names
+120+ domain extensions. Full domain control. Buy domain only or pair with hosting.
+SSL Certificates
+120+ domain extensions. Full domain control. Buy domain only or pair with hosting.
+Domain Names
+Your domain name is your online identity. In today's competitive digital world, a memorable domain name helps attract visitors and strengthens your brand's presence. A well-chosen domain name can also boost your visibility in search results.
+Helpful links about domain names
+What is a domain name?
+How to choose a domain name?
+Free domain name registration
+What is Whois Privacy Protection?
+What is an SSL Certificate?
+Data Centers
+USA Data Center
+For websites targeting the United States, Canada, or Latin American countries.
+UK Data Center
+For targeting visitors from the United Kingdom, other European nations, or African countries.
+Australian Data Center
+Perfect if you're aiming to attract website users from Australia, Oceania, or Asian regions.
+Bulgarian Data Center
+Suitable for focusing on site visitors located in Eastern European countries.
+Finnish Data Center
+Designed for audiences in Northern and Central Europe, as well as Asia.
+Cart
+Start Free
+OpenVZ VPS Hosting
+Scalability & Control
+Our OpenVZ VPS hosting plans are built to grow with your business. Enjoy high-performance virtual servers with up to 5x more RAM - at just a fraction of the cost. Scalable, fast, and reliable - power your projects with premium hosting at unbeatable value.
+Each VPS plan includes OS options, full root access, and our Free
+Web Hosting Control Panel
+supporting unlimited domains (other Control Panel choices also available)
+Brochure (PDF)
+Select the Ideal OpenVZ VPS Plan for Your Needs
+Storage
+Traffic
+CPU Core(s)
+Memory
+Monthly Price
+Most Popular
+vBox 4
+NVMe Storage:
+80GB
+Monthly Traffic:
+3TB
+CPU Core(s):
+2
+RAM:
+4GB
+$
+16.00
+Add To Cart
+vBox 8
+NVMe Storage:
+160GB
+Monthly Traffic:
+5TB
+CPU Core(s):
+4
+RAM:
+8GB
+$
+27.00
+Add To Cart
+vBox 16
+NVMe Storage:
+320GB
+Monthly Traffic:
+6TB
+CPU Core(s):
+8
+RAM:
+16GB
+$
+59.00
+Add To Cart
+Guarantees
+Features
+Upgrade Services
+Data Centers
+Our Guarantees
+Assisted Website Migration
+We offer hassle-free migration for your projects with any OpenVZ VPS package. After ordering, contact us with your URL, login, and backups and any backup files you may have. Our team will swiftly and securely migrate your site, keeping it operational throughout. Trust us to handle your migration  with expertise and care.
+99.9% Network Uptime
+Our dedicated team is fully committed to ensuring that we maintain an impressive uptime of 99.9%, which is above the industry average, for our network services. Additionally, we promise to keep you promptly informed about any potential issues that could impact your smooth and uninterrupted hosting experience, ensuring transparency and reliability at all times.
+1-hour Activation
+Our VPS servers will be fully operational and ready for use within just 60 minutes of signup. We quickly set up your chosen OS and Control Panel upon order. No more waiting - start using your VPS immediately with our fast activation service. Experience the convenience of getting started without unnecessary delays.
+Weekly Data Backups
+Weekly full backups of your VPS container ensure data safety. We maintain two complete backups of your website data and server changes. This includes web files, databases, emails, and custom configurations. Thus, in case of major issues, you can recover data from the past two weeks, minimizing business disruptions.
+24/7/365 Technical Support
+In the event of a problem with your VPS - we are here to help. We'll guide you on reducing memory/CPU usage, fix network problems, and support pre-installed apps. We address common problems within our scope, but don't debug CMS or PHP scripts. Our goal is to help you maintain a smooth-running VPS
+No Setup  Fees
+No setup fees apply when getting your server ready. Choose your plan, Operating System, and Control Panel. We'll quickly set up your virtual environment without hidden costs. Focus on what's important while we handle the efficient setup process for you.
+Features
+Free features (with Hepsia Control Panel)
+VPN Traffic
+Dropbox / Google Drive Backups
+ModSecurity
+Memcached
+Memcached Memory
+Redis
+Redis Memory
+Node.js
+Varnish
+Varnish Memory
+InnoDB Storage Engine
+Version Control
+Guest Users
+Reselling Options (with cPanel)
+eNom Domain Name Reseller Account
+Clientexec (w/ cPanel)
+Upgrade Services
+Control Panel Installation
+cPanel (5 Accounts)
+$23.00/mo
+cPanel (30 Accounts)
+$35.50/mo
+cPanel (100 Accounts)
+$56.00/mo
+cPanel (150 Accounts)
+$73.00/mo
+cPanel (200 Accounts)
+$91.50/mo
+cPanel (250 Accounts)
+$110.00/mo
+Hepsia
+$0.00/mo
+Extra Dedicated IPs
+1 additional IP
+$3.00/mo
+Administration Services
+Installation & Troubleshooting (60min)
+$62.00/hour
+Managed Services Pack
++ Weekly OS Update
++ Monitoring & Rebooting
++ Installation & Troubleshooting (30min)
+$16.00/mo
+Multiple Data Centers
+Choosing the right data center is key to your website's performance. Choosing a nearby location guarantees you super-fast connectivity. We offer two strategic data center locations - Eastern Europe (Bulgaria) and Finland. Picking the right spot will place your website in a cloud environment that aligns perfectly with your site's needs.
+fi
+Data Center
+bg
+Data Center
+Home
+VPS Hosting
+OpenVZ
+Our ID:
+49737
++1-855-211-0932
+US Toll Free
+Company Information
+Company Information
+Company
+Encyclopedia
+Control Panel
+Web Apps Installer
+Swith to {NTC}
+Support
+Videos
+Contacts
+Sitemap
+Web Hosting Services
+Web Hosting Services
+Web Hosting
+Virtual Private Servers
+Dedicated Server Hosting
+Domain Hosting
+Multiple Domains Hosting
+Unlimited Domain Hosting
+Email Hosting
+FTP Hosting
+eCommerce Hosting
+© Copyright 2002-2026 {ntc}hosting.com. All rights reserved!
+Privacy Policy
+Terms & Conditions
+Service Level Guarantees
+To ensure you get the best browsing experience, this website is using cookies. By using our website, you agree to
+our use of cookies
+.
+Accept

@@ -1,0 +1,59 @@
+URL: https://docs.imunify360.com/billing
+Scaricata: 2026-12-13 23:03 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Licensing
+How can we help you?
+close
+Please type your search query, then press Enter or click the search button.
+Products
+Submit support request
+Try Free
+Documentation
+Licensing
+#
+Licensing
+Imunify360 pricing depends on the users registered on the installed server:
+For
+cPanel, Plesk
+, and
+DirectAdmin
+hosting panels it calculates the number of users in it, excluding system users.
+For standalone installation, it calculates users with UID equal or more than 500 in
+CentOS 6
+and UID equal or more than 1000 in
+CentOS 7
+.
+The pricing model of Imunify360 includes 4 types of server licenses which are billed monthly per one server license:
+Single user
+— good for servers with only one user in the system.
+Up to 30 users
+— good for servers with users quantity less than 30 or equal.
+Up to 250 users
+— good for servers with users quantity less than 250 or equal.
+Unlimited
+— good for servers with users quantity more than 250.
+You can change server license for each server in your
+CloudLinux Network
+(
+CLN
+) account. If you don’t have
+CloudLinux Network
+account, please fill out the simple registration form to create it on
+https://cln.cloudlinux.com
+.
+Please find the detailed description in the
+CLN Help Article
+or check the
+Official CLN Documentation
+.
+Edit this page
+Scroll up
+2026. CloudLinux Inc
+Knowledge Base
+Blog
+Privacy Policy
+Stay in touch
+×
+Need help?
+I'm a multilingual AI chatbot, trained to answer all your questions!

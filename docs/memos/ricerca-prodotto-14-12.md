@@ -1,10 +1,10 @@
-# Ricerca di un prodotto da costruire: risultato del 13/12/2026 sera, aggiornato nella notte (giri 8-11)
+# Ricerca di un prodotto da costruire: risultato del 13/12/2026 sera, aggiornato nella notte (giri 8-12)
 
 ## Cosa ha verificato / cosa NON ha verificato
 
 **Verificato:**
-- 11 giri di ricerca con 44 ricercatori (giri 8-11 nella notte: schede M1-M5, N1-N3, O1-O3, P1-P3) (istanze di Claude): ogni pagina usata è scaricata intera con
-  `docs/ricerca-idee/strumenti/prendi.py` e salvata in `docs/ricerca-idee/fonti/` (2.527 file dopo il giro 11, di cui 517 con risposta diversa da HTTP 200: 512 vuoti o bloccati e 5 registri di comandi git letti). Ogni fatto qui sotto rimanda a una scheda in `docs/ricerca-idee/temi/`, dove c'è la fonte con l'ID.
+- 12 giri di ricerca con 47 ricercatori (giri 8-12 nella notte: schede M1-M5, N1-N3, O1-O3, P1-P3, Q1-Q3) (istanze di Claude): ogni pagina usata è scaricata intera con
+  `docs/ricerca-idee/strumenti/prendi.py` e salvata in `docs/ricerca-idee/fonti/` (2.723 file dopo il giro 12, di cui 555 con risposta diversa da HTTP 200: 550 vuoti o bloccati e 5 registri di comandi git letti). Ogni fatto qui sotto rimanda a una scheda in `docs/ricerca-idee/temi/`, dove c'è la fonte con l'ID.
 - I calcoli dei candidati sono in `docs/ricerca-idee/calcoli/`, ognuno rifatto in un secondo modo (Python e awk).
 - L'elenco di tutte le idee guardate, con l'esito, è in `docs/ricerca-idee/registro.md`.
 
@@ -13,7 +13,7 @@
   sì di Mirko.
 - Nessun cliente è stato contattato: se qualcuno paga una percentuale lo dice solo una conversazione (serve il sì).
 - I numeri dei venditori (risparmi, clienti, ricavi) restano numeri dei venditori.
-- Le pagine lette per intero sono circa 1.720 (96 al giro 11 comprese 9 riletture; prima: 1.150 nei giri 1-7, 244 al giro 8 comprese 15 riletture, 125 al giro 9 comprese 3 riletture, più 7 riletture di fonti del giro 8 non contate, 104 al giro 10 comprese 6 riletture): è la somma di quanto dichiarato dai ricercatori, comprese alcune
+- Le pagine lette per intero sono circa 1.870 (149 al giro 12 comprese 31 riletture; 96 al giro 11 comprese 9 riletture; prima: 1.150 nei giri 1-7, 244 al giro 8 comprese 15 riletture, 125 al giro 9 comprese 3 riletture, più 7 riletture di fonti del giro 8 non contate, 104 al giro 10 comprese 6 riletture): è la somma di quanto dichiarato dai ricercatori, comprese alcune
   riletture; non le ho ricontate una per una.
 
 **Cosa vendiamo e a chi:** cambia per candidato; ogni sezione ha la sua riga.
@@ -161,6 +161,28 @@ esclusa) [P1025]; benchmark HammerDB con licenza GPLv3 [P1032]. È comunque una 
   Nessun piano "RAM elastica" annunciato nel 2026 nelle pagine lette [O2]. Fatto in più: IDC dice che la
 scarsità di memoria dura oltre il 2027 in alcuni segmenti [M5036 r.148].
 
+**Giro 12: cosa vendere e a che prezzo** (`temi/Q3-cosa-vendere-memoria.md`, calcolo `Q3_prezzi` in due modi).
+- Lo strumento "cosa succede se" per KVM non esiste: VMware MTAT sta nel repository ufficiale VMware ma vale solo per
+  vSphere e conta il risparmio in hardware, non le VM in più [Q3011] (il prezzo la pagina non lo dice); AMD RAM View "comes with MEXT" [Q3015]; DAMON_STAT è nel kernel e gratis ma misura
+  la macchina intera, non la singola VM [Q3049]; per Proxmox ci sono solo cruscotti a 0-45 € al mese per cluster [Q3044].
+  Da solo non si vende caro: è il contenuto naturale del pilot a prezzo fisso.
+- La RAM "garantita più parte elastica" nei grandi cloud non si vende al cliente: i piani elastici sono descritti come
+  CPU di base più burst e scontati del 13,3% (AWS, Azure) e del 31% (GCP), ma dietro AWS e GCP fanno overcommit anche
+  della memoria [K2010, K2015], quindi lo sconto paga anche quello; nell'hosting piccolo esiste (VirMach, "minimum of 50%" RAM e il resto swap, pagina del 2022
+  [Q3057]; Falconcloud [Q3054]), ma la RAM "burstable" dell'epoca OpenVZ era diventata "obsolete" quando la RAM costava
+  poco [Q3053]. Se il provider la sconta, una parte del valore va al suo cliente.
+- Il disco conta: un NVMe Mixed Use costa per TB quasi come un Read Intensive (+0,2% Solidigm, +14,3% Kioxia) e regge 3
+  volte le scritture; se il prodotto scrivesse 50 MB/s continui (ipotesi; l'unica misura pubblica è circa 1 MB/s di TMO
+  di Meta [P1005]) un Read Intensive uscirebbe dalla garanzia. Il controllo delle scritture deve stare nel prodotto.
+- Tutti i software per hosting si pagano a prezzo fisso per nodo, socket o account (da 95 $ a 2.200 € l'anno per host); nessuno
+  a percentuale. Precedenti utili: Microsoft SPLA (il provider dichiara l'uso ogni mese e paga quello) [Q3063], Redress
+  "25% of what we save you" [Q3042].
+- Proposta (deduzione, da far decidere a Mirco perché è un prezzo): pilot fisso = misura più attivazione su 10 host per
+  3 mesi, 431-5.825 €; poi 25% del valore verificato, dove il valore = GB liberati misurati sull'host × prezzo per GB del
+  listino pubblico del provider − costo dei dischi. Dà 172-2.330 € per host l'anno con quota fredda 25% (dal provider
+  più economico al più caro del calcolo M1); per 1 M€ l'anno servono circa 430-5.800 host. Una quota fissa per host
+  (30 € al mese) prenderebbe il 52% del valore ai provider economici e il 4% a quelli cari: non segue la regola.
+
 ## 3. Candidato 2: backport del kernel per il Cyber Resilience Act
 
 **Cosa vendiamo e a chi:** ai produttori europei di dispositivi con Linux embedded, le correzioni di sicurezza del loro
@@ -281,9 +303,9 @@ server propri e attese del modello tra circa 5 e 30 secondi, con ripresa misurat
 | Aiuti energia per PMI 50-1.000 MWh | debole | la norma non è ancora legge e può diventare uno sconto automatico (J4) |
 | **Nuovo, giro 8:** CBAM per importatori italiani di acciaio e cemento (scegliere i fornitori e raccogliere i loro dati verificati invece dei valori predefiniti; pilot fisso, poi percentuale del risparmio) | regge con condizioni | Italia primo importatore UE di merci CBAM (23,02 Mt nel 2025, dato di un sito editoriale che prende commissioni dai fornitori); prima restituzione dei certificati il 30/9/2027, 100 € di multa per certificato mancante; barre turche 2027: 121,52 €/t con il valore predefinito, 88-105 €/t risparmiati con dati veri (calcolo in due modi); 39 software CBAM, di cui 9 pubblicano il prezzo: da 0 a 2.990 €/anno per gli importatori UE (i prezzi in sterline, fino a 999 GBP al mese, sono di strumenti pensati anche o solo per il CBAM del Regno Unito), gli altri su preventivo [M5056 r.198, M5058 r.53, 132], nessun prezzo a percentuale visto; condizione: una parte del risparmio arriva comunque se il fornitore fa verificare i suoi dati (M5); **giro 9** (`temi/N1-cbam-acciaio.md`): i numeri sono confermati sul testo legale (Reg. 2025/2620 e 2025/2621), ma la scelta dei fornitori per costo CBAM la vendono già CarbonChain, kolum, Greenly e Deloitte, e gran parte del risparmio arriva senza di noi (i produttori grandi verificano da soli): con l'80% che arriva comunque, a noi 16-21 k€ l'anno per un cliente da 5.000 t invece di 79-105 k€ (ipotesi). Verdetto aggiornato: **debole**, regge solo puntando sui fornitori piccoli che da soli non verificano |
 | **Nuovo, giro 9:** batterie di accumulo in Italia, software per ottimizzarne i ricavi | debole, regge con condizioni | le batterie delle aste MACSE le muove Terna; le batterie grandi in funzione sono per oltre l'85% di Enel; quelle delle aziende tra 100 kWh e 1 MWh sono 628 per 102 MWh; molti ottimizzatori sono già attivi o elencati per l'Italia, con commissioni tipiche del 3-10% del ricavo secondo uno di loro (Sympower); a noi 650-3.240 €/MW/anno (ipotesi). Idea più furba: le offerte pubblicate dal GME dopo 7 giorni per ogni impianto permettono di misurare il ricavo perso senza chiedere accesso (N2) |
-| **Nuovo, giro 9:** perdite di refrigerante (F-gas) in supermercati e magazzini frigoriferi, a percentuale dei kg non ricaricati | regge con condizioni | il risparmio si conta sulla Banca dati F-gas nazionale; Matelex: 28% di ricariche in meno su 109 supermercati Auchan; Axiom (solo software) ha raccolto oltre 12 M$; sul solo gas a noi 56-680 € a negozio l'anno, il valore vero sta in gas più visite del tecnico più energia (N3) |
+| **Nuovo, giro 9:** perdite di refrigerante (F-gas) in supermercati e magazzini frigoriferi, a percentuale dei kg non ricaricati | regge con condizioni | il risparmio si conta sulla Banca dati F-gas nazionale; Matelex: 28% di ricariche in meno su 109 supermercati Auchan; Axiom (solo software) ha raccolto oltre 12 M$; sul solo gas a noi 56-680 € a negozio l'anno, il valore vero sta in gas più visite del tecnico più energia (N3) ; **giro 12** (`temi/Q2-perdite-fgas.md`): il taglio delle quote HFC del 2027 è verificato sul testo del Reg. 2024/573 (-49,5%, Allegato VII) [Q2001]; sopra 500 t CO2e il sistema di rilevamento è già obbligatorio, quindi le visite risparmiate contano soprattutto tra 50 e 500 t (sotto 50 t si passa da 12 a 24 mesi, ma per un supermercato pesa poco); dal 2022 niente centrali HFC nuove, si lavora sulla base installata prima; Matelex è già in Italia con Climalife [Q2022], Carel e Danfoss con il loro hardware; negli USA l'EPA accetta per iscritto il rilevamento "indiretto" da software, in Italia nessuna fonte 2024-26 lo conferma o lo esclude; 17.440 supermercati più 946 ipermercati (ISTAT, fine 2023) [Q2008]. A noi 52-737 € a negozio l'anno dal basso, 589-2.227 € dall'alto (i due modi non coincidono: B è da circa 3 a 11 volte A, si chiarisce solo con i dati di un cliente); caso medio 81 k€ l'anno per una catena di 300 negozi. Verdetto: **regge con condizioni**, da vendere tramite un manutentore grande o una catena con impianti di marche diverse |
 | **Nuovo, giro 9:** rimborso del contributo CONAI sugli imballaggi esportati, dalle fatture elettroniche | regge con condizioni (piccolo) | procedure per l'export facoltative e, per i piccoli, il tempo pesa rispetto al beneficio (quanti non le usano non è verificato); BDO vende già il servizio; a noi 0,8-8 k€ per PMI; regole facili da copiare (N3) |
-| **Nuovo, giro 11:** recupero delle somme pagate in più ai fornitori, per aziende medie italiane, dalle fatture XML dello SdI, al 20-30% di quanto recuperato | regge con condizioni | modello a percentuale già in uso nel mercato; le fatture passive dal 2019 si scaricano in blocco con delega; contro: Xelix (160 M$ raccolti) fa l'audit storico gratis ai suoi clienti, con controlli buoni si recupera solo lo 0,05% della spesa, sconti presi per email non stanno nell'XML; a noi 11-79 k€ per il primo audit su un cliente da 50 M€ di spesa (ipotesi) (P2) |
+| **Nuovo, giro 11:** recupero delle somme pagate in più ai fornitori, per aziende medie italiane, dalle fatture XML dello SdI, al 20-30% di quanto recuperato | regge con condizioni (giro 12: debole come servizio a percentuale) | giro 11, con tre numeri superati al giro 12 (segnati con "superato"): modello a percentuale già in uso nel mercato; le fatture passive dal 2019 si scaricano in blocco con delega (superato: restano nell'area AdE solo circa 2 anni); contro: Xelix (160 M$ raccolti) fa l'audit storico gratis ai suoi clienti, con controlli buoni si recupera solo lo 0,05% della spesa (superato: è il tasso di errore, il recuperato è lo 0,00038%), sconti presi per email non stanno nell'XML; a noi 11-79 k€ per il primo audit su un cliente da 50 M€ di spesa (ipotesi) (P2) (superato: rifatto al giro 12 qui sotto) ; **giro 12** (`temi/Q1-recupero-fatture.md`): due numeri di P2 erano sbagliati. Lo 0,05% del Texas è il tasso di errore stimato, non il recuperato, che è lo 0,00038% della spesa (205.475 $ su 54 mld $) [Q1003]; l'appaltatore non ha rinnovato perché "not profitable" [Q1003] e al bando del 2017 non si è presentato nessuno [Q1012]. Le fatture restano nell'area AdE solo fino al 31/12 del secondo anno dopo la ricezione [Q1014, punto 8.1], quindi l'audit copre circa 2 anni; la delega è solo per commercialisti, CAF e simili [Q1014]. Nell'XML c'è il prezzo unitario su ogni riga, ma non i doppi pagamenti né le note di credito mai emesse; il doppione identico lo scarta già lo SdI. A noi 0,005-6 k€ per un cliente mediano in 2 anni (calcolo in due modi). Verdetto aggiornato: **regge con condizioni, debole come servizio a percentuale**; regge come strumento per commercialisti o gestionali, o con estratto conto e pilot fisso, se trova almeno lo 0,1% della spesa |
 | **Nuovo, giro 11:** dazi UE, preferenze non usate e rimborso dei dazi pagati in più | debole, regge con condizioni (piccolo per cliente) | l'UE usa già il 90% delle preferenze all'import; KPMG lo fa già; a noi circa 31 k€ una volta e 10 k€ l'anno per un cliente tipo (ipotesi) (P2) |
 | **Nuovo, giro 8:** congestione di rete in Olanda | debole | 14.000 aziende in attesa, ma mercato affollato (Tibo, Eddy Grid, una piattaforma pubblica) e circa 35.000 €/anno di risparmio per sito da 1 MW (M5) |
 | **Cadute con prove** (decisione a Mirko) | | agenti vocali a percentuale: Vapi e Retell lo includono (I3); rimborsi dazi USA: riservato ai broker con licenza, 19 CFR 111.1 (J3); Fenvix nei rollout RL (K4); aiuti energia alle micro imprese: circa 327 €/anno (J4) |
@@ -301,8 +323,8 @@ server propri e attese del modello tra circa 5 e 30 secondi, con ripresa misurat
 
 ## 7. Pagine e revisione
 
-- Pagine salvate intere: 2.527 file in `docs/ricerca-idee/fonti/` (517 con risposta diversa da HTTP 200: 512 vuoti o bloccati, segnati nelle schede, e 5 registri di comandi git del giro 10, O3001-O3004 e O3039); erano 1.604 e 297 prima del giro 8, 2.009 e 400 prima del giro 9, 2.206 e 444 prima del giro 10, 2.387 e 491 prima del giro 11.
-- Pagine lette per intero dichiarate dai ricercatori: circa 1.720 (1.150 prima del giro 8, 1.394 prima del giro 9, 1.519 prima del giro 10, 1.623 prima del giro 11).
+- Pagine salvate intere: 2.723 file in `docs/ricerca-idee/fonti/` (555 con risposta diversa da HTTP 200: 550 vuoti o bloccati, segnati nelle schede, e 5 registri di comandi git del giro 10, O3001-O3004 e O3039); erano 1.604 e 297 prima del giro 8, 2.009 e 400 prima del giro 9, 2.206 e 444 prima del giro 10, 2.387 e 491 prima del giro 11, 2.527 e 517 prima del giro 12.
+- Pagine lette per intero dichiarate dai ricercatori: circa 1.870 (1.150 prima del giro 8, 1.394 prima del giro 9, 1.519 prima del giro 10, 1.623 prima del giro 11, 1.720 prima del giro 12).
 - Revisione di questo memo: vedi la sezione "Revisione" in fondo (aggiunta dopo i giri).
 
 ## GSTACK REVIEW REPORT (plan-ceo-review, modalità HOLD SCOPE)
@@ -532,3 +554,46 @@ nei report precedenti; sezione 11 saltata.
 
 **Esito dell'aggiornamento del giro 11:** 4 giri. Rilievi per giro (critici/alti/medi/bassi): 1) 0/0/1/4; 2) 0/0/1/3;
 3) 0/0/0/4; 4) 0/0/0/2. Tutti i giri puliti.
+
+## GSTACK REVIEW REPORT, aggiornamento del giro 12 (plan-ceo-review, HOLD SCOPE)
+
+Skill: gstack `plan-ceo-review` sull'aggiornamento (HOLD SCOPE, deciso da Claude, da rivedere). **0A Premessa:** dire
+cosa vendere e a che prezzo per il candidato 1, e verificare due candidati piccoli (recupero fatture, perdite F-gas).
+**Controllo a campione:** "not profitable" e 205.475 $ (Q1003 r.36, 53); "secondo anno successivo" (Q1014 r.391, 434);
+"Vendor expenses potentially exceeding compensation" (Q1012 r.64); "comes with MEXT" (Q3015 r.43); "25% of what we save
+you" (Q3042 r.318); "obsolete" (Q3053 r.79); 17.440 supermercati e 946 ipermercati (Q2008 r.93); Climalife con
+PolarBox/PolarVisor (Q2022 r.236). Confermati. Calcoli Q1, Q2 e Q3 rilanciati: uscite identiche ai file `.out`.
+**Rilievi della revisione CEO:** BASSO, "not profitable" era attribuito a Q1012 invece che a Q1003; BASSO, la pagina
+VirMach è Q3057, non Q3053 (che dice "obsolete"). Corretti.
+**Esito strategico:** il candidato 1 ha ora una forma vendibile (pilot di misura a prezzo fisso, poi 25% del valore
+contato sui GB liberati e sul listino pubblico del provider); il prezzo resta una decisione di Mirko. Il recupero fatture
+scende a "debole come servizio a percentuale"; le perdite F-gas restano "con condizioni". L'ordine dei candidati non
+cambia. Sezioni 1-10 come nei report precedenti; sezione 11 saltata (nessuna interfaccia).
+
+### Revisione dell'aggiornamento del giro 12
+
+- **Giro 1** (revisore esterno nuovo, circa 62 controlli, calcoli Q1-Q3 rilanciati in Python e awk, 48 citazioni
+  confrontate con le fonti): 0 critici, 0 alti, 2 medi, 5 bassi; verdetto PULITO. MEDI: "MTAT gratis" e "RVTools e Live
+  Optics gratuiti" non sono scritti nelle fonti Q3011 e Q3013 (tolto "gratis"); "piani elastici solo di CPU" contraddetto
+  da K2010 e K2015 (AWS e GCP fanno overcommit anche della memoria: scritto). BASSI: rapporto B/A delle perdite F-gas da
+  3 a 11, non 2-5; sotto 50 t il controllo passa da 12 a 24 mesi, quindi non "solo" tra 50 e 500 t; minimo del recupero
+  fatture 0,005 k€, non 0,02; "95-2.200" mescolava dollari ed euro; i numeri di P2 nella riga del recupero fatture ora
+  sono segnati come superati. Tutti corretti nel memo, nel registro e nelle schede Q1-Q3; le correzioni vanno al giro 2.
+- **Giro 2** (revisore esterno nuovo, circa 25 controlli, rilettura delle correzioni): 0 critici, 0 alti, 1 medio, 2
+  bassi; verdetto PULITO. MEDIO: nella scheda Q3 restava "(VMware lo regala)". Tolto, e il titolo ora dice "esiste già,
+  ma solo per vSphere". BASSI: in Q1 il minimo restituito al cliente è 0,02 k€, non 0,1; in Q3 la frase "piani elastici
+  di CPU, memoria fissa" ora precisa che dietro AWS e GCP fanno overcommit anche della memoria. Corretti; vanno al giro 3.
+- **Giro 3** (revisore esterno nuovo, circa 20 controlli, rilettura delle correzioni del giro 2): 0 critici, 0 alti, 0
+  medi, 1 basso; verdetto PULITO. BASSO: in Q1 "al cliente restano 0,02-26 k€" erano importi lordi, prima della
+  commissione del 22,5%. Scritto "vengono restituiti ... lordi" (righe 178 e 182). Va al giro 4.
+- **Giro 4** (revisore esterno nuovo, 8 controlli, calcolo Q1 rilanciato in Python e awk): 0 critici, 0 alti, 1 medio,
+  1 basso; verdetto PULITO. MEDIO: in Q1 r.182 l'intervallo "5-26 k€" non si ricostruiva dal calcolo; BASSO: "azienda
+  media" ambiguo. Riscritto con le righe del calcolo: 7-26 k€ lordi al cliente mediano e 20-74 k€ al cliente medio
+  (casi privati, x=0,5, Missouri 68%). Va al giro 5.
+- **Giro 5** (revisore esterno nuovo, 8 controlli, calcolo rilanciato e rifatto a parte con awk): 0 critici, 0 alti, 0
+  medi, 2 bassi; verdetto PULITO. BASSI lasciati com'è, con il motivo: il rimando "righe 12-20 e 28-36" contiene anche
+  righe con x=0,3 e Texas, ma i valori citati ci sono e si trovano; il massimo 26-74 k€ poggia sul tasso del venditore
+  (Xelix 0,375%), cosa che la scheda dice già due righe prima ("i numeri dello 0,1-0,5% vengono dai venditori").
+
+**Esito dell'aggiornamento del giro 12:** 5 giri. Rilievi per giro (critici/alti/medi/bassi): 1) 0/0/2/5; 2) 0/0/1/2;
+3) 0/0/0/1; 4) 0/0/1/1; 5) 0/0/0/2. Tutti i giri puliti; l'ultimo senza correzioni da rileggere.

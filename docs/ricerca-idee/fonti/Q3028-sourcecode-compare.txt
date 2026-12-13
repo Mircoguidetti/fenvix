@@ -1,0 +1,193 @@
+URL: https://store.sourcecode.com/en-us/bg-bucket-compare/126/11104
+Scaricata: 2026-12-13 23:01 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Product
+960GB Micron 7500 PRO Series U.3 PCIe 4.0 1x4 NVMe Solid State Drive (15mm) TCG Opal
+1.92TB Micron 7500 PRO Series U.3 PCIe 4.0 1x4 NVMe Solid State Drive (15mm) TCG Opal
+3.84TB Micron 7500 PRO Series U.3 PCIe 4.0 1x4 NVMe Solid State Drive (15mm) TCG Opal
+7.68TB Micron 7500 PRO Series U.3 PCIe 4.0 1x4 NVMe Solid State Drive (15mm) TCG Opal
+15.36TB Micron 7500 PRO Series U.3 PCIe 4.0 1x4 NVMe Solid State Drive (15mm) TCG Opal
+800GB Micron 7500 MAX Series U.3 PCIe 4.0 1x4 NVMe Solid State Drive (15mm) TCG Opal
+1.6TB Micron 7500 MAX Series U.3 PCIe 4.0 1x4 NVMe Solid State Drive (15mm) TCG Opal
+3.2TB Micron 7500 MAX Series U.3 PCIe 4.0 1x4 NVMe Solid State Drive (15mm) TCG Opal
+6.4TB Micron 7500 MAX Series U.3 PCIe 4.0 1x4 NVMe Solid State Drive (15mm) TCG Opal
+12.8TB Micron 7500 MAX Series U.3 PCIe 4.0 1x4 NVMe Solid State Drive (15mm) TCG Opal
+Action
+Select
+Select
+Select
+Select
+Select
+Select
+Select
+Select
+Select
+Select
+Main Specifications
+Product Type
+Server
+Server
+Server
+Server
+Server
+Server
+Server
+Server
+Server
+Server
+Storage Capacity
+960GB
+1.92TB
+3.84TB
+7.68TB
+15.36TB
+800GB
+1.6TB
+3.2TB
+6.4TB
+12.8TB
+Form Factor
+U.3 Internal
+U.3 Internal
+U.3 Internal
+U.3 Internal
+U.3 Internal
+U.3 Internal
+U.3 Internal
+U.3 Internal
+U.3 Internal
+U.3 Internal
+Interface
+PCIe 4.0 1x4 NVMe
+PCIe 4.0 1x4 NVMe
+PCIe 4.0 1x4 NVMe
+PCIe 4.0 1x4 NVMe
+PCIe 4.0 1x4 NVMe
+PCIe 4.0 1x4 NVMe
+PCIe 4.0 1x4 NVMe
+PCIe 4.0 1x4 NVMe
+PCIe 4.0 1x4 NVMe
+PCIe 4.0 1x4 NVMe
+Series
+7500 PRO
+7500 PRO
+7500 PRO
+7500 PRO
+7500 PRO
+7500 MAX
+7500 MAX
+7500 MAX
+7500 MAX
+7500 MAX
+Z-height
+15mm
+15mm
+15mm
+15mm
+15mm
+15mm
+15mm
+15mm
+15mm
+15mm
+Endurance
+1x DWPD
+1x DWPD
+1x DWPD
+1x DWPD
+1x DWPD
+3x DWPD
+3x DWPD
+3x DWPD
+3x DWPD
+3x DWPD
+Detailed Specifications
+Lifetime Endurance
+1752 TBW
+3504 TBW
+7008 TBW
+14016 TBW
+28032 TBW
+4380 TBW
+8760 TBW
+17520 TBW
+35040 TBW
+70080 TBW
+Life Expectancy
+2 million hours MTTF
+2 million hours MTTF
+2 million hours MTTF
+2 million hours MTTF
+2 million hours MTTF
+2 million hours MTTF
+2 million hours MTTF
+2 million hours MTTF
+2 million hours MTTF
+2 million hours MTTF
+Read IOPS
+800,000 IOPS
+1,000,000 IOPS
+1,100,000 IOPS
+1,100,000 IOPS
+1,100,000 IOPS
+800,000 IOPS
+1,000,000 IOPS
+1,100,000 IOPS
+1,100,000 IOPS
+1,100,000 IOPS
+Write IOPS
+85,000 IOPS
+145,000 IOPS
+180,000 IOPS
+215,000 IOPS
+250,000 IOPS
+145,000 IOPS
+270,000 IOPS
+390,000 IOPS
+400,000 IOPS
+410,000 IOPS
+Read Speed
+6800 MB/s
+6800 MB/s
+6800 MB/s
+7000 MB/s
+7000 MB/s
+6800 MB/s
+6800 MB/s
+6800 MB/s
+7000 MB/s
+7000 MB/s
+Write Speed
+1400 MB/s
+2700 MB/s
+5300 MB/s
+5900 MB/s
+5900 MB/s
+1400 MB/s
+2700 MB/s
+5300 MB/s
+5900 MB/s
+5900 MB/s
+NAND
+Micron 200+ layer 3 TLC NAND
+Micron 200+ layer 3 TLC NAND
+Micron 200+ layer 3 TLC NAND
+Micron 200+ layer 3 TLC NAND
+Micron 200+ layer 3 TLC NAND
+Micron 200+ layer 3 TLC NAND
+Micron 200+ layer 3 TLC NAND
+Micron 200+ layer 3 TLC NAND
+Micron 200+ layer 3 TLC NAND
+Micron 200+ layer 3 TLC NAND
+Action
+Select
+Select
+Select
+Select
+Select
+Select
+Select
+Select
+Select
+Select

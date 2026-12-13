@@ -1,0 +1,380 @@
+URL: https://docs.virtuozzo.com/virtuozzo_infrastructure_7_4_admins_guide/managing-licenses.html
+Scaricata: 2026-12-13 23:03 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+License | Infrastructure Docs 7.4
+7.4
+7.3
+7.3.1
+7.4
+8.0
+Docs menu
+MENU
+Product
+Infrastructure System (V/IS)
+V/Storage
+Application Management (V/AM)
+V/Server
+V/Cloud
+Support
+Product Support
+Support Plans
+Professional Services
+Partners
+IaaS Providers
+PaaS Providers
+Technology Partners
+Distributors
+Resellers
+Become a Partner
+Get in touch
+Documentation Portal for Virtuozzo Infrastructure
+7.4
+7.3
+7.3.1
+7.4
+8.0
+Search
+en
+cn - 简体中文
+de - Deutsch
+jp - 日本語
+br - Português (Brasil)
+es - Español
+tr - Türkçe
+Getting Started
+Key concepts
+High availability
+Data redundancy
+Failure domains
+Storage tiers
+Storage policies
+Cluster rebuilding
+Garbage collection
+Requirements and planning
+Deployment scenarios
+Planning compute
+Planning object storage
+Planning backup storage
+Scaling and growth
+Hardware compatibility
+Requirements reference
+Deployment guide
+Minimum hardware requirements
+Hardware specification examples
+Installation
+Infrastructure setup
+Storage cluster setup
+Compute cluster setup
+Extra configuration
+Platform acceptance tests
+Installation Guide
+Preparing the bootable media
+Making a bootable USB drive
+Attaching an IPMI virtual drive
+Setting up a PXE server
+Connecting to the server via VNC
+Creating a kickstart file
+Kickstart options
+Kickstart scripts
+Kickstart file example
+Installing in the attended mode
+Installing in the unattended mode
+Troubleshooting installation
+Administrator guide
+Infrastructure
+Command-line interface
+Networking
+Infrastructure nodes
+License
+Checking KA server connectivity
+Installing the license
+Updating the license
+Projects and users
+Settings
+Updates
+Storage cluster
+Architecture overview
+Storage performance
+Storage cluster deployment
+Remote iSCSI devices as storage disks
+Storage cluster scalability
+Memory for storage services
+Node disk replacement
+Releasing storage nodes
+Compute
+About compute
+Compute resource provisioning
+Compute deployment
+Compute configuration
+Virtual machines
+Compute networking
+Compute storage
+Compute backups
+Kubernetes clusters
+Compute nodes
+Resource policies
+Migrations from external platforms
+Compute resource metering
+Object storage
+About S3
+Supported Amazon S3 features
+Best practices for using S3
+Object storage space provisioning
+Object storage deployment
+S3 configuration
+S3 users
+S3 buckets
+S3 accounts
+S3 data replication
+S3 nodes
+Block storage
+Sample block storage
+Block storage space provisioning
+iSCSI target groups
+iSCSI targets
+iSCSI volumes
+iSCSI access control
+NFS storage
+NFS storage space provisioning
+NFS storage deployment
+NFS shares
+NFS exports
+NFS access control
+NFS nodes
+File storage
+File storage space provisioning
+File storage deployment
+Joining Active Directory
+SMB shares
+SMB exports
+File storage nodes
+Backup storage
+Backup storage architecture
+Backup storage space provisioning
+Backup storage deployment
+Backup storage configuration
+Backup storage registrations
+Backup storage geo-replication
+Backup storage nodes
+Compacting backup archives
+Monitoring
+Alerts
+Dashboards
+Logs
+Remote monitoring
+Benchmarking
+Storage cluster best practices
+Configuration examples
+Benchmarking the network
+Benchmarking disks
+Benchmarking virtual machines
+Benchmarking NFS, iSCSI, and S3
+Limiting performance
+Troubleshooting performance issues
+General considerations
+Security hardening
+General recommendations
+Password policy
+Access control
+System hardening
+Network security
+Service security
+Data encryption
+Monitoring and logging
+Two-factor authentication
+Technical support
+Self-Service Guide
+Logging in to the panel
+Two-factor authentication
+Notifications
+API credentials
+Self-service users
+Self-service projects
+Compute resources
+Virtual machines
+Kubernetes clusters
+Compute images
+Compute volumes
+Virtual networks
+VPN connections
+Virtual routers
+Floating IP addresses
+Security groups
+Load balancers
+Compute backups
+SSH keys
+Migrations from external platforms
+S3 resources
+Enabling S3 access
+S3 access keys
+S3 buckets
+S3 bucket policies
+S3 files and folders
+Storage User Guide
+S3 buckets
+CyberDuck
+Legacy user panel
+Mountain Duck
+S3 naming policies
+AWS command-line interface
+Using iSCSI targets
+VMware ESXi
+Linux
+Microsoft Hyper-V
+Using NFS shares
+Linux
+macOS
+SMB shares
+SMB share connection
+NTFS permissions
+API Guide
+Compute API reference
+Authentication
+Listing public endpoints
+Domains and projects
+Flavors
+Floating IP addresses
+Images
+Kubernetes clusters
+Load balancers
+Metering service
+Network ports
+Placements
+Security groups
+SSH keys
+Users
+Groups and roles
+Virtual machines
+Virtual networks
+Virtual routers
+Volume backups
+Volumes
+Volume snapshots
+VPN connections
+S3 orchestration API reference
+Account management
+Authentication
+Object storage health check
+Limit management
+Quota management
+Replication management
+Object storage configuration
+Usage statistics
+User management
+Migration Guides
+Acronis Cyber Cloud Migration from VMware
+Hystax Acura Migration from VMware
+Arrosoft CloudAny Migration from VMware
+CloudBase Coriolis Migration Guide
+Integrations
+Compute integration
+Hystax Acura Integration
+Leostream Integration
+BitNinja Integration
+CloudBlue Connect Integration
+Storware Integration
+WHMCS Integration
+CloudBase Coriolis Integration
+S3 integration
+Integration methods
+Command-line interface
+REST API
+Storage for Vertica in Eon Mode
+WHMCS
+Tutorials
+How to get S3 usage statistics
+Managed Kubernetes
+How to deploy WordPress in Kubernetes
+How to use Trilio for Kubernetes backups
+How to use Velero for Kubernetes backups
+How to use Milvus and Kubernetes for RIS
+How to deploy Osie on Kubernetes
+How to customize OpenStack services
+How to use IaC tools on Virtuozzo Infrastructure
+Infrastructure management with Terraform
+How to deploy nested Virtuozzo Infrastructure clusters
+How to back up volumes with image copy
+How to customize flavors for VM performance
+How to use Auth0 as an identity provider
+How to mirror the Virtuozzo Infrastructure repository
+How to update Virtuozzo Infrastructure to the RTM version
+How to deploy Virtuozzo Infrastructure on OVHcloud
+License
+Virtuozzo Infrastructure comes with a trial license that allows you to evaluate its features. For production environments, the product uses license keys as a licensing model. Implementing the provisioning model, keys are time-limited (lease and annual) or perpetual and grant a certain amount of resources per cluster.
+License types
+The logical storage limit only affects Virtuozzo Storage and does not take into account any external storages connected to the cluster.
+Trial
+The trial license has no expiration date but limits the number of physical CPU cores to 96 and logical storage capacity to 1 TB.
+Lease
+The lease license can only be activated online and updates every month while it is active in the Key Authentication (KA) licensing server. The cluster must have an Internet connection to be able to access the KA server.
+A lease license key prolongs the expiration date and/or increases the amount of allowed cluster resources:
+Total used logical storage limit
+Annual
+The annual license has a subscription period of one year and can be activated either online or offline. For online activation and automatic renewal, the cluster must have access to the KA server. If the license is active in the KA server, automatic renewal starts approximately 10 days before the expiration date. If the KA server is temporarily unreachable, the system retries renewal periodically. You can also renew the license manually at any time by updating it from the command-line interface.
+An annual license key prolongs the expiration date and/or increases the amount of allowed cluster resources:
+Number of physical CPU cores on compute nodes
+Total used logical storage limit
+Perpetual
+The perpetual license has no expiration date and can be activated either online or offline. For online activation, the cluster must have access to the KA server.
+A perpetual license key increases the amount of allowed cluster resources:
+Number of physical CPU cores on compute nodes
+Total used logical storage limit
+License enforcing rules
+When the amount of used logical storage exceeds the license limit, the system stops all write operations to the Virtuozzo Storage cluster. As a result, all virtual machines and storage services stop working. The normal cluster operations are restored as soon as a new license is installed or the amount of used logical storage space decreases.
+When the number of physical cores exceeds the license limit, the system fences compute nodes to meet the licensed cores number. The priority order for fencing nodes is as follows:
+Unhealthy controller nodes
+Worker nodes with minimum uptime
+Controller nodes
+The primary controller node
+This is a non-disruptive operation as a fenced node only stops accepting new VMs but does not stop running VMs. Fenced nodes are returned to operation as soon as you update the license.
+Limitations
+The license is linked to the cluster HWID, which changes during cluster reinstallation. In Virtuozzo Infrastructure, the cluster HWID is not tied to physical hardware, it is a software-generated identifier calculated from the cluster name and the timestamp recorded when the first MDS is created. As a result, recreating the cluster on the same hardware creates a completely new cluster with a new HWID. To reuse an existing license after reinstalling the cluster, contact your sales representative to request a license HWID reset, and then install the license again.
+Block storage space used by iSCSI LUNs and compute volumes is not fully thin provisioned. After user data removal, unused storage space is not reclaimed and is reported as actual used space. For more details, refer to
+Logical space chart
+.
+Prerequisites
+The storage cluster is created by following the instructions in
+Storage cluster deployment
+.
+In this section:
+Checking KA server connectivity
+Installing the license
+Updating the license
+Products
+Infrastructure System (V/IS)
+V/Storage
+Application Management (V/AM)
+V/Server
+V/Cloud
+Solutions
+VMware Alternative
+Platform as a Service
+Kubernetes Orchestration
+Database Management
+High-Performance Storage
+Multi-Cloud Platform
+Partners
+PaaS Providers
+IaaS Providers
+Technology Partners
+Resellers
+Distributors
+Become a Partner
+Support
+Product Support
+Support Plans
+Professional Services
+Product Updates
+Videos
+Company
+About
+Leadership
+Case Studies
+Blog
+Events
+Contact
+© Virtuozzo.
+All rights reserved. |
+Privacy & Legal
+×

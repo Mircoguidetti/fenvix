@@ -1,0 +1,1694 @@
+URL: https://mase.gov.it/sites/default/files/archivio/biblioteca/gas_fluorurati_app_refrigerazione.pdf
+Scaricata: 2026-12-13 23:07 UTC
+HTTP: 200 application/pdf 
+---
+                        INFORMAZIONI
+
+                                  per
+
+      OPERATORI DI APPARECCHIATURE
+CONTENENTI GAS FLUORURATI AD EFFETTO SERRA
+
+              Apparecchiature ﬁsse di refrigerazione,
+                    condizionamento d’aria
+                       e pompe di calore
+
+
+   Regolamento (CE) n. 842/2006 su taluni gas ﬂuorurati ad eﬀetto serra
+                          e atti di esecuzione
+             Europe Direct è un servizio a vostra disposizione per aiutarvi
+            a trovare le risposte ai vostri interrogativi sull'Unione europea
+
+                                    Numero verde unico (1:
+                                  00 800 6 7 8 9 10 11
+   (*)   Alcuni gestori di telefonia mobile non consentono l’accesso ai numeri 00 800 o non
+         ne accettano la gratuità.
+
+
+
+Numerose altre informazioni sull'Unione europea sono disponibili su Internet consultando
+il portale Europa (http://europa.eu).
+
+
+
+Lussemburgo: Uﬃcio delle pubblicazioni uﬃciali delle Comunità europee, 2009
+
+ISBN 978-92-79-10260-8
+DOI 10.2779/95695
+
+© Comunità europee, 2009
+Riproduzione autorizzata con citazione della fonte
+Indice
+
+1      Introduzione...............................................................................................                              1
+
+2      Informazioni generali sui gas ﬂuorurati e sul relativo regolamento .                                                                     2
+
+       2.1         Riscaldamento globale ...............................................................................                        2
+
+       2.2         Cosa sono i gas ﬂuorurati ad eﬀetto serra? ..........................................                                        3
+
+       2.3         Quadro generale del regolamento sugli F-gas ...................................                                              4
+
+3      A chi si rivolge il presente opuscolo? ...................................................                                               6
+
+       3.1         Quali tipi di apparecchiature sono interessati? .....................................                                        6
+
+       3.2         Come individuare i refrigeranti contemplati dal regolamento ........                                                         7
+
+       3.3         Chi è l’operatore dell’apparecchiatura? ....................................................                                 9
+
+4      Quali sono gli obblighi dell'operatore?...............................................                                                  11
+
+       4.1         Come determinare la quantità di gas ﬂuorurati di un'applica-
+                   zione ...................................................................................................................   12
+
+       4.2         Come individuare i sistemi ermeticamente sigillati ............................                                             14
+
+5      Quali sono i compiti dell'operatore? .....................................................                                              15
+
+       5.1         Garantire la correttezza di installazione, manutenzione o ripa-
+                   razione dell’apparecchiatura ....................................................................                           15
+
+       5.2         Prevenire e riparare le perdite ...................................................................                         16
+
+       5.3         Controllare le perdite ........................................................................................             16
+
+       5.4         Installare sistemi di rilevamento delle perdite .......................................                                     17
+
+       5.5         Tenere un registro ..........................................................................................               18
+
+       5.6         Recuperare il refrigerante .............................................................................                    19
+
+6      Informazioni sulla certiﬁcazione del personale tecnico e dell'impresa                                                                   20
+
+7      Informazioni sulle etichette ..................................................................                                         22
+
+8      Sanzioni per mancata conformità .........................................................                                               22
+
+Allegato I:        elenco degli atti di esecuzione del regolamento (CE)
+                   n. 842/2006 ...............................................................................                                 23
+
+Allegato II:       gas ﬂuorurati elencati nell’allegato I del regolamento (CE)
+                   n. 842/2006 ...............................................................................                                 24
+
+Allegato III: campione di un registro dell’apparecchiatura ........................                                                            27
+
+Allegato IV: ulteriori informazioni ...............................................................                                            28
+1
+
+             Introduzione
+
+
+
+Nel quadro del protocollo di Kyoto l’Unione europea si è impegnata a ridurre le proprie
+emissioni di gas ad eﬀetto serra nel periodo 2008-2012 dell’8% rispetto ai livelli del 1990,
+anno di riferimento. Il protocollo di Kyoto riguarda i principali gas ad eﬀetto serra: bios-
+sido di carbonio (CO2), metano (CH4), protossido di azoto (N2O) e tre gruppi di gas ﬂuo-
+rurati (i cosiddetti F-gas): idroﬂuorocarburi (HFC), perﬂuorocarburi (PFC) ed esaﬂuoruro
+di zolfo (SF6).
+
+Per ridurre le emissioni di tali gas ﬂuorurati allo scopo di conseguire gli obiettivi dell’UE
+in materia di cambiamenti climatici e adempiere agli obblighi derivanti dal protocollo di
+Kyoto, il 17 maggio 2006 il Parlamento europeo e il Consiglio hanno adottato il regola-
+mento (CE) n. 842/2006 su taluni gas ﬂuorurati ad eﬀetto serra (regolamento sugli
+F-gas). Tale regolamento, in vigore dal 4 luglio 20071, stabilisce requisiti speciﬁci per le
+varie fasi dell’intero ciclo di vita dei gas ﬂuorurati, dalla produzione sino a ﬁne vita. Ne
+consegue che sono interessati dal regolamento vari soggetti coinvolti nel ciclo di vita dei
+gas ﬂuorurati, tra cui produttori, importatori ed esportatori di tali gas, nonché fabbricanti
+e importatori di taluni prodotti e apparecchiature contenenti F-gas e operatori delle ap-
+parecchiature.
+
+Il regolamento è integrato da 10 regolamenti della Commissione (atti di esecuzione) che
+deﬁniscono gli aspetti tecnici di alcune delle sue disposizioni (cfr. allegato I).
+
+Il presente opuscolo è destinato agli operatori di apparecchiature ﬁsse di refrigera-
+zione, condizionamento d’aria e pompe di calore in cui i gas ﬂuorurati sono utilizzati
+come refrigeranti. Sono esclusi gli impianti di refrigerazione di condizionamento d’aria
+usati in tutte le modalità di trasporto.
+
+Il presente documento ha lo scopo di fornire informazioni e orientamenti in merito alle
+disposizioni pertinenti del regolamento (CE) n. 842/2006 e dei relativi atti di esecuzione
+e non ha carattere vincolante. Sono disponibili pubblicazioni separate per gli operatori
+di altre apparecchiature e per il personale tecnico e le società interessati dal regolamento.
+I requisiti derivanti da tale regolamento per i produttori, gli importatori e gli esportatori
+di gas ﬂuorurati e per i fabbricanti e gli importatori di taluni prodotti e apparecchiature
+contenenti gas ﬂuorurati sono sintetizzati in un foglio di istruzioni separato.
+
+
+
+
+__________________________
+1
+    L’articolo 9 e l’allegato II del regolamento sono entrati in vigore il 4 luglio 2006.
+
+                                                                                                1
+    2
+        Informazioni generali sui gas ﬂuorurati e
+               sul relativo regolamento
+
+
+    2.1 Riscaldamento globale
+
+    Le espressioni “riscaldamento globale” o “eﬀetto serra” sono comunemente usate per de-
+    scrivere l’aumento della temperatura superﬁciale media della Terra nel corso del tempo.
+    Si calcola che nell’ultimo secolo il clima terrestre abbia subito un riscaldamento compreso
+    tra 0,6 e 0,9 gradi Celsius. Gli scienziati sono giunti alla conclusione che “la maggior parte
+    dell’aumento delle temperature medie globali osservato a partire dalla metà del XX se-
+    colo è molto probabilmente dovuta all’aumento osservato delle concentrazioni di gas
+    ad eﬀetto serra di origine antropica (prodotti cioè dall’attività umana)”2. I principali gas
+    serra di origine antropica sono quelli disciplinati dal protocollo di Kyoto: biossido di car-
+    bonio (CO2), metano (CH4), protossido di azoto (N2O) e gas ﬂuorurati di origine antropica.
+    Sono gas ad eﬀetto serra rilevanti anche le sostanze che riducono lo strato di ozono di-
+    sciplinate nell’ambito del protocollo di Montreal, come i cloroﬂuorocarburi (CFC), gli idro-
+    cloroﬂuorocarburi (HCFC) e gli halon.
+
+
+
+
+    Figura 1     Principio sempliﬁcato del riscaldamento globale
+
+    Principio sempliﬁcato del riscaldamento globale
+
+    La Terra riceve energia dal Sole sotto forma di luce solare (radiazione solare a onde corte)
+    che penetra nell’atmosfera relativamente senza impedimenti. Circa il 30% della radia-
+    zione solare a onde corte in ingresso viene riﬂesso dall’atmosfera e dalla superﬁcie e rie-
+    messo verso l’esterno nello spazio. Il restante 70% viene assorbito dalla superﬁcie
+    terrestre (terre, oceani) e dallo strato inferiore dell’atmosfera. La parte assorbita riscalda
+    la superﬁcie terrestre e viene nuovamente irradiata come radiazione termica (infrarossa)
+    a onde lunghe, che al contrario della radiazione a onde corte non è in grado di penetrare
+    l’atmosfera, ma viene riﬂessa dalle nuvole e assorbita dai gas ad eﬀetto serra atmosferici.
+    Questi ultimi intrappolano il calore nel sistema costituito da superﬁcie terrestre e tropo-
+    sfera.
+
+    __________________________
+    2
+        Quarta relazione di valutazione del Gruppo intergovernativo sui cambiamenti climatici (IPCC),
+        http://www.ipcc.ch/ipccreports/ar4-syr.htm
+
+2
+Storicamente, le concentrazioni naturali di gas ad eﬀetto serra hanno mantenuto la Terra
+a un livello di calore tale da consentire il mantenimento della vita come la conosciamo.
+Maggiore è la quantità di gas ad eﬀetto serra di origine antropica presente nell’atmosfera,
+maggiore è la quantità di radiazione infrarossa riﬂessa sulla superﬁcie terrestre; così si crea
+il cosiddetto “eﬀetto dei gas serra antropogenici”, che ha come risultato un riscaldamento
+globale della Terra.
+
+2.2 Cosa sono i gas ﬂuorurati ad eﬀetto serra?
+
+I gas ﬂuorurati o F-gas (HFC, PFC e SF6) sono sostanze chimiche artiﬁciali usate in vari set-
+tori e applicazioni.
+
+Sono diventati molto diﬀusi dagli anni ’90 come sostituti di alcune sostanze che riducono
+lo strato di ozono3 utilizzate all’epoca nella maggior parte delle applicazioni, come i clo-
+roﬂuorocarburi (CFC) e gli idrocloroﬂuorocarburi (HCFC), e gradualmente eliminate in
+base al protocollo di Montreal.
+
+I gas ﬂuorurati non contribuiscono alla riduzione dello strato di ozono, tuttavia la maggior
+parte di essi presenta un elevato potenziale di riscaldamento globale (GWP).
+
+Il GWP utilizzato nel contesto del regolamento sugli F-gas è calcolato
+sulla base del potenziale di riscaldamento in 100 anni di un chilo-                                           Potenziale di riscaldamento
+grammo di un gas ﬂuorurato rispetto a un chilogrammo di CO2.4                                                       globale (GWP)
+
+Gli HFC costituiscono il gruppo più comune di gas ﬂuorurati. Trovano                                    Si tratta di un indice che descrive le ca-
+impiego in vari settori e applicazioni, ad esempio come refrigeranti                                    ratteristiche radiative dei gas ad eﬀetto
+negli impianti di refrigerazione e di condizionamento dell’aria e nelle                                 serra e rappresenta l'eﬀetto combinato
+pompe di calore, come agenti espandenti per schiume, come agenti                                        dei diﬀerenti tempi di permanenza in
+estinguenti in sistemi antincendio, propellenti per aerosol e solventi.                                 atmosfera di tali gas con la loro relativa
+                                                                                                        eﬃcacia di assorbimento della radia-
+I PFC sono di norma usati nel settore dell’elettronica (ad esempio                                      zione infrarossa in uscita. Questo in-
+per la pulizia al plasma di wafer di silicio) e nell’industria cosmetica                                dice esprime il rapporto tra il
+e farmaceutica (estrazione di prodotti naturali come nutraceutici e                                     riscaldamento prodotto da una massa
+aromi), ma in misura minore anche negli impianti di refrigerazione                                      unitaria di un determinato gas ad ef-
+come sostitutivi dei CFC – spesso in combinazione con altri gas. In                                     fetto serra presente attualmente nel-
+passato i PFC venivano utilizzati come agenti estinguenti e possono                                     l'atmosfera, e quel-lo prodotto da una
+ancora trovarsi nei sistemi di protezione antincendio più vecchi.                                       massa unitaria di biossido di carbonio
+                                                                                                        (CO2).
+L’SF6 viene usato principalmente come gas di isolamento e di spe-
+gnimento d’arco in apparecchi di manovra (commutatori) di alta ten-                                     (fonte: terza relazione di valutazione
+sione e come gas di protezione nella produzione di magnesio e                                             IPCC)
+alluminio.
+
+L’allegato II del presente opuscolo fornisce un quadro generale delle sostanze oggetto
+del regolamento sugli F-gas, comprendente il rispettivo potenziale di riscaldamento glo-
+bale e le applicazioni tipiche.
+
+
+
+
+___________________________________
+3
+    Le sostanze che riducono lo strato di ozono sono sostanze che distruggono lo strato di ozono della Terra. Contengono
+    di norma cloro o bromo. Tali sostanze sono disciplinate dal regolamento (CE) n. 2037/2000 del Parlamento europeo e
+    del Consiglio del 29 giugno 2000 sulle sostanze che riducono lo strato di ozono.
+4
+    I dati relativi al GWP in 100 anni elencati nell'allegato II sono quelli pubblicati nella terza relazione di valutazione adot-
+    tata dal Gruppo intergovernativo sui cambiamenti climatici (IPCC). Tali valori sono compresi tra 97 per il fluorometano
+    (HFC-41) e 22 200 per l'esafluoruro di zolfo.
+
+                                                                                                                                             3
+    2.3 Quadro generale del regolamento sugli F-gas
+
+    L’obiettivo generale del regolamento sugli F-gas è ridurre le emissioni di tali gas attra-
+    verso una serie di misure o azioni adottate in ogni fase del loro ciclo di vita.
+
+
+
+               Dati relativi a produzione,
+               importazione ed
+               esportazione di gas
+                                                                    Importatore di
+               fluorurati comunicati
+                                                                     gas fluorurati
+               annualmente (articolo 6)
+
+
+
+
+                                                                                                                    Usi specifici
+                                                                                                                    vietati (articolo 8)
+                                                 Produttore di
+                   Esportatore di                gas fluorurati
+                   gas fluorurati                                          Utilizzatore di
+                                                                           gas fluorurati
+
+
+
+                                                                          Importatore di prodotti
+                                                                           ed apparecchiature
+                                            Chi è                        contenenti gas fluorurati
+                                                                                                                           Divieto di immissione
+                                        interessato?                                                                       in commercio di
+                                                                                                                           specifici prodotti ed
+                                                                                                                           apparecchiature
+                                                                                                                           (articolo 9)
+
+                                                              Fabbricante di prodotti
+                                                               ed apparecchiature                                          Etichettatura di prodotti
+                                                             contenenti gas fluorurati                                     ed apparecchiature
+                                                                                                                           prima dell'immissione
+                                                                                                                           in commercio
+                                                                                                                           (articolo 7)
+
+
+
+
+                             Operatore di apparecchiature/sistemi contenenti gas fluorurati
+
+
+
+
+                                                     Personale tecnico e imprese
+
+
+
+     Prevenzione di        Installazione,           Recupero di gas         Talune                   Tenuta di un             Installazione di
+     perdite da talune     manutenzione o           fluorurati durante      apparecchiature          registro per talune      sistemi di
+     apparecchiature.      riparazione,             le operazioni di        sottoposte a             apparecchiature          rilevamento delle
+     Riparazione           compresa la              manutenzione o          controlli regolari       (articolo 3,             perdite in talune
+     quanto prima          riparazione di           riparazione e           da parte di              paragrafo 6)             applicazioni
+     possibile delle       perdite in taluni        prima dello             personale                                         (articolo 3,
+     perdite rilevate      sistemi ed               smaltimento             certificato per                                   paragrafo 3)
+     (articolo 3,          apparecchiature          definitivo dei          verificare
+     paragrafo 1)          da parte di              prodotti e delle        l'eventuale
+                           personale e              apparecchiature         presenza di perdite
+                           imprese certificati      (articolo 4)            (articolo 3,
+                           (articolo 5)                                     paragrafo 2)
+
+
+
+
+    Figura 2      Quadro generale dei principali soggetti interessati dal regolamento sugli F-gas e dai relativi
+                  requisiti
+
+
+
+
+4
+I requisiti del regolamento sugli F-gas riguardano:
+
+-   produttori, importatori ed esportatori di gas ﬂuorurati;
+
+-   fabbricanti e importatori che immettono in commercio nell'UE taluni prodotti e ap-
+    parecchiature contenenti gas ﬂuorurati;
+
+-   utilizzatori di SF6 nella pressofusione del magnesio e per il riempimento degli pneu-
+    matici;
+
+-   operatori di talune apparecchiature e sistemi contenenti gas ﬂuorurati;
+
+-   personale tecnico e imprese coinvolti in determinate attività collegate ad apparec-
+    chiature contenenti gas ﬂuorurati.
+
+Come già descritto in precedenza, i gas ﬂuorurati sono impiegati in vari settori di appli-
+cazione. Nel regolamento sugli F-gas sono deﬁniti obblighi speciﬁci per gli operatori dei
+seguenti tipi di apparecchiature:
+
+-   impianti ﬁssi di refrigerazione, di condizionamento d’aria e pompe di calore;
+
+-   impianti ﬁssi di protezione antincendio ed estintori;
+
+-   quadri e apparecchi di manovra (commutatori) di alta tensione;
+
+-   apparecchiature contenenti solventi.
+
+Rientrano nel regolamento sugli F-gas anche altri prodotti e apparecchiature, comprese
+apparecchiature mobili, contenenti gas ﬂuorurati.
+
+
+
+
+                                                                                             5
+                3
+                    A chi si rivolge il presente
+                             opuscolo?
+
+
+                  Oggetto del presente opuscolo sono i requisiti stabiliti nel regolamento sugli F-gas per
+                  gli operatori di apparecchiature ﬁsse di refrigerazione, condizionamento d’aria e
+                  pompe di calore, che contengono gas ﬂuorurati come refrigeranti. Come primo passo,
+                  è pertanto necessario determinare con esattezza a chi sono destinati i relativi requisiti
+                  del regolamento sugli F-gas e quindi il presente opuscolo.
+
+                  3.1 Quali tipi di apparecchiature sono interessati?
+
+                  Un’apparecchiatura ﬁssa è deﬁnita come un’apparecchiatura che di norma non è in mo-
+                  vimento durante il suo funzionamento. Di conseguenza, non rientrano nel presente opu-
+                  scolo le apparecchiature di refrigerazione e di condizionamento d’aria usate in tutte le
+                  modalità di trasporto.
+
+                  Le apparecchiature ﬁsse sono utilizzate in diverse conﬁgurazioni e in tutti i tipi di ediﬁci,
+                  comprese abitazioni, uﬃci, supermercati, negozi, fabbriche, stabilimenti di lavorazione,
+                               magazzini frigoriferi, ristoranti, bar, ospedali e scuole.
+
+          Circuito di                    Le apparecchiature di refrigerazione, condizionamento d’aria e pompe
+        refrigerazione                   di calore sono basate sullo stesso processo termodinamico e conten-
+                                         gono refrigeranti simili. Esistono sistemi diretti e indiretti per ottenere
+Il circuito in cui circola il refri-     raﬀreddamento e riscaldamento: un sistema diretto è caratterizzato da
+gerante comprende il com-                un unico circuito contenente il refrigerante. Nel luogo dove è necessario
+pressore, il condensatore, la            il raﬀreddamento o il riscaldamento avviene lo scambio di calore. Un si-
+valvola di espansione e l’eva-           stema indiretto ha due circuiti con un primo scambio di calore tra i ﬂuidi
+ poratore.                               del circuito primario e del circuito secondario e un secondo scambio di
+                                         calore nel luogo dove è necessario il raﬀreddamento o il riscaldamento.
+                                       Il primo circuito contiene il refrigerante.
+
+                  • Apparecchiature di refrigerazione
+
+                  Le apparecchiature di refrigerazione sono progettate per raﬀreddare prodotti o spazi di
+                  immagazzinamento al di sotto della temperatura ambiente. Comprendono frigoriferi e
+                  congelatori per uso domestico, banchi per gelaterie, magazzini refrigerati, magazzini fri-
+                  goriferi e impianti di raﬀreddamento per lavorazioni industriali.
+
+                  Le applicazioni per le apparecchiature di refrigerazione sono molteplici: dall’uso dome-
+                  stico alla vendita al dettaglio, all’uso industriale. Le dimensioni nell’ambito di queste di-
+                  verse applicazioni variano dai frigoriferi domestici con un solo comparto ad ampi
+                  magazzini frigoriferi, con cariche di gas ﬂuorurati che variano da meno di 0,1 kg (refrige-
+                  razione domestica) sino a parecchie migliaia di kg (refrigerazione industriale).
+
+                  • Apparecchiature di condizionamento d’aria
+
+                  La principale funzione delle apparecchiature di condizionamento d’aria è raﬀreddare e/o
+                  controllare la temperatura in camere o ediﬁci mantenendola a un determinato livello. Le
+                  dimensioni delle apparecchiature variano da piccole unità (per esempio, unità mobili da
+                  collegare alla presa di corrente) sino a grandi apparecchiature ﬁsse, installate per raﬀred-
+                  dare interi ediﬁci come uﬃci o ospedali. Le apparecchiature di condizionamento d’aria
+                  sono usate nei settori residenziale, commerciale, pubblico e industriale.
+
+6
+     A seconda della conﬁgurazione, è possibile distinguere tra condizionatori d’aria mo-
+     noblocco (nei quali tutti i componenti essenziali sono ospitati in un unico elemento)
+     e i cosiddetti “split system” (nei quali i componenti essenziali di raﬀreddamento/ri-
+     scaldamento sono ospitati in vari elementi). Gli stabili adibiti a uﬃci, negozi o ospedali
+     dispongono in genere di diversi sistemi, quali piccoli condizionatori split e grandi im-
+     pianti centralizzati, che spesso utilizzano un impianto secondario di acqua refrigerata.
+
+     La carica di refrigerante delle apparecchiature di condizionamento d’aria varia da
+     meno di 0,5 kg a oltre 100 kg per i grandi impianti per uso non domestico.
+
+• Pompe di calore
+
+     Le pompe di calore sono macchine che utilizzano un circuito di refrigerazione per
+     estrarre energia da un ambiente o da una fonte di calore di scarto e fornire calore utile.
+     Inoltre, sono disponibili sistemi reversibili che hanno una funzione di raﬀreddamento
+     oltre che di riscaldamento.
+
+     Le pompe di calore ﬁsse sono usate sia nelle abitazioni sia nei settori commerciali e
+     industriali per riscaldamento e raﬀreddamento, per la produzione di acqua alla tem-
+     peratura richiesta utilizzata nei processi industriali, per il recupero di calore e altre ap-
+     plicazioni. Le pompe di calore sono tipicamente sistemi ermeticamente sigillati con
+     una carica di refrigerante variabile da 0,5 kg per le pompe di calore per acqua calda
+     ﬁno a circa 100 kg per le pompe di calore industriali.
+
+3.2 Come individuare i refrigeranti contemplati dal regolamento
+
+Il regolamento sugli F-gas riguarda le apparecchiature contenenti gas ﬂuorurati elencati
+nell’allegato II nonché i preparati (comunemente denominati “miscele”) contenenti tali
+gas nei circuiti di refrigerazione.
+
+Tipi comuni di refrigeranti
+Per i refrigeranti viene spesso utilizzata la nomenclatura industriale5, cui si fa di solito ri-
+ferimento con un numero preceduto da “R” (abbreviazione di “Refrigerante”), per esempio
+R-134a sta per HFC-134a. Si usano anche nomi commerciali speciﬁci.
+
+In Europa gli idrocarburi (non disciplinati dal regolamento sugli F-gas), come R-600a (iso-
+butano) e R-290 (propano), sono refrigeranti comuni nei frigoriferi e nei congelatori per
+uso domestico, nonché in piccole apparecchiature di refrigerazione per negozi (per esem-
+pio, vetrine frigorifero collegate ad una presa di corrente). Sono anche in uso, comunque,
+unità contenenti gas ﬂuorurati (tipicamente R-134a).
+
+Nelle apparecchiature di refrigerazione di più grandi dimensioni, come quelle usate nei
+supermercati (per esempio vetrine frigorifere con sistemi di refrigerazione centralizzati),
+sono ampiamente usati come refrigeranti gas ﬂuorurati come R-134a (HFC) e R-404A (mi-
+scela di HFC). Oltre agli F-gas, nella refrigerazione di merci sono altresì usati altri tipi di
+refrigeranti come HCFC6, R-744 (CO2), R-600a (isobutano), R-290 (propano), R-1270 (pro-
+pilene) e R-717 (NH3). Questi refrigeranti non rientrano nel regolamento sugli F-gas.
+
+Per le apparecchiature di condizionamento d’aria, i gas ﬂuorurati sono ampiamente
+impiegati come refrigeranti (per esempio R-410A o R-407C, entrambi miscele di HFC).
+Oltre agli HFC, nelle apparecchiature più datate sono ancora usati gli HCFC come R-22.
+Si utilizzano sempre più spesso altri tipi di refrigeranti come R-744 (CO2), R-600a (isobu-
+tano), R-290 (propano), R-1270 (propilene) e R-717 (NH3).
+___________________________________
+5
+    Basata sulla norma ISO 817
+6
+    Sostanze che riducono lo strato di ozono, disciplinate dal regolamento (CE) n. 2037/2000
+                                                                                                     7
+    Gas ﬂuorurati come R-134a (HFC) e R-407C (una miscela di HFC) sono impiegati princi-
+    palmente come refrigeranti in pompe di calore, mentre si utilizzano con sempre maggior
+    frequenza refrigeranti alternativi, tra cui R-744 (CO2), R-600a (isobutano), R-290 (propano),
+    R-1270 (propilene) e R-717 (NH3).
+
+    Nella seguente tabella è riportato un elenco non esaustivo di sostanze usate come re-
+    frigeranti.
+
+        Tipo                                      Refrigeranti comuni                        Refrigeranti meno comuni
+        Disciplina! dal regolamento sugli F-gas
+        HFC - fluidi puri                         R-134a                                     R-23, R-32, R-125, R-143a
+
+        Miscele contenen! HFC                     R-403 (A,B), R-404A, R-407C,               R-401 (A,B,C), R-402 (A,B),
+                                                  R-408A, R-410A, R-413A, R-417A, R-         R-405A, R-407 (A,B,D), R-411B,
+                                                  419A, R-507A                               R-416A, R-422 (A,D), R-423A,
+                                                                                             R-508A
+                                                                                                                   7
+        Altri refrigeranti – non disciplina! dal regolamento sugli F-gas bensì dal regolamento sulle ODS
+
+        HCFC - fluidi puri                        R-22                                       R-123, R-124
+        HCFC - miscele                                                                       R-406A, R-409 (A,B)
+
+        CFC - fluidi puri e miscele               R-11, R-12, R-502                          R-13
+        Altri refrigeranti – non disciplina! dal regolamento sugli F-gas né dal regolamento sulle ODS
+        Alterna!ve                                R-717 (ammoniaca), R-290                   R-744 (CO2)
+                                                  (propano), R-600a (isobutano), R-
+                                                  1270 (propilene), miscele di
+                                                  idrocarburi (HC)
+
+    Tabella 1        Refrigeranti usati comunemente in apparecchiature di refrigerazione, condizionamento d’aria
+                     e pompe di calore
+
+
+    Come identiﬁcare il tipo di refrigerante nelle apparecchiature
+
+    Il modo più facile per individuare il tipo di refrigerante è controllare l’etichetta sull’appa-
+    recchiatura. Le apparecchiature di refrigerazione, di condizionamento d’aria e pompe di
+    calore contenenti gas ﬂuorurati immesse in commercio nell'UE dopo il 1° aprile 2008 de-
+    vono riportare un’etichetta con il testo “Contiene gas ﬂuorurati ad eﬀetto serra disci-
+    plinati dal protocollo di Kyoto”8 e devono anche indicare il tipo e la quantità di gas
+    ﬂuorurato. Nella sezione 7 è riportato un esempio di tale etichetta. In molti casi sono di-
+    sponibili informazioni importanti anche su apparecchiature immesse in commercio in
+    data antecedente al 1° aprile 2008.
+
+    Se sull’etichetta non si trovano le necessarie informazioni, il manuale o le speciﬁche tec-
+    niche dovrebbero indicare il tipo di refrigerante contenuto nell’apparecchiatura. In alter-
+    nativa, è opportuno richiedere tali informazioni al fornitore, al produttore o all'impresa
+    e al personale che eseguono operazioni di manutenzione o di riparazione dell’apparec-
+    chiatura.
+
+
+
+
+    ___________________________________
+    7
+            Regolamento (CE) n. 2037/2000
+    8
+            I requisiti di etichettatura sono stabiliti nel regolamento (CE) n. 1494/2007 della Commissione
+
+8
+        1
+Come stabilire se una miscela refrigerante (preparato) è contemplata dal regola-
+mento
+
+Oltre alle sostanze pure, si utilizzano preparati (miscele) contenenti gas ﬂuorurati. Ai sensi
+del regolamento sugli F-gas, i preparati sono deﬁniti come miscele
+
+-     composte da due o più sostanze di cui almeno una sia un gas ﬂuorurato ad eﬀetto
+      serra,
+
+-     quando il GWP complessivo non è inferiore a 150.
+
+Per il primo criterio, l’allegato II contiene un elenco dei pertinenti F-gas contemplati dal
+regolamento. Gli operatori devono fare riferimento a tale elenco per veriﬁcare se uno dei
+componenti della miscela vi sia incluso.
+
+Per il calcolo del GWP complessivo del preparato, oltre al GWP degli F-gas, occorre pren-
+dere in considerazione il GWP degli altri componenti che svolgono la stessa funzione (re-
+frigerante). Per determinare il GWP di sostanze diverse dagli F-gas nei preparati, si
+applicano i valori pubblicati nella prima relazione di valutazione IPCC9.
+
+    Il GWP complessivo per un preparato è una media ponderata ottenuta dalla somma
+    delle frazioni di peso delle singole sostanze moltiplicata per i rispettivi GWP.
+
+    Σ [(sostanza X% x GWP) + (sostanza Y% x GWP) + … (sostanza N% x GWP)]
+    laddove % è il contributo in peso con una tolleranza di +/- 1%.
+
+                   Esempio 1                                                  Esempio 2
+                    R-415B                                                     R-410A
+    25% HCFC-22 (GWP 1 500), 75% HFC-152a (GWP 120)              50% HFC-32 (GWP 550), 50% HFC-125 (GWP 3 400)
+
+    Σ [(25% x 1 500) + (75% x 120)] → GWP complessivo= 465       Σ [(50% x 550) + (50% x 3 400)] → GWP complessivo=
+                                                                 1 975
+    àPreparato contemplato dal regolamento sugli F-gas           à Preparato contemplato dal regolamento sugli
+    (GWP≥ 150)                                                   F-gas (GWP≥ 150)
+
+Tabella 2     Esempi di come calcolare il GWP di preparati
+
+
+3.3 Chi è l’operatore dell’apparecchiatura?
+
+Il regolamento sugli F-gas stabilisce che l’operatore dell’apparecchiatura è responsabile
+del rispetto degli obblighi normativi. L’operatore è deﬁnito come “una persona ﬁsica o
+giuridica che eserciti un eﬀettivo controllo sul funzionamento tecnico delle apparecchia-
+ture e degli impianti”. In base a questa deﬁnizione, il proprietario dell’impianto conte-
+nente gas ﬂuorurati non è automaticamente l’operatore dell’apparecchiatura.
+
+L’ “eﬀettivo controllo sul funzionamento tecnico” di un’apparecchiatura o di un impianto
+comprende, in linea di principio, i seguenti elementi:
+
+– libero accesso all'impianto, che comporta la possibilità di sorvegliarne i componenti
+  e il loro funzionamento, e la possibilità di concedere l’accesso a terzi;
+
+- controllo sul funzionamento e la gestione ordinari (ad esempio, prendere la decisione
+   di accensione e spegnimento);
+___________________________________
+9
+     Climate Change, The IPCC Scientific Assessment, J.T. Houghton, G.J. Jenkins, J.J. Ephraums (ed.), Cambridge University
+     Press, Cambridge (UK) 1990.
+
+                                                                                                                              9
+     – il potere (compreso il potere ﬁnanziario) di decidere in merito a modiﬁche tecniche
+       (ad esempio, la sostituzione di un componente, l’installazione di un sistema di rileva-
+       mento permanente delle perdite), alla modiﬁca delle quantità di gas ﬂuorurati nel-
+       l’apparecchiatura o nell’impianto, e all’esecuzione di controlli (ad esempio, controlli
+       delle perdite) o riparazioni.
+
+     Di solito, l'operatore di apparecchiature per uso domestico o di piccole apparecchiature
+     commerciali è un individuo, in genere il proprietario dell’apparecchiatura, mentre nelle
+     applicazioni commerciali e industriali l’operatore è nella maggior parte dei casi una per-
+     sona giuridica (di norma una società ) che ha il compito di impartire istruzioni ai dipen-
+     denti riguardo al funzionamento tecnico ordinario dell'apparecchiatura.
+
+     In alcuni casi, in particolare dove sono presenti grandi installazioni, si ricorre a contratti
+     con imprese di assistenza per l’esecuzione delle operazioni di manutenzione o di ripara-
+     zione. In tali casi, la determinazione dell'operatore dipende dagli accordi contrattuali e
+     pratici tra le parti.
+
+
+          Sebbene la proprietà non sia un criterio per individuare "l'operatore", lo
+       Stato membro può designare il proprietario come il responsabile degli obbli-
+       ghi dell'operatore in speciﬁche situazioni deﬁnite, anche se il proprietario non
+       ha il controllo eﬀettivo sul funzionamento tecnico delle apparecchiature e
+       degli impianti. Vanno pertanto tenute in considerazione le speciﬁche condi-
+         zioni degli Stati membri in materia di attuazione.
+                                                                                             !
+
+
+
+
+10
+4
+      Quali sono gli obblighi
+         dell'operatore?
+
+
+A seconda della quantità contenuta nell'applicazione, sono previsti obblighi speciﬁci da
+rispettare. Lo schema decisionale di seguito riportato raggruppa gli impianti nelle cate-
+gorie10 A-E e la Tabella 3 sintetizza gli obblighi attinenti a ciascuna categoria.
+
+
+               Carica contenuta                                                CATEGORIA di carica
+               nell'applicazione                                                 di gas fluorurati
+
+
+
+
+                                          No
+                      ≥ 3kg?                                                               E
+
+                                            Come individuare i
+                 Sì                       sistemi ermeticamente
+                                         sigillati (cfr. capitolo 4.2)
+
+
+
+                                    No             Sistema             Sì
+                      ≥6kg?                     ermeticamente                              D
+                                                  sigillato?
+
+
+
+                 Sì                 No
+
+
+
+
+                                          No
+                      ≥30kg?                                                               C
+
+
+                 Sì
+
+
+
+                                          No
+                   ≥300kg?                                                                 B
+
+
+                                        Sì
+                                                                                           A
+
+Figura 3      Schema decisionale per individuare cosa deve essere fatto
+
+___________________________________
+10
+     Le categorie quantitative di gas fluorurati sono utilizzate nel presente opuscolo per semplicità. Non sono definite in
+     quanto tali nel regolamento.
+                                                                                                                              11
+                        Categoria quantitativa       A               B                C                 D             E
+                             di gas fluorurati
+                                                  (≥300kg)        (≥30kg e         (≥3kg e         (ermeticame      (<3kg)
+                                                                  <300kg)          <30kg;           nte sigillati
+      Obblighi                                                                  ermeticament       ≥3kg e <6kg)
+      per l'operatore                                                             e sigillati
+                                                                                   ≥6kg e
+                                                                                   <30kg)
+      Installazione 11, manutenzione o
+      riparazione del sistema da parte di
+      personale e imprese certificati,              ü                ü               ü                  ü            ü
+      articolo 5, paragrafo 312
+      Prevenzione delle perdite e
+      riparazione delle perdite rilevate non
+      appena possibile, articolo 3,                 ü                ü               ü                  ü            ü
+      paragrafo 112
+      Regolari controlli delle perdite da
+      parte di personale certificato,               ü                ü               ü
+      articolo 3, paragrafo 2 12
+      Installazione di un sistema di
+      rilevamento delle perdite che deve
+      essere controllato come minimo ogni           ü
+      12 mesi, articolo 3, paragrafo 3 12
+      Tenuta di un registro, articolo 3,
+      paragrafo 6 12                                ü                ü               ü                  ü
+      Recupero dei gas fluorurati prima
+      della distruzione definitiva e, se del
+      caso, durante la riparazione e
+      manutenzione da parte di personale            ü                ü               ü                  ü            ü
+      certificato, articolo 4, paragrafi 1 e
+      412
+
+     Tabella 3     Quadro generale degli obblighi per l'operatore a seconda della quantità di gas ﬂuorurati del-
+                   l'applicazione
+
+     La diﬀerenza tra i requisiti delle categorie B e C consiste nella frequenza dei controlli delle
+     perdite (cfr Tabella 5).
+
+     4.1 Come determinare la quantità di gas ﬂuorurati di
+         un'applicazione
+
+     Nell'individuare un'applicazione, la Commissione considera quale criterio principale la
+     struttura tecnica (circuito refrigerante), e non il luogo di utilizzo o la funzione. Un'appli-
+     cazione deve essere intesa come una serie di componenti e tubazioni che formano una
+     struttura continua attraverso la quale i gas ﬂuorurati possono ﬂuire. Se una molecola di
+     gas ﬂuorurato può passare attraverso la struttura da un punto a un altro, signiﬁca che
+     questi due punti fanno parte di un'unica applicazione.
+
+     Per quanto riguarda le apparecchiature di refrigerazione, condizionamento d’aria e
+     pompe di calore, questo signiﬁca che due circuiti di refrigerazione scollegati (cioè in as-
+     senza di qualsiasi mezzo permanente o temporaneo atto a collegare un circuito refrige-
+     rante all’altro), anche se usati allo stesso scopo (per esempio per mantenere una bassa
+     temperatura in un deposito o magazzino frigorifero), sarebbero considerati due applica-
+     zioni separate.
+
+
+
+     ___________________________________
+     11
+          Ove applicabile, per esempio non pertinente per sistemi collegati a presa di corrente.
+     12
+          Regolamento (CE) n. 842/2006.
+
+12
+                                                Esempio
+ Un luogo di produzione ha 5 raﬀreddatori d’acqua, ciascuno dei quali con"ene 100 kg di F-gas come
+ refrigerante. Sono interconnessi sul lato dell’acqua refrigerata, ma i circui" refrigeranti non sono
+ interconnessi.
+ Benché la carica complessiva di refrigerante sia 500 kg, ciascuno dei raﬀreddatori è considerato
+ un’applicazione separata in quanto i rispe#vi circui" di refrigerazione non sono interconnessi.
+  à     devono essere rispe!a" per ciascun refrigeratore i requisi" per la categoria quan"ta"va di
+        gas ﬂuorura" B (per apparecchiature ≥30 e <300 kg)
+  à     non è richiesta l’installazione di un sistema ﬁsso di rilevamento delle perdite (obbligatorio
+        per la categoria quan"ta"va di F-Gas A ≥ 300 kg)
+
+
+Tabella 4   Esempio delle modalità di determinazione della quantità di gas ﬂuorurati di un'applicazione
+
+Per determinare la quantità di gas ﬂuorurati, l'operatore deve controllare le etichette (cfr.
+anche la sezione7) e il manuale o le speciﬁche tecniche dell’apparecchiatura.
+
+Quando non è indicata nelle speciﬁche tecniche del fabbricante o sull'etichetta, ma
+potrebbe appartenere a una delle categorie A, B o C, la quantità di gas ﬂuorurati
+nell'applicazione deve essere determinata da personale certiﬁcato (cfr. sezione 6).
+
+In caso di dubbi, l'operatore deve rivolgersi al fornitore, al produttore o all'impresa di as-
+sistenza dell'apparecchiatura.
+
+
+      Regole generali
+
+  Di solito, le piccole applicazioni di refrigerazione ermeticamente sigillate dotate di
+  una spina elettrica di tipo “domestico” sono al di sotto del limite quantitativo di F-
+  gas di 6 kg. Quasi tutti i frigoriferi e i congelatori per uso domestico (tranne alcuni si-
+  stemi molto vecchi) rientrano in questa categoria. Per esempio, un comune
+  frigorifero domestico contiene di solito circa 0,1 kg di refrigerante.
+
+  Le applicazioni di refrigerazione usate in piccoli negozi (per esempio, banchi refri-
+  gerati per gelaterie, raﬀreddatori per bottiglie, piccoli frigoriferi o freezer per ali-
+  menti), in pub e ristoranti (per esempio raﬀreddatori “in linea” per bevande o
+  macchine per produrre ghiaccio), in uﬃci (per esempio distributori automatici) e in
+  altri tipi di ediﬁci contengono normalmente da 0,05 a 0,25 kg di refrigerante.
+
+  I condizionatori d’aria per uso domestico monoblocco o split contengono normal-
+  mente da 0,5 a 4 kg di refrigerante (in media 0,31 – 0,34 kg per kW di capacità di re-
+  frigerazione).
+
+  Le pompe di calore utilizzate solo per l’acqua calda hanno di solito cariche di F-gas
+  inferiori a 3 kg. In piccole apparecchiature di pompe di calore (per uso domestico,
+  con una carica di refrigerante ﬁno a 6 kg) il refrigerante è in genere contenuto in un
+  circuito ermeticamente sigillato. Le pompe di calore usate nell’industria hanno di so-
+   lito cariche di F-gas superiori a 30 kg.
+
+
+
+
+                                                                                                          13
+     4.2 Come individuare i sistemi ermeticamente sigillati
+
+     I sistemi ermeticamente sigillati possono beneﬁciare di requisiti meno rigorosi a condi-
+     zione che sull’etichetta dell’apparecchiatura compaia l’indicazione “sistema ermetica-
+     mente sigillato” (v. anche sezione 7).
+
+
+      Un “sistema ermeticamente sigillato” è un sistema in cui tutte le parti contenenti refri-
+      gerante sono solidamente ﬁssate mediante saldatura, brasatura o altra connessione
+      permanente analoga, che può comprendere punti di accesso e valvole sigillati o pro-
+      tetti per garantire una riparazione o uno smaltimento adeguati e che abbiano un com-
+      provato tasso di perdita inferiore a tre grammi annui sotto una pressione di almeno
+      un quarto della pressione massima consentita13.
+
+
+
+
+     ___________________________________
+     13
+          Articolo 2 del regolamento (CE) n. 842/2006.
+
+14
+5
+        Quali sono i compiti
+         dell'operatore?
+
+
+Sulla base delle informazioni fornite nella sezione precedente, dovrebbe essere possibile
+attribuire le applicazioni alle varie categorie quantitative di gas ﬂuorurati e ai relativi re-
+quisiti (cfr.Tabella 3 nella sezione 4).
+
+
+                Potrebbero essere applicabili e vanno tenuti in considerazione requisiti
+
+
+    !       nazionali speciﬁci, in particolare per applicazioni con quantità di gas ﬂuorurati
+            inferiori a 3 kg (o <6 kg per sistemi ermeticamente sigillati etichettati come
+              tali).
+
+
+In questa sezione vengono descritti in maniera approfondita i requisiti speciﬁci stabiliti
+nel regolamento sugli F-gas per le varie categorie. Per indicare le categorie interessate,
+si usano i seguenti simboli:
+
+Esempi:              A        B     C       D         E                       A       B       C       D       E
+
+                       Riguarda tutte le categorie                          Riguarda soltanto la categoria quanti-
+                      quantitative di gas ﬂuorurati                           tativa di gas ﬂuorurati A (≥300kg)
+
+
+
+
+5.1 Garantire la correttezza di installazione, A B                                                C       D       E
+    manutenzione o riparazione dell’apparecchiatura
+
+Installazione e manutenzione o riparazione dell’apparecchiatura devono essere eseguite
+da personale o imprese in possesso di un certiﬁcato appropriato (cfr. sezione 6).
+
+    Nel contesto del regolamento sui gas fluorura
+
+    Installazione significa                               La manutenzione o riparazione comprende
+
+    l’assemblaggio di due o più pezzi di                  tu$e le a&vità che implicano un intervento
+    apparecchiatura o circuiti contenen! o                sui circui! contenen! o des!na! a contenere
+    des!na! a contenere gas ﬂuorura!                      gas ﬂuorura! ad eﬀe$o serra, tranne il
+    refrigeranti ad eﬀe$o serra, ai ﬁni del               recupero dei gas e i controlli per individuare le
+    montaggio di un sistema nel luogo stesso              perdite. Ciò comprende in particolare:
+    in cui sarà u!lizzato.                                • imme$ere nel sistema gas ﬂuorura! ad
+                                                            eﬀe$o serra
+    Include altresì l’assemblaggio dei                    • rimuovere uno o più pezzi del circuito o
+    componen! del sistema per completare                    dell’apparecchiatura
+    un circuito frigorifero,
+                                                          • riassemblare due o più pezzi del circuito o
+    indipendentemente dall’esigenza di
+                                                            dell’apparecchiatura
+    caricare o meno il sistema dopo
+                                                          • riparare le perdite
+    l’assemblaggio.
+
+                                                                                                                      15
+               5.2 Prevenire e riparare le perdite                                                 A       B       C       D       E
+
+               Tutti gli operatori di applicazioni ﬁsse di refrigerazione, condizionamento d’aria e pompe
+               di calore, a prescindere dalla quantità di refrigerante contenuto, devono:
+
+               -      prevenire le perdite e
+
+               -      riparare non appena possibile le perdite dopo che sono state rilevate,
+
+               attraverso tutte le misure fattibili sul piano tecnico e che non comportano costi spro-
+               porzionati.14
+
+
+
+
+               5.3 Controllare le perdite                                                           A       B       C       D       E
+
+               5.3.1         Normali controlli delle perdite
+
+    Se è installato un appro-                Le applicazioni in funzione o temporaneamente fuori servizio conte-
+priato sistema di rilevamento                nenti 3 kg (o 6 kg nel caso di sistemi ermeticamente sigillati etichettati
+delle perdite correttamente fun-             come tali) o più di gas ﬂuorurati come refrigerante devono essere con-
+zionante, la frequenza dei con-              trollate in relazione ad eventuali perdite a intervalli regolari. L'operatore
+trolli delle perdite viene                   dell'applicazione deve assicurare che il controllo sia eseguito da per-
+dimezzata, ma non è mai >12                  sonale certiﬁcato (cfr. sezione 6).
+   mesi (cfr. sezione 5.4).
+
+                                  Categoria quantitativa di             A                     B                           C
+                                                 gas fluorurati      (≥300kg)          (≥30kg e <300kg)         (≥3kg e <30kg; ≥6kg e
+                   Frequenza minima                                                                             <30kg ermeticamente
+                   dei controlli delle perdite                                                                         sigillati)
+
+                   Senza l'installazione di un appropriato
+                   sistema di rilevamento delle perdite           ogni 3 mesi (*)         ogni 6 mesi               ogni 12 mesi
+                   correttamente funzionante
+
+                   Con l'installazione di un appropriato
+                   sistema di rilevamento delle perdite            ogni 6 mesi           ogni 12 mesi               ogni 12 mesi
+                   correttamente funzionante
+
+               (*) Un sistema di rilevamento di perdite che avverta l'operatore in caso di perdita è obbligatorio per applicazioni conte-
+                   nenti una carica di 300 kg o più.
+
+               Tabella 5       Quadro generale della frequenza minima di controllo delle perdite
+
+
+
+               5.3.2         Controlli successivi a una riparazione
+
+               In casi di rilevamento di una perdita, l'operatore deve assicurare che la riparazione sia
+               eseguita non appena possibile da personale certiﬁcato ad eﬀettuare tali speciﬁche atti-
+               vità (cfr. sezione 6). Inoltre, l’operatore deve assicurare che, dopo la riparazione, venga
+               eﬀettuata ove necessario (in base al giudizio del personale certiﬁcato) una prova di tenuta
+               con azoto esente da ossigeno o altro gas secco adeguato per prove di pressione. La prova
+               deve essere seguita dalla rimozione del gas secco utilizzato per la prova di pressione,
+               dalla ricarica del refrigerante e da una nuova prova di tenuta.
+
+
+
+               ___________________________________
+               14
+                    Articolo 3, paragrafo 1, del regolamento (CE) n. 842/2006.
+
+16
+Deve essere eseguito un controllo di veriﬁca in qualsiasi momento entro 1 mese dalla
+data della riparazione a seconda della situazione e sulla base del parere della persona
+certiﬁcata. Poiché il controllo di veriﬁca deve essere eﬀettuato secondo i requisiti stan-
+dard di controllo delle perdite, l'intervallo di tempo per il successivo controllo periodico
+delle perdite decorre dalla data di tale veriﬁca.
+
+
+5.3.3   Apparecchiature di nuova installazione
+In caso di apparecchiature di nuova installazione, deve essere eﬀettuato da personale
+certiﬁcato un controllo in base ai requisiti standard di controllo delle perdite, immedia-
+tamente dopo la loro messa in funzione.
+
+
+
+
+5.4 IInstallare sistemi di rilevamento delle                       A      B        C      D      E
+    perdite
+
+Le applicazioni che contengono 300 kg o più di gas ﬂuorurati come refrigerante devono
+essere dotati di un sistema ﬁsso di rilevamento delle perdite che avverta l'operatore in
+caso di perdita. Il corretto funzionamento del sistema di rilevamento delle perdite va
+controllato come minimo una volta ogni 12 mesi.
+                                                                                          “Sistema di rilevamento
+Nella selezione della tecnologia appropriata e del luogo di installazione
+                                                                                       delle perdite” signiﬁca un di-
+di un sistema di rilevamento, l'operatore deve prendere in considerazione
+                                                                                       spositivo tarato meccanico,
+tutti i parametri che possono inﬂuire sull'eﬃcienza del sistema per ga-
+                                                                                       elettrico o elettronico per il ri-
+rantire che il sistema installato rilevi una perdita e avverta l'operatore. Tali
+                                                                                       levamento delle perdite di gas
+parametri possono includere il tipo di apparecchiatura, lo spazio in cui è
+                                                                                       ﬂuorurati ad eﬀetto serra che
+installata e la potenziale presenza di altri contaminanti nel locale.
+                                                                                       avverta l'operatore in caso di
+                                                                                         perdita
+Orientativamente, è opportuno, ove appropriato, installare sistemi di ri-
+levamento delle perdite che controllano la presenza di gas ﬂuorurati ad
+eﬀetto serra nell'aria nella sala dei macchinari, oppure, se non esiste una sala dei mac-
+chinari, il più possibile vicino al compressore o alle valvole di sicurezza. Tali sistemi devono
+essere dotati di una sensibilità tale da permettere un eﬃcace rilevamento di eventuali
+perdite.
+
+Se appropriato, possono essere usati anche altri sistemi, compresi quelli che rilevano le
+perdite tramite un’analisi elettronica del livello dei liquidi o altri dati.
+
+Va presa in considerazione la norma EN 378 e le norme cui si fa in essa riferimento, non-
+ché le normative nazionali.
+
+Qualora si presuma possa esservi una perdita di gas ﬂuorurati, indicata dal sistema ﬁsso
+di rilevamento delle perdite, deve essere eseguito un controllo dell'impianto (sezione
+5.3) per individuare la perdita e, se opportuno, ripararla.
+
+Gli operatori delle applicazioni contenenti meno di 300 kg di gas ﬂuorurati possono
+installare un sistema di rilevamento delle perdite. Le apparecchiature con sistemi
+appropriati di rilevamento delle perdite correttamente funzionanti, che avvertono
+l'operatore in caso di perdita, sono sottoposti a controlli meno frequenti (cfr. 5).
+
+
+
+
+                                                                                                                      17
+     5.5 Tenere un registro
+
+     Gli operatori delle applicazioni contenenti 3 kg o più di gas ﬂuorurati – indipendente-
+     mente dal fatto che il sistema sia o meno ermeticamente sigillato – devono tenere un
+     registro dell’apparecchiatura e renderlo disponibile su richiesta all'autorità nazionale
+     competente o alla Commissione europea.
+
+
+
+     5.5.1        Contenuti del registro dell’apparecchiatura -                         A       B       C       D       E
+                  categorie A, B, C
+
+     Il registro dell’apparecchiatura (per un modello campione, cfr. allegato III) deve contenere
+     le seguenti informazioni15:
+
+     - Nome, indirizzo postale, numero di telefono dell'operatore
+
+     - Informazioni sulla quantità e il tipo di gas ﬂuorurati installati (se non sono indicate
+       nelle speciﬁche tecniche del fabbricante o sull'etichetta devono essere determinate
+       da personale certiﬁcato)
+
+     - Quantità di gas ﬂuorurati aggiunte
+
+     - Quantità di gas ﬂuorurati recuperate durante le operazioni di manutenzione, di ripa-
+       razione e di smaltimento deﬁnitivo
+
+     - Individuazione della causa della perdita rilevata
+
+     - Identiﬁcazione della società o del tecnico che ha eseguito le attività
+
+     - Date e risultati dei controlli periodici delle perdite
+
+     - Date e risultati dei controlli del sistema di rilevamento delle perdite (se installato)
+
+     - Qualsiasi altra informazione pertinente
+
+
+     5.5.2        Contenuti del registro dell’apparecchiatura -                         A       B       C       D       E
+                  categoria D
+
+     Il registro dell’apparecchiatura deve contenere le seguenti informazioni16:
+
+     - Informazioni sulla quantità e il tipo di gas ﬂuorurati installati
+
+     - Quantità di gas ﬂuorurati aggiunte
+
+     - F- Quantità di gas ﬂuorurati recuperate durante le operazioni di manutenzione o di
+       riparazione e di smaltimento deﬁnitivo
+
+     - Identiﬁcazione della società o del tecnico che ha eseguito le attività
+
+     - Qualsiasi altra informazione pertinente
+     ___________________________________
+     15
+          Articolo 3, paragrafo 6, del regolamento (CE) n. 842/2006 e articolo 2 del regolamento (CE) n. 1516/2007 della Com-
+          missione
+     16
+          Articolo 3, paragrafo 6, del regolamento (CE) n. 842/2006
+
+
+18
+5.6 Recuperare il refrigerante                                A     B    C     D     E
+
+Gli operatori devono predisporre il corretto recupero, ossia la raccolta e lo stoccaggio,
+da parte di personale certiﬁcato , dei gas ﬂuorurati usati come refrigeranti dai circuiti
+di raﬀreddamento di apparecchiature ﬁsse di refrigerazione, condizionamento d’aria e
+pompe di calore al ﬁne di assicurarne il riciclaggio, la rigenerazione o la distruzione.
+
+Questa attività deve avvenire prima dello smaltimento deﬁnitivo dell’apparecchia-
+tura e, se opportuno, durante le operazioni di manutenzione o di riparazione.
+
+
+
+
+                                                                                            19
+     6
+                               Informazioni sulla certiﬁcazione
+                              del personale tecnico e dell'impresa
+
+
+             Le attività indicate nella Tabella 6, se non eﬀettuate nei luoghi di produ-
+          zione durante la fabbricazione o la riparazione, possono essere eseguite sol-
+          tanto da personale e imprese in possesso di un certiﬁcato, rilasciato da un
+          organo di certiﬁcazione designato da uno Stato membro. L'operatore deve ga-
+          rantire che il personale sia munito di un certiﬁcato valido per l'attività prevista.
+
+           Vanno presi in considerazione i requisiti speciﬁci dei singoli Stati membri.
+                                                                                                                         !
+                                       Attività                                     Personale              Imprese
+                                                                                   certificato(*)         certificate
+          Installazione                                                                   ü                      ü
+          Manutenzione o riparazione                                                      ü                      ü
+          Controllo delle perdite di applicazioni contenenti ≥3kg di                      ü
+          gas fluorurati (≥6kg se ermeticamente sigillate ed
+          etichettate come tali)
+          Recupero di gas fluorurati                                                      ü
+
+     (* Alcune esenzioni sono elencateall’articolo 4, paragrafo 3, del regolamento (CE) n. 303/2008 della Commissione.
+
+     Tabella 6      Attività eseguite da personale e imprese certiﬁcati
+
+     I certiﬁcati devono contenere le seguenti informazioni17:
+
+     -      Nome dell'organismo di certiﬁcazione, nome completo del titolare, numero del cer-
+            tiﬁcato e, se del caso, data di scadenza
+
+     -      Categoria di certiﬁcazione del personale
+
+     -      Attività che il titolare del certiﬁcato è autorizzato a svolgere
+
+     -      Data di rilascio e ﬁrma di chi rilascia il certiﬁcato.
+
+     Durante un periodo transitorio, non oltre il 4 luglio 2011, in alcuni Stati membri possono
+     essere applicati sistemi di certiﬁcazione provvisoria. Gli Stati membri possono decidere
+     in merito al contenuto della certiﬁcazione, alla categoria di certiﬁcazione del personale
+     e alla data di scadenza. È pertanto importante che l'operatore sia consapevole delle con-
+     dizioni speciﬁche dello Stato membro interessato (Punti di contatto nazionali, cfr. allegato
+     IV).
+
+
+
+
+     ___________________________________
+     17
+           Articolo 5, paragrafo 2, del regolamento (CE) n. 303/2008 della Commissione.
+
+20
+La Tabella 7 fornisce una panoramica delle categorie di certiﬁcazione del personale e
+delle corrispondenti attività che possono essere svolte sulla base dei requisiti UE18.
+
+
+               Attività     Categorie quantitative D, E                      Categorie quantitative A, B, C
+
+ Certificato                   R            I             M           L1        L2       R         I          M
+
+ Categoria I                  ü            ü              ü           ü         ü        ü        ü           ü
+
+ Categoria II                 ü            ü              ü                     ü
+
+ Categoria III                ü
+
+ Categoria IV                                                                   ü
+
+L1 = Controllo delle perdite con intervento sul circuito di refrigerazione
+
+L2 = Controllo delle perdite senza intervento sul circuito di refrigerazione
+
+R = Recupero           I = Installazione     M = Manutenzione o riparazione
+
+Tabella 7     Categorie di certiﬁcazione del personale
+
+I certiﬁcati rilasciati alle imprese corrispondono ad attività (non categorie), di installa-
+zione o manutenzione/riparazione o entrambe.
+
+I certiﬁcati (esclusi quelli provvisori) sono validi in tutti gli Stati membri, ma questi ultimi
+possono richiedere una traduzione del certiﬁcato. I requisiti di certiﬁcazione per il per-
+sonale e le imprese sono contenuti nel regolamento (CE) n. 303/2008 della Commis-
+sione.
+
+
+
+
+___________________________________
+18
+     Articolo 4, paragrafo 2, del regolamento (CE) n. 303/2008 della Commissione.
+                                                                                                                  21
+     7
+               Informazioni sulle
+                    etichette
+
+
+     Dal 1° aprile 200819, i fabbricanti o gli importatori che immettono in commercio nell'UE
+     apparecchiature di refrigerazione, condizionamento d’aria e pompe di calore contenenti
+     gas ﬂuorurati e contenitori di gas ﬂuorurati hanno l'obbligo di etichettarli.
+
+     L'etichetta è un'importante fonte di informazioni per sapere se l'apparecchiatura rientra
+     nell'ambito del regolamento sui gas ﬂuorurati e quali requisiti si applicano. Requisiti spe-
+     ciﬁci per gli Stati membri possono prevedere che le informazioni riportate sull’etichetta
+     siano anche nella lingua di uno Stato membro.
+
+     L'etichetta deve riportare come minimo il tipo e la quantità del gas ﬂuorurato contenuto
+     e la dicitura: “Contiene gas ﬂuorurati ad eﬀetto serra disciplinati dal protocollo di Kyoto”.
+
+     Esempio:                    Maschinentyp
+                                                                                                              VMK 90/1-S
+                                 type / type de la machine:
+                                 Maschinennummer:
+                                                                                                              08120109
+                                 no. / numéro de la machine
+                                 Kälteleistung bei: T.umgeb. / T.medium
+                                 cooling capacity with: t.amb. / t.fluid                         Qa [W]       11200/42°C
+                                 capacité frigorifique lors de t.amb. / t.de fluide:
+                                 Umgebungstemperatur max.:
+                                                                                                 Tamax [°C]   + 42
+                                 ambient temperature max. / température ambiante max.:
+                                 zulässiger Betriebsüberdruck:
+                                                                                                 Pmax [bar]   29,50
+                                 admissible opera#ng pressure / Supression autorisée:
+                                 Kältemi$el:
+                                                                                                              R407C
+                                 Refrigerant / Fluide frigorifique:
+                                 Kältemi$elmenge:
+                                                                                                 m1 [kg]      2,20
+                                 quan#ty of refrigerant / quantité fluide frigorifique:
+                                 Spannung:
+                                                                                                 U [V]        3/PE ~ 400
+                                 voltage / tension:
+                                 Frequenz:
+                                                                                                 f [Hz]       50
+                                 frequency / fréquence:
+                                 Betriebsstrom max.:
+                                                                                                 Imax [A]     11,30
+                                 opera#ng current / intensité maximale:
+                                 Anschlußleistung:
+                                                                                                 P [kW]       6,30
+                                 connected load / puissance électrique conmnectée:
+                                 Vorsicherung max.:
+                                                                                                 [A]          16
+                                 preliminary fuse max. / fusible auxiliaire max.:
+                                 Gewicht:
+                                                                                                 m2 [kg]      250
+                                 weight / poids:
+                                 Gewicht mit Wasserfülllung:
+                                                                                                 m3 [kg]      360
+                                 weight with water filling / poids, circuit hydraulique plein:
+                                 Baujahr:
+                                                                                                              2008
+                                 year built / année de fabrication
+
+                                 Kältekreislauf gefüllt mit:
+                                 Refrigerant circuit is ﬁlled with:
+                                 Le circuit réfrigérant est rempli avec:
+                                   R134a (CF3CH2F)
+                                   R404a (CF3CH2+CF3CH3+CF3CH2F)
+                                   R407c (CH2F2+CF3CH3+CF3CHF2F)
+                                   R410a (CH2F2-CF3CHF2)
+                                 Enthält vom Kyoto-Protokoll erfasste ﬂuorierte Treibhausgase.
+                                 Contains ﬂuorinated greenhouse gases covered by the Kyoto Protocol.
+                                 Con#ent des gaz à eﬀet de serre ﬂuorés relevant du protocole de Kyoto.
+
+
+
+
+     8
+            Sanzioni per mancata
+                 conformità
+
+     Le sanzioni per le violazioni di qualsiasi disposizione del regolamento sugli F-gas sono
+     stabilite dai singoli Stati membri.
+     ___________________________________
+     19
+          Regolamento (CE) n. 1494/2007 della Commissione.
+22
+Allegato I: elenco degli atti di esecuzione del regolamento
+            (CE) n. 842/2006
+  Regolamento (CE) n. 1493/2007della Commissione del 17 dicembre 2007 che istituisce,
+  a norma del regolamento (CE) n. 842/2006 del Parlamento europeo e del Consiglio, il for-
+  mato della relazione che deve essere presentata dai produttori, importatori ed esportatori
+  di taluni gas ﬂuorurati ad eﬀetto serra
+
+  Regolamento (CE) n. 1494/2007 della Commissione del 17 dicembre 2007 che stabili-
+  sce, conformemente al regolamento (CE) n. 842/2006 del Parlamento europeo e del Con-
+  siglio, la forma delle etichette e i requisiti di etichettatura ulteriori per i prodotti e le
+  apparecchiature contenenti taluni gas ﬂuorurati ad eﬀetto serra
+
+  Regolamento (CE) n. 1497/2007 della Commissione del 18 dicembre 2007 che stabili-
+  sce, conformemente al regolamento (CE) n. 842/2006 del Parlamento europeo e del Con-
+  siglio, i requisiti standard di controllo delle perdite per i sistemi di protezione antincendio
+  ﬁssi contenenti taluni gas ﬂuorurati ad eﬀetto serra
+
+  Regolamento (CE) n. 1516/2007 della Commissione del 19 dicembre 2007 che stabili-
+  sce, conformemente al regolamento (CE) n. 842/2006 del Parlamento europeo e del Con-
+  siglio, i requisiti standard di controllo delle perdite per le apparecchiature ﬁsse di
+  refrigerazione, condizionamento d’aria e pompe di calore contenenti taluni gas ﬂuorurati
+  ad eﬀetto serra
+
+  Regolamento (CE) n. 303/2008 della Commissione del 2 aprile 2008 che stabilisce, in
+  conformità al regolamento (CE) n. 842/2006 del Parlamento europeo e del Consiglio, i re-
+  quisiti minimi e le condizioni per il riconoscimento reciproco della certiﬁcazione delle im-
+  prese e del personale per quanto concerne le apparecchiature ﬁsse di refrigerazione,
+  condizionamento d’aria e pompe di calore contenenti taluni gas ﬂuorurati ad eﬀetto serra
+
+  Regolamento (CE) n. 304/2008 della Commissione del 2 aprile 2008 che stabilisce, in
+  conformità al regolamento (CE) n. 842/2006 del Parlamento europeo e del Consiglio, i re-
+  quisiti minimi e le condizioni per il riconoscimento reciproco della certiﬁcazione delle im-
+  prese e del personale per quanto concerne gli impianti ﬁssi di protezione antincendio e
+  gli estintori contenenti taluni gas ﬂuorurati ad eﬀetto serra
+
+  Regolamento (CE) n. 305/2008 della Commissione del 2 aprile 2008 che stabilisce, in
+  conformità al regolamento (CE) n. 842/2006 del Parlamento europeo e del Consiglio, i re-
+  quisiti minimi e le condizioni per il riconoscimento reciproco della certiﬁcazione del per-
+  sonale addetto al recupero di taluni gas ﬂuorurati ad eﬀetto serra dai commutatori ad alta
+  tensione
+
+  Regolamento (CE) n. 306/2008 della Commissione del 2 aprile 2008 che stabilisce, in
+  conformità al regolamento (CE) n. 842/2006 del Parlamento europeo e del Consiglio, i re-
+  quisiti minimi e le condizioni per il riconoscimento reciproco della certiﬁcazione del per-
+  sonale addetto al recupero di taluni solventi a base di gas ﬂuorurati ad eﬀetto serra dalle
+  apparecchiature
+
+  Regolamento (CE) n. 307/2008 della Commissione del 2 aprile 2008 che stabilisce, in
+  conformità al regolamento (CE) n. 842/2006 del Parlamento europeo e del Consiglio, i re-
+  quisiti minimi per i programmi di formazione e le condizioni per il riconoscimento reci-
+  proco degli attestati di formazione del personale per quanto concerne gli impianti di
+  condizionamento d’aria in determinati veicoli a motore contenenti taluni gas ﬂuorurati
+  ad eﬀetto serra
+
+  Regolamento (CE) n. 308/2008 della Commissione del 2 aprile 2008 che stabilisce, in
+  conformità al regolamento (CE) n. 842/2006 del Parlamento europeo e del Consiglio, il
+  formato della notiﬁca dei programmi di formazione e certiﬁcazione degli Stati membri
+                                                                                                    23
+24
+     Allegato II: gas ﬂuorurati elencati nell’allegato I del regolamento (CE) n. 842/2006
+
+     Designazione             Nome completo                          Formula chimica     Numero CAS     GWP     Principali applicazioni
+
+                                                                                                                - Gas isolante in apparecchi di manovra (commutatori) di
+                                                                                                                  alta tensioner
+     SF6                      Esaﬂuoruro di zolfo                    SF6                 2551-62-4     22 200
+                                                                                                                - Gas di protezione per la produzione di magnesio
+                                                                                                                - Incisione e pulizia nell'industria dei semiconduttori
+
+     Idroﬂuorocarburi (HFC)
+
+                                                                                                                - Refrigerante a bassa temperatura
+     HFC-23                   Triﬂuorometano                         CHF3                75-46-7       12 000
+                                                                                                                - Agente estinguente
+
+     HFC-32                   Diﬂuorometano                          CH2F2               75-10-5       550      - Componente di miscele per refrigeranti
+
+     HFC-41                   Fluorometano                           CH3F                593-53-3      97       - Produzione di semiconduttori
+
+                                                                     C5H2F10                                    - Solvente per applicazioni speciﬁche
+     HFC-43-10mee             1,1,1,2,2,3,4,5,5,5-decaﬂuoropentano                       138495-42-8   1 500
+                                                                     (CF3CHFCHFCF2CF3)                          - Agente espandente per schiume
+
+                                                                     C2HF5                                      - Componente di miscele per refrigeranti
+     HFC-125                  1,1,1,2,2-pentaﬂuoroetano                                  354-33-6      3 400
+                                                                     (CHF2CF3)                                  - Agente estinguente
+
+                                                                     C2H2F4
+     HFC-134                  1,1,2,2-tetraﬂuoroetano                                    359-35-3      1 100    Attualmente non esiste alcuna applicazione tipica
+                                                                     (CHF2CHF2)
+
+                                                                                                                - Refrigerante
+                                                                                                                - Componente di miscele per refrigeranti
+                                                                     C2H2F4
+                                                                                                                - Solvente di estrazione
+     HFC-134a                 1,1,1,2-tetraﬂuoroetano                (CH2FCF3)           811-97-2      1 300
+                                                                                                                - Propellente per aerosol medici e tecnici
+                                                                                                                - Componente di agenti espandenti per schiume in polistirene
+                                                                                                                  estruso (XPS) e poliuretano (PUR)
+
+                                                                                                                - Propellente per aerosol tecnici speciﬁci
+                                                                     C2H4F2
+                                                                                                                - Componente di agenti espandenti per schiume in polistirene
+     HFC-152a                 1,1-diﬂuoroetano                       (CH3CHF2)           75-37-6       120
+                                                                                                                  estruso(XPS)
+                                                                                                                - Refrigerante
+     Designazione            Nome completo                    Formula chimica   Numero CAS      GWP   Principali applicazioni
+
+                                                              C2H3F3
+     HFC-143                 1,1,2-triﬂuoroetano                                430-66-0     330      Attualmente non esiste alcuna applicazione tipica
+                                                              (CH2FCHF2)
+
+                                                              C2H3F3
+     HFC-143a                1,1,1-trifluoroetano                               420-46-2     4 300    - Componente di miscele per refrigeranti
+                                                              (CH3CF3)
+
+                                                                                                      - Refrigerante
+                                                              C3HF7                                   - Propellente per aerosol medici
+     HFC-227ea               1,1,1,2,3,3,3-eptaﬂuoropropano                     431-89-0     3 500
+                                                              (CF3CHFCF3)                             - Agente estinguente
+                                                                                                      - Agente espandente per schiume
+
+                                                              C3H2F6                                  - Refrigerante
+     HFC-236cb               1,1,1,2,2,3-esaﬂuoropropano                        677-56-5     1 300
+                                                              (CH2FCF2CF3)                            - Agente espandente
+
+                                                              C3H2F6                                  - Refrigerante
+     HFC-236ea               1,1,1,2,3,3-esaﬂuoropropano                        431-63-0     1 200
+                                                              (CHF2CHFCF3)                            - Agente espandente
+
+                                                              C3H2F6                                  - Agente estinguente
+     HFC-236fa               1,1,1,3,3,3-esaﬂuoropropano                        690-39-1     9 400
+                                                              (CF3CH2CF3)                             - Refrigerante
+
+                                                              C3H3F5                                  - Refrigerante
+     HFC-245ca               1,1,2,2,3-pentaﬂuoropropano                        679-86-7     640
+                                                              (CH2FCF2CHF2)                           - Agente espandente
+
+                                                              C3H3F5                                  - Agente espandente per schiume in poliuretano (PUR)
+     HFC-245fa               1,1,1,3,3-pentaﬂuoropropano                        460-73-1     950
+                                                              (CHF2CH2CF3)                            - Solvente per applicazioni speciﬁche
+
+                                                              C4H5F5                                  - Agente espandente per schiume in poliuretano (PUR) e fenoli-
+     HFC-365mfc              1,1,1,3,3-pentaﬂuorobutano       (CF3CH2CF2CH3)    406-58-6     890        che
+                                                                                                      - Componente di miscele per solventi
+
+     Perﬂuorocarburi (PFC)
+
+     Perﬂuorometano                                                                                   - Produzione di semiconduttori
+                             Tetraﬂuorometano                 CF4               75-73-0      5 700
+     (PFC-14)                                                                                         - Agente estinguente
+
+     PPerﬂuoroetano                                           C2F6
+                             1,1,1,2,2,2-esaﬂuoroetano                          76-16-4      11 900   - Produzione di semiconduttori
+     (PFC-116)                                                (CF3CF3)
+
+
+
+
+25
+26
+     Designazione          Nome completo                                  Formula chimica   Numero CAS      GWP   Principali applicazioni
+
+     Perﬂuoropropano                                                      C3F8
+                           1,1,1,2,2,3,3,3-octaﬂuoropropano                                 76-19-7      8 600    - Produzione di semiconduttori
+     (PFC-218)                                                            (CF3CF2CF3)
+
+     Perﬂuorobutano                                                                                               - Ricerca nel campo della ﬁsica
+                           1,1,1,2,2,3,3,4,4,4-decaﬂuorobutano            C4F10             355-25-9     8 600
+     (PFC-31-10)                                                                                                  - Agente estinguente
+
+                                                                                                                  - Solvente per pulizia di precisione
+     Perﬂuoropentano       1,1,1,2,2,3,3,4,4,5,5,5-dodecaﬂuoropentano     C5F12             678-26-2     8 900
+                                                                                                                  - Refrigerante di limitato impiego
+
+     Perﬂuoroesano         1,1,1,2,2,3,3,4,4,5,5,6,6,6-tetradecaﬂuoroe-                                           - Fluido di raﬀreddamento in applicazioni speciﬁche
+                                                                          C6F14             355-42-0     9 000
+     (PFC-51-14)           sano                                                                                   - Solvente
+
+     Perﬂuorociclobutano   1,1,2,2,3,3,4,4-octaﬂuorociclobutano           c-C4F8            115-25-3     10 000   - Produzione di semiconduttori
+Allegato III: campione di un registro dell’apparecchiatura
+                                         Registro dell’apparecchiatura
+    Nome dell'operatore
+    dell’apparecchiatura
+    Indirizzo postale
+    Numero di telefono
+    Designazione                                               N. di riferimento
+                        1
+    dell’apparecchiatura
+    Descrizione                                                Ermeticamente sigillata?                       Sì / No
+    Luogo di utilizzo                                          Data di installazione
+    Tipo di refrigerante                                       Carica di refrigerante [kg]
+                                                Aggiunta di refrigerante
+        Data               Tecnico/impresa di             Tipo di          Quantità aggiunta                 Motivo
+                                    2
+                        assistenza (compreso n.         refrigerante                 [kg]                 dell’aggiunta
+                               di certificato)
+
+
+
+
+                                       Recupero / eliminazione di refrigerante
+        Data               Tecnico/impresa di             Tipo di          Quantità eliminata          Motivo del recupero
+                                    2
+                        assistenza (compreso n.        refrigerante               [kg]                   / eliminazione
+                               di certificato)
+
+
+
+
+                                Controlli delle perdite (compresi i controlli di verifica)
+        Data            Tecnico/impresa di           Aree controllate    Risultato           Azioni       È necessario un
+                                 2
+                     assistenza (compreso n.                                                adottate        controllo di
+                            di certificato)                                                                  verifica?
+
+
+
+
+                                        Attività di manutenzione o riparazione
+        Data             Tecnico/impresa di          Aree interessate         Operazioni di                Osservazioni
+                                 2
+                     assistenza (compreso n.                                manutenzione o di
+                            di certificato)                               riparazione effettuate
+
+
+
+
+                     Prova del sistema automatico di rilevamento delle perdite (se presente)
+        Data             Tecnico/impresa di              Risultato                           Osservazioni
+                                 2
+                     assistenza (compreso n.
+                            di certificato)
+
+
+
+
+                                             Altre informazioni importanti
+        Data
+
+1
+    Identificazione tecnica.
+    1
+2
+    Compresi nome, indirizzo postale e numero di telefono del tecnico e dell'impresa.
+
+
+
+
+                                                                                                                             27
+     Allegato IV: ulteriori informazioni
+
+     Commissione europea
+
+     http://ec.europa.eu/environment/climat/ﬂuor
+
+
+
+
+     Punti di contatto nazionali per i gas ﬂuorurati
+
+                AUSTRIA                          BELGIUM                            BULGARIA
+      Federal Ministry of Agriculture,   Federal Public Service for Pu-   Air Protection Directorate
+      Forestry Environment and           blic Health, Food Chain Safety   Global Atmospheric Processes
+      Water Management                   and the Environment              Dept
+      Division V/2 – Chemicals Policy    Climate Change Service –         Ministry of Environment and
+      Stubenbastei 5                     Ozone/ F gas                     Water
+      1010 Vienna                        Eurostation Bloc II              67, William Gladstone Str.
+      Austria                            Place Victor Horta 40, bte 10    Soﬁa 1000
+      Tel: +43-1-51522 2329              1060 Brussels                    Bulgaria
+      Fax: +43-1-51522 7334              Belgium                          Tel: +359 2 940 6204/ 62 57
+      oﬃce@lebensministerium.at          Tel: +32 2 524 95 43             Fax: +359 2 981 0954/ 66 10
+      www.lebensministerium.at           Fax: + 32 2 524 96 01            air@moew.government.bg
+                                         climate@health.fgov.be           www.moew.government.bg
+                                         www.health.fgov.be
+
+
+                 CYPRUS                            CZECH REPUBLIC                   DENMARK
+      Environment Service                Ministry of Environment          Miljøstyrelsen (Danish EPA)
+      Ministry of Agriculture, Natural   Air Protection Department        Strandgade 29
+      Resources and Environment          Vrsovicka 65                     1401 Copenhagen K
+      Nicosia 1411                       100 00 Praha 10                  Denmark
+      Cyprus                             Czech Republic                   Tel: +45-7254-4000
+      Tel: +35722408900                  Tel: +420-2-6712-1111            Fax: +45-3332-2228
+      Fax:+35722774945                   Fax: +420-2-6731-0308            mst@mst.dk
+      www.moa.gov.cy                     info@mzp.cz                      www.mst.dk
+                                         www.env.cz
+
+
+
+                ESTONIA                            FINLAND                          FRANCE
+
+      Ministry of the Environment of     Finnish Environment Institute    Ministère de l'écologie, de
+      the Republic of Estonia            (SYKE)                           l’énergie, du développement
+      Environment Mgmt &                 P.O. Box 140                     durable et de l’aménagement
+      Technology Dept.                   00251 Helsinki                   du territoire
+      Narva mnt 7A                       Finland                          Direction générale de la
+      Tallinn 15172                      Tel: +358-20-610123              prévention des risques
+      Estonia                            Fax: +358-9-5490-2190            Bureau des substances et
+      Tel: +372 626 2802                 kirjaamo.syke@ymparisto.ﬁ        préparations chimiques
+      Fax:+372 626 2801                  www.ymparisto.ﬁ                  20, Avenue de Ségur
+      min@envir.ee                                                        75302 Paris 07 SP
+      www.envir.ee                                                        France
+                                                                          Tel: +33 1 42 19 20 21
+                                                                          Fax: +33 1 42 19 14 68
+                                                                          ozone@developpement-dura-
+                                                                          ble.gouv.fr
+                                                                          www.developpement-dura-
+                                                                          ble.gouv.fr
+
+
+28
+         GERMANY                           GREECE                          HUNGARY
+
+Ministry for Environment         Ministry for the Environment,   Ministry of Environment and
+IG II 1                          Physical Planning and Public    Water
+P.O. Box 120629                  Works                           Dept for Environmental
+53048 Bonn                       Division for Air and Noise      Development
+Germany                          Pollution Control               POB 351
+Tel: +49-22899-3050              147 Patission str.              1011 Budapest
+Fax: +49-22899-305-3225          11251 Athens                    Hungary
+www.bmu.de/luftreinhaltung/ﬂ     Greece                          Tel: +36-1-457-3300
+uoirerte_treibhausgase/doc/40    service@dorg.minenv.gr          Fax: +36-1- 201-3056
+596.php                          www.minenv.gr                   info@mail.kvvm.hu
+www.umweltbundesamt.de/pr                                        www.kvvm.hu
+odukte/fckw/index.htm
+
+
+          IRELAND                          ITALY                           LATVIA
+
+National Climate Section         Ministry of the Environment,    Ministry of Environment
+Department of Environment,       Land and Sea                    Environmental Protection
+Heritage & Local Government      Department for Environmental    Department
+Custom House                     Research & Development          Peldu lela 25
+Dublin 1                         Via Cristoforo Colombo 44       Riga 1494
+Ireland                          00147 Roma                      Latvia
+Tel: +353-1-888-2000             Italy                           Tel: +371-67026448
+Fax: +353-1-888-2890             Tel: +39 06 5722 8150 / 8151    Fax: +371-67820442
+climatechangeinfo@environ.ie     Fax:+39 06 5722 8172            pasts@vidm.gov.lv
+www.environ.ie                   Info.fgas@minambiente.it        www.vidm.gov.lv
+                                 www.minambiente.it
+
+
+
+         LATVIA                            LUXEMBOURG                      MALTA
+
+Ministry of Environment          Administration de               Malta Environment and
+Environment Quality              l’Environnement                 Planning Authority
+Department                       Division Air/Bruit              Environment Protection
+Climate Change DivisionA. Jak-   16, rue Eugène Ruppert          Directorate
+što 4/9                          2453 Luxembourg                 Pollution Prevention and
+01105 Vilnius                    Luxembourg                      Control Unit
+Lithuania                        Tel: +352-405656-1              C/o Quality Control Laboratory
+Tel: +370-5-266 3661             Fax: +352-485078                P.O. Box 200
+Fax: +370-5-2663663              airbrut@aev.etat.lu             Marsa GPO 01
+info@am.lt                       www.environnement.public.lu/    Malta
+www.am.lt/VI/index.php#r/1219    air_bruit/dossiers/O3-          Tel: +356-2290-0000
+                                 ozone_stratospherique_fui-      enquiries@mepa.org.mt
+                                 tes_frigoriﬁques/index.html     www.mepa.org.mt
+
+
+
+
+                                                                                                  29
+               NETHERLANDS                       POLAND                           PORTUGAL
+
+     SenterNovem                        Industrial Chemistry Research    Ministry of Environment
+     Catharijnesingel 59                Institute                        Agencia Portuguesa do
+     Postbus 8242 / P-box 8242          Ozone Layer Protection Unit      Ambiente
+     3503 RE Utrecht                    Rydygiera 8                      Rua da Murgueira 9/9A
+     The Netherlands                    01-793 Warsaw                    Zambujal-Ap. 7855
+     Tel: +31-302393493                 Poland                           2611-865 Amadora
+     Fax: +31-30231-6491                Tel: +48-22-568-2000             Portugal
+     frontoﬃce@senternovem.nl           Fax: +48-22-568-2390             Tel: +351-21-4728200
+     www.f-gassenverordening.nl         ichp@ichp.pl                     Fax: +351-21-4719074
+                                        www.mos.gov.pl                   www.apambiente.pt
+
+
+               ROMANIA                           SLOVAKIA                         SLOVENIA
+
+     Ministry of Environment and        Ministry of the Environment of   Ministry of the Environment
+     Sustainable Development            the Slovak Republic              and Spatial Planning
+     12, Libertatii Vv                  Air Protection and Climate       Environmental Agency of the
+     District 5                         Change Department                Republic of Slovenia
+     Bucharest                          Nam. L. Stura 1                  Vojkova 1b
+     Romania                            812 35 Bratislava                1000 Ljubljana
+     Tel: +4021 317 40 70               Slovakia                         Slovenia
+     Fax:+4021 317 40 70                Tel: +421-2-5956-1111            Tel: +386 - 1- 478 4000
+     substante.periculoase@mme-         info@enviro.gov.sk               Fax: +386 - 1- 478 4051
+     diu.ro                             www.enviro.gov.sk                stik@arso.gov.si
+     www.mmediu.ro                                                       www.arso.gov.si/zrak
+
+               SPAIN                              SWEDEN                          UNITED KINGDOM
+
+     Ministerio de Medio Ambiente,      Naturvårdsverket                 Climate and Energy Science
+     y Medio Rural y Marino             Valhallavägen 195                and Analysis (CEOSA)
+     Subdirección General de            106 48 Stockholm                 UK Dept of Environment, Food
+     Calidad del Aire y Medio           Sweden                           and Rural Aﬀairs (defra)
+     Ambiente Industrial                Tel +46-8-698 10 00              3F Ergon House
+     Plaza de San Juan de la Cruz s/n   Fax +46-8-20 29 25               17 Smith Square
+     28071 Madrid                       www.natur@naturvardsverket.se    London SW1P 3JR
+     Spain                              www.naturvardsverket.se/sv/Pr    Great Britain
+     Tel: +34 91 453 53 80              odukter-och-avfall/Fluorerade-   Tel: +44-20-7238-6951
+          +34 91 453 53 46              vaxthusgaser/                    Fax: +44-20-7238-2188
+     Fax: +34 91 534 05 82                                               helpline@defra.gsi.gov.uk
+     ozono@mma.es                                                        http://www.defra.gov.uk/envi-
+     www.marm.es                                                         ronment/air-atmos/fgas/
+                                                                          Sustainable Development &
+                                                                         Regulation Directorate
+                                                                         Department for Business, En-
+                                                                         terprise and Regulatory Reform
+                                                                         1 Victoria Street
+                                                                         London SW1H 0ET
+                                                                         Great Britain
+                                                                         Tel: +44-20-7215-5000
+                                                                         enquiries@berr.gsi.gov.uk
+                                                                         www.berr.gov.uk
+
+
+
+
+30
+Fotograﬁe:
+
+European Partnership for Energy and the Environment (EPEE): fotograﬁa di copertina, fotograﬁe alle pa-
+                                                            gine 1, 2, 6, 11, 15, 22
+
+Hyfra Industriekühlanlagen GmbH: etichetta
+
+mark_ad GmbH Werbeagentur: fotograﬁe alle pagine 1, 2, 6, 11, 15, 20, 22
+KH-80-08-354-IT-N
+

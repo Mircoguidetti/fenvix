@@ -1,0 +1,290 @@
+URL: https://webapps2.copeland.com/ci/dixell-xweb/Dixell%20Networked%20Ref%20Handout%20PDF.pdf
+Scaricata: 2026-12-13 23:03 UTC
+HTTP: 200 application/pdf 
+---
+Dixell
+Networked Refrigeration Products
+
+                                   1
+Markets & Applications Where X-WEB Adds Value
+                      Microbrewery's             Restaurants
+
+
+
+
+            Hospital and                                       Refrigerated
+         University Kitchens      Large Hotel Kitchens         Warehouses
+
+                                                                              2
+                                                                                                          iPAD/Tablet
+
+
+
+What are the Products?
+             Restaurants
+
+                                                                       Refrigeration Case
+                                                                             Control
+
+                                       Temp & Door Alarms
+                                                                                            HVAC
+                                                      XWEB 500D EVO
+
+
+
+                                                                                               Lighting
+
+
+
+
+                    X-line CU
+
+
+
+
+              Option for Wireless Connection
+
+ CoreSense                                                                                     Walk-Ins
+
+
+                                                        Monitoring for Humidity/Pressure
+                                                                     Probes
+                                                                                                                        3
+What XWEB will do?
+
+            Energy Monitoring & Targeting
+
+
+
+
+            Food Quality Report
+
+
+
+
+            ProAct Alerts
+
+
+
+
+            Alarm Management
+
+
+
+
+            Condition Based Maintenance
+
+
+                                            4
+XWEB300D EVO
+• Allows for programming of controls through an easy to use GUI
+• Records Alarms, and Can Send Email Alerts
+• Manual data export for HACCP, and food quality records
+• Password protection, user access to only what they are allowed
+• Can be accessed via the Internet with a static IP address*
+• Available in 6 or 18 device versions
+
+
+
+
+                      *Must be acquired from ISP                   5
+XWEB500D EVO
+• Does everything the XWEB300D EVO can as Well as:
+• Layout Function, allows the user to add pictures of their building or
+  application
+• Add devices to the correct area of the building, add a layer to view the
+  equipment the control is installed in.
+• Scheduler Function, allows to schedule Defrost, Energy Savings
+  Events, HACCP printing Events, On/Off functionality
+• Available in 36 or 100 device versions
+
+
+
+
+                                                                             6
+7
+
+
+    User Interface
+
+    • Unique interface
+    The new XWEB EVO web interface automatically adapts to each kind of device.
+    The same look is available for PC, tablet, smartphone and XWEB3000/5000 local interface, ensuring the same completeness of
+    information for mobile devices.
+
+
+
+
+                                                                                                                                 7
+ Main Screens
+• Dashboard
+
+
+
+
+                8
+  Main Screens
+• Dashboard
+
+The new Dashboard allows the user to choose among different layout options that are available on XWEB for an easier and even
+more responsive navigation.
+
+                                                                                                                 Select overview type
+
+
+
+
+                                                                                                                   Device info
+
+
+
+
+                          Site Navigation
+                                                                                                                                        9
+ Main Screens
+• Dashboard
+
+
+
+
+                10
+  Main Screens
+• Device view
+
+This powerful tool allows the user to have access to the recent status of the single controller updated in real time, send
+commands to the controller, adjust the set point, or modify its parameters. The parameter map can be exported into various
+formats: CVS/XLS/WIZMATE and can be reused with other controllers within the same system or a different system.
+
+
+                                                                                                                   All the tools in one
+                                                                                                                           page
+
+
+
+
+                                                                                                                         Graphs
+
+
+
+
+                                                                                                                   Values in real time
+
+
+
+
+                                                                                                                                          11
+  Main Screens
+• Scheduler
+
+The Scheduler is a powerful graphic tool to manage commands sent to the controllers. You can quickly see an overview of all daily
+activity.
+
+
+
+
+                                                                                                                                    12
+  Main Screens
+• Layout
+
+A new powerful graphic editor makes XWEB layout the ideal solution to create tailored floorplans according to customer
+needs. Using this function, the user can quickly access controller data and even send a command to a controller.
+
+
+
+
+                                                                                                                         13
+  Main Screens
+• Alarms
+
+This special function allows to display the list of active or historical alarms with all
+associated notifications.
+
+
+
+
+                                             Alarms list
+
+                                                                                             Alarm details
+
+
+
+
+                                                                                           Notifications sent
+
+
+                                                                                                                14
+15
+
+
+     XWEB Evo Main Features
+
+     • Alarm notification via FAX, SMS or Email
+
+
+
+
+                                                  15
+  Main Screens
+• Graphs
+
+Rendering of data from multiple devices
+
+
+
+
+                                          Multiaxis                    Zoom/Pan
+
+
+
+
+                                                      Multi variable
+
+
+
+
+                                                                                  16
+  Main Screens
+• Food quality report
+
+The Food Quality Report reports the temperature values of the day listed for each device. It highlights in different color possible
+anomalies in the temperature of food storage.
+
+
+
+
+                                                                                                                                      17
+                                                                                                          iPAD/Tablet
+
+
+
+What are the Products?
+             Restaurants
+
+                                                                       Refrigeration Case
+                                                                             Control
+
+                                       Temp & Door Alarms
+                                                                                            HVAC
+                                                      XWEB 500D EVO
+
+
+
+                                                                                               Lighting
+
+
+
+
+                    X-line CU
+
+
+
+
+              Option for Wireless Connection
+
+ CoreSense                                                                                     Walk-Ins
+
+
+                                                        Monitoring for Humidity/Pressure
+                                                                     Probes
+                                                                                                                        18
+

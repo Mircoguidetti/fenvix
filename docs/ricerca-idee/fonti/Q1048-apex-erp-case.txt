@@ -1,0 +1,106 @@
+URL: https://www.apexanalytix.com/resources/client-case-study/recovering-millions-in-overpayments-missed-by-erp-controls/
+Scaricata: 2026-12-13 23:04 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Recovering € Millions in Overpayments Missed by ERP Controls - apexanalytix
+Search
+submit
+Products
+View All Use Cases
+Our purpose-built and configurable platform brings together everything your company needs to optimize the Third-Party Lifecycle.
+Platform
+The only AI-native platform built to protect your company's reputation and revenue — from first supplier engagement through the entire lifecycle.
+Audit & Recovery
+$9 billion in overpayments prevented or recovered annually. More recoveries than any other provider in the world.
+Agents
+Empower every vendor, customer and employee with instant, policy-driven answers and actions.
+Read More
+Download the reports
+Data
+Resources
+Resources
+Explore e-books, white papers, customer-led webinars and more.
+View All Resources
+Blog
+Reports
+Live Events
+On-Demand Webinars
+Videos
+Case Studies
+European Centre of Excellence
+Support
+For Suppliers
+Software Support
+Read More
+Download the Reports
+Company
+Our Why
+To positively impact the lives and careers of our associates, customers and partners.
+About Us
+The world's leading provider of supplier onboarding, risk management and recovery solutions.
+Careers
+Join a dynamic environment where your contributions drive meaningful impact.
+Leadership
+Meet the leaders driving apexanalytix forward with expertise, vision, and innovation.
+Newsroom
+Stay informed with the latest press releases, featuring groundbreaking innovations and company updates.
+Read More
+Hungry. Humble. Smart. This place is for you.
+Learn More
+Icon
+Get Started
+Case Study
+Recovering € Millions in Overpayments Missed by ERP Controls
+ERP controls and internal processes aren't enough to prevent overpayments in this complex pharmaceutical environment.
+March 9th, 2026
+Overview
+This European headquartered pharmaceutical giant is a long-term client of apexanalytix. Their recent audit results highlight the limitations of transaction-level ERP controls.
+During the latest audit period, apexanalytix reviewed €28.6bn in spend across more than 2 million invoices and over 60,000 vendors. Despite established ERP and internal controls, our AP Recovery Audit identified and returned almost 2,000 overpayments during the period.
+Solution: Recovering overpayments missed by ERP controls
+More than half of all recoveries were identified through the Statement Review and would have been invisible to the organisation’s transaction-level controls.
+Among these, the most common causes included payments for cancelled invoices, contracts or services and payments for returned goods that had not been reconciled. These issues are common among large organisations, as seen in the apexanalytix 2026 Overpayment Report, Europe. They demonstrate that overpayments persist even in mature AP environments, driven by decentralised operations, errors in credit processing, and breakdowns in cross-functional communication.
+World-class expertise, supported by powerful data and innovative AI
+apexanalytix’s strength in Statement Review is driven by our 280m+ Supplier Golden Records, which provide insight into the right contact, preferred format, and optimal timing for supplier engagement.
+We enhance this with AI embedded throughout our Recovery Audit process. AI helps us focus on the transactions most likely to contain errors, improve supplier response rates, review statements more efficiently, and automatically follow up when information is missing.
+This intelligence helps our recovery specialists uncover additional credits and recovery opportunities beyond the initial statement. While AI helps organize and streamline the process, our specialists lead clear, structured outreach with suppliers to validate findings and resolve issues efficiently. This balanced approach drives stronger recoveries while maintaining positive supplier relationships.
+Key Statistics
+€28.6bn spend analyzed
+2m invoices in scope
+60,000 vendors reviewed
+Related Resource
+News
+apexanalytix Named a Culture Innovator in the 2026 Kudos® Best Culture Awards
+Read More
+Media Mentions
+apexanalytix Named a Leader in the 2026 Gartner® Magic Quadrant™ for Third-Party Risk Management Orchestration Platforms
+Read More
+Your potential ROI, backed by Forrester.
+Explore our ROI calculator, developed in partnership with Forrester, by navigating to the link below and selecting “configure data” on the right-hand side.
+Click here to calculate your ROI.
+Linkedin
+Instagram
+Youtube
+X
+Facebook
+Contact Us
+Products
+Platform
+Supplier Management
+Supplier Risk Management
+Data
+Audit & Recovery
+Related Links
+Our Solutions
+About Us
+Careers
+Supplier FAQs
+Software Support
+For Developers
+Subscribe to receive updates!
+© 2026 APEX Analytix, LLC.
+Privacy Policy
+FAQs
+Disclaimer
+Copyright
+General Terms of Use
+Complete this quick form and we will get back to you within 24 hours.

@@ -1,0 +1,183 @@
+URL: https://www.refrigerantboys.com/wp-json/wc/store/products?search=R404A&per_page=20
+Scaricata: 2026-12-13 23:02 UTC
+HTTP: 200 application/json; charset=UTF-8 
+---
+[{"id":86222,"name":"Gas Refrigerante R404A RIGENERATO \u2013 Bombola Ricaricabile 5 kg T-PED (Valvola 1\/4″ SAE)","slug":"bombola-di-gas-r404a-rigenerato-con-5-kg-valvola-1-4","parent":0,"type":"simple","variation":"","permalink":"https:\/\/www.refrigerantboys.com\/acquista\/gas-refrigeranti\/r404a\/bombola-di-gas-r404a-rigenerato-con-5-kg-valvola-1-4\/","sku":"BB404K5R","short_description":"
+Gas R404A rigenerato ad alta purezza (99,9%) in formato da 5 kg.<\/b> Il prezzo include la bombola ricaricabile che rimarr\u00e0 di tua propriet\u00e0, consentendoti ricariche successive a costi ridotti tramite il nostro servizio dedicato. Prodotto conforme al Regolamento UE 2024\/573, ideale per la manutenzione legale di sistemi esistenti e per operare fuori dal sistema delle quote del gas vergine.<\/p>","description":"
+\n
+\n
+\n
+\n
+GWP 3922<\/span><\/td>\n
+\u267b\ufe0f RIGENERATO<\/span><\/td>\n
+<\/td>\n
+<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n
+Il nostro gas refrigerante
+R404A rigenerato<\/b> in formato da 5 kg \u00e8 fornito in bombole ricaricabili conformi allo standard
+T-PED \/ EN 13322-1<\/b>. Il prezzo indicato
+include la bombola<\/b>, che rimarr\u00e0 di vostra propriet\u00e0: questo vi consentir\u00e0 di usufruire in futuro del nostro servizio di
+ricarica bombole<\/b>, abbattendo drasticamente i costi di acquisto successivi. In conformit\u00e0 alla normativa vigente, l’etichetta riporta la dicitura
+rigenerato<\/b>, l’
+indirizzo del sito di rigenerazione<\/b> e il
+numero di lotto<\/b>. Scegliere il prodotto rigenerato garantisce continuit\u00e0 operativa ai vostri impianti nel pieno rispetto del Regolamento (UE) 2024\/573.<\/p>\n<\/div>","on_sale":true,"prices":{"price":"47900","regular_price":"49900","sale_price":"47900","price_range":null,"currency_code":"EUR","currency_symbol":"\u20ac","currency_minor_unit":2,"currency_decimal_separator":",","currency_thousand_separator":".","currency_prefix":"","currency_suffix":"\u20ac"},"price_html":"
+499,00
+€<\/span><\/span><\/del>
+Il prezzo originale era: 499,00€.<\/span>
+479,00
+€<\/span><\/span><\/ins>
+Il prezzo attuale \u00e8: 479,00€.<\/span>
+PREZZO IVA ESCLUSA<\/small>","average_rating":"0","review_count":0,"images":[{"id":86230,"src":"https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2025\/02\/R404-5kg-rigenerato.png","thumbnail":"https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2025\/02\/R404-5kg-rigenerato-300x499.png","srcset":"https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2025\/02\/R404-5kg-rigenerato.png 562w, https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2025\/02\/R404-5kg-rigenerato-481x800.png 481w, https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2025\/02\/R404-5kg-rigenerato-400x665.png 400w","sizes":"(max-width: 562px) 100vw, 562px","thumbnail_srcset":"","thumbnail_sizes":"(max-width: 300px) 100vw, 300px","name":"bombola-r404a-rigenerato-5kg","alt":"Bombola gas refrigerante R404A rigenerato 5kg"},{"id":105450,"src":"https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/05\/valvola-per-125-gas-1.jpg","thumbnail":"https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/05\/valvola-per-125-gas-1-300x356.jpg","srcset":"https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/05\/valvola-per-125-gas-1.jpg 1000w, https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/05\/valvola-per-125-gas-1-337x400.jpg 337w, https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/05\/valvola-per-125-gas-1-675x800.jpg 675w, https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/05\/valvola-per-125-gas-1-768x911.jpg 768w, https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/05\/valvola-per-125-gas-1-640x759.jpg 640w, https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/05\/valvola-per-125-gas-1-400x474.jpg 400w, https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/05\/valvola-per-125-gas-1-600x712.jpg 600w","sizes":"(max-width: 1000px) 100vw, 1000px","thumbnail_srcset":"","thumbnail_sizes":"(max-width: 300px) 100vw, 300px","name":"valvola per 12,5 gas","alt":""}],"categories":[{"id":137,"name":"Gas Refrigeranti","slug":"gas-refrigeranti","link":"https:\/\/www.refrigerantboys.com\/negozio\/gas-refrigeranti\/"},{"id":120,"name":"R404A","slug":"r404a","link":"https:\/\/www.refrigerantboys.com\/negozio\/gas-refrigeranti\/r404a\/"},{"id":298,"name":"R407F","slug":"r407f","link":"https:\/\/www.refrigerantboys.com\/negozio\/gas-refrigeranti\/r407f\/"},{"id":126,"name":"R407H","slug":"r407h","link":"https:\/\/www.refrigerantboys.com\/negozio\/gas-refrigeranti\/r407h\/"},{"id":125,"name":"R448A","slug":"r448a-2","link":"https:\/\/www.refrigerantboys.com\/negozio\/r448a-2\/"},{"id":216,"name":"R449A","slug":"r449a-2","link":"https:\/\/www.refrigerantboys.com\/negozio\/r449a-2\/"},{"id":124,"name":"R452A","slug":"r452a-2","link":"https:\/\/www.refrigerantboys.com\/negozio\/gas-refrigeranti\/r452a-2\/"}],"tags":[{"id":548,"name":"bombola ricaricabile","slug":"bombola-ricaricabile","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/bombola-ricaricabile\/"},{"id":1209,"name":"Gas HVAC","slug":"gas-hvac-2","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/gas-hvac-2\/"},{"id":1207,"name":"Gas refrigerante R404A rigenerato","slug":"gas-refrigerante-r404a-rigenerato","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/gas-refrigerante-r404a-rigenerato\/"},{"id":1208,"name":"R404A 5 kg","slug":"r404a-5-kg","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/r404a-5-kg\/"},{"id":530,"name":"refrigerante HFC","slug":"refrigerante-hfc","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/refrigerante-hfc\/"},{"id":917,"name":"Refrigerazione commerciale","slug":"refrigerazione-commerciale","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/refrigerazione-commerciale\/"},{"id":606,"name":"valvola 1\/4 SAE","slug":"valvola-1-4-sae","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/valvola-1-4-sae\/"}],"brands":[],"attributes":[],"variations":[],"grouped_products":[],"has_options":false,"is_purchasable":true,"is_in_stock":true,"is_on_backorder":false,"low_stock_remaining":null,"stock_availability":{"text":"5 disponibili","class":"in-stock"},"sold_individually":false,"weight":"10","dimensions":{"length":"24","width":"24","height":"35"},"formatted_weight":"10 kg","formatted_dimensions":"24 \u00d7 24 \u00d7 35 cm","add_to_cart":{"text":"Aggiungi al carrello","description":"Aggiungi al carrello: “Gas Refrigerante R404A RIGENERATO \u2013 Bombola Ricaricabile 5 kg T-PED (Valvola 1\/4″ SAE)”","url":"\/wp-json\/wc\/store\/products?search=R404A&per_page=20&add-to-cart=86222","single_text":"Aggiungi al carrello","minimum":1,"maximum":10,"multiple_of":1},"is_password_protected":false,"extensions":{"gtm4wp":{"item":{"internal_id":86222,"item_id":"86222","item_name":"Gas Refrigerante R404A RIGENERATO \u2013 Bombola Ricaricabile 5 kg T-PED (Valvola 1\/4\" SAE)","sku":"BB404K5R","price":479,"stocklevel":5,"stockstatus":"instock","google_business_vertical":"retail","item_category":"Gas Refrigeranti","id":"86222","item_brand":"R448A"}}},"_links":{"self":[{"href":"https:\/\/www.refrigerantboys.com\/wp-json\/wc\/store\/products\/86222","targetHints":{"allow":["GET"]}}],"collection":[{"href":"https:\/\/www.refrigerantboys.com\/wp-json\/wc\/store\/products"}],"upsells":[{"embeddable":true,"href":"https:\/\/www.refrigerantboys.com\/wp-json\/wc\/store\/products?include=1484,1544,1424,3501"}],"related":[{"embeddable":true,"href":"https:\/\/www.refrigerantboys.com\/wp-json\/wc\/store\/products?related=86222&per_page=10"}]}},{"id":70103,"name":"Valvola di Espansione Termostatica Refrigerant Boys Serie TS2 per R404A \/ R507 \u2013 Connessioni Filettate Flare con Bulbo Sensore","slug":"valvola-espansione-termostatica-ts2-r404a-r507-flare","parent":0,"type":"simple","variation":"","permalink":"https:\/\/www.refrigerantboys.com\/acquista\/componenti-per-la-refrigerazione\/valvole-espansione\/valvola-espansione-termostatica-ts2-r404a-r507-flare\/","sku":"VATS2DA","short_description":"
+Valvola di espansione termostatica meccanica professionale
+Refrigerant Boys serie TS2<\/b>, sviluppata specificamente per il controllo preciso dell’alimentazione di liquido all’evaporatore in impianti di refrigerazione commerciale e industriale a media e bassa temperatura operanti con gas
+R404A<\/b> e
+R507<\/b>. Dotata di corpo compatto in ottone forgiato con connessioni filettate
+SAE Flare<\/b>, elemento termostatico in acciaio inossidabile saldato al laser e bulbo sensore su capillare a spirale per una modulazione rapida e costante del surriscaldamento.<\/p>","description":"
+Affidabilit\u00e0 e Controllo Termostatico Costante per la Catena del Freddo<\/b><\/p>\n
+La valvola termostatica
+serie TS2 di Refrigerant Boys<\/b> \u00e8 il componente chiave per ottimizzare le prestazioni frigorifere di evaporatori statici e ventilati, proteggendo il compressore dal rischio di colpi di liquido. Calibrata per rispondere con prontezza alle pressioni e curve di evaporazione tipiche dei refrigeranti
+R404A<\/b> e
+R507<\/b>, la valvola modula l’apertura della sezione di passaggio al variare del carico termico, garantendo una bagnatura uniforme della superficie di scambio e un surriscaldamento stabile anche in condizioni di lavoro gravose sotto zero.<\/p>\n
+Punti di Forza & Vantaggi:<\/b><\/p>\n
+\n
+\n
+Corpo Robusto in Ottone con Raccordi Flare:<\/b> Costruzione solida anticorrosione con attacchi filettati SAE Flare maschio, che agevola le operazioni di installazione, manutenzione e sostituzione rapida senza richiedere saldature a fiamma.<\/p>\n<\/li>\n
+\n
+Diaframma Termostatico in Acciaio Inox:<\/b> Gruppo elemento sensibile in acciaio inossidabile saldato a laser, progettato per resistere a decine di migliaia di cicli termici e sbalzi di pressione senza deformazioni o perdite di carica interna.<\/p>\n<\/li>\n
+\n
+Bulbo Sensore ad Alta Conducibilit\u00e0:<\/b> Il bulbo cilindrico assicura una lettura termica immediata della linea di aspirazione, trasmettendo prontamente la variazione di pressione al diaframma tramite il tubo capillare flessibile.<\/p>\n<\/li>\n
+\n
+Vite di Registro per Taratura Fine:<\/b> Presenza di stelo di regolazione manuale (protetto da cappellotto a tenuta ermetica) per impostare e ottimizzare con precisione il valore di surriscaldamento statico durante il collaudo dell’impianto.<\/p>\n<\/li>\n
+\n
+Compatibilit\u00e0 con Lubrificanti POE:<\/b> Progettata con materiali e tenute perfettamente inerti verso gli oli sintetici estere (POE) comunemente impiegati nella refrigerazione a R404A\/R507.<\/p>\n<\/li>\n<\/ul>\n
+SCHEDA TECNICA<\/b><\/p>\n
+\n
+\n
+\n
+Caratteristica<\/strong><\/td>\n
+Specifiche<\/strong><\/td>\n<\/tr>\n<\/thead>\n
+\n
+\n
+Marchio \/ Linea<\/b><\/span><\/td>\n
+Refrigerant Boys \u2013 Serie TS2<\/span><\/td>\n<\/tr>\n
+\n
+Tipologia Prodotto<\/b><\/span><\/td>\n
+Valvola di espansione termostatica meccanica regolabile<\/span><\/td>\n<\/tr>\n
+\n
+Gas Refrigeranti Compatibili<\/b><\/span><\/td>\n
+R404A, R507<\/span><\/td>\n<\/tr>\n
+\n
+Tipologia di Attacchi<\/b><\/span><\/td>\n
+Filettati maschio tipo SAE Flare (a cartella)<\/span><\/td>\n<\/tr>\n
+\n
+Equalizzazione di Pressione<\/b><\/span><\/td>\n
+Interna (adatta per evaporatori standard a singolo circuito)<\/span><\/td>\n<\/tr>\n
+\n
+Materiale Corpo Valvola<\/b><\/span><\/td>\n
+Ottone forgiato ad alta resistenza<\/span><\/td>\n<\/tr>\n
+\n
+Materiale Elemento Termostatico<\/b><\/span><\/td>\n
+Acciaio inossidabile con saldatura laser ermetica<\/span><\/td>\n<\/tr>\n
+\n
+Capillare e Bulbo<\/b><\/span><\/td>\n
+Tubo capillare flessibile a spirale con bulbo sensore cilindrico in acciaio inox<\/span><\/td>\n<\/tr>\n
+\n
+Compatibilit\u00e0 Lubrificanti<\/b><\/span><\/td>\n
+Oli sintetici a base estere POE<\/span><\/td>\n<\/tr>\n
+\n
+Campi di Temperatura<\/b><\/span><\/td>\n
+Media e bassa temperatura di evaporazione (MBP \/ LBP)<\/span><\/td>\n<\/tr>\n
+\n
+Settori di Impiego<\/b><\/span><\/td>\n
+Celle frigorifere per conservazione e surgelati, banchi refrigerati, fabbricatori di ghiaccio e vetrine plug-in commerciali<\/span><\/td>\n<\/tr>\n<\/tbody>\n<\/table>","on_sale":false,"prices":{"price":"4150","regular_price":"4150","sale_price":"4150","price_range":null,"currency_code":"EUR","currency_symbol":"\u20ac","currency_minor_unit":2,"currency_decimal_separator":",","currency_thousand_separator":".","currency_prefix":"","currency_suffix":"\u20ac"},"price_html":"
+41,50
+€<\/span><\/span>
+PREZZO IVA ESCLUSA<\/small>","average_rating":"0","review_count":0,"images":[{"id":70091,"src":"https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/06\/valvola-TN.png","thumbnail":"https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/06\/valvola-TN-300x352.png","srcset":"https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/06\/valvola-TN.png 426w, https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/06\/valvola-TN-341x400.png 341w, https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/06\/valvola-TN-400x469.png 400w","sizes":"(max-width: 426px) 100vw, 426px","thumbnail_srcset":"","thumbnail_sizes":"(max-width: 300px) 100vw, 300px","name":"valvola TN","alt":""}],"categories":[{"id":313,"name":"Componenti per la refrigerazione","slug":"componenti-per-la-refrigerazione","link":"https:\/\/www.refrigerantboys.com\/negozio\/componenti-per-la-refrigerazione\/"},{"id":331,"name":"Valvole espansione","slug":"valvole-espansione","link":"https:\/\/www.refrigerantboys.com\/negozio\/componenti-per-la-refrigerazione\/valvole-espansione\/"}],"tags":[{"id":1739,"name":"bulbo sensore","slug":"bulbo-sensore","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/bulbo-sensore\/"},{"id":1738,"name":"connessioni flare","slug":"connessioni-flare","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/connessioni-flare\/"},{"id":1081,"name":"R404A","slug":"r404a","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/r404a\/"},{"id":1740,"name":"r507","slug":"r507","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/r507\/"},{"id":1741,"name":"serie ts2","slug":"serie-ts2","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/serie-ts2\/"},{"id":1736,"name":"valvola espansione","slug":"valvola-espansione","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/valvola-espansione\/"},{"id":1735,"name":"valvola termostatica","slug":"valvola-termostatica","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/valvola-termostatica\/"}],"brands":[],"attributes":[],"variations":[],"grouped_products":[],"has_options":false,"is_purchasable":true,"is_in_stock":true,"is_on_backorder":false,"low_stock_remaining":null,"stock_availability":{"text":"","class":"in-stock"},"sold_individually":false,"weight":"0.4","dimensions":{"length":"","width":"","height":""},"formatted_weight":"0,4 kg","formatted_dimensions":"N\/A","add_to_cart":{"text":"Aggiungi al carrello","description":"Aggiungi al carrello: “Valvola di Espansione Termostatica Refrigerant Boys Serie TS2 per R404A \/ R507 \u2013 Connessioni Filettate Flare con Bulbo Sensore”","url":"\/wp-json\/wc\/store\/products?search=R404A&per_page=20&add-to-cart=70103","single_text":"Aggiungi al carrello","minimum":1,"maximum":9999,"multiple_of":1},"is_password_protected":false,"extensions":{"gtm4wp":{"item":{"internal_id":70103,"item_id":"70103","item_name":"Valvola di Espansione Termostatica Refrigerant Boys Serie TS2 per R404A \/ R507 \u2013 Connessioni Filettate Flare con Bulbo Sensore","sku":"VATS2DA","price":41.5,"stocklevel":null,"stockstatus":"instock","google_business_vertical":"retail","item_category":"Componenti per la refrigerazione","id":"70103","item_brand":"Componenti per la refrigerazione"}}},"_links":{"self":[{"href":"https:\/\/www.refrigerantboys.com\/wp-json\/wc\/store\/products\/70103","targetHints":{"allow":["GET"]}}],"collection":[{"href":"https:\/\/www.refrigerantboys.com\/wp-json\/wc\/store\/products"}],"related":[{"embeddable":true,"href":"https:\/\/www.refrigerantboys.com\/wp-json\/wc\/store\/products?related=70103&per_page=10"}]}},{"id":69511,"name":"Valvola di Espansione Termostatica Refrigerant Boys Serie TSE2 per R404A \/ R507 \u2013 Connessioni Flare con Equalizzazione Esterna 1\/4\u2033 SAE","slug":"valvola-espansione-termostatica-tse2-r404a-r507-flare-1-4-sae","parent":0,"type":"simple","variation":"","permalink":"https:\/\/www.refrigerantboys.com\/acquista\/componenti-per-la-refrigerazione\/valvole-espansione\/valvola-espansione-termostatica-tse2-r404a-r507-flare-1-4-sae\/","sku":"VATSE2DA","short_description":"
+Valvola di espansione termostatica meccanica professionale
+Refrigerant Boys serie TSE2<\/b>, progettata per il controllo accurato dell’alimentazione di refrigerante all’evaporatore in impianti di refrigerazione commerciale e industriale a media e bassa temperatura operanti con gas
+R404A<\/b> e
+R507<\/b>. Dotata di connessioni filettate
+SAE Flare<\/b>, linea di
+equalizzazione esterna da 1\/4\u2033 SAE<\/b>, diaframma in acciaio inossidabile saldato al laser e bulbo sensore su capillare flessibile per garantire un controllo stabile e reattivo del surriscaldamento anche in presenza di elevate perdite di carico.<\/p>\n
+","description":"
+Precisione Costante e Protezione del Compressore per Applicazioni a Bassa Temperatura<\/b><\/p>\n
+Negli impianti di refrigerazione commerciale a R404A\/R507 dotati di evaporatori multicanale o distributori di liquido, le perdite di pressione interne possono alterare sensibilmente la temperatura di evaporazione effettiva. La valvola termostatica
+serie TSE2 di Refrigerant Boys<\/b> integra la presa per
+equalizzazione esterna da 1\/4\u2033 SAE Flare<\/b>, consentendo di rilevare la pressione reale all’uscita della batteria evaporante. Questa caratteristica compensa le cadute di pressione nel circuito, elimina il rischio di pendolamenti instabili (hunting) e garantisce una completa bagnatura dell’evaporatore, proteggendo il compressore da pericolosi ritorni di liquido anche nei regimi di surgelazione pi\u00f9 severi.<\/p>\n
+Punti di Forza & Vantaggi:<\/b><\/p>\n
+\n
+\n
+Equalizzazione Esterna 1\/4\u2033 SAE Flare:<\/b> Assicura una corretta modulazione dell’orifizio rilevando la pressione direttamente sulla linea di aspirazione, rendendo la valvola ideale per batterie estese, evaporatori a pi\u00f9 circuiti o sezioni provviste di distributore di liquido.<\/p>\n<\/li>\n
+\n
+Taratura Specifica per R404A e R507:<\/b> Calibrata per rispondere con reattivit\u00e0 immediata alle curve di saturazione e pressioni di esercizio tipiche della refrigerazione commerciale a media (MBP) e bassa temperatura (LBP).<\/p>\n<\/li>\n
+\n
+Corpo Filettato SAE Flare in Ottone Forgiato:<\/b> Permette una posa in opera rapida e una manutenzione agevole con chiavi di serraggio standard, azzerando i rischi di surriscaldamento dei meccanismi interni causati da brasature in opera.<\/p>\n<\/li>\n
+\n
+Gruppo Sensibile Ermetico in Acciaio Inox:<\/b> Diaframma e calotta superiore realizzati in acciaio inossidabile con saldatura laser ad altissima precisione, a tenuta garantita contro forti sbalzi termici, cicli ripetuti e vibrazioni di linea.<\/p>\n<\/li>\n
+\n
+Bulbo Sensore ad Alta Risposta Termica:<\/b> Il bulbo cilindrico compatto collegato al capillare a spirale rileva con immediatezza le fluttuazioni di temperatura dell’aspirazione, modulando la portata all’istante.<\/p>\n<\/li>\n
+\n
+Vite di Registro per Taratura Fine:<\/b> Provvista di stelo per la regolazione manuale del surriscaldamento statico, custodito da un cappellotto filettato in ottone a tenuta stagna.<\/p>\n<\/li>\n
+\n
+Compatibilit\u00e0 con Lubrificanti POE:<\/b> Progettata con materiali metallici ed elastomeri di tenuta pienamente stabili e resistenti agli oli sintetici poliestere (POE).<\/p>\n<\/li>\n<\/ul>\n
+SCHEDA TECNICA<\/b><\/p>\n
+\n
+\n
+\n
+Caratteristica<\/strong><\/td>\n
+Specifiche<\/strong><\/td>\n<\/tr>\n<\/thead>\n
+\n
+\n
+Marchio \/ Linea<\/b><\/span><\/td>\n
+Refrigerant Boys \u2013 Serie TSE2<\/span><\/td>\n<\/tr>\n
+\n
+Tipologia Prodotto<\/b><\/span><\/td>\n
+Valvola di espansione termostatica meccanica regolabile<\/span><\/td>\n<\/tr>\n
+\n
+Gas Refrigeranti Compatibili<\/b><\/span><\/td>\n
+R404A, R507<\/span><\/td>\n<\/tr>\n
+\n
+Equalizzazione di Pressione<\/b><\/span><\/td>\n
+Esterna tramite connessione 1\/4\u2033 SAE Flare (maschio)<\/span><\/td>\n<\/tr>\n
+\n
+Tipologia Attacchi Principali<\/b><\/span><\/td>\n
+Filettati maschio tipo SAE Flare (a cartella)<\/span><\/td>\n<\/tr>\n
+\n
+Materiale Corpo Valvola<\/b><\/span><\/td>\n
+Ottone forgiato ad elevata resistenza meccanica<\/span><\/td>\n<\/tr>\n
+\n
+Materiale Elemento Sensibile<\/b><\/span><\/td>\n
+Acciaio inossidabile con saldatura laser ermetica<\/span><\/td>\n<\/tr>\n
+\n
+Capillare e Bulbo<\/b><\/span><\/td>\n
+Tubo capillare a spirale con bulbo cilindrico in acciaio inox<\/span><\/td>\n<\/tr>\n
+\n
+Compatibilit\u00e0 Lubrificanti<\/b><\/span><\/td>\n
+Oli sintetici estere (POE)<\/span><\/td>\n<\/tr>\n
+\n
+Campi di Temperatura<\/b><\/span><\/td>\n
+Media e bassa temperatura di evaporazione (MBP \/ LBP)<\/span><\/td>\n<\/tr>\n
+\n
+Settori di Impiego<\/b><\/span><\/td>\n
+Celle frigorifere per conservazione e surgelati, banchi freezer, espositori refrigerati per supermercati, fabbricatori di ghiaccio industriali e impianti con distributore di liquido<\/span><\/td>\n<\/tr>\n<\/tbody>\n<\/table>","on_sale":false,"prices":{"price":"6950","regular_price":"6950","sale_price":"6950","price_range":null,"currency_code":"EUR","currency_symbol":"\u20ac","currency_minor_unit":2,"currency_decimal_separator":",","currency_thousand_separator":".","currency_prefix":"","currency_suffix":"\u20ac"},"price_html":"
+69,50
+€<\/span><\/span>
+PREZZO IVA ESCLUSA<\/small>","average_rating":"0","review_count":0,"images":[{"id":69506,"src":"https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/05\/VALVOLA-SOLENOIDE-1020-1.png","thumbnail":"https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/05\/VALVOLA-SOLENOIDE-1020-1-300x322.png","srcset":"https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/05\/VALVOLA-SOLENOIDE-1020-1.png 570w, https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/05\/VALVOLA-SOLENOIDE-1020-1-373x400.png 373w, https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/05\/VALVOLA-SOLENOIDE-1020-1-400x429.png 400w","sizes":"(max-width: 570px) 100vw, 570px","thumbnail_srcset":"","thumbnail_sizes":"(max-width: 300px) 100vw, 300px","name":"VALVOLA SOLENOIDE 1020","alt":""}],"categories":[{"id":313,"name":"Componenti per la refrigerazione","slug":"componenti-per-la-refrigerazione","link":"https:\/\/www.refrigerantboys.com\/negozio\/componenti-per-la-refrigerazione\/"},{"id":331,"name":"Valvole espansione","slug":"valvole-espansione","link":"https:\/\/www.refrigerantboys.com\/negozio\/componenti-per-la-refrigerazione\/valvole-espansione\/"}],"tags":[{"id":1025,"name":"1\/4 SAE","slug":"1-4-sae","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/1-4-sae\/"},{"id":1745,"name":"equalizzazione esterna","slug":"equalizzazione-esterna","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/equalizzazione-esterna\/"},{"id":1081,"name":"R404A","slug":"r404a","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/r404a\/"},{"id":1740,"name":"r507","slug":"r507","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/r507\/"},{"id":1748,"name":"serie tse2","slug":"serie-tse2","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/serie-tse2\/"},{"id":1736,"name":"valvola espansione","slug":"valvola-espansione","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/valvola-espansione\/"},{"id":1735,"name":"valvola termostatica","slug":"valvola-termostatica","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/valvola-termostatica\/"}],"brands":[],"attributes":[],"variations":[],"grouped_products":[],"has_options":false,"is_purchasable":true,"is_in_stock":true,"is_on_backorder":false,"low_stock_remaining":null,"stock_availability":{"text":"","class":"in-stock"},"sold_individually":false,"weight":"0.5","dimensions":{"length":"","width":"","height":""},"formatted_weight":"0,5 kg","formatted_dimensions":"N\/A","add_to_cart":{"text":"Aggiungi al carrello","description":"Aggiungi al carrello: “Valvola di Espansione Termostatica Refrigerant Boys Serie TSE2 per R404A \/ R507 \u2013 Connessioni Flare con Equalizzazione Esterna 1\/4\u2033 SAE”","url":"\/wp-json\/wc\/store\/products?search=R404A&per_page=20&add-to-cart=69511","single_text":"Aggiungi al carrello","minimum":1,"maximum":9999,"multiple_of":1},"is_password_protected":false,"extensions":{"gtm4wp":{"item":{"internal_id":69511,"item_id":"69511","item_name":"Valvola di Espansione Termostatica Refrigerant Boys Serie TSE2 per R404A \/ R507 \u2013 Connessioni Flare con Equalizzazione Esterna 1\/4\u2033 SAE","sku":"VATSE2DA","price":69.5,"stocklevel":null,"stockstatus":"instock","google_business_vertical":"retail","item_category":"Componenti per la refrigerazione","id":"69511","item_brand":"Componenti per la refrigerazione"}}},"_links":{"self":[{"href":"https:\/\/www.refrigerantboys.com\/wp-json\/wc\/store\/products\/69511","targetHints":{"allow":["GET"]}}],"collection":[{"href":"https:\/\/www.refrigerantboys.com\/wp-json\/wc\/store\/products"}],"related":[{"embeddable":true,"href":"https:\/\/www.refrigerantboys.com\/wp-json\/wc\/store\/products?related=69511&per_page=10"}]}},{"id":4220,"name":"Gas Refrigerante R404A RIGENERATO \u2013 Bombola Ricaricabile 10 kg T-PED (Valvola 1\/4″ SAE) \u2013 99,9% Puro","slug":"bombola-di-gas-r404a-rigenerato-con-10-kg-valvola-1-4","parent":0,"type":"simple","variation":"","permalink":"https:\/\/www.refrigerantboys.com\/acquista\/gas-refrigeranti\/r404a\/bombola-di-gas-r404a-rigenerato-con-10-kg-valvola-1-4\/","sku":"BB404K10R","short_description":"
+Soluzione circolare e legale per impianti a bassa temperatura.<\/b> Gas R404A rigenerato ad alta purezza, ideale per la manutenzione di banchi frigo, celle e sistemi industriali esistenti. Prodotto conforme alle normative UE, permette l’utilizzo del refrigerante oltre i limiti imposti dalle quote del gas vergine, garantendo prestazioni termodinamiche identiche e piena conformit\u00e0 per le etichette obbligatorie (Lotto e Sito di Rigenerazione).<\/p>","description":"
+\n
+\n
+\n
+\n
+GWP 3922<\/span><\/td>\n
+\u267b\ufe0f RIGENERATO<\/span><\/td>\n
+<\/td>\n
+<\/td>\n<\/tr>\n<\/tbody>\n<\/table>\n
+Il nostro gas refrigerante
+R404A rigenerato<\/b> \u00e8 fornito in bombole ricaricabili conformi allo standard
+T-PED \/ EN 13322-1<\/b>. Questo prodotto rappresenta l’unica via legale e sostenibile per continuare a gestire impianti di refrigerazione commerciale e industriale a bassa temperatura, superando i blocchi imposti dalla drastica riduzione delle quote di gas vergine. In conformit\u00e0 al
+Regolamento (UE) 2024\/573<\/b>, ogni nostra bombola riporta in etichetta le informazioni obbligatorie:
+dicitura rigenerato<\/b>,
+indirizzo del sito di rigenerazione<\/b> e
+numero di lotto<\/b>. Scegliendo il prodotto rigenerato, garantisci al tuo impianto prestazioni identiche al gas originale, contribuendo attivamente alla riduzione dei rifiuti ambientali e alla conformit\u00e0 normativa del tuo business.<\/p>\n<\/div>","on_sale":false,"prices":{"price":"81900","regular_price":"81900","sale_price":"81900","price_range":null,"currency_code":"EUR","currency_symbol":"\u20ac","currency_minor_unit":2,"currency_decimal_separator":",","currency_thousand_separator":".","currency_prefix":"","currency_suffix":"\u20ac"},"price_html":"
+819,00
+€<\/span><\/span>
+PREZZO IVA ESCLUSA<\/small>","average_rating":"0","review_count":0,"images":[{"id":86240,"src":"https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2019\/02\/r404A-10kg-1.png","thumbnail":"https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2019\/02\/r404A-10kg-1-300x499.png","srcset":"https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2019\/02\/r404A-10kg-1.png 562w, https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2019\/02\/r404A-10kg-1-481x800.png 481w, https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2019\/02\/r404A-10kg-1-400x665.png 400w","sizes":"(max-width: 562px) 100vw, 562px","thumbnail_srcset":"","thumbnail_sizes":"(max-width: 300px) 100vw, 300px","name":"bombola-r404a-rigenerato-10kg-puro","alt":"Bombola ricaricabile gas refrigerante R404A rigenerato 10kg purezza 99.9%"},{"id":105450,"src":"https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/05\/valvola-per-125-gas-1.jpg","thumbnail":"https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/05\/valvola-per-125-gas-1-300x356.jpg","srcset":"https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/05\/valvola-per-125-gas-1.jpg 1000w, https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/05\/valvola-per-125-gas-1-337x400.jpg 337w, https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/05\/valvola-per-125-gas-1-675x800.jpg 675w, https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/05\/valvola-per-125-gas-1-768x911.jpg 768w, https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/05\/valvola-per-125-gas-1-640x759.jpg 640w, https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/05\/valvola-per-125-gas-1-400x474.jpg 400w, https:\/\/www.refrigerantboys.com\/wp-content\/uploads\/2023\/05\/valvola-per-125-gas-1-600x712.jpg 600w","sizes":"(max-width: 1000px) 100vw, 1000px","thumbnail_srcset":"","thumbnail_sizes":"(max-width: 300px) 100vw, 300px","name":"valvola per 12,5 gas","alt":""}],"categories":[{"id":137,"name":"Gas Refrigeranti","slug":"gas-refrigeranti","link":"https:\/\/www.refrigerantboys.com\/negozio\/gas-refrigeranti\/"},{"id":120,"name":"R404A","slug":"r404a","link":"https:\/\/www.refrigerantboys.com\/negozio\/gas-refrigeranti\/r404a\/"},{"id":298,"name":"R407F","slug":"r407f","link":"https:\/\/www.refrigerantboys.com\/negozio\/gas-refrigeranti\/r407f\/"},{"id":126,"name":"R407H","slug":"r407h","link":"https:\/\/www.refrigerantboys.com\/negozio\/gas-refrigeranti\/r407h\/"},{"id":125,"name":"R448A","slug":"r448a-2","link":"https:\/\/www.refrigerantboys.com\/negozio\/r448a-2\/"},{"id":216,"name":"R449A","slug":"r449a-2","link":"https:\/\/www.refrigerantboys.com\/negozio\/r449a-2\/"},{"id":124,"name":"R452A","slug":"r452a-2","link":"https:\/\/www.refrigerantboys.com\/negozio\/gas-refrigeranti\/r452a-2\/"}],"tags":[{"id":948,"name":"Bombola 10kg","slug":"bombola-10kg","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/bombola-10kg\/"},{"id":1094,"name":"Gas puro 99.9%.","slug":"gas-puro-99-9","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/gas-puro-99-9\/"},{"id":754,"name":"Gas refrigerante","slug":"gas-refrigerante-2","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/gas-refrigerante-2\/"},{"id":1081,"name":"R404A","slug":"r404a","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/r404a\/"},{"id":1082,"name":"R404A rigenerato","slug":"r404a-rigenerato","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/r404a-rigenerato\/"},{"id":917,"name":"Refrigerazione commerciale","slug":"refrigerazione-commerciale","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/refrigerazione-commerciale\/"},{"id":619,"name":"T-PED","slug":"t-ped","link":"https:\/\/www.refrigerantboys.com\/tag-prodotto\/t-ped\/"}],"brands":[],"attributes":[],"variations":[],"grouped_products":[],"has_options":false,"is_purchasable":true,"is_in_stock":true,"is_on_backorder":false,"low_stock_remaining":null,"stock_availability":{"text":"6 disponibili","class":"in-stock"},"sold_individually":false,"weight":"16","dimensions":{"length":"25","width":"25","height":"50"},"formatted_weight":"16 kg","formatted_dimensions":"25 \u00d7 25 \u00d7 50 cm","add_to_cart":{"text":"Aggiungi al carrello","description":"Aggiungi al carrello: “Gas Refrigerante R404A RIGENERATO \u2013 Bombola Ricaricabile 10 kg T-PED (Valvola 1\/4″ SAE) \u2013 99,9% Puro”","url":"\/wp-json\/wc\/store\/products?search=R404A&per_page=20&add-to-cart=4220","single_text":"Aggiungi al carrello","minimum":1,"maximum":6,"multiple_of":1},"is_password_protected":false,"extensions":{"gtm4wp":{"item":{"internal_id":4220,"item_id":"4220","item_name":"Gas Refrigerante R404A RIGENERATO \u2013 Bombola Ricaricabile 10 kg T-PED (Valvola 1\/4\" SAE) \u2013 99,9% Puro","sku":"BB404K10R","price":819,"stocklevel":6,"stockstatus":"instock","google_business_vertical":"retail","item_category":"Gas Refrigeranti","id":"4220","item_brand":"R448A"}}},"_links":{"self":[{"href":"https:\/\/www.refrigerantboys.com\/wp-json\/wc\/store\/products\/4220","targetHints":{"allow":["GET"]}}],"collection":[{"href":"https:\/\/www.refrigerantboys.com\/wp-json\/wc\/store\/products"}],"related":[{"embeddable":true,"href":"https:\/\/www.refrigerantboys.com\/wp-json\/wc\/store\/products?related=4220&per_page=10"}]}}]
