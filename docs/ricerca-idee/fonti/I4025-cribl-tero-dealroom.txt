@@ -1,0 +1,176 @@
+URL: https://dealroom.co/news/171330-cribl-buys-tero-in-third-acquisition-in-four-months/
+Scaricata: 2026-12-13 19:39 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Cribl buys Tero in third acquisition in four months | Dealroom News
+Product
+Reports
+Resources
+Pricing
+Login
+Book a demo
+Demo
+News
+›
+Cribl buys Tero in third acquisition in four months
+Acquisition
+Nov 10, 2026, 16:07 UTC
+Cribl buys Tero in third acquisition in four months
+What's the deal?
+Telemetry software maker
+Cribl
+has acquired
+Tero
+, a startup that builds an intelligence layer for observability data. The deal was announced on November 10, 2026. Terms were not disclosed.
+What does Tero do?
+Tero's technology measures how much of a company's telemetry is waste and pinpoints low-value data across observability tools, letting engineers fix it where they already work. At Cribl, the team will help lead the roadmap for host monitoring, application performance monitoring (APM), federated observability, and AI-native observability.
+The hire:
+Tero co-founders join Cribl, including chief executive officer Ben Johnson, who becomes VP of observability. Johnson previously co-founded
+Timber
+, which created the open source Vector observability pipeline and was acquired by
+Datadog
+in 2021. Fellow co-founders Adam Cohen and Nihar Singhal join with their engineering team.
+Why now?
+Tero is Cribl's third acquisition in four months, following
+CardinalOps
+in July and
+Radiant Security
+'s AI SOC technology in August. Together, these deals push Cribl from telemetry routing and optimization toward first-party observability and security on a single open platform.
+"Cribl has the platform, the customers, and the momentum to define how observability works in the age of AI," Johnson said. "That's where I want to be building."
+What's the endgame?
+Cribl, which says it is trusted by half of the Fortune 100, wants to build observability directly on the platform customers already use to collect, route, and optimize their data. "Ben has spent a decade on the hardest problem in this space: helping engineers control their data and know which of it actually matters," said co-founder and chief executive officer Clint Sharp.
+The signal:
+The deal fits a wider 2026 race to consolidate observability and AI capabilities, with rivals including
+Dynatrace
+, Datadog,
+Elastic
+, and Splunk also making AI-related moves. Tracking AI costs and monitoring agents have become prominent themes. Cribl's bet will depend on how quickly these capabilities reach customers.
+Read more:
+ohsem.me
+Image credit: "
+Space Ship Bridge at Home
+" by Gabriele Barni, licensed under
+CC BY 2.0
+Knowledge graph
+Companies and investors this story names, and Dealroom research on the same subject.
+In this story
+Cribl
+$596M raised
+·
+Signal 93
+→
+Tero
+Datadog
+$148M raised
+·
+Signal 63
+→
+Cardinalops
+$31M raised
+·
+Signal 59
+→
+Radiant Security
+$15M raised
+·
+Signal 58
+→
+Dynatrace
+$22M raised
+·
+Signal 67
+→
+Elastic
+Signal 16
+→
+B2B Software
+→
+Funding, companies and investors in this sector.
+Go deeper
+The Splunk Mafia
+102 VC-backed startups founded by Splunk alumni. $14B combined value, 3 unicorns. The chart shows 25 of them.
+Deal multiples
+→
+EV/revenue on comparable exits, by sector, region and year.
+Intelligence for tech ecosystems
+Want direct live access?
+The source of record on startups, founders and funding, plus the signals on who is rising next. For your team and your AI agents.
+Explore Platform
+Premium Access
+Source deals, spot trends, measure an ecosystem.
+API
+The same graph, inside your own systems.
+MCP server
+Dealroom in Claude, Cursor and VS Code.
+Live
+defence tech · Europe
+HQ Europe
+Series A+
+H
+Helsing
+Munich
+95
+Q
+Quantum Systems
+Munich
+91
+T
+Tekever
+Lisbon
+88
+2,431 companies
+Export CSV ↓
+just founded · AI agents
+Founded <30d
+Has team
+S
+Stealth
+ex-DeepMind
+Day 6
+S
+Stealth
+ex-Stripe
+Day 11
+S
+Stealth
+ex-Revolut
+Day 19
+184 this week
+Set alert ⚡
+climate tech · Series B+
+Stage B+
+Europe
+1
+1KOMMA5°
+Hamburg
+93
+E
+Enpal
+Berlin
+90
+A
+Aira
+Stockholm
+87
+1,908 companies
+Export CSV ↓
+More top stories
+15h ago
+Chart of the day: UK startups raised $33.2B in 2026, more than France and Germany combined
+2d ago
+Avere lands $820M to back once-weekly oral psoriasis drug
+Yesterday
+OpenAI opens Shanghai unit to build AI hardware supply chain
+We use cookies for analytics and marketing, only with your consent. You can choose per category. See our
+cookie policy
+.
+Strictly necessary
+Security and remembering your choice. Always on.
+Analytics
+Google Analytics, to see how the site is used.
+Marketing
+HubSpot, to recognise returning visitors and link visits to our contact records.
+Save choices
+Reject all
+Choose
+Accept all

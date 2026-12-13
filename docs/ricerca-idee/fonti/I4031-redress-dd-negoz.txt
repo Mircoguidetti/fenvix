@@ -1,0 +1,247 @@
+URL: https://redresscompliance.com/datadog-negotiation-services
+Scaricata: 2026-12-13 19:40 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Datadog Negotiation Services: Commit Pricing | Redress
+Sample
+Vera AI view. Your Datadog benchmark arrives within 24 business hours.
+Home
+/
+Negotiation services
+/
+Datadog
+Datadog negotiation services
+Commit to the Datadog usage you have,
+and stop paying on demand for the rest.
+Redress benchmarks your Datadog commits, unit rates and overage terms across infrastructure, APM and logs, then negotiates for 25% of the saving. No saving, no fee.
+Get a free Datadog benchmark
+→
+See how it works
+24h
+analyst benchmark, business hours
+25%
+of the saving. No saving, no fee
+500+
+negotiations a year
+Why buyers overpay
+Year end
+Hidden margin
+Where deals land
+Levers
+How it works
+When to start
+Fee
+Questions
+Why buyers bring us in
+Why do Datadog
+buyers overpay?
+Redress negotiates Datadog renewals and expansions for buyers. Vera AI and a Redress analyst benchmark your committed units, per host and per GB rates, overage pricing and product mix against comparable deals, then we negotiate with Datadog on your timeline. The fee is 25% of the saving against Datadog's written offer, and nothing if there is no saving.
+Datadog prices each product on its own unit: hosts, GB ingested, millions of events, spans, sessions. Spend grows product by product, and anything above your commit bills at a higher on demand rate.
+On demand costs more than committed.
+Infrastructure Pro lists at $15 per host per month billed annually or $18 on demand, and Enterprise at $23 or $27. Every host above your commit pays the on demand rate unless your contract says otherwise.
+Billing follows your peaks.
+On the high watermark plan, Datadog bills hosts on the highest hourly count after excluding the top 1% of hours. A short scale out event can set the bill for the month.
+Logs grow faster than hosts.
+Logs are billed twice: ingestion from $0.10 per GB and indexing from $1.70 per million events billed annually, or $2.55 on demand. Retention choices multiply the indexing line.
+Platform expansion is the business model.
+Datadog reported 603 customers with ARR of $1 million or more at December 31, 2025. Each new product adds a unit and a commit, often bought by a different team.
+How Datadog sells
+How Datadog's fiscal calendar
+creates leverage
+Fiscal year end:
+December 31 (Datadog fiscal 2025 results)
+Datadog's fiscal year matches the calendar year, so its quarters close at the end of March, June, September and December.
+December is the year end push, and every quarter end is a natural deadline for commit expansions and multi year renewals.
+Dec 31
+each year
+Datadog's fiscal year end
+Final fiscal quarter
+Quarter ends
+Today,
+When Datadog has the most room
+December
+Fiscal year end. The best window for multi year commits and for moving on demand usage into committed rates.
+End of March, June and September
+Quarter ends. Good for closing a benchmarked renewal or a commit increase.
+After a monthly overage bill
+On demand charges are evidence that the commit is undersized. Use them to negotiate a larger commit at a better rate, not a top up at list.
+Before a new product rollout
+Agree the unit rate for products like APM, Security or Flex Logs before teams switch them on.
+Plan the ask around the close you can reach, not the renewal date on the order form.
+What we negotiate
+Five places Datadog
+hides margin
+Each one has its own metric and its own sales motion. We benchmark and negotiate all five.
+01
+On demand overage
+The gap between annual and on demand list is 20% for Infrastructure Pro ($15 against $18). Undersized commits pay it every month.
+Benchmark this →
+02
+Log indexing and retention
+Indexing is priced per million events and rises with retention. Logs indexed for search that nobody queries are pure margin.
+Benchmark this →
+03
+Host count peaks
+High watermark billing charges for spikes. Autoscaling fleets may be cheaper on the hybrid monthly and hourly plan Datadog also offers.
+Benchmark this →
+04
+Custom metrics and allotments
+Each host includes an allotment of custom metrics and other usage. Overruns bill separately and are rarely visible to the team creating them.
+Benchmark this →
+05
+Tier choice
+Enterprise infrastructure lists at $23 against $15 for Pro. Many accounts put every host on Enterprise for features only a few teams use.
+Benchmark this →
+Not sure?
+Get a free benchmark
+Tell us the product, the renewal month and the spend band. We tell you where your Datadog deal sits, before you reply.
+Get a free Datadog benchmark →
+The Datadog desk, every two weeks
+Price moves, metric changes and the renewal dates that matter, from the advisors who negotiate Datadog deals.
+Work email
+Send me the briefing
+→
+Website
+The benchmark
+Where Datadog deals
+land
+Sources: Datadog public pricing page (annual and on demand list rates; multi year and volume discounts available) and Datadog billing documentation. Discount ranges for committed deals are not published by Datadog; we benchmark them from comparable deals.
+Deal
+Where it typically lands
+What a strong outcome looks like
+Pay as you go or month to month
+On demand list: $18 per host for Infrastructure Pro, $36 for APM
+Move steady usage to an annual commit at or below the published annual rate
+Annual commit at list
+Published annual rates: $15 Infrastructure Pro, $23 Enterprise, $31 APM per host per month
+Volume discount below the published annual rate, with overage at the committed rate
+Multi year, multi product commit
+Datadog advertises multi year and volume discounts but does not publish the bands
+A blended discount across products, flexible drawdown between them, and a price hold for the term
+Log heavy estate
+Indexing at $1.70 per million events annually, $2.55 on demand
+Indexing volume cut through exclusion filters and cheaper tiers before the commit is sized
+Sources for the figures on this page
+Datadog pricing (annual and on demand list rates)
+Datadog billing documentation (high watermark and hybrid plans)
+Datadog fourth quarter and fiscal 2025 results (fiscal year ended December 31, 2025)
+What moves the price
+Six levers in every
+Datadog deal
+The discount is the last thing we negotiate. These come first, because each one changes the number the discount is taken from.
+Size commits from 12 months of usage.
+Use the plan and usage data to set commits by product at your steady state. A small, priced overage beats a large, idle commit.
+Overage at the committed rate.
+Write into the order form that usage above commit bills at the committed unit rate, not on demand list.
+Right billing plan for the workload.
+Choose between the high watermark plan and the hybrid monthly and hourly plan by environment. Ephemeral fleets often belong on hourly billing.
+Flexible drawdown across products.
+Negotiate a single commit that can be spent across infrastructure, APM and logs, so a shift between products does not create both shortfall and overage.
+Log volume before price.
+Cut indexed volume and retention first, then negotiate the rate on what remains. It changes the size of the commit you need.
+Year end timing.
+Datadog's fiscal year ends December 31. Multi year and expansion commits carry the most weight in Q4.
+The workflow
+How we help
+with Datadog
+Vera AI for speed, a Redress analyst for certainty. You decide when we start negotiating.
+Step 1
+Send us the basics
+Tell us the Datadog products you use, approximate hosts and log volume, renewal date and rough annual value through the contact form. No quote upload.
+Step 2
+Benchmark in 24 business hours
+Vera AI and a Redress analyst compare your unit rates, commits and overage terms with comparable Datadog deals.
+Step 3
+Strategy and walk away price
+We size commits from your usage, set unit rate targets by product and agree the walk away position with you.
+Step 4
+Redress negotiates, you decide when
+We negotiate with Datadog on your timeline, aiming at quarter end or the December year end.
+Step 5
+Sign, then pay only on the saving
+The fee is 25% of the saving against Datadog's written offer over the term. No saving, no fee.
+Get a free Datadog benchmark
+→
+Renewal timing
+When to start a
+Datadog renewal
+Start five to six months before the contract ends. Datadog usage is spread across many products and teams, and you need a usage baseline and a log reduction plan before the commit is sized.
+T minus 6 months
+Export 12 months of usage by product and identify on demand charges.
+T minus 5 months
+Request the free Redress benchmark and start log volume and retention cleanup.
+T minus 3 months
+Set commit sizes and unit rate targets; decide the billing plan per environment.
+T minus 2 months
+Receive Datadog's written offer; negotiate rates, overage and drawdown flexibility.
+T minus 1 month
+Close at a Datadog quarter end, ideally in December.
+Clauses to fix before you sign
+Overage billed at the committed unit rate
+Commit drawdown flexible across products
+Unit rates held for the full term, including new products
+Billing plan (high watermark or hybrid hourly) chosen per environment
+Right to rebalance commits between products at each anniversary
+Watch outs for 2027
+Commits sized on the vendor's expansion plan rather than your usage
+On demand charges building month after month on an undersized commit
+Log indexing and retention growth outpacing host growth
+New products switched on by individual teams at list price
+The fee, worked for Datadog
+What counts
+as a saving.
+The saving is the vendor's best written offer on the day you hand it to us, minus the price you sign, across the whole term of one to five years. We take 25% of that. If the offer is already at market, we tell you to sign it and there is no fee.
+Like for like scope only. Adding products does not create a saving, and removing scope does not count as one. The fee follows the contract's own billing schedule.
+Illustrative example, three year Datadog term
+Datadog's offer after your own round
+USD 800K
+Price you sign
+USD 680K
+Saving across the term
+USD 120K
+Our fee, 25% of the saving
+USD 30K
+You keep
+USD 90K
+Run your own numbers in the fee calculator →
+Questions
+What Datadog buyers
+ask first.
+How much discount can I get from Datadog?
+Datadog advertises multi year and volume discounts but does not publish them. The first saving is structural: annual list is already below on demand, for example $15 against $18 per host for Infrastructure Pro. Beyond that, discounts depend on commit size, term and product breadth, which is what our benchmark measures.
+How does the Redress fee work?
+You pay 25% of the saving we achieve against Datadog's written offer, measured over the agreement term of one to five years. No saving, no fee. If you prefer budget certainty, we agree a fixed fee before we start, and you decide when we negotiate.
+When should I start my Datadog renewal?
+Five to six months before the contract ends. That allows time to baseline usage, cut log volume and retention, and size commits before Datadog presents its proposal. Closing at a quarter end, ideally in December, improves the outcome because commits count most for Datadog then.
+Can you help mid term?
+Yes. Mid term is often where the money is: on demand charges from an undersized commit, or a new product rollout. We benchmark the expansion and negotiate a larger commit at a better unit rate rather than a top up at list.
+Is a multi year Datadog deal worth it?
+It can be, if the commit is sized correctly and rates are held. A multi year deal should lock unit rates across current and new products, bill overage at committed rates and allow rebalancing between products at each anniversary. Without those terms, a longer commitment moves forecasting risk onto you.
+What do I need to send for the free benchmark?
+The Datadog products you use, approximate hosts and log volume, your renewal date and a rough annual value, through the contact form. You do not upload a quote. A Redress analyst returns the benchmark within 24 business hours, built by Vera AI and checked by a human analyst.
+How does Datadog bill for hosts?
+On the high watermark plan, Datadog meters hosts hourly and bills on the maximum of the lower 99% of hourly readings, excluding the top 1% of hours. On the hybrid monthly and hourly plan, you commit to a monthly minimum and pay an hourly rate above it.
+Read more on Datadog
+Control Your Datadog Bill in 2027: Buyer
+Cut Datadog Enterprise Cost: 7 Buyer Levers
+Other vendor practices
+Microsoft negotiation
+Oracle negotiation
+SAP negotiation
+Salesforce negotiation
+AWS negotiation
+ServiceNow negotiation
+Adobe negotiation
+Anthropic negotiation
+Atlassian negotiation
+Autodesk negotiation
+BMC negotiation
+Box negotiation
+Check Point negotiation
+Citrix negotiation
+Datadog renewal coming up?
+Benchmark the Datadog deal.
+Send your products, approximate usage, renewal date and rough annual value. A Redress analyst benchmarks it within 24 business hours, and you decide if and when we negotiate.
+Get a free Datadog benchmark
+→
+Book a call

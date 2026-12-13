@@ -1,0 +1,282 @@
+URL: https://ec.europa.eu/eurostat/product?code=ddn-20260331-2
+Scaricata: 2026-12-13 19:42 UTC
+HTTP: 200 text/html;charset=UTF-8 
+---
+EU hourly labour costs ranged from €12 to €57 in 2025 - News articles - Eurostat
+Skip to Main Content
+Log in
+English
+Select your language
+Close
+bg
+български
+es
+español
+cs
+čeština
+da
+dansk
+de
+Deutsch
+et
+eesti
+el
+ελληνικά
+fr
+français
+ga
+Gaeilge
+hr
+hrvatski
+it
+italiano
+lv
+latviešu
+lt
+lietuvių
+hu
+magyar
+mt
+Malti
+nl
+Nederlands
+pl
+polski
+pt
+português
+ru
+pусский
+ro
+română
+sk
+slovenčina
+sl
+slovenščina
+fi
+suomi
+sv
+svenska
+uk
+Українська
+Search
+Search by keyword
+Search
+Search
+How many women work in science?
+How many young people are unemployed?
+How many hours do people work in the EU?
+In which EU countries did poverty decrease?
+How much have fuel prices increased?
+When do young people move out from home?
+Where is GDP the highest?
+Menu
+Close
+Menu
+Back
+Previous items
+Next items
+Home
+Data
+Explore data
+Database
+Statistical themes
+Stats finder A-Z
+Statistics under development
+Data visualisations
+European statistics learning hub
+Advanced tools and services
+Web services
+Bulk download
+GISCO:Geographical Information and maps
+Microdata
+Quality and European statistics
+Quality
+Metadata
+Data validation
+Data revision policy
+SDMX InfoSpace
+Research and methodology (CROS)
+Evaluations
+News
+News articles
+Euro indicators
+Podcasts
+Events and webinars
+Release calendar
+Publications
+Collections
+Flagship publications
+Interactive publications
+Key figures
+Online reads
+Manuals and guidelines
+Statistical working papers
+Statistical reports
+Leaflets
+Statistics Explained
+Release calendar
+About us
+Who we are
+Our mission and values
+Our organisation
+Our history
+Contact us
+Our work
+Producing statistics
+Communicating and disseminating statistics
+Innovating statistics
+Our policies
+Our partners
+European Statistical System
+EU institutions and bodies
+International cooperation
+Working with us
+Job opportunities
+Calls for tenders
+Grants
+Public consultations
+Events and webinars
+Visits
+Contact us
+User support
+Media and fact-checkers
+Institutional services
+Visit us
+Help
+Website guide
+Products and tools
+Services
+User guides
+Copyright notice and free re-use of data
+Alert
+Frequently asked questions
+Accessibility
+Maintenance information
+Home
+…
+News
+News articles
+News articles
+31 March 2026
+EU hourly labour costs ranged from €12 to €57 in 2025
+© A_stockphoto/Shutterstock.com
+In 2025, the average
+hourly labour costs
+in the whole economy (see methodological notes) were estimated to be €34.9 in the
+EU
+and €38.2 in the
+euro area
+, up from €33.5 and €36.8, respectively, in 2024.
+These estimates come from
+data on labour costs levels
+published by Eurostat today. This article presents only a handful of findings from the more detailed
+Statistics Explained article
+.
+Lowest hourly labour costs in Bulgaria, highest in Luxembourg
+There were significant differences between EU countries in average hourly labour costs. The lowest hourly labour costs were recorded in Bulgaria (€12.0), Romania (€13.6) and Hungary (€15.2), while the highest were in Luxembourg (€56.8), Denmark (€51.7) and the Netherlands (€47.9).
+Source dataset:
+lc_lci_lev
+Two main components of labour costs are wages and salaries, and non-wage costs (e.g. employers’
+social contributions
+). The share of non-wage costs in total labour costs for the whole economy was 24.8% in the EU and 25.6% in the euro area. The lowest shares of non-wage costs in the EU were recorded in Romania (4.8%), Lithuania (5.5%) and Malta (5.8%) and the highest in France (32.3%), Sweden (31.7%) and Slovakia (28.6%).
+Hourly labour costs up by 4.1% in the EU in 2025
+In 2025, hourly labour costs at the whole economy level expressed in € rose by 4.1% in the EU and by 3.8% in the euro area, compared with 2024.
+Within the euro area, hourly labour costs increased in all countries, except Malta (-0.5%). The largest increases were recorded in Bulgaria (+13.1%), Croatia (+11.6%), Slovenia (+9.3%) and Lithuania (+9.2%), whereas the lowest were in France (+2.0%) and Italy (+3.2%), followed by Spain, Cyprus and Luxembourg (+3.5% each).
+For EU countries outside the euro area, the hourly labour costs expressed in national currency increased in all countries, with the largest increases recorded in Romania (+10.6%), Hungary (+8.9%) and Poland (+8.8%). They increased the least in Denmark (+3.0%).
+For more information
+Statistics Explained article on hourly labour costs
+Thematic section on labour costs
+Database on the labour market
+Methodological notes
+Although data in this news article refer to 2025, the euro area is calculated in its current composition (including Bulgaria).
+In this publication, the whole economy includes all economic activities except
+NACE Rev. 2 sections
+: ‘A - Agriculture, forestry and fishing’, ‘O - Public administration and defence; compulsory social security’, ‘T - Activities of households as employers; undifferentiated goods- and services-producing activities of households for own use’ and ‘U - Activities of extraterritorial organisations and bodies’.
+Total labour costs refer to the total expenditure borne by employers to employ staff. They include
+vocational training
+costs or other expenditures such as recruitment costs, spending on working clothes, etc. They cover wage and non-wage costs minus subsidies. Wage and salary costs include direct remuneration before deduction of employees’ social contributions, bonuses, and allowances paid by an employer in cash or in kind to an employee in return for work done, payments to employees’ saving schemes, payments for days not worked and remuneration in kind such as food, drink, fuel, company cars, etc. Non-wage costs include the employers’ social contributions plus employment taxes regarded as labour costs minus subsidies, intended to refund part or all of the employer’s cost of direct remuneration.
+Labour costs data presented in this news item cover
+enterprises
+with 10 or more employees (including apprentices). Estimates are obtained by extrapolating the 2020
+Labour Cost Survey
+(LCS) hourly labour cost data expressed in national currencies using the quarterly
+Labour Cost Index
+(LCI) transmitted by EU countries. To calculate monetary estimates in € and derive European aggregates, average annual exchange rates have been used. The LCI not adjusted for calendar effects is used, except for Denmark, Sweden, Iceland and Norway, where only calendar-adjusted data are available.
+Austria, Spain, Finland and Iceland: data are taken from national sources.
+Estimates for Malta are based on LCS 2016.
+Estimates for Belgium for 2025 are not being released due to the unavailability of LCI data.
+For information on upcoming releases, visit our
+release calendar
+. If you have any queries, please visit our
+contact us
+page.
+Share this page:
+You might also like
+© ESB Professional/Shutterstock.com
+Labour market flows in Q3 2026
+11 December 2026
+© GH Studio/Shutterstock.com
+European Statistical Monitor: November edition
+18 November 2026
+© GH Studio/stock.adobe.com
+European Statistical Monitor: October edition
+16 October 2026
+© Rawpixel.com/Shutterstock.com
+EU regions got closer to EU employment target in 2025
+6 October 2026
+Hidden
+Rate this page
+Select the number of stars that correspond to your rating
+5 stars
+4 stars
+3 stars
+2 stars
+1 star
+Your rating has been submitted.
+Give us more feedback
+Click this radio box.
+Help us improve your experience - tell us any problems you had.
+Please choose one of the options.
+I cannot find the information I am looking for
+I found mistake(s) in the text
+I had a technical problem with this page
+Other issue
+Enter your name
+Please briefly describe the issue.
+Do not include any personal information.
+300
+/300 characters remaining
+I accept the terms & conditions.
+Submit my feedback
+Close
+Thank you, your feedback has been submitted.
+This site is managed by:
+Directorate-General Eurostat, the statistical office of the European Union
+Accessibility
+Subscribe to updates
+Follow us
+LinkedIn
+Facebook
+YouTube
+X
+Instagram
+RSS
+Newsletter
+Need help?
+Sitemap
+Contact us
+Discover more on europa.eu
+Contact the EU
+Call us 00 800 6 7 8 9 10 11
+Use other telephone options
+Write us via our contact form
+Meet us at one of the EU centres
+Social media
+Search for EU social media channels
+Legal
+Languages on our websites
+Privacy policy
+Legal notice
+Cookies
+EU institutions and bodies
+Search all EU institutions and bodies

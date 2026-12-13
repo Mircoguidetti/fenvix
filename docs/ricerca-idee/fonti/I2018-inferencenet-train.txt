@@ -1,0 +1,992 @@
+URL: https://inference.net/products/train/
+Scaricata: 2026-12-13 19:38 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Open-Source LLM API Pricing & Live Models | Inference.net
+Skip to content
+New
+Inference Pass
+from $20/mo · 20+ models for Claude Code & Codex
+View plans
+Models
+Subscription
+Documentation
+Contact Sales
+Open dashboard
+Sign in
+Get API key
+The right model.
+Without the wait.
+Production-ready open-source LLM API with live per-token pricing and prompt caching. Search the catalog your code can call right now through one OpenAI-compatible endpoint.
+Developer Tools
+Setup Hub
+Coding Agent Calculator
+Pricing & Cache Calculator
+Live benchmarks
+JSON feed
+MODEL FAMILY HUBS
+DeepSeek API
+DeepSeek V4.1 Flash, V4 Pro, and V3.2 with up to 1M context and automatic prompt caching on supported V4.1 and V4 Pro routes, plus default ZDR on hosted routes.
+View pricing & quickstart
+Kimi API
+Kimi K3.1 Pro, Kimi K3.1 Pro Cyber, K3, K3 Fast, and K2.6 for agentic coding, authorized security research, multimodal reasoning, and up to 1M context.
+View pricing & quickstart
+GLM API
+GLM-5.3, GLM-5.3 Flash, and GLM-5 for low-cost coding agents, tool calling, and up to 1M context.
+View pricing & quickstart
+Qwen API
+Apache-2.0 Qwen 3 30B A3B and Qwen 3 14B with up to 131K context and transparent per-token pricing.
+View pricing & quickstart
+Schematron API
+Schematron V2 Turbo and V2 Small for high-throughput HTML-to-JSON structured extraction with 128K context, US residency, and default ZDR.
+View pricing & quickstart
+Grok API
+Grok 4.6 and Grok 4.5 with 500K context, vision, configurable reasoning, and x-grok-conv-id prompt caching over one API key.
+View pricing & quickstart
+MiniMax API
+MiniMax M3.1 Flash API access with 1M-token context, live pricing, and discounted cached input.
+View pricing & quickstart
+All
+Coding Agents
+Prompt Caching
+Zero Data Retention
+Extraction
+Reasoning
+Copy link
+Filter models
+Sort Default
+Ad-supported
+66
+models
+Model
+Input / 1M
+Cached / 1M
+Output / 1M
+Regions
+Model ID
+Actions
+Kimi K3 Fast
+1M input context
+Vision
+Tools
+Reasoning
+$4.50
+$0.45
+90
+% off
+$22.50
+Global
+kimi-k3-fast
+Get code
+Get API key
+Kimi K3
+1M input context
+Vision
+Tools
+Reasoning
+$1.18
+$0.118
+90
+% off
+$15.00
+Global
+US
+moonshotai/kimi-k3
+Get code
+Get API key
+DeepSeek V4 Flash (0731)
+1M input context
+Tools
+Reasoning
+$0.53
+$0.017
+97
+% off
+$1.58
+Global
+deepseek-v4-flash-0731
+Get code
+Get API key
+GLM-5.3
+1M input context
+Tools
+Reasoning
+$0.32
+$0.064
+80
+% off
+$2.80
+Global
+US
+glm-5.3
+Get code
+Get API key
+Amazon Ergo
+1M input context
+Tools
+Reasoning
+$0.90
+$0.027
+97
+% off
+$2.70
+Global
+US
+ergo-1.0
+Get code
+Get API key
+Claude Fable 5
+1M input context
+Vision
+Tools
+$10.00
+$1.00
+90
+% off
+$50.00
+Global
+claude-fable-5
+Get code
+Get API key
+Claude Haiku 4.5
+200K input context
+Vision
+Tools
+$1.00
+$0.10
+90
+% off
+$5.00
+Global
+claude-haiku-4-5
+Get code
+Get API key
+Claude Opus 4.6
+1M input context
+Vision
+Tools
+$5.00
+$0.50
+90
+% off
+$25.00
+Global
+claude-opus-4-6
+Get code
+Get API key
+Claude Opus 4.7
+1M input context
+Vision
+Tools
+$5.00
+$0.50
+90
+% off
+$25.00
+Global
+claude-opus-4-7
+Get code
+Get API key
+Claude Opus 4.8
+1M input context
+Vision
+Tools
+$5.00
+$0.50
+90
+% off
+$25.00
+Global
+claude-opus-4-8
+Get code
+Get API key
+Claude Opus 5
+1M input context
+Vision
+Tools
+$5.00
+$0.50
+90
+% off
+$25.00
+Global
+claude-opus-5
+Get code
+Get API key
+Claude Opus 5.5
+1M input context
+Vision
+Tools
+Reasoning
+$4.00
+$0.20
+95
+% off
+$20.00
+Global
+claude-opus-5-5
+Get code
+Get API key
+Claude Sonnet 4.6
+1M input context
+Vision
+Tools
+$3.00
+$0.30
+90
+% off
+$15.00
+Global
+claude-sonnet-4-6
+Get code
+Get API key
+DeepSeek V3.2
+164K input context
+$0.70
+$0.35
+50
+% off
+$2.00
+Global
+deepseek-v3.2
+Get code
+Get API key
+DeepSeek V4 Flash
+1M input context
+Tools
+$0.23
+$0.003
+99
+% off
+$0.62
+Global
+deepseek-v4-flash
+Get code
+Get API key
+DeepSeek V4 Pro
+1M input context
+Tools
+$2.10
+$0.004
+100
+% off
+$4.20
+Global
+deepseek-v4-pro
+Get code
+Get API key
+DeepSeek V4 Pro (0813)
+1M input context
+Tools
+$1.32
+$0.044
+97
+% off
+$3.96
+Global
+deepseek-v4-pro-0813
+Get code
+Get API key
+DeepSeek V4.1 Flash
+1M input context
+Vision
+Tools
+Reasoning
+$0.103
+$0.007
+93
+% off
+$0.60
+Global
+US
+deepseek-v4.1-flash
+Get code
+Get API key
+DeepSeek V4.1 Flash 1017
+1M input context
+Vision
+Tools
+Reasoning
+$0.08
+$0.007
+91
+% off
+$0.635
+Global
+US
+deepseek-v4.1-flash-1017
+Get code
+Get API key
+DeepSeek V4.1 Flash 1017 Cyber
+1M input context
+Vision
+Tools
+Reasoning
+$0.30
+$0.007
+98
+% off
+$1.00
+Global
+deepseek-v4.1-flash-1017-cyber
+Get code
+Get API key
+Gemini 2.5 Flash
+1M input context
+Vision
+Tools
+$0.30
+$0.03
+90
+% off
+$2.50
+Global
+gemini-2.5-flash
+Get code
+Get API key
+Gemini 2.5 Flash Lite
+1M input context
+Vision
+Tools
+$0.10
+$0.01
+90
+% off
+$0.40
+Global
+gemini-2.5-flash-lite
+Get code
+Get API key
+Gemini 2.5 Pro
+1M input context
+Vision
+Tools
+$1.25
+$0.125
+90
+% off
+$10.00
+Global
+gemini-2.5-pro
+Get code
+Get API key
+Gemini 3 Flash Preview
+1M input context
+Vision
+Tools
+$0.50
+$0.05
+90
+% off
+$3.00
+Global
+gemini-3-flash-preview
+Get code
+Get API key
+Gemini 3.1 Flash Lite
+1M input context
+Vision
+Tools
+$0.25
+$0.025
+90
+% off
+$1.50
+Global
+gemini-3.1-flash-lite
+Get code
+Get API key
+Gemini 3.1 Pro Preview
+1M input context
+Vision
+Tools
+$2.00
+$0.20
+90
+% off
+$12.00
+Global
+gemini-3.1-pro-preview
+Get code
+Get API key
+Gemini 3.5 Flash
+1M input context
+Vision
+Tools
+$1.50
+$0.15
+90
+% off
+$9.00
+Global
+gemini-3.5-flash
+Get code
+Get API key
+Gemini 3.5 Flash-Lite
+1M input context
+Vision
+Tools
+$0.30
+$0.03
+90
+% off
+$2.50
+Global
+gemini-3.5-flash-lite
+Get code
+Get API key
+Gemini 3.6 Flash
+1M input context
+Vision
+Tools
+$1.50
+$0.15
+90
+% off
+$7.50
+Global
+gemini-3.6-flash
+Get code
+Get API key
+Gemini 3.7 Flash
+1M input context
+Vision
+Tools
+$1.50
+$0.15
+90
+% off
+$7.50
+Global
+gemini-3.7-flash
+Get code
+Get API key
+Gemma 3 27B
+131K input context
+Vision
+$0.09
+N/A
+$0.25
+Global
+gemma-3-27b-it
+Get code
+Get API key
+Gemma 3 4B
+131K input context
+Vision
+$0.05
+N/A
+$0.10
+Global
+gemma-3-4b-it
+Get code
+Get API key
+GLM-5
+205K input context
+$0.95
+$0.20
+79
+% off
+$2.55
+Global
+glm-5
+Get code
+Get API key
+GLM-5.3 Flash
+1M input context
+Vision
+Tools
+Reasoning
+$0.10
+$0.023
+77
+% off
+$0.28
+Global
+US
+glm-5.3-flash
+Get code
+Get API key
+GPT-4.1
+1M input context
+Vision
+Tools
+$2.00
+$0.50
+75
+% off
+$8.00
+Global
+gpt-4.1
+Get code
+Get API key
+GPT-4.1 Mini
+1M input context
+Vision
+Tools
+$0.40
+$0.10
+75
+% off
+$1.60
+Global
+gpt-4.1-mini
+Get code
+Get API key
+GPT-4.1 Nano
+1M input context
+Vision
+Tools
+$0.10
+$0.025
+75
+% off
+$0.40
+Global
+gpt-4.1-nano
+Get code
+Get API key
+GPT-4o
+128K input context
+Vision
+Tools
+$2.50
+$1.25
+50
+% off
+$10.00
+Global
+gpt-4o
+Get code
+Get API key
+GPT-4o Mini
+128K input context
+Vision
+Tools
+$0.15
+$0.075
+50
+% off
+$0.60
+Global
+gpt-4o-mini
+Get code
+Get API key
+GPT-5 Mini
+400K input context
+Vision
+Tools
+$0.25
+$0.025
+90
+% off
+$2.00
+Global
+gpt-5-mini
+Get code
+Get API key
+GPT-5 Nano
+400K input context
+Vision
+Tools
+$0.05
+$0.005
+90
+% off
+$0.40
+Global
+gpt-5-nano
+Get code
+Get API key
+GPT-5.4
+1.1M input context
+Vision
+Tools
+$2.50
+$0.25
+90
+% off
+$15.00
+Global
+gpt-5.4
+Get code
+Get API key
+GPT-5.5
+1.1M input context
+Vision
+Tools
+$5.00
+$0.50
+90
+% off
+$30.00
+Global
+gpt-5.5
+Get code
+Get API key
+GPT-5.6 Luna
+1.1M input context
+Vision
+Tools
+$0.20
+$0.02
+90
+% off
+$1.20
+Global
+gpt-5.6-luna
+Get code
+Get API key
+GPT-5.6 Sol
+1.1M input context
+Vision
+Tools
+$5.00
+$0.50
+90
+% off
+$30.00
+Global
+gpt-5.6-sol
+Get code
+Get API key
+GPT-5.6 Terra
+1.1M input context
+Vision
+Tools
+$2.00
+$0.20
+90
+% off
+$12.00
+Global
+gpt-5.6-terra
+Get code
+Get API key
+GPT-6 Astra
+922K input context
+Vision
+Tools
+$10.00
+$1.00
+90
+% off
+$50.00
+Global
+gpt-6-astra
+Get code
+Get API key
+GPT-6 Luna
+922K input context
+Vision
+Tools
+Reasoning
+$0.10
+$0.01
+90
+% off
+$0.50
+Global
+gpt-6-luna
+Get code
+Get API key
+GPT-6 Sol
+922K input context
+Vision
+Tools
+Reasoning
+$2.00
+$0.20
+90
+% off
+$10.00
+Global
+gpt-6-sol
+Get code
+Get API key
+GPT-6.1 Sol
+1M input context
+Vision
+Tools
+Reasoning
+$2.00
+$0.10
+95
+% off
+$10.00
+Global
+gpt-6.1-sol
+Get code
+Get API key
+GPT-6.2 Astra
+922K input context
+Vision
+Tools
+Reasoning
+$8.00
+$0.40
+95
+% off
+$40.00
+Global
+gpt-6.2-astra
+Get code
+Get API key
+GPT-6.3 Astra
+922K input context
+Vision
+Tools
+Reasoning
+$8.00
+$0.40
+95
+% off
+$40.00
+Global
+gpt-6.3-astra
+Get code
+Get API key
+Grok 4.5
+500K input context
+Vision
+Tools
+Reasoning
+$2.00
+$0.30
+85
+% off
+$6.00
+Global
+grok-4.5
+Get code
+Get API key
+Grok 4.6
+500K input context
+Vision
+Tools
+Reasoning
+$2.00
+$0.50
+75
+% off
+$6.00
+Global
+grok-4.6
+Get code
+Get API key
+Kimi K2.5
+262K input context
+Vision
+$0.80
+$0.13
+84
+% off
+$3.95
+Global
+kimi-k2.5
+Get code
+Get API key
+Kimi K2.6
+262K input context
+Vision
+Tools
+$1.25
+$0.21
+83
+% off
+$5.30
+Global
+kimi-k2.6
+Get code
+Get API key
+Kimi K3.1 Pro
+1M input context
+Vision
+Tools
+Reasoning
+$1.45
+$0.145
+90
+% off
+$7.25
+Global
+US
+moonshotai/kimi-k3.1-pro
+Get code
+Get API key
+Kimi K3.1 Pro Cyber
+1M input context
+Vision
+Tools
+Reasoning
+$2.00
+$0.20
+90
+% off
+$10.00
+Global
+kimi-k3.1-pro-cyber
+Get code
+Get API key
+Llama 3.2 1B Instruct
+60K input context
+$0.027
+N/A
+$0.201
+Global
+llama-3.2-1b-instruct
+Get code
+Get API key
+Llama 3.2 3B Instruct
+131K input context
+$0.05
+N/A
+$0.33
+Global
+llama-3.2-3b-instruct
+Get code
+Get API key
+Llama 3.3 70B Instruct
+131K input context
+$0.13
+N/A
+$0.40
+Global
+llama-3.3-70b-instruct
+Get code
+Get API key
+MiniMax M3.1 Flash
+1M input context
+Vision
+Tools
+Reasoning
+$0.10
+$0.005
+95
+% off
+$0.50
+Global
+US
+minimax-m3.1-flash
+Get code
+Get API key
+Qwen 3 14B
+131K input context
+$0.227
+N/A
+$0.91
+Global
+qwen3-14b
+Get code
+Get API key
+Qwen 3 30B A3B
+41K input context
+$0.12
+N/A
+$0.50
+Global
+qwen3-30b-a3b
+Get code
+Get API key
+Schematron V2 Small
+128K input context
+$0.05
+$0.05
+$0.23
+Global
+US
+inference-net/schematron-v2-small
+Get code
+Get API key
+Schematron V2 Turbo
+128K input context
+$0.03
+$0.03
+$0.15
+Global
+US
+inference-net/schematron-v2-turbo
+Get code
+Get API key
+DEVELOPER TOOLS
+Browse all
+6
+free tools
+Live Catalog Rates
+LLM Pricing & Prompt-Cache Calculator
+Estimate monthly LLM API spend, coding-agent bills, and prompt-cache savings across every live model in the Inference.net catalog.
+Estimate API & cache spend
+VRAM & Self-Hosted TCO
+GPU Sizing vs Serverless API Calculator
+Size GPU memory and minimum node counts for your model, then compare 24/7 cluster cost against pay-per-token serverless API pricing.
+Size GPUs & compare API
+Browser-Local Batch Pricing
+Batch API Cost Calculator & JSONL Validator
+Validate Batch API JSONL files in your browser, estimate real-time vs batch token spend across live models, and copy submission snippets.
+Validate batch & estimate cost
+Browser-Local Context Planning
+LLM Context Window & Multi-Turn Token Budget Calculator
+Plan multi-turn LLM context window token budgets, find the exact overflow turn, and compare full-session API costs across live models.
+Calculate context budget
+FAQ
+Frequently asked
+questions.
+Quick answers to help you get started
+How is Inference.net model pricing billed?
+All pay-as-you-go token rates in the live catalog carry 0% markup, billed per million input, cached-read, and output tokens. Developers who want predictable recurring allowances for coding agents can also choose
+monthly subscriptions
+.
+Does Inference.net support automatic prompt caching?
+Supported models automatically apply prompt caching on repeated system prompts, tool definitions, and multi-turn conversation prefixes, cutting repeated input token costs by 75% to 98% depending on the model. Model your cache hit rate in the
+LLM Pricing & Prompt-Cache Calculator
+.
+Is Zero Data Retention enabled on hosted models?
+Yes. Zero Data Retention (ZDR) is enabled by default on eligible Inference.net-hosted routes so prompts and outputs are processed transiently and not retained after completion. Review the
+Zero Data Retention policy
+for scope, operational metadata, and third-party route exclusions.
+Which API protocols and SDKs are supported?
+Every API key works across OpenAI-compatible endpoints (/v1/chat/completions and /v1/responses) and the native Anthropic Messages endpoint (/v1/messages). Point existing OpenAI SDK, Anthropic SDK, Claude Code, Cursor, or OpenCode clients at Inference.net without rewriting request code.
+What are the API rate limits and batch quotas?
+Default real-time rate limits are 500 RPM on the Free tier and 1,000 RPM on Paid accounts, with custom team overrides available for high-throughput workloads. For offline processing, the Batch API accepts up to 1,000,000 requests per file. Estimate batch savings and validate JSONL payloads in the
+Batch API Cost Calculator
+.
+Is there a machine-readable JSON feed for the model catalog?
+Yes. The live catalog is published as a machine-readable JSON feed at /models.json with current model identifiers, context lengths, output limits, capabilities, and per-token pricing for scripts and coding agents.
+Fast, affordable LLM inference for coding agents.
+5.6K
+26.8K
+SOC 2 Type II
+Certified
+Product
+Models
+Benchmarks
+Solutions
+Tools
+Subscription
+API keys
+Login
+Sign Up
+Resources
+Documentation
+Integrations
+Compare
+Guides
+Blog
+Changelog
+Articles
+Case studies
+Company
+About
+Brand
+Careers
+Grants
+Privileged Access
+Contact sales
+Trust Center
+© 2026 Inference R&D, Inc. All rights reserved.
+Privacy Policy
+Terms of Service
+Partner Terms of Service
+Zero Data Retention
+Cookie settings
+System

@@ -1,0 +1,1677 @@
+URL: https://arxiv.org/pdf/2610.39711
+Scaricata: 2026-12-13 19:42 UTC
+HTTP: 200 application/pdf 
+---
+                                                             S ANDMAN : A S ANDBOX S ERVICE FOR P RODUCTION
+                                                                  AGENTIC R EINFORCEMENT L EARNING
+
+
+                                               Yiming Yan * 1 Hongyang Wang * 1 Wenbo Chen 1 Xuan Wang 1 Yichuan Li 1 Jingguo Liu 1 Xian Li 1
+                                             Leo Fan 1 Chen Qi 1 Siwei Li 1 Qianli Wu 1 Ruochen Wen 1 Qian Qu 1 Zheshen Wang 1 Benoit Dumoulin 1
+
+
+                                                                                                A BSTRACT
+                                               Agentic reinforcement learning (RL) needs stateful environments for tool execution and evaluation. Training
+arXiv:2610.39711v2 [cs.DC] 31 Oct 2026
+
+
+
+
+                                               jobs request thousands of environments in bursts that can overwhelm shared cluster services, while cancelled or
+                                               timed-out requests can leave resources running. We present Sandman, a sandbox service built and operated at
+                                               Amazon for large-scale agentic RL workloads in production on shared Kubernetes. A small daemon mounted
+                                               into unmodified task images preserves files and processes across calls. Sandman paces creation requests, checks
+                                               sandbox readiness, and retains cleanup responsibility after callers time out or cancel. Production deployments
+                                               created 3.1 million sandboxes for 122 coding-agent training runs in two weeks. Peak production concurrency
+                                               was 11,858 sandboxes. In one 10,000-request multi-client burst, Sandman made half the sandboxes usable in 116
+                                               seconds and all in 308 seconds. Full delivery took 44% less time than a tuned configuration of agent-sandbox, an
+                                               open-source sandbox manager for Kubernetes. Sandman left no sandboxes at client exit. On software-engineering
+                                               task images, median no-op command latency was 2.0 ms, compared with 14.3 ms for agent-sandbox and 203.5 ms
+                                               for OpenSandbox. We also measure provisioning costs and sandbox delays within training runs, and report design
+                                               trade-offs and operational lessons from production use and comparisons with three open-source systems. We will
+                                               open-source Sandman’s daemon, provider and pool.
+
+                                         1     I NTRODUCTION                                                age provides command and file operations. The provider
+                                                                                                            paces creates, separates Kubernetes API calls from daemon
+                                         In agentic reinforcement learning (RL), parallel rollouts          checks, and retains cleanup responsibility after cancellation.
+                                         alternate model inference with commands and file edits.            Creation is on demand by default, with optional prewarming
+                                         Their tools need task-specific software and environments           and checked reuse for grading.
+                                         that preserve files and processes between calls. Training
+                                         jobs repeatedly create and release these environments for          In two weeks, production deployments created 3.1 million
+                                         tool execution and evaluation.                                     sandboxes across 122 coding-agent training runs, with up
+                                                                                                            to 432 B200 GPUs active at once (§5.1). We use production
+                                         Concurrent requests can overload shared admission and              traces to characterize demand (Figure 1; §2) and evaluate
+                                         network setup even when compute capacity is available.             Sandman primarily on software-engineering (SWE) work-
+                                         Prewarming shortens the wait for an environment but re-            loads.
+                                         serves resources before requests arrive. An accepted request
+                                         can still start an environment after its caller cancels or times   This paper makes three contributions:
+                                         out.
+                                         We present Sandman, a sandbox service built and operated            1. We describe Sandman’s design and implementation
+                                         at Amazon for multiple production agentic RL workloads on              for production tool execution and evaluation, and will
+                                         a shared Amazon Elastic Kubernetes Service (EKS) cluster.              open-source its daemon, provider and pool (§§3–4).
+                                         Frameworks supply task images and resource requirements;
+                                         Sandman manages creation, readiness and cleanup (Fig-               2. We compare Sandman with three open-source systems
+                                         ure 2).                                                                across burst delivery, tool-call latency and cleanup. In
+                                                                                                                a 10,000-request burst with 16 client processes per
+                                         A small daemon mounted into each unmodified task im-                   system, Sandman completed delivery in 308 seconds,
+                                           *
+                                             Equal contribution 1 Amazon. Correspondence to: Yiming Yan         compared with 547 seconds for a tuned agent-sandbox
+                                         <yyming009@gmail.com>.                                                 configuration. On SWE task images, median no-op
+                                                                                                                command latency was 2.0 ms, versus 14.3 ms for agent-
+                                         Preprint.
+                                                                                                                sandbox and 203.5 ms for OpenSandbox. Sandman
+                                     Sandman: A Sandbox Service for Production Agentic RL
+
+
+
+
+Figure 1. Production demand arrives in bursts and repeatedly uses the same task images. (a) Creates per second around campaign A’s
+largest burst, when two runs started together. (b) A campaign-D rollout with median sandbox lifetime and tool-call count. (c) Time spent
+in each phase of a rollout sandbox’s life, from sampled traces of campaigns C and D. (d) Cumulative distribution of intervals between
+requests for the same image within a campaign-A run.
+
+
+       also left no sandboxes at client exit in a 300-create          2.2   Motivation
+       cancellation test (§5.3).
+                                                                      Our production runs averaged about 26,000 sandboxes each,
+                                                                      but demand was uneven. One campaign-A run started 64
+    3. Production traces, paired training experiments and fail-       trajectories within a second. When two runs started together,
+       ure investigations document provisioning costs, sand-          creation requests reached 132 in one second, compared with
+       box waits in training, and the operational lessons that        a campaign mean of 1.8 per second (Figure 1a). Each create
+       shaped the service (§§5.4–6).                                  passes through shared admission, scheduling and network
+                                                                      setup, whose capacity can limit creation even when compute
+2     BACKGROUND AND M OTIVATION                                      is available.
+
+2.1    Rollouts and sandboxes in agentic RL                           A rollout sandbox remains allocated while the model gen-
+                                                                      erates its next action. In sampled traces from campaigns
+Each SWE task provides an issue, a repository at a speci-             C and D, this waiting occupied 74–91% of sandbox life-
+fied base commit, a task image and tests. The agent runs              time (Figure 1c). Preserving files and process state keeps
+commands and edits files over multiple turns in a sandbox             sandbox resources allocated between tool calls.
+created from that image.
+                                                                      A run used 24–88 task images, and about 80% of requests
+When the agent stops, the trainer extracts a patch against            for the same image within a campaign-A run arrived less
+the task’s base commit and applies it in a separate grading           than ten seconds apart (Figure 1d). These repeated requests
+sandbox from the same image. Tests produce a reward                   offer an opportunity to prewarm environments. A warm
+for group relative policy optimization (GRPO) (Shao et al.,           pod shortens acquisition but reserves CPU and memory, and
+2024). The trainer then releases the environments (Figure 2).         cannot serve a different image. Its value depends on demand
+                                                                      and on how acquisition delays affect training progress.
+Training is asynchronous: the learner updates the model
+from completed, graded groups while other rollouts con-               Among 500 SWE-bench Verified reference patches, 15 re-
+tinue. This overlap can hide sandbox delays, but a waiting            ceived different verdicts across execution conditions, includ-
+rollout still occupies an in-flight slot. Slow acquisition can        ing 11 when outbound traffic was denied. The same code
+therefore reduce the rate of completed rollouts.                      can therefore receive different rewards. Grading requires
+                                                                      explicit execution conditions and checks that tests behave
+Our workload measurements come from 122 production
+                                                                      as intended under that configuration (§4.5).
+training runs on SWE-bench Verified (Jimenez et al., 2023;
+Chowdhury et al., 2024), grouped into four campaigns, A–
+D (Table A5). Some controlled experiments use SWE-                    3     S ANDMAN OVERVIEW
+Gym (Pan et al., 2024). Sandman also serves other pro-
+                                                                      3.1   Components and the path of a rollout
+duction agentic RL workloads.
+We call a rollout record a trajectory and an agent-session            Sandman comprises a pod provider, tool daemon and op-
+start an attempt. An acquisition spans a trainer request              tional pool (Figure 2; Table A1).
+through delivery of a usable sandbox. It may include a                execd is an HTTP daemon mounted read-only into the
+create, which ends when the daemon answers.
+                                            Sandman: A Sandbox Service for Production Agentic RL
+
+ Training system (Ray job)                   Sandman           training system               shared cluster                    default                option
+
+        Rollout manager         1 task     Agent worker
+                                                                                                                 3 inference             Inference engines (GPUs)
+      (preflighted task set)
+                                                 coding-agent harness                      local proxy
+                                                                                                                                                                weights
+       Provider + pool         2 acquire      model calls and tool calls alternate until the agent stops           7 reward
+                                                                                                                                             Learner (GPUs)
+      warm pods: option        6 release          captures the patch, applies the grading policy
+
+                   prewarm                                 3 tool calls                    4 patch            5 grade
+                                                          by pod address
+        create, delete
+        (spread, paced)
+
+        Kubernetes API +                                                                                                                                             Node
+       admission webhooks                             Rollout sandbox                                      Grading sandbox                            Pod network:
+                                                   task image, unmodified;                              never-used pod per suite;
+                                                                                                                                                   address assignment
+                                                  execd mounted read-only                              Sandman’s probe, then the
+             Scheduler                                                                               trainer’s grader runs the tests               Kubelet: image pull
+                                           outbound guard: outgoing traffic rejected
+                                                                                                           or a pod reused after                    from the registry,
+  Shared EKS cluster                        token + inbound guard on execd’s port                          a state check (option)                   node image cache
+  conceptual view
+
+
+
+
+Figure 2. Sandman’s components and a conceptual SWE rollout, colored by code ownership. The provider and pool run inside the training
+job, which captures patches, runs graders and applies the grading policy. Our SWE defaults apply both network guards to every sandbox.
+An agent worker receives a task (1), acquires a sandbox (2), alternates model inference and tool calls (3), extracts a patch (4), grades it in
+a separate pod (5), releases both sandboxes (6) and sends the reward to the learner (7).
+
+
+unmodified task image. It needs only bash and Python 3.                                The trusted components are the trainer, graders and cluster
+A persistent bash process preserves the working directory,                             control plane. Code generated by our models and pods
+environment and background processes across calls.                                     belonging to other workloads are outside that boundary.
+                                                                                       Model-generated code runs as root in runc containers that
+The provider creates one pod from an image, CPU, memory
+                                                                                       share the node’s kernel with other pods (§4.6).
+and workspace specification. CPU and memory requests
+equal their limits. Pods carry no service-account token. Be-
+fore handoff, the readiness probe and a provider execd                                 4     D ESIGN C ONSIDERATIONS
+health check must pass within the job’s time budget, includ-
+                                                                                       4.1    Where sandboxes run: managed service or
+ing image pulling.
+                                                                                              self-managed
+The pool is a Ray (Moritz et al., 2017) actor shared by the
+                                                                                       We first used Amazon Bedrock AgentCore Code Inter-
+trainer’s workers. It can keep unused pods for each (image,
+                                                                                       preter (Amazon Web Services, 2026a). It then offered one
+base commit), cap live pods and concurrent creates, and
+                                                                                       sandbox size (2 vCPUs, 8 GB memory, 10 GB disk) and
+pace its creates under one budget.
+                                                                                       no custom task images. Default per-account limits were
+Agent workers run outside the sandboxes. Each agent slot                               30 calls/s on session starts, stops and invokes (Amazon
+has a Ray worker whose tools call execd at the pod’s                                   Web Services, 2026b), and 1,000 concurrent sessions. Cam-
+address; model calls go through a local proxy.                                         paign D later needed up to 1,728 trajectories in flight across
+                                                                                       runs. We obtained higher start and invoke limits, but when
+3.2    Responsibilities and the trust boundary                                         Python and math rollouts recycled sessions together, stop
+                                                                                       calls reached about 117/s including retries, and trajectories
+Sandman uses the cluster’s API server, admission webhooks,                             timed out. We did not benchmark other hosted runtimes
+DNS, node groups and pod network, provided by the Virtual                              (§7).
+Private Cloud Container Network Interface plugin (VPC
+CNI). Our team operates these services for other workloads                             Sandman instead creates pods on the training cluster’s CPU
+too. Sandman’s service account can create and delete pods                              nodes. In mid-October, the cluster had 378 such nodes,
+in its namespace, but cannot read webhook configurations                               each with 96 vCPUs and local NVMe SSDs, across four
+or create network policies. A pool or worker owns each pod                             families: c5d, m5d, m6id and m8id. The container image
+during use, and the provider deletes it. Owner references let                          store uses NVMe for large task-image caches without filling
+Kubernetes remove remaining sandboxes when the trainer’s                               the root disk. Jobs choose their images, resources, readiness
+pod is deleted.                                                                        budget and network rules. Workers connect over the cluster
+                                                                                       network, without a privileged Sandman daemon on each
+                                   Sandman: A Sandbox Service for Production Agentic RL
+
+node. Creates pass through the shared API server, webhooks       4.3   Provisioning: on demand, prewarmed or reused
+and pod network.
+                                                                 Image pulls account for much of the delay in on-demand
+                                                                 creation (§5.4). Nodes cache task images on local disks until
+4.2   Sandbox creation and placement
+                                                                 disk pressure causes eviction. An admission rule requires a
+At 2 vCPUs and 8 GiB per sandbox, a c5d node fits 21             registry check for images specified by tag, so updates such
+sandboxes by memory but 46 by CPU. Creates also depend           as security fixes can take effect. Digest references are pulled
+on the API server, admission webhooks, scheduler, address        only when absent from the node. Both paths reuse cached
+assignment and kubelet. The network plugin (Amazon Web           layers.
+Services, 2026d) preallocates IP addresses per node; its         Sandman creates on demand by default. Warm pods are
+free-IP target is not an exact spare-address count, especially   started but unused, reserving full resources while waiting.
+with prefix delegation. Bursts concentrated on a few nodes       Handoff requires a health check and a match on CPU, mem-
+stalled address assignment despite available cluster capacity    ory and workspace, then triggers a replacement create. The
+(Table A7). The provider requests soft topology spreading        pool removes warm pods when their image has not been
+with maximum skew 2, which the scheduler may override.           requested within the idle timeout.
+Each provider uses a token bucket to limit the create rate       Grading pods can also be reused. The commands git
+and allowed burst. The pool shares one provider budget           reset and git clean do not restore the whole environ-
+across on-demand creates, warm builds and replacements.          ment. At creation, execd records a baseline for state that
+Without the pool, each worker paces independently, and no        graders were observed to change: the repository, installed
+budget spans jobs. Workers fall back to a direct create when     packages, system and home directories, environment, time
+the pool raises an error other than a timeout, even when the     zone and processes. After grading, Sandman restores this
+pool has reached its pod cap. This fallback bypasses the         tracked state or deletes the pod. Only the recorded baseline
+pool’s budget and cap and served 4.3% of the pooled arm’s        is checked (Appendix H). A pod is reused at most 8 times
+gradings in the pre-registered comparison.                       and retired if its verdict contradicts an earlier grading.
+The provider retries creates refused with HTTP 429 or a          Warm pods are keyed by the requested image reference. All
+webhook timeout up to 30 times through the pacer, using          campaigns and experiments used digests to keep rollout,
+backoff and jitter (The Kubernetes Authors, 2026a). Other        warm and grading images identical; mutable tags would not
+errors follow the cleanup path in §4.4. One watch monitors       ensure this.
+readiness. Kubernetes API calls use 12 threads; daemon
+calls have a separate pool and do not queue behind creates.      Each warm pod serves only its own image, so pool sizing
+Achieved rates depend on response times and concurrent           depends on each image’s request rate, burst size and cre-
+demand (settings: Table A7).                                     ate time. We did not adopt lazy image loading because
+                                                                 it requires another snapshotter on every node. CPU and
+The trainer sends each pod address to the harness and waits      memory requests equal their limits throughout. We do not
+for acknowledgement. Agents then connect directly. Our           overcommit resources during idle periods.
+earlier Service-per-slot design added an object per create
+and delayed connectivity while routes were programmed.
+                                                                 4.4   Cleanup when the caller gives up
+On warm pods, the median time from the acquisition request
+to the first successful command was 2.3 s with Services and      If caller cancellation stops cleanup after the API server
+0.05 s with direct pod addresses (Figure 3c). We disable         accepts a create, a pod can become ready without a waiting
+Service links, which otherwise inject environment variables      caller while a retry creates another. In a stress test, 5,904
+for eligible ClusterIP Services into new containers (The         pods were removed only by garbage collection at teardown.
+Kubernetes Authors, 2026b).                                      At the peak, there were at least 4,181 more live pods than
+                                                                 agent slots. Table 1 lists this and two other ways pods can
+Pacing adds client waiting, and spreading may require an im-
+                                                                 outlive their callers.
+age pull. Concentrating requests on cached-image nodes in-
+stead accumulated address failures. The scheduler’s image-       The provider finishes creates after caller cancellation and
+locality score also sees only the reported image list, which     runs cleanup on every exit, including a second cancellation.
+defaults to at most 50 images per node (The Kubernetes Au-       The pool retains the pending create when an acquisition
+thors, 2026c). Raising warm-address targets reserves more        times out: a late pod without an agent label enters the warm
+subnet capacity for bursts; larger bursts may still require      pool; other late pods are deleted. Each create carries a
+more nodes or slower creation.                                   request identifier (nonce). After a transport or server error,
+                                                                 the provider looks up the pod by name. It deletes the pod
+                                                                 only if the identifier matches. Unconfirmed deletes are
+                                      Sandman: A Sandbox Service for Production Agentic RL
+
+
+Table 1. Three ways a pod can outlive its caller and how Sandman    Table 2. What each boundary protects and what it does not.
+handles them. Fault-injection results: Table A12; all 25 cluster    Boundary       Protected                       Not protected
+trials left no pod (Appendix F).
+                                                                    Execution      runc container, not             shared kernel; root
+ Failure case        Why cleanup      Sandman’s handling                           privileged; guarded pods        user; no seccomp
+                     is missed                                                     drop raw sockets                profile, user
+ Caller cancelled    the caller has   provider finishes the                                                        namespace or
+ or timed out        left             create; pool keeps or                                                        read-only root
+ mid-create                           deletes the late pod          Outbound       in-pod rules block all          Pods without the
+ API answers an      error read as    provider reads it by name;                   outgoing traffic but            outbound guard
+ error after         no pod           deletes it on a nonce                        loopback and replies, failing
+ storing the pod                      match                                        closed
+ Delete fails or     sent delete      provider retries until        Inbound        per-sandbox token on every      past use (no
+ its reply is lost   assumed          confirmed; owner                             call except health checks;      request logs)
+                     done             reference after trainer pod                  in-pod allowlist of the node
+                                      deletion                                     and consumers
+                                                                    Metadata       the outbound guard              unguarded pods
+                                                                                                                   (metadata hop
+                                                                                                                   limit 2)
+retried until the job drains. Pending deletes are lost if the
+provider’s event loop closes. Kubernetes can remove these
+pods through their owner references when the trainer pod is
+deleted.                                                            suite are set separately. The trainer retries recognized in-
+                                                                    frastructure failures and resamples if the retries produce no
+Command cleanup must also account for child processes.
+                                                                    verdict. The grader first tries to apply the extracted patch. If
+On timeout or reset, execd kills the command’s process
+                                                                    application fails, it reverts the task image’s pre-existing edits
+group and continues draining output while capping what
+                                                                    and retries. Test failures and patches that still do not apply
+it retains. It checks syntax before execution and accepts
+                                                                    score zero. Section 5.5 reports the functional validation.
+an exit status only from a complete exit-status frame. The
+August build used in the campaigns lacked that status check:        A working sandbox can still host invalid tests. Before train-
+a split frame could report a failed command as success-             ing, the integration checks that each task’s reference patch
+ful. The records do not establish how often this happened           passes and an empty patch fails under the job’s configura-
+(Appendix F).                                                       tion. For two Verified tasks, the empty patch passed, so the
+                                                                    check rejected them. This preflight check costs 0.06–0.14
+Cancelled callers wait for their creates to finish, and late
+                                                                    pod-hours per task. It grades stored patches and does not test
+warm pods occupy capacity. Commands are sent once
+                                                                    patch extraction. Appendix G gives the conditions, checks
+because a timed-out command may have partially exe-
+                                                                    and historical results.
+cuted; retries would require request deduplication in execd.
+Sandman does not periodically sweep ownerless labelled
+pods, so this mechanism does not cover unknown leak paths.          4.6   Isolation and access control
+                                                                    Earlier deployments blocked outbound traffic from some
+4.5   Execution conditions for grading                              pods but left inbound endpoints unauthenticated. In a live
+                                                                    check, an unrelated pod invoked commands in outbound-
+Our SWE editor reads the full file and checks its byte count
+                                                                    guarded sandboxes. Such access to a grading pod could
+and SHA-256 hash before writing, even when the model sees
+                                                                    change its files and reward.
+only a shortened view. Files with encodings or line endings
+the editor cannot preserve require a shell edit (Appendix F).       execd now requires a per-sandbox token on every call
+The trainer extracts the patch against the task’s base commit       except health checks (Table 2). Two NET ADMIN init con-
+and excludes test-configuration files. An earlier agent had         tainers install network rules that the execd container can-
+used a conftest.py to bypass tests.                                 not change. The outbound guard restricts outgoing traffic
+                                                                    and blocks access to the instance metadata service. The in-
+Each suite runs in a separate grading pod, fresh by default.
+                                                                    bound guard restricts access to execd’s port to the trainer’s
+The integration restores the official tests and declares the
+                                                                    pods and the node. In single-create tests, median creation
+image, network access, resource limits and other execution
+                                                                    time was 2.2 s without the guards and 3.7 s with both (Ap-
+conditions. Before grading, an in-pod probe checks out-
+                                                                    pendix D).
+bound network access, CPU affinity, CPU quota, memory
+limit, user identity, time limit, hash seed and time zone           In a separate live check, all 6 pods labelled egress-denied
+against the declared configuration. Undeclared or unread-           reached the internet because only a patched provider in-
+able settings remain unverified. The image digest and test          stalled the guard. The provider now refuses that label unless
+                                   Sandman: A Sandbox Service for Production Agentic RL
+
+                                                                  896 GPUs in a single job (Appendix B).
+Table 3. Measured versions and current production deployment
+(all 16 mechanisms: Table A4). A–D: historical campaigns; RL      Using logged sandbox-path failures from campaigns A–
+studies: earlier controlled comparisons; Now: current defaults,   C, we estimated availability at 91.16–99.73% per agent-
+with the outbound guard set by the SWE templates. The short       session start, counting retries separately. The corresponding
+training validation is reported in §5.5. p: in part; o: option.   trajectory-level estimates were at least 96.69% with one
+Mechanism                         A–D       RL studies    Now     backend retry. Unreachable admission webhooks caused
+Direct calls; paced, spread,           –        p          ✓      99.5% of campaign C’s acquisition failures.
+owned creates
+Outbound guard on every           C–D           ✓          ✓      In campaign D, 69.5% of recorded starts obtained a pod.
+sandbox                                                           Twelve of 39 runs encountered admission incidents and
+Token, inbound guard, probe,           –        p          ✓      counted retries as new starts; the other 27 obtained pods
+task preflight                                                    for 99.7% of starts. Table A5 separates attempt-level and
+Retries, readiness watch, split        –        –          ✓
+pools
+                                                                  trajectory-level rates.
+Warm pool and checked reuse            –   grading pods    o      In a separate sample of 198 sandbox pods across users, CPU
+                                                                  use averaged 10.5% of requested CPU and memory use
+                                                                  averaged 1.9% of requested memory. Both averages are
+it installs the corresponding rules.                              weighted by observed pod-minutes. For campaigns A–C,
+We use runc’s shared kernel. A microVM per sandbox,               we estimated sandbox resource costs at 1.7–4.0% of GPU
+using Firecracker (Agache et al., 2020) or Kata (The Kata         costs using on-demand list prices. The range depends on
+Containers Authors, 2026), requires bare metal or nested          whether shared CPU-node costs are allocated by requested
+virtualization (Amazon Web Services, 2026c). gVisor (The          CPU or memory (Appendices A–B).
+gVisor Authors, 2026) only partly supports the packet filter
+used by our outbound guard (The gVisor Authors, 2025);            5.2   Creation at scale
+we have not measured its cost. Pods set no seccomp profile,
+                                                                  During the scale-up of production jobs, Sandman requested
+and the kubelet sets no default (The Kubernetes Authors,
+                                                                  up to 12,000 sandboxes, paced at 20–25 creates/s. Peak con-
+2026c). We do not claim protection against a malicious
+                                                                  currency reached 11,858, and median create-to-Ready time
+co-tenant.
+                                                                  stayed at 5–7 s (Figure 3a). Each sandbox used 0.1 vCPU,
+                                                                  128 MiB of memory and a cached 43 MB image. We stopped
+5     E VALUATION                                                 at 12,000 requests to preserve subnet address headroom.
+                                                                  Across the ramp and additional rate checks, none of the
+The training runs use Qwen3.5-35B-A3B with GRPO in an
+                                                                  38,377 creates encountered an admission error. These mea-
+asynchronous trainer. Most runs use 16 B200 GPUs: eight
+                                                                  surements did not cover sustained creation and destruction.
+for the learner and eight for SGLang inference. The 64-GPU
+campaign uses 32 GPUs for each. Unless stated otherwise,          During a 2.2-hour window, 19–25% of pods in each ramp
+each sandbox requests 2 vCPUs and 8 GiB of memory, with           step failed their first IP assignment, and create-to-Ready
+resource limits set to the same values.                           p99 reached 102 s. All ramp steps above 99 sandboxes fell
+                                                                  within this window, so the ramp alone could not separate the
+Both arms of each A/B comparison ran concurrently on the
+                                                                  effects of concurrency from changes in cluster conditions.
+shared cluster. Reported confidence intervals are 95% unless
+stated otherwise. The measurements cover different versions       Follow-up measurements found more address failures on
+of Sandman; Table 3 identifies the mechanisms used in each        nodes receiving many new pods. We compared two batches
+study. Appendix A provides workload configurations, code          of 1,000 sandboxes at 10 creates/s on 375 eligible nodes.
+versions and statistical methods.                                 We ran the spread batch first, then default scheduling after
+                                                                  three idle minutes.
+5.1   Sandman in production                                       Spreading placed at most 3 pods from the batch per node,
+From 3 to 17 October, Sandman created 3.13 million sand-          versus 65 with default scheduling. No pod in the spread
+boxes for 122 training runs across four production cam-           batch failed its first IP assignment, compared with 254 un-
+paigns, A–D. These campaigns used earlier versions of             der default scheduling. All pods eventually became Ready.
+Sandman (Table 3) and reached 27 simultaneous runs on             Create-to-Ready p99 was 8 s with spreading and 57 s with-
+432 B200 GPUs. A subsequent production scale-up reached           out (Figure 3b).
+11,858 concurrent sandboxes (§5.2).                               Including the pacing queue, median submission-to-Ready
+From late July to mid-October, about ten users outside these      wait was 56.2 s with spreading and 61.8 s without. Both
+campaigns ran at least 299 jobs using Sandman, with up to         batches had a 50 s median pacing wait. This was one sequen-
+                                    Sandman: A Sandbox Service for Production Agentic RL
+
+
+
+
+Figure 3. Measurements of sandbox creation. (a) Create-to-Ready p50 and p99 across all 30 ramp steps and controls, using tiny pods and
+a cached image. Filled markers fall within the address-assignment failure window. (b) One sequential pair of 1,000-pod batches at 10
+creates/s, showing create-to-Ready time and total wait from submission, including the pacer queue. (c) Acquisition to first successful
+execd call, with 99 sandboxes per arm: dot p50, whisker p90; † marks overlap with the failure window.
+
+
+tial pair, so cluster conditions may have changed between
+                                                                     Table 4. Cached-image bursts, one run per row. Each used 16
+batches (Appendix C).
+                                                                     processes and 10,000 requests, except OpenSandbox’s partial 13-
+                                                                     process run. Usable: first command succeeded; left: present at
+5.3   Comparison with open-source systems                            client exit. Guards are off unless marked. CubeSandbox’s guest
+                                                                     probe was disabled.
+We compared Sandman with three open-source systems:
+agent-sandbox (Kubernetes SIG Apps, 2026) and Open-                   Client configuration               Usable / requested     Left
+Sandbox (OpenSandbox authors, 2026), which create Ku-                 Sandman, default (inbound)            10,000 / 10,000        0
+bernetes pods, and CubeSandbox (Tencent Cloud, 2026),                 agent-sandbox, default                 1,124 / 10,000    2,570
+                                                                        with our retries                     6,459 / 10,000    2,913
+which restores microVM snapshots. The pod-based systems                 pacing and retries                  10,000 / 10,000        0
+ran one at a time on the same 40 dedicated 96-vCPU nodes.               pacing, retries and spread          10,000 / 10,000        0
+CubeSandbox ran on 42 separate nodes of the same instance             OpenSandbox, partial run                2,016 / 8,125    1,292
+type with nested virtualization. A common driver used each              with our pacing                      5,552 / 10,000    2,502
+system’s Python client. Sandman used its deployed provider;           CubeSandbox                            7,740 / 10,000        5
+                                                                        first command retried                8,860 / 10,000       61
+Appendix D lists the versions and deployment settings.
+Burst delivery. Sixteen client processes submitted 10,000
+requests together. The pod-based sandboxes used cached
+images, 0.25 vCPU and 1 GiB of memory. We measured                   Repeated runs without network guards used 16 processes
+delivery from the first submission until each sandbox suc-           for Sandman and one for agent-sandbox (Figure 4b). Across
+cessfully executed its first true command, including time            three runs, Sandman delivered half in 100–104 s and all
+in client queues. Each delivered sandbox remained allocated          in 237–282 s. Across four runs, agent-sandbox delivered
+for 60 s before deletion.                                            half in 241–275 s and all in 259–301 s. Sandman delivered
+                                                                     the first half earlier, while full-delivery times overlapped.
+Sandman’s default provider, with its inbound guard en-               Appendix D also reports delivery with both guards enabled.
+abled, and agent-sandbox with added pacing, retries and
+topology spreading delivered all 10,000 sandboxes and left           Agent-sandbox’s unpaced client encountered API throttling
+none at client exit. Half and full delivery took 116 and             and SDK errors (Table 4). Retries alone did not recover all
+308 s for Sandman, versus 198 and 547 s for agent-sandbox            requests; configurations with pacing and retries completed
+(Figure 4a). Sandman allowed 20 creates/s per process;               all 10,000. Paced OpenSandbox delivered 5,552 sandboxes,
+agent-sandbox was capped at 53 creates/s total, matching             and its lifecycle server restarted twice. Earlier Sandman
+Sandman’s earlier observed rate.                                     configurations also failed requests at 100–200 creates/s;
+                                                                     Appendix D reports these runs and their cleanup outcomes.
+                                                                          Sandman: A Sandbox Service for Production Agentic RL
+
+                                               (a) 16 processes per system                                          (b) Repeated unguarded runs
+
+                                                      Sandman: default provider
+                                                                                                                           Sandman: 16 processes, 3 runs
+                                                      agent-sandbox: paced, retries, spread
+                                                                                                                           agent-sandbox: 1 process, 4 runs
+                                                      OpenSandbox: paced
+                                      10,000
+ Cumulative first-command successes
+
+
+
+
+                                       7,500
+
+
+                                       5,000                                                  5,552
+
+
+                                       2,500
+
+
+                                          0
+                                               0                200                 400               600           0              100                  200        300
+                                                             Seconds since first submission                                       Seconds since first submission
+
+
+
+
+Figure 4. Cumulative successful first commands from the start of each 10,000-request burst, including time in client queues. Half and
+full delivery occur at the 5,000th and 10,000th success. (a) One run per configuration, with 16 processes per system. Sandman uses its
+default inbound guard; agent-sandbox adds pacing, retries and soft topology spreading; paced OpenSandbox reaches 5,552 successes.
+(b) Repeated unguarded runs: 16 processes for Sandman and one for agent-sandbox, with a curve for each run. Full-delivery times overlap.
+Settings: Appendix D.
+
+
+CubeSandbox’s highest-completion run delivered 8,943 of                                                     Cancellation and cleanup. Each client started 300 creates,
+9,843 requests, with a median delivery time of 33 s among                                                   with cancellation scheduled at random times within 10 s.
+successes. Its guest probe failed on our deployment. Dis-                                                   Sandman and agent-sandbox left no sandboxes at client exit.
+abling it left a readiness race.                                                                            Sandman also left none with pacing disabled, including can-
+                                                                                                            cellations after pods had become Ready. OpenSandbox left
+We also submitted two 10,000-request bursts 15 s apart,
+                                                                                                            sandboxes running for 191 of 215 cancelled creates. This
+exceeding the nodes’ approximately 11,600 pod slots. With
+                                                                                                            test used a four-hour lifetime rather than its ten-minute de-
+a 1,500 s readiness budget, Sandman delivered all 20,000
+                                                                                                            fault. CubeSandbox’s synchronous client continued creating
+requests within 951 s of the first burst.
+                                                                                                            environments after cancellation.
+Serial creation was faster on agent-sandbox: median 1.45 s
+                                                                                                            Most configurations ran once. Sandman received more tun-
+versus Sandman’s 2.18 s and OpenSandbox’s 2.46 s at
+                                                                                                            ing, and our OpenSandbox and CubeSandbox deployments
+1 vCPU and 2 GiB. CubeSandbox restored its smaller 0.25-
+                                                                                                            may be suboptimal.
+vCPU, 1-GiB template in 0.08 s.
+SWE images and tool calls. Each pod-based system created                                                    5.4   Prewarming and reuse
+1,024 sandboxes with 2 vCPUs and 8 GiB of memory. Each
+system used a different SWE image of compressed size                                                        Image preparation. In recorded re-gradings with 1.3–8.4 GB
+1.25–1.28 GB, with uncached layers. Guards were disabled.                                                   SWE-Gym images, median creation time was 17.4 s when
+An init container copied agent-sandbox’s daemon into the                                                    the node needed to pull the image (422 pods), versus 4.1 s
+image.                                                                                                      when it was cached (230 pods). The same pattern appeared
+                                                                                                            when records were grouped separately by image, node, or
+Each run completed 30,720 subsequent no-op true calls.                                                      half-hour window (Figure A1a; Table A10). In a sepa-
+Median latency was 2.0 ms for Sandman, 14.3 ms for agent-                                                   rate preflight over 280 tasks, a 120 s readiness timeout that
+sandbox and 203.5 ms for OpenSandbox. The time to deliver                                                   included image pulling left nine tasks without a grading
+half the sandboxes was 20.3, 33.3 and 25.4 s, respectively;                                                 verdict. Sandman therefore makes this timeout configurable
+full delivery took 32.0–35.6 s. All creates, commands and                                                   per job.
+deletes succeeded (Table A9).
+                                                                                                            Prewarming. We compared three pairs of 16-GPU training
+                                  Sandman: A Sandbox Service for Production Agentic RL
+
+runs, with 128 trajectories in flight per run. Only grading-
+sandbox provisioning changed; rollout sandboxes were cre-
+ated on demand in both arms. The warm pool served 93–
+96% of gradings from ready pods. The per-run medians
+averaged 6.2 s for on-demand grading acquisition and 0.12 s
+with the pool (Figure A1b). With a 2,100 s idle timeout,
+total reserved sandbox vCPU-hours rose to 2.46 times the
+on-demand total, mostly because of idle warm pods.
+Pool-on runs reached step 24 9.4% sooner. In two pairs,
+however, most of that difference came from a first step about
+400 s shorter, much larger than the grading wait removed
+by prewarming. Over steps 2–24, the mean step-interval
+difference was −8.7 s (pool on minus off; 95% CI −38.4 to
++21.0 s). These three pairs do not establish a steady-state
+training speedup from prewarming.
+Trace replays with a 300 s idle timeout estimated warm-hit
+rates of 94.5–97.7%, with roughly half the idle pod-hours
+of the 2,100 s replay (Figure A1c).                             Figure 5. Phases of the trajectory that ended each learner wait,
+                                                                across 3,734 steps. Campaign A is production; the rest are con-
+Checked reuse. A separate three-pair training comparison        trolled. Campaign A used up to two suites; two arms re-ran suites
+found that checked reuse reduced pod creations per grading      at batch consumption. The reuse A/B’s failed attempts fell within
+by 29% (95% CI 22–36%) relative to a single-use warm            incident windows. Right-hand values give grading acquisition’s
+pool. Reused pods also waited idle between uses, so fewer       share; the pre-registered arms are with and without the grading
+creates did not necessarily reduce pod-hours. In replays        change.
+of eight recorded traces, creating grading pods on demand
+used the fewest pod-hours (Appendix E).
+Across the recorded studies, median state-check time was
+0.23–0.51 s. The checks required a fresh pod in 8 of            combination of task preflight, pooled grading with checked
+64,199 SWE-bench Verified checks, compared with 23.7%           reuse, and authentication on pooled pods. The pool was
+of checks on SWE-Gym, where rebuilt artifacts often pre-        capped at 32 pods and replenished at 0.3 creates/s. Under
+vented reuse (Appendix H).                                      these limits, 50.9% of gradings waited for a new pod, with
+                                                                a median wait of 38.6 s among those gradings.
+5.5   Sandboxes and training                                    At step 150, we evaluated eight samples per task on 112
+Waiting for training data. In campaigns A–C, waiting for        held-out tasks. The modified arm’s mean task-level pass
+training data accounted for 65–78% of learner-step time. To     rate was 2.33 percentage points lower than the original in-
+locate sandbox delays within these waits, we traced 3,734       tegration’s (95% paired t-interval −4.22 to −0.43; exact
+learner steps from campaign A and three controlled experi-      sign-flip p = 0.0625). Preflight also excluded three training
+ments. For each wait window, we identified the trajectory       tasks. Because the task set, grading path and authentication
+whose completion ended the wait and measured the phases         changed together, this experiment cannot attribute the result
+overlapping that window (Figure 5; Appendix I).                 to any individual change (Appendix J).
+
+Rollout-sandbox acquisition accounted for at most 0.9% of       Validation of the deployed version. A separate 20-step run
+learner-step time on this measured path. Grading acquisi-       checked sandbox creation, tool calls, patch extraction, grad-
+tion accounted for 4.5–6.8% with fresh pods, 1–2% with          ing and cleanup with the deployed provider, daemon and
+the warm pools in §5.4, and 13.3% with the capped pool          grader. It used 23 SWE-Gym tasks, 16 B200 GPUs and
+described below. Test execution accounted for 8–11% with        64 trajectories in flight. Sandboxes requested 2 vCPUs and
+one suite and 38% with two. Faster provisioning could also      4 GiB; prewarming and reuse were disabled. The run com-
+free rollout slots earlier and change which trajectories fin-   pleted 640 gradings without a patch-application failure and
+ish next, so the shares do not predict end-to-end training      left none of its 1,281 pods behind. In 165 gradings across
+speedup.                                                        six tasks, the grader reverted image-provided edits before
+                                                                applying the extracted patch.
+Combined grading changes. Six pre-registered pairs of 150-
+step runs compared the original grading integration with a      The run had no control arm or held-out learning endpoint
+                                                                (Appendix L).
+                                  Sandman: A Sandbox Service for Production Agentic RL
+
+6   L ESSONS FROM O PERATING S ANDMAN                           2026) integrates local and remote execution. We compare
+                                                                agent-sandbox (Kubernetes SIG Apps, 2026), OpenSand-
+Budget for aggregate creation traffic. Per-provider limits do   box (OpenSandbox authors, 2026) and CubeSandbox (Ten-
+not bound concurrent jobs’ combined bursts. An unpaced          cent Cloud, 2026) (§5.3). Agent-sandbox also supports
+evaluation disrupted admission for our work and other jobs.     daemon injection into unmodified images.
+We added pacing and increased the webhook service from
+one replica to three. Reassess aggregate traffic and shared-    Execution overhead and reuse. The Rollout Infrastructure
+service capacity as jobs are added.                             Tax (Graviet et al., 2026) measures execution-substrate over-
+                                                                head, excluding inference and reward computation, and
+Check placement and address capacity. Our workers were          recommends locality-aware warm pools. Our paired runs
+restricted to 115 nodes already full of other jobs’ pods. The   measure grading acquisition, resource reservations and train-
+production scale-up consumed addresses in subnets shared        ing effects. DeltaBox (Dong et al., 2026) studies checkpoint
+with GPU nodes. Include node eligibility, memory and pod        and rollback of filesystem and process state. Sandman re-
+addresses alongside CPU in capacity planning.                   stores a recorded baseline of grader-modified state (§4.3).
+Disable unused Service links. Namespace Services caused         Training and grading.        AReaL, SkyRL-Agent and
+Kubernetes to inject about 23,400 environment variables         TideRL (Fu et al., 2025; Cao et al., 2025; Ren et al., 2026)
+into new containers. Pod-address clients do not need them.      address asynchronous training and multi-turn scheduling.
+Retain cleanup responsibility. Track accepted creates           GLM-5 and LEGO-RL (GLM-5-Team et al., 2026; Du et al.,
+through cleanup after caller cancellation. Owner references     2026) handle environment failures. DAPO (Yu et al., 2025)
+provide fallback when the trainer pod is deleted (§4.4).        filters identical-reward groups. Infrastructure-noise stud-
+                                                                ies (Segato, 2026; Adamczewski, 2025) show that resource
+Measure training progress and cost. Prewarming shortened        settings and image rebuilds can change coding-evaluation
+grading acquisition and increased reserved CPU-hours. Its       results. SWE-Gym, SWE-smith and SWE-rebench (Pan
+steady-state training benefit remained inconclusive. We cre-    et al., 2024; Yang et al., 2025; Badertdinov et al., 2025)
+ate on demand, with prewarming and reuse optional (§5.4).       build and validate tasks.
+Validate extraction and tests. Checking stored reference        Operational studies. ML Productivity Goodput, sparing
+patches bypasses extraction from the agent’s workspace.         strategies, GUARD and SAKURAONE (Wongpanich et al.,
+Exercise extraction and patch application under the job’s       2026; Quirk et al., 2026; Liu et al., 2026; Konishi et al.,
+conditions, including image-provided edits (§5.5). Preflight    2026) examine fleet efficiency, reliability and workload be-
+task removal also changes the training distribution.            havior.
+Appendix K documents 41 operational cases, causes, fixes
+and bounded costs. These records are not a complete failure     8   C ONCLUSION
+census.
+                                                                Sandman provides stateful environments for tool execution
+Limitations. We evaluated Sandman on one EKS cluster.           and evaluation in production agentic RL on shared Kuber-
+Training studies use SWE-style Python tasks, one harness        netes. The service handled millions of sandbox creations
+and an asynchronous trainer. The production peak used           in our production campaigns. In the measured multi-client
+small pods. Prewarming and reuse studies each have three        burst, Sandman completed delivery sooner than tuned agent-
+pairs. CubeSandbox used nested virtualization without its       sandbox. Tests on SWE images also found lower median
+guest probe. Replays fix trajectory timelines, incident-loss    no-op command latency than both pod-based baselines.
+estimates are upper bounds, and security checks cover our
+own pods. Paired training comparisons predate the cur-          Operating the service requires accounting for shared admis-
+rent provider and daemon. The current version’s short run       sion and address capacity, pacing requests and retaining
+validates functionality without measuring a learning benefit.   cleanup responsibility after cancellation. Faster provision-
+                                                                ing must also be weighed against training progress and
+                                                                reserved resources. Prewarming shortened grading acquisi-
+7   R ELATED W ORK                                              tion but increased reserved CPU-hours, and the paired runs
+Sandbox platforms. DSec (Huang et al., 2026) manages mul-       did not establish a steady-state training speedup. We will
+tiple sandbox backends for agentic training. Kimi K2 (Kimi      open-source the daemon, provider and pool.
+Team et al., 2025) uses Kubernetes, while AgentENV in
+Kimi K3 (Kimi Team et al., 2026) uses Firecracker mi-           R EFERENCES
+croVMs. E2B, Modal and Daytona (E2B, 2026; Modal
+Labs, 2026; Daytona, 2026) provide execution and lifecycle      Adamczewski, T. How to run SWE-bench Verified in one
+APIs. The OpenHands Software Agent SDK (Wang et al.,              hour on one machine. Epoch AI, https://epoch.
+                                 Sandman: A Sandbox Service for Production Agentic RL
+
+  ai/blog/swebench-docker, updated 2025-07-10,                 Dong, Y., He, J., Liu, S., Hou, Y., Du, D., Xu, Z., Yu,
+  2025.                                                          S., Yang, B., Xia, Y., and Chen, H. DeltaBox: Scal-
+                                                                 ing Stateful AI Agents with Millisecond-Level Sandbox
+Agache, A., Brooker, M., Florescu, A., Iordache, A.,             Checkpoint/Rollback. arXiv:2605.22781, 2026.
+  Liguori, A., Neugebauer, R., Piwonka, P., and Popa, D.-
+  M. Firecracker: Lightweight virtualization for serverless    Du, Y., Jiang, Y., Yuan, T., Dai, J., Wang, S., Chen, J., Tao,
+  applications. In 17th USENIX Symposium on Networked            C., Yu, X., Shang, L., Wong, K.-F., Li, X., and Bai, H.
+ Systems Design and Implementation (NSDI 20), pp. 419–           LEGO-RL: Harness-Native Reinforcement Learning for
+ 434, 2020.                                                      Coding Agents. arXiv:2608.17393, 2026.
+
+Amazon Web Services. Amazon Bedrock AgentCore Code             E2B. E2B: open-source secure environments for AI agents.
+ Interpreter. https://docs.aws.amazon.com/                       https://github.com/e2b-dev/E2B, accessed
+ bedrock-agentcore/latest/devguide/cod                           2026-10-23, 2026.
+ e-interpreter-tool.html, accessed 2026-10-
+ 28, 2026a.                                                    Fu, W., Gao, J., Shen, X., Zhu, C., Mei, Z., He, C., Xu,
+                                                                 S., Wei, G., Mei, J., Wang, J., Yang, T., Yuan, B., and
+Amazon Web Services. Quotas for Amazon Bedrock Agent-            Wu, Y. AReaL: A Large-Scale Asynchronous Rein-
+ Core. https://docs.aws.amazon.com/bedr                          forcement Learning System for Language Reasoning.
+ ock-agentcore/latest/devguide/bedrock                           arXiv:2505.24298, 2025.
+ -agentcore-limits.html, accessed 2026-10-28,
+                                                               GLM-5-Team, Zeng, A., Lv, X., Hou, Z., Du, Z., Zheng, Q.,
+ 2026b.
+                                                                Chen, B., Yin, D., Ge, C., Huang, C., Xie, C., Zhu, C.,
+Amazon Web Services. Use nested virtualization to run           Yin, C., Wang, C., Pan, G., Zeng, H., Zhang, H., Wang,
+ hypervisors in Amazon EC2 instances. Amazon EC2                H., Chen, H., Zhang, J., Jiao, J., Guo, J., Wang, J., Du,
+ User Guide, https://docs.aws.amazon.com/                       J., Wu, J., Wang, K., Li, L., Fan, L., Zhong, L., Liu, M.,
+ AWSEC2/latest/UserGuide/amazon-ec2-n                           Zhao, M., Du, P., Dong, Q., Lu, R., Shuang-Li, Cao, S.,
+ ested-virtualization.html, accessed 2026-                      Liu, S., Jiang, T., Chen, X., Zhang, X., Huang, X., Dong,
+ 10-26, 2026c.                                                  X., Xu, Y., Wei, Y., An, Y., Niu, Y., Zhu, Y., Wen, Y.,
+                                                                Cen, Y., Bai, Y., Qiao, Z., Wang, Z., Wang, Z., Zhu, Z.,
+Amazon Web Services. Amazon VPC CNI plugin for Ku-              Liu, Z., Li, Z., Wang, B., Wen, B., Huang, C., Cai, C., Yu,
+ bernetes. https://github.com/aws/amazon-v                      C., Li, C., Hu, C., Zhang, C., Zhang, D., Lin, D., Yang,
+ pc-cni-k8s, accessed 2026-10-27, 2026d.                        D., Wang, D., Ai, D., Zhu, E., Yi, F., Chen, F., Wen, G.,
+                                                                Sun, H., Zhao, H., Hu, H., Zhang, H., Liu, H., Zhang, H.,
+Badertdinov, I., Golubev, A., Nekrashevich, M., Shevtsov,
+                                                                Peng, H., Tai, H., Zhang, H., Liu, H., Wang, H., Yan, H.,
+  A., Karasik, S., Andriushchenko, A., Trofimova, M., Litv-
+                                                                Ge, H., Liu, H., Chu, H., Zhao, J., Wang, J., Zhao, J., Ren,
+  intseva, D., and Yangel, B. SWE-rebench: An Automated
+                                                                J., Wang, J., Zhang, J., Gui, J., Zhao, J., Li, J., An, J., Li,
+  Pipeline for Task Collection and Decontaminated Evalua-
+                                                                J., Yuan, J., Du, J., Liu, J., Zhi, J., Duan, J., Zhou, K.,
+  tion of Software Engineering Agents. arXiv:2505.20411,
+                                                                Wei, K., Wang, K., Luo, K., Zhang, L., Sha, L., Xu, L.,
+  2025.
+                                                                Wu, L., Ding, L., Chen, L., Li, M., Lin, N., Ta, P., Zou,
+Cao, S., Li, D., Zhao, F., Yuan, S., Hegde, S. R., Chen, C.,    Q., Song, R., Yang, R., Tu, S., Yang, S., Wu, S., Zhang,
+  Ruan, C., Griggs, T., Liu, S., Tang, E., Liaw, R., Moritz,    S., Li, S., Li, S., Fan, S., Qin, W., Tian, W., Zhang, W.,
+  P., Zaharia, M., Gonzalez, J. E., and Stoica, I. SkyRL-       Yu, W., Liang, W., Kuang, X., Cheng, X., Li, X., Yan,
+  Agent: Efficient RL Training for Multi-turn LLM Agent.        X., Hu, X., Ling, X., Fan, X., Xia, X., Zhang, X., Zhang,
+  arXiv:2511.16108, 2025.                                       X., Pan, X., Zou, X., Zhang, X., Liu, Y., Wu, Y., Li, Y.,
+                                                                Wang, Y., Zhu, Y., Tan, Y., Zhou, Y., Pan, Y., Zhang, Y.,
+Chowdhury, N., Aung, J., Shern, C. J., Jaffe, O., Sherburn,     Su, Y., Geng, Y., Yan, Y., Tan, Y., Bi, Y., Shen, Y., Yang,
+  D., Starace, G., Mays, E., Dias, R., Aljubeh, M., Glaese,     Y., Li, Y., Liu, Y., Wang, Y., Li, Y., Wu, Y., Zhang, Y.,
+  M., Jimenez, C. E., Yang, J., Ho, L., Patwardhan, T.,         Duan, Y., Zhang, Y., Liu, Z., Jiang, Z., Yan, Z., Zhang,
+  Liu, K., and Madry, A. Introducing SWE-bench Verified.        Z., Wei, Z., Chen, Z., Feng, Z., Yao, Z., Chai, Z., Wang,
+  OpenAI, https://openai.com/index/intro                        Z., Zhang, Z., Xu, B., Huang, M., Wang, H., Li, J., Dong,
+  ducing- swe-bench-verified/, 2024-08-13,                      Y., and Tang, J. GLM-5: from Vibe Coding to Agentic
+  2024.                                                         Engineering. arXiv:2602.15763, 2026.
+
+Daytona. Daytona: secure and elastic infrastructure for        Graviet, D. T., Pesut, L., Dagelic, I., Jukic, V., and Bu-
+  running AI-generated code. https://github.com                  razin, I. The Rollout Infrastructure Tax in Coding-Agent
+ /daytonaio/daytona, accessed 2026-10-23, 2026.                  Reinforcement Learning. arXiv:2607.01415, 2026.
+                                    Sandman: A Sandbox Service for Production Agentic RL
+
+Huang, J., Tang, H., Chen, J., Liu, Y., Chen, Y., Cheng, Y.,          Yang, Y., Yang, Z., Yang, Z., Yang, Z., Yao, H., Yao, X.,
+ Tao, Y., Zhou, J., Chen, Y., Chen, H., Wang, J., Lin, S.,            Ye, W., Ye, Z., Yin, B., Yu, L., Yuan, E., Yuan, H., Yuan,
+  Zhang, C., Teng, B. L., Guo, L., Fu, Z., Gao, W., Wang,             M., Yuan, S., Zhan, H., Zhang, D., Zhang, H., Zhang,
+ Y., Zhao, L., Wang, Z., Xie, Z., Guo, Y., Cong, P., Gao,             W., Zhang, X., Zhang, Y., Zhang, Y., Zhang, Y., Zhang,
+  Z., Yu, S., Xu, H., Wu, Z., Ren, Z., Zhou, Y., Zhang,               Y., Zhang, Y., Zhang, Y., Zhang, Y., Zhang, Y., Zhang,
+  B., Huang, Z., Zhu, Q., Wang, L., Lin, T., Yu, H., Hu,              Z., Zhao, H., Zhao, Y., Zhao, Z., Zheng, H., Zheng, S.,
+ J., Yang, D., Yang, S., Lu, S., Chen, S., Qiu, J., Sha, Z.,          Zhong, L., Zhou, J., Zhou, X., Zhou, Z., Zhu, J., Zhu,
+  Zhong, Y., Wu, Y., Wang, S., Liu, W., Xu, B., Chen, L.,             Z., Zhuang, W., and Zu, X. Kimi K2: Open Agentic
+  Du, Q., Huang, Y., Ma, S., Wang, Y., Chen, M., Xiong,               Intelligence. arXiv:2507.20534, 2025.
+ T., Yan, Y. C., Luo, H., Liang, H., Zhang, X., Zeng, W.,
+ Xu, R., Wang, P., Zhu, J., Zhang, R., Yang, W., Tang, Q.,          Kimi Team, Bai, T., Bai, Y., Bao, Y., C., M., Cai, J., Cai, X.,
+ Yu, J., Ye, T., Pan, R., Ding, H., Liu, X., Luo, L., Shao,           Cao, P., Cao, Y., Chai, Z., Charles, Y., Che, H. S., Chen,
+  Z., Wu, Y., Lu, J., Liu, W., Zhang, H., Hu, J., Ye, Y., Lin,        G., Chen, G., Chen, G., Chen, H., Chen, J., Chen, J.,
+  C., Zhang, Z., Tong, J., Wu, H., Li, Z., Wang, Y., Wang,            Chen, J., Chen, K., Chen, P., Chen, R., Chen, W., Chen,
+  L., Bai, Y., Fu, L., Xu, R., Wang, Y. Z., Li, Z., Wei, M.,          X., Chen, Y., Chen, Y., Chen, Y., Chen, Y., Chen, Y.,
+  Shen, H., Zhang, C., Jin, C., Zhang, Z., Yang, R. H., Xu,           Chen, Y., Chen, Y., Chen, Z., Cheng, D., Cheng, Y., Cui,
+ X., Zhou, J., Zhu, R., Guo, Y., Pan, Z., Nie, S., Li, E., Lin,       J., Cui, J., Dai, A., Deng, J., Ding, H., Ding, R., Ding,
+  S., Liu, Z., Chen, A., Lyu, Z., Cao, S., Yu, R., Wang, C.,          S., Dong, M., Dong, M., Dong, Y., Dong, Y., Du, A.,
+  Guo, J., Song, J., Chen, K., Ye, M., Li, J., Wu, D., Ma,            Du, C., Du, D., Du, J., Du, Y., Fan, Y., Feng, J., Feng,
+  H., Wang, Y., Yang, H., Cai, Y., Liu, S., Wang, Y., Sun,            Q., Feng, Y., Fu, K., Fu, Q., Gao, F., Gao, H., Gao, J.,
+ J., Xu, S., Bi, X., He, Y., Zhang, Y., Zhang, M., Zhang,             Gao, T., Gao, W., Geng, S., Gong, J., Gong, L., Gong,
+  L., Huang, P., and Liang, W. DeepSeek Elastic Compute               S., Gong, X., Gu, Q., Gu, Y., Guan, S., Guo, H., Guo, S.,
+ (DSec): A Sandbox Infrastructure for Effective Agentic               Guo, X., Guo, Z., Hao, B., Hao, W., Hao, X., He, D., He,
+ Training at Scale. arXiv:2609.22978, 2026.                           H., He, L., He, Q., He, W., He, X., He, X., He, Y., He,
+Jimenez, C. E., Yang, J., Wettig, A., Yao, S., Pei, K.,               Y., Hong, C., Hong, T., Hu, H., Hu, J., Hu, R., Hu, W.,
+  Press, O., and Narasimhan, K. SWE-bench: Can                        Hu, Y., Hu, Z., Hua, L., Huang, J., Huang, K., Huang, R.,
+  Language Models Resolve Real-World GitHub Issues?                   Huang, S., Huang, W., Huang, Y., Huang, Z., Huang, Z.,
+  arXiv:2310.06770, 2023.                                             Hui, Y., Jia, C., Jiang, Y., Jiang, Z., Jiang, Z., Jin, W., Jin,
+                                                                      X., Jing, Y., Kong, H., Lai, G., Li, A., Li, C., Li, C., Li,
+Kimi Team, Bai, Y., Bao, Y., Charles, Y., Chen, C., Chen,             C., Li, F., Li, G., Li, H., Li, J., Li, J., Li, L., Li, L., Li,
+  G., Chen, H., Chen, H., Chen, J., Chen, N., Chen, R.,               L., Li, W., Li, W., Li, X., Li, Y., Li, Y., Li, Y., Li, Y., Li,
+  Chen, Y., Chen, Y., Chen, Y., Chen, Z., Cui, J., Ding, H.,          Z., Li, Z., Li, Z., Li, Z., Li, Z., Lin, J., Lin, X., Lin, Y.,
+  Dong, M., Du, A., Du, C., Du, D., Du, Y., Fan, Y., Feng,            Lin, Z., Lin, Z., Liu, B., Liu, B., Liu, C., Liu, L., Liu, S.,
+  Y., Fu, K., Gao, B., Gao, C., Gao, H., Gao, P., Gao, T.,            Liu, S., Liu, S., Liu, T., Liu, W., Liu, Y., Liu, Y., Liu, Y.,
+  Ge, Y., Geng, S., Gu, Q., Gu, X., Guan, L., Guo, H., Guo,           Liu, Y., Liu, Z., Liu, Z., Lu, E., Lu, H., Lu, L., Lu, T.,
+  J., Hao, X., He, T., He, W., He, W., He, Y., Hong, C.,              Lu, Z., Luo, A., Luo, G., Luo, J., Luo, Y., Lyu, B., Lyu,
+  Hu, H., Hu, Y., Hu, Z., Huang, W., Huang, Z., Huang,                W., Mao, S., Mei, Y., Men, X., Ni, M., Niu, Y., Pan, S.,
+  Z., Jiang, T., Jiang, Z., Jin, X., Kang, Y., Lai, G., Li, C.,       Peng, S., Qi, Z., Qin, R., Qin, Z., Qin, Z., Qiu, H., Qiu,
+  Li, F., Li, H., Li, M., Li, W., Li, Y., Li, Y., Li, Y., Li, Z.,     J., Qiu, J., Qu, B., Qu, Y., Shang, Z., Shao, Y., Shen, H.,
+  Li, Z., Lin, H., Lin, X., Lin, Z., Liu, C., Liu, C., Liu, H.,       Shi, J., Shi, J., Shi, L., Shi, S., Siu, W., Song, P., Song,
+  Liu, J., Liu, J., Liu, L., Liu, S., Liu, T. Y., Liu, T., Liu,       X., Su, J., Su, Y., Su, Z., Sui, L., Sun, J., Sun, J., Sun, S.,
+  W., Liu, Y., Liu, Y., Liu, Y., Liu, Y., Liu, Z., Lu, E., Lu,        Sun, S., Sun, T., Sun, Y., Tai, Y., Tang, C., Tang, H., Tang,
+  H., Lu, L., Luo, Y., Ma, S., Ma, X., Ma, Y., Mao, S., Mei,          S., Tang, Z., Tian, C., Tian, R., Tian, Y., Tu, W., Wang,
+  J., Men, X., Miao, Y., Pan, S., Peng, Y., Qin, R., Qin, Z.,         C., Wang, C., Wang, C., Wang, D., Wang, F., Wang, H.,
+  Qu, B., Shang, Z., Shi, L., Shi, S., Song, F., Su, J., Su, Z.,      Wang, H., Wang, H., Wang, H., Wang, H., Wang, H.,
+  Sui, L., Sun, X., Sung, F., Tai, Y., Tang, H., Tao, J., Teng,       Wang, J., Wang, J., Wang, J., Wang, J., Wang, L., Wang,
+  Q., Tian, C., Wang, C., Wang, D., Wang, F., Wang, H.,               S., Wang, S., Wang, S., Wang, S., Wang, S., Wang, T.,
+  Wang, H., Wang, J., Wang, J., Wang, J., Wang, S., Wang,             Wang, W., Wang, X., Wang, X., Wang, X., Wang, X.,
+  S., Wang, S., Wang, X., Wang, Y., Wang, Y., Wang, Y.,               Wang, Y., Wang, Y., Wang, Y., Wang, Y., Wang, Y., Wang,
+  Wang, Y., Wang, Y., Wang, Z., Wang, Z., Wang, Z., Wang,             Y., Wang, Y., Wang, Y., Wang, Z., Wang, Z., Wang, Z.,
+  Z., Wei, C., Wei, Q., Wu, H., Wu, W., Wu, X., Wu, Y.,               Wang, Z., Wang, Z., Wang, Z., Wei, C., Wei, M., Wei, S.,
+  Xiao, C., Xie, J., Xie, X., Xiong, W., Xu, B., Xu, J., Xu,          Wen, Z., Wu, F., Wu, H., Wu, R., Wu, W., Wu, X., Wu,
+  L. H., Xu, L., Xu, S., Xu, W., Xu, X., Xu, Y., Xu, Z., Xu,          Y., Wu, Y., Wu, Y., Wu, Z., Xian, X., Xiang, C., Xiang,
+  J., Xu, J., Yan, J., Yan, Y., Yang, H., Yang, X., Yang, Y.,         Y., Xiao, B., Xiao, C., Xiao, X., Xie, J., Xie, X., Xie, Y.,
+                                   Sandman: A Sandbox Service for Production Agentic RL
+
+  Xie, Z., Xing, B., Xiong, Y., Xu, B., Xu, B., Xu, J., Xu,         M. I., and Stoica, I. Ray: A Distributed Framework for
+  J., Xu, J., Xu, J., Xu, L. H., Xu, Q., Xu, S., Xu, S., Xu,        Emerging AI Applications. arXiv:1712.05889, 2017.
+  T., Xu, T., Xu, W., Xu, X., Xu, Y., Xu, Y., Xu, Y., Xu, Z.,
+                                                                  OpenSandbox authors. OpenSandbox: a general-purpose
+  Xue, H., Yan, J., Yan, Y., Yang, F., Yang, G., Yang, H.,
+                                                                    sandbox platform for AI applications. https://gith
+  Yang, J., Yang, R., Yang, W., Yang, X., Yang, X., Yang,
+                                                                    ub.com/opensandbox-group/OpenSandbox,
+  Y., Yang, Y., Yang, Y., Yang, Y., Yang, Z., Yang, Z., Yang,
+                                                                    release 1.2.0, accessed 2026-10-29, 2026.
+  Z., Yang, Z., Yao, H., Ye, D., Ye, H., Ye, W., Ye, Z., Yin,
+  B., Yin, H., Yin, X., Yu, C., Yu, H., Yu, L., Yu, S., Yu, S.,   Pan, J., Wang, X., Neubig, G., Jaitly, N., Ji, H., Suhr, A.,
+  Yu, T., Yuan, E., Yuan, M., Yue, T., Yue, W., Yue, Y., Zha,       and Zhang, Y. Training Software Engineering Agents and
+  D., Zhan, H., Zhang, B. H., Zhang, D., Zhang, F., Zhang,          Verifiers with SWE-Gym. arXiv:2412.21139, 2024.
+  H., Zhang, H., Zhang, H., Zhang, J., Zhang, J., Zhang,
+  J., Zhang, K., Zhang, M., Zhang, P., Zhang, Q., Zhang,          Quirk, K. J., Lennie, M., Ardestani, E. K., Ahuja, S. S.,
+  R., Zhang, R., Zhang, S., Zhang, S., Zhang, X., Zhang,            Bergeron, M. R., Grier, A., Wang, Z., Ozdal, M., Zhang,
+  X., Zhang, Y., Zhang, Y., Zhang, Y., Zhang, Y., Zhang,           X., Triguna, A., Zhang, Y., Oldham, M., and Tang, C.
+  Y., Zhang, Y., Zhang, Y., Zhang, Y., Zhang, Y., Zhang,            Sparing strategies to minimize reliability impact on large
+  Y., Zhang, Z., Zhang, Z., Zhao, B., Zhao, C., Zhao, F.,           training jobs. In Proceedings of Machine Learning and
+  Zhao, J., Zhao, J., Zhao, S., Zhao, W., Zhao, X., Zhao,          Systems (MLSys), volume 8, pp. 860–873, 2026. URL
+  X., Zhao, Y., Zhao, Z., Zheng, H., Zheng, H., Zheng, R.,          https://proceedings.mlsys.org/paper_
+  Zheng, S., Zheng, T., Zhong, H., Zhong, L., Zhong, L.,            files/paper/2026/file/437bc4ccafd3fc
+  Zhou, M., Zhou, Q., Zhou, R., Zhou, R., Zhou, X., Zhou,           6d4289bd10940be42b-Paper-Conference.
+  Y., Zhou, Z., Zhu, J., Zhu, L., Zhu, X., Zhu, Y., Zhu, Y.,        pdf.
+  Zhu, Z., Zhuang, C., Zhuang, W., and Zu, X. Kimi K3:            Ren, Y., Wang, X., Liu, X., Lv, B., Zhang, H., Zhang, S.,
+  Open Frontier Intelligence. arXiv:2607.24653, 2026.               Lai, H., Wang, S., Chen, L., Li, D., and Tang, J. TideRL:
+                                                                    Boosting Agentic RL Goodput with Readiness-Aware
+Konishi, F., Tsubouchi, Y., and Tsuruta, H. SAKURAONE:
+                                                                    Scheduling. arXiv:2608.10402, 2026.
+  An open Ethernet-based AI HPC system and its observed
+  workload dynamics in a single-tenant LLM development            Segato, G. Quantifying infrastructure noise in agentic cod-
+  environment. In Proceedings of Machine Learning and               ing evals. Anthropic Engineering, https://www.an
+  Systems (MLSys), volume 8, pp. 1218–1232, 2026. URL               thropic.com/engineering/infrastructu
+  https://proceedings.mlsys.org/paper_                              re-noise, 2026-02-05, 2026.
+  files/paper/2026/file/40b8fb4f900044
+                                                                  Shao, Z., Wang, P., Zhu, Q., Xu, R., Song, J., Bi, X., Zhang,
+  05e14b1ede6ab42373-Paper-Conference.
+                                                                    H., Zhang, M., Li, Y. K., Wu, Y., and Guo, D. DeepSeek-
+  pdf.
+                                                                    Math: Pushing the limits of mathematical reasoning in
+Kubernetes SIG Apps. agent-sandbox: Kubernetes SIG                  open language models. arXiv preprint arXiv:2402.03300,
+  apps project for isolated, stateful, singleton workloads.         2024.
+  https://github.com/kubernetes-sigs/ag                           Tencent Cloud. CubeSandbox: microVM sandboxes for
+  ent-sandbox, release 1.0.8; issues #836 and #1335,                AI agents. https://github.com/TencentClou
+  accessed 2026-10-29, 2026.                                        d/CubeSandbox, release 0.7.3, accessed 2026-10-29,
+Liu, G., Patni, A., Lin, C., Zeng, Z., Wittmayer, J., Wu, J.,       2026.
+  Nihalani, A., Huang, B., Liu, Y., Na, R., Ko, A., Zhipa,        The gVisor Authors. gVisor application compatibility. ht
+  A., Cheng, C., Sun, M., Rajakumar, V., Joseph, R. G., and         tps://gvisor.dev/docs/user_guide/com
+  Govindarajen, P. GUARD: Scalable straggler detection              patibility/, revision d3ae922, accessed 2026-10-26,
+  and node health management for large-scale training. In           2025.
+  Proceedings of Machine Learning and Systems (MLSys),
+  volume 8, pp. 1595–1607, 2026. URL https://pr                   The gVisor Authors. gVisor: The container security plat-
+  oceedings.mlsys.org/paper_files/pape                              form. https://gvisor.dev, accessed 2026-10-23,
+  r/2026/file/339caf45a6fa281cae8adc64                              2026.
+  65343464-Paper-Conference.pdf.                                  The Kata Containers Authors. Kata Containers architecture.
+Modal Labs. Modal sandboxes. https://modal.com/                     https://github.com/kata-containers/
+ docs/guide/sandbox, accessed 2026-10-23, 2026.                     kata-containers/blob/main/docs/desig
+                                                                    n/architecture/README.md, revision 5c02698;
+Moritz, P., Nishihara, R., Wang, S., Tumanov, A., Liaw,             platform support in README.md revision e06e13b; ac-
+ R., Liang, E., Elibol, M., Yang, Z., Paul, W., Jordan,             cessed 2026-10-26, 2026.
+                                   Sandman: A Sandbox Service for Production Agentic RL
+
+The Kubernetes Authors. API priority and fairness. https:         AI U SAGE D ISCLOSURE
+  //kubernetes.io/docs/concepts/cluste
+  r-administration/flow-control/, accessed                        The authors led the research design, experiment planning
+  2026-10-29, 2026a.                                              and interpretation of results, and determined the paper’s
+                                                                  organization and conclusions. They made the design and
+The Kubernetes Authors. Service: environment variables.           operational decisions and reviewed the code, analyses and
+  https://kubernetes.io/docs/concepts/                            manuscript. Claude Code (Anthropic, using Claude models)
+  services- networking/service/, accessed                         and Codex (OpenAI) assisted with the activities described
+  2026-10-27, 2026b.                                              below.
+                                                                  Design and analysis. The authors set the experimental
+The Kubernetes Authors. Kubelet configuration (v1beta1).          objectives and approved the protocols and analysis meth-
+  https://kubernetes.io/docs/reference                            ods. AI tools helped critique candidate plans, including the
+  /config-api/kubelet-config.v1beta1/,                            cancellation-window tests using a stand-in Kubernetes API
+  accessed 2026-10-27, 2026c.                                     and the analysis of recorded image-preparation measure-
+                                                                  ments. The authors evaluated these suggestions and decided
+Wang, X., Rosenberg, S., Michelini, J., Smith, C., Tran, H.,      which to adopt.
+ Nyst, E., Malhotra, R., Zhou, X., Chen, V., Brennan, R.,
+ and Neubig, G. The OpenHands software agent SDK:                 Literature search. AI tools searched for and summarized
+ A composable and extensible foundation for production            related work. Every cited work was checked to exist, and
+ agents. In Proceedings of Machine Learning and Systems           the authors checked that each is represented correctly.
+ (MLSys), volume 8, pp. 1843–1855, 2026. URL https:               Implementation and experiments. AI assistance included
+ //proceedings.mlsys.org/paper_files/                             drafting and revising code for the sandbox daemon, provider,
+ paper/2026/file/8ae9cf363ea625161f88                             warm pool, trainer integration, and measurement, testing,
+ 5b798c1f1f78-Paper-Conference.pdf.                               analysis and figure scripts. The authors specified the re-
+                                                                  quirements and initial code structure, reviewed the code and
+Wongpanich, A., Oguntebi, T., Paredes, J. B., Wang, Y. E.,
+                                                                  evaluated it through tests and experiments. AI agents also
+ Phothilimthana, P. M., Mitra, R., Zhou, Z., Kumar, N.,
+                                                                  assisted with launching and monitoring jobs and collecting
+ and Reddi, V. J. Machine learning fleet efficiency: Im-
+                                                                  cluster measurements under the authors’ oversight. The
+ proving TPU systems at scale with ML productivity good-
+                                                                  authors approved operational changes.
+ put. In Proceedings of Machine Learning and Systems
+ (MLSys), volume 8, pp. 1291–1303, 2026. URL https:               Data. Production measurements and benchmark results
+ //proceedings.mlsys.org/paper_files/                             came from recorded system executions. The evaluated agent
+ paper/2026/file/fbe2b2f74a2ece8070d8                             models generated trajectories as part of the experiments.
+ fb073717bda6-Paper-Conference.pdf.                               Cancellation tests used simulated responses from a stand-in
+                                                                  Kubernetes API, and reuse tests used deliberately planted
+Yang, J., Lieret, K., Jimenez, C. E., Wettig, A., Khandpur,       residue. These test inputs are described in the corresponding
+  K., Zhang, Y., Hui, B., Press, O., Schmidt, L., and Yang,       experiments.
+  D. SWE-smith: Scaling Data for Software Engineering
+                                                                  Manuscript preparation. The authors directed, reviewed
+  Agents. arXiv:2504.21798, 2025.
+                                                                  and edited the paper, with AI assistance in drafting and
+Yu, B., Cao, Y., Zhang, Y., Lin, L., Xu, J., Zhong, Z., Xu,       revising text across the main paper and appendix, preparing
+  Q., Wang, G., Cao, J., Cheung, S.-C., He, P., and Briand,       tables and figures, and assembling submission files. They
+  L. SWE-ABS: Adversarial benchmark strengthening                 verified the claims against source records; every reported
+  exposes inflated success rates on test-based benchmark.         number is traceable to a source file in their evidence ledger.
+  arXiv:2603.00520, 2026.                                         The authors take full responsibility for the correctness, orig-
+                                                                  inality and integrity of the submission.
+Yu, Q., Zhang, Z., Zhu, R., Yuan, Y., Zuo, X., Yue, Y., Dai,
+  W., Fan, T., Liu, G., Liu, L., Liu, X., Lin, H., Lin, Z., Ma,
+  B., Sheng, G., Tong, Y., Zhang, C., Zhang, M., Zhang,
+  W., Zhu, H., Zhu, J., Chen, J., Chen, J., Wang, C., Yu, H.,
+  Song, Y., Wei, X., Zhou, H., Liu, J., Ma, W.-Y., Zhang,
+  Y.-Q., Yan, L., Qiao, M., Wu, Y., and Wang, M. DAPO:
+  An Open-Source LLM Reinforcement Learning System
+  at Scale. arXiv:2503.14476, 2025.
+                                    Sandman: A Sandbox Service for Production Agentic RL
+
+                                                        Appendix
+This supplement gives the configurations, methods and qual-        mands; whole-file reads complete files; cleanup kills the
+ifications needed to interpret the main paper’s measurements.      original process group and drains output while capping re-
+It distinguishes production observations, controlled compar-       tained bytes; strict-frame validates exit-status frames; state-
+isons, trace replays and defect reproductions. Section K lists     check adds baseline-check routes. The whole-file build with
+the recorded operational cases; Section L reports a separate       added state-check routes still used the old exit-status parser.
+functional validation of the deployed version. The symbol §        Harness builds were initial, checked-read, later checked-
+refers to the main paper.                                          read and guarded-editor. Checked reads verify length and
+                                                                   SHA-256; the guarded editor refuses files it cannot pre-
+A     W ORKLOADS , IMPLEMENTATIONS AND                             serve. The available records do not provide a complete
+                                                                   per-workload source-revision and image-digest manifest.
+      ENDPOINTS
+                                                                   The earlier validation checked grading mechanisms on 21
+Production campaigns comprise our training campaigns A–            Verified tasks in one 20-step run. Its pool created 891 pods:
+D and other users’ jobs on Sandman. We analysed run                167 on demand and 724 warm. Of these, 441 were acquired
+logs, trajectory records, API audit logs and cluster metrics.      and 450 never used. The 789 acquisition events comprised
+Dedicated experiments shared this cluster with other work-         441 first uses and 348 recycled uses; 784 completed and
+loads; the same team operates the cluster. A/B arms ran            five were unfinished at the stop. Shadow-grading pods were
+concurrently unless stated otherwise. Replays held recorded        counted separately. This validation is distinct from the
+trajectory timelines fixed while running the real pool code        current-version check.
+in virtual time. Reproductions test specific failure paths,
+not their production frequency. Attempts include retries;          The frozen deployment fixed its implementation and con-
+trajectories, pods, gradings, labels and learner steps have        figuration before launch, including keeping newly found
+separate denominators.                                             bugs unfixed within that study. It checked pools of 230
+                                                                   and 280 SWE-Gym tasks and 115 Verified tasks, then ran
+The RL runs used Qwen3.5-35B-A3B and GRPO, with                    three 40-step SWE-Gym training jobs, each with 16 GPUs
+groups of eight samples per task, usually four groups per          and 48 trajectories in flight. The Verified pool was used
+learner step. Tasks came from SWE-bench Verified (Chowd-           only for task checks. Table A3 gives the recorded revisions
+hury et al., 2024) and SWE-Gym (Pan et al., 2024), with            for this study; they do not identify the later pre-registered
+one image per task. Unless stated otherwise, sandbox re-           comparison or current deployment.
+quests and limits were both 2 vCPU and 8 GiB (16 GiB for
+a few heavy repositories). Tests had a 1,800 s limit; cam-         Endpoints and uncertainty. Delivery tests count a sandbox
+paign creates had a 300 s budget including image pulls. The        as usable when its first command succeeds. Create time
+post-prompt token budget was 16,384, or 32,768 in two              runs from the provider’s API request to a healthy response;
+SWE-Gym runs. Inference ran outside the sandboxes. Our             create-to-Ready uses Kubernetes timestamps at one-second
+trainer keeps a rollout sandbox until grading completes; the       resolution. Acquisition includes the pacing queue. A–C
+campaigns’ trainer released it before grading.                     availability is estimated from logged sandbox-path failures,
+                                                                   as defined in Section B; it is not a count of confirmed suc-
+                                                                   cessful acquisitions. Pod lifetime is creation to deletion,
+Table A1. Sandman’s interfaces. The pool is optional; prewarming   including idle time. Reserved vCPU-hours multiply pod
+is disabled in our SWE default.                                    lifetime by the CPU request; they do not measure CPU exe-
+Component           Calls                                          cution. Unless specified otherwise, intervals are two-sided
+Pool (one Ray     acquire(image, base commit, spec) →              95% t-intervals over run pairs (three for the A/Bs, six for the
+actor per job)    sandbox id, address; release(id);                pre-registered comparison). Single-proportion intervals use
+                  prewarm(images); drain()                         Wilson’s method; trajectories are not treated as independent
+Provider          create(spec) → handle; destroy;
+(library)         health
+                                                                   A/B replicates.
+execd             execute command, read file,
+(HTTP, one        write file, their byte forms, env, reset,        B    P RODUCTION SCOPE AND AVAILABILITY
+per pod)          state, health
+                                                                   A–C use 1−F/N for per-attempt availability: N counts first
+Code builds. Table A2 maps the recorded source builds to           attempts, coordinator retries and backend retries; F counts
+workloads; Table A4 summarizes their mechanisms. The               logged sandbox-path failures. The trajectory-level estimate
+daemon build names denote specific changes: initial reads          is 1−L/R, where R counts first requests and coordinator re-
+at most 2,000 lines; syntax-check validates wrapped com-           tries, and L counts second backend attempts that also failed
+                                     Sandman: A Sandbox Service for Production Agentic RL
+
+
+
+
+Table A2. Code builds used by each workload. Build names identify the implementations in the records. The provider and pool belong to
+Sandman; the trainer and harness belong to the RL training stack.
+Workload                 Provider, pool and trainer                                 Daemon and execution path
+Campaigns A–D            Runtime-image provider before cancellation                 Whole-file build from a carrier image, with the old
+                         shielding; no pool. C–D patched in the outbound            parser. The campaigns’ trainer released rollout pods
+                         guard and disabled Service variables; A–B did              before grading.
+                         neither.
+Scale-up and             Initial provider-side cancellation fix plus run-specific   Strict-frame build.
+placement                resource names, optional affinity and spread;
+                         driver-side pacing.
+Warm-pool and reuse      Campaign-C provider with the provider half of the          Whole-file build in both; reuse added state-check
+A/Bs                     cancellation fix and resource-matched warm handoff.        routes. Both retained the old parser and the
+                         Reuse added recycling, warm-budget accounting,             campaigns’ trainer.
+                         pacing and state checks.
+Frozen deployment        Frozen pool, reuse guard and task check; soft spread.      Token-supporting build in rollout and grading pods;
+and pre-registered       Full cancellation fix on pooled grading pods, provider     token enabled only on pooled grading pods. Test
+comparison               half elsewhere.                                            re-execution kept the whole-file build. Agent calls
+                                                                                    used a local pod-address forwarder.
+Earlier validation       Grading-path build with the mechanisms marked VR           Token-supporting rollout/grading daemon; whole-file
+                         in Table A4; rollout provider from the pre-registered      build for test re-execution. The pre-registered trainer
+                         study.                                                     had one actor change and the same forwarder.
+System comparison        Earlier comparisons used a driver subclass with a          Earlier token-supporting build, later adding
+and current validation   readiness watch, refusal retries and one shared            keep-alive, byte routes and TCP NODELAY; final
+                         API/daemon thread pool. Final comparisons and              runs used the deployed daemon. Section L checks the
+                         current validation used the deployed provider with         deployed provider, daemon and grader in training.
+                         split pools.
+Cancellation tests       Four implementations: before the fix, cancellation fix,    Stand-in API and real-cluster checks are
+                         error-path fix and an alternative implementation.          distinguished in Section F.
+Execution                Real agent tools on a development host. Harness            Daemon builds: initial, syntax-check, whole-file,
+reproductions            builds: initial, checked-read, later checked-read and      cleanup, strict-frame and state-check.
+                         guarded-editor.
+
+
+
+
+Table A3. Recorded revisions for the frozen deployment. Rollout pods retained a separate historical provider; the trainer also used the
+recorded task-adapter and timeout overlays. These revisions alone are not a full deployment manifest.
+Component                    Recorded revision                                                            Scope
+Provider and pool            57e56468e678301e169ab298aabffc79b49e6f0b                                     Grading pool and task checks
+execd                        97baf17d74bc7cce94b2700744adc78903f98621                                     Study-created pods
+Trainer                      213288ee5718cbe7c6519dc830847fddbcad4ce8, plus                               SWE-Gym runs and task checks
+                             overlays
+                                       Sandman: A Sandbox Service for Production Agentic RL
+
+
+
+
+Table A4. Mechanisms used by each workload. A–B, C–D: production campaigns; WP, RU: the warm-pool and reuse A/Bs; PR: pre-
+registered package arm; VR: earlier validation run; Now: current production defaults of our code and SWE job templates. The short
+training validation has separate checks in Section L. ✓ ran; – did not; o option, off by default; g grading pods only; p in part (Table A2).
+                           Mechanism                                                     A–B C–D WP RU PR VR Now
+                           Agent calls by pod address, not a Service           –                  –      –     –        p   p   ✓
+                           Service environment variables off                   –                  ✓      ✓     ✓        ✓   ✓   ✓
+                           Soft topology spread over nodes                     –                  –      –     –        ✓   ✓   ✓
+                           Paced creates                                       –                  –      –     g        g   g   ✓
+                           Outbound guard on every sandbox                     –                  ✓      ✓     ✓        ✓   ✓   ✓
+                           execd token and inbound guard                       –                  –      –     –        p   g   ✓
+                           Create retries, readiness watch, split thread pools –                  –      –     –        –   –   ✓
+                           execd keep-alive and byte routes                    –                  –      –     –        –   –   ✓
+                           Warm pool                                           –                  –      g     g        g   g   o
+                           State-checked reuse                                 –                  –      –     g        g   g   o
+                           In-pod configuration probe                          –                  –      –     –        –   g   ✓
+                           Reference/empty-patch check of the task set         –                  –      –     ✓        ✓   ✓   ✓
+                           Create keeps an owner on cancel                     –†                 –†     p     p        p   p   ✓
+                           Strict exit-status parsing                          –                  –      –     –        p   p   ✓
+                           Test-configuration files left out of patches        –                  –      –     –        –   –   ✓
+                           Recognized infrastructure failures resampled        ✓                  ✓      ✓     ✓        ✓   ✓   ✓
+                                        †
+                                            Campaigns cancelled creates only at test re-run deadlines (not measured).
+
+
+
+
+Table A5. Production cohorts and availability. A–C report estimated failure complements per attempt and then per request with one
+backend retry (Table A6); neither is derived from the pod-count columns. D counts starts obtaining a pod, rather than a working sandbox.
+Spans are campaign windows; counting cutoffs differ as described below. A–C ran 50 learner steps, D 300. A trajectory can use two
+grading pods.
+                  Tasks     Runs × GPUs           Span (h)       Rollout pods         Grading pods           Attempts               Availability
+             A        24           32 × 16             30.1             79,861              113,407           81,102          99.73% / 99.98%
+             B        24           16 × 16             10.6             40,136               59,164           42,409          96.98% / 99.65%
+             C        88           35 × 64             57.3            396,810              568,930          453,155        91.16% / ≥96.69%
+             D        88           39 × 16             82.7            720,332            1,147,595        1,036,028           69.5% got a pod
+                                    Sandman: A Sandbox Service for Production Agentic RL
+
+(Table A6). The attempt and request denominators come               and 1.9% of requested memory. These are utilization sam-
+from result JSONs cut at the last learner step; failure tallies     ples, not measurements of every campaign pod. At list
+cover whole logs. For C, whole-log starts number 454,562            prices of $160.645/h for eight B200 GPUs and $4.752/h
+versus 453,155 in the step-cutoff JSONs, a difference of            for 96 vCPU and 192 GiB, summed campaign trajectory
+about 0.31%. These failure complements therefore do not             time gives 3.30–3.75 sandbox-hours per GPU-hour. CPU
+give matched successful-acquisition counts or unique pod            and memory allocation estimates are 1.6–1.8% and 3.3–
+counts. C had 448 coordinator retries, which could recover          3.7% of GPU cost; allowing 2–7% extra for test re-runs
+some second-backend failures; its ≥96.69% marks this con-           and evaluation gives the paper’s 1.7–4.0% range. These are
+servative request-level estimate, not a statistical confidence      allocation estimates under the campaign trainer’s sandbox
+bound.                                                              lifetime, not billed marginal cluster cost. The inputs come
+                                                                    from the AWS EC2 Price List for ap-south-1, offer version
+Table A6. Counts behind the A–C availability estimates. N : at-     20261008184850, effective 2026-10-01: On-Demand
+tempts; F : sandbox-path failures; R: requests; L: second-backend   Linux, shared tenancy, no preinstalled software, capacity
+failures. Denominators use step-cutoff JSONs; failures use whole    status Used. The recorded rates were $160.64525/h for p6-
+logs.                                                               b200.48xlarge (SKU QUSTXWNCN8VJ5E2X) and $4.752/h
+     Campaign            N         F          R          L          for c5d.24xlarge (SKU MSSXBMQZ8JAEGDFC); the GPU
+     A              81,102       218     80,903         18          rate is shown rounded above.
+     B              42,409     1,282     41,275        144
+     C             453,155    40,039    427,239     14,122          C    P RODUCTION SCALE - UP, PLACEMENT
+                                                                         AND ROUTING
+Campaign C’s 40,039 sandbox-path failure warn-
+ings included 39,834 HTTP-500 pod-create failures                   The production scale-up covered 30 measured cells, includ-
+(39,834/40,039 ≈ 99.488%, rounded to 99.5%), 203                    ing rate checks, from 99 to 12,000 requested sandboxes
+Ready timeouts, one evicted pod and one unreachable                 on 260 CPU nodes. It used the provider-side cancellation
+execd. The warnings retained only the first error line.             fix, a strict-frame daemon and driver pacing, with a cached
+Sampled full tracebacks identified failed calls to unreach-         43 MB image, 0.1 vCPU and 128 MiB per pod, and no net-
+able Kyverno and Kueue mutating admission webhooks.                 work guards. Creates were paced at 20–25/s outside the
+The HTTP-500 count is exact; its webhook attribution                5–200/s rate sweep; deletes at twice the create rate. The pro-
+comes from those sampled tracebacks, not an individual              duction deployment reached 11,858 concurrent sandboxes.
+traceback match for every failure.                                  At 12,000 requests, 11,826 acquisitions completed within
+                                                                    budget, 91 failed at the provider’s Ready deadline and 83
+Campaign A had 27 held-out tasks; D removed sphinx-8475             exhausted the 600 s acquisition budget. Over the cell, 48
+at launch and reached 27 concurrent runs (432 GPUs). The            timed-out creates later became healthy and were retained
+D extension comprised 48 planned training configurations,           warm. The late-arrival total and concurrent peak have differ-
+attempted twice with individual relaunches; its incident            ent observation times. Every step ended with zero leftovers.
+counts refer to distinct job executions (Section K). A–C’s re-      Across the scale-up and additional rate checks, none of the
+ported rollout counts are nonmissing pod-creation timings in        38,377 creates encountered an admission error. Shared sub-
+trajectory records that started by the last learner step and had    net headroom set the stopping point: about 33.6k addresses
+ended (by end true and t end present). This metric does             were free before the scale-up and 26.5k after teardown, with
+not count unique pod UIDs or all successful session starts.         zero scale-up pods remaining. Warm prefixes stayed at-
+Removing the step cutoff adds 0.010–0.013% to the same              tached to nodes; the latter reading is not a count at peak
+creation metric; it does not explain the difference from the        concurrency.
+failure complements. Without a start-to-pod reconciliation,
+the remaining difference is unclassified. The 122 campaign          All scale-up steps above 99 fell within a 2.2-hour period with
+runs used about 21,407 B200-hours. Other users ran at least         19–25% initial pod-address failures. Ready latency had 5–
+299 sandbox jobs, from about ten owners, with up to 896             7 s medians and a maximum step p99 of 102 s. Concurrency
+GPUs per job. In D, 12 of 39 runs encountered admission             and cluster state therefore cannot be separated. A later
+incidents; retries inflated the attempt count. The other 27         follow-up stopped its second 5,000-pod step under the co-
+acquired 495,566 of 497,170 requested pods (99.7%). Thus            tenant guard. Later spread runs had fewer address failures,
+the aggregate includes our operational failures.                    but ran 1.5–3.5 hours after the unspread runs.
+
+Campaign A averaged 1.8 creates/s but reached 132 in                The controlled placement check ran one sequential pair of
+one second; 79.8% of within-run image re-requests arrived           1,000-pod cells on 375 nodes, both at 10 creates/s: spread
+within ten seconds. A 198-pod, 14-day resource sample,              first, 180 s idle, then default placement. Spread used all
+weighted by pod-minutes, used 10.5% of requested CPU                375 nodes (at most three pods/node), versus 72 nodes (at
+                                   Sandman: A Sandbox Service for Production Agentic RL
+
+most 65); zero versus 254 pods first failed address assign-      Earlier Sandman configurations also failed: one process at
+ment. All became Ready; Ready p99 was 8 versus 57 s.             100/s delivered 9,998/10,000; 16 at 12.5/s without retries de-
+Spread pulled the image on 263 nodes while default place-        livered 4,087/10,000; a 15-of-16-process launch delivered
+ment was fully cached. We stopped after two of twelve            3,225/9,375; and 16 at 6.25/s with eight attempts deliv-
+pre-registered cells under the co-tenant failure rule. This is   ered 8,339/10,000. Refusals were server, webhook or throt-
+one non-randomized pair, not a pacing comparison. In the         tling errors before storage; all created Sandman pods were
+separate 99-pod routing cells, warm Service access first suc-    deleted. These four configurations enabled both guards; the
+ceeded at 2.28 s versus 0.05 s by pod address; every warm        first two also used the training namespace’s three admission
+Service access needed a retry, while DNS itself took 4–9 ms.     mutations. Earlier drivers used one shared API/daemon
+                                                                 thread pool. Splitting it removed queued health work, but
+D    C OMPARISON WITH OTHER SANDBOX                              concurrent retry, pacing and code changes prevent assigning
+                                                                 the final delivery improvement to that change alone. Ear-
+     MANAGERS
+                                                                 lier neighboring probes shared Sandman’s service account
+Environment. We tested agent-sandbox 1.0.8, OpenSand-            and API fairness flow; later probes used their own. Those
+box 1.2.0 and Cube 0.7.3. The pod-based systems ran se-          before/after measurements do not isolate effects on other
+quentially on the same 40 m8id.24xlarge nodes (96 vCPU,          tenants.
+384 GiB, maximum 300 pods/node), with about 11,600               Two 10,000-request bursts 15 s apart delivered all 20,000
+available pod slots. Cube used 42 separate nodes of the          with Sandman in 951 s under a 1,500 s readiness budget. The
+same type, including its control plane, with nested virtual-     one-process, driver-named-claim agent-sandbox run stalled
+ization; only two bare-metal nodes were available, so we did     at 2,351 after 65 minutes and left 17,649 claims. We did not
+not calibrate its overhead. Cube used 0.25 vCPU, uncapped,       isolate the cause or repeat it with paced or SDK-generated
+and 1 GiB. Its template’s guest readiness probe was disabled     claims; it does not implicate default rollback.
+after it reported FAILED; a readiness race remained. It
+retained its built-in private-address filter.                    Serial creation. One client repeatedly created a sandbox,
+                                                                 ran one command and deleted it for 300 s. Creation latency
+All cached-burst sandboxes used 0.25 vCPU and 1 GiB. The         was recorded separately from the following first command.
+burst used python:3.12-slim for Sandman and OpenSandbox,         At 1 vCPU/2 GiB, median creation latency was 1.45 s for
+and agent-sandbox’s python-runtime-sandbox:1.0.8 with its        agent-sandbox, 2.18 s for Sandman without guards (3.71 s
+non-root, default-seccomp configuration and one-second           with both) and 2.46 s for OpenSandbox. Cube took 0.08 s
+readiness probe. Unless marked, network guards were dis-         with its 0.25-vCPU, 1-GiB template. First-command times
+abled: Sandman still required its token, agent-sandbox used      were 16, 2.8, 206 and 151 ms for agent-sandbox, Sandman,
+unmanaged network policy, and OpenSandbox had no egress          OpenSandbox and Cube, respectively. Cube needed a retry
+sidecar. A common Python SDK driver started the client pro-      for 123 of 603 first commands; retries every 0.1 s succeeded
+cesses at one clock, ran true, held each sandbox for 60 s,       within 0.33 s of creation. Thus these creation medians and
+then deleted it. Half-delivery is the 5,000th first-command      the burst tests’ first-command delivery times use different
+success; full-delivery time is reported only when all re-        endpoints. Sandman’s readiness probe first ran 1 s after
+quested sandboxes succeeded. Leftovers were counted at           container startup, then every 2 s.
+client exit, before our cleanup. These are delivery measure-
+ments, not training-throughput measurements.                     The SWE bursts used 16 processes, 2 vCPU/8 GiB pods,
+                                                                 first true plus 30 subsequent no-ops and a 60 s hold. The
+Tuning and failures. The final Sandman default used              systems used three different Verified task images, 1,283,
+12 API threads per process, readiness watches, separate          1,268 and 1,252 MB compressed, whose layers overlapped
+API/daemon thread pools and soft spread. Its 30 allowed re-      neither earlier benchmark pulls nor one another. Guards
+fusal retries were unused. The tuned agent-sandbox budget        were disabled. Sandman paced creates at 10/s per process;
+of about 53 creates/s matched an earlier achieved Sandman        agent-sandbox used retries without pacing. agent-sandbox
+rate, not the final default’s 320/s configured budget. Its       retained its restricted security configuration and copied its
+44% full-delivery difference therefore compares complete         own staging v1.0.8 portable daemon through an init con-
+configurations, not one mechanism. Most configurations           tainer; preparing the task and init-container images encoun-
+ran once, and we spent more effort tuning Sandman; these         tered pull-QPS backoffs. These calls did not execute an
+are not proven optimal settings. The repeated full-delivery      agent trajectory or a test suite.
+ranges overlap. Two one-process agent-sandbox repeats
+used driver-named claims and two SDK-generated names.            Cancellation tests requested 300 creates per client and can-
+OpenSandbox’s paced run included two lifecycle-manager           celled uniformly within ten seconds. Sandman left zero
+restarts.                                                        pods (254 cancellations in the default run; 221 unpaced);
+                                                                 agent-sandbox’s default SDK naming and rollback left zero
+                                        Sandman: A Sandbox Service for Production Agentic RL
+
+
+
+
+Table A7. Capacity observations and configuration scopes. Settings govern separate budgets; a pool cap is not a job-wide sandbox limit.
+The placement result is one sequential pair on the shared cluster.
+Constraint               Setting and scope                                      Observation or limit
+Create/API pressure      Current provider: 20 creates/s, 12 API threads and     One provider budget covers pool creates, warm builds and
+                         up to 30 refusal re-sends through the pacer. API and   replacements. Independent providers and direct fallbacks
+                         daemon calls use separate pools.                       add traffic; no budget spans jobs. Earlier 100–200/s
+                                                                                configurations failed requests (Section D).
+Node eligibility         Select the CPU-pool label rather than one instance     Pinning restricted workers to 115 full nodes despite
+                         type.                                                  capacity elsewhere. All nine affected jobs completed after
+                                                                                recreation with pool-label selection.
+Placement                Soft spread over hostnames, maximum skew 2,            At 10 creates/s, the two 1,000-pod batches placed at most
+                         ScheduleAnyway; the scheduler may override it.         3 versus 65 pods/node. Initial IP failures were 0 versus
+                                                                                254; Ready p99 was 8 versus 57 s. All became Ready.
+                                                                                Spread ran first, so changing cluster conditions remain a
+                                                                                confound.
+Pod addresses            VPC CNI: /28 prefix delegation, warm-IP target 2       During the scale-up, 19–25% of pods first failed address
+                         and minimum-IP target 16 per node. These targets       assignment within a 2.2-hour window. Free addresses
+                         are not exact free-address counts.                     were about 33.6k before the scale-up and 26.5k after
+                                                                                teardown, with zero scale-up pods; warm prefixes
+                                                                                remained attached. The scale-up stopped at 12,000
+                                                                                requests to preserve headroom.
+Pool capacity            Optional cap counts idle, creating and checked-out     Direct fallback bypasses the cap and pool pacer.
+                         pool pods. Reuse A/B: 96 pods; pre-registered arm:     Prewarming is off by default; these study-specific caps do
+                         32, including 16 warm, replenished at 0.3/s. Reuse     not bound all job pods.
+                         limit: eight.
+Readiness                Campaign create budget: 300 s including image          Acquisition also includes the pacing queue. A late warm
+                         pulls. Scale checks used a 120 s Ready deadline and    arrival is not an on-time acquisition. Budgets are
+                         a 600 s acquisition budget; the two-burst              configurable per job, not a single system-wide timeout.
+                         comparison used 1,500 s.
+Routing                  Direct pod addresses; Service environment-variable     An unpaced 1,000-Service run had 241 failures; the paced
+                         injection disabled.                                    run created all 1,000. In separate 99-pod warm cells,
+                                                                                first-command access took a median 2.28 s through
+                                                                                Services and 0.05 s by pod address.
+
+
+
+
+Table A8. Cached 10,000-request bursts. Values after a slash are attempted requests when a planned driver did not start. Times are
+seconds; – means full delivery was not achieved. Repeated rows give observed ranges, not intervals.
+             System and configuration                                                 Usable           Half       All     Left
+             Sandman, current default (inbound guard): 16 processes, 20/s             10,000           116        308        0
+             each
+             Sandman, 16 processes, 10/s each; three repeats                          10,000    100–104       237–282        0
+             Sandman, both guards, 16 processes, 10/s each                            10,000        154           315        0
+             agent-sandbox, 16 processes, default                                      1,124          –             –    2,570
+             agent-sandbox, 16 processes, retries                                      6,459          –             –    2,913
+             agent-sandbox, 16 processes, retries and 3.3/s each                      10,000        224           576        0
+             agent-sandbox, same pacing/retries plus soft spread                      10,000        198           547        0
+             agent-sandbox, one process; four repeats                                 10,000    241–275       259–301        0
+             OpenSandbox, one process                                                    562          –             –    9,435
+             OpenSandbox, 13 of 16 processes started                             2,016/8,125          –             –    1,292
+             OpenSandbox, 16 processes, paced at 3.3/s each                            5,552          –             –    2,502
+             Cube, 16 processes                                                        7,740          –             –        5
+             Cube, 16 processes, retry first command for 10 s                          8,860          –             –       61
+             Cube, 63 of 64 processes started                                    8,943/9,843          –             –       19
+                                      Sandman: A Sandbox Service for Production Agentic RL
+
+                                                                    manifests; the later API was slower. Averaging per-run me-
+Table A9. One 1,024-sandbox SWE-image burst per system, with
+                                                                    dians, acquisition fell from 6.177 to 0.119 s, with 93–96%
+newly introduced image layers. All sandboxes, 30,720 subsequent
+commands and deletes succeeded. Latencies are seconds for deliv-    hits. Table A11 reports each run’s total reserved sandbox
+ery and milliseconds for subsequent calls.                          vCPU-hours, including rollout and grading pods. Let Hon,i
+                       Half     All    Call p50    Call p99
+                                                                    and Hoff,i denote those totals for pair i. The main paper’s
+                                                                    2.46
+                                                                      P is the equal-weight mean of the three paired ratios,
+      Sandman          20.3    33.0         2.0        9.0
+                                                                         i Hon,i /Hoff,i ≈ 2.4613, computed from unrounded
+                                                                    1
+      OpenSandbox      25.4    32.0       203.5      222.0          3
+      agent-sandbox    33.3    35.6        14.3       64.2          measurements. Pooling the printed hours before division
+                                                                    gives 2,024/825 ≈ 2.453, which rounds to 2.45. Thus 2.46
+                                                                    is the average paired total-cost ratio, not the ratio of all
+                                                                    pool-on hours to all pool-off hours. Both estimators include
+(210 cancellations). OpenSandbox left 191 after 215 cancel-
+                                                                    idle reservations and do not measure CPU execution. Two
+lations, with a configured four-hour lifetime rather than its
+                                                                    pairs had first steps about 400 s shorter, and wall time to
+ten-minute default. Cube’s synchronous creates continued
+                                                                    step 24 fell 9.4% (ratio 0.906, CI 0.870–0.941). Steady step
+after cancellation: all 19 cancelled creates remained, plus
+                                                                    intervals changed by −8.7 s (CI −38.4 to +21.0), which is
+one failed delete. These tests assess cancellation under these
+                                                                    inconclusive. Learner work was itself about 20 s shorter;
+client configurations, not expiry.
+                                                                    that is not a direct sandbox effect.
+
+E     I MAGE PREPARATION AND WARM
+      CAPACITY                                                      Table A11. Total reserved sandbox vCPU-hours per training run
+The image-preparation analysis used SWE-Gym re-grading              in the warm-pool A/B, including rollout and grading pods. Each
+                                                                    row is one concurrent pair. Hours are rounded as recorded in the
+records for 59 images from a 230-task set, on 184 nodes.
+                                                                    study summary.
+These records measure provider create time, excluding the
+first command. “Pulled” means the image reference was                                 Pair    Pool off   Pool on
+absent, as inferred from Kubernetes events; layers could                              1           281        681
+still be cached. The 1.3–8.4 GB sizes are whole compressed                            2           249        652
+                                                                                      3           295        691
+images, not transferred bytes. The 422 pulled records had
+median provider create time 17.4 s, versus 4.11 s for 230                             Sum         825      2,024
+present records. Blocking by image, node or half-hour
+preserved a positive difference (Table A10). Events have
+one-second resolution. Another 359 pods lacked grading              Checked-reuse A/B. Three pairs ran 40 steps on 86 checked
+records and had longer pulls, so the observed cold tail is          tasks (33,656 trajectories), comparing a single-use warm
+optimistic; download and unpacking cannot be separated.             pool with at most eight reuses. Both used a 96-pod budget,
+                                                                    at least two pods/key and a 300 s idle timeout. The paired
+                                                                    creates-per-grading ratio was 0.710 (CI 0.640–0.780); step
+Table A10. Differences between pulled and present median
+provider create times within blocks containing both cache states.   intervals changed by +3.0 s (CI −15.5 to +21.6). Shadows
+Cache state was observed, not randomized. Differences are sec-      agreed on 3,642/3,646 reused gradings and 2,103/2,103
+onds.                                                               fresh pairs. Three disagreements came from a pod with an
+  Block              Count Median difference           Range        unknown pytest fault and one from a flaky test. No task was
+    Same image          39                  18.2    6.0–140.6
+                                                                    known to be reuse-sensitive, so this A/B does not establish
+    Same node          101                  14.1     4.7–81.3       that checking was necessary for these tasks. Both A/Bs used
+    Same half-hour       6                  12.4    10.1–16.7       the old status parser: it cannot change measured acquisition
+                                                                    latency or create counts, but may affect agent behavior.
+Warm-pool A/B. Three concurrent pairs used campaign C’s             Replay limits. Replaying each trace with three seeds, a
+recipe on 16 GPUs with 128 trajectories in flight; only             300 s idle timeout retained 94.5–97.7% hits at 48–50% of
+grading provisioning changed. They ran 25 steps on 88               the 2,100 s replay’s idle hours. Replayed baseline hits ex-
+tasks (14,513 trajectories). The pool kept two pods per             ceeded measured hits by 1.8–3.5 points. Across eight work-
+key with a 2,100 s idle timeout. The recorded frozen pool           load traces, on-demand single-use had the fewest pod-hours.
+implementation keys interchangeable pods by requested               Reuse could reduce creates but raised pod-hours 2–60% rel-
+image reference and base commit; “image key” refers to              ative to single-use warming. These replays fix the trajectory
+the image component, not interchangeability across com-             timeline, omit pacing and use one pod specification; they
+mits. Resource requirements were checked at handoff. Pair           are capacity-policy comparisons, not estimates of learning
+one ran four days before pairs two and three with identical         speedup.
+                                    Sandman: A Sandbox Service for Production Agentic RL
+
+
+
+
+Figure A1. Creation phases, acquisition savings and prewarming costs. (a) Phase means sum to mean create-to-healthy time for SWE-Gym
+images. Cache state was observed in controlled-run records, not assigned; axes differ, and markers show p50 and p90. (b) Grading-pod
+acquisition with the pool off and on, across three controlled pairs. (c) Replayed idle warm vCPU-hours and hit rates by idle timeout;
+diamonds mark measurements, with hit rates in parentheses. Below: measured step-interval difference with 95% CI.
+
+
+F    C ANCELLATION AND EXECUTION                                     G    G RADING CONDITIONS AND TASK
+     FAILURE CHECKS                                                       CHECKS
+
+The cancellation harness ran the unmodified provider and            We graded all 500 Verified reference patches twice in each
+pool against a stand-in Kubernetes API with controlled re-          cell of a 28−4 resolution-IV design, four times in the refer-
+sponses and gates. The final suite had 25 windows, 20               ence configuration, and the empty patch twice in four cells.
+repetitions, four versions and Python 3.11/3.12: 4,000 trials,      The eight factors were CPU quota (uncapped/one CPU),
+including 1,000 on the final fix, which left no pod without         affinity (all/one core), memory limit (four times/equal to
+an owner. Every trial included a sentinel pod; none of the          request), egress (open/denied), user (root/uid 1000), shared
+1,000 final-version trials deleted it. Table A12 groups the         memory (64 MiB/1 GiB), hash seed (unset/zero), and time
+boundaries by failure mode. The stand-in does not model             zone (image UTC/one of ten pinned rules). Cells requested
+admission, scheduling, address allocation, image pulls, fi-         1 vCPU and 2 GiB, or 4 GiB for matplotlib/xarray; the sep-
+nalizers, contention or production frequency. Twenty-five           arate dataset-reference configuration used 2 vCPU/8 GiB,
+real-cluster trials (16 cancellation, nine error-path) left zero    root, open egress and no explicit seed or zone. With base
+owned pods; six error-path trials injected a client response.       factors Q, K, M, N, generators were U=KMN, S=QMN,
+A separate owner-reference check removed an orphan about            P=QKM, T=QKN. Main effects alias with interactions of
+11 s after its owner was deleted. Queued work can still create      order three or higher; two-factor effects remain grouped into
+after cancellation, and late grading pods can remain warm.          seven alias chains. Fisher tests used Holm correction over
+Retry state is lost if its event loop exits; owner garbage          eight main effects or seven chains at α = 0.05; we manually
+collection is the fallback.                                         checked every flip against logs.
+Execution reproductions used fresh django-11099 contain-            There were 481 stable tasks, 15 condition-dependent tasks
+ers on one 8-vCPU, 30-GiB development host, the real                (11 egress, four CPU quota/affinity), two consistent image-
+agent tools over loopback, and daemon source mounted                provenance failures and two flaky tasks. No campaign
+read-only as PID 1; the image was unmodified. They es-              trained a condition-dependent Verified task. The sepa-
+tablish pre/post behavior under these inputs, not robustness        rate 2,401-task SWE-Gym census found 115 condition-
+under every command or shared-cluster load. Containers              dependent tasks (4.79%, CI 4.01–5.72), excluding seven
+still share a kernel. Current network guards and tokens do          with discordant reference repeats and twenty with other
+not make this a hostile-tenant security evaluation.                 differences. Four visible CPU cases may be repeat noise;
+                                                                    excluding them gives 4.62% (CI 3.85–5.54). Twenty-two
+                                                                    modin tasks OOM-failed at 8 GiB but passed at 16 GiB.
+                                                                    Reference-patch checks do not cover every agent-patch pat-
+                                   Sandman: A Sandbox Service for Production Agentic RL
+
+
+Table A12. Grouped cancellation windows and execution reproductions. Cancellation rows cover all 25 windows; execution rows test
+concrete defects and fixes, not occurrence rates. The heredoc row includes syntax-check latency.
+Check                     Before or intermediate behavior                      Final check and remaining limit
+Cancel/timeout/drain      Stored creates could lose their owner; the           Owned late results were deleted or retained warm by
+(windows 1–15)            cancellation fix retained ownership.                 policy; cancellation does not prevent every queued
+                                                                               create.
+Stored create error       The cancellation fix handled the reset case but      Nonce read-back and owned cleanup covered all three
+(16–18)                   leaked on two 504 paths.                             paths.
+Failed/lost delete        The cancellation fix cleaned only the                Owned deletes retry; actor exit can still lose pending
+(19–24)                   applied-delete case; other paths could leak.         retries.
+Name conflict (25)        An alternative delete-after-any-error handler        Ownership checks preserved the conflicting pod in all
+                          deleted the other owner’s pod in 40/40 trials.       40 window-25 trials.
+Child processes           Old timeout/reset left up to two children.           Seven of eight scenarios cleaned fully. A child in its
+                                                                               own session survives group reset; state checking detects
+                                                                               it and restore kills it.
+File editing              A 2,000-line read cap made 408 edits discard         Complete-read stacks made 816/816 exact edits.
+                          655,315 lines; 408 other edits were refused.         Exact-match tests do not cover approximate matching,
+                                                                               which can rewrite other text.
+Bytes and line endings    Intermediate checked-read code corrupted invalid     Current guards reject unsupported inputs; supported LF,
+                          UTF-8 or mixed endings.                              CRLF and BOM content is preserved.
+Exit status               The whole-file build reported success for 200/200    Strict framing returns the status or restarts the shell,
+                          pinned failing commands; an intermediate fix still   losing shell state. Historical campaign frequency is
+                          accepted empty status.                               unknown.
+Unterminated heredoc      Old code waited 300 s and returned 124.              Syntax checking rejected observed cases in about 4 ms;
+                                                                               valid-command overhead was about 2 ms (1.12 to
+                                                                               3.30 ms).
+Output flood              An endless stream hit a 2 GiB limit and              Capped retention with continued draining reached the
+                          OOM-killed old code after 9.63 s.                    normal 20.01 s timeout after draining 5,264 MiB.
+
+
+tern: we also observed user-dependent grading outcomes                 85 pods found a 16-versus-8 GiB declaration mismatch. All
+for agent patches that installed stub packages.                        789 acquisitions in the earlier validation passed the probe.
+                                                                       Unreadable fields remain unverified. The current-version
+The official suites for django-7530 and django-10097 ac-
+                                                                       validation is a separate cohort.
+cepted empty patches. The reference/empty check rejected
+both. On campaign D’s consumed positives for these two
+tasks, 19.0–22.9% were wrong under restored or hardened                H    S TATE - CHECKED REUSE
+tests (Yu et al., 2026), depending on the suite, representing
+                                                                       The      reuse     check     covers   repository     state,
+0.31–0.37% of all D labels. A test-configuration patch scan
+                                                                       hooks/configuration, installed-package metadata and
+covered A–B and four runs each of C–D: 211,625 trajecto-
+                                                                       path files, selected system/home/temporary files, environ-
+ries and 72,496 distinct patches. Ten consumed positives
+                                                                       ment, time zone and processes. Its baseline is observed
+matched; inspection found no verdict-changing edit. The
+                                                                       state, not an image-integrity proof. Without deep mode
+other 31 C and 35 D runs were not restored from cold stor-
+                                                                       it excludes installed files below depth two and shared
+age, so this is incomplete coverage, not a production-wide
+                                                                       memory; it does not check directory modes, extended
+absence result.
+                                                                       attributes or ACLs. A failed restore or recheck retires
+Task checks require the reference patch to pass twice and              the pod. Baseline capture took 0.4–0.8 s and at most
+the empty patch to fail twice on fresh pods, and on reused             64 MiB; median checks took 0.23–0.51 s off the acquisition
+pods when enabled, stopping early on failure. They cost                path. Fresh fallback occurred in 8/64,199 Verified checks
+0.06–0.14 pod-hours/task. In a 280-task pool, nine tasks               but 593/2,505 SWE-Gym checks, mostly for artifacts or
+produced no verdict under a 120 s readiness budget that                package-metadata changes.
+included pulling; the budget is now per job. This procedure
+                                                                       A three-arm test used 787 gradings per arm on 86 instances,
+does not validate undeclared conditions or prevent extraction
+                                                                       combining real patches with planted residue. Plain reset pro-
+through every agent-edited file.
+                                                                       duced 64 wrong outcomes, including all 60 post-poisoning
+The in-pod configuration probe was exercised on 240 fresh              cases; checked reuse produced zero. The one-sided upper
+SWE-Gym pods. Deliberately wrong timeout and hash-seed                 bound is 3.4% per instance, not per grading. These tests do
+declarations were refused on all 240; this does not validate           not establish complete state coverage. Nor can restoration
+every wrong field. Across 7,514 stored readings, 116 from              fix a bad baseline: one pod with an unknown pytest fault
+                                    Sandman: A Sandbox Service for Production Agentic RL
+
+was deleted before inspection. The outcome rule retires a
+                                                                    Table A13. Grading acquisition and test execution as percentages
+pod after no verdict or a result that contradicts an earlier ver-
+                                                                    of total learner-step time. The outside-incident row is a subset of
+dict for the same patch and test suite on any pod. It retired       the two reuse arms.
+two of three faulty pods early but also three healthy pods             Workload                                 Acquisition Tests
+after flaky outcomes, and missed faults without a previous
+                                                                      Campaign A, no re-execution                       6.8    37.9
+result. In a 69,812-grading replay, it prevented three wrong          Campaign A, re-execution arms                    11.8    56.5
+reused labels at 0.12% extra SWE-Gym creates; a stricter              (pooled)
+rule retired 135 healthy pods and added 18.7%.                        Warm-pool A/B, fresh                              6.0     7.8
+                                                                      Warm-pool A/B, warm                               2.0    10.0
+                                                                      Reuse A/B, single-use warm                        1.0     9.1
+I   C RITICAL - PATH ATTRIBUTION                                      Reuse A/B, checked reuse                          1.1     8.2
+                                                                      Reuse A/B, outside incidents                      1.3    11.2
+The trace analysis covered 3,734 steps: 1,568 from A, 144             Pre-registered, fresh                             4.5     8.4
+warm-pool, 234 reuse and 1,788 pre-registered steps. Wait-            Pre-registered, capped reuse                     13.3     7.6
+ing for data occupied 78.0% of step time in A, 73.6% in
+B and 64.7% in C; B and C use the result files’ learner-
+idle share. These give the main paper’s rounded 65–78%
+range. For each learner wait, the analysis follows the se-          code was byte-identical to campaigns C–D. The package
+lected graded groups backward through trajectory phases             combined three changes: an 86-task checked set rather than
+and failed predecessors, including variance-based selection.        89 tasks, checked warm reuse rather than fresh direct grad-
+Phase sums match waits within 0.003 s, with 0–0.2% un-              ing, and tokens on pooled grading pods. The check rejected
+resolved. The pre-registered runs lacked selection timing           the two vacuous Django tasks and sphinx-8475 under denied
+and used a two-window rule. Calibration kept total sand-            egress, and admitted all 112 held-out tasks. Prompt inputs
+box share within −0.8 to +0.3 points, but understated the           were linked to its record by a SHA-256 chain. Both arms
+test component by 18–34%. B–D have only per-run totals.             denied outbound traffic on every pod. The pool cap was 32
+These are observed critical-path contributions, not predicted       (16 warm), replenishment 0.3/s and reuse limit eight; 2,361
+speedups: removing one delay can expose another or free ca-         gradings (4.3%) used untokened direct fallbacks. Every
+pacity for a different trajectory. In the warm-pool A/B, 41%        reused grading and 30% of never-used gradings received a
+of pool-off steps did not wait and generation was blocked           fresh shadow.
+by a full channel 25% of the time. At three pairs, the mini-
+mum detectable interval change was about 39 s (24% of the           Each primary run used 16 GPUs, 64 in-flight trajectories
+160.7 s baseline); the inconclusive steady-step result is not       and four groups of eight per step for 150 steps; a pilot pair
+evidence of equivalence.                                            ran 20. All launched pairs were included, with a minimum
+                                                                    of four. Pairs five and six could launch only if both runs
+Table A13 separates ordinary grading from test re-execution         started by the pre-registered deadline, determined from the
+during batch preparation before hand-over to the learner.           clock and launcher; both launched before any evaluation
+Ordinary grading includes an initial second suite when used.        was read. Each step-150 model was evaluated once on 112
+The main paper’s 4.5–6.8% fresh-pod acquisition range               held-out tasks, eight samples each at temperature 1.0, all
+excludes re-execution. Its rounded test-execution shares            graded on fresh pods. The endpoint averages passes per
+are 8–11% for one suite and 38% for campaign A without              valid sample over tasks, then takes paired run differences.
+re-execution, which used up to two suites. In the two re-           A 95% paired t-interval wholly above/below zero meant
+execution arms, batch hand-over re-executions contributed           “package higher”/“no package higher”; otherwise “no dif-
+9.5 of their 11.8 acquisition points and 41.5 of their 56.5         ference detected”. Equivalence required the interval to lie
+test points. These are phase components within the pooled           within ±3 points.
+arms, not differences from the no-re-execution row. Rollout
+acquisition contributed at most 0.9%, in the single-use warm        The mean difference was −2.33 points (SD 1.81; CI −4.22
+arm of the reuse A/B.                                               to −0.43), giving the registered “no package higher” read-
+                                                                    ing, not equivalence. The exact sign-flip p = 0.0625 cannot
+                                                                    be smaller with five non-zero pairs. Minimum-set and five-
+J    P RE - REGISTERED LEARNING                                     pair intervals included zero; adding pairs was not outcome-
+     COMPARISON                                                     driven. Because task set, grading path and authentication
+Before the first training launch, including the pilot, we fixed     changed together, the design cannot explain the lower score.
+the arms, endpoint, seeds, analysis, interpretations and stop       Of the control’s 25,246 consumed graded labels, 623 came
+rules in a committed protocol and an immutable cluster ob-          from the excluded tasks (2.5%). The denominator counts
+ject. Deviations were append-only. The trainer’s verdict            consumed graded labels, rather than the 28,800 learner
+                                                                    records. The arms therefore trained on different data.
+                                   Sandman: A Sandbox Service for Production Agentic RL
+
+                                                                  documents a move from one 384-MiB replica to three 1-
+Table A14. Held-out resolve rates. The package was lower in
+                                                                  GiB replicas on separate nodes with a disruption budget;
+five pairs and tied in one. Rates are rounded to four decimals;
+percentage-point differences are computed from the unrounded      we also paced creates. The later production scale-up had no
+rates before rounding to two decimals.                            admission errors in 38,377 creates. The sandbox role could
+         Pair    Package    No package     Difference
+                                                                  not query the replica count during that check, and load,
+                                                                  pacing and pod specifications differed, so the observation
+         1         0.4286        0.4810        −5.25              does not isolate the change’s effect.
+         2         0.4721        0.4721         0.00
+         3         0.5112        0.5223        −1.12
+         4         0.4487        0.4810        −3.24              Webhook outages in campaign C. Unreachable webhooks
+         5         0.4531        0.4766        −2.34              caused create failures; fresh-session retries and high avail-
+         6         0.4531        0.4732        −2.01              ability lacked remeasurement under the same load.
+         Mean      0.4611        0.4844        −2.33
+                                                                  Scheduling tail in campaign B. Pending pods stalled eight
+                                                                  runs, with no established cause or fix.
+The package used 1.21 creates/grading and had higher ac-
+quisition latency: median/mean 7.8/20.3 s versus 5.5/7.2 s.       Pod-address assignment tail. Spreading reduced address
+Under its cap and pacer, 50.9% waited for a new pod (me-          failures in one sequential controlled pair, but changing clus-
+dian 38.6 s). Its 938 grading pod-hours and the control’s         ter conditions left causality unresolved.
+323 use different accounting methods and are not compa-
+rable. Four shadow disagreements involved flaky tests, in-        K.2   Shared capacity
+cluding one on a fresh pod. Deviations were concurrent
+pilot/primary launches without a free-capacity gate, two          Extension run failed during the production scale-up.
+shadow-integration fixes that changed no training run, one        One run in campaign D’s extension failed during the scale-
+first-step communication-hang relaunch, and two evalua-           up; other workloads’ address failures also rose during heavy-
+tion retries after GPU reset reports. The co-tenancy guard        create periods, but the run’s failure mechanism was not
+counted all our sandbox pods, including shadows, and              established. We capped later steps, and a controlled guard
+peaked at 901 of the approved 1,000; the training runs’           aborted another co-tenant failure surge.
+own pods peaked at 712.
+                                                                  Node-pool pinning. Instance-type pinning stranded nine
+                                                                  jobs despite spare capacity; CPU-pool labels let all nine
+K     F ULL INCIDENT LIST                                         recreated production jobs complete.
+These 41 cases come from notes, logs, audits and probes,
+                                                                  Event flood stalled the campaign driver. A longer event-
+not a representative failure census. Unless evidence is spec-
+                                                                  listing timeout restored driver decisions under namespace-
+ified, response verification was not recorded; unresolved
+                                                                  event overload.
+causes and unfixed cases are explicit. Only ten cases have
+recorded GPU-hour upper bounds (Table A15); the other
+                                                                  K.3   Services and images
+cases have no GPU-hour record. “The extension” con-
+sists of 48 planned training configurations for campaign D,
+                                                                  Service environment injection. A namespace snapshot con-
+attempted twice with individual relaunches. Its incident
+                                                                  tained 3,255 Services, including 3,187 per-agent Services
+counts refer to distinct job executions, not unique configura-
+                                                                  from another fleet, corresponding to about 23,400 Service-
+tions.
+                                                                  link environment variables per new container. This is an
+                                                                  estimate from the Service inventory, not a count from every
+K.1   Admission and addresses                                     campaign container. Default Service links amplified our
+                                                                  per-agent Service design; disabling them reduced command
+Managed service throttled session churn (before                   latency in a production smoke test.
+Sandman). Synchronized session recycling hit rate limits
+and shared storage-partition throttling. Stop calls reached a     Synchronized-start stall. A Service burst coincided with
+reported spike of about 117/s against a 30/s limit, including     API/DNS faults; staggered starts and pod-IP routing pre-
+retries that stopped the same session 8–13 times; start and       ceded a restart without the pattern, but the cause remained
+invoke limits had already been raised. This motivated our         unresolved.
+own pods and pacing, but does not validate the replacement.
+                                                                  Service routing failed under churn. Direct IPs worked
+Admission webhook collapse. Unpaced creates disrupted             while Services failed; a controlled third attempt with IP
+the webhook and other jobs. The cluster change record             forwarding had no transport failures.
+                                  Sandman: A Sandbox Service for Production Agentic RL
+
+Unpaced Service creates throttled. Pacing Service creates       pool-created grading pods had the token and both guards.
+with pods resolved API priority/fairness throttling in the      Campaigns had no inbound protection; exploitation was
+controlled retry; no GPUs were involved.                        neither observed nor audited.
+
+Possible Service-name collision (another team). Suspected       Unguarded pods could get instance-metadata tokens.
+name sharing prompted unique actor identifiers; cause and       Hop limit 2 exposed unguarded pods; controlled guards
+fix remained unverified, impact unknown.                        blocked metadata-token requests. A–B were exposed, C–
+                                                                D were not; other unguarded workloads remain exposed
+Readiness budget included image pulls. Per-job readiness        and the hop limit is unchanged. Credential access was
+budgets replaced a budget exceeded by cold pulls; a later       deliberately untested.
+hold-out fully confirmed only 7 of 9 affected tasks.
+                                                                K.5   Grading
+Base image expired from the registry. An expired, un-
+pinned base image prevented creation in earlier tool-use        Planted test file passed a non-fix. Excluding agent-planted
+benchmark runs, before the measured SWE campaigns. Af-          test configuration prevented the reproduced non-fix pass in
+ter rebuilding, digest pinning and longer registry retention,   our trainer; the campaigns’ grader did not exclude it.
+the next run created sandboxes. Pinning alone does not
+prevent registry expiry.                                        Grader cut test runs at 300 s. Omitted timeouts used the
+                                                                300 s daemon default; controlled 1,800 s re-grading restored
+Container store fell back to the root disk. Boot-time           reference passes, and probes now refuse the omission. Veri-
+NVMe assembly failed; we required assembly before run-          fied campaigns already sent 1,800 s.
+time/kubelet startup.
+                                                                Egress-denied label without the guard. All six pods in
+K.4   Execution and access                                      a live reference/empty-patch check reached the internet
+                                                                despite their deny labels: only campaigns C–D’s patched
+Commands that never returned. A fail-open bash -n               provider installed the guard. These were probe pods; all
+check refused malformed wrapped inputs in reproduction,         2,540 deny-labelled pods already in the namespace had the
+replacing silent stalls with shell errors.                      guard. The provider now installs and requires the guard
+                                                                before labelling egress denied; controlled TCP/DNS checks
+Leftover child processes wedged sandboxes. Timeouts             passed.
+left children while health checks accepted wedged pods;
+process-group cleanup and execution probing preceded            Agent-backend error bursts in campaign D. Sampled
+fewer hangs in separate production runs.                        backend errors coincided with webhook failures without
+                                                                established cause; the trainer retries such sessions and never
+kubectl silently truncated results. Default SPDY truncated      assigns a zero score.
+reads yet reported success; WebSocket completed reproduc-
+tion reads and reports dropped streams, with no counted         Job controller lagged under one Job per grading. Our
+downstream effect.                                              one-Job-per-grading design delayed shared-controller repe-
+                                                                titions; harvesting, time-to-live and caps were checked only
+Per-task working directory overridden (another team’s           qualitatively.
+evaluation). Job-level workspace values overrode task val-
+ues; the provider reversed precedence.                          K.6   Reuse
+
+Tool-call transport failures in a cluster episode.              Sandbox reset deleted the task repository. Preserving
+Tool/create failures spared direct-IP grading in the checked-   task repositories for git reset restored reuse in reproduction
+reuse A/B; cause was unknown and no fix applied.                after workspace wipes had forced fresh pods.
+
+Rollout actors exceeded agent slots. Matching trainer           Warm pods built without the requested resources. Miss-
+concurrency to actor slots unblocked rollout dispatch in the    ing prewarm resource requests were caught before mea-
+next run.                                                       sured runs; matching requirements and refusing spec-free
+                                                                prewarms passed controlled checks.
+Unauthenticated inbound access to execd. Our own-pod
+probe crossed nodes without credentials. Tokens/ingress         Warm budget discarded recycled pods. Replacement
+then passed controlled probes; all 891 earlier-validation       builds discarded returning recycled pods; revised in-check
+                                   Sandman: A Sandbox Service for Production Agentic RL
+
+accounting and trimming passed only unit tests, without           ures prompted timeouts and node avoidance; no verification
+cluster remeasurement.                                            or GPU-hour total was recorded.
+
+State check missed edits to files that the image ships
+modified. Baseline fingerprints and byte restoration fixed        Cost bounds. Table A15 preserves the ten recorded
+status-only checks and wrong restoration in two-image re-         bounds and their cause classes. Lifetime bounds charge
+productions; patch-apply failures had not changed labels.         whole lifetimes, queueing included, only for jobs that
+                                                                  died or never started. Allocated bounds charge failure-
+A defective never-used pod was reused three times. Four           window GPUs, with the lower end weighted by failed share;
+wrong zeros followed reuse; cause remained unknown after          stall bounds charge GPUs over completed runs’ excess
+pod removal. Retirement for missing or contradictory same-        time. Each job contributes to one case. The extension
+patch/test verdicts caught 2/3 defective pods but falsely         bounds cover 67 affected training-job executions: 29 in the
+retired three healthy ones in replay (69,812 gradings).           synchronized-start case, 19 and 8 in the two rolling updates,
+                                                                  10 in the fleet-wide stall and one during the production scale-
+K.7   Cleanup                                                     up. They also include two 8-GPU evaluation jobs, one in
+                                                                  the synchronized-start case and one in the first rolling up-
+Pods left behind at job teardown. We added owner refer-           date. The classifier assigns each distinct execution to one
+ences, central drain and a failed-actor reaper; the 122-run       case using mutually exclusive rules. These counts are not a
+counters never invoked the reaper and excluded create/delete      census of all launched jobs. Cause assessments distinguish
+error paths.                                                      Sandman code, design and integration choices, unmodified
+                                                                  Kubernetes defaults, cluster or shared-service events, and
+Cancelled creates leaked pods. Cancellation bypassed er-
+                                                                  cases whose cause was not established. The two path groups
+ror cleanup and prompted duplicate creates. In the stress
+                                                                  describe the observed failure boundary; they do not establish
+test, job logs and API audits recorded 13,516 rollout pods
+                                                                  causation or prove the absence of a sandbox contribution.
+cumulatively: the manager deleted 7,612, and 5,904 re-
+mained for garbage collection at teardown. Allowing up to         Allocated bounds use about 784 B200s for 1.46 h at 84.9–
+1,723 legitimately actor-held pods among the latter leaves        85.4% failure (webhook collapse), or 528 for 2.55 h at
+at least 5,904 − 1,723 = 4,181 excess pods near job end.          72.3% (cancelled creates). Scheduling stall uses 8 × 16 ×
+The 5,920 live-pod peak was a separate, earlier observation;      (4.46−3.08) B200-h; campaign-C webhook stall is 24 noise-
+5,904 is not a count of pods individually classified as leaked.   adjusted or 39 raw B200-h. Pinning covers six training runs
+Owned cleanup preceded a leak-free production scale-up            and three evaluations, with zero lower bound. Synchronized
+under changed conditions, without establishing all-window         stall covers 29 runs that died or never started and one 8-GPU
+coverage. A timeout-only workaround had failed.                   evaluation, all ended in the window; rolling updates con-
+                                                                  tribute 1,155 + 154 B200-h. Service-link stall was 123–135
+Fallback creates bypassed the pod cap. Direct-create              B200-h.
+fallback bypasses the cap; the guard deleted the job, and
+this limitation remains unfixed (§4.2).
+                                                                  L    S HORT TRAINING VALIDATION WITH
+Pool not drained at job end. An undrained detached actor               THE DEPLOYED DEFAULTS
+left pods until owner-reference collection about 10 minutes       A short training run exercised the deployed provider, dae-
+later; no fix was applied.                                        mon and grader through a complete training workload. It
+                                                                  used Qwen3.5-35B-A3B with GRPO, 16 B200 GPUs, 64
+K.8   Cluster events                                              trajectories in flight and 23 SWE-Gym tasks. Sandboxes
+                                                                  requested 2 vCPUs and 4 GiB, with equal limits. Prewarm-
+Node-group rolling updates under running jobs. During             ing and state-checked reuse were off. The run completed 20
+rolling updates, 19 then 8 extension jobs were lost (9 of the     learner steps and 640 gradings (Table A16).
+first 19 had node-loss signatures); we applied no fix.
+                                                                  Patch extraction can include tracked edits already present
+Fleet-wide stall in the extension. Ten runs were deleted          in a task image. If the extracted patch does not apply in
+at the 100-minute stall timeout amid shared I/O and cluster       the grading pod, the grader computes the image’s own edits,
+activity; cause remained unknown, restrictions unverified,        reverts them and tries the patch again. A patch that ap-
+and the stall unattributed to the sandbox path.                   plies directly is graded without this recovery step. The run
+                                                                  exercised recovery in 165 gradings across six tasks and com-
+GPU-side and trainer-side events. GPU/trainer deadlocks,          pleted all 640 gradings without a patch-application failure.
+reset requests, collective hangs and file-system/memory fail-     It created 1,281 sandbox pods and left none behind.
+                                      Sandman: A Sandbox Service for Production Agentic RL
+
+
+Table A15. The 10 cases with GPU-hour upper bounds (B200-h), with cause assessments defined above. Ranges span the bounding
+methods used for each case. The lower end is weighted by the failed share, adjusted for noise, or 0 for jobs that never started. Each job’s
+loss is assigned to one case, so rows can be summed. No other case has a GPU-hour record.
+  Case                                      Workload                  Cause assessment                     Basis                 B200-h
+  Sandbox path (Sections K.1–K.7)
+  Cancelled creates leaked pods             stress test               sandbox implementation               allocated          974–1,347
+  Node-pool pinning                         campaign D                sandbox implementation               lifetime               0–122
+  Service environment injection             campaign A                implementation and Kubernetes        stall               123–135
+                                                                      default
+  Admission webhook collapse                evaluation                cluster or shared service            allocated          973–1,145
+  Webhook outages                           campaign C                cluster or shared service            stall                 24–39
+  Extension run failed during the           extension of D            not established                      lifetime                  23
+  production scale-up
+  Synchronized-start stall                  extension of D            not established                      lifetime                1,170
+  Scheduling tail                           campaign B                not established                      stall                     177
+  Not attributed to the sandbox path (Section K.8)
+  Node-group rolling updates                extension of D            cluster or shared service            lifetime                1,309
+  Fleet-wide stall                          extension of D            not established                      lifetime                2,351
+  Sandbox path: implementation 974–1,469; with a Kubernetes default 123–135; cluster or shared service 997–1,184;           3,464–4,158
+  not established 1,370
+  Sandbox path by workload: stress test 974–1,347; evaluation 973–1,145; extension of D 1,193; campaigns A–D
+  324–473
+  Not attributed to the sandbox path: cluster or shared service 1,309; not established 2,351                                       3,660
+  All 10 cases                                                                                                              7,124–7,818
+  In the campaigns (of their 21,407 B200-h): A’s Service variables, B’s scheduling tail, C’s webhook outages, D’s pin           324–473
+
+
+The verifier reported 16 passed checks, one missing record
+and no failed checks. The missing item was the structured
+task-admission record; the training log showed that all 23
+tasks were admitted.
+
+Table A16. Functional validation of the deployed version over 20
+learner steps and 640 gradings. Resolved trajectories are reported
+as successes / gradings.
+Measurement                                                  Result
+Patch-application failures (of 640 gradings)                     0
+Gradings that first reverted image-provided edits              165
+Resolved trajectories on the six tasks with               72 / 168
+image-provided edits
+Resolved trajectories on the other 17 tasks              311 / 472
+Pods created                                                1,281
+Pods left behind                                                 0
+Verifier checks passed                                          16
+Verifier records missing                                         1
+Verifier checks failed                                           0
+
+
+The run exercised creation, tool calls, patch extraction, grad-
+ing and cleanup. The reference/empty-patch preflight grades
+stored patches and does not exercise extraction. The run
+had no control arm or held-out learning endpoint, so its
+resolved counts do not establish a learning benefit. It did
+not independently test every cancellation path or security
+against a malicious tenant.
+

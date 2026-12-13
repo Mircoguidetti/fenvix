@@ -1,0 +1,214 @@
+URL: https://a16z.com/announcement/investing-in-grepr/
+Scaricata: 2026-12-13 19:40 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Investing in Grepr | Andreessen Horowitz
+Portfolio
+Team
+Focus Areas
+Focus Areas
+AI
+American Dynamism
+Bio + Health
+Consumer
+Cultural Leadership Fund
+Enterprise
+Fintech
+Frontier
+Growth
+Infrastructure
+Perennial
+Speedrun
+Content
+Content
+News & Content
+News & Content
+The Latest
+Bio + Health
+new
+Daisy Wolf
+Julie Yoo and Vineeta Agarwala
+Enterprise
+new
+Uncovering Hidden Giants in the Industrial Stack
+David Haber, Fabrizio Serafini, and Julian Marx
+Infra
+new
+Investing in Tacit Labs
+Lisha Li, Sean Cai, and Martin Casado
+American Dynamism
+new
+A Historic Victory for American Reindustrialization
+Erin Price-Wright, Connor Love, and Matt Cronin
+Newsletters
+Podcast Network
+New Media
+Books
+Programs
+Programs
+a16z Build
+College Talent
+Company
+Company
+About
+Jobs
+Offices
+a16z Global
+Strategic Partnerships
+Twitter
+Linkedin
+Facebook
+Instagram
+Youtube-alt
+Substack
+Close
+Infra
+Investing in Grepr
+a16z Infra Team
+Posted
+January 22, 2025
+Subscribe
+Share
+Share
+Email
+X
+LinkedIn
+Facebook
+Hacker News
+WhatsApp
+Flipboard
+Reddit
+Share
+Share
+Email
+X
+LinkedIn
+Facebook
+Hacker News
+WhatsApp
+Flipboard
+Reddit
+Observability of software systems is required for any nontrivial application. But, unfortunately, it’s not cheap — sometimes accounting for 10–15% of total infrastructure spend. Over the past decade, many companies have poured massive resources into logs, traces, and metrics, only to see monthly bills balloon and, too frequently, outpace the value delivered.
+Yet, as we’ve watched the observability market expand at breakneck speed, few solutions have emerged to address the structural problems behind observability’s spiraling cost.
+That’s why we are excited to announce our investment in
+Grepr
+, an observability cost-optimization platform that helps companies slash their spend without compromising visibility. Grepr’s combination of real-time data optimization and practical developer tooling is precisely what we believe the market needs.
+At scale, one of the biggest cost drivers in observability is redundant data and inefficient routing to multiple destinations. Grepr uses adaptive intelligence to analyze usage patterns and route only the data that truly matters. This cuts down on needless replication while maintaining fidelity by backfilling relevant data from object storage as needed.
+Grepr also addresses the pitfalls of traditional sampling, which often discards critical insights in order to cap usage. Grepr’s approach is more nuanced, inspecting data in real time and sampling selectively based on application importance, user behavior, and service-level indicators. This ensures that key signals aren’t lost in the noise.
+We’ve known Jad Naous, Grepr’s founder, for a long time, both as a partner at a16z and as a builder at Imply and AppDynamics. His grasp of complex enterprise systems is second to none, and he’s seen firsthand how large-scale observability can blow up budgets. So it’s no surprise that early pilot customers are already reporting significantly lower bills with minimal tweaks to their existing stacks — precisely because Grepr was designed from the start with these pain points in mind.
+We are thrilled to be investing in
+Grepr’s
+round and working closely with Jad again. If you’ve felt the pain of ballooning observability costs — or held off on new telemetry because of cost concerns — Grepr is worth a hard look. It’s the next evolution
+in how we manage, monitor,
+and ultimately pay for the systems that keep our businesses running.
+About the Contributor
+a16z Infra Team
+Want More a16z Infra?
+Analysis and news covering the latest trends reshaping AI and infrastructure.
+Learn More
+Recommended For You
+Infra
+new
+Investing in Tacit Labs
+Lisha Li, Sean Cai, and Martin Casado
+Infra
+new
+Investing in World Mechanics
+Justine Moore, Christine Cheng, and Martin Casado
+Bio + Health
+new
+Investing in Kaon
+Jorge Conde and Zak Doric
+Recommended For You
+Infra
+new
+Investing in Tacit Labs
+Lisha Li, Sean Cai, and Martin Casado
+Infra
+new
+Investing in World Mechanics
+Justine Moore, Christine Cheng, and Martin Casado
+Bio + Health
+new
+Investing in Kaon
+Jorge Conde and Zak Doric
+Growth
+new
+Investing in Valkai
+Sarah Wang, Caroline Goggins, and Stephenie Zhang
+Infra
+new
+Investing in Formal
+Zane Lackey, Joel de la Garza, Malika Aubakirova, and Owen Colby
+Recommended for You
+Infra
+new
+Investing in Tacit Labs
+Lisha Li, Sean Cai, and Martin Casado
+Infra
+new
+Investing in World Mechanics
+Justine Moore, Christine Cheng, and Martin Casado
+Bio + Health
+new
+Investing in Kaon
+Jorge Conde and Zak Doric
+Growth
+new
+Investing in Valkai
+Sarah Wang, Caroline Goggins, and Stephenie Zhang
+Infra
+new
+Investing in Formal
+Zane Lackey, Joel de la Garza, Malika Aubakirova, and Owen Colby
+Consumer
+Investing in Pure
+Olivia Moore
+Infra
+Investing in Embo
+Justine Moore, Raghu Raghuram, and Matt Bornstein
+Enterprise
+Investing in Linq
+Kimberly Tan, Josh Elman, and Kenan Saleh
+Bio + Health
+Investing in Boltz
+Jorge Conde and Zak Doric
+Infra
+Investing in First Person Labs
+Joel de la Garza and Martin Casado
+Infra
+Investing in General Translation
+Jennifer Li, Martin Casado, and Jason Cui
+Infra
+Investing in Phaze
+Martin Casado
+Load More
+Expert News by a16z
+We have built a network of experts who are deeply rooted in technology and how it’s shaping our future. Subscribe to our newsletters to receive their perspectives.
+See All Newsletters
+Expert News by a16z
+We have built a network of experts who are deeply rooted in technology and how it’s shaping our future. Subscribe to our newsletters to receive their perspectives.
+See All Newsletters
+Views expressed in “posts” (including podcasts, videos, and social media) are those of the individual a16z personnel quoted therein and are not the views of a16z Capital Management, L.L.C. (“a16z”) or its respective affiliates. a16z Capital Management is an investment adviser registered with the Securities and Exchange Commission. Registration as an investment adviser does not imply any special skill or training. The posts are not directed to any investors or potential investors, and do not constitute an offer to sell — or a solicitation of an offer to buy — any securities, and may not be used or relied upon in evaluating the merits of any investment.
+The contents in here — and available on any associated distribution platforms and any public a16z online social media accounts, platforms, and sites (collectively, “content distribution outlets”) — should not be construed as or relied upon in any manner as investment, legal, tax, or other advice. You should consult your own advisers as to legal, business, tax, and other related matters concerning any investment. Any projections, estimates, forecasts, targets, prospects and/or opinions expressed in these materials are subject to change without notice and may differ or be contrary to opinions expressed by others. Any charts provided here or on a16z content distribution outlets are for informational purposes only, and should not be relied upon when making any investment decision. Certain information contained in here has been obtained from third-party sources, including from portfolio companies of funds managed by a16z. While taken from sources believed to be reliable, a16z has not independently verified such information and makes no representations about the enduring accuracy of the information or its appropriateness for a given situation. In addition, posts may include third-party advertisements; a16z has not reviewed such advertisements and does not endorse any advertising content contained therein. All content speaks only as of the date indicated.
+Under no circumstances should any posts or other information provided on this website — or on associated content distribution outlets — be construed as an offer soliciting the purchase or sale of any security or interest in any pooled investment vehicle sponsored, discussed, or mentioned by a16z personnel. Nor should it be construed as an offer to provide investment advisory services; an offer to invest in an a16z-managed pooled investment vehicle will be made separately and only by means of the confidential offering documents of the specific pooled investment vehicles — which should be read in their entirety, and only to those who, among other requirements, meet certain qualifications under federal securities laws. Such investors, defined as accredited investors and qualified purchasers, are generally deemed capable of evaluating the merits and risks of prospective investments and financial matters.
+There can be no assurances that a16z’s investment objectives will be achieved or investment strategies will be successful. Any investment in a vehicle managed by a16z involves a high degree of risk including the risk that the entire amount invested is lost. Any investments or portfolio companies mentioned, referred to, or described are not representative of all investments in vehicles managed by a16z and there can be no assurance that the investments will be profitable or that other investments made in the future will have similar characteristics or results. A list of investments made by funds managed by a16z is available here:
+https://a16z.com/investments/
+. Past results of a16z’s investments, pooled investment vehicles, or investment strategies are not necessarily indicative of future results. Excluded from this list are investments (and certain publicly traded cryptocurrencies/ digital assets) for which the issuer has not provided permission for a16z to disclose publicly. As for its investments in any cryptocurrency or token project, a16z is acting in its own financial interest, not necessarily in the interests of other token holders. a16z has no special role in any of these projects or power over their management. a16z does not undertake to continue to have any involvement in these projects other than as an investor and token holder, and other token holders should not expect that it will or rely on it to have any particular involvement.
+With respect to funds managed by a16z that are registered in Japan, a16z will provide to any member of the Japanese public a copy of such documents as are required to be made publicly available pursuant to Article 63 of the Financial Instruments and Exchange Act of Japan. Please contact
+compliance@a16z.com
+to request such documents.
+For other site terms of use, please go
+here
+. Additional important information about a16z, including our Form ADV Part 2A Brochure, is available at the SEC’s website:
+http://www.adviserinfo.sec.gov
+.
+WR25 Back to Top
+Software Is Eating the World
+© 2026 Andreessen Horowitz
+Terms of Use
+Privacy Policy
+Disclosures
+Sitemap
+Power User Menu
+No commands found

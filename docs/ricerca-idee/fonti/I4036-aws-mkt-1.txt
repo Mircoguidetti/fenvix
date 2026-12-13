@@ -1,0 +1,284 @@
+URL: https://aws.amazon.com/marketplace/pp/prodview-xglqggnq5o6k2
+Scaricata: 2026-12-13 19:40 UTC
+HTTP: 200 text/html;charset=UTF-8 
+---
+Managed Datadog Cost (Cost+Control) | AWS Marketplace
+Agent Mode
+English
+Sign in
+or
+Create a new account
+About
+Categories
+Delivery Methods
+Solutions
+Resources
+Become a Channel Partner
+Sell in AWS Marketplace
+Amazon Web Services Home
+Help
+AWS Marketplace
+...
+Monitoring
+Professional services
+Managed Datadog Cost (Cost+Control)
+AWS Marketplace
+Monitoring
+Professional services
+Managed Datadog Cost (Cost+Control)
+Managed Datadog Cost (Cost+Control)
+Info
+Sold by:
+Critical Cloud
+Managed Datadog Cost by Critical Cloud is a monthly service that helps you reduce Datadog spend while maintaining critical observability. We optimize log pipelines, metrics, dashboards, and retention settings to align usage with business priorities. Includes proactive reviews, usage insights, and ongoing cost control recommendations.
+Request private offer
+Overview
+Pricing
+Compliance -
+new
+Legal
+Support
+Overview
+Try agent mode
+Create proposal
+Ask question
+Managed Datadog Cost by Critical Cloud is a monthly managed service focused on reducing Datadog spend while preserving critical visibility. We help you stay in control of usage and licensing by continuously tuning log pipelines, metrics collection, dashboards, and retention policies — all aligned to your infrastructure and team needs.
+This service includes proactive reviews, cost-saving changes, and tailored recommendations based on actual usage patterns. Whether you're dealing with ingest spikes, underused features, or unclear billing, we provide ongoing clarity and cost control — without compromising observability.
+Highlights
+Datadog cost optimization, managed — We continuously monitor and tune your Datadog usage to reduce spend without losing visibility.
+Log, metric & dashboard tuning — Cut waste by refining log pipelines, metrics collection, and dashboards to match actual usage and priorities.
+Clarity and control over billing — Get proactive reviews and expert recommendations to understand and manage your Datadog costs month to month.
+Details
+Sold by
+Critical Cloud
+Categories
+Monitoring
+Cloud Operations
+Managed Services
+Delivery method
+Professional services
+Deployed on AWS
+No
+Pricing
+Custom pricing options
+Request private offer
+Pricing is based on your specific requirements and eligibility. To get a custom quote for your needs, request a private offer.
+How can we make this page better?
+Tell us how we can improve this page, or report an issue with this product.
+Give us feedback
+Report a problem with this product or seller
+Compliance
+Compliance profile
+Access locked documents
+Run compliance assessment
+This information is produced by a third-party provider from the provider's trust center data and is provided for informational purposes only.
+Source
+Vanta Trust Center
+Certifications
+Documents
+AI governance
+Updates
+GDPR
+ISO 27001:2022
+UK Cyber Essentials
+UK Cyber Essentials Plus
+Legal
+Content disclaimer
+Vendors are responsible for their product descriptions and other product content. AWS does not warrant that vendors' product descriptions or other product content are accurate, complete, reliable, current, or error-free.
+Support
+Vendor support
+Subscribers to Managed Datadog Cost receive continuous support from Critical Cloud’s FinOps and observability engineers. We provide hands-on assistance with log and metric tuning, dashboard optimization, usage reviews, and actionable cost-saving recommendations — all aligned to your infrastructure and priorities.
+Email:
+support@criticalcloud.ai
+Phone: +44 (0)204 538 1116
+Support URL:
+https://criticalcloud.ai/support
+Expect responsive, expert support with no tickets or delays — just direct access to engineers focused on maximizing Datadog value while controlling cost.
+Loading content
+AWS Marketplace Blog
+AWS Partners LinkedIn
+AWS on X
+Solutions
+AI Agents & Tools
+AWS Well-Architected
+Business Applications
+CloudOps
+Data & Analytics
+Data Products
+DevOps
+Digital Sovereignty
+Generative AI
+Infrastructure Software
+Internet of Things
+Machine Learning
+Managed Services Providers
+Migration
+Security
+Advertising & Marketing
+Energy
+Financial Services
+Healthcare
+Industrial
+Life Sciences
+Media & Entertainment
+Nonprofit
+Public Health
+Public Sector
+Retail
+Sustainability
+Telecommunications
+AWS Control Tower
+AWS PrivateLink
+Pre-trained Amazon SageMaker Models
+Ad Tech
+Ad Verification
+Brand Safety
+Curation
+Data Enrichment
+Fraud Detection
+Traffic Shaping
+AI Agents & Tools
+AI Security
+Content Creation
+Customer Experience Personalization
+Customer Support
+Data Analysis
+Finance & Accounting
+IT Support
+Legal & Compliance
+Observability
+Procurement & Supply Chain
+Quality Assurance
+Research
+Sales & Marketing
+Scheduling & Coordination
+Software Development
+Business Applications
+Blockchain
+Collaboration & Productivity
+Contact Center
+Content Management
+CRM
+eCommerce
+eLearning
+Human Resources
+IT Business Management
+Project Management
+Cloud Operations
+Cloud Financial Management
+Cloud Governance
+Data Products
+Automotive Data
+Environmental Data
+Financial Services Data
+Gaming Data
+Healthcare & Life Sciences Data
+Manufacturing Data
+Media & Entertainment Data
+Public Sector Data
+Resources Data
+Retail, Location & Marketing Data
+Telecommunications Data
+DevOps
+Agile Lifecycle Management
+Application Development
+Application Servers
+Application Stacks
+Continuous Integration and Continuous Delivery
+Infrastructure as Code
+Issue & Bug Tracking
+Log Analysis
+Monitoring
+Source Control
+Testing
+Industries
+Automotive
+Education & Research
+Energy
+Financial Services
+Healthcare & Life Sciences
+Industrial
+Media & Entertainment
+Infrastructure Software
+Backup & Recovery
+Data Analytics
+High Performance Computing
+Migration
+Network Infrastructure
+Operating Systems
+Security
+Storage
+IoT
+Analytics
+Applications
+Device Connectivity
+Device Management
+Device Security
+Industrial IoT
+Smart Home & City
+Machine Learning
+Audio
+Computer Vision
+Data Labeling Services
+Generative AI
+Human Review Services
+Image
+Intelligent Automation
+ML Solutions
+Natural Language Processing
+Speech Recognition
+Structured
+Text
+Video
+Professional Services
+Assessments
+Implementation
+Managed Services
+Premium Support
+Training
+Resources
+All resources
+Developer tools & tutorials
+Blog
+Events & webinars
+Analyst reports
+Customer success stories
+Buyer guide
+Frequently asked questions
+Sell in AWS Marketplace
+Management Portal
+Sign up as a Seller
+Seller Guide
+Partner Application
+Partner Success Stories
+About
+What is AWS Marketplace?
+Why AWS Marketplace?
+Get started in AWS Marketplace
+Procurement options
+Cost management tools
+Governance & control features
+Free trials
+Sell in AWS Marketplace
+Featured Categories
+SaaS Subscriptions
+Windows Server
+Manage Your Account
+Management Console
+Billing & Cost Management
+Subscribe to Updates
+Personal Information
+Payment Method
+AWS Identity & Access Management
+Security Credentials
+Request Service Limit Increases
+Contact Us
+AWS Marketplace is hiring!
+Amazon Web Services (AWS) is a dynamic, growing business unit within Amazon.com. We are currently hiring Software Development Engineers, Product Managers, Account Managers, Solutions Architects, Support Engineers, System Engineers, Designers and more. Visit our
+Careers page
+to learn more.
+Amazon Web Services is an Equal Opportunity Employer.
+AWS Terms
+Privacy Policy
+Cookie Consent
+©2012-2026, Amazon Web Services, Inc. or its affiliates. All rights reserved.

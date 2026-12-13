@@ -1,0 +1,109 @@
+URL: https://www.cyberresilienceact.eu/de/news/en-40000-1-3-vulnerability-standard-misses-30-november-2026-deadline.html
+Scaricata: 2026-12-13 19:39 UTC
+HTTP: 200 text/html 
+---
+The CRA's Most Important Harmonised Standard Missed Its 30 November 2026 Deadline · cyberresilienceact.eu
+Unabhängiger Leitfaden zur Verordnung (EU) 2024/2847 · Status: in Kraft
+Den CRA verstehen
+▾
+Leitfaden
+▾
+Die CRA-Toolbox
+▾
+Aktuelle Nachrichten
+▾
+DE
+▾
+Diese Seite ist eine automatische (KI-)Übersetzung und wurde nicht von einer Person geprüft. Blogartikel sind nur auf Englisch verfügbar.
+✕
+← All news
+CRA Insights
+7 December 2026
+The CRA's Most Important Harmonised Standard Missed Its 30 November 2026 Deadline
+The CRA's Most Important Harmonised Standard Missed Its 30 November 2026 Deadline
+On 18 November 2026 we reported that the Commission had pushed the delivery deadline for
+EN 40000-1-3
+, the Cyber Resilience Act's vulnerability-handling standard, back to
+30 November 2026
+. That date has passed. As of this writing, neither CEN-CENELEC nor the European Commission has announced that it has been ratified or delivered.
+What was due, and what actually showed up
+The Commission's original standardisation request to CEN, CENELEC and ETSI, mandate
+M/606
+, set 30 August 2026 as the delivery deadline for the CRA's first horizontal standards. Implementing Decision
+C(2026) 7861 final
+of 10 November 2026 pushed that back a third time, to 30 November 2026, for EN 40000-1-2 (principles, product risk management and lifecycle activities) and EN 40000-1-3.
+EN 40000-1-2 made it. CEN-CENELEC ratified it on 2 November 2026 alongside the vocabulary standard, EN 40000-1-1, and published both on 19 November 2026, ahead of their own deadline. EN 40000-1-3 did not follow. CEN-CENELEC's own 19 November announcement still called it
+FprEN 40000-1-3
+, a final draft, and said only that it would arrive "soon", with no date given. The Commission's own CRA standardisation page, last updated 23 November 2026, still describes vulnerability handling only as something the horizontal standards are meant to cover, without stating that EN 40000-1-3 has been delivered. Neither CEN-CENELEC nor the Commission has since announced its ratification or delivery.
+BSI Group
+, in a 23 November 2026 announcement, had already signalled where this was heading: it described its own UK edition of the standard as "due in early 2027", weeks past the Commission's deadline.
+Status at publication, 7 December 2026
+Neither CEN-CENELEC nor the European Commission has announced that EN 40000-1-3 has been delivered or ratified. It remains a final draft (FprEN), and no firm publication date has been confirmed. BSI Group's 23 November 2026 announcement points to "early 2027", but that is BSI's own expectation, not an official Commission or CEN-CENELEC date.
+Why a missed delivery date is more than paperwork
+EN 40000-1-3 is the one standard in this batch actually expected to earn
+Article 27
+'s presumption of conformity once cited in the Official Journal. CEN-CENELEC's own records mark EN 40000-1-1 and EN 40000-1-2 as carrying no such expectation; EN 40000-1-3 is the one tracked for citation, because it covers the vulnerability-handling obligations manufacturers most need a standards-based shortcut through.
+Article 27(2) also gives the Commission a specific tool for exactly this situation: when a requested harmonised standard misses its delivery deadline, the Commission may instead adopt implementing acts setting
+common specifications
+, a stand-in route to the same presumption. Nobody has invoked it for the CRA yet, but each missed deadline makes it a more live option, not less.
+There is also a second clock running. The 10 November extension is not self-executing: under Article 2 of Implementing Decision C(2026) 7861, CEN, CENELEC or ETSI can reject it within a month of receiving it, putting the objection window at roughly
+10 December 2026
+, three days after this post. If any of the three standards bodies objects, the original, tighter deadlines from the February 2025 request come back into force, on a standard that has already missed the later one.
+What this means if you are preparing for 11 December 2027
+Nothing changes for manufacturers' own compliance work. No CRA harmonised standard, in any product category, is yet cited in the Official Journal, so no presumption of conformity exists yet for anyone to rely on regardless of this delay. Annex I's essential requirements still have to be met and demonstrated directly. Our
+State of Play tracker
+follows this timeline as it moves, and our
+Compliance Matrix
+maps the Annex I requirements this standard is meant to simplify, for manufacturers who cannot wait for the paperwork to catch up.
+Quellen
+Primary references used in this article
+CEN-CENELEC: CRA Milestone Unlocked, First European Standards Supporting CRA Are Now Available (19 November 2026)
+European Commission, Implementing Decision C(2026) 7861 final (10 November 2026)
+European Commission: CRA Standardisation (last updated 23 November 2026)
+BSI Group: First Standards to Support the EU Cyber Resilience Act Published (23 November 2026)
+Regulation (EU) 2024/2847 (Cyber Resilience Act), Article 27, Presumption of Conformity
+Published 7 December 2026 · CRA Insights. Part of the CRA insights blog on cyberresilienceact.eu.
+Keep reading
+Related posts
+CRA Insights
+One Year Before Full Application: Where the Cyber Resilience Act Actually Stands on 11 December 2026
+Tomorrow is exactly one year before the CRA's full application. Reporting is running; notified bodies, standards and enforcement are all still catching up…
+Lesen →
+CRA Insights
+On 16 November 2026, ENISA Published a Gap Analysis on How Close Existing RED and EUCC Bodies Are to CRA Notified-Body Status
+ENISA's 16 November gap analysis finds RED bodies close to CRA Module H already, but facing the largest gap for Module B…
+Lesen →
+CRA Insights
+Germany's 19 November 2026 Answer to Parliament Gives the First Official CRA Reporting Numbers, and No Answer on the 11 December Notified-Body Deadline
+Germany's first official Article 14 figures: 51 early warnings, 94 updates, a final-report count that doesn't add up…
+Lesen →
+Ein unabhängiger Leitfaden zur EU-Cyberresilienz-Verordnung und zur Verordnung (EU) 2024/2847, verfügbar in allen offiziellen EU-Sprachen sowie auf Japanisch, Koreanisch und Chinesisch.
+CRA-Newsletter
+Gelegentliche Updates zur Cyberresilienz-Verordnung; neue Leitfäden, Fristen und Werkzeuge. Kein Spam.
+Abonnieren
+Jederzeit abbestellbar. Siehe unsere
+Datenschutzerklärung
+.
+Verstehen
+Cyberresilienz-Verordnung (Volltext)
+Anhänge I–VIII
+Der CRA erklärt
+Meldung (Art. 14)
+FAQ
+Leitfaden
+Weg zur Konformität
+Die CRA-Toolbox
+Die CE-Kennzeichnung erlangen
+Leitfaden der EU-Kommission
+Certified bodies by country
+Aktuelle Nachrichten
+Aktueller Stand
+CRA-News
+Mehr
+Kontaktieren Sie uns
+Tool einreichen
+Datenschutzerklärung
+Allgemeine Geschäftsbedingungen
+Cookie-Einstellungen
+© 2026 cyberresilienceact.eu · betrieben von i46 s.r.o.
+Nur zu Informationszwecken bereitgestellt · keine Rechtsberatung

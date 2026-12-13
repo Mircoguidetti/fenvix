@@ -1,0 +1,110 @@
+URL: https://www.integral-system.fr/media/product/file/isxexein-68cc05a75f428.pdf
+Scaricata: 2026-12-13 19:42 UTC
+HTTP: 200 application/pdf 
+---
+                     Exein Analyzer
+                    Empowering Secure IoT & Embedded Device Deployments
+
+
+
+
+< https://www.integral-system.fr />
+   Our DNA
+
+
+● Customer centric
+
+● High quality
+
+● High tech
+
+● Tailored Solutions
+2025 offer
+      Exein Analyzer – In a nutshell
+
+
+Automated ﬁrmware analysis for
+efficient product security processes.
+
+Identify, remediate and monitor
+vulnerabilities in your IoT products
+and get ready for cybersecurity
+product certiﬁcations.
+        The IoT security challenge you experience
+
+
+
+
+    Past                     Present                           Future
+
+-   No adequate          -   Improving             -   CRA
+    tooling for supply       organizational            Cyber Resilience Act
+
+
+    chain veriﬁcation        SBOM adoption         -   DA
+                         -   Security resources        Data Act
+
+                             are scarce and        -   GPSR
+                             expensive
+                                                       General Product Safety Regulation
+
+                                                   -   DORA
+                         -   IoT vulnerabilities       Digital Operational Resilience Act
+                             are exploited at      -   RED
+                             record highs              Radio Equipment Directive
+    Key Features at a Glance
+
+
+
+
+    Automated AI Scans: for vulnerabilities,       No source code or agent needed: analyze
+1                                              3
+    misconfigurations, weak credentials…           firmware directly.
+
+    Integration ready: Works with Yocto,           Comprehensive reporting with prioritized
+2                                              4
+    BuildRoot, and other major build tools.        and interactive remediation steps that:
+                                                   1. Enable security professionals to perform deep technical
+                                                   analysis in ﬁrmware.
+                                                   2. Help developers discover issues and implement ﬁxes right
+                                                   away.
+                                                   3. Serves as evidence for compliance requirements
+Flexible & Scalable Offers
+
+
+          Subscription or Pay-Per-Scan.
+
+
+          Tailored for OEMs, critical infrastructure & industrial clients.
+
+
+          Reduced workload, faster development, predictable DevSecOps.
+
+
+          Improved security posture from ﬁrst steps to EOL.
+
+
+          Automated evidence generation to meet compliance requirements.
+   Industries that we help
+
+
+
+   Security       Safety &   Industrial IoT   Medical
+   Services       Security      system        (IoMT)
+
+
+
+
+ Automotive &    Network &     Energy &       Office &
+Transportation    Telecom      Utilities       Home
+Book your Demo !
+Integral System
+
+
+
+
+          contact@integral-system.fr
+          +33 4 37 69 72 00
+
+          https://www.integral-system.fr
+

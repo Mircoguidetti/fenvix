@@ -1,0 +1,403 @@
+URL: https://pkg.go.dev/github.com/kata-containers/ksm-throttler
+Scaricata: 2026-12-13 19:41 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+ksm-throttler command - github.com/kata-containers/ksm-throttler - Go Packages
+Skip to Main Content
+Why Go
+Case Studies
+Common problems companies solve with Go
+Use Cases
+Stories about how and why companies use Go
+Security
+How Go can help keep you secure by default
+Learn
+Docs
+Effective Go
+Tips for writing clear, performant, and idiomatic Go code
+Go User Manual
+A complete introduction to building software with Go
+Standard library
+Reference documentation for Go's standard library
+Release Notes
+Learn what's new in each Go release
+API
+Reference documentation for the pkg.go.dev API
+Packages
+Community
+Recorded Talks
+Videos from prior events
+Meetups
+Meet other local Go developers
+Conferences
+Learn and network with Go developers from around the world
+Go blog
+The Go project's official blog.
+Go project
+Get help and stay informed from Go
+Get connected
+Why Go
+Why Go
+Case Studies
+Use Cases
+Security
+Learn
+Docs
+Docs
+Effective Go
+Go User Manual
+Standard library
+Release Notes
+API
+Packages
+Community
+Community
+Recorded Talks
+Meetups
+Conferences
+Go blog
+Go project
+Get connected
+Discover Packages
+github.com/kata-containers/ksm-throttler
+ksm-throttler
+command
+module
+Version:
+v0.0.0-...-2ef43f2
+Opens a new window with list of versions in this module.
+Latest
+Latest
+This package is not in the latest version of its module.
+Go to latest
+Published: May  3, 2021
+License:
+Apache-2.0
+Opens a new window with license information.
+Imports:
+21
+Opens a new window with list of imports.
+Imported by:
+0 modules, 0 packages
+The first number is the count of modules that contain a package that imports this one.
+The module count is a better indicator of popularity than the package count.
+A module with 100 importing packages is counted only once instead of 100 times,
+reflecting the fact that the choice to use the package was likely made only once,
+not 100 times.
+A '?' means that the value hasn't been computed yet.
+Opens a new window with list of known importers.
+Main
+Versions
+Licenses
+Imports
+Imported By
+Details
+Valid go.mod file
+The Go module system was introduced in Go 1.11 and is the official dependency management
+solution for Go.
+Redistributable license
+Redistributable licenses place minimal restrictions on how software can be used,
+modified, and redistributed.
+Tagged version
+Modules with tagged versions give importers more predictable builds.
+Stable version
+When a project reaches major version v1 it is considered stable.
+Learn more about best practices
+Repository
+github.com/kata-containers/ksm-throttler
+Links
+Open Source Insights
+Jump to ...
+README
+Introduction
+What is KSM?
+Overall architecture
+Daemon
+Throttling algorithm
+Throttling triggers
+virtcontainers trigger
+gRPC
+Build and install
+Run
+Documentation
+Source Files
+Directories
+README
+README
+¶
+KSM throttling daemon
+Introduction
+What is KSM?
+Overall architecture
+Daemon
+Throttling algorithm
+Throttling triggers
+virtcontainers
+trigger
+gRPC
+Build and install
+Run
+Introduction
+This project implements a
+Kernel Same-page Merging
+throttling daemon.
+Its goal is to regulate KSM by dynamically modifying the KSM
+sysfs
+entries, in order to minimize memory duplication as fast as possible
+while keeping the KSM daemon load low.
+What is KSM?
+KSM is a host Linux* kernel feature for de-duplicating memory pages.
+Although it was initially designed as a KVM specific feature, it is
+now part of the generic Linux memory management subsystem and can
+be leveraged by any userspace component or application looking for
+memory to save.
+A daemon (
+ksmd
+) periodically scans userspace memory, looking for
+identical pages that can be replaced by a single, write-protected
+page. When a process tries to modify this shared page content, it
+gets a private copy into its memory space. KSM only scans and merges
+pages that are both anonymous and that have been explicitly tagged as
+mergeable by applications calling into the
+madvise
+system call
+(
+int madvice(addr, length, MADV_MERGEABLE)
+).
+KSM is customizable through a set of Linux kernel
+sysfs
+attributes,
+the most interesting ones being:
+/sys/kernel/mm/ksm/run
+: Turns KSM on (
+1
+) and off (
+0
+).
+/sys/kernel/mm/ksm/sleep_millisec
+: Knob that specifies the KSM
+scanning period.
+/sys/kernel/mm/ksm/pages_to_scan
+: Sets the number of
+pages KSM will scan per scanning cycle.
+The memory density improvements that KSM can provide come at a cost.
+Depending on the number of anonymous pages it will scan, it can be
+relatively expensive on CPU utilization.
+Overall architecture
+This project splits that task into 2 pieces:
+The throttling algorithm, implemented as a daemon. The daemon can
+be asked to throttle KSM up by
+kicking
+through its gRPC interface.
+The throttling triggers, implemented as gRPC clients.
+Daemon
+The throttling daemon,
+ksm-throttler
+, implements the throttling
+algorithm on one hand and listens for throttling triggers on the
+other hand.
+Throttling algorithm
+By default,
+ksm-throttler
+will throttle KSM up and down. Regardless
+of the current KSM system settings,
+ksm-throttler
+will move them to
+the
+aggressive
+settings as soon as it gets triggered.
+With the
+aggressive
+setting,
+ksmd
+will run every millisecond and
+will scan 10% of all available anonymous pages during each scanning
+cycle.
+After switching to the
+aggressive
+KSM settings,
+ksm-throttler
+will
+throttle down to the
+standard
+setting if it does not get triggered
+for the next 30 seconds.
+Then
+ksm-throttler
+will continue throttling down to the
+slow
+KSM
+setting if it does not get triggered for the next 2 minutes.
+Finally,
+ksm-throttler
+will get back to the initial KSM settings after
+two more minutes, unless it gets triggered.
+At any point in time,
+ksm-throttler
+will get back to to the
+aggressive
+setting when getting triggered:
++----------------+
+|                |
+|    Initial     |
+|    Settings    |<<-------------------------------+
+|                |                                 |
++-------+--------+                                 |
+|                                          |
+|                                          |
+trigger    |                                          |
+|                                          |
+v                                          |
++--------------+                                  |
+|  Aggressive  |<<--------+                       |
++--------------+          |                       |
+|                  |                       |
+No Trigger    |                  |                       |
+(30s)      |                  |    New                |
+|                  |  Trigger              |    No Trigger
+v                  |                       |       (2mn)
++--------------+          |                       |
+|   Standard   |----------+                       |
++--------------+          |                       |
+|                  |                       |
+No Trigger    |                  |                       |
+(2mn)      |                  |    New                |
+|                  |  Trigger              |
+v                  |                       |
++--------------+          |                       |
+|     Slow     |----------+                       |
++--------------+                                  |
+|                                          |
+|                                          |
++------------------------------------------+
+Throttling triggers
+Throttling triggers are gRPC clients to the
+ksm-throttler
+daemon.
+Their role is to identify when KSM needs to be throttled up, depending
+on which resources they want to monitor.
+virtcontainers
+trigger
+This project implements a throttling trigger for
+virtcontainers
+based
+containers, see
+https://github.com/kata-containers/ksm-throttler/blob/master/trigger/virtcontainers
+.
+gRPC
+The current gRPC is very simple, and only consists of a
+Kick()
+method:
+service KSMThrottler {
+rpc Kick(google.protobuf.Empty) returns (google.protobuf.Empty);
+}
+A package implements a client API in Go for that interface. For example:
+import (
+"flag"
+"fmt"
+"github.com/kata-containers/ksm-throttler/pkg/client"
+)
+func main() {
+uri := flag.String("uri", "/var/run/kata-ksm-throttler/ksm.sock", "KSM throttler gRPC URI")
+flag.Parse()
+err := client.Kick(*uri)
+if err != nil {
+fmt.Println(err)
+}
+}
+Build and install
+$ make
+$ sudo make install
+Run
+To run
+ksm-throttler
+with virtcontainers as the throttling trigger:
+$ systemctl start kata-vc-throttler
+This will start both the
+ksm-throttler
+daemon and the
+vc
+throttling
+trigger.
+Expand ▾
+Collapse ▴
+Documentation
+¶
+There is no documentation for this package.
+Source Files
+¶
+View all Source files
+ksm.go
+throttler.go
+Directories
+¶
+Show internal
+Expand all
+Path
+Synopsis
+pkg
+client
+grpc
+Package ksm is a generated protocol buffer package.
+Package ksm is a generated protocol buffer package.
+signals
+trigger
+kicker
+command
+virtcontainers
+command
+Click to show internal directories.
+Click to hide internal directories.
+Why Go
+Use Cases
+Case Studies
+Get Started
+Playground
+Tour
+Stack Overflow
+Help
+Packages
+Standard Library
+Sub-repositories
+About Go Packages
+pkg.go.dev API
+About
+Download
+Blog
+Issue Tracker
+Release Notes
+Brand Guidelines
+Code of Conduct
+Connect
+Twitter
+GitHub
+Slack
+r/golang
+Meetup
+Golang Weekly
+Copyright
+Terms of Service
+Privacy Policy
+Report an Issue
+Theme Toggle
+Shortcuts Modal
+Jump to
+Close
+Keyboard shortcuts
+?
+: This menu
+/
+: Search site
+f
+or
+F
+: Jump to
+y
+or
+Y
+: Canonical URL
+Close
+go.dev uses cookies from Google to deliver and enhance the quality of its services and to
+analyze traffic.
+Learn more.
+Okay

@@ -1,0 +1,294 @@
+URL: https://www.onekey.com/resource/beyond-reachability-analysis-does-a-vulnerability-really-affect-your-firmware
+Scaricata: 2026-12-13 19:42 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Beyond Reachability Analysis: Firmware Vulnerability Impact | ONEKEY | Blog | ONEKEY
+CRA has started in September 2026 -
+00
+days until full enforcement. Are you ready?
+Learn More
+Solutions
+Roles
+Product Owner
+PSIRT Manager
+CTO/CIO
+Head of Development
+Product Compliance Manager
+Use Cases
+SBOM Audit
+Software Supply Chain Security
+Vulnerability Management
+RED Team Automation
+Incident Response
+Software Licensing Management
+Compliance Management
+Industries
+Manufacturing
+Automotive
+Medical
+TELCO
+Software Dev
+Infrastructure
+Product
+ONEKEY Platform
+Your All-in-One Cybersecurity and Compliance Solution
+Platform Overview
+Features
+SBOM Management
+Vulnerability Management
+ONEKEY Compliance Wizard
+Impact Assessment
+Zero-Day Detection
+Monitoring
+License Detection
+Custom Analysis Profiles
+AI Agent
+Whitepapers
+Sep 8, 2026
+Guide to Securing Your Software Supply Chain
+Consulting
+Expert Consulting
+Learn about our renowned cybersecurity and compliance experts.
+Consulting Overview
+Consulting Services
+Penetration Testing
+CRA Readiness Assessment
+RED Readiness Assessment
+Resources
+ONEKEY Resources
+All our resources combined in one place
+Resources
+Resources
+Blog
+Whitepapers
+Research
+Success Stories
+Events
+Webinars - On Demand
+Reports
+Reports
+FAQs
+CRACoWi
+Documentation
+Blog
+Nov 1, 2026
+The Complete CRA Roadmap: Key Dates, Transition Periods, and Enforcement Deadlines
+Company
+About Us
+Careers
+Contact
+Newsletter
+Press Release
+Press Release
+Dec 1, 2026
+Cyber Resilience Act: Just Over a Year Until Full Application
+Book a Demo
+See it in Action
+EN
+About Us
+Careers
+Contact
+Newsletter
+Press Release
+EN
+DE
+EN
+EN
+DE
+DE
+See it in Action
+Resources
+>
+Blog
+>
+Beyond Reachability Analysis: Does a Vulnerability Really Affect Your Firmware?
+Beyond Reachability Analysis: D
+o
+es a Vulnerability Really Affect Y
+o
+ur Firmware?
+October 29, 2026
+5
+min read
+Tanja Sommer
+Tanja Sommer
+October 29, 2026
+5
+min read
+TablE of contents
+Example H2
+READY TO UPGRADE YOUR RISK MANAGEMENT?
+Make cybersecurity and compliance efficient and effective with ONEKEY.
+Book a Demo
+A vulnerability match is a reason to investigate, but it doesn't tell you whether your product is affected.
+When you develop or maintain connected products, a vulnerability finding creates practical questions. Does the security team need to prepare a fix? Can you rule out the finding? What should you tell a customer who asks about it?
+Many vulnerability findings begin with a match between a known vulnerability and a software component or its version. However, that match alone does not mean your product is affected. You need evidence about the firmware you actually ship: the code it contains, how that code is used, and the conditions required to trigger the vulnerability.
+In brief: A vulnerability match does not necessarily mean your product is affected. Reachability analysis helps determine if vulnerable code can be executed, but other conditions may also influence the vulnerability's impact. ONEKEY's Automated Impact Assessment examines relevant firmware evidence to help rule out findings, focus on vulnerabilities that need attention, and communicate the results through VEX.
+What reachability analysis tells you
+A vulnerability often affects a particular function or section of code (vulnerable code) within a software component, rather than every function within it. Finding the component in your software bill of materials does not establish that your application can execute the vulnerable code.
+Reachability analysis investigates possible execution paths to vulnerable code.
+For example, an application may call a library, which then executes the vulnerable code. An investigation can examine those connections to determine if execution can reach that code. In a broader security assessment, the question is how attacker-controlled input could travel through those components and reach the vulnerable code.
+That is useful information. But establishing that code is reachable does not establish that every condition needed to exploit it is present.
+Why reachability alone is not enough
+Imagine an application running on a device that contains code associated with a vulnerability. Even if input can reach that code, the vulnerability may trigger only when, for example,  a specific configuration setting is enabled. If that setting is disabled, the code remains reachable, but a necessary condition for exploitation is missing.
+This is why reachability alone does not tell you if a vulnerability affects your product. You also need to consider the conditions required to exploit it.
+Think of these requirements as links in a chain. For a vulnerability to be exploitable, all necessary conditions must be met. If you can establish that one essential link is missing, you have evidence to rule out the vulnerability for that firmware.
+This is where ONEKEY's Automated Impact Assessment comes in. Rather than reconstructing every possible attack path, it looks for evidence that necessary conditions are missing, helping you identify vulnerabilities that do not affect your firmware.
+Controls behind Automated Impact Assessment
+ONEKEY uses vulnerability-specific assessment rules to examine evidence in your firmware. These controls cover seven areas, from code presence to applied security fixes.
+They are not seven mandatory steps for every vulnerability. The applicable rules evaluate relevant conditions, and finding some conditions present does not confirm that all other requirements are satisfied. The controls are added as:
+‍
+Is the vulnerable code present?
+ONEKEY checks if the code associated with a vulnerability is actually present in the firmware. Even if the affected software component exists, the vulnerable code from that component may have been removed during the build process.
+‍
+Is the vulnerable code reachable?
+ONEKEY checks if the vulnerable code can be called or executed by other parts of the software. This helps determine if the affected functionality is actually used.
+‍
+Is the required configuration enabled?
+Some vulnerabilities can only be triggered when specific settings are enabled. ONEKEY examines configuration files and startup settings to determine if these conditions are met.
+‍
+Is a required dependency present?
+A vulnerability may depend on another software component to be triggered. ONEKEY checks if that required dependency exists in the firmware.
+‍
+Are the environmental requirements met?
+Certain vulnerabilities only apply to specific hardware architectures or enabled device features. ONEKEY checks if the firmware meets these requirements.
+‍
+Are security protections in place?
+Security measures, such as compiler protections, runtime protections, or other mitigating controls, may prevent or reduce the possibility of exploitation. ONEKEY checks for relevant protections when assessing the vulnerability.
+‍
+Has a security fix already been applied?
+A vulnerability may already be fixed through a backported patch, even if the software version remains unchanged. ONEKEY checks for evidence of such fixes in the firmware.
+A practical example: From firmware evidence to vulnerability assessment
+Consider a device running dnsmasq, a software component that provides network services such as DNS and DHCP. Certain vulnerabilities in dnsmasq can only be exploited when IPv6 router advertisement is enabled.
+Finding dnsmasq in the firmware does not automatically mean the device is affected. ONEKEY examines configuration files and startup settings to determine if the required functionality is enabled. If the setting is disabled, this provides evidence to rule out the vulnerability. If it is enabled, further investigation may still be necessary because other conditions could affect exploitability.
+ONEKEY evaluates the findings from its assessment rules using a Match Score. When sufficient evidence supports a negative assessment, the vulnerability is classified as Not affected. If it cannot be ruled out, this does not automatically mean it is exploitable.
+You can review the supporting evidence in the Automated Impact Assessment tab to understand the reasoning behind the result and decide which vulnerabilities need further attention.
+Here’s a dnsmasq example where the score is increased by 10 because the vulnerable IPv6 router-advertisement feature is compiled in, and the score is decreased by 20 because dnsmasq is not launched with the required IPv6 configuration:
+Use VEX to communicate the result
+Your assessment also needs to make sense to the people receiving it. A customer asking about a vulnerability needs more than “we checked it.” They need to understand the assessed status for your product and the reason behind that conclusion.
+Vulnerability Exploitability eXchange (VEX) provides a structured way to communicate vulnerability assessments. A status communicates the conclusion; a justification explains the reason where applicable. For example, a Not affected assessment can be supported by the justification that the vulnerable code is not present. ONEKEY connects its assessment findings with VEX justifications.
+ONEKEY supports VEX import and export so that you can receive vulnerability assessments and share assessments with other organizations or systems.
+For your team, that connects two important tasks: deciding what a vulnerability means for your firmware and communicating that decision beyond the people who performed the assessment. The assessment supplies the reasoning; VEX provides a way to exchange the conclusion and its justification.
+Focus your effort where a decision is still needed
+When your team faces a long vulnerability list, investigating a complete attack path for every finding is not always the most practical first step.
+You need to identify which findings you can rule out, understand why, and decide how to handle the rest. For some, further investigation will be worthwhile. For others, applying a fix may be the more practical choice.
+ONEKEY’s Automated Impact Assessment supports that work by examining reachability alongside code presence, configuration, dependencies, environmental requirements, security protections, and applied fixes.
+The value is not simply a shorter list. It is knowing why a finding no longer needs the same investigation effort, with evidence you can review and a conclusion you can communicate.
+Key Takeaways
+A vulnerability match does not confirm product impact.
+Finding an affected software component is only the starting point for investigation.
+Reachability alone is not enough.
+Even if vulnerable code can be reached, other conditions such as configuration, dependencies, security protections, and applied fixes can affect exploitability.
+Firmware evidence helps you make better decisions.
+ONEKEY's Automated Impact Assessment helps you rule out vulnerabilities when sufficient evidence exists. Findings that cannot be ruled out are not automatically exploitable.
+Vulnerability decisions need clear explanations.
+ONEKEY provides supporting assessment evidence, and VEX helps you communicate vulnerability status and justifications to customers and other stakeholders.
+Share
+About Onekey
+ONEKEY
+is the leading European specialist in Product Cybersecurity & Compliance Management and part of the investment portfolio of
+PricewaterhouseCoopers Germany (PwC)
+. The unique combination of the automated ONEKEY Product Cybersecurity & Compliance Platform (OCP) with expert knowledge and consulting services provides fast and comprehensive analysis, support, and management to improve product cybersecurity and compliance from product purchasing, design, development, production to end-of-life.
+CONTACT:
+Sara Fortmann
+Senior Marketing Manager
+sara.fortmann@onekey.com
+euromarcom public relations GmbH
+team@euromarcom.de
+RELATED BL
+O
+G P
+O
+ST
+Blog
+Nov 15, 2026
+11
+min read
+CRA SBOM Requirements and Compliance Strategies for Manufacturers
+Understand EU CRA SBOM requirements for connected devices. Compare formats and data fields and learn how to comply before December 2027.
+Read More
+Blog
+Nov 1, 2026
+14
+min read
+The Complete CRA Roadmap: Key Dates, Transition Periods, and Enforcement Deadlines
+Cyber Resilience Act status: reporting obligations now apply. Get the full CRA roadmap to December 2027 and plan your product lines.
+Read More
+Blog
+Oct 22, 2026
+9
+min read
+ONEKEY EN 40000: What Manufacturers Must Prove Under the CRA
+EN 40000 turns CRA requirements into concrete duties. See what Part 1-3 asks manufacturers to document and how to prove it. Read more.
+Read More
+Ready t
+o
+automate your Pr
+o
+duct Cybersecurity & C
+o
+mpliance?
+Make cybersecurity and compliance efficient and effective with ONEKEY.
+See it in Action
+Solutions
+Product Owner
+PSIRT Manager
+CTO/CIO
+Head of Development
+Product Compliance Manager
+SBOM Audit
+Software Supply Chain Security
+Vulnerability Management
+RED Team Automation
+Incident Response
+Software Licensing Management
+Compliance Management
+Product
+Platform Overview
+SBOM Management
+Vulnerability Management
+ONEKEY Compliance Wizard
+Impact Assessment
+Zero-Day Detection
+Monitoring
+License Detection
+Custom Analysis Profiles
+AI Agent
+Consulting
+Expert Consulting
+Penetration Testing
+CRA Readiness Assessment
+RED Readiness Assessment
+Industries
+Manufacturing
+Automotive
+Medical
+Telco
+Software Dev
+Infrastructure
+Resources
+Blog
+Whitepapers
+Research
+Success Stories
+Events
+Webinars - On Demand
+Reports
+FAQs
+CRACoWi
+Documentation
+Company
+About Us
+Careers
+Contact
+Newsletter
+Press Releases
+Social
+LinkedIn
+Twitter (X)
+YouTube
+Privacy policy
+Imprint
+Security Policy
+Responsible Disclosure Policy
+ONEKEY 2026

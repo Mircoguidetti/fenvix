@@ -1,0 +1,1191 @@
+URL: https://orbi.uliege.be/bitstream/2268/341121/1/socc25-gaingaulthier.pdf
+Scaricata: 2026-12-13 19:41 UTC
+HTTP: 200 application/pdf 
+---
+         Memory Matters: Load-Time Deduplication for Unikernels
+                                    Gaulthier Gain                                                                      Benoît Knott
+                                   University of Liège                                                               University of Liège
+                                        Belgium                                                                           Belgium
+
+                                     Cyril Soldani                                                                    Laurent Mathy
+                                   University of Liège                                                               University of Liège
+                                        Belgium                                                                           Belgium
+
+Abstract                                                                                        1    Introduction
+Unikernels offer strong isolation and performance benefits over                                 Among the technological advances in cloud computing, uniker-
+traditional virtual machines, but their specialized, statically linked                          nels [37–39, 46, 50, 58, 81, 83] are gaining traction for a variety of
+design complicates memory deduplication—particularly in multi-                                  application domains. Unikernels follow a library operating system
+tenant environments. Traditional approaches like Kernel Samepage                                approach [4, 19, 42, 63, 69, 88], resulting in several advantages over
+Merging (KSM) struggle with convergence delays, high CPU us-                                    traditional Virtual Machines (VMs) and containers [35, 36, 46, 48].
+age, and unpredictable memory savings. Dynamic linking improves                                 Unlike these general-purpose environments, unikernels are de-
+memory reuse but compromises performance, simplicity, and se-                                   signed to be lightweight and specialized, with a single address
+curity. We present Spacer-SLT, a novel load time deduplication                                  space and only the necessary libraries and drivers. This streamlined
+mechanism that eliminates the need for memory scanners. Spacer-                                 architecture allows unikernels to boot rapidly, often in milliseconds,
+SLT extracts common libraries into a shared pool and uses a custom                              making them ideal for scenarios requiring rapid autoscaling and
+Firecracker-based loader to enable instant, deterministic memory                                responsive scaling to handle increases in the workload [13, 43, 56].
+deduplication at launch time. Unlike KSM, it introduces no runtime                                 Unikernel specialization offers many advantages, but it also intro-
+overhead and maintains the benefits of static linking, including                                duces challenges—particularly in memory efficiency at scale [26, 27,
+performance and reduced attack surface.                                                         78]. Each unikernel is statically tailored for a specific purpose, with
+   Our experiments show that Spacer-SLT achieves superior mem-                                  a compact layout and a tightly integrated set of libraries. As a result,
+ory reduction with lower overhead than traditional memory dedu-                                 even if multiple unikernels use the same libraries, they produce
+plication scanners and dynamically linked alternatives. Moreover, it                            distinct binary images. This occurs because libraries are compacted
+ensures consistent performance under high concurrency—something                                 within each instance. This becomes problematic in multi-tenant en-
+runtime deduplication methods fail to guarantee. Spacer-SLT is fully                            vironments, where many unikernels run concurrently on the same
+compatible with ASLR and available as open source on GitHub [25].                               server. Since most memory pages are instance-specific, only a small
+                                                                                                number of pages can be merged using memory deduplication—a
+CCS Concepts                                                                                    technique that merges identical memory pages to reduce overall
+                                                                                                memory consumption. Consequently, while individual unikernels
+• Software and its engineering → Virtual machines.                                              may have a small memory footprint, deploying hundreds or thou-
+                                                                                                sands of them can lead to unexpectedly high memory consump-
+Keywords                                                                                        tion—even with a background deduplication scanner like the Kernel
+Unikernels, Virtualization, Memory Deduplication, Cloud Comput-                                 Samepage Merging (KSM) daemon [6].
+ing, FaaS, Alignment                                                                               This limitation has already been addressed by Spacer [27] which
+                                                                                                leverages library alignment: placing libraries at fixed, absolute ad-
+ACM Reference Format:                                                                           dresses to increase the likelihood of identical page layouts across
+Gaulthier Gain, Benoît Knott, Cyril Soldani, and Laurent Mathy. 2025. Mem-                      unikernels. This significantly improves deduplication efficiency.
+ory Matters: Load-Time Deduplication for Unikernels. In ACM Symposium                           Experiments with Unikraft [36] have shown up to a 3× reduction
+on Cloud Computing (SoCC ’25), November 19–21, 2025, Online, USA. ACM,                          in memory usage with Spacer and KSM, compared with other con-
+New York, NY, USA, 15 pages. https://doi.org/10.1145/3772052.3772247                            figurations. However, Spacer still depends on runtime memory
+                                                                                                deduplication scanners, such as KSM, which present fundamental
+                                                                                                trade-offs: quiet modes are CPU-friendly but slow to converge, often
+                                                                                                missing sharing opportunities. Aggressive modes offer faster con-
+Permission to make digital or hard copies of all or part of this work for personal or           vergence but increase CPU load [27, 85] and may be overwhelmed
+classroom use is granted without fee provided that copies are not made or distributed
+for profit or commercial advantage and that copies bear this notice and the full citation       by high-density and bursty serverless workloads. In such scenarios,
+on the first page. Copyrights for components of this work owned by others than the              KSM fails to provide uniform and timely memory reduction, leading
+author(s) must be honored. Abstracting with credit is permitted. To copy otherwise, or
+republish, to post on servers or to redistribute to lists, requires prior specific permission
+                                                                                                to unfair memory sharing across instances. Additionally, dedupli-
+and/or a fee. Request permissions from permissions@acm.org.                                     cation mechanisms based on CoW (Copy-on-Write) semantics have
+SoCC ’25, Online, USA                                                                           been shown to expose timing side channels [3, 10, 30, 62, 76, 77, 86],
+© 2025 Copyright held by the owner/author(s). Publication rights licensed to ACM.               undermining isolation guarantees in multi-tenant environments.
+ACM ISBN 979-8-4007-2276-9/2025/11
+https://doi.org/10.1145/3772052.3772247
+SoCC ’25, November 19–21, 2025, Online, USA                                               Gaulthier Gain, Benoît Knott, Cyril Soldani, and Laurent Mathy
+
+
+   Another alternative is to adopt a dynamically linked model,           with the unikernel using the Kernel-based Virtual Machine [61]
+where multiple unikernels share dynamic libraries at runtime. While      (KVM) API to manage low-level hardware operations.
+this approach can significantly reduce memory usage, it compro-
+mises the immutability and simplicity that define unikernels. It         2.2    Memory Deduplication Scanner
+also introduces runtime overhead and added complexity. This ul-          The Linux Kernel Samepage Merging [6] (KSM) daemon identifies
+timately undermines key design goals such as performance and             and deduplicates identical memory pages by mapping them to a
+security [36, 41].                                                       single physical frame and marks them Copy-on-Write (CoW). KSM
+   These limitations highlight the need for a better approach that       uses two red-black trees: the stable tree, for merged pages to opti-
+preserves the core principles of unikernels while still enabling         mize future lookups, and the unstable tree, for unchanged pages
+isolation and efficient memory reuse. To this end, we introduce          awaiting re-evaluation. The use of CoW semantics on deduplicated
+Spacer-SLT (Share at Load Time): a novel mechanism (based on             memory pages has been shown to introduce timing side-channel
+Spacer [27]) that enables deterministic memory sharing by map-           vulnerabilities, allowing malicious VMs to detect or infer the pres-
+ping identical pages from different unikernel instances to the same      ence of shared pages with other VMs [3, 10, 30, 62, 76, 77, 86]. By
+memory frames at load time. Unlike prior solutions, Spacer-SLT           measuring access latencies and triggering CoW faults (via writable
+ensures immediate memory sharing, eliminating the CPU cost and           pages), attackers can exploit these timing differences to extract
+timing convergence trade-offs of deduplication scanners. It also         sensitive information across isolation boundaries. KSM’s behavior
+maintains a fully static and immutable build model, avoiding the         can be manually configured with several parameters [6, 20].
+issues associated with dynamic libraries, such as symbol resolu-
+tion [18], greater attack surface, and challenges with portability and
+                                                                         2.3    Aligning Libraries with Spacer
+deployment complexity [15, 17]. Spacer-SLT is implemented via a
+dedicated toolchain and a custom loader based on Firecracker [1].        While unikernels deliver outstanding performance and have nu-
+Spacer-SLT also supports ASLR (Address Space Layout Random-              merous benefits, their specialized nature introduces two main chal-
+ization) for enhanced security, while still preserving deduplication     lenges when different unikernels include varying sets of libraries.
+efficiency. We evaluate Spacer-SLT across multiple configurations        In such cases, even common libraries may be placed at different
+in both homogeneous and heterogeneous deployment scenarios. Re-          memory locations across instances. These challenges are: (a) Page
+sults show that it delivers faster, fairer, and lower-overhead memory    misalignment, making pages appear different (b) In addition, it
+reduction, outperforming both runtime deduplication and dynamic          makes cross-reference addresses different in instructions such as
+linking approaches in serverless-like workloads.                         CALL or LEA. Both issues cause each unikernel to generate unique
+   Our main contributions are the following: (i) We extend Spacer        pages (even if they share the same libraries). These two limit the
+with a toolchain and a custom loader based on Firecracker. This          effectiveness of memory deduplication between unikernels.
+enables memory deduplication to occur at load time, rather than              The Spacer [27] page alignment tool was designed to mitigate
+the slower, unpredictable, and more CPU-intensive runtime pro-           those issues. The overall idea behind Spacer is quite simple: align
+cess. (ii) We present a comprehensive performance evaluation that        libraries by placing them at absolute addresses (page aligned) that
+highlights the limitations of the conventional method of loading         are common to all unikernel instances to increase the potential
+unikernels and using KSM compared to our proposed approach.              sharing between them. Spacer is a standalone tool that analyzes all
+                                                                         unikernels in a workspace (a folder that contains several unikernels)
+                                                                         and builds a global map that assigns a unique absolute address to
+2     Background                                                         each library. The tool generates a custom linker script for each
+This section summarizes unikernels, detailing how they are built         unikernel. This script is then used to relink the unikernel image
+and loaded via a type-2 hypervisor. It also introduces Spacer, a         to use the assigned memory addresses. Each unikernel contains
+tool leveraging library alignment to improve memory sharing in           multiple sections, with some sections representing libraries that
+unikernels.                                                              include their own code (.text) and read-only data (.rodata). When
+                                                                         a library is not used in a particular unikernel, a gap (pages filled with
+                                                                         zeros) is inserted in its place (through linker instructions). Spacer
+2.1     Unikernels                                                       can perform link time ASLR to enhance unikernel security. This is
+Unikernels represent a paradigm shift in operating system design,        achieved by employing a “trampoline table” for each library. These
+focusing on extreme specialization for running single applications       tables contain problematic instructions, such as CALL or LEA, that
+or services. At their core, unikernels leverage a library operating      use addresses from other sections or libraries, allowing identical
+system (libOS) concept, where an application is tightly integrated       libraries to be used at different addresses across executions.
+with the underlying kernel. In general, they are compiled to include
+only the necessary OS functionality, such as required system calls       3     Problem Statement
+and drivers, forming a single and immutable executable image. The        Aligning libraries increases the number of identical pages, facilitat-
+application code and libraries are compiled into a single statically     ing identification and merging by a runtime memory deduplication
+linked image containing all the components necessary for seamless        daemon like KSM. This results in notable memory savings when
+execution. When loaded, the hypervisor allocates virtual memory          multiple instances sharing common libraries are active on the same
+to create a dedicated space for the unikernel. It parses the ELF file,   machine. However, this method relies on a background memory
+maps segments into memory with proper protections, and interacts         scanner, which introduces inherent issues due to the scanning and
+Memory Matters: Load-Time Deduplication for Unikernels                                                                                       SoCC ’25, November 19–21, 2025, Online, USA
+
+
+merging process that we aim to eliminate with our approach. The                            unikernels using a global map to position libraries at fixed absolute
+main limitations of KSM are: §1 KSM convergence time: KSM                                  addresses. It also supports ASLR through the use of trampoline ta-
+offers memory deduplication, but its effectiveness with ephemeral                          bles2 , enhancing memory sharing across multiple concurrent ASLR
+unikernels presents a double-edged sword. While a conservative                             instances.
+strategy reduces CPU usage, it takes longer to identify duplicates.
+This significantly hinders KSM’s ability to consolidate memory                               Toolchain                                             *existing work    Unikernels loaded
+                                                                                                                                                                        in memory
+before short-lived unikernels terminate, leading to missed oppor-                                 Aligner*                  Aligned
+tunities for memory savings. An aggressive KSM configuration                                      (Spacer)                 unikernel
+
+is not a perfect solution either. While it speeds up deduplication,                                                                                                     Custom loader
+the rapid arrival of many unikernels can overwhelm KSM. This                                                                                                           (Firecracker) e
+can still lead to missed sharing opportunities, limiting memory                                     ① File Desc.            ② Libs               ③ ELF
+                                                                                                     Generator             Extractor             Mini er
+benefits. §2 KSM performance (CPU): An aggressive KSM mode
+significantly reduces the time to consolidate memory but comes                               Workspace                                       tpl: trampoline tables Libraries pool (/dev/shm)
+at the cost of higher CPU usage. KSM uses more CPU cycles to                                       Unikernel 1 directory         Unikernel 2 directory (ASLR)
+scan and merge identical pages, which negatively affects overall                                                                                                    lib1      …       libN
+system performance. §3 KSM variability and load sensitivity:                                     sources                          sources               .data
+                                                                                                  object   .desc    .data          object      .desc
+KSM’s deduplication effectiveness is not consistent. Memory re-                                     les                                les             (tpl.{…})
+                                                                                                                                                                    lib1      …       libN
+                                                                                                                                                                    (ASLR)            (ASLR)
+duction depends heavily on the system load and timing of instance
+launches. Under low load, KSM can achieve substantial savings;
+however, as concurrency increases, its merging capability deterio-                         Figure 1: High-level architecture: Using the Spacer Aligner
+rates, resulting in higher memory usage. This non-determinism can                          tool, our toolchain extracts libraries from unikernels into a
+make resource provisioning unpredictable, particularly in multi-                           shared pool (default: /dev/shm). A description file and appli-
+tenant environments. §4 KSM performance (I/O and TLB1 ): Be-                               cation/library data enable the custom loader to run multiple
+fore being merged by KSM into a single read-only (or copy-on-                              unikernels by sharing common libraries.
+write) frame, identical pages are first allocated and then mapped
+to different physical frames. This requires unnecessary I/O and
+copies to allocate and fill frames. In addition, the merging process                          The high-level architecture of our solution is depicted in Figure 1.
+locks the page tables and issues TLB shootdowns (TLB flushes),                             Four major elements can be discerned in this diagram: a toolchain,
+which can increase memory access latency and degrade system                                a unikernel workspace, a pool of libraries and, finally, a custom
+performance. §5 KSM writable pages: Relying on memory dedu-                           fi   loader (based on Firecracker [1]). As for Spacer, we have based our
+                                                                                            fi
+
+
+plication for writable pages is vulnerable to memory disclosure                            implementation on Unikraft [36] since it supports a wide range
+attacks [3, 10, 30, 62, 76, 77, 86], which are based on a difference                       of libraries, is open source, and is under active development. Nev-
+in write access time on the deduplicated memory pages that are                             ertheless, the complete toolset should work with minor changes
+recreated by CoW. Moreover, deduplicating writable pages can also                          for other library OSes and unikernels. In addition, the toolchain
+degrade performance [27]. It is possible to modify this behavior, but                      and the custom loader can handle both regular and ASLR Spacer
+it requires either modifying the underlying memory scanner or the                          unikernels.
+hypervisor (i.e., the madvise() may be applied only to read-only
+pages for KSM). §6 Spacer size (ELF inflation): Although align-                            4.1       Toolchain
+ment does not significantly increase image size, Spacer misses the                         The toolchain contains the essential tools for preparing unikernels,
+opportunity to efficiently share libraries among multiple unikernels                       ensuring compatibility with our custom loader. The development
+on disk. Libraries shared by multiple unikernels are stored on disk                        of the toolchain involved integrating three new tools in addition
+once per unikernel image (ELF file) using them, instead of being                           to the Spacer tool (Aligner). This one generates aligned unikernels
+shared among them (disk deduplication). This last drawback is not                          by using object files and custom linker scripts to place libraries at
+related to KSM but rather to the current behavior of Spacer.                               predefined memory addresses. Each tool can be executed offline
+                                                                                           (e.g., in a CI/CD pipeline). With our added contributions, the three
+4     Architecture                                                                         distinct components are: ① File Description Generator tool: After
+This section outlines the architecture we developed to address the                         aligning unikernels with the Spacer tool, a binary format descrip-
+challenges highlighted in the previous section. We employ the term                         tion file (.desc) is generated for each unikernel by analyzing its
+“libraries” to encompass both internal [36] (e.g., lib-scheduler, lib-                     underlying ELF file. This file includes a comprehensive list of li-
+boot, etc.) and external libraries (e.g., OpenSSL [59], musl [21], etc.),                  braries used by the unikernel, along with additional metadata such
+as well as applications (e.g., SQLite [16], Nginx [66], etc.).                             as whether the unikernel uses ASLR, and the start address and size
+    Our architecture was developed with the Spacer Aligner tool [27]                       of its data section. Each library entry contains the library name, its
+as its foundation, upon which additional components were inte-                             corresponding size, and its start address. We opted for the binary
+grated. The Spacer tool, publicly available on GitHub [23], aligns                         format to improve performance, but it can be easily converted to
+                                                                                           other formats such as YAML or JSON. ② Libs Extractor tool: As all
+1 The Translation Lookaside Buffer (TLB) is a page table cache that accelerates the        2 Tables that contain problematic instructions (e.g., those using addresses from other
+translation of virtual addresses to physical ones.                                         sections or libraries). There is one trampoline table per library.
+SoCC ’25, November 19–21, 2025, Online, USA                                                                Gaulthier Gain, Benoît Knott, Cyril Soldani, and Laurent Mathy
+
+
+unikernels are aligned, the code (.text) and the read-only data                          4.3    Library Pool
+(.rodata) of different copies of a library are therefore identical. To                   Library code and their associated read-only data are extracted into
+avoid inflating unikernel size by including each library in every                        an external library pool. By default, the Libs Extractor tool places
+instance, this tool extracts (compiled) libraries as binary files into                   these libraries in /dev/shm, which resides entirely in memory, pro-
+a dedicated library pool. We will discuss this pool further in Sec-                      viding significantly faster access compared with traditional disk-
+tion 4.3. ③ ELF Minifier tool: Once all libraries are extracted, the                     based storage. This approach not only accelerates boot times but
+underlying ELF file is stripped down to include only the aggregated                      also facilitates efficient sharing of libraries (in read-only mode)
+data section (.data) of each library. All other sections and the ELF                     across multiple unikernels using a combination of shm_open and
+header itself are removed. This results in a minimal raw binary file                     mmap(), as illustrated in Figure 3.
+that can be efficiently loaded directly into memory by the hyper-
+visor. Note that if ASLR is used, the minimal binary file is slightly                                                  unikernel address space
+more complex and may contain several sections as illustrated in
+
+
+
+
+                                                                                                            tpl.lib1
+
+
+
+
+                                                                                                                              tpl.lib3
+
+
+
+
+                                                                                                                                                tpl.lib2
+Figure 2.                                                                                              …               lib1              lib3              lib2     …
+                                                                                          unikernel1       shm_open()
+                                                                                                            mmap()
+ Legend:                                  u16    variable         u64            u64
+ H: header                                                                                Libraries
+ tpl: trampoline table
+                                       name
+                                      length
+                                                   section
+                                                    name
+                                                                  start
+                                                                 address          size
+                                                                                          pool             lib1                          lib2                     lib3
+       u16
+                                                                                                                                                           shm_open()
+                                                                                                                                                            mmap()
+   #sections         H
+                                          data (bytes)
+
+
+
+
+                                                                                                            tpl.lib2
+
+
+
+
+                                                                                                                              tpl.lib1
+
+
+
+
+                                                                                                                                                tpl.lib3
+                                                                                                       …               lib2              lib1              lib3     …
+  H           tpl.lib1         H            tpl.lib2         H              tpl.lib3      unikernel2                   unikernel address space
+          H                    tpl.lib4                 H                   …
+  H                      non-shareable rodata.lib1                      H         …      Figure 3: Aligned libraries are shared across unikernels via
+                                                                                         shm_open() and mmap() by the hypervisor, while trampoline
+Figure 2: Representation of a minimal raw binary file used                               tables remain unikernel-specific when using ASLR.
+by the custom loader (ASLR only). In vanilla, only the data
+section (without its header) is included.                                                   Each library contains two binary raw files: a vanilla version and
+                                                                                         an ASLR version (prefixed with the keyword aslr). This separation
+                                                                                         is necessary because the library code differs between the two ver-
+   When using ASLR, a field representing the number of non-                              sions. In the ASLR version, problematic instructions of each library
+shareable sections is added at the beginning of the file. The file                       are isolated in trampoline tables, unlike the vanilla version.
+also contains the trampoline table (e.g., tpl.lib{1-4}) of each li-                      4.3.1 Managing the library pool. By default, all libraries are placed
+brary. In this case, a header is added to the binary file, containing                    in /dev/shm by the Libs Extractor tool, based on the assumption
+the library name (along with its length), the memory start address,                      that a unikernel will be deployed soon after being processed by
+and the size of each trampoline table. Still, for the ASLR configura-                    the toolchain. Numerous essential libraries (e.g., ukboot, uksched,
+tion, some libraries may have their .rodata section not shareable.                       etc.) are required by various unikernel instances and are therefore
+Indeed, some of them (e.g., libc and lwip) have relocation read-only                     preloaded into memory to reduce startup latency. This preloading
+data, which may vary depending on the order of the other libraries                       provides a clear gain in startup performance, leveraging additional
+(since libraries are shuffled for ASLR configurations). These non-                       memory for efficient startup. The library placement behavior can be
+shareable sections are added to this minimal file instead of being                       modified: the tool allows placing all libraries of a specific unikernel
+extracted to the library pool. Note that these 3 tools can be executed                   in its current workspace on disk instead (see Section 5.4). Regarding
+in any order. However, a unikernel must be aligned by the Spacer                         runtime management, the custom loader can be easily modified to
+tool before it can be processed by the rest of the toolchain.                            monitor library usage and remove libraries from the memory pool
+                                                                                         once they become unnecessary, such as upon a unikernel’s exit or
+4.2      Unikernels Workspace                                                            through periodic cleanup (e.g., a cron job). This approach provides
+This is the root directory containing a set of unikernels. Each                          flexibility, allowing the system to trade off memory footprint against
+unikernel is stored in its own folder. Before being processed by                         startup performance according to deployment requirements.
+the toolchain, a folder contains the object files for a specific uniker-
+nel. Once the unikernel is processed by the toolchain, its directory                     4.4    Custom Loader (hypervisor)
+contains a description file named .desc (specifying the libraries                        We developed a custom loader that uses this new unikernel repre-
+required by the unikernel) and a binary file named .data, which                          sentation to perform deduplication at load time, i.e. it directly maps
+combines data, trampoline tables, and non-shareable read-only data                       the library pages onto the shared frames when loading the kernel
+(the latter two used only for ASLR) into a single and compact file                       image into main memory. Rather than developing a new loader
+that replaces the traditional ELF file.                                                  from scratch, we modified the Firecracker hypervisor [22]. We chose
+Memory Matters: Load-Time Deduplication for Unikernels                                                                         SoCC ’25, November 19–21, 2025, Online, USA
+
+
+Firecracker instead of QEMU [9] because Firecracker has a much                           memory sharing by using libraries alignment; (4) Spacer-SLT (Share
+smaller code base and delivers better performance [1]. However,                          at Load Time), our custom loader based on Spacer. Additionally, we
+our implementation could be easily ported to other hypervisors.                          present the ASLR variants for certain experiments. To implement
+                                                                                         ASLR, we followed a similar approach to Spacer, which involves
+                                    hypervisor address space                             randomizing the memory layout during the linking stage (using
+                                      unikernel address space                            linker scripts) [27]. In all ASLR setups, the libraries were rearranged,
+                                                                                         and a random offset was introduced between each library, creating
+
+
+
+
+                                                                                 stack
+                                                                          heap
+                       lib1
+           tpl.lib1
+
+
+
+
+                                     tpl.lib3
+
+
+
+                                                lib3
+                        .text
+                      .rodata
+                                …                 .text
+                                                .rodata
+                                                          …   data                       varied images. All these operations were performed offline (before
+                                                                                         executing the unikernels).
+                          shm_open()                          memcpy()
+                                                                                             Our evaluations covered short-lived and long-lived unikernels,
+                      ②     mmap()
+                                                               ③                         deployed in heterogeneous (different unikernel applications such
+                                                                                         as web servers, databases, proxy servers, etc.) and homogeneous
+                      lib1      lib2            lib3             .data
+                                                                tpl.{…}                  environments (several instances of the same unikernel). We aimed
+    desc. ①                                                   Binary le                  to simulate SaaS (Software as a Service) and FaaS (Function as a
+                                                                                         Service) environments by using unikernels with varying lifetimes
+                                                                                         and workloads. A comprehensive list of applications, including their
+Figure 4: Our Firecracker-based loader parses a library de-                              functionalities and sources, can be found in our Github repository3 .
+scription file (①), maps libraries to shared memory (②), and                                 We sought to answer the following questions through our evalu-
+places non-shareable sections (e.g., data, trampolines) into                             ation: (1) In Section 5.1: How effective is Spacer-SLT’s deduplication
+the unikernel address space from a minimal binary (③).                                   compared with the conventional method of loading unikernels and
+                                                                                         relying on KSM to merge identical memory pages? (2) In Section 5.2:
+                                                                                         How consistent is Spacer-SLT’s memory reduction compared with
+   Traditionally, the hypervisor allocates virtual memory for the                        KSM under varying system load? (3) In Sections 5.3 and 5.4: What
+unikernel using anonymous memory mapping. The size is de-                                is the impact of managing libraries through our library pool mecha-
+termined beforehand, either specified in a configuration file or                         nism? To answer this, we evaluated overall memory usage (uniker-
+passed as a program argument. After being parsed (ELF parsing),                          nel + hypervisor), disk usage, and key performance metrics in-
+the unikernel segments are loaded into this memory area and the                          cluding page faults, TLB flushes, hypervisor boot time, and total
+unikernel is started by jumping to its start address. In our imple-                      execution time (covering creation, boot, run, shutdown, and de-
+mentation, depicted in Figure 4, we depart from the conventional                         struction of the unikernel). We also measured the time required to
+approach of providing an ELF file for the vanilla version of Fire-                       load a library from disk when it is not cached. (4) In Section 5.5:
+cracker. Instead, we supply a description file (containing a list of                     What is the impact of running multiple ASLR-based unikernels? (5)
+libraries along with their names, start addresses and sizes), along-                     In Section 5.6: What are the benefits of Spacer-SLT compared with
+side a minimal binary file containing library and application data.                      a dynamically linked approach?
+Subsequently, our loader parses the description file and iterates                            All experiments were conducted on a Debian 11 (bullseye) server
+over the library list (step ①), mapping each library individually                        using a Linux kernel 6.1, gcc 10.2.1 (GNU ld 2.35.2 as linker). Our
+to shared memory via a combination of shm_open() and mmap()                              current testbed with Linux kernel 6.1 prevented UKSM installation
+(step ②). In this case, the libraries are placed in shared memory                        due to its discontinued maintenance. We discuss UKSM in more
+segments, unlike the vanilla approach, where they were placed in                         detail in Section 6.2. The host machine used for the experiments has
+anonymous memory. Moreover, complete parsing of the ELF file as                          32 GB of RAM and an Intel Xeon CPU (E5-2650 v2 @ 2.60GHz) with
+well as the full unikernel extraction is no longer necessary since                       32 cores. In addition, Unikraft Enceladus 0.8.0 (with Firecracker
+the libraries are already in memory. Only the data section and the                       support [80]) has been used for the experiments.
+trampoline tables are parsed and copied into the unikernel address
+space using memcpy() (step ③). Furthermore, our approach facili-                         5.1     Memory Reduction: Spacer-SLT vs. KSM
+tates the management of unikernels using ASLR. Specifically, only
+                                                                                         This section evaluates the memory reduction gain offered by Spacer-
+the code and relocatable read-only data are mapped to shared mem-
+                                                                                         SLT compared with KSM tuned according to 2 modes. In this ex-
+ory segments, while trampoline tables and non-shareable read-only
+                                                                                         periment, a homogeneous environment was selected to focus on
+data are handled similarly to the data section. We implemented our
+                                                                                         deduplication performance. Each KSM mode offers different trade-
+custom loader on top of Firecracker v1.1.0; the corresponding patch
+                                                                                         offs between convergence time and CPU overhead: (𝑖) KSM-quiet:
+is available on GitHub [24].
+                                                                                         the default KSM setup that scans 100 pages every 20 ms, optimized
+                                                                                         for CPU usage but slower in merging identical pages into the same
+5    Evaluation
+                                                                                         frame. (𝑖𝑖) KSM-full: A manually configured policy [68] that de-
+This section details the experiments conducted by comparing var-                         livers memory efficiency for our workload, yet at the expense of
+ious unikernels and their configurations. Most of the following                          considerable CPU consumption. For this setup, KSM is set to scan
+experiments involved at least four distinct configurations, includ-                      20000 pages every millisecond. This setting uses the maximum
+ing: (1) Default, which is the basic configuration used in Unikraft;                     values that continuously monopolize a full CPU core for KSM. We
+(2) DCE, which involves activating Dead Code Elimination to min-
+imize the size of unikernels; (3) Spacer, a method that enhances                         3 https://github.com/gaulthiergain/spacer-slt
+SoCC ’25, November 19–21, 2025, Online, USA                                                                                            Gaulthier Gain, Benoît Knott, Cyril Soldani, and Laurent Mathy
+
+
+
+                 20                                                                       20
+  Memory (GiB)
+
+
+
+
+                                                                           Memory (GiB)
+                 15                                                                       15
+                                         DCE (KSM)                                                                                                       DCE (KSM)
+                 10                                                                       10
+                                         Default (KSM)                                                                                                   Default (KSM)
+                  5                      Spacer (KSM)                                                5                                                   Spacer (KSM)
+                                         Spacer-SLT                                                                                                      Spacer-SLT
+                  0                                                                                  0
+                      0   10   20   30        40     50   60     70   80                                                  0       10    20        30        40          50        60         70         80
+                                         Time (s)                                                                                                       Time (s)
+ (a) KSM-quiet: KSM takes time to identify and merge duplicate             (b) KSM-full: KSM achieves better memory reduction by using more CPU cycles,
+ pages, resulting in minimal memory savings.                               but it is overwhelmed by the rapid arrival of many unikernels.
+
+
+Figure 5: Evolution of the physical memory used by 128 identical FaaS unikernels (+hypervisor) being benchmarked according
+to 2 different configurations: (a) KSM-quiet and (b) KSM-full. Spacer-SLT achieves the lowest memory consumption in both
+cases without any performance penalties.
+
+
+applied these two modes to a specific unikernel under the Default,                        are launched in rapid succession, KSM becomes overwhelmed and
+DCE, and Spacer configurations to demonstrate the advantages of                           unable to keep up with the growing memory footprint.
+Spacer-SLT.                                                                                   The KSM-quiet mode is overwhelmed from the outset due to
+   The benchmarked unikernels are implemented using the Go                                its slow scanning rate, offering only marginal memory savings
+runtime, commonly used in FaaS environments. They behave as                               throughout the experiment. Even though we focused on Spacer
+serverless functions intended for FaaS deployments. To emulate a                          with KSM, the same issue occurs with other configurations, such
+bursty, high-density scenario, we sequentially launched 128 identi-                       as DCE and Default (not shown for readability). In addition to
+cal instances. Although typical FaaS functions often run for under                        average memory usage, we also illustrate the variation in memory
+one second [74], each instance here runs for approximately 10                             consumption over time during each unikernel’s 10-second lifetime.
+seconds to observe the convergence behavior of KSM and avoid                              KSM-full exhibits greater fluctuations due to its policy, which can
+overstating its limitations on very short-lived workloads. During                         still merge portions of each unikernel’s memory.
+the experiment, we measured both memory usage and total execu-
+tion time.
+                                                                                          per unikernel (MiB) ± Std Dev
+
+
+
+
+                                                                                                                          135
+   Figure 5a shows the initial performance of KSM with KSM-
+                                                                                              Average memory usage
+
+
+
+
+quiet. While KSM has a low CPU impact, it takes time to identify                                                          130
+                                                                                                                                                                                         Spacer (KSM-quiet)
+and merge duplicate pages, resulting in minimal memory savings.                                                           125                                                            Spacer (KSM-full)
+Spacer-SLT outperforms all other configurations in memory use.                                                            120
+                                                                                                                                                                                         Spacer-SLT
+
+During the plateau phase, it consumes 24% less memory than DCE                                                            115
+(KSM), 27% less than Default (KSM), and 30% less than Spacer (KSM).
+                                                                                                                          110
+The difference in execution times between the configurations is                                                                  0      20         40          60            80        100        120
+negligible with KSM-quiet mode. Because this mode provided only                                                                                         Unikernel instance (ID)
+
+minimal memory footprint reduction, we evaluated a more aggres-
+sive configuration (KSM-full), as shown in Figure 5b. KSM-full                            Figure 6: Average physical memory usage per instance for
+achieved better memory reduction overall than KSM-quiet, but                              128 benchmarked FaaS unikernels (including hypervisor).
+the rapid arrival of many unikernels caused it to scan the mem-                           Spacer-SLT ensures consistent memory usage.
+ory of all instances without being able to merge pages effectively,
+leading to missed sharing opportunities. Spacer-SLT remained the                              These experiments demonstrate that Spacer-SLT outperforms
+superior performer, consuming on average 16% less memory than                             KSM in deduplication efficiency when handling a (large) batch of
+DCE (KSM), 19% less than Default (KSM), and 23% less than Spacer                          multiple unikernels running concurrently. KSM struggles to merge
+(KSM). In addition, this improvement in memory use came at a cost.                        all sharing opportunities due to the high volume of memory pages
+We observed a slight increase in execution time for all KSM-based                         it needs to scan and potentially merge.
+variants, taking 10% longer compared with KSM-quiet.
+   To further evaluate the efficiency of our approach, we measured                        5.2                                   KSM Variability vs. Spacer-SLT Consistency
+the average physical memory usage per instance for the 128 FaaS                           To better understand how KSM’s memory deduplication perfor-
+unikernels from the previous experiment. The results, shown in Fig-                       mance scales with system load, we measured the physical memory
+ure 6, highlight Spacer-SLT’s ability to maintain consistent memory                       usage of a specific unikernel instance while varying the total num-
+usage across all instances. In contrast, KSM-based configurations                         ber of concurrently running instances (4, 8, 16, 32, and 64). Each
+exhibit less stable behavior. With the KSM-full setting, the first few                    configuration was executed five times to capture variability, and
+unikernels benefit from notable memory deduplication, as there                            results are shown in Figure 7. For readability, we only compared
+are fewer pages to scan and merge. However, as more unikernels                            Spacer (with KSM-full) and Spacer-SLT. The plot reveals that, when
+Memory Matters: Load-Time Deduplication for Unikernels                                                                                                                                     SoCC ’25, November 19–21, 2025, Online, USA
+
+
+                                                                                                                                                40
+using an aggressive KSM mode, the memory usage of the observed
+
+
+
+
+                                                                                                                       Size on the disk (MiB)
+                                                                                                                                                                   binary          pool            desc.
+instance increases with the number of concurrently running in-
+stances, while the variability across runs decreases. This trend
+                                                                                                                                                20
+suggests that KSM’s ability to detect and merge duplicate pages is
+heavily influenced by system load. With fewer instances, KSM has
+more time and CPU resources to scan memory and perform dedupli-
+                                                                                                                                                    0
+cation, resulting in lower — but more variable — memory usage. As                                                                                            DCE       Default   Spacer   Spacer-SLT    DCE          Default         Spacer   Spacer-SLT
+                                                                                                                                                                                                       (ASLR)        (ASLR)         (ASLR)     (ASLR)
+concurrency increases, KSM becomes overwhelmed by the growing
+memory footprint and cannot keep up with the rate of incoming
+                                                                                                                       Figure 8: Spacer-SLT reduces disk usage for 20 unikernels by
+pages, leading to higher and more stable (but less efficient) memory
+                                                                                                                       extracting common libraries into a shared pool.
+usage.
+Memory usage of a specific instance (MiB)
+
+
+
+
+                                                                                                                       string table section (.shstrtab) which contains more entries4 , and
+                                            120
+                                                                                                                       the trampoline tables for the ASLR version. Figure 8 illustrates the
+         ± Std Dev in 5 runs
+
+
+
+
+                                                                                                                       size occupied on the disk by the unikernel files. Since libraries (code
+                                                                                                                       and read-only data) are extracted into a common library pool, our
+                                            100
+                                                                                        IQR Spacer (KSM-full)
+                                                                                                                       approach considerably reduces the total size. For the vanilla version,
+                                                                                        Median Spacer (KSM-full)       it leads to a 3.3× reduction compared with DCE, a 5.5× reduction
+                                                                                        IQR Spacer-SLT (not visible)
+                                             80                                         Median Spacer-SLT
+                                                                                                                       compared with Default, and 5.8× compared with Spacer (KSM). This
+                                                                                                                       reduction is smaller for ASLR versions where trampoline tables
+                                                     4       8            16            32                 64
+                                                                  Number of instances                                  and non-shareable read-only data (different relocations) cannot be
+                                                                                                                       shared between instances, resulting in a 1.7× reduction compared
+Figure 7: Memory usage of a specific single instance over 5                                                            with DCE unikernels, and in a 2.6× and 3.3× file size reduction
+runs with concurrent unikernels. KSM shows increasing and                                                              compared with Default (KSM) and Spacer (KSM).
+less variable usage under heavy load. Spacer-SLT remains                                                                   We then ran these 20 applications (one application per unikernel
+stable but slightly higher at low concurrency due to non-                                                              instance) to measure the total amount of memory used and to
+merging of writable pages.                                                                                             compare our approach with KSM. The total memory usage (for all
+                                                                                                                       unikernels + hypervisor) is depicted in Figure 9.
+   In contrast, Spacer-SLT exhibits no variability across runs, con-
+sistently achieving the same memory footprint regardless of the                                                                                                                                  Vanilla
+number of running instances. However, unlike KSM, Spacer-SLT                                                                                            75                                                 DCE (KSM)                     Spacer (KSM)
+
+does not merge writable pages. As a result, in low-concurrency                                                                                                                                             Default (KSM)                 Spacer-SLT
+                                                                                                                                                        50
+scenarios where KSM has time to deduplicate more aggressively, it
+can achieve better memory reduction. However, Spacer-SLT offers a                                                                                       25
+                                                                                                                                     Memory (MiB)
+
+
+
+
+predictable and efficient memory profile under load, making it more                                                                                      0
+suitable for high-density FaaS deployments requiring scalability.                                                                                                                                 ASLR
+
+                                                                                                                                                        75                                                 DCE (KSM)                     Spacer (KSM)
+                                                                                                                                                                                                           Default (KSM)                 Spacer-SLT
+5.3                                               Evaluating Spacer-SLT                                                                                 50
+This section showcases Spacer-SLT’s ability to achieve better met-
+                                                                                                                                                        25
+rics compared with the traditional approach of loading unikernels
+and relying on KSM for merging identical memory pages. To ensure                                                                                         0
+                                                                                                                                                              0             5        10          15             20             25             30
+a fair comparison, we evaluated Spacer-SLT against KSM with its                                                                                                                                 Time (s)
+default settings (KSM-quiet) because our testing criteria are more
+deteriorated by higher CPU usage than by slower KSM convergence
+                                                                                                                       Figure 9: Evolution of the physical memory used by 20 differ-
+speed.
+                                                                                                                       ent unikernels and the hypervisor (vanilla and ASLR) over
+   We consider an environment that includes various applications
+                                                                                                                       time. Spacer-SLT performs memory deduplication at load
+ported as unikernels. We used 20 different applications [25] for
+                                                                                                                       time, which directly reduces memory usage.
+some experiments: most of them have a network stack since uniker-
+nels are fairly well suited for a cloud environment. We then used
+different types of unikernels: short-lived unikernels that last only a                                                    With KSM, memory peaks appear at the beginning (from 0 to 4
+few milliseconds and long-lived unikernels that last tens/hundreds                                                     seconds) and then slowly decrease thanks to page merging. With
+of seconds. In addition, we also consider different workloads: some                                                    Spacer-SLT, the read-only pages are mapped directly to the same
+unikernels are idle and others are put under load. We limited our-                                                     physical frames and memory peaks are reduced. It can also be seen
+selves to 20 applications because it would have been relatively                                                        that KSM can merge more pages than our custom loader. Indeed,
+time-consuming to port new ones.                                                                                       after convergence, memory usage fluctuates between 13 MiB for
+   First, we analyzed the size of the unikernel files (on the disk).                                                   Spacer (KSM) and 15.6 MiB for Spacer-SLT. This is because KSM
+Using Spacer caused inflation. This inflation is due to the header                                                     4 Instead of having aggregated sections, they are disaggregated per libraries.
+SoCC ’25, November 19–21, 2025, Online, USA                                                                                                               Gaulthier Gain, Benoît Knott, Cyril Soldani, and Laurent Mathy
+
+
+merges identical writable pages such as pages related to heap, video                                              significantly reduces page faults. For vanilla workloads, Spacer-SLT
+memory, etc. This happens mainly on idle unikernels that tend                                                     generates on average 3×, 4.6×, and 5× fewer page faults than DCE
+to have identical writable pages. For the ASLR version, the same                                                  (KSM), Default (KSM), and Spacer (KSM), respectively. For some
+observations can be made except that the consumed memory is a bit                                                 unikernels like Nginx, the reduction is even more substantial, with
+higher. This is due to the size of trampoline tables and non-shareable                                            Spacer-SLT incurring 5.6×, 7×, and 7.6× fewer page faults than the
+read-only data of some libraries (e.g., newlibc [65], lwip [71], etc.),                                           configurations above. The low number of page faults in Spacer-SLT
+which generate a memory overhead.                                                                                 is likely due to its pre-loading of library code and read-only data
+   We also conducted controlled experiments to ensure that dedupli-                                               into memory. For ASLR, the impact of Spacer-SLT is diminished
+cation at load time does not impact the overall system performance.                                               because trampoline tables and non-shareable .rodata sections
+For Figures 10, 11 and 12, we isolated a single CPU core using                                                    introduce additional page faults when loaded into memory. As
+isolcpu and ran a specific instance for measurement while pin-                                                    a result, Spacer-SLT exhibits an average number of page faults
+ning it to that core. In parallel, on the other cores, a real-world                                               similar to DCE (KSM), but it achieves 1.5× and 1.9× fewer page
+scenario is simulated by launching the 20 unikernels from the previ-                                              faults compared with the other two configurations.
+ous experiment. Among those, some are idle (like Nginx and DNS)                                                       We also analyze the hypervisor load time and the total execution
+and others are actively running (like zlib and SQLite). Eight uniker-                                             time of different unikernels. In this context, load time refers to the
+nels were benchmarked, one at a time. We used the perf [28] tool                                                  time the hypervisor takes to initialize and fully load the unikernel
+to measure performance on the benchmarked instance, repeating                                                     into memory, without starting execution. Figure 11 presents these
+the experiments 30 times for each of the 8 unikernels. Four were                                                  load times for different unikernel configurations. Although load
+short-lived: a Hello World unikernel, a lambda function performing                                                time has only a minimal impact on long-lived unikernels, we include
+a 2× image upscale, a modified Nginx with full lwip support (net-                                                 these results for completeness and consistency.
+work stack), and a modified DNS using partial lwip support. The
+latter two were stopped just before invoking accept() to simulate                                                                                                 Short-lived                               Long-lived
+ephemeral unikernels. The other four were long-lived: a Mandel-                                                                                   DCE (KSM)
+                                                                                                                                                  Default (KSM)
+                                                                                                                                                                        Spacer (KSM)
+                                                                                                                                                                        Spacer-SLT
+
+brot generator that saves the result in an image file (1280 × 720                                                                            40
+                                                                                                                                   Vanilla
+
+
+with 10000 iterations), a parallel 2000 × 2000 matrix multiplier that
+also saves the result in a file, the SQLite speed test [79], and a                                                                           20
+zlib unikernel that inflates and deflates a 10MiB file. This selection
+                                                                                                                  Load time [ms]
+
+
+
+
+covers a range of short-lived and long-lived workloads.                                                                                       0
+                                                                                                                                                  dns     helloworld     lambda        nginx   mandelbrot matrix   sqlite   zlib
+
+                                                                                                                                                  DCE (KSM)             Spacer (KSM)
+                                                                                                                                                  Default (KSM)         Spacer-SLT
+                                                     Short-lived                           Long-lived
+                                                                                                                                             40
+                                         DCE (KSM)
+                                                                                                                                   ASLR
+
+
+
+
+                                         Default (KSM)
+                                  600    Spacer (KSM)
+                                         Spacer-SLT                                                                                          20
+                        Vanilla
+
+
+
+
+                                  400
+                                                                                                                                              0
+Number of page-faults
+
+
+
+
+                                  200                                                                                                             dns     helloworld     lambda        nginx   mandelbrot matrix   sqlite   zlib
+
+                                    0
+                                        dns     helloworld   lambda   nginx   mandelbrot matrix   sqlite   zlib
+                                                                                                                  Figure 11: Load time (ms) for heterogeneous unikernels:
+                                         DCE (KSM)
+                                         Default (KSM)                                                            Spacer-SLT is slightly faster than DCE, Default, and Spacer
+                                  600    Spacer (KSM)
+                                         Spacer-SLT                                                               (KSM) as most libraries are pre-loaded into memory.
+                        ASLR
+
+
+
+
+                                  400
+
+                                  200                                                                                To measure load time, we used Firecracker’s internal timestamp-
+                                    0                                                                             ing mechanism, which records the time elapsed until a specific I/O
+                                        dns     helloworld   lambda   nginx   mandelbrot matrix   sqlite   zlib
+                                                                                                                  port is written [60]. As can be seen, Spacer-SLT reduces the load
+                                                                                                                  time since most of the libraries are already loaded into memory.
+Figure 10: Page faults for vanilla and ASLR unikernels:
+                                                                                                                  Other configurations require parsing the underlying ELF file and
+Spacer-SLT reduces page faults in the vanilla configuration.
+                                                                                                                  then loading the unikernel into memory, which requires I/O and
+However, under ASLR, the use of trampoline tables and no-
+                                                                                                                  unnecessary copies to allocate frames (page faults). For the vanilla
+shareable (read-only) data can lead to more page faults than
+                                                                                                                  version, Spacer-SLT starts up faster than DCE (KSM), Default (KSM)
+with DCE.
+                                                                                                                  and Spacer (KSM) by up to 1.2×, 1.3× and 1.4× respectively. As
+                                                                                                                  expected, the ASLR version incurs a load time penalty due to tram-
+   To assess the library pool’s effectiveness, we begin by analyzing                                              poline tables and non-shareable read-only data loading. In this case,
+the number of page faults. Figure 10 represents the number of page                                                Spacer-SLT with ASLR has on average similar load times to DCE
+faults issued by different unikernel configurations (aggregated for                                               (KSM) but remains faster than Default (KSM) and Spacer (KSM) by
+the unikernel and hypervisor).                                                                                    around 17% and 25%, respectively.
+   Our findings show that the number of page faults depends on the                                                   The total execution time is the time the unikernel takes to boot,
+configuration. Spacer (KSM) generates the most page faults due to                                                 run a certain load, shutdown and be destroyed. It is shown in Fig-
+memory inflation. Compared with other configurations, Spacer-SLT                                                  ure 12. Spacer (KSM) introduced a slight penalty in performance
+Memory Matters: Load-Time Deduplication for Unikernels                                                                                                                                              SoCC ’25, November 19–21, 2025, Online, USA
+
+
+                                                                                                                                                       25000
+due to memory fragmentation (i.e., biggest underlying ELF file to                                                                                                                                              Firecracker (+ unikernel)                  KSM
+parse and more pages to load) [27]. Spacer-SLT changes the status
+
+
+
+
+                                                                                                                          Number of tlb flush* calls
+                                                                                                                                                       20000
+quo and provides better results than its three counterparts.
+   This approach consistently yields lower execution times com-                                                                                        15000
+pared with KSM-based configurations. The first explanation for this
+                                                                                                                                                       10000
+difference is that KSM’s memory scanning daemon consumes CPU
+cycles—especially in the case of long-lived unikernels, where KSM                                                                                       5000
+has enough time to analyze and merge identical pages. In contrast,
+short-lived unikernels might be partially missed by KSM. A second                                                                                          0
+                                                                                                                                                                    DCE        Default     Spacer   Spacer-SLT     DCE      Default      Spacer    Spacer-SLT
+factor, which affects both short-lived and long-lived unikernels, is                                                                                               (KSM)       (KSM)       (KSM)                  (KSM)
+                                                                                                                                                                                                                   ASLR
+                                                                                                                                                                                                                            (KSM)
+                                                                                                                                                                                                                             ASLR
+                                                                                                                                                                                                                                         (KSM)
+                                                                                                                                                                                                                                          ASLR
+                                                                                                                                                                                                                                                     (KSM)
+                                                                                                                                                                                                                                                      ASLR
+the overhead of fully parsing the ELF file and loading the unikernel
+into memory. This process involves I/O operations and redundant                                                           Figure 13: Number of TLB flushes issued by 20 heterogeneous
+copying to allocate memory frames, which Spacer-SLT eliminates.                                                           unikernels (monitored at the hypervisor and KSM level) for
+On average, Spacer-SLT improves execution time by 9%, 11%, and                                                            vanilla and ASLR configurations. Spacer-SLT generates fewer
+13% compared with DCE (KSM), Default (KSM), and Spacer (KSM),                                                             TLB flushes than the KSM-based configurations.
+respectively. Although ASLR-based unikernels introduce a slight
+overhead, Spacer-SLT still demonstrates the same performance
+advantages.                                                                                                               The performance gap would be even wider when compared with a
+                                                                                                                          more aggressive KSM mode.
+                                                       Short-lived                                 Long-lived
+
+                                     0.75
+                                              DCE (KSM)                          75                                       5.4                                 Managing The Library Pool
+                                              Default (KSM)
+                                              Spacer (KSM)
+                                                                                 50                                       This section evaluates the impact of loading libraries when they
+                           Vanilla
+
+
+
+
+                                              Spacer-SLT
+                                     0.50
+                                                                                                                          are initially stored on disk. By default, our system preloads essen-
+Total execution time [s]
+
+
+
+
+                                     0.25                                        25                                       tial libraries into memory, assuming they will be used soon after
+                                     0.00                                         0
+                                                                                                                          unikernel startup. To quantify the cost of loading libraries from
+                                            dns    helloworld   lambda   nginx        mandelbrot matrix   sqlite   zlib
+                                                                                                                          disk into /dev/shm, we measured the time our custom loader takes
+                                     0.75
+                                              DCE (KSM)
+                                              Default (KSM)
+                                                                                 75                                       to move libraries from a dedicated unikernel workspace on disk
+                                              Spacer (KSM)                                                                into the shared memory pool, if the library is not already cached
+                                              Spacer-SLT                         50
+                           ASLR
+
+
+
+
+                                     0.50                                                                                 there.
+                                     0.25                                        25
+                                                                                                                                                                     core                libposix process             vfs                         libposix libdl
+                                                                                                                                                                     libc                libposix user                libposix sysinfo            libsqlite
+                                     0.00                                         0                                                                                  liblwip             libpthread-embedded          libukmmap                   app
+                                            dns    helloworld   lambda   nginx        mandelbrot matrix   sqlite   zlib
+                                                                                                                                                       5000
+
+Figure 12: Total execution time (seconds) for different uniker-                                                                                        4000
+nel configurations: Spacer-SLT outperforms KSM-based con-
+figurations, especially for long-lived unikernels.                                                                                                     3000
+                                                                                                                          Time [us]
+
+
+
+
+   The number of TLB flushes of 20 different unikernels is shown                                                                                       2000
+in Figure 13. In this experiment, we employed ftrace [67] to analyze
+                                                                                                                                                       1000
+events associated with TLB flushes, enabling us to indirectly moni-
+tor TLB shootdowns by counting the number of “flush_tlb*” calls                                                                                           0
+(e.g., flush_tlb_all, flush_tlb_mm, etc. [52]) invoked by KSM                                                                                                 Helloworld       Nginx             Sqlite           Helloworld           Nginx            Sqlite
+                                                                                                                                                                                                                   (ASLR)             (ASLR)           (ASLR)
+and the hypervisor. The benchmark is the same as the one used for
+Figure 9. We observe that the hypervisor produces fairly similar
+                                                                                                                          Figure 14: Our custom loader moves libraries to /dev/shm.
+results between the different configurations, except for Spacer-
+                                                                                                                          Core libraries, libc, the application, (and libSQLite for SQLite)
+SLT, which does much better since the libraries are already cached.
+                                                                                                                          account for 80% of caching time.
+When we look at the results with KSM, the number of TLB flushes
+is quite high, particularly for Spacer (KSM). Once again, this can
+be explained by the fact that more pages are merged into the same                                                            For this experiment, we considered three different unikernels:
+physical frame by KSM, invalidating the TLB and hence the higher                                                          Helloworld, SQLite, and Nginx (vanilla and ASLR). Figure 14 shows
+number of TLB flushes. Spacer-SLT, which operates independently                                                           the time required for each library to be cached in /dev/shm. In
+of KSM, significantly reduces TLB flushes compared with other                                                             general, copying libraries into /dev/shm has a minimal impact
+configurations. It can achieve up to 10× fewer flushes compared                                                           on performance. For instance, caching all libraries for Helloworld,
+with DCE (KSM), 12× fewer compared with Default (KSM), and                                                                Nginx, and SQLite takes only 1.3ms, 4.5ms, and 4.6ms, respectively.
+13× fewer compared with Spacer (KSM).                                                                                     The significant difference between Helloworld and the others is due
+   As demonstrated by our experiments, Spacer-SLT consistently                                                            to Helloworld using a minimal libc, while the others rely on a larger
+outperforms KSM configurations, including the KSM-quiet setting.                                                          libc. The core libraries, the libc and the application itself (as well
+SoCC ’25, November 19–21, 2025, Online, USA                                                             Gaulthier Gain, Benoît Knott, Cyril Soldani, and Laurent Mathy
+
+
+as libSQLite5 for SQLite) take up most of the caching time (around                     KVM-internal libraries in Unikraft. To simplify development and re-
+80%). For ASLR, the conclusions are similar, except for libraries                      duce engineering overhead, we ported Spacer-SLT and the Unikraft
+with unshareable (read-only) data sections, which lead to smaller                      codebase to userspace. We also extended Unikraft—originally lim-
+library sizes and faster caching. This applies to libc and libSQLite,                  ited to static linking—to support dynamically linked unikernels,
+which take less time for the ASLR version (e.g., 4ms for SQLite and                    which involved extensive modifications (50 files changed, 448 inser-
+4.2ms for Nginx).                                                                      tions, and 82 deletions), and implemented a lightweight userspace
+                                                                                       loader to run them. After these changes, we ported the same appli-
+5.5                  Running Multiple ASLR Instances                                   cations used in previous experiments, as well as a Python-based
+We also analyze multiple ASLR-based unikernels by running the                          lambda function (with a 104MiB initrd), and systematically mon-
+same unikernel several times. This experiment uses a similar setup                     itored memory usage and execution time, including that of the
+as Section 5.1 but with 64 ASLR-based unikernels. As before, we                        userspace loader.
+launched these instances sequentially, but this time, each with an
+underlying unique file (on disk) and memory layout6 . The results                      Table 1: Total execution time (in seconds) of 7 heterogeneous
+can be seen in Figure 15.                                                              unikernels (and the loader) across various categories.
+
+                                                                                                  Apps        Spacer-SLT        SLT [ASLR]         Dynamic
+                                                                    DCE (KSM)
+               7.5                                                  Default (KSM)
+                                                                                               helloworld      2.11e-05           2.27e-05         3.00e-05
+Memory (GiB)
+
+
+
+
+                                                                    Spacer (KSM)                 nginx           0.174              0.177            0.211
+               5.0                                                  Spacer-SLT                mandelbrot         0.358              0.359            0.370
+                                                                                                lambda           0.539              0.550            0.555
+               2.5                                                                              python           2.114              2.137            2.271
+                                                                                                   zlib          3.814              3.853            4.095
+               0.0                                                                            sqlite-speed      47.503             47.857           48.529
+                      0       20        40             60             80
+                                         Time (s)
+                                                                                          Table 1 highlights the execution times of Spacer-SLT, Spacer-SLT
+                                                                                       (ASLR) and dynamically linked unikernels. The latter experiences
+Figure 15: Memory usage of 64 FaaS ASLR unikernels (+hyper-
+                                                                                       a startup penalty as library relocations and symbol resolutions are
+visor). KSM-based configurations exhibit delayed execution
+                                                                                       performed at runtime (via lazy binding), impacting execution times,
+due to I/O wait times. Spacer-SLT reduces execution time by
+                                                                                       which Spacer-SLT avoids. As previously stated, applying ASLR to
+using a shared library pool as an I/O cache.
+                                                                                       statically linked unikernels introduces a small overhead [27].
+
+   When using link time ASLR, each instance has a unique memory                              Dyn.
+layout, enhancing security but introducing significant disk I/O over-
+head when instances load simultaneously, delaying execution. This                      Spacer-SLT
+                                                                                          (ASLR)
+overhead stems primarily from loading numerous distinct underly-                                                                                                 Avg.
+ing files and is most pronounced when instances are launched in                        Spacer-SLT                                                                Max
+
+rapid succession. The effect is more observable with Spacer (KSM),                                  0   100       200       300        400       500       600
+which uses larger ELF files due to trampoline tables. Spacer-SLT                                                         Memory usage (MiB)
+mitigates this issue by caching libraries in memory, thereby re-
+ducing disk I/O to only essential components and achieving up to                       Figure 16: Memory usage of 7 heterogeneous unikernels (and
+1.7× faster execution than Spacer (KSM). When all unikernels are                       the loader) across various categories. Spacer-SLT consumes
+launched (at t = 9s for Spacer-SLT), Spacer-SLT exhibits slightly                      less memory than dynamically-linked unikernels.
+higher average physical memory usage than Spacer (KSM), as it
+does not merge writable pages. However, it still maintains lower                           Figure 16 compares memory consumption (during 60 seconds)
+memory consumption than the DCE and Default configurations. An                         for the same unikernels running together, each with an infinite loop
+in-depth discussion of the ASLR trade-off is provided in Section 6.4.                  at the end of the workload. Dynamically linked unikernels consume,
+                                                                                       on average, 1.2× more memory due to the overhead introduced by
+5.6                  Spacer-SLT vs. Dynamic Libraries                                  the loader, dynamic linker (ld.so) and additional structures such
+As a final experiment, we compared Spacer-SLT with dynamically                         as PLT/GOT tables. Once again, statically linked unikernels with
+linked unikernels. Although Firecracker and Unikraft can be modi-                      ASLR show slightly higher memory usage than Spacer-SLT.
+fied to support dynamic-linked unikernels, doing so would require                          We discuss the relevance of using Spacer-SLT as opposed to
+substantial changes due to the position-dependent nature of certain                    dynamic libraries in more detail in Section 6.3.
+
+5 For SQLite, we distinguish between the SQLite shell (application), and the library
+                                                                                       5.7     Towards a Solution
+providing the SQLite API for interacting with the database.
+6With our Unikraft implementation, ASLR is managed at link time, which creates a       Our evaluation demonstrates that the proposed architecture effec-
+different underlying file per instance.                                                tively addresses the issues outlined in Section 3. By using a custom
+Memory Matters: Load-Time Deduplication for Unikernels                                                                  SoCC ’25, November 19–21, 2025, Online, USA
+
+
+loader, we eliminate the need for a background deduplication dae-                        and memory deduplication. Spacer-SLT delivers the lowest exe-
+mon. Spacer-SLT performs memory deduplication at load time,                              cution time and memory footprint due to its proactive memory
+thereby avoiding KSM’s convergence time (§1). It also conserves                          deduplication approach. Unlike traditional memory scanners, such
+CPU resources by eliminating the need to scan and merge memory                           as those in KSM and UKSM, which analyze all pages at runtime,
+pages across unikernels, leaving more processing power available                         Spacer-SLT performs this analysis during load time. By eliminating
+for unikernels (§2). Additionally, Spacer-SLT provides consistent                        CPU-intensive runtime scanning and merging, and by leveraging
+memory savings regardless of system load, unlike KSM, whose effec-                       caching, Spacer-SLT achieves superior performance.
+tiveness deteriorates as concurrency increases, leading to degraded
+memory reduction (§3). The approach also reduces I/O overhead                            6.3    Using Spacer-SLT or Dynamic Libraries?
+and TLB shootdowns, by caching and avoiding the allocation of re-                        The primary goal of Spacer-SLT is to provide a simple and scal-
+dundant memory frames that would otherwise require merging (§4).                         able system for performing memory deduplication at load time
+By mapping only read-only pages, it avoids security risks and the                        on statically linked binaries, effectively replacing KSM. It is not
+performance overhead of deduplicating writable pages (§5). Finally,                      designed to support dynamic libraries. Unlike traditional dynamic
+Spacer-SLT minimizes disk usage by disaggregating unikernels into                        libraries, which are typically confined to specific operating sys-
+shared libraries, eliminating the need for complete ELF binaries per                     tem environments, Spacer-SLT uses a lightweight, system-agnostic
+instance (§6). Instead, each unikernel requires only a description                       representation. This design facilitates adaptation to formats be-
+file and a minimal binary containing non-shareable read-only data                        yond ELF, including Windows’ Portable Executable (PE) format,
+and trampoline tables (for the ASLR version).                                            requiring only minimal modifications to the toolchain. It also allows
+                                                                                         multiple formats to be supported simultaneously. While supporting
+6     Discussion                                                                         dynamic libraries could be a future direction, it introduces com-
+This section discusses various key aspects of our approach and                           plexity, security issues and overhead due to dynamic loading, and
+implementation.                                                                          symbol resolution. Moreover, as most unikernel projects use static
+                                                                                         linking, Spacer-SLT aligns naturally with their architecture and
+6.1       Combining Spacer-SLT with KSM                                                  can leverage compiler optimizations, which are incompatible with
+Spacer (KSM) uses less memory (after KSM convergence) than per-                          dynamic libraries. In summary, dynamic libraries’ support would
+forming deduplication at load time. This is due to identical writable                    require changes to the paradigm and architecture, adding runtime
+pages merged into the same single frame. Merging both read-only                          overhead and limiting adaptability across diverse systems.
+and read-write pages is the default behavior of KSM. Although
+this behavior allows consuming less memory7 than Spacer-SLT, it                          6.4    Managing ASLR Efficiently
+leads to memory disclosure attacks which are based on a difference                       When thousands of instances are launched simultaneously, we have
+in write access times on the deduplicated memory pages that are                          noticed that the use of ASLR has a significant impact on perfor-
+recreated by CoW [3, 10, 76]. It also has several disadvantages as                       mance. This is a direct consequence of link time ASLR implementa-
+shown in our evaluation section. However, a cloud provider can                           tion [27], which generates distinct binary files for each instance and
+always combine our approach with KSM by simply enabling it us-                           thus has an impact on I/O operations. In Section 5.5, we considered
+ing our custom loader. The read-only pages will already be merged,                       an extreme configuration in which all instances differ (libraries are
+and KSM will only merge the identical writable pages, resulting                          also shuffled). This approach provides greater security but nega-
+in lower CPU cycles. System administrators are expected to keep                          tively impacts performance. Alternatively, some instances can be
+KSM on or turn it off according to their environments and type of                        identical (sharing the same memory layout and underlying file),
+workload, with all the consequences that it implies.                                     which improves performance. Another possibility is to assign one
+                                                                                         ASLR configuration per machine and change it periodically offline.
+6.2       Using Another Deduplication Scanner                                            Overall, these choices balance security and performance.
+Improved memory scanners like UKSM [85] provide an enhanced
+version of KSM by prioritizing memory regions to accelerate the                          6.5    Spacer-SLT and Snapshots
+deduplication process. While UKSM offers improvements over tradi-                        Snapshotting is a common technique used in FaaS platforms to
+tional KSM configurations, it only applies through custom patches                        reduce cold-start latency and enable fast instantiation of functions
+on Linux kernels 4 and 5. The project is also no longer actively                         by reusing pre-initialized runtime states [2, 5, 75]. These snapshots
+maintained by its original developers [87], raising concerns about                       typically capture a function’s memory image after initialization,
+its long-term suitability for production environments. UKSM aims                         allowing subsequent invocations to resume from this preloaded
+to balance the approaches of KSM-quiet and KSM-full configura-                           state rather than starting from scratch. While effective, this ap-
+tions. While it merges more memory than KSM-quiet, it does not                           proach introduces significant storage and I/O overhead—especially
+achieve the aggressive memory deduplication of KSM-full. This                            for heavyweight runtimes like Python or Go—where snapshots can
+trade-off reflects UKSM’s goal of optimizing memory deduplica-                           exceed several hundred megabytes. Moreover, snapshot reuse is of-
+tion efficiency without significantly compromising performance.                          ten complicated by ASLR, which introduces variability in memory
+However, UKSM still lags behind Spacer-SLT in both performance                           layouts and may require generating new snapshots per instance.
+7 Especially when identical long-lived and inactive unikernels are running on the same      Spacer-SLT offers a fundamentally different approach by per-
+server.                                                                                  forming memory deduplication at load time, without capturing
+SoCC ’25, November 19–21, 2025, Online, USA                                               Gaulthier Gain, Benoît Knott, Cyril Soldani, and Laurent Mathy
+
+
+runtime memory images. It operates directly on minimized ELF              well as techniques for minimizing startup latency [11, 49]. Spacer-
+files (which are considerably smaller than full snapshot states) to       SLT complements these approaches by enabling secure, memory-
+identify and share identical memory regions across instances. Un-         efficient unikernels, further reducing cold-start overheads through
+like snapshotting, Spacer-SLT is fully compatible with ASLR, pre-         library caching and early-stage deduplication of read-only memory
+serving security while enabling memory sharing. It also avoids the        pages. Efforts such as uIO [55], CubicleOS [70], and FlexOS [40] in-
+merging of writable pages, thereby reducing the risk of side chan-        troduce intra-unikernel isolation mechanisms using Intel Memory
+nels. As a result, Spacer-SLT delivers a scalable, efficient solution     Protection Keys (MPK) [31] to confine faults within memory do-
+for simplified and faster FaaS deployment.                                mains. However, these systems do not address memory efficiency in
+                                                                          multi-tenant serverless environments, nor do they offer integration
+6.6     Securing the Libraries Pool                                       with content-based deduplication or ASLR-aware memory sharing
+                                                                          strategies as provided by Spacer-SLT.
+In Spacer-SLT, a library pool is maintained by extracting libraries
+(code and read-only data) into /dev/shm, allowing unikernels to              Serverless computing. Serverless computing [7, 14, 32, 51], par-
+efficiently share memory and reduce redundancy. To ensure the             ticularly FaaS [45, 73], has become a prominent research focus,
+security of this setup, strict roles and privileges must be enforced by   with efforts targeting reduced start-up latency and memory usage.
+the cloud provider: libraries must be created and managed with re-        Solutions like SEUSS [13] optimize execution by reusing computed
+strictive permissions — read-only for authorized users and writable       results, SAND [2] enhances scalability through elastic provisioning
+only by the administrator responsible for maintaining the pool —          and adaptive load balancing, and OFC [57] introduces in-memory
+to prevent unauthorized access or modification. These measures            caching for resource-efficient function invocations. Faasm [75] em-
+help Spacer-SLT maintain a strong security posture while enabling         ploys lightweight isolation to minimize virtualization costs, while
+efficient and secure memory sharing.                                      Medes [72] reduces memory duplication in warm sandboxes by
+                                                                          merging memory regions across function instances. Although these
+7     Related work                                                        approaches focus on reducing startup latency and resource con-
+                                                                          sumption, they are not designed with unikernels in mind and fail to
+   Memory deduplication. Given the limitations identified in our
+                                                                          address the drawbacks of using external memory scanning mech-
+evaluation of the memory deduplication scanners [6, 53, 64, 82, 85],
+                                                                          anisms. UaaF [78] links serverless functions with necessary li-
+this section presents a comparison between our approach and
+                                                                          braries in unikernels, leveraging VMFUNC [31] for low-latency
+content-based deduplication techniques. Disco [12] uses transpar-
+                                                                          cross-sandbox invocations and a novel programming model to
+ent page sharing with deduplicating CoW disks, while Satori [54]
+                                                                          reduce memory and boot time. However, VMFUNC poses secu-
+enhances Xen [8] by analyzing para-virtualized virtual disks to
+                                                                          rity risks by allowing writable memory sharing between uniker-
+improve sharing. Transcendent Memory [47] introduces an API
+                                                                          nels [3, 10, 34, 76]. Our approach avoids these risks by deduplicating
+for sharing identical memory pages across VMs. Unlike these para-
+                                                                          only read-only memory pages, preventing such attacks. Addition-
+virtualization-dependent methods, our approach operates without
+                                                                          ally, it supports ASLR, manages heterogeneous unikernels, and
+such modifications and is tailored specifically for unikernels.
+                                                                          provides direct comparisons to DCE, offering broader flexibility
+   If we refer to memory deduplication related to unikernels, there
+                                                                          and security enhancements compared with UaaF.
+are fewer research papers on the subject. Most frameworks focus
+on reducing the memory footprint of individual instances but over-        8   Conclusion
+look high memory usage when running hundreds/thousands in
+parallel. Solutions like KylinX [89] use pVM forks and inter-pVM          In this paper, we have designed, implemented, and evaluated Spacer-
+communication APIs, while Nephele [44] enables memory and                 SLT, a loader for statically-linked unikernels that enables determin-
+I/O cloning, both relying on Xen and heavy hypervisor modifica-           istic read-only memory deduplication at load time. Spacer-SLT has
+tions. In contrast, our approach performs deduplication at load time      been integrated into Firecracker, demonstrating significant improve-
+without relying on forks or cloning and is straightforward to im-         ments across various metrics, including reduced memory usage,
+plement. ORC [68] enables fine-grained binary object sharing with         decreased disk space consumption, and enhanced startup and exe-
+strong tenant isolation via a minimal trusted computing base (TCB),       cution times. These gains are achieved through a combination of
+relying on hardware memory capabilities. While both ORC and               fewer disk operations, reduced page fault rates, and minimized TLB
+Spacer-SLT optimize memory deduplication, ORC uses object-level           flushes, compared to traditional scanner-based memory deduplica-
+deduplication in a shared address space, requiring custom compil-         tion methods or dynamically linked approaches.
+ers, loaders, and specialized hardware like CHERI/Morello [29, 84].           Spacer-SLT contributes to improving the efficiency of cloud com-
+Spacer-SLT, in contrast, abstracts unikernels into a shared library       puting infrastructure and reducing its energy consumption for
+pool, achieving deduplication without hardware dependencies. It           a given workload, particularly for microservices and short-lived
+ensures security within a shared read-only pool and operates on           workloads like lambda functions. Furthermore, Spacer-SLT is easily
+standard x86_64 architectures, offering greater flexibility with ex-      adaptable to other unikernel ecosystems and hypervisors.
+isting systems.
+                                                                          Acknowledgments
+   Unikernels. Several prior works have focused on optimizing var-        This work is supported by the CyberExcellence project funded by
+ious aspects of unikernel design and deployment. These include            the Walloon Region, under number 2110186, and the Feder Cyber-
+efforts to reduce application porting complexity [33, 36, 58], as         Galaxia project.
+Memory Matters: Load-Time Deduplication for Unikernels                                                                            SoCC ’25, November 19–21, 2025, Online, USA
+
+
+References                                                                                 [21] Rich Felker. 2011. musl libc. https://www.musl-libc.org, accessed 25/01/2021.
+ [1] Alexandru Agache, Marc Brooker, Alexandra Iordache, Anthony Liguori, Rolf             [22] firecracker microvm. 2018. Secure and fast microVMs for serverless computing.
+     Neugebauer, Phil Piwonka, and Diana-Maria Popa. 2020. Firecracker: Lightweight             https://firecracker-microvm.github.io, accessed 11/05/2022.
+     Virtualization for Serverless Applications. In 17th USENIX Symposium on Net-          [23] Gaulthier Gain. 2022. Spacer: a tool to align unikernels. https://github.com/
+     worked Systems Design and Implementation (NSDI 20). USENIX Association, Santa              gaulthiergain/spacer, accessed 24/10/2022.
+     Clara, CA, 419–434. https://www.usenix.org/conference/nsdi20/presentation/            [24] Gaulthier Gain. 2025. Custom Loader based on Firecracker (patches). https:
+     agache                                                                                     //github.com/gaulthiergain/firecracker_custom_loader, accessed 13/08/2025.
+ [2] Istemi Ekin Akkus, Ruichuan Chen, Ivica Rimac, Manuel Stein, Klaus Satzke,            [25] Gaulthier Gain. 2025. Spacer-SLT: Load time memory deduplication for uniker-
+     Andre Beck, Paarijaat Aditya, and Volker Hilt. 2018. SAND: towards high-                   nels. https://github.com/gaulthiergain/spacer-slt, accessed 07/11/2025.
+     performance serverless computing. In Proceedings of the 2018 USENIX Conference        [26] Gaulthier Gain, Benoit Knott, and Laurent Mathy. 2025. Efficient Versioning
+     on Usenix Annual Technical Conference (Boston, MA, USA) (USENIX ATC ’18).                  for Unikernels . In 2025 IEEE 18th International Conference on Cloud Computing
+     USENIX Association, USA, 923–935.                                                          (CLOUD). IEEE Computer Society, Los Alamitos, CA, USA, 296–307. https:
+ [3] Delwar Alam, Moniruz Zaman, Tanjila Farah, Rummana Rahman, and M. Shazzad                  //doi.org/10.1109/CLOUD67622.2025.00038
+     Hosain. 2017. Study of the Dirty Copy on Write, a Linux Kernel memory allocation      [27] Gaulthier Gain, Cyril Soldani, Felipe Huici, and Laurent Mathy. 2022. Want More
+     vulnerability. In 2017 International Conference on Consumer Electronics and Devices        Unikernels? Inflate Them!. In Proceedings of the 13th Symposium on Cloud Comput-
+     (ICCED). IEEE, New York, NY, USA, 40–45. https://doi.org/10.1109/ICCED.2017.               ing (San Francisco, California) (SoCC ’22). Association for Computing Machinery,
+     8019988                                                                                    New York, NY, USA, 510–525. https://doi.org/10.1145/3542929.3563473
+ [4] T.E. Anderson. 1992. The case for application-specific operating systems. In          [28] Brendan Gregg. 2014. Performance analysis tools based on Linux perf_events
+     Proceedings Third Workshop on Workstation Operating Systems. IEEE Computer                 (aka perf) and ftrace. https://github.com/brendangregg/perf-tools, accessed on
+     Society, Los Alamitos, CA, USA, 92,93,94. https://doi.org/10.1109/WWOS.1992.               23/06/2025.
+     275682                                                                                [29] Richard Grisenthwaite, Graeme Barnes, Robert N. M. Watson, Simon W. Moore,
+ [5] Lixiang Ao, George Porter, and Geoffrey M. Voelker. 2022. FaaSnap: FaaS Made               Peter Sewell, and Jonathan Woodruff. 2023. The Arm Morello Evaluation Plat-
+     Fast Using Snapshot-Based VMs. In Proceedings of the Seventeenth European                  form—Validating CHERI-Based Security in a High-Performance System. IEEE
+     Conference on Computer Systems (Rennes, France) (EuroSys ’22). Association for             Micro 43, 3 (2023), 50–57. https://doi.org/10.1109/MM.2023.3264676
+     Computing Machinery, New York, NY, USA, 730–746. https://doi.org/10.1145/             [30] Daniel Gruss, David Bidner, and Stefan Mangard. 2015. Practical Memory Dedu-
+     3492321.3524270                                                                            plication Attacks in Sandboxed Javascript. In Computer Security – ESORICS 2015:
+ [6] Andrea Arcangeli, Izik Eidus, and Chris Wright. 2009. Increasing memory density            20th European Symposium on Research in Computer Security, Vienna, Austria, Sep-
+     by using KSM. In Proceedings of the 2009 Linux Symposium. The Linux Kernel                 tember 21-25, 2015, Proceedings, Part I (Vienna, Austria). Springer-Verlag, Berlin,
+     Organization, Montréal, Canada, 19–28.                                                     Heidelberg, 108–122. https://doi.org/10.1007/978-3-319-24174-6_6
+ [7] Ioana Baldini, Paul Castro, Kerry Chang, Perry Cheng, Stephen Fink, Vatche            [31] Intel. 2019. Intel 64 and IA-32 Architectures Software Developer’s Manual - Volume
+     Ishakian, Nick Mitchell, Vinod Muthusamy, Rodric Rabbah, Aleksander Slominski,             3B. Intel Corporation.
+     and Philippe Suter. 2017. Serverless Computing: Current Trends and Open Problems.     [32] Eric Jonas, Johann Schleier-Smith, Vikram Sreekanti, Chia-che Tsai, Anurag Khan-
+     Springer Singapore, Singapore, 1–20. https://doi.org/10.1007/978-981-10-5026-              delwal, Qifan Pu, Vaishaal Shankar, João Carreira, Karl Krauth, Neeraja Jayant Yad-
+     8_1                                                                                        wadkar, Joseph E. Gonzalez, Raluca Ada Popa, Ion Stoica, and David A. Patterson.
+ [8] Paul Barham, Boris Dragovic, Keir Fraser, Steven Hand, Tim Harris, Alex Ho,                2019. Cloud Programming Simplified: A Berkeley View on Serverless Computing.
+     Rolf Neugebauer, Ian Pratt, and Andrew Warfield. 2003. Xen and the art of                  CoRR abs/1902.03383 (2019). arXiv:1902.03383 http://arxiv.org/abs/1902.03383
+     virtualization. SIGOPS Oper. Syst. Rev. 37, 5 (oct 2003), 164–177. https://doi.org/   [33] Antti Kantee and Justin Cormack. 2014. Rump Kernels No OS? No Problem!
+     10.1145/1165389.945462                                                                     USENIX; login: magazine 39, 5 (2014), 11.
+ [9] Fabrice Bellard. 2005. QEMU, a fast and portable dynamic translator. In Proceed-      [34] Mazen Kharbutli, Xiaowei Jiang, Yan Solihin, Guru Venkataramani, and Mi-
+     ings of the Annual Conference on USENIX Annual Technical Conference (Anaheim,              los Prvulovic. 2006. Comprehensively and Efficiently Protecting the Heap. In
+     CA) (ATEC ’05). USENIX Association, USA, 41.                                               Proceedings of the 12th International Conference on Architectural Support for Pro-
+[10] Erik Bosman, Kaveh Razavi, Herbert Bos, and Cristiano Giuffrida. 2016. Dedup               gramming Languages and Operating Systems (San Jose, California, USA) (ASP-
+     Est Machina: Memory Deduplication as an Advanced Exploitation Vector. In                   LOS XII). Association for Computing Machinery, New York, NY, USA, 207–218.
+     Proceedings - 2016 IEEE Symposium on Security and Privacy, SP 2016. IEEE, New              https://doi.org/10.1145/1168857.1168884
+     York, NY, USA, 987–1004. https://doi.org/10.1109/SP.2016.63                           [35] Avi Kivity, Dor Laor, Glauber Costa, Pekka Enberg, Nadav Har’El, Don Marti,
+[11] Alfred Bratterud, Alf-Andre Walla, Harek Haugerud, Paal E. Engelstad, and                  and Vlad Zolotarov. 2014. OSv–Optimizing the Operating System for Virtual
+     Kyrre Begnum. 2015. IncludeOS: A Minimal, Resource Efficient Unikernel for                 Machines. In Proceedings of the 2014 USENIX Annual Technical Conference (USENIX
+     Cloud Services. In Proceedings of the 7th IEEE International Conference on Cloud           ATC'14). USENIX Association, Philadelphia, PA, 61–72. https://www.usenix.org/
+     Computing Technology and Science (CloudCom'15). IEEE, New York, NY, USA,                   conference/atc14/technical-sessions/presentation/kivity
+     250–257. https://doi.org/10.1109/cloudcom.2015.89                                     [36] Simon Kuenzer, Vlad-Andrei Bădoiu, Hugo Lefeuvre, Sharan Santhanam, Alexan-
+[12] Edouard Bugnion, Scott Devine, Kinshuk Govil, and Mendel Rosenblum. 1997.                  der Jung, Gaulthier Gain, Cyril Soldani, Costin Lupu, Ştefan Teodorescu, Costi
+     Disco: Running Commodity Operating Systems on Scalable Multiprocessors.                    Răducanu, Cristian Banu, Laurent Mathy, Răzvan Deaconescu, Costin Raiciu,
+     ACM Trans. Comput. Syst. 15, 4 (nov 1997), 412–447. https://doi.org/10.1145/               and Felipe Huici. 2021. Unikraft: Fast, Specialized Unikernels the Easy Way. In
+     265924.265930                                                                              Proceedings of the Sixteenth European Conference on Computer Systems (Online
+[13] James Cadden, Thomas Unger, Yara Awad, Han Dong, Orran Krieger, and                        Event, United Kingdom) (EuroSys ’21). Association for Computing Machinery,
+     Jonathan Appavoo. 2020. SEUSS: skip redundant paths to make serverless fast. In            New York, NY, USA, 376–394. https://doi.org/10.1145/3447786.3456248
+     Proceedings of the Fifteenth European Conference on Computer Systems (Heraklion,      [37] Simon Kuenzer, Anton Ivanov, Filipe Manco, Jose Mendes, Yuri Volchkov, Florian
+     Greece) (EuroSys ’20). Association for Computing Machinery, New York, NY,                  Schmidt, Kenichi Yasukata, Michio Honda, and Felipe Huici. 2017. Unikernels
+     USA, Article 32, 15 pages. https://doi.org/10.1145/3342195.3392698                         Everywhere: The Case for Elastic CDNs. In Proceedings of the 13th ACM SIG-
+[14] Paul Castro, Vatche Ishakian, Vinod Muthusamy, and Aleksander Slominski.                   PLAN/SIGOPS International Conference on Virtual Execution Environments (Xi’an,
+     2019. The rise of serverless computing. Commun. ACM 62, 12 (nov 2019), 44–54.              China) (VEE ’17). ACM, New York, NY, USA, 15–29. https://doi.org/10.1145/
+     https://doi.org/10.1145/3368454                                                            3050748.3050757
+[15] Christian Collberg, John H. Hartman, Sridivya Babu, and Sharath K. Udupa. 2005.       [38] Simon Kuenzer, Joao Martins, Mohamed Ahmed, and Felipe Huici. 2013. Towards
+     Slinky: static linking reloaded. In Proceedings of the Annual Conference on USENIX         Minimalistic, Virtualized Content Caches with Minicache. In Proceedings of the
+     Annual Technical Conference (Anaheim, CA) (ATEC ’05). USENIX Association,                  2013 Workshop on Hot Topics in Middleboxes and Network Function Virtualization
+     USA, 34.                                                                                   (Santa Barbara, California, USA) (HotMiddlebox ’13). Association for Computing
+[16] The SQLite Consortium. 2007. SQLite.              https://www.sqlite.org, accessed         Machinery, New York, NY, USA, 13–18. https://doi.org/10.1145/2535828.2535832
+     11/07/2022.                                                                           [39] Stefan Lankes, Simon Pickartz, and Jens Breitbart. 2016. HermitCore: A Unikernel
+[17] Will Dietz and Vikram Adve. 2018. Software multiplexing: share your libraries              for Extreme Scale Computing. In Proceedings of the 6th International Workshop
+     and statically link them too. Proc. ACM Program. Lang. 2, OOPSLA, Article 154              on Runtime and Operating Systems for Supercomputers (Kyoto, Japan) (ROSS ’16).
+     (Oct. 2018), 26 pages. https://doi.org/10.1145/3276524                                     Association for Computing Machinery, New York, NY, USA, Article 4, 8 pages.
+[18] Ulrich Drepper. 2006. How To Write Shared Libraries. Structure 16 (2006), 2009.            https://doi.org/10.1145/2931088.2931093
+[19] D. R. Engler, M. F. Kaashoek, and J. O’Toole. 1995. Exokernel: an operating system    [40] Hugo Lefeuvre, Vlad-Andrei Bădoiu, Alexander Jung, Stefan Lucian Teodorescu,
+     architecture for application-level resource management. SIGOPS Oper. Syst. Rev.            Sebastian Rauch, Felipe Huici, Costin Raiciu, and Pierre Olivier. 2022. FlexOS:
+     29, 5 (Dec. 1995), 251–266. https://doi.org/10.1145/224057.224076                          towards flexible OS isolation. In Proceedings of the 27th ACM International Confer-
+[20] Izik Eidus et al. 2009. The Kernel SamePage Merging (Linux source code). https:            ence on Architectural Support for Programming Languages and Operating Systems
+     //github.com/torvalds/linux/blob/master/mm/ksm.c, accessed 11/05/2022.                     (Lausanne, Switzerland) (ASPLOS ’22). Association for Computing Machinery,
+                                                                                                New York, NY, USA, 467–482. https://doi.org/10.1145/3503222.3507759
+SoCC ’25, November 19–21, 2025, Online, USA                                                                   Gaulthier Gain, Benoît Knott, Cyril Soldani, and Laurent Mathy
+
+
+[41] Hugo Lefeuvre, Gaulthier Gain, Daniel Dinca, Alexander Jung, Simon Kuenzer,               SIGPLAN/SIGOPS International Conference on Virtual Execution Environments
+     Vlad-Andrei Bădoiu, Răzvan Deaconescu, Laurent Mathy, Costin Raiciu, Pierre               (Providence, RI, USA) (VEE 2019). Association for Computing Machinery, New
+     Olivier, and Felipe Huici. 2021. Unikraft and the Coming of Age of Unikernels.            York, NY, USA, 59–73. https://doi.org/10.1145/3313808.3313817
+     ;login 1 (12 July 2021), 1–8.                                                        [59] Inc. OpenSSL Foundation. 1998. OpenSSL: Cryptography and SSL/TLS Toolkit.
+[42] I. M. Leslie, D. McAuley, R. Black, T. Roscoe, P. Barham, D. Evers, R. Fairbairns,        https://www.openssl.org, accessed 29/05/2024.
+     and E. Hyden. 1996. The design and implementation of an operating system to          [60] Samuel Ortiz. 2019. Measuring Firecracker boot time. https://gist.github.com/
+     support distributed multimedia applications. IEEE J.Sel. A. Commun. 14, 7 (Sept.          sameo/0647d6aaa36e73e6b536b51c29db1ead, accessed 30/05/2025.
+     1996), 1280–1297. https://doi.org/10.1109/49.536480                                  [61] Open Virtualization Alliance (OVA). 2024. Kernel-based Virtual Machine. https:
+[43] Maxime Letemple, Gaulthier Gain, Sami Ben Mariem, Laurent Mathy, and Benoit               //www.redhat.com/en/topics/virtualization/what-is-KVM, accessed 25/11/2024.
+     Donnet. 2024. 𝑣 TNT: Unikernels for Efficient and Flexible Internet Probing. In      [62] Rodney Owens and Weichao Wang. 2011. Non-interactive OS fingerprinting
+     2024 8th Network Traffic Measurement and Analysis Conference (TMA). IEEE, New             through memory de-duplication technique in virtual machines . In IEEE Interna-
+     York, NY, USA, 1–4. https://doi.org/10.23919/TMA62044.2024.10559079                       tional Performance Computing and Communications Conference. IEEE Computer
+[44] Costin Lupu, Andrei Albiundefinedoru, Radu Nichita, Doru-Florin Blânzeanu, Mi-            Society, Los Alamitos, CA, USA, 1–8. https://doi.org/10.1109/PCCC.2011.6108094
+     hai Pogonaru, Răzvan Deaconescu, and Costin Raiciu. 2023. Nephele: Extending         [63] Donald E. Porter, Silas Boyd-Wickizer, Jon Howell, Reuben Olinsky, and Galen C.
+     Virtualization Environments for Cloning Unikernel-Based VMs. In Proceedings               Hunt. 2011. Rethinking the Library OS from the Top Down. In Proceedings of
+     of the Eighteenth European Conference on Computer Systems (Rome, Italy) (Eu-              the Sixteenth International Conference on Architectural Support for Programming
+     roSys ’23). Association for Computing Machinery, New York, NY, USA, 574–589.              Languages and Operating Systems (Newport Beach, California, USA) (ASPLOS
+     https://doi.org/10.1145/3552326.3587454                                                   XVI). ACM, New York, NY, USA, 291–304. https://doi.org/10.1145/1950365.
+[45] Theo Lynn, Pierangelo Rosati, Arnaud Lejeune, and Vincent Emeakaroha. 2017.               1950399
+     A Preliminary Review of Enterprise Serverless Cloud Computing (Function-as-          [64] Wei Qiu, Marcin Copik, Yun Wang, Alexandru Calotoiu, and Torsten Hoefler. 2023.
+     a-Service) Platforms. In 2017 IEEE International Conference on Cloud Computing            User-guided Page Merging for Memory Deduplication in Serverless Systems . In
+     Technology and Science (CloudCom). IEEE, New York, NY, USA, 162–169. https:               2023 IEEE International Conference on Big Data (BigData). IEEE Computer Society,
+     //doi.org/10.1109/CloudCom.2017.15                                                        Los Alamitos, CA, USA, 159–169. https://doi.org/10.1109/BigData59044.2023.
+[46] Anil Madhavapeddy, Richard Mortier, Charalampos Rotsos, David Scott, Balraj               10386487
+     Singh, Thomas Gazagnaire, Steven Smith, Steven Hand, and Jon Crowcroft. 2013.        [65] RedHat. 2004. Newlib: a C library intended for use on embedded systems. https:
+     Unikernels: Library Operating Systems for the Cloud. SIGARCH Comput. Archit.              //sourceware.org/newlib/, accessed 12/12/2021.
+     News 41, 1 (mar 2013), 461–472. https://doi.org/10.1145/2490301.2451167              [66] Will Reese. 2008. Nginx: The High-Performance Web Server and Reverse Proxy.
+[47] Daniel J. Magenheimer, Chris Mason, Dave McCracken, Kurt Hackel, and Oracle               Linux J. 2008, 173 (sep 2008).
+     Corp. 2009. Transcendent Memory and Linux. https://www.kernel.org/doc/ols/           [67] Steven Rostedt. 2008. ftrace - Function Tracer. https://www.kernel.org/doc/
+     2009/ols2009-pages-191-200.pdf, accessed 17/06/2021.                                      html/v5.0/trace/ftrace.html, accessed 29/05/2025.
+[48] Filipe Manco, Costin Lupu, Florian Schmidt, Jose Mendes, Simon Kuenzer, Sumit        [68] Vasily A. Sartakov, Lluís Vilanova, Munir Geden, David Eyers, Takahiro Shina-
+     Sati, Kenichi Yasukata, Costin Raiciu, and Felipe Huici. 2017. My VM is Lighter           gawa, and Peter Pietzuch. 2023. ORC: Increasing Cloud Memory Density via
+     (and Safer) than your Container. In Proceedings of the 26th Symposium on Operat-          Object Reuse with Capabilities. In 17th USENIX Symposium on Operating Systems
+     ing Systems Principles (Shanghai, China) (SOSP ’17). Association for Computing            Design and Implementation (OSDI 23). USENIX Association, Boston, MA, 573–587.
+     Machinery, New York, NY, USA, 218–233.                                                    https://www.usenix.org/conference/osdi23/presentation/sartakov
+[49] Joao Martins, Mohamed Ahmed, Costin Raiciu, and Felipe Huici. 2013. Enabling         [69] Vasily A. Sartakov, Lluís Vilanova, and Peter Pietzuch. 2021. CubicleOS: A Library
+     Fast, Dynamic Network Processing with ClickOS. In Proceedings of the Second               OS with Software Componentisation for Practical Isolation. In Proceedings of
+     ACM SIGCOMM Workshop on Hot Topics in Software Defined Networking (Hong                   the 26th ACM International Conference on Architectural Support for Programming
+     Kong, China) (HotSDN ’13). Association for Computing Machinery, New York,                 Languages and Operating Systems (Virtual, USA) (ASPLOS ’21). Association for
+     NY, USA, 67–72. https://doi.org/10.1145/2491185.2491195                                   Computing Machinery, New York, NY, USA, 546–558. https://doi.org/10.1145/
+[50] Joao Martins, Mohamed Ahmed, Costin Raiciu, Vladimir Olteanu, Michio Honda,               3445814.3446731
+     Roberto Bifulco, and Felipe Huici. 2014. ClickOS and the Art of Network Function     [70] Vasily A. Sartakov, Lluís Vilanova, and Peter Pietzuch. 2021. CubicleOS: a library
+     Virtualization. In 11th USENIX Symposium on Networked Systems Design and                  OS with software componentisation for practical isolation. In Proceedings of the
+     Implementation (NSDI 14). USENIX Association, Seattle, WA, 459–473. https:                26th ACM International Conference on Architectural Support for Programming
+     //www.usenix.org/conference/nsdi14/technical-sessions/presentation/martins                Languages and Operating Systems (Virtual, USA) (ASPLOS ’21). Association for
+[51] Garrett McGrath and Paul R. Brenner. 2017. Serverless Computing: Design,                  Computing Machinery, New York, NY, USA, 546–558. https://doi.org/10.1145/
+     Implementation, and Performance. In 2017 IEEE 37th International Conference on            3445814.3446731
+     Distributed Computing Systems Workshops (ICDCSW). IEEE, New York, NY, USA,           [71] Savannah. 2002. LwIP - A Lightweight TCP/IP stack. https://savannah.nongnu.
+     405–410. https://doi.org/10.1109/ICDCSW.2017.36                                           org/projects/lwip/, accessed 12/12/2017.
+[52] David S. Miller. 2024. Cache and TLB Flushing Under Linux. https://docs.kernel.      [72] Divyanshu Saxena, Tao Ji, Arjun Singhvi, Junaid Khalid, and Aditya Akella. 2022.
+     org/core-api/cachetlb.html, accessed 30/05/2025.                                          Memory Deduplication for Serverless Computing with Medes. In Proceedings
+[53] Konrad Miller, Fabian Franz, Marc Rittinghaus, Marius Hillenbrand, and Frank              of the Seventeenth European Conference on Computer Systems (Rennes, France)
+     Bellosa. 2013. XLH: More Effective Memory Deduplication Scanners Through                  (EuroSys ’22). Association for Computing Machinery, New York, NY, USA, 714–729.
+     Cross-layer Hints. In 2013 USENIX Annual Technical Conference (USENIX ATC 13).            https://doi.org/10.1145/3492321.3524272
+     USENIX Association, San Jose, CA, 279–290. https://www.usenix.org/conference/        [73] Mohammad Shahrad, Jonathan Balkind, and David Wentzlaff. 2019. Architectural
+     atc13/technical-sessions/presentation/miller                                              Implications of Function-as-a-Service Computing. In Proceedings of the 52nd
+[54] Grzegorz Miłós, Derek G. Murray, Steven Hand, and Michael A. Fetterman. 2009.             Annual IEEE/ACM International Symposium on Microarchitecture (Columbus, OH,
+     Satori: enlightened page sharing. In Proceedings of the 2009 Conference on USENIX         USA) (MICRO ’52). Association for Computing Machinery, New York, NY, USA,
+     Annual Technical Conference (San Diego, California) (USENIX’09). USENIX Asso-             1063–1075. https://doi.org/10.1145/3352460.3358296
+     ciation, USA, 1.                                                                     [74] Mohammad Shahrad, Rodrigo Fonseca, Íñigo Goiri, Gohar Chaudhry, Paul Ba-
+[55] Masanori Misono, Peter Okelmann, Charalampos Mainas, and Pramod Bhatotia.                 tum, Jason Cooke, Eduardo Laureano, Colby Tresness, Mark Russinovich, and
+     2024. uIO: Lightweight and Extensible Unikernels. In Proceedings of the 2024 ACM          Ricardo Bianchini. 2020. Serverless in the wild: characterizing and optimizing the
+     Symposium on Cloud Computing (Redmond, WA, USA) (SoCC ’24). Association                   serverless workload at a large cloud provider. In Proceedings of the 2020 USENIX
+     for Computing Machinery, New York, NY, USA, 580–599. https://doi.org/10.                  Conference on Usenix Annual Technical Conference (USENIX ATC’20). USENIX
+     1145/3698038.3698518                                                                      Association, USA, Article 14, 14 pages.
+[56] Felix Moebius, Tobias Pfandzelter, and David Bermbach. 2024. Are Unikernels          [75] Simon Shillaker and Peter Pietzuch. 2020. FAASM: lightweight isolation for effi-
+     Ready for Serverless on the Edge? . In 2024 IEEE International Conference on Cloud        cient stateful serverless computing. In Proceedings of the 2020 USENIX Conference
+     Engineering (IC2E). IEEE Computer Society, Los Alamitos, CA, USA, 133–143.                on Usenix Annual Technical Conference (USENIX ATC’20). USENIX Association,
+     https://doi.org/10.1109/IC2E61754.2024.00022                                              USA, Article 28, 15 pages.
+[57] Djob Mvondo, Mathieu Bacou, Kevin Nguetchouang, Lucien Ngale, Stéphane               [76] Kuniyasu Suzaki, Kengo Iijima, Toshiki Yagi, and Cyrille Artho. 2011. Memory
+     Pouget, Josiane Kouam, Renaud Lachaize, Jinho Hwang, Tim Wood, Daniel Hag-                Deduplication as a Threat to the Guest OS. In Proceedings of the Fourth European
+     imont, Noël De Palma, Bernabé Batchakui, and Alain Tchana. 2021. OFC: an                  Workshop on System Security (Salzburg, Austria) (EUROSEC ’11). Association for
+     opportunistic caching system for FaaS platforms. In Proceedings of the Sixteenth          Computing Machinery, New York, NY, USA, Article 1, 6 pages. https://doi.org/
+     European Conference on Computer Systems (Online Event, United Kingdom) (Eu-               10.1145/1972551.1972552
+     roSys ’21). Association for Computing Machinery, New York, NY, USA, 228–244.         [77] Kuniyasu Suzaki, Kengo Iijima, Toshiki Yagi, and Cyrille Artho. 2013. Imple-
+     https://doi.org/10.1145/3447786.3456239                                                   mentation of a Memory Disclosure Attack on Memory Deduplication of Virtual
+[58] Pierre Olivier, Daniel Chiba, Stefan Lankes, Changwoo Min, and Binoy Ravin-               Machines. IEICE Transactions on Fundamentals of Electronics Communications
+     dran. 2019. A Binary-Compatible Unikernel. In Proceedings of the 15th ACM
+Memory Matters: Load-Time Deduplication for Unikernels                                                                         SoCC ’25, November 19–21, 2025, Online, USA
+
+
+     and Computer Sciences E96-A, 1 (2013), 215–224. QC 20170104.                             In 16th USENIX Conference on File and Storage Technologies (FAST 18). USENIX
+[78] Bo Tan, Haikun Liu, Jia Rao, Xiaofei Liao, Hai Jin, and Yu Zhang. 2020. Towards          Association, Oakland, CA, 325–340. https://www.usenix.org/conference/fast18/
+     Lightweight Serverless Computing via Unikernel as a Function. In 2020 IEEE/ACM           presentation/xia
+     28th International Symposium on Quality of Service (IWQoS). IEEE, New York, NY,     [86] Jidong Xiao, Zhang Xu, Hai Huang, and Haining Wang. 2013. Security implica-
+     USA, 1–10. https://doi.org/10.1109/IWQoS49365.2020.9213020                               tions of memory deduplication in a virtualized environment. In 2013 43rd Annual
+[79] The SQLite Development Team. 2024. SQLite Speedtest. https://github.com/sqlite/          IEEE/IFIP International Conference on Dependable Systems and Networks (DSN).
+     sqlite/blob/3d24637325188c1ed9db46e5bb23ab5d747ad29f/test/speedtest1.c, ac-              IEEE Computer Society, Los Alamitos, CA, USA, 1–12. https://doi.org/10.1109/
+     cessed 29/05/2025.                                                                       DSN.2013.6575349
+[80] Andrei Topala. 2022. Unikraft with firecracker-mmio-0.8 support.           https:   [87] Lukasz Zarnowiecki. 2016. The Ultra Kernel Samepage Merging (UKSM). https:
+     //github.com/Krechals/unikraft/tree/firecracker-mmio-0.8, accessed 11/05/2022.           //github.com/dolohow/uksm, accessed 19/05/2025.
+[81] Unikernels. 2019. Unikernels - Rethinking Cloud Infrastructure. http://unikernel.   [88] Irene Zhang, Amanda Raybuck, Pratyush Patel, Kirk Olynyk, Jacob Nelson, Omar
+     org, accessed on 14/09/2023.                                                             S. Navarro Leija, Ashlie Martinez, Jing Liu, Anna Kornfeld Simpson, Sujay Jayakar,
+[82] Carl A. Waldspurger. 2003. Memory Resource Management in VMware ESX                      Pedro Henrique Penna, Max Demoulin, Piali Choudhury, and Anirudh Badam.
+     Server. SIGOPS Oper. Syst. Rev. 36, SI (dec 2003), 181–194. https://doi.org/10.          2021. The Demikernel Datapath OS Architecture for Microsecond-scale Data-
+     1145/844128.844146                                                                       center Systems. In Proceedings of the ACM SIGOPS 28th Symposium on Operating
+[83] Dan Williams, Ricardo Koller, Martin Lucina, and Nikhil Prakash. 2018. Uniker-           Systems Principles (Virtual Event, Germany) (SOSP ’21). Association for Comput-
+     nels as Processes. In Proceedings of the ACM Symposium on Cloud Computing                ing Machinery, New York, NY, USA, 195–211. https://doi.org/10.1145/3477132.
+     (Carlsbad, CA, USA) (SoCC ’18). Association for Computing Machinery, New                 3483569
+     York, NY, USA, 199–211. https://doi.org/10.1145/3267809.3267845                     [89] Yiming Zhang, Jon Crowcroft, Dongsheng Li, Chengfen Zhang, Huiba Li,
+[84] Jonathan Woodruff, Robert N.M. Watson, David Chisnall, Simon W. Moore,                   Yaozheng Wang, Kai Yu, Yongqiang Xiong, and Guihai Chen. 2018. KylinX:
+     Jonathan Anderson, Brooks Davis, Ben Laurie, Peter G. Neumann, Robert Nor-               A Dynamic Library Operating System for Simplified and Efficient Cloud Virtual-
+     ton, and Michael Roe. 2014. The CHERI capability model: revisiting RISC                  ization. In 2018 USENIX Annual Technical Conference (USENIX ATC 18). USENIX
+     in an age of risk. SIGARCH Comput. Archit. News 42, 3 (jun 2014), 457–468.               Association, Boston, MA, 173–186. https://www.usenix.org/conference/atc18/
+     https://doi.org/10.1145/2678373.2665740                                                  presentation/zhang-yiming
+[85] Nai Xia, Chen Tian, Yan Luo, Hang Liu, and Xiaoliang Wang. 2018. UKSM: Swift
+     Memory Deduplication via Hierarchical and Adaptive Memory Region Distilling.
+

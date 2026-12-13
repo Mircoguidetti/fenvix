@@ -1,0 +1,10 @@
+== Fargate 0.004446 USD/GiB-h
+  piattaforma media:  f=10%: risp 3365 nostra 673  f=25%: risp 8973 nostra 1795  f=40%: risp 15703 nostra 3141
+  RL Sandman usati:  f=10%: risp 3365 nostra 673  f=25%: risp 7852 nostra 1570  f=40%: risp 12338 nostra 2468
+  RL Sandman 8GiB:  f=10%: risp 155912 nostra 31182  f=25%: risp 389220 nostra 77844  f=40%: risp 622528 nostra 124506
+  scala DSec:  f=10%: risp 976977 nostra 195395  f=25%: risp 2441881 nostra 488376  f=40%: risp 3907907 nostra 781581
+== Daytona 0.016200 USD/GiB-h
+  piattaforma media:  f=10%: risp 12261 nostra 2452  f=25%: risp 32697 nostra 6539  f=40%: risp 57219 nostra 11444
+  RL Sandman usati:  f=10%: risp 12261 nostra 2452  f=25%: risp 28609 nostra 5722  f=40%: risp 44958 nostra 8992
+  RL Sandman 8GiB:  f=10%: risp 568102 nostra 113620  f=25%: risp 1418212 nostra 283642  f=40%: risp 2268321 nostra 453664
+  scala DSec:  f=10%: risp 3559834 nostra 711967  f=25%: risp 8897542 nostra 1779508  f=40%: risp 14239337 nostra 2847867

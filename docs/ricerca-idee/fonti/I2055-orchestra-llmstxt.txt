@@ -1,0 +1,32 @@
+URL: https://orchestra.ai/llms.txt
+Scaricata: 2026-12-13 19:41 UTC
+HTTP: 200 text/plain 
+---
+# Orchestra
+> Orchestra evaluates production work, improves the models behind it, and trains specialist models your team owns.
+Orchestra (orchestra.ai) was previously called Understudy Labs and is a different company from getorchestra.io, orchestraai.io and orchestra-ai.com.
+This index points to public website pages. Result pages include measurement definitions, source publications, and limitations. Research adaptations retain original authors and publication dates. Product sign-in remains at https://app.understudylabs.com.
+## For AI agents
+- [How to use this site (agents.md)](https://orchestra.ai/agents.md): What Orchestra is, the routes below with example calls, and where to send a person.
+- [Search the site](https://orchestra.ai/ploy-ai/search?q=evaluation): `GET /ploy-ai/search?q=...` returns the closest passages from orchestra.ai with their source URLs, as JSON or Markdown (`Accept: text/markdown`).
+- [Ask a question](https://orchestra.ai/ploy-ai/ask?q=What%20does%20Orchestra%20do%3F): `GET /ploy-ai/ask?q=...` answers from orchestra.ai only and cites its sources. `POST /ploy-ai/ask` with `{ "message", "conversationId"? }` keeps a conversation for follow-up questions.
+- [OpenAPI description](https://orchestra.ai/ploy-ai/openapi.json) and [API catalog](https://orchestra.ai/.well-known/api-catalog) for both routes.
+- Markdown pages: add `.md` to any page URL (for example https://orchestra.ai/platform.md, or https://orchestra.ai/index.md for the home page) for a fact-first copy of that page. [Every page in one file (llms-full.txt)](https://orchestra.ai/llms-full.txt).
+## Website
+- [Platform](https://orchestra.ai/platform)
+- [Results](https://orchestra.ai/success-stories)
+- [Blog](https://orchestra.ai/blog)
+- [Company](https://orchestra.ai/company)
+- [Contact](https://orchestra.ai/contact)
+## Guides
+- [OpenAI Evals shutdown and alternatives](https://orchestra.ai/blog/openai-evals-migration): What shut down on November 30, 2026, what to recover, and the alternatives to OpenAI Evals, grouped by need and not ranked.
+- [LLM evaluation guide](https://orchestra.ai/blog/llm-evaluation): How to evaluate LLM apps on production traces, what a golden dataset is, and whether to build evals in-house or buy a platform.
+## Open source
+- [Orchestra Agent Tools](https://github.com/understudylabs/orchestra-agent-tools): MIT-licensed skill library and CLI for Claude Code, Cursor, Codex and Devin that turns your own captured LLM traces into local evals and compares other models on that work. No uploads or provider calls by default.
+## Published results
+- [CRM](https://orchestra.ai/success-stories/crm): Prompt optimization; not weight training.
+- [Operations](https://orchestra.ai/success-stories/operations): Latency and quality tradeoffs; read the full methodology.
+- [Warehouse labeling](https://orchestra.ai/success-stories/warehouse): Model agreement is not ground-truth accuracy.
+## Policies
+- [Privacy](https://orchestra.ai/privacy)
+- [Terms](https://orchestra.ai/terms)

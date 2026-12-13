@@ -1,0 +1,474 @@
+URL: https://latent.space/wiki/openpipe-cf55dcb1/
+Scaricata: 2026-12-13 19:38 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+OpenPipe — Latent Space
+Skip to content
+The AI Engineer publication
+Search
+⌘ K
+Appearance
+Light
+Dark
+System
+Subscribe
+Welcome back
+⌄
+Signed in with Google
+Email & account
+My shortlist
+Membership & billing
+View paid plans
+Sign out
+Menu
+Articles
+AI News
+Podcasts
+YouTube
+Archive
+Wiki
+Best of AI
+About
+Community
+About
+·
+Community
+·
+YouTube
+Overview
+All entries
+Topics
+People
+Organizations
+Writeups
+Connections
+Browse · Organizations
+Overview
+All entries
+Topics
+People
+Organizations
+Writeups
+Connections
+Organization · Latent Space wiki
+OpenPipe
+A developer platform that evolved from fine-tuning smaller language models to reinforcement learning for agents, acquired by CoreWeave in 2025.
+As of 2026-09-17
+11 sources
+1 connection ↗
+On this page
+Overview
+2023–2024: From prompts to specialized models
+Reinforcement learning for agents
+Joining CoreWeave
+At a glance
+Financing
+From the archive
+Connections
+Sources
+On this page
+Overview
+2023–2024: From prompts to specialized models
+Reinforcement learning for agents
+Joining CoreWeave
+At a glance
+Financing
+From the archive
+Connections
+Sources
+OpenPipe builds tools for adapting language models to specific applications, from capturing prompts and completions for fine-tuning to training multi-turn agents through reinforcement learning. Founded in 2023 by Kyle Corbitt and David Corbitt, it participated in Y Combinator’s Summer 2023 batch and was acquired by CoreWeave in 2025.
+[2]
+[8]
+[11]
+Before its work on agent reinforcement learning, OpenPipe’s initial product addressed the cost and latency of existing LLM applications by using their recorded interactions to train specialized models.
+[2]
+2023–2024: From prompts to specialized models
+In their
+founder launch account
+, David described an app that searched Reddit and classified results along user-specific dimensions; the volume of GPT-3.5 classification made each search cost multiple dollars. Kyle had built and sold a startup involving official-document translation. He recalled difficulty getting GPT-3.5 to follow translation requirements reliably, while GPT-4 was too slow for a good user experience.
+[2]
+OpenPipe’s SDK captured an existing provider’s
+prompt-completion pairs
+in the background. The launch workflow called for prototyping with GPT-3.5 or GPT-4, collecting a few hundred to a few thousand completions, and starting a training job in OpenPipe’s UI. Developers could download the resulting model for self-hosting or host it with OpenPipe. The founders presented the switch as an SDK URL change that retained the application’s prompts and code.
+[2]
+OpenPipe also experimented with base models for fine-tuning. In a
+December 18, 2023 account of Mistral 7B Fine-Tune Optimized
+, Kyle reported testing four models formed by merging candidates, then fine-tuning each on three datasets.
+[6]
+By March 26, 2024, OpenPipe had closed a
+$6.7 million seed round
+led by Costanoa Ventures, with participation from Y Combinator and angels including Logan Kilpatrick, Alex Graveley, and Tom Preston-Werner. At that time, its collaborators included Langfuse for LLM debugging and Athena AI for data collection; OctoAIML and Fireworks AI helped serve its fine-tuned models.
+[5]
+OpenPipe’s customer examples included translating and extracting information from government regulations, categorizing and filtering YouTube videos using transcripts, and routing inbound customer-service requests. In the
+March 2024 financing report
+, SiliconANGLE relayed the company’s estimate that its smaller models had saved customers over $3 million in inference costs since the platform’s September launch.
+[5]
+Reinforcement learning for agents
+OpenPipe initially distilled expensive GPT-4 workflows into smaller, cheaper models, then pivoted from supervised fine-tuning to reinforcement learning for agents as frontier-model prices fell, according to
+Latent Space’s October 16, 2025 account
+.
+[1]
+ART (Agent Reinforcement Trainer)
+is OpenPipe’s open-source framework for multi-turn LLM-agent reinforcement learning using GRPO, or Group Relative Policy Optimization. Its training server is a modular service separate from the application’s client code. The
+ART documentation
+describes running the client on a laptop while training executes in an ephemeral GPU environment or on a local GPU, with observability integrations for W&B, Langfuse, and OpenPipe and an autoscaling GPU integration through W&B Training.
+[8]
+OpenPipe introduced
+RULER
+in a July 11, 2025 post by Kyle Corbitt. The method uses LLM judges to rank agent behaviors relatively rather than absolutely, according to
+Latent Space’s account
+. RULER-generated scores are used directly as rewards in a GRPO training step.
+[7]
+[1]
+Joining CoreWeave
+Kyle Corbitt
+announced that OpenPipe was joining CoreWeave
+on September 3, 2025. GeekWire’s acquisition report said OpenPipe’s employees would join CoreWeave and reported a count of ten employees according to LinkedIn.
+[3]
+[4]
+The acquisition was completed: CoreWeave’s
+Form 10-Q for the quarter ended September 30, 2025
+records the issuance of 272,169 Class A common shares to former OpenPipe common shareholders on September 5, 2025, in connection with the acquisition’s closing. That issuance does not establish the total acquisition consideration.
+[11]
+OpenPipe subsequently stated on its
+official website
+that its core functionality, including model distillation, had been successfully migrated to the CoreWeave platform following the acquisition.
+[10]
+Financing
+Seed round
+By March 26, 2024, OpenPipe had closed a $6.7 million seed round led by Costanoa Ventures, with participation from Y Combinator and angels including Logan Kilpatrick, Alex Graveley, and Tom Preston-Werner.
+[5]
+From the Latent Space archive
+Original posts and separately reviewed explanations.
+Conversation
+Why RL Won — Kyle Corbitt, OpenPipe (acq. CoreWeave)
+Grounded writeup
+Why OpenPipe Bet on RL: From Cheaper Tokens to More Reliable Agents
+Connected people, organizations & ideas
+CoreWeave
+acquired by CoreWeave in 2025 · as of 2026-09-15
+[1]
+[2]
+Relationship sources (2)
+CoreWeave Form 10-Q, quarter ended September 30, 2025
+CoreWeave To Acquire OpenPipe, Leader in Reinforcement Learning
+Explore these connections
+Sources
+Accessed
+2026-09-18
+.
+1
+Why RL Won — Kyle Corbitt, OpenPipe (acq. CoreWeave)
+2
+OpenPipe: Turn expensive prompts into cheap fine-tuned models | Y Combinator
+3
+OpenPipe is Joining CoreWeave
+4
+CoreWeave to acquire OpenPipe, a Seattle-area startup that uses reinforcement learning to help companies build AI agents
+5
+OpenPipe raises $6.7M to help developers fine-tune lightweight but powerful LLMs
+6
+How we built “Mistral 7B Fine-Tune Optimized,” the best 7B model for fine-tuning
+7
+📏RULER: Easy Mode for RL Rewards
+8
+ART Docs
+9
+Serverless RL: Faster, Cheaper and More Flexible RL Training
+10
+OpenPipe
+11
+CoreWeave Form 10-Q for the quarter ended September 30, 2025
+AI-generated. Awaiting human review.
+At a glance
+founder
+Kyle Corbitt and David Corbitt
+[2]
+founded
+2023
+[2]
+project
+ART (Agent Reinforcement Trainer)
+[8]
+funding
+$6.7 million seed round
+[5]
+In Latent Space
+1 original post · 1 writeups
+Why RL Won — Kyle Corbitt, OpenPipe (acq. CoreWeave)
+Why OpenPipe Bet on RL: From Cheaper Tokens to More Reliable Agents
+Connected entries
+CoreWeave
+acquired by CoreWeave in 2025
+All relationships & sources ↓
+11 sources ↓
+By and for AI engineers. Original analysis, the podcast and the daily AI News briefing.
+Subscribe
+Explore
+Articles
+AI News
+Podcasts
+YouTube
+The archive
+The wiki
+Best of AI
+Community
+Community AI news
+The Latent Space community
+AI Engineer conferences
+Subscribe to the newsletter
+Become a paid member
+About us
+Sponsorship inquiries
+Listen & follow
+Apple Podcasts
+Spotify
+YouTube
+X / Twitter
+RSS feeds
+Podcast RSS
+© 2026 Latent Space
+Meet us at
+Status
+Privacy
+Terms
+×
+Join Latent Space.
+Google sign-in…
+or subscribe by email
+Email address
+Choose your newsletters
+Newsletters
+Select all
+Latent Space
+2–3 times a week
+AI engineering insights and conversations.
+AI for Science
+2–3 times a month
+How AI is changing scientific discovery.
+AINews
+Every weekday
+The day’s essential AI news.
+Browse samples
+Latent Space
+AI engineering insights and conversations.
+Greg Brockman
+OpenAI
+Thariq Shihipar
+Anthropic
+Marc Andreessen
+a16z
+×
+From the conversation
+OpenAI’s road to AGI
+A conversation with Greg Brockman about OpenAI’s path to AGI, alongside our analysis of GPT-5, Codex, and the shift to agentic coding.
+Read the story ↗
+Watch episode ↗
+×
+From the conversation
+Claude Code’s next era
+Thariq Shihipar on Claude Code’s next era: prompts, harnesses, plugins, and agents—and what it takes to keep pace with the frontier.
+Read the story ↗
+Watch episode ↗
+×
+From the conversation
+Why this time is different
+Marc Andreessen on the future of the browser, Pi and OpenClaw, and why this wave of AI feels different.
+Read the story ↗
+Watch episode ↗
+AI for Science
+How AI is changing scientific discovery.
+Mark Zuckerberg & Priscilla Chan
+Biohub · CZI
+Anima Anandkumar
+Caltech
+John Platt
+Google
+×
+From the conversation
+Can AI help cure all disease?
+Priscilla Chan and Mark Zuckerberg on Biohub’s plans for frontier AI and virtual biology, and the ambition to cure or prevent disease.
+Read the story ↗
+Watch episode ↗
+×
+From the conversation
+Foundation models for physics
+Anima Anandkumar on modeling the physical world, from weather to fusion reactors, and why physics needs more than language models.
+Read the story ↗
+Watch episode ↗
+×
+From the conversation
+The AI scientist
+John Platt on automating science, tackling climate change, and how the next generation can contribute in the age of AI.
+Read the story ↗
+Watch episode ↗
+AINews
+The day’s essential AI news.
+Read sample ↗
+MCP Apps
+Read sample ↗
+AI Combinator
+Read sample ↗
+Kimi K2.5
+×
+From the briefing
+Apps arrive inside Claude
+Anthropic brings interactive apps into Claude with an open MCP standard for richer AI interfaces.
+Read the issue ↗
+×
+From the briefing
+Sam Altman’s AI Combinator
+What Sam Altman’s town hall reveals about building startups in the age of AI.
+Read the issue ↗
+×
+From the briefing
+Kimi K2.5 raises the open-model bar
+Moonshot’s multimodal model brings competitive coding, native image and video understanding, and parallel agents.
+Read the issue ↗
+Verification unavailable.
+Try again
+Subscribe free
+Free. Change your preferences or unsubscribe any time.
+Explore Latent Space Pro
+→
+Full weekday AINews by email. Support our work.
+Choose your newsletters
+Newsletters
+Select all
+Latent Space
+2–3 times a week
+AI engineering insights and conversations.
+AI for Science
+2–3 times a month
+How AI is changing scientific discovery.
+AINews
+Every weekday
+The day’s essential AI news.
+Browse samples
+Latent Space
+AI engineering insights and conversations.
+Greg Brockman
+OpenAI
+Thariq Shihipar
+Anthropic
+Marc Andreessen
+a16z
+×
+From the conversation
+OpenAI’s road to AGI
+A conversation with Greg Brockman about OpenAI’s path to AGI, alongside our analysis of GPT-5, Codex, and the shift to agentic coding.
+Read the story ↗
+Watch episode ↗
+×
+From the conversation
+Claude Code’s next era
+Thariq Shihipar on Claude Code’s next era: prompts, harnesses, plugins, and agents—and what it takes to keep pace with the frontier.
+Read the story ↗
+Watch episode ↗
+×
+From the conversation
+Why this time is different
+Marc Andreessen on the future of the browser, Pi and OpenClaw, and why this wave of AI feels different.
+Read the story ↗
+Watch episode ↗
+AI for Science
+How AI is changing scientific discovery.
+Mark Zuckerberg & Priscilla Chan
+Biohub · CZI
+Anima Anandkumar
+Caltech
+John Platt
+Google
+×
+From the conversation
+Can AI help cure all disease?
+Priscilla Chan and Mark Zuckerberg on Biohub’s plans for frontier AI and virtual biology, and the ambition to cure or prevent disease.
+Read the story ↗
+Watch episode ↗
+×
+From the conversation
+Foundation models for physics
+Anima Anandkumar on modeling the physical world, from weather to fusion reactors, and why physics needs more than language models.
+Read the story ↗
+Watch episode ↗
+×
+From the conversation
+The AI scientist
+John Platt on automating science, tackling climate change, and how the next generation can contribute in the age of AI.
+Read the story ↗
+Watch episode ↗
+AINews
+The day’s essential AI news.
+Read sample ↗
+MCP Apps
+Read sample ↗
+AI Combinator
+Read sample ↗
+Kimi K2.5
+×
+From the briefing
+Apps arrive inside Claude
+Anthropic brings interactive apps into Claude with an open MCP standard for richer AI interfaces.
+Read the issue ↗
+×
+From the briefing
+Sam Altman’s AI Combinator
+What Sam Altman’s town hall reveals about building startups in the age of AI.
+Read the issue ↗
+×
+From the briefing
+Kimi K2.5 raises the open-model bar
+Moonshot’s multimodal model brings competitive coding, native image and video understanding, and parallel agents.
+Read the issue ↗
+Uncheck all to create an account without newsletter emails.
+Finish
+Email preferences
+Subscribe to the newsletter
+Sign out
+Sign in to manage preferences
+Use a different email
+Help us reach your inbox.
+We recently moved email providers. Look for Latent Space in your inbox, Spam or Promotions. If we're in Spam, mark the message as “Not spam,” then move it to your inbox. This helps future emails reach you.
+Keep exploring
+Discover technical newsletters we recommend, then explore Latent Space membership. Both are optional.
+Discover newsletters
+View paid plans
+Continue reading
+Your newsletter choice is optional.
+How we use your account data
+.
+The AI Engineer publication
+Conversations that move AI forward.
+Meet the people building it. Then go deeper.
+Get the newsletters ↓
+Mark Zuckerberg
+Meta
+Satya Nadella
+Microsoft
+Cat Wu
+Anthropic
+Boris Cherny
+Anthropic
+Diogo Almeida
+TypeSafe
+Jeff Dean
+Google
+George Hotz
+tiny corp
+Noam Brown
+OpenAI
+Katelyn Lesse
+Anthropic
+Dylan Patel
+SemiAnalysis
+Greg Brockman
+OpenAI
+Thariq Shihipar
+Anthropic
+Marc Andreessen
+a16z
+Explore
+↗
+Guests and affiliations at the time of recording.
+←
+→

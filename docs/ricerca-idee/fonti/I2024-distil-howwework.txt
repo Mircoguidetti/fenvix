@@ -1,0 +1,119 @@
+URL: https://www.distillabs.ai/how-we-work
+Scaricata: 2026-12-13 19:39 UTC
+HTTP: 200 text/html 
+---
+How we work | distil labs
+How it works
+Use cases
+Customer support
+Task automation
+How we work
+Pricing
+Blog
+Docs
+Log in
+Start building
+Talk to us →
+How it works
+Customer support
+Task automation
+How we work
+Pricing
+Blog
+Docs
+Learn
+Contact
+Start building
+Talk to us
+Log in
+Expert-led or self-service
+The same platform and the same tools either way. Expert-led always ends with your team running it.
+Self-service
+Your engineers run the factory on the platform from day one.
+Sign up in the web app or from the CLI
+Bring a task description and 20 or more examples
+Train, evaluate and compare against your current model
+Start building
+Expert-led
+Our forward deployed engineers embed in your team and run it with you.
+Scope one use case with success criteria agreed up front
+We train the first models on your data and read out the results
+Your engineers are onboarded and take over on the platform
+Talk to us →
+Which path fits your team
+Expert-led
+Self-service
+Best for
+Teams that want results first
+Teams that want to own the loop from day one
+Who builds
+Our engineers, inside your team
+Your engineers
+We provide
+Platform and agent, plus scoping, evals, data work and training
+Platform, agent, onboarding and support
+PoC pricing
+Priced per use case
+Pay as you go, starting with $50 of credit
+Model rights in the PoC
+Agreed in the scope
+Non-commercial, hosted with us
+Where it ends
+Handover to your team, in 2 to 3 weeks
+You keep building
+Get started with existing inputs
+Required
+Your harness
+An endpoint to your conversational agent
+Your system prompt, tools and knowledge base
+We build mock APIs and test users around it
+Helpful
+Traces
+Up to 10k real conversations, no labels needed
+Requests from a full day to size your deployment
+Or route n% of traffic through our endpoint
+Helpful
+Evals
+The rubric or LLM judge you already trust
+Hand-labeled scenarios you came across
+None yet? We agree acceptance criteria together
+Choose your way in
+Start on the platform today, or talk to us about your use case.
+Start building
+Talk to us →
+The fastest model factory in the West.
+Built in Berlin.
+Product
+How it works
+How we work
+Pricing
+Benchmarks
+Changelog
+Docs
+Use cases
+Customer support
+Task automation
+Resources
+Blog
+Case studies
+Guides
+Demos
+Hackathons
+Learn
+FAQ
+Company
+Careers
+Partners
+Security
+Trust Center
+Contact
+© 2026 Distil Labs GmbH
+Imprint
+Privacy
+Terms
+Cookie preferences
+We use cookies for analytics and to improve your experience. Accept all, or reject the ones that aren't essential. More in our
+privacy policy
+.
+Reject all
+Accept all

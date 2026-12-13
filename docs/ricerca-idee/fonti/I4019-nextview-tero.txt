@@ -1,0 +1,127 @@
+URL: https://nextview.vc/blog/why-we-at-nextview-invested-in-tero/
+Scaricata: 2026-12-13 19:38 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Why We at NextView Invested in Tero - NextView Ventures
+Let’s meet up.
+We have offices in NYC, San Francisco, and Boston, but we work with founders all over North America. The best way to reach us is through a referral from someone we know or through the contact form below.
+NextView Founder Portal
+Perks, benefits, resources, webinar recordings, and more
+Incorrect password. Please try again.
+Proceed
+Approach
+Team
+Investments
+Ideas
+Home
+Approach
+Team
+Investments
+Ideas
+Blog Posts
+Videos
+Newsletters
+Events
+Press
+Podcasts
+Founder Login
+Jobs
+Contact Us
+X
+LinkedIn
+Blog
+Why We at NextView Invested in Tero
+Why We at NextView Invested in Tero
+David Beisel
+Jan 14, 2026
+·
+2
+min
+Topics:
+Blog, Themes & Thoughts
+Read Blog Post
+Today,
+Ben Johnson
+announced
+his new company,
+Tero
+, and I’m thrilled that we at
+NextView Ventures
+are joining him on this journey.
+There’s something uniquely powerful about a second-time founder setting out to build again. Experienced entrepreneurs bring with them the lessons – both the hard-won wisdom from past challenges and the confidence from prior successes – that prepare them for the next climb. The data backs up that
+serial founders have higher odds of success
+. But what’s especially compelling is when that next act happens within the same domain, where the founder can draw upon deep expertise, longstanding relationships, and an instinctive understanding of how the market really works.
+That’s exactly why our investment in Ben Johnson’s Tero is so special. We were fortunate to partner with Ben on his previous company,
+Timber
+, the creator of the widely adopted open-source observability project
+Vector
+, which was ultimately acquired by Datadog.
+So when Ben approached me not too long ago with his next idea, I immediately knew it was something I wanted to be a part of. Tero is tackling one of the most fundamental and costly challenges in observability and platform engineering: data quality.
+Modern engineering teams generate massive volumes of telemetry data across services, logs, and metrics. But a surprising percentage of that data is redundant, low-value, or outright waste… slowing systems, inflating costs, and eroding trust in the tools meant to provide clarity. Tero is building the intelligence layer for observability: a context graph for enterprise observability data that enables teams to finally answer critical questions like “How much of our data is waste?” and “Which services are generating it?”
+The most elegant part of the product? Engineers can remove that waste with a single click directly inside the tools they already use without any infrastructure changes. It’s early days, but the vision is clear: to help engineers take back control of their data and restore trust in observability.
+With Tero, Ben is joined by
+Nihar Singhal
+, a former colleague from SeatGeek and a familiar face to the NextView team. Nihar brings deep go-to-market experience and complements Ben’s product and technical strength perfectly.
+In conjunction with today’s launch, Tero is announcing a $2.6M seed round
+led by myself on behalf of NextView Ventures, alongside our friends at Founder Collective.
+It’s a privilege to back Ben again, this time as he and Nihar set out to redefine how enterprises understand and manage their telemetry data. We’re proud to be partners in helping Tero bring trust, clarity, and efficiency back to the heart of observability.
+Stay in touch through the NextView newsletter
+Subscribe Below
+Sign Up
+X
+LinkedIn
+New York
+109 West 27th Street,
+Suite 3S
+New York, NY 10001
+Boston
+22 Boston Wharf Road,
+7th Floor
+Boston, MA 02210
+San Francisco
+595 Pacific Avenue,
+4th floor
+San Francisco CA 94133
+©
+NextView Ventures
+|
+Privacy Policy
+|
+Contact Us
+|
+Site Credits
+Site Credits
+Design by
+:
+Design Axl
+Illustrations
+:
+Dana Smith
+NextView Team Photography
+:
+Liz Linder
+Development
+:
+Code Greene
+Built on
+:
+WordPress
+Typefaces
+:
+ITC Souvenir
+,
+Circular
+© NextView Ventures 2026
+Connect
+Subscribe to Our Newsletter
+*
+Email Address
+Company Name
+First Name
+Last Name
+Marketing Permissions
+NextView Ventures will use the information you provide on this form to be in touch with you and to provide updates and marketing. Please let us know all the ways you would like to hear from us:
+Email
+Events
+Customized online advertising
+If you are ok with us sending you updates via email, please click "subscribe." Remember, you can unsubscribe whenever you want!

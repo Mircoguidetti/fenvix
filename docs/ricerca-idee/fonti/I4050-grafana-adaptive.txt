@@ -1,0 +1,252 @@
+URL: https://grafana.com/products/cloud/adaptive-telemetry/
+Scaricata: 2026-12-13 19:40 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Adaptive Telemetry | Grafana Cloud | Grafana Labs
+NEW: Evaluate your agents. Run open-weight models.
+Explore AI models
+EN
+Downloads
+Contact Us
+Grafana Cloud
+Solutions
+Pricing
+Open Source
+Learn
+Docs
+Company
+AI/Search
+Sign in
+Sign up
+Site Search
+Ask AI
+Grafana Cloud
+/
+Adaptive Telemetry
+High-value data with Grafana Cloud Adaptive Telemetry
+Align observability cost to value by automatically cutting low-value data and keeping the insights that matter with Adaptive Telemetry.
+Create free account
+Docs
+Cut costs, not visibility
+Automatically aggregate, sample, or drop low-value data to reduce noise and keep the signals that matter most
+Faster troubleshooting, less noise
+Surface only valuable telemetry. Reduce alert fatigue and accelerate incident resolution
+Scale monitoring without scaling costs
+Expand coverage across more services and environments. Adaptive Telemetry optimizes continuously as you grow
+Trusted by everyone from startups to the Fortune 500
+Why use Adaptive Telemetry in Grafana Cloud?
+Troubleshoot faster with less alert fatigue
+Accelerate resolution
+by making sure the right signals are surfaced quickly so teams spend less time digging through data and more time finding the root cause
+Protect the data that matters
+by using
+exemptions
+to preserve specific signals critical to your operations
+Control observability spend without losing visibility
+Prevent runaway spending
+by dropping low-value telemetry that teams don’t use
+Apply the same cost control strategy
+across
+metrics
+,
+logs
+,
+traces
+, and
+profiles
+for more predictable spend
+Save engineering time with hands-free optimization
+Get recommendations
+to curate your environment for each team
+See updated recommendations
+that adjust automatically as new services, alerts, or dashboards are added
+One solution for all your telemetry
+Adaptive
+Metrics
+: Reduces high-cardinality and low-value metrics so engineers keep the trends that matter without the volume that doesn’t
+Adaptive
+Logs
+: Identifies repetitive log patterns and recommends dropping unused telemetry to reduce noise and storage
+Adaptive
+Traces
+: Uses a tail sampling approach to retain and surface only your most valuable traces
+Adaptive
+Profiles
+: Dynamically adjusts profiling data collection based on workload behavior
+Real stories from real customers
+Rapid7
+Dojo
+Mux
+Teletracking
+Optro
+“Moving to Grafana Cloud and using Adaptive Telemetry cut our metrics costs enough to fund logs and traces as well. Instead of paying more for one pillar, we now have all three for less than we used to spend on metrics alone... Our visibility went up while our costs went down, and dashboards and queries are faster and less noisy. When something breaks, engineers aren't wading through data nobody needs.”
+Carl Eastman
+Principal Software Engineer, Rapid7
+Get Adaptive Telemetry in Grafana Cloud
+free
+Always free
+Always
+$0
+Perfect for personal projects, exploring new ideas, and early-stage startups. No charges ever.
+Start free
+Benefits:
+All Grafana Cloud services, with usage limits
+Adaptive Telemetry, AI Assistant, and much more
+Community support
+14 days retention for metrics, logs, traces, profiles, & k6 performance tests
+pro
+Self-serve
+From
+$19
+/ month + usage
+Ready for scaling with more retention, basic support, and usage-based pricing.
+Sign up
+Everything in Free plus:
+Unlimited access to all Grafana Cloud services; simply pay as you go above the free tier
+Adaptive Telemetry, AI Assistant, and much more
+8X5 email support
+13 months retention for metrics; 30 days retention for logs, traces, profiles, & k6 performance tests
+enterprise
+Full service
+Starts at
+$25,000
+/ year spend commit
+A full-service offering for companies with security, compliance, and deployment requirements.
+Contact us
+Let’s talk if you’re thinking about:
+Premium support
+Custom retention
+Deployment flexibility (Public Cloud, Federal Cloud, or Bring Your Own Cloud)
+See pricing details
+Part of your Grafana Cloud observability platform
+Works seamlessly with other Grafana Cloud offerings including:
+Cost Management & Billing
+Logs
+Metrics
+Traces
+Profiles
+Helpful resources
+Blogs
+Break the link between data volume and your observability bill with Adaptive Telemetry
+Video
+How to get (and pay for) the telemetry data that actually matters
+Webinar
+The full Adaptive Telemetry suite: Maximize data value and cut costs
+Blogs
+What is Adaptive Telemetry?
+Frequently asked questions
+What is Adaptive Telemetry?
+Why choose Grafana Cloud for Adaptive Telemetry?
+What are the key features of Adaptive Telemetry in Grafana Cloud?
+How quickly can I get started with Adaptive Telemetry in Grafana Cloud?
+Can I control what data gets optimized?
+Which telemetry types does Adaptive Telemetry support?
+Why choose Grafana Cloud
+Open & unified platform
+OpenTelemetry-native observability and no lock-in, with out-of-the-box solutions like Kubernetes Monitoring, Application Observability, Grafana SLO, and RUM delivered in one unified experience.
+Cost efficiency
+Optimize costs without sacrificing insight with Adaptive Telemetry, which filters out unused data so your budget goes toward what actually drives value. Pair with cost management tools that help you monitor, control, and tune spend.
+AI & automation
+Grafana Assistant powers agentic workflows, prebuilt dashboards, intelligent filters, and customized alerts—surfacing the data you need for faster, more efficient incident response.
+Secure. Compliant. Proven.
+View certifications
+FEDRAMP Compliant
+NATSEC100 Certified
+PCI DSS Compliant
+A-LIGN Certified
+AICPA SOC Type II Verified
+GDPR Compliant
+Welcome to
+The open observability cloud
+Built on open source, open standards, and open ecosystems
+The Free Forever plan
+i
+Create free account
+Plans to suit every scale
+i
+Explore Cloud plans
+Still have questions?
+Ask your questions. Let AI do the heavy lifting.
+Get every update
+Subscribe to our newsletter
+Subscribe
+By submitting, you agree to our
+Privacy policy
+Grafana Cloud
+Overview
+Pricing
+What's in the free tier?
+AI Assistant
+Agent Observability
+AI Investigations
+AI Models
+Application Observability
+Kubernetes Monitoring
+Dashboards & Visualization
+Database Observability
+Frontend Observability
+Synthetic Monitoring
+Performance & Load Testing
+Incident Response & Management
+What’s New
+Grafana Cloud Status
+Solutions
+AI Observability
+Full-Stack Observability
+Infrastructure & Cloud Observability
+Cloud Provider Observability
+Digital Experience Monitoring
+Scaled Prometheus
+Cost Management & Optimization
+Site Reliability
+Log Management
+Migrate to OpenTelemetry
+Integrations
+All Integrations
+All Plugins
+AWS
+Google Cloud
+Microsoft Azure
+Kubernetes
+Datadog
+New Relic
+Open Source
+Our Projects
+GitHub
+Downloads
+Dashboard Templates
+Learn
+Documentation
+Blog
+Community
+Events
+Observability Survey & Reports
+Company
+About Grafana Labs
+Careers
+Contact Us
+Getting Help
+Newsroom
+Partnerships
+Services
+Success Stories
+Hey AI
+Compare
+Arize vs. Grafana Cloud
+Datadog vs. Grafana Cloud
+Dynatrace vs. Grafana Cloud
+Elasticsearch vs. Grafana Cloud
+Langfuse vs. Grafana Cloud
+LangSmith vs. Grafana Cloud
+New Relic vs. Grafana Cloud
+PagerDuty vs. Grafana Cloud
+Splunk vs. Grafana Cloud
+Donut take our word for it. Try
+Grafana Cloud
+today.
+Grafana Cloud Status
+Legal & Security
+Terms of Service
+Privacy Policy
+Trademark Policy
+Copyright 2026 © Grafana Labs

@@ -61,3 +61,14 @@ Prima sintesi (da rivedere, nessuna idea uccisa):
 | Crisi dell'energia in Italia 2026 (+117,5%) | Energy Release per PMI: domanda al GSE e piano di reinvestimento, a percentuale | forte ma il decreto manca (H4) |
 | CI e test per il codice scritto dagli agenti | test senza macchine nostre | medio-debole (H1-B) |
 | Ricavi delle assicurazioni sanitarie USA | ribaltare rifiuti e sottopagamenti | forte ma HIPAA, fuori portata (H2) |
+
+## Giro 4 (13/12, 20:36-21:00 ora italiana): approfondimenti da avvocato del diavolo
+
+Schede in `temi/I1-*.md` ... `temi/I5-*.md`. Non ancora passate da gstack né dal revisore esterno.
+| # | Candidato | Verdetto del ricercatore | Perché (in breve; prove nella scheda) |
+|---|---|---|---|
+| I1 | Fenvix + togliere la memoria uguale tra sandbox | regge con condizioni (debole) | AgentZip è un preprint su 1 server; molto è già gratis (DeepSeek -40% con configurazione, Kata, forkd); tra clienti diversi vietato per sicurezza; valore per cliente medio 3-57 mila $/anno (ipotesi) |
+| I2 | modelli piccoli addestrati per il cliente | regge con condizioni | soldi veri e i laboratori lasciano il campo (OpenAI chiude il fine-tuning self-serve il 15/12/2026); contro: prezzi dei modelli piccoli crollati (Haiku 5.5), 13 concorrenti, molti lo fanno in casa |
+| I3 | migliorare gli agenti vocali a percentuale | **cade** (decisione a Mirko) | Vapi Agent Loop, Retell Conductor e altri fanno lo stesso ciclo come funzione inclusa; costa quasi zero; i clienti rifiutano il pagamento a risultato (Decagon) |
+| I4 | bolletta Datadog a percentuale | regge con condizioni (debole) | Datadog e Grafana regalano le leve; Tero (stessa idea) comprata da Cribl; resta il taglio d'uso prima del rinnovo, che Redress (25% a successo) lascia fuori |
+| I5 | VEX/CVE del kernel per il CRA | regge con condizioni | Exein, ONEKEY, Cybellum hanno soldi veri; il VEX non è obbligatorio; un ingegnere ha fatto 481 CVE con Claude per 192 $ (si rifà in casa) |

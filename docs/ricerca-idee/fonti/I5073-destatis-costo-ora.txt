@@ -1,0 +1,7 @@
+URL: https://www.destatis.de/DE/Presse/Pressemitteilungen/2026/04/PD26_148_624.html
+Scaricata: 2026-12-13 19:42 UTC
+HTTP: 403 text/html; charset=utf-8 
+---
+403 Forbidden
+403 Forbidden
+nginx

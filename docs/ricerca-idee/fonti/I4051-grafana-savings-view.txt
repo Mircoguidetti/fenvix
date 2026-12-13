@@ -1,0 +1,145 @@
+URL: https://grafana.com/whats-new/2026-08-13-see-your-adaptive-telemetry-cost-savings/
+Scaricata: 2026-12-13 19:40 UTC
+HTTP: 200 text/html 
+---
+See Your Adaptive Telemetry Cost Savings | Grafana Labs
+Searching...
+Site search
+Ask Grot AI
+Try using
+Grot AI
+for this query ->
+NEW: Evaluate your agents. Run open-weight models.
+Explore AI models
+Downloads
+Contact Us
+Grafana Cloud
+Solutions
+Pricing
+Open Source
+Learn
+Docs
+Company
+AI/Search
+Sign in
+Sign up
+Site Search
+Ask AI
+What's new from Grafana Labs
+See Your Adaptive Telemetry Cost Savings
+What's new from Grafana Labs
+Grafana Cloud
+Generally Available
+Cost management
+Adaptive Telemetry
+Release date
+2026-08-13
+Self-managed release
+No self-managed release
+See Your Adaptive Telemetry Cost Savings
+See how Adaptive Telemetry is reducing your Grafana Cloud costs directly in the Cost Management and Billing App!
+You can now view estimated cost savings from Adaptive Telemetry alongside your organization’s cost and usage data. The updated Usage overview brings monthly cost, contract burndown, and Adaptive Telemetry savings together, making it easier to understand both what you’re spending and the impact of your optimization efforts.
+Key features include:
+Organization wide savings:
+See estimated Adaptive Telemetry cost savings across Adaptive Metrics, Adaptive Logs, and Adaptive Traces
+Savings breakdown and spend context:
+Understand how each Adaptive Telemetry product contributes to your overall savings and how optimization impacts your Grafana Cloud spend
+Interactive cost overview:
+Toggle monthly cost, contract burndown, and Adaptive Telemetry savings on or off to focus the visualization on the data you want to explore
+Product level insights:
+Drill into individual product usage views to understand Adaptive Telemetry savings in the context of your Metrics, Logs, and Traces usage
+Check it out in the Usage tab of the Cost Management and Billing app!
+Related What's new posts
+2026-12-02
+Declare incidents for free in Grafana IRM
+2026-11-06
+A simpler way to manage metrics and recommendations in Adaptive Metrics
+2026-11-04
+Adaptive Metrics Audit Log
+Still have questions?
+Ask your questions. Let AI do the heavy lifting.
+Get every update
+Subscribe to our newsletter
+Subscribe
+By submitting, you agree to our
+Privacy policy
+Grafana Cloud
+Overview
+Pricing
+What's in the free tier?
+AI Assistant
+Agent Observability
+Application Observability
+Kubernetes Monitoring
+Dashboards & Visualization
+Database Observability
+Frontend Observability
+Synthetic Monitoring
+Performance & Load Testing
+Incident Response & Management
+AI Investigations
+What’s New
+Grafana Cloud Status
+Solutions
+AI Observability
+Full-Stack Observability
+Infrastructure & Cloud Observability
+Cloud Provider Observability
+Digital Experience Monitoring
+Scaled Prometheus
+Cost Management & Optimization
+Site Reliability
+Log Management
+Migrate to OpenTelemetry
+Integrations
+All Integrations
+All Plugins
+AWS
+Google Cloud
+Microsoft Azure
+Kubernetes
+Datadog
+New Relic
+Open Source
+Our Projects
+GitHub
+Downloads
+Dashboard Templates
+Learn
+Documentation
+Blog
+Community
+Events
+Observability Survey & Reports
+Company
+About Grafana Labs
+Careers
+Contact Us
+Getting Help
+Newsroom
+Partnerships
+Services
+Success Stories
+Hey AI
+Compare
+Arize vs. Grafana Cloud
+Datadog vs. Grafana Cloud
+Dynatrace vs. Grafana Cloud
+Elasticsearch vs. Grafana Cloud
+Langfuse vs. Grafana Cloud
+LangSmith vs. Grafana Cloud
+New Relic vs. Grafana Cloud
+PagerDuty vs. Grafana Cloud
+Splunk vs. Grafana Cloud
+Donut take our word for it. Try
+Grafana Cloud
+today.
+Grafana Cloud Status
+Legal & Security
+Terms of Service
+Privacy Policy
+Trademark Policy
+Copyright 2026 © Grafana Labs
+Grafana Labs uses cookies for the normal operation of this website.
+Learn more.
+Got it!

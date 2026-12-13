@@ -1,0 +1,4 @@
+URL: https://certifico.com/cybersicurezza/faqs-on-the-cyber-resilience-act
+Scaricata: 2026-12-13 19:41 UTC
+HTTP: 000 curl: (35) Recv failure: Connection reset by peer
+---

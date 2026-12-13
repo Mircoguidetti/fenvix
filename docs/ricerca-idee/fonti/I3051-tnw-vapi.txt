@@ -1,0 +1,135 @@
+URL: https://thenextweb.com/news/vapi-50m-series-b
+Scaricata: 2026-12-13 19:41 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Vapi raises $50m Series B led by Peak XV for enterprise voice AI
+Skip to content
+Toggle Navigation
+News
+Events
+TNW Conference
+All Events
+Newsletters
+Advertise with us
+Jobs
+Contact
+News
+News
+News
+News
+Latest
+Deep tech
+Sustainability
+Ecosystems
+Data and security
+Fintech and ecommerce
+Future of work
+More
+Startups and technology
+Investors and funding
+Government and policy
+Corporates and innovation
+This article was published on
+May 12, 2026 GMT
+Investors and funding
+Vapi raises $50m Series B led by Peak XV for enterprise voice AI
+May 12, 2026 - 12:00 pm GMT
+Add as a preferred source
+Read more TNW news
+Peak XV leads. M12, Kleiner Perkins, and Bessemer Venture Partners join; earlier investors return. Amazon Ring, Intuit, and New York Life are named enterprise customers; total funding now stands at $72m.
+Vapi
+, the San Francisco-based enterprise voice-AI platform, has raised $50m in a Series B round to scale its voice-agent infrastructure, the company said on Tuesday.
+The round was led by Peak XV, with participation from M12 (Microsoft’s Venture Fund), Kleiner Perkins, Bessemer Venture Partners, and earlier investors. The investment brings Vapi’s total funding to $72m.
+Vapi reports that its voice agents have handled more than one billion calls to date, with over one million developers and 2.7 million unique agents built on the platform. The company said it has grown its enterprise annual recurring revenue tenfold since the prior round.
+Named enterprise customers include Amazon Ring, Kavak, Instawork, New York Life, UnityAI, Cherry, and Intuit. Amazon Ring uses Vapi to handle inbound customer support calls about its smart-home security devices. Jason Mitura, vice-president of software development at Ring, said in a statement that the company evaluated dozens of vendors before selecting Vapi.
+“We went from zero to production in two weeks, and 100% of our inbound volume now runs through Vapi,”
+Mitura said, adding that customer-satisfaction scores improved following deployment.
+The platform is API-native and designed to let teams build, deploy, and manage voice agents without engineering involvement in the configuration of the agent’s behaviour.
+Vapi supports inbound customer service, outbound collections, candidate screening, sales-coaching simulations, and autonomous navigation of third-party IVR systems.
+The company says the strongest traction has been in financial services, healthcare, insurance, automotive, and workforce management.
+Co-founders Jordan Dearsley and Nikhil Gupta met at the University of Waterloo and previously built a Y Combinator-backed calendar product together.
+Vapi began in mid-2023 when Dearsley wired together a voice-based AI walking companion; the product itself did not take off, but the underlying latency-optimised infrastructure became the basis for Vapi, which launched publicly on
+Product Hunt
+in March 2024.
+Arnav Sahu, partner at Peak XV, framed the investment thesis in a statement.
+“Vapi has built a differentiated self-serve product for developers and enterprises in the massive voice-AI revolution,”
+Sahu said.
+“In 10 years, it’s likely most calls will not have a human behind the phone. With its bottom-up, PLG approach, we believe Vapi is the next Zapier and N8N for voice-AI workflows.”
+Dearsley said in the announcement that the company’s focus is on production-grade customer outcomes rather than chatbot-style automation.
+“Most businesses have spent decades of time and effort, only to make their customer experience worse,”
+Dearsley said.
+“Vapi gives teams the platform to deploy voice agents that actually solve problems for customers, millions of them, every day.”
+Vapi cited industry estimates that nearly $3tn of global sales are at risk in 2026 from poor customer experience, and pointed to a 2% drop in customer-satisfaction scores since 2022 as the backdrop to its enterprise traction.
+The company said the next phase of its product roadmap will focus on uptime guarantees, predictable latency under load, call-level monitoring, guardrails to keep agents within defined boundaries, and escalation paths to human operators.
+Story by
+Ana-Maria Stanciuc
+Editor-in-Chief
+I am the Editor in Chief for TNW, covering technology not as a parade of launches and valuations, but as a system of influence, persuasion,
+(show all)
+I am the Editor in Chief for TNW, covering technology not as a parade of launches and valuations, but as a system of influence, persuasion, and change. I write about startups, venture capital, digital policy, and Europe ecosystem, with an eye on the larger story beneath them: who gets to build the future, who profits from it, and how Europe is learning to speak in a louder voice of its own. Before moving into senior editorial leadership, I've built my career for over +10 years across journalism, storytelling, content strategy, SEO, and digital publishing, with experience in SaaS, hospitality, art, and culture.
+Get the TNW newsletter
+Get the most important tech news in your inbox each week.
+Email address
+Subscribe
+Website
+Thanks! Check your inbox to confirm your subscription.
+By subscribing you agree to our
+Privacy Statement
+.
+Published
+May 12, 2026 - 12:00 pm UTC
+Back to top
+Get more TNW on Google
+Add as a preferred source
+Read more TNW news
+Follow on Google
+@thenextweb
+Story by a
+Ana-Maria Stanciuc
+Popular articles
+1
+Magnific passes $300M ARR and may raise outside money next year
+2
+Everful raises $48.5M for AI agents that source products from factories
+3
+Model ML raises $250m at a $1.5bn valuation for bankers’ AI agents
+4
+Anthropic shares jump 34% at open in record Nasdaq debut
+5
+Orange adds €250m to Orange Ventures to back AI and cybersecurity startups
+Get the TNW newsletter
+✕
+Close
+Get the TNW newsletter
+Get the most important tech news in your inbox each week.
+Email address
+Subscribe
+Website
+Thanks! Check your inbox to confirm your subscription.
+By subscribing you agree to our
+Privacy Statement
+.
+Related Articles
+artificial-intelligence
+Magnific passes $300M ARR and may raise outside money next year
+artificial-intelligence
+Everful raises $48.5M for AI agents that source products from factories
+investors-funding
+Model ML raises $250m at a $1.5bn valuation for bankers’ AI agents
+anthropic
+Anthropic shares jump 34% at open in record Nasdaq debut
+investors-funding
+Orange adds €250m to Orange Ventures to back AI and cybersecurity startups
+The heart of tech
+More TNW
+Media
+Events
+Newsletters
+About TNW
+Advertise with us
+Terms & Conditions
+Cookie Statement
+Privacy Statement
+Consent Preferences
+A Tekpon Company
+Copyright © 2006—2026, Cogneve, INC. Made with <3 in Amsterdam.

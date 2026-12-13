@@ -1,0 +1,271 @@
+URL: https://247wallst.com/investing/2026/07/12/the-open-source-ai-boom-may-be-a-mirage-why-affordable-ai-may-be-losing-the-enterprise-battle/
+Scaricata: 2026-12-13 19:42 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+The Open-Source AI Boom May Be a Mirage. Why Affordable AI May Be Losing the Enterprise Battle - 24/7 Wall St.
+Skip to content
+Authoritative Financial News · Since 2006
+AI Investor Podcast
+Menu
+Investing
+Personal Finance
+Technology
+Economy
+Politics
+AI Portfolio
+❚❚
+●
+Markets
+open
+At close
+S&P 500
+7,080.80
++0.66%
+Dow Jones
+49,103.00
++0.04%
+Nasdaq 100
+26,332.80
++1.62%
+Russell 2000
+2,649.27
++0.06%
+S&P 500
+7,080.80
++0.66%
+Dow Jones
+49,103.00
++0.04%
+Nasdaq 100
+26,332.80
++1.62%
+Russell 2000
+2,649.27
++0.06%
+S&P 500
+7,080.80
++0.66%
+Dow Jones
+49,103.00
++0.04%
+Nasdaq 100
+26,332.80
++1.62%
+Russell 2000
+2,649.27
++0.06%
+S&P 500
+7,080.80
++0.66%
+Dow Jones
+49,103.00
++0.04%
+Nasdaq 100
+26,332.80
++1.62%
+Russell 2000
+2,649.27
++0.06%
+S&P 500
+7,080.80
++0.66%
+Dow Jones
+49,103.00
++0.04%
+Nasdaq 100
+26,332.80
++1.62%
+Russell 2000
+2,649.27
++0.06%
+S&P 500
+7,080.80
++0.66%
+Dow Jones
+49,103.00
++0.04%
+Nasdaq 100
+26,332.80
++1.62%
+Russell 2000
+2,649.27
++0.06%
+Investing
+The Open-Source AI Boom May Be a Mirage. Why Affordable AI May Be Losing the Enterprise Battle
+By
+Rich Duprey
+Published July 12, 2026, 11:16am ET · 3 min read
+𝕏
+f
+⧉
+Quick Read
+Enterprise open-source AI spending collapsed from 19% to 11%, while closed models now command 89% of the average $7M annual LLM budget.
+Open-source models cost between 5 and 20 times less per token, but enterprises still direct mission-critical production workloads to closed providers for reliability and support.
+Enterprises embedding proprietary AI into agents and workflows are creating switching costs that consolidate the highest-value workloads around closed-model incumbents.
+Read:
+Building a portfolio and living off one are two completely different skills, and almost nobody teaches the second. This problem is what
+The Definitive Guide to Retirement Income
+helps with, and it is free today.
+Read more here
+.
+In Google Search
+Add us as a preferred source
+This post may contain links from our sponsors and affiliates, and Flywheel Publishing may receive compensation for actions taken through them.
+This image illustrates the profound integration of AI into modern business, symbolizing how entrepreneurs leverage artificial intelligence to drive global growth and streamline operations.
+© MUNGKHOOD STUDIO / Shutterstock.com
+Artificial intelligence has become one of the technology industry’s biggest battlegrounds, but the debate is no longer just about which model performs best. Increasingly, it is about who controls the future of AI itself.
+Open-source advocates argue that freely available models will democratize AI, lower costs, and prevent a handful of companies from dominating the market. Yet the dollars flowing through enterprise AI tell a different story. As businesses ramp up spending, the biggest winners continue to be the companies selling proprietary models.
+For investors, that’s the trend worth watching because spending, not downloads, ultimately determines who captures the profits.
+Enterprise Spending Tells A Different Story
+On the
+All-In
+podcast, David Sacks challenged the popular narrative that open-source AI is winning. His argument was simple: ignore GitHub stars, Hugging Face downloads, and social media buzz. Follow where enterprises are writing checks.
+According to the latest a16z CIO survey of 100 verified Global 2000 technology executives, open-source AI accounted for 19% of enterprise AI spending last year. This year, that figure has fallen to 11%. Closed models moved in the opposite direction, climbing from 81% to 89% of enterprise spending.
+The same survey found enterprise preferences steadily shifting toward proprietary platforms. In January 2026:
+Metric
+January 2026
+Prefer closed-source models
+36%
+Prefer open-source models
+30%
+Average annual LLM spending
+$7 million
+Average spending two years ago
+$4.5 million
+Expected spending increase in 2026
+65%
+That growing budget is flowing primarily to OpenAI, Anthropic, and
+Alphabet
+‘s (
+NASDAQ:GOOG
+|
+GOOG Price Prediction
+) Google.
+To put that into perspective, enterprises aren’t reducing AI investments. They’re increasing them. The question is simply where the money is going, and the answer is increasingly toward closed providers.
+Forget download counts—follow the money. While open source wins on popularity, proprietary giants are building a massive moat by capturing 89% of corporate budgets.
+© 24/7 Wall St.
+Cheap Tokens Don’t Necessarily Mean Valuable Work
+Granted, open-source supporters raise a reasonable counterargument. Open models often cost between five and 20 times less per token than proprietary alternatives. If inference is dramatically cheaper, open models could process far more raw tokens even while generating less revenue.
+That may be true for experimentation, internal utilities, or batch processing. The problem is equating cheap volume with valuable work.
+Sacks argues enterprises continue relying on closed models for production systems where reliability matters most. Those applications often involve AI agents maintaining conversation history, long context windows, company-specific knowledge, and custom API integrations. Once those systems are deployed, replacing them becomes expensive and risky.
+Ironically, the very features enterprises want from open source — vendor independence, portability, and data sovereignty — become harder to achieve after they’ve built workflows around proprietary models.
+Those production workloads also tend to consume more tokens per task because they involve repeated interactions, larger context windows, and more sophisticated reasoning. While there is no public evidence that open-source models dominate total token usage, there is even less evidence they dominate the highest-value AI work.
+The Lock-In Effect Is Becoming AI’s Moat
+Perhaps the most important insight from Sacks wasn’t about market share but switching costs.
+Software history shows businesses rarely migrate away from platforms deeply embedded in daily operations. AI appears to be following the same pattern. As enterprise LLM spending has risen from $4.5 million to $7 million over two years, companies are investing in agents, workflows, and integrations built around proprietary APIs. Those investments create operational inertia that favors incumbents.
+That doesn’t mean open source disappears. It will likely remain the preferred choice for developers, research, experimentation, and cost-sensitive deployments. But the highest-value enterprise workloads increasingly belong to companies offering frontier performance and enterprise-grade support.
+Key Takeaway
+In short, popularity and profitability are becoming two different conversations. Open-source AI may generate millions of downloads and plenty of experimentation, but the a16z CIO survey suggests enterprises continue directing 89% of their AI budgets toward closed models. Cheaper tokens can drive volume, but they don’t automatically translate into the most valuable workloads.
+Ultimately, investors should watch where enterprise dollars are accumulating because history shows the companies capturing spending, not attention, usually create the most lasting shareholder value.
+Contact
+[email protected]
+for any questions or corrections.
+Disclaimer: Investing in securities involves a risk of loss. Past performance is never a guarantee of future returns. Investing in foreign stock markets involves additional risks, such as the risk of currency fluctuations. Guides are provided by Fisher Investments. The publisher may be compensated when readers request a guide.
+Rich Duprey
+After two decades of patrolling the dark corners of suburbia as a police officer, Rich Duprey hung up his badge and gun to begin writing full time about stocks and investing. For the past 20 years, he’s been cruising the markets looking for companies to lock up as long-term holdings in a portfolio while writing extensively on the broad sectors of consumer goods, technology, and industrials. Because his experience isn’t from the typical financial analyst track, Rich is able to break down complex topics into understandable and useful action points for the average investor. His writings have appeared on The Motley Fool, InvestorPlace, Yahoo! Finance, Money Morning, and, of course, 24/7 Wall St. He has been featured in both U.S. and international publications, including MarketWatch, Financial Times, Forbes, Fast Company, and USA Today.
+All articles →
+Biggest Winners
+P
+PSKY
+New Pluto Global
+9.78
++105.79%
+U
+UAL
+United Airlines
+113.19
++10.81%
+A
+AVGO
+Broadcom
+350.80
++8.72%
+L
+LUV
+Southwest Airlines
+43.74
++6.84%
+T
+TER
+Teradyne
+225.77
++6.78%
+Biggest Losers
+D
+DELL
+Dell Technologies
+300.80
+−8.85%
+P
+PFG
+Principal Financial Group
+89.64
+−8.63%
+C
+CTRA
+Coterra Energy
+32.56
+−8.62%
+A
+APA
+APA
+39.98
+−8.26%
+H
+HAL
+Halliburton Company
+27.82
+−7.97%
+More Content
+Investing
+Union Pacific Is Up More Than 20% This Year, but $1,000 From Five Years Ago Is Worth Less Than $1,400
+David Beren · Dec 13, 2026
+Cryptocurrency
+Do Banks Need to Own Solana to Trade Tokenized Assets on Its Network?
+Sam Daodu · Dec 13, 2026
+Cryptocurrency
+Will XRP Become a Privacy Coin After the XRP Ledger’s Next Upgrade?
+Sam Daodu · Dec 13, 2026
+Continue Reading
+An AI Price War Is About to Break Out. You Won’t Believe Who Will Profit Most
+The AI boom has been built on a simple assumption: the companies with the best models will capture most of the value. That belief helped push valuations for leading AI developers into the hundreds…
+Rich Duprey · 6 months ago
+Why Nvidia Is Betting Big on Adobe in the AI Era
+AI spending in 2026 is starting to look less like a budget line item and more like a strategic arms race. Companies are no longer asking whether to adopt AI, but who owns the…
+Rich Duprey · 8 months ago
+Jim Cramer: “Anthropic Is the Winner Now” as Enterprises Move to Slash Tech Budgets in Half
+On CNBC’s Squawk on the Street on July 9, 2026, Jim Cramer argued that the real profit engine of the enterprise AI wave sits at the model layer, which is collecting the checks hyperscalers…
+Thomas Richmond · 5 months ago
+Jensen Huang Just Revealed Nvidia’s Real Endgame — And the Risk It Creates for U.S. AI Leadership
+Jensen Huang is publicly championing open AI models, and his argument sounds principled until you follow the money to see exactly who profits when AI spreads to every corner of the globe, including America's…
+Rich Duprey · 5 months ago
+Nvidia Is Paying $14 Billion for a Company That Gives Its Best Work Away for Free
+Nvidia is reportedly spending billions to acquire a platform that built its reputation by giving everything away for free, and the biggest threat this deal is meant to neutralize comes from Nvidia's own best…
+Omor Ibne Ehsan · 3 months ago
+Is AMD About to Surpass Nvidia In the AI Chip Race?
+Nvidia (NASDAQ:NVDA | NVDA Price Prediction) has maintained a long head start in artificial intelligence (AI) chips, rapidly advancing to the forefront and solidifying its dominance as the primary driver of the AI revolution.…
+Rich Duprey · 11 months ago
+Forget Nvidia and SpaceX. This 150-Year-Old Indiana Company Could Become the World’s Largest in 5 Years
+For most investors, the race to become the world’s most valuable company feels like a contest between Nvidia (NASDAQ:NVDA | NVDA Price Prediction) and a handful of AI-first businesses. Yet a growing number of…
+Rich Duprey · 6 months ago
+Apple Is Suddenly an AI Infrastructure Stock as OpenAI Buys Macs by the Tens of Thousands
+OpenAI has been quietly buying Apple hardware by the tens of thousands, and it has nothing to do with iPhones or consumer gadgets. The reason reveals a surprising gap in how AI labs are…
+Rich Duprey · 3 months ago
+Alex Karp Thinks AI’s Irresponsibly Oversold, Critiques OpenAI and Anthropic — Is He Right?
+Palantir's Alex Karp went on CNBC to blast OpenAI and Anthropic for overselling AI, and his frustration touches a real nerve as enterprises burn cash on tokens without clear returns. But his proposed fix…
+Joey Frenette · 5 months ago
+24
+/
+7 Wall St
+.
+Home
+About Us
+Contact Us
+Financial Tools
+Disclaimer and Terms of Use
+Privacy Policy
+CCPA Privacy Policy
+Advertise
+This post may contain links from our sponsors and affiliates, and Flywheel Publishing may receive compensation for actions taken through them.				© 2026 24/7 Wall St.
+✕
+Flip this article on Flipboard

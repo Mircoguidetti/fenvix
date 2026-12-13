@@ -1,0 +1,821 @@
+URL: https://alhena.ai/blog/small-model-one-job-fine-tuned-2b-model-beat-gpt-6/
+Scaricata: 2026-12-13 19:39 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Small Model, One Job: How a Fine-Tuned 2B Model Beat GPT-6
+Products
+AI Support Concierge
+Cut CS Costs
+AI Shopping Assistant
+Increase Sales
+AI Agent Assist
+Create top agent
+AI Social Commerce
+Convert connections
+Review Management
+Review into revenue
+Voice AI
+AI-powered voice
+AI Visibility
+Get AI recommended
+Solutions
+By Function
+eCommerce
+SaaS & Big Tech
+Web3 & Gaming
+By Industry
+Travel & Hospitality
+Fashion & Apparel
+Sports & Fitness
+Home Furnishing
+Gardening & Care
+Beauty & Skincare
+Pricing
+Integrations
+Helpdesk Integrations
+Freshdesk
+Zendesk
+Intercom
+Gladly
+Gorgias
+HubSpot
+Salesforce Service Cloud
+Zoho SalesIQ
+Zoho Desk
+eCommerce Platforms
+Shopify
+WooCommerce
+Salesforce Commerce
+mParticle
+Narvar
+ShipStation
+EasyPost
+Shippo
+Communication Channels
+Slack
+Discord
+Email
+Resources
+Blog
+Customer Stories
+Documentation
+eBooks
+Webinars
+Learning Center
+Careers
+Referral Program
+Sign-in
+Start for free
+Book a demo
+Close
+Products
+AI Support Concierge
+AI Shopping Assistant
+AI Agent Assist
+AI Social Commerce
+Review Management
+Voice AI
+AI Visibility
+Solutions
+By Function
+eCommerce
+SaaS & Big Tech
+Web3 & Gaming
+By Industry
+Travel & Hospitality
+Fashion & Apparel
+Sports & Fitness
+Home Furnishing
+Gardening & Care
+Beauty & Skincare
+Pricing
+Integrations
+Helpdesk
+Freshdesk
+Zendesk
+Intercom
+Gladly
+Gorgias
+HubSpot
+Salesforce Service Cloud
+Zoho SalesIQ
+Zoho Desk
+eCommerce
+Shopify
+WooCommerce
+Salesforce Commerce Cloud
+mParticle
+Narvar
+ShipStation
+EasyPost
+Shippo
+Communication
+Slack
+Discord
+Email
+Resources
+Blog
+Customer Stories
+Documentation
+eBooks
+Webinars
+Learning Center
+Careers
+Referral Program
+Sign-in
+Book Demo
+Alhena AI
+›
+Blog
+›
+Agentic AI
+›
+Small Model, One Job: How a Fine-Tuned 2B Model Beat GPT-6
+Agentic AI
+Small Model, One Job: How a Fine-Tuned 2B Model Beat GPT-6
+By
+Nagendra Kumar
+,
+Kshitiz Parashar
+,
+Mason Wiley
+and
+Tim Ho
+Published
+Nov 24, 2026
+27 min read
+AI for discovery, shopping and support
+Alhena helps retailers get discovered in AI search, guide shoppers and support customers.
+Book a demo
+Start for free
+Share
+Subscribe to our newsletter
+Get monthly updates with our latest articles, podcasts, videos, and more.
+Subscribe
+Quick answer:
+We fine-tuned a 2-billion-parameter open-weight model, Qwen3.5-2B, to make one decision in our support stack: has this conversation ended, so we can ask the shopper for a rating? It learned from conversation outcomes, not from human labels or a bigger model. On held-out conversations it separated finished from unfinished conversations better than GPT-6.2 Sol, GPT-6 Luna and Jev (ROC-AUC 0.759 against 0.625, 0.634 and 0.654). At the same recall it sent about a third fewer premature survey prompts, and it answers in about 22 ms on one GPU. Most of that gain comes from training on outcomes: a plain linear model with the same labels also beat every prompted model (0.729). The fine-tuned model added to that, most of all on domains it had never seen (0.750 against 0.706). The frontier models were prompted, not fine-tuned, and this is an offline replay, not yet an A/B test.
+Why does one small decision deserve its own model?
+Alhena's AI agent answers shoppers for ecommerce businesses. When a conversation is over, we ask the shopper to rate it. The timing matters more than it looks. Ask while the shopper is still mid-problem and the survey interrupts them, and the rating you get measures the interruption. Ask too late, or never, and you lose the signal that tells a business whether its support is working.
+So after every reply from the AI agent, a small classifier answers one yes-or-no question: has this conversation reached its natural end? In production that classifier is Jev, a hosted decision model from TypeSafe, with GPT-6 Luna as the fallback. Both are prompted. Neither has ever seen how these conversations turn out.
+We wanted to know what that costs us, and whether a small model fine-tuned on outcomes would do better. We set a few rules for the test. Every comparison gets a confidence interval. Part of the data is held out by domain, so the model is also tested on domains it never saw. A simple baseline is trained on the same labels. And the cases where the fine-tuned model does not win are reported next to the cases where it does.
+Where does the decision sit in production?
+After each AI reply, a background task wakes up 30 seconds later. It stops unless three cheap checks pass: the shopper has not typed again, the conversation has not been escalated to a human, and the agent found an answer. Only then does the classifier read the last ten exchanges and return a probability. At 0.5 or above we send the one CSAT prompt that conversation will get.
+This shapes the whole experiment. About 36% of replies never reach the classifier, because a gate has already stopped them, and those are the easy cases. A model evaluated on all replies gets credit for decisions it will never be asked to make. We evaluate only on replies that pass the gates, and that turned out to matter for training too.
+How do you label “the conversation ended” without labeling anything?
+We did not ask annotators, and we did not ask a bigger model. We used what happened next. A reply is a positive example when three things held:
+the agent found an answer, and the reply was not blocked,
+the conversation never needed a human,
+the shopper sent no real follow-up in the next 30 minutes. A closing pleasantry such as “thanks”, “ok” or “bye”, in several languages, does not count.
+FOLLOW_UP_WINDOW = timedelta(minutes=30)
+def label_turn(ticket, turns, index, times) -> int:
+"""1 when the conversation really ended after this AI reply."""
+turn = turns[index]
+if not turn.answer_found or turn.blocked:
+return 0
+if ticket.needed_human:
+return 0
+for later in range(index + 1, len(turns)):
+if times[later] - times[index] > FOLLOW_UP_WINDOW:
+break
+if not is_closing_message(turns[later].question):   # "thanks", "ok", "bye"
+return 0
+return 1
+For replies that pass the gates, the first two conditions already hold. The label comes down to one question: will this shopper come back with a real question in the next half hour? That is hard to read from the text, and no model in this post gets above 0.77 ROC-AUC. It is also a noisy label. A shopper can leave unhappy without typing another word. We treat it as a proxy, and we chose it because it is the thing a survey prompt needs to know.
+What data did we use, and how was it split?
+The dataset was curated and labelled in-house, using the rule above: 175,448 conversations with 435,559 labelled replies, covering about three months. We split it by time, so every model is tested on conversations that came after the ones it trained on, and we held ten domains out of training entirely.
+Split
+Period
+Conversations
+Replies
+Train
+Days 1 to 66
+106,160
+260,200
+Validation
+Days 67 to 78
+19,535
+51,284
+Test, seen domains
+Days 79 to 97
+38,944
+96,163
+Test, unseen domains
+Days 79 to 97
+10,809
+27,912
+Every model is scored on the same replies: a random sample of 4,000 from each test set, of which 2,500 and 2,398 pass the gates. 61.1% and 56.8% of those are positive. We only use replies from before production sent its own prompt, because after that the survey itself changes what the shopper does. The fine-tuned and linear models train on replies that pass the gates, 139,525 of them in the training period.
+What did we compare?
+Three kinds of system, all reading the same last ten exchanges.
+Prompted hosted models.
+Jev 1.13.0, GPT-6 Luna without reasoning, GPT-6.2 Sol at low and high reasoning effort, and GPT-6.1 Sol. Each received our production instructions and criteria and returned a probability, with the production cutoff of 0.5.
+Fine-tuned Qwen3.5.
+Qwen3.5-2B
+is an Apache-2.0 open-weight model. We fine-tuned it with LoRA adapters, and did the same with the 0.8B and 4B sizes for comparison. The model reads a one-line task description, the last ten exchanges with long messages clipped, and the word “Ended:”. An invented example:
+Support chat. Has the agent fully answered the visitor's request, so the conversation has reached its natural end? Answer yes or no.
+User: Where is my order? I placed it on Monday.
+Agent: It shipped yesterday and should arrive on Thursday. Here is your tracking link: ...
+Ended:
+It is fine-tuned to put “ yes” or “ no” next. One token of output, so the loss touches one position and the score is a single subtraction:
+# One forward pass, one position: the token after "Ended:" is " yes" or " no".
+logits = model(input_ids=input_ids, attention_mask=attention_mask, logits_to_keep=1).logits[:, -1, :].float()
+targets = torch.where(labels == 1, yes_id, no_id)
+loss = F.cross_entropy(logits, targets)
+# At inference the score is one number per conversation.
+p_yes = torch.sigmoid(logits[:, yes_id] - logits[:, no_id])
+In symbols: at the last position the model gives a score
+z
+to every token in its vocabulary. We keep two of them and turn their difference into a probability.
+s
+(
+x
+) =
+z
+yes
+(
+x
+) −
+z
+no
+(
+x
+)
+p
+(ended |
+x
+) = σ(
+s
+(
+x
+)) = 1 / (1 +
+e
+−
+s
+(
+x
+)
+)
+That is a softmax over just the two answers. Fine-tuning minimizes the cross-entropy over the whole vocabulary, which also teaches the model to put no weight on any other token:
+L
+(θ) = −(1 /
+N
+) Σ
+i
+log softmax(
+z
+(
+x
+i
+))
+y
+i
+y
+i
+∈ {yes, no}
+Fine-tuning leaves the 1.88 billion base weights frozen. Qwen3.5-2B has 24 blocks of two kinds: 18 linear-attention blocks with 8 linear maps each and 6 full-attention blocks with 7 linear maps each. That is 18 × 8 + 6 × 7 = 186 weight matrices. For each matrix
+W
+, LoRA learns a low-rank correction:
+W
+′ =
+W
++ (α /
+r
+) ·
+BA
+B
+∈ ℝ
+d
+×
+r
+,
+A
+∈ ℝ
+r
+×
+k
+,
+r
+= 64,   α = 128
+The correction has rank at most 64 and costs
+r
+(
+d
++
+k
+) numbers instead of
+d
+·
+k
+. For a 2,048 × 2,048 matrix that is 262,144 against 4,194,304. In total we fine-tuned 67.3 million parameters, 3.6% of the model.
+The recipe we kept is small: LoRA rank 64 on all linear layers, one pass over 20,000 replies, 13 to 23 minutes on one H100. The appendix has every setting.
+A linear model.
+TF-IDF on words and word pairs, then logistic regression, trained on the same replies and reading the same text. No word order beyond pairs, no pretraining. We added it as a check on ourselves, and it changed how we read the result.
+Did training on outcomes beat GPT-6 and Jev?
+Yes, on both test sets, and by a wide margin.
+ROC-AUC has a direct reading. Take one reply after which the conversation ended and one after which it did not, at random. AUC is the probability that the model gives the first one the higher score:
+AUC =
+P
+(
+s
+(
+x
++
+) >
+s
+(
+x
+−
+) )
+At 0.759 the fine-tuned model orders such a pair correctly about 76 times in 100. Jev manages 65, and a coin flip 50.
+Seen domains
+System
+ROC-AUC (95% interval)
+Premature prompts (95% interval)
+F1 at operating point
+Median latency
+Fine-tuned Qwen3.5-2B
+(mean of 3 seeds)
+0.759 (0.740 to 0.777)
+19.8% (17.8 to 21.9)
+0.786
+22 ms
+Fine-tuned Qwen3.5-4B
+0.764 (0.746 to 0.783)
+19.5% (17.7 to 21.9)
+0.788
+33 ms
+Linear model, same 20K labels
+0.729 (0.708 to 0.749)
+22.0% (19.6 to 24.6)
+0.774
+1.1 ms (CPU)
+Linear model, all 139,525 labels
+0.743 (0.721 to 0.762)
+20.7% (18.5 to 23.2)
+0.778
+1.1 ms (CPU)
+Jev
+0.654 (0.633 to 0.675)
+29.8% (27.3 to 33.2)
+0.684
+199 ms
+GPT-6 Luna
+0.634 (0.616 to 0.656)
+29.0% (26.2 to 31.7)
+0.699
+944 ms
+GPT-6.2 Sol, low reasoning
+0.625 (0.605 to 0.648)
+31.9% (28.6 to 34.6)
+0.691
+1,303 ms
+GPT-6.2 Sol, high reasoning
+0.633 (0.611 to 0.653)
+30.9% (28.1 to 33.6)
+0.693
+1,368 ms
+GPT-6.1 Sol, low reasoning
+0.627 (0.606 to 0.650)
+30.7% (27.9 to 33.4)
+0.697
+1,672 ms
+Qwen3.5-2B, untuned
+0.600 (0.577 to 0.623)
+33.0% (30.4 to 35.6)
+0.760
+22 ms
+Unseen domains
+System
+ROC-AUC (95% interval)
+Premature prompts (95% interval)
+F1 at operating point
+Median latency
+Fine-tuned Qwen3.5-2B
+(mean of 3 seeds)
+0.750 (0.729 to 0.769)
+23.7% (21.0 to 26.0)
+0.759
+22 ms
+Fine-tuned Qwen3.5-4B
+0.749 (0.728 to 0.770)
+23.7% (21.1 to 26.8)
+0.755
+33 ms
+Linear model, same 20K labels
+0.706 (0.682 to 0.727)
+27.8% (25.1 to 30.6)
+0.735
+1.1 ms (CPU)
+Linear model, all 139,525 labels
+0.707 (0.683 to 0.728)
+29.0% (26.1 to 32.1)
+0.749
+1.1 ms (CPU)
+Jev
+0.605 (0.582 to 0.627)
+37.0% (34.0 to 40.2)
+0.629
+199 ms
+GPT-6 Luna
+0.593 (0.571 to 0.615)
+35.8% (33.2 to 39.2)
+0.651
+944 ms
+GPT-6.2 Sol, low reasoning
+0.574 (0.549 to 0.596)
+37.4% (34.3 to 41.2)
+0.650
+1,303 ms
+GPT-6.2 Sol, high reasoning
+0.580 (0.556 to 0.602)
+38.5% (34.9 to 41.6)
+0.646
+1,368 ms
+GPT-6.1 Sol, low reasoning
+0.571 (0.549 to 0.593)
+38.8% (35.6 to 41.8)
+0.644
+1,672 ms
+Qwen3.5-2B, untuned
+0.576 (0.554 to 0.598)
+37.3% (34.2 to 40.3)
+0.724
+22 ms
+Premature prompts is the share of yes decisions that land on an unfinished conversation, with each model set to reach the same share of finished conversations as production does today (63.0% and 60.7%). F1 at operating point uses the 0.5 cutoff for hosted models and a threshold chosen on validation data for ours.
+premature rate = 1 − precision(
+t
+*)
+=
+P
+(not ended | prompt sent)
+Here
+t
+* is the cutoff at which recall,
+P
+(prompt sent | ended), equals production's recall.
+Because every model scored the same replies, we can compare them pair by pair. Each cell below is the fine-tuned 2B minus the other system, with a 95% interval from 500 bootstrap resamples of whole conversations.
+Fine-tuned 2B minus
+ROC-AUC, seen domains
+ROC-AUC, unseen domains
+Premature prompts, seen (points)
+Premature prompts, unseen (points)
+Jev
++0.105 (+0.082 to +0.127)
++0.144 (+0.121 to +0.170)
+-10.1 (-13.0 to -7.9)
+-13.3 (-16.5 to -10.6)
+GPT-6 Luna
++0.124 (+0.101 to +0.150)
++0.156 (+0.131 to +0.183)
+-9.2 (-11.5 to -6.7)
+-12.1 (-15.5 to -9.8)
+GPT-6.2 Sol, low reasoning
++0.133 (+0.111 to +0.154)
++0.175 (+0.150 to +0.204)
+-12.2 (-14.1 to -9.2)
+-13.7 (-17.9 to -10.7)
+GPT-6.2 Sol, high reasoning
++0.126 (+0.103 to +0.149)
++0.170 (+0.146 to +0.198)
+-11.1 (-13.3 to -8.4)
+-14.8 (-18.2 to -11.4)
+Linear model, same 20K labels
++0.029 (+0.019 to +0.039)
++0.044 (+0.030 to +0.056)
+-2.3 (-3.9 to -0.8)
+-4.1 (-5.9 to -2.6)
+Linear model, all 139,525 labels
++0.016 (+0.005 to +0.025)
++0.043 (+0.031 to +0.054)
+-0.9 (-2.4 to +0.6)
+-5.3 (-7.4 to -3.7)
+The intervals come from a paired bootstrap. In each of 500 rounds we resample conversations with replacement, keeping all replies of a conversation together, and recompute every metric for every system on that same resample. A difference between systems
+A
+and
+B
+is taken inside each round, and the interval is the middle 95% of those 500 differences:
+Δ*
+b
+= θ*
+A
+,
+b
+− θ*
+B
+,
+b
+,
+b
+= 1, …, 500
+interval = [
+q
+2.5%
+(Δ*),
+q
+97.5%
+(Δ*) ]
+Every interval against a prompted model excludes zero. Three fine-tuning runs with different seeds and different 20,000-reply samples landed at 0.759, 0.756, 0.761 on seen domains and 0.745, 0.756, 0.748 on unseen domains.
+A note on F1, because readers expect it. On seen domains 61.1% of replies are positive. A model that says yes every time has recall 1 and precision equal to that base rate π, so:
+F1 = 2
+PR
+/ (
+P
++
+R
+) = 2π / (1 + π)
+= 0.758   for π = 0.6108
+The best F1 that any of the prompted models reached on this test set, at any cutoff, was within 0.002 of that, and at their production cutoff they score 0.68 to 0.70. The fine-tuned model reaches 0.786. The gain is real but small, and F1 is mostly measuring the base rate here. We lead with ROC-AUC and the premature rate.
+How many badly timed surveys does that save?
+Set every model to catch the same share of finished conversations as production does today, then count how many of its prompts land on a conversation that was not finished. The fine-tuned 2B is wrong 19.8% of the time on seen domains, against 29.0% to 31.9% for the prompted models. On unseen domains it is 23.7% against 35.8% to 38.5%. That is 32% to 38% fewer premature prompts.
+Is it the model, or the labels?
+Mostly the labels. This is the result we did not expect, and the one we would want to know before copying this experiment.
+The linear model, with the same 20,000 labels, scores 0.729 on seen domains and 0.706 on unseen domains. That beats Jev by +0.076 and +0.101, and it beats every GPT-6 configuration too. A bag of words that costs about a millisecond on a CPU recovers 70% to 72% of the improvement we measured over Jev. The frontier models are not short of intelligence. They are short of information: which kinds of answer, to which kinds of question, tend to be followed by another question. That comes from outcomes, and no prompt contains it.
+The fine-tuned model still adds something, and the pattern is specific. With the same 20,000 labels it is ahead by +0.029 (+0.019 to +0.039) on seen domains and +0.044 (+0.030 to +0.056) on unseen domains. Give the linear model all 139,525 training replies and it closes about half of the gap on seen domains (0.743) and none of it on unseen domains (0.707). On seen domains with all the data, the difference in premature prompts is -0.9 (-2.4 to +0.6) points, an interval that includes zero. On unseen domains it is -5.3 (-7.4 to -3.7) points.
+The two models are closer relatives than they look. The linear baseline scores a reply as
+p
+(ended |
+x
+) = σ(
+w
+⊤
+φ(
+x
+) +
+b
+)
+where φ(
+x
+) is a sparse vector of word and word-pair weights. The fine-tuned model's score has the same form. Its logits are the output embedding matrix times the final hidden state
+h
+(
+x
+), so the difference of the two answer logits is
+s
+(
+x
+) = (
+e
+yes
+−
+e
+no
+)
+⊤
+h
+(
+x
+)
+h
+(
+x
+) ∈ ℝ
+2048
+Both are a logistic regression on a feature vector. The linear model's features are fixed word counts. The fine-tuned model's 2,048 features are computed by 24 layers that read the conversation in order, and the low-rank updates above are what reshape them. On seen domains, word counts already carry most of the signal. On unseen domains, the learned features transfer better.
+So the language model's advantage is generalization. A linear model learns each domain's vocabulary and habits. A fine-tuned language model learns something that transfers to a domain it has never read. New domains keep arriving, so the unseen-domain column describes our future, and it is why we are keeping the fine-tuned model. A team working in a fixed set of domains could reasonably stop at the linear model.
+Would a better prompt close the gap?
+Our production prompt asks whether the agent “fully answered the visitor's request”. The label measures something slightly different: whether the shopper comes back. To give the prompted models a fair chance, we wrote a second prompt that states the measured outcome in full, including the 30-minute window, and scored every hosted model again.
+It helped the GPT-6 models a little and Jev not at all. GPT-6.2 Sol moved by +0.016 on seen domains and +0.037 on unseen domains. GPT-6 Luna moved by +0.015 and +0.016. Jev moved by -0.013 and -0.013. The best prompted score, with either prompt, is 0.654 on seen domains and 0.612 on unseen domains: 0.105 and 0.138 below the fine-tuned model.
+More reasoning did not help either. GPT-6.2 Sol at high reasoning effort was +0.007 and +0.006 better than at low effort, for 2.3 times the output tokens. The newer GPT-6.2 Sol was indistinguishable from GPT-6.1 Sol (-0.002 and +0.003). A general model getting better in general does not mean it gets better at your decision.
+What moved the needle?
+Four changes, one at a time, all scored on replies that pass the gates. Each pair of numbers is seen domains, then unseen domains.
+Fine-tuning at all.
+The untuned 2B scores 0.600 and 0.576, at or below the prompted models. Fine-tuned on a random 20,000 replies of any kind, it reaches 0.703 and 0.690.
+Training on the population production sees.
+Same model, same number of replies, but only replies that pass the gates: 0.759 and 0.750. That is +0.055 (+0.040 to +0.070) and +0.060 (+0.045 to +0.076), the largest step after fine-tuning itself, and it cost nothing. A model fine-tuned on all replies spends its capacity learning what the gates already know.
+More data did not help.
+Three times the replies with the same recipe scored 0.722 and 0.714. This is one run, and it also means three times the training steps on a noisy label, so we read it as “our recipe overtrains”, not “data hurts”. The linear model did improve with more data on seen domains, which suggests there is headroom we have not found.
+A bigger model did not help.
+The 4B differs from the 2B by +0.006 (0.000 to +0.011) and 0.000 (-0.006 to +0.006), and it is slower. A 0.8B model fine-tuned on all replies trailed the 2B fine-tuned the same way (0.668 against 0.703 on seen domains).
+What happens inside the real flow?
+A ranking metric is not a product metric, so we replayed the production flow on 9,736 seen-domain and 2,702 unseen-domain conversations from the test period. Walk each conversation reply by reply, apply the gates, ask the classifier, and send the prompt at the first yes. We set the fine-tuned model's threshold so that it sends as many prompts as Jev does at 0.5, and compared where the prompts landed.
+Classifier in the flow
+Premature prompts, seen
+Finished conversations reached, seen
+Premature prompts, unseen
+Finished conversations reached, unseen
+Jev at 0.5
+27.2%
+56.4%
+29.1%
+51.6%
+Fine-tuned 2B
+, same number of prompts (mean of 3 seeds)
+21.5%
+61.4%
+22.5%
+58.5%
+Fine-tuned 4B, same number of prompts
+22.4%
+62.9%
+22.0%
+57.4%
+What production really did
+21.4%
+57.3%
+16.1%
+57.0%
+Across three seeds, the fine-tuned 2B sent 4.9 to 6.4 points fewer premature prompts than Jev on seen domains and 6.1 to 7.2 points fewer on unseen domains. It also reached 4.7 to 5.5 and 5.0 to 7.9 points more of the conversations that had really ended. Every interval excludes zero.
+Read the last row carefully. What production really did is better than our replay of Jev, and on unseen domains it is better than our replay of the fine-tuned model. Production has state our replay cannot reconstruct exactly: the live escalation status, a relevance check, the precise timing of the shopper's typing. The replay compares classifiers under identical conditions. It does not forecast what the live system will do. Only an A/B test can.
+How fast is it, and what does serving look like?
+We merged the adapter into the base weights and served it with vLLM 0.34 on one H100 in bf16, with prefix caching on. Each request is a real held-out prompt with one output token, restricted to the two answers.
+Requests in flight
+Median
+Mean
+95th percentile
+99th percentile
+Decisions per second
+1
+22 ms
+25 ms
+37 ms
+41 ms
+40
+4
+48 ms
+48 ms
+58 ms
+61 ms
+83
+16
+69 ms
+69 ms
+89 ms
+96 ms
+232
+64
+142 ms
+138 ms
+160 ms
+205 ms
+461
+Decisions per second is measured directly, as completed requests over wall-clock time. It follows the mean latency, not the median: 64 requests in flight divided by 0.138 s gives the 461 in the last row to within 1%, while dividing by the median would not.
+At one request in flight the 2B answers in 22 ms at the median and 41 ms at the 99th percentile. Under load it serves 461 decisions per second with a median of 142 ms. The 4B starts close, at 33 ms, but tops out at 101 decisions per second. FP8 quantization did not help the 2B: 354 decisions per second under load, against 461.
+For comparison, calling the hosted models from a client took 199 ms for Jev, 944 ms for GPT-6 Luna and 1,303 ms for GPT-6.2 Sol at the median. Our numbers are measured at the model server. Speed at this level means throughput: one GPU serves hundreds of decisions a second. It also makes the same recipe usable for decisions that sit in the reply path, where a shopper is waiting.
+What does it cost, and when do hosted models win?
+At low volume, hosted models win on cost, and we are at low volume for this decision.
+Each GPT-6 decision used about 689 input tokens and 15 output tokens. At list price that is about $1,528 per million decisions on GPT-6.2 Sol and $76 per million on GPT-6 Luna. One H100 rented around the clock costs about $3,210 a month whether it serves one decision or 27,700 a minute. Flat out, that works out to about $2.65 per million decisions.
+The break-even volume is where the flat GPU cost equals the per-decision bill:
+r
+* =
+G
+/ (
+c
+·
+M
+)
+Here
+G
+is the monthly cost of the GPU,
+c
+the hosted price per decision and
+M
+= 43,800 minutes in a month. For GPT-6.2 Sol that is 3,210 / (0.00153 × 43,800), about 48 decisions a minute.
+The lines cross at about 48 decisions a minute against GPT-6.2 Sol and about 970 a minute against GPT-6 Luna. Below that, the API is cheaper. Our volume for this single decision is below both. We are not doing this to save money. The case is quality: fewer badly timed surveys. Cost starts to favor the GPU when several decisions share it, or on a smaller GPU than an H100, which a 2B model does not need and which we have not benchmarked. And if cost were the only goal, the linear model wins outright: it needs no GPU at all.
+Assumptions: list prices as of November 2026 ($2 and $10 per million input and output tokens for GPT-6.2 Sol, $0.10 and $0.50 for GPT-6 Luna; see
+OpenAI's pricing page
+for current rates), no batch or caching discounts, the on-demand price we paid for the GPU ($4.40 an hour), no redundancy, and no engineering time. Jev is left out because its pricing is contractual. For scale, one fine-tuning run cost under $2 of GPU time, and scoring 8,000 replies with the four GPT-6 Sol configurations cost about $51.
+When is fine-tuning a small model worth it?
+Our checklist, after doing it once:
+The outcome is already in your logs.
+We needed no annotators and no teacher model. If the label needs human judgment, the economics change.
+A simple model trained on those labels beats your prompt.
+Train the linear model first. We did it last, and it would have told us on day one that the labels carried most of the value.
+You can rebuild the production population offline.
+Same gates, same context window. Training on the right population was worth more than doubling the model size.
+You need to generalize past what a simple model memorizes.
+New domains, new catalogs, new vocabulary. This is where the fine-tuned model earned its place.
+Volume, latency or control justifies running your own model.
+For us it is control over a decision that shapes a metric every support team watches.
+It is not worth it when volume is low and a prompted model is already good enough, when the definition of the label changes every month, or when the decision is rare enough that you cannot collect outcomes.
+Frequently asked questions
+Did a 2B model really beat GPT-6?
+On this decision and this label, yes: ROC-AUC 0.759 against 0.625 for GPT-6.2 Sol on seen domains, and 0.750 against 0.574 on domains it never saw. GPT-6 was prompted and the 2B was fine-tuned on outcomes, so this measures the value of training on outcomes, not which model is smarter.
+Do you need a language model for this at all?
+Less than we assumed. A linear model with the same labels reached 0.729 and 0.706. The fine-tuned model's lead is largest on domains it has never seen, which is the case we care about most.
+Why not write a better prompt?
+We tried. A prompt that states the exact outcome moved the hosted models by -0.013 to +0.037 ROC-AUC. The missing piece is not the instruction. It is knowledge of how these conversations turn out.
+Is running your own model cheaper than an API?
+Only at volume. One rented H100 breaks even at about 48 decisions a minute against GPT-6.2 Sol and about 970 a minute against GPT-6 Luna, at list prices.
+How much data and compute did it take?
+20,000 labeled replies and 13 to 23 minutes on one H100 per run. The labels are generated automatically from outcomes, so nobody annotated anything.
+Appendix: training and evaluation details
+Setting
+Value
+Base model
+Qwen/Qwen3.5-2B
+, Apache-2.0
+Adapter
+LoRA, rank 64, alpha 128, dropout 0.05, on 186 linear layers: 67.3 million trainable parameters, 3.6% of the model
+Training data
+20,000 replies sampled from 139,525 gated training replies; a different sample per seed
+Schedule
+1 epoch, 1,250 steps, batch 16, AdamW, learning rate 1.5e-4, 3% warmup, cosine decay to 10% of peak, no weight decay
+Precision and length
+bf16, up to 1,536 tokens, gradient checkpointing on
+Input
+Task line, last 10 exchanges (questions and older answers clipped to 500 characters, last answer to 1,000, head and tail kept), then “Ended:”
+Objective
+Cross-entropy on the single next token (“ yes” or “ no”); score = sigmoid(logit yes minus logit no)
+Operating threshold
+Best F1 on gated validation replies
+Linear baseline
+TF-IDF on words and word pairs, up to 400,000 features, logistic regression, regularization picked on validation
+Serving
+vLLM 0.34, one H100, merged weights, bf16, prefix caching, up to 128 sequences
+Intervals
+500 bootstrap resamples of whole conversations, the same resamples for every system
+Written by
+Nagendra Kumar
+Cofounder & CTO  @Alhena AI.
+Ex- Head of Business Messaging at Meta.
+Written by
+Kshitiz Parashar
+Founding AI Engineer - Alhena AI
+Written by
+Mason Wiley
+Founding Engineer - Alhena AI
+Written by
+Tim Ho
+Founding AI Engineer at Alhena AI
+Share
+Agentic AI
+AI Agents
+Ecommerce CX
+Engineering
+Subscribe to our newsletter
+Get monthly updates with our latest articles, podcasts, videos, and more.
+Subscribe
+More on Agentic AI
+Shopify GEO: Product Data, Theme Markup and AI Search Checks
+A practical guide to Shopify GEO: connect accurate product data, visible specifications, theme markup, and channel feeds, then test whether AI shopping answers recommend the right products.
+Latest articles
+Shoppers Are Asking Muse and Grok. Now You Can See What They Say.
+Alhena AI Visibility now tracks Meta's Muse and xAI's Grok alongside ChatGPT, Gemini and Perplexity. See how often AI assistants mention your brand, which pages they cite, which competitors they recommend and what to fix to show up in more AI shopping answers.
+See What Shoppers See: Live Mobile Previews on Real Products
+A page you've only seen on a laptop is a page you haven't really seen. How Vibe Studio's live preview lets you check the real page on a phone, and at full width, before it ships.
+BFCM 2026: Orders Grew 4x. Conversations Grew 2x.
+Nine takeaways from BFCM 2026: six from five days of AI shopping conversations and three from the traffic behind them. Each comes with one thing to do before your next peak.
+Start with our guide to
+the best AI agents for ecommerce
+Power Up Your Store with Revenue-Driven AI
+Start for free
+Get a demo
+Products
+AI Support Concierge
+AI Shopping Assistant
+AI Agent Assist
+AI Social Commerce
+Product Review
+Solutions
+eCommerce
+SaaS & Big Tech
+Web3 & Gaming
+Legal
+Privacy Policy
+Terms of Service
+Google API Disclosure
+Change Cookie Preferences
+Data Privacy Framework
+Helpdesk Integrations
+Freshdesk
+Zendesk
+Intercom
+Gladly
+Gorgias
+Hubspot
+Salesforce Service Cloud
+Zoho SalesIQ
+Zoho Desk
+Communication channels
+Slack
+Discord
+Email
+eCommerce Platforms
+Shopify
+WooCommerce
+Salesforce Commerce Cloud
+mParticle
+Narvar
+ShipStation
+EasyPost
+Shippo
+Resources
+Blog
+Customer Stories
+Gleen is now Alhena
+Company
+Pricing
+Careers
+Referral Program
+Knowledge Hub
+Documentation
+eBooks
+Webinars
+Learning Center
+AI Chatbots
+Generative AI
+Conversational AI
+GPT Chatbot
+AI Customer Service
+How to Improve Customer Service
+Customer Support Chatbots
+© 2026 Alhena AI, Inc. All rights reserved

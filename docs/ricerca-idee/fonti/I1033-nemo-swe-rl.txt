@@ -1,0 +1,395 @@
+URL: https://docs.nvidia.com/nemo/gym/main/infrastructure/engineering-notes/swe-rl-case-study
+Scaricata: 2026-12-13 19:42 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+SWE RL Case Study | NeMo Gym
+For AI agents: a documentation index is available at the root level at /llms.txt. Append /llms.txt to any URL for a page-level index, or .md for the markdown version of any page.
+NeMo Gym
+Main
+Main
+Search
+/
+Documentation
+API Reference
+Skip to navigation
+On this page
+Background
+Deployment topology during training
+CPU resources necessary
+Current challenges and next steps
+Scroll to top
+Infrastructure
+Engineering Notes
+SWE RL Case Study
+Copy page
+|
+View as Markdown
+|
+Open in Claude
+|
+More actions
+This page is for version Main (default).
+For other versions, use one of these documentation indexes:
+- Main (default): https://docs.nvidia.com/nemo/gym/main/llms.txt
+- 0.7.0: https://docs.nvidia.com/nemo/gym/v0.7.0/llms.txt
+- 0.6.0: https://docs.nvidia.com/nemo/gym/v0.6.0/llms.txt
+- 0.5.1: https://docs.nvidia.com/nemo/gym/v0.5.1/llms.txt
+- 0.5.0: https://docs.nvidia.com/nemo/gym/v0.5.0/llms.txt
+- 0.4.0: https://docs.nvidia.com/nemo/gym/v0.4.0/llms.txt
+- 0.3.0: https://docs.nvidia.com/nemo/gym/v0.3.0/llms.txt
+- 0.2.1: https://docs.nvidia.com/nemo/gym/v0.2.1/llms.txt
+This case study was written on February 13, 2026. The information below may be outdated.
+Background
+SWE RL
+is a single training environment that is meant to be correlated with agentic coding benchmarks like
+SWE Bench Verified
+and
+SWE Bench Multilingual
+. These benchmarks are designed as agentic coding tasks, where the model is provided with a GitHub repository and an issue from that repository, and the model is asked to resolve that issue.
+When people use models for agentic coding purposes, they will provide some prompt (task) and use some harness (
+Claude Code
+,
+Cursor
+,
+OpenHands
+,
+Mini SWE Agent
+, and so on). A harness is just a system prompt provided to the model that instructs it generally what to do, along with the orchestration logic to execute one attempt at the task. The harness is responsible for orchestrating the combination of model and tool calls in order to properly respond back to the user query.
+In other words, when models are run on SWE Bench Verified, you actually need to pick a model AND a harness to run it through. This is exactly what is reported in the
+SWE bench leaderboard
+; for example, the “bash only” category which refers to benchmark results across models using a specific harness, or things like “mini-SWE-agent + Claude 4.5 Opus medium (20251101)” which is a harness + a model, respectively.
+SWE Bench Verified consists of 500 such tasks that the model needs to accomplish, spread over some number of unique repos. Each repo has its own container that needs to be used, that contains the environment and repo setup for the model.
+For training, we use datasets like SWE Gym, R2E gym, and so on. Each SWE RL rollout currently can be a sequence of up to 100 alternating model calls and command executions for training, and up to 500 for benchmark.
+Deployment topology during training
+When we go to train with NeMo RL, assuming async RL setup, we will provision a set of GPU nodes on the cluster from Slurm and split those into training and generation GPU resources. We will spin NeMo Gym up on the Ray head node which may be colocated with either the train or generation GPUs.
+At rollout time, we will make a batch of requests to NeMo Gym which include SWE RL tasks. Inside the SWE RL NeMo Gym server, we will do some config preprocessing, and call ray.remote with SPREAD scheduling policy across our available GPU nodes. Inside the ray.remote call, we will spin up the task instance container using a containerization framework called Apptainer. We chose Apptainer (called Singularity at the time we started the effort) because our clusters use enroot as the containerization framework on the Slurm level, and Apptainer was the only containerization framework that we could run from within an enroot container. Looking back, we got lucky this is the choice we made since Apptainer has now pivoted to exactly supporting these agentic coding scenarios.
+Inside the Apptainer container, we will run the harness logic (for example, OpenHands) to orchestrate calls to the model endpoint and command executions. After the trajectory finishes, we will spin up another instance of the same task container to run final unit tests validation to determine whether the patch the model generated was correct. If correct, we give reward 1.
+CPU resources necessary
+The CPU resources necessary for our SWE RL depend on two primary factors:
+The tasks themselves
+The quality of the code that the model generates
+At the time of writing this case study, our rough estimation for the tasks we currently have in hand is that each task instance requires around 1 CPU core worth of CPU resources. Preliminary SWE RL experiments typically use a batch size of 16 prompts per step and 32 rollouts per prompt = 512 concurrent task instances. This is roughly 512 CPU cores we need to properly support these experiments. If we run on 16 GPU nodes, that is 32 tasks per node.
+However, as task complexity increases over the next few months (especially in more complicated multimodal scenarios), the CPU resources necessary to serve these task instances is only going to increase and at some point we may no longer be able to co-locate on the GPU nodes.
+The quality of the code that the model generates is a minor factor. Usually we just need to impose the right resource limits (for example, max memory, filesystem permissions within the container, and so on) so that we do not crash.
+Current challenges and next steps
+Eventually we want to scale SWE RL to match the production RL batch size of up to 4 steps off policy * 256 prompts per step * 16 rollouts per prompt, but our preliminary experiments have shown that 4 steps off policy is too much for the SWE RL setting, and our software (including both NeMo Gym but mainly the model generation speed, that is, vLLM inference software) is not fast enough to support 256x16 so we have kept it at 16x32 for now.
+SWE RL is a long horizon task (open research question how to properly train e2e still) and it is also the longest wall clock time training environment by far. For example, the step time for all other RL environments is around seven minutes, but for SWE the fastest we have been able to go with batch size 512 is around 20 minutes for both train and rollout.
+Previous
+Responses API
+Next
+System Design
+Documentation
+API Reference
+About
+Concepts
+Architecture
+Ecosystem
+Release Notes
+Get Started
+Prerequisites
+Installation
+Quickstart
+Prepare Tasks
+JSONL Datasets
+Harbor Task Folders
+Configure Agents
+Integrate Existing Agents
+Drive a Remote Agent
+Agent Skills
+Add or Update a Harness
+Run NOOA SWE-bench Pro with restricted networking
+Make a Harness Checkpointable
+NOOA history replay and training metadata
+Design Agent-Environment Interactions
+Harbor Environment Server
+Configure Models
+OpenAI
+Azure OpenAI
+Inference Providers
+Model-Call Capture
+vLLM
+Local vLLM
+Local vLLM Proxy
+Anthropic Messages
+Switchyard
+Build Verifiers
+Verification Patterns
+Multi-Reward Verification
+Evaluate
+Benchmarks
+Compare Harnesses
+Browse Environments
+Aggregate Metrics
+Compare Results
+Plan Repeats
+Rollout Health Checks
+Diagnose Results
+Resume an Evaluation
+Deploy Web Benchmarks
+Legal Agent Bench
+Tutorials
+Training Tutorials
+Evaluation Tutorials
+Build Environments
+Resources Server APIs
+Single-Step Environment
+Multi-Step Environment
+Stateful Environment
+MCP Resources Server
+Make a Resources Server Checkpointable
+Real-World Environment
+Integrate external libraries
+Web Browser Session Lifecycle
+Model Recipes
+Nemotron 3 Nano
+Nemotron 3 Super
+Infrastructure
+Deployment Topology
+Sandbox API
+Scale CPU-Heavy Work with Ray
+Engineering Notes
+aiohttp vs httpx
+Linear Model-Call Capture
+Responses API
+SWE RL Case Study
+System Design
+Tavily Search Access and Setup
+NVCF Long Requests (h2-ping-sidecar)
+Orchestration
+Quickstart
+Configuration Reference
+Slurm Executor
+Job Records
+Job Management
+How-To Guides
+Troubleshooting
+Observability
+Rollout Evidence
+Harness Conformance
+OpenTelemetry
+Configuration
+Distributed Tracing
+Span Groups
+Metrics
+Extending
+Collector for Submitted Jobs
+Failure observations
+Reference
+Configuration
+RL Framework Compatibility
+CLI Commands
+FAQ
+ATIF Export
+Task Folder Files and Storage
+Troubleshooting
+Configuration Errors
+Task Folders
+Contribute
+Development Setup
+Environments
+Integrate RL Frameworks
+Agent Skills
+Add an Exporter
+About
+Concepts
+Environments
+Evaluation
+Training
+Key Terminology
+Architecture
+Ecosystem
+Release Notes
+Prerequisites
+Installation
+Quickstart
+Prepare Tasks
+JSONL Datasets
+Prepare and Validate
+Download from Hugging Face
+Prompt Config
+Harbor Task Folders
+Author Task Folders
+Task Folder Format
+Task Folder Verifiers
+Multi-Step Task Folders
+Multi-Container Tasks
+Task Folder Patterns
+Configure Agents
+Integrate Existing Agents
+Drive a Remote Agent
+Agent Skills
+Add or Update a Harness
+Run NOOA SWE-bench Pro with restricted networking
+Make a Harness Checkpointable
+NOOA history replay and training metadata
+Design Agent-Environment Interactions
+Harbor Environment Server
+Configure Models
+OpenAI
+Azure OpenAI
+Inference Providers
+Model-Call Capture
+vLLM
+Local vLLM
+Local vLLM Proxy
+Anthropic Messages
+Switchyard
+Build Verifiers
+Verification Patterns
+Equivalence Match
+Execution and State Match
+LLM-as-Judge
+Multi-Reward Verification
+Evaluate
+Benchmarks
+Compare Harnesses
+Browse Environments
+Aggregate Metrics
+Compare Results
+Plan Repeats
+Rollout Health Checks
+Diagnose Results
+Resume an Evaluation
+Deploy Web Benchmarks
+Legal Agent Bench
+Training Tutorials
+NeMo RL
+About Workplace Assistant
+Gym Configuration
+Multi-Node Training
+NeMo RL Configuration
+Setup
+Single Node Training
+Unsloth
+Multi-Environment Training
+Training with VeRL
+Offline Training (SFT/DPO)
+Training on External Agent Harnesses
+Evaluation Tutorials
+Evaluate EvalPlus
+BLADE Analysis Skill
+Evaluate SWE-bench Pro with Hermes
+NOOA sessions and SWE-bench Pro
+Evaluate SWE-bench Pro v2 with OpenCode
+Evaluate Terminal-Bench 2.1 on the Harbor Path
+Run Multi-Turn User Simulation with NeMo User Sim
+Inspect NeMo User Sim Rollouts
+Troubleshoot NeMo User Sim Rollouts
+NeMo User Sim Integration Reference
+Evaluate Visual Coding with OpenCode
+Plan a Comparison Budget
+Evaluate Agentic UI Generation
+Evaluate MCP-Atlas
+GDPval with NOOA
+Reverify Rollouts
+Terminal-Bench 2.1 with NOOA
+Build Environments
+Resources Server APIs
+Single-Step Environment
+Multi-Step Environment
+Stateful Environment
+MCP Resources Server
+Make a Resources Server Checkpointable
+Real-World Environment
+Generating Training Data
+Resources Server Implementation
+Integrate external libraries
+Web Browser Session Lifecycle
+Model Recipes
+Nemotron 3 Nano
+Nemotron 3 Super
+Infrastructure
+Deployment Topology
+Sandbox API
+OpenSandbox Provider
+Apptainer Provider
+Bubblewrap Provider
+E2B Provider
+OpenSandbox Best Practices
+Debugging OpenSandbox Sandboxes
+Docker Provider
+ECS Fargate
+Adding a Sandbox Provider
+Daytona Access
+Compose Services
+Scale CPU-Heavy Work with Ray
+Engineering Notes
+aiohttp vs httpx
+Linear Model-Call Capture
+Responses API
+SWE RL Case Study
+System Design
+Tavily Search Access and Setup
+NVCF Long Requests (h2-ping-sidecar)
+Orchestration
+Quickstart
+Configuration Reference
+Slurm Executor
+Job Records
+Job Management
+How-To Guides
+Multi-Node vLLM
+Prefill/Decode Disaggregation
+Node Pools and Ray
+Custom Harness
+Resumable Runs
+Lustre Metadata Load
+Troubleshooting
+Observability
+Rollout Evidence
+Harness Conformance
+OpenTelemetry
+Configuration
+Distributed Tracing
+Span Groups
+Metrics
+Extending
+Collector for Submitted Jobs
+Failure observations
+Reference
+Configuration
+RL Framework Compatibility
+CLI Commands
+FAQ
+ATIF Export
+Task Folder Files and Storage
+Troubleshooting
+Configuration Errors
+Task Folders
+Contribute
+Development Setup
+Environments
+Add a benchmark
+New Environment
+Integrate RL Frameworks
+Generation Backend
+Integration Footprint
+On-Policy Corrections
+Success Criteria
+Agent Skills
+Add an Exporter
+Main
+0.7.0
+0.6.0
+0.5.1
+0.5.0
+0.4.0
+0.3.0
+0.2.1
+Developer-friendly docs for your API
+Privacy Policy
+|
+Your Privacy Choices
+|
+Terms of Service
+|
+Accessibility
+|
+Corporate Policies
+|
+Product Security
+|
+Contact
+Copyright ©
+2026
+, NVIDIA Corporation.

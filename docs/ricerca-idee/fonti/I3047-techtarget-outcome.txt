@@ -1,0 +1,311 @@
+URL: https://www.techtarget.com/enterprise-software/feature/Outcome-based-AI-pricing-hits-a-measurement-problem
+Scaricata: 2026-12-13 19:41 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Outcome-based AI pricing hits a measurement problem | TechTarget
+Skip to main content
+CONTINUE TO SITE ➞
+Informa TechTarget
+|
+Channel Dive
+CIO Dive
+Computer Weekly
+Dark Reading
+InformationWeek
+Explore our brands
+An Informa TechTarget Publication
+CIO
+AI
+Models, agentic systems & emerging tech
+CIO
+Strategy, leadership & enterprise architecture
+Cybersecurity
+Threat detection, incident response & SecOps
+Data
+Management, governance, resilience & analytics
+Infrastructure
+Data center, storage, network, cloud & app dev
+Topics
+Expert Advice
+Opinion
+Partners
+Webinars
+Sign up
+Sign up
+Search
+Searching our publications…
+People also ask
+Loading questions...
+CIO Strategy
+Enterprise Software
+Sustainability & ESG
+Tech in Action
+Upskilling & Certifications
+CIO
+AI
+Models, agentic systems & emerging tech
+CIO
+Strategy, leadership & enterprise architecture
+Cybersecurity
+Threat detection, incident response & SecOps
+Data
+Management, governance, resilience & analytics
+Infrastructure
+Data center, storage, network, cloud & app dev
+CIO Strategy
+Enterprise Software
+Sustainability & ESG
+Tech in Action
+Upskilling & Certifications
+An article from
+Outcome-based AI pricing hits a measurement problem
+As vendors move beyond seat-based models, enterprises must determine how to measure AI value, handle attribution issues and avoid paying for unclear outcomes.
+Published Aug. 26, 2026
+Moshe Beauford
+Industry Expert
+Share
+Copy link
+Email
+LinkedIn
+X/Twitter
+Facebook
+Print
+Add us on Google
+Artificial intelligence is changing customer service. It's also reshaping how enterprises pay for it.
+For decades, contact center software was sold using a familiar formula: Organizations bought licenses based on the number of agents using the platform. As AI agents can now resolve customer queries without human intervention, vendors have introduced pricing models that tie costs to business outcomes
+rather than to seats or mere usage
+.
+The approach is gaining traction, but analysts caution that the market has moved faster than the standards needed to support it.
+"Outcome-based pricing is real, but it is being sold ahead of any agreed way to score it," said Craig Durr, chief analyst and founder of The Collab Collective, a business consulting firm.
+According to Durr, seat-based pricing once made sense because a person sat in front of customer service software. But once AI answers customers directly,
+seats no longer describe the work
+. Vendors have responded by introducing pricing based on completed work.
+"Intercom charges $0.99 for a solved conversation," he said. "HubSpot cut its price from $1.00 to $0.50, and Zendesk sells them at $1.50 committed, or $2.00 as you go."
+The pricing change reflects a broader shift in how enterprises evaluate technology investments, said Lou Blatt, chief product officer at Intrado, an IT consulting company. Instead of measuring adoption through licenses or usage, organizations increasingly want to understand whether AI improves efficiency, reduces costs or completes work that would otherwise require additional resources.
+However, two problems sit under the word "solved." There is no standard, so those prices are not comparable. Zendesk counts 72 hours of silence as a resolution, Durr shared, adding that the harder problem is that a
+resolution is a judgment
+about whether someone's problem went away, yet the only person who knows if that's happened has already gone.
+So vendors use stand-ins: no reply, no escalation, no repeat inside a set window. The customer who gave up looks the same as the satisfied customer. And the party choosing the stand-in is the party sending the invoice.
+How AI customer service pricing models differ
+Today's market revolves around three pricing approaches: usage-based, outcome-based and hybrid. Usage-based pricing charges for AI consumption -- API calls, conversations, tokens, minutes or requests -- regardless of whether the interaction solves the customer's problem.
+Outcome-based pricing shifts the focus to
+measurable business results
+, charging when AI achieves an agreed objective, such as resolving a support ticket or completing a workflow without human intervention.
+Hybrid pricing combines subscription or platform fees with usage or outcome charges.
+Blatt said he believes hybrid models remain practical because customer service operations involve multiple employees, systems and technologies working together. He said the wider trend is that organizations are moving away from paying for activity and toward paying for measurable business value.
+"Customers don't buy AI because they want more AI," he said. "They buy it because they want to improve efficiency, reduce costs, scale operations or improve experiences."
+Best use cases for outcome-based pricing
+Outcome-based pricing works best when success can be measured objectively.
+Outcome-based pricing works best when success can be measured objectively.
+High-volume, repeatable interactions -- including password resets, order status requests, billing inquiries, ticket resolution, case closure, workflow completion and AI containment -- are clearest because buyers and vendors easily agree on completion.
+In these cases, Durr said, volume often matters more than complexity.
+"Volume decides the economics. Simple work is where both sides can agree something got resolved, and that is what outcome pricing needs."
+AI handles complicated work well when content is current and it has permission to act on enterprise systems. Durr said that most
+failures are plumbing and governance problems
+rather than intelligence issues. But simple work is where both sides agree something got resolved.
+The question nobody has answered is what happens when the AI does the first half and hands off to a person.
+Durr said the industry has not resolved how to price AI-assisted handoffs. It gets uncomfortable when the AI verified the customer, pulled the order and handed a person a two-minute job instead of a 15-minute one. Real work, no charge.
+Benefits and risks of outcome-based pricing
+For buyers, outcome-based pricing offers an attractive promise: paying for business value instead of software activity. When pricing connects to outcomes, building a business case is easier because leadership links investment to measurable results, reducing financial risk while making ROI easier to demonstrate.
+For vendors, though, the
+economics are more complex
+.
+Revenue becomes less predictable when pricing depends on customer outcomes rather than fixed subscription fees, and forecasting is harder as customers define success differently. On the vendor side, the winner carries the largest share of volume.
+"A vendor at $2.00 carrying 70% of your volume beats a vendor at $0.50 carrying 30%," Durr said. "At low share, you get a cheaper bill on a mostly unchanged operation, which is a discount rather than a new way of running support."
+However, outcome-based pricing also
+creates operational challenges
+.
+Disagreements over attribution, billing and outcome definitions can emerge when multiple technologies and workflows contribute to the final result. Blatt said successful programs require transparent, measurable outcomes that are agreed upon before contracts are signed.
+How to evaluate vendors and choose a model
+Experts recommend looking beyond advertised per-outcome prices. With this model, what you are really buying is a definition. Read it before arguing about the price.
+Get the definition in writing, including how silence is treated, Durr said.
+Walk four real cases from your queue through the pricing: fully handled, handed off immediately, handed off after diagnosis, and completed by AI with human approval. Ask what share of your volume the vendor commits to based on your ticket mix, and check for minimums or platform fees underneath the per-solve price where old seat models survive.
+Blatt said he recommends asking how outcomes are measured, what data validates billing, how disputes are handled and how costs change as AI adoption scales. Ultimately, enterprises should view outcome pricing as one component of a broader strategy.
+FAQ: AI customer service pricing
+What is outcome-based AI pricing?
+Outcome-based pricing charges customers when AI achieves a predefined business result, such as resolving an inquiry or completing a workflow, rather than charging for software seats or AI usage.
+How is it different from usage-based pricing?
+Usage-based pricing bills organizations based on AI activity like API calls or conversations. Outcome-based pricing focuses on measurable business results regardless of how much activity was required.
+When does outcome-based pricing work best?
+It is best suited to high-volume, repeatable tasks where success is easy to define and verify, including ticket resolution, case closure, workflow completion and AI containment.
+What should buyers ask vendors before signing?
+Enterprises should ask how outcomes are defined, how customer silence and AI-human handoffs are treated, what data validates billing, how disputes are resolved and whether additional platform fees apply.
+As AI becomes a larger part of customer service operations, pricing models will continue to evolve. For now, hybrid approaches are likely to dominate. But regardless of the model buyers choose, success will depend less on the advertised price than on how carefully vendors and customers define, measure and verify the outcomes that drive it.
+Blatt said the broader trend is not necessarily about replacing one pricing model with another, but about creating stronger alignment between what customers pay and the results they achieve.
+"The buyers who get burned will be the ones who put an AI agent on top of a broken process and expect the price sheet to fix it," Durr said.
+Moshe Beauford is a writer with more than a decade of experience covering enterprise technology, including AI, unified communications and customer experience.
+Add us on Google
+Share
+Copy link
+Email
+LinkedIn
+X/Twitter
+Facebook
+Print
+Filed Under:
+CIO
+,
+Enterprise Software
+Continue reading for free
+Sign up for our daily newsletter to access this article.
+YOU MUST AGREE TO OUR TERMS OF USE AND PRIVACY POLICY.
+Read now
+Already a subscriber? Sign in with your email above.
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+All set! You'll get a confirmation email from us shortly.
+TechTarget CIO news delivered to your inbox
+Get the free newsletter read by industry experts
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Editors' pick
+Brand Experience Team/TechTarget
+How CISOs can balance AI innovation and security risk
+AI represents a powerful new tool for cybersecurity professionals, but the technology is not without risk. Discover what CISOs need to know when deciding how to use AI.
+By Damon Garn •
+Feb. 12, 2026
+Keep up with the story. Subscribe to the free TechTarget CIO newsletter
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Get the free CIO newsletter
+Subscribe to TechTarget for top news, trends & analysis
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Most Popular
+Nvidia to retain ownership of AI systems sold to regional cloud providers
+HashiCorp takes HCP Terraform offline after confirmed intrusion
+HashiCorp tells users to pause upgrades after signing keys stolen
+Experts question FAA ground stop narrative as more details emerge
+Webinars
+December 17, 2026, 1:00 PM ET
+Before the Storm Hits: Better Decisions, Faster Recovery
+December 17, 2026, 1:00 PM ET
+Bridging the Embedded Analytics Revenue Gap
+December 16, 2026, 9:00 AM ET
+Turn your T+1 testing strategy into action
+December 15, 2026, 2:00 PM ET
+Data Quality: The Hidden Risk Behind Your Customer-Facing AI
+View all
+What We're Reading
+Scientific American
+Astronomer discovers new dwarf planet with Anthropic’s Claude
+CNBC
+The AI industry’s era of ‘tremendous self-policing’ is over
+The New York Times
+Megaspeed, an Nvidia Customer, Had Multiple Contacts With China’s Spy Agency
+View all
+TechTarget Communities
+AI
+Models, agentic systems & emerging tech
+CIO
+Strategy, leadership & enterprise architecture
+Cybersecurity
+Threat detection, incident response & SecOps
+Data
+Management, governance, resilience & analytics
+Infrastructure
+Data center, storage, network, cloud & app dev
+TechTarget CIO news delivered to your inbox
+Get the free newsletter read by industry experts
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Read next
+Brand Experience Team/TechTarget
+How CISOs can balance AI innovation and security risk
+AI represents a powerful new tool for cybersecurity professionals, but the technology is not without risk. Discover what CISOs need to know when deciding how to use AI.
+By Damon Garn •
+Feb. 12, 2026
+Latest in CIO
+What Robert Smith and the Cure can teach CIOs about customer loyalty
+By James Alan Miller
+AI may be everywhere, but ‘human’ is the word of the year
+By Amanda Hetler
+IT predictions we got wrong in 2026
+By Damon Garn
+Explore
+About
+Editorial Team
+Contact Us
+Newsletter
+What We're Reading
+Reach our audience
+Advertising
+Submit an opinion piece
+Related Publications
+Channel Dive
+CIO Dive
+Computer Weekly
+Dark Reading
+InformationWeek
+This website is owned and operated by
+Informa TechTarget
+,
+a global network that informs, influences and connects the world's technology buyers and sellers.
+© 2026 TechTarget, Inc. or its subsidiaries. All rights reserved. An Informa PLC company.
+Privacy policy
+|
+Terms of use
+|
+Take down policy
+|
+Cookie Preferences / Do Not Sell
+Search
+Searching our publications…
+Home
+Topics
+CIO Strategy
+Enterprise Software
+Sustainability & ESG
+Tech in Action
+Upskilling & Certifications
+Expert Advice
+Opinion
+Partners
+Webinars
+TechTarget CIO news delivered to your inbox
+The free newsletter covering the top industry headlines
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.

@@ -1,0 +1,3625 @@
+URL: https://arxiv.org/html/2601.22196v1
+Scaricata: 2026-12-13 19:40 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Linux Kernel Recency Matters, CVE Severity Doesn’t, and History Fades
+Skip to main content
+Report GitHub Issue
+×
+Title:
+Content selection saved. Describe the issue below:
+Description:
+Submit without GitHub
+Submit in GitHub
+Why HTML?
+Report Issue
+Back to Abstract
+Download PDF
+Contents
+Reading mode
+Colour theme
+Abstract.
+1
+Introduction
+1.1
+Research Questions
+Definition of cost.
+1.2
+Contributions and Replication
+2
+Background and Related Work
+2.1
+The Linux Kernel Development Model
+2.2
+CVEs in the Kernel Ecosystem
+2.3
+Empirical Studies of Vulnerabilities in OSS
+3
+Methodology
+3.1
+Commit Anatomy Analysis
+4
+Data Collection
+5
+Results
+5.1
+Anatomy of Commits: Change Size and Type
+5.2
+Spot Check of Vulnerability-Inducing Commits
+High-Level Observations.
+Root Causes of Commit Size.
+Security Risk Origin.
+Examples of CVEs that were introduced by large commits.
+Implications.
+5.3
+CVSS Vectors Assigning Policy
+5.4
+Impact of CVSS Scores on Survival
+5.5
+Age of LTS Kernels
+6
+Discussion
+6.1
+Commit Anatomy
+6.2
+CVE Metadata and Patch Prioritization in the Linux Kernel
+6.3
+Kernel Version and Fix Latency
+7
+Threats to Validity
+8
+Conclusions and Future Work
+8.1
+Implications to the Industry
+8.1.1
+Move to the latest kernel versions
+8.1.2
+Limited application of NVD ratings
+8.1.3
+European Union Cyber Resilience Act
+8.2
+Future Directions in Vulnerability Management
+8.3
+Final Remarks
+Acknowledgements
+References
+License: CC BY 4.0
+arXiv:2601.22196v1 [cs.SE] 29 Jan 2026
+Linux Kernel Recency Matters, CVE Severity Doesn’t, and History Fades
+Thanks:
+∗
+Conducting research is not related to Gunnar Kudrjavets’ role at Amazon Web Services, Inc. All opinions and statements communicated in this paper are the author’s own.
+Conference:
+23rd International Conference on Mining Software Repositories; April 13–14, 2026; Rio de Janeiro, Brazil
+23rd International Conference on Mining Software Repositories (MSR ’26), April 13–14, 2026, Rio de Janeiro, Brazil
+DOI:
+10.1145/3793302.3793364
+ISBN:
+979-8-4007-2474-9/2026/04
+Piotr Przymus
+Affiliation:
+Nicolaus Copernicus University
+,
+Toruń
+,
+Poland
+email:
+piotr.przymus@mat.umk.pl
+,
+Witold Weiner
+Affiliation:
+Nicolaus Copernicus University
+,
+Toruń
+,
+Poland
+email:
+wweiner@mat.umk.pl
+,
+Krzysztof Rykaczewski
+Affiliation:
+Nicolaus Copernicus University
+,
+Toruń
+,
+Poland
+email:
+mozgun@mat.umk.pl
+and
+Gunnar Kudrjavets
+Affiliation:
+Amazon Web Services
+∗
+,
+Seattle
+,
+WA
+,
+98109
+,
+USA
+email:
+gunnarku@amazon.com
+© cc
+Abstract.
+In 2024, the Linux kernel became its own Common Vulnerabilities and Exposures (CVE) Numbering Authority (CNA), formalizing how kernel vulnerabilities are identified and tracked.
+We analyze the anatomy and dynamics of kernel CVEs using metadata, associated commits, and patch latency to understand what drives patching.
+Results show that severity and Common Vulnerability Scoring System (CVSS) metrics have a negligible association with patch latency, whereas kernel recency is a reasonable predictor in survival models.
+Kernel developers fix newer kernels sooner, while older ones retain unresolved CVEs.
+Commits introducing vulnerabilities are typically broader and more complex than their fixes, though often only approximate reconstructions of development history.
+The Linux kernel remains a unique open-source project—its CVE process is no exception.
+Keywords:
+Linux kernel, CVE, CNA, CVSS, survival analysis
+†
+†
+cc-license:
+by
+1.
+Introduction
+The Linux kernel is one of the most widely deployed open-source projects.
+As of October 2025, the Linux kernel comprises over 40 million lines of code
+(
+Boyter, 2025
+)
+.
+The kernel’s security is critical to the global communications and computing infrastructure.
+The Linux kernel runs in smart refrigerators and powers space exploration for
+NASA
+and SpaceX.
+Serious security events, such as the widespread exploitation of a zero-day vulnerability in the Linux kernel, have the potential to cause significant negative societal impact.
+The consequences of an unpatched security vulnerability in the kernel can rival the scope of the CrowdStrike incident from 2024
+(
+Geer, 2024
+)
+.
+The industry standard for tracking and communicating vulnerabilities is the CVE program, established in 1999 and maintained by the
+MITRE
+Corporation
+(
+of Standards and Technology, 2022
+)
+.
+The accepted practice in the software industry is to mitigate attacks and maintain the security posture of various systems by continuously patching them against known vulnerabilities.
+Based on our anecdotal observations from academia and the industry, CVEs are often stigmatized and have a negative connotation associated with them
+(
+Oliver, 2022
+)
+.
+The common emotional reaction to the CVEs often tends to be “we must fix all the CVEs immediately” versus treating them as “just a tracking number”
+(
+Oliver, 2022
+)
+.
+On February 13, 2024, the Linux kernel project became its own CNA, and taking direct responsibility for assigning and managing CVEs
+(
+Kroah-Hartman, 2024b
+)
+.
+As a result of this change, the Linux kernel project started issuing an order of magnitude more CVEs than various entities have reported in the past
+(
+TuxCare, 2024
+)
+.
+The transition marked a cultural, as well as procedural, shift from the Linux community’s skepticism toward CVEs to an institutionalized vulnerability management process
+(
+Kroah-Hartman, 2019
+)
+.
+This milestone enables a systematic study of how vulnerabilities emerge and evolve in the Linux kernel, as the definition of kernel CVEs has expanded beyond security.
+We observe that the Linux community’s daily active involvement in the kernel’s CVE process has been consistent and more involved than in other comparable open-source operating systems (e.g., FreeBSD, NetBSD).
+The increase in the number of kernel CVEs has organizational and procedural consequences for all the entities that maintain or publish custom kernels.
+Each kernel provider needs to decide how to modify their existing engineering processes related to triaging incoming CVEs, (potentially) backporting patches, and communicating the impact and risk of CVEs to the kernels’ consumers.
+All kernel providers will face the same challenges of determining in what order they should expect the Linux kernel community to backport fixes to older Long-Term Support (LTS) kernels, whether CVSS scores and National Vulnerability Database (NVD) ratings matter, and if there is something unique about the commits that cause CVEs to be issued.
+This paper analyzes
+6
+,
+464
+6,464
+unique CVEs issued since the Linux kernel became CNA to understand how vulnerabilities are introduced, classified, and fixed.
+We focus on three aspects:
+(a)
+the structural characteristics of vulnerability-inducing versus fixing commits
+(b)
+the role of CVE metadata (CVSS scores and vectors) in explaining the fix latency
+(c)
+the effect of kernel version age on the speed of patch propagation.
+1.1.
+Research Questions
+To help the software industry make optimal decisions about their engineering processes related to kernel consumption and maintenance, we structure our investigation around the following research questions:
+•
+RQ1:
+What is the anatomy of vulnerability-inducing versus fixing commits, and what does it reveal about the cost of fixing vulnerabilities?
+•
+RQ2:
+What role does CVSS scores play in the speed of vulnerability fixing in the Linux kernel?
+•
+RQ3:
+How does the kernel version age influence the speed of vulnerability fixes?
+Definition of cost.
+Throughout the paper, we use the term
+cost
+solely to denote the
+observed magnitude of code changes
+, operationalized as lines-of-code (LOC) churn in commits.
+In
+RQ1
+, we therefore compare vulnerability-introducing and vulnerability-fixing commits only using LOC-based measures (e.g., added/removed lines, files touched) and our line-level change annotations (e.g.,
+code
+,
+documentation
+,
+configuration
+,
+tests
+).
+We do
+not
+attempt to estimate developer effort, time-to-produce patches, or financial cost.
+Together, these questions help reveal whether vulnerability management in the kernel follows measurable, predictable patterns or is dominated by subsystem-specific dynamics.
+1.2.
+Contributions and Replication
+Our contributions are threefold:
+(1)
+We provide an empirical analysis of thousands of kernel CVEs, introducing and fixing commits and CVSS metadata.
+(2)
+We apply survival analysis to model vulnerability fixing latency, identifying factors that correlate with longer-lived CVEs.
+(3)
+We release a replication package
+(
+Przymus et al., 2026
+)
+including data extraction scripts and curated CVE-commit mappings.
+2.
+Background and Related Work
+2.1.
+The Linux Kernel Development Model
+The Linux kernel development model is a well-documented process that has followed a similar pattern for more than three decades
+(
+The kernel development community, 2025
+)
+.
+The project adheres to the core principles of open-source software development.
+The kernel development model uses distributed development, open communication, and patch-based changes that kernel contributors discuss via mailing lists
+(
+Jiang et al., 2013
+;
+Tan and Zhou, 2019
+;
+Israeli and Feitelson, 2010
+)
+.
+Although the Linux kernel is an open-source project, the decision-making process within the Linux kernel community is hierarchical.
+Linus Torvalds acts as the primary coordinator for the Linux kernel and the final arbiter of all decisions.
+He relies on a core group of trusted lieutenants (e.g., Greg Kroah-Hartman, Ingo Molnár, Andrew Morton) who maintain various branches, releases, and subsystems.
+The code contributions to the kernel are evaluated based on their merit.
+The unit of architectural granularity in kernel development is a subsystem.
+A subsystem is a specific, logical part of the kernel (e.g., memory management, scheduling, or specific hardware drivers).
+One or more maintainers oversee each subsystem.
+Maintainers are senior kernel engineers who are responsible for the overall quality of a specific subsystem.
+Developers submit each contribution to the kernel as a patch.
+A patch (also known as a code review request, diff, or pull request) is the most granular unit of change in the kernel code.
+Maintainers review each incoming patch and decide whether to accept or reject it.
+The maintainers act as gatekeepers for code quality and the code meeting kernel standards.
+As with other open-source projects, developers choose what tasks they work on.
+Developers choose the tasks to work on based on their interests and expertise.
+In the context of the kernel, those tasks can include fixing defects, developing new features, or implementing drivers to support new hardware.
+The only exception here is kernel developers who work for commercial entities.
+In those situations, the business and project needs dictate what the engineers work on.
+The system operates on a high degree of developer autonomy and meritocracy.
+In most cases, developers handle vulnerabilities the same way they handle other defects.
+Historically, some embargoed vulnerabilities have been an exception to this process.
+There is very little bureaucracy and coordination needed to develop a fix for a security vulnerability.
+If a kernel security vulnerability is confirmed, a patch is typically developed, reviewed, and merged at an accelerated pace (hours, days).
+The patch itself follows the same process, in which a regular subsystem maintainer responsible for the code must accept the code changes.
+2.2.
+CVEs in the Kernel Ecosystem
+“And people shouldn’t "fear" a CVE, it’s just a hint of "hey, here’s a bugfix that might pertain to you!" type of a signal. It’s up to the receiver to determine if it does or not.”
+— Greg Kroah-Hartman
+(
+Kroah-Hartman, 2024c
+)
+.
+Historically, CVEs have referred to security flaws, such as exploitable buffer overflows, leaks of private data, and zero-day vulnerabilities.
+The Linux kernel community holds the viewpoint that security defects are a subset of defects that do not need distinctive attribution—“bug is a bug is a bug”
+(
+Kroah-Hartman, 2019
+;
+Kroah-Hartman, 2023
+)
+.
+In 2019, Greg Kroah-Hartman stated that “[F]or the Linux kernel, CVEs do not work at all given the rate of fixes being applied and rapidly backported and pushed to users through a huge variety of different ways”
+(
+Kroah-Hartman, 2019
+)
+.
+That viewpoint changed on February 13, 2024, when the Linux kernel project became a CNA to ensure that the kernel team has control over how the CVEs are handled in the kernel
+(
+Kroah-Hartman, 2024b
+)
+.
+This organizational change triggered a passionate debate in the Linux kernel community
+(
+Corbet, 2024
+)
+.
+As of 2025, CVE assignment in the kernel is public and straightforward.
+The Linux kernel CVE team reviews
+each
+commit that goes into the stable kernel release
+(
+Kroah-Hartman, 2024d
+)
+.
+A team of 3–4 senior kernel engineers determines if a commit meets the established criterion for the Linux kernel CVE and votes on the commit’s classification
+(
+Kroah-Hartman, 2024a
+)
+.
+The guiding principle is that “…anything that fixes a weakness
+or an unexpected result should be assigned a CVE”
+(
+Kroah-Hartman, 2024e
+)
+.
+The Linux kernel CVE team does not intentionally assign any severity to the CVEs.
+The primary reason is that the CVE severity depends on a specific use case.
+A wide range of contexts and scenarios utilize the kernel—everything from embedded systems to warehouse-scale computing.
+However, the Linux kernel CVE team has no insight into all the possible usage scenarios.
+Based on anecdotal observations, the industry primarily uses CVSS scores from the NVD as a universal indicator of a vulnerability’s
+risk
+or
+technical severity
+.
+The ambiguity in the interpretation comes from differing guidance.
+For example, in the United States, the vulnerability scanning guidelines from the Federal Risk and Authorization Management Program specify that “… the CVSSv3 base score must be used as the original risk rating”
+(
+and Authorization Management Program, 2018
+)
+.
+However, the CVSS 4.0 standard focuses on the severity.
+It states that consumers need to combine different CVSS metric values “… specific to their use of the vulnerable system to produce a score that provides a more comprehensive input to risk assessment specific to their organization”
+(
+Group, 2024
+)
+.
+Additionally, various kernel distributions (e.g., Fedora, Red Hat, Ubuntu) provide their own assessments of each CVE.
+Those assessments are specific to the configuration and intended use of a specific distribution.
+2.3.
+Empirical Studies of Vulnerabilities in OSS
+Survival analysis has been applied to the lifecycles of vulnerabilities and defects by numerous researchers in empirical studies.
+Wedel et al.
+(
+Wedel et al., 2008
+)
+employed survival analysis to analyze the Eclipse project.
+They found that code size was the most significant factor for defect duration in a release.
+In a survival analysis of defects across four projects
+(
+Canfora et al., 2011
+)
+,
+the authors linked the lifespans of defects to specific code syntax and identified those related to long-lived defects.
+A survival analysis of issues was carried out in a study of selected GitHub projects
+(
+Jarczyk et al., 2014
+)
+.
+Its authors analyzed
+2
+,
+000
+2,000
+projects for issue survival,
+using binomial regression against approximately a dozen basic project property features.
+Survival of vulnerabilities in Android was the subject of the study
+(
+Vásquez et al., 2017
+)
+.
+This work indicates that more severe vulnerabilities are those that live longer.
+The authors used a schema of vulnerability life that includes an attempt to identify when the vulnerability was
+introduced
+,
+rather than only the
+reporting
+time.
+Householder analyzed public exploit availability
+in ExploitDB and the Metasploit framework between 2013 and 2020 on
+75
+,
+807
+75,807
+software vulnerabilities with assigned CVE IDs
+(
+Householder et al., 2020
+)
+.
+The authors used survival analysis via the Kaplan-Meier estimator,
+with exploit publish date as the endpoint, to discover how CVE ID features influence exploit preparation
+(
+Kaplan and Meier, 1958
+)
+.
+Nappa et al.
+(
+Nappa et al., 2015
+)
+researched the deployment of software patches to hosts.
+They used survival analysis on combined patch delay and patch deployment, defined as the time between vulnerability disclosure and the time of patch arrival to user hosts (software update).
+The authors analyzed 10 popular client-side applications affected by
+1
+,
+593
+1,593
+vulnerabilities,
+using data from 8.4 million hosts over a span of five years.
+Przymus et al.
+(
+Przymus et al., 2023
+)
+present a large-scale analysis of CVE lifetimes using survival analysis across many open-source projects, examining language, project, and CVE-intrinsic risk factors via survival modeling.
+Frei et al.
+(
+Frei et al., 2006
+)
+conducted an analysis of 14,000 vulnerabilities published between 1996 and 2006
+to determine the dates of discovery, disclosure, exploit, and patch.
+They correlated CVE entries with
+80
+,
+000
+80,000
+additional sources,
+and found that 95 % of exploits are available within a month of disclosure,
+while between 55 % and 85 % of patches are available on the same date or within 30 days.
+Kudrjavets
+(
+Kudrjavets, 2025
+)
+discussed the need for systematic, data-driven analyses of CVE management within the Linux kernel after it became a CNA.
+Their position paper outlined challenges related to patch issuance velocity, branch-level propagation, and the growing number of CVEs affecting maintainers.
+Our study directly addresses these challenges by providing the first survival-based analysis of kernel CVEs, linking vulnerability metadata, patch characteristics, and propagation behavior across versions.
+While prior studies examined projects such as Android, Eclipse, or client-side applications, none focused on the Linux kernel after it became a CNA.
+Our study therefore, extends the existing literature by connecting vulnerability lifecycle modeling with kernel-specific development practices.
+3.
+Methodology
+Survival analysis.
+Survival analysis models time-to-event data, where the event of interest in our case is a CVE being fixed
+(
+Liu, 2012
+)
+.
+The survival function
+S
+⁡
+(
+t
+)
+S(t)
+is the probability that a CVE remains unfixed at time
+t
+t
+, with
+S
+⁡
+(
+t
+)
+=
+1
+−
+F
+⁡
+(
+t
+)
+S(t)=1-F(t)
+if
+F
+F
+denotes the cumulative distribution function of the event time.
+We estimate the survival function via the Kaplan–Meier estimator with right-censoring:
+(1)
+S
+^
+​
+(
+t
+)
+=
+∏
+t
+k
+≤
+t
+(
+1
+−
+d
+k
+n
+k
+)
+,
+\hat{S}(t)=\prod_{t_{k}\leq t}\left(1-\frac{d_{k}}{n_{k}}\right),
+where
+d
+k
+=
+∑
+i
+𝕀
+⁡
+[
+T
+i
+=
+t
+k
+,
+Δ
+i
+=
+1
+]
+d_{k}=\sum_{i}\mathbb{I}[T_{i}=t_{k},\,\Delta_{i}=1]
+and
+n
+k
+=
+∑
+i
+𝕀
+[
+T
+i
+≥
+t
+k
+]
+n_{k}=\sum_{i}\mathbb{I}[T_{i}\geq t_{k}]
+.
+For each observation
+i
+i
+at the (LTS branch, CVE) level, we define the start time
+T
+s
+,
+i
+T_{s,i}
+as the timestamp of the vulnerability-introducing commit identified by
+dyad
+, and the end time
+T
+e
+,
+i
+T_{e,i}
+as the timestamp of the
+earliest
+fixing (backported) commit observed in that LTS branch.
+We measure time-to-fix in days as
+Y
+i
+=
+T
+e
+,
+i
+−
+T
+s
+,
+i
+Y_{i}=T_{e,i}-T_{s,i}
+(computed from commit timestamps and expressed in days).
+To accommodate incomplete fix histories, we use the event indicator
+Δ
+i
+∈
+{
+0
+,
+1
+}
+\Delta_{i}\in\{0,1\}
+and observed time
+T
+i
+=
+min
+⁡
+(
+T
+e
+,
+i
+,
+C
+)
+T_{i}=\min(T_{e,i},C)
+, where
+C
+C
+is the end of the study window; observations with no fix by
+C
+C
+are treated as right-censored (
+Δ
+i
+=
+0
+\Delta_{i}=0
+).
+Because of how the Linux kernel community tracks CVEs, most vulnerabilities can be linked to both introducing and fixing commits.
+While this enables time-based analysis, the origin times
+T
+s
+,
+i
+T_{s,i}
+should be viewed as approximations rather than exact introduction dates (see
+Section
+5.2
+).
+Introducing commits may be missing for pre-
+Git
+development history, and inferred links can be affected by commit squashing, refactoring, or delayed CVE assignment.
+Therefore, absolute lifetimes should be interpreted with this limitation in mind.
+Conversely, we exclude cases where either the introducing or fixing commit timestamp is missing to ensure consistent time-to-fix estimation.
+Dates from CVE metadata alone are unreliable because assignments may be retroactive and publication dates can lag behind the actual fixes.
+Therefore, we rely primarily on data from the Linux kernel’s CVE repository
+(
+Kroah-Hartman, 2024f
+)
+.
+Because fixes propagate at different speeds across branches, the same CVE may exhibit distinct lifetimes in different LTS versions.
+Association and confidence.
+We assess the association between explanatory factors (e.g., kernel branch)
+and CVE time-to-fix using Somers’ rank association statistic
+D
+x
+​
+y
+D_{xy}
+,
+which ranges from
+−
+1
+-1
+(perfect discordance) to
++
+1
++1
+(perfect concordance)
+(
+Newson, 2010
+)
+.
+Because the data are right-censored,
+D
+x
+​
+y
+D_{xy}
+is computed on comparable pairs only,
+i.e., pairs for which the ordering of event times is observable.
+To quantify uncertainty, we compute
+95
+%
+95\,\%
+confidence intervals via
+bootstrap resampling at the CVE level (sampling CVEs with replacement),
+recalculating the survival estimates and
+D
+x
+​
+y
+D_{xy}
+in each replicate.
+3.1.
+Commit Anatomy Analysis
+To analyze structural differences between vulnerability-introducing and vulnerability-fixing commits,
+we use
+PatchScope
+, a framework for automatic line-level annotation of code diffs
+(
+Narȩbski et al., 2025
+)
+.
+PatchScope combines lexical analysis, file metadata, and path-based heuristics to classify each modified line
+into categories such as
+code
+,
+configuration
+,
+documentation
+, and
+tests
+.
+This fine-grained approach goes beyond traditional coarse metrics
+(e.g., number of files or lines changed) and enables us to quantify whether fixes primarily involve
+code edits, configuration updates, documentation adjustments, or test improvements.
+We apply the same annotation procedure to both vulnerability-introducing and vulnerability-fixing commits,
+allowing a direct comparison of their scope and structure.
+All analyses use PatchScope with default settings.
+For each annotated patch, we compute summary statistics, including the number of modified files, the total number of added/removed lines, and the added/removed lines per annotation category.
+Some of the counted additions and deletions correspond to line edits where a line is both removed and re-added in modified form.
+While we do not distinguish such fine-grained edits separately,
+this simplification does not materially affect our analysis.
+The goal is to capture the overall scale and structure of changes rather than their syntactic microdynamics.
+4.
+Data Collection
+Figure 1.
+Data collection pipeline in which CVEs and fixing commits are extracted from the kernel repository, vulnerability-introducing commits are identified via line-level blame, commits are mapped to LTS releases, and NVD data is used only for metadata enrichment.
+We integrate multiple data sources to construct a unified dataset combining CVE records issued since the Linux kernel became a CNA (including CVSS v3.1 vectors), the complete kernel commit history from both mainline and LTS branches, and explicit links between CVEs and commits extracted from references in CVE entries and kernel changelogs.
+Figure
+1
+presents the overall process and tools used. CVE information was collected through a four-phase extraction pipeline using specialized Linux kernel tools:
+strak
+(
+Kroah-Hartman, 2024f
+)
+(CVE-fix analyzer),
+dyad
+(
+Kroah-Hartman, 2024f
+)
+(vulnerability-fix pair finder),
+verhaal
+(
+Kroah-Hartman, 2025
+)
+(commit-to-release mapper), and the NVD API.
+The analysis covered six LTS branches (6.12, 6.6, 6.1, 5.15, 5.10, 5.4), spanning approximately
+1
+,
+000
+1,000
+kernel versions.
+strak
+identified CVE-fixing commits via
+git log
+pattern matching,
+dyad
+inferred vulnerability-introducing commits for timeline reconstruction,
+verhaal
+mapped commits to release cycles, and the NVD API supplied metadata enrichment.
+Figure 2.
+Distribution of commit sizes by annotation type for vulnerability-introducing (top row) and fixing (bottom row) commits.
+Each panel corresponds to one annotation type (e.g., code, documentation, tests), and bars are split by change sign: additions (
++
+, green) and deletions (
+-
+, red).
+The x-axis bins commits by the number of changed lines in that type/sign (as indicated by the bin labels).
+The y-axis reports the
+percentage of commits
+in the corresponding class (Vuln/Fix) that fall into each bin (i.e., counts normalized by the total number of commits in the row).
+Commits with zero or missing changes for a given type/sign are not assigned to any bin and therefore do not contribute to the bars (empty changes are not shown).
+Note that a single commit may touch multiple annotation types, hence it can contribute to multiple panels; consequently, percentages do not sum to 100% across panels.
+Table
+1
+provides an overview of our dataset coverage across six actively maintained Linux LTS kernel branches.
+In total, we identified
+6
+,
+464
+6,464
+unique CVEs, of which CVSS v3.1 metadata was available for 58 %.
+We paired each CVE with the corresponding Linux kernel versions in which it was observed, yielding about
+45
+,
+900
+45,900
+(CVE, Linux version) pairs across all LTS branches.
+Because individual vulnerabilities often affect multiple versions, this pairing captures their propagation across releases.
+In most cases (73 %), both vulnerability-introducing and fixing commit timestamps were identified, enabling precise measurement of time-to-fix intervals and resulting in
+32
+,
+857
+32,857
+LTS-CVE instances.
+Temporal and CVSS metadata co-occurred in
+19
+,
+693
+19,693
+cases (43 %), providing a joint basis for survival and severity analysis.
+All subsequent analyses operate at the LTS-CVE level, treating each (LTS, CVE) pair as a distinct observation to capture branch-specific patching behavior, including differences in fix latency and backport schedules for the same vulnerability.
+Table 1.
+Dataset coverage across Linux kernel LTS branches, including CVE counts and metadata availability.
+Notes:
+“Dates” indicates both the vulnerability-introducing and fixing commit timestamps are known. “Meta” refers to available CVSS v3.1 metadata. “D
+∩
+\cap
+M” indicates cases where both Dates and Meta are available.
+Unique
+Releases
+LTS
+CVE
+Meta
+Dates
+D
+∩
+\cap
+M
+5.4
+2
+,
+402
+2,402
+1
+,
+488
+1,488
+5
+,
+159
+5,159
+3
+,
+327
+3,327
+5.10
+3
+,
+381
+3,381
+2
+,
+131
+2,131
+6
+,
+933
+6,933
+4
+,
+399
+4,399
+5.15
+3
+,
+881
+3,881
+2
+,
+291
+2,291
+7
+,
+192
+7,192
+4
+,
+376
+4,376
+6.1
+3
+,
+249
+3,249
+1
+,
+951
+1,951
+5
+,
+820
+5,820
+3
+,
+524
+3,524
+6.6
+3
+,
+666
+3,666
+2
+,
+219
+2,219
+5
+,
+267
+5,267
+3
+,
+269
+3,269
+6.12
+1
+,
+953
+1,953
+605
+605
+2
+,
+486
+2,486
+798
+798
+Total
+6
+,
+464
+6,464
+3
+,
+788
+3,788
+32
+,
+857
+32,857
+19
+,
+693
+19,693
+Table 2.
+Time-to-fix distribution of CVEs in Linux Kernel. Buckets represent time-to-fix intervals in days.
+Time-to-fix buckets (days)
+LTS
+<7
+7–30
+31–90
+91–365
+>365
+Total
+5.4
+6
+6
+57
+57
+131
+131
+183
+183
+4
+,
+782
+4,782
+5
+,
+159
+5,159
+5.10
+26
+26
+63
+63
+156
+156
+348
+348
+6
+,
+340
+6,340
+6
+,
+933
+6,933
+5.15
+25
+25
+83
+83
+179
+179
+417
+417
+6
+,
+488
+6,488
+7
+,
+192
+7,192
+6.1
+19
+19
+73
+73
+141
+141
+331
+331
+5
+,
+256
+5,256
+5
+,
+820
+5,820
+6.6
+14
+14
+69
+69
+129
+129
+504
+504
+4
+,
+551
+4,551
+5
+,
+267
+5,267
+6.12
+5
+5
+35
+35
+79
+79
+427
+427
+1
+,
+940
+1,940
+2
+,
+486
+2,486
+The distribution of fix times (
+Table
+2
+) is heavily skewed.
+Over 89 % of vulnerabilities are fixed more than one year after their introduction.
+Only a small fraction (1.4 %) are resolved within a month, and same-week fixes are extremely rare (0.14 %).
+The statistics are reported per LTS-CVE instance, not per unique CVE, meaning that the same CVE may appear multiple times, once for each branch where it was observed.
+This approach reflects the true operational burden on maintainers, as each branch requires its own patch integration and validation.
+Each commit introducing and fixing commit was further preprocessed by automatically classifying modified lines into four categories (
+code
+,
+documentation
+,
+configuration
+, and
+tests
+), enabling structural comparisons between vulnerability-introducing and fixing commits (see
+Section
+3.1
+).
+Having established a consolidated dataset linking CVEs, kernel versions, and commit-level timelines,
+we now turn to the analysis.
+5.
+Results
+Different aspects of this study require viewing the data at different levels of granularity.
+When analyzing
+CVSS v3.1 characteristics
+(
+Section
+5.3
+), we focus on
+unique CVEs
+and their associated metadata, reflecting how vulnerabilities are scored in external databases such as NVD.
+For
+survival and fix-latency analyses
+(
+Section
+5.4
+,
+Section
+5.5
+), we operate at the
+LTS-CVE level
+, where each
+(CVE, Linux version)
+pair represents a distinct observation.
+This perspective captures branch-specific patching dynamics, including differences in backport schedules and fix latencies for the same vulnerability across releases.
+Finally, for the
+analysis of introducing and fixing commits
+(
+Section
+5.1
+,
+Section
+5.2
+), we examine
+commit pairs
+linked to each
+(CVE, Linux version)
+pair.
+If a commit has already been analyzed in another branch, it is deduplicated to avoid repeated counting while preserving its association with multiple fixes.
+5.1.
+Anatomy of Commits: Change Size and Type
+To understand how vulnerabilities are introduced and resolved in the Linux kernel, we analyzed the structure of commits in terms of the number and type of lines changed.
+Our goal is to capture the asymmetry between vulnerability-introducing commits and their corresponding fixes, both in size and in affected subsystems.
+Table
+3
+summarizes the per-commit change characteristics across all observed commits.
+Vulnerability-introducing commits are substantially larger: they typically affect multiple files (
+M
+=
+3
+M=3
+), introduce significantly more lines (
+M
+=
+94
+M=94
+of added lines), and involve broader modifications.
+In contrast, fixing commits are much smaller and more focused: 75 % modify no more than 9 lines, and the vast majority touch only a single file. Outliers are discussed in
+Section
+5.2
+.
+Table 3.
+Summary statistics for vulnerability-introducing and fixing commits. Each column reports per-commit counts of changed files or lines (
++
+added,
+-
+removed).
+Introducing
+Fixing
+Files
++ Lines
+- Lines
+Files
++ Lines
+- Lines
+Mean
+4
+575
+42
+1
+9
+6
+Std
+19
+4
+,
+650
+4,650
+170
+1
+17
+14
+Min
+1
+1
+1
+1
+1
+1
+25 %
+1
+14
+3
+1
+2
+1
+50 %
+2
+56
+9
+1
+4
+2
+75 %
+4
+239
+27
+1
+9
+6
+Max
+920
+204
+,
+645
+204,645
+3
+,
+430
+3,430
+27
+423
+664
+Figure
+2
+provides further insight by showing the distribution of commits bucketed by the number of lines added or removed, and grouped by annotation type (e.g.,
+code
+,
+documentation
+,
+test
+,
+project
+).
+Each bar shows how many commits fall into each size bin.
+The visual structure confirms the asymmetry between fixes and vulnerabilities.
+Fixing commits overwhelmingly consist of small code patches.
+Only a small fraction of fixes touch documentation or tests, and even those rarely exceed a few lines.
+This pattern aligns with Linux kernel development practices, which emphasize narrowly-scoped, reviewable changes during backporting and maintenance.
+In contrast, vulnerability-introducing commits are larger, more diverse, and span multiple file types.
+Documentation changes are notably prevalent, with thousands of commits modifying 10 or more lines of documentation alongside significant code additions.
+Contributions labeled as
+project
+or
+other
+(e.g., configuration files, build scripts) are also much more frequent in introducing commits.
+This suggests that vulnerabilities often emerge as byproducts of ambitious, multi-faceted contributions such as new feature integrations or driver additions.
+These findings suggest a key structural insight:
+vulnerability fixes are small and surgical, while the vulnerabilities themselves tend to be introduced in complex, wide-ranging commits that impact both code and auxiliary components
+.
+This observation has implications for vulnerability prevention: larger commits with broad file coverage, especially those touching documentation or project configuration, may warrant more intensive review and validation.
+Table 4.
+Per-branch counts of CVSS v3.1 base metrics (per unique CVE).
+Metric labels follow CVSS v3.1 value codes: Availability (
+A
+), Attack Complexity (
+AC
+),
+Privileges Required (
+PR
+), Confidentiality (
+C
+), and Integrity (
+I
+):
+H
+= High,
+L
+= Low,
+N
+= None;
+User Interaction (
+UI
+):
+N
+= None,
+R
+= Required;
+Attack Vector (
+AV
+):
+N
+= Network,
+A
+= Adjacent,
+L
+= Local,
+P
+= Physical;
+Scope (
+S
+):
+U
+= Unchanged,
+C
+= Changed.
+AV
+AC
+PR
+UI
+S
+C
+I
+A
+LTS
+N/A/L/P
+L/H
+N/L/H
+N/R
+U/C
+N/L/H
+N/L/H
+N/L/H
+5.4
+46 / 1 /
+1
+,
+438
+1,438
+/ 3
+1
+,
+386
+1,386
+/ 102
+51 /
+1
+,
+421
+1,421
+/ 16
+1
+,
+484
+1,484
+/ 4
+1
+,
+487
+1,487
+/ 1
+939 / 18 / 531
+1
+,
+039
+1,039
+/ 21 / 428
+34 / 29 /
+1
+,
+425
+1,425
+5.10
+64 / 1 /
+2
+,
+062
+2,062
+/ 4
+1
+,
+983
+1,983
+/ 148
+75 /
+2
+,
+024
+2,024
+/ 32
+2
+,
+127
+2,127
+/ 4
+2
+,
+128
+2,128
+/ 3
+1
+,
+400
+1,400
+/ 25 / 706
+1
+,
+522
+1,522
+/ 28 / 581
+50 / 39 /
+2
+,
+042
+2,042
+5.15
+56 / 2 /
+2
+,
+229
+2,229
+/ 4
+2
+,
+115
+2,115
+/ 176
+67 /
+2
+,
+188
+2,188
+/ 36
+2
+,
+288
+2,288
+/ 3
+2
+,
+289
+2,289
+/ 2
+1
+,
+533
+1,533
+/ 29 / 729
+1
+,
+659
+1,659
+/ 27 / 605
+51 / 39 /
+2
+,
+201
+2,201
+6.1
+59 / 3 /
+1
+,
+885
+1,885
+/ 4
+1
+,
+816
+1,816
+/ 135
+67 /
+1
+,
+846
+1,846
+/ 38
+1
+,
+948
+1,948
+/ 3
+1
+,
+950
+1,950
+/ 1
+1
+,
+299
+1,299
+/ 20 / 632
+1
+,
+396
+1,396
+/ 19 / 536
+39 / 28 /
+1
+,
+884
+1,884
+6.6
+65 / 5 /
+2
+,
+145
+2,145
+/ 4
+2
+,
+076
+2,076
+/ 143
+79 /
+2
+,
+100
+2,100
+/ 40
+2
+,
+214
+2,214
+/ 5
+2
+,
+216
+2,216
+/ 3
+1
+,
+511
+1,511
+/ 21 / 687
+1
+,
+602
+1,602
+/ 21 / 596
+42 / 30 /
+2
+,
+147
+2,147
+6.12
+1 / 0 / 603 / 1
+582 / 23
+4 / 600 / 1
+605 / 0
+605 / 0
+389 / 3 / 213
+423 / 0 / 182
+0 / 1 / 604
+5.2.
+Spot Check of Vulnerability-Inducing Commits
+To better understand why many vulnerability-inducing commits in the Linux kernel are so large and complex, we performed a manual spot check of 20 large CVE-associated commits randomly drawn from several long-term support (LTS) branches.
+During the analysis, three additional commits were added to capture edge cases not well represented in the initial sample, bringing the total to 23.
+Each commit was independently reviewed by two researchers (an operating systems engineer and a security engineer) to ensure complementary perspectives on functionality and risk.
+The detailed inspection notes are included in our replication package.
+High-Level Observations.
+The vast majority of these commits fall into two categories (with one noticeable exception
+1
+1
+1
+Many CVEs in the kernel vulnerability Git repository are associated with the commit
+1da177e4c3f41524e886b7f1b8a0c1fc7321cac2
+.
+That commit was authored by Linus Torvalds on April 16, 2005 during the migration from BitKeeper to Git with a note “
+I’m not bothering with the full history, even though we have it
+.”
+):
+(1)
+Full-feature additions
+: new drivers, protocol implementations, or hardware enablement features. These patches are often thousands of lines long, spanning multiple files and subsystems.
+(2)
+Refactorings or rewrites
+: renaming variables, reorganizing files, or updating infrastructure code. Although not functionally expansive, these changes still result in large diffs and can introduce subtle regressions.
+Root Causes of Commit Size.
+Large commits generally arise for two reasons.
+First, maintainers often squash multiple smaller patches before integration to keep history concise, which reduces review granularity and complicates later forensic work.
+Second, some contributions, especially new subsystems or drivers, are inherently monolithic and cannot be split without breaking interfaces or build dependencies.
+As a result, a “vulnerability-inducing commit” is often only a coarse snapshot of a longer development process.
+Additional context is often available in Linux Kernel Mailing List discussions, which record earlier revisions and review feedback.
+Security Risk Origin.
+Most of these commits are not poorly written or unreviewed.
+They are complex, well-engineered contributions that later revealed edge-case vulnerabilities.
+Typical risk factors include user-kernel boundary handling (
+sysfs
+,
+ioctl
+, networking), concurrency and DMA management, and subtle behavioral drift introduced during refactoring.
+Examples of CVEs that were introduced by large commits.
+•
+CVE-2025-22079
+: Introduction of the entire OCFS2 file-system that consists of over 24,000 lines of code across 55 files.
+•
+CVE-2025-37970
+: A fully-featured driver for the LSM6DSM MEMS sensor that includes I2C/SPI support.
+•
+CVE-2025-21941
+: A refactoring of DRM display subsystem that introduced a vulnerability via variable renaming.
+Implications.
+These findings suggest that many kernel vulnerabilities originate from the intrinsic complexity of large-scale system evolution rather than from negligence.
+Vulnerabilities often emerge in broad, well-intentioned changes where reasoning and testing are difficult to exhaust.
+Even refactorings and cleanup patches can introduce risk.
+Maintainer squashing, while practical, reduces auditability and limits the precision of automated vulnerability analyses.
+5.3.
+CVSS Vectors Assigning Policy
+Table
+4
+shows the distribution of CVSS v3.1 base metric values across unique CVEs for each Linux LTS branch.
+The distributions are strongly skewed toward specific values.
+For example, most vulnerabilities require no user interaction (
+UI=N
+), affect systems over the network (
+AV=N
+), and assume low attack complexity (
+AC=L
+).
+Similarly, the majority of CVEs have unchanged scope (
+S=U
+) and low or no required privileges (
+PR=N/L
+).
+The Confidentiality (
+C
+), Integrity (
+I
+), impact metrics also exhibit skew, towards None (
+C=N
+,
+I=N
+).
+Whole Availability (
+A
+) is predominantly High (
+A=H
+).
+These imbalances are consistent across kernel versions and reflect common threat models in kernel-level vulnerabilities.
+Figure 3.
+CVSS v3.1 distribution (radar plot) in Linux LTS 5.4 (similar across other LTS branches).
+Although the Linux kernel project manages its own vulnerability disclosures and fix commits,
+the corresponding CVSS v3.1 vectors are typically assigned by external databases such as NVD or MITRE rather than by the kernel maintainers themselves.
+Consequently, the reported CVSS values tend to follow standardized external scoring conventions instead of kernel-specific reassessment.
+This is reflected in the radar profile of
+Figure
+3
+,
+where the prevalence of default combinations such as
+AV=L
+,
+AC=L
+,
+PR=N
+,
+and high-impact metrics (
+C/I/A:H
+) indicates consistent adoption of externally defined scoring patterns across kernel versions.
+To quantify this uniformity, we applied association-rule mining (
+apriori
+, minimum support 0.95) to all unique CVSS vectors.
+The dominant configuration-
+AV=L
+,
+AC=L
+,
+PR=L
+,
+UI=N
+, and
+S=U
+-appears in over 95 % of CVEs, with near-deterministic co-occurrence (
+AV=L
+⇒
+UI=N
+\texttt{AV=L}\Rightarrow\texttt{UI=N}
+, confidence
+≈
+0.999
+\approx 0.999
+).
+This confirms that CVSS vectors in the kernel dataset follow a nearly fixed template, characterizing locally exploitable, non-interactive vulnerabilities with unchanged scope.
+5.4.
+Impact of CVSS Scores on Survival
+Table 5.
+CVE fix latency by CVSS v3.1 base metrics.
+Each block shows a metric name in bold with Somers’
+D
+x
+​
+y
+D_{xy}
+and its 95 % CI.
+See
+Table
+4
+for label definitions.
+Label
+Count
+Min
+Median
+Mean
+Max
+Std
+Availability
+D
+x
+​
+y
+D_{xy}
+-0.0,
+95
+%
+​
+CI
+95\,\%\,\text{CI}
+[-0.0, -0.0]
+H
+19
+,
+036
+19,036
+3
+3
+1
+,
+929
+1,929
+2
+,
+360
+2,360
+7
+,
+396
+7,396
+1
+,
+804
+1,804
+L
+258
+258
+22
+22
+2
+,
+189
+2,189
+2
+,
+454
+2,454
+5
+,
+921
+5,921
+1
+,
+844
+1,844
+N
+399
+399
+23
+23
+2
+,
+052
+2,052
+2
+,
+190
+2,190
+5
+,
+672
+5,672
+1
+,
+567
+1,567
+Attack Complexity
+D
+x
+​
+y
+D_{xy}
+-0.01,
+95
+%
+​
+CI
+95\,\%\,\text{CI}
+[-0.01, -0.01]
+H
+1
+,
+435
+1,435
+9
+9
+2
+,
+164
+2,164
+2
+,
+507
+2,507
+7
+,
+220
+7,220
+1
+,
+815
+1,815
+L
+18
+,
+258
+18,258
+3
+3
+1
+,
+920
+1,920
+2
+,
+346
+2,346
+7
+,
+396
+7,396
+1
+,
+799
+1,799
+Attack Vector
+D
+x
+​
+y
+D_{xy}
+0.0,
+95
+%
+​
+CI
+95\,\%\,\text{CI}
+[0.0, 0.0]
+A
+8
+8
+83
+83
+2
+,
+064
+2,064
+2
+,
+249
+2,249
+4
+,
+784
+4,784
+1
+,
+788
+1,788
+Confidentiality
+D
+x
+​
+y
+D_{xy}
+-0.04,
+95
+%
+​
+CI
+95\,\%\,\text{CI}
+[-0.04, -0.04]
+H
+6
+,
+372
+6,372
+3
+3
+2
+,
+120
+2,120
+2
+,
+524
+2,524
+7
+,
+271
+7,271
+1
+,
+827
+1,827
+L
+202
+202
+23
+23
+2
+,
+043
+2,043
+2
+,
+216
+2,216
+6
+,
+035
+6,035
+1
+,
+484
+1,484
+N
+13
+,
+119
+13,119
+3
+3
+1
+,
+861
+1,861
+2
+,
+279
+2,279
+7
+,
+396
+7,396
+1
+,
+786
+1,786
+Privileges Required
+D
+x
+​
+y
+D_{xy}
+0.0,
+95
+%
+​
+CI
+95\,\%\,\text{CI}
+[0.0, 0.0]
+H
+253
+253
+143
+143
+1
+,
+627
+1,627
+2
+,
+050
+2,050
+5
+,
+793
+5,793
+1
+,
+382
+1,382
+L
+18
+,
+822
+18,822
+3
+3
+1
+,
+941
+1,941
+2
+,
+364
+2,364
+7
+,
+396
+7,396
+1
+,
+808
+1,808
+N
+618
+618
+22
+22
+1
+,
+916
+1,916
+2
+,
+292
+2,292
+5
+,
+672
+5,672
+1
+,
+697
+1,697
+User Interaction
+D
+x
+​
+y
+D_{xy}
+0.0,
+95
+%
+​
+CI
+95\,\%\,\text{CI}
+[0.0, 0.0]
+N
+19
+,
+654
+19,654
+3
+3
+1
+,
+931
+1,931
+2
+,
+358
+2,358
+7
+,
+396
+7,396
+1
+,
+801
+1,801
+R
+39
+39
+321
+321
+2
+,
+464
+2,464
+2
+,
+226
+2,226
+4
+,
+784
+4,784
+1
+,
+227
+1,227
+Scope
+D
+x
+​
+y
+D_{xy}
+-0.0,
+95
+%
+​
+CI
+95\,\%\,\text{CI}
+[-0.0, -0.0]
+C
+16
+16
+2
+,
+200
+2,200
+2
+,
+200
+2,200
+2
+,
+529
+2,529
+4
+,
+831
+4,831
+899
+899
+U
+19
+,
+677
+19,677
+3
+3
+1
+,
+931
+1,931
+2
+,
+357
+2,357
+7
+,
+396
+7,396
+1
+,
+801
+1,801
+Severity
+D
+x
+​
+y
+D_{xy}
+-0.01,
+95
+%
+​
+CI
+95\,\%\,\text{CI}
+[-0.01, -0.01]
+U
+13
+,
+164
+13,164
+4
+4
+2
+,
+037
+2,037
+2
+,
+541
+2,541
+7
+,
+396
+7,396
+1
+,
+978
+1,978
+L
+119
+119
+199
+199
+1
+,
+562
+1,562
+2
+,
+089
+2,089
+5
+,
+921
+5,921
+1
+,
+739
+1,739
+M
+13
+,
+417
+13,417
+3
+3
+1
+,
+881
+1,881
+2
+,
+291
+2,291
+7
+,
+396
+7,396
+1
+,
+782
+1,782
+H
+6
+,
+049
+6,049
+3
+3
+2
+,
+066
+2,066
+2
+,
+518
+2,518
+7
+,
+271
+7,271
+1
+,
+840
+1,840
+C
+108
+108
+97
+97
+2
+,
+115
+2,115
+1
+,
+934
+1,934
+3
+,
+640
+3,640
+1
+,
+145
+1,145
+The results in
+Table
+5
+show that CVSS v3.1 base metrics, both individual vector components and derived severity levels, have a negligible association with the time required to fix Linux kernel CVEs.
+Note:
+Only observations with specific CVSS v3.1 metric are included, and the population size is therefore constrained by this subset.
+Across all metrics, Somers’
+D
+x
+​
+y
+D_{xy}
+values are effectively zero, with very narrow bootstrapped 95 % confidence intervals collapsing to
+[
+0
+,
+0
+]
+[0,0]
+, indicating no detectable monotonic relationship between CVSS categories and fix latency.
+Note:
+Although several CVSS components are strongly imbalanced, the consistently near-zero Somers’
+D
+x
+​
+y
+D_{xy}
+values and tight confidence intervals suggest that the absence of association is robust rather than a sampling artifact. Still, such imbalance limits the sensitivity of rank-based measures and should be considered when interpreting effect size.
+As a robustness check, we additionally applied global log-rank tests to compare time-to-fix distributions across CVSS categories.
+While several CVSS components yield statistically significant results, these effects are driven by large sample size and pronounced group imbalance.
+Consistent with this observation, effect sizes measured via Somers’
+D
+x
+​
+y
+D_{xy}
+remain close to zero, indicating no meaningful or monotonic relationship between CVSS metrics and fix latency.
+Thus, log-rank significance reflects statistical detectability rather than practical relevance.
+This skew-driven by dominant categories like
+Low
+attack complexity,
+None
+user interaction, and
+High
+availability impact, reduces the discriminative capacity of CVSS metadata for vulnerability triage.
+Even when aggregating to severity levels, no signal emerges: “Critical” CVEs have a higher median time-to-fix (
+2
+,
+115
+2,115
+days) than “Low” ones (
+1
+,
+562
+1,562
+days), despite their nominally higher urgency.
+These findings suggest that technical and organizational factors, such as subsystem ownership, patch complexity, backport feasibility, and maintainer workload, play a far greater role in patching latency than CVSS-based assessments.
+5.5.
+Age of LTS Kernels
+For RQ3, we compare the full time-to-fix distributions across LTS branches rather than only summary statistics.
+This is important because fix latency is heavily right-skewed and includes censoring (some CVEs are not observed as fixed within the study window), making survival analysis a natural fit.
+We therefore report Kaplan–Meier curves, log-rank tests, and a concordance-based effect size for the version-age gradient.
+Across the
+32
+,
+857
+32,857
+CVE-LTS observations in our dataset, the overall survival median fix time is
+1
+,
+976
+1,976
+days (
+≈
+\approx
+5.4 years).
+Figure
+4
+presents the Kaplan-Meier survival curves, which indicating that
+newer kernel versions exhibit a higher hazard of receiving a fix compared to older ones
+.
+For example, the median fix time in branch 6.12 is about
+1
+,
+112
+1,112
+days (
+∼
+\sim
+3.0 years), whereas in the oldest analyzed branch 5.4 it extends to nearly
+2
+,
+677
+2,677
+days (
+∼
+\sim
+7.3 years).
+Table 6.
+Survival analysis summary across all LTS branches. LTS version acts as a risk factor: newer versions tend to receive fixes faster.
+LTS
+Count
+Median
+Min
+Max
+Std
+Mean
+5.4
+5
+,
+159
+5,159
+2
+,
+677
+2,677
+5
+5
+7
+,
+396
+7,396
+1
+,
+839.2
+1,839.2
+2
+,
+981.40
+2,981.40
+5.10
+6
+,
+933
+6,933
+2
+,
+189
+2,189
+3
+3
+7
+,
+396
+7,396
+1
+,
+830.29
+1,830.29
+2
+,
+593.47
+2,593.47
+5.15
+7
+,
+192
+7,192
+1
+,
+960
+1,960
+3
+3
+7
+,
+396
+7,396
+1
+,
+835.91
+1,835.91
+2
+,
+414.26
+2,414.26
+6.1
+5
+,
+820
+5,820
+1
+,
+844
+1,844
+3
+3
+7
+,
+396
+7,396
+1
+,
+870.43
+1,870.43
+2
+,
+364.54
+2,364.54
+6.6
+5
+,
+267
+5,267
+1
+,
+427
+1,427
+3
+3
+7
+,
+396
+7,396
+1
+,
+836.36
+1,836.36
+2
+,
+047.33
+2,047.33
+6.12
+2
+,
+486
+2,486
+1
+,
+112
+1,112
+6
+6
+7
+,
+396
+7,396
+1
+,
+919.68
+1,919.68
+1
+,
+851.21
+1,851.21
+Figure 4.
+Survival analysis of CVE fix latency across Linux LTS versions.
+Newer versions (e.g., 6.12, 6.6) exhibit shorter median fix times compared
+to older lines (e.g., 5.10, 5.4).
+Table
+6
+provides per-branch survival estimates.
+Median latency grows steadily with branch age: from
+1
+,
+112
+1,112
+days in 6.12 and
+1
+,
+427
+1,427
+days in 6.6, through
+1
+,
+844
+1,844
+days in 6.1 and
+1
+,
+960
+1,960
+days in 5.15, up to
+2
+,
+189
+2,189
+days in 5.10 and
+2
+,
+677
+2,677
+days in 5.4.
+Although the distributions overlap (substantial standard deviations of
+∼
+\sim
+1
+,
+800
+1,800
+days across all branches), the ordering of medians reveals a consistent gradient.
+When branches are sorted from newest to oldest, the concordance index is
+D
+x
+​
+y
+=
+0.13
+D_{xy}=0.13
+with a narrow 95 % confidence interval, confirming that LTS version is a modest risk factor in survival analysis terms.
+In other words, kernel version age provides above-chance discriminatory signal for time-to-fix, although the effect size remains moderate.
+6.
+Discussion
+6.1.
+Commit Anatomy
+Our analysis of over
+30
+,
+000
+30,000
+annotated commits reveals a pronounced structural asymmetry between vulnerability-introducing and fixing commits.
+Fixes are typically narrow in scope: more than
+11
+,
+000
+11,000
+touch fewer than five lines of code and almost all modify a single file.
+Changes outside the core codebase (documentation, configuration, or tests) are rare and usually peripheral.
+This pattern aligns with long-standing kernel development norms that favor small, reviewable patches, particularly within stable and long-term support branches.
+In contrast, vulnerability-introducing commits are substantially larger and more heterogeneous.
+They often modify dozens of files and thousands of lines, extending beyond code to include documentation, configuration, and build scripts.
+Documentation updates in particular tend to scale with the size of the contribution, reflecting integration of new drivers, subsystems, or architectural features.
+A qualitative spot check of 23 large CVE-associated commits supports these findings.
+Manual inspection showed that many vulnerability-inducing commits are not carelessly written but rather represent complex, well-reviewed engineering efforts.
+Those commits are often multi-patch features that were later squashed into single commits for integration.
+Such practices simplify project history but obscure incremental review context, making forensic reconstruction harder.
+In several cases, vulnerabilities arose from the introduction of new user-kernel interfaces (e.g.,
+sysfs
+,
+ioctl
+, or networking) or from changes introduced during large-scale refactoring.
+These observations reinforce that vulnerability-inducing commits often capture only a coarse snapshot of a longer development process, where the actual defect may have been seeded over multiple revisions.
+Together, these results suggest that vulnerabilities seldom originate from isolated mistakes.
+They are more likely side effects of large-scale, legitimate engineering efforts, while fixes, once the root cause is known, tend to be concise, localized, and easy to apply.
+6.2.
+CVE Metadata and Patch Prioritization in the Linux Kernel
+Our analysis suggests that CVSS metadata, both the overall severity score and the individual base vector components, has minimal influence on how quickly Linux kernel vulnerabilities are fixed.
+Although CVSS aims to capture exploitability and impact, these factors show no systematic relationship with vulnerability lifetime across Linux LTS branches.
+Several factors likely contribute to this outcome.
+First, the distribution of CVSS vector values is heavily skewed: most kernel CVEs are marked as low-complexity, requiring no user interaction, and having a high impact on at least one dimension.
+This distribution limits the resolution of CVSS in differentiating risk across the kernel vulnerabilities.
+Second, Linux kernel patching practices are shaped more by social and technical dynamics, such as developer responsibility, subsystem structure, and backport difficulty, rather than by external severity scoring.
+As a self-organized open-source project with long-lived branches and decentralized governance, the kernel community operates outside rigid triage pipelines.
+Third, although Linux now acts as its own CNA, the CVSS vectors assigned by NVD remain formulaic.
+Although internally consistent, they vary too little across CVEs to reflect practical differences in urgency or technical risk.
+As a result, CVSS provides limited guidance for either prioritization or retrospective analysis.
+6.3.
+Kernel Version and Fix Latency
+While our analysis confirms a systematic risk gradient across kernel versions, it is important to clarify its statistical meaning.
+The concordance index (
+D
+x
+​
+y
+=
+0.13
+D_{xy}=0.13
+) with a narrow 95 % confidence interval indicates that the kernel version provides discriminatory power above random chance, but the effect size remains modest.
+This finding suggests that while version age is predictive, it is not a strong discriminator on its own.
+Nevertheless, the practical implication is clear: median fix times consistently
+increase with branch age (from
+∼
+\sim
+1
+,
+100
+1,100
+days in 6.12 to
+∼
+\sim
+2
+,
+700
+2,700
+days
+in 5.4).
+This systematic gradient aligns with the community knowledge that
+backporting to older branches tends to be slower and more complex, and it highlights a
+security trade-off.
+Organizations that remain on older LTS kernels—often due
+to certification, compliance, or stability requirements—face longer exposure
+windows for known vulnerabilities.
+Even if kernel age is not the sole driver of
+fix latency, its consistent predictive signal makes it an important risk factor
+to consider in long-term maintenance and security policies.
+7.
+Threats to Validity
+Our analysis of CVE lifetimes and patch characteristics in the Linux kernel is subject to several limitations
+(
+Shull et al., 2008
+)
+.
+We discuss them below in terms of internal, construct, and external validity.
+Internal validity.
+While we make extensive use of commit metadata (timestamps, tags, and CVE annotations), inaccuracies in commit labeling or backporting practices could affect our measurements.
+Although the Linux kernel CNA typically provides accurate vulnerability-introducing and fixing commits, CVEs can be assigned retroactively, and some CVEs may have missing or inconsistent metadata.
+We mitigate this threat by filtering for CVEs with both start and end timestamps.
+Additionally, one CVE may be fixed multiple times across LTS branches or even within the same branch, possibly due to incorrect, partial, or staged fixes.
+We treat each such fix as a valid independent observation, but acknowledge potential redundancy.
+An outlier case we did not investigate is other entities (e.g., distribution vendors, security researchers, third-party CNAs) assigning CVE IDs for vulnerabilities found in the official kernel codebase.
+The accepted industry practice is for anyone else to coordinate with the Linux kernel CNA because it is an authoritative source. However, nothing formally prevents third parties from submitting the requests directly to NVD and NIST.
+We observe the Linux kernel CNA is inspecting all those CVEs and rejecting or withdrawing them if needed (e.g., CVE-2025-0927
+2
+2
+2
+https://nvd.nist.gov/vuln/detail/CVE-2025-0927
+).
+Construct validity.
+We define CVE lifetime as the time between vulnerability introduction and fix in a given kernel branch.
+This does not always match when a vulnerability was publicly disclosed or assigned a CVE.
+We use introduction time rather than CVE reporting time as our main temporal reference.
+This is a construct validity trade-off.
+In the Linux kernel, CVE reporting is often delayed, retroactive, or driven by maintenance and backporting needs rather than initial exposure.
+In recent years, CVEs have frequently been assigned to defects introduced long before disclosure, mainly to motivate patch propagation.
+As a result, reporting time does not reliably reflect when a kernel version first became vulnerable.
+Using introduction time better approximates actual exposure within a branch, but reduces comparability with studies based on disclosure timelines.
+Our conclusions focus on relative lifetimes and patching behavior, which are robust to this choice.
+Finally, our patch size and commit anatomy analysis is based on static line-level changes and metadata, and may not fully capture semantic complexity or development effort.
+External validity.
+Our results pertain to the LTS branches of the Linux kernel and may not generalize to mainline development or other open-source operating systems and projects.
+The kernel community has a unique development culture, including decentralized maintainership and long-term backporting practices.
+These factors influence how and when fixes are applied, possibly in ways not captured by CVE metadata.
+Thus, care must be taken when extrapolating our results to other ecosystems.
+8.
+Conclusions and Future Work
+We presented an empirical study of Linux kernel CVEs since the project
+became a CNA. Our analysis highlights the limited role of CVSS metadata
+in predicting fix latency, structural insights from commit anatomy,
+and the effect of kernel version age on patch speed.
+Future work includes extending commit annotation,
+cross-project comparisons, and predictive modeling of vulnerability resolution.
+8.1.
+Implications to the Industry
+“Nobody who relies on backporting fixes to a non-mainline kernel will be able to keep up with this CVE stream. Any company that is using CVE numbers to select kernel patches is going to have to rethink its processes.”
+— Jonathan Corbet
+(
+Corbet, 2024
+)
+.
+8.1.1.
+Move to the latest kernel versions
+The increased inflow of CVEs has drastic implications for the industry.
+Since becoming the CNA, the Linux kernel project has published on average
+14
+14
+new kernel CVEs per day
+(
+Park, 2024
+)
+.
+In comparison, between 2006 and 2018, approximately
+84
+84
+CVEs per year impacted the Linux kernel
+(
+TuxCare, 2024
+)
+.
+A simple interpretation of our findings from
+Section
+5.5
+is that CVEs are fixed more quickly in the newer kernel versions.
+The backporting of patches to older LTS kernels is done by either the Linux kernel security team or the maintainers of the impacted subsystems.
+Given the high consequences of defects in the kernel code, each backport requires a detailed understanding of the code changes and focused testing.
+The increased number of these activities takes a toll on a limited number of maintainers.
+The burnout of open-source software maintainers is a known problem
+(
+Raman et al., 2020
+)
+.
+In recent years, the topic has also become relevant to the Linux kernel community
+(
+Corbet, 2023
+;
+Vaughan-Nichols, 2023
+)
+.
+The direction to use the more recent kernel versions is not new.
+For years, the guidance from the Linux community has been to upgrade to the
+latest
+stable or LTS release
+(
+Kroah-Hartman, 2018
+)
+.
+Those recommendations align with the major open-source projects and companies embracing the “upstream-first” approach to kernel development
+(
+at Meta, 2015
+;
+Larabel, 2021
+)
+.
+8.1.2.
+Limited application of NVD ratings
+The findings in
+Section
+6.2
+indicate that the Linux kernel community does not backport the fixes according to the NVD severity ratings.
+This finding may appear counterintuitive to an observer outside the kernel community.
+However, this behavior aligns with the long-held belief in the kernel community.
+Due to the diverse ways in which the Linux kernel is utilized, it is not possible to provide a reliable unified CVE rating
+(
+Kroah-Hartman, 2024a
+)
+.
+Each organization that provides or uses a custom kernel will have to perform its own triage process that is tailored to its specific execution environment and security requirements.
+8.1.3.
+European Union Cyber Resilience Act
+Another challenge the industry faces is complying with the European Union Cyber Resilience Act (CRA)
+(
+Commission, 2024a
+)
+.
+The CRA establishes mandatory security requirements on the software intended for the European market.
+According to the CRA, software manufacturers are legally responsible for the security of their products.
+A part of that responsibility includes reporting and patching the known vulnerabilities.
+The reporting timelines are relatively aggressive.
+For example, CRA requires software manufacturers to report actively exploited security defects to the European Union Agency for Cybersecurity within 24 hours of their discovery
+(
+Commission, 2024b
+;
+Research and DOSS, 2024
+)
+.
+8.2.
+Future Directions in Vulnerability Management
+Our informal discussions with industry practitioners about the changes in the Linux kernel CVE ecosystem confirm the following recommendations from the kernel community.
+“
+In order to run the safest kernel, one must choose to either update to latest stables and do all the work needed to get it running in production, or one must triage every fix to find only those that need to be applied based on one’s threat model.
+Either way is likely a lot of work, but one must figure out which is the least amount of work, and then do it.
+There isn’t another path to running a kernel with the flaws fixed.
+”
+– Kees Cook
+(
+Kroah-Hartman, 2024d
+)
+We do not expect the majority of Linux kernel consumers to migrate to the latest stable kernels rapidly.
+One of the kernel community’s foundational principles is that “WE DO NOT BREAK USERSPACE!”
+(
+Torvalds, 2012
+)
+.
+However, while inspirational, this goal is challenging to achieve given the numerous possible scenarios in kernel usage.
+That implies the continued demand for rapid backporting of patches to the older kernel versions.
+Given the limited number of maintainers available, the increasing number of kernel CVEs, and the overall focus on AI- and LLM-assisted software development, we anticipate a greater emphasis on automated backporting.
+Researchers have investigated automated backporting in the past
+(
+Shariffdeen et al., 2021
+;
+Yang et al., 2023
+;
+Serrano et al., 2020
+)
+.
+However, this research predates when the Linux kernel project became CNA.
+We observe active development of tools, such as “
+AUTOSEL
+: Modern AI-powered Linux Kernel Stable Backport Classifier” to handle the increase in patch backporting
+(
+Levin, 2025
+)
+.
+We do not think that the current approach of 3–4 kernel developers reviewing each stable kernel commit is sustainable in the long term
+(
+Kroah-Hartman, 2024d
+)
+.
+8.3.
+Final Remarks
+Our results provide a data-driven confirmation of what many Linux kernel developers have long suspected but rarely quantified.
+Fixes for vulnerabilities arrive faster in newer kernel branches.
+This finding implies that moving to recent LTS or stable kernel versions significantly reduces the exposure to vulnerability windows.
+For the industry users, this finding translates into a clear operational message:
+upgrading to newer kernels is not merely a matter of feature access, but of measurable security advantage and reduction in software maintenance costs
+.
+In the context of other projects, the CVSS metadata plays a central role in vulnerability management.
+We find that it has limited predictive power in the Linux kernel ecosystem.
+In retrospect, this observation may be by design.
+The NVD applies the CVSS templates consistently, emphasizing uniformity and transparency over fine-grained prioritization.
+We recommend that the CVSS values should not be interpreted as signals of patch urgency, but rather as formal records of disclosure.
+Organizations relying on Linux kernel CVSS metadata for triage should reassess their processes accordingly, taking into account their specific kernel configurations, threat models, and deployment contexts.
+Finally, the sustainability of open-source security cannot be separated from the people who maintain it.
+The increasing volume of security reports and the growing compliance expectations from industry are becoming unsustainable for unpaid volunteers
+(
+Wellnhofer, 2025
+;
+Vaughan-Nichols, 2023
+)
+.
+If companies depend on timely fixes or prioritization of specific vulnerabilities, they should contribute to open-source projects either through direct engineering support or financial compensation.
+Without such reciprocity, the current model of volunteer-driven vulnerability management risks becoming untenable.
+Security in open source is ultimately a shared responsibility between maintainers and the industries that depend on their work.
+In short, our study empirically grounds several long-held community intuitions: staying current matters, and CVSS does not capture the actual patching dynamics of the Linux kernel.
+Acknowledgements.
+The authors thank Matthew S. Wilson for their feedback on the early draft, and Thor Skaug for supporting this line of research.
+References
+and Authorization Management Program (2018)
+F. R. and Authorization Management Program
+FedRAMP Vulnerability Scanning Requirements
+(Website)
+External Links:
+Link
+Cited by:
+§2.2
+.
+at Meta (2015)
+E. at Meta
+Improving the Linux kernel with upstream contributions
+(Website)
+External Links:
+Link
+Cited by:
+§8.1.1
+.
+Boyter (2025)
+Sloc Cloc and Code (scc). scc: v3.5.0
+External Links:
+Link
+Cited by:
+§1
+.
+Canfora
+et al.
+(2011)
+G. Canfora, M. Ceccarelli, L. Cerulo, and M. D. Penta
+How long does a bug survive? an empirical study
+.
+In
+18th Working Conference on Reverse Engineering, WCRE 2011, Limerick,
+Ireland, October 17-20, 2011
+,
+M. Pinzger, D. Poshyvanyk, and J. Buckley (Eds.)
+,
+pp. 191–200
+.
+External Links:
+Link
+,
+Document
+Cited by:
+§2.3
+.
+Commission (2024a)
+E. Commission
+Cyber Resilience Act (CRA)
+(Website)
+External Links:
+Link
+Cited by:
+§8.1.3
+.
+Commission (2024b)
+E. Commission
+Cyber Resilience Act, Article 14—Reporting obligations of manufacturers
+(Website)
+External Links:
+Link
+Cited by:
+§8.1.3
+.
+Corbet (2023)
+J. Corbet
+Reducing kernel-maintainer burnout
+(Website)
+External Links:
+Link
+Cited by:
+§8.1.1
+.
+Corbet (2024)
+J. Corbet
+A turning point for CVE numbers
+(Website)
+External Links:
+Link
+Cited by:
+§2.2
+,
+§8.1
+.
+Frei
+et al.
+(2006)
+S. Frei, M. May, U. Fiedler, and B. Plattner
+Large-scale vulnerability analysis
+.
+In
+Proceedings of the 2006 SIGCOMM Workshop on Large-Scale Attack Defense,
+LSAD ’06, Pisa, Italy, September 11-15, 2006
+,
+pp. 131–138
+.
+External Links:
+Link
+,
+Document
+Cited by:
+§2.3
+.
+Geer (2024)
+D. Geer
+How CrowdStrike Stopped Everything
+(Website)
+External Links:
+Link
+Cited by:
+§1
+.
+Group (2024)
+C. S. I. Group
+Common Vulnerability Scoring System version 4.0: Specification Document
+(Website)
+External Links:
+Link
+Cited by:
+§2.2
+.
+Householder
+et al.
+(2020)
+A. D. Householder, J. Chrabaszcz, T. Novelly, D. Warren, and J. M. Spring
+Historical analysis of exploit availability timelines
+.
+In
+13th USENIX Workshop on Cyber Security Experimentation and Test,
+CSET 2020, August 10, 2020
+,
+T. Denning and T. Moore (Eds.)
+,
+External Links:
+Link
+Cited by:
+§2.3
+.
+Israeli and Feitelson (2010)
+A. Israeli and D. G. Feitelson
+The Linux kernel as a case study in software evolution
+.
+Journal of Systems and Software
+83
+(
+3
+),
+pp. 485–501
+.
+External Links:
+Document
+,
+Link
+Cited by:
+§2.1
+.
+Jarczyk
+et al.
+(2014)
+O. Jarczyk, B. Gruszka, S. Jaroszewicz, L. Bukowski, and A. Wierzbicki
+GitHub projects. quality analysis of open-source software
+.
+In
+Social Informatics - 6th International Conference, SocInfo 2014, Barcelona,
+Spain, November 11-13, 2014. Proceedings
+,
+L. M. Aiello and D. A. McFarland (Eds.)
+,
+Lecture Notes in Computer Science
+, Vol.
+8851
+,
+pp. 80–94
+.
+External Links:
+Link
+,
+Document
+Cited by:
+§2.3
+.
+Jiang
+et al.
+(2013)
+Y. Jiang, B. Adams, and D. M. German
+Will my patch make it? and how fast?: case study on the Linux kernel
+.
+In
+Proceedings of the 10th Working Conference on Mining Software Repositories
+,
+MSR ’13
+,
+pp. 101–110
+.
+External Links:
+ISBN 9781467329361
+,
+Document
+,
+Link
+Cited by:
+§2.1
+.
+Kaplan and Meier (1958)
+E. L. Kaplan and P. Meier
+Nonparametric estimation from incomplete observations
+.
+Journal of the American Statistical Association
+53
+(
+282
+),
+pp. 457–481
+.
+External Links:
+Document
+Cited by:
+§2.3
+.
+Kroah-Hartman (2018)
+G. Kroah-Hartman
+What Stable Kernel Should I Use
+(Website)
+External Links:
+Link
+Cited by:
+§8.1.1
+.
+Kroah-Hartman (2019)
+G. Kroah-Hartman
+CVEs are dead, long live the CVE!
+(Website)
+Note:
+Presented at the Kernel Recipes 2019, Paris, France, Sep 25–27, 2019
+External Links:
+Link
+Cited by:
+§1
+,
+§2.2
+.
+Kroah-Hartman (2023)
+G. Kroah-Hartman
+Demystifying the Linux kernel security process
+(Website)
+Note:
+Presented at the Kernel Recipes 2019, Paris, France, Sep 25–27, 2023
+External Links:
+Link
+Cited by:
+§2.2
+.
+Kroah-Hartman (2024a)
+G. Kroah-Hartman
+CVEs are alive, but no not panic!
+(Website)
+External Links:
+Link
+Cited by:
+§2.2
+,
+§8.1.2
+.
+Kroah-Hartman (2024b)
+G. Kroah-Hartman
+Linux is a CNA
+(Website)
+External Links:
+Link
+Cited by:
+§1
+,
+§2.2
+.
+Kroah-Hartman (2024c)
+G. Kroah-Hartman
+Linux is now a cna
+(Website)
+External Links:
+Link
+Cited by:
+§2.2
+.
+Kroah-Hartman (2024d)
+G. Kroah-Hartman
+Linux Kernel CVEs: What Has Caused So Many to Suddenly Show Up?
+(Website)
+The Linux Foundation
+.
+External Links:
+Link
+Cited by:
+§2.2
+,
+§8.2
+,
+§8.2
+.
+Kroah-Hartman (2024e)
+G. Kroah-Hartman
+Official CVE definition of vulnerability
+(Website)
+External Links:
+Link
+Cited by:
+§2.2
+.
+Kroah-Hartman (2024f)
+G. Kroah-Hartman
+Repo for tracking and maintaining the CVE identifiers reserved and assigned to the Linux kernel project.
+(Website)
+External Links:
+Link
+Cited by:
+§3
+,
+§4
+.
+Kroah-Hartman (2025)
+G. Kroah-Hartman
+Linux stable commit parse and query tool - sourcehut git
+(Website)
+External Links:
+Link
+Cited by:
+§4
+.
+Kudrjavets (2025)
+G. Kudrjavets
+Patch me if you can—securing the linux kernel
+.
+In
+2025 IEEE/ACM 22nd International Conference on Mining Software Repositories (MSR)
+,
+Vol.
+,
+pp. 142–143
+.
+External Links:
+Document
+Cited by:
+§2.3
+.
+Larabel (2021)
+M. Larabel
+Google finally shifting to "upstream first" Linux kernel approach for Android features
+(Website)
+External Links:
+Link
+Cited by:
+§8.1.1
+.
+Levin (2025)
+S. Levin
+AUTOSEL: modern ai-powered linux kernel stable backport classifier
+(Website)
+External Links:
+Link
+Cited by:
+§8.2
+.
+Liu (2012)
+X. Liu
+Survival analysis: models and applications
+.
+John Wiley & Sons
+,
+Hoboken, NJ, USA
+.
+External Links:
+Document
+Cited by:
+§3
+.
+Nappa
+et al.
+(2015)
+A. Nappa, R. Johnson, L. Bilge, J. Caballero, and T. Dumitras
+The attack of the clones: A study of the impact of shared code on vulnerability patching
+.
+In
+2015 IEEE Symposium on Security and Privacy, SP 2015, San Jose,
+CA, USA, May 17-21, 2015
+,
+pp. 692–708
+.
+External Links:
+Link
+,
+Document
+Cited by:
+§2.3
+.
+Narȩbski
+et al.
+(2025)
+J. Narȩbski, M. Fejzer, K. Stencel, and P. Przymus
+PatchScope—a modular tool for annotating and analyzing contributions
+.
+In
+Proceedings of the 34th ACM SIGSOFT International Symposium on Software Testing and Analysis
+,
+ISSTA Companion ’25
+,
+New York, NY, USA
+,
+pp. 1–5
+.
+External Links:
+ISBN 9798400714740
+,
+Link
+,
+Document
+Cited by:
+§3.1
+.
+Newson (2010)
+R. B. Newson
+Comparing the predictive powers of survival models using Harrell’s C or Somers’ D
+.
+The Stata Journal
+10
+(
+3
+),
+pp. 339–358
+.
+External Links:
+Document
+Cited by:
+§3
+.
+of Standards and Technology (2022)
+N. I. of Standards and Technology
+CVEs and the NVD process
+(Website)
+External Links:
+Link
+Cited by:
+§1
+.
+Oliver (2022)
+M. Oliver
+Removing the stigma of a CVE
+(Website)
+External Links:
+Link
+Cited by:
+§1
+.
+Park (2024)
+S. Park
+A script to calculate the number of linux kernel cves published and rejected
+(Website)
+External Links:
+Link
+Cited by:
+§8.1.1
+.
+Przymus
+et al.
+(2023)
+P. Przymus, M. Fejzer, J. Narȩbski, and K. Stencel
+The secret life of cves
+.
+In
+2023 IEEE/ACM 20th International Conference on Mining Software Repositories (MSR)
+,
+pp. 362–366
+.
+External Links:
+Link
+,
+Document
+Cited by:
+§2.3
+.
+Przymus
+et al.
+(2026)
+P. Przymus, W. Weiner, K. Rykaczewski, and G. Kudrjavets
+Replication package for survival analysis of CVE lines in Linux kernel repository: "Linux Kernel Recency Matters, CVE Severity Doesn’t, and History Fades"
+.
+External Links:
+Link
+,
+Document
+Cited by:
+item 3
+.
+Raman
+et al.
+(2020)
+N. Raman, M. Cao, Y. Tsvetkov, C. Kästner, and B. Vasilescu
+Stress and burnout in open source: toward finding, understanding, and mitigating unhealthy interactions
+.
+In
+Proceedings of the ACM/IEEE 42nd International Conference on Software Engineering: New Ideas and Emerging Results
+,
+ICSE-NIER ’20
+,
+New York, NY, USA
+,
+pp. 57–60
+.
+External Links:
+ISBN 9781450371261
+,
+Link
+,
+Document
+Cited by:
+§8.1.1
+.
+Research and DOSS (2024)
+T. H. E. Research and I. P. DOSS
+The eu cyber resilience act: strengthening digital security across europe
+(Website)
+External Links:
+Link
+Cited by:
+§8.1.3
+.
+Serrano
+et al.
+(2020)
+L. Serrano, V. Nguyen, F. Thung, L. Jiang, D. Lo, J. Lawall, and G. Muller
+SPINFER: inferring semantic patches for the linux kernel
+.
+In
+Proceedings of the 2020 USENIX Conference on Usenix Annual Technical Conference
+,
+USENIX ATC’20
+,
+USA
+,
+pp. 235–248
+.
+External Links:
+Link
+,
+ISBN 978-1-939133-14-4
+Cited by:
+§8.2
+.
+Shariffdeen
+et al.
+(2021)
+R. Shariffdeen, X. Gao, G. J. Duck, S. H. Tan, J. Lawall, and A. Roychoudhury
+Automated patch backporting in linux (experience paper)
+.
+In
+Proceedings of the 30th ACM SIGSOFT International Symposium on Software Testing and Analysis
+,
+ISSTA 2021
+,
+New York, NY, USA
+,
+pp. 633–645
+.
+External Links:
+ISBN 9781450384599
+,
+Link
+,
+Document
+Cited by:
+§8.2
+.
+Shull
+et al.
+(2008)
+F. Shull, J. Singer, and D. I. K. Sjøberg
+Guide to advanced empirical software engineering
+.
+Springer
+,
+London
+(
+eng
+).
+External Links:
+ISBN 9781848000445
+Cited by:
+§7
+.
+Tan and Zhou (2019)
+X. Tan and M. Zhou
+How to communicate when submitting patches: an empirical study of the Linux kernel
+.
+Proc. ACM Hum.-Comput. Interact.
+3
+(
+CSCW
+).
+External Links:
+Link
+,
+Document
+Cited by:
+§2.1
+.
+The kernel development community (2025)
+The kernel development community
+How the development process works
+(Website)
+External Links:
+Link
+Cited by:
+§2.1
+.
+Torvalds (2012)
+L. Torvalds
+Re: [regression w/ patch] media commit causes user space to misbahave (was: re: linux 3.8-rc1)
+(Website)
+External Links:
+Link
+Cited by:
+§8.2
+.
+TuxCare (2024)
+TuxCare
+A look at 3 months of Linux kernel CVEs
+(Website)
+External Links:
+Link
+Cited by:
+§1
+,
+§8.1.1
+.
+Vásquez
+et al.
+(2017)
+M. L. Vásquez, G. Bavota, and C. Escobar-Velasquez
+An empirical study on Android-related vulnerabilities
+.
+In
+Proceedings of the 14th International Conference on Mining Software
+Repositories, MSR 2017, Buenos Aires, Argentina, May 20-28, 2017
+,
+J. M. González-Barahona, A. Hindle, and L. Tan (Eds.)
+,
+pp. 2–13
+.
+External Links:
+Link
+,
+Document
+Cited by:
+§2.3
+.
+Vaughan-Nichols (2023)
+S. Vaughan-Nichols
+Long-term support for linux kernel to be cut as maintenance remains under strain
+(Website)
+External Links:
+Link
+Cited by:
+§8.1.1
+,
+§8.3
+.
+Wedel
+et al.
+(2008)
+M. Wedel, U. Jensen, and P. Göhner
+Mining software code repositories and bug databases using survival analysis models
+.
+In
+Proceedings of the Second International Symposium on Empirical Software
+Engineering and Measurement, ESEM 2008, October 9-10, 2008, Kaiserslautern,
+Germany
+,
+H. D. Rombach, S. G. Elbaum, and J. Münch (Eds.)
+,
+pp. 282–284
+.
+External Links:
+Link
+,
+Document
+Cited by:
+§2.3
+.
+Wellnhofer (2025)
+N. Wellnhofer
+Triaging security issues reported by third parties
+(Website)
+External Links:
+Link
+Cited by:
+§8.3
+.
+Yang
+et al.
+(2023)
+S. Yang, Y. Xiao, Z. Xu, C. Sun, C. Ji, and Y. Zhang
+Enhancing oss patch backporting with semantics
+.
+In
+Proceedings of the 2023 ACM SIGSAC Conference on Computer and Communications Security
+,
+CCS ’23
+,
+New York, NY, USA
+,
+pp. 2366–2380
+.
+External Links:
+ISBN 9798400700507
+,
+Link
+,
+Document
+Cited by:
+§8.2
+.
+Experimental support, please
+view the build logs
+for errors. Generated by
+L
+A
+T
+E
+xml
+.
+Instructions for reporting errors
+We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+methods listed below:
+Click the "Report Issue"
+(
+)
+button, located in the page header.
+Tip:
+You can select the relevant text first, to include it in your report.
+Our team has already identified
+the following issues
+. We appreciate your time reviewing and reporting rendering errors we
+may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+all.
+Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a
+list of packages that need conversion
+, and welcome
+developer contributions
+.
+We gratefully acknowledge support from our
+major funders
+,
+member institutions
+,
+,
+and all contributors.
+About
+·
+Help
+·
+Contact
+·
+Subscribe
+·
+Copyright
+·
+Privacy
+·
+Accessibility
+·
+Operational Status
+(opens in new tab)

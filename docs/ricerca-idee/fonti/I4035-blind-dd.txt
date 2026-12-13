@@ -1,0 +1,236 @@
+URL: https://www.teamblind.com/post/datadog-pricing-is-rubbish-customer-service-trash-alternatives-recs-yerpuyqe
+Scaricata: 2026-12-13 19:40 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Skip to main content
+Community
+News
+Layoffs
+Salaries
+Reviews
+Jobs
+For Business
+Sign in
+Sign up
+Sign in
+Sign up
+Community
+News
+Layoffs
+Salaries
+Reviews
+Jobs
+For Business
+Feed
+My Company
+Blind Alters
+Resources
+Best of Blind
+Trending
+All Channels
+Location
+Dallas
+Miami
+Chicago
+Seattle
+New York
+Austin
+Los Angeles
+Bay Area
+Washington DC
+SF Bay Area
+Cricket
+India News
+Indian Politics
+India WorkLife
+Canada
+India
+Florida
+Singapore
+Germany
+Namma Bangalore
+Show More
+Industry
+Job Function
+Learning & Advising
+Money
+Show More Channels
+Blind
+Why Blind
+Polls
+Blog
+Careers
+Privacy
+Terms
+Support
+Community Guidelines
+FAQs
+Newsroom
+Updates
+2026
+Teamblind Inc.
+Datadog pricing is rubbish, customer service trash, alternatives recs? | Software Engineering Career - Blind
+Software Engineering Career
+Jul 1, 2021
+Zillow Group
+qHDJ33
+Datadog pricing is rubbish, customer service trash, alternatives recs?
+What are the alts you would recommend to Datadog?
+I was using
+on a personal project to improve my skills as we use it at work. The project got a bit of growth so now need all the metrics and logging, but man they are gouging me. Charging me 100$ a month, just one host. 100$ is nothing to them, they absolutely refuse to give a discount. As if the 100$ they are making from me is everything to them, absolute penny pinchers.
+My project is growing, and will have revenue soon, I totally could pay them then. Customer rep was so unapproachable, totally doesn't feel like he's working from my side, totally felt like trying to penny pinch.
+Two startups I know moved away from Datadog. One went to
+and the other not sure what they changed to. Cost was the same issue. So maybe a good idea to move right now off of Datadog rather then when I'm bigger.
+Sponsored
+Sponsored
+#datadog
+#newrelic
+3
+18
+564
+Related Companies
+Datadog
+4.0
+New Relic
+3.0
+Sort by :
+Top
+Synopsys
+rizha
+Jul 1, 2021
+Big corporations don’t care about small customers. You and I are disposable to them. Once you spend the right money on them, you’ll get the right attention.
+Btw I heard you can setup your personal ELK stack or something similar as an alternative to DD.
+5
+Reply
+Bloomberg
+printdbdn
+Jul 1, 2021
+the elastic stack is amazing. it’s a bit complicated if you’ve never set it up before but it’s an awesome tool for monitoring logs plus it’s open source
+Like
+New
+authentct
+Dec 1, 2023
+BS. That's the starting of downfall. What tomorrow if his side project becomes a billion dollar company?
+Like
+Amazon
+dynamiccpr
+Jul 1, 2021
+Never call a trashy service a trashy service. How would you feel if someone called Zillow that? Same goes with Amazon...
+Like
+Reply
+Zillow Group
+qHDJ33
+OP
+Jul 1, 2021
+Amazon services take that feedback and do something with it. Datadog doesn't care about feedback seems they just want cash even insignificant $100. Customers are important to Amazon. Not to Datadog. Amazon named a building after a customer that paid them 0 dollars, Lowflyinghawk.
+2
+Amazon
+dynamiccpr
+Jul 1, 2021
+Alexa drops a lot of requests that it can't understand. What percentage of those could drive revenue?
+Like
+Amazon
+bigdog22
+Jul 1, 2021
+What are you saying? Never call a spade a spade?
+1
+Roku
+kenchus
+Jul 1, 2021
+Splunk
+Like
+Reply
+Synopsys
+rizha
+Jul 1, 2021
+Splunk doesn’t produce fancy graphs and charts without queries unless I’m missing something and they offer something like that these days.
+2
+Join the conversation on Blind
+Sign up for free to see all comments and engage with insights from
+12M
+verified professionals across top companies.
+Facebook
+jYNb42
+Jul 2, 2021
+You’re complaining they want you to pay the amount you agreed to when you signed up for the service? Are they charging you for something you never signed up for?
+1
+Reply
+Zillow Group
+qHDJ33
+OP
+Jul 2, 2021
+The charges are surprises, it's like hidden fees. Their pricing model is utterly confusing. I expected to pay $36 tops and I was ok with it. But then got ~$100
+Like
+Datadog
+freeecloud
+Jul 5, 2021
+I've heard this a few times. What were the surprise charges for you?
+Like
+Cloudera
+hedb
+Jul 1, 2021
+Chronosphere
+1
+Reply
+Zillow Group
+qHDJ33
+OP
+Jul 2, 2021
+Thanks I'll check it out!
+Like
+Datadog
+CYRM43
+Aug 3, 2021
+lol
+1
+Reply
+LogicMonitor
+lmer
+Jul 1, 2021
+You can try Logicmonitor 😊
+Like
+Reply
+Zillow Group
+qHDJ33
+OP
+Jul 2, 2021
+Thank you I'll look into this!
+Like
+Amazon
+not amazon
+Jul 2, 2021
+arent metrics not charged per host but by api call?
+IIRC, datadog charges per host if you are using APM, which you should not, they are outrageously expensive in datadog
+Like
+Reply
+Hide company name
+0
+credits
+left
+Post
+Related Companies
+Datadog
+4.0
+New Relic
+3.0
+Most Read
+Prediction Markets
+6d
+5113
+Will we see an increase in hate crimes after the incident in New York?
+Tech Industry
+Dec 3
+5909
+NVIDIA employees should be ashamed!
+Bay Area
+4d
+5803
+Feeling the squeeze
+Tech Industry
+3d
+8997
+Seriously. What’s your plan for the AI layoffs?
+Tech Industry
+Dec 3
+7494
+Jensen Huang will go to jail

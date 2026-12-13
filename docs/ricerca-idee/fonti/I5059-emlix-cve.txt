@@ -1,0 +1,100 @@
+URL: https://emlix.com/fileadmin/emlix/download/pdf/emlix_CVE_services.pdf
+Scaricata: 2026-12-13 19:41 UTC
+HTTP: 200 application/pdf 
+---
+CVE Security Monitoring and
+Vulnerability handling
+Lifetime product security – IEC62443, CRA/ TR-03183
+
+
+Due to the Cyber Resilience Act (CRA) together with
+the Technical Guideline provided by the BSI
+(TR-03831) cybersecurity and security lifecycle
+maintenance became significantly more relevant
+for product design. This also applies for etstablis-
+hed standards like IEC 62443 oder equivalent stan-
+dards in other domains.
+They all require product security to be an inherent
+part of engineering– from the very beginning
+(„Security by Design“) to product disposal. And
+they all demand a continuous monitoring and ma-
+nagement of all security relevant aspects throug-
+hout the whole product lifecycle. A security level
+once defined must be kept and it has to be possi-
+ble to improve it due to new market requirements.
+
+
+The „CVE or Vulnerability Monitoring“ as a part of the vul-   SBOM
+nerability handling makes sure that the system software –     In case it is not provided by our customer emlix will gene-
+and herein the embedded Linux software - is continuously      rate a SBOM for all components and packages included in
+checked for up-to-dateness with regard to versioning, con-    the system software. It will be created in compliance with
+figuration and the integrated components.                     IEC 5230:2020.
+This can be separated into four stages:
+ SBOM (Software Bill of Material): Extraction of all in-     Analysis
+  cluded (OSS) components and integration for further         The analysis consists of two steps.
+  stages                                                       Monitoring: based on the SBOM emlix evaluates the
+ Analysis: Identification of all applying vulnerabilities      National Vulnerability Database (NVD) and the Mitre
+  as well as the assessment of each finding with concer-        Common Culnerabilities und Exposure Database in a
+  ning relevance and its impact on the product security         widely automated process. Additional some further,
+                                                                sometimes even product specific sources are kept
+ Reporting: documentation of the results
+                                                                under surveillance.
+ Mitigation: identifikation and development of mitiga-
+                                                               Assessment and contextualization: as required by the
+  tions for all relevant vulnaribilities. Concerning open
+                                                                standards each finding will be assessed by emlix ex-
+  source software this is mostly patch- and update-
+                                                                perts. In a first step package versions and configurati-
+  management.
+                                                                ons are taken into account. Even more important in a
+emlix CVE Security Monitoring supports you throughout the
+                                                                second step the relevance of each finding will be asses-
+whole lifecycle of your embedded Linux based products.
+                                                                sed concerning possible risks arising from the operatio-
+
+
+
+ emlix GmbH | solutions@emlix.com | www.emlix.com | Phone +49 (0)551 / 306 64 - 0
+  nal and application context as well as the product’s risk   instance hosted by emlix. It allows extended options for
+  structure. Additionally the component specific exposure     visualization and further analyses of SBOM and CVE data.
+  to vulnerabilities will be considered.                       Vulnerabilities, risks and mitigations will by discussed
+                                                                with our customer in regular meetings.
+Report
+ emlix will generate a CVE Security Report with a clear      Mitigation
+presentation of all security issues, mitigations and a re-     Upon request we support our customers in release
+commendation for further steps (pdf or CycloneDX, VEX or        planning and update management. emlix embedded
+SPDX). It is based on the monitoring and the subsequent         Linux experts prepare new releases with all relevant
+expert assessment. It thereby provides valid content for        updates and patches as agreed with our customer.
+supplier security compliance declarations (espacially con-      Sometimes ad hoc updates are required due to some
+cerning CVE monitoring, vulnerability handling as well as       severe security issue. Typically our customer will integ-
+patch- and update- management). Upon customer’s request         rate regular updates in usual product care cycles.
+the report can be made available via a Dependency Track
+
+
+
+Customer benefits
+emlix CVE Security Lifecycle Management provides you with:     valid information for supplier security compliance de-
+ maintenance of an initial product security level via con      clarations and reports as part of customer’s vulnerabi-
+  tinuous identification and assessment of vulnerabili-         lity disclosure process
+  ties and mitigation measures.                                planability of releases and updates
+ a highly efficient product and application specific risk     an efficient and cost-effective feasibility.
+  assessment by experienced experts that leads to a           The emlix CVE Security Lifecycle Management and – optio-
+  significant cost and risk reduction during product          nal – the patch and update management is designed with
+  maintenance.                                                respect to different standards and regulations and thus
+ a transparent and understandable presentation and re-       contributes to the compliance argumentation of your pro-
+  porting of vulnerabilities, risks and mitigation measu-     duct with regard to cybersecurity.
+  res with meaningful comments and recommendations.
+
+
+
+
+  Find out more. Our experts will be happy to provide
+  consulting.
+  Phone +49 551 304460
+  solutions@emlix.com
+
+
+
+
+ emlix GmbH | solutions@emlix.com | www.emlix.com | Phone +49 (0)551 / 306 64 - 0
+

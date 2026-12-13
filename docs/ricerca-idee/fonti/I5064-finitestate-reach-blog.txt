@@ -1,0 +1,193 @@
+URL: https://finitestate.io/blog/reachability-feature-release
+Scaricata: 2026-12-13 19:42 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Introducing Reachability Analysis: Precision Risk Reduction for Efficient Remediation
+Platform
+Platform & Services
+Platform Overview
+Overview
+One Platform. Zero Blind Spots.
+Services Overview
+Overview
+Expert Product Security Services
+Integrations
+Connect your DevSecOps stack
+Core Capabilities
+Ground Truth Inventory
+Know What You Ship. Everywhere It Exists.
+Exploitability-Based Prioritization
+Cut through noise with evidence-backed context
+Design-Time Architecture Security
+Stay Aligned as Software Evolves
+Automated Evidence-Backed Compliance
+Automated compliance evidence
+Get Started
+Request Demo
+See the platform in action
+Documentation
+Technical guides and API docs
+Solutions
+By Industry
+Device Manufacturers
+IoT & embedded security
+Automotive
+Connected vehicle security
+Medical Devices
+FDA compliance & security
+Energy & Utilities
+Critical infrastructure
+Government
+FISMA & FedRAMP
+Industrial
+ICS/OT & IEC 62443
+By Use Case
+Automated Pentest Planning & Orchestration
+Automated Threat Modeling
+Compliance Automation & Audit Readiness
+Design-to-Build Traceability
+PSIRT & Rapid Vulnerability Response
+Reachability-Driven Vulnerability Prioritization
+Release Readiness & Security Gating
+SBOM & VEX Lifecycle Management
+Security Requirements & Verification
+Professional Services
+Services Overview
+Expert product security services
+Penetration Testing
+Expert security testing for products
+Strategic Advisory
+Navigate complex regulations
+Certification Accelerators
+Accelerate your deployment
+Training & Enablement
+Build team expertise
+CRA Managed Services
+Delegate your CRA evidence program to Finite State
+Resources
+Learn & Explore
+Blog
+Industry insights and best practices
+Resource Library
+Whitepapers, guides, and datasheets
+Webinars & Videos
+On-demand educational content
+Events
+Upcoming conferences and workshops
+Customer Success
+Documentation
+Technical guides and API reference
+Support
+Platform support and questions
+Featured
+EU Cyber Resilience Act
+The CRA Guide
+Requirements, deadlines, and the evidence you need to bring connected products into compliance
+Read the Guide
+Company
+Company
+About Us
+Our mission and values
+Careers
+HIRING
+Join our growing team
+Press & News
+News and press releases
+Partners
+Our partner ecosystem
+Connect
+Contact Sales
+Talk to our sales team
+Media Inquiries
+Press and media contact
+Follow Us
+LinkedIn
+X
+GitHub
+YouTube
+Search finitestate.io
+ESC
+Get a Demo
+Get a Demo
+↗
+Finite State raises $27M Series C
+Series C: Finite State raises $27M to help device makers fight the Vulnpocalypse with AI-powered product security.
+Read more
+Product Updates
+Introducing Reachability Analysis: Precision Risk Reduction for Efficient Remediation
+New from Finite State: Reachability analysis prioritizes exploitable CVEs, cuts false positives, and speeds remediation to protect connected devices.
+Beth Linker
+Chief Product Officer
+June 30, 2025
+Finite State is excited to announce the latest feature update, packed with capabilities designed to help
+connected device manufacturers
+expand detection, accelerate workflows, and dramatically improve risk prioritization so teams can focus on what matters most.
+Release Highlight: Prioritize What’s Exploitable with Reachability Analysis
+Our new Reachability feature is at the heart of this release and introduces advanced vulnerability triage capabilities that helps security teams cut through the noise of
+CVEs
+.
+Combined with Exploit Prediction Scoring System (EPSS) data and curated exploit intelligence, reachability analysis pinpoints which vulnerabilities are actually reachable from a potential attack path. That means you can focus your resources on real, high-impact risks—not hypotheticals.
+Why Reachability Matters:
+Precision Risk Reduction
+: Quickly determine if a vulnerability can be reached and exploited—no more chasing
+false positives
+.
+Efficient Remediation
+: Prioritize remediation based on exploitability, so your team fixes the most critical issues first.
+Informed Decisions
+: Integrated EPSS and threat intelligence deliver a context-aware risk picture that drives smarter prioritization.
+Take confident, targeted action to protect your connected devices with Finite State’s new reachability analysis.
+What Else is New?
+Alongside Reachability, this release introduces several other high-impact upgrades:
+Faster scan results
+: Get to insights faster than ever with reduced time-to-first-result across all analysis types.
+Expanded Source Code SCA
+– Now available to all users, our powerful
+source code analysis
+capabilities enhance the depth and breadth of your security assessments, helping you scan third-party and proprietary dependencies in source form.
+Streamlined Project and User Administration
+– Enhanced tools for managing users and projects make it easier than ever to scale security operations across your organization.
+“This release is all about helping security and development teams zero in on what’s urgent, eliminate unnecessary triage, and make the most of their time. Whether you're managing thousands of devices or dealing with fragmented supplier SBOMs, these enhancements are designed to deliver clarity, speed, and impact.”
+Want to Learn More?
+If you're a current customer, contact your account manager to explore how these new capabilities can elevate your security outcomes.
+New to Finite State?
+Get in touch with us to see how our platform can help you achieve your product security goals.
+Beth Linker
+Chief Product Officer
+Beth Linker is the Chief Product Officer at Finite State, leading product management, UX, and product marketing. They bring over 20 years of experience building innovative cybersecurity and enterprise software solutions at companies like Black Duck, Acquia and SecureWorks. Beth is passionate about using AI to make organizations more efficient at shipping secure software and protecting their customers.
+Ready to Level Up Your Security Knowledge?
+Join thousands of security professionals learning from the best in the industry
+Start Learning Today
+Start Learning Today
+Finite State is the Product Security Automation Platform that functions as an autonomous Product Security OS: design → verify → prove, grounded in what you ship.
+Platform
+Platform Overview
+Ground Truth Inventory
+Exploitability-Based Prioritization
+Design-Time Architecture Security
+Automated Evidence-Backed Compliance
+Solutions
+Device Manufacturers
+Automotive
+Medical Devices
+Energy & Utilities
+Government
+Industrial
+Resources
+Blog
+Resource Library
+Webinars & Videos
+Events
+Documentation
+Company
+About Us
+Careers
+HIRING
+Press & News
+Contact Sales
+Media Inquiries
+© 2026 Finite State. All rights reserved.
+Your Privacy Choices
+Privacy Policy
+Terms of Use
+Customer Terms and Conditions

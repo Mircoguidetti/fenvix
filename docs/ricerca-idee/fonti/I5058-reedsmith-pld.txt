@@ -1,0 +1,172 @@
+URL: https://www.reedsmith.com/en/perspectives/2025/07/eu-product-liability-directive-software-digital-products-cybersecurity
+Scaricata: 2026-12-13 19:41 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+The new EU Product Liability Directive: Implications for…
+Our people
+Our practice
+Our insights
+Our commitments
+Join us
+Our people
+Meet the people who help you navigate complex challenges in alignment with your goals.
+Our people
+Our leadership
+Learn more
+Our practice
+Explore our legal capabilities and industry experience.
+Our Practices
+Our Industries
+Our insights
+Discover insights and events in line with the issues that matter most to your business.
+All insights
+Business topics
+Insights
+Reed Smith Client Alerts
+EU Product Liability Directive: Where things stand with Member State transposition
+08 September 2026
+Our commitments
+Learn how we’re advancing pro bono, sustainability, and a culture grounded in inclusion and respect.
+Our commitments
+65,800
+Hours our lawyers gave to pro bono work in 2025, valued at more than $55 million
+760
+We provided pro bono legal support to 760 charities and nonprofits in 2025
+Join us
+Join a global team built on collaboration, excellence, and forward-thinking solutions.
+Join us
+Our commitments
+Learn more
+Our people
+Our practice
+Our practice
+Our industries
+Our insights
+All insights
+Topics
+Our commitments
+Join us
+About us
+Locations
+News
+Client successes
+Reed Smith Legal Solutions
+Alumni
+Home
+|
+Articles
+|
+EU Product Liability Directive software digital products cybersecurity
+2 July 2025
+/ 2 min read
+/ Reed Smith Client Alerts
+The new EU Product Liability Directive: Implications for software, digital products, and cybersecurity
+Authors
+Lisa M. Baird
+,
+,
+Jamie L. Lanphear
+,
+,
+Oliver Rathje
+,
+Wim Vandenberghe
+,
+Friederike Wilde-Detmering
+Authors
+Lisa M. Baird
+Partner
+Miami
+Jamie L. Lanphear
+Counsel
+Washington, D.C.
+Oliver Rathje
+Partner
+Munich
+Wim Vandenberghe
+Partner
+Brussels
+Friederike Wilde-Detmering
+Counsel
+Munich
+Key takeaways
+The PLD explicitly includes software, AI, and digital services within the definition of “products” subject to strict liability.
+Non-compliance with cybersecurity requirements or failure to provide security updates can constitute a product defect.
+Companies cannot contractually exclude or limit their liability for software or cybersecurity defects.
+Increased litigation risk is expected because of expanded liability and collective redress mechanisms.
+The EU has adopted Directive 2024/2853 (the “Product Liability Directive” or “PLD”), which will take effect on December 9, 2026. This new Directive represents a fundamental overhaul of the EU’s product liability regime, with far-reaching consequences for technology companies, software developers, and any business placing digital products—including software, AI systems, and digital services—on the European market.
+Software as a product: A paradigm shift
+One of the most significant changes under the new PLD is the explicit inclusion of software—whether embedded, stand-alone, or delivered as a service—within the definition of a “product.” This means that software, firmware, applications, AI systems, and even digital manufacturing files are now subject to the same strict liability regime as traditional physical goods. The Directive clarifies that software is a product for the purposes of no-fault liability, regardless of how it is supplied or accessed (e.g., device storage, cloud, or SaaS models). Integrated and interconnected digital services, such as health monitoring services that rely on physical sensors, are also covered. As a result, any defect in software, including vulnerabilities or failures in digital services, may trigger liability if it leads to harm.
+Cybersecurity vulnerabilities as product defects
+The new PLD’s approach to cybersecurity is closely intertwined with the EU’s broader regulatory framework for digital product security, including the Cyber Resilience Act (CRA) and the Network and Information Systems Directive (NIS2). Under the new PLD, non-compliance with mandatory cybersecurity requirements can form the basis for a finding of product defectiveness. NIS2, for example, significantly expands the scope of EU cybersecurity regulation and introduces differentiated requirements based on the type of activity and sector. For instance, organizations involved in pharmaceutical production or diagnostic equipment manufacturing will generally be classified as “essential entities” under NIS2, leading to heightened cybersecurity obligations. NIS2 also covers entities involved in the manufacturing of medical devices and classifies those activities as both “essential” and “important”, making such entities subject to stricter compliance requirements at the national level. Additionally, the CRA requires manufacturers to implement security-by-design, conduct risk assessments, provide security updates, and ensure secure default configurations for products with digital elements. Under the new PLD, non-compliance with these and the other requirements set forth in these regulations may be used to establish defectiveness. Manufacturers should also be aware that the EU Medical Devices Regulation (MDR) and In Vitro Diagnostic Regulation (IVDR) also impose specific cybersecurity requirements, the non-compliance with which may form the basis of defect under the new PLD.
+The PLD and the CRA also impose ongoing obligations to provide software security updates throughout a product’s life cycle. A product may be deemed defective if the manufacturer fails to supply necessary updates or patches to address vulnerabilities, provided such updates are within the manufacturer’s control. The failure to update software or address known vulnerabilities can therefore expose companies to strict liability if a cyberattack exploits an unpatched vulnerability and causes injury or property damage.
+Additionally, both NIS2 and the CRA require companies to have processes for vulnerability management, coordinated disclosure, and incident reporting. The PLD’s new rules on evidence and presumptions mean that if a company cannot demonstrate compliance with these processes, courts may presume defectiveness or causation in favor of the claimant—especially in technically complex cases involving digital products or AI.
+Procedural changes: Lowering the bar for claimants
+The PLD introduces several procedural changes that make it easier for claimants to bring and succeed in product liability claims involving software and cybersecurity:
+Rebuttable presumptions.
+If a claimant faces “excessive difficulties” in proving defectiveness or causation due to technical or scientific complexity (as is often the case with software or AI), courts can presume defectiveness and/or causation if the claimant can show it is likely that the product was defective or that there is a causal link. The Directive instructs courts to consider factors such as the complexity of the product, the technology used (e.g., machine learning), and the complexity of the information and data to be analyzed.
+Disclosure of evidence.
+Courts can require companies to disclose relevant evidence in their possession if the claimant makes a plausible case. Additionally, courts can require evidence “to be presented in an easily accessible and easily understandable manner.” The Directive explicitly calls out digital products as those embodying the sort of complexity envisioned.
+No contractual waivers.
+Companies cannot contractually exclude or limit their liability under the PLD, and disclaimers for software defects or security vulnerabilities are not valid.
+Increased litigation risk and strategic considerations
+The combination of an expanded definition of “product,” broader liability, and lower evidentiary thresholds is expected to increase both the frequency and success rate of product liability claims in the EU. Additionally, the PLD will operate alongside the EU’s Representative Actions Directive, which facilitates consumer class and mass actions, further increasing litigation risk.
+Given these changes, companies should:
+Review and enhance product safety, cybersecurity, and post-market surveillance practices
+Ensure robust documentation of compliance with security requirements and update protocols
+Review and update contractual arrangements, indemnities, and insurance coverage in light of the new liability landscape
+Monitor for vulnerabilities and issue timely security updates
+Conclusion
+The new Product Liability Directive marks a paradigm shift for digital product liability in the EU. Companies placing software, AI systems, or other digital products on the EU market should begin preparing now to ensure compliance with the new legal framework ahead of the December 2026 implementation deadline. Proactive risk management, enhanced compliance, and careful review of supply chain relationships will be essential to mitigate exposure under the new regime.
+Client Alert 2025-172
+Show more
+Authors
+Lisa M. Baird
+,
+,
+Jamie L. Lanphear
+,
+,
+Oliver Rathje
+,
+Wim Vandenberghe
+,
+Friederike Wilde-Detmering
+Authors
+Lisa M. Baird
+Partner
+Miami
+Jamie L. Lanphear
+Counsel
+Washington, D.C.
+Oliver Rathje
+Partner
+Munich
+Wim Vandenberghe
+Partner
+Brussels
+Friederike Wilde-Detmering
+Counsel
+Munich
+Related Insights
+Our insights
+Subscribe to our newsletters
+Register your preferences and subscribe to receive insights directly to your inbox
+Subscribe
+Follow us
+© 2026 Reed Smith LLP. All rights reserved.
+Accessibility
+|
+Country-Specific Legal Notices
+|
+Fraud Alert
+|
+Legal Notices
+|
+Attorney Advertising
+|
+Modern Slavery and Human Trafficking Statement
+|
+Privacy and Cookies
+|
+Terms of Use

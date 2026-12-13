@@ -1,0 +1,91 @@
+URL: https://pve.proxmox.com/wiki/Kernel_Samepage_Merging_(KSM)
+Scaricata: 2026-12-13 19:39 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Kernel Samepage Merging (KSM) - Proxmox VE
+Kernel Samepage Merging (KSM)
+From Proxmox VE
+Jump to navigation
+Jump to search
+Kernel Samepage Merging (KSM) is an optional memory deduplication feature
+offered by the Linux kernel, which is enabled by default in Proxmox VE. KSM
+works by scanning a range of physical memory pages for identical content, and
+identifying the virtual pages that are mapped to them. If identical pages are
+found, the corresponding virtual pages are re-mapped so that they all point to
+the same physical page, and the old pages are freed. The virtual pages are
+marked as "copy-on-write", so that any writes to them will be written to a new
+area of memory, leaving the shared physical page intact.
+Implications of KSM
+KSM can optimize memory usage in virtualization environments, as multiple VMs
+running similar operating systems or workloads could potentially share a lot of
+common memory pages.
+However, while KSM can reduce memory usage, it also comes with some security
+risks, as it can expose VMs to side-channel attacks. Research has shown that it
+is possible to infer information about a running VM via a second VM on the same
+host, by exploiting certain characteristics of KSM.
+Thus, if you are using Proxmox VE to provide hosting services, you should consider
+disabling KSM, in order to provide your users with additional security.
+Furthermore, you should check your country’s regulations, as disabling KSM may
+be a legal requirement.
+Disabling KSM
+KSM can be disabled on a node or on a per-VM basis.
+Disable KSM on a Node
+To see if KSM is active on a node, you can check the output of:
+# systemctl status ksmtuned
+If it is, it can be disabled immediately with:
+# systemctl disable --now ksmtuned
+Finally, to unmerge all the currently merged pages, run:
+# echo 2 > /sys/kernel/mm/ksm/run
+Disabe KSM for a Specific VM
+The
+allow-ksm
+VM configuration option controls whether memory page merging is
+allowed for a given VM. The option defaults to true and can be disabled with:
+# qm set <vmid> --allow-ksm 0
+Retrieved from "
+https://pve.proxmox.com/mediawiki/index.php?title=Kernel_Samepage_Merging_(KSM)&oldid=12553
+"
+Category
+:
+Reference Documentation
+Cookies help us deliver our services. By using our services, you agree to our use of cookies.
+More information
+OK
+Navigation menu
+Personal tools
+Log in
+Namespaces
+Page
+Discussion
+English
+Views
+Read
+View source
+View history
+More
+Search
+Navigation
+Proxmox VE
+Documentation (current)
+Documentation (8.x)
+Downloads
+Installation
+Get support
+Sites
+proxmox.com
+Support forum
+Bugtracker
+Source code
+FAQ
+Tools
+What links here
+Related changes
+Special pages
+Printable version
+Permanent link
+Page information
+Cite this page
+This page was last edited on 21 May 2026, at 20:33.
+Privacy policy
+About Proxmox VE
+Disclaimers

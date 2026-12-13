@@ -1,0 +1,351 @@
+URL: https://cresta.com/guides/cost-per-call-contact-centers
+Scaricata: 2026-12-13 19:39 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Cost Per Call in Contact Centers: Still Vital in 2026
+Products
+New product
+Deputy Agent
+Automate work from intent to completion with a long-running agent built for CX operations.
+Learn more
+AI Agent
+Automate conversations
+Agentic Assist
+Augment humans in real time
+CX Intelligence
+Analyze every interaction
+Capabilities
+Discover
+Build
+Test + Deploy
+Optimize
+Omnichannel
+Agent Operations Center
+AI Receptionist
+Capabilities
+Knowledge Agent
+Summary Agent
+Guidance Agent
+Composer Agent
+Capabilities
+Insights
+AI Analyst™
+CX Blueprint
+Journey Intelligence
+Quality Management
+Coach
+Training Simulator
+Surveys & Research
+Platform
+Overview
+Platform Overview
+The AI operating system for CX, where human and AI agents power the entire customer lifecycle.
+Learn more
+Explore
+Conductor
+Discover insights, build and optimize AI agents and workflows
+Opera
+No-code AI orchestration engine
+Integrations
+Built to run on your existing systems
+Responsible AI
+Fair, transparent, and secure by design
+Synthetic Customers
+Personas built from real conversations
+Solutions
+Use cases
+Sales
+Grow revenue in every conversation
+Customer Care
+Brand-defining CX for less
+Retention
+Turn churn risk into loyalty
+Collections
+Better recovery, stronger relationships
+Industries
+Airlines
+Automotive
+Financial Services
+Healthcare
+Home Services
+Insurance
+Retail
+Telecommunications
+Travel & Hospitality
+Customers
+Featured
+United Airlines
+See how United Airlines uses real-time conversation insights to deliver faster, more human service.
+Learn more
+All case studies
+See how leading brands drive results with Cresta
+Customer stories
+Brinks Home
+How Brinks Home cut transfers 73% and lifted NPS 30 points with Cresta
+Cox Communications
+How Cox Communications grew revenue per chat 20% with Agentic Assist
+Aqua Finance
+How Aqua Finance lifted dollars collected per hour 61% with Cresta
+Resources
+Featured
+How Personal AI Agents Contact You
+We analyzed 5.7 million voice and chat conversations to learn how much traffic comes from personal AI agents, why they reach out, & more.
+See what we learned
+Resources
+Guides
+Practical how-tos for teams adopting AI
+Blog
+Ideas and product news from the Cresta team
+Resource Library
+Everything we publish, in one place
+Industry News
+What is moving in CX and AI
+Help Center
+Product documentation and support
+Press Releases
+Company and product announcements
+Company
+Cresta x Marshawn Lynch
+Put your CX in Beast Mode
+Our campaign with Marshawn Lynch on what it takes to run customer experience at full speed.
+Learn more
+Company
+About Cresta
+Our mission, our team, and how we got here
+Careers
+Open roles across engineering, GTM, and research
+Partners
+Build and grow with the Cresta ecosystem
+Support
+Trust & Security
+How we protect your data
+AI Agent Implementation
+What to expect from deployment
+English
+Español
+Book a demo
+Guides
+Conversational Analytics
+Read Time
+Cost Per Call in Contact Centers: Still Vital in 2026
+Published:
+April 17, 2026
+Updated:
+June 7, 2026
+Russell Banzon
+CMO
+Share:
+In this article
+Introduction
+Experience Cresta with a live demo
+Schedule an expert-run, 30 minute tour of the platform.
+Learn more
+Key Takeaways
+•  Cost per call is one of the most widely tracked contact center metrics, but treating it as a primary success measure leads to decisions that generate more repeat contacts, transfers, and escalations, often erasing the savings teams expected.
+•  A single blended number hides what actually drives cost. Contact type, complexity, channel, and whether an issue actually resolved all affect what an operation pays per interaction, and segmenting by these factors reveals opportunities that the average obscures.
+•  The biggest risk with cost per call is optimizing for it in isolation. A cheaper first call that generates multiple callbacks costs more in total than a longer interaction that fully resolved the issue the first time.
+•  The most sustainable cost reductions come from removing friction rather than rushing agents. Eliminating after-call work, improving knowledge access during live conversations, and reducing avoidable contacts attack the underlying drivers of cost without trading off resolution quality.
+Listen to article
+0:00
+0:00
+0:00
+1x
+0:00
+Most contact center leaders know cost per call well enough to quote it. The trouble starts when that number becomes the primary lens for decisions about staffing, routing, and automation, because the blended average hides more than it reveals.
+This guide covers how to calculate cost per call accurately, where the metric misleads, and how to build a measurement approach that connects cost discipline to actual customer outcomes.
+What is cost per call, and how do you calculate it?
+The formula itself is straightforward.
+Cost per call = Total contact center operating costs / Total calls handled in the same period
+The hard part is defining operating costs consistently. Most teams include wages and benefits, then add the costs of training and management oversight. Technology, telecom, and facilities costs usually belong in the total as well, along with any shared services that keep the operation running.
+On the volume side, the call count typically comes from your CCaaS or telephony platform. If you run a true omnichannel operation, you also need a consistent approach for how you handle transfers, callbacks, and contacts that start in one channel and finish in another.
+Where leaders get the calculation wrong
+Most cost per call mistakes come from inconsistent definitions, not bad arithmetic. If your team changes what counts as "cost" or "a call" from one quarter to the next, the metric stops working for trend analysis. The most common errors follow predictable patterns.
+Inconsistent cost allocation
+– Some teams treat software and facilities as fixed overhead and leave them out of the calculation, while others allocate them into cost per call. Either approach can work, but switching methods midstream makes the number misleading.
+Misreading directional changes
+– Cost per call can rise when volume drops but fixed costs and staffing stay flat, which looks like inefficiency even when nothing about agent behavior has changed. It can also rise when fewer repeat calls and better resolution pull callers out of the queue, which can lower total cost even as the per-call metric rises. A rising number is not always a problem.
+Excluding supporting staff
+– Trainers, supervisors, analysts, and technical support keep a contact center running. Leaving them out of the calculation understates the true cost of servicing customers.
+Ignoring occupancy dynamics
+– When service level targets force you to staff for peaks, paid time and talk time drift apart. Cost per call can rise even if agents do not change how they handle conversations.
+Cost per call vs. cost per contact vs. cost per resolution
+These three metrics are often used interchangeably, but they measure different things. Understanding the distinction helps teams choose the right denominator for the question they are actually trying to answer.
+Metric
+What it measures
+Primary limitation
+Cost per call
+Expense of a single voice interaction
+Misses multi-channel and multi-touch journeys
+Cost per contact
+Expense of a single interaction across any channel
+Same limitation as cost per call when resolution spans contacts
+Cost per resolution
+Full cost to close a customer issue end to end
+Harder to calculate, but most accurate for true cost of service
+Cost per call and cost per contact often refer to the same idea in practice. The difference is usually organizational language, not math.
+Cost per resolution is the more demanding measure. It captures the full cost to solve a customer issue from the first interaction through the final outcome, even when the customer uses multiple channels or needs follow-up. Per-contact metrics mislead when resolution varies by issue type. If one issue type resolves in a single call while another takes multiple calls plus a follow-up email, the blended cost per call hides the true cost of the second issue type. Teams that only watch cost per call can underinvest in the work that prevents repeat contacts.
+Benchmarks by industry and channel
+A single benchmark rarely helps because cost per call varies widely by intent, complexity, and channel. Self-service interactions can cost far less than agent-handled conversations, while regulated or high-risk issues can cost far more than a simple how-do-I inquiry.
+The more useful approach is to segment by channel, direction, and service type. Measuring cost per contact for each channel is the right starting point. From there, separating inbound from outbound work and splitting assisted interactions from self-service gives you a cleaner picture. Breaking it down further by service type shows which intents consume the most time and specialized labor.
+The difference between contact types matters more than any single number. An
+AI agent
+handling a password reset has completely different economics than a billing dispute that requires a specialist and careful documentation. Leaders who manage to a blended average make routing, staffing, and automation decisions using data that hides the underlying drivers.
+Teams often feel cost pressure first, but the root cause typically lives in a handful of contact drivers that create disproportionate workload. Cresta CX Intelligence auto-scores 100% of conversations and shows which topics pull the most agent effort and which drivers are producing the repeat volume.
+Customer value adds another dimension that aggregate metrics miss. A higher-cost interaction can still be the right business decision when it protects a high-lifetime-value relationship, prevents downstream risk, or stops a retention problem before it compounds into churn.
+Why cost per call alone is no longer enough
+Cost per call can keep spending disciplined, but it cannot define success on its own. Running customer service by one metric creates the same problem you see in any constrained system. Teams improve what gets measured, even when the tradeoffs hurt outcomes elsewhere.
+Cost-only optimization usually produces predictable failure modes. Contact centers push too hard on average handle time (AHT) and deflection. When agents feel pressure to close quickly, they cut discovery short, skip verification steps, or hand the conversation off before the issue is resolved. Each of those shortcuts shows up later as a repeat contact, a transfer, or an escalation. Those second-order effects often erase the savings the team expected.
+A more reliable approach treats cost per call as a guardrail. Leaders pair it with quality and experience measures so they can see whether "lower cost" actually means "lower total effort" or just "more rework."
+The first call resolution connection
+First call resolution (FCR)
+sits at the intersection of cost and customer experience. When customers call back about the same issue, operational costs rise fast because every follow-up counts as another interaction.
+Callbacks also change how customers feel about the experience. According to the
+2023-24 ContactBabel US Customer Experience Decision-Makers' Guide
+, 53% of customers report having to call back multiple times "very often" or "fairly often." Even when a second call resolves the problem, the extra effort creates frustration and increases churn risk.
+Per-call cost can mislead even when the math is right. If the first call costs less but generates multiple callbacks, total cost to resolve the issue rises above what you would have paid for a longer first interaction that ended with resolution.
+Building a modern KPI stack
+Contact center leaders increasingly use a KPI stack that balances cost, efficiency, and experience. Operational metrics still matter, but teams also need measures that reflect whether customers reached resolution and whether the experience stayed consistent across agents. A modern KPI stack typically covers the following.
+Abandonment rate and AHT.
+Both move quickly with staffing and workflow changes, making them reliable leading indicators.
+Quality management (QM) scores.
+Add a performance lens that pure volume metrics miss.
+Speed of answer and on-hold time.
+Speed of answer signals when demand is outpacing capacity, and hold time often points to information gaps agents are working around during live conversations.
+Agent productivity metrics.
+Show whether agent time is going to customers or to internal friction.
+Customer effort score (CES).
+Focuses on friction rather than raw speed. When effort rises, it typically shows up later as repeat contacts, lower satisfaction, and avoidable cost.
+The practical takeaway is to weight each metric based on business goals rather than trying to manage to universal benchmarks.
+Cresta Outcome Insights
+helps by correlating specific agent behaviors with business outcomes. It can show which behaviors drive sales results, flag where resolution rates lag, and surface the
+coaching opportunities
+most likely to move
+customer satisfaction (CSAT)
+scores.
+How AI and automation are reshaping the math
+Automation changes unit economics by shifting volume away from human-handled conversations. When teams automate the right interactions, they can reduce the cost of routine contacts while protecting experience quality.
+This shift also changes what remains for human agents. As automation absorbs quick, repetitive work, the remaining live-agent queue skews toward higher-complexity conversations. The average cost per human-handled call can rise even while total cost drops, which makes segmentation more important than ever.
+Automation creates a targeting problem as well. If you automate the wrong contact types, you add cost and complexity without improving containment or customer experience.
+Cresta Automation Discovery
+addresses this by
+analyzing conversations
+to identify which topics are strong automation candidates and which ones require human expertise, with scoring based on complexity and deviation patterns before teams invest in building AI agents.
+Lowering cost per call without sacrificing quality
+The fastest path to lower cost per call usually starts with fewer repeat contacts. When teams improve FCR, they reduce the volume that multiplies operational expense.
+Teams also find savings by removing workflow friction during live conversations. Real-time guidance can help agents follow the behaviors that correlate with resolution and compliance, which reduces variation between top performers and the rest of the floor.
+Reducing after-call work
+(ACW) is another area worth examining. If agents spend less time writing notes and tagging dispositions, they can handle more volume without cutting corners. Cresta supports this with automation that generates conversation summaries and can push them into connected systems, which can reduce ACW for many workflows.
+Propel Holdings
+, a fintech serving customers across voice and chat, cut ACW in half after implementing Cresta, dropping from three minutes per call to 90 seconds. That kind of reduction compounds quickly across a full agent floor.
+Automated QM scoring
+closes one of the most persistent blind spots in contact center operations. Traditional QM reviews only 1–2% of interactions because manual review takes time, and that sampling leaves patterns invisible. Cresta can auto-score 100% of conversations, which makes coaching more specific and defensible because managers can point to patterns across an agent's full body of work rather than a handful of calls a manager happened to review.
+Snap Finance
+moved from random sampling to 100%
+QM automation
+after implementing Cresta and saw a 40% reduction in AHT alongside a 23% improvement in CSAT. That outcome shows cost and quality moving in the same direction rather than trading off against each other.
+Proactive contact prevention can beat handle-time optimization. When
+conversation analysis
+reveals a recurring, avoidable contact driver, teams can often fix the underlying source. The fix might live in a confusing product flow, unclear policy language, or a digital journey that breaks at a key step. Preventing an unnecessary contact costs less than optimizing how you handle it.
+United Airlines
+used conversation intelligence to pinpoint where friction in its app was pushing customers to call, then fixed the flow at the source. The result was meaningful savings from volume that never hit the contact center.
+When a higher cost per call is the right path
+Sometimes, the cost per call
+should
+rise because the business outcome justifies it. If you want agents to handle more complex issues without escalation, you usually need deeper training and stronger decision authority. Training costs rise, handle times often increase as agents perform more thorough diagnoses, and compensation typically needs to adjust if you want to retain higher-skill roles.
+The investment tends to pay off in a few specific situations.
+Regulated interactions that require careful documentation and explicit disclosures
+Retention conversations where the lifetime value of a high-value customer relationship far exceeds the incremental service cost
+Complex technical support where thorough resolution prevents the repeat-contact cascade that drives total cost up
+Moving forward with a complete picture
+Cost per call remains vital, but it works best as one instrument in a full cockpit of metrics. Leaders get more value from it when they segment by intent and channel, then layer in complexity and customer value before drawing conclusions.
+Cresta brings those dimensions together through a unified platform.
+Cresta AI Agent
+handles automation,
+Cresta Agentic Assist
+supports human agents in real time, and
+Cresta CX Intelligence
+shows leaders which intents drive volume, which ones resolve on the first call, and where cost is accumulating. That combination turns cost per call from a blunt instrument into a metric you can act on with precision.
+Visit
+Cresta's resource library
+to explore more contact center efficiency approaches, or
+request a demo
+to see how Cresta CX Intelligence and
+Cresta Automation Discovery
+work in practice.
+Experience Cresta with a live demo
+Schedule an expert-run, 30 minute tour of the platform.
+Learn more
+FAQ
+How does FCR affect cost per call?
+FCR has a direct multiplier effect on total cost. When a customer calls back about the same issue, every follow-up interaction adds to the cost of resolving that one problem. A shorter first call that generates two callbacks can easily cost more in total than a longer call that closes the issue completely. Improving FCR typically reduces overall cost even when individual call handling time rises.
+‍
+What is the difference between cost per call and cost per resolution?
+Cost per call captures the expense of a single interaction. Cost per resolution captures the full cost to solve a customer's issue, including any follow-up contacts across channels. For issues that routinely require multiple touches, cost per resolution gives a more accurate picture of what you are actually spending. Teams that only track cost per call can underinvest in the work that prevents repeat contacts.
+‍
+How does AI automation change cost per call economics?
+Automation shifts routine, repetitive contacts away from human agents, which lowers the cost of handling those interactions. What remains in the live-agent queue skews toward higher complexity, so the average cost per human-handled call can rise even as total cost drops. This makes segmentation more important than ever. Teams need visibility into which interactions automation handles well and which ones still require human judgment.
+‍
+What costs should be included in a cost per call calculation?
+Most complete calculations include agent wages and benefits, training and onboarding costs, management and supervisor time, technology and telecom expenses, and facilities overhead. Supporting staff are often excluded from the calculation. Trainers, analysts, and QM reviewers keep a contact center running, and leaving them out understates the true cost of servicing customers. Whatever you include, the definition needs to stay consistent across periods. Changing it midstream makes trend analysis unreliable.
+‍
+Why does cost per call often rise even when contact center operations are improving?
+Cost per call can move in counterintuitive directions when the operation is actually getting better. If volume drops because fewer customers need to call back, fixed costs stay flat while call count falls, pushing the per-call number up. If agents spend more time on first interactions to fully resolve issues, handle time increases and cost per call rises, even though total cost per customer issue goes down because repeat contacts are eliminated. The metric works best as one input in a broader measurement approach rather than a standalone target, and it only holds up for trend analysis when definitions stay consistent between periods.
+Related guides
+Conversational Analytics
+All Guides
+A guide to conversation intelligence in 2027
+Learn how conversation intelligence works, when it’s critical, and tips for evaluating different solutions.
+Learn more
+AI Agents and CX
+All Guides
+The best contact centre technologies in Australia in 2027
+Compare the best contact centre technologies in Australia for 2027, including cloud platforms and AI layers, and learn how to evaluate each.
+Learn more
+AI Agents and CX
+All Guides
+8 personal AI agent statistics you should know about in 2027
+We surveyed 1,800 consumers and analyzed millions of customer conversations to understand how personal AI agents behave and how consumers plan to use them. See what we learned.
+Learn more
+Products
+Platform Overview
+AI Agent
+Agentic Assist
+Deputy Agent
+CX Intelligence
+Сompany
+About Cresta
+Careers
+Partners
+Help Center
+Trust & Security
+Resources
+Resource Library
+Customer Stories
+Blog
+Guides
+Hey AI, learn about us
+Language
+English
+Español
+100 South Murphy Ave Ste 300 Sunnyvale, California 94086
+100 King Street West 1 First Canadian Place, Suite 6200 Toronto ON M5X 1E8
+Karl-Liebknecht-Str. 29A
+10178 Berlin, Germany
+One Ágora Tower
+C. de Serrano Galvache, 26, Cdad. Lineal, 28033 Madrid
+Eighth Floor, Phosphor,
+The Forge, 133 Park St,
+London SE1 9EA
+55 Collins Street
+Melbourne VIC 3000
+Australia
+Shin-Marunouchi Building 10F
+1-5-1 Marunouchi, Chiyoda-ku
+Tokyo 100-6510
+©
+2026
+Cresta
+Terms of Service
+Privacy Policy
+Applicant Privacy Notice
+Privacy Settings

@@ -1,0 +1,194 @@
+URL: https://livekit.com/blog/agent-improvement-loop-for-voice-agents
+Scaricata: 2026-12-13 19:38 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Your voice agent should improve every day. Now it can. | LiveKit
+Skip to main content
+Placeholder text for banner height reservation on mobile
+Products
+Resources
+Company
+Pricing
+livekit
+/
+agents
+15.6
+K
+agents
+15.6
+K
+livekit
+22.7
+K
+Contact sales
+Start building
+Blog
+/
+Product
+Your voice agent should improve every day. Now it can.
+Metadata
+Date
+12.10.2026
+Author
+MIKE CHIROKAS
+Reading time
+7
+min read
+Tags
+PRODUCT
+Share on X
+Share on LinkedIn
+When a call ends, your voice agent picks up the next one exactly as it was. Improving it is your team's job, and most teams only get to the calls someone complained about.
+That's a problem, because you only get one or two shots with each customer, so every call needs to count. A customer who gets transferred twice, or a student who gives up halfway through a language learning lesson, rarely gives you another try.
+Introducing the agent improvement loop
+#
+Link to this section
+The agent improvement loop is four steps your coding agent runs against your production calls: analyze what's failing, improve your agent's code, simulate the change, and ship it as a pull request for you to approve.
+Analyze
+Improve
+Simulate
+Ship
+With today's launch of
+Agent Evals
+, the
+LiveKit MCP server, and LiveKit CLI 3.0
+, your preferred coding agent can run that loop on your voice agent.
+It can find the conversations that are failing, figure out why they failed, make a change, test the new version of your voice agent with simulated callers, and open a pull request for your review. Using your coding agent's built-in scheduler, you can run it every day or every week. Nothing ships to real customers until you review and approve the pull request.
+Note: one auth session lasts about 30 days, so a person on your team will have to re-authenticate each month to keep the workflow going.
+Why your coding agent should run the agent improvement loop
+#
+Link to this section
+Say your evals show callers being transferred because they want to know where their order is. No prompt change can build a tool that looks up an order. Your coding agent could build it because it has context from your entire codebase, so it knows which APIs and services you already have, how they're called, and where a new tool fits in.
+Some voice AI platforms now ship an assistant in their dashboard that offers to improve your agent for you. But it runs in a harness the platform controls, so it can only change what the platform exposes, like prompts, models, voices, settings, and the tools configured there. It can't write new code against your own APIs or take into account the rest of your codebase.
+We heard the limits of a prompt-only loop from an AI engineer. They work to keep their prompts concise, and a loop that continuously edits the prompt to add more "if this happens, don't do that" statements would quickly bloat their system prompt (driving up costs, slowing down responses, and not actually tackling the core of the problem).
+Built-in assistant
+Your coding agent
+Can change
+Prompts, models, voices, settings, and tools configured in the platform
+Any line of code
+New tools
+Limited to what the platform exposes
+Writes new tools against your APIs and services
+Knows
+Only the platform and context you give it
+Your repo, internal platforms, tools, and how you work
+Changes arrive as
+An edit inside the vendor's platform
+A pull request in your own git history and CI
+This works on LiveKit because your voice agent is your own code, built on an open source Agents framework, and Agent Observability already captures every call for your coding agent to analyze with the CLI or MCP.
+How to run the agent improvement loop with your coding agent
+#
+Link to this section
+Once your coding agent is connected to LiveKit CLI 3.0 and the LiveKit MCP server, the
+improving-livekit-agents
+skill runs the loop for it. The skill is one of the
+Agent Skills
+that
+lk skills install
+adds, and it ties the other skills together: reviewing eval results, writing scenarios, running simulations, and building the fix.
+On each run, your coding agent finds the top failure in your eval results, reproduces it in a simulation, fixes it in your agent's code, proves the fix with simulated callers, and opens a pull request. It also checks whether earlier fixes worked once they're deployed. It never merges or deploys on its own, so a person approves every change.
+Here's a real-world example of the agent improvement loop in action
+#
+Link to this section
+Select a step
+Analyze
+Improve
+Simulate
+Ship
+Your coding agent
+reads your eval results and ranks the failures that matter most.
+Online store example
+20 calls failed "resolves the caller's request without a transfer." All of them were customers asking where their order is.
+Your coding agent
+changes your agent's code to fix the top failure, including building tools it's missing.
+Online store example
+It builds a lookup_order tool using the order management API the store already has.
+Your coding agent
+tests the change against simulated callers, along with the rest of your tests.
+Online store example
+It simulates a customer asking about an order placed last week. Every test passes.
+Your coding agent
+opens a pull request for you to approve, and your evals show whether the change worked.
+Online store example
+The next day, only one order status call is transferred to the support team instead of 20.
+Your coding agent
+reads your eval results and ranks the failures that matter most.
+Online store example
+20 calls failed "resolves the caller's request without a transfer." All of them were customers asking where their order is.
+Let's say you launched a voice agent for an online store. Once a week, you might carve out some time to tackle the complaints that escalated to you. It's worth doing, but it's a manual workflow that often only captures the calls you hear about in complaints, it's hard to keep up with every week, and is hard to measure to see if the changes made a difference in production.
+An alternative approach is to schedule Claude Code or Codex to run the agent improvement loop every morning. It can identify that a large share of calls are still being transferred to your support team, figure out that it's because callers want to know where their order is, find that your order management platform has an API for it, implement the API as a tool for your voice agent, and test it with a variety of simulated callers. When you walk in, the pull request is waiting for you to review.
+And, because evals are constantly measuring your agent, it's easy for you or your coding agent to check back in the next day to see if resolution rates are trending in the right direction.
+Set up the agent improvement loop in four easy steps
+#
+Link to this section
+You can run the same loop on your agent today:
+Turn on Agent Observability with transcript recording in your
+LiveKit Cloud
+project, and keep it on for every call. Evals can only score calls that are recorded.
+Update to the latest LiveKit CLI
+and install the latest skills with
+lk skills install
+.
+Set up evals to begin measuring your agent. You can give your coding agent a prompt like:
+1
+Read my agent's code and look at recent sessions. Write 5–10 evals
+2
+in LiveKit Agent Evals for core behaviors and failures I should be
+3
+measuring.
+Once you have calls that have been evaluated, ask your coding agent to set up the loop:
+1
+Set up a self-improving agent that runs the agent improvement loop
+2
+every week.
+It checks that your repo, evals, and simulations are ready and tells you what's missing, agrees on a schedule and a budget with you, and runs the loop once while you watch. You see a real pull request before anything runs unattended.
+After that, the loop runs on the schedule you agreed on. One sign-in lasts about 30 days, so someone on your team will need to run
+lk cloud auth
+again each month to keep the schedule going.
+Related
+12.10.2026
+Agent Evals: Score every production call
+Read
+12.10.2026
+Introducing LiveKit MCP and CLI 3.0: build, test, deploy, and improve voice agents without leaving your coding agent
+Read
+12.08.2026
+Multi-turn answering machine detection for outbound voice agents
+Read
+The open source framework and cloud platform for voice, video, and physical AI agents.
+Products
+Agent platform
+Media server
+SDKs
+Cloud dashboard
+Security
+Terms of service
+Resources
+Documentation
+Community
+Startup Program
+Coding agent support
+Brand assets
+Video codecs
+Codec bitrates
+WebRTC browser test
+Connection test
+Company
+About
+Blog
+Careers
+Open source
+Keep in touch
+369 Sutter St, San Francisco, CA
+©
+LiveKit. Engineered and designed worldwide.
+All rights reserved.
+Terms of Service
+|
+Cookie Policy
+|
+Cookie Preferences
+|
+Privacy Policy
+|
+Security
