@@ -1,0 +1,18 @@
+rip1 K 60 19 NON regge
+rip1 K 60 18 NON regge
+rip1 K 60 17 NON regge
+rip1 K 60 16 regge
+rip1 K 60 12 regge
+rip1 S 60 28 NON regge
+rip1 S 60 27 NON regge
+rip1 S 60 26 NON regge
+rip1 S 60 25 NON regge
+rip1 S 60 24 regge
+rip1 S 60 20 regge
+rip1 F 60 19 regge
+tratto 1 {'K': 16, 'S': 24} rapporto S/K 1.5
+rip2 K 60 19 NON regge
+rip2 K 60 18 NON regge
+rip2 K 60 17 NON regge
+rip2 K 60 16 regge
+rip2 K 60 12 regge

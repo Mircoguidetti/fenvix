@@ -1,0 +1,118 @@
+soglia 0.69
+N 60 4 NON regge
+K 60 4 regge
+K 60 8 regge
+K 60 12 regge
+K 60 16 regge
+soglia 0.69
+N 60 4 NON regge
+K 60 4 regge
+K 60 8 regge
+K 60 12 regge
+K 60 16 regge
+K 60 20 NON regge
+K 100 20 NON regge
+S 60 4 regge
+S 60 8 regge
+S 60 12 regge
+S 60 16 regge
+S 60 20 regge
+S 60 24 regge
+S 60 28 regge
+S 60 32 NON regge
+F 60 4 regge
+F 60 8 regge
+F 60 12 regge
+F 60 16 regge
+soglia 0.69
+N 60 4 NON regge
+K 60 4 regge
+K 60 8 regge
+K 60 12 regge
+K 60 16 regge
+K 60 20 NON regge
+K 100 20 NON regge
+S 60 4 regge
+S 60 8 regge
+S 60 12 regge
+S 60 16 regge
+S 60 20 regge
+S 60 24 regge
+S 60 28 regge
+S 60 32 NON regge
+F 60 4 regge
+F 60 8 regge
+F 60 12 regge
+F 60 16 regge
+F 60 20 NON regge
+passo 4: {'N': 0, 'K60': 16, 'K100': 16, 'S': 28, 'F': 16}
+soglia 0.69
+N 60 4 NON regge
+K 60 4 regge
+K 60 8 regge
+K 60 12 regge
+K 60 16 regge
+K 60 20 NON regge
+K 100 20 NON regge
+S 60 4 regge
+S 60 8 regge
+S 60 12 regge
+S 60 16 regge
+S 60 20 regge
+S 60 24 regge
+S 60 28 regge
+S 60 32 NON regge
+F 60 4 regge
+F 60 8 regge
+F 60 12 regge
+F 60 16 regge
+F 60 20 NON regge
+passo 4: {'N': 0, 'K60': 16, 'K100': 16, 'S': 28, 'F': 16}
+K 60 17 regge
+K 60 18 regge
+K 60 19 regge
+K 100 17 regge
+K 100 18 regge
+K 100 19 NON regge
+F 60 17 regge
+soglia 0.69
+N 60 4 NON regge
+K 60 4 regge
+K 60 8 regge
+K 60 12 regge
+K 60 16 regge
+K 60 20 NON regge
+K 100 20 NON regge
+S 60 4 regge
+S 60 8 regge
+S 60 12 regge
+S 60 16 regge
+S 60 20 regge
+S 60 24 regge
+S 60 28 regge
+S 60 32 NON regge
+F 60 4 regge
+F 60 8 regge
+F 60 12 regge
+F 60 16 regge
+F 60 20 NON regge
+passo 4: {'N': 0, 'K60': 16, 'K100': 16, 'S': 28, 'F': 16}
+K 60 17 regge
+K 60 18 regge
+K 60 19 regge
+K 100 17 regge
+K 100 18 regge
+K 100 19 NON regge
+F 60 17 regge
+F 60 18 regge
+F 60 19 regge
+S 60 29 NON regge
+rifinito: {'N': 0, 'K60': 19, 'K100': 18, 'S': 28, 'F': 19}
+S vale se regge 25: regge fino a 28 -> VALE (da confermare a 1x e con le ripetizioni)
+F vale se regge 25: regge fino a 19 -> NON VALE
+1x K 19 NON regge
+1x S 25 regge
+ripetizione 1 K 60 19 NON regge
+ripetizione 1 K 60 20 NON regge
+ripetizione 1 S 60 25 NON regge
+ripetizione 1 S 60 28 NON regge

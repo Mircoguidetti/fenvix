@@ -50,3 +50,8 @@ macchina), microVM, NVMe, altre app, app builder, Kubernetes (memoria prenotata)
 - Codice: due revisori esterni indipendenti e gstack `review` (`PIANO.md`, seconda e terza revisione).
 - Piano: gstack `plan-eng-review` retroattivo con voce esterna (`PIANO.md`, quarta revisione).
 - Questi risultati: gstack `review` completa (tutti gli specialisti) e revisore esterno, da fare.
+
+## Stato al 13/12/2026, 20:09 (ora italiana): misure ferme per decisione di Mirco
+- Mirco ha chiesto di fermare tutto finché la direzione non è confermata dalla ricerca. Il giro 2 è fermo: è stato fatto un solo punto (Nlib 4, seme 0). Anche la macchina si era riavviata due volte.
+- I dati grezzi del giro 1 (superato: sessioni corte ripetute e altri errori critici, vedi PIANO.md) sono in `risultati/giro1/`, quelli del giro 2 in `risultati/giro2-parziale/`.
+- Per ripartire: codice al commit 2a9b991 o successivo, `python3 script/esegui2.py CARTELLA` (riusa i punti già fatti della stessa versione).

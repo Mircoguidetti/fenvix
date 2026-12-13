@@ -1,0 +1,1 @@
+S 20 lavori 992 p50 0.0685 p99 0.595 errori 0 fenvixd {'dormi': 279, 'annullati': 14, 'sveglie': 279, 'pageout_s': 16.356738805770874, 'svuota_s': 9.821523666381836, 'rilette': 8807390, 'svuota_interrotti': 3, 'cpu_s': 123.205, 'rss_max_mib': 51.2, 'cpu_processo_s': 131.744}
