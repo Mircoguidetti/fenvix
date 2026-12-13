@@ -133,3 +133,23 @@ Dichiarati, non corretti a metà misura (valgono per S e F, si correggono nella 
 6. Le anteprime previste e mai fatte non contano come errori (sono 1-11 per punto).
 9. Le attese uniscono umano e modello senza tetto complessivo (la più lunga 7367 s compressa a 2456 s); uguale per tutte le condizioni.
 - K con swappiness 100 non è stato misurato sotto 16 sandbox: si assume che regga dove regge 60.
+
+## Quarta revisione: gstack `plan-eng-review` del piano (retroattiva) con voce esterna indipendente, 13/12
+Risponde alla domanda? In buona parte sì: il carico è identico tra le condizioni (stessa sessione per sandbox, orario fisso, stesso costo di chiamata a fenvixd). Il verdetto però poteva essere sbagliato per quattro motivi. Decisioni (deciso da Claude, da rivedere):
+1. **Un solo giro per punto, margini piccoli** (K16 p99 0,60 s, S28 0,66 s, soglia 0,69 s): **accettato.** Due ripetizioni con altri tratti di sessione (`SEME=1,2`) su K al Kmax e al Kmax+1, S e F all'obiettivo ceil(1,3 x Kmax) e al loro massimo.
+2. **Rifinitura di K con le due swappiness:** già corretta dalla terza revisione.
+3. **RAM di fenvixd fuori dal limite** (buffer della rilettura). Difesa: il buffer è temporaneo (un `bytes` liberato subito), non RAM tenuta occupata. Non basta come prova: **accettato** di misurarlo. fenvixd ora riporta il proprio picco di RAM (`rss_max_mib`, solo misura, nessun cambio di comportamento), e il picco si somma alla RAM di S e F nel confronto finale. Nella versione in Go la rilettura va a pezzi da 1 MiB.
+4. **CPU di fenvixd** (0,43 vCPU a S28): è un costo vero e resta dentro la CPU della macchina, quindi è già nel confronto. Si dichiara. Nlib a 16, 20, 24, 28 e 32 separa il limite di CPU da quello di memoria.
+- **"Connection refused" non contati:** respinto, con prova. Vengono dall'attesa di avvio di Vite in `avvia()` (6 con 3 sandbox nel collaudo, con zero lavori falliti). Un lavoro che fallisce dà `ok=False` e conta come errore.
+- Compressione 3x, criterio dell'anteprima quasi vuoto, swap su file virtio, 4 vCPU, una sola app: dichiarati.
+- Verificato: i cgroup figli ereditano la swappiness del padre alla creazione (prova: padre 100, figlio letto 100).
+
+Cosa si potrà dire: "su questo banco, a parità di RAM, i segnali delle attese con swap e svuotamento reggono X sandbox contro Y dello swap del kernel". Cosa no: il guadagno in produzione, cgroup v2, NVMe, altre app.
+
+REALITY: premise-table pass unverified=1 (interruzione di force_empty col segnale: il ramo gira, `svuota_interrotti`>0, ma che il kernel si fermi prima non è provato) PIANO.md
+REALITY: already-done pass nessun lavoro uguale nel registro del ramo (git log -- lab/exp9-densita-vera)
+REALITY: surface-check pass comandi e file del kernel provati al collaudo (freezer.state, force_empty, memsw, swappiness) script/banco.py
+REALITY: binding-decisions pass prodotto e cliente fissi (Mirco); nessuna decisione ribaltata
+REALITY: numbers pass ogni numero dai JSON in /home/user/exp3/ris9 [measured], ricalcolato da analisi.py e analisi2.sh
+REALITY: deferred-asks pass nessuna richiesta collegata lasciata fuori
+REALITY: pr-count pass nessuna PR: lavoro sul ramo claude/agenti

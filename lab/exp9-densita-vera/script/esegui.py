@@ -74,7 +74,19 @@ if kmax >= 4:
                            stdout=open(nome + ".log", "w"), stderr=subprocess.STDOUT)
         r = json.load(open(nome)) if os.path.exists(nome) else {"errore_avvio": "nessun risultato", "oom": ""}
         print("1x", cond, k, "regge" if regge(r, soglia) else "NON regge", flush=True)
-for k in range(8, 41, 8):
+# ripetizioni con altri due tratti di sessione sui punti decisivi (plan-eng-review, voce esterna)
+for seme in ("1", "2"):
+    for cond, sw, k in (("K", swk, kmax), ("K", swk, kmax + 1), ("S", "60", obiettivo), ("S", "60", m["S"]),
+                        ("F", "60", obiettivo), ("F", "60", m["F"])):
+        if k < 4:
+            continue
+        nome = f"{D}/rip{seme}_{cond}{sw if cond == 'K' else ''}_{k:02d}.json"
+        if not os.path.exists(nome):
+            subprocess.run(["timeout", "3600", "python3", f"{QUI}/banco.py", cond, str(k), "3", DURATA, nome, L, sw],
+                           stdout=open(nome + ".log", "w"), stderr=subprocess.STDOUT, env=dict(os.environ, SEME=seme))
+        r = json.load(open(nome)) if os.path.exists(nome) else {"errore_avvio": "nessun risultato", "oom": ""}
+        print("ripetizione", seme, cond, sw, k, "regge" if regge(r, soglia) else "NON regge", flush=True)
+for k in (16, 20, 24, 28, 32):  # Nlib dove si decide: separa la CPU dalla memoria
     punto("Nlib", k)
     print("Nlib", k, "fatto", flush=True)
 print("FINE", flush=True)

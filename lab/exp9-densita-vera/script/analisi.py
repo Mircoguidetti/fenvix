@@ -44,7 +44,7 @@ def leggi(f):
                 fx_cpu=r["fenvixd"].get("cpu_processo_s"), r=r)
 
 
-tutte = [leggi(f) for f in sorted(glob.glob(f"{D}/*.json")) if "_x1" not in f]  # i punti a 1x a parte
+tutte = [leggi(f) for f in sorted(glob.glob(f"{D}/*.json")) if "_x1" not in f and "/rip" not in f]  # i punti a 1x a parte
 righe = [x for x in tutte if "avvio" not in x]
 falliti = [x for x in tutte if "avvio" in x]
 rif = [x for x in righe if x["cond"] == "Nlib" and x["K"] == 4]  # revisione esterna, punto 4

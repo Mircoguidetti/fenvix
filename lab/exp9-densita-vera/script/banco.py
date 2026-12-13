@@ -24,6 +24,7 @@ IMG, PORTA0, SWAPFILE = "exp3app:1", 8100, "/home/user/exp3/swapfile16"
 QUI = os.path.dirname(os.path.abspath(__file__))
 SESSIONI = json.load(open(f"{QUI}/../dati/sessioni.json"))
 CATTURA = "/home/user/fenvix/lab/exp3-contro-scaleops/script/cattura_url.cjs"
+SEME = int(os.environ.get("SEME", "0"))
 ASSESTAMENTO = float(os.environ.get("ASSESTAMENTO", "60"))
 TIMEOUT = 30.0
 os.environ["no_proxy"] = os.environ["NO_PROXY"] = "127.0.0.1,localhost"
@@ -166,7 +167,7 @@ def anteprima(sb):
 def piano(i, t0):
     """Eventi a orario fisso per la sandbox i: (orario, tipo, dati)."""
     seg = SESSIONI[i % len(SESSIONI)]["segmenti"]
-    rng = random.Random(1000 + i)
+    rng = random.Random(1000 + i + 7919 * SEME)  # SEME 0 = griglia; 1, 2 = ripetizioni con un altro tratto di sessione
     j = rng.randrange(len(seg))
     ev, t = [], t0
     fine = t0 + ASSESTAMENTO + DURATA
@@ -279,7 +280,7 @@ def main():
     assert len({len(sb["urls"]) for sb in sbs}) == 1, "liste di file diverse tra le sandbox"
     URLS = sbs[0]["urls"]
     SRC = [u for u in URLS if "/src/" in u and u.endswith((".tsx", ".ts"))]
-    ris = dict(cond=COND, K=K, compressione=COMP, durata=DURATA, L_mib=L_MIB, swappiness=SWAPPINESS, lavori=[],
+    ris = dict(seme=SEME, cond=COND, K=K, compressione=COMP, durata=DURATA, L_mib=L_MIB, swappiness=SWAPPINESS, lavori=[],
                anteprima=[], n_url=len(URLS))
     t0 = time.time() + 2.0
     campioni, stop = [], threading.Event()

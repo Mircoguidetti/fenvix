@@ -229,6 +229,7 @@ class Fenvixd:
                 tot[k] = tot.get(k, 0) + v
         tot["cpu_s"] = round(self.cpu_s, 3)
         a, b = resource.getrusage(resource.RUSAGE_SELF), resource.getrusage(resource.RUSAGE_CHILDREN)
+        tot["rss_max_mib"] = round(a.ru_maxrss / 1024, 1)  # picco di RAM di fenvixd, fuori dal limite (revisione)
         tot["cpu_processo_s"] = round(a.ru_utime + a.ru_stime + b.ru_utime + b.ru_stime, 3)  # figli: svuotamenti
         return tot
 
