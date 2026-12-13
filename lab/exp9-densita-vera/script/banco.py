@@ -223,7 +223,10 @@ def esegui(sb, ev, fx, t0, ris, URLS, SRC):
 
 
 def _esegui(sb, ev, fx, t0, ris, URLS, SRC):
+    fine = t0 + ASSESTAMENTO + DURATA
     for orario, tipo, d in ev:
+        if orario >= fine:  # sveglie di attese iniziate prima della fine: non si misurano, il thread esce (revisione)
+            break
         ora = time.time()
         if orario > ora:
             time.sleep(orario - ora)
@@ -272,8 +275,16 @@ def campiona(m, fx, stop, out, t0):
         out.append([round(time.time() - t0, 2), int(leggi(f"{m}/memory.usage_in_bytes")), st.get("total_rss", 0),
                     st.get("total_cache", 0), st.get("total_swap", 0), int(leggi(f"{m}/memory.failcnt")),
                     v.get("pswpin", 0), v.get("pswpout", 0), v.get("pgmajfault", 0), sum(cpu) - cpu[3] - cpu[4],
-                    sum(cpu), psi("cpu"), psi("memory"), psi("io"), fx.congelate()])
+                    sum(cpu), psi("cpu"), psi("memory"), psi("io"), _congelate(fx)])
         time.sleep(0.5)
+
+
+def _congelate(fx):
+    try:
+        return fx.congelate()
+    except Exception:
+        ECCEZIONI["congelate"] = ECCEZIONI.get("congelate", 0) + 1  # il campionatore non muore in silenzio
+        return -1
 
 
 def main():
@@ -308,7 +319,12 @@ def main():
         for _ in range(2):  # riscaldamento: due giri completi
             lavoro(sb, "bash", 0, None, None)
         fx.dormi(sb["nome"])
-    assert len({len(sb["urls"]) for sb in sbs}) == 1, "liste di file diverse tra le sandbox"
+    if len({len(sb["urls"]) for sb in sbs}) != 1:  # come un avvio fallito: si registra, non uccide la misura
+        json.dump(dict(versione=VERSIONE, seme=SEME, cond=COND, K=K, errore_avvio="liste di file diverse tra le sandbox",
+                       oom=leggi(f"{m}/memory.oom_control")), open(OUT, "w"))
+        srv.kill()
+        sh("docker ps -aq --filter name=fx | xargs -r docker rm -f >/dev/null", check=False)
+        return
     URLS = sbs[0]["urls"]
     SRC = [u for u in URLS if "/src/" in u and u.endswith((".tsx", ".ts"))]
     ECCEZIONI.clear()  # da qui solo le eccezioni della misura, non quelle dell'avvio
@@ -344,12 +360,12 @@ def main():
     ris["oom_figli"] = sum(oom_figlio(sb) for sb in sbs)
     ris["oom_docker"] = sum(sh(f"docker inspect -f '{{{{.State.OOMKilled}}}}' {sb['nome']}", check=False).strip() == "true"
                             for sb in sbs)
+    for sb in sbs:  # prima si sveglia (in F una sandbox può essere ancora congelata), poi si leggono i log
+        fx.sveglia(sb["nome"])
     ris["vite_errori"] = {}
     for sb in sbs:
         log = sh(f"docker exec {sb['nome']} cat /tmp/vite.log", check=False)
         ris["vite_errori"][sb["nome"]] = sum(1 for l in log.split("\n") if "rror" in l)
-    for sb in sbs:
-        fx.sveglia(sb["nome"])
     srv.kill()
     sh("docker ps -aq --filter name=fx | xargs -r docker rm -f >/dev/null", check=False)
     with open(OUT + ".tmp", "w") as h:  # scrittura atomica

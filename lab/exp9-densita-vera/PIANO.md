@@ -161,3 +161,5 @@ REALITY: pr-count pass nessuna PR: lavoro sul ramo claude/agenti
 - F solo a Kmax (non a ceil(1,3×Kmax)): nel giro 1 F non reggeva oltre K, si guarda solo se resta pari.
 - Niente punto a 1x e niente ripetizioni a Kmax+1 in questo giro: le ripetizioni sono i 3 ordini. Da dichiarare nei risultati.
 - Thread del banco morti o ancora vivi a fine prova contano come errori; errori del demone non spariscono più; un punto di un'altra versione del codice ferma tutto.
+- Settima revisione (13/12): i thread del banco aspettavano sveglie dopo la fine della prova e restavano vivi; ora escono alla fine (prima contare i thread vivi come errore avrebbe fatto fallire punti sani). Il campionatore non muore più in silenzio. Il giro 2 è ripartito da zero.
+- Ottava revisione (13/12): nessun critico. Corretti due minori (liste di file diverse = avvio fallito invece di fermare tutto; sveglia prima di leggere i log). Dichiarati: l'anteprima gira nello stesso thread dei lavori (pesa di più su S, quindi prudente); l'avvio sotto pressione costa più a K; con pochi lavori la soglia Nlib è il massimo + 0,5.

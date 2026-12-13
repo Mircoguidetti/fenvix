@@ -3,7 +3,7 @@
 Cosa vendiamo e a chi: liberare la RAM delle sandbox degli agenti AI mentre aspettano, ad aziende che fanno girare
 quelle sandbox sui propri server. Si conta SOLO la RAM prenotata per le sandbox: non CPU, disco, rete, modello.
 
-Uso: python3 valore.py K S [RSS_FENVIXD_MIB]
+Uso: python3 valore.py K S [RSS_FENVIXD_MIB] [CPU_PER_SANDBOX]
   K = sandbox che reggono con lo swap del kernel, S = con fenvixd, nella stessa RAM della prova 6 (L = 1 GiB);
   RSS_FENVIXD_MIB = picco di RAM di fenvixd fuori dal limite (si aggiunge alla RAM della condizione S).
 
@@ -21,9 +21,12 @@ import math, sys
 
 K, S = float(sys.argv[1]), float(sys.argv[2])
 RSS = float(sys.argv[3]) if len(sys.argv) > 3 else 0.0
+CPU_SB = float(sys.argv[4]) if len(sys.argv) > 4 else 0.03  # vCPU per sandbox misurata nella prova 6 (da aggiornare col giro 2)
 L = 1024.0
 ORE = 8760
+assert 0 < K < S, "serve S > K > 0: senza vantaggio di fenvixd non c'è risparmio da contare"
 quota = 1 - ((L + RSS) / S) / (L / K)
+assert 0 < quota < 1, f"quota fuori da (0, 1): {quota}"
 print(f"Risparmio di RAM rispetto allo swap del kernel: {quota:.1%} (K={K:.0f}, S={S:.0f}, fenvixd {RSS:.0f} MiB)")
 
 # ---- prezzo della RAM, due coppie di server indipendenti ----
@@ -44,7 +47,7 @@ for gib in (2.0, 0.5):
     # server = min(RAM / prenotazione, limite di CPU). Il limite di CPU usa la CPU misurata nella prova 6 per sandbox
     # (0,03 vCPU) con margine 2x. Il risparmio è la parte RAM del prezzo dei server in meno (prudente: la CPU dei
     # server tolti non si conta come risparmio).
-    cpu_per_sb = 0.03 * 2
+    cpu_per_sb = CPU_SB * 2
     def server(pren):
         per = min(math.floor(64 / pren), math.floor(8 / cpu_per_sb))
         return math.ceil(sb / per), per
