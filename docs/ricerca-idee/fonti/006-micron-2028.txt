@@ -1,0 +1,322 @@
+URL: https://www.computerworld.com/article/4229635/memory-squeeze-set-to-tighten-through-2028-micron-says-3.html
+Scaricata: 2026-12-13 19:05 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Memory squeeze set to tighten through 2028, Micron says – Computerworld
+Topics
+Latest
+Newsletters
+Resources
+Buyer’s Guides
+Events
+Editions
+Search
+Menu
+Topics
+Close
+Analytics
+Android
+Apple
+Artificial Intelligence
+Augmented Reality
+Careers
+Cloud Computing
+Collaboration Software
+Commercial Content
+Computers and Peripherals
+Data Center
+Emerging Technology
+Enterprise Applications
+Enterprise Buyer’s Guides
+Generative AI
+Hybrid and Remote Work
+Industry
+IT Leadership
+IT Management
+IT Operations
+Mobile
+Networking
+Office Suites
+Open Source
+Operating Systems
+Productivity Software
+Security
+Vendors and Providers
+Windows
+Back
+Close
+Search
+US
+-
+EN
+Topics
+News
+Features
+Opinion
+How-To
+Videos
+Blogs
+Buyer’s Guides
+BrandPosts
+Podcasts
+Events
+Newsletters
+Resources
+Topics
+Topics
+Analytics
+Android
+Apple
+Artificial Intelligence
+Augmented Reality
+Careers
+Cloud Computing
+Collaboration Software
+Commercial Content
+Computers and Peripherals
+Data Center
+Emerging Technology
+Enterprise Applications
+Enterprise Buyer’s Guides
+Generative AI
+Hybrid and Remote Work
+Industry
+IT Leadership
+IT Management
+IT Operations
+Mobile
+Networking
+Office Suites
+Open Source
+Operating Systems
+Productivity Software
+Security
+Vendors and Providers
+Windows
+Americas
+United States
+Asia
+India
+Korea (대한민국)
+Europe
+Germany (Deutschland)
+Netherlands
+Poland (Polska)
+Spain (España)
+Sweden (Sverige)
+United Kingdom
+Oceania
+Australia
+New Zealand
+Home
+Computers and Peripherals
+Computers
+Laptops
+by
+Gyana Swain
+Memory squeeze set to tighten through 2028, Micron says
+news
+Oct 1, 2026
+5 mins
+Micron says most of next year’s supply is already committed, and market trackers see prices rising into 2027.
+Credit: 															Micron Technology
+The global memory shortage that has driven up the cost of servers, storage and PCs through 2026 will get worse in 2027 and 2028, according to memory maker Micron Technology.
+“We expect memory and storage supply-demand conditions to be much tighter in calendar 2027 and 2028 than they were in 2026,” CEO Sanjay Mehrotra said in
+prepared remarks
+for the company’s fiscal fourth-quarter earnings call.
+Even with new cleanroom space planned across the industry, “We do not have line of sight to when supply and demand will return to balance,” he said.
+Earlier industry forecasts
+had expected the two to return to balance in 2028.
+Mehrotra added that new plants would not bring quick relief. “Production from new DRAM and NAND fabrication facilities takes time to ramp and gradually becomes more meaningful starting a few quarters after initial output,” he said.
+Neil Shah, vice president of research at Counterpoint Research, said the outlook means CIOs “will have to be prudent about which equipment to upgrade and which to stretch to maintain cost efficiencies.”
+Higher prices, less memory
+On the same call, CFO Mark Murphy said Micron’s “inventory levels and supply remain extremely tight.” Its DRAM prices rose by a percentage in the high teens in the fiscal fourth quarter, while NAND prices climbed about 30%, he said.
+Taiwan-based market research firm TrendForce expects prices across the industry to keep rising. In a
+Sept. 30 report
+, it forecast that conventional DRAM contract prices will increase another 10% to 15% in the fourth quarter from the third. It expects NAND flash prices to climb 15% to 20%. The firm said increases are slowing but the market remains undersupplied.
+IDC expects PC buyers to pay more as well. The research firm
+forecast in June
+that average PC selling prices will rise 17% in 2026.
+TrendForce has also tracked a shift toward less memory per server. Cloud providers and OEMs have moved some servers from 96GB and 128GB memory modules to 32GB and 64GB modules since the first half of 2026, the firm said in a
+July report
+. Analysts had warned in January of
+higher prices and lower memory specifications
+for enterprise PCs.
+Supply committed years ahead
+Micron has already committed more than 75% of its 2027 output, and most of its customer discussions now concern 2028, Mehrotra told analysts on the call.
+Much of that supply is locked into multiyear, take-or-pay contracts that Micron calls strategic customer agreements (SCAs). “Any new discussions on SCAs where pricing is involved are negotiated with higher pricing based on prevailing market conditions and outlook,” Mehrotra said.
+Some cloud providers have signed similar long-term agreements with memory makers, TrendForce said in its July report. That has left buyers without such deals as the main source of server DRAM price increases, it said.
+Shah said enterprises should lock in pricing too. “Companies should secure multiyear pricing for the computing capacity they know they will need,” he said. Moving workloads to the cloud will not avoid rising hardware and energy costs “because providers will pass them on,” he added.
+Which refreshes to delay
+When it comes to replacing existing equipment, Shah said, the right call depends on the workload. “For general back-office PCs and routine file servers, stretching lifecycles from three years to five is harmless,” he said. “But for core infrastructure and engineering seats, delaying refreshes can backfire.” Aging equipment can drag on productivity, lose software support and fail more often, he added.
+Shah also cautioned against turning to older memory to save money. Memory makers have been converting production lines to high-bandwidth memory and DDR5, so DDR4 is no longer cheap or plentiful, he said. “If you buy legacy platforms today to shave 10% off upfront server costs, you’re buying into systems which won’t have serviceable parts two years from now.”
+He recommended starting with the hardware already in place. “Enterprises often waste 30% to 50% of memory by provisioning for peaks that rarely occur,” he said. Right-sizing virtual machines, quantizing AI models and batching workloads more efficiently can cut memory use significantly, according to Shah.
+Before buying more hardware, he said, “CIOs should think about optimizing on the silicon already in place.”
+What hardware vendors say
+Hardware vendors had no helpful advice to offer budget-constrained buyers.
+Lenovo did not answer questions directly but pointed to remarks executives made on its
+Aug. 13 earnings call
+.
+Chairman and CEO Yuanqing Yang said then that he expects memory demand to keep rising and supply to remain constrained at least through the end of 2027. He said Lenovo can respond quickly to rising component costs: “When the material costs rise, we can adjust the pricing at the front end in a timely manner.”
+Luca Rossi, president of Lenovo’s Intelligent Devices Group, said he expects the PC market to shrink about 15% in units in the six months to March, with business demand holding up better than consumer demand.
+On the server side, Ashley Gorakhpurwalla, president of Lenovo’s Infrastructure Solutions Group, said a “strong server refresh cycle is underway.”
+Dell, HPE, HP, Cisco and Supermicro did not respond to requests for comment by publication time.
+This article first appeared on
+CIO
+.
+Laptops
+Computers
+Computers and Peripherals
+Desktop PCs
+Budgeting
+IT Management
+System Memory (RAM)
+Computer Components
+by
+Gyana Swain
+Gyana Swain is a seasoned technology journalist with over 20 years' experience covering the telecom and IT space. He is a consulting editor with VARINDIA and earlier in his career, he held editorial p...
+Read full bio
+More from this author
+news
+Anthropic pauses frontier model releases, seeks AI regulation
+Dec 1, 2026
+5 mins
+news
+OpenAI’s GPT‑6.2 correction means you get less AI for the same fee
+Nov 27, 2026
+5 mins
+news
+California sues OpenAI, alleges 80-plus agent escapes hidden from public
+Nov 17, 2026
+5 mins
+news
+Alibaba touts 62% lower task costs with Qwen4-Max, adds cyber safeguards
+Nov 16, 2026
+5 mins
+news
+Microsoft struggles to get M365 services back online after widespread outage
+Nov 13, 2026
+6 mins
+news
+Anthropic and OpenAI diverge on who should pull the plug on risky AI
+Oct 29, 2026
+5 mins
+news
+Microsoft offers exits to thousands of employees, including staff on AI and Copilot teams
+Oct 27, 2026
+5 mins
+news
+eMudhra quits global TLS certificate market after compromise of CA signing keys
+Oct 23, 2026
+5 mins
+Show me more
+Popular
+Articles
+Podcasts
+Videos
+news
+Microsoft gives Copilot Studio customers until December 23 to preserve real-time AI agent protections
+By Taryn Plumb
+Dec 11, 2026
+6 mins
+Artificial Intelligence
+Microsoft
+Risk Management
+news analysis
+Google unveils Gemini ‘mini’ agents for personal and team tasks
+By Matthew Finnegan
+Dec 11, 2026
+4 mins
+Artificial Intelligence
+Collaboration Software
+Productivity Software
+tip
+This retro Android launcher brings old-school simplicity to everyday focus
+By JR Raphael
+Dec 11, 2026
+7 mins
+Android
+Mobile
+Mobile Apps
+podcast
+Sam Altman's RAM Backlash and Big Tech's Ownership Problem
+Nov 5, 2026
+28 mins
+Artificial Intelligence
+Generative AI
+podcast
+NVIDIA's AI Gamble, Tesla's Flying Roadster and Flock's Privacy Problems
+Oct 23, 2026
+28 mins
+Automotive Industry
+Generative AI
+Physical Security
+podcast
+Can your tech stack actually handle AI?
+Aug 11, 2026
+30 mins
+Artificial Intelligence
+Enterprise Architecture
+Generative AI
+video
+When technology serves corporate profits instead of customers
+Dec 10, 2026
+40 mins
+Banking
+Data Privacy
+Marketing and Advertising Industry
+video
+How Nvidia’s AI dominance and GTA 6's success expose the risks of technology’s biggest bets
+Dec 3, 2026
+39 mins
+Artificial Intelligence
+Gaming PCs
+Nvidia
+video
+Why recent major outages are exposing our dependence on technology
+Nov 18, 2026
+27 mins
+Banking
+Microsoft 365
+Microsoft Outlook
+About
+About Us
+Advertise
+Contact Us
+Editorial Ethics Policy
+Foundry Careers
+Reprints
+Newsletters
+Add Computerworld as a Preferred Source in Google Search
+Policies
+Terms of Service
+Privacy Policy
+Cookie Policy
+Copyright Notice
+Member Preferences
+About AdChoices
+Your California Privacy Rights
+Privacy Settings
+Licensing & Eprints
+More
+News
+Features
+Opinion
+How-To
+Blogs
+BrandPosts
+Events
+Podcasts
+Videos
+Buyer’s Guides
+Our Network
+CIO
+CSO
+InfoWorld
+Network World
+Facebook
+X
+YouTube
+Google News
+LinkedIn
+© 2026  FoundryCo, Inc. All Rights Reserved.

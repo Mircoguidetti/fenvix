@@ -1,0 +1,317 @@
+URL: https://www.datacenterknowledge.com/energy-power-supply/power-shortages-will-restrict-40-of-ai-data-centers-by-2027-gartner
+Scaricata: 2026-12-13 19:05 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Power Shortages Will Restrict 40% of AI Data Centers By 2027 – Gartner
+Informa TechTarget
+|
+AI Business
+TechTarget Infrastructure
+InformationWeek
+Light Reading
+Explore our brands
+An Informa TechTarget Publication
+Data Center Knowledge Resource Library
+Data Center World
+Online Events
+Advertise
+Newsletter Sign-Up
+Newsletter Sign-Up
+Infrastructure
+Related Topics
+Hardware
+Networking
+Cooling
+Data Storage
+Recent in
+Infrastructure
+See All Infrastructure
+Energy & Power Supply
+The 800 VDC Shift Runs Through Every Connection Point
+The 800 VDC Shift Runs Through Every Connection Point
+by
+Will Stewart
+,
+Industry Perspectives
+Dec 11, 2026
+6 Min Read
+Cooling
+Data Center Expansion Outpaces Monitoring, Survey Finds
+Data Center Expansion Outpaces Monitoring, Survey Finds
+by
+Nathan Eddy
+Dec 11, 2026
+3 Min Read
+Build & Design
+Related Topics
+Construction
+Site Selection
+Energy & Power Supply
+Modular Data Centers
+Recent in
+Build & Design
+See All Build & Design
+Energy & Power Supply
+The 800 VDC Shift Runs Through Every Connection Point
+The 800 VDC Shift Runs Through Every Connection Point
+by
+Will Stewart
+,
+Industry Perspectives
+Dec 11, 2026
+6 Min Read
+Data Center Construction
+IDCA Chief Calls for Military-Protected Data Center Hubs
+IDCA Chief Calls for Military-Protected Data Center Hubs
+by
+Andrew Donoghue
+Dec 10, 2026
+4 Min Read
+Ops & Mgmt
+Related Topics
+Data Center Software
+Hyperscalers
+Cloud
+Colocation
+Management
+Observability
+Supply Chain
+Uptime
+Career Development
+DEI
+Training & Certs
+Recent in
+Ops & Mgmt
+See All Ops & Mgmt
+Energy & Power Supply
+The 800 VDC Shift Runs Through Every Connection Point
+The 800 VDC Shift Runs Through Every Connection Point
+by
+Will Stewart
+,
+Industry Perspectives
+Dec 11, 2026
+6 Min Read
+Cooling
+Data Center Expansion Outpaces Monitoring, Survey Finds
+Data Center Expansion Outpaces Monitoring, Survey Finds
+by
+Nathan Eddy
+Dec 11, 2026
+3 Min Read
+Business
+Related Topics
+Regulations
+Compliance
+Investing
+Deals
+Recent in
+Business
+See All Business
+Data Center Construction
+IDCA Chief Calls for Military-Protected Data Center Hubs
+IDCA Chief Calls for Military-Protected Data Center Hubs
+by
+Andrew Donoghue
+Dec 10, 2026
+4 Min Read
+Data Center Site Selection
+Latin America’s Data Center Growth Hits Power Limits
+Latin America’s Data Center Growth Hits Power Limits
+by
+Nathan Eddy
+Dec 10, 2026
+5 Min Read
+Security
+Related Topics
+Physical Security
+Cybersecurity
+Outages
+Data Breaches
+Recent in
+Security
+See all Security & Risk Mgmt
+Cybersecurity
+Freezer Hacks Should Be a Wake-Up Call for Data Centers
+Freezer Hacks Should Be a Wake-Up Call for Data Centers
+by
+Andrew Donoghue
+Nov 30, 2026
+5 Min Read
+Uptime
+Emerging Alternatives to UPS in Data Centers
+Emerging Alternatives to UPS in Data Centers
+by
+Christopher Tozzi
+Nov 24, 2026
+5 Min Read
+Next-Gen
+Related Topics
+Supercomputers
+AI
+Edge
+IoT
+Automation
+Recent in
+Next-Gen
+See All Next-Gen
+Energy & Power Supply
+The 800 VDC Shift Runs Through Every Connection Point
+The 800 VDC Shift Runs Through Every Connection Point
+by
+Will Stewart
+,
+Industry Perspectives
+Dec 11, 2026
+6 Min Read
+Cooling
+Data Center Expansion Outpaces Monitoring, Survey Finds
+Data Center Expansion Outpaces Monitoring, Survey Finds
+by
+Nathan Eddy
+Dec 11, 2026
+3 Min Read
+Sustainability
+Related Topics
+Green Materials
+Recent in
+Sustainability
+See All Sustainability
+Energy & Power Supply
+Hot Bricks Could Unlock Clean Data Center Power
+Hot Bricks Could Unlock Clean Data Center Power
+by
+Nathan Eddy
+Dec 9, 2026
+3 Min Read
+AI Data Centers
+Stop Shredding: IT Asset Shortages Make Recovery the Smarter Default
+Stop Shredding: IT Asset Shortages Make Recovery the Smarter Default
+by
+Tzvika Shahaf
+,
+Industry Perspectives
+Dec 8, 2026
+5 Min Read
+More
+Related Topics
+Newsletters
+How To
+Industry Perspectives
+Reports/Research
+Online Events
+Live Events
+AFCOM Leaders Lab
+Podcasts
+White Papers
+FastChats
+Advertise With Us
+About Us
+Meet Our Writers
+Resource Library
+Energy & Power Supply
+AI Data Centers
+Industry Trends
+Power Shortages Will Restrict 40% of AI Data Centers By 2027 – Gartner
+A rapid growth in energy consumption for geneative AI could soon exceed power utilities’ capacity, analysts claim.
+Gartner Blog Network
+November 12, 2024
+3 Min Read
+Image: Alamy
+AI and generative AI (GenAI) are driving
+rapid increases in electricity consumption
+, with data center forecasts over the next two years reaching as high as 160% growth, according to Gartner.
+As a result, Gartner predicts 40% of existing
+AI data centers
+will be operationally constrained by power availability by 2027.
+“The explosive growth of new hyperscale data centers to implement GenAI is creating an insatiable demand for power that will exceed the ability of utility providers to expand their capacity fast enough,” said Bob Johnson, VP Analyst at Gartner.
+“In turn, this threatens to disrupt energy availability and lead to shortages, which will limit the growth of new data centers for GenAI and other uses from 2026.”
+Gartner estimates the power required for data centers to run incremental
+AI
+-optimized servers will reach 500 terawatt-hours (TWh) per year in 2027, which is 2.6 times the level in 2023.
+Related:
+DOE Report Exposes Critical Impact of AI on Data Center Power Consumption
+Estimated Incremental Power Consumption of AI Data Centers, 2022-2027 (Image: Gartner)
+“New larger data centers are being planned to handle the huge amounts of data needed to train and implement the rapidly expanding large language models (LLMs) that underpin GenAI applications,” said Johnson.
+“However, short-term power shortages are likely to continue for years as new power transmission, distribution and generation capacity could take years to come online and won’t alleviate current problems.”
+In the near future, the number of new data centers and the growth of GenAI will be governed by the availability of power to run them. Gartner recommends organizations determine the risks potential power shortages will have on all products and services.
+Electricity Prices Will Increase
+The inevitable result of impending power shortages is an increase in the price of power, which will also increase the costs of operating LLMs, according to Gartner.
+“Significant power users are working with major producers to secure long-term guaranteed sources of power independent of other grid demands,” said Johnson. “In the meantime, the cost of power to operate data centers will increase significantly as operators use economic leverage to secure needed power. These costs will be passed on to AI/GenAI product and service providers as well.”
+Gartner recommends organizations evaluate future plans anticipating higher power costs and negotiate long-term contracts for data center services at reasonable rates for power. Organizations should also factor significant cost increases when developing plans for new products and services, while also looking for alternative approaches that require less power.
+Related:
+How Utilities, Hyperscalers Are Working to Tackle ‘Extreme’ Data Center Power Demands
+Sustainability Goals Will Suffer
+Zero-carbon sustainability goals will also be negatively affected by short-term solutions to provide more power, as surging demand is forcing suppliers to increase production by any means possible. In some cases, this means keeping fossil fuel plants that had been scheduled for retirement in operation beyond their scheduled shutdown.
+“The reality is that increased data center use will lead to increased
+CO2 emissions
+to generate the needed power in the short-term,” said Johnson. “This, in turn, will make it more difficult for data center operators and their customers to meet aggressive sustainability goals relating to CO2 emissions.”
+Data centers require 24/7 power availability, which renewable power such as wind or solar cannot provide without some form of alternative supply during periods when not generating power, according to Gartner.
+Reliable 24/7 power can only be generated by either hydroelectric, fossil fuel or nuclear power plants. In the long term, new technologies for improved battery storage (e.g. sodium ion batteries) or clean power (e.g. small nuclear reactors) will become available and help achieve sustainability goals.
+Gartner recommends organizations re-evaluate sustainability goals relating to CO2 emissions in light of future data center requirements and power sources for the next few years. When developing GenAI applications, they should focus on using a minimum amount of computing power and look at the viability of other options such as edge computing and smaller language models.
+Related:
+Hydrogen-Powered Data Centers: A Sustainable Solution?
+This article first appeared in the Gartner blog
+Read more about:
+North America
+About the Author
+Gartner Blog Network
+The
+Gartner Blog Network
+has expert views on today’s technology and business topics and trends.
+See more from
+Gartner Blog Network
+Want more Data Center Knowledge stories in your Google search results?
+Add Us Now
+Subscribe to the Data Center Knowledge Newsletter
+Get analysis and expert insight on the latest in data center business and technology delivered to your inbox daily.
+Newsletter Sign-Up
+Editor's Choice
+See all
+Energy & Power Supply
+PJM Strategy Targets Data Center Growth, but Policy Gaps Remain
+PJM Strategy Targets Data Center Growth, but Policy Gaps Remain
+Aug 21, 2026
+Want more Data Center Knowledge stories in your Google search results?
+Subscribe to the Data Center Knowledge Newsletter
+Get analysis and expert insight on the latest in data center business and technology delivered to your inbox daily.
+Newsletter Sign-Up
+Data Center World 2027
+Digital infrastructure is being rebuilt faster than ever. AI-driven demand, power constraints, and today's decisions will define the next decade. Navigating this shift takes more than information — it takes a trusted guide.
+Learn More
+Industry Voices
+Energy & Power Supply
+The 800 VDC Shift Runs Through Every Connection Point
+The 800 VDC Shift Runs Through Every Connection Point
+Dec 11, 2026
+Cooling
+Data Center Expansion Outpaces Monitoring, Survey Finds
+Data Center Expansion Outpaces Monitoring, Survey Finds
+Dec 11, 2026
+Data Center World POWER
+Join the entire data center ecosystem September 21 – 23, 2026, at the Gaylord Texan Resort & Convention Center in Dallas, TX.
+Learn More
+Discover More
+InformationWeek
+Data Center World
+AFCOM
+Working With Us
+About Us
+Meet Our Writers
+Reprints
+Advertise
+Contact Us
+Join Us
+Newsletter Sign-Up
+Follow Us
+Copyright © 2026 TechTarget, Inc. d/b/a Informa TechTarget. This website is owned and operated by Informa TechTarget, part of a global network that informs, influences and connects the world’s technology buyers and sellers. All copyright resides with them. Informa PLC’s registered office is 5 Howick Place, London SW1P 1WG. Registered in England and Wales. TechTarget, Inc.’s registered office is 275 Grove St. Newton, MA 02466.
+Home
+|
+CCPA: Do not sell my personal info
+|
+Cookies
+|
+Privacy
+|
+Terms
+Your Privacy Choices

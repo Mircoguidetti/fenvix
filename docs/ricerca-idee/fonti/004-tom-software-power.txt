@@ -1,0 +1,599 @@
+URL: https://www.tomshardware.com/tech-industry/data-centers/software-could-be-the-easiest-fix-for-hyperscalers-ai-power-squeeze-researchers-say-data-center-demand-is-expected-to-rival-japans-electricity-usage-by-2030
+Scaricata: 2026-12-13 19:05 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Software could be the easiest fix for hyperscalers' AI power squeeze, researchers say — data center demand is expected to rival Japan's electricity usage by 2030 | Tom's Hardware
+Skip to main content
+Welcome
+to
+Tom's Hardware club
+!
+Hi
+,
+Your membership journey starts here.
+Keep exploring and earning more as a member.
+MY ACCOUNT
+Earn your first
+badge
+Read 1 article to unlock your first badge.
+Keep earning badges
+Explore ways to get more involved as a member.
+Latest on CPUs
+News, reviews, and technical insights.
+Explore
+GPU Insights
+Reviews, benchmarks, and updates on current GPUs.
+Explore
+See what you’ve unlocked.
+Explore your membership
+benefits.
+Explore
+Unlock Premium
+Limited-time Premium offer
+Cancel anytime
+Explore premium
+Sign Out
+Premium Member
+Hi
+,
+Keep exploring with your premium access.
+GO TO PREMIUM HUB
+Premium Tools
+Bench Database
+Exclusive Features
+Roadmaps
+Deep Analysis
+My Account
+Sign Out
+Tom's Hardware
+US Edition
+UK
+US
+Australia
+Canada
+RSS
+Sign in
+View Profile
+Sign out
+Search
+Search Tom's Hardware
+Best Picks
+CPU Buying Advice
+CPU Best Picks
+CPU Reviews
+GPU Buying Advice
+GPU Best Picks
+GPU Reviews
+Laptop Buying Advice
+Laptop Best Picks
+Laptop Reviews
+More Buying Advice
+Keyboard Best Picks
+Gaming Monitor Best Picks
+Gaming Headset Best Picks
+3D Printer Best Picks
+Webcam Best Picks
+Mice Best Picks
+How We Test
+CPUs
+CPU Brands
+Nvidia RTX Spark
+AMD Ryzen
+Intel Core Ultra
+Qualcomm Snapdragon X
+Apple Silicon (M-Series)
+Platforms
+X86
+RISC-V
+ARM
+Zen 5
+AM5
+Oryon
+Chipmaking
+DUV
+EUV
+Rare Earth Metals
+Photonics
+GPUs
+GPU Brands
+Nvidia Blackwell
+Nvidia GeForce
+AMD Radeon
+Intel Arc
+Memory Tech
+GDDR7
+GDDR8
+HBM
+AI Architecture
+Nvidia Vera Rubin
+Meta MTIA
+Google TPU
+AMD Instinct
+Microsoft Maia
+Drivers
+PC Components
+Memory
+RAM
+DRAM
+DDR5
+Storage
+HDDs
+SSDs
+Cooling
+Air Cooling
+Liquid Cooling
+Thermal Paste
+Networking
+Routers
+Motherboards
+Overclocking
+PC Cases
+PC Building
+Power Supplies
+News
+Tech Industry News
+CPU News
+GPU News
+Chips Act
+Semiconductors
+Cybersecurity
+Supercomputers
+Quantum Computing
+Company News
+AMD
+Intel
+Nvidia
+Microsoft
+TSMC
+IBM
+ASML
+Newsletters
+Laptops
+Gaming Laptops
+Ultrabooks
+Processors
+Intel Lunar Lake
+Intel Panther Lake
+AMD Strix Point
+AMD Gorgon Point
+Qualcomm Snapdragon X
+Qualcomm Snapdragon X2
+Laptop Brands
+Apple
+Asus
+HP
+Lenovo
+Microsoft
+MSI
+Razer
+Desktops
+PC Building
+PC Cases
+Gaming PCs
+Monitors
+Gaming Monitors
+Peripherals
+Keyboards
+Mice
+3D Printers
+Headphones
+Desktop Brands
+Acer
+Alienware
+Corsair
+CyberPowerPC
+Gigabyte
+MSI
+Software & AI
+Artificial Intelligence
+Machine Learning
+R&D
+Intel Gaudi
+Cerebras
+xAI
+LLMs
+OpenAI
+Anthropic
+DeepSeek
+Gemini
+Grok
+Operating Systems
+Windows
+MacOS
+iOS
+ChromeOS
+Linux
+Software
+Programming
+Applications
+Microsoft Office
+Web Browsers
+Coupons
+Laptop and PC Coupons
+Dell Coupon Codes
+Asus Coupon Codes
+Logitech Promo Codes
+Samsung Promo codes
+Hardware Coupons
+Newegg Promo Codes
+Corsair Discount Codes
+Razer Promo Codes
+Anycubic Discount codes
+Software Coupons
+Bitdefender Coupons
+Simplisafe Coupons
+MacPaw Coupons
+Squarespace Coupon Codes
+Gaming Coupons
+Kinguin Discount Codes
+Loaded Discount Codes
+Logitech G Promo Codes
+SteelSeries Coupons
+More
+Premium
+Forums
+Home
+Best Picks
+View Best Picks
+CPU Buying Advice
+CPU Best Picks
+CPU Reviews
+GPU Buying Advice
+GPU Best Picks
+GPU Reviews
+Laptop Buying Advice
+Laptop Best Picks
+Laptop Reviews
+More Buying Advice
+Keyboard Best Picks
+Gaming Monitor Best Picks
+Gaming Headset Best Picks
+3D Printer Best Picks
+Webcam Best Picks
+Mice Best Picks
+How We Test
+CPUs
+View CPUs
+CPU Brands
+Nvidia RTX Spark
+AMD Ryzen
+Intel Core Ultra
+Qualcomm Snapdragon X
+Apple Silicon (M-Series)
+Platforms
+X86
+RISC-V
+ARM
+Zen 5
+AM5
+Oryon
+Chipmaking
+View Chipmaking
+DUV
+EUV
+Rare Earth Metals
+Photonics
+GPUs
+View GPUs
+GPU Brands
+Nvidia Blackwell
+Nvidia GeForce
+AMD Radeon
+Intel Arc
+Memory Tech
+GDDR7
+GDDR8
+HBM
+AI Architecture
+Nvidia Vera Rubin
+Meta MTIA
+Google TPU
+AMD Instinct
+Microsoft Maia
+Drivers
+PC Components
+View PC Components
+Memory
+RAM
+DRAM
+DDR5
+Storage
+View Storage
+HDDs
+SSDs
+Cooling
+View Cooling
+Air Cooling
+Liquid Cooling
+Thermal Paste
+Networking
+View Networking
+Routers
+Motherboards
+Overclocking
+PC Cases
+PC Building
+Power Supplies
+News
+View News
+Tech Industry News
+View Tech Industry News
+CPU News
+GPU News
+Chips Act
+Semiconductors
+Cybersecurity
+Supercomputers
+Quantum Computing
+Company News
+AMD
+Intel
+Nvidia
+Microsoft
+TSMC
+IBM
+ASML
+Newsletters
+Laptops
+View Laptops
+Gaming Laptops
+Ultrabooks
+Processors
+Intel Lunar Lake
+Intel Panther Lake
+AMD Strix Point
+AMD Gorgon Point
+Qualcomm Snapdragon X
+Qualcomm Snapdragon X2
+Laptop Brands
+Apple
+Asus
+HP
+Lenovo
+Microsoft
+MSI
+Razer
+Desktops
+View Desktops
+PC Building
+View PC Building
+PC Cases
+Gaming PCs
+Monitors
+View Monitors
+Gaming Monitors
+Peripherals
+View Peripherals
+Keyboards
+Mice
+3D Printers
+Headphones
+Desktop Brands
+Acer
+Alienware
+Corsair
+CyberPowerPC
+Gigabyte
+MSI
+Software & AI
+View Software & AI
+Artificial Intelligence
+View Artificial Intelligence
+Machine Learning
+R&D
+Intel Gaudi
+Cerebras
+xAI
+LLMs
+View LLMs
+OpenAI
+Anthropic
+DeepSeek
+Gemini
+Grok
+Operating Systems
+View Operating Systems
+Windows
+MacOS
+iOS
+ChromeOS
+Linux
+Software
+View Software
+Programming
+Applications
+Microsoft Office
+Web Browsers
+Coupons
+View Coupons
+Laptop and PC Coupons
+View Laptop and PC Coupons
+Dell Coupon Codes
+Asus Coupon Codes
+Logitech Promo Codes
+Samsung Promo codes
+Hardware Coupons
+View Hardware Coupons
+Newegg Promo Codes
+Corsair Discount Codes
+Razer Promo Codes
+Anycubic Discount codes
+Software Coupons
+View Software Coupons
+Bitdefender Coupons
+Simplisafe Coupons
+MacPaw Coupons
+Squarespace Coupon Codes
+Gaming Coupons
+View Gaming Coupons
+Kinguin Discount Codes
+Loaded Discount Codes
+Logitech G Promo Codes
+SteelSeries Coupons
+Premium
+Forums
+Stay On the Cutting Edge: Get the Tom's Hardware Newsletter
+Get Tom's Hardware's best news and in-depth reviews, straight to your inbox.
+Become a Member in Seconds
+Unlock instant access to exclusive member features.
+Contact me with news and offers from other Future brands
+Receive email from us on behalf of our trusted partners or sponsors
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+You are now subscribed
+Your newsletter sign-up was successful
+Join the club
+Get full access to premium articles, exclusive features and a growing list of member rewards.
+Explore
+An account already exists for this email address, please log in.
+Trending
+Bench 📈
+Co-Packaged Optics (CPO) foundry roadmaps
+Benchmarking AMD's BC-250
+Roadmaps
+📃RSS📃
+Tech Industry
+Data Centers
+Software could be the easiest fix for hyperscalers' AI power squeeze, researchers say — data center demand is expected to rival Japan's electricity usage by 2030
+MEMBER EXCLUSIVE
+Features
+By
+Chris Stokel-Walker
+Published
+8 October 2026
+Squeezing every ounce of performance per-watt
+When you purchase through links on our site, we may earn an affiliate commission.
+Here’s how it works
+.
+(Image credit: Getty Images / Bloomberg)
+Share
+Copy link
+Facebook
+X
+Whatsapp
+Reddit
+Pinterest
+Flipboard
+Email
+Instagram
+Share this article
+Join the conversation
+Follow us
+Add us as a preferred source on Google
+Newsletter
+Subscribe to our newsletter
+Data center energy demand is shooting constantly upwards. By 2030, some 945TWh of electricity is expected to be used to meet AI’s demand; the
+International Energy Agency
+believes — that's as much electricity as Japan uses today. The energy crunch is inescapable, and the industry’s answer has largely been to focus on the physical: build more efficient GPUs and
+secure more power
+supply from an already tight grid. But is that myopic focus on hardware actually worth it? Instead, could most of the work running on those machines be cut back to save power?
+Average power usage effectiveness (PUE) has barely changed for six successive years, according to the
+Uptime Institute’s 2025 survey
+. PUE can show whether cooling and power systems are wasteful, but doesn’t account for whether the software running on the servers is doing useful work. And given servers account for around 60% of electricity demand in a modern data center, while cooling ranges from about 7% in an efficient hyperscale site to more than 30% in a less-efficient enterprise facility, focusing on eking out more efficiency from the software side of the equation seems sensible.
+“The answer to what seems to be the core question – ‘Can software or algorithms meaningfully help with power and energy?’ – is yes, 100%,” said Jae-Won Chung, a PhD candidate in computer science and engineering at the University of Michigan and researcher with the
+ML.Energy initiative
+, in an interview with
+Tom’s Hardware Premium
+.
+Latest Videos From
+Tom's Hardware
+Watch full video here:
+Chung suggests computing systems should be seen as a stack with hardware at the bottom, backed up by systems software, algorithms and applications. The hardware end of that equation is the hardest bit to tackle: chips are slow and costly to replace. But the other three layers are easier to change, and any gains in efficiency made there can compound.
+ML.Energy’s tests of the Alibaba Qwen 3 235B A22B Thinking model suggest that running inference in FP8 – a slightly lower-precision format – consumed a third less energy than bfloat16 versions on problem-solving tasks. Chung’s ow
+n
+Perseus training optimiser
+identifies parts of a large-model training job that have less work to do, then slows them so they finish alongside busier parts. The system cut training energy by up to 30% without reducing throughput or changing the hardware.
+You may like
+AI data center power demand will double by 2030 thanks to $4 trillion in spending, adding an entire Great Britain to energy strain
+OpenAI introduces program to reduce AI data center energy demand during peak hours
+US data centers could wipe out 15 years' worth of progress in greenhouse gas emissions, report claims
+This isn’t a tweak around the edges being made by tinkerers: some of the biggest GPU firms are doing something similar. Nvidia’s
+Blackwell power profiles
+fine-tune everything from GPU compute and memory frequencies, power limits, NVLink states and cache settings to fit the workload. Nvidia believes that can save up to 15% of energy while retaining 97% or more of overall performance, allowing power-constrained facilities to run more GPUs, raising throughput by as much as 13%.
+‘The loudest rack in the room’
+Chetan Visrolia, business development manager for data center infrastructure at SHI, said in an interview with
+Tom’s Hardware Premium
+that the most obvious waste he encounters is often legacy equipment supporting old code. “It is always the lowest-hanging fruit for quick savings,” he said. “It can easily be found in any data center, as it is the loudest rack on the floor.”
+Cloud instances can also be made a smarter size, and AI prompts that are repeatedly used can be stored in cache rather than recomputed on the fly. There are also efficiencies to be made by getting small models to handle routine requests while holding back the larger ones for harder tasks. At the same time, better batching and compilers can raise accelerator utilisation, and crunching down prompts while throwing limits on outputs can also tamp down the number of tokens processed.
+Software can also change when and where electricity is drawn. Sophie Hall, a doctoral student at ETH Zurich’s Automatic Control Laboratory who has studied workload shifting across
+Google
+’s global data-center fleet, argues in an interview with
+Tom’s Hardware Premium
+that electricity consumption isn’t necessarily the main problem.
+“It’s more like: when do they use it, where do they use it, and how is it interacting with the grid?” she said. If batch jobs aren’t time-sensitive, they could be delayed until local demand falls or routed to a region with spare capacity and lower-carbon electricity. Hall’s research uses day-ahead planning and real-time scheduling to respond to grid signals while preserving performance guarantees.
+What to read next
+OpenAI and Anthropic scramble for smaller data centers as massive gigawatt projects lag
+China builds massive 800-megawatt AI data center campus to rival US Stargate project
+Power and cooling limits force AI clusters with 100,000+ accelerators to use multiple data centers
+Taking that kind of action was less necessary when hyperscalers built way more capacity than they actually needed and the grid wasn’t a bottleneck, Hall said. But
+the massive demand for AI
+has changed the equation.
+There are limits, though: individual countries’ data sovereignty rules can prevent a workload from crossing borders, while moving large datasets across networks is something that inference providers may be wary of in case things go wrong. “The data needs to literally, physically, geographically move to a different location,” Hall said. “That’s not that easy.”
+The scale of the data center demand powered by AI means that software isn’t a silver bullet or a substitute for better chips and new electricity infrastructure. But it can act as a control layer that squeezes out every last drop from those
+increasingly expensive
+assets, while also helping shift demand to places where there is more capacity.
+Jevons ’ paradox is also at play, and needs to be considered when thinking about making systems run better. Efficiency doesn’t reduce a facility’s electricity use if each watt saved gets used up generating even more tokens. “Power is the core bottleneck in AI data centers,” said Chung. “We really want to make the best use of every watt we consume.”
+TOPICS
+Data Center
+Chris Stokel-Walker
+Freelance Contributor
+Chris Stokel-Walker is a Tom's Hardware contributor who focuses on the tech sector and its impact on our daily lives— online and offline. He is the author of How AI Ate the World, published in 2024, as well as TikTok Boom, YouTubers, and The History of the Internet in Byte-Sized Chunks.
+Read more
+Data Centers
+AI data center power demand will double by 2030 thanks to $4 trillion in spending, adding an entire Great Britain to energy strain
+Data Centers
+OpenAI introduces program to reduce AI data center energy demand during peak hours
+Data Centers
+US data centers could wipe out 15 years' worth of progress in greenhouse gas emissions, report claims
+Data Centers
+OpenAI and Anthropic scramble for smaller data centers as massive gigawatt projects lag
+Data Centers
+China builds massive 800-megawatt AI data center campus to rival US Stargate project
+Supercomputers
+Power and cooling limits force AI clusters with 100,000+ accelerators to use multiple data centers
+Latest in Data Centers
+Data Centers
+Elon Musk plans to build massive 64-foot-tall wall around Colossus AI data center power plant to reduce noise pollution
+Data Centers
+400-megawatt Texas AI data center pauses construction amid uncertainty about electrical grid connection
+Data Centers
+SpaceX wins 7-2 zoning vote for $50 billion, 6-gigawatt Colossus 3 AI data center in Arizona despite huge public opposition
+Data Centers
+Elon Musk's SpaceXSI AI data center emitting so much pollution the nitrogen dioxide plume is visible from space
+Data Centers
+US data center capacity set to nearly double by 2028 despite bans and moratoriums
+Data Centers
+AI data centers will add an average of $300 to the cost of new cars next year
+Latest in Features
+DDR5
+Testing memory speeds on the Ryzen 9 9900X and Ryzen 7 9800X3D – from JEDEC to 8000 MT/s, is buying faster RAM worth it?
+Manufacturing
+China’s AI hardware push is moving beyond GPUs to the PCBs underneath them — Beijing races to corner the market on copper foil and micro-drill bits as board complexity explodes
+PC Components
+Tom's Hardware’s CES 2027 Awards: How to enter your product
+SSDs
+Enterprise SSD roadmaps examined: who has dated 512TB drives and 100 million IOPS
+Laptops
+5 design features that make the Dell Pro 3 a smart laptop choice for small businesses
+Phones
+A brilliant Black Friday deal for travelers: save on your next trip with a travel eSIM from Swiss company Yesim
+Tom's Hardware is part of Future US Inc, an international media group and leading digital publisher.
+Visit our corporate site
+.
+Add as a preferred source on Google
+Terms and conditions
+Contact Future's experts
+Privacy policy
+Cookies policy
+Accessibility Statement
+Advertise with us
+About us
+Coupons
+Careers
+©
+Future US, Inc. Full 7th Floor, 130 West 42nd Street,
+New York,
+NY 10036.
