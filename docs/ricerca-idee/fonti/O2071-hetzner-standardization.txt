@@ -1,0 +1,368 @@
+URL: https://www.hetzner.com/pressroom/standardization-and-price-adjustment-of-our-server-products/
+Scaricata: 2026-12-13 22:02 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Details regarding the standardization and price adjustment of our server products effective 15 June 2026
+THIS WEBSITE USES COOKIES
+We want you to have the best possible user experience on our website. We use cookies to analyze how visitors like you use our website, so we can make improvements. And we use cookies to make sure that the website functions normally. For more info, see our
+privacy policy
+. You can edit your cookie settings there at any time.
+Allow all cookies
+Allow necessary cookies
+×
+Choose your location settings
+Language
+Deutsch
+English
+Français
+Español
+Currency
+€
+EUR
+$
+USD
+Country (VAT)
+Country (VAT)
+All others
+Australia
+Austria
+Belgium
+Bulgaria
+Croatia
+Cyprus
+Czech Republic
+Denmark
+Estonia
+Finland
+France
+Germany
+Greece
+Hungary
+Ireland
+Italy
+Latvia
+Lithuania
+Luxembourg
+Malta
+Netherlands
+Norway
+Poland
+Portugal
+Romania
+Singapore
+Slovakia
+Slovenia
+South Africa
+Spain
+Sweden
+Switzerland
+Ukraine
+United Kingdom
+USA
+Save settings
+Ask AI
+Console
+Robot
+konsoleH
+Accounts
+AI
+New
+Inference API
+With open-weight AI models
+GPU-Line
+For AI workloads
+Need help?
+Find self service guides, technical details and helpful information in our Docs
+Dedicated
+Server Finder
+Find the right server for you
+AX-Line
+AMD based performance
+EX-Line
+Intel based performance
+GPU-Line
+Maximum workloads & ai
+SX-Line
+For large amounts of data
+DX-Line
+Dell server for heavy computing
+Server Auction
+Refurbished dedicated deals
+Server Auction
+Save money and do good for the planet with refurbished servers
+from
+€ 86.70 per month, excl. VAT
+Cloud
+Cloud Overview
+Affordable Cloud Hosting
+Cost-Optimized
+Perfect for test environments
+Regular Performance
+Best price-performance ratio
+General Purpose
+Ideal for business applications
+European Cloud
+Lower costs, more data sovereignty – with Hetzner Cloud
+Storage
+Object Storage
+S3-compatible storage
+Storage Box
+Cheap backup servers
+Sovereignty starts with hosting it yourself
+Start self-hosting with Hetzner
+Managed
+Web & Mail
+Webhosting
+Simple & cheap web hosting
+Domain Check
+Search for domains
+Registration Robot
+Domain registration
+Servers
+Managed Server
+Fully managed servers
+Cloud Storage
+Storage Share
+GDPR-compliant storage
+Need help?
+Find self service guides, technical details and helpful information in our Docs
+Services
+Domain & Security
+DNS Management
+Manage DNS entries and zones
+SSL-Certificate
+For any usecase
+Network
+Load Balancer
+Automatically distributing traffic
+For Business
+Custom Solutions
+Customized IT infrastructure
+Need help?
+Find self service guides, technical details and helpful information in our Docs
+Resources
+New
+Blog
+Inspiration, usecases & insights
+Newsletter
+Product news & updates
+Docs
+Self service and technical docs
+Tutorials
+Guides and how-tos
+Forum
+Community support & discussion
+Status
+System and service status
+API
+Automate via REST API
+Downloads
+Documents and forms
+Current topics
+Engineering
+Inference Experiment
+Engineering
+One-click self-hosting with coolify
+Engineering
+Your own vpn server with wireguard
+We noticed you're browsing from a different part of the world.
+Switch to settings tailored to your location?
+yes
+no
+Company
+Details regarding the standardization and price adjustment of our server products effective 15 June 2026
+27th May 2026
+Back to Overview
+Edit: 15. June 2026
+As previously announced we are standardizing our dedicated server product structure and adjust our prices for certain product lines for new orders effective today, 15 June 2026, 8:00 am (CEST).
+What is changing?
+As part of the transition, we are standardizing our dedicated server portfolio. Going forward, we will base all models on clearly defined server types with the supplementary product designations “-1”, “-2”, and “-3”. This eliminates the need for individual RAM and storage configurations. We want users to be able to quickly compare and understand our products’ structure, so they can more effeciently deploy our infrastructure. Additionally, we are introducing a “limited” server type for products in limited quantities; these will have “-1-Ltd” in their name. Our “Limited” servers will consist of hardware components that we source at a lower price. When we are able to source hardware components at a lower cost, these new “limited” servers will have particularly attractive conditions.
+In parallel with the new technical standards, we are increasing our monthly prices for new orders. This is due to the ongoing challenges in the hardware procurement market. At the same time, our customers will benefit from a significant reduction in one-time setup fees for most dedicated servers. Currently rented servers are not affected by the price adjustment.
+Which products are affected?
+All dedicated servers and cloud plans at all locations are affected by this adjustment. However, web hosting products, managed servers, servers from the Server Auction, IPs, storage products, Load Balancers, Volumes, Snapshots, and Object Storage are not affected.
+Why the change?
+The standardization will allow us to more efficiently provision and maintain our dedicated servers, and to clearly and consistently structure our products. The price adjustment ensures that we will be able to continue to operate our infrastructure in a reliable, efficient, and sustainable manner. In particular, it takes into account the massive increase in procurement costs.
+What does this mean for our customers?
+Existing server contracts will keep their terms and conditions and remain active. The changes apply exclusively to new orders and rescales of existing servers, as well as the future products that we will introduct using the new product structure.
+We are aware that repeated price adjustments can be a challenge. Our commitment remains; we want to offer our customers stable and fair prices in the long term.
+We would like to thank our customers for their understanding.
+Christian Fitz
+PR Manager
+T
+▪
++49 (0) 9831 505-124
+E
+▪
+press@hetzner.com
+Share article
+Archive
+2026
+2025
+2024
+2023
+About Hetzner
+Download Luftaufnahme Falkenstein 1 komp,
+Web
+591 KB
+Download Luftaufnahme Falkenstein 1 komp,
+Print
+591 KB
+Hetzner is a German IT company and one of Europe’s largest and most trusted internet service providers, founded in 1997. It operates several thousand servers in state-of-the-art, energy-efficient data center parks in Nuremberg and Falkenstein (Germany) and Helsinki (Finland). Additionally, it has expanded its infrastructure to Singapore and the USA. Hetzner is best known for its dedicated servers and virtualized server infrastructure, optimized for performance, reliability, and efficiency. It stands out through its high technological quality and strong customer focus. With competitive pricing and professional customer support, Hetzner is the ideal hosting partner for businesses and internet projects of all sizes. Thanks to its strong market presence and constant drive for innovation, Hetzner has taken on a leading role not only in Europe but also internationally.
+copied to clipboard
+Press Kit
+Download All
+Download hetzner logo server cloud hosting thumbnail,
+Web
+38 KB
+Download hetzner logo server cloud hosting thumbnail,
+Print
+10 KB
+Download hetzner logo hosted by thumbnail,
+Web
+36 KB
+Download hetzner logo hosted by thumbnail,
+Print
+7 KB
+Download Hetzner Logo renewable grid electricity Thumbnail,
+Web
+10 KB
+Download Hetzner Logo renewable grid electricity Thumbnail,
+Print
+11 KB
+Download Hetzner Logo ISO Certified Thumbnail,
+Web
+18 KB
+Download Hetzner Logo ISO Certified Thumbnail,
+Print
+20 KB
+Download Hetzner Logo Hosted in Germany Thumbnail,
+Web
+8 KB
+Download Hetzner Logo Hosted in Germany Thumbnail,
+Print
+20 KB
+Download Hetzner Logo Hosted in Europe Thumbnail,
+Web
+9 KB
+Download Hetzner Logo Hosted in Europe Thumbnail,
+Print
+13 KB
+Primary red
+C5 M100 Y80 K5
+R213 G12 B45
+#d50c2d
+Background grey
+C0 M0 Y0 K90
+R60 G60 B60
+#3c3c3b
+Secondary Background grey
+C5 M4 Y4 K0
+R245 G245 B245
+#f5f5f5
+White
+C0 M0 Y0 K0
+R255 G255 B255
+#ffffff
+Download Hetzner Pressefotos Falkenstein DC 1,
+Web
+745 KB
+Download Hetzner Pressefotos Falkenstein DC 1,
+Print
+2.3 MB
+Download Hetzner Pressefotos Falkenstein DC 2,
+Web
+900 KB
+Download Hetzner Pressefotos Falkenstein DC 2,
+Print
+2.6 MB
+Download Hetzner Pressefotos Falkenstein DC 3,
+Web
+826 KB
+Download Hetzner Pressefotos Falkenstein DC 3,
+Print
+2.6 MB
+Download Hetzner Pressefotos Falkenstein DC 4,
+Web
+845 KB
+Download Hetzner Pressefotos Falkenstein DC 4,
+Print
+2.6 MB
+Download Hetzner Pressefotos Falkenstein DC 5,
+Web
+1016 KB
+Download Hetzner Pressefotos Falkenstein DC 5,
+Print
+2.4 MB
+Download Hetzner Pressefotos Falkenstein DC 6 Print,
+Web
+1 MB
+Download Hetzner Pressefotos Falkenstein DC 6 Print,
+Print
+1.8 MB
+Download Hetzner Pressefotos Falkenstein DC 7,
+Web
+890 KB
+Download Hetzner Pressefotos Falkenstein DC 7,
+Print
+9.4 MB
+Download Hetzner Pressefotos Technik,
+Web
+991 KB
+Download Hetzner Pressefotos Technik,
+Print
+1.9 MB
+Download Hetzner Pressefotos Messe,
+Web
+1.2 MB
+Download Hetzner Pressefotos Messe,
+Print
+2.2 MB
+Download Hetzner Pressefotos Server,
+Web
+1.3 MB
+Download Hetzner Pressefotos Server,
+Print
+2.3 MB
+Here you can download images and logos from Hetzner free of charge. The images are protected by copyright and are only to be used in the context with reference to Hetzner Online GmbH as the source. Editing is only permitted with written consent. Usage must be communicated to press@hetzner.com. Further images on request.
+Save money with refurbished servers
+Catch your refurbished dedicated servers in our server auction with decreasing prices and zero setup costs.
+Find your cheap server
+You might also want to read
+Company
+Price Reduction: Cloud Servers in Helsinki now 15 percent cheaper
+10th November 2026
+Company
+Hetzner wins the 2026 IT Award in Gold for “Sovereign Cloud”
+16th October 2026
+Company
+Hetzner Celebrates Groundbreaking for New Corporate Headquarters in Gunzenhausen
+1st October 2026
+Explore all articles
+Subscribe to our Newsletter
+Hetzner
+Hetzner
+Company
+Our Customers
+Sustainability
+new
+Blog
+Career
+Pressroom
+Support
+Support
+Support Center
+Contact
+Downloads
+Hetzner Docs
+Status
+Legal
+Legal
+Legal notice
+Data privacy
+System policies
+Terms and conditions
+Digital Services Act
+Abuse form
+© 2026
+Hetzner Online GmbH. All Rights Reserved.
+Prices

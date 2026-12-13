@@ -1,0 +1,252 @@
+URL: https://www.theregister.com/2026/04/30/server_memory_shortage_pushing_you/
+Scaricata: 2026-12-13 22:01 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+AWS says server memory shortage pushing customers to cloud
+Jump to main content
+Search
+TOPICS
+Security
+All Security
+Cyber-crime
+Patches
+Research
+CSO
+Off-Prem
+All Off-Prem
+Edge and IoT
+Channel
+PaaS and IaaS
+SaaS
+On-Prem
+All On-Prem
+Systems
+Storage
+Networks
+HPC
+Personal Tech
+Cx0
+Public Sector
+Software
+All Software
+AI and ML
+Applications
+Databases
+DevOps
+OS Platforms
+Virtualization
+Offbeat
+All Offbeat
+Columnists
+BOFH
+Legal
+Site News
+About Us
+Special Features
+All Special Features
+SC 26
+Supercomputing Month 2026
+Nvidia GTC Berlin 2026
+Cybersecurity Month 2026
+VMware Explore 2026
+Cloud Infrastructure Month 2026
+HPE: AI Explainers
+Agentic AI
+The Future of the Datacenter
+Nvidia GTC
+Computex 2026
+AI Infrastructure Month 2026
+The State of Storage 2026
+RSA Conference
+Vendor Voice
+All Vendor Voice
+Modernizing Financial Services with FIS and AWS
+Barco
+Infinidat
+Everpure
+Rubrik
+Make it real with Capgemini and AWS
+Money Movement Hub
+ZTE
+Nutanix: Scale Kubernetes. Not Chaos.
+AWS New Horizon
+Digicert
+Netscout
+Resources
+Intelligence
+Webinars & Events
+Newsletters
+Search
+Sign in
+AI
+Security
+Software
+Microsoft
+DevOps
+Open Source
+BOFH
+Who, Me?
+On Call
+Podcasts
+REG AD
+Off-Prem
+AWS says acute server memory shortage is driving customers to the cloud
+When you can't get 'em with a 'transformation plan,' supply chain pain will do the job
+Dan Robinson
+Dan
+Robinson
+Published
+thu 30 Apr 2026 // 16:02 UTC
+Make us preferred on Google
+The great memory shortage is having yet another effect, pushing enterprises into the waiting arms of the cloud operators as they can't secure enough on-prem compute themselves.
+Forget one chip to rule them all: With TPU 8, Google has an AI arms race to win
+Read more
+Or so claims AWS chief Andy Jassy, who says the memory supply situation is forcing many firms to bring forward plans they had to move resources to the cloud.
+"On memory and storage and the supply chain, I think everybody knows that the cost of components, particularly memory, has skyrocketed. We are in a stage where there is just not enough capacity for the amount of demand," Jassy said during an analyst call for the
+company's first quarter earnings
+on Wednesday.
+REG AD
+"One of the interesting things that we see right now with the change in price and supply on things like memory is that it is a further impetus pushing companies who have on-premises infrastructure into the cloud," he added.
+REG AD
+"We have seen a number of conversations we have been having with enterprises for many months - where it has just been slower in getting the transformation plan to move to the cloud - accelerate rapidly just because we have a lot more supply than what others have. It will be interesting to see how that evolves over time."
+AI is the root cause of the memory chip shortage. Due to insatiable demand for high-performance and costly DRAM and HBM for AI infrastructure, chipmakers have
+switched manufacturing capacity
+to churn out these rather than the more standard memories needed for other applications.
+As a massive multi-national company - AWS generated $37.6 billion in revenue during the quarter – the cloud biz is at the front of the queue when it comes to obtaining the hardware to keep expanding, as are the other hyperscale operators.
+"A meaningful part of those suppliers are prioritizing their very largest customers, which cloud providers are," Jassy noted, but implied that some planning ahead on his company's part played a role.
+"We saw this trend happening early, in the middle to latter part of last year, and we have worked with our strategic suppliers to get a significant amount of supply," the AWS supremo explained.
+"I think we have done a good job in making sure that we are not capacity constrained there, but we will watch that very closely."
+If this trend is true, it would be a reversal of the situation just 18 months ago, when the cloud giant claimed it was
+facing stiff competition from on-premises infrastructure
+, in evidence given to the UK's markets watchdog, the Competition and Markets Authority (CMA).
+AWS isn't the only company making the claim. A senior exec at IT solutions firm Insight Enterprises told
+CRN
+that he is seeing an acceleration of clients exiting their datacenters and going to Google Cloud due to several reasons, including a lack of access to hardware.
+REG AD
+"There's a couple of things driving it: chip shortages, less access to the gear, better access to the AI models in [the cloud]," said general manager and senior VP Peter FitzGibbon.
+But Omdia Chief Analyst Roy Illsley cast doubt on this, saying that while some smaller organizations may struggle to get the kit they need, he doesn't believe it is a trigger for a wave of cloud migrations. Instead, it is a bit of wishful thinking on the part of cloud operators like AWS, spreading a bit of FUD (fear, uncertainty, and doubt).
+"Cloud is a strategic choice that customers make, and most on-premises datacenters already have servers with memory, so it just means they delay a refresh or upgrade and wait for a server to be delivered," Illsley told
+The Register
+.
+It then comes down where you are in the priority list to get a server, he added, and hyperscalers are top of that list, "But do they have the capital to buy all the servers? No, they do not. So, the OEMs will get some and these will flow to enterprises. Yes, smaller enterprises may struggle and switch to cloud, but it is no way a flood," he stated.
+Gartner VP analyst for Infrastructure and Operations Tony Harvey confirms it is happening. "Yes, we are seeing a lot more interest in cloud due to the increase in server prices and delays in shipment, as well as vendors shortening quote times and not guaranteeing pricing until shipment," he told
+The Register
+.
+MORE CONTEXT
+Microsoft lifts 2026 AI spend by $25 billion to cover component price rises
+DeepSeek's new models are so efficient they'll run on a toaster ... by which we mean Huawei's NPUs
+AI now gobbling up power and management chips for servers
+SK Hynix's aspirations for 'Merica-made HBM inch closer to reality
+"From what I see it's a combination of availability, you can get it now, and a different cost trade-off. When an on-premises server costs 4x what it did a year ago that changes the comparison to cloud, and so far, the major cloud vendors have not increased prices on non-GPU servers."
+Elsewhere, Meta is reportedly extending the life of its servers as it grapples with a "significant server supply deficit" due to the shortage of memory chips.
+According to the
+Wall Street Journal
+, the server life cycle is being extended from six to seven years, as the social media giant did not anticipate the hardware demand growth now seen in the industry.
+REG AD
+Supplies of critical server components including DRAM and hard drives are expected to be constrained through 2027, Meta believes.
+As
+The Register
+has previously reported, hard drive manufacturers have
+already sold all the units they will make this year
+, while there is expected to be shortage of
+some server CPUs
+that could see prices increase by up to 15 percent. ®
+off-prem
+cloud computing
+aws
+semiconductor memory
+off_prem
+Make us preferred on Google
+REG AD
+Rustifarians or cRustacean? Rust grows ever more important in Linux
+Rust in peace – Linux completely replaces its C Binder driver with a safer Rust version
+Meta, Nvidia team up to juice PyTorch training performance for Muse
+Tech titans claim up to 2x uplift in performance through software optimization alone. Up to 4x the perf on latest gen Vera Rubin GPUs
+AWS European Sovereign Cloud: architecture, assurance, and compliance
+PARTNER CONTENT: How to evaluate sovereign cloud infrastructure beyond certifications
+Crypto-wizards beg OpenAI and Anthropic for access to latest super-models
+New limits on AI-assisted cryptanalysis hinder legitimate security research, signatories say in open letter
+Claude and chums' math-mangling antics will change, not kill encryption and mathematics itself
+It might sting a bit. Let's pray they nobble the blockchain, though. Worth a trillion of anyone's capex
+Another critical Microsoft IIS zero-day under attack as crims keep hammering NemesIIS
+'One of the most dangerous vulnerabilities I’ve seen in my career,' ThreatLocker CEO tells The Reg
+TOP STORIES
+Pour one out for TensorFlow as Google stops working on its groundbreaking ML library
+Google doubles API prices for Gemini coding models
+Updated
+Critical Microsoft NemesIIS bug under widespread attack just hours after disclosure
+Newly approved P802.3dj standard spins Ethernet to 1.6 terabits per second
+Claude likes to silently change your contracts
+Cloudflare to ditch Belgian DNS service rather than play copyright cop
+AI
+Meta, Nvidia team up to juice PyTorch training performance for Muse
+Tech titans claim up to 2x uplift in performance through software optimization alone. Up to 4x the perf on latest gen Vera Rubin GPUs
+1 day ago
+Disgruntled Claude user gins up benchmark to nab nerfing AIs
+Biotech CEO tries to prove Claude is sabotaging his code, a charge Anthropic denies
+4 days ago
+AI companies are trying to avoid scrutiny by banning benchmark tests
+Academic researchers say the prevalence of benchmark gag clauses has surged
+5 days ago
+UPDATED
+Now we’re starting to see AI bots fake sign-in credentials after learning from past attacks
+AI agent helps intruder raid a logistics firm and two insurers in 5 days
+5 days ago
+AI giants try to solve problem of too many agent standards by creating yet another standards group
+Another competing standard? More like the IEEE of agentic AI
+5 days ago
+Infosec
+Crypto-wizards beg OpenAI and Anthropic for access to latest super-models
+New limits on AI-assisted cryptanalysis hinder legitimate security research, signatories say in open letter
+1 day ago
+Another critical Microsoft IIS zero-day under attack as crims keep hammering NemesIIS
+'One of the most dangerous vulnerabilities I’ve seen in my career,' ThreatLocker CEO tells The Reg
+1 day ago
+GitLab caught prompt-injecting its users with instructions to use its tools, follow rules
+Repo slinger softens prompt language but leaves admins without an opt-out
+2 days ago
+ShinyHunters FBI data raid affected 100,000+ people, congressman reveals
+Jamie Raskin tears into director Kash Patel for litany of failures related to cybersecurity and broader conduct
+2 days ago
+VIP passports exposed by Swiss cheese border security
+Researcher accessed millions of records from 6 countries, including docs of world leaders, tech bosses, and royals
+2 days ago
+FOSS
+LibreOffice downloads and donations surge as Europe grows wary of US tech
+Maybe threats, tariffs, and capricious policies aren't great for business
+4 days ago
+SQLite 3.55.0 ends the database's entirely human-written run
+Creator turns to coding assistants as AI-generated bug reports swamp small team
+5 days ago
+LLMs are driving Lisp OS experimentation
+Claude and kin lend a hand to computing's more unconventional projects
+5 days ago
+Alpine Linux gives the all clear for AI-assisted code
+New contribution policy bars chatbot credits in commits, while downstream Nura maintains its ban
+5 days ago
+Good news, everyone! Fortnite on Linux is in beta
+Commercial reality pushes for signed, sealed kernels and more
+9 days ago
+Microsoft techie recreates 365 companion apps destined for the Redmond scrapheap
+Scott Hanselman's open source Calendar and People alternatives offer somewhere to go after December 16 retirement
+9 days ago
+Biting the hand that feeds IT
+About Us
+Contact us
+Advertise with us
+Who we are
+Newsletter
+Our Websites
+The Next Platform
+DevClass
+Blocks and Files
+Situation Publishing
+Your Privacy
+Cookies Policy
+Privacy Policy
+Ts & Cs
+Do not share my personal information
+Your Consent Options
+Archives
+27 years of articles
+Copyright. All rights reserved © 1998-2026.

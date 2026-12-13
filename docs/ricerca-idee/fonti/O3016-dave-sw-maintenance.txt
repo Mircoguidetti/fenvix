@@ -1,0 +1,336 @@
+URL: https://www.dave.eu/en/embedded-software-development-and-maintenance
+Scaricata: 2026-12-13 22:15 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Software development BSP maintenance
+Login
+EN
+|
+IT
+|
+DE
+Products
+System on Modules - SOMs
+Single Board Computers - SBCs
+Fleet Management - ToloMEO
+Custom solutions
+Evaluation kits
+Services
+CRA assessment support
+Embedded design services
+Custom design board
+Embedded SW development
+Electronics Manufacturing
+Cyber security
+Fleet Management - IoT
+Machine learning
+Supply Chain Tracking
+Resources
+Case Histories
+Book your technical session
+wiki DAVE
+Direct Technical Support
+Quality
+Return Material Authorization
+FAQ - product and services
+How To - Video Tutorial
+News
+Newsletter
+Video
+Applications
+OEM industry
+Industrial automation
+Home automation
+Railways
+Healthcare
+Automotive
+Space and defense
+Company
+What we do
+About us - Contacts
+Cyber Security reporting
+Work with us
+Founded projects
+Academy
+Media kit
+Shop
+Evaluation kit
+Get a quote
+Branded Gadgets
+0
+Cart
+Close
+No products in the shopping cart.
+Total of products (Without tax)
+€
+0
+Taxes
+€
+0
+Total (Tax included)
+€
+0
+Continue shopping
+Procede to checkout
+Embedded software development and maintenance
+Introduction
+Board Support Package development and maintenance
+ToloMEO Board Support Package
+Hardware-in-the-loop phylosophy
+Videos
+Download
+Related Information
+Similar products
+Sectors
+Case histories
+Services
+Pages
+Home
+>          Embedded software development and maintenance
+Embedded software development and maintenance
+DAVE Embedded Systems provides advanced
+embedded software development services
+designed to seamlessly integrate with the hardware of its System‑on‑Modules and Single Board Computers. Software development is a strategic pillar of the company and has grown over the years to include the creation of
+ToloMEO
+, a comprehensive suite of software services that can be integrated into any DAVE embedded platform.
+The software team specializes in developing
+Board Support Packages (BSPs)
+, drivers, low‑level services and middleware, supporting operating systems such as
+Linux, Android and RTOS
+. This expertise enables the delivery of robust, optimized and secure software architectures tailored to industrial, medical, automotive and IoT applications. DAVE ensures long‑term maintainability, high performance and security across the entire software stack.
+With
+ToloMEO
+, customers gain access to advanced software modules for IoT, Machine Learning, Industrial Blockchain, Cybersecurity and Embedded Device Management. This platform enables full edge‑to‑cloud integration, including OTA updates, remote monitoring and central device administration, ensuring operational reliability even in demanding environments.
+Through a transparent co‑design approach and tight integration with hardware development, DAVE ensures that each software solution aligns perfectly with customer requirements and supports the entire product lifecycle—from design and validation to long‑term maintenance.
+Board Support Package development and maintenance
+The
+DESK (DAVE Embedded Software Kit)
+BSPs form the official software foundation that DAVE Embedded Systems provides for its System‑on‑Modules and Single Board Computers. Their maintenance is a continuous and structured activity aimed at ensuring customers a stable, updated environment aligned with silicon vendor developments.
+Each DESK release is based on the official BSP provided by the SoC vendor (e.g., NXP). DAVE then adds
+specific customizations
+required to fully support its hardware, modifying
+bootloader, Linux kernel, device drivers and the Yocto BSP
+. This guarantees full compatibility with DAVE platforms and includes maintaining core components such as pre‑built root file systems, development tools and ready‑to‑use images.
+Maintenance activities include:
+Periodic updates
+that integrate new kernel versions, security patches, driver improvements and bootloader updates.
+Alignment with NXP BSP releases
+, as demonstrated by DESK‑MX9‑L using
+rel_imx_6.1.55_2.2.0
+as its base.
+Dedicated Git repositories
+for registered users, enabling access to U‑Boot, Linux kernel and Yocto BSP updates and customizations.
+Yocto BSP maintenance
+, including complete instructions for generating system images, SDKs and toolchains.
+Detailed release notes
+documenting known issues, limitations, new features and updated components for each DESK release (e.g., 5.1.0, 5.2.0).
+This long‑term strategy ensures that DAVE customers receive a reliable, up‑to‑date and fully supported software ecosystem—fundamental for industrial, medical and mission‑critical applications with extended lifecycles.
+Get a quote
+ToloMEO Board Support Package
+The
+ToloMEO BSP
+is the dedicated software distribution enabling ToloMEO functionalities on edge devices. Once installed on DAVE Embedded Systems hardware, it partially or fully supports ToloMEO modules depending on the available device resources. Maintaining the ToloMEO BSP is a continuous process aimed at ensuring stability, security updates, seamless cloud integration and ongoing feature enhancements.
+DAVE regularly updates the ToloMEO BSP to:
+improve integration with the IoT, Machine Learning, Blockchain, Cybersecurity and Embedded Device Manager modules
+ensure secure IoT connectivity and remote management of distributed edge fleets
+maintain compatibility with all DAVE SOM‑based hardware, providing a customized software distribution per platform
+support essential features such as OTA updates, device lifecycle management and advanced security aligned with IEC 62443 (within the Security module)
+The ToloMEO BSP is therefore maintained as a key element of the ToloMEO ecosystem, ensuring a secure, scalable and reliable edge‑to‑cloud software foundation.
+Get a quote
+Hardware-in-the-loop phylosophy
+Hardware‑in‑the‑Loop (HIL) – Testing and Validation for Embedded Systems
+Hardware‑in‑the‑Loop (HIL)
+is an advanced testing technique used to validate complex embedded systems by connecting real hardware to a real‑time simulation of the physical environment. When safety, cost or feasibility constraints limit real‑world testing, HIL provides accurate plant simulation while preserving real I/O interactions over analog, digital and communication protocols such as CAN, Ethernet or TCP/UDP.
+HIL enables engineers to validate control algorithms, system responses and edge‑case scenarios under controlled, repeatable and automated test conditions. Modern HIL systems also support
+hardware fault insertion
+, enabling tests of open circuits, short‑to‑ground faults and sensor/actuator anomalies to verify robustness in failure conditions.
+Its importance has grown in industries like automotive, aerospace and IoT, where environmental simulation—motion, vibration, temperature, complex input profiles—is essential but costly or dangerous to reproduce physically. HIL accelerates development, improves reliability and reduces expensive field‑testing cycles by providing real‑time closed‑loop testing before the entire system is available.
+DAVE Embedded Systems can integrate HIL approaches into its validation workflows, leveraging strong expertise in BSP management (DESK, ToloMEO), real‑time interfaces and robust embedded architectures.
+Get a quote
+Video
+Download
+Brochure
+ToloMEO Tracker
+ToloMEO Cyber Security
+ToloMEO Fleet Manager
+ToloMEO AI
+Similar products
+NXP i.MX6UL - AXEL Ulite
+NXP i.MX6 - AXEL Lite
+ETRA SOM - STMP1
+NXP i.MX8M Mini - MITO 8M Mini
+NXP i.MX8M Nano - MITO 8M Nano
+NXP i.MX8M Plus - ORCA SOM
+NXP i.MX8M - MITO 8M
+AMD Zynq 7000 - BORA Lite SOM
+AMD Zynq 7000 - BORA SOM
+AMD Zynq 7000 - BORA Xpress SOM
+NXP i.MX6 - SMARX SOM
+AMD Zynq Ultrascale+ - ONDA SOM
+Texas Instruments AM335x - DIVA SOM
+Texas Instruments DM814x - DIDO SOM
+NXP i.MX6UL - SBC Lynx
+NXP i.MX6 - SBC AXEL
+STM MP1 - SBC ETRA
+NXP i.MX8M Plus - SBC ORCA
+NXP i.MX6 - SBC SDV03
+NXP i:MX6 / i.MX6UL - SBC SDV04
+NXP i.MX6 - AXEL Ultra
+Texas Instruments AM335x - SBC DIVA
+NXP  i.MX93x / 91x - AURA SOM
+NXP i.MX8M Plus - SBC ORCA MED
+NXP i.MX6UL - SBC RIALTO
+ESP32 - SBC SDV25
+Texas Instruments  AM62x - DADA SOM
+Renesas RZ/T2H - ZERO SOM
+AMD Zynq Ultrascale+ - ONDA Plus SOM
+NXP i.MX95 - AIDA SOM
+Sectors
+Industrial automation
+Home automation
+Railways
+Healthcare
+Automotive
+Space and defense
+Case histories
+A complete embedded device solution design: a professional oven case history
+The typical GUI design and development: the vending machine case history
+Embedded System design for electric bike recharge station
+Embedded technology for IEC 61131 PLC device
+DAVE Embedded Systems' Android Customization for wall mount tablets
+A Gateway Solution for Home Automation
+TECHNOLOGY SUPPORT FOR LASER THERAPY DEVICES
+EMBEDDED TECHNOLOGY INTEGRATED IN AN ECG DEVICE
+VIDEO COMPUTING INTEGRATION IN A MEDICAL DEVICE
+VIDEO HIGH RESOLUTION ANDROID GUI FOR EYE DIAGNOSTICS SOLUTIONS
+Advanced low latency video mixer
+Airborne application for object detection
+Embedded Security: how to avoid unauthorized software installation on industrial printers
+The energy management in the railways' rolling stock
+Creating a root file system with Buildroot
+DESK-MX9-L-AN-0001: Boot time optimization
+DESK-MX9-L-AN-0002: Using LVGL to create embedded GUI
+MISC-AN-002: Creating a root file system using Buildroot for AURA SOM
+Services
+IoT Services
+Machine Learning
+Embedded Design Services
+Cyber Security Services
+Industrial Blockchain
+Embedded Solutions' Roadmap
+Pages
+Services
+Solutions
+Case histories
+Support
+Helpdesk
+Contact us
+Get a quote
+How To
+Fleet Management - ToloMEO
+ToloMEO Edge
+Harsh Line product portfolio
+Markets
+Multimedia Line product portfolio
+Industrial Line product portfolio
+Custom Solutions
+Boxed Embedded PC product portfolio
+Open frame solutions portfolio
+DIN module product portfolio
+Custom Electronic Boards
+Embedded software development and maintenance
+Get a quote
+Wiki Dave
+Newsletter subscription
+Welcome to DAVE Embedded Systems' Newsletter form. We typically release a newsletter update per month about our new solutions and services. If you would like to stay in touch with us don’t hesitate to sign in!
+First name
+Last name
+Company name
+Email
+I read and accept -
+Privacy Policy and Cookie Policy
+*
+Products
+System on Modules - SOMs
+Single Board Computers - SBCs
+Fleet Management - ToloMEO
+Custom Solutions
+Evaluation kits
+Services
+Embedded design services
+Custom Electronic Boards
+Embedded software development
+Electronics Manufacturing
+Cyber security
+Fleet Management - IoT
+Machine Learning
+Supply Chain Tracking
+Resources
+Book a technical session
+wiki DAVE
+Direct Technical Support
+Quality
+Return material authorization
+FAQ - product and services
+How To - Video Tutorial
+News
+Newsletters
+Videos
+Company
+About us - Contacts
+Cyber Security reporting
+Work with us
+Founded projects
+Academy
+Media kit
+Shop
+Evaluation kits
+Get a quote
+Branded Gadgets
+© 2021-2026 Dave S.r.l. - Via Talponedo, 29/A 33080 Porcia (PN) - VAT n. 01365430931
+Privacy Policy and Cookie Policy
+|
+Sito Web realizzato da W3design
+Register to download the file.
+Welcome to the DAVE Embedded Systems' Documentation system. Please fill in with required information and you will get your document! Thank you!.
+Email *
+Telephone
+I agree to subscribe DAVE Embedded Systems' monthly newsletter.
+I read and accept -
+Privacy Policy and Cookie Policy
+*
+Send
+Cookie consent
+We use cookies to personalize content, to get traffic statistics and to improve your experience on our website.
+Please read our
+Cookie Policy
+for a more detailed description and click on the "Manage preferences" button to customize how the site uses cookies for you. By clicking on "Accept all cookies" you give your consent for the use of each type of cookie.
+Necessary cookies
++
+These cookies are necessary for the website to function and cannot be switched off in our systems.
+You can set your browser to block or alert you about these cookies, but some parts of the site will not then work. These cookies do not store any personally identifiable information.
+XSRF-TOKEN
+Accept
+laravel_session
+Accept
+laravel_shopping_cart
+Accept
+laravel_cookie_consent
+Accept
+laravel_cookie_consent_*
+Accept
+Statistics cookies
+(
+0
+/
+1
+)
++
+These cookies allow us to count visits and traffic sources so we can measure and improve the performance of our site. They help us to know which pages are the most and least popular and see how visitors move around the site.
+All information these cookies collect is aggregated and therefore anonymous. If you do not allow these cookies we will not know when you have visited our site, and will not be able to monitor its performance.
+Select all
+Deselect all
+Google Analytics
+Do not accept
+Accept all
+Manage preferences

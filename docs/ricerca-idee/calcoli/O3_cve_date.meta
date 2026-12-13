@@ -1,0 +1,7 @@
+repo CNA kernel: 0aa7ab527131d1dafc591673fd6f6d8a6e190ea0 2026-12-10T15:47:01+01:00
+Come è fatto O3_cve_date.txt (data di pubblicazione = primo commit che aggiunge il file JSON):
+  git clone https://git.kernel.org/pub/scm/linux/security/vulns.git ; git fetch --unshallow
+  git log --no-renames --diff-filter=A --name-only --format='@@%cI' -- 'cve/published/*.json' | awk '/^@@/{d=substr($0,3,10);next} /json$/{n=split($0,p,"/"); id=p[n]; sub(/\.json$/,"",id); if(!(id in f)||d<f[id]) f[id]=d} END{for(k in f) print k, f[k]}'
+Controllo: CVE con data 2026-08-15 = 848, come scrive I5007 ("848 pubblicate il solo 15 agosto 2026").
+Uso: python3 -I O3_cve_rami.py <vulns> O3_cve_date.txt ; (cd <vulns>/cve/published && awk -f O3_cve_rami.awk O3_cve_date.txt */*.dyad)
+Differenza tra i due modi (circa 1%): il modo awk (.dyad) conta come "corretta nel ramo" anche le CVE entrate e corrette nello stesso rilascio stable (es. CVE-2026-89739: 6.12.112 -> 6.12.112), che il JSON giustamente non segna come toccate.

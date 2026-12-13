@@ -114,3 +114,12 @@ Schede in `temi/N1-*.md` ... `temi/N3-*.md`. Revisione: nel giro del memo aggior
 | N1 | CBAM acciaio per importatori italiani | debole, regge con condizioni strette | numeri confermati sul testo legale; scelta dei fornitori per costo CBAM già venduta (CarbonChain, kolum, Greenly, Deloitte); gran parte del risparmio arriva senza di noi; resta il lavoro sui fornitori piccoli |
 | N2 | batterie di accumulo in Italia | debole, regge con condizioni | MACSE la muove Terna; Enel oltre l'85% delle grandi; batterie aziendali piccole quasi assenti; 11 ottimizzatori al 3-10%; idea: misurare il ricavo perso dalle offerte pubbliche del GME |
 | N3 | scadenze 2027 | perdite F-gas: regge con condizioni; rimborso CONAI export: regge con condizioni (piccolo); ETS2, passaporto batterie, NIS2: deboli; iperammortamento: fuori vincoli (perizia di un ingegnere) | vedi scheda |
+
+## Giro 10 (14/12 notte)
+
+Schede in `temi/O1-*.md` ... `temi/O3-*.md`. Revisione: nel giro del memo aggiornato.
+| # | Candidato | Verdetto del ricercatore | Perché (in breve; prove nella scheda) |
+|---|---|---|---|
+| O1 | memoria a livelli KVM: rischio Red Hat | regge con condizioni | concorrente gratuito di oggi = kernel tarato (Red Hat, 27/2/2026); patch QEMU non pubblicate; Proxmox e OpenStack senza piani; "accendi e funziona" solo in OpenShift; partire entro circa un anno |
+| O2 | memoria a livelli KVM: dolore dei provider | regge con condizioni | OVH, netcup, Hetzner dichiarano il dolore con cifre; contrari: Hetzner -15% a Helsinki, Contabo -5-11%; netcup rifiuta l'overbooking nascosto; 250-380 provider medi UE; Sangfor letto da terzi |
+| O3 | CRA: primi clienti e forma del prodotto | regge con condizioni | rami BSP fermi dopo un anno (72-139 stable di arretrato); prima il merge delle stable, poi backport; 6.1 e 6.6 finiscono a dicembre 2027; DAVE e PHYTEC concorrenti o canali |

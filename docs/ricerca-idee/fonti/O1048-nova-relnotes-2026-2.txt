@@ -1,0 +1,937 @@
+URL: https://docs.openstack.org/releasenotes/nova/2026.2.html
+Scaricata: 2026-12-13 22:01 UTC
+HTTP: 200 text/html 
+---
+2026.2 Series Release Notes — nova  documentation
+Toggle navigation
+Global Search
+Software
+Overview
+OpenStack Components
+SDKs
+Deployment Tools
+OpenStack Map
+Sample Configs
+Use Cases
+Users in Production
+Ironic Bare Metal
+Edge Computing
+Telecom & NFV
+Science and HPC
+Containers
+Enterprise
+User Survey
+Events
+OpenInfra Summit
+Project Teams Gathering
+OpenDev
+Community Events
+OpenStack & OpenInfra Days
+Summit Videos
+Community
+Welcome! Start Here
+OpenStack Technical Committee
+Speakers Bureau
+OpenStack Wiki
+Get Certified (COA)
+Jobs
+Marketing Resources
+Community News
+Superuser Magazine
+OpenInfra Foundation Supporting Organizations
+OpenInfra Foundation
+Marketplace
+Training
+Distros & Appliances
+Public Clouds
+Hosted Private Clouds
+Remotely Managed Private Clouds
+Consulting & Integrators
+Drivers
+Blog
+Docs
+Join
+Sign up for Foundation Membership
+Sponsor the Foundation
+More about the Foundation
+Log In
+2026.2 Series Release Notes
+2026.2 Series Release Notes
+¶
+34.1.0-7
+¶
+Bug Fixes
+¶
+Fixed
+bug 2174972
+where, with the libvirt driver, an instance was left in
+ERROR
+and
+its migration in
+error
+after a live migration that failed once it
+had started, or that was aborted, even though the migration had been
+rolled back and the instance was still running on the source host. The
+instance now stays
+ACTIVE
+and the migration ends as
+failed
+or
+cancelled
+.
+Restarting
+nova-scheduler
+,
+nova-conductor
+or
+nova-compute
+no
+longer fails the requests their RPC server had already consumed when the
+graceful shutdown started. This could happen when the RPC server was slow
+to dispatch a request to the service manager and the manager shut down
+before that. The manager now waits until the RPC server has dispatched
+all requests and then proceeds.
+See
+bug 2169804
+.
+34.1.0
+¶
+Known Issues
+¶
+The image signature verification against user provided trusted certificates
+feature does not always verify the image signature. There are multiple
+issues.
+The signature verification only happens when the image is downloaded from
+Glance. If the image is already in the compute node’s image cache when a
+new VM or an incoming cold migration requests the feature the image
+download code is skipped and therefore the image signature is not verified
+against the certificates the owner provided in the VM’s definition.
+Additionally during cross cell cold migration Nova does not copy the
+trusted certificates list attached to the VM from the source cell to the
+destination cell DB so no image signature verification happen in the
+destination cell for this VM any more.
+During shelve Nova creates a snapshot of the VM and uploads it to Glance.
+Nova does not sign the uploaded image so during unshelvig of the VM no
+signature verification happens.
+See bug #2169692
+Bug Fixes
+¶
+Fixed
+bug 2088831
+where
+creating a server with a flavor requesting memory encryption
+(
+hw:mem_encryption
+) failed with a 400 error when unified limits quotas
+were enabled (
+[quota]driver
+=
+nova.quota.UnifiedLimitsDriver
+). The
+unified limits quota check built its resource request from the flavor
+alone, without the image, causing a spurious flavor/image conflict during
+extra spec translation. The image metadata is now included in the quota
+check.
+Resizing or restoring a soft-deleted server with a flavor requesting
+memory encryption (
+hw:mem_encryption
+) no longer fails with a 400 error
+when unified limits quotas are enabled
+(
+[quota]driver
+=
+nova.quota.UnifiedLimitsDriver
+). The image metadata
+of the server is now included in the quota checks for these operations.
+See
+bug 2088831
+for
+details.
+Bug #2170617
+:
+Fixed stale volume
+connection_info
+remaining in the block device
+mapping after a failed rebuild. A later hard reboot or delete could
+connect to or disconnect from the previous target and LUN, which may
+belong to a different volume. The
+connection_info
+is cleared when
+the volume attachment is replaced during rebuild.
+Fixed a bug where a PCI device (including an SR-IOV based vGPU) claimed on
+the destination host of an evacuation was not freed when the evacuation
+failed on that host after the claim, for example because spawning the
+instance failed. The device stayed allocated to the instance, which then
+had PCI devices allocated on both the source and the destination host,
+until the periodic resource audit on the destination host freed it. Any
+aborted move claim also left the migration context on the instance. See
+bug 2160347
+.
+Fixed pagination of
+GET
+/servers/{server_id}/os-volume_attachments
+to apply
+limit
+and
+offset
+after excluding block device mappings
+that are not visible in the response. Previously, local disks and, from
+microversion 2.89, volumes without an attachment ID consumed positions
+in pages. This could produce short or empty pages while attachments
+remained, or repeated attachments when clients advanced the offset by
+the number of returned attachments.
+The graceful shutdown of
+nova-compute
+with the libvirt driver no
+longer always waits for the full
+[DEFAULT]/manager_shutdown_timeout
+.
+The libvirt event handler threads never stopped, so the shutdown of the
+service thread pools waited for them until the timeout, and the queued
+live migrations were not cancelled. These threads now stop when the
+service shuts down.
+See
+bug 2169804
+.
+Fixes a regression in 2026.1 where all requests to the deprecated
+/os-volumes_boot
+API failed with an unhandled
+HTTP
+500
+due to a
+KeyError:
+'body'
+in the request body validation.
+34.0.0
+¶
+Prelude
+¶
+The OpenStack 2026.2 Hibiscus (Nova 34.0.0) release includes many new features
+and bug fixes. Please be sure to read the upgrade section which describes the
+required actions to upgrade your cloud from 33.0.0 (2026.1) to 34.0.0
+(2026.2).
+As a reminder, OpenStack 2026.2 is not a
+Skip-Level-Upgrade Release
+(starting from now, we name it a
+SLURP release
+) meaning that you can’t
+do rolling-upgrade from 2025.2, you first need to upgrade to 2026.1.
+There are a few major changes worth mentioning. This is not an exhaustive
+list:
+The latest Compute API microversion supported for 2026.2 is
+v2.104
+.
+Nova now supports launching instances with AMD SEV-SNP memory encryption,
+the third generation of AMD’s Secure Encrypted Virtualization. SEV-SNP
+provides stronger integrity protection than SEV-ES and enables platform
+attestation, allowing guest owners to verify the integrity of their VMs
+via signed attestation reports.
+Nova now supports Intel Trust Domain Extensions (TDX) for confidential
+computing on Intel platforms (5th Gen Xeon Scalable or later). Intel TDX
+provides hardware-enforced memory encryption and CPU state isolation,
+protecting guests from the hypervisor and other privileged software.
+Nova’s libvirt driver now supports Cyborg-managed mediated devices (such
+as vGPUs) via a new
+MDEV
+accelerator request binding type. Operators
+can choose to manage vGPU/mdev lifecycle through Cyborg as an alternative
+to Nova’s native support. Both management paths coexist safely thanks to
+a new
+OWNER_NOVA
+trait that prevents scheduling collisions between
+Nova-managed and Cyborg-managed devices.
+Nova now supports unpinning and re-pinning the availability zone of an
+instance via the
+PUT
+/servers/{server_id}
+API in a new microversion.
+Operators can unpin an instance from its AZ, migrate it to another AZ,
+and optionally re-pin it there, without deleting and recreating the
+instance.
+Cold migration and resize are now supported for instances with
+virtiofs
+Manila share attachments. Shares are transparently re-mounted
+on the destination host during migration and remain available on the
+source until resize is confirmed, enabling clean rollback on revert.
+Native threading is now the default concurrency mode for almost all Nova
+services. Console proxy services (novncproxy, serialproxy,
+spicehtml5proxy) also gained threading support but remain on
+eventlet by default. The legacy eventlet mode is deprecated and will be
+removed in a future release.
+Nova services implement task tracking as part of the ongoing graceful
+shutdown feature. During shutdown, services monitor in-progress tasks
+and wait for them to complete instead of waiting a fixed timeout.
+Operators get detailed logs of tasks completed during shutdown, as well
+as those that remain incomplete at timeout.
+New Features
+¶
+The libvirt driver can now support requests for guest RAM to be encrypted
+using the AMD SEV-SNP(Secure Nested Paging), in addition to AMD SEV and
+AMD SEV-ES.
+Usage of AMD SEV-SNP for memory encryption can be required either via
+a flavor which has the
+hw:mem_encryption_model
+extra spec set to
+amd-sev-snp
+, or via an image which has the
+hw_mem_encryption_model
+property set to
+amd-sev-snp
+.
+Intel TDX (Intel Trust Domain Extensions) is now available as a memory
+encryption option in the libvirt driver.
+Usage of Intel TDX for memory encryption can be required either via
+a flavor which has the
+hw:mem_encryption_model
+extra spec set to
+intel-tdx
+, or via an image which has the
+hw_mem_encryption_model
+property set to
+intel-tdx
+.
+For more details, see the
+Intel TDX documentation
+.
+Cold migration and resize of instances with virtiofs share attachments
+is now supported. Share attachments are automatically re-established on
+the destination host during migration and cleaned up appropriately during
+revert. This feature requires all
+nova-compute
+services to be
+upgraded to
+SERVICE_VERSION
+74
+or later.
+The libvirt driver now supports Cyborg-managed mediated devices
+(MDEVs). When Cyborg accelerator requests (ARQs) include MDEV
+attach handles, Nova will create the corresponding mediated
+devices on the compute host before instance boot, following the
+same pattern used for Nova-managed vGPUs. This enables operators
+to use Cyborg for managing GPU/vGPU accelerators alongside Nova’s
+existing vGPU support.
+Graceful shutdown now uses a task tracking mechanism instead of a fixed
+time based sleep to wait for in-progress tasks to finish. When
+nova-compute
+,
+nova-conductor
+or
+nova-scheduler
+receives
+SIGTERM
+, the service manager logs all in-progress tasks and waits
+only until they complete (or until
+[DEFAULT]/manager_shutdown_timeout
+is reached), instead of
+always sleeping for the full timeout.
+Nova now reports the
+OWNER_NOVA
+trait on all resource providers
+it manages in Placement. This includes root compute node providers
+and child providers for pGPUs, memory encryption, and PCI devices.
+The owner_nova_filter request prefilter adds
+OWNER_NOVA
+as a
+required trait during scheduling if all nova-compute services are
+upgraded. This ensures the scheduler only considers
+Nova-managed resource providers, distinguishing them from
+providers managed by other services such as Cyborg.
+New configuration options
+[libvirt]images_cpu_time_limit
+and
+[libvirt]images_address_space_limit
+have been added to enable tuning of
+process limits for qemu-img. The default for
+[libvirt]images_address_space_limit
+is increased from a hard-coded 1G
+to 2G in order to accommodate larger image requirements in newer versions
+of Ceph. For more details, see bug
+#2116852
+.
+Nova compute now reconciles stale Manila share access rules. When the
+source host’s share access is not revoked during a cold migration or
+resize confirm/revert (for example because manila-api is unreachable), the
+orphaned rule remains granted with nothing to retry the cleanup. Each
+compute now revokes such orphaned rules at start-up and periodically. The
+interval is controlled by the new
+[DEFAULT]
+stale_share_access_reconcile_interval
+option (default 1800
+seconds); setting it to
+0
+or a negative value disables the periodic
+task while leaving the start-up reconcile in place.
+Manila share access rules created by Nova now record the owning
+instance’s UUID in the access rule’s resource lock
+lock_reason
+field. Operators can enumerate a share’s access locks to trace each
+per-instance grant back to an instance, which helps track migration
+off the legacy shared
+nova
+CephFS grant (see bug 2161761).
+The default concurrency mode is now switched from eventlet to native
+threading for nova-conductor, and nova-compute services.
+The concurrency mode can still be switched back to eventlet if needed
+per service. Please read the
+concurrency
+guide for more details.
+The websocketproxy (
+nova-novncproxy
+,
+nova-serialproxy
+, and
+nova-spicehtml5proxy
+) can now be run in native threading mode instead
+of with eventlet. This is an experimental feature that is disabled by
+default. Please read the
+concurrency
+guide for more details:
+https://docs.openstack.org/nova/latest/admin/concurrency.html
+A new microversion has been added to allow unpinning and re-pinning the
+availability zone for an instance. By doing a
+PUT
+/servers/{server_id}
+containing a value for
+pinned_availability_zone
+, a user can remove the
+AZ or add it back. For re-pinning, only the current AZ of the instance is
+allowed to be set (i.e. equal to the
+OS-EXT-AZ:availability_zone
+)
+value.
+Known Issues
+¶
+There is a known issue where a migration-related task tracked on the
+destination compute service may be left in-progress if an error on
+the source compute ends the operation without notifying the
+destination. Since the source and destination compute services
+track their tasks independently, the source has no way to end the
+task tracked on the destination in this case, leaving it reported as
+still in-progress. Due to this bug, destination
+nova-compute
+service shutdown may take the full configured
+[DEFAULT]/manager_shutdown_timeout
+to shutdown, instead of
+exiting as soon as the operation actually ends. Two known cases of
+this are:
+The
+live_migration_at_dest
+task being left in-progress if the
+live migration is rolled back during
+pre_live_migration
+.
+The
+prep_resize_at_dest
+task being left in-progress if
+resize_instance
+/cold migration fails on the source compute
+before it hands off to
+finish_resize
+on the destination.
+See
+bug 2166009
+for more details.
+Upgrade Notes
+¶
+Two indexes were added to the
+migrations
+table:
+migrations_by_src_host_nodes_and_status_idx
+and
+migrations_by_dest_host_nodes_and_status_idx
+. These indexes optimize
+migration lookups for a specific compute node by source or destination
+host/node and are used by the
+_cleanup_incomplete_migrations
+periodic
+task (run every 5 minutes by default on each compute service). In
+environments with large migration tables, this significantly reduces query
+latency and improves the nova-conductor performance. See
+bug 2121465
+for details.
+The nova-compute service with libvirt driver now fails to start if any
+instance in its host requires the memory encryption feature by AMD SEV-ES
+but it also detects AMD SEV-SNP enabled in the host hardware. The detection
+is based on the sev_snp parameter of the kvm_amd kernel module, exposed at
+/sys/module/kvm_amd/parameters/sev_snp
+.
+Existing instances with AMD SEV-ES memory encryption should be migrated or
+deleted from the host before SEV-SNP is enabled in the hardware.
+A new configuration option
+[DEFAULT]
+concurrency_backend
+has been added
+to allow operators to explicitly select the concurrency backend used by Nova
+services. Accepted values are
+auto
+(default),
+threading
+, and
+eventlet
+. When set to
+auto
+each Nova binary applies its own
+built-in deployment default: in 2026.2 (Hibiscus) all services default to
+native threading except the novnc/serial/spice console proxy services and CLI
+entry points (nova-manage, nova-policy, nova-status). Setting an explicit
+value overrides the per-binary default for every service that reads the
+config file. The environment variable
+OS_NOVA_DISABLE_EVENTLET_PATCHING
+takes precedence over this option when both are set. See the
+concurrency admin guide
+for
+details.
+The Cyborg (accelerator) client in Nova has been switched from using
+a raw keystoneauth1 adapter to using openstacksdk. This brings
+automatic microversion negotiation and aligns with how other service
+clients in Nova (Ironic, Manila) are implemented. No configuration
+changes are required.
+Python 3.10 support has been dropped. The minimum version of Python now
+supported by nova is Python 3.11.
+The libvirt driver now fails when file-backed memory is enabled but
+the
+[DEFAULT]
+reserved_host_memory_mb
+option is not set to 0, because
+reservation is not compatible with file backed memory.
+The
+OWNER_NOVA
+trait scheduling requirement is version-gated
+and only activates when all nova-compute services report service
+version 73 or higher. The version check is performed per
+scheduling request. During a rolling upgrade, a warning is logged
+for each request where the trait cannot be added because not all
+computes are upgraded.
+The new stale share access reconcile does not revoke legacy shared
+nova
+CephFS grants, non-nova cephx identities, or access rules for
+shares that have no remaining share mappings. Draining those pre-existing
+grants remains an operator task.
+The deprecated
+[oslo_policy]
+enforce_scope
+configuration option has
+been removed in oslo.policy version 6.0.0 which will impact Nova as
+there is no longer any way to disable RBAC policy scope enforcement; scope
+checks are now always enforced regardless of configuration.
+If you are not upgrading the oslo.policy to 6.0.0, then there will not be
+any change in scope enforcement behaviour.
+The deprecated
+[libvirt]
+num_memory_encrypted_guests
+option has been
+removed. Now the maximum memory encrypted guests is detected automatically
+using libvirt API.
+Linux bridge VIF support has been removed from Nova. The
+VIF_TYPE_BRIDGE
+VIF type is no longer supported by the libvirt virt driver.
+Operators using Neutron’s Linux bridge mechanism driver must migrate their
+deployments to a supported backend such as Open vSwitch (OVS) or OVN before
+upgrading Nova. Note that neutron removed support for the Linux bridge in
+2025.1 (epoxy).
+Impact:
+Instances with
+binding:vif_type=bridge
+ports will fail to start on
+upgraded compute nodes with a clear error message.
+Existing instances using Linux bridge VIFs cannot be managed by upgraded
+compute nodes until migrated to supported VIF types.
+Required Actions:
+Migrate workloads from Neutron Linux bridge backend to a supported backend
+before upgrading Nova compute nodes.
+Update Neutron configuration to use supported mechanism drivers (OVS, OVN,
+SR-IOV, etc.).
+Remove any Nova-specific Linux bridge configuration options.
+When you are upgrading to 2026.2 (Hibiscus) or newer the default
+configuration of nova-conductor, and nova-compute services
+change to run these services with native threading mode by default
+instead of the legacy eventlet mode. We recommend to decouple the
+upgrade from the concurrency mode change to reduce the risk of issues.
+To do that either test the native threading mode of these services already
+in 2026.1 (Gazpacho) or ensure that your service configuration is
+explicitly using the eventlet mode before you upgrade and only change to
+threading mode after the upgrade was successful. Please read the
+concurrency
+guide for more details on how to configure the mode.
+Deprecation Notes
+¶
+Eventlet based concurrency mode is now deprecated and will be removed in a
+future release, not earlier than 2027.2. Nova services that are still
+configured to run with eventlet will log a deprecation warning at startup.
+Operators should migrate to native threading mode. All Nova services except
+the console proxy services (nova-novncproxy, nova-serialproxy,
+nova-spicehtml5proxy) already run in native threading mode by default. The
+console proxy services still default to eventlet mode and require explicit
+configuration to enable native threading. Please read the
+concurrency
+guide for details on how to configure native threading mode.
+Security Issues
+¶
+CephFS Manila shares attached to instances now use a per-instance,
+per-host cephx identity instead of a single shared
+nova
+identity.
+Previously a cephx key recovered from one instance or compute host
+granted access to every CephFS share in the cloud. New grants derive
+the identity from the instance UUID and compute host name. Grants
+created before the upgrade keep the shared
+nova
+identity until the
+instance next mounts the share (for example on start, reboot, or
+migration). See
+bug 2161761
+.
+Bug #2158919 is fixed, which involved an authenticated user able to poison
+the server-side allowed origins list (and potentially exhaust memory by
+extending it until failure).
+Bug Fixes
+¶
+Fixed bug
+1761361
+where ‘local’ RBD disks did not use the up-to-date
+Ceph monitor addresses during live migrations, which could lead to
+connection failures when connecting the disk on the destination hypervisor.
+The fix ensures that the latest Ceph monitor addresses are used during
+live migrations, improving the reliability of migrations involving RBD disks.
+The instance info cache now preserves the existing interface network MTU
+metadata when an interface from a new network is attached to an instance.
+Previously the MTU for already-attached interfaces could be dropped from
+the cache, which could cause live migration to fail with a source and
+destination network card MTU mismatch. See
+Bug 2080531
+for more
+details.
+Fixes an bug where deleting a volume backed server during the creation
+phase(building) could leave its cinder volume attachment behind.
+We will now check for already created BDMs during this deletion phase
+and will call/notify cinder for deleting these attachments.
+Bug #2105896
+: Fix error when multiple security groups in a project
+share the same name. The security group resolution now checks UUIDs
+before names, ensuring that a request using a specific UUID is never
+blocked by a naming collision. When a security group is requested by
+name and multiple groups share that name, a
+NoUniqueMatch
+error is
+raised prompting the user to use a UUID instead.
+Bug #2108974
+: Fix keypairs lost during cross-cell resize. When an
+instance was resized across cells, the keypairs stored in the
+instance_extra
+table were not loaded from the source cell before
+cloning the instance to the destination cell. As a result, the keypairs
+column was written as NULL in the target cell database, effectively
+losing the server’s keypair data after confirming the resize.
+The ironic virt driver now overrides
+get_num_instances
+to use the
+node cache instead of the default implementation which calls
+list_instances
+and loads each instance via a database call. This
+improves the performance of the
+sync_power_states
+periodic task
+for deployments with a large number of baremetal nodes. See
+bug 2117700
+for details.
+Bug #2129678
+: Setting
+volume_clear
+=
+none
+in
+nova.conf
+configures Nova to not clear a
+deleted volume and to let a external tool to do so. By using this
+configuration and LVM volume type, when a previous image is deleted and a
+new one is created, the command
+lvcreate
+detects that a image still
+exists and asks for interactively wipe the old image in order to create a
+new one, which the default option is
+no
+, e.g., to abort the operation.
+If a user is creating a new virtual machine this leads to an error and the
+VM is not created.
+This patch addresses this by adding the
+-y
+flag, which runs
+lvcreate
+in non-interactive mode with the default option being
+yes
+.
+Bug #2134375
+: Fix ports remain during creating instance
+with multiple network when error occurs updating first port.
+Fixed slow nova-compute startup caused by lazy-loading instance
+attributes. During init_host(), the _validate_vtpm_configuration()
+method accesses instance.flavor and instance.image_meta, which
+triggered 2*N sequential database queries for N instances. These
+attributes are now pre-loaded in the initial InstanceList query,
+reducing startup time significantly for hosts with many instances.
+Bug #2144660
+: Fix NUMA cell sorting for non-PCI VMs with pack strategy.
+When using the
+pack
+NUMA cell allocation strategy, the compute claim
+was not passing
+pci_stats
+to
+numa_fit_instance_to_host
+for VMs
+without PCI requests. This caused the PCI-aware NUMA cell sort to be
+skipped, allowing non-PCI VMs to land on NUMA nodes holding PCI devices
+instead of being steered away from them.
+Fixed the
+bug #2152697
+that prevented pre-existing VMs with dedicated
+CPUs to be live migrated after Gazpacho.
+Bug #2153425
+: Fix scheduler limits not being honored during
+live migration compute claims, causing allocation ratios to be
+ignored.
+Fixes
+bug 2154495
+by limiting vTPM and pCPU startup validation to the
+libvirt driver. Drivers that cannot support vTPM, such as Ironic, no
+longer inspect every local instance’s flavor and image metadata during
+nova-compute
+startup to check for persisted vTPM requests.
+[
+bug 2157891
+] Fixed
+AMD SEV-ES support reported when AMD SEV-SNP is enabled. This is aligned
+with recent firmware update, which disables AMD SEV-ES when AMD SEV-SNP
+is enabled.
+Bug #2158967
+: Fixed
+wrong validation of the
+hw_firmware_stateless
+image property. Now
+creating a server with BIOS boot and the
+hw_firmware_stateless
+property
+set to
+True
+is accepted and succeeds, because BIOS is always stateless
+and this request is valid.
+Note that
+hw_firmware_statelsss=True
+in image properties is effectively
+ignored when a server is created with BIOS boot, to preserve the existing
+behavior.
+Bug #2158972
+: Fixed
+the wrong status code returned by API when an instance is created with
+locked memory enabled but mem_page_size unset. It now returns 400 instead
+of 403.
+Bug #2160224
+: Fixed the
+GET servers/<server_id>/os-volume_attachments/<volume_id>
+and
+GET servers/<server_id>/os-volume_attachments
+not to intermittently
+return an empty attachment_id (or return HTTP 400 if response body schema
+validation is enabled) while the volume is being attached to the server in
+microversion 2.89 or newer.
+The show API will keep returning 404 until the attachment_id is populated.
+The list API will keep filtering out the attachment from the response
+until the attachment_id is populated.
+Fixes an
+O(N^2)
+provider tree deep-copy that occurred each time a
+provider was inserted during
+ProviderTree.populate_from_iterable()
+.
+Now a provider sub-tree is used and only the
+K
+rooted providers at the
+requested node are copied.
+Improved nova-compute startup and resource reporting performance for large
+Ironic deployments. The compute service now avoids repeated per-instance
+metadata lookups during startup, limits vTPM startup validation to the
+libvirt driver, avoids deep-copying the full Placement provider tree for
+each Ironic node, and can update per-node resources concurrently using the
+new
+[compute]update_resources_max_workers
+option.
+The new option defaults to
+1
+, preserving the previous sequential
+behavior. Operators of large Ironic deployments can increase it to reduce
+update_available_resource
+startup and periodic-task latency, trading
+lower wall-clock time for additional nova-compute CPU usage and Placement
+API concurrency.
+Fixed a bug where detaching an NFS share left
+orphaned access rules when another instance on a
+different host used the same share.
+See
+bug 2161868
+.
+[
+bug 2123895
+]
+Fixed service endpoint discovery with
+[oslo_limit]
+configuration when
+unified limits quotas are enabled.
+Bug 2140631
+has been fixed. When using unified limits, the quota
+check now includes resource groups requested through PCI aliases
+(
+pci_passthrough:alias
+extra specs), neutron port bandwidth resources
+(
+NET_BW_IGR_KILOBIT_PER_SEC
+,
+NET_BW_EGR_KILOBIT_PER_SEC
+), and
+Cyborg device profile resources (for example,
+FPGA
+). Simple custom
+resources requested directly from flavor
+resources:
+extra specs, such
+as GPU resources, were already included. The enforcement chain now uses a
+full
+RequestSpec
+so these additional resource groups are counted in
+unified-limits quota checks.
+A new
+[libvirt]live_migration_monitor_interval
+config option has
+been added to control how frequently migration stats are saved to
+the database during live migrations. The default remains 5 seconds.
+In environments where long-running live migrations produce enough
+database writes to overwhelm the message queue, this interval can
+be increased to reduce the frequency of RPC calls to nova-conductor.
+See
+bug 2091138
+for details.
+However, nova metadata handler rejects a proxied metadata request if wrong
+signature was used for the request, but it logged the expected signature.
+This is now fixed and the expected signature is not present in the warning
+anymore. In case of concerns regarding the logged signature, it is advised
+to replace
+metadata_proxy_shared_secret
+in nova and neutron
+configuration.
+See
+bug #2150094
+description for more details.
+Other Notes
+¶
+The virt driver API has been extended with a new
+process_instances_at_startup
+function. Drivers can optionally
+override its default no-op implementation to process instances during
+nova-compute
+startup and perform any driver-specific initialization
+or validation they require.
+Optimized the discovery of PCI passthrough devices and added caching.
+Previously libvirt was called 3 times per device, this has been
+reduced to a single call.
+Note
+Separately, please be aware of an upstream bug in libvirt (< 10.5)
+that caused an leak of GSource objects, which slowed down
+queries over time.
+https://gitlab.com/libvirt/libvirt/-/commit/98f1cf88fa7e0f992d93f376418fbfb3996a9690
+this page last updated: 2026-12-13 14:04:18
+Except where otherwise noted, this document is licensed under
+Creative Commons
+Attribution 3.0 License
+. See all
+OpenStack Legal Documents
+.
+found an error? report a bug
+OpenStack Documentation
+Guides
+Install Guides
+User Guides
+Configuration Guides
+Operations and Administration Guides
+API Guides
+Contributor Guides
+Languages
+Deutsch (German)
+Français (French)
+Bahasa Indonesia (Indonesian)
+Italiano (Italian)
+日本語 (Japanese)
+한국어 (Korean)
+Português (Portuguese)
+Türkçe (Türkiye)
+简体中文 (Simplified Chinese)
+nova
+Current Series Release Notes
+2026.2 Series Release Notes
+34.1.0-7
+34.1.0
+34.0.0
+2026.1 Series Release Notes
+2025.2 Series Release Notes
+2025.1 Series Release Notes
+2024.2 Series Release Notes
+2024.1 Series Release Notes
+2023.2 Series Release Notes
+2023.1 Series Release Notes
+Zed Series Release Notes
+Yoga Series Release Notes
+Xena Series Release Notes
+Wallaby Series Release Notes
+Victoria Series Release Notes
+Ussuri Series Release Notes
+Train Series Release Notes
+Stein Series Release Notes
+Rocky Series Release Notes
+Queens Series Release Notes
+Pike Series Release Notes
+Ocata Series Release Notes
+Newton Series Release Notes
+Mitaka Series Release Notes
+Liberty Series Release Notes
+Page Contents
+2026.2 Series Release Notes
+34.1.0-7
+Bug Fixes
+34.1.0
+Known Issues
+Bug Fixes
+34.0.0
+Prelude
+New Features
+Known Issues
+Upgrade Notes
+Deprecation Notes
+Security Issues
+Bug Fixes
+Other Notes
+OpenStack
+Projects
+OpenStack Security
+Blog
+News
+Community
+User Groups
+Events
+Jobs
+Companies
+Contribute
+Documentation
+OpenStack Manuals
+Getting Started
+API Documentation
+Wiki
+Branding & Legal
+Legal Docs
+Logos & Guidelines
+Trademark Policy
+Privacy Policy
+OpenInfra CLA
+Stay In Touch
+The OpenStack project is provided under the
+Apache 2.0 license
+. Docs.openstack.org is powered by
+Rackspace Cloud Computing
+.

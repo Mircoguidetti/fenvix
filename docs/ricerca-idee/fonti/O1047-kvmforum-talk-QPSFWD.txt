@@ -1,0 +1,43 @@
+URL: https://pretalx.com/kvm-forum-2026/talk/QPSFWD/
+Scaricata: 2026-12-13 22:00 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+QEMU memory tiering ::
+KVM Forum 2026 ::
+pretalx
+Skip to main content
+KVM Forum 2026
+Schedule
+Sessions
+Speakers
+login
+QEMU memory tiering
+As memory is getting much more expensive nowadays due to AI deployments, we have been looking into how to save RAM without sacrificing VM performance. One way to achieve it is to leverage a tiered memory approach, with the help of relatively cheaper but still fast storages like SSDs.
+Since Linux provides very reliable and efficient two-tiered memory hierarchy over tens of years with swap system, one way to achieve it is to leverage Linux kernel's tiering capability. We can also easily achieve per-VM tiering by leveraging functions like memcg. It means QEMU can fully offlload the whole tiering logic to Linux meanwhile benefit from whatever new coming to Linux too (like, MGLRU).
+However, since QEMU hypervisor isn't tier-aware, some operations (like live migration) can cause severe performance issues. Some numbers will be shared to demonstrate this issue.
+We will explore multiple solutions, one of which may involve new system calls introduced to Linux for userspace tier-aware memory accesses. Another option is to teach QEMU to do the tiering on its own. I'll also introduce the solution based on existing Linux interfaces to reduce the performance issue to minimum (mincore()+MADV_PAGEOUT) which can remedy the migration problem to a large extent. I found that with relatively small kernel change I can further remove the last problems, majorly swap overshoot due to async reclaim of MADV_PAGEOUT.
+PX
+Peter Xu
+Red Hat virtualization engineer, working on QEMU/KVM and Linux.
+15:45
+–
+16:15
+Nov. 12, 2026 ·
+Harbour B
+Talk
+Save
+Saved
+Feedback
+Details
+slides (1.7 MB)
+Around this session
+15:15
+Scaling CPU Overcommit in KVM with Dynamic MWAIT Interception and Coroutine vCPUs
+15:45
+Dpio-af: a rust-native framework for building disaggregated data planes
+powered by
+pretalx
+·
+Contact us
+·
+Privacy

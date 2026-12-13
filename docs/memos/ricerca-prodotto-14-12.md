@@ -1,11 +1,10 @@
-# Ricerca di un prodotto da costruire: risultato del 13/12/2026 sera, aggiornato nella notte (giri 8 e 9)
+# Ricerca di un prodotto da costruire: risultato del 13/12/2026 sera, aggiornato nella notte (giri 8, 9 e 10)
 
 ## Cosa ha verificato / cosa NON ha verificato
 
 **Verificato:**
-- 9 giri di ricerca con 38 ricercatori (giri 8 e 9 nella notte: schede M1-M5 e N1-N3) (istanze di Claude): ogni pagina usata è scaricata intera con
-  `docs/ricerca-idee/strumenti/prendi.py` e salvata in `docs/ricerca-idee/fonti/` (2.206 file dopo il giro 9, di cui 444 con risposta diversa da HTTP 200, cioè vuoti
-  o bloccati). Ogni fatto qui sotto rimanda a una scheda in `docs/ricerca-idee/temi/`, dove c'è la fonte con l'ID.
+- 10 giri di ricerca con 41 ricercatori (giri 8, 9 e 10 nella notte: schede M1-M5, N1-N3, O1-O3) (istanze di Claude): ogni pagina usata è scaricata intera con
+  `docs/ricerca-idee/strumenti/prendi.py` e salvata in `docs/ricerca-idee/fonti/` (2.387 file dopo il giro 10, di cui 491 con risposta diversa da HTTP 200: 486 vuoti o bloccati e 5 registri di comandi git letti). Ogni fatto qui sotto rimanda a una scheda in `docs/ricerca-idee/temi/`, dove c'è la fonte con l'ID.
 - I calcoli dei candidati sono in `docs/ricerca-idee/calcoli/`, ognuno rifatto in un secondo modo (Python e awk).
 - L'elenco di tutte le idee guardate, con l'esito, è in `docs/ricerca-idee/registro.md`.
 
@@ -14,7 +13,7 @@
   sì di Mirko.
 - Nessun cliente è stato contattato: se qualcuno paga una percentuale lo dice solo una conversazione (serve il sì).
 - I numeri dei venditori (risparmi, clienti, ricavi) restano numeri dei venditori.
-- Le pagine lette per intero sono circa 1.520 (1.150 nei giri 1-7, 244 al giro 8 comprese 15 riletture, 125 al giro 9 comprese 3 riletture, più 7 riletture di fonti del giro 8 non contate): è la somma di quanto dichiarato dai ricercatori, comprese alcune
+- Le pagine lette per intero sono circa 1.620 (1.150 nei giri 1-7, 244 al giro 8 comprese 15 riletture, 125 al giro 9 comprese 3 riletture, più 7 riletture di fonti del giro 8 non contate, 104 al giro 10 comprese 6 riletture): è la somma di quanto dichiarato dai ricercatori, comprese alcune
   riletture; non le ho ricontate una per una.
 
 **Cosa vendiamo e a chi:** cambia per candidato; ogni sezione ha la sua riga.
@@ -64,6 +63,10 @@ server quando servono i moduli più densi [M2072]. memtierd di Intel non ha vers
 - Google (E2) e AWS (istanze T) fanno overcommit della memoria con software proprio [K2010, K2015]: la domanda è
   provata da chi lo fa in casa.
 - Sangfor (su KVM) vende un tiering della memoria: **le sue pagine erano tutte bloccate**, so solo i titoli [K2053-K2056, K2059, K2061].
+  Giro 10, da fonti di terzi (stampa italiana: comunicato e intervista): modulo proprio nel kernel, riporta in RAM le pagine
+  solo quando servono (senza anticipare), al massimo raddoppia la RAM vista, si sceglie VM per VM, adatto a web server e
+  uffici; venduto tramite rivenditori ad aziende dentro la sua piattaforma [O2026, O2030]; che non punti ai provider di VPS è una
+deduzione.
 - Gratis: zswap, DAMON, MGLRU nel kernel; memtierd di Intel (open source) fa già "pagine ferme da N secondi → swap con
   limite di banda" per cgroup [K2044]. OpenShift (wasp-agent), Nutanix e OpenStack fanno solo swap con regole (J1).
 
@@ -124,7 +127,28 @@ server nuovi non arrivano.
 **Verdetto: regge con condizioni.** Condizioni: battere nettamente memtierd e il kernel tarato senza peggiorare la
 latenza p99, con CPU condivisa e misurando lo steal time; partire dai provider che hanno o accettano una linea "RAM
 garantita più parte elastica" scontata (come netcup e il modello Azure), non dalle linee vendute come "garantite";
-arrivare prima di Red Hat; leggere Sangfor appena si apre (bloccata anche al giro 8). Fatto in più: IDC dice che la
+arrivare prima di Red Hat; leggere Sangfor appena si apre (bloccata anche al giro 8; al giro 10 letta solo da terzi).
+
+**Giro 10: il rischio Red Hat e il dolore dei provider, misurati meglio** (`temi/O1-rischio-red-hat.md`,
+`temi/O2-dolore-provider.md`).
+- Red Hat ha chiuso la sua richiesta interna su memtierd il 27/2/2026 concludendo che "the Linux kernel today, with the
+  necessary tunings can reach competitive memory tiering performance" [O1019]: il concorrente gratuito di oggi è una
+  configurazione tarata del kernel, e la prova 1 deve battere quella, non lo swap di default.
+- "Accendi e funziona" con regolazione per VM su Proxmox o OpenStack oggi non esiste: le patch QEMU di Peter Xu al
+  13/12/2026 non sono pubblicate [O1034], Proxmox non ha il tema in roadmap [O1005], OpenStack Nova non ha specifiche
+  fino al 2027.1 [O1049, O1050], lo swap per cgroup nel kernel è fermo a una "fase 1" [O1039]. Stima (deduzione,
+  calcolo `O1_tempi` in due modi): la sola correzione della migrazione su Proxmox tra 5 mesi (poco probabile) e 11-22
+  mesi; la regolazione per VM non ha data. Red Hat costruisce "accendi e funziona" solo in OpenShift Virtualization
+  (swap in anteprima in CNV 5.0 e GA in arrivo, autopilot già GA, overcommit di default 110% in 5.1 e 150% in 5.2) [O1006, O1015, O1018, O1022], dove i provider di VPS non stanno.
+- Il dolore lo dichiarano i capi dei provider: OVH, DDR5 "six times as much as it did a year ago" e opzioni RAM dal
+  +68% al +652% per i nuovi ordini, il CEO prevede 12 volte nel 2027 [O2]; netcup, fornitori che chiedono sovrapprezzi
+  "a tre cifre", "o niente server nuovi per 1-2 anni o alzare i prezzi" [O2053]; Hetzner, in media +99% sui nuovi
+  ordini in Germania dal 15/6/2026 [O2]. Fatti contrari: Hetzner il 10/11/2026 abbassa del 15% i prezzi cloud a
+  Helsinki e dice che in Germania il limite è la rete elettrica [O2070]; Contabo ha tagliato i prezzi VPS del 5-11%
+  [O2019]. netcup ha valutato e rifiutato di alzare l'overbooking come "qualità annacquata" [O2053]: il prodotto va
+  presentato come linea elastica dichiarata e misurata, non come overbooking nascosto.
+- Provider medi nell'UE27: circa 250-380 (due modi indipendenti, ipotesi scritte nel calcolo `O2_provider_medi`).
+  Nessun piano "RAM elastica" annunciato nel 2026 nelle pagine lette [O2]. Fatto in più: IDC dice che la
 scarsità di memoria dura oltre il 2027 in alcuni segmenti [M5036 r.148].
 
 ## 3. Candidato 2: backport del kernel per il Cyber Resilience Act
@@ -186,6 +210,17 @@ clienti con CI e banco prova automatici (restringe il mercato iniziale: primo cl
 su NXP i.MX o ST STM32MP con CI e schede vere, deduzione del giro 8 [M4]); partire dalle schede più diffuse con una
 libreria condivisa; prezzo confrontato con il preventivo che hanno già.
 
+**Giro 10: cambia la forma del prodotto** (`temi/O3-cra-primi-clienti.md`). I BSP dei fornitori non sono vecchi come
+versione, ma ogni ramo si ferma dopo circa un anno: NXP 6.12 è fermo a 6.12.49 con 72 rilasci stable di arretrato, il
+6.6 ne ha 112, il 6.1.55 (base del kit i.MX9 di DAVE) 139 [calcolo O3]. In 12 mesi 11.097 CVE del kernel; un BSP fermo
+a 6.12.49 ne ha 8.097 che lo toccano, 810-2.430 dopo il filtro della configurazione, e solo 22-65 senza correzione
+stable [calcolo O3, due modi]. Quindi il lavoro è prima unire di continuo le stable sul ramo del fornitore, poi fare i
+backport quando il ramo finisce: 6.1 e 6.6 finiscono a dicembre 2027, quando parte il CRA [O3005]. Le FAQ della
+Commissione dicono che se il componente non è più supportato il produttore deve rimediare con altri mezzi, per esempio sostituendo il componente o "developing a patch
+autonomously" [O3013 r.387].
+Concorrenti e possibili canali: DAVE (Italia) e PHYTEC vendono già la manutenzione del BSP per il CRA, senza agenti
+[O3015, O3016, O3033]. Strumenti aperti riusabili: PortGPT, FixMorph, BackportBench con licenza MIT; MigGPT senza licenza [O3].
+
 ## 4. Fenvix contro ScaleOps (la domanda di Mirko delle 20:07)
 
 **Cosa vendiamo e a chi:** `fenvixd`, che libera la RAM delle sandbox degli agenti mentre aspettano, guidato dai
@@ -233,16 +268,17 @@ sullo stesso banco (sezione 6).
 
 | # | Prova | Per quale candidato | Costo | Serve il sì di Mirko? |
 |---|---|---|---|---|
-| 1 | Nostro controllo contro memtierd e kernel tarato (zswap, DAMON) su VM tipo hosting: VM in più a parità di p99, con CPU condivisa, steal time e scritture sul disco misurati | 1 | serve una macchina con KVM (questa non ce l'ha) | Sì (spesa) |
+| 1 | Nostro controllo contro memtierd e kernel tarato (zswap, DAMON, la configurazione che Red Hat giudica competitiva [O1019]) su VM tipo hosting: VM in più a parità di p99, con CPU condivisa, steal time e scritture sul disco misurati | 1 | serve una macchina con KVM (questa non ce l'ha) | Sì (spesa) |
 | 2 | Backport fatti da agenti su casi pubblici già risolti a mano (CIP, rami NXP), confronto patch per patch | 2 | chiamate API | Sì (spesa) |
 | 3 | Calcolo sulle tracce: quanta RAM-tempo sta nelle attese corte dentro il turno | 3 | gratis | No (calcolo su dati che abbiamo) |
 | 4 | Versione "tipo ScaleOps" contro i segnali sullo stesso banco, p50/p99 | 3 | gratis, ma lavoro nuovo | Sì (lavoro nuovo) |
 | 5 | Domande a 3-5 provider, produttori o piattaforme | tutti | gratis | Sì (scrivere a terzi) |
+| 6 | Unire la stable 6.12.121 sul ramo NXP lf-6.12.49 e contare i conflitti (giro 10) | 2 | gratis | Sì (lavoro nuovo) |
 
 ## 7. Pagine e revisione
 
-- Pagine salvate intere: 2.206 file in `docs/ricerca-idee/fonti/` (444 con risposta diversa da HTTP 200, vuoti o bloccati, segnati nelle schede); erano 1.604 e 297 prima del giro 8, 2.009 e 400 prima del giro 9.
-- Pagine lette per intero dichiarate dai ricercatori: circa 1.520 (1.150 prima del giro 8, 1.394 prima del giro 9).
+- Pagine salvate intere: 2.387 file in `docs/ricerca-idee/fonti/` (491 con risposta diversa da HTTP 200: 486 vuoti o bloccati, segnati nelle schede, e 5 registri di comandi git del giro 10, O3001-O3004 e O3039); erano 1.604 e 297 prima del giro 8, 2.009 e 400 prima del giro 9, 2.206 e 444 prima del giro 10.
+- Pagine lette per intero dichiarate dai ricercatori: circa 1.620 (1.150 prima del giro 8, 1.394 prima del giro 9, 1.519 prima del giro 10).
 - Revisione di questo memo: vedi la sezione "Revisione" in fondo (aggiunta dopo i giri).
 
 ## GSTACK REVIEW REPORT (plan-ceo-review, modalità HOLD SCOPE)
@@ -405,4 +441,33 @@ scende da "regge con condizioni" a "debole". Sezione 11 saltata (nessuna interfa
   proprietario; le condizioni d'uso del GME sono già segnate come non verificate nella scheda N2.
 
 **Esito dell'aggiornamento del giro 9:** 3 giri. Rilievi per giro (critici/alti/medi/bassi): 1) 0/0/4/3; 2) 0/0/1/0;
+3) 0/0/0/0. Tutti i giri puliti.
+
+## GSTACK REVIEW REPORT, aggiornamento del giro 10 (plan-ceo-review, HOLD SCOPE)
+
+Skill: gstack `plan-ceo-review` sull'aggiornamento (HOLD SCOPE, deciso da Claude, da rivedere). **0A Premessa:** chiudere
+i dubbi che decidono i candidati 1 e 2 (rischio Red Hat, dolore dei provider, forma del prodotto CRA). **Controllo a
+campione:** "competitive memory tiering performance" (O1019 r.5); netcup "dreistellig" e "overbooking ratios" (O2053
+r.50, 160); Hetzner Helsinki -15% e "lower purchase prices" (O2070 r.5, 183); "autonomously" (O3013 r.387); 6.1 e 6.6
+fino a dicembre 2027, 6.12 e 6.18 fino a dicembre 2028 (O3005 r.56-71). Confermati.
+**Rilievo della revisione CEO:** BASSO, l'overcommit di default 110%/150% era citato solo con O1024; la fonte diretta è
+la richiesta CNV-70550 (O1022). Corretto.
+**Esito strategico:** il giro 10 rafforza il candidato 1 sul tempo (finestra di circa un anno su Proxmox e OpenStack) e
+lo obbliga a battere il kernel tarato; il candidato 2 cambia forma (merge delle stable prima dei backport). Sezioni 1-10
+come nei report precedenti; sezione 11 saltata.
+
+### Revisione dell'aggiornamento del giro 10
+
+- **Giro 1** (revisore esterno nuovo, 42 controlli, calcoli O1-O3 rilanciati): 0 critici, 0 alti, 1 medio, 5 bassi;
+  verdetto PULITO. MEDIO: "swap GA in CNV 5.0" non provato (in 5.0 è anteprima, la GA non ha versione). Corretto nel
+  memo e in O1. BASSI: fonte PHYTEC (O3033, non O3021); 5 dei 491 file non-200 sono registri git letti; conteggi delle
+  pagine bloccate in O1 e O2; FAQ CRA "patch autonomously" è uno di due esempi; Sangfor "non ai provider" è una
+  deduzione. Corretti. Nota: il calcolo O3 legge il repository delle CVE del kernel da `/tmp/o3data/vulns` (commit
+  scritto in `calcoli/O3_cve_date.meta`): si rifà clonando quel commit.
+- **Giro 2** (revisore esterno nuovo, 31 controlli, rilettura delle correzioni): 0 critici, 0 alti, 1 medio, 2 bassi;
+  verdetto PULITO. MEDIO: in cima era rimasto "; cioè vuoti o bloccati" dopo i 5 registri git. Tolto. BASSI: per DAVE
+  aggiunta la fonte O3015 (pagina CRA); Sangfor letto da stampa italiana, non da un rivenditore. Corretti.
+- **Giro 3** (revisore esterno nuovo, 16 controlli, rilettura delle correzioni del giro 2): 0 rilievi; verdetto PULITO.
+
+**Esito dell'aggiornamento del giro 10:** 3 giri. Rilievi per giro (critici/alti/medi/bassi): 1) 0/0/1/5; 2) 0/0/1/2;
 3) 0/0/0/0. Tutti i giri puliti.

@@ -1,0 +1,19 @@
+URL: git dei fornitori (github.com/nxp-imx/linux-imx, github.com/STMicroelectronics/linux, git.ti.com/git/ti-linux-kernel/ti-linux-kernel.git, github.com/rockchip-linux/kernel) + https://www.kernel.org/releases.json
+Scaricata: 2026-12-13 22:00-22:20 UTC
+HTTP: dati letti con git ls-remote, git fetch --depth 1 <tag>, git log -1 --format=%cI, Makefile (VERSION/PATCHLEVEL/SUBLEVEL). Non è una pagina web: è il registro dei comandi e delle uscite (O3, giro 10).
+---
+## NXP i.MX (linux-imx), rami: lf-5.4.y lf-5.10.y lf-5.15.y lf-6.1.y lf-6.6.y lf-6.12.y lf-6.18.y
+Makefile testa dei rami: lf-6.1.y = 6.1.55 ; lf-6.6.y = 6.6.52 ; lf-6.12.y = 6.12.49 ; lf-6.18.y = 6.18.54
+Tag e data del commit:
+lf-6.6.y-imx95-er1 2023-11-22 ; lf-6.6.3-1.0.0 2024-02-29 ; lf-6.6.52-2.2.0 2024-11-20 ; lf-6.6.52-2.2.2 2025-11-26
+lf-6.6 tag elencati: lf-6.6.3-1.0.0 lf-6.6.23-2.0.0 lf-6.6.36-2.1.0 lf-6.6.52-2.2.0 lf-6.6.52-2.2.1 lf-6.6.52-2.2.2
+lf-6.12.3-1.0.0 2025-03-01 ; lf-6.12.20-2.0.0 2025-06-04 ; lf-6.12.34-2.1.0 2025-09-03 ; lf-6.12.49-2.2.0 2025-11-21 (ultimo tag del ramo 6.12)
+lf-6.18.2-1.0.0 2026-02-11 ; lf-6.18.20-2.0.0 2026-06-09 ; lf-6.18.37-2.1.0 2026-09-08 ; lf-6.18.54-2.2.0 2026-11-26
+## ST STM32MP (STMicroelectronics/linux)
+v6.6-stm32mp-r1 2024-11-04 ; v6.6-stm32mp-r2 2025-06-25 (6.6.78) ; v6.6-stm32mp-r3 2026-02-02 (6.6.116) ; v6.6-stm32mp-r3.1 2026-06-01 (6.6.129) ; v6.18-stm32mp-r1 2026-10-23 (6.18.37)
+## TI Sitara (ti-linux-kernel)
+tag 12.02.00.07 2026-11-19 (6.18.63); ultimo tag 11.x elencato: 11.02.21
+## Rockchip (rockchip-linux/kernel)
+develop-6.1 = 6.1.172, ultimo commit 2026-07-29 ; develop-6.6 = 6.6.89, ultimo commit 2025-09-01 ; develop-6.12 = 6.12.69, ultimo commit 2026-06-29
+## kernel.org releases.json (2026-12-06)
+mainline 7.4-rc6 ; stable 7.3.8 ; longterm 6.18.67, 6.12.121, 6.6.164, 6.1.194 ; 5.15.227 e 5.10.276 (2026-12-01) segnate iseol=True

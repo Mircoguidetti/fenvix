@@ -1,0 +1,168 @@
+URL: https://www.qemu.org/download/
+Scaricata: 2026-12-13 22:02 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Download QEMU - QEMU
+Home
+Download
+Support
+Contribute
+Docs
+Wiki
+Blog
+Download QEMU
+Source
+Grab the source code for the latest releases and compile it yourself!
+Detailed compilation instructions can be found in the wiki for
+Linux
+,
+Win32
+and
+macOS
+.
+11.2.0-rc4
+Dec 10th 2026
+signature
+—
+changes
+11.1.4
+Nov 28th 2026
+signature
+—
+changes
+11.0.5
+Sep 28th 2026
+signature
+—
+changes
+10.0.16
+Nov 28th 2026
+signature
+—
+changes
+Full list of releases
+or stay on the bleeding edge with the
+git repository!
+Build instructions
+To download and build QEMU 11.2.0-rc4:
+wget https://download.qemu.org/qemu-11.2.0-rc4.tar.xz
+tar xvJf qemu-11.2.0-rc4.tar.xz
+cd qemu-11.2.0-rc4
+./configure
+make
+Source tarballs for official QEMU releases are signed by the release
+manager using
+this GPG public key
+.
+pub   rsa2048 2013-10-18 [SC]
+CEACC9E15534EBABB82D3FA03353C9CEF108B584
+uid           [ unknown] Michael Roth <michael.roth@amd.com>
+uid           [ unknown] Michael Roth <flukshun@gmail.com>
+uid           [ unknown] Michael Roth <mdroth@utexas.edu>
+sub   rsa2048 2013-10-18 [E]
+To download and build QEMU from git:
+git clone https://gitlab.com/qemu-project/qemu.git
+cd qemu
+./configure
+make
+The latest development happens on the
+master
+branch. The stable trees are located in branches named
+stable-X.YY
+branch, where X.YY is the release
+version.
+Linux
+QEMU is packaged by most Linux distributions:
+Arch:
+pacman -S qemu
+Debian/Ubuntu:
+For full system emulation:
+apt-get install qemu-system
+For emulating Linux binaries:
+apt-get install qemu-user-static
+Fedora:
+dnf install @virtualization
+Gentoo:
+emerge --ask app-emulation/qemu
+RHEL/CentOS:
+yum install qemu-kvm
+SUSE:
+zypper install qemu
+Note: On most distributions, the above commands will install meta-packages
+that pull in other packages with emulator binaries for all available
+targets. Have a look at the package list of your distribution first if you
+only need a subset of the targets.
+macOS
+QEMU can be installed from
+Homebrew
+:
+brew install qemu
+QEMU can be installed from
+MacPorts
+:
+sudo port install qemu
+QEMU requires the most recent macOS version that is currently available.
+Support for the last previous version will be dropped two years after the
+current version has been released or when Apple drops support for it,
+whatever comes first.
+Windows
+Stefan Weil provides binaries and installers for
+both
+32-bit
+and
+64-bit
+Windows.
+MSYS2:
+QEMU can be installed using
+MSYS2
+also. MSYS2 uses
+pacman
+to manage packages. First,
+follow the
+MSYS2
+installation procedure. Then update
+the packages with
+pacman -Syu
+command. Now choose the proper command for your
+system as following:
+For 64 bit Windows 7 or above (in MINGW64):
+pacman -S mingw-w64-x86_64-qemu
+For 64 bit Windows 8.1 or above (in UCRT64):
+pacman -S mingw-w64-ucrt-x86_64-qemu
+32 bit Windows is not supported.
+Some QEMU related tools can be found in separate packages. Please see the
+MSYS2
+mingw-w64-qemu
+page
+for more information. Any QEMU package related issues can be found in
+MINGW-packages
+repository.
+Version numbering
+Since version 3.0.0, QEMU uses a time based version numbering scheme:
+major
+incremented by 1 for the first release of the year
+minor
+reset to 0 with every major increment, otherwise incremented by 1 for each release from git master
+micro
+always 0 for releases from git master, incremented by 1 for each stable branch release
+The implication of this is that changes in major version number
+do not
+have any bearing on the scope of changes
+included in the release. Non-backward compatible changes may be made
+in any master branch release, provided they have followed the
+deprecation
+policy
+which calls for warnings to be emitted for a minimum of two
+releases prior to the change.
+Advent calendar
+Blog planet
+KVM
+Libguestfs
+Libvirt
+Xen
+page source
+QEMU is a member of
+Software Freedom Conservancy
+QEMU has
+sponsors
+Website licenses

@@ -1,0 +1,63 @@
+URL: https://www.pengutronix.de/en/jobs.html
+Scaricata: 2026-12-13 22:15 UTC
+HTTP: 200 text/html 
+---
+Pengutronix - Jobs
+DE
+|
+EN
+Toggle navigation
+Pengutronix
+Home
+Company
+About Pengutronix
+Jobs
+Directions
+Services
+Consulting for Embedded Linux Projects
+Board Support, Integration & Testing
+Mainline Kernel Development
+Open Source Multimedia
+Labgrid Training
+Additional Services
+Blog
+Open Source
+Overview
+barebox
+RAUC
+Labgrid
+PTXdist
+de
+|
+en
+Jobs
+We are so sorry, currently we don't have any international jobs available.
+If you do like to work with us at Pengutronix in Hildesheim,
+please have a look at
+german version
+of this page.
+Imprint
+Data Protection
+Jobs
+Security Policy
+Services
+POSIX & Realtime
+Bootloader Ports
+Driver Development
+Linux Kernel Ports
+Graphical User Interfaces
+Software Architecture & Design
+Our Offers
+Consulting
+Training
+Development
+Contact
+Pengutronix e.K.
+Steuerwalder Straße 21
+31137 Hildesheim
+Germany
+Phone: +49 51 21 / 20 69 17 - 0
+E-Mail:
+info@pengutronix.de
+The Pengutronix logo is a registered figurative trade mark of Pengutronix e.K. (all rights reserved)
+© Pengutronix e.K.

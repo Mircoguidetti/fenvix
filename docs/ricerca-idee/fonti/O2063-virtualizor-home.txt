@@ -1,0 +1,273 @@
+URL: https://www.virtualizor.com/
+Scaricata: 2026-12-13 22:02 UTC
+HTTP: 200 text/html;charset=UTF-8 
+---
+Virtualizor - The Most Powerful Cloud & VPS Control Panel
+Skip to content
+Features
+Virtualization
+Networking & VPC
+Storage & Backup
+Clustering & HA
+Billing & Resellers
+API & Automation
+Whitelabel & Branding
+Backuply Engine
+Load Balancer
+Docker & Containers
+IP & DNS Management
+OS Templates & Apps
+Firewall & Security
+All features →
+NOC
+NOC program
+Partners directory
+Pricing
+Compare
+Templates
+Download
+Blog
+Docs
+Contact
+Free trial
+Free trial
+VPS & cloud control panel
+The most powerful
+cloud panel
+for hosting providers.
+Deploy and manage virtual servers with a single click. Virtualizor supports KVM, Xen, OpenVZ, Proxmox, LXC and more - with private VPC networking, clustering, hourly billing and full APIs.
+Get started free
+Download
+Production since 2010
+12+ platforms
+15-day free trial
+Admin panel
+Enduser panel
+your-cloud.com:4085 - Admin Panel
+Works with the platforms you already run
+KVM
+LXC
+OpenVZ 7
+Xen
+XCP-ng
+Proxmox
+Docker
+Bare Metal
+2010
+In production - 15+ years battle-tested
+6+
+Virtualization platforms supported
+API
+Admin & enduser APIs + CLI
+Trusted by hosting providers worldwide
+Market leaders & NOC partners run Virtualizor to power their VPS and cloud brands.
+View all NOC partners →
+How it works
+One server. Many machines.
+Watch how Virtualizor turns one physical server into a fleet of isolated virtual machines - provisioned, monitored and billed from a single panel.
+Your browser does not support HTML5 video.
+Download the video
+.
+How Virtualizor turns one physical server into a fleet of virtual machines.
+Platform
+Everything you need to run a hosting business
+Provision VPS, isolate customer networks, protect data, scale multi-node fleets, and monetize with built-in or external billing.
+Virtualization
+Create, clone and manage VPS across KVM, LXC, OpenVZ, Xen, Proxmox, containers and bare metal.
+Explore virtualization
+Networking & VPC
+Private VPC networking with VXLAN overlays, NAT gateways, peering, security groups, IP pools and DNS.
+Explore networking
+Storage & Backup
+Flexible storage backends, scheduled backup plans, remote FTP/SSH backups, volumes and media libraries.
+Explore storage
+Clustering & Scale
+Master/slave architecture, server groups, live migration, HA and multi-node resource monitoring.
+Explore clustering
+Billing & Resellers
+In-panel hourly billing, plans, invoices, WHMCS/Blesta modules and multi-level reseller accounts.
+Explore billing
+Automation & API
+Full HTTP API for admin and end users, post-install recipes, CLI and import tools from other panels.
+Explore API & automation
+Networking
+Private VPC networking in the panel
+Create isolated VPCs scoped to a server group. Virtualizor provisions OVS bridges and VXLAN tunnels between nodes, with subnets, NAT gateways, security groups and cross-group peering.
+VXLAN overlay between nodes in the server group
+Per-VPC subnets, IP allocation and NAT gateways
+Security groups and cross-group VPC peering
+KVM, LXC, OpenVZ and Proxmox
+Explore VPC networking
+Virtualization
+One panel for every hypervisor you run
+Stop juggling tools. Virtualizor unifies VPS lifecycle - create, rebuild, migrate, clone, console and monitor - across the stacks hosting businesses actually use.
+Ready-made OS templates (Linux & Windows)
+NoVNC / console access built in
+Live and offline migration between nodes
+Import from SolusVM, Proxmox and more
+Virtualization details
+Storage & Backup
+Protect every VPS automatically
+Scheduled backups, remote targets and storage management so recovery is part of the platform - not a side project.
+Local and remote full backup plans
+Volumes, ISOs and OS templates
+Optional Backuply incremental engine
+Storage & backup
+How Backuply works
+Clustering
+Hundreds of nodes. One master panel.
+Grow from a single server to a full cluster with live migration, server groups and high availability.
+Master / slave architecture
+Live and offline migration
+Dual-node HA failover
+Clustering & HA
+Billing & Resellers
+Monetize capacity your way
+Hourly cloud billing in-panel, or wire WHMCS/Blesta through the API - plus full whitelabel for your brand.
+Plans, invoices and gateways
+Multi-level resellers
+WHMCS and Blesta module paths
+Billing details
+Whitelabel
+Why Virtualizor
+Built for enterprises like yours
+One-click deploy
+Pre-made OS templates and recipes so you launch customer VPS in seconds - not hours.
+Browse OS templates
+Realtime stats
+Node and VM metrics for CPU, RAM, disk, IO and network - visible to admins and end users.
+Powerful clustering
+Manage hundreds of nodes from one master. Add or remove servers without terminal chaos.
+24×7 support
+Professional support for active licenses when production issues cannot wait.
+Automation
+API-first for billing and custom portals
+Integrate Virtualizor into WHMCS, Blesta or your own stack. Admin and enduser APIs cover VPS lifecycle, networking, users, plans and more.
+JSON / XML API responses
+WHMCS & Blesta modules
+CLI for ops automation
+API docs
+Compare
+How Virtualizor stacks up
+A quick look at what hosts evaluate most. Open the full matrix for SolusVM, Proxmox VE, VirtFusion, Virtuozzo, and VMware side by side.
+Capability
+Virtualizor
+Typical alternatives
+What it is
+Multi-hypervisor hosting control plane
+Hypervisor OS, single-virt panel, or enterprise suite
+Hypervisor breadth
+KVM, LXC, OpenVZ, Xen, Proxmox types, Docker, bare metal & more
+Often one stack (e.g. KVM-only or vSphere-only)
+End-user panel
+Purpose-built multi-tenant enduser SPA
+Limited portal or external product
+VPC / cloud networking
+VPC, subnets, VXLAN, peering, security groups
+Traditional networks or enterprise SDN add-ons
+Billing & storefront
+Native plans + WHMCS / Blesta
+Usually external billing only
+Best for
+Hosts selling VPS & cloud at scale
+Homelab, single-stack clouds, or large enterprise IT
+Full competitor comparison
+See pricing
+Free trial
+Instant trials available
+Start your free trial today
+Issue a 15-day trial license from the Softaculous Client Center and install Virtualizor on your server in minutes. Deploy VMs at scale with the multi-hypervisor cloud panel hosts trust.
+Get started free
+Installation guide
+Live admin demo
+Supported platforms
+KVM
+·
+Xen
+·
+Proxmox
+·
+OpenVZ
+·
+LXC
+Newsletter
+Subscribe for Virtualizor news & tutorials
+Optional product updates, tips, and offers for hosting providers. Explicit consent required. Unsubscribe anytime.
+Email address
+Subscribe
+I agree to receive marketing emails from Virtualizor / Softaculous about product updates, tips, and offers. I can unsubscribe at any time. See
+Privacy
+and
+Cookie & email notice
+.
+We only send your email if a live subscribe service is connected. If it is not, the form will say so - we will not pretend you were added to a list. Double opt-in may apply in your region.
+The multi-hypervisor control plane for hosting providers - provision, network, protect, and monetize infrastructure from one panel.
+Built for hosting providers worldwide
+Community forum →
+Product
+Features
+VPC
+Virtualization
+Storage & Backup
+Whitelabel
+Clustering & HA
+API & Automation
+Pricing
+Compare
+Download
+Backuply Incremental
+Resources
+Documentation
+Admin API
+Enduser API
+Install guides
+Admin demo
+Client demo
+Learn
+Blog
+OS templates
+Premium vs Pro
+Virtualizor vs others
+Forum
+Company
+Contact
+sales[@]virtualizor[dot]com
+Client center
+About Softaculous
+NOC Program
+NOC Partners
+Privacy Policy
+Terms of Use
+Cookie Policy
+Other products
+Softaculous
+Webuzo
+SitePad
+wpCentral
+AMPPS
+©
+2026
+Virtualizor by Softaculous. All rights reserved.
+Privacy Policy
+Terms of Use
+Cookies
+Newsletter
+Upcoming events
+×
+Contact sales
+Upcoming events
+Cookies on this site
+We use essential storage for theme and to remember this choice. Optional analytics loads only if configured and you accept. See our
+Cookie Policy
+.
+Reject
+Accept
+×
+Subscribe to Virtualizor Updates
+Get quarterly release notes, security advisories, and hypervisor performance guides delivered to your inbox.
+Email address
+Subscribe
+I agree to receive marketing emails from Virtualizor / Softaculous. Unsubscribe anytime. See
+Privacy Policy
+.
+We only send your email if a live subscribe service is connected. If it is not, the form will say so - we will not pretend you were added to a list.

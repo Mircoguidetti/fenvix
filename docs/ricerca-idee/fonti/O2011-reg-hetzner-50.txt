@@ -1,0 +1,248 @@
+URL: https://theregister.com/on-prem/2026/02/24/hetzner-50-price-hike-no-fooling-from-april-1st/4547119
+Scaricata: 2026-12-13 21:58 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Hetzner: 50% price hike, no fooling, from April 1st
+Jump to main content
+Search
+TOPICS
+Security
+All Security
+Cyber-crime
+Patches
+Research
+CSO
+Off-Prem
+All Off-Prem
+Edge and IoT
+Channel
+PaaS and IaaS
+SaaS
+On-Prem
+All On-Prem
+Systems
+Storage
+Networks
+HPC
+Personal Tech
+Cx0
+Public Sector
+Software
+All Software
+AI and ML
+Applications
+Databases
+DevOps
+OS Platforms
+Virtualization
+Offbeat
+All Offbeat
+Columnists
+BOFH
+Legal
+Site News
+About Us
+Special Features
+All Special Features
+SC 26
+Supercomputing Month 2026
+Nvidia GTC Berlin 2026
+Cybersecurity Month 2026
+VMware Explore 2026
+Cloud Infrastructure Month 2026
+HPE: AI Explainers
+Agentic AI
+The Future of the Datacenter
+Nvidia GTC
+Computex 2026
+AI Infrastructure Month 2026
+The State of Storage 2026
+RSA Conference
+Vendor Voice
+All Vendor Voice
+Modernizing Financial Services with FIS and AWS
+Barco
+Infinidat
+Everpure
+Rubrik
+Make it real with Capgemini and AWS
+Money Movement Hub
+ZTE
+Nutanix: Scale Kubernetes. Not Chaos.
+AWS New Horizon
+Digicert
+Netscout
+Resources
+Intelligence
+Webinars & Events
+Newsletters
+Search
+Sign in
+AI
+Security
+Software
+Microsoft
+DevOps
+Open Source
+BOFH
+Who, Me?
+On Call
+Podcasts
+REG AD
+On-Prem
+Euro hosting giant hiking prices by up to 50% from April Fool's Day
+No, customers aren't laughing either as pressure from memory shortages bites
+Dan Robinson
+Dan
+Robinson
+Published
+tue 24 Feb 2026 // 14:02 UTC
+Make us preferred on Google
+Hosting biz Hetzner, one of Europe's largest datacenter operators, is warning customers that prices are scheduled to jump by as much as 50 percent from April 1.
+The increases will apply to both existing customers and new orders at its datacenters in Germany, Finland, the US and Singapore. Hetzner provides low-cost Infrastructure as a Service (IaaS) for developers and many corporate customers.
+As memory shortage persists, vendor price quotes are not long remembered
+Read more
+In a statement,
+Hetzner said
+: "There have been drastic price increases in various areas in the IT sector recently. That is why, unfortunately, we must also increase the prices of our products."
+REG AD
+"The costs to operate our infrastructure and to buy new hardware have both increased dramatically," it added. "We have genuinely tried hard to optimize our costs and to prevent increasing our prices for as long as possible. But we can no longer compensate for the strain that it has placed on our operations."
+REG AD
+A list of the
+price changes
+shows that many of the service charges will increase dramatically, many by over 30 percent and some by as high as 50 percent, which could have a serious impact on some of its smaller customers.
+Hetzner counts organizations such as the MariaDB Foundation, Bitdefender, and the Yocto Project among its clients.
+A spokesperson at MariaDB told us:
+"We are in a rather fortunate position that Hetzner is a MariaDB Foundation sponsor providing the majority of services at no cost to us. With the increase of supply costs to them the value of their sponsored infrastructure has increased."
+The AI industry has pushed the infrastructure market in unexpected directions amid demands for more high-performance compute power. Hyperscalers can't buy enough high bandwidth memory (HBM), flash storage, or AI silicon, especially Nvidia's GPU products, and with chipmakers favoring high-margin component production, shortages have emerged in multiple areas.
+As
+The Register
+has already covered, prices for DRAM and NAND flash memory are
+expected to double
+this quarter, while some
+server CPUs
+are in short supply, and hard drive makers say they have
+already sold all the units they expect to produce
+this year.
+The price hikes are steep, yet according to some market onlookers they may be justified given the dramatic turn of events in component supply.
+"Hetzner is essentially a cloud infrastructure provider - they buy the hardware, manage it, and rent out the capacity. I am not surprised by this price hike," said Omdia Senior research director for enterprise infrastructure, Vlad Galabov.
+REG AD
+"The 50 percent increase, while steep for users, reflects the brutal reality of the current hardware supply chain," he told
+The Register
+.
+Customers can expect to see more price rises coming from other providers, and it is the second-tier operators under most pressure to jack up prices, rather than the hyperscalers, according to Omdia.
+"As for whether the rest of the market will follow suit, we are looking at a two-tiered system. The massive hyperscalers (AWS, Microsoft, Google) negotiate long-term, direct-to-vendor agreements that insulate them from these immediate price shocks. However, smaller and mid-sized providers who lack that immense buying leverage - like Hetzner and OVHcloud, which already announced a price hike - have no choice but to pass these costs directly to their users," Galabov said.
+"Unfortunately, for companies relying on budget-friendly cloud hosting, infrastructure costs are absolutely going to jump this year. The market needs companies like Hetzner to continue to operate and be profitable. I hope that the price increase does not result in significant client loss."
+Reaction online has been mixed. On the
+Reddit Hetzner forum
+, user neptrio stated: "36 percent is a significant increase. That's quite a bit more in costs for all my servers. On top of that, I haven't been able to scale my servers for a long time due to a lack of capacity. For me it's time to look into possible alternatives."
+ProfessionalJackals said the updated price of object storage at Hetzner pricing was now more expensive than rivals Backblaze and Wasabi and an inferior service. "Why even use Hetzner at this point (for object storage)? Their only advantage is cheaper egress, and that is it."
+MORE CONTEXT
+IBM stock dives after Anthropic points out AI can rewrite COBOL fast
+Altman: You think AI is wasted energy? Try raising 100 billion humans
+Accenture tells staffers: If you want a promotion, use AI at work
+Don't believe the hyperscalers! AI can't cure the climate crisis
+US tech giants open their wallets for AI-friendly politicians
+However, user Gasp0de pointed out that: "Given that RAM prices have increased between 80 percent - 400 percent I think it's quite okay. What would you have done, not offer any new servers?"
+Another user JacqueMorrison wrote: "While being no reason to cheer, I think Hetzner still offers the best price/performance ratio on the services they offer. (Compared to competition)." ®
+hosting
+high bandwidth memory
+datacenter
+cloud computing
+ai
+on_prem
+on-prem
+Make us preferred on Google
+REG AD
+Rustifarians or cRustacean? Rust grows ever more important in Linux
+Rust in peace – Linux completely replaces its C Binder driver with a safer Rust version
+Meta, Nvidia team up to juice PyTorch training performance for Muse
+Tech titans claim up to 2x uplift in performance through software optimization alone. Up to 4x the perf on latest gen Vera Rubin GPUs
+AWS European Sovereign Cloud: architecture, assurance, and compliance
+PARTNER CONTENT: How to evaluate sovereign cloud infrastructure beyond certifications
+Crypto-wizards beg OpenAI and Anthropic for access to latest super-models
+New limits on AI-assisted cryptanalysis hinder legitimate security research, signatories say in open letter
+Claude and chums' math-mangling antics will change, not kill encryption and mathematics itself
+It might sting a bit. Let's pray they nobble the blockchain, though. Worth a trillion of anyone's capex
+Another critical Microsoft IIS zero-day under attack as crims keep hammering NemesIIS
+'One of the most dangerous vulnerabilities I’ve seen in my career,' ThreatLocker CEO tells The Reg
+TOP STORIES
+Pour one out for TensorFlow as Google stops working on its groundbreaking ML library
+Google doubles API prices for Gemini coding models
+Updated
+Critical Microsoft NemesIIS bug under widespread attack just hours after disclosure
+Newly approved P802.3dj standard spins Ethernet to 1.6 terabits per second
+Claude likes to silently change your contracts
+Cloudflare to ditch Belgian DNS service rather than play copyright cop
+AI
+Meta, Nvidia team up to juice PyTorch training performance for Muse
+Tech titans claim up to 2x uplift in performance through software optimization alone. Up to 4x the perf on latest gen Vera Rubin GPUs
+1 day ago
+Disgruntled Claude user gins up benchmark to nab nerfing AIs
+Biotech CEO tries to prove Claude is sabotaging his code, a charge Anthropic denies
+4 days ago
+AI companies are trying to avoid scrutiny by banning benchmark tests
+Academic researchers say the prevalence of benchmark gag clauses has surged
+5 days ago
+UPDATED
+Now we’re starting to see AI bots fake sign-in credentials after learning from past attacks
+AI agent helps intruder raid a logistics firm and two insurers in 5 days
+5 days ago
+AI giants try to solve problem of too many agent standards by creating yet another standards group
+Another competing standard? More like the IEEE of agentic AI
+5 days ago
+Infosec
+Crypto-wizards beg OpenAI and Anthropic for access to latest super-models
+New limits on AI-assisted cryptanalysis hinder legitimate security research, signatories say in open letter
+1 day ago
+Another critical Microsoft IIS zero-day under attack as crims keep hammering NemesIIS
+'One of the most dangerous vulnerabilities I’ve seen in my career,' ThreatLocker CEO tells The Reg
+1 day ago
+GitLab caught prompt-injecting its users with instructions to use its tools, follow rules
+Repo slinger softens prompt language but leaves admins without an opt-out
+2 days ago
+ShinyHunters FBI data raid affected 100,000+ people, congressman reveals
+Jamie Raskin tears into director Kash Patel for litany of failures related to cybersecurity and broader conduct
+2 days ago
+VIP passports exposed by Swiss cheese border security
+Researcher accessed millions of records from 6 countries, including docs of world leaders, tech bosses, and royals
+2 days ago
+FOSS
+LibreOffice downloads and donations surge as Europe grows wary of US tech
+Maybe threats, tariffs, and capricious policies aren't great for business
+4 days ago
+SQLite 3.55.0 ends the database's entirely human-written run
+Creator turns to coding assistants as AI-generated bug reports swamp small team
+5 days ago
+LLMs are driving Lisp OS experimentation
+Claude and kin lend a hand to computing's more unconventional projects
+5 days ago
+Alpine Linux gives the all clear for AI-assisted code
+New contribution policy bars chatbot credits in commits, while downstream Nura maintains its ban
+5 days ago
+Good news, everyone! Fortnite on Linux is in beta
+Commercial reality pushes for signed, sealed kernels and more
+9 days ago
+Microsoft techie recreates 365 companion apps destined for the Redmond scrapheap
+Scott Hanselman's open source Calendar and People alternatives offer somewhere to go after December 16 retirement
+9 days ago
+Biting the hand that feeds IT
+About Us
+Contact us
+Advertise with us
+Who we are
+Newsletter
+Our Websites
+The Next Platform
+DevClass
+Blocks and Files
+Situation Publishing
+Your Privacy
+Cookies Policy
+Privacy Policy
+Ts & Cs
+Do not share my personal information
+Your Consent Options
+Archives
+27 years of articles
+Copyright. All rights reserved © 1998-2026.

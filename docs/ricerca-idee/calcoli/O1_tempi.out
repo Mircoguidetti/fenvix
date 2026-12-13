@@ -1,0 +1,22 @@
+A) Durate osservate (fatti)
+  RFE-8136/CNV-75356 aperta -> oggi, ancora In Progress (M2072,O1014): 460 giorni = 15.1 mesi
+  Swap tiers RFC v1 (nov 2025, O1053) -> v12 ancora non unita (O1040): 388 giorni = 12.7 mesi
+  KVM Forum talk Peter Xu -> oggi, nessuna patch ram-tiering su qemu-devel (M3043,O1034): 31 giorni = 1.0 mesi
+  VIRTSTRAT-440 aperta -> chiusa 'Obsolete' (O1019): 515 giorni = 16.9 mesi
+  VIRTSTRAT-492 swap DP aperta -> chiusa Done (O1006): 373 giorni = 12.3 mesi
+B) Ritardo QEMU -> Proxmox (O1005 date Proxmox, O1062 tag QEMU, slide M3043 per 10.x non lette qui)
+  QEMU 11.0 (2026-04-21) -> PVE 9.2 (2026-05-21): 30 giorni
+  QEMU 11.1 (2026-08-11) -> PVE 9.3 (2026-11-25): 106 giorni
+  ritardo min 30 gg, max 106 gg
+C) Cadenza QEMU e CNV
+  QEMU 11.0 -> 11.1: 112 giorni (11.2 in rc4 al 2026-12-10, O1061)
+  CNV 4.21 -> 4.22: 124 giorni
+  CNV 4.22 -> 5.0: 140 giorni
+  CNV 5.0 -> 5.1: 114 giorni
+  CNV 5.1 -> 5.2: 103 giorni
+  media passo CNV: 120.2 giorni
+  [deduzione] CNV 5.3 ~ 2027-10-06, CNV 5.4 ~ 2028-02-03 (stessa cadenza; date non pubblicate)
+D) Scenari [deduzione]: quando un provider medio su Proxmox ha tiering gratis 'accendi e funziona' per VM
+  ottimista: patch in QEMU 12.0 + PVE dopo il ritardo minimo, + integrazione UI subito: 2027-05-21 -> finestra da oggi 5.2 mesi
+  centrale: patch in QEMU 12.1 + ritardo massimo osservato: 2027-11-25 -> finestra da oggi 11.4 mesi
+  lento: patch in QEMU 12.2 + ritardo massimo, + una versione PVE per l'interfaccia (~6 mesi): 2028-09-28 -> finestra da oggi 21.5 mesi

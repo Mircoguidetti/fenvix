@@ -1,0 +1,18 @@
+A) durate (giorni)
+  RFE-8136: 460
+  swap tiers v1->v12: 388
+  talk->oggi senza patch: 31
+  VIRTSTRAT-440: 515
+  VIRTSTRAT-492: 373
+B) ritardo QEMU->PVE: 30 106
+C) QEMU 11.0->11.1: 112
+  CNV passo 124
+  CNV passo 140
+  CNV passo 114
+  CNV passo 103
+  media 120.2
+  CNV 5.3 ~ 2027-10-06  5.4 ~ 2028-02-03
+D) scenari
+  ottimista 2027-05-21  mesi 5.2
+  centrale 2027-11-25  mesi 11.4
+  lento 2028-09-28  mesi 21.5

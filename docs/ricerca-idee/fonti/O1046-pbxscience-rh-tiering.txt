@@ -1,0 +1,172 @@
+URL: https://pbxscience.com/red-hat-explores-memory-tiering-for-qemu-virtual-machines-to-cut-ram-costs/
+Scaricata: 2026-12-13 22:00 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Red Hat Explores Memory Tiering for QEMU Virtual Machines to Cut RAM Costs
+Skip to content
+December 13, 2026
+PBX Science
+VoIP & PBX, Networking, DIY, Computers.
+Primary Menu
+Data Security
+Enterprises 3-2-1-1-0 Backup
+8 Rules on Data Backup
+Open-Source Data Recovery
+Hard Drive: CMR vs. SMR
+Hard Drive: Surveillance vs Enterprise Storage
+Seven-Year Goverment Data Lost in South Korea
+Cybersecurity
+How to Prevent Ransomware Infection Risks
+10 Dangerous Ports You Should Close Immediately!
+Why VPN Security Should Be Every Enterprise’s Top Priority
+UEFI Security: Can Firmware Be Infected by Malware?
+Why Linux Doesn’t Need Antivirus Software?
+Understanding End-to-End Encryption (E2EE)
+Linux
+Windows-Friendly Linux
+Linux Learning Path
+Basic Linux commands
+Essential Security Measures After Linux OS Installation
+Why is it difficult for viruses to “infect” Linux OS?
+Why Linux servers much more than Windows server?
+When Need Antivirus on Linux?
+Six Free Antivirus for Linux
+Windows Alternatives
+Most Windows-Friendly Linux OS
+Best alternative to Microsoft Office
+Best Email Clients
+Photoshop Alternatives
+Adobe Acrobat Alternatives
+Video Editing Software
+Project Management Software
+Disk Encryption
+IP-PBX
+VoIP Telephony Technology
+Build PBX
+How to Build IP-PBX on Raspberry Pi?
+FreePBX vs. FusionFBX
+SIP Softphone on Smart Phone
+Analog-PBX vs. VoIP-PBX
+How to enhance VoIP security?
+VoIP SIP Protocol and E2EE Support
+News
+Disclaimer
+Search for:
+Home
+Latest News
+Red Hat Explores Memory Tiering for QEMU Virtual Machines to Cut RAM Costs
+Latest News
+Linux
+Software
+Red Hat Explores Memory Tiering for QEMU Virtual Machines to Cut RAM Costs
+4 weeks ago
+Facebook
+Twitter
+Torvalds Merges a 41,000-Line ext4 Pull Request for Linux 7.4-rc5, With a Warning
+Anthropic and OpenAI Say AI Testing Uncovered Weaknesses in Internet Cryptography
+Qualcomm Says Arm PC App Compatibility Is “Virtually Problem-Free”
+PrintCraft: An Open-Source, Rust-Built Alternative to Adobe Acrobat
+ArtCraft Releases Free Rust Alternatives to Word, Excel and PowerPoint, Plus CAD and Pro Tools Rivals
+Why China, Russia, and the EU are Betting Big on RISC-V?
+Red Hat Explores Memory Tiering for QEMU Virtual Machines to Cut RAM Costs
+Red Hat Explores Memory Tiering for QEMU Virtual Machines to Cut RAM Costs
+November 15, 2026 · Virtualization News
+With DRAM prices elevated by demand from AI deployments, Red Hat is looking at a way to let virtual machines get by with less RAM. Virtualization engineer Peter Xu presented the work on QEMU memory tiering at KVM Forum 2026 in Vancouver this week, as reported by Phoronix.
+The goal is to let relatively inexpensive NVMe SSDs take over from DRAM in more situations, holding rarely touched guest memory pages while frequently used pages stay in RAM, all without hurting VM performance noticeably.
+Why it matters
+In cloud environments, memory is often the costliest resource. CPU capacity can be oversubscribed fairly easily, but a VM allocated 16 GB generally holds on to that 16 GB even if it actively uses only a fraction. Ballooning depends on guest cooperation, while ordinary host swapping can add painful latency when a swapped page is needed again. NVMe storage sits between the two: much faster than older disks, far cheaper per gigabyte than DRAM, and invisible to the guest.
+The trade-off is that NVMe remains slower than DRAM for scattered page accesses, so tiering pays off only when a workload’s active memory fits in RAM even though its total memory does not. A VM whose memory is almost all hot will not benefit.
+The live migration problem
+The Linux kernel already offers swap as a two-tier mechanism, and it can be combined with per-VM memory cgroup limits so the kernel decides which pages are cold. The difficulty is that QEMU does not know which pages currently sit on the SSD. Live migration reads the whole of guest memory, so every swapped-out page is pulled back into DRAM. That can push host memory use sharply upward and create a burst of NVMe reads at the worst possible time. The problem is not new: Nutanix engineers described the same migration penalty in a 2024 KVM Forum talk on userfaultfd-based memory overcommitment.
+Three approaches under evaluation
+According to Phoronix, three avenues are being weighed. The first is a new
+maccess()
+system call that would give user space tier-aware memory access, which is clean but would require kernel changes. The second is a full user-space tiering design in which QEMU owns the slow tier. The third is to use existing kernel interfaces so QEMU can avoid unnecessarily reading cold pages during migration. That last option is currently seen as the lead contender because it needs no kernel changes and only small changes to QEMU.
+The third approach can be refined further with a kernel patch addressing limitations in how
+MADV_PAGEOUT
+behaves. That interface asks the kernel to reclaim a range of memory but does not guarantee precise, immediate results, which matters because tiering depends on reclaiming exactly the cold pages and no more.
+Status and outlook
+The work is still at an exploratory stage, and it is not something administrators can deploy today. Interested readers can find the presentation page and video from KVM Forum. If memory prices stay high, though, per-VM memory allocations that flex with actual usage could become more common, and the random-read latency and endurance of the NVMe drives in a host may become as important a purchasing criterion as their capacity.
+Red Hat Explores Memory Tiering for QEMU Virtual Machines to Cut RAM Costs
+Windows Software Alternatives in Linux
+Windows-Friendly Linux
+Office
+Email Client
+Image Editing
+Video Editing
+PDF Editing
+Project Management
+Disk Encryption
+Disclaimer of pbxscience.com
+Tags:
+Archlinux
+Debian
+Fedora
+Linux
+Mint
+Oracle
+Redhat
+RHEL
+SUSE
+Ubuntu
+Post navigation
+Previous
+MIT Researchers Unveil Social.Wiki, a Platform That Lets Users Edit Their Own Social Apps
+Next
+F5 Patches Three High-Severity NGINX Memory Flaws That Can Crash Servers and, in Some Setups, Enable Code Execution
+More Stories
+Latest News
+Linux
+Software
+Why Did the Raspberry Pi 5 Lack Suspend-to-RAM Until Now?
+2 hours ago
+Cybersecurity
+Latest News
+Networking
+MediaTek mt_wifi Driver Flaws Let Attackers Join WPA2 and WPA3 Networks Without a Password
+2 hours ago
+AI
+Latest News
+TRACE Act Would Require ID Registration to Download Certain Foreign-Built AI Models, and Developers Are Pushing Back
+2 hours ago
+Search
+Search
+Recent Posts
+Why Did the Raspberry Pi 5 Lack Suspend-to-RAM Until Now?
+MediaTek mt_wifi Driver Flaws Let Attackers Join WPA2 and WPA3 Networks Without a Password
+TRACE Act Would Require ID Registration to Download Certain Foreign-Built AI Models, and Developers Are Pushing Back
+Seagate Sells Out 2027 Hard Drive Production as Demand Outruns Supply
+cs2.c: Open-Source Counter-Strike 2 Recreation Reaches 944,606 FPS Across Parallel Environments on a Single NVIDIA GPU
+usb2shell (CVE-2026-98232): A Crafted USB Drive Can Give an Attacker Root on Linux
+FreeBSD 15.2 Slips a Week After RC2 Adds Nine Security Fixes
+IEEE Approves 1.6Tb/s Ethernet Standard, Cutting Fiber Needs for 2km 800G Links to a Quarter
+WSL 3.1 Released: Linux 6.18 Kernel, Azure Linux 4 Support and Expanded Container Management
+Will Quantum Computers Eventually Be Able to Take the 1.1 Million Bitcoin Belonging to Satoshi Nakamoto?
+Geardox: New Open-Source Emulator Brings One-Click Setup to Classic DOS and Windows 95 Games
+Can Microsoft Intune Wipe Your Phone Without Your Permission?
+Musk Predicts AI Agents Will Consume 1,000 Times More Tokens Than Humans
+Turn an Old PC into a 4K Home Theater: LibreELEC Hades Brings Native Dolby Vision to Ordinary Computers
+HDD Makers Hold Back on Capacity and Bet on Bigger Drives, with 40TB Models Set to Reach Half of Western Digital’s Nearline Shipments
+You may have missed
+Latest News
+Linux
+Software
+Why Did the Raspberry Pi 5 Lack Suspend-to-RAM Until Now?
+2 hours ago
+Cybersecurity
+Latest News
+Networking
+MediaTek mt_wifi Driver Flaws Let Attackers Join WPA2 and WPA3 Networks Without a Password
+2 hours ago
+AI
+Latest News
+TRACE Act Would Require ID Registration to Download Certain Foreign-Built AI Models, and Developers Are Pushing Back
+2 hours ago
+Hardware
+Latest News
+Seagate Sells Out 2027 Hard Drive Production as Demand Outruns Supply
+2 hours ago
+PBXscience.com © All Copyrights Reserved.
+|
+Newsphere
+by AF themes.

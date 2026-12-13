@@ -1,0 +1,824 @@
+URL: https://www.hostinger.com/support/10717644-new-web-and-cloud-hosting-limits-at-hostinger/
+Scaricata: 2026-12-13 22:01 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+New web and cloud hosting limits at Hostinger
+Skip to content
+Pricing
+Products
+Solutions
+Developers
+Resources
+AI and automation
+Hosting
+Domains
+Websites and apps
+Ecommerce
+Email and marketing
+Hostinger Agent
+New
+AI personal assistant for your daily business tasks
+OpenClaw
+Personal, always-on AI assistant for everyday automation.
+Hermes Agent
+New
+Persistent, context-aware AI agent for continuous automations.
+Self-hosted n8n
+Custom, node-based AI workflows with full control.
+AI automation apps
+One plan, any AI automation app. Switch anytime.
+Agentic Mail
+Email built for AI agents and workflows.
+Create and grow
+AI Builder
+Popular
+Describe what you need and AI will build it. No tech skills needed.
+Email marketing
+Create and send AI powered email campaigns.
+Web hosting
+Fast, reliable shared hosting.
+Managed hosting for WordPress
+Managed WordPress with AI tools and auto updates.
+WooCommerce hosting
+Optimized for online stores with pre-installed checkout.
+Cloud hosting
+Dedicated resources for high-traffic sites.
+Agency hosting
+Manage 300 client sites, white-label dashboards.
+VPS and apps
+VPS hosting
+AMD EPYC CPUs, NVMe SSDs, Docker, and full root access.
+AI-managed VPS
+Run a VPS in plain language, no tech skills required.
+GPU hosting
+Rent high-performance cloud GPUs by the hour.
+Web apps hosting
+Deploy apps from your AI coding assistant or GitHub.
+1-click applications
+Deploy open-source apps instantly on your own virtual server.
+Search domains
+Find and check domain name availability.
+Buy a domain
+Register a domain name for your website.
+Transfer domain
+Move your existing domain to Hostinger.
+Full TLD list
+Compare prices across 500+ extensions.
+Free domain
+Get a free domain with selected hosting plans.
+.web domain
+Get notified when .web domains open.
+Domain name generator
+Get creative domain ideas instantly.
+AI Builder
+Popular
+Describe what you need and AI will build it. No tech skills needed.
+Managed hosting for WordPress
+Create WordPress sites faster with AI tools.
+Explore templates
+Ready to use templates for websites, apps and newsletters.
+Hire an expert
+Connect with certified Hostinger agencies.
+Ecommerce
+New
+Everything you need to launch, run and scale your ecommerce business.
+Managed WooCommerce
+Optimized for online stores with pre-installed checkout.
+Explore ecommerce templates
+Use a customizable template to kick-start your online store.
+Business email
+Create a professional business email address.
+Email marketing
+Create and send AI powered email campaigns.
+Google Workspace
+Get Gmail and Google collaboration tools for teams.
+Hostinger Agent
+New
+AI personal assistant for your daily business tasks
+OpenClaw
+Personal, always-on AI assistant for everyday automation.
+Hermes Agent
+New
+Persistent, context-aware AI agent for continuous automations.
+Self-hosted n8n
+Custom, node-based AI workflows with full control.
+AI automation apps
+One plan, any AI automation app. Switch anytime.
+Agentic Mail
+Email built for AI agents and workflows.
+Create and grow
+AI Builder
+Popular
+Describe what you need and AI will build it. No tech skills needed.
+Email marketing
+Create and send AI powered email campaigns.
+Agentic AI hub
+Use agents. Build agents. Host agents.
+Hostinger's agentic AI ecosystem is built for all three.
+Explore agentic AI
+Launch and build
+Sell and grow
+Automate
+For agencies
+Launch your business online
+Build a website with AI and let it bring in customers.
+Create websites with AI
+Turn your idea into a website in minutes.
+AI app builder
+Build and launch web apps without coding.
+Rebuild your site with AI
+Recreate and improve your existing website.
+Create games with AI
+Build and publish games without coding.
+Start from a template
+Start with an existing project and make it your own.
+Take bookings online
+Let customers book and pay online.
+Sell online
+Create an online store and start selling.
+Start a newsletter
+Create campaigns and grow your subscriber list.
+Generate leads
+Turn website visitors into leads and customers.
+Automate your business
+Save time by automating everyday tasks with AI.
+Launch an AI automation app
+Pick a ready-made AI agent and switch anytime. No setup.
+Agency hosting
+Host and manage all your client websites.
+Referral program
+Earn rewards by referring new customers.
+Partner Program
+Grow your agency with exclusive partner benefits.
+Agency directory
+Get discovered by businesses looking for experts.
+Launch your business online
+Build a website with AI and let it bring in customers.
+Create websites with AI
+Turn your idea into a website in minutes.
+AI app builder
+Build and launch web apps without coding.
+Rebuild your site with AI
+Recreate and improve your existing website.
+Create games with AI
+Build and publish games without coding.
+Start from a template
+Start with an existing project and make it your own.
+Take bookings online
+Let customers book and pay online.
+Developers tools
+Hosting
+Documentation and APIs
+Community
+AI coding templates
+Build with your AI coding assistant using starter templates.
+Hostinger Connector
+Build sites and manage hosting with your AI coding assistant.
+Hostinger Headless
+New
+Backend and hosting for your AI-built projects.
+Hostinger CLI
+Control Hostinger from your terminal, scripts, and agents.
+Hostinger Preview
+New
+Share your localhost app with anyone using one command.
+Hostinger Mail API & CLI
+Send and manage email from your terminal, scripts, and automated workflows.
+Hostinger SDK
+Official Hostinger libraries for your language.
+Open-source partners
+New
+Earn on referrals while your users save on hosting.
+VPS hosting
+AMD EPYC CPUs, NVMe SSDs, Docker, and full root access.
+Node.js hosting
+Deploy Node.js apps in 1-click, fully managed.
+GPU hosting
+Rent high-performance cloud GPUs by the hour.
+Web hosting
+Fast, reliable shared hosting.
+AI router
+One API for every LLM.
+Agentic Mail
+Email built for AI agents and workflows.
+Hostinger API
+API reference for every product.
+Documentation
+Guides and examples for every tool.
+System status
+Live uptime and incident updates.
+AI coding templates
+Build with your AI coding assistant using starter templates.
+Hostinger Connector
+Build sites and manage hosting with your AI coding assistant.
+Hostinger Headless
+New
+Backend and hosting for your AI-built projects.
+Hostinger CLI
+Control Hostinger from your terminal, scripts, and agents.
+Hostinger Preview
+New
+Share your localhost app with anyone using one command.
+Hostinger Mail API & CLI
+Send and manage email from your terminal, scripts, and automated workflows.
+Hostinger SDK
+Official Hostinger libraries for your language.
+Open-source partners
+New
+Earn on referrals while your users save on hosting.
+Open-source partners
+New
+Earn 20% commission
+Add a Deploy on Hostinger button to your project and earn from every referral.
+Become a partner
+Blog
+Expert tips, product updates, and customer stories.
+Changelog
+Latest releases and new features.
+Roadmap
+What we’re building next.
+About
+Meet the people and platform behind your success.
+Careers
+Explore open roles at Hostinger.
+Contact
+How to reach us.
+Knowledge Base
+Help articles and guides for every Hostinger service.
+Tutorials
+Articles to help you achieve your online success story.
+Hostinger Academy
+Practical video guides to help you build and grow online.
+Learning lab
+Guided paths to build, launch, and grow online.
+Newsroom
+Official Hostinger news and press releases.
+AI Visibility Checker
+Free tool to check if AI can access and read your website.
+Learning lab
+Find the right learning path for you
+Choose your goal, learn your way, and keep building with confidence.
+Go to Learning lab
+Ask AI
+Ask AI
+Search
+Category
+Search in all categories
+About Hostinger
+Affiliates and Referrals
+Agency Hosting Plans
+AI Automation Apps
+API
+Billing
+Blog
+Codex
+cPanel
+Design
+DNS
+Domains
+Email
+Features
+Files Management
+General
+Getting Started
+Google Ads
+Hostinger Agent
+Hostinger AI Builder
+Hostinger AI Router
+Hostinger dashboard
+Hostinger Ecommerce
+Hostinger Reach
+Integrations
+Managed apps
+MySQL Databases
+Online Store
+Pages and Navigation
+Partner Program
+PHP
+Profile Management
+SEO
+SSL Certificates
+VPS
+Website
+Website Elements
+Website Sections
+Home
+»
+Support
+»
+Features
+»
+General Information
+»
+New web and cloud hosting limits at Hostinger
+New web and cloud hosting limits at Hostinger
+Limits for websites, storage, and email accounts in new web and cloud hosting plans.
+Updated 6 days ago
+Hostinger web and cloud hosting plan limits depend on your plan version, which is set when you purchase the plan. There are eight plan versions, from v1 to v8. New web hosting purchases use v6, and new Cloud hosting purchases use v8, where the plans are named Pro, Pro Plus, and Pro Max. Each version defines the number of websites, storage, mailboxes, databases, memory (RAM), and CPU cores for your plan. Web Business and Cloud Hosting plans include unlimited websites and mailboxes from v4 onwards. Unlimited web hosting plans include unlimited mailboxes during the free email period and 500 Hostinger Credits.
+Understanding plan versions
+Hostinger has updated its
+Web
+and
+Cloud Hosting
+plan limits to make them more scalable and better optimized for long-term performance. For the specific resource limits of each plan type, see
+parameters and limits of hosting plans in Hostinger
+.
+Hostinger hosting plan limits have seven versions based on purchase date:
+Version 1 (v1)
+: Plans purchased until April 23, 2025.
+Version 2 (v2)
+: Plans purchased from April 24, 2025 to December 16, 2025.
+Version 3 (v3)
+: Plans purchased from December 17, 2025 to September 22, 2026.
+Version 4 (v4)
+: Plans purchased from March 6, 2026 to September 22, 2026.
+Version 5 (v5)
+: Plans purchased from March 6, 2026 to September 22, 2026. For Pro Max Plus (formerly Cloud Enterprise Plus), v5 started on September 10, 2026.
+Version 6 (v6)
+: Plans purchased from September 22, 2026 onwards. v6 is the current default version.
+Version 7 (v7)
+: Plans purchased from October 15, 2026 onwards, or from September 22, 2026 for the Single plan. v7 limits match v6.
+Cloud Startup, Cloud Professional, and Cloud Enterprise v7 plans are sold as Ecommerce Startup, Ecommerce Professional, and Ecommerce Enterprise. From December 7, 2026, Cloud Startup, Cloud Professional, Cloud Enterprise, and Cloud Enterprise Plus are renamed Pro, Pro Plus, Pro Max, and Pro Max Plus. Plans purchased between March 6 and September 22, 2026 follow v3, v4, or v5 limits, because all three versions were available for new purchases during that period. Your existing plan keeps the version it was purchased with, so check the
+Details
+section of your Hostinger dashboard to see the limits of your plan.
+V1 web hosting limits
+Limit
+Single
+Premium
+Business
+Number of websites
+1 website
+100 websites
+100 websites
+Disk space / Storage
+50 GB
+100 GB
+200 GB
+Mailbox
+1 mailbox
+100 mailboxes per website
+100 mailboxes per website
+Database count
+2
+300
+300
+Memory (RAM)
+0.7 GB
+1 GB
+1.5 GB
+CPU (core)
+1
+1
+2
+Backups
+Weekly
+Weekly
+Daily
+V2 web hosting limits
+Limit
+Single
+Premium
+Business
+Number of websites
+1 website
+25 websites
+50 websites
+Disk space / Storage
+10 GB
+25 GB
+50 GB
+Mailbox
+1 mailbox
+2 mailboxes per website
+5 mailboxes per website
+Database count
+2
+300
+300
+Memory (RAM)
+0.7 GB
+1 GB
+1.5 GB
+CPU (core)
+1
+1
+2
+Backups
+Not included
+Weekly
+Daily
+V3 web hosting limits
+Limit
+Single
+Premium
+Business
+Number of websites
+1 website
+3 websites
+50 websites
+Disk space / Storage
+10 GB
+20 GB
+50 GB
+Mailbox
+1 mailbox
+2 mailboxes per website
+5 mailboxes per website
+Database count
+2
+10
+150
+Memory (RAM)
+1 GB
+2 GB
+3 GB
+CPU (core)
+1
+1
+2
+Backups
+Not included
+Weekly
+Daily
+V4 web hosting limits
+Limit
+Single
+Premium
+Business
+Number of websites
+1 website
+5 websites
+Unlimited
+Disk space / Storage
+10 GB
+20 GB
+50 GB
+Mailbox
+1 mailbox
+5 mailboxes per website
+Unlimited
+Database count
+2
+10
+150
+Memory (RAM)
+1 GB
+2 GB
+3 GB
+CPU (core)
+1
+1
+2
+Backups
+Weekly
+Weekly
+Daily
+V5, V6, and V7 web hosting limits
+Limit
+Single
+Premium
+Business/Unlimited
+Number of websites
+1 website
+3 websites
+Unlimited
+Disk space / Storage
+10 GB
+20 GB
+50 GB
+Mailbox
+1 mailbox
+2 mailboxes per website
+Unlimited
+Database count
+2
+10
+150
+Memory (RAM)
+1 GB
+2 GB
+3 GB
+CPU (core)
+1
+1
+2
+Backups
+Not included
+Weekly
+Daily
+V1 cloud hosting limits
+Limit
+Pro
+Pro Plus
+Pro Max
+Pro Max Plus
+Number of websites
+300 websites
+300 websites
+300 websites
+300 websites
+Disk space / Storage
+200 GB
+250 GB
+300 GB
+400 GB
+Mailbox
+100 mailboxes per website
+100 mailboxes per website
+100 mailboxes per website
+100 mailboxes per website
+Database count
+800
+800
+800
+800
+Memory (RAM)
+3 GB
+6 GB
+12 GB
+15 GB
+CPU (core)
+4
+5
+6
+8
+V2 cloud hosting limits
+Limit
+Pro
+Pro Plus
+Pro Max
+Pro Max Plus
+Number of websites
+100 websites
+100 websites
+100 websites
+300 websites
+Disk space / Storage
+100 GB
+200 GB
+300 GB
+400 GB
+Mailbox
+10 mailboxes per website
+10 mailboxes per website
+10 mailboxes per website
+10 mailboxes per website
+Database count
+800
+800
+800
+800
+Memory (RAM)
+3 GB
+6 GB
+12 GB
+15 GB
+CPU (core)
+4
+5
+6
+8
+V3 cloud hosting limits
+Limit
+Pro
+Pro Plus
+Pro Max
+Pro Max Plus
+Number of websites
+100 websites
+100 websites
+100 websites
+300 websites
+Disk space / Storage
+100 GB
+200 GB
+300 GB
+400 GB
+Mailbox
+10 mailboxes per website
+10 mailboxes per website
+10 mailboxes per website
+10 mailboxes per website
+Database count
+300
+300
+300
+300
+Memory (RAM)
+4 GB
+6 GB
+12 GB
+15 GB
+CPU (core)
+4
+5
+6
+8
+V4 cloud hosting limits
+Limit
+Pro
+Pro Plus
+Pro Max
+Pro Max Plus
+Number of websites
+Unlimited
+Unlimited
+Unlimited
+Unlimited
+Disk space / Storage
+100 GB
+200 GB
+300 GB
+400 GB
+Mailbox
+Unlimited
+Unlimited
+Unlimited
+Unlimited
+Database count
+300
+300
+300
+300
+Memory (RAM)
+4 GB
+6 GB
+12 GB
+15 GB
+CPU (core)
+4
+5
+6
+8
+V5, V6, and V7 cloud hosting limits
+Limit
+Pro
+Pro Plus
+Pro Max
+Pro Max Plus
+Number of websites
+Unlimited
+Unlimited
+Unlimited
+Unlimited
+Disk space / Storage
+100 GB
+200 GB
+300 GB
+400 GB
+Mailbox
+Unlimited
+Unlimited
+Unlimited
+Unlimited
+Database count
+300
+300
+300
+300
+Memory (RAM)
+4 GB
+6 GB
+12 GB
+15 GB
+CPU (core)
+4
+5
+6
+8
+Free email in web and cloud hosting plans
+Free email
+is included with web and cloud hosting plans for 1 year, with 1 GB of storage per mailbox. Upgrade to
+Hostinger Business Email
+anytime to get more storage and mailboxes. After the first year of the free email plan, you can upgrade to a Business Email plan to access its advanced features.
+Unlimited plan differences
+Since July 2026,
+Unlimited replaces Business
+as the web hosting plan sold on most web hosting pages. Keep these differences in mind if you’re using an
+Unlimited
+plan:
+You can’t downgrade an Unlimited plan to another hosting tier.
+Unlimited includes 1 year of free email, same as Business, but with unlimited mailboxes during that period instead of a fixed mailbox limit.
+Unlimited plans include 500 Hostinger Credits for Hostinger AI Builder, Hostinger Agent, and Hostinger Reach, all drawn from one shared balance.
+All other Unlimited plan limits match the Business plan: 50 GB of storage, 150 databases, 3 GB of memory (RAM), and 2 CPU cores.
+Unlimited applies to hosting your own websites, not to file storage or archiving. Review the full policy in the
+hosting agreement
+.
+Once you know your plan version, use the matching table to check how many websites, mailboxes, and resources your plan includes. If your website requires more resources, consider a self-managed
+VPS plan
+to accommodate your growing needs and ensure the best performance. Learn more details in
+What is a self-managed VPS?.
+For CPU, RAM, inode, disk, database, and PHP limits of each plan, see
+Parameters and limits of hosting plans
+.
+×
+Related Articles
+Parameters and limits of hosting plans in Hostinger
+Parameters and limits of Hostinger Mail
+Hostinger Launch, Grow, and Scale plans: What’s included
+How to upgrade a Hostinger Email plan
+Did this article answer your question?
+Yes
+No
+Glad it did! Check out more guides
+here
+.
+Let's find what's missing.
+What information were you looking for that this article didn't cover?
+Continue to support
+Got it, thanks. We're connecting you to Hostinger Agent now — we've already shared what you told us, so you won't need to repeat it.
+Table of contents
+Understanding plan versions
+V1 web hosting limits
+V2 web hosting limits
+V3 web hosting limits
+V4 web hosting limits
+V5, V6, and V7 web hosting limits
+V1 cloud hosting limits
+V2 cloud hosting limits
+V3 cloud hosting limits
+V4 cloud hosting limits
+V5, V6, and V7 cloud hosting limits
+Free email in web and cloud hosting plans
+Unlimited plan differences
+Hosting
+Web hosting
+Shared hosting
+Hosting for WordPress
+VPS hosting
+Self-hosted n8n
+Business email
+Cloud hosting
+Hosting for WooCommerce
+Hosting for agencies
+Minecraft hosting
+Hermes Agent VPS
+OpenClaw
+Paperclip VPS
+Google Workspace
+Domain
+Domain name search
+Buy a domain
+Cheap domain names
+Free domain
+WHOIS Lookup
+DNS Propagation Checker
+Free SSL certificate
+Domain transfer
+Domain extensions
+Personal domain name
+Premium domains
+Tools
+AI Builder
+Drag-and-drop website builder
+Ecommerce Website Builder
+Templates
+Domain Name Generator
+Print on Demand
+Link in Bio
+Business Name Generator
+AI Newsletter Generator
+AI Logo Generator
+Migrate to Hostinger
+AI visibility checker
+Hostinger API
+Hostinger Agent
+Information
+Pricing
+Reviews
+Affiliate program
+Educational partnership
+Referral program
+Agency directory
+Black Friday deals
+Roadmap
+Changelog
+System status
+Trust center
+Sitemap
+EntityMap
+Company
+About Hostinger
+Our technology
+Newsroom
+Careers
+Blog
+Student discount
+Sustainability
+Awards
+Principles
+Hostinger Restore
+Support
+Tutorials
+Knowledge Base
+Hostinger Academy
+Contact us
+Report abuse
+Hire an expert
+NPRD request policy
+Privacy policy
+Refund policy
+Terms of service
+and more
+© 2004-2026 Hostinger - Premium Web Hosting, Cloud, VPS, AI Website Builder & Domain Registration Services.
+Prices are listed without VAT

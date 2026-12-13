@@ -1,0 +1,541 @@
+URL: https://www.phytec.eu/en/cra-workshop/
+Scaricata: 2026-12-13 22:15 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+CRA Risk Analysis Workshop | PHYTEC
+Skip to Content
++ 49 (0) 6131 9221-32
+Mon - Fri from 8 a.m. - 17 p.m. (CET)
+Send us your project requirements. We are happy to help.
+Please note our
+Privacy Policy
+.
+Company
+Education + Training
+CRA Risk Analysis Workshop
+Career ❯
+We embed your ideas.
+Products
+Services
+Company
+Support
+Contact
+Embedded Hardware
+All System on Modules
+phyFLEX-AM62Lx FPSC
+phyFLEX-i.MX 8M Plus FPSC
+i.MX 9 family
+phyCORE-AM62x family
+phyCORE-i.MX RT1170
+phyCORE-AM68x/TDA4x
+phyCORE AM64x
+phyCORE-STM32MP13x
+FPSC Standard
+Pin compatible SOMs
+Development Kits
+Embedded Vision Solutions
+Single Board Computers
+OEM Solutions
+EV-Charging Electronics
+Low Power Solutions
+Accessories
+Embedded Software
+Operating Systems
+Software Releases
+Vision Middleware
+Artificial Intelligence
+Voice Control
+Ezpire
+Your Starting Point
+Expert Talk
+PHYTEC Academy
+User forum
+Online Shop
+Embedded Design Services
+Prototype Development
+Custom SOM
+Custom SBC
+Custom O.E.M
+Partial and Complete Developments
+Embedded Vision
+Low Power Solutions
+Raspberry Pi Design Center
+FAE Service
+Software Services
+IOT/Cloud Integration
+Update and device management
+RAUC/hawkBit
+Cybersecurity
+Artificial Intelligence
+Voice Control
+Software Lifecycle Management
+Production Services
+3D Case Printing
+Product Assembly
+Optics Assembly
+Your Starting Point
+Expert Talk
+Development Phases
+PHYTEC Academy
+Company Profile
+About us
+Partner Network
+References
+Made in Germany
+Management
+Publications
+Webinars / Lectures
+Sustainability
+News & Events
+News
+Calendar
+Trade Fairs 2026
+PHYTEC Academy
+Newsletter
+Blog
+PHYTEC as a Partner
+Long Term Availability
+Pricing Models
+Delivery Models
+Risk Management
+Way to us
+Job Openings
+Contact
+Product Consulting
+Expert Talk
+Development Support
+Help Desk
+PSIRT
+FAE Service
+Support Packages
+Software Releases
+How to area
+Downloads
+Customer Service
+Contact Form
+ISO certificate
+VM Readme
+Returns
+Returns
+Contact
+0
+German
+English
+PHYTEC France
+PHYTEC USA
+PHYTEC India
+PHYTEC China
+0
+Articles in shopping cart
+Total amount:
+plus VAT.
+To Shopping Cart
+Program
+Experts
+Registration
+How to find us
+From CRA to a concrete risk assessment of your embedded product
+Learn the
+Requirements of the Cyber ​​Resilience Act
+and
+Standard IEC 62443
+To know them, apply them using a
+specific embedded case study
+even on and
+Then apply the developed method to your own product.
+.
+A
+practical workshop
+with lectures,
+Group work and direct exchange
+with embedded and security experts.
+The workshop will be offered on two separate dates with identical content. Participation is optional on either date.
+January 19th or 20th, 2027.
+€279 net per person
+maximum of 20 participants
+· 1 day
+·
+in Mainz
+Register now
+Why this workshop?
+The CRA is complex. Its implementation needs to become concrete.
+The Cyber ​​Resilience Act introduces new requirements for the cybersecurity of digital systems. Products —and thus also their development, maintenance, and entire product lifecycle. However, there's a crucial step between the question "What does the CRA require?" and the question "What specific changes do we need to make to our product?" We address precisely this step in the workshop. You'll not only learn about the regulatory requirements but also apply them to a concrete embedded product. This transforms regulatory theory into a practical approach.
+Was Sie mitnehmen
+Knowledge alone is not enough.
+Therefore, the workshop does not end with the last presentation.
+01 · Knowledge
+They understand the most important CRA requirements and their significance for embedded systems.Products.
+02 · Experience
+They developed their own risk assessment based on a specific case study and applied the method in practice.
+03 · Tools
+You will receive the presentation slides used, as well as the editable Excel template for the risk assessment.
+You can directly apply the method to your own product and start with your own risk assessment.
+Who is the workshop for?
+For anyone who wants or needs to carry out risk assessments in practice.
+The workshop is aimed at professionals and managers who deal with risk assessments –
+for example in connection with the Cyber ​​Resilience Act (CRA) or IEC 62443.
+It doesn't matter whether you already have experience with risk assessments or whether you first want to acquire the necessary basics.
+Professionals & Managers
+You are responsible for risk assessments or would like to better understand their requirements and procedures – for example, in the context of CRA, IEC 62443 or other security and compliance requirements.
+Hardware & Software Development
+They are working on embedded-Productsand would like to acquire basic knowledge about how risks are systematically identified, assessed and documented.
+Product Management & Product Owner
+You must consider risks and requirements for Products evaluate and would like to learn a structured method that directly addresses your own needs. Products transferable.
+Other specialist areas
+Employees from other departments can also benefit from the workshop if they have to conduct or participate in risk assessments in the future.
+Program
+Time
+Theme
+09:00 p.m.
+Welcome and introductions Goal of the workshop
+09:15 p.m.
+The requirements of the Cyber ​​Resilience Act (CRA) in general and with regard to risk analysis
+Prof. Dr. Karl-Heinz Niemann
+09:45 p.m.
+Offers from Phytec to meet CRA requirements
+Yves Astein
+10:05 p.m.
+Presentation:
+Prof. Dr. Karl-Heinz Niemann
+The risk-based approach in security
+Why do we need risk assessments?
+Risk assessments for systems and components – what makes the difference?
+The standard IEC 62443-3-2
+The VDI 2182 series of standards
+11:25 p.m.
+Break
+11:40 p.m.
+Phytec risk analysis as a basis and reference
+Mike Otto
+Which risks are already being considered by Phytec?
+What needs to be considered when integrating Phytec? Productsn should be taken into account?
+12:00 p.m.
+Introduction to the risk analysis process:
+Prof. Dr. Karl-Heinz Niemann
+Conducting a risk assessment using the provided template
+Presentation of the template for risk assessment
+12:30 p.m.
+Lunch break
+13:30 p.m.
+Case study in working groups:
+Presentation of the use case to be analyzed
+Working groups in subgroups to conduct a risk assessment
+15:00 p.m.
+Break
+15:15 p.m.
+Presentation and discussion of each group's results
+16:15 p.m.
+summary of results
+Prof. Dr. Karl-Heinz Niemann
+16:30 p.m.
+End of workshop
+Full-day catering including food and drinks.
+The lectures will be held in German.
+We ask for your understanding that we reserve the right to make minor program changes.
+Our experts
+Knowledge from embedded practice
+Get to know the experts who will guide you through the workshop and answer your questions from a technical and practical perspective.
+Prof. Dr.-Ing.
+Karl-Heinz Niemann
+Expert in automation technology, industrial communication & OT security
+Prof. Dr.-Ing. Karl-Heinz Niemann has many years of experience in research, development, and consulting in the fields of automation technology, industrial communication, and OT security. From 2005 to 2025, he was a professor at the University of Applied Sciences Hannover and previously held leading development positions at ABB, Elsag Bailey, and Hartmann & Braun.
+Since 2002, he has been advising companies on automation technology, industrial communication, and OT security. At PROFIBUS & PROFINET International, he leads several working groups and is active in the field of security.
+CRA · Risk assessment · OT security · Industrial communication · Automation technology
+Yves Astein
+Head of Product Management at PHYTEC
+Expert for Embedded Devices & Security
+Yves Astein is Head of Product Management at PHYTEC and has many years of experience in the field of embedded devices and industrial electronics. As an expert in embedded technologies, networked devices, and security, he combines technical product knowledge with a comprehensive understanding of current market and technology developments.
+At PHYTEC, his work includes security, maintenance and management of networked devices, and new technologies for industrial embedded systems. He has also extensively studied the requirements of the Cyber ​​Resilience Act and their significance for manufacturers and developers of embedded systems.Productsn discussed.
+Embedded Devices · Cyber ​​Resilience Act · Security · Networked Devices · Product Management
+Mike Otto
+Embedded Security Specialist at PHYTEC
+Expert in security and CVE management
+Maik Otto is an Embedded Security Specialist at PHYTEC and has many years of experience in the development and security of networked embedded systems. He has been with PHYTEC since 2011, initially as a software developer. For more than eight years, his work has focused on embedded security, and he has contributed security features to the Board Support Package (BSP) integrated as well as implementing security requirements in customer projects.
+His expertise includes
+Secure by design, embedded security, software updates and CVE management
+He combines technical expertise with a practical understanding of the requirements for safe and long-term operational systems. Products.
+Embedded Security · Cyber ​​Resilience Act · Secure by Design · CVE Management · Software Lifecycle Management
+Registration
+A practical day for your CRA preparation
+279 €
+net per person
+20 participants
+limited number of participants
+January 19th or 20th, 2027
+09:00 - 16:30 PM
+Please bring
+Own laptop with Microsoft Excel installed.
+Included in the price
+Workshop & Practice
+Participation in the CRA workshop
+lectures
+practical group work
+Risk assessment of an embedded case study
+Exchange & Documents
+Exchange with PHYTEC experts
+Lunch, drinks and snacks
+presentation slides
+editable Excel template
+for your risk assessment
+Registration
+Please fill out the following fields. We will then send you a
+Registration confirmation via email.
+Directions to the PHYTEC Technology Campus
+Agree to display external media to display Google Maps
+Contact
+If you have any questions, please contact our organization team!
+Lena Zimmerman
+Sales team leader
+l.zimmermann@phytec.de
+06131 92 21 125
+Claudia Gerlach
+Marketing
+c.gerlach@phytec.de
+06131 92 21 159
+Service hotline: +49 (0)6131 9221-32
+(Monday to Friday from 9:00 a.m. to 17:00 p.m.)
+Products
+All System on Modules
+Single Board Computers
+Embedded Vision Solutions
+OEM Solutions
+Operating Systems
+Development Kits
+Services
+Prototype Development
+Custom SOM
+Custom SBC
+Production Services
+Support
+FAE Service
+Software Releases
+Help Desk
+Company
+Contact
+About us
+Job Openings
+Trade Fairs 2026
+References
+Newsletter
+Imprint
+|
+Privacy Policy
+|
+Cookie Policy
+|
+Payment & Shipping
+|
+Terms & Conditions
+|
+Sitemap
+©2024 PHYTEC Messtechnik GmbH | Barcelona Avenue 1 | 55129 Mainz | Germany |
+contact@phytec.de
+We use Hubspot. By clicking Subscribe above, you acknowledge that your data will be transferred to Hubspot for processing.
+Learn more about Hubspot's privacy practices here.
+embedded solutions
+Offers for HW developers
+Offers for software developers
+Offers for project managers
+Offers for buyers
+PHYTEC TopProducts
+Sitemap
+Products
+All System on Modules
+Single Board Computers
+Development Kits
+OEM Solutions
+Embedded Vision Solutions
+Low Power Solutions
+Accessories
+NXP
+Texas Instruments
+STMicroelectronics
+phyFLEX-AM62Lx
+phyCORE-AM62x family
+NXP i.MX 8 - All variants
+NXP i.MX 6UL/ULL
+NXP i.MX 6
+STM32MP1
+TI AM64x
+TI AM62x
+EV-Charging Electronics
+FPSC Standard
+Pin compatible SOMs
+Software Releases
+Ezpire
+Online Shop
+Services
+Prototype Development
+Custom SOM
+Custom SBC
+Custom O.E.M
+Partial and Complete Developments
+Embedded Vision
+Low Power Solutions
+Raspberry Pi Design Center
+FAE Service
+Operating Systems
+phyLINEBSP
+IOT/Cloud Integration
+RAUC/hawkBit
+Update and device management
+Cybersecurity
+Artificial Intelligence
+Voice Control
+Software Lifecycle Management
+Vision Middleware
+Production Services
+3D Case Printing
+Product Assembly
+Optics Assembly
+Development Phases
+Project workshop
+AI project workshop
+Webinars
+Company
+About us
+Partner Network
+References
+Made in Germany
+Management
+Publications
+Sustainability
+News
+Calendar
+PHYTEC Academy
+Trade Fairs 2026
+Media Library
+Blog
+Long Term Availability
+Pricing Models
+Delivery Models
+Risk Management
+Newsletter
+Job Openings
+Contact
+Support
+VM Readme
+Expert Talk
+PLM service
+Downloads
+Help Desk
+PSIRT
+Support Packages
+ISO certificate
+Returns
+How to area
+Imprint & Data Protection
+Imprint
+Privacy Policy
+Cookie Policy
+Payment & Shipping
+Terms & Conditions
+We are happy to help!
++49 (0) 6131 9221-32
+Mon - Fri 8:00 a.m. - 17:00 p.m. (CET)
+Cookie Settings
+We use cookies to personalize content and ads, to provide social media features and to analyze access to our website. We also share information about your use of our website with our social media, advertising and analytics partners. Our partners may combine this information with other information that you have provided to them or that they have collected from your use of the Services.
+Necessary cookies
+Statistics
+External media
+Marketing
+Select All
+Save
+View Details
+hide details
+Necessary cookies
+Necessary cookies enable basic functions and are required for the proper functioning of our websites and services.
+wiki.phytec.com
+Providers:
+PHYTEC America
+Purpose:
+Manuals and technical documents
+HubSpot
+Providers:
+HubSpot, Inc.
+Purpose:
+contact forms
+Font Awesome
+Providers:
+Fonticons, Inc.
+Purpose:
+Display of symbols
+PHP
+Name:
+PHPSESSID
+Providers:
+PHYTEC Messtechnik GmbH
+Purpose:
+Session ID
+Foxycart
+Name:
+foxycart
+Providers:
+Foxy.io
+Purpose:
+Ecommerce
+Consent cookie
+Name:
+cookie_consent
+Providers:
+PHYTEC Messtechnik GmbH
+Purpose:
+Selected consent options of the user
+Statistics
+Statistics Acquire cookies information anonymously. This information helps us to understand how our visitors use our website.
+Google Analytics
+Name:
+_ga, _gid
+Providers:
+Google Ireland Limited
+Purpose:
+Analysis and statistical evaluation of the website
+Hubspot
+Name:
+hs_c2l, __cf_bm
+Providers:
+HubSpot, Inc.
+Purpose:
+Analysis and statistical evaluation of the website
+External media
+In order to be able to display content from video platforms and social media platforms, cookies are set by these external media.
+Google Maps
+Name:
+NID
+Providers:
+Google Ireland Limited
+Purpose:
+Display of map material and route planning
+Marketing
+Cookies and device IDs (also for mobile advertising) enable personalized advertising and campaign measurement; they can also be used for non-personalized ads.
+Microsoft Advertising
+Name:
+_uetsid, _uetvid
+Providers:
+Microsoft Corporation
+Purpose:
+Analysis and statistical evaluation of the website
+YouTube
+Name:
+NID
+Providers:
+Google Ireland Limited
+Purpose:
+Viewing videos
+LinkedIn
+Name:
+li_gc, lidc, bcookie, AnalyticsSyncHistory, UserMatchHistory, long
+Providers:
+LinkedIn
+Purpose:
+Analysis and statistical evaluation of the website
+Google Ads conversion tracking
+Name:
+_gcl_aw, _gcl_dc, _gcl_au, _gac
+Providers:
+Google Ireland Limited
+Purpose:
+Measuring the effectiveness of Google ads
+Imprint
+|
+Privacy Policy

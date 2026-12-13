@@ -1,0 +1,30 @@
+URL: https://www.lavasoftware.org/
+Scaricata: 2026-12-13 22:15 UTC
+HTTP: 200 text/html 
+---
+Linaro Automated Validation Architecture | LAVA Software
+Linaro Automated Validation Architecture | LAVA Software
+Documentation
+Presentations
+Contact
+Linaro Automated Validation Architecture
+Linaro Automated Validation Architecture (LAVA) is a continuous integration system
+for deploying operating systems onto physical and virtual hardware for running tests.
+LAVA is also used to managed and share boards among teams.
+Use cases
+LAVA can be used for a large diversity of tests.
+Tests can be simple boot testing, bootloader testing and system level testing, although extra hardware may be required for some
+system tests. Results are tracked over time and data can be exported for further analysis.
+LAVA is used in large testing systems like
+Linux Kernel Functional Testing
+or
+KernelCI
+.
+Source code
+The LAVA source code is hosted on
+lavasoftware GitLab
+View on GitHub
+Copyright © 2026 Linaro Limited
+Cookies
+Contact
+Sitemap

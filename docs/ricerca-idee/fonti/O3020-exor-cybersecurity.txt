@@ -1,0 +1,413 @@
+URL: https://www.exorint.com/cybersecurity
+Scaricata: 2026-12-13 22:15 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Industrial Cybersecurity for OEM | EXOR International S.p.A.
+Skip to content
+Skip to footer
+X Platform
+Overview
+What is the X Platform?
+Today's needs
+Remote Access & VPN
+Edge management
+Advanced Documentation
+HMIs & IPCs
+Edge Visualization
+Protocols
+Soft PLC
+Embedded
+Security
+Tomorrow's wants
+Predictive Maintenance
+Remote Monitoring
+Condition Monitoring
+Lean Machine Analytics
+Energy Efficiency
+Performance Consultancy
+Shift Management
+Edge Computing
+Products
+Overview
+Product Series
+Product Categories
+Certifications
+Hardware
+Industrial HMI
+Web HMIs
+IoT Gateways
+Rugged HMI
+Outdoor HMIs
+IoT Control HMIs
+Food & Pharma
+Marine & Offshore
+Mobile HMIs
+Industrial PCs
+Embedded Systems
+Software & Cloud
+IoT Software
+Cloud based
+Content Hub
+Innovations
+Future Innovation
+Innovations
+Future Products
+Smart Factory
+Corporate
+Corporate
+The Group
+Management System
+Cybersecurity
+Events
+Press Release
+Work with us
+Support
+Support
+Support
+Hardware Support
+Software Support
+CORVINA Support
+Contact Us
+X Platform
+Overview
+What is the X Platform?
+Today's needs
+Remote Access & VPN
+Edge management
+Advanced Documentation
+HMIs & IPCs
+Edge Visualization
+Protocols
+Soft PLC
+Embedded
+Security
+Tomorrow's wants
+Predictive Maintenance
+Remote Monitoring
+Condition Monitoring
+Lean Machine Analytics
+Energy Efficiency
+Performance Consultancy
+Shift Management
+Edge Computing
+Products
+Overview
+Product Series
+Product Categories
+Certifications
+Hardware
+Industrial HMI
+Web HMIs
+IoT Gateways
+Rugged HMI
+Outdoor HMIs
+IoT Control HMIs
+Food & Pharma
+Marine & Offshore
+Mobile HMIs
+Industrial PCs
+Embedded Systems
+Software & Cloud
+IoT Software
+Cloud based
+Content Hub
+Innovations
+Future Innovation
+Innovations
+Future Products
+Smart Factory
+Corporate
+Corporate
+The Group
+Management System
+Cybersecurity
+Events
+Press Release
+Work with us
+Support
+Support
+Support
+Hardware Support
+Software Support
+CORVINA Support
+Contact Us
+Search
+Search
+English
+Deutsch
+Italiano
+Home
+Corporate
+Cybersecurity
+EXOR International Cybersecurity
+Industrial cybersecurity
+starts inside the machine
+EXOR helps machine builders and system integrators design connected industrial technologies with secure devices, protected software environments and lifecycle-ready automation architectures.
+BSP security
+JMobile security
+Secure development
+Lifecycle readiness
+Explore cybersecurity resources
+View technical capabilities
+Why it matters
+Cybersecurity is becoming a design requirement
+Industrial machines are no longer isolated assets. They are connected, updated, integrated with IT/OT networks and increasingly managed across their full operational life.
+Exposure reduction
+Limit unnecessary services, ports, protocols, and attack surfaces during the earliest architecture decisions.
+Access Control
+Manage users, roles, sessions, authentication and permissions across HMI, and device environments.
+Integrity protection
+Support software authenticity, project protection, secure update packages, and data protection.
+Lifecycle management
+Address vulnerability management, updates, documentation, and long-term support as part of the product lifecycle.
+Why it matters
+Cybersecurity is becoming a design requirement.
+Industrial machines are no longer isolated assets. They are connected, updated, integrated with IT/OT networks and increasingly managed across their full operational life.
+Reduce exposure
+Limit unnecessary services, ports, protocols and access points from the earliest architecture decisions.
+Control access
+Manage users, roles, sessions, authentication and permissions across HMI and device environments.
+Protect integrity
+Support software authenticity, project protection, secure update packages and data protection.
+Manage lifecycle
+Address vulnerability handling, updates, documentation and long-term support as part of the product lifecycle.
+Exor approach
+Secure industrial technology, from hardware to software
+EXOR integrates cybersecurity principles into industrial devices and software environments, helping OEMs design machine architectures that are secure, maintainable, and prepared for evolving market requirements.
+Secure device
+foundation
+Hardware, BSP,  and system settings designed to reduce exposure, protect access,  and support long-term product lifecycle management.
+Protected software
+environment
+JMobile security features for user governance, auditability, project protection, secure protocols, and critical operation traceability.
+Lifecycle-oriented
+security
+Secure development, security update management, vulnerability handling, and documentation as part of the product journey.
+Key capabilities
+Cybersecurity capabilities across EXOR technologies
+A practical set of functions that supports secure machine design, controlled operation, and cybersecurity-oriented lifecycle management.
+Secure configuration by default
+Security-oriented device settings, controlled services, and reduced exposure of unnecessary functions such as diagnostic services when not required.
+Attack surface reduction
+Firewall, NAT, port forwarding, whitelisting, and blacklisting features to help control traffic and reduce unnecessary access points.
+User and role management
+Granular permissions, user groups, password policies, session control, and runtime user management in HMI and software environments.
+LDAP and enterprise authentication
+Support for hybrid models with local and online users, connecting OT user roles with IT authentication infrastructures.
+Audit Trail and Traceability
+Traceability of security-relevant HMI operations, including tag writes, recipe management, alarm acknowledgements, login events, and critical parameter changes.
+Data integrity and protection
+Project signing, project encryption, signed update packages, and controls to protect software artifacts during distribution and execution.
+Secure boot and data protection
+Secure boot, signed applications, and encrypted data partitions for selected platforms and architecture classes.
+Secure communication protocols
+Support for HTTPS, FTPS, TLS, OPC UA security mechanisms, MQTT security, and protected data exchange.
+Technology layers
+A cybersecurity view of the EXOR technology stack
+Hardware
+HMI, gateways, edge devices, and mobile HMI platforms.
+BSP
+Firewall, certificates, users, roles, browser settings, and network services.
+JMobile
+HMI security, audit trail, LDAP, project protection, and secure protocols.
+Lifecycle
+Security updates, vulnerability handling, and long-term support.
+Architecture
+Secure machine design for connected and service-ready equipment.
+Standards, certificates and readiness
+Competence is built through process, certification and continuous improvement
+EXOR’s cybersecurity strategy is shaped by internationally recognized frameworks, secure development practices, and ongoing readiness activities for the evolving cybersecurity landscape.
+ISA/IEC 62443-4-1
+Secure development lifecycle process for industrial automation and control systems.
+ISA/IEC 62443-4-2
+Technical cybersecurity requirements for industrial automation and control system components. Certification activities are in progress for selected i.MX8-based platforms.
+BS EN 18031-1
+Cybersecurity reference for radio-enabled products in the context of RED-DA conformity.
+Lifecycle & disclosure
+Product lifecycle statement, vulnerability disclosure policy, and security update management.
+CRA, NIS2, Machinery Regulation
+Readiness activities addressing product security, documentation, vulnerability management, supply chain, and machine safety expectations.
+Use cases
+Where cybersecurity becomes part of machine design
+The value of EXOR cybersecurity capabilities becomes visible when OEMs need to deliver connected, service-ready, and lifecycle-managed machines.
+Connected OEM machines
+Secure HMI and edge architectures for machines connected to customer networks or cloud services.
+Radio-enabled
+products
+Product architectures that consider cybersecurity requirements connected to wireless communication.
+Remote support-ready equipment
+Devices and software prepared for controlled access,traceability, and secure communication.
+Secure HMI applications
+User permissions, audit trail, project protection, and secure data exchange at operator interface level.
+Prova JMobile ora
+Scarica la suite JMobile completa e i materiali di supporto.
+Scarica la demo
+EXOR + CORVINA
+Extend cybersecurity from the device to the connected asset
+Secure industrial devices are only the starting point. When machines become connected, cybersecurity must extend to remote access, user governance, software updates, documentation, and fleet lifecycle management.
+Discover Corvina
+Documents, certificates and resources
+Cybersecurity Documents and Resources
+Access certificates, security policies, technical guidelines, and customer documentation supporting secure product configuration and lifecycle management.
+ISA/IEC 62443-4-1
+Certificate
+Vulnerability Disclosure Policy
+Policy
+Secure Configuration Guidelines
+Guide
+BSP Security Features
+Technical note
+JMobile Security Features
+User manual
+FAQ
+Everything you should know
+What does cybersecurity by design mean for EXOR products?
+It means that cybersecurity is considered from the early stages of product development and reflected in architecture, configuration, access control, software integrity, communication, logging, and lifecycle management.
+How does EXOR help reduce the attack surface of a machine?
+EXOR technologies support local firewall configuration, whitelisting and blacklisting, NAT, port forwarding and secure-by-default configurations to help limit unnecessary exposure.
+Which JMobile features support cybersecurity?
+JMobile supports user groups, granular permissions, password policies, LDAP integration, audit trail, project signing and encryption, digital signatures on critical tags and secure communication protocols.
+How does EXOR support software integrity?
+Selected technologies support project signing and encryption, signed update packages, secure boot, signed applications and encrypted data partitions.
+Is EXOR aligned with IEC 62443?
+EXOR’s cybersecurity process is shaped by ISA/IEC 62443 principles, including the ISA/IEC 62443-4-1 secure development lifecycle and initiatives to achieve ISA/IEC 62443-4-2.
+Does an EXOR component make a machine compliant?
+No single component can guarantee compliance for a complete machine. EXOR technologies support cybersecurity-oriented architectures and help OEMs address compliance-related processes within their broader machine design and validation activities.
+How can I prevent unauthorized access to machine functions?
+Built-in user management, user groups, and role-based permissions help ensure that only authorized users can access specific pages, commands, and critical operations. Applications can also be configured according to least-privilege principles, where users receive only the access required for their role.
+Can inactive users be automatically logged out?
+Yes. Automatic logout helps reduce the risk of unattended sessions by automatically ending user access after a configurable period of inactivity and returning the application to a lower-privilege state.
+How can I prove who changed a parameter or performed an operation?
+Audit Trail functionality records security-relevant user actions and associates them with authenticated users, helping provide accountability, traceability, and operational visibility.
+Can user activity reports be generated?
+Yes. Audit Trail and reporting capabilities can be combined to create records of user activity and system events, supporting troubleshooting, quality procedures, investigations, and audits.
+Can failed login attempts be recorded?
+Yes. Authentication events, including failed login attempts, can be logged to provide visibility into access activity and support security investigations.
+Can users be blocked after repeated incorrect passwords?
+Yes. Password policies and account protection mechanisms can be configured to temporarily or permanently disable access after a defined number of failed authentication attempts.
+Can authentication be integrated with centralized corporate identity systems?
+Yes. LDAP integration enables authentication through centralized user directories, helping organizations align machine-level access control with enterprise identity management policies.
+How can the principle of least privilege be implemented?
+Users and groups can be assigned different permission levels so that operators, supervisors, maintenance personnel, and administrators only have access to the functions necessary for their responsibilities.
+How can critical operations be protected from accidental or unauthorized execution?
+Sensitive actions can be protected through user permissions, authentication requirements, electronic signatures, and Audit Trail recording, helping ensure that critical operations remain controlled and traceable.
+Can I track who acknowledged an alarm, loaded a recipe, or changed a critical setting?
+Yes. User actions such as alarm acknowledgements, recipe operations, parameter changes, and other critical activities can be recorded, providing a traceable history of machine operations.
+How can user accountability be improved in industrial applications?
+By combining authenticated user access, Audit Trail recording, electronic signatures, and reporting capabilities, organizations can establish clear accountability for critical actions and operational events.
+Can cybersecurity controls be implemented without custom development?
+Yes. User authentication, role-based access control, Audit Trail, reporting, electronic signatures, centralized authentication, and secure communication capabilities are available out of the box, helping reduce implementation effort while improving security.
+Which cybersecurity certifications does Exor International hold?
+Exor International is certified to ISA/IEC 62443-4-1 at maturity level ML2 for its secure development lifecycle for industrial automation and control systems, obtained in July 2025. The company also operates an integrated management system certified to ISO 9001. Both certificates are listed on our certifications page:
+Management System
+Is EXOR certified to ISA/IEC 62443-4-2?
+EXOR International has initiated the ISA/IEC 62443-4-2 certification process for selected i.MX8-based platforms.
+This component-level certification is distinct from the ISA/IEC 62443-4-1 certification already obtained by EXOR, which covers its secure product development lifecycle.
+Information on certification scope and completion will be updated as the process progresses.
+Is Exor International subject to the NIS2 directive?
+Yes. Exor International S.p.A. is registered with the Italian national cybersecurity authority (Agenzia per la Cybersicurezza Nazionale - ACN) as an important entity under NIS2. The organisational measures described in the answers below are permanent controls, not commitments made for a single contract. Their applicability to an individual supply is verified case by case.
+How do you manage access rights, and how is access revoked?
+A formal access control policy is in force, aligned with our ISA/IEC 62443-4-1 certified secure development process and with ISO/IEC 27001 requirements. It applies to employees, contractors and third parties. Rights are assigned on request with line-manager approval, keeping request, authorisation and administration separate; access follows the need-to-know principle, and elevated privileges are granted on a need-to-use basis. Access rights are reviewed periodically, revoked when employment ends, and realigned when someone changes role. Multi-factor authentication is in place for remote, administrative and relevant-system access.
+What organisational cybersecurity measures does EXOR adopt?
+Beyond access management, our organisational controls cover four areas. Endpoint protection is centralised, with continuous malware detection and centralised management of security configurations and updates. Vulnerability management follows formal processes for identifying, assessing, remediating and communicating vulnerabilities, integrated with change and incident management. Backup and continuity are covered by formal backup procedures with periodic restore verification, redundant IT systems, and continuity and recovery plans that are documented, approved and tested. Incident management follows a group-level process approved by top management, with an internal CSIRT registered with ACN. Detailed documentation is available under authorisation:
+security@holdex.it
+Are Exor products classified as "important" or "critical" under the CRA?
+EXOR is assessing the classification of its products under the Cyber Resilience Act, taking into account their intended use, technical characteristics, and applicable regulatory requirements.
+The outcome of this assessment will determine the appropriate conformity assessment procedures for products falling within the scope of the regulation.
+How is Exor preparing for the Cyber Resilience Act (CRA)?
+EXOR is preparing for the Cyber Resilience Act by integrating cybersecurity requirements into its product development, risk assessment, documentation, and lifecycle management processes.
+The company has established a secure development lifecycle certified to ISA/IEC 62443-4-1 at maturity level ML2 and is conducting product-level risk assessments against applicable CRA requirements.
+Current activities include reviewing security configurations, vulnerability handling, software and firmware update processes, support periods, and conformity assessment requirements.
+For products with radio connectivity, EXOR also addresses the applicable cybersecurity requirements under the Radio Equipment Directive and Delegated Regulation (EU) 2022/30, with reference to EN 18031-1:2024.
+EXOR continues to monitor the development of CRA harmonised standards and EU implementation guidance in preparation for the main obligations becoming applicable on 11 December 2027.
+Will products already installed be updated to meet CRA requirements?
+EXOR is evaluating security maintenance and update strategies for products already installed, considering technical feasibility, product lifecycle, and applicable regulatory requirements.
+Under the CRA transitional provisions, products placed on the market before 11 December 2027 are not automatically subject to all the new conformity requirements unless they undergo a substantial modification from that date. However, the CRA reporting obligations already apply to relevant products.
+Where appropriate and technically feasible, EXOR may provide software and firmware updates to strengthen product security.
+Product-specific information on support periods, update availability, and transition arrangements will be communicated as the relevant assessments are completed.
+For how long will products receive security updates?
+The appropriate support period for each product is being determined in line with Article 13(8) of the CRA, balancing user expectations against the technical and supply constraints of maintaining third-party software and hardware components over the long term. Software maintenance strategies under Article 13(10) are also being evaluated. We welcome a direct discussion with customers on these points, to capture market expectations and incorporate them into the assessment.
+Does Regulation (EU) 2023/1230 on machinery apply to EXOR HMIs?
+The applicability of the EU Machinery Regulation depends on the intended function and classification of each product.
+Standard HMIs without independent safety functions are generally outside the scope of the regulation as standalone machinery or safety components.
+Within the EXOR portfolio, the X5, X7, and X10 mobile HMIs incorporate safety-related functions and are therefore being assessed against the applicable requirements of the Machinery Regulation.
+EXOR is preparing the relevant products to meet the applicable requirements by 20 January 2027, when the regulation becomes generally applicable.
+Product-specific conformity information will be provided according to the applicable regulatory requirements.
+What CRA-related documentation will EXOR provide, and when?
+EXOR is preparing the product documentation required under the Cyber Resilience Act, including applicable EU declarations of conformity, user information, cybersecurity risk assessments, vulnerability handling procedures, and product support information.
+The required documentation will be maintained or made available, as applicable, in accordance with the CRA requirements from 11 December 2027.
+Certain technical documents may be provided to customers upon request where appropriate, while documentation intended for conformity assessment and market surveillance will be managed in accordance with regulatory requirements.
+EXOR's existing ISA/IEC 62443-4-1 certificate is already available on the Management System page.
+How do EXOR technologies support IACS UR E26/E27 requirements?
+IACS UR E26 addresses the cybersecurity resilience of the ship as a whole, with requirements that must be managed at vessel and system integration level.
+IACS UR E27 establishes cybersecurity requirements for onboard systems and equipment.
+Selected EXOR platforms incorporate security capabilities that can support the implementation of technical controls relevant to IACS UR E27, including secure configuration, controlled access, software integrity, and secure communications.
+However, the applicability of UR E27 and any required type approval must be verified for each product and project in coordination with the relevant classification society and system integrator.
+EXOR recommends evaluating i.MX8-based platforms for applications that may benefit from their performance and security architecture.
+How can I report a security vulnerability in an EXOR product?
+EXOR maintains processes for identifying, assessing, addressing, and communicating security vulnerabilities affecting its products.
+To report a suspected vulnerability, please refer to our Management of Security-Related Issues policy or contact our security team at
+security@exorint.com
+.
+Since 11 September 2026, the Cyber Resilience Act requires manufacturers to report actively exploited vulnerabilities and severe incidents affecting the security of products with digital elements through the EU Single Reporting Platform, which routes notifications to the relevant CSIRT and ENISA.
+The reporting process includes:
+An early warning within 24 hours of becoming aware of the vulnerability or severe incident.
+A notification within 72 hours.
+A final report within 14 days after a corrective or mitigating measure becomes available for actively exploited vulnerabilities, or within one month of the 72-hour notification for severe incidents.
+These regulatory reporting obligations are managed by EXOR and are separate from the process used by customers or security researchers to report vulnerabilities to the company.
+EXOR | JMOBILE
+Build cybersecurity into the HMI software layer
+Cybersecurity is not only about securing hardware. JMobile helps machine builders develop and manage HMI applications with security in mind, supporting controlled access, secure communication, software maintenance, and the long-term management of connected machine interfaces.
+Discover JMobile
+Build cybersecurity into your machine architecture
+Start from secure industrial technology, then extend protection across remote access, updates, documentation and connected lifecycle operations.
+Talk to EXOR International
+EXOR + CORVINA
+Extend cybersecurity from the device to the connected asset
+Secure industrial devices are only the starting point. When machines become connected, cybersecurity must extend to remote access, user governance, software updates, documentation and fleet lifecycle management.
+Discover corvina
+Services
+X Platform Newsletter
+Stay up to date with the latest developments about our
+complete Industrial Automation Platform
+, a confident presence ready to bridge the gap between the complex aspirations of machine builders and the practical necessities of factory operations.
+Industrial Automation Platform
+X Platform
+Products
+Content Hub
+Future Products
+Books
+Corporate
+About Us
+Management System
+How We Work
+Conflict Material
+Conditions of Sale
+Conditions of Purchase
+Code of Ethics
+Organizational Model (ITA)
+Whistleblowing
+Work with us
+Support
+Hardware Support
+Software Support
+CORVINA Support
+Management of Security
+EU DATA ACT
+PRESS KIT
+Contacts
+Contact us
+Contact EXOR International
+Contact EXOR America
+Contact EXOR India
+Contact EXOR Germany
+Contact EXOR Oceania
+Contact 0n3 Srl
+Privacy Policy
+Cookie Policy
+Cookie Settings
+Exor International S.p.A. - via Monte Fiorino 13, 37057 - San Giovanni Lupatoto (Verona) - Italia - C.F. / P.IVA (VAT Number) IT-01990710236 - N. Reg. Prod. AEE IT18050000010399 - Capitale Sociale Euro 3.895.400 i.v. - Registro Imprese di Verona: N. 01990710236 - R.E.A. Verona N. 210055  - Email:
+info.it@exorint.com
+- Email PEC:
+exorint@pec.exorint.com
+- N. Reg. Prod. Pile: IT1870P00004845

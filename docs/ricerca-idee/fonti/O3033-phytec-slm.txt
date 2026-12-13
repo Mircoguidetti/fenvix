@@ -1,0 +1,514 @@
+URL: https://www.phytec.eu/en/leistungen/cybersecurity/
+Scaricata: 2026-12-13 22:15 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Cybersecurity | PHYTEC
+Skip to Content
++ 49 (0) 6131 9221-32
+Mon - Fri from 8 a.m. - 17 p.m. (CET)
+Send us your project requirements. We are happy to help.
+Please note our
+Privacy Policy
+.
+Services
+Cybersecurity
+Career ❯
+We embed your ideas.
+Products
+Services
+Company
+Support
+Contact
+Embedded Hardware
+All System on Modules
+phyFLEX-AM62Lx FPSC
+phyFLEX-i.MX 8M Plus FPSC
+i.MX 9 family
+phyCORE-AM62x family
+phyCORE-i.MX RT1170
+phyCORE-AM68x/TDA4x
+phyCORE AM64x
+phyCORE-STM32MP13x
+FPSC Standard
+Pin compatible SOMs
+Development Kits
+Embedded Vision Solutions
+Single Board Computers
+OEM Solutions
+EV-Charging Electronics
+Low Power Solutions
+Accessories
+Embedded Software
+Operating Systems
+Software Releases
+Vision Middleware
+Artificial Intelligence
+Voice Control
+Ezpire
+Your Starting Point
+Expert Talk
+PHYTEC Academy
+User forum
+Online Shop
+Embedded Design Services
+Prototype Development
+Custom SOM
+Custom SBC
+Custom O.E.M
+Partial and Complete Developments
+Embedded Vision
+Low Power Solutions
+Raspberry Pi Design Center
+FAE Service
+Software Services
+IOT/Cloud Integration
+Update and device management
+RAUC/hawkBit
+Cybersecurity
+Artificial Intelligence
+Voice Control
+Software Lifecycle Management
+Production Services
+3D Case Printing
+Product Assembly
+Optics Assembly
+Your Starting Point
+Expert Talk
+Development Phases
+PHYTEC Academy
+Company Profile
+About us
+Partner Network
+References
+Made in Germany
+Management
+Publications
+Webinars / Lectures
+Sustainability
+News & Events
+News
+Calendar
+Trade Fairs 2026
+PHYTEC Academy
+Newsletter
+Blog
+PHYTEC as a Partner
+Long Term Availability
+Pricing Models
+Delivery Models
+Risk Management
+Way to us
+Job Openings
+Contact
+Product Consulting
+Expert Talk
+Development Support
+Help Desk
+PSIRT
+FAE Service
+Support Packages
+Software Releases
+How to area
+Downloads
+Customer Service
+Contact Form
+ISO certificate
+VM Readme
+Returns
+Returns
+Contact
+0
+German
+English
+PHYTEC France
+PHYTEC USA
+PHYTEC India
+PHYTEC China
+0
+Articles in shopping cart
+Total amount:
+plus VAT.
+To Shopping Cart
+Cybersecurity
+Powerful hardware.
+Strong protection.
+CRA Compliance
+Effective protection of your know-how and more
+Protective availability of devices and services
+Cybersecurity retrofitting for your field equipment
+The Cyber ​​Resilience Act (CRA) requires manufacturers of Productsn with digital elements, to consider cybersecurity from the outset – with security by design, continuous CVE management and lifelong SLCM measures.
+PHYTEC helps you achieve CRA compliance efficiently: Our CRA-compliant embedded-Products They combine IT security in hardware and software. Based on the Linux-based phyBSP With the securiPHY distribution, we offer an enhanced platform with comprehensive security features. Additionally, our security features provide relief. Services They are on their way to a CRA-ready end product.
+Free Consultation
+CRA Compliance
+Effective protection of your know-how and more
+Protective availability of devices and services
+Cybersecurity retrofitting for your field equipment
+CRA deadlines at a glance
+Activate Long-term Protection
+Security Management Services
+Expert advice
+Comprehensive cybersecurity consulting for embedded systems – from concept support and Secure by Design to risk-based analysis and the retrofitting of existing designs.
+Free Consultation
+secure BSP – securiPHY-Distro
+The securiPHY distribution expands the phyBSP-Stack for comprehensive, CRA-
+compliant security features – based on Linux and the Yocto Project
+for maximum security and flexibility in embedded systems.
+Learn more
+Update & device management
+The Cyber ​​Resilience Act (CRA) requires timely updates and patches for
+embedded systems – with phyHUB as a cloud-based management system
+We provide precise information on the system and flexible integration of RAUC or hawkBit.
+That's for sure.
+Learn more about UDM
+Learn more about phyHUB
+Product Provisioning
+Product provisioning forms the basis for the secure initialization of devices.
+During the production phase: From software installation and burning fuses to the
+Our service enables the creation of client certificates to be seamless and
+Trusted startup of any embedded system.
+Provisioning
+CVE Management
+Effective CVE management for embedded systems – with regular
+Reports on relevant vulnerabilities, clear recommendations for action
+and suitable patches for lasting security.
+Free Consultation
+Software Lifecycle Management (SLCM)
+Software Lifecycle Management for Embedded Systems – by
+automated nightly builds up to stable LTS releases for long-term use
+maintainability and safety of your Products.
+Learn more
+Security options compared
+❮
+❯
+SECURITY PACKAGES
+Basic
+Included for Free
+Development
+Configuration Support
+Maintained
+Everything you need for full product maintenance
+Full Service
+One-click Maintenance
+CVE Management
+CVE Reports
+including your custom SBOM part
+Full CVE Service
+analysis and resolution
+SLCM
+(Software Lifecycle Management)
+Nighty Builds
+Fully tested with your device
+Device Image
+ready to deploy
+Product Provisioning
+Device Initialization
+Encryption, Keys & Certificates
+Device Initialization
+Encryption, Keys & Certificates
+Pre-initialized phyHUB
+PHYTEC's Device Management
+Update and Device Management
+securiPHY-Distro
+(with automatic SBOM creation)
+securiPHY Core BSP
+Pre-Hardened
+securiPHY-Advanced
+With professional configuration support
+securiPHY Maintained
+Maintained and audited security for the future
+Customized-securiPHY-Distro
+Customer-specific BSP - fully hardened
+Consulting / Support
+1 hour
+FOR FREE
+Cost per hour
+Cost per hour
+Cost per hour
+CRA-Compliant Core Product
+securiPHY Core BSP
+CVE Maintained
+LTS Maintenance
+securiPHY Core BSP
+CVE Maintained
+LTS Maintenance
+securiPHY Core BSP
+CVE Maintained
+LTS Maintenance
+securiPHY Core BSP
+CVE Maintained
+LTS Maintenance
+Frequently Asked Questions
+What support does PHYTEC offer for CRA or RED compliance?
+On the one hand, Phytec already implements required security features such as SBOM, Secure Boot, encryption, Secure Update Process and the provision of new releases.
+in the free Standard Board Support Package phyBSP one. In addition, there are risk analyses and CVE reports for the PHYTEC-Productsn, which can be used for integration into your end products. As an extended service, customized BSPSecure Provisioning, CVE Management and Software Lifecycle Management for your Products It can be booked as an add-on. You decide what level of support you need – from basic to full service.
+How can security features be retrofitted to devices in the field?
+Retrofitting security features to devices in the field is complex, as several aspects must be considered, such as the current state, the desired state, and the area of ​​operation. ProductsThe update path and the system must be taken into account. When implementing such a project, the migration is performed on the device with as few user interactions as possible. Usually, a change to the flash partitioning is necessary, which, in conjunction with the bootloader update, is a critical step because there is no fallback at this point. PHYTEC has already successfully supported several projects on this topic for clients.
+How do I access the security manuals of the SoC manufacturers?
+For SoC manufacturers like NXP Semiconductors, Texas Instruments, and STMicroelectronics, NDAs are also required for the SoC security manuals. Much important information has already been published in the
+PHYTEC Security Manual
+In summary. For NXP, please refer to the...
+NXP secure files user guide
+follow and at TI:
+https://www.ti.com/secureresources/
+Register and request.
+Are in-house security workshops also offered?
+Yes, Phytec also offers workshops on this topic upon request. These workshops focus specifically on the product based on Phytec hardware, the use case, and the company's circumstances, allowing us to address your individual situation and ensure efficient project implementation.
+White paper "Secure by Design"
+Cybersecurity begins with security by design – and is enforced by the Cyber ​​Resilience Act.
+(CRA)
+Increasingly mandatory. The white paper "Secure by Design - Foundational Security for Embedded Systems" shows how security principles, NXP processor functions, and PHYTEC System on Modules work together. Download it now and gain practical insights into embedded security.
+Download white paper
+Safe to your CRA-
+compliant product?
+From Secure by Design to Retrofit – we offer expert advice.
+Free Consultation
+Mike Otto
+Embedded Security Specialist
+Free Consultation
+Service hotline: +49 (0)6131 9221-32
+(Monday to Friday from 9:00 a.m. to 17:00 p.m.)
+Products
+All System on Modules
+Single Board Computers
+Embedded Vision Solutions
+OEM Solutions
+Operating Systems
+Development Kits
+Services
+Prototype Development
+Custom SOM
+Custom SBC
+Production Services
+Support
+FAE Service
+Software Releases
+Help Desk
+Company
+Contact
+About us
+Job Openings
+Trade Fairs 2026
+References
+Newsletter
+Imprint
+|
+Privacy Policy
+|
+Cookie Policy
+|
+Payment & Shipping
+|
+Terms & Conditions
+|
+Sitemap
+©2024 PHYTEC Messtechnik GmbH | Barcelona Avenue 1 | 55129 Mainz | Germany |
+contact@phytec.de
+We use Hubspot. By clicking Subscribe above, you acknowledge that your data will be transferred to Hubspot for processing.
+Learn more about Hubspot's privacy practices here.
+embedded solutions
+Offers for HW developers
+Offers for software developers
+Offers for project managers
+Offers for buyers
+PHYTEC TopProducts
+Sitemap
+Products
+All System on Modules
+Single Board Computers
+Development Kits
+OEM Solutions
+Embedded Vision Solutions
+Low Power Solutions
+Accessories
+NXP
+Texas Instruments
+STMicroelectronics
+phyFLEX-AM62Lx
+phyCORE-AM62x family
+NXP i.MX 8 - All variants
+NXP i.MX 6UL/ULL
+NXP i.MX 6
+STM32MP1
+TI AM64x
+TI AM62x
+EV-Charging Electronics
+FPSC Standard
+Pin compatible SOMs
+Software Releases
+Ezpire
+Online Shop
+Services
+Prototype Development
+Custom SOM
+Custom SBC
+Custom O.E.M
+Partial and Complete Developments
+Embedded Vision
+Low Power Solutions
+Raspberry Pi Design Center
+FAE Service
+Operating Systems
+phyLINEBSP
+IOT/Cloud Integration
+RAUC/hawkBit
+Update and device management
+Cybersecurity
+Artificial Intelligence
+Voice Control
+Software Lifecycle Management
+Vision Middleware
+Production Services
+3D Case Printing
+Product Assembly
+Optics Assembly
+Development Phases
+Project workshop
+AI project workshop
+Webinars
+Company
+About us
+Partner Network
+References
+Made in Germany
+Management
+Publications
+Sustainability
+News
+Calendar
+PHYTEC Academy
+Trade Fairs 2026
+Media Library
+Blog
+Long Term Availability
+Pricing Models
+Delivery Models
+Risk Management
+Newsletter
+Job Openings
+Contact
+Support
+VM Readme
+Expert Talk
+PLM service
+Downloads
+Help Desk
+PSIRT
+Support Packages
+ISO certificate
+Returns
+How to area
+Imprint & Data Protection
+Imprint
+Privacy Policy
+Cookie Policy
+Payment & Shipping
+Terms & Conditions
+We are happy to help!
++49 (0) 6131 9221-32
+Mon - Fri 8:00 a.m. - 17:00 p.m. (CET)
+Cookie Settings
+We use cookies to personalize content and ads, to provide social media features and to analyze access to our website. We also share information about your use of our website with our social media, advertising and analytics partners. Our partners may combine this information with other information that you have provided to them or that they have collected from your use of the Services.
+Necessary cookies
+Statistics
+External media
+Marketing
+Select All
+Save
+View Details
+hide details
+Necessary cookies
+Necessary cookies enable basic functions and are required for the proper functioning of our websites and services.
+wiki.phytec.com
+Providers:
+PHYTEC America
+Purpose:
+Manuals and technical documents
+HubSpot
+Providers:
+HubSpot, Inc.
+Purpose:
+contact forms
+Font Awesome
+Providers:
+Fonticons, Inc.
+Purpose:
+Display of symbols
+PHP
+Name:
+PHPSESSID
+Providers:
+PHYTEC Messtechnik GmbH
+Purpose:
+Session ID
+Foxycart
+Name:
+foxycart
+Providers:
+Foxy.io
+Purpose:
+Ecommerce
+Consent cookie
+Name:
+cookie_consent
+Providers:
+PHYTEC Messtechnik GmbH
+Purpose:
+Selected consent options of the user
+Statistics
+Statistics Acquire cookies information anonymously. This information helps us to understand how our visitors use our website.
+Google Analytics
+Name:
+_ga, _gid
+Providers:
+Google Ireland Limited
+Purpose:
+Analysis and statistical evaluation of the website
+Hubspot
+Name:
+hs_c2l, __cf_bm
+Providers:
+HubSpot, Inc.
+Purpose:
+Analysis and statistical evaluation of the website
+External media
+In order to be able to display content from video platforms and social media platforms, cookies are set by these external media.
+Google Maps
+Name:
+NID
+Providers:
+Google Ireland Limited
+Purpose:
+Display of map material and route planning
+Marketing
+Cookies and device IDs (also for mobile advertising) enable personalized advertising and campaign measurement; they can also be used for non-personalized ads.
+Microsoft Advertising
+Name:
+_uetsid, _uetvid
+Providers:
+Microsoft Corporation
+Purpose:
+Analysis and statistical evaluation of the website
+YouTube
+Name:
+NID
+Providers:
+Google Ireland Limited
+Purpose:
+Viewing videos
+LinkedIn
+Name:
+li_gc, lidc, bcookie, AnalyticsSyncHistory, UserMatchHistory, long
+Providers:
+LinkedIn
+Purpose:
+Analysis and statistical evaluation of the website
+Google Ads conversion tracking
+Name:
+_gcl_aw, _gcl_dc, _gcl_au, _gac
+Providers:
+Google Ireland Limited
+Purpose:
+Measuring the effectiveness of Google ads
+Imprint
+|
+Privacy Policy

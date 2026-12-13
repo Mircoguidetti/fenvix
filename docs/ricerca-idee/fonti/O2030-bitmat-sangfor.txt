@@ -1,0 +1,404 @@
+URL: https://www.bitmat.it/news/sangfor-infrastrutture-piu-semplici-e-sicure-per-accompagnare-la-trasformazione-it/
+Scaricata: 2026-12-13 21:59 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Sangfor, infrastrutture più semplici e sicure per la trasformazione IT - BitMAT
+Facebook
+Instagram
+Linkedin
+RSS
+X
+Vimeo
+News
+Internet
+Connettività
+Digital Marketing
+eCommerce
+Metaverso
+Social Network
+Sicurezza
+Case History
+Tecnologie
+Analytics
+Blockchain
+Cloud
+Device
+Intelligenza Artificiale
+Internet of Things (IoT)
+Quantum Computing
+Sostenibilità
+Mercato
+Mercati
+Nomine
+Vertical
+.ing
+Digital Skill & Lavoro
+FinanceTech
+Smart Home/City
+Startup
+App
+Webinars
+Cerca
+BitMAT
+BitMATv
+Top Trade
+Linea EDP
+Itis Magazine
+Industry 5.0
+Sanità Digitale
+ReStart in Green
+Speciale Sicurezza
+Contattaci
+Facebook
+Instagram
+Linkedin
+RSS
+X
+Vimeo
+Registrati
+Benvenuto! Accedi al tuo account
+il tuo username
+la tua password
+Forgot your password? Get help
+Privacy Policy
+Recupero della password
+Recupera la tua password
+La tua email
+La password verrà inviata via email.
+BitMAT
+News
+Chi decide il risultato di una slot? La storia dei generatori…
+Qualità digitale 2026: un bug su due blocca gli utenti
+ManageEngine Endpoint Central lancia un’estensione per risolvere i ticket relativi ai…
+Procurement 2027: AI e rischio ridisegnano gli acquisti
+Logistica 2027: dal robot al magazzino ibrido, le priorità della nuova…
+Internet
+Tutti
+Connettività
+Digital Marketing
+eCommerce
+Metaverso
+Social Network
+Come sarà l’E-commerce 2027? Priorità assoluta all’AI e ai dati proprietari
+Pubblicità, le sei sfide del 2027
+Mercato pubblicitario globale, crescita del 6,3% nel 2027
+Google e ChatGPT non classificano più le aziende: le usano come…
+Sicurezza
+Sicurezza dei dati: l’AI preoccupa più del ransomware
+Cybersecurity: nel 2027 conta anticipare il rischio
+Vulnerabilità Microsoft: attacchi a oltre 1.000 organizzazioni
+Nuova emergenza per i server Microsoft: rischio compromissione anche dopo le…
+Una pagina HTML diventa un unico link malevolo
+Case History
+Stellantis evolve la gestione delle risorse umane a livello globale con…
+Brentford Football Club migliora l’esperienza dei tifosi con HPE Self-Driving Network
+L’Università degli Studi di Brescia migra al cloud: i risultati ottenuti
+Tonitto 1939 accelera sull’AI: 4 progetti già operativi, 5 in fase…
+Pega accelera la trasformazione end-to-end dei sistemi legacy con AWS
+Tecnologie
+Tutti
+Analytics
+Blockchain
+Cloud
+Device
+Intelligenza Artificiale
+Internet of Things (IoT)
+Quantum Computing
+Sostenibilità
+Intelligenza artificiale e mondo del lavoro: come stanno cambiando le aziende…
+Danno da AI? Da oggi ne risponde il produttore. Cosmetici, giocattoli…
+Agenti AI: il 90% delle PMI li adotterà entro due anni
+Agenti AI: le 5 lezioni che il 2026 lascia alle imprese
+Mercato
+Tutti
+Mercati
+Nomine
+F5 acquisisce Zenity per circa 700 milioni di dollari
+Equinix nomina Michiel Eielts Presidente per Europa, Medio Oriente e Africa
+Fastweb + Vodafone ufficializza Fastweb come brand della società integrata e…
+Bitdefender nomina Florian Pennings Global Vice President of Public Affairs
+Vertical
+Tutti
+.ing
+Digital Skill & Lavoro
+FinanceTech
+Smart Home/City
+Startup
+Truffe Bitcoin ATM: come riconoscerle e difendersi
+Euro Digitale: 3 italiani su 4 non sanno cosa sia
+Città sempre più digitali, ma l’avvento dell’AI accelera nuovi divari
+Identità digitale e AI, le nuove sfide del banking
+App
+Parclick apre la sua rete di parcheggi agli agenti di intelligenza…
+5 app indispensabili per viaggiare
+Scuderia Ferrari HP reinventa l’app mobile grazie a IBM
+E-commerce: Sonepar rinnova la sua app per un’esperienza più fluida
+Sacchi App: acquista materiale elettrico con un tap!
+Webinars
+Home
+News
+Sangfor, infrastrutture più semplici e sicure per accompagnare la trasformazione IT
+Da
+Laura Del Rosario
+-
+08/10/2026
+Facebook
+X
+Linkedin
+WhatsApp
+Telegram
+Email
+Print
+Dal Memory Tiering su NVMe all’integrazione con Veeam, passando per la migrazione da VMware e una strategia sempre più orientata alla sicurezza. Simone Protano, Senior Presales Manager di Sangfor Technologies Italia, racconta le novità tecnologiche dell’azienda e il ruolo del canale nella strategia di crescita
+Simone Protano, Senior Presales Manager di Sangfor Technologies Italia
+Il mercato dell’infrastruttura IT sta attraversando una fase di profonda trasformazione. Da un lato, l’aumento dei costi dell’hardware e la disponibilità di componenti come RAM e storage impongono alle aziende di ottimizzare gli investimenti; dall’altro, la necessità di modernizzare gli ambienti virtualizzati porta molte organizzazioni a valutare alternative alle piattaforme tradizionali.
+In questo scenario
+Sangfor Technologies
+sta lavorando su più fronti: dal Memory Tiering su NVMe per ottimizzare l’utilizzo della memoria nelle infrastrutture HCI, all’integrazione con Veeam Backup & Replication 13.1 per rafforzare la protezione del dato. A queste tecnologie si aggiungono strumenti per rendere più semplici le migrazioni da VMware e una strategia che integra infrastruttura, virtualizzazione, sicurezza e business continuity.
+Ne abbiamo parlato con
+Simone Protano, Senior Presales Manager di Sangfor Technologies Italia
+, partendo proprio dalle novità tecnologiche per arrivare alla strategia dell’azienda, al rapporto con il canale e al recente Partner Summit internazionale di Shenzhen.
+Partiamo dalle novità tecnologiche: Sangfor ha introdotto il Memory Tiering su NVMe per HCI: quali esigenze concrete dei clienti volete risolvere con questa tecnologia e in quali scenari può fare davvero la differenza?
+“È un momento particolare per il mercato, perché dall’inizio del 2026 il costo dell’hardware, e soprattutto quello della RAM e dei dischi, ha subito un incremento molto elevato. Ci troviamo in una situazione di shortage sia per la RAM sia per i dischi, con prezzi che sono arrivati a essere anche cinque volte superiori rispetto all’inizio dell’anno.
+Per Sangfor, che è un software vendor, l’infrastruttura rappresenta comunque un elemento importante su cui lavorare. Il mondo della virtualizzazione è il nostro ambito e la RAM è una delle componenti più difficili da ottimizzare. Se ho una determinata quantità di RAM disponibile, infatti, non posso andare molto oltre quella capacità.
+Abbiamo quindi deciso di investire su una tecnologia che già utilizzavamo nello storage, applicandola alla memoria. Il Memory Tiering permette di affiancare alla RAM un disco NVMe e di aumentare, in un rapporto 1:1, la memoria effettivamente visibile dal sistema. Per esempio, con 256 GB di RAM e il Memory Tiering posso arrivare a farne vedere 512 GB al sistema.
+Naturalmente le performance di un disco NVMe sono inferiori a quelle della RAM, quindi abbiamo sviluppato la tecnologia in modo da poterla utilizzare selettivamente. È possibile scegliere quali macchine virtuali sono adatte al Memory Tiering e quali, invece, devono continuare a utilizzare esclusivamente la RAM. Un database particolarmente performante, per esempio, potrebbe non essere il candidato ideale, mentre altri server possono sfruttare questa tecnologia senza impatti significativi sulla user experience.
+È una soluzione che ci sta dando soddisfazioni perché, in alcuni progetti, parliamo di decine di migliaia di euro di risparmio senza impattare sulle performance o creare disservizi per il cliente finale. Molte trattative avevano infatti subito rallentamenti perché i budget definiti a fine anno erano diventati completamente disallineati rispetto ai nuovi prezzi dell’hardware. Il Memory Tiering nasce anche per rispondere a questa esigenza”.
+Un altro fronte importante è quello della protezione dei dati: Sangfor aSV è ora supportato da Veeam Backup & Replication 13.1. Cosa cambia concretamente per aziende e partner e quale ruolo gioca questa integrazione nella strategia di data protection di Sangfor?
+“Questa è un’altra importante novità, lanciata a metà di quest’anno, sulla quale lavoriamo in realtà da più di due anni. È una vera partnership, perché ha coinvolto sia il nostro reparto di ricerca e sviluppo sia quello di Veeam. Il lavoro ha portato all’ufficializzazione del supporto con la versione 13.1 di Veeam Backup & Replication lo scorso 30 luglio.
+Sangfor ha sempre avuto funzionalità di backup standard all’interno delle proprie licenze, ma il mercato richiedeva una protezione del dato più puntuale e orientata alla sicurezza. Grazie all’integrazione con Veeam possiamo sfruttare funzionalità come l’immutabilità, la protezione dei backup e la retention a lungo termine, anche su supporti come il tape, particolarmente importante in alcuni settori, come quello finanziario.
+Questa sinergia amplia le possibilità per i nostri partner. È inoltre particolarmente importante in un momento in cui le aziende stanno valutando alternative nel mondo della virtualizzazione. Un cliente che vuole adottare Sangfor può farlo senza essere costretto a cambiare anche il proprio sistema di backup, soprattutto se utilizza già Veeam e ne riconosce il valore.
+Riteniamo quindi che questa integrazione possa permettere a Sangfor di essere considerata anche da quei clienti che in passato non avevano approfondito la soluzione, proprio perché non era presente tra le piattaforme supportate da Veeam”.
+Negli ultimi mesi Sangfor ha lavorato anche per rendere più semplici e veloci i percorsi di migrazione dalle infrastrutture legacy. Il nuovo motore di cold migration e cloning di HCI è, nei test dichiarati, fino a cinque volte più veloce rispetto al workflow nativo VMware. Quanto pesa oggi il tema della migrazione da VMware nelle richieste che ricevete dal mercato italiano?
+“VMware è uno standard di fatto, non solo in Italia ma a livello internazionale, e copre oltre il 90% dell’installato. Ha avuto un ruolo fondamentale nella prima grande trasformazione delle infrastrutture IT, quella che ha portato dai sistemi fisici alla virtualizzazione.
+Per questo, quando ci proponiamo come alternativa, una delle prime domande che riceviamo sia dai clienti finali sia dai partner è: “Avete la possibilità di migrare e importare le macchine da VMware?”. È normale, perché un cliente difficilmente vuole rifare tutto da zero e ha bisogno di poter importare almeno una parte significativa dell’ambiente esistente.
+Sangfor ha da sempre un sistema di migrazione che abbiamo progressivamente ottimizzato. L’ultima evoluzione, anche alla luce dei test di affidabilità e velocità, ci permette di fare in modo che l’importazione delle macchine virtuali non sia più percepita come un passaggio critico, ma come una normale fase del cambio di tecnologia.
+Ciò è particolarmente importante per il mercato delle PMI, che rappresenta una fascia su cui stiamo lavorando molto. In queste aziende l’IT è fondamentale, ma la migrazione deve essere un’operazione standard e non una complicazione. Per tale motivo abbiamo investito molto in questa direzione”.
+Guardando queste novità nel loro insieme (HCI, virtualizzazione, backup e sicurezza) qual è oggi la direzione della strategia Sangfor? State costruendo un’offerta sempre più integrata per accompagnare il cliente dall’infrastruttura alla protezione del dato?
+“Sangfor ha due anime che cerchiamo di far convergere sempre di più nei nostri prodotti: l’infrastruttura e la sicurezza. Il nostro leitmotiv è offrire soluzioni semplici ma allo stesso tempo sicure. Siamo nati 26 anni fa con una soluzione di sicurezza e ci siamo poi evoluti, da oltre 15 anni, nell’infrastruttura e nella virtualizzazione.
+Quest’anno abbiamo anche lavorato sull’ottimizzazione delle licenze, creando bundle che rendono più semplice il licensing. Abbiamo inoltre inserito funzionalità di sicurezza già nella licenza base, come il firewall distribuito per la micro-segmentazione della rete.
+Lo riteniamo un livello di protezione cybersecurity dal quale oggi un’infrastruttura non può prescindere. Vogliamo quindi essere un’alternativa valida a VMware non solo per singoli progetti, ma per tutte quelle organizzazioni che hanno esigenze di business continuity e disaster recovery.
+Le normative sono sempre più stringenti, dal GDPR alla NIS2 e molte aziende, direttamente o perché inserite in determinate filiere, devono confrontarsi con questi requisiti. La nostra soluzione punta a coprire questi aspetti a 360 gradi, offrendo un’infrastruttura sicura by design”.
+Sangfor ha una strategia molto focalizzata sul canale e punta a rendere i partner più confidenti sulle tecnologie, sulla formazione pratica e sulla forte presenza sul campo
+(come abbiamo approfondito in questa intervista a Marco Barbieri, PreSales Engineer della società).
+Come sta evolvendo il rapporto con i partner italiani e quali competenze ritenete oggi più importanti per affrontare la trasformazione delle infrastrutture IT?
+“La nostra strategia è 100% canale: lavoriamo in ottica B2B e non abbiamo un contatto diretto con il cliente finale se non attraverso i nostri partner. Abbiamo comunque una struttura
+sul mercato italiano molto capillare e, quando serve, affianchiamo i partner per dare evidenza della presenza del vendor.
+Per noi è fondamentale costruire un rapporto di trust con i partner e aiutarli a mantenerlo con i loro clienti storici, che in questo momento stanno chiedendo alternative. È quindi importante continuare con una formazione costante. Organizziamo corsi gratuiti per presentare le nuove funzionalità e formare anche le nuove persone che entrano negli organici dei partner.
+Dal partner ci aspettiamo soprattutto una conoscenza del mondo IT italiano: dei clienti, del mercato e delle sue esigenze. È una partnership nel vero senso della parola, nella quale possiamo mettere insieme le nostre competenze tecnologiche e la conoscenza del mercato da parte del partner.
+Il partner ideale, quindi, è una realtà strutturata, che conosce il mondo IT e valuta l’opportunità di proporre soluzioni innovative come quelle Sangfor, con l’obiettivo finale di creare valore per il cliente”.
+Chiudiamo infine con il Partner Summit di Shenzhen: far convergere i partner nella sede centrale per mostrare l’organizzazione, la struttura, le innovazioni e le nuove tecnologie è un modo per valorizzare l’importanza del partner e fidelizzarlo. E’ secondo voi una strategia oggi vincente e distintiva?
+“Sì. Anche quest’anno, poche settimane fa, abbiamo organizzato il Partner Summit, che in questa occasione aveva una dimensione mondiale. È un evento che ci permette di valorizzare concretamente la partnership.
+Shenzhen è il cuore pulsante della tecnologia e dell’innovazione Sangfor. Abbiamo un building con un importante demo center e ci piace dare ai partner la possibilità di vedere e toccare con mano le tecnologie. Per i partner storici che hanno dimostrato di credere nella nostra strategia c’è inoltre stata la possibilità di conoscere in anteprima alcune novità.
+Una parte importante è rappresentata dai laboratori, dove le roadmap vengono provate e testate, ma soprattutto dal dialogo diretto con i Product Manager delle diverse soluzioni. I PM sono presenti durante il Summit e possono confrontarsi con i partner sia sul piano tecnologico sia su quello strategico.
+Per noi questo confronto è molto importante perché siamo sempre interessati ad ascoltare i trend del mercato. Abbiamo le nostre idee e le nostre roadmap, ma i partner lavorano quotidianamente sul campo e possono fornire indicazioni preziose sulle esigenze dei clienti. Questo dialogo può diventare anche uno stimolo per sviluppare soluzioni future o vere e proprie alleanze.
+Il nostro obiettivo è proprio dare ai partner la possibilità di vedere dove nasce la tecnologia, di toccarla con mano e di confrontarsi direttamente con chi la sviluppa”.
+E l’intelligenza artificiale?
+“È sicuramente un tema che rappresenta il futuro, ma anche il presente. Sangfor può essere un viatico per chi vuole ragionare sulla private AI e costruire un’infrastruttura dedicata in un ambiente privato. È un ambito ancora giovane e in crescita, ma siamo presenti anche in questa direzione.
+L’intelligenza artificiale è un tema dal quale ormai non può prescindere l’intero ambiente in cui Sangfor opera. Non è da poco che ci stiamo lavorando, ma, come accade con tutte le nuove tecnologie, serve tempo perché possano diventare pienamente affidabili. Sarà sicuramente un argomento che approfondiremo ancora nel 2027”.
+TAGS
+Sangfor Technologies Italia
+Simone Protano
+Facebook
+X
+Linkedin
+WhatsApp
+Telegram
+Email
+Print
+Articolo precedente
+Retail 2026: consumatori più prudenti e l’AI come nuova leva di competitività
+Prossimo articolo
+Shares completa l’acquisizione di Treezor e compie un nuovo passo nella costruzione di un’infrastruttura finanziaria europea integrata
+Laura Del Rosario
+Articoli correlati
+Altro dello stesso autore
+Chi decide il risultato di una slot? La storia dei generatori di numeri casuali, dalle prime macchine alle versioni virtuali
+Cybersecurity: nel 2027 conta anticipare il rischio
+Intelligenza artificiale e mondo del lavoro: come stanno cambiando le aziende e i processi interni
+Qualità digitale 2026: un bug su due blocca gli utenti
+Danno da AI? Da oggi ne risponde il produttore. Cosmetici, giocattoli e elettrodmestici tra i più ‘colpiti’
+ManageEngine Endpoint Central lancia un’estensione per risolvere i ticket relativi ai dispositivi senza dover cambiare strumento
+Procurement 2027: AI e rischio ridisegnano gli acquisti
+Agenti AI: le 5 lezioni che il 2026 lascia alle imprese
+Logistica 2027: dal robot al magazzino ibrido, le priorità della nuova automazione
+Intelligenza artificiale: il 79% dei commercialisti italiani utilizza l’AI generativa,  solo uno studio su tre ha una policy dedicata
+Perché un’architettura “scalabile” fallisce senza stress test
+Cybersecurity, l’ecosistema italiano è attivo ma ancora dipendente da tecnologie extraeuropee
+Newsletter
+Iscriviti alla Newsletter per ricevere gli aggiornamenti dai portali di BitMAT Edizioni.
+BitMATv – I video di BitMAT
+Trasformazione digitale e adozione dell'AI nel pharma: intervista ad Italfarmaco
+Integrazione tecnologica, dati e sicurezza nell’era dell’AI
+Agenti AI: BMC Helix trasforma la gestione IT
+AI agentica: come cambia il futuro del SOC
+Meno password, più cure
+Mercati e Nomine
+F5 acquisisce Zenity per circa 700 milioni di dollari
+Redazione BitMAT
+-
+09/12/2026
+F5 acquisirà Zenity per un corrispettivo di circa 700 milioni di dollari, soggetto ai consueti aggiustamenti e calcolato su una base "cash-free/debt-free"
+Equinix nomina Michiel Eielts Presidente per Europa, Medio Oriente e Africa
+Redazione BitMAT
+-
+02/12/2026
+Il ruolo concilierà una visione globale coerente con le esigenze specifiche e le dinamiche di mercato della regione EMEA.
+Fastweb + Vodafone ufficializza Fastweb come brand della società integrata e presenta il nuovo...
+Redazione BitMAT
+-
+30/11/2026
+Un unico brand ed un logo rinnovato per famiglie, imprese e PA, che verrà introdotto gradualmente nel corso del 2027, con il marchio Vodafone ancora in uso a supporto
+Ai Act
+AI Act, 6 imprese siciliane su 10 hanno già un caso d’uso da verificare
+Redazione BitMAT
+-
+03/08/2026
+Una ricognizione esplorativa su 30 imprese rileva un forte divario tra adozione dell’AI e capacità di governarne trasparenza, responsabilità e usi.
+Posso utilizzare l’AI in azienda?
+Massimiliano Cassinelli
+-
+23/05/2026
+L'AI ACT conta 144 pagine, difficili da capire e applicare. BitMAT ti aiuta ad applicare correttamente la nuova normativa in azienda
+Uso dell’IA in azienda: nuove regole
+Redazione BitMAT
+-
+09/05/2026
+Parlamento e Consiglio UE modificano l'IA Act, con rinvio dell'applicazione degli obblighi sui sistemi di IA ad alto rischio al dicembre 2027
+Privacy e IA in azienda: la nuova sfida della governance sull’IA
+Redazione BitMAT
+-
+30/04/2026
+Circa il 30% dei lavoratori dell’Unione europea utilizza già strumenti di intelligenza artificiale nello svolgimento delle attività lavorative
+IA in azienda: quali sono i rischi?
+Massimiliano Cassinelli
+-
+24/04/2026
+L’intelligenza artificiale è parte integrante dei processi operativi e decisionali delle imprese. Ma come affrontare e gestire i rischi reali?
+App & Device
+Parclick apre la sua rete di parcheggi agli agenti di intelligenza artificiale
+Redazione BitMAT
+-
+24/11/2026
+ChatGPT, Claude e qualsiasi assistente di IA possono già cercare, confrontare e ottenere il prezzo definitivo dei parcheggi in sette paesi europei, in qualsiasi lingua, in tempo reale e senza uscire dalla conversazione
+Nuovo MacBook Pro: il primo con esperienza touch
+Redazione BitMAT
+-
+28/10/2026
+MacBook Pro ha ora un display tandem OLED all’avanguardia, un’esperienza touch intuitiva, prestazioni e funzionalità AI fulminee grazie ai chip M5 Pro e M5 Max, e fino a 24 ore di autonomia, il tutto in un design più sottile e leggero
+Apple presenta il nuovo iPad mini
+Redazione BitMAT
+-
+26/10/2026
+Con uno spettacolare display OLED in un design ancora più sottile e leggero, prestazioni nettamente superiori, connettività wireless più veloce e resistenza all’acqua e alla polvere
+I più letti
+Stellantis evolve la gestione delle risorse umane a livello globale con Workday e Accenture
+Redazione BitMAT
+-
+10/12/2026
+Stellantis riunisce i dati HR di 260.000 dipendenti in un’unica piattaforma globale grazie a Workday
+Logistica 2027: dal robot al magazzino ibrido, le priorità della nuova automazione
+Redazione BitMAT
+-
+10/12/2026
+L’evoluzione verso il magazzino ibrido suggerisce cinque priorità sulle quali le aziende potranno concentrare la propria attenzione nel prossimo anno
+Modernizzazione applicativa e AI: come trasformare l’intelligenza artificiale in una leva per l’innovazione
+Redazione BitMAT
+-
+07/12/2026
+L'intelligenza artificiale apre nuove opportunità per evolvere le applicazioni aziendali, migliorare le attività di analisi e sviluppo e accelerare il revamping dei sistemi esistenti. Un webinar il 10 dicembre approfondirà approcci e casi concreti di Eolo e REVO Insurance.
+FinanceTech
+Truffe Bitcoin ATM: come riconoscerle e difendersi
+Redazione BitMAT
+-
+11/12/2026
+Truffe Bitcoin ATM, i criminali usano urgenza e impersonificazione per indurre le vittime a trasferire criptovalute su wallet fraudolenti
+Euro Digitale: 3 italiani su 4 non sanno cosa sia
+Redazione BitMAT
+-
+11/12/2026
+7 milioni si sono dichiarati apertamente contrari
+Identità digitale e AI, le nuove sfide del banking
+Redazione BitMAT
+-
+10/12/2026
+Gli Istituti di credito accumulano ritardi nell'adozione tecnologica e l’Europa impone ritmi più serrati:
+AI nelle banche: il 70% registra guadagni di efficienza, ma solo il 17% genera...
+Redazione BitMAT
+-
+09/12/2026
+Gli investimenti in IA nei servizi finanziari crescono a ritmi sostenuti: circa 60 miliardi di dollari a livello globale nel 2025, con una crescita media annua stimata del 28% fino al 2033
+Volatilità delle criptovalute: quali fattori influenzano i prezzi
+Redazione BitMAT
+-
+08/12/2026
+Scopri cosa rende volatile il mercato crypto: domanda, liquidità, normative e sentiment. Leggi la guida e interpreta meglio i prezzi.
+NAVIGAZIONE
+News
+Case History
+Internet
+Mercati
+Nomine
+App
+Device
+Rubriche
+Jobs for IT
+Digital Communication
+Economics
+FantaICT
+.ing
+FinanceTech
+ULTIMI ARTICOLI
+Chi decide il risultato di una slot? La storia dei generatori di numeri casuali,...
+Redazione BitMAT
+-
+12/12/2026
+Nelle slot moderne, il risultato di ogni giocata viene determinato da un generatore di numeri casuali, indicato con la sigla RNG.
+Sicurezza dei dati: l’AI preoccupa più del ransomware
+Redazione BitMAT
+-
+11/12/2026
+Sicurezza dei dati, il 60% dei clienti Veeam considera gli attacchi AI una minaccia prioritaria, contro il 51% che indica il ransomware
+Truffe Bitcoin ATM: come riconoscerle e difendersi
+Redazione BitMAT
+-
+11/12/2026
+Truffe Bitcoin ATM, i criminali usano urgenza e impersonificazione per indurre le vittime a trasferire criptovalute su wallet fraudolenti
+CATEGORIE PIÙ LETTE
+News
+14031
+Portale Focus On
+12800
+Portale Evidenza
+8650
+Sicurezza
+3279
+FinanceTech
+2831
+Portale Slider
+2784
+CHI SIAMO
+BitMAT Edizioni è una casa editrice che ha sede a Milano con una copertura a 360° per quanto riguarda la comunicazione online ed offline rivolta agli specialisti dell'lnformation & Communication Technology.
+Contattaci:
+redazione.bitmat@bitmat.it
+SEGUICI
+Facebook
+Instagram
+Linkedin
+RSS
+X
+Vimeo
+Contattaci
+Cookies Policy
+Privacy Policy
+Il Gruppo BitMAT
+© 2026 - BitMAT Edizioni - P.Iva 09091900960 - tutti i diritti riservati
+Iscrizione al tribunale di Milano n° 295 del 28-11-2018
+Testata giornalistica iscritta al ROC
+POTREBBE INTERESSARTI
+Chi decide il risultato di una slot? La storia dei generatori...
+12/12/2026
+Sicurezza dei dati: l’AI preoccupa più del ransomware
+11/12/2026
+Truffe Bitcoin ATM: come riconoscerle e difendersi
+11/12/2026

@@ -1,0 +1,170 @@
+URL: https://specs.openstack.org/openstack/nova-specs/specs/2026.2/index.html
+Scaricata: 2026-12-13 22:01 UTC
+HTTP: 200 text/html 
+---
+Nova 2026.2 Hibiscus Specifications — Nova Specs  documentation
+Toggle navigation
+Global Search
+Software
+Overview
+OpenStack Components
+SDKs
+Deployment Tools
+OpenStack Map
+Sample Configs
+Use Cases
+Users in Production
+Ironic Bare Metal
+Edge Computing
+Telecom & NFV
+Science and HPC
+Containers
+Enterprise
+User Survey
+Events
+OpenInfra Summit
+Project Teams Gathering
+OpenDev
+Community Events
+OpenStack & OpenInfra Days
+Summit Videos
+Community
+Welcome! Start Here
+OpenStack Technical Committee
+Speakers Bureau
+OpenStack Wiki
+Get Certified (COA)
+Jobs
+Marketing Resources
+Community News
+Superuser Magazine
+OpenInfra Foundation Supporting Organizations
+OpenInfra Foundation
+Marketplace
+Training
+Distros & Appliances
+Public Clouds
+Hosted Private Clouds
+Remotely Managed Private Clouds
+Consulting & Integrators
+Drivers
+Blog
+Docs
+Join
+Sign up for Foundation Membership
+Sponsor the Foundation
+More about the Foundation
+Log In
+Nova 2026.2 Hibiscus Specifications
+Nova 2026.2 Hibiscus Specifications
+¶
+Template:
+Specification Template (2026.2 Hibiscus release)
+2026.2 Hibiscus implemented specs:
+libvirt driver launching instances with memory encryption by AMD SEV-SNP
+libvirt: support cyborg owned MDEV in domain XML
+Intel TDX support for libvirt driver
+Graceful Shutdown of Nova Services Part 2: Task Tracking
+Unpin Availability Zone from an instance
+Virtiofs Cold Migration
+this page last updated: 2026-09-07 17:28:33
+Except where otherwise noted, this document is licensed under
+Creative Commons
+Attribution 3.0 License
+. See all
+OpenStack Legal Documents
+.
+found an error? report a bug
+OpenStack Documentation
+Guides
+Install Guides
+User Guides
+Configuration Guides
+Operations and Administration Guides
+API Guides
+Contributor Guides
+Languages
+Deutsch (German)
+Français (French)
+Bahasa Indonesia (Indonesian)
+Italiano (Italian)
+日本語 (Japanese)
+한국어 (Korean)
+Português (Portuguese)
+Türkçe (Türkiye)
+简体中文 (Simplified Chinese)
+Nova Specs
+Train Cycle Themes
+Stein Project Priorities
+Rocky Project Priorities
+Queens Project Priorities
+Pike Project Priorities
+Ocata Project Priorities
+Newton Project Priorities
+Mitaka Project Priorities
+Liberty Project Priorities
+Kilo Project Priorities
+Nova 2027.1 Indri Specifications
+Nova 2026.2 Hibiscus Specifications
+Specification Template (2026.2 Hibiscus release)
+libvirt driver launching instances with memory encryption by AMD SEV-SNP
+libvirt: support cyborg owned MDEV in domain XML
+Intel TDX support for libvirt driver
+Graceful Shutdown of Nova Services Part 2: Task Tracking
+Unpin Availability Zone from an instance
+Virtiofs Cold Migration
+Nova 2026.1 Gazpacho Specifications
+Nova 2025.2 Flamingo Specifications
+Nova 2025.1 Epoxy Specifications
+Nova 2024.2 Dalmatian Specifications
+Nova 2024.1 Caracal Specifications
+Nova 2023.2 Bobcat Specifications
+Nova 2023.1 Antelope Specifications
+Nova Zed Specifications
+Nova Yoga Specifications
+Nova Xena Specifications
+Nova Wallaby Specifications
+Nova Victoria Specifications
+Nova Ussuri Specifications
+Nova Train Specifications
+Nova Stein Specifications
+Nova Rocky Specifications
+Nova Queens Specifications
+Nova Pike Specifications
+Nova Ocata Specifications
+Nova Newton Specifications
+Nova Mitaka Specifications
+Nova Liberty Specifications
+Nova Kilo Specifications
+Nova Juno Specifications
+Nova Backlog Specifications
+Abandoned Specifications
+How to submit a spec
+OpenStack
+Projects
+OpenStack Security
+Blog
+News
+Community
+User Groups
+Events
+Jobs
+Companies
+Contribute
+Documentation
+OpenStack Manuals
+Getting Started
+API Documentation
+Wiki
+Branding & Legal
+Legal Docs
+Logos & Guidelines
+Trademark Policy
+Privacy Policy
+OpenInfra CLA
+Stay In Touch
+The OpenStack project is provided under the
+Apache 2.0 license
+. Docs.openstack.org is powered by
+Rackspace Cloud Computing
+.

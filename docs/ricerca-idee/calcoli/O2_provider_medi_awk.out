@@ -1,0 +1,5 @@
+Modo A: imprese 20-249 addetti = 2632
+  provider medi: 241 - 722
+  sensibilita con 10-19 addetti: 504 - 1511
+Modo B: K=318 p=0.94 r=0.39 q=0.384 H=1241
+  provider con VPS e flotta >50 server: 250 - 379

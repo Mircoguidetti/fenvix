@@ -1,0 +1,209 @@
+URL: https://pricingsaas.com/companies/contabo.main/diffs/2026W31
+Scaricata: 2026-12-13 21:58 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Contabo: VPS/VDS/Storage VPS prices cut ~5-11% across the board — Jul 27, 2026 · PricingSaaS Pulse
+Skip to content
+Home
+Workspace
+Agent
+Community
+Advisory
+About us
+Sign in
+⌘K
+Sign in
+Get started
+Home
+/
+Contabo
+/
+All changes
+/
+Price decrease
+C
+Contabo
+Pricing change
+Price decrease
+Jul 20 → Jul 27, 2026 UTC
+Contabo: VPS/VDS/Storage VPS prices cut ~5-11% across the board
+Detected Jul 26, 2026,
+9:29 PM ET
+Cloud & DevOps
+Direction:
+down
+The change
+Cloud VPS 4 price decrease
+1 change
+2 captures
+Jul 20 → Jul 27, 2026 UTC
+What happened
+Between the Jul 20, 2026 and Jul 27, 2026 captures of Contabo's pricing page, Pulse recorded one change: all Cloud VPS, Cloud VPS Plus, Cloud VDS, and Storage VPS tiers dropped (e.g. Cloud VPS 4 EUR4.67->EUR4.40/mo, VPS Plus 4 EUR11.47->EUR10.80/mo, VDS S EUR33.15->EUR31.20/mo, Storage VPS 10 EUR4.67->EUR4.40/mo); 22 plans affected. In detail: Prices cut ~5-11% across every Cloud VPS, Cloud VPS Plus, Cloud VDS, and Storage VPS tier, e.g. Cloud VPS 4 EUR4.67 to EUR4.40/mo, VPS Plus 4 EUR11.47 to EUR10.80/mo, VDS S EUR33.15 to EUR31.20/mo, Storage VPS 10 EUR4.67 to EUR4.40/mo (22 plans affected in total). Pulse files it as a pricing change (price decrease) with a downward direction. Pulse's latest capture (Dec 7, 2026) lists Cloud VPS 4 at $5.28, Cloud VPS 6 at $7.20, Cloud VPS 8 at $13.44, Cloud VPS 12 at $24 and Cloud VPS 16 at $35.60.
+It lands 14 days after Contabo's previous change, "Contabo hikes all 4 dedicated server tiers, axes Turin32's 87% launch…" (Jul 13, 2026). Before that Pulse recorded "Contabo raises VPS prices up to 22% across storage tiers" (Jun 15, 2026). Contabo has been tracked since 2026-03-20.
+In the same window Digitalocean and Google Cloud also changed their Cloud & DevOps pricing pages. Those moves are listed further down, and the Pulse Agent can compare them side by side.
+Show more
+Cloud VPS 4
+Price
+Price decrease
+Prices cut ~5-11% across every Cloud VPS, Cloud VPS Plus, Cloud VDS, and Storage VPS tier, e.g. Cloud VPS 4 EUR4.67 to EUR4.40/mo, VPS Plus 4 EUR11.47 to EUR10.80/mo, VDS S EUR33.15 to EUR31.20/mo, Storage VPS 10 EUR4.67 to EUR4.40/mo (22 plans affected in total).
+Plan
+Field
+Before
+After
+Change
+Cloud VPS 4
+Price
+Prices cut ~5-11% across every Cloud VPS, Cloud VPS Plus, Cloud VDS, and Storage VPS tier, e.g. Cloud VPS 4 EUR4.67 to EUR4.40/mo, VPS Plus 4 EUR11.47 to EUR10.80/mo, VDS S EUR33.15 to EUR31.20/mo, Storage VPS 10 EUR4.67 to EUR4.40/mo (22 plans affected in total).
+Price decrease
+Values as written on
+Contabo's
+public pricing page in the two captures Pulse compared; where the page states no number, the cells give the wording before and after.
+Evidence
+The two captures Pulse compared
+Full-page captures of Contabo's pricing page (contabo.com) from Jul 20, 2026 and Jul 27, 2026; the change is marked near the top of the page.
+Jul 20, 2026 UTC
+Jul 27, 2026 UTC
+Sign in to see the evidence
+The two full-page captures with this change marked up are free with an account.
+Sign up free
+Log in
+Contabo
+,
+the last 90 days
+Full history
+Dates are the day each change was detected, Eastern time.
+Oct 11, 2026
+Limit raised
+Contabo adds NVMe storage to Cloud VPS 6-18 plans at unchanged prices
+Sep 13, 2026
+Price decrease
+Contabo: Cloud VPS 18 & Performance VPS tier prices cut ~17% + 24-month term
+Aug 23, 2026
+Price decrease
+Contabo slashes dedicated server price 18% in flash promo
+Jul 26, 2026
+Price decrease
+Contabo: VPS/VDS/Storage VPS prices cut ~5-11% across the board
+This change
+Jul 13, 2026
+Price increase
+Contabo hikes all 4 dedicated server tiers, axes Turin32's 87% launch…
+Jul 2, 2026
+Price increase
+Contabo: Cloud VPS 10/20 price hikes, Storage VPS 20 discontinued
+Jun 15, 2026
+Price increase
+Contabo raises VPS prices up to 22% across storage tiers
+Across Cloud & DevOps in the same window
+All
+Cloud & DevOps
+changes
+Digitalocean
+Jul 6
+DigitalOcean launches Evaluations: LLM-as-a-Judge pricing, pay per token used
+Google Cloud
+Jun 15
+Google Cloud Datastudio pools AI tokens per platform, adds Thinking mode
+Digitalocean
+Jul 2
+DigitalOcean: AI Inference price cut 67% ($0.15->$0.05/M) + new Security (CSPM)
+Google Cloud
+Jun 15
+Google Cloud Looker shifts Analytics tokens to pooled instance tiers
+Digitalocean
+Jun 8
+Digitalocean rebrands AI Platform to Inference for broader ML reach
+Questions about this change
+Did Contabo raise prices in July 2026?
+No — prices went down. Between Jul 20, 2026 and Jul 27, 2026 UTC Contabo's pricing page showed 1 price cut: Cloud VPS 4: Prices cut ~5-11% across every Cloud VPS, Cloud VPS Plus, Cloud VDS, and Storage VPS tier, e.g. Cloud VPS 4 EUR4.67 to EUR4.40/mo, VPS Plus 4 EUR11.47 to EUR10.80/mo, VDS S EUR33.15 to EUR31.20/mo, Storage VPS 10 EUR4.67 to EUR4.40/mo (22 plans affected in total)..
+What changed on Contabo's pricing page between Jul 20, 2026 and Jul 27, 2026 UTC?
+Prices cut ~5-11% across every Cloud VPS, Cloud VPS Plus, Cloud VDS, and Storage VPS tier, e.g. Cloud VPS 4 EUR4.67 to EUR4.40/mo, VPS Plus 4 EUR11.47 to EUR10.80/mo, VDS S EUR33.15 to EUR31.20/mo, Storage VPS 10 EUR4.67 to EUR4.40/mo (22 plans affected in total). Pulse compared the captures it took on Jul 20, 2026 and Jul 27, 2026 UTC; the before/after table above lists each item as written on the page.
+How often does Contabo change its pricing?
+Pulse recorded 2 other pricing-page changes for Contabo in the 90 days before this one; the previous change was "Contabo hikes all 4 dedicated server tiers, axes Turin32's 87% launch…" on Jul 13, 2026; Contabo has been tracked since 2026-03-20.
+Contabo
+plans today
+All plans
+Cloud VPS 4
+$5.28
+Cloud VPS 6
+$7.20
+Cloud VPS 8
+$13.44
+Cloud VPS 12
+$24
+Cloud VPS 16
+$35.60
+Cloud VPS 18
+$47.04
+Tracked alongside
+D
+Digitalocean
+V
+Vultr
+O
+OVHcloud
+A
+Aws
+G
+Google Cloud
+M
+Microsoft Azure
+Things change. Pulse catches them.
+PricingSaaS
+is part of
+Willingness to Pay
+.
+©
+2026
+PricingSaaS
+.
+All rights reserved.
+Pulse
+Home
+Workspace
+Agent
+Companies
+Sitemap
+Content
+Good, Better, Best
+Pricing Page unPacked
+Community
+YouTube
+Company
+About
+FAQs
+Advisory
+Legal
+Terms of Use
+Privacy
+Cookies
+Brand
+Things change. Pulse catches them.
+Pulse
+Home
+Workspace
+Agent
+Companies
+Sitemap
+Content
+Good, Better, Best
+Pricing Page unPacked
+Community
+YouTube
+Company
+About
+FAQs
+Advisory
+Legal
+Terms of Use
+Privacy
+Cookies
+Brand
+PricingSaaS
+is part of
+Willingness to Pay
+.
+©
+2026
+PricingSaaS
+. All rights reserved.

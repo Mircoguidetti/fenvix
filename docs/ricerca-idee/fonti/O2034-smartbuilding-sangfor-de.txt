@@ -1,0 +1,97 @@
+URL: https://www.smartbuildingmag.com/news/116915-sangfor-expands-in-germany-targeting-enterprise-virtualization-and-vmware-alternatives
+Scaricata: 2026-12-13 21:59 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Sangfor expands in Germany targeting enterprise virtualization and VMware alternatives | Smart Building International
+International
+Deutschland
+España
+France
+Italia
+Join the 155,000+ IMP followers
+News
+In-depth articles & analysis
+Market Overview
+Technical Articles
+Case studies
+White Paper
+Videos
+Events
+Contact Us
+smartbuildingmag.com
+04
+{{ "2026-11-04T00:00:00+00:00" | date "MMM" }}
+'26
+Written on
+{{ "2026-11-04T00:00:00+00:00" | date "longDate" }}
+Modified on
+{{ "2026-11-04T00:00:00+00:00" | date "longDate" }}
+Sangfor Technologies News
+Sangfor expands in Germany targeting enterprise virtualization and VMware alternatives
+The infrastructure provider aims for rapid growth in the DACH region with its hyperconverged stack and recent Gartner 'Visionary' recognition.
+www.sangfor.com
+Sangfor Technologies, a global provider of virtualization and IT infrastructure solutions, is strengthening its presence in Germany, supporting organizations as they modernize their IT environments, optimize infrastructure costs and seek greater efficiency, resilience and flexibility through virtualization.
+Sangfor is represented by a dedicated team of seven professionals led by Andrew Liu, Chief of DACH Region, covering channel management, sales, pre-sales, field engineering and marketing.
+Sangfor reaches the market through a network of 20+ partners and resellers and three distributors.
+Globally, Sangfor serves more than 100,000 customers across 70+ countries and regions. Within its infrastructure business, the company supports more than 28,000 virtualization customers worldwide and has helped 12,000+ organizations migrate from VMware to Sangfor.
+Germany is one of the most important IT markets in Europe, and organizations here expect infrastructure that is easy to operate, smooth in migration, predictable in cost, and built for long-term stability, all without compromising flexibility and control. This is what we aim to deliver to the market. We are ready to offer a more competitive option to benefit our partners, end users, and ultimately the entire market and industry ecosystem. Over the next three years, we have set ambitious goals: to exceed 100 partners, to be recognized as one of the industry’s leading players with strong brand awareness in the DACH region, and to achieve annual growth of over 100 percent» – says Andrew Liu - Chief of DACH Region.
+According to Gartner, IT spending in Europe is forecast to reach US$1.4 trillion in 2026, up 11.1% from 2025, with AI, cloud and cybersecurity driving the increase. Data center systems are forecast to grow 18.8% to about US$99.3 billion.
+This market shift is creating new opportunities for infrastructure providers that can help organizations simplify operations while balancing performance, security and cost.
+Sangfor’s portfolio in Germany is centered around the Sangfor Virtualization Stack, including Sangfor aSV Hypervisor and Sangfor Cloud Platform, with Sangfor HCI as its flagship hyperconverged infrastructure offering, to support server virtualization, private cloud environments, and AI-enabled infrastructure.
+Sangfor Virtualization Stack brings together data center capabilities, including computing, storage, networking, virtualization and built-in security, within a unified platform. With data locality, organizations can keep their data within their designated locations and maintain greater control over where data is stored and processed, helping address data sovereignty and compliance requirements. For enterprises, this integrated approach helps reduce infrastructure complexity, simplify IT management and provide a scalable foundation for evolving business needs.
+Many mid-sized and large enterprises are evaluating alternatives to VMware. As organizations reassess virtualization licensing, operating costs and long-term infrastructure strategies, Sangfor is positioning itself as an enterprise-grade option for customers seeking greater flexibility and more predictable total cost of ownership.
+Sangfor’s position in this market received further recognition when the company was named, on September 14, a Visionary in the 2026 Gartner
+®
+Magic Quadrant™ for Server Virtualization Platforms.
+The company has also introduced capabilities intended to support smoother infrastructure modernization.
+Sangfor aSV hypervisor is now supported by Veeam Backup & Replication 13.1, allowing organizations already using Veeam to maintain familiar backup and recovery processes when moving workloads to Sangfor infrastructure. This can help reduce disruption and support business continuity during virtualization migration.
+Sangfor is also highlighting its Memory Tiering technology, which is designed to help organizations make better use of existing server resources. By combining traditional server memory with high-performance NVMe storage, the technology can help suitable workloads expand effective memory capacity while reducing the need for additional DRAM investment.
+Both developments support a broader focus on infrastructure efficiency and total cost of ownership, an increasingly important consideration as enterprises balance modernization with tighter control over technology spending.
+Sangfor Cloud Platform is also receiving growing customer recognition. The platform currently holds a 4.6 out of 5 rating on G2 based on 119 reviews, with users highlighting areas such as centralized management, reliability, ease of use and cost efficiency.
+In the DACH Region Sangfor focuses on infrastructure solutions through its Sangfor Virtualization Stack, helping enterprises modernize their IT environments while strengthening operational resilience, business continuity and data locality.
+As organizations seek greater efficiency in their IT infrastructure, Sangfor aims to support enterprises with integrated, scalable and cost-effective solutions that simplify infrastructure management, support data locality and help meet data sovereignty requirements.
+www.sangfor.com
+Ask For More Information…
+Facebook
+Twitter
+LinkedIn
+Pinterest
+Related Articles
+Hitachi News
+Physical AI for Industrial Infrastructure at CES 2027
+Mitsubishi Electric News
+Service Robots Integrated with Elevators and Access Control Systems
+Carlo Gavazzi News
+Carlo Gavazzi introduces EM600-L energy meters with LoRaWAN connectivity
+Explore the Future of Industrial Tech – Subscribe now!
+Newsletter
+{{ formitem.title }} {{ formitem.id }}
+{{ message | trans }}
+{{ error | trans }}
+{{ formitem.data.submitButton | trans }}
+{{{ thankyou }}}
+Latest Issue
+Join the 155,000+ IMP followers
+MEDIA KIT
+About Us
+|
+Privacy Policy
+© 2026 Induportals Media Publishing
+LIST OF COMPANIES
+Join the 155,000+ IMP followers
+News
+In-depth articles & analysis
+Market Overview
+Technical Articles
+Case studies
+White Paper
+Videos
+Events
+Contact Us
+Join the 155,000+ IMP followers
+International
+International
+Deutschland
+España
+France
+Italia

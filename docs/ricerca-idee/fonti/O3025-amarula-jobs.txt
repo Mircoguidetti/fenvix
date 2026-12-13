@@ -1,0 +1,294 @@
+URL: https://www.amarulasolutions.com/jobs/
+Scaricata: 2026-12-13 22:15 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Jobs — Amarula Solutions
+Skip to content
+About
+Services
+Projects
+Training
+Jobs
+Blog
+Team
+Contact
+Documentation
+Search
+Company
+About us
+Services
+Projects
+Team
+Training
+Jobs
+Work with us
+Knowledge sharing
+Helping you to grow
+Environment
+Engineering Team
+Recruiting process
+Send us your application
+News and events
+Developer Documentation
+Developer Documentation
+Clients & partners
+Contact
+Request a quotation
+Reports
+Thanks
+Privacy statement (EU)
+Cookie policy (EU)
+Amarula Solutions
+Jobs
+Jobs
+
+Work with us
+
+Knowledge sharing
+
+Amarula Solutions has a young team of developers and QA engineers who have worked with Android and the Linux kernel for many years, know their details and history, and are always happy to share their knowledge with anyone who needs help. We also enforce code review through Gerrit, which guarantees quick feedback on everyone’s code and ultimately helps improve the quality of the code written by all team members.
+Helping you to grow
+
+At Amarula, we support our team members’ self-improvement by buying technical books for the office, sending people to conferences and paying for courses that help them grow.
+Environment
+
+At Amarula, we have a young team of friendly people who work together towards common goals and are happy to discuss any issues with each other. We are open to ideas, from small suggestions for improving our work environment, such as new work tools, all the way to complex ideas for potential new products (we are currently designing a new payment product).
+In the office, we have a coffee machine, different kinds of tea and fresh fruit.
+You can also find a foosball table here, which we use when we want to relax.
+Engineering Team
+
+Junior Software Engineer (IT)
+Location:
+Carpi, Modena, Emilia Romagna, Italy
+Company:
+Amarula Solutions s.r.l.
+Relocation:
+Not available
+Workplace type:
+On site
+Amarula Solutions is a software consulting firm specialising in
+Open Source
+and
+Embedded Systems
+. If you’ve just graduated from college and want to see your code run on real hardware (medical, industrial, home automation), this is the right place. We believe in developing young people through mentoring and direct contact with industry experts.
+The candidate will work from our office in Carpi (MO) and, reporting directly to the technical director, will be part of the product
+development team
+, where she/he will be involved in multiple phases of product development.
+We are looking for an intelligent person, strongly
+goal-oriented
+and capable of
+analytical thinking
+, who is able to
+collaborate
+with other team members to solve challenges that arise daily. At Amarula, we believe in a flat organisation based on peer review: everyone has the right and duty to verify and improve teamwork, constantly collaborating on personal and
+team growth
+.
+We would like to find a person capable of evaluating assigned tasks critically, who dedicates the right amount of time to design and modelling before writing code, and who verifies current standards and discusses next steps with teammates to benefit from the company’s experience. We expect
+high code quality
+, with an approach that treats
+documentation
+and code review as necessary phases of software development.
+If you join our team, we would like you to constantly improve your skills and develop new ones. This will be achieved both through on-the-job training and through dedicated training courses on modern technologies.
+The role:
+As a Junior, you’ll never be left
+alone
+. You’ll join the product development team and learn to:
+Design and
+write clean code
+in C++ for graphical interfaces (Qt/QML or Flutter).
+Debug
+and troubleshoot problems on Linux systems.
+Use
+professional tools
+such as Git and Yocto Project.
+Participate in peer
+reviews
+: you’ll learn by reading senior colleagues’ code and receiving constructive feedback on your own.
+You are our ideal candidate if:
+You have a passion for technology and a curiosity for innovation
+You want to discover and learn
+Enthusiasm for solving complex problems
+Good communication and interpersonal skills
+Ability to work in a team, listen and help with troubleshooting
+Orientation towards achieving goals
+Requirements:
+Education: Bachelor’s degree in Computer Science, Electronic Engineering or Telecommunications.
+Technical Background: Good academic knowledge of C/C++ and basic Linux concepts.
+Aptitude: Infinite curiosity, a desire to get your hands dirty with hardware, and the ability to analyse problems before writing code.
+Languages: Proficiency in English (for reading documentation and collaborating internationally).
+What we offer:
+Full-time position
+Permanent job
+Workplace: Carpi office (on site)
+Flexible working hours, 2 days of remote working
+Salary commensurate with experience
+National contract
+Performance bonuses
+Opportunities:
+You will participate in key technical conferences in our field, such as Open Source Summit, Embedded Linux Conference, FOSDEM and Embedded World, to name a few
+National and international travel
+You will be involved in innovative projects
+You will work in a team together with very experienced colleagues
+A wealth of exciting challenges with outstanding development and training opportunities in a truly worldwide company
+Benefits:
+Ability to work remotely 2 days a week
+Meal vouchers
+You will receive annual rewards upon individual and team achievements
+Social events are a must-have! We organise team-building activities and online events to build relationships between people, support collaboration and keep the team motivated
+You’ll join a company that cares about people’s well-being and improving the working environment
+We support your professional training to increase your technical and linguistic skills
+At Amarula Solutions, we believe that all forms of
+diversity
+are a source of mutual enrichment. We are committed to ensuring an
+inclusive
+work environment, in which every single person can bring unique value to our reality. Therefore, we welcome applications without distinction of age, gender, nationality, disability, sexual orientation, religion or marital status.
+Personal data will be processed in accordance with the provisions contained in EU Regulation 2016/679.
+Send us your application at:
+https://www.amarulasolutions.com/jobs/
+Apply now
+Senior Software Engineer (IT)
+Location:
+Carpi, Modena, Emilia Romagna, Italy
+Company:
+Amarula Solutions s.r.l.
+Relocation:
+Not available
+Workplace type:
+On site
+We are a
+software consultancy
+focused on
+open source projects
+and
+embedded systems
+. We develop embedded systems of various types in Linux and Android environments. We collaborate with national and international companies in the field of home automation, medical, industrial and consumer electronics. We are rapidly expanding and looking for a Senior Software Engineer to join our team.
+The candidate will work from our office in Carpi (MO) and, reporting directly to the technical director, will be part of the product
+development team
+, where she/he will be involved in multiple phases of product development.
+We are looking for an intelligent person, strongly
+goal-oriented
+and capable of
+analytical thinking
+, who is able to
+collaborate
+with other team members to solve challenges that arise daily. At Amarula, we believe in a flat organisation based on peer review: everyone has the right and duty to verify and improve teamwork, constantly collaborating on personal and
+team growth
+.
+We would like to find a person capable of evaluating assigned tasks critically, who dedicates the right amount of time to design and modelling before writing code, and who verifies current standards and discusses next steps with teammates to benefit from the company’s experience. We expect
+high code quality
+, with an approach that treats
+documentation
+and code review as necessary phases of software development.
+If you join our team, we would like you to constantly improve your skills and develop new ones. This will be achieved both through on-the-job training and through dedicated training courses on modern technologies.
+The role:
+Design and develop high-end embedded applications using C++ and Qt/QML (or Flutter). Manage the entire software lifecycle: from architectural design to debugging on ARM targets. Actively collaborate in a peer review environment: you’ll verify and improve the team’s work with a view to mutual growth. Interact with the Technical Director and project managers to deliver customised solutions.
+Assignments:
+Design, develop, test and debug embedded software applications using C++, Qt, QML and other frameworks and tools
+Collaborate with other developers, engineers and project managers to deliver software solutions
+Troubleshoot software problems and bugs
+Document and maintain software code and documentation according to best practices and standards
+Research and discover new technologies and trends in embedded software, and apply them to improve our products and services
+You are our ideal candidate if:
+You have a passion for technology and a curiosity for innovation; you want to discover and learn
+Enthusiasm for solving complex problems
+Good communication and interpersonal skills
+Ability to work in a team, listen and help with troubleshooting
+Orientation towards achieving goals
+Requirements:
+Experience: 3–5 years of embedded software development
+Core skills: proficiency in C/C++ and in-depth knowledge of Linux (user and kernel space)
+Toolchain: proven experience with Yocto Project or Buildroot, CMake and Git
+Approach: analytical mindset, obsessive attention to code quality and technical documentation
+Languages: Fluent in English for international contexts
+Nice to have:
+Previous experience with Python, Rust or modern UI frameworks
+What we offer:
+Full-time position
+Permanent job
+Workplace: Carpi office (on site)
+Salary commensurate with experience
+National contract
+Opportunities:
+You will participate in key technical conferences in our field, such as Open Source Summit, Embedded Linux Conference, FOSDEM and Embedded World, to name a few
+National and international travel
+You will be involved in innovative projects
+You will work in a team together with very experienced colleagues
+A wealth of exciting challenges with outstanding development and training opportunities in a truly worldwide company
+Benefits:
+Flexible working hours, 2 days of remote working
+Meal vouchers
+Performance bonuses
+You will receive annual rewards upon individual and team achievements
+Social events are a must-have! We organise team-building activities and online events to build relationships between people, support collaboration and keep the team motivated
+You’ll join a company that cares about people’s well-being and improving the working environment
+We support your professional training to increase your technical and linguistic skills
+At Amarula Solutions, we believe that all forms of
+diversity
+are a source of mutual enrichment. We are committed to ensuring an
+inclusive
+work environment, in which every single person can bring unique value to our reality. Therefore, we welcome applications without distinction of age, gender, nationality, disability, sexual orientation, religion or marital status.
+Personal data will be processed in accordance with the provisions contained in EU Regulation 2016/679.
+Send us your application at:
+https://www.amarulasolutions.com/jobs/
+Apply now
+Recruiting process
+
+Send your CV, portfolio or GitHub profile.
+You’ll get a task to complete.
+We’ll meet for a coffee and an interview.
+We’ll get back to you with the final decision!
+Send us your application
+
+We’re always happy to meet talented people
+who can join our team!
+Leave this field empty
+Your name *
+Email *
+Country
+Position
+Select a position
+Embedded Linux engineer
+Android engineer
+CI/CD engineer
+Hardware engineer
+Internship
+Open application
+CV (PDF or Word)
+Short introduction *
+I agree to the processing of my data according to the
+privacy statement
+.
+I agree that my application may be kept on file for future openings.
+Send application
+Tip
+Need help with embedded Linux, Android or CI/CD?
+Talk to Amarula Solutions
+.
+Embedded Linux, Android and open source engineering.
+Company
+About us
+Projects
+Team
+Work with us
+News & events
+Contact
+Services
+Embedded Linux & BSP
+Build systems
+CI/CD & test automation
+Embedded security
+IoT & RTOS
+Hardware development
+Application & UI
+Open source
+Training
+Resources
+Documentation
+Patchwork
+GitHub
+LinkedIn
+YouTube
+Privacy
+Cookies
+© 2026, Amarula Solutions
+Request a quotation

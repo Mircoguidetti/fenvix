@@ -1,0 +1,532 @@
+URL: https://www.yoctoproject.org/community/consultants/
+Scaricata: 2026-12-13 22:15 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Consultants - The Yocto Project
+Skip to main content
+Search
+Close Search
+search
+Menu
+About
+Project Overview
+Members
+Participating Organizations
+Leadership
+Contact Us
+Docs
+Docs & Manuals
+Wiki
+Source Repositories
+Issue Tracking
+Automated Testing
+Development
+Technical Overview
+Releases
+Security
+YP Compatible Layers
+Community
+Contribute
+Get Involved
+Host a Meetup
+Learn
+Ambassadors
+Consultants
+Jobs
+Layer Up Shop
+Code of Conduct
+News & Events
+Blog
+News
+Events
+Join
+search
+Consultants
+The Yocto Project Registered Consultants program is a collection of qualified and registered consultants who have deep experience helping enterprises and organizations successfully work with Yocto Project.
+They offer Yocto Project support, consulting, professional services and training to organizations looking to embark on their Yocto Project journey. This program ensures that organizations get the support they’re looking for while feeling secure that there’s a trust partner available to support their production and operational needs. Please reach out to the consultants directly for your project needs. These consultants have registered with the Yocto Project within the past year.
+Consultant
+Location
+Organization
+Services
+Chris Simmonds
+United Kingdom
+2net
+Professional
+Piotr Król
+Poland
+3mdeb sp. z o.o.
+Professional
+Training
+Board Support Package
+Other
+Roy Jamil
+France
+Ac6
+Professional
+Training
+Board Support Package
+Other
+Adam Procio
+Czech Republic
+Adam Procio – Freelancer
+Professional
+Board Support Package
+Alexei Ivanov
+United States
+Alexei Ivanov
+Professional
+Training
+Board Support Package
+Other
+Tomasz Drążek
+Poland
+Astertom
+Professional
+Other
+Cleiton Bueno
+Brazil
+B2Open Systems
+Professional
+Training
+Board Support Package
+Marcin Bis
+Poland
+BIS-LINUX.COM
+Professional
+Training
+Board Support Package
+Other
+Alexandre Belloni
+France
+Bootlin
+Professional
+Training
+Board Support Package
+Thomas Søhus
+Denmark
+CEEPRO ApS
+Professional
+Training
+Board Support Package
+Christian Charreyre
+France
+CIO Systèmes Embarqués
+Professional
+Training
+Board Support Package
+Other
+Ken Sloat
+United States
+Cornersoft Solutions LLC
+Professional
+Board Support Package
+Other
+Wim De Witte
+Belgium
+Dewicon
+Professional
+Board Support Package
+Sipke Vriend
+Australia
+Direkt Embedded
+Professional
+Training
+Board Support Package
+Other
+Simon Goda
+United Kingdom
+Doulos
+Training
+Ivo Strasil
+Czechia
+EGMedical, s.r.o.
+Professional
+Board Support Package
+Owen O'Hehir
+Ireland
+Electronics Consult
+Professional
+Board Support Package
+Matteo Scordino
+United Kingdom
+Elimo Engineering
+Professional
+Board Support Package
+Sergio Prado
+Brazil
+Embedded Labworks
+Professional
+Training
+Board Support Package
+Ayoub Zaki
+Germany
+Embetrix
+Professional
+Training
+Board Support Package
+Other
+Fernando Luiz Cola
+Brazil
+Emc Logic
+Professional
+Training
+Board Support Package
+Other
+Steve Balemi
+United States
+Enginuiti
+Professional
+Training
+Board Support Package
+Other
+Gonzalo Matarrubia
+Spain
+Erni Consulting
+Professional
+Training
+Board Support Package
+Theodore Vaida
+United States
+Exact Assembly, LLC
+Professional
+Board Support Package
+Jakov Smolić
+Croatia
+FOGO development
+Professional
+Board Support Package
+Martin Hundebøll
+Denmark
+Geanix ApS
+Professional
+Board Support Package
+Other
+Anees Shahul
+United States
+Hanah Technology LLC
+Professional
+Board Support Package
+Other
+Baurzhan Ismagulov
+Germany
+ilbers GmbH
+Professional
+Training
+Board Support Package
+Other
+Bernd Westermann
+Germany
+Ingenierbuero Westermann
+Professional
+Training
+Board Support Package
+Anna-Lena Marx
+Germany
+inovex GmbH
+Professional
+Training
+Tom Verdonck
+Belgium
+INSPIRAL
+Professional
+Board Support Package
+Other
+Manuel Flores
+Spain
+Izertis
+Professional
+Board Support Package
+Marco Cavallini
+Italy
+Koan
+Professional
+Training
+Board Support Package
+Tom Rini
+United States
+Konsulko
+Professional
+Training
+Board Support Package
+Other
+Johann Prieur
+Sweden
+KOPERA
+Professional
+Board Support Package
+Other
+Anibal Limon
+Mexico
+Limon Software
+Professional
+Board Support Package
+Other
+Lahoudere Fabien
+France
+LinuxFactory
+Professional
+Training
+Board Support Package
+Christophe Blaess
+France
+Logilin
+Professional
+Training
+Board Support Package
+Alex Gonzalez
+Spain
+Muxu
+Professional
+Board Support Package
+Atasoy Altinci
+Germany
+New Elements GmbH / IT-Schulungen.com
+Training
+Otavio Salvador
+Brazil
+OS Systems Software ltda.
+Professional
+Vyacheslav Yurkov
+Germany
+OSS Keepers
+Professional
+Training
+Board Support Package
+Peter Bergin
+Sweden
+P Bergin Konsult AB
+Professional
+Board Support Package
+Other
+Jan Lübbe
+Germany
+Pengutronix
+Professional
+Training
+Board Support Package
+Other
+B Vasu
+India
+PHYTEC Embedded Pvt Ltd
+Professional
+Training
+Board Support Package
+Other
+Robert Berger
+Austria
+Reliable Embedded Systems – Robert Berger e.U.
+Professional
+Training
+Other
+David Soto
+United States
+RidgeRun
+Professional
+Training
+Board Support Package
+Michael Opdenacker
+France
+Root Commit
+Professional
+Training
+Board Support Package
+Mathieu Othacehe
+France
+Root to Peak
+Professional
+Training
+Board Support Package
+Joe Nicholson
+United Kingdom
+Rufilla Ltd.
+Professional
+Board Support Package
+Other
+Jakov Petrina Trnski
+Croatia
+Sartura
+Professional
+Training
+Board Support Package
+Other
+Jérôme Oufella
+Canada
+Savoir-faire Linux
+Professional
+Training
+Board Support Package
+Tomer Bogin
+Israel
+Scaleil
+Professional
+Board Support Package
+Steve Poulsen
+United States
+Signetik
+Professional
+Board Support Package
+Other
+Iain Menzies-Runciman
+France
+Silicon Blade
+Professional
+Training
+Board Support Package
+Other
+Christophe BRUNSCHWEILER
+France
+Smile
+Professional
+Training
+Board Support Package
+Sandesh Ghimire
+United States
+SocCentric
+Professional
+Training
+Board Support Package
+Other
+Adam Sowa
+Poland
+Somco Software
+Professional
+Training
+Board Support Package
+Other
+Dirk Roßkamp
+Germany
+Tenics Software Engineering GmbH
+Professional
+Other
+Andrew Murray
+United Kingdom
+The Good Penguin
+Professional
+Board Support Package
+Other
+Ron Munitz
+United States
+The PSCG
+Professional
+Training
+Board Support Package
+Other
+Michal Altmann
+Czechia
+Trillinis Lab
+Professional
+Training
+Board Support Package
+Other
+vrao
+India
+viyaraembedded
+Professional
+Training
+Board Support Package
+Other
+DI Dr Simon Vogl
+Austria
+VoXel Interaction Design
+Professional
+Board Support Package
+Other
+Nicolas Duvernay
+France
+Witekio
+Professional
+Training
+Board Support Package
+Other
+Siva.v
+India
+Yocto Tutor
+Professional
+Training
+Board Support Package
+Other
+Jean-Michel Hautbois
+France
+Yoseli
+Professional
+Board Support Package
+If your company provides consulting services that support organizations working with Yocto Project, submit your information to be listed as a Registered Consultant.
+Register
+Shape the future of customizable embedded Linux.
+Become a Member
+About
+Project Overview
+Members
+Participating Organizations
+Leadership
+Contact Us
+Export Compliance
+Logos and Guidelines
+Docs
+Docs & Manuals
+Wiki
+Source Repositories
+Issue Tracking
+Automated Testing
+Development
+Technical Overview
+Releases
+YP Compatible Layers
+Community
+Contribute
+Get Involved
+Learn
+Ambassadors
+Consultants
+Job Board
+Layer Up Shop
+Code of Conduct
+News & Events
+Blog
+News
+Events
+x-twitter
+facebook
+linkedin
+youtube
+Copyright © 2024 The Linux Foundation®. All rights reserved. The Linux Foundation has registered trademarks and uses trademarks. For a list of trademarks of The Linux Foundation, please see our
+Trademark Usage
+page. Linux is a registered trademark of Linus Torvalds.
+Privacy Policy
+and
+Terms of Use
+.
+© 2026 The Yocto Project.
+Close Menu
+About
+Project Overview
+Members
+Participating Organizations
+Leadership
+Contact Us
+Docs
+Docs & Manuals
+Wiki
+Source Repositories
+Issue Tracking
+Automated Testing
+Development
+Technical Overview
+Releases
+Security
+YP Compatible Layers
+Community
+Contribute
+Get Involved
+Host a Meetup
+Learn
+Ambassadors
+Consultants
+Jobs
+Layer Up Shop
+Code of Conduct
+News & Events
+Blog
+News
+Events
+Join

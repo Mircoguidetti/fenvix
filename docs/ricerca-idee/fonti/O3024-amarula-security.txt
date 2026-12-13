@@ -1,0 +1,174 @@
+URL: https://www.amarulasolutions.com/services/security/
+Scaricata: 2026-12-13 22:15 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Embedded security — Amarula Solutions
+Skip to content
+About
+Services
+Projects
+Training
+Jobs
+Blog
+Team
+Contact
+Documentation
+Search
+Company
+About us
+Services
+Embedded Linux & BSP
+Embedded Linux build systems
+CI/CD and test automation
+Embedded security
+What we deliver
+Secure boot options
+Trusted execution and compliance
+How we work
+Selected work
+Related documentation
+IoT and RTOS development
+Hardware development
+Application & UI development
+Open source & upstream
+Projects
+Team
+Training
+Jobs
+News and events
+Developer Documentation
+Developer Documentation
+Clients & partners
+Contact
+Request a quotation
+Reports
+Thanks
+Privacy statement (EU)
+Cookie policy (EU)
+Amarula Solutions
+Services
+Embedded security
+Embedded security
+
+Security has to be designed into the boot chain, the build and the update
+process, not added at the end. We implement and review secure boot, trusted
+execution and vulnerability management for embedded Linux and Android
+products.
+What we deliver
+
+Secure boot on NXP i.MX with HABv4, including i.MX6, i.MX8M Mini and SPL.
+Rockchip RK3588 loader signing, SPL FIT verification, AVB and dm-verity.
+UEFI Secure Boot with GRUB, TPM/LUKS, SELinux and A/B updates.
+FIT-based verified boot and redundant boot with watchdog failover.
+OP-TEE integration for trusted applications, secure storage and hardware
+isolation.
+Vulnerability scanning with
+meta-mend
+, MendReport and CVE tracking in
+Jenkins.
+SBOM generation, licence compliance and CRA readiness.
+Application security work, including React Native vulnerability fixes.
+Secure boot options
+
+Platform
+Mechanism
+Guide
+NXP i.MX6
+HABv4 signed U-Boot and kernel, encrypted boot with DEK blob
+i.MX6 HABv4
+NXP i.MX8M Mini and Plus
+HABv4 with the i.MX8M boot flow
+i.MX8MM HABv4
+NXP i.MX6 SPL
+HABv4 for SPL and a signable U-Boot image
+SPL HABv4
+Rockchip RK3588
+Loader signing, SPL FIT verification, AVB and dm-verity
+RK3588 worked example
+x86 UEFI
+Secure Boot with GRUB, TPM/LUKS, SELinux and Mender A/B updates
+Yocto and GRUB
+i.MX6 and Allwinner A64
+FIT-based verified boot with signed images and RSA keys
+i.MX6 verified boot
+and
+A64 verified boot
+Production boot
+Redundant boot partitions with watchdog failover
+Redundant boot
+Trusted execution and compliance
+
+OP-TEE
+Trusted applications, secure storage and hardware-backed isolation on
+i.MX6 and other ARM platforms.
+Vulnerability management
+Mend SCA, CVE tracking, SBOM generation and CRA readiness integrated
+into Yocto and Jenkins.
+Application security
+React Native vulnerability fixes, secure components and hardening for
+embedded applications.
+How we work
+
+Assess the boot chain, update path, build and compliance requirements.
+Design the key hierarchy, signing flow and verified-boot strategy.
+Implement the changes in U-Boot, Yocto and CI.
+Verify, document and maintain the security posture.
+Selected work
+
+Rockchip RK3588
+Loader signing, SPL FIT verification, AVB and dm-verity on the Axelera
+Voyager BSP.
+Secure boot on RK3588: a worked example
+i.MX8MM HABv4
+Secure boot on an Engicam CTouch 2.0 board with i.MX8M Mini.
+I.MX8MM Secure Boot using High Assurance Boot v4
+Secure boot with Yocto and GRUB
+UEFI Secure Boot, TPM/LUKS, SELinux and Mender A/B updates.
+Implementing Secureboot with Yocto Wrynose and Grub
+OP-TEE on i.MX6
+Trusted applications, secure storage and hardware-backed isolation.
+OP-TEE
+meta-mend
+Mend SCA vulnerability analysis integrated into BitBake.
+SCA Layer for Yocto with Mend Support
+Related documentation
+
+Embedded security
+Secure boot on RK3588: a worked example
+U-Boot secure boot guides
+U-Boot verified and redundant boot
+meta-mend: Mend SCA in Yocto
+CI/CD and test automation
+Request a quotation
+or
+contact us
+to
+discuss your security requirements.
+Embedded Linux, Android and open source engineering.
+Company
+About us
+Projects
+Team
+Work with us
+News & events
+Contact
+Services
+Embedded Linux & BSP
+Build systems
+CI/CD & test automation
+Embedded security
+IoT & RTOS
+Hardware development
+Application & UI
+Open source
+Training
+Resources
+Documentation
+Patchwork
+GitHub
+LinkedIn
+YouTube
+Privacy
+Cookies
+© 2026, Amarula Solutions
+Request a quotation

@@ -1,0 +1,224 @@
+URL: https://pricingsaas.com/companies/contabo.main/diffs/2026Q2
+Scaricata: 2026-12-13 21:58 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Contabo: Cloud VPS 10/20 price hikes, Storage VPS 20 discontinued — Jun 29, 2026 · PricingSaaS Pulse
+Skip to content
+Home
+Workspace
+Agent
+Community
+Advisory
+About us
+Sign in
+⌘K
+Sign in
+Get started
+Home
+/
+Contabo
+/
+All changes
+/
+Storage VPS 20 plan removed
+C
+Contabo
+Pricing change
+Price increase
+Mar 30 → Jun 29, 2026
+Contabo: Cloud VPS 10/20 price hikes, Storage VPS 20 discontinued
+Detected Jul 2, 2026
+Cloud & DevOps
+Direction:
+up
+The change
+Price up
+Before
+·
+Mar 30
+Storage
+VPS
+20
+plan
+After
+·
+Jun 29
+Not
+listed
+removed
+1 change
+2 captures
+Mar 30, 2026 → Jun 29, 2026
+Includes the weeks of Jun 8 and Apr 13
+first seen Apr 20
+What happened
+Between the Mar 30, 2026 and Jun 29, 2026 captures of Contabo's pricing page, Pulse recorded one change: Cloud VPS 10 EUR3.60 to EUR4.40/month, Cloud VPS 20 EUR5.60 to EUR6.00/month (specs unchanged); Storage VPS 20 plan (EUR5.60/month, Unbeatable Value badge) discontinued entirely. All other tiers unchanged. In detail: Cloud VPS 10 first-term price increased EUR3.60 to EUR4.40/month (renewal EUR4.50 to EUR5.50); Cloud VPS 20 increased EUR5.60 to EUR6.00/month (renewal EUR7.00 to EUR7.50). Storage VPS 20 plan discontinued entirely. Specs unchanged on all surviving plans. Pulse files it as a pricing change (price increase) with an upward direction. Pulse's latest capture (Dec 7, 2026) lists Cloud VPS 4 at $5.28, Cloud VPS 6 at $7.20, Cloud VPS 8 at $13.44, Cloud VPS 12 at $24 and Cloud VPS 16 at $35.60.
+This quarterly roll-up includes 2 changes Pulse first recorded in a shorter period: "Contabo raises VPS prices up to 22% across storage tiers" (week of Jun 8, 2026, saved Jun 15, 2026) and "Contabo drops setup fees on all Cloud VPS and Storage VPS plans" (week of Apr 13, 2026, saved Apr 20, 2026). They are the same changes, not new ones. Contabo has been tracked since 2026-03-20.
+In the same window Digitalocean and Google Cloud also changed their Cloud & DevOps pricing pages. Those moves are listed further down, and the Pulse Agent can compare them side by side.
+Show more
+—
+Price
+Removed
+Storage VPS 20 plan
+→
+Not listed
+Plan
+Field
+Before
+After
+Change
+—
+Price
+Storage VPS 20 plan
+Not listed
+Removed
+Values as written on
+Contabo's
+public pricing page in the two captures Pulse compared; where the page states no number, the cells give the wording before and after.
+Evidence
+The two captures Pulse compared
+Full-page captures of Contabo's pricing page (contabo.com) from Mar 30, 2026 and Jun 29, 2026; the change is marked near the top of the page, where the Storage VPS 20 plan no longer appears.
+Mar 30, 2026
+Storage VPS 20 plan
+Jun 29, 2026
+Storage VPS 20 plan not listed
+Sign in to see the evidence
+The two full-page captures with this change marked up are free with an account.
+Sign up free
+Log in
+Contabo
+,
+the last 90 days
+Full history
+Aug 23, 2026
+Price decrease
+Contabo slashes dedicated server price 18% in flash promo
+Jul 26, 2026
+Price decrease
+Contabo: VPS/VDS/Storage VPS prices cut ~5-11% across the board
+Jul 13, 2026
+Price increase
+Contabo hikes all 4 dedicated server tiers, axes Turin32's 87% launch…
+Jul 2, 2026
+Price increase
+Contabo: Cloud VPS 10/20 price hikes, Storage VPS 20 discontinued
+This change
+Jun 15, 2026
+Price increase
+Contabo raises VPS prices up to 22% across storage tiers
+Apr 21, 2026
+Feature added
+Contabo drops setup fees on all Cloud VPS and Storage VPS plans
+Across Cloud & DevOps in the same window
+All
+Cloud & DevOps
+changes
+Digitalocean
+Jul 2
+DigitalOcean: AI Inference price cut 67% ($0.15->$0.05/M) + new Security (CSPM)
+Google Cloud
+Jun 15
+Google Cloud Datastudio pools AI tokens per platform, adds Thinking mode
+Google Cloud
+Jun 15
+Google Cloud Looker shifts Analytics tokens to pooled instance tiers
+Digitalocean
+Jun 8
+Digitalocean rebrands AI Platform to Inference for broader ML reach
+Google Cloud
+Jun 8
+Google Cloud reveals search pricing: $2.50/1K requests, $6/1K queries
+Questions about this change
+Did Contabo raise prices in June 2026?
+Yes. Pulse captured Contabo's pricing page on Mar 30, 2026 and again on Jun 29, 2026 and recorded 1 price increase: Storage VPS 20 plan → Not listed (removed).
+What changed on Contabo's pricing page between Mar 30, 2026 and Jun 29, 2026?
+Price removed: Storage VPS 20 plan. Pulse compared the captures it took on Mar 30, 2026 and Jun 29, 2026; the before/after table above lists each item as written on the page.
+How often does Contabo change its pricing?
+This quarterly roll-up includes 2 changes Pulse first recorded in shorter periods, not new ones; Pulse recorded 0 other pricing-page changes for Contabo in the 90 days before this one; Contabo has been tracked since 2026-03-20.
+Contabo
+plans today
+All plans
+Cloud VPS 4
+$5.28
+Cloud VPS 6
+$7.20
+Cloud VPS 8
+$13.44
+Cloud VPS 12
+$24
+Cloud VPS 16
+$35.60
+Cloud VPS 18
+$47.04
+Tracked alongside
+D
+Digitalocean
+V
+Vultr
+O
+OVHcloud
+A
+Aws
+G
+Google Cloud
+M
+Microsoft Azure
+Things change. Pulse catches them.
+PricingSaaS
+is part of
+Willingness to Pay
+.
+©
+2026
+PricingSaaS
+.
+All rights reserved.
+Pulse
+Home
+Workspace
+Agent
+Companies
+Sitemap
+Content
+Good, Better, Best
+Pricing Page unPacked
+Community
+YouTube
+Company
+About
+FAQs
+Advisory
+Legal
+Terms of Use
+Privacy
+Cookies
+Brand
+Things change. Pulse catches them.
+Pulse
+Home
+Workspace
+Agent
+Companies
+Sitemap
+Content
+Good, Better, Best
+Pricing Page unPacked
+Community
+YouTube
+Company
+About
+FAQs
+Advisory
+Legal
+Terms of Use
+Privacy
+Cookies
+Brand
+PricingSaaS
+is part of
+Willingness to Pay
+.
+©
+2026
+PricingSaaS
+. All rights reserved.

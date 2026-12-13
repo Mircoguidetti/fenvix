@@ -1,0 +1,230 @@
+URL: https://www.datamanager.it/2026/04/sangfor-technologies-potenzia-la-memoria-dei-server-con-il-memory-tiering-su-nvme/
+Scaricata: 2026-12-13 21:59 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Sangfor Technologies potenzia la memoria dei server con il Memory Tiering su NVMe - Data Manager Online
+Facebook
+Linkedin
+X
+Youtube
+AI
+Cybersecurity
+Cloud e Infrastrutture
+Dati e Analytics
+Trasformazione Digitale
+Software
+Hardware
+Mercato
+Professioni ICT
+Settori
+PA e Sanità Digitale
+Fintech e Banking
+Industria e Manufacturing
+Retail e GDO
+Trasporti e Logistica
+Glossario ICT
+Guide ICT
+Hi-Tech
+Web e Social
+Interactive Tools
+Calcolatore ROI dell’intelligenza artificiale
+Data Quality & Governance Assessment: quanto sono affidabili i dati della tua azienda?
+Simulatore energetico dei data center: calcola consumi, costi e risparmi
+AI Readiness Assessment: quanto è pronta la tua azienda per l’intelligenza artificiale?
+Cybersecurity Maturity Assessment: quanto è sicura la tua azienda?
+IT Downtime Calculator: quanto costa un fermo informatico alla tua azienda?
+Cloud Exit Cost & Portability Assessment: quanto costa uscire dal cloud?
+Cerca
+Login
+Registrati
+Registrati
+Benvenuto! Accedi al tuo account
+il tuo username
+la tua password
+Forgot your password? Get help
+Create an account
+Create an account
+Welcome! Register for an account
+La tua email
+il tuo username
+La password verrà inviata via email.
+Recupero della password
+Recupera la tua password
+La tua email
+La password verrà inviata via email.
+Data Manager Online
+AI
+Cybersecurity
+Cloud e Infrastrutture
+Dati e Analytics
+Trasformazione Digitale
+Software
+Hardware
+Mercato
+Professioni ICT
+Settori
+PA e Sanità Digitale
+Fintech e Banking
+Industria e Manufacturing
+Retail e GDO
+Trasporti e Logistica
+Glossario ICT
+Guide ICT
+Hi-Tech
+Web e Social
+Interactive Tools
+Calcolatore ROI dell’intelligenza artificiale
+Data Quality & Governance Assessment: quanto sono affidabili i dati della tua azienda?
+Simulatore energetico dei data center: calcola consumi, costi e risparmi
+AI Readiness Assessment: quanto è pronta la tua azienda per l’intelligenza artificiale?
+Cybersecurity Maturity Assessment: quanto è sicura la tua azienda?
+IT Downtime Calculator: quanto costa un fermo informatico alla tua azienda?
+Cloud Exit Cost & Portability Assessment: quanto costa uscire dal cloud?
+Home
+Hardware
+Sangfor Technologies potenzia la memoria dei server con il Memory Tiering su...
+Hardware
+Sangfor Technologies potenzia la memoria dei server con il Memory Tiering su NVMe
+Di
+Redazione Data Manager
+-
+13 Aprile 2026, ore 13:45 UTC
+La tecnologia permette di aumentare la capacità di memoria senza acquistare RAM aggiuntiva, ottimizzando performance e costi
+Sangfor Technologies
+– leader globale nel settore della cybersecurity e del cloud computing integrato e abilitato all’intelligenza artificiale – annuncia un’innovativa funzionalità del proprio
+Sangfor Virtualization Stack
+(conosciuto anche come
+Sangfor HCI
+): il
+Memory Tiering su NVMe
+.
+Si tratta di una gerarchia di memoria definita via software progettata per
+espandere la capacità di memoria effettiva dei server senza il costo elevato di ulteriore RAM fisica
+. Il principio fondamentale consiste nello spostamento automatico delle pagine di memoria meno utilizzate dalla veloce DRAM a SSD NVMe ad alte prestazioni, aumentando di fatto la densità di memoria disponibile.
+L’architettura gerarchica
+L’architettura è strutturata in
+due livelli distinti
+, gestiti da un modulo proprietario integrato nel kernel Linux. Il
+Tier 0, o “Hot Tier”,
+corrisponde alla DRAM fisica ad alta velocità, che ospita i dati “caldi” ad alta frequenza di accesso. Il
+Tier 1, o “Cold Tier”,
+è costituito da SSD NVMe ad alte prestazioni utilizzati come livello di archiviazione per le pagine di memoria inattive. In questa gerarchia, il dispositivo NVMe non è trattato come storage tradizionale, ma funziona come un livello di memoria “fredda” dedicato, con latenza di accesso nell’ordine dei microsecondi e valori di IOPS elevati per garantire reattività durante lo scambio frequente di pagine da 4KB.
+I meccanismi di gestione
+Il
+modulo di gestione del memory tiering integra tre capacità tecniche principali
+. Prima, l’identificazione dei
+dati caldi e freddi
+, grazie a un monitoraggio continuo degli accessi e all’analisi dei pattern, per distinguere accuratamente l’insieme di lavoro attuale (Actual Working Set). Secondo, la
+migrazione della memoria
+: le pagine inattive vengono declassate dalla DRAM al livello NVMe, liberando capacità per i dati più attivi, mentre le pagine calde vengono promosse nuovamente in DRAM al momento dell’accesso, aggiornando la mappatura della memoria. Terzo, il
+monitoraggio e l’osservabilità
+, che permettono di tracciare la distribuzione dei dati e le metriche di migrazione, aiutando gli amministratori a individuare eventuali colli di bottiglia e a pianificare efficacemente la capacità.
+I principi operativi e la trasparenza
+Il sistema è
+completamente trasparente per applicazioni e macchine virtuali
+, che continuano a vedere la memoria come uno spazio contiguo senza necessità di modifiche al codice. In caso di accesso a una pagina presente in DRAM, la latenza rimane nell’ordine dei nanosecondi; in caso di “DRAM Miss”, viene attivata una promozione sincrona prima di restituire i dati alla CPU. Il meccanismo rispetta l’architettura NUMA, privilegiando la DRAM locale e posizionando correttamente le pagine promosse. Lo stack supporta l’espansione della RAM logica fino a un massimo pari a una volta la RAM fisica: ad esempio, 512GB di DRAM combinati con un disco NVMe possono fornire fino a 1TB di RAM logica.
+Consigli di utilizzo
+“La funzionalità è ottimizzata per scenari poco sensibili alla latenza, come ambienti di sviluppo e test, applicazioni da ufficio, file sharing, web server, API gateway e VDI 2D per uffici generici – spiega
+Simone Protano, Senior PreSales Manager, di Sangfor Technologies
+– Non è invece consigliata per sistemi critici in termini di prestazioni, come database core, sistemi di trading o altre applicazioni aziendali mission-critical ad alta priorità”.
+Facebook
+Share on X
+LinkedIn
+WhatsApp
+Email
+Copy Link
+Non perdere le notizie di Data Manager
+Scegli Data Manager tra le tue fonti
+di informazione su Google.
+★
+Aggiungi alle fonti preferite
+▤
+Seguici su Google News
+TAGS
+fact
+hoot
+Sangfor Technologies
+Redazione Data Manager
+ARTICOLI CORRELATI
+ALTRO DALL'AUTORE
+Agenti AI, le PMI italiane puntano al 90% di adozione entro due anni. Ma mancano le competenze
+Data center, il costo umano dell’energia: lo studio del MIT stima 650 morti premature negli USA
+NVIDIA non vuole più vendere soltanto chip: la conquista dell’ecosistema software dell’intelligenza artificiale
+Trova articoli
+Seguici su
+facebook
+linkedin
+twitter
+youtube
+vimeo
+//
+Data Manager
+Seguici su Google
+L'informazione ICT per le imprese,
+sempre a portata di mano.
+★
+Aggiungi alle fonti preferite
+Google Search
+›
+▤
+Seguici su Google News
+Notizie e approfondimenti
+›
+Preferisci LinkedIn?
+in
+Segui la nostra pagina!
+›
+DATA MANAGER ONLINE
+Interactive Tools
+7 strumenti gratuiti per le decisioni IT
+AI Readiness Assessment
+AI ROI Calculator
+Cybersecurity Maturity Assessment
+IT Downtime Calculator
+Data Center Energy Simulator
+Cloud Exit Cost & Portability
+Data Quality & Governance Assessment
+NEW
+Misura. Confronta. Decidi.
+www.datamanager.it
+Ultimi articoli della sezione
+Quantum Computing: cos’è, come funziona e quali opportunità offre alle imprese
+Retelit, altri 50 milioni da UniCredit per i data center: il piano di espansione tra Milano e Roma
+Prestazioni degli HDD: i fattori chiave che influenzano la velocità di trasferimento dati secondo Toshiba
+LG crea il Robotics Business Center per accelerare la strategia sulla Physical AI
+Xerox presenta stampanti a colori e dispositivi multifunzione in formato A4 come primi prodotti del brand unificato
+Konica Minolta presenta tre nuove multifunzioni per l’ufficio moderno
+NetApp potenzia il supporto per i workload AI
+Colocation data center: in espansione il mercato italiano con Seeweb protagonista
+Vertiv amplia la gamma di soluzioni di alimentazione con un nuovo UPS desktop compatto per PC, console per videogiochi e dispositivi di rete
+DATA MANAGER ONLINE
+Glossario ICT
+Le parole della tecnologia, spiegate per chi lavora nell’IT.
+Cerca una definizione
+Cerca
+Esplora tutto il Glossario
+Resta aggiornato con la nostra Newsletter
+LA TESTATA
+La rivista Data Manager
+Direzione e Redazione
+Principi editoriali
+Pubblicità e sponsorizzazioni
+RISORSE ICT
+Guide ICT
+Glossario ICT
+Interactive Tools
+Newsletter
+INFORMAZIONI
+Contatti
+Dati societari
+Privacy e Cookie Policy
+CHI SIAMO
+Dal 1975, l'informazione ICT per le imprese. Notizie, approfondimenti, guide e strumenti per i professionisti IT.
+Contattaci:
+info@datamanager.it
+SEGUICI
+Facebook
+Linkedin
+X
+Youtube
+© F.lli Pini Editori S.r.l., via L.B. Alberti n. 10 Milano (MI), Partita IVA n. 11803500153   e Cod. Fisc. n. 00368320131, REA n. 824378. Nessun contenuto di questo sito è riproducibile.

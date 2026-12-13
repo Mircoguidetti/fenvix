@@ -1,0 +1,327 @@
+URL: https://www.dave.eu/en/company/about-us
+Scaricata: 2026-12-13 22:16 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+About us
+Login
+EN
+|
+IT
+|
+DE
+Products
+System on Modules - SOMs
+Single Board Computers - SBCs
+Fleet Management - ToloMEO
+Custom solutions
+Evaluation kits
+Services
+CRA assessment support
+Embedded design services
+Custom design board
+Embedded SW development
+Electronics Manufacturing
+Cyber security
+Fleet Management - IoT
+Machine learning
+Supply Chain Tracking
+Resources
+Case Histories
+Book your technical session
+wiki DAVE
+Direct Technical Support
+Quality
+Return Material Authorization
+FAQ - product and services
+How To - Video Tutorial
+News
+Newsletter
+Video
+Applications
+OEM industry
+Industrial automation
+Home automation
+Railways
+Healthcare
+Automotive
+Space and defense
+Company
+What we do
+About us - Contacts
+Cyber Security reporting
+Work with us
+Founded projects
+Academy
+Media kit
+Shop
+Evaluation kit
+Get a quote
+Branded Gadgets
+0
+Cart
+Close
+No products in the shopping cart.
+Total of products (Without tax)
+€
+0
+Taxes
+€
+0
+Total (Tax included)
+€
+0
+Continue shopping
+Procede to checkout
+Company
+What we do
+About us
+Work with us
+Founded projects
+DAVE's academy
+Media Kit
+About us
+Introduction
+Corporate info
+Contacts
+Videos
+Download
+Technical Partners
+Related Information
+Sectors
+Services
+Pages
+Information request
+Home
+>          Company
+>          About us
+About us
+DAVE Embedded Systems
+is an Italian company founded in 1998 in Porcia, in the province of Pordenone, specialized in the
+design and production of embedded systems
+.
+We are a consolidated and constantly growing reality, whose goal is to provide solutions tailored to specific customer needs: starting from a System on Module (SOM) or a Single Board Computer (SBC) based on the latest technologies – such as Multi-Core ARM Cortex, PowerPC and X86 from our technology partners
+NXP
+,
+Xilinx
+,
+ST Microelectronics
+and
+Texas Instruments
+–
+we design and build embedded systems
+for different types of applications with hardware and software design skills that allow us to offer a vast portfolio of services.
+The main sectors of use of our embedded systems are
+industrial automation
+,
+healthcare
+,
+home automation
+,
+transport
+,
+automotive
+,
+defence and space
+.
+For the latter area, in 2023 we were included in the
+catalogue of the Italian national space industry
+(
+www.italianspaceindustry.it
+) which brings together all the companies involved in the supply chain for projects dedicated to space.
+Another important sector is that of software development, which we have grown over the years up to the creation of
+ToloMEO
+, our package of software services that can be integrated on every embedded system: a suite of functions thanks to the modules available for
+IoT
+,
+Machine Learning
+,
+Industrial Blockchain
+,
+Cyber Security
+and, last but not least,
+Embedded Device Manager
+.
+The entire development and production project of DAVE Embedded Systems takes place in-house and in compliance with market standards. Our R&D department is joined by a highly specialized
+Manufacturing
+sector, which is able to perform even complex processes such as the SnPb welding process for avionics and the sealing/coating of BGA components.
+DAVE Embedded Systems: where quality happens!
+Corporate info
+Managing Directors
+Dr. Eng. Stefano DAL POZ
+Dr. Eng. Roberto ZELBI
+Company Headquarters
+DAVE S.r.L.
+Via Talponedo, 29/A
+I-33080, Porcia (PN) ITALY
+Business information
+Commercial Register: Pordenone (PN)
+Commercial Register Registration Number: 01365430931
+EORI (Economic Operator Registration and Identification): IT01365430931
+REA: PN-71361
+Registered share capital: 10400,00 EUR
+SDI code (Italian Exchange Code for Electronic Invoices): A4707H7
+PEC:
+dave@cert.spin.it
+Links to external sites
+We do not take on any liability for the content of external web sites we link to. The content of external sites is completely in charge of the site's operator.
+Get a quote
+Contacts
+Headquarter
+Address: via Talponedo, 29/A
+City: Porcia
+Province: Pordenone
+ZIP code: I-33080,
+Country: ITALY
+Telephone: +39 0434 921215
+Warehouse
+Address: via Antonio Pacinotti, 1
+City: Porcia
+Province: Pordenone
+ZIP code: I-33080,
+Country: ITALY
+Telephone: +39 0434 921215
+Email contacts:
+Sales:
+sales@dave.eu
+Accounting:
+administration@dave.eu
+Purchase:
+purchase@dave.eu
+Technical support:
+helpdesk@dave.eu
+RMA request:
+on line submission form
+Certification and environmental regulation information:
+environmental@dave.eu
+Students/Stages/Internships:
+have a look to our Academy
+Job recruitment:
+have a look into dedicated area of website
+Get a quote
+Video
+Download
+Product and Services' portfolio
+DAVE Embedded Systems' Brochure [EN]
+Brochure di DAVE Embedded Systems [IT]
+DAVE Embedded Systems' Brochure [DE]
+Technical Partners
+Information request
+Welcome to the DAVE Embedded Systems' technical information form submission portal!
+Please fill in the fields below. The support team will take care of you in maximum 24h!
+First name *
+Last name *
+Company *
+Email *
+Product family *
+System On Modules
+Single Board Computers
+Embedded software development and maintenance
+Custom Electronic Boards
+Electronics Manufacturing
+Embedded Solutions' Roadmap
+Embedded Design Services
+IoT Services
+Machine Learning
+Cyber Security Services
+Industrial Blockchain
+Message *
+I agree to subscribe DAVE Embedded Systems' monthly newsletter.
+I read and accept -
+Privacy Policy and Cookie Policy
+*
+Send
+Get a quote
+Wiki Dave
+Newsletter subscription
+Welcome to DAVE Embedded Systems' Newsletter form. We typically release a newsletter update per month about our new solutions and services. If you would like to stay in touch with us don’t hesitate to sign in!
+First name
+Last name
+Company name
+Email
+I read and accept -
+Privacy Policy and Cookie Policy
+*
+Products
+System on Modules - SOMs
+Single Board Computers - SBCs
+Fleet Management - ToloMEO
+Custom Solutions
+Evaluation kits
+Services
+Embedded design services
+Custom Electronic Boards
+Embedded software development
+Electronics Manufacturing
+Cyber security
+Fleet Management - IoT
+Machine Learning
+Supply Chain Tracking
+Resources
+Book a technical session
+wiki DAVE
+Direct Technical Support
+Quality
+Return material authorization
+FAQ - product and services
+How To - Video Tutorial
+News
+Newsletters
+Videos
+Company
+About us - Contacts
+Cyber Security reporting
+Work with us
+Founded projects
+Academy
+Media kit
+Shop
+Evaluation kits
+Get a quote
+Branded Gadgets
+© 2021-2026 Dave S.r.l. - Via Talponedo, 29/A 33080 Porcia (PN) - VAT n. 01365430931
+Privacy Policy and Cookie Policy
+|
+Sito Web realizzato da W3design
+Register to download the file.
+Welcome to the DAVE Embedded Systems' Documentation system. Please fill in with required information and you will get your document! Thank you!.
+Email *
+Telephone
+I agree to subscribe DAVE Embedded Systems' monthly newsletter.
+I read and accept -
+Privacy Policy and Cookie Policy
+*
+Send
+Cookie consent
+We use cookies to personalize content, to get traffic statistics and to improve your experience on our website.
+Please read our
+Cookie Policy
+for a more detailed description and click on the "Manage preferences" button to customize how the site uses cookies for you. By clicking on "Accept all cookies" you give your consent for the use of each type of cookie.
+Necessary cookies
++
+These cookies are necessary for the website to function and cannot be switched off in our systems.
+You can set your browser to block or alert you about these cookies, but some parts of the site will not then work. These cookies do not store any personally identifiable information.
+XSRF-TOKEN
+Accept
+laravel_session
+Accept
+laravel_shopping_cart
+Accept
+laravel_cookie_consent
+Accept
+laravel_cookie_consent_*
+Accept
+Statistics cookies
+(
+0
+/
+1
+)
++
+These cookies allow us to count visits and traffic sources so we can measure and improve the performance of our site. They help us to know which pages are the most and least popular and see how visitors move around the site.
+All information these cookies collect is aggregated and therefore anonymous. If you do not allow these cookies we will not know when you have visited our site, and will not be able to monitor its performance.
+Select all
+Deselect all
+Google Analytics
+Do not accept
+Accept all
+Manage preferences

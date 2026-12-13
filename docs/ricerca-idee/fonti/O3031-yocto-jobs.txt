@@ -1,0 +1,218 @@
+URL: https://www.yoctoproject.org/community/jobs/
+Scaricata: 2026-12-13 22:15 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Jobs - The Yocto Project
+Skip to main content
+Search
+Close Search
+search
+Menu
+About
+Project Overview
+Members
+Participating Organizations
+Leadership
+Contact Us
+Docs
+Docs & Manuals
+Wiki
+Source Repositories
+Issue Tracking
+Automated Testing
+Development
+Technical Overview
+Releases
+Security
+YP Compatible Layers
+Community
+Contribute
+Get Involved
+Host a Meetup
+Learn
+Ambassadors
+Consultants
+Jobs
+Layer Up Shop
+Code of Conduct
+News & Events
+Blog
+News
+Events
+Join
+search
+Jobs
+Welcome to the official Yocto Project Job Board.
+The Yocto Project job board is the perfect place to find the top Yocto and embedded talent. It’s free to post and apply for a job. We wish you the best of luck in your search!
+Latest Jobs
+Senior Embedded Linux Engineer – Networking
+Privoro
+United States
+November 9
+Embedded Linux Engineer – BSP & Yocto 80-100% (m/w/d)
+Grossenbacher Systeme AG
+Switzerland
+October 30
+Systems Engineer- Linux/ Yocto
+hewlett packard enterprise
+United States
+October 22
+Senior Embedded Linux / Camera BSP Engineer
+Jabil
+United States
+October 6
+Junior Embedded Linux / Yocto Engineer
+Lyntris
+United States
+August 26
+Platform Security Engineering – OpenBMC
+Anthropic
+United States
+June 19
+Senior Embedded Software Engineer
+PHIOS AG
+Liechtenstein
+June 9
+Senior Yocto OS Embedded Developer
+Adappt.ai
+United Kingdom
+April 28
+Technical Lead Software Engineer
+Garmin
+United States
+April 13
+Ingénieur(e) expérimenté(e) Linux embarqué (Yocto)
+Elistair
+France
+February 10
+Sr. Embedded Engineer
+Syntech
+United States
+February 2
+SENIOR EMBEDDED ENGINEER
+SYNTECH
+United States
+January 14
+Yocto Dunfell expert
+Network Engineering Europe
+Spain
+November 30
+Yocto Linux Mid-Level/Senior Software Engineer (Virtual)
+The Boeing Company
+United States
+November 20
+Yocto/Linux Platform Engineer
+Airtame
+Denmark
+November 16
+VIE – Embedded Linux Engineer
+WITEKIO
+United States
+October 22
+Engineer Sr 1 – Embedded Product Security
+Arthrex
+United States
+October 10
+Staff Software Engineer – Embedded Linux
+Zipline
+United States
+September 22
+Software Engineer (C++/Linux) 80-100%
+Grossenbacher Systeme AG, Switzerland
+Switzerland
+August 11
+Ingénieur Logiciel Embarqué Bas Niveau H/F
+Smile
+France
+June 3
+Ingénieur Études et Développement Linux Embarqué H/F
+Smile
+France
+June 3
+Linux System Engineer
+Luxonis
+Czechia
+May 17
+Advertise Your Yocto Project Job
+Your Company Name
+Global
+October 23
+Post a Job
+Shape the future of customizable embedded Linux.
+Become a Member
+About
+Project Overview
+Members
+Participating Organizations
+Leadership
+Contact Us
+Export Compliance
+Logos and Guidelines
+Docs
+Docs & Manuals
+Wiki
+Source Repositories
+Issue Tracking
+Automated Testing
+Development
+Technical Overview
+Releases
+YP Compatible Layers
+Community
+Contribute
+Get Involved
+Learn
+Ambassadors
+Consultants
+Job Board
+Layer Up Shop
+Code of Conduct
+News & Events
+Blog
+News
+Events
+x-twitter
+facebook
+linkedin
+youtube
+Copyright © 2024 The Linux Foundation®. All rights reserved. The Linux Foundation has registered trademarks and uses trademarks. For a list of trademarks of The Linux Foundation, please see our
+Trademark Usage
+page. Linux is a registered trademark of Linus Torvalds.
+Privacy Policy
+and
+Terms of Use
+.
+© 2026 The Yocto Project.
+Close Menu
+About
+Project Overview
+Members
+Participating Organizations
+Leadership
+Contact Us
+Docs
+Docs & Manuals
+Wiki
+Source Repositories
+Issue Tracking
+Automated Testing
+Development
+Technical Overview
+Releases
+Security
+YP Compatible Layers
+Community
+Contribute
+Get Involved
+Host a Meetup
+Learn
+Ambassadors
+Consultants
+Jobs
+Layer Up Shop
+Code of Conduct
+News & Events
+Blog
+News
+Events
+Join

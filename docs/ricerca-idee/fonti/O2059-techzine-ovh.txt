@@ -1,0 +1,6 @@
+URL: https://www.techzine.eu/news/infrastructure/136610/ovh-expects-cloud-prices-to-rise-in-2026/
+Scaricata: 2026-12-13 22:01 UTC
+HTTP: 403 text/html 
+---
+Error 403 Forbidden
+403 Forbidden

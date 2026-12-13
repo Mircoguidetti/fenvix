@@ -1,0 +1,167 @@
+URL: https://forum.proxmox.com/threads/repeated-vm-crashes-under-memory-pressure-swap-thrashing-causing-scsi-timeouts.176798
+Scaricata: 2026-12-13 22:00 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Repeated VM crashes under memory pressure - swap thrashing causing SCSI timeouts | Proxmox Support Forum
+Home
+Forums
+New posts
+What's new
+Featured content
+New posts
+Latest activity
+Members
+Current visitors
+New profile posts
+Log in
+Register
+What's new
+New posts
+Menu
+Install the app
+Install
+Repeated VM crashes under memory pressure - swap thrashing causing SCSI timeouts
+Thread starter
+Cosmic7457
+Start date
+Nov 25, 2025
+Home
+Forums
+Proxmox Virtual Environment
+Proxmox VE: Installation and configuration
+You are using an out of date browser. It  may not display this or other websites correctly.
+You should upgrade or use an
+alternative browser
+.
+C
+Cosmic7457
+New Member
+Nov 25, 2025
+1
+0
+1
+Nov 25, 2025
+#1
+Problem Description
+​
+I'm experiencing systematic VM crashes on multiple Proxmox hosts when VMs face memory pressure. The crashes occur across different hosts and workloads and seem to follow the same pattern.
+Environment
+​
+Proxmox VE version :
+8.4.14 and 9.1.1
+Affected VMs :
+Multiple VMs across different hosts (GitLab CI and MariaDB running Debian 12 & 13)
+Storage backend :
+NVME Raid2 (2tb and 512gb)
+Disk controller :
+SCSI (VirtIO SCSI)
+Host specifications :
+Intel Xeon-E 2388G, 64gb
+​
+Symptoms
+​
+Crash pattern :
+VM experiences high memory usage
+System starts heavy swapping
+I/O operations slow down dramatically
+SCSI timeouts appear in logs (not always)
+System becomes unresponsive and crashes, a VM restart is needed
+Kernel logs show (not including the whole logs here) :
+Code:
+sd 1:0:0:0: [sda] tag#XXX ABORT operation started
+sd 1:0:0:0: ABORT operation timed-out
+sd 1:0:0:0: BUS RESET operation started
+sym0: SCSI BUS reset detected
+task:kswapd0 blocked for more than 120 seconds
+task:khugepaged blocked for more than 120 seconds
+Timeline :
+MariaDB VM : crashes every ~12 hours during heavy operations
+GitLab CI VM : crashes during concurrent job execution (a few times a week)
+Other VMs on same hosts: no issues so far
+​
+Current Workaround
+​
+On the GitLab CI VM I solved the issue by allocating more RAM.
+My MariaDB VM already had a lot of free RAM. Setting vm.swappiness=10 on it has
+completely resolved the issue
+, but this feels like treating symptoms rather than the root cause.
+Questions
+​
+Is this a known interaction between swap pressure and VirtIO SCSI?
+Why would swap activity cause SCSI controller timeouts?
+Is there a timeout configuration that could be adjusted?
+Storage backend configuration:
+Are there specific storage settings that could prevent this?
+Should I consider different disk controller types (SATA/IDE) for swap-heavy workloads?
+Host-level optimizations:
+Any Proxmox-specific tuning to handle VM swap better?
+Should host swappiness also be reduced?
+Long-term solution:
+Is low swappiness the recommended approach, or are there better alternatives?
+Should I simply increase VM RAM to avoid swap entirely?
+Additional Context
+​
+The issue is reproducible across different Proxmox hosts
+Only affects VMs under memory pressure, not regular operation
+~15 production VMs - I would like to deploy preventive measures fleet-wide
+What I've tried
+​
+Reducing swappiness (works but feels incomplete)
+Monitoring to identify memory-hungry processes
+Considering RAM increases for affected VMs
+You must log in or register to reply here.
+Share:
+Bluesky
+LinkedIn
+Reddit
+Email
+Share
+Link
+Home
+Forums
+Proxmox Virtual Environment
+Proxmox VE: Installation and configuration
+About
+The Proxmox community has been around for many years and offers help and support for
+Proxmox VE, Proxmox Backup Server, Proxmox Datacenter Manager, and Proxmox Mail Gateway.
+We think our community is one of the best thanks to people like you!
+Quick Navigation
+Home
+Get Subscription
+Wiki
+Downloads
+Proxmox Customer Portal
+About
+Get your subscription!
+The Proxmox team works very hard to make sure you are running the best software and getting stable updates and security enhancements, as well as quick enterprise support. Tens of thousands of happy customers have a Proxmox subscription. Get yours easily in our online shop.
+Buy now!
+Cookies
+Proxmox Support Forum - Light Mode
+Contact us
+Terms and rules
+Privacy policy
+Help
+Home
+RSS
+Community platform by XenForo
+®
+© 2010-2026 XenForo Ltd.
+Top
+Bottom
+Back
+We value your privacy
+We use essential
+cookies
+to make this site work, and optional cookies to enhance your experience.
+See further information and configure your preferences
+Accept all cookies
+Reject optional cookies
+Essential cookies
+These cookies are required to enable core functionality such as security, network management, and accessibility. You may not reject these.
+Optional cookies
+We deliver enhanced functionality for your browsing experience by setting these cookies. If you reject them, enhanced functionality will be unavailable.
+Third-party cookies
+Cookies set by third parties may be required to power functionality in conjunction with our captcha service provider for security and anti-spam purposes.
+Detailed cookie usage
+Privacy policy
+Save cookie preferences

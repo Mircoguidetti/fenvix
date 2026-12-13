@@ -1,0 +1,486 @@
+URL: https://forum.netcup.de/thread/21892-rampocalypse-we-need-to-talk-about-pricing/
+Scaricata: 2026-12-13 22:01 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+RAMpocalypse: We need to talk about pricing - netcup Updates - netcup Kundenforum
+netcup.com
+netcup Status
+Kunden-Panels
+CustomerControlPanel (CCP)
+ServerControlPanel (SCP)
+Dashboard Forum
+Anmelden oder registrieren
+Suche
+Dieses Thema
+Alles
+Dieses Thema
+Dieses Forum
+Artikel
+Forum
+Seiten
+Erweiterte Suche
+netcup Kundenforum
+Informationen
+netcup Community
+netcup Updates
+RAMpocalypse: We need to talk about pricing
+[netcup] Alexander W.
+18. März 2026 um 18:19
+Erledigt
+Antworten
+[netcup] Alexander W.
+Geschäftsführung
+Reaktionen
+1.383
+Beiträge
+246
+18. März 2026 um 18:19
+#1
+(english version below)
+Liebe netcup Community,
+vor drei Wochen habe ich euch hier im Forum über die
+RAMpocalypse
+informiert. Damals war unsere Hoffnung, die Krise ohne Preiserhöhung durchzustehen.
+Hier ist das Update, und ich mache es kurz: Wir müssen unsere Preise für einen Teil unserer Produkte erhöhen.
+Ich weiß, dass das kein Grund zur Freude ist. Deshalb will ich euch so transparent wie möglich erklären, wie es dazu kam und was das konkret für euch bedeutet.
+Was ist passiert?
+Der Hintergrund ist euch bekannt: Der Speichermarkt wird von großen AI-Konzernen leergekauft, die Hersteller priorisieren die margenstärksten Abnehmer, und alle anderen stehen hinten an. Die Erhöhungen gehen vor allem von den drei großen Speicherherstellern aus.
+Wir haben im Oktober letzten Jahres unsere Server-Bestellungen für das gesamte Jahr 2026 abgesichert und uns damit den Preis vertraglich fixiert. Bis vor wenigen Wochen waren wir fest davon überzeugt, dass wir diese Krise damit abfedern können.
+Dann kam der Bruch: Im Verlauf des Februars wurde uns seitens unserer Lieferanten offenbart, dass die zugesagten Lieferungen nicht stattfinden werden, sofern wir nicht einen
+dreistelligen Prozentbetrag
+mehr bezahlen. Andernfalls würden unsere Server an Kunden vergeben, die bereit sind, diesen Betrag zu bezahlen. Unsere rechtlich bindenden Verträge wurden klar verletzt.
+Nach langen Verhandlungen hat sich ein Lieferant bereiterklärt, seinen Aufschlag zu reduzieren und uns ausreichend Server für zumindest dieses Jahr zu liefern.
+Wir standen vor der Wahl: Entweder die kommenden ein bis zwei Jahre euch gar keine neuen Server mehr anbieten zu können, oder die Preise anzupassen und weiterhin lieferfähig zu bleiben. Wir haben uns für Zweiteres entschieden. Es blieb uns keine andere Möglichkeit, denn unsere Margen sind nicht so hoch, als dass wir die Preiserhöhung komplett schlucken könnten.
+Was bedeutet das konkret?
+Bestandsverträge:
++18,51%
+Neuverträge:
++24,33%
+Local Block Storage und Server Storage (für Bestands- und Neuverträge):
++21,52%
+BEISPIEL: In Euro bedeutet das für Bestandskunden bei den gängigsten Produkten (netto, 12-Monats-Preis):
+Produkt
+Preis bisher
+Preis neu
+Differenz/Monat
+VPS 500 G12
+4,09 €
+4,85 €
++0,76 €
+VPS 1000 G12
+7,10 €
+8,41 €
++1,31 €
+RS 1000 G12
+8,74 €
+10,36 €
++1,62 €
+Achtung: Es sind nicht nur diese Produkte betroffen. Die Preiserhöhung im Detail findet ihr dann morgen auf der Website
+Warum auch Bestandskunden?
+Ich weiß, dass das der Punkt ist, der am meisten wehtut. Euer Server steht da, er läuft. Warum zahlt ihr mehr?
+Die Antwort: Eure Server stehen nicht isoliert im Rack. Wir lassen laufend neue Hardware in unsere Produkte einfließen, für Ersatzteile, für Kapazität, für Qualitätssicherung. Wenn ein RAM-Modul oder eine SSD in einem Server ausfällt, ersetzen wir das selbstverständlich. Aber diese Ersatzteile kosten uns heute ein Vielfaches von dem, was sie bei der Inbetriebnahme eures Servers gekostet haben. Es ist eine Mischkalkulation: Wir kaufen laufend neue Hardware nach, damit wir immer ausreichend Kapazität für euch haben und die Qualität nicht sinkt.
+Wir hätten die Mehrkosten auch ausschließlich auf Neukunden umlegen können. Dann wäre ein identisches Produkt für Neubestellungen aber 40-50% teurer als für Bestandsverträge gewesen. Das wäre auf Dauer nicht tragbar und auch nicht fair. Deshalb haben wir uns für eine moderate Verteilung entschieden: Bestandsverträge steigen deutlich weniger als Neubestellungen.
+Wer die europäische Hosting-Landschaft derzeit beobachtet, sieht, dass wir damit deutlich unter dem liegen, was andere Anbieter gerade durchsetzen.
+Betroffene Produkte
+Diese aktuelle Anpassung betrifft ausschließlich Produkte, die direkt von der Hardware- und Speicherkrise betroffen sind.
+VPS
+Root Server
+Zusatzspeicher
+Webhosting (läuft ebenfalls auf Server-Infrastruktur mit RAM und SSDs)
+Die Preise der Netzwerk-Produkte und Lizenzen bleiben stabil. Die Domain-Preise bleiben unverändert bestehen und werden weiterhin ausschließlich gemäß den üblichen laufenden Anpassungen der Registries angepasst.
+Wie läuft das ab?
+Ihr bekommt in den kommenden Tagen eine Mail je Server, bei der ihr selbst entscheiden könnt, ob ihr den Server kündigen möchtet. Das ist natürlich euer gutes Recht. Solltet ihr euch entscheiden, den Server zu behalten, wird der angepasste Preis frühestens ab dem
+01.05.2026
+wirksam – beziehungsweise mit dem ersten Abrechnungszeitraum, der auf dieses Datum folgt.
+Wie immer erfahrt ihr es hier im Forum zuerst - morgen werden wir die Erhöhung offiziell ankündigen, die Preise auf der Webseite für Neubestellungen anpassen und anschließend mit dem Versand der E-Mails für Bestandskunden beginnen.
+Wie sieht die Zukunft aus?
+Die Situation am Speichermarkt ist nach wie vor angespannt. Wir beobachten den Markt eng und werden euch, wie ihr es von uns kennt, frühzeitig und transparent informieren, falls es weitere Entwicklungen gibt.
+Zum Schluss
+In unserer Überlegung war auch kurz, ob wir einfach die Überbuchungsfaktoren hochdrehen, den Preis gleich belassen, weiter Aktionen fahren und diese Chance nutzen. Das ist nicht unsere Strategie, und wir sind fest davon überzeugt, dass ihr das nicht wollt.
+Wir sind ein Unternehmen, das für ein sehr gutes Preis-/Leistungsverhältnis steht und das soll auch so bleiben. Diese Erhöhung stellt sicher, dass ihr weiterhin leistungsfähige Produkte zu einem fairen Preis bekommt. Keine verwässerte Qualität zu einem optisch gleichen Preis.
+Gerne stehe ich hier für eure Fragen, Anregungen und auch Kritik zur Verfügung.
+Liebe Grüße,
+Alex
+---
+Dear netcup Community,
+three weeks ago, I gave you an update on the
+RAMpocalypse
+here on this forum. At the time, our hope was to get through this crisis without a price increase.
+Here's the update, and I'll keep it short: We need to increase prices for a portion of our products.
+I know this isn't great news. That's why I want to explain as transparently as possible how this happened and what it means for you in concrete terms.
+What happened?
+The background is familiar to you: The memory market is being bought out by large AI corporations, manufacturers are prioritizing the highest-margin buyers, and everyone else is left waiting. The price increases are primarily driven by the three major memory manufacturers.
+Back in October last year, we secured our server orders for all of 2026 and contractually locked in our pricing. Until a few weeks ago, we were firmly convinced that this would be enough to weather the crisis.
+Then it fell apart: Over the course of February, our suppliers informed us that the agreed deliveries would not take place unless we pay a triple-digit percentage surcharge. Otherwise, our servers would be allocated to customers willing to pay that price. Our legally binding contracts were clearly violated.
+After lengthy negotiations, one supplier agreed to reduce their surcharge a bit and deliver enough servers for at least this year.
+We were left with two choices: Either be unable to offer you any new servers for the next one to two years, or adjust prices and remain able to deliver. We chose the latter. We had no other option, as our margins are not large enough to absorb the increase entirely.
+What does this mean in concrete terms?
+Existing contracts:
++18.51%
+New contracts:
++24.33%
+Local Block Storage and Server Storage (existing and new contracts):
++21.52%
+EXAMPLE: In Euro terms, here's what this means for existing customers on the most common products (net, 12-month pricing):
+Product
+Previous price
+New price
+Difference/month
+VPS 500 G12
+4,09 €
+4,85 €
++0,76 €
+VPS 1000 G12
+7,10 €
+8,41 €
++1,31 €
+RS 1000 G12
+8,74 €
+10,36 €
++1,62 €
+Please note: These are not the only affected products. The full pricing details will be available on the website tomorrow.
+Why existing customers too?
+I know this is the part that hurts the most. Your server is there, it's running. Why pay more?
+The answer: Your servers don't exist in isolation in the rack. We continuously integrate new hardware into our products, for spare parts, for capacity, for quality assurance. When a RAM module or SSD in our server fails, we replace it of course. But these replacement parts now cost us many times what they did when your server was first set up. It's a blended calculation: We continuously purchase new hardware to ensure we always have sufficient capacity for you and that quality doesn't decline.
+We could have passed the entire cost increase on to new customers alone. But that would have made an identical product 40-50% more expensive for new orders than for existing contracts. That wouldn't be sustainable in the long run, and it wouldn't be fair either. That's why we opted for a moderate distribution: existing contracts increase significantly less than new orders.
+If you look at the European hosting landscape right now, you'll see that we are well below what other providers are currently implementing.
+Affected products
+This adjustment applies exclusively to products directly impacted by the hardware and memory crisis.
+VPS
+Root Servers
+Additional storage
+Web hosting (also runs on server infrastructure with RAM and SSDs)
+Prices for network products and licenses remain stable. Domain prices continue to follow the usual adjustments by the respective registries.
+What's the process?
+You will receive an email for each server in the coming days, where you can decide whether you'd like to cancel. That is of course your right. If you choose to keep your server, the adjusted price will take effect no earlier than 01.05.2026, or with the first billing period following that date.
+As always, you're hearing it here in the forum first. Tomorrow we will officially announce the increase, update prices on the website for new orders, and then begin sending out emails to existing customers.
+What does the future look like?
+The memory market remains tight. We are monitoring the situation closely and will, as you've come to expect from us, inform you early and transparently if there are further developments.
+One final word
+We also briefly considered simply increasing our overbooking ratios, keeping prices the same, continuing to run promotions, and using this as an opportunity. That's not our strategy, and we are firmly convinced that's not what you want either.
+We are a company that has always stood for excellent price-to-performance, and that's not going to change. This increase ensures that you continue to get high-performance products at a fair price. Not watered-down quality at an optically unchanged price.
+I'm happy to answer your questions, hear your suggestions, and also your criticism right here.
+Best regards,
+Alex
+Mastodon
+|
+Facebook
+|
+Instagram
+|
+LinkedIn
+|
+X
+2 Mal editiert, zuletzt von
+[netcup] Alexander W.
+(
+18. März 2026 um 18:58
+)
+Zitieren
+MyMattes
+Profi
+Reaktionen
+515
+Beiträge
+451
+18. März 2026 um 18:28
+#2
+Solche Nachrichten hört natürlich niemand gerne, um so mehr ein "Danke" für die Transparenz und auch die vorgezogene Information hier im Forum.
+Zitieren
+terence
+Profi
+Reaktionen
+496
+Beiträge
+843
+18. März 2026 um 18:30
+#3
+Danke für das Update!
+Bedeutet das, daß es vorerst keine Aktionen mehr für Server und Webhosting geben wird?
+Und wird netcup die Preise wieder senken, wenn sich die Lage wieder entspannt hat?
+Zitieren
+SiebenG
+Profi
+Reaktionen
+223
+Beiträge
+275
+18. März 2026 um 18:33
+#4
+Ohje, bei +18,51% netto Aufschlag kommt ja auch noch die MwSt drauf, wo landen wir dann brutto?
+Ich finde das persönlich schon einen heftigen Aufschlag für Bestandskunden, mir wäre es da deutlich lieber den Preis so zu lassen und den RAM um 18,51% zu reduzieren. Also 6.5 GB RAM beim RS1000 anstatt 8GB.
+Einmal editiert, zuletzt von
+SiebenG
+(
+18. März 2026 um 18:34
+) aus folgendem Grund: 🤪
+Zitieren
+[netcup] Alexander W.
+Geschäftsführung
+Reaktionen
+1.383
+Beiträge
+246
+18. März 2026 um 18:40
+#5
+Zitat von SiebenG
+Ohje, bei +18,51% netto Aufschlag kommt ja auch noch die MwSt drauf, wo landen wir dann brutto?
+18,51% pauschal, egal ob brutto oder netto.
+Zitat von terence
+Bedeutet das, daß es vorerst keine Aktionen mehr für Server und Webhosting geben wird?
+Aktionen für Server und Webhosting kann ich zum jetzigen Zeitpunkt nicht in Aussicht stellen, aber ausschließen will ich es auch nicht. Das hängt davon ab, wie sich die Situation am Markt entwickelt und welche Kapazitäten wir haben. Wenn sich da Spielraum ergibt, werden wir ihn nutzen.
+Zitat
+Und wird netcup die Preise wieder senken, wenn sich die Lage wieder entspannt hat?
+Wir versuchen immer die bestmöglichen Preise zu machen. Nachdem wir nun eingekauft haben und die Preise in die ganze Kalkulation eingeflossen sind, würde sich nur was ergeben, wenn sich der Markt stark beruhigen würde.
+Mastodon
+|
+Facebook
+|
+Instagram
+|
+LinkedIn
+|
+X
+Zitieren
+Storecare
+Fortgeschrittener
+Reaktionen
+98
+Beiträge
+153
+18. März 2026 um 18:42
+#6
+Das war leider abzusehen und andere Anbieter sind bereits vorweg gegangen.
+Das gute Lösung für alle Seiten zu finden ist da eigentlich nicht möglich, deswegen kann ich persönlich Netcup nicht böse sein.
+Es ist halt sehr schade, das die KI-Blase Firmen im IT-Bereich jetzt in diese unangenehme Situation bring. Insbesondere wenn jetzt das Recht des stärkeren herrscht und Verträge bewusst und willentlich nicht eingehalten werden. Prozessrisiken in kauf genommen werden, weil der Gewinn durch Vertragsbruch höher als eventuelle Folgen sind.
+Wenn KI ein positiven Nutzen hat, dann der, des verdeutlicht das man sich auf nichts in dieser Welt verlassen kann und das Menschen und Firmen dem Ki-Boom wie einer Religion hinterherlaufen. Und in 1-2 Jahren ist der Spuk vorbei und viele Menschen ohne Job und Firmen pleite. Und alle werden sagen, ich wusste doch immer, das KI nichts bringt.
+Leider ist die Knappheit der Hardware künstlich erzeugt. Die Hersteller können die Produktion hochfahren und den bedarf ohne Probleme decken. Nur leider wollen die Hersteller die Risiken der notwendigen hohen Investitionen nicht eingehen.
+Denn wenn die KI-Blase platzt, wären alle Investitionen dahin und ein Mrd. Verlust stände ins Haus. Nach Corona und und den Prognosen zu den KI-Firmen würde das vermutlich auch kein normal denkender Mensch machen.
+Deswegen lautet das Motto der Hersteller, Preise mitnehmen und Risiko bei Null halten.
+Drücke aber Netcup die Daumen, das sie diese schwere Zeit gut durchstehen.
+Zitieren
+NaN
+Meister
+Reaktionen
+1.764
+Beiträge
+1.698
+18. März 2026 um 18:44
+#7
+Wehe es antwortet einer mit KI-Bildchen.
+Zitieren
+[netcup] Alexander W.
+Geschäftsführung
+Reaktionen
+1.383
+Beiträge
+246
+18. März 2026 um 18:48
+#8
+Zitat von Storecare
+Leider ist die Knappheit der Hardware künstlich erzeugt. Die Hersteller können die Produktion hochfahren und den bedarf ohne Probleme decken. Nur leider wollen die Hersteller die Risiken der notwendigen hohen Investitionen nicht eingehen.
+Das haben wir sehr intensiv geprüft. Es stimmt, dass sie ganz leicht DDR5 herstellen könnten. Sie werden es nur nicht tun, weil die KI nahen Speicher viel mehr Marge bringen und sie bereits Lieferverpflichtungen haben. Sprich bis sich da was tut am Markt, dauert es leider echt lange.
+Hätten wir da was gesehen, wären wir eher ein paar Wochen auf "ausverkauft" gegangen, aber es ist kein Lichtblick derzeit. Egal welche Analysten oder Insider man frägt. Deswegen haben wir auch recht lange gebraucht um euch ein Update zu geben.
+Mastodon
+|
+Facebook
+|
+Instagram
+|
+LinkedIn
+|
+X
+Zitieren
+notfound404
+Profi
+Reaktionen
+463
+Beiträge
+627
+18. März 2026 um 18:49
+#9
+Zitat von [netcup] Alexander W.
+Bestandsverträge:
++18,51%
+Neuverträge:
++24,33%
+Hätte mir da noch einen größeren Unterschied gewünscht.
+Zitat von [netcup] Alexander W.
+Im Verlauf des Februars wurde uns seitens unserer Lieferanten offenbart, dass die zugesagten Lieferungen nicht stattfinden werden, sofern wir nicht einen
+dreistelligen Prozentbetrag
+mehr bezahlen. Andernfalls würden unsere Server an Kunden vergeben, die bereit sind, diesen Betrag zu bezahlen. Unsere rechtlich bindenden Verträge wurden klar verletzt.
+Hoffe sehr das hat Konsequenzen für den Lieferanten. Macht mich auch richtig sauer dass das irgendwie jetzt generell "normal" sein soll dass einfach nicht geliefert und/oder vertraglich vereinbarte Preise nicht eingehalten werden. Ist ja nicht so als könnten die Hersteller nicht liefern (Naturkatastrophe etc.), sondern sie verkaufen einfach nur an andere teurer. Was wäre ich froh wenn diese ganze K"I"-Seuche irgendwann so richtig crasht...
+Zitat von terence
+Bedeutet das, daß es vorerst keine Aktionen mehr für Server und Webhosting geben wird?
+Hätte ich ehrlich gesagt wenig Verständnis dafür wenn es welche geben sollte. Würde für mich nicht zusammenpassen bei Bestandskunden deutlich zu erhöhen, dann aber starke Rabatte anzubieten.
+SUCHE Mini-Web-/Mailhosting: https://forum.netcup.de/thread/21928
+Zitieren
+AccountSuspended
+Profi
+Reaktionen
+449
+Beiträge
+649
+18. März 2026 um 18:50
+#10
+Nur die kleinen Server?
+Da lohnt sich ein RS 1000 G12 Ultra ja nicht mehr. Mal schauen, wie viele demnächst gekündigt oder vllt. sogar im Forum abgegeben und nach einem RS 2000 G11 aus Angeboten für ~15€ gesucht werden
+sudo unsuspend account
+Zitieren
+florz
+Anfänger
+Reaktionen
+3
+Beiträge
+8
+18. März 2026 um 18:53
+#11
+Zitat von AccountSuspended
+Nur die kleinen Server?
+So wie ich das verstanden habe ALLE Serverprodukte
+Zitieren
+[netcup] Alexander W.
+Geschäftsführung
+Reaktionen
+1.383
+Beiträge
+246
+18. März 2026 um 18:53
+#12
+Zitat von AccountSuspended
+Nur die kleinen Server?
+Da lohnt sich ein RS 1000 G12 Ultra ja nicht mehr. Mal schauen, wie viele demnächst gekündigt oder vllt. sogar im Forum abgegeben und nach einem RS 2000 G11 aus Angeboten für ~15€ gesucht werden
+Nein, alle - das war nur eine Beispielrechnung. Habe das im Posting klargestellt, sorry für das Missverständnis.
+Mastodon
+|
+Facebook
+|
+Instagram
+|
+LinkedIn
+|
+X
+Zitieren
+[netcup] Alexander W.
+Geschäftsführung
+Reaktionen
+1.383
+Beiträge
+246
+18. März 2026 um 18:56
+#13
+Zitat von notfound404
+Hoffe sehr das hat Konsequenzen für den Lieferanten. Macht mich auch richtig sauer dass das irgendwie jetzt generell "normal" sein soll dass einfach nicht geliefert und/oder vertraglich vereinbarte Preise nicht eingehalten werden. Ist ja nicht so als könnten die Hersteller nicht liefern (Naturkatastrophe etc.), sondern sie verkaufen einfach nur an andere teurer. Was wäre ich froh wenn diese ganze K"I"-Seuche irgendwann so richtig crasht...
+Du sprichst uns allen aus der Seele. Zu den Konsequenzen darf ich leider nichts sagen.
+Mastodon
+|
+Facebook
+|
+Instagram
+|
+LinkedIn
+|
+X
+Zitieren
+NaN
+Meister
+Reaktionen
+1.764
+Beiträge
+1.698
+18. März 2026 um 19:00
+#14
+Bestandskunden die Preise zu erhöhen macht natürlich auch Kapazität frei, die man dann teurer wieder anbieten kann. Schon verständlich, dass man uns dann nicht zu sehr verschonen kann. Ist alles Teil der AI-Charmeoffensive: Last auf den Servern durch Crawler in die Höhe treiben und dann die Serverhardware verknappen. Wenn mir noch ein Politiker was von der Ansiedlung von KI-Rechenzentren erzählt, werde ich ... unhöflich.
+Zitieren
+notfound404
+Profi
+Reaktionen
+463
+Beiträge
+627
+18. März 2026 um 19:03
+#15
+Noch ganz nebenbei bemerkt: das Forum und insbesondere z.B. den Thread hier finde ich schon ein gewisses Alleinstellungsmerkmal von netcup, auch branchenübergreifend. Welches Unternehmen "stellt" sich heutzutage noch seinen Kunden im direkten Austausch? Gerade bei Themen wie Preiserhöhungen, die bestenfalls auf Verständnis, aber natürlich nicht auf Jubel treffen... Finde ich echt gut und würde ich mir von vielen anderen auch wünschen.
+SUCHE Mini-Web-/Mailhosting: https://forum.netcup.de/thread/21928
+Zitieren
+Bud
+Erleuchteter
+Reaktionen
+3.867
+Beiträge
+3.567
+18. März 2026 um 19:07
+#16
+Ich denke, wir alle haben das kommen sehen und nur gehofft, dass es noch ein wenig dauert
+Von daher: Danke für die transparenten Worte. In diesen sauren Apfel müssen wir wohl alle beißen, nicht nur wir, und nicht nur hier.
+[RS] 2000 G11 | 2x 1000 G12 Pro | 2x Vincent van Bot | Piccolo | Piccolo ARMore
+[VPS] 4000 G12 | 2x Pixel | nano G11s | Secret
+[WH] 8000 SE | 4000 SE | 2000 SE | Spezial
+Zitieren
+tab
+Online
+Erleuchteter
+Reaktionen
+5.044
+Beiträge
+6.985
+18. März 2026 um 19:09
+#17
+Puh, kommt nicht unerwartet, es war ja sowieso unvermeidlich und auch verständlich. Aber das muss ich jetzt doch erst mal sacken lassen und mir überlegen, wie ich konkret damit umgehe. Vermutlich erst einmal ungenutzte Produkte (und das damit ungenutzte RAM) weitergeben, falls die überhaupt noch jemand zum neuen Preis übernehmen will. Bin mal gespannt wie lange es noch dauern wird, bis der Rest der Branche nachzieht.
+Zitieren
+Dr._Pinguin
+Online
+Anfänger
+Reaktionen
+12
+Beiträge
+36
+18. März 2026 um 19:12
+#18
+Ich persönlich finde es wirklich toll hier Rücksicht auf Bestandskunden zu nehmen. Dazu wieder einmal diese hervorragende Transparenz - da könnt ihr wirklich stolz drauf sein. Auch finde ich dass der Preisanstieg gut zu verkraften ist, am Ende sitzen wir nunmal alle im gleichen Boot.
+Zitieren
+Storecare
+Fortgeschrittener
+Reaktionen
+98
+Beiträge
+153
+18. März 2026 um 19:14
+#19
+NaN
+Ich glaube nicht, das Netcup oder auch viele andere Anbieter damit Kapazitäten freimachen möchten. Den meisten Firmen wie Netcup ist es daran gelegen viele feste Kunden zu haben. Das Problem ist nun leider, das Netcup aber auch alle anderen regelmäßig Hardware zur Erweiterung und auch als Ersatz für die bestehende Infrastruktur beschaffen muss. Diese Kosten waren immer in den jeweiligen monatlichen Preisen der Produkte mit einkalkuliert.
+Wenn jetzt die Preise auf den Märkten extern steigen, kann Netcup und auch andere Anbieter nicht einfach sagen, wir kaufen nichts mehr und warten einfach ab. Die meisten Anbieter auf dem Mark haben zwar bestimmte Hardware Reserven aber die reisen auch nicht unendlich. Das heißt aber nichts anderes, das selbst wenn alles nur so wie es jetzt am laufen gehalten werden soll, ohne neue Server und Expansion, würde man einiges an neuer Hardware benötigen. Was aber bedeutet, Netcup und andere müssen zwangsläufig Hardware zu übertriebenen Preisen kaufen. Diese Mehrkosten, müssen bei den Preisen für die Produkte umgelegt werden.
+Das ist auch der Grund, warum beim roten H. die Kunden auf die Serverbörse umgeleitet werden sollen, da hier die Hardwarekosten nidriger sind als bei den neuen Highend Servern, mit neuster Hardware, die auf dem Markt besonders begehrt ist.
+Aber ich geben dir recht, das Thema KI und die Folgen kotzen mich persönlich echt an. Aber so ist es halt leider mit künstlich erzeugten Hypes, es geht immer nur um kurzfristigen Gewin.
+Einmal editiert, zuletzt von
+Storecare
+(
+18. März 2026 um 19:15
+)
+Zitieren
+Borgqueen
+Profi
+Reaktionen
+607
+Beiträge
+1.146
+18. März 2026 um 19:15
+#20
+Danke für die vorzeitige Info!
+Kröte
+Dann werden wir wohl die Kröte schlucken müssen.
+Schuld an der Misere sind ja nicht die Provider, sondern der KI-Wahnsinn.
+Ich bin der Anfang, das Ende, die Eine, die Viele ist.
+Ich bin die Borg.
+Zitieren
+Gast
+Smileys
+Antworten
+Vorschau
+Benutzer online in diesem Thema
+1 Besucher
+Nutzungsbedingungen
+Datenschutzerklärung
+Bedingungen Gewinnspiel
+AGB
+Impressum
