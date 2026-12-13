@@ -1,0 +1,174 @@
+URL: https://marketplace.whmcs.com/help/developer
+Scaricata: 2026-12-13 23:26 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Marketplace Support - WHMCS Marketplace
+Return to Main Site
+Toggle navigation
+Browse
+Accounting & Finance
+Analytics & Reports
+Billing & Invoicing
+Developer Tools
+Domain Registrars
+Email & Notifications
+Localisation
+Migration Tools
+Order Management
+Payment Gateways
+Performance & Security
+Productivity
+Provisioning Modules
+Support Tools
+Templates & Themes
+Utilities
+Web Hosting
+Other
+MarketConnect
+What is MarketConnect?
+Frequently Asked Questions
+Promotions & Special Offers
+Getting Started Guide
+Signup
+Help
+Log In
+Search
+Quick Browse
+Most Popular
+Featured & Noteworthy
+Top Rated
+Top Free
+New & Recently Added
+Recently Updated
+Help & Support
+Get help with the WHMCS Marketplace.
+Support
+Marketplace
+Frequently Asked Questions
+General
+What is the WHMCS Marketplace?
+The WHMCS Marketplace is a place where users of the WHMCS platform can discover, try, and buy add-ons for the WHMCS platform. You can use add-ons to customize and extend your WHMCS installation. The Marketplace offers add-ons developed by both WHMCS as well as third-party developers.
+How much does it cost to register and use?
+The WHMCS Marketplace is free to access for end users and free to post listings for developers. Some developers may charge for specific add-ons and extensions they offer. Please refer to individual listings for details of any costs specific to an add-on.
+Can I list an add-on or extension I create?
+Yes, submitting a listing is free to do and accessible to everyone. To get started, login or register and then navigate to My Account > Submit a Listing.
+What is MarketConnect? Is it the same thing?
+MarketConnect is a digital services platform from WHMCS that enables you to resell services from market leading brands such as Symantec, Weebly and SpamExperts. Learn more
+here
+.
+Account and Billing
+Can I change my username or group name?
+Yes, please open a ticket and a member of our support team will be happy to assist you.
+I've forgotten my password, how do I reset it?
+To reset your password, please visit the
+Forgotten Password
+page.
+What are points?
+When you make a deposit into your Marketplace account you are buying points. Points can be used to make purchases. 1 Point = 1 USD
+What payment methods are accepted for MarketConnect?
+We accept payments via PayPal and all major credit and debit cards: Visa, MasterCard, American Express & Discover.
+Can I get an invoice for deposited funds?
+Invoices can be obtained via the
+Billing History
+page when logged into the WHMCS Marketplace.
+Add-ons and Extensions
+What's is an add-on or extension?
+Add-ons and extensions are additional code that you can install into your WHMCS installation to enhance or change its functionality. Add-ons change the way your WHMCS installation behaves.
+Can I trust third-party add-ons?
+The WHMCS Marketplace is designed to give you visibility to see if an add-on is reliable. All listings provide the following resources to help you make informed decisions about the add-ons you install and use. Reviews and ratings from other users. See if compatibility is kept up-to-date with the latest version. Changelog tab allows you to see if the developer is active and regularly providing updates. Review screen shots and other information in the listing description.
+How are add-ons reviewed?
+We review and approve all new listings in the WHMCS Marketplace to ensure that add-on information is as complete as possible. However, we do not monitor, review or provide any assurances about the quality of code contained within any add-ons or extensions. If you find dangerous or malicious code posted here, please report it to us.
+Who provides support for add-ons and extensions?
+All support for third party add-ons and extensions must be obtained directly from the vendor. Links to the vendors website and support resources can be found via the Marketplace listing.
+Can add-ons make my application slower?
+Sometimes, yes. It's possible for an add-on to cause performance problems. We recommend setting up a staging environment that allows you to test out add-ons before deploying them in production. A Development License is made available free to all direct license holders for this purpose. You can also use the customer reviews to learn what other users have to say as well as visit the website of the add-on vendor and review any support materials they have. If you suspect an add-on is causing a problem in your WHMCS installation, try disabling the add-on to see if the problem goes away.
+Why would I disable an add-on? How do I disable one?
+When you install an add-on, it has full access to your application and its data. Sometimes add-ons can have unintended side-effects. They might slow things down, or you might discover a problem. If so, it's easy to disable or uninstall an add-on. To disable an add-on module, navigate to Setup > Addon Modules within your WHMCS installation and click the Deactivate button. Alternatively if the module was installed in another way, simply delete the files from where they were uploaded.
+Groups
+What is a group?
+Groups represent your brand/company in the Marketplace. Groups own listings, and then multiple user accounts can be assigned to groups allowing all of those users to administer and manage the listings in that group. Perfect for companies who wish to have multiple people responsible for administering their Marketplace listings.
+How do I create a group?
+To create a new group,
+click here
+.
+How do I add a user to a group?
+Only a group owner can add or remove users from a group. To add a new user to a group, navigate to your groups, select the group you wish to add a user to, click the Edit This Group button, select the Members tab, then enter the users display name and role you wish to assign.
+How do I remove a user from a group?
+To remove a user from a group, navigate to your groups, select the group, click the Edit this Group button, select the Members tab. Now click the Remove button next to the user you wish to remove.
+Listings
+What can I submit to the WHMCS Marketplace?
+The WHMCS Marketplace lists modules and themes for the WHMCS software. We do not permit listings for standalone services.
+How do I submit a new listing?
+To submit a new listing,
+click here
+.
+How can I apply formatting to my listing description?
+Listing descriptions support Markdown for formatting. Visit our
+Markdown Guide
+for more information.
+What should I include in my listing description?
+Listing descriptions should be as detailed as possible. Tell users what your module does and why it might be beneficial to them, describing the module and its integration with WHMCS. Consider including a FAQ if your listing description is short. Remember that the easier you make it to learn about your module or theme, the more likely you are to have a successful Marketplace experience.
+I already have a page on my site that describes my add-on/service, can I just link to that?
+No, we do not allow linking to external sources for more information. All information required for users should be provided within the listing description.
+How do I set pricing?
+For commercial listings, we support specifying a one time price. If your product has a subscription based model, for now we recommend leaving the price field empty and providing pricing information within the listing description. Support for displaying recurring pricing is coming soon.
+What should I provide in the Download/Purchase URL?
+For free listings, provide a direct link to download your app. For commercial listings, provide a direct link to the checkout process for the required product. We do not allow linking to additional informational pages: all of the information about your module or theme should appear in the Marketplace listing.
+Can I include screenshots?
+Yes, you can upload up to three screenshots to new listings. After approval, you can upgrade your listing to add additional screenshots and more prominent positioning. Screenshots should use the Six theme or the Twenty-One theme and have high image quality with a good resolution.
+Can I embed screenshots in the description?
+You cannot embed images in text because search engines and screen readers for visually-impaired users will not read text in images. If you want to add more screenshots, click Promote This Product at the top of the page to view the current options.
+Can I add links to the description?
+You cannot add links to the descriptions for module listings. You can add a single link to a theme demo for theme listings.
+Is a hero image required?
+A hero image is only required for products where a sponsorship option is purchased that includes featuring within a category or the Marketplace homepage.
+What are the requirements for listing icons?
+Each listing must include an icon in GIF, PNG, or JPEG format. For best results, icons should be 200x200 pixels. Icons must not consist primarily of copyrighted material, like another company's logo. For example, a PayPal® module should not use the PayPal logo, but the PayPal logo could be incorporated into the module's icon design.
+Which languages can I use for the description?
+Most visitors to WHMCS Marketplace speak English, and listings in English have the best engagement levels. You can add a description in another language if you also provide an English translation beneath it.
+How do clients contact us pre-sales or post-sale?
+The Website URL and Support URL that you configure in your Group settings display in your listing. To update these settings go to My Account > Your Profile and choose the Group Membership tab. Select your group and click Edit This Group.
+Why can users not see my listing?
+All listings require moderator review and approval. We attempt to review and approve all submissions within two weeks.
+How will I know if my submission failed the review process?
+If your submission does not pass the review process, we will send an email to the email address in your Group settings, listing any necessary changes.
+More Resources
+Link to Us
+Get the official badges you can display on your site
+Community Discussion
+Discuss with other users on our community forums
+Markdown Guide
+See our Markdown Guide for help styling your listings
+Contact Us
+Open a ticket with our support team for further assistance
+About WHMCS
+WHMCS is the World's Leading Web Hosting Automation Platform. The Marketplace provides access to 3rd party add-ons and extensions.
+Categories
+Accounting & Finance
+Billing & Invoicing
+Domain Registrars
+Payment Gateways
+Productivity
+Provisioning Modules
+Support Tools
+Templates & Themes
+Utilities
+Web Hosting
+MarketConnect
+Overview
+How It Works
+Benefits
+Current Promos
+Get Started
+Your Account
+Login
+Deposit Funds
+Billing History
+Pricing
+Help & Support
+© 2026 WHMCS. All Rights Reserved.
+Terms of Service
+|
+Privacy Policy
+|
+Contact Us

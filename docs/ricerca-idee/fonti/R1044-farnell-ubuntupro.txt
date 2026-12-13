@@ -1,0 +1,122 @@
+URL: https://www.farnell.com/datasheets/4826223.pdf
+Scaricata: 2026-12-13 23:26 UTC
+HTTP: 200 application/pdf 
+---
+                                                                Ubuntu Pro for Devices
+                                                                One subscription. Up to 12
+                                                                years of security maintenance.
+                                                                Ubuntu Pro for Devices delivers long-term security
+                                                                maintenance, compliance tooling, and device management
+                                                                for embedded devices running Ubuntu. With up to 12 years
+                                                                of security updates and a convenient pricing model for
+                                                                device makers, Ubuntu Pro for Devices empowers businesses
+                                                                to achieve regulatory compliance, including with the EU
+                                                                Cyber Resilience Act.
+
+
+
+
+                                                                Build on Ubuntu. Stay compliant with Pro for Devices.
+One subscription                                                Whether you innovate with Ubuntu Desktop, Server or Core
+                                                                for your IoT/embedded devices, Ubuntu Pro for Devices
+for all Ubuntu environments                                     has you covered.
+
+
+                                                                Ubuntu LTS                         Ubuntu LTS
+                                                                without Pro subscription           with Pro subscription
+
+Security Maintenance for Ubuntu Main                            5 years for Desktop/Server         10 years1
+                                                                10 years for Core
+
+Security Maintenance for Ubuntu Universe                        Community – best effort            10 years1
+
+Compliance and hardening profiles                               No                                 Yes2
+
+Device management through Landscape                             No                                 Yes
+
+Livepatch for kernel fixes without reboots                      Yes                                Yes3
+
+                                                                Need more coverage? With legacy support, you can extend
+                                                                security maintenance by up to 2 additional years, for a
+                                                                maximum of 12 years4.
+
+
+                                                                Ubuntu Pro for Devices expands security maintenance
+Security maintenance                                            beyond Canonical-maintained packages (the Ubuntu Main
+                                                                repository) to the Ubuntu Universe repository, which
+for over 25,000 packages                                        encompasses thousands of open-source applications you
+                                                                likely use already1. Critical fixes are applied in under 24 hours
+                                                                on average.
+
+
+
+
+1    Supported architectures depend on your LTS version. For details, visit ubuntu.com/security/esm.
+2    Compliance & hardening profiles depend on your LTS version. Learn more at ubuntu.com/security/compliance-automation.
+3    Livepatch is available only for amd64 architecture.
+4    Legacy support is available as an add-on.
+                                Examples of packages covered
+
+                                Ubuntu Main                        • Linux kernel, C library and compiler
+                                (2,300+ packages)
+                                                                   • Python, Java, PHP & Go runtimes
+
+                                                                   • PostgreSQL, MySQL, Apache & nginx
+
+                                Ubuntu Universe                    • Python, Java, JS, Rust, Go, Perl & Erlang ecosystems
+                                (23,000+ packages)
+                                                                   • Boost, Qt, OpenCV, PCL, python-(argcomplete, opencv,
+                                                                     pybind11, png…), cython, eigen, GTK, FFMPEG…
+
+                                                                   • ROS 1 Kinetic, Melodic and Noetic and ROS 2 Foxy
+
+                                                                   • Spark, python-(numpy, scipy, pandas),keras, jupyter,
+                                                                     openmpi
+
+
+                                                                Access functionalities such as certified crypto libraries and
+Run compliant, security-                                        system hardening.
+
+maintained workloads                                               • Automate compliance with FIPS 140, CIS benchmarks,
+                                                                     and DISA-STIG5
+on Ubuntu
+                                                                   • Tools to meet security standards (FedRAMP, NIST,
+                                                                     HIPAA, FISMA, Cyber Essentials)5
+
+                                                                   • Support for the Cyber Resilience Act (CRA) with
+                                                                     security maintenance and management tooling
+
+
+                                                                Manage your Ubuntu devices with Landscape, whether self-
+Device management at scale                                      hosted or managed by Canonical.
+
+with Landscape                                                     • Administer devices with centrally defined policies
+
+                                                                   • Automate updates, patching, and security enforcement
+
+                                                                   • Define policies for compliance and stability
+
+                                                                   • Remotely manage packages and execute scripts
+
+
+
+
+A comprehensive support subscription for businesses
+                                Legal framework                 Convenient pricing                Enterprise support
+                                for redistribution              for enterprises                   for your full stack
+
+                                Your subscription includes      Pricing model based on your       Get 24/7 phone and ticket
+                                the rights required to          processors. A one-time-fee        support for troubleshooting
+                                deliver solutions based on      or an annual subscription,        and bug fixing whenever
+                                Canonical offerings and to      a model built for device          something breaks in your
+                                use the Ubuntu trademarks.      makers.                           environment.
+
+
+Talk to us about using Ubuntu Pro for your next project
+and accelerate your market launch with Canonical
+
+
+
+
+5    Compliance & hardening profiles vary by LTS version. Learn more at ubuntu.com/security/compliance-automation.
+

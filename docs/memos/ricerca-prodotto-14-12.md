@@ -1,10 +1,10 @@
-# Ricerca di un prodotto da costruire: risultato del 13/12/2026 sera, aggiornato nella notte (giri 8-12)
+# Ricerca di un prodotto da costruire: risultato del 13/12/2026 sera, aggiornato nella notte (giri 8-13)
 
 ## Cosa ha verificato / cosa NON ha verificato
 
 **Verificato:**
-- 12 giri di ricerca con 47 ricercatori (giri 8-12 nella notte: schede M1-M5, N1-N3, O1-O3, P1-P3, Q1-Q3) (istanze di Claude): ogni pagina usata è scaricata intera con
-  `docs/ricerca-idee/strumenti/prendi.py` e salvata in `docs/ricerca-idee/fonti/` (2.723 file dopo il giro 12, di cui 555 con risposta diversa da HTTP 200: 550 vuoti o bloccati e 5 registri di comandi git letti). Ogni fatto qui sotto rimanda a una scheda in `docs/ricerca-idee/temi/`, dove c'è la fonte con l'ID.
+- 13 giri di ricerca con 50 ricercatori (giri 8-13 nella notte: schede M1-M5, N1-N3, O1-O3, P1-P3, Q1-Q3, R1-R3) (istanze di Claude): ogni pagina usata è scaricata intera con
+  `docs/ricerca-idee/strumenti/prendi.py` e salvata in `docs/ricerca-idee/fonti/` (2.933 file dopo il giro 13, di cui 601 con risposta diversa da HTTP 200: 596 vuoti o bloccati e 5 registri di comandi git letti). Ogni fatto qui sotto rimanda a una scheda in `docs/ricerca-idee/temi/`, dove c'è la fonte con l'ID.
 - I calcoli dei candidati sono in `docs/ricerca-idee/calcoli/`, ognuno rifatto in un secondo modo (Python e awk).
 - L'elenco di tutte le idee guardate, con l'esito, è in `docs/ricerca-idee/registro.md`.
 
@@ -13,7 +13,7 @@
   sì di Mirko.
 - Nessun cliente è stato contattato: se qualcuno paga una percentuale lo dice solo una conversazione (serve il sì).
 - I numeri dei venditori (risparmi, clienti, ricavi) restano numeri dei venditori.
-- Le pagine lette per intero sono circa 1.870 (149 al giro 12 comprese 31 riletture; 96 al giro 11 comprese 9 riletture; prima: 1.150 nei giri 1-7, 244 al giro 8 comprese 15 riletture, 125 al giro 9 comprese 3 riletture, più 7 riletture di fonti del giro 8 non contate, 104 al giro 10 comprese 6 riletture): è la somma di quanto dichiarato dai ricercatori, comprese alcune
+- Le pagine lette per intero sono circa 2.010 (142 al giro 13, più 11 riletture non contate: 5 di R1, 3 di R2, 3 di R3; 149 al giro 12 comprese 31 riletture; 96 al giro 11 comprese 9 riletture; prima: 1.150 nei giri 1-7, 244 al giro 8 comprese 15 riletture, 125 al giro 9 comprese 3 riletture, più 7 riletture di fonti del giro 8 non contate, 104 al giro 10 comprese 6 riletture): è la somma di quanto dichiarato dai ricercatori, comprese alcune
   riletture; non le ho ricontate una per una.
 
 **Cosa vendiamo e a chi:** cambia per candidato; ogni sezione ha la sua riga.
@@ -128,6 +128,21 @@ server nuovi non arrivano.
 latenza p99, con CPU condivisa e misurando lo steal time; partire dai provider che hanno o accettano una linea "RAM
 garantita più parte elastica" scontata (come netcup e il modello Azure), non dalle linee vendute come "garantite";
 arrivare prima di Red Hat; leggere Sangfor appena si apre (bloccata anche al giro 8; al giro 10 letta solo da terzi).
+
+**Giro 13: i primi clienti, con segnali pubblici** (`temi/R2-primi-clienti-memoria.md`, calcolo `R2_host_kvm` in due
+modi). Trovati 16 provider o gruppi con segnali pubblici (nessuno contattato). I più probabili sono quelli che vendono già
+RAM non garantita: netcup (oltre 100 dipendenti e 300.000 clienti [R2075]; vServer a RAM condivisa, M1), ZAP-Hosting
+("You can configure ballooning on your VPSs" [R2045]), HostSlim (linea KVM più linea OpenVZ "for the lowest price"
+[R2072]), First2Host (KSM per "oversell" [R2046]), Prepaid-Host ("RAM ... the central, most expensive resource" [R2058]).
+Infomaniak scrive che la RAM è il 61% del costo di un server e porta il listino sopra 16 GB fino a 3 volte dall'1/1/2027
+[R2015]: lì il valore di un GB liberato quasi triplica. Segnali contrari: Seeweb, Servereasy, Aruba e Space-Node vendono
+la RAM garantita come pregio [R2013, R2064, R2050, R2010]; UpCloud ha abbassato in media del 25% i prezzi dei piani piccoli (Starter) [R2055]; quindi si
+vende "più VM con prestazioni misurate", non overbooking. Il dolore è detto in pubblico (CloudFest 2026: "Nobody had a
+clean answer" [R2062]) e c'è chi fa ballooning senza misure e lo sbaglia (fino a 45 GB tolti a un cliente [R2047]).
+Canale: l'elenco dei partner NOC di Virtualizor è pubblico e nominativo, 423 provider, 87 nell'UE27, in un programma pensato per circa 10 licenze o più
+[R2083, R2081]; WHMCS Marketplace pubblica moduli senza commissioni scritte [R2033]; Proxmox ha una vetrina di software
+di terzi (StorPool, Lightbits) [R2030]. Host KVM dei provider medi UE27: 35.700-134.000 (dove i due modi si
+sovrappongono; ipotesi pesanti non verificate: server dei provider "oltre 200" e quota VPS del fatturato).
 
 **Giro 11: nessuno ha misurato quello che vogliamo vendere** (`temi/P1-misure-kernel-tarato.md`). Red Hat stessa
 scrive "We lack benchmark results for KVM using NVMe swap" [O1019]. Le misure gratuite pubbliche contano la memoria
@@ -253,6 +268,21 @@ autonomously" [O3013 r.387].
 Concorrenti e possibili canali: DAVE (Italia) e PHYTEC vendono già la manutenzione del BSP per il CRA, senza agenti
 [O3015, O3016, O3033]. Strumenti aperti riusabili: PortGPT, FixMorph, BackportBench con licenza MIT; MigGPT senza licenza [O3].
 
+**Giro 13: cosa vendere e a che prezzo** (`temi/R1-cosa-vendere-cra.md`, calcoli `R1_cra_stable` e `R1_cra_prezzi` in
+due modi). Sul testo del CRA [I5001]: si applica dall'11/12/2027, le segnalazioni (art. 14) dall'11/9/2026 anche per i
+prodotti già venduti (art. 69(3)); supporto per almeno 5 anni e ogni aggiornamento disponibile per 10 (art. 13(8)-(9));
+multe fino a 15 M€ o 2,5% del fatturato (art. 64). Nessun rinvio trovato [R1061]. Prezzi pubblici delle alternative:
+Timesys (NXP) 75.000 $ per 3 schede l'anno nel 2020 [M4044]; CIP 9.242 € l'anno per un'azienda sotto 100 dipendenti, ma
+senza le patch NXP [R1065]; freelance kernel in area tedesca, mediana 90 €/h [R1032]; Digi vende già pacchetti annuali
+con 8 o 32 ore di "integrazione patch" [R1017-R1019, R1022]. PHYTEC, embeddedTS e Toradex uniscono già le stable ai loro BSP
+[R1068, R1028, R1056]: per chi usa i loro moduli il lavoro è già incluso. La stable 6.12 ha avuto 61 release in un anno
+(una ogni 6 giorni) e solo l'1,3% dei commit tocca aree NXP; le ore per un merge non sono pubbliche (ipotesi 136-2.816 h
+l'anno per ramo, scarto di 20 volte). Proposta (deduzione, il prezzo lo decide Mirko): pilot fisso 3.600-10.800 € (ramo
+portato all'ultima stable, avviato sulla scheda del cliente, elenco delle CVE chiuse), poi 30% del valore verificato con
+tetto pari al canone dell'alternativa: 3,6-13,5 k€ per ramo l'anno. Il ricavo diventa interessante solo vendendo lo stesso
+ramo NXP a più clienti (33 k€ con 5, 132 k€ con 20). Condizione nuova: misurare le ore vere di un merge sul ramo NXP
+(prova 6 della sezione 6, serve il sì).
+
 ## 4. Fenvix contro ScaleOps (la domanda di Mirko delle 20:07)
 
 **Cosa vendiamo e a chi:** `fenvixd`, che libera la RAM delle sandbox degli agenti mentre aspettano, guidato dai
@@ -307,6 +337,9 @@ server propri e attese del modello tra circa 5 e 30 secondi, con ripresa misurat
 | **Nuovo, giro 9:** rimborso del contributo CONAI sugli imballaggi esportati, dalle fatture elettroniche | regge con condizioni (piccolo) | procedure per l'export facoltative e, per i piccoli, il tempo pesa rispetto al beneficio (quanti non le usano non è verificato); BDO vende già il servizio; a noi 0,8-8 k€ per PMI; regole facili da copiare (N3) |
 | **Nuovo, giro 11:** recupero delle somme pagate in più ai fornitori, per aziende medie italiane, dalle fatture XML dello SdI, al 20-30% di quanto recuperato | regge con condizioni (giro 12: debole come servizio a percentuale) | giro 11, con tre numeri superati al giro 12 (segnati con "superato"): modello a percentuale già in uso nel mercato; le fatture passive dal 2019 si scaricano in blocco con delega (superato: restano nell'area AdE solo circa 2 anni); contro: Xelix (160 M$ raccolti) fa l'audit storico gratis ai suoi clienti, con controlli buoni si recupera solo lo 0,05% della spesa (superato: è il tasso di errore, il recuperato è lo 0,00038%), sconti presi per email non stanno nell'XML; a noi 11-79 k€ per il primo audit su un cliente da 50 M€ di spesa (ipotesi) (P2) (superato: rifatto al giro 12 qui sotto) ; **giro 12** (`temi/Q1-recupero-fatture.md`): due numeri di P2 erano sbagliati. Lo 0,05% del Texas è il tasso di errore stimato, non il recuperato, che è lo 0,00038% della spesa (205.475 $ su 54 mld $) [Q1003]; l'appaltatore non ha rinnovato perché "not profitable" [Q1003] e al bando del 2017 non si è presentato nessuno [Q1012]. Le fatture restano nell'area AdE solo fino al 31/12 del secondo anno dopo la ricezione [Q1014, punto 8.1], quindi l'audit copre circa 2 anni; la delega è solo per commercialisti, CAF e simili [Q1014]. Nell'XML c'è il prezzo unitario su ogni riga, ma non i doppi pagamenti né le note di credito mai emesse; il doppione identico lo scarta già lo SdI. A noi 0,005-6 k€ per un cliente mediano in 2 anni (calcolo in due modi). Verdetto aggiornato: **regge con condizioni, debole come servizio a percentuale**; regge come strumento per commercialisti o gestionali, o con estratto conto e pilot fisso, se trova almeno lo 0,1% della spesa |
 | **Nuovo, giro 11:** dazi UE, preferenze non usate e rimborso dei dazi pagati in più | debole, regge con condizioni (piccolo per cliente) | l'UE usa già il 90% delle preferenze all'import; KPMG lo fa già; a noi circa 31 k€ una volta e 10 k€ l'anno per un cliente tipo (ipotesi) (P2) |
+| **Nuovo, giro 13:** più GPU negli stessi kW per flotte Hopper, A100 e AMD (limite di potenza regolato ogni pochi secondi via BMC, `nvidia-smi`, `amd-smi`; a percentuale dei kW non affittati o delle GPU in più) | regge con condizioni | la potenza è il limite: Meta scrive che ha "overtaken the supply of AI accelerators" [R3045]; colocation USA libera all'1,2% [R3017]; il software Nvidia DPS copre solo Blackwell e successivi ed è in "Developer Preview" [R3007, R3008], mentre Hopper è la base installata (460.904 GPU contro 100.128 GB200/GB300 [R3024]); concorrente diretto con lo stesso prezzo a quota del valore: Hammerhead (10 M$, nessun cliente nominato) [R3028, R3013]; i grandi lo fanno in casa. A noi 26-306 k$ l'anno per MW contando i kW non affittati (modo 1 del calcolo `R3_kw_gpu`, rifatto in awk; ipotesi). Stesso motore del candidato 1 (agente, regolatore, misura): possibile secondo prodotto. Va misurato su H100 (noleggio, serve il sì) (R3) |
+| **Nuovo, giro 13:** kW "interrompibili" venduti dai colocation sulla potenza affittata e non usata | regge con condizioni, più incerto | gli inquilini usano di solito meno del 60% dei kW affittati, ma i colocation sono pagati sui kW affittati e nessun inquilino vuole cederli [R3037] (R3) |
+| **Guardati al giro 13, più deboli:** CPU, SSD/NAND, dischi, acqua, tecnici, IPv4 | deboli | dettagli e fonti in R3; per la NAND le fonti si contraddicono (calo dal 2027 per TrendForce [Q3033], scarsità fino al 2030 per Phison [R3050]) |
 | **Nuovo, giro 8:** congestione di rete in Olanda | debole | 14.000 aziende in attesa, ma mercato affollato (Tibo, Eddy Grid, una piattaforma pubblica) e circa 35.000 €/anno di risparmio per sito da 1 MW (M5) |
 | **Cadute con prove** (decisione a Mirko) | | agenti vocali a percentuale: Vapi e Retell lo includono (I3); rimborsi dazi USA: riservato ai broker con licenza, 19 CFR 111.1 (J3); Fenvix nei rollout RL (K4); aiuti energia alle micro imprese: circa 327 €/anno (J4) |
 
@@ -323,8 +356,8 @@ server propri e attese del modello tra circa 5 e 30 secondi, con ripresa misurat
 
 ## 7. Pagine e revisione
 
-- Pagine salvate intere: 2.723 file in `docs/ricerca-idee/fonti/` (555 con risposta diversa da HTTP 200: 550 vuoti o bloccati, segnati nelle schede, e 5 registri di comandi git del giro 10, O3001-O3004 e O3039); erano 1.604 e 297 prima del giro 8, 2.009 e 400 prima del giro 9, 2.206 e 444 prima del giro 10, 2.387 e 491 prima del giro 11, 2.527 e 517 prima del giro 12.
-- Pagine lette per intero dichiarate dai ricercatori: circa 1.870 (1.150 prima del giro 8, 1.394 prima del giro 9, 1.519 prima del giro 10, 1.623 prima del giro 11, 1.720 prima del giro 12).
+- Pagine salvate intere: 2.933 file in `docs/ricerca-idee/fonti/` (601 con risposta diversa da HTTP 200: 596 vuoti o bloccati, segnati nelle schede, e 5 registri di comandi git del giro 10, O3001-O3004 e O3039); erano 1.604 e 297 prima del giro 8, 2.009 e 400 prima del giro 9, 2.206 e 444 prima del giro 10, 2.387 e 491 prima del giro 11, 2.527 e 517 prima del giro 12, 2.723 e 555 prima del giro 13.
+- Pagine lette per intero dichiarate dai ricercatori: circa 2.010 (1.150 prima del giro 8, 1.394 prima del giro 9, 1.519 prima del giro 10, 1.623 prima del giro 11, 1.720 prima del giro 12, 1.870 prima del giro 13).
 - Revisione di questo memo: vedi la sezione "Revisione" in fondo (aggiunta dopo i giri).
 
 ## GSTACK REVIEW REPORT (plan-ceo-review, modalità HOLD SCOPE)
@@ -597,3 +630,36 @@ cambia. Sezioni 1-10 come nei report precedenti; sezione 11 saltata (nessuna int
 
 **Esito dell'aggiornamento del giro 12:** 5 giri. Rilievi per giro (critici/alti/medi/bassi): 1) 0/0/2/5; 2) 0/0/1/2;
 3) 0/0/0/1; 4) 0/0/1/1; 5) 0/0/0/2. Tutti i giri puliti; l'ultimo senza correzioni da rileggere.
+
+## GSTACK REVIEW REPORT, aggiornamento del giro 13 (plan-ceo-review, HOLD SCOPE)
+
+Skill: gstack `plan-ceo-review` sull'aggiornamento (HOLD SCOPE, deciso da Claude, da rivedere). **0A Premessa:** dire
+cosa vendere per il candidato 2, chi sono i primi clienti del candidato 1, cercare scarsità nuove sfuggite. **Controllo
+a campione:** art. 69(3) e art. 71(2) del CRA (I5001 r.1313-1325); colocation USA libera all'1,2% (R3017 r.130); "less
+than 60% of their leased capacity" (R3037 r.157); "overtaken the supply of AI accelerators" (R3045 r.98); DPS
+"currently in Developer Preview" (R3008 r.86); 460.904 e 100.128 GPU (R3024 r.56, 63); Hammerhead 10 M$ (R3013 r.5);
+Infomaniak "61%" (R2015 r.42); netcup "over 100 employees ... 300,000 customers" (R2075 r.320); CloudFest "Nobody had a
+clean answer" (R2062, citata nella scheda R2 r.122). Confermati. Calcoli R1, R2 e R3 rilanciati: uscite Python
+identiche ai file `.out`.
+**Rilievi della revisione CEO:** BASSO, la citazione CloudFest era attribuita a "[R2]" invece che a R2062; BASSO, per
+Digi la fonte R1020 è bloccata, le fonti lette sono R1017-R1019 e R1022. Corretti.
+**Esito strategico:** il candidato 1 ha ora una lista di primi clienti con segnali pubblici e un canale (elenco NOC di
+Virtualizor, WHMCS, vetrina Proxmox); il candidato 2 ha un prezzo, ma piccolo per ramo (3,6-13,5 k€ l'anno) e grande
+solo con più clienti sullo stesso ramo; nuovo candidato "più GPU negli stessi kW", con lo stesso motore del candidato 1.
+L'ordine dei candidati non cambia. Sezioni 1-10 come nei report precedenti; sezione 11 saltata (nessuna interfaccia).
+
+### Revisione dell'aggiornamento del giro 13
+
+- **Giro 1** (revisore esterno nuovo, circa 70 controlli, calcoli R1-R3 rilanciati in Python e awk, 45 citazioni
+  confrontate con le fonti): 0 critici, 0 alti, 2 medi, 1 basso; verdetto PULITO. MEDI: nella sezione 7 il totale delle
+  pagine lette era rimasto 1.870 (ora circa 2.010); "423 provider con almeno 10 licenze" non è nella fonte R2081, che
+  dice "roughly 10+" e ha una fascia fino a 10 (corretto nel memo e in R2). BASSO: il calo del 25% di UpCloud vale per i
+  piani Starter, non per tutto il listino (corretto). In più, senza voto: "26-306 k$" ora dice che è il modo 1 del
+  calcolo. Le correzioni vanno al giro 2.
+- **Giro 2** (revisore esterno nuovo, 12 controlli, rilettura delle correzioni): 0 critici, 0 alti, 0 medi, 1 basso;
+  verdetto PULITO. BASSO: le 142 pagine del giro 13 non comprendono le riletture, a differenza dei giri prima. Scritto in
+  cima al memo: "più 11 riletture non contate" (5 di R1, 3 di R2, 3 di R3). Va al giro 3.
+- **Giro 3** (revisore esterno nuovo, 9 controlli, rilettura della correzione del giro 2): 0 rilievi; verdetto PULITO.
+
+**Esito dell'aggiornamento del giro 13:** 3 giri. Rilievi per giro (critici/alti/medi/bassi): 1) 0/0/2/1; 2) 0/0/0/1;
+3) 0/0/0/0. Tutti i giri puliti.

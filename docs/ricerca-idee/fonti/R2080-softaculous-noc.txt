@@ -1,0 +1,141 @@
+URL: https://www.softaculous.com/?p=66
+Scaricata: 2026-12-13 23:30 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+NOC – Softaculous
+Softaculous
+Home
+For Hosters
+Features
+Pricing
+Apps
+NOC Partners
+NOC
+Products
+Buy
+Client Area
+Softaculous NOC Partner Program
+Get bulk licenses at discounted prices
+Who should become a NOC ?
+If you wish to purchase more than 10 licenses then you may opt in for this Program. The NOC Program is best suited for Datacenters, Large Web Hosts, VPS Providers and Dedicated Server Providers.
+What are the NOC Rates ?
+NOTE:
+A Minimum of $20/month will be charged if your bill for the month is less than $20/month e.g. if you have only 6 dedicated server licenses, your monthly bill will be $20 instead of $12 since your billing was less than $20
+What are the benefits?
+When you become a NOC, you will gain access to our NOC Panel where you can Purchase / Renew licenses in seconds. A consolidated invoice is generated on the 1st of every month for the activities in the previous month.
+Dicounted Pricing
+Dicounted Pricing
+Easy to use API
+API to integrate with your billing system
+Refund Transactions
+Claim a Refund for your transactions
+Detailed Invoicing
+View transactions of each invoice
+Search Licenses
+Purchase / Renew
+Purchase/Renew licenses in seconds
+License Logs
+Check the history of each license
+Auto Renewals
+Renews licenses automatically before it expires
+Credit
+Payments are made on the 1st of every month
+Edit Licenses
+You also get a Softaculous NOC Seal to showcase on your website that you are a Softaculous NOC Partner :
+How is billing done ?
+Invoices are generated on the 1st of every month for all activities of the previous month. Advances if any will be settled against the Invoices. Eg : An invoice will be generated on 1st of February for the licenses purchased / renewed in the month of January.
+Auto Renewal Feature
+Our NOC Panel has the AUTO Renewal Feature, which will renew any expiring license a Day before it is about to expire. e.g. A license expires on the 8th of this month. Then this license will be renewed on the 7th of this month and the amount will be charged in this months bill. By using this feature you will not need to renew the license(s) each month.
+NOC Panel Demo
+We have an NOC API which you can use to integrate into your Billing system to purchase/renew/cancel licenses on the go.
+A demo of the NOC Panel is available here :
+Login : demonoc
+Pass: demonoc
+The NOC Panel URL:
+https://www.softaculous.com/
+Your logo in our NOC Partners List
+After you become a NOC, your Logo and Company Details will be displayed on our NOC Partners List (if you permit us to do so):
+NOC Partners
+This list displays NOCs as per the number of licenses they have with Softaculous.
+How to become a NOC Partner ?
+To become a NOC partner you will have to deposit $50 advance after which you account will be instantly activated and you will have an advance balance of $50 under your account which you can use to Purchase / Renew licenses.
+Apply For NOC Program Now
+For any questions please contact
+Softaculous Sales
+.
+Softaculous
+Softaculous is an auto installer for 380+ apps like WordPress, Joomla, Drupal, Magento and more. Softaculous also includes a Manager for WordPress which lets you manage all your WordPress websites from a single dashboard.
+© 2026 Softaculous
+Links
+Home
+Code with AI
+For Hosters
+Launch WordPress
+Pricing
+Client Area
+Purchase
+NOC Plans
+NOC Partners
+Features
+Cloud Features
+Manager for WordPress
+Forums
+Products
+Partners
+Downloads
+Why Softaculous ?
+Panels
+Webuzo
+cPanel
+Directadmin
+Plesk
+Interworx
+ispmanager
+Tools
+AI Onboarding for WordPress
+Free Trial
+Demo
+Apps Demo
+Documentation
+All Apps
+Apps In Free
+Auto Upgrade Apps
+Apps Requirements
+Compare
+Verify License
+Support
+Support
+Sales Department
+Support Forums
+Get In Touch
+Documentation
+Help Center
+Contact Us
+Careers
+Our Products
+Softaculous Plugin
+Softaculous Cloud
+Virtualizor
+Webuzo
+SitePad
+Pinguzo
+PageLayer
+PopularFX
+Loginizer
+AMPPS
+GoSMTP
+File Organizer
+Softaculous Remote
+Softaculous Enterprise
+Information
+About Us
+Terms of service
+Privacy Policy
+Legal
+Our Team
+Testimonials
+Submit Testimonial
+Softaculous Ltd.
+Open Modal Box
+Newsletter Subscription
+Subscribing you to the mailing list

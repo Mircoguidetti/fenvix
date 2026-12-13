@@ -1,0 +1,153 @@
+URL: https://wccftech.com/what-gpu-depreciation-nvidia-a100-h100-and-h200-gpu-rental-rates-continue-to-price-upwards-as-b200s-hover-at-just-shy-of-6-hour/
+Scaricata: 2026-12-13 23:25 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+What GPU Depreciation? NVIDIA A100, H100, And H200 GPU Rental Rates Continue To Price Upwards, As B200s Hover At Just Shy Of $6/Hour
+Menu
+Home
+News
+Hardware
+All Hardware
+Intel
+AMD
+NVIDIA
+TSMC
+Gaming
+All Gaming
+Sony
+Microsoft
+Electronic Arts
+Epic Games
+PS
+Xbox
+Xbox Game Pass
+AI
+Roundups
+Interviews
+Reviews
+How To
+Discussions
+Deals
+News
+Hardware
+Gaming
+AI
+Roundups
+Interviews
+Reviews
+How To
+Discussions
+6
+Deals
+Hardware
+What GPU Depreciation? NVIDIA A100, H100, And H200 GPU Rental Rates Continue To Price Upwards, As B200s Hover At Just Shy Of $6/Hour
+Rohail Saleem
+•
+Aug 3, 2026 at 01:52pm EDT
+Comments
+Add to favorites
+The appropriate depreciation rate for NVIDIA GPUs has consistently ranked as one of the biggest unknowns of the ongoing AI build out, with proponents continuing to argue in favor of a longer shelf life, while detractors contend that a 3-year useful life estimate is most appropriate.
+The latest hourly rental rate figures for NVIDIA GPUs, however, appear to bolster the point of view espoused by the proponents of longer useful life estimates, which bodes well for the income statements of AI hyperscalers.
+Related Story
+Huawei VP Zhang Xiwei Foresees China’s Grand AI Scale Without NVIDIA GPUs; Domestic LLMs To Jump From 1T To 10T Parameters Using Ascend Chips In 2027
+Older NVIDIA GPUs, such as the A100s and H100s, command a higher rental rate today than what they did towards the start of the year
+The chart is one of the clearest rebuttals to the claim that AI compute is already being overbuilt.
+GPU rental prices are not collapsing as new capacity comes online. They are rising across almost every generation. B200 rates have moved toward roughly $5.50 to $5.80 per…
+pic.twitter.com/wgBlGuXqfT
+— Ricky Ho (@rickyho_1989)
+August 3, 2026
+According to Silicon Data, NVIDIA H100 GPUs were commanding an hourly rental rate just shy of $2 in January 2026. Now, however, those rates are decidedly north of the $2 threshold, and approaching the $3 mark.
+Meanwhile, NVIDIA's B200 GPUs were going for an hourly rate just below the $5 threshold in January, but are now hovering between $5.50 and $5.80.
+If you're wondering why GPU spot prices keep climbing, it's partly because optimizations like these allow more tokens to be served through same footprint, increasing the revenue and economic value generated per node. The models will likely accelerate this dynamic even further.
+https://t.co/qortuxwoi6
+— Evergreen Capital (@evergreencap3)
+July 29, 2026
+Of course, one theory behind this aberrant price appreciation relates to the fact that AI models themselves are progressively becoming much more efficient to run on the same compute footprint, which allows older NVIDIA GPUs to better retain their value amid a Jevons paradox-type paradigm, which posits that as barriers around a new technology ease, its uptake increases proportionally.
+$MSFT
+Amy Hood: "effective at the start of FY 27, we are extending the estimated useful life of our data centers and office buildings from 15 to 25 years."
+— P Equity Research 📰 (@pequityresearch)
+July 29, 2026
+Finally, this development means that hyperscalers like Microsoft can comfortably increase the useful life estimate for their stash of NVIDIA GPUs, which should reduce the quantum of GPU cost expensed each year via the depreciation line-item on the income statement, giving an additional boost to their net income.
+About the
+author
+:
+Rohail Saleem reports on the business of AI and semiconductors for Wccftech: the chips, data centers and compute deals behind companies such as NVIDIA, AMD, TSMC, OpenAI and Anthropic, and what those deals mean for the hardware people buy. He has written more than 3000 articles for Wccftech since 2019, often reading earnings reports, supply-chain data and analyst notes to explain where the money and the hardware are going. He holds a commerce degree from the University of Toronto's Rotman Commerce program.
+See more of Wccftech on Google
+Add to favorites
+Further Reading
+Modder Combines NVIDIA Reflex 2 Frame Warp With 6X Frame Generation In Cyberpunk 2077, Pushing The Game To 360 FPS
+Sarfraz Khan
+A Routine Baidu Bug Report Just Exposed Its Hidden Stash Of 6,144 NVIDIA B300 GPUs, Scrubbed Within 3 Minutes But Still Caught
+Rohail Saleem
+Microsoft Wants To Squeeze More AI Performance Out Of Existing GPUs With DirectX 12
+Sebastian Castellanos
+Gigabyte Chairman Says Firm Will Vet Customers Before Building Servers After Restricted NVIDIA Blackwell Unit Allegedly Surfaced In Shanghai Data Center
+Ramish Zafar
+Read all comments on What GPU Depreciation? NVIDIA A100, H100, And H200 GPU Rental Rates Continue To Price Upwards, As B200s Hover At Just Shy Of $6/Hour
+Trending Stories
+A 12-Year-Old HTC One M8 Stuck In An Android 5 Bootloop Was Revived By Qwen4-35B-A3B; Local LLM Bypassed Firmware Guardrails To Restore Wi-Fi Connectivity
+70
+Active Readers
+OpenAI’s GPT-6.3 Astra Helps Build Stunning Cyberpunk 2077-Like Game Demo In Just 12 Hours Using Unreal Engine 5
+53
+Active Readers
+Modder Combines NVIDIA Reflex 2 Frame Warp With 6X Frame Generation In Cyberpunk 2077, Pushing The Game To 360 FPS
+30
+Active Readers
+Amazon Customer Picks Up A $1,100 4TB Samsung 990 PRO SSD From A Locker, Only To Discover A Peeled Security Seal And An Empty Plastic Tray Inside
+21
+Active Readers
+Free AI Image Upscaler RePixel Runs A Powerful 4-Billion-Parameter AI Model On Just 8 GB Of VRAM, No Subscriptions Required
+21
+Active Readers
+Popular Discussions
+Core Ultra 9 4970K BFC Leaks On Geekbench, Obtains Up To 58% Higher Multi-Core Performance Against Top-End Intel & AMD x86 Counterparts, Losing Only Ryzen 9 9950X3D & M5 Max
+1284
+Comments
+AMD Takes Over NVIDIA In Revenue Even With Lower Sales, While The RX 9070 XT Remains The Most Popular Card On Amazon US
+725
+Comments
+AMD’s RDNA 5 GPUs Drop The MALL Cache In Latest Mesa 27.0 Patches, But Double Compute SGPRs To 32
+672
+Comments
+Intel Raptor Lake Next “Core 2000” Desktop & Mobile CPU Family Leaks Out: Similar Specs, Same Architecture, Strengthened Against Instability
+563
+Comments
+Intel Core Ultra 9 4950K With 28 Cores Spotted At Geekbench Paired With An MSI Z990 Motherboard
+440
+Comments
+Subscribe to get an everyday digest of the latest technology news in your inbox
+Follow us on
+Twitter
+Facebook
+Instagram
+Threads
+Youtube
+Topics
+Hardware
+Gaming
+Mobile
+Software
+Security
+Web
+Sections
+Deals
+Reviews
+Videos
+How To's
+Analysis
+Exclusives
+Interviews
+Company
+About
+Advertise with Us
+Contact
+Tip Us
+Careers
+Terms of Use
+Privacy & Cookies Policy
+Editorial Ethics and Guidelines
+How We Test Hardware
+How We Test Video Games
+Appeal Moderation
+© 2026 WCCF TECH INC. 700 - 401 West Georgia Street, Vancouver, BC, Canada

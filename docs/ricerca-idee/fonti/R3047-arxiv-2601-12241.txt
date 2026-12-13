@@ -1,0 +1,713 @@
+URL: https://arxiv.org/pdf/2601.12241
+Scaricata: 2026-12-13 23:27 UTC
+HTTP: 200 application/pdf 
+---
+                                                       P OWER AWARE DYNAMIC R EALLOCATION F OR I NFERENCE
+
+
+                                             Yiwei Jiang * 1 2 Sangeeta Chowdhary * 1 Nathaniel Morris 1 Rutwik Jain 1 2 Srilatha Manne 1 Sam Bayliss 1
+
+
+                                                                                                A BSTRACT
+                                               Disaggregation has emerged as a powerful strategy for optimizing large language model (LLM) inference by
+                                               separating compute-intensive prefill and memory-bound decode phases across specialized GPUs. This separation
+                                               improves utilization and throughput under fixed hardware capacity. However, as model and cluster scales grow,
+arXiv:2601.12241v1 [cs.DC] 18 Jan 2026
+
+
+
+
+                                               power, rather than compute, has become the dominant limiter of overall performance and cost efficiency. In this
+                                               paper, we propose RAPID, a power-aware disaggregated inference framework that jointly manages GPU roles and
+                                               power budgets to sustain goodput within strict power caps. RAPID utilizes static and dynamic power reallocation
+                                               in addition to GPU reallocation to improve performance under fixed power bounds. RAPID improves overall
+                                               performance and application consistency beyond what is achievable in current disaggregation solutions, resulting
+                                               in up to a 2x improvement in SLO attainment at peak load when compared to a static assignment without an
+                                               increase in complexity or cost.
+
+                                         1     I NTRODUCTION                                             model (LLM) inference – prefill and decode – and executes
+                                                                                                         them on separate hardware pools. The prefill and decode
+                                         The compound annual growth rate (CAGR) of generative            phases have distinctive and orthogonal characteristics with
+                                         AI revenue is astounding, with projections reaching a rate      prefill being compute intensive and decode being memory
+                                         of nearly 40% between 2024 and 2030 (Bloomberg Intelli-         intensive when operating with typical batch sizes. Disag-
+                                         gence, 2023). The growth rate covers not just the training      gregation improves performance, efficiency, and resource
+                                         of larger models, but the growth of inference for existing      utilization by reducing interference between the phases re-
+                                         and new models which is expected to outpace training in re-     sulting from long prefill requests delaying decode stages. In
+                                         source usage and power (Desislavov et al., 2023; Gschwind,      addition, disaggregation enables each phase of LLM infer-
+                                         2025). Along with the high revenue growth comes sig-            ence to be optimized and scaled independently based on the
+                                         nificant power challenges. Data centers are projected to        configuration of requests.
+                                         consume between 6.7% to 12% of total US power by 2028,
+                                         a 52% to 272% increase since 2023 (Shehabi et al., 2024).       Disaggregation also has implications on power allocation
+                                         Not only does this imply greater operational cost for the       in power-constrained environments. The prefill and decode
+                                         power consumed, but it also restricts where and how fast        phases have divergent hardware and power requirements.
+                                         data centers can be built due to a limited power supply.        Prefill is more compute-intensive and requires higher power
+                                         The growth in AI runs counter to power grid limitations,        than the decode phase which is memory-intensive. We can
+                                         leading to the primary limiter to AI capabilities and abun-     take advantage of the differences to combine disaggrega-
+                                         dant intelligence being the availability of power rather than   tion with power management by allocating more power to
+                                         cost or other resources (Altman, 2025). The metric of AI        GPUs running prefill and less to GPUs running decode. We
+                                         viability is now being expressed in terms of how much           evaluate performance using goodput and SLO attainment
+                                         compute can one deliver for a fixed power budget or Com-        (described in Section 4), which measure the number of re-
+                                         pute/GigaWatts (OpenAI, 2025) .                                 quests completed within latency targets (Zhong et al., 2024).
+                                                                                                         Figure 1 below shows the results for goodput as a function
+                                         Disaggregation has been proposed as a solution to improve       of queries per second (QPS) per GPU on an AMD Instinct™
+                                         throughput and increase resource utilization (Zhong et al.,     MI300X GPU node with 8 GPUs running Llama-3.1-8B
+                                         2024)(Patel et al., 2024b). LLM disaggregation is a tech-       with tensor parallelism of 1 (TP=1). All schemes utilize
+                                         nique that separates the two main phases of large language      disaggregation with eight GPUs with a power cap of 4800W
+                                            *Equal contribution 1 AMD Research and Advanced De-          total GPU power. However, two of the schemes shift the
+                                         velopment 2 Department of Computer Sciences, University of      number of GPUs allocated to each compute phase while our
+                                         Wisconsin-Madison, Madison, Wisconsin, USA. Correspondence      solution utilizes non-uniform power allocation to deliver the
+                                         to: Sangeeta Chowdhary <sangeeta.chowdhary@amd.com>.            best overall results.
+                                         Power Aware Dynamic Reallocation For Inference
+
+                                                                      limits available power, especially in Europe and Asia, result-
+                                                                      ing in small models running on a few GPUs with throughput
+                                                                      limited by immutable power constraints (Kramer, 2024).
+                                                                      This work presents RAPID. It combines disaggregation with
+                                                                      static and dynamic GPU and power allocation. The goal
+                                                                      is to improve performance within a fixed power budget.
+                                                                      We measure performance using time-to-first-token (TTFT)
+                                                                      and time-per-output-token (TPOT) SLO attainment. The
+                                                                      system uses heterogeneous GPUs and power allocation to-
+                                                                      gether with disaggregation. This allows more compute to
+                                                                      be provisioned within the same power envelope, improving
+Figure 1. Goodput results for disaggregation schemes with varying     overall compute per watt. The paper makes the following
+GPUs (4 Prefill, 4 decode [4P4D], 5 prefill, 3 decode [5P3D], and 4   contributions:
+prefill, 4 decode with non-uniform power cap [4P4D]-RAPID) as a
+function of queries per second (QPS) per GPU. All configurations
+use a 4800W node power budget. Higher goodput values are better.          • Proposes a disaggregation-conscious power allocation
+                                                                            scheme to improve performance metrics;
+
+                                                                          • Develops an algorithm that consolidates power con-
+In this paper, we present a resource allocation scheme called
+                                                                            straints with the fluctuating requirements of incoming
+RAPID that combines static and dynamic GPU allocation
+                                                                            requests to deliver a performant solution for signifi-
+with power allocation to improve SLO attainment and Com-
+                                                                            cantly less power; and
+pute/W under power-constrained scenarios across disaggre-
+gation schemes. Past work has addressed related topics                    • Incorporates power constraints into the vLLM sched-
+on disaggregation, dynamic GPU allocation, and/or power                     uler for power-conscious disaggregation and presents
+optimization in LLM inference. Table 1 below compares                       results that show comparable performance for signifi-
+and contrasts our paper to related works and is discussed                   cantly less power.
+further in Section 6. The key difference is that RAPID is
+the only solution that combines GPU allocation with power
+allocation and SLO attainment to maximize performance                 2     LLM S AND P OWER
+in power-constrained scenarios and deliver the best Com-              GPU heterogeneity can be created through explicit control
+pute/W.                                                               of power and frequency limits across GPUs within a node.
+Another unique aspect of this work is that our solution fo-           Prior work has explored frequency scaling to improve the
+cuses on smaller models that run on a single GPU within               energy efficiency of inference (Kakolyris et al., 2025; Sto-
+a node rather than large models that run across a cluster.            jkovic et al., 2025). In contrast, our approach focuses on
+RAPID can be extrapolated to larger models using more                 adhering to power provisioning constraints to maximize
+GPUs and larger clusters, with power budgeting at different           compute capacity within a fixed power budget. The objec-
+granularity – either at the node level as the paper currently         tive is to optimize goodput per watt while maintaining the
+analyzes, or at the rack scale with a fully connected high-           required performance level.
+bandwidth interconnect between GPUs (AMD, 2025). We
+focus on models that fit within a GPU for the following               2.1   Power Capping
+reasons: 1) the computational capabilities of a single GPU
+                                                                      Power capping each GPU within a node enables the provi-
+continues to increase, enabling ever larger models to fit
+                                                                      sioning of more systems within a fixed data center power
+within a single GPU (Emberson & Owen, 2025); 2) large
+                                                                      budget.Limiting GPU power has been considered in prior
+foundational models are not the best solution for many appli-
+                                                                      work (Patel et al., 2024b;a). The power limits, however,
+cations due to cost, privacy and security, and the complexity
+                                                                      were set at the node or cluster level, and power was dis-
+of adapting large models for the domain in question; and 3)
+                                                                      tributed equally across all GPUs. In this work, we examine
+smaller models offer tunability, flexibility, and cost savings
+                                                                      capping power for GPUs within a node while distributing
+and are expected to be deployed at a greater rates for en-
+                                                                      power unevenly across GPUs based on the characteristics
+terprise and agentic use cases (Belcak et al., 2025; Jerrom,
+                                                                      of the function running on each GPU (prefill or decode) and
+2025). The final reason for focusing on smaller deploy-
+                                                                      SLO requirements. As long as the aggregate GPU power
+ments is the availability of power. Hyperscalars may be able
+                                                                      adheres to its power limit, the power allocated to each GPU
+to amass the power required for large-scale deployment in
+                                                                      can vary.
+remote regions. However, enterprise customers require on-
+premises deployment close to metropolitan regions, which              Consider the AMD Instinct™ MI300X Platform (Figure 2)
+                                          Power Aware Dynamic Reallocation For Inference
+
+
+                                           Table 1. Comparison of existing work to RAPID.
+                       Solution                           Optimization            Dyn Power           Disagg.       Dyn. GPU
+                                                                                    Alloc                             Alloc
+           POLCA (Patel et al., 2024a)                Power Oversubscription         No                 No              No
+        DynamoLLM (Stojkovic et al., 2025)               Power Reduction             Yes                No              No
+           Splitwise (Patel et al., 2024b)                 Cost, Power               No                 Yes         Infrequent
+                                                         Oversubscription
+          DistServe (Zhong et al., 2024)                Performance, TCO             No                 Yes             No
+          DynaServe (Ruan et al., 2025),                Performance, TCO             No                 Yes             Yes
+          WindServe (Feng et al., 2025)
+                      RAPID                             Node Power Caps              Yes                Yes             Yes
+
+
+
+
+Figure 2. An eight GPU AMD Instinct™ MI300X Platform show-
+ing XGMI bandwidth and GPU TDP limits.                                 Figure 3. Time series of total GPU power for an uncapped node
+                                                                       when running LongBench with a maximum input token size of 8K
+                                                                       and QPS/GPU=1.5. Grey line indicates power limit of 4800W for
+with eight GPUs and a budget of 750W total board power                 total GPU power.
+(TBP) per GPU (AMD, 2023) 1 . Each GPU cannot sustain a
+higher power than its maximum rating, which is determined
+by the power delivery network and thermal limits. A fully              can complement power oversubscription, optimizing perfor-
+provisioned AMD Instinct™ MI300X GPU node requires                     mance within a node or rack under a fixed power envelope.
+750 × 8 or 6000 watts to power all GPUs. GPU power can                 In this paper, we evaluate with a node power budget of
+be lower than TBP when idle or running a light workload.               4800 W. As shown in Figure 3, the node frequently exceeds
+Power oversubscription takes advantage of the difference               this limit. The figure illustrates a run of the LongBench
+between actual and provisioned power to add more devices               dataset with input sizes up to 8 K tokens and QPS / GPU
+to a fixed power budget, under the assumption that the sys-            = 1.5. Results are plotted as 10 ms rolling averages for
+tem will not often exceed power limits (Patel et al., 2024a).          the coalesced (non-disaggregated) configuration. Although
+Power oversubscription requires mechanisms that monitor                total GPU power remains below the 6000 W hardware limit,
+system power and throttle usage when power limits are at               there are many intervals where it surpasses the 4800 W
+risk of being exceeded. When multiple GPUs draw high                   budget.
+power simultaneously for sustained periods, frequent throt-
+tling can occur, reducing overall performance.                         Figure 4(a) and 4(b) below show the performance impact of
+                                                                       power caps on the TTFT and TPOT for Llama-3.1-8B
+In contrast, RAPID achieves higher compute capacity within             with 4096 input tokens, 128 output tokens, varying batch
+the same power budget by managing disaggregated GPUs                   sizes, and tensor parallelism of 1. Each GPU runs with
+based on their phase characteristics. It can operate at the            power caps ranging from 400W to 750W in 50W incre-
+node level or, eventually, at rack scale, reducing the need            ments. Each point in Figure 4(a) and 4(b) represents the
+for the complex power monitoring and control required in               average across ten runs with a warm-up period between the
+traditional oversubscription systems. Moreover, RAPID                  runs to remove variability due to temperature. Performance
+    1                                                                  results are relative to the 90th percentile latencies for the
+      Total board power refers to the sum of all power consumption
+or losses on the GPU card including power delivery and voltage         400W configuration. The y-axis indicates the performance
+regulator inefficiencies, etc., and is an accurate representation of   benefit of operating with a higher power budget. The prefill
+the total power consumed per GPU.                                      phase, due to its computational intensity, is more sensitive to
+                                       Power Aware Dynamic Reallocation For Inference
+
+power caps than the decode phase. Hence, the TTFT latency          Algorithm 1 Dynamic Resources Scheduling
+degrades more with lower power than the TPOT latency.               1: Input: GPU snapshot (P, D), power budget B
+TPOT continues to improve at a reasonable rate between              2:        recent metrics (TTFT, TPOT, rateP , rateD )
+400W and 600W before flattening out, and TTFT begins                3:        queues (QP , QD )
+to flatten out after 700W. Similar insights were provided           4: Constants:MINP , MAXP , TTFTSLO , TPOTSLO
+in the Splitwise work (Patel et al., 2024b), and they can be           THRESHOLD, MIN TIME, COOLDOWN
+leveraged to distribute power unequally across GPUs in a            5: Variables: last move time ← 0
+disaggregated scenario based on how effectively each task           6:           now ← current time
+meets its SLOs.
+                                                                    7: while True do:
+                                                                    8:    if (TTFT > TTFTSLO ) ∧ (|QP | > THRESHOLD)
+2.2   Dynamic Power Shifting
+                                                                    9: ∧ (TPOT < TPOTSLO ) ∧
+RAPID supports not only heterogeneous power allocation             10: ((now − last move time) > COOLDOWN) then
+for GPUs within a node, but also dynamic power shifting            11:        M OVE P OWER(from=Decode, to=Prefill)
+between GPUs on the node. Power can be shifted between             12:        if P OWER L IMITS R EACHED then
+prefill and decode GPUs based on the workload requirement.         13:             M OVE GPU(from=Decode, to=Prefill)
+How quickly power can be reallocated depends on how                14:             D ISTRIBUTE U NIFORM P OWER(AllGPUs)
+long it takes the power management firmware to reach the           15:        end if
+capped power limit. To avoid exceeding the total GPU               16:        last move time ← now
+power, RAPID ensures that the source GPU(s) whose power            17:    else if (TPOT > TPOTSLO ) ∧ (TTFT < TTFTSLO )
+will be reallocated each have their power lowered before               ∧ ((now − last move time) > COOLDOWN) then
+reallocating the power to the sink GPU(s).                         18:       M OVE P OWER(from=Prefill, to=Decode)
+                                                                   19:       if P OWER L IMITS R EACHED then
+We analyze the power capping capabilities of the AMD
+                                                                   20:            M OVE GPU(from=Prefill, to=Decode)
+Instinct™ MI300X GPU using AMD SMI (AMD, 2024a).
+                                                                   21:            D ISTRIBUTE U NIFORM P OWER(AllGPUs)
+Other works have utilized frequency capping as a proxy for
+                                                                   22:       end if
+power capping due to the non-deterministic nature of power
+                                                                   23:       last move time ← now
+capping on other systems (Patel et al., 2024a; Stojkovic et al.,
+                                                                   24:    end if
+2025). Figure 4(c) shows the result of a 47% reduction in
+                                                                   25:    sleep(MIN TIME)
+power allocated to the GPU. The left side vertical line shows
+                                                                   26: end while
+the initiation of the power cap, and the right side vertical
+line shows when the power cap was met. Due to the large
+reduction in the power cap, the power manager does not
+cap the power immediately, but requires some time to reach         Numerous papers address disaggregation and hardware uti-
+the new power limit. Once reached, the system adheres to           lization (Patel et al., 2024b; NVIDIA, 2025; Kamath et al.,
+the power limit. RAPID uses a conservative value in the            2025; Zhong et al., 2024; Ruan et al., 2025; Jiang et al.,
+hundreds of milliseconds, from when a power-reduction              2025; Feng et al., 2025), and some cover the combination
+command is sent to the source GPUs until the sink GPUs             of power and disaggregation. For instance, in the split-
+can increase their power budget. All of this is managed by         wise paper, prefill and decode are disaggregated across
+vLLM through AMD SMI command-line interface (AMD,                  pools of nodes with the whole node servicing either pre-
+2024a).                                                            fill or decode (Patel et al., 2024b). In addition, the pools
+                                                                   of nodes may utilize different hardware resources such as
+                                                                   lower power and lower cost A100s used for the less compute
+3     D ISAGGREGATION AND P OWER                                   intensive decode phase and higher power and higher cost
+Disaggregation refers to the splitting of phases for inference     H100s used for prefill.
+into two groups: prefill and decode. The phases generally          Other works address dynamic resource reallocation to man-
+have orthogonal characteristics and splitting them reduces         age request rate and output token variability (Ruan et al.,
+conflicts between the phases and enables load balancing            2025; Feng et al., 2025). Request rate is defined as the
+each phase based on the request characteristics. In addition,      number of incoming queries per second. Request rate, along
+it enables independent optimization of each phase either           with the number of input and output tokens, directly governs
+with specialized hardware (NVIDIA, 2025) or by judicious           the system’s utilization balance between prefill and decode
+power management with approaches like RAPID.                       GPUs. Unlike co-located setups, where both stages share
+                                                                   the same resources, disaggregated architectures must con-
+                                                                   tinuously adapt to rate fluctuations to prevent pipeline stalls.
+                                                                   High or bursty request rates increase prefill pressure, caus-
+                                        Power Aware Dynamic Reallocation For Inference
+
+
+
+
+                   (a)                                           (b)                                         (c)
+
+Figure 4. (a) Prefill P90 TTFT and (b) Decode P90 TPOT latency as a function of GPU power and batch size. (c) Effectiveness of power
+cap initiated by amd-smi command.
+
+
+ing decode queues to fill faster than they can drain, whereas          manner. Our implementation extends the vLLM engine to
+sparse or variable arrivals can leave decode GPUs under-               spawn separate worker processes, each bound to a dedicated
+utilized. This temporal variability, common in real-world              GPU that can act as a prefill worker or a decode worker. A
+workloads such as those from Microsoft (Stojkovic et al.,              central scheduler process receives incoming requests, routes
+2025), challenges static resource allocation and motivates             them to a specific worker, and coordinates inter-stage com-
+dynamic scheduling of GPU resources to prefill and decode.             munication, i.e., the transfer of the KV-cache. Each worker
+                                                                       process has a local scheduler that batches requests based on
+Disaggregation is an integral aspect of GPU management in
+                                                                       the GPU’s memory capacity.
+production systems from both NVIDIA and AMD (NVIDIA,
+2025; He & Luo, 2025). Recently, specialized hardware de-              We eliminate the host as a bottleneck by implementing di-
+signs have also been proposed to accelerate the prefill phase          rect GPU-to-GPU KV-cache transfer using HIP IPC and
+in disaggregated deployments (NVIDIA, 2025). Overall,                  XGMI (AMD, 2024b; 2023). Memory pointers are shared
+disaggregation improves service throughput for a fixed set             across devices to achieve fast, contention-free communi-
+of resources by decoupling execution phases and allocating             cation at runtime. We implement a persistent ring buffer
+resources according to the specific demands of each phase.             shared across GPUs for KV and hidden state transfer. When
+                                                                       the KV-cache has been generated for all model layers, the
+3.1   Disaggregation Metrics                                           prefill GPU publishes handles for the next available slot in
+                                                                       the ring; the decode GPU can consume it as soon as the
+LLM services have internal metrics that describe service               corresponding ready flag is set. Each slot in the ring buffer
+level objectives (SLOs) or tiers that promise priority pro-            contains the KV-cache per request, input token, and ROI
+cessing for customers and consistent speed even during peak            metadata. To ensure correctness and minimize blocking, we
+demand (OpenAI, 2025). Meeting these SLOs is important                 use per-slot atomic ready flags and coordinate event-based
+to customer satisfaction, potentially requiring additional re-         synchronization with low-overhead polling.
+sources to meet SLOs during high demand phases. This not
+only increases cost, but also reduces the amount of compute            Note that RAPID utilizes bulk KV-cache transfer. Given
+achievable within a fixed power budget.                                the intra-node high-bandwidth connectivity, bulk KV-cache
+                                                                       transfers did not incur significant latency overhead. Al-
+Optimizing for throughput is not adequate for measuring                though we analyze intra-node disaggregation in this imple-
+performance under SLOs since it does not account for tail              mentation, such a solution should scale to future rack-scale
+latencies and outliers. We use the goodput metric described            systems with tens to hundreds of GPUs, supported by low-
+in (Zhong et al., 2024) as the measure of goodness for this            latency communication fabrics to link the GPUs (AMD,
+work. Goodput is defined as a measure of SLO attainment,               2025). In addition, our disaggregation scheme uses a pull
+focusing on both time to first token (TTFT) and time per               mechanism for KV-cache transfers, with the decode GPUs
+output token (TPOT). Across a set of input requests, goodput           retrieving data from the prefill GPU as needed while the pre-
+tracks the number of requests that meet both the TTFT and              fill GPU continues with the next batch of inference requests.
+TPOT SLOs utilized by the service provider.                            We maintain a request buffer of size 32, determined by the
+                                                                       system’s memory capacity.
+3.2   RAPID Implementation
+RAPID is implemented on top of the vLLM 0.8.4 framework                3.3   Dynamic Resource Management
+for an AMD Instinct™ MI300X GPU node (Kwon et al.,                     RAPID combines dynamic GPU scheduling with dynamic
+2023). We expanded the existing vLLM implementation                    power redistribution strategies to further optimize perfor-
+to execute across all GPUs within a node in a performant
+                                         Power Aware Dynamic Reallocation For Inference
+
+mance. Disaggregation reduces conflicts between prefill              In contrast to WindServe (Feng et al., 2025), which uses
+and decode and enables resource balancing based on request           model-driven simulations and latency estimations to pre-
+characteristics and the requirements of each phase. How-             dict future contention, our approach is fully observation-
+ever, it treats all GPUs as being uniform. In RAPID, we use          driven and requires no profiling or workload forecasting.
+power allocation in addition to dynamic GPU allocation to            While WindServe schedules requests based on predicted
+differentiate between prefill and decode GPUs and create             compute-to-communication ratios and prefetches GPU re-
+heterogeneity across GPUs without resorting to bespoke               sources in anticipation of future demand, our design reacts
+hardware. The benefits of additional power, especially for           to actual queue growth and SLO violations, offering faster
+the prefill phase, can be significant. According to Figure 4,        adaptation and greater robustness in the face of noisy or
+a GPU running prefill can realize up to a 1.8x speedup for           unpredictable prompt distributions. Our reactive scheduler
+a 1.87x increase in power whereas decode speedup flattens            improves queue latency and SLO attainment under tight
+out between 1.3x to 1.5x. By monitoring request arrival pat-         power budgets and disaggregated execution environments.
+terns and reacting to changes in rate and burstiness, RAPID
+                                                                     To handle backpressure, the algorithm continuously moni-
+can reassign GPU roles and/or rebalance power budgets
+                                                                     tors per-GPU input queue lengths as a proxy for overload
+to maintain low tail latency and maximize compute/Watt
+                                                                     in each role. When prefill GPUs show consistently large
+efficiency.
+                                                                     queues while decode queues are empty or lightly loaded,
+We implement two types of allocation: static and dynamic.            this indicates structural imbalance and triggers both power
+In the static allocation (Static), the user statically assigns the   reallocation and GPU role reassignment to alleviate conges-
+number of prefill and decode GPUs, as well as the power              tion. Unlike systems that rely solely on performance metrics
+allocated to each GPU. All GPUs assigned to the same phase           like latency or throughput, we explicitly treat queue buildup
+have the same power allocation, but the power may differ             as an early indicator of stress, allowing the scheduler to
+between prefill GPUs and decode GPUs. In the dynamic                 react before SLO violations become severe.
+solution (Dynamic), the number of GPUs assigned to each
+                                                                     To avoid oscillatory behavior caused by frequent power
+phase and/or the power allocated to the GPUs in each phase
+                                                                     shifts or GPU role shifting, the scheduler incorporates a
+can vary across execution. As in the static case, the power
+                                                                     cooldown period between successive reallocation decisions.
+for the GPUs in each phase is homogeneous, but it can vary
+                                                                     After any power adjustment or GPU migration, the control
+between decode and prefill GPUs. Shifting power from
+                                                                     loop enforces a configurable delay (e.g., 2s–6s) before mak-
+one GPU to another is relatively fast and requires minimal
+                                                                     ing additional changes, giving the system time to stabilize
+overhead. The only requirement is that power from the
+                                                                     and absorb the impact of recent actions. This mechanism
+source GPUs is reduced before being allocated to the sink
+                                                                     acts as a form of implicit hysteresis, ensuring that tran-
+GPUs, so that the total GPU power for the node is not
+                                                                     sient fluctuations in queue length or latency do not result in
+exceeded.
+                                                                     constant role-switching or ping-ponging of power between
+The dynamic Algorithm 1 is reactive, and it allocates re-            GPUs. The cooldown also prevents amplification of noise in
+sources based on observed runtime behavior, including                reactive metrics like TTFT and TPOT, which are sensitive to
+TTFT, TPOT, and input queue lengths. We manage power                 small changes in batch composition or request arrival bursts.
+and GPUs and move them to find a balance between prefill             By combining queue-based triggering with a cooldown pe-
+and decode workers. Rather than relying on latency predic-           riod between adjustments, our algorithm stays responsive
+tion models or offline token-level profiling, our control loop       while avoiding unnecessary or rapid changes, ensuring sta-
+monitors live queue pressure and recent performance issues           bility even under bursty or unpredictable workloads.
+to determine whether prefill or decode is currently limiting
+performance. When TTFT exceeds its target and decode                 4    E XPERIMENTAL S ETUP
+GPUs are underutilized, power is shifted from decode to
+prefill or an idle decode GPU is reassigned to assist prefill.       We use the AMD Instinct™ MI300X GPU with 192GB of
+Conversely, if TPOT degrades and prefill appears idle, the           HBM memory per GPU in an 8-GPU node configuration
+system incrementally moves resources back to decode. This            shown in Figure 2. Each GPU has a total board power
+power shifting loop operates at sub-second intervals, fol-           (TBP) of 750 watts per GPU. We built RAPID on top of the
+lowing the requirements stated above to ensure node power            vLLM 0.8.4 code base2 . For the baseline, we used vLLM
+limits are not violated. Shifting GPUs between phases in-            in coalesced mode. The results for the non-disaggregated
+curs a larger performance overhead, requiring the GPUs to            configurations are generated using chunked prefill (Agrawal
+drain their current state before being shifting to the other         et al., 2024) while the disaggregated solutions utilize the
+phase. Hence, GPU reallocation occurs at a slower pace, on               2
+                                                                           vLLM is copyrighted by the vLLM Team and is sub-
+the order of two to five seconds.
+                                                                     ject to the Apache v2 license. You can find vLLM here:
+                                                                     https://github.com/vllm-project/vllm.
+                                      Power Aware Dynamic Reallocation For Inference
+
+implementation described in Section 3.2.                         budget of 4800W (600W/GPU).
+Results are generated using LongBench and Sonnet datasets
+(vLLM Project Contributors, 2025; Bai et al., 2025) with         5.1   Static Analysis
+varying request rate. The LongBench dataset shows a unique       We use the LongBench dataset with up to 8K input tokens
+distribution of long requests, which can affect the effective-   and SLOs of TTFT = 1 second, TPOT = 40ms, and 25ms
+ness of disaggregation and power allocation schemes. We          to showcase the benefits of RAPID. We select stricter SLOs
+limited the LongBench data to a maximum of 8K input to-          compared to WindServe (Feng et al., 2025) as we evaluate
+kens to fit reasonably within the experimental system and        on a smaller model. We also show how our static approach
+the SLO constraints set for the analysis. Sonnet is used to      scales with LongBench as the SLO scales for the fixed re-
+verify the robustness of the dynamic RAPID algorithm for         quest rate. Reflecting the robustness of our approach as the
+varying input sizes and distributions in a controlled manner.    latency requirements change, similar to DistServe (Zhong
+We use input token lengths of 8K and 512, and output token       et al., 2024). To understand the impact of power on perfor-
+lengths of 128 and 512. We use a Poisson distribution for        mance, we ran the coalesced and disaggregated solutions at
+input arrival times.                                             6000W and 4800W. The best GPU and power allocations
+We use Llama-3.1-8B as the exemplar model for our                for the disaggregated solutions were determined empirically.
+analysis. We focus on a single-GPU model because GPUs            We shifted GPUs between prefill and decode by increments
+are growing in size and capabilities, enabling ever-larger       of one, and shifted power by 50W in the 4P4D configura-
+models to fit into a single GPU. At the same time, infer-        tions to identify 4P-750W/4D-450W as the optimal configu-
+ence costs and the rise of enterprise and agentic use cases      ration for 4800W solution.
+are expected to drive the adoption of smaller models. The        Figure 5 (a) shows SLO attainment as the per-GPU request
+AMD Instinct™ MI300X GPU has 196GB of HBM capac-                 rate increases for LongBench with SLOs as TTFT = 1 sec-
+ity, while the upcoming MI450X GPU has 2.2x the mem-             ond and TPOT = 40ms. At an 80% SLO threshold, the
+ory capacity at 432GB (AMD, 2025) and can easily fit             6000W disaggregated configuration with four prefill and
+current mid-size or larger models. We focus on dynamic           four decode GPUs (4P4D-750W) sustains 1.5× higher re-
+management within a single node for the paper, but these         quest rate than the coalesced baseline (Coalesced-750 W).
+same principles and algorithms apply to multi-GPU models         Dropping the power to 4800W (4P4D-600W) reduces the
+and rack-scale systems such as the Helios system with 72         sustainable request rate to 1.2x that of the coalesced so-
+GPUs (AMD, 2025).                                                lution. However, with a 1200W reduction in GPU power
+The key metrics reported are TTFT and TPOT in the context        and assuming GPU power accounts for 60% of total node
+of SLO attainment and goodput. TTFT is defined as the            power, the resulting QPS/W is 1.36x higher than the coa-
+time required to process the prompt and generate the first       lesced 6000W solution. Finally, we evaluate a non-uniform
+token, and TPOT is the average time per token to generate        power distribution (4P-750W/4D-450W) with prefill GPU
+the remaining output tokens (Nguyen et al., 2025). Because       power set to 750W and decode GPU power set to 450W. The
+the decode GPU pulls the KV-cache from the prefill GPU,          4P-750/4D-450 solution delivers comparable performance
+any KV-cache transfer latency after the generation of the        to a disaggregated solution (4P4D-750W) while consuming
+prefill token is included in the cost of the subsequent token    1200 fewer watts. At 80% SLO attainment, the configura-
+generation. Hence the KV-cache transfer latency impacts          tion achieves 1.1× higher QPS/W than the disaggregated
+TPOT and not TTFT. We also assess the compute capability         baseline (4P4D-750W) and 1.7× higher QPS/W than the
+per provisioned power using QPS/Watt as a metric of good-        coalesced 6000W baseline (Coalesced-750W). As a final
+ness that incorporates both performance improvements and         option, we also evaluate a modified disaggregation scheme
+provisioned power constraints. We analyze QPS/Watt using         with five prefill and three decode GPUs at a similar power
+average provisioned GPU power. GPUs are the largest com-         budget (5P3D-600W). Although this resulted in better per-
+ponent of node power, accounting for 50%-60% of the node         formance than the 4P4D-600W solution, it did not achieve
+power budget with cooling, power delivery losses, and mis-       the same performance as the 4P-750W/4D450-450W solu-
+cellaneous components (CPUs, NIC, DIMMs) accounting              tion. Shifting power from decode to prefill GPUs produced
+for the rest (Patel et al., 2024a).                              better results than adding more GPUs to the problem.
+                                                                 To provide a deeper understanding of why SLO attainment
+5    R ESULTS AND A NALYSIS                                      improves with non-uniform power distribution, we analyzed
+                                                                 TTFT latency for the 4P4D-600W and the 4P-750W/4D-
+This section shows results for RAPID with static and dy-         450W configurations at a rate of 1.5 QPS/GPU (Figure 6).
+namic resource allocation using non-disaggregated (coa-          The latency is split into time spent in the queue (Queuing
+lesced) and disaggregated solutions in a power-constrained       Delay) and time spent processing input tokens (ExecTime).
+                                      Power Aware Dynamic Reallocation For Inference
+
+
+
+
+                             (a)                                                              (b)
+
+Figure 5. (a) SLO attainment with LongBench TTFT = 1 s and TPOT = 40 ms, and (b) SLO attainment with LongBench TTFT = 1 s and
+TPOT = 25 ms.
+
+
+                                                                 To examine how the system scales under changing latency
+                                                                 requirements, we uniformly vary the SLOs from relaxed
+                                                                 targets of TTFT = 2 s and TPOT = 80 ms (2× the baseline) to
+                                                                 stricter targets of TTFT = 0.5 s and TPOT = 20 ms (0.5x the
+                                                                 original SLOs). As shown in Figure 7, for QPS/GPU values
+                                                                 of 1.25, 1.375, and 1.5, the non-uniform power configuration
+                                                                 consistently outperforms other disaggregated setups under
+                                                                 the same power budget and matches the performance of
+                                                                 the higher-power 4P4D-750W configuration until the SLOs
+                                                                 become highly restrictive.
+
+                                                                 5.2   Dynamic RAPID
+                                                                 The analysis with varying SLOs highlights the need for a
+Figure 6. Queuing delay and execution time for 4P4D-600W rela-   mechanism to identify the best configuration based on the
+tive to the 4P-750W/4D-450W configuration for LongBench.
+                                                                 characteristics of the input dataset and SLO requirements.
+                                                                 Dynamic RAPID achieves this goal by adjusting to the needs
+                                                                 of the dataset and user requirements.
+The relative execution time holds steady across the run and      To highlight the capabilities of dynamic RAPID, we use
+is, on average, 15% slower than the 750W prefill GPU in          Sonnet to create a synthetic workload with 1000 prefill
+the non-uniform solution. However, the additional prefill        heavy requests (8K input tokens, 128 output tokens) and
+latency accumulates, creating backpressure and increasing        1000 decode heavy requests (500 input tokens, 500 output
+queuing delay. Queuing delay remains mostly negligible           tokens) that follow a Poisson distribution for arrival times.
+for 4P-750W/4D-450W but increases dramatically for the           We use the same TTFT SLO (TTFT=1sec) across the full
+uniform power distribution case as the backpressure builds       workload, but tighten TPOT SLO from 40ms during the
+as requests are processed.                                       prefill heavy portion to 20ms for the decode heavy portion
+                                                                 in order to stress both TTFT and TPOT during different
+Figure 5(b) shows SLO attainment for LongBench when
+                                                                 phases of operation.
+the TPOT target is tightened to 25 ms. Under these stricter
+SLOs, the performance of the 4P-750W/4D-450W configu-            Figure 8 below shows SLO attainment with dynamic and
+ration degrades, as allocating more power to prefill reduces     static power and GPU management solutions. The standard
+the power available for decode and negatively impacts TPOT.      disaggregation solutions (4P4D-600W and 5P3D-600W)
+In this setting, the 4P-675W/4D-525W configuration outper-       has the lowest SLO attainment. The static (4P-750W/4D-
+forms all other setups. This sensitivity to workload-specific    450W) and dynamic (4P4D-DynPower) power allocation
+SLOs underscores the importance of dynamic power alloca-         schemes in RAPID have similar SLO attainment because
+tion, in which power can be continuously adjusted between        the 4P4D-DynPower solution converged on the same power
+the prefill and decode phases based on observed perfor-          distribution as the static 4P-750W/4D-450W solution. Nei-
+mance.
+                                      Power Aware Dynamic Reallocation For Inference
+
+
+
+
+Figure 7. Comparison of SLO scaling for disaggregated solutions with uniform and non-uniform power allocation. Each subplot
+corresponds to QPS/GPU = 1.25, 1.375, and 1.5, respectively.
+
+
+                                                                 GPUs for prefill during the first phase and shifting to seven
+                                                                 GPUs for decode during the second phase. The algorithm
+                                                                 guarantees a minimum of at least one GPU for each phase.
+                                                                 Dynamic GPU management delivers more compute cycles/s
+                                                                 to the pool than modifying a GPU’s power cap between
+                                                                 400W and 750W would. Hence RAPID with dynamic GPU
+                                                                 management achieves better results in scenarios with large
+                                                                 variability across prefill and decode heavy phases.
+                                                                 Figure 9(c) below shows how RAPID combines dynamic
+                                                                 GPU and power allocation to produce superior results. Start-
+                                                                 ing with an even distribution in power and GPUs, RAPID
+                                                                 attempts to meet SLOs by moving power to prefill GPUs
+                                                                 at 1 . When this is not sufficient, RAPID reallocates a de-
+Figure 8. SLO attainment for static and dynamic RAPID configu-
+                                                                 code GPU to prefill at 2 . The combination of an additional
+rations.
+                                                                 GPU and additional power at 3 satisfies SLOs attainment
+                                                                 until the dataset begins to transition from the prefill-heavy
+ther of the power reallocation solutions achieve good results    portion to the decode-heavy portion at 4 . At this point,
+because power reallocation alone has limited benefit in de-      power is reallocated to the decode GPUs. When this is not
+code heavy scenarios. The dynamic GPU allocation scheme          sufficient, GPUs are reallocated from prefill to decode un-
+(DynGPU-600W) allocates 600W to each GPU but is able             til seven GPUs shift to decode to maintain SLOs. At the
+to improve performance by shifting GPUs between prefill          same time, power remains constant at 600W at 5 , match-
+and decode to balance workload requirements. Finally, the        ing the behavior of the dynamic GPU allocation scheme in
+DynGPU-DynPower scheme dynamically allocates GPUs                Figure 9(b). By combining dynamic power and dynamic
+and power based on SLOs and performs best overall, achiev-       GPU allocation, RAPID improves upon both schemes and
+ing a higher QPS/GPU than all other configurations.              achieves the best overall results.
+
+Figures 9(a) and (b) below illustrate dynamic RAPID manag-       To summarize, we showed the benefits of non-uniform
+ing power and GPU allocation, respectively, for the Sonnet       power distribution between prefill and decode GPUs in a
+dataset results presented in Figure 9 at a QPS/GPU rate of       disaggregation scenario, highlighting how judicious power
+2.0. The data collected for Figure 9 below were averaged         allocation across GPUs within a node can improve disag-
+across three runs and the management analysis is from a          gregation results. We analyzed how a dynamic allocation
+representative run. During the prefill heavy portion, the        mechanism can adapt GPU and power allocation to chang-
+4P4D-DynPower solution maximizes prefill GPU power at            ing patterns and requirements. Finally, although the so-
+750W. For the decode heavy portion, the power across all         lutions presented were at the node level, we expect these
+GPUs is set to 600W. The algorithm limits decode GPUs            solutions to translate to larger rack-scale systems with tens
+to a peak of 600W because decode performance does not            to hundreds of GPUs.
+scale much above 600W (Figure 7). Prefill GPUs benefit
+from borrowing power from decode GPUs, but the reverse
+is generally not necessary. The DynGPU-600W configura-
+tion shows significant GPU shifting, dedicating up to six
+                                       Power Aware Dynamic Reallocation For Inference
+
+
+
+
+                   (a)                                          (b)
+                                                                                                            (c)
+
+Figure 9. (a) Dynamic RAPID with fixed GPUs and dynamic power allocation, (b) fixed power and dynamic GPU allocation, and (c) both
+dynamic GPU and dynamic power allocation.
+
+
+6    R ELATED W ORK                                                   enforces GPU-level power caps directly, eliminating the
+                                                                      need for empirical control. DynamoLLM (Stojkovic et al.,
+Disaggregated inference is gaining attention in both                  2025) adjusts frequency and tensor parallelism for energy
+academia and industry for improving latency and hardware              efficiency under SLOs but cannot guarantee a fixed power
+utilization in large language model (LLM) serving. Recent             draw. Our system ensures explicit adherence to provisioned
+systems decouple prompt prefill and token-by-token decode             power budgets using hardware-enforced caps.
+across GPUs or nodes to avoid head-of-line blocking and
+improve throughput under bursty workloads (Patel et al.,              Prior schedulers, such as Clockwork (Gujarati et al., 2020)
+2024b; Zhong et al., 2024). Prior work, such as Splitwise             and Tiresias (Gu et al., 2019) target batch DNN workloads
+and DistServe, demonstrates that separating prefill and de-           rather than token-level, stateful LLM inference. Our power-
+code enables finer GPU specialization and load balancing.             aware, stage-specific scheduling dynamically assigns prefill
+However, these systems assume homogeneous power pro-                  and decode roles per request based on power and load sig-
+visioning and ignore asymmetric power constraints. We                 nals.
+extend disaggregated inference by introducing power-aware             To our knowledge, this is the first system to combine static
+disaggregation, wherein distinct power caps are applied to            and dynamic asymmetric power capping with GPU-level
+prefill and decode GPUs based on their workload profiles.             disaggregation for LLM inference. By aligning power provi-
+Unlike previous efforts, our system treats power as a first-          sioning with workload demand, more power for prefill, less
+class resource alongside compute, using a dynamic sched-              for decode, we achieve better latency and energy efficiency
+uler to reallocate power between GPUs to meet service-level           under tight power budgets. Prior disaggregated systems
+objectives (SLOs) and improve goodput.                                overlook power asymmetry, and prior power-aware systems
+WindServe (Feng et al., 2025) introduces a stream-based to-           lack stage-level disaggregation; our approach unifies both,
+ken scheduler to reduce tail latency in phase-disaggregated           demonstrating their synergy.
+serving but assumes uniform power provisioning. In con-
+trast, our work applies differentiated power caps and adapts          7   C ONCLUSIONS & F UTURE W ORK
+scheduling based on power telemetry, optimizing both la-
+tency and energy efficiency. Splitwise (Patel et al., 2024b)          Disaggregated inference has emerged as an effective ap-
+most closely resembles RAPID, splitting prefill and decode            proach to reduce latency and improve GPU utilization in
+across systems and allocating machines to prefill, decode,            large language model (LLM) serving. We presented a power-
+or mixed pools. However, resource reallocation in Splitwise           aware, disaggregated inference architecture that leverages
+is coarse-grained, and power budgets are static. Our system           the asymmetric power requirements of prefill and decode
+instead reallocates power dynamically between prefill and             to maintain QoS under tight performance constraints while
+decode, or heterogeneously across prefill GPUs, at fine tem-          improving latency robustness and energy efficiency. This
+poral granularity to exploit available power as request rates         work analyzes node-level power management, but the under-
+vary. Other systems (Zhong et al., 2024; Ruan et al., 2025;           lying algorithms can be applied to rack-scale deployments,
+Feng et al., 2025) explore GPU reallocation and KV-cache              larger models, and hardware with higher power-delivery
+transfer overheads but overlook power management.                     capabilities. Future work involves expanding to multi-GPU
+                                                                      (T P > 1) model configurations and incorporating predic-
+POLCA (Patel et al., 2024a) manages cluster-level power               tive methods into the dynamic mechanism for determining
+via frequency caps to avoid power violations, requiring em-           ideal RAPID configurations.
+pirical tuning and recovery mechanisms. In contrast, RAPID
+                                    Power Aware Dynamic Reallocation For Inference
+
+R EFERENCES                                                   Desislavov, R., Martı́nez-Plumed, F., and Hernández-
+                                                                Orallo, J. Trends in AI inference energy consumption:
+Agrawal, A., Kedia, N., Panwar, A., Mohan, J., Kwa-
+                                                                Beyond the performance-vs-parameter laws of deep
+  tra, N., Gulavani, B., Tumanov, A., and Ramjee, R.
+                                                                learning.      Sustainable Computing: Informatics
+ Taming Throughput-Latency tradeoff in LLM infer-
+                                                                and Systems, 38:100857, 2023. ISSN 2210-5379.
+  ence with Sarathi-Serve. In 18th USENIX Sympo-
+                                                                doi:     https://doi.org/10.1016/j.suscom.2023.100857.
+  sium on Operating Systems Design and Implementa-
+                                                                URL         https://www.sciencedirect.com/
+  tion (OSDI 24), pp. 117–134, Santa Clara, CA, July
+                                                                science/article/pii/S2210537923000124.
+  2024. USENIX Association. ISBN 978-1-939133-40-3.
+  URL https://www.usenix.org/conference/                      Emberson, L. and Owen, D. The stock of comput-
+  osdi24/presentation/agrawal.                                 ing power from NVIDIA chips is doubling every 10
+Altman, S.  Abundant Intelligence, 2025. URL                   months, 2025. URL https://epoch.ai/data-
+  https://blog.samaltman.com/abundant-                         insights/nvidia-chip-production.             Ac-
+  intelligence. Accessed: 2025-10-28.                          cessed: 2025-08-10.
+
+AMD. AMD Instinct™ MI300X Platform™, 2023. URL                Feng, J., Huang, Y., Zhang, R., Liang, S., Yan, M., and
+ https://www.amd.com/content/dam/amd/                           Wu, J. WindServe: Efficient Phase-Disaggregated LLM
+ en/documents/instinct-tech-docs/data-                          Serving with Stream-based Dynamic Scheduling. In Pro-
+ sheets/amd-instinct-mi300x-platform-                           ceedings of the 52nd Annual International Symposium
+ data-sheet.pdf.     AMD Data Sheet,Accessed:                   on Computer Architecture, ISCA ’25, pp. 1283–1295,
+ 2025-10-28.                                                    New York, NY, USA, 2025. Association for Comput-
+                                                                ing Machinery. ISBN 9798400712616. doi: 10.1145/
+AMD.         AMD SMI Documentation (v6.3.0).
+                                                                3695053.3730999. URL https://doi.org/10.
+ https://rocm.docs.amd.com/projects/
+                                                                1145/3695053.3730999.
+ amdsmi/en/docs-6.3.0/,       December 2024a.
+ ROCm / AMD System Management Interface documen-              Gschwind, M. AI: It’s All About Inference Now: Model
+ tation Accessed: 2025-10-28.                                   inference has become the critical driver for model perfor-
+AMD.       HIP Documentation (HIP 6.3.42131).                   mance. Queue, 23(2):40–78, May 2025. ISSN 1542-7730.
+ https://rocm.docs.amd.com/projects/                            doi: 10.1145/3733701. URL https://doi.org/10.
+ HIP/en/docs-6.3.0/, December 2024b. ROCm                       1145/3733701.
+ documentation, accessed January 21, 2026.
+                                                              Gu, J., Chowdhury, M., Shin, K. G., Zhu, Y., Jeon, M.,
+AMD. AMD Delivering Open Rack Scale AI Infrastructure           Qian, J., Liu, H., and Guo, C. Tiresias: A GPU Cluster
+ to Unlock Agentic AI, June 2025. URL https://www.              Manager for Distributed Deep Learning. In 16th USENIX
+ amd.com/en/blogs/2025/amd-delivering-                         Symposium on Networked Systems Design and Implemen-
+ open-rack-scale-ai-infrastructure-                             tation (NSDI 19), pp. 485–500, Boston, MA, February
+ to-unlock-agentic-ai.html.                Accessed:            2019. USENIX Association. ISBN 978-1-931971-49-2.
+ 2025-10-15.                                                    URL https://www.usenix.org/conference/
+                                                                nsdi19/presentation/gu.
+Bai, Y., Tu, S., Zhang, J., Peng, H., Wang, X., Lv, X.,
+  Cao, S., Xu, J., Hou, L., Dong, Y., Tang, J., and Li,       Gujarati, A., Karimi, R., Alzayat, S., Hao, W., Kaufmann,
+  J. Longbench v2: Towards deeper understanding and            A., Vigfusson, Y., and Mace, J. Serving DNNs like Clock-
+  reasoning on realistic long-context multitasks, 2025. URL    work: Performance Predictability from the Bottom Up. In
+  https://arxiv.org/abs/2412.15204.                            14th USENIX Symposium on Operating Systems Design
+Belcak, P., Heinrich, G., Diao, S., Fu, Y., Dong, X., Mu-       and Implementation (OSDI 20), pp. 443–462. USENIX
+  ralidharan, S., Lin, Y. C., and Molchanov, P. Small lan-     Association, November 2020. ISBN 978-1-939133-19-9.
+  guage models are the future of agentic ai, 2025. URL          URL https://www.usenix.org/conference/
+  https://arxiv.org/abs/2506.02153.                             osdi20/presentation/gujarati.
+
+Bloomberg Intelligence. Generative AI to Become a $1.3        He, B. and Luo, A.         Unleashing AMD In-
+  Trillion Market by 2032, Research Finds, June 2023.           stinct™ MI300X GPUs for LLM Serving: Dis-
+  URL https://www.bloomberg.com/company/                        aggregating Prefill & Decode with SGLang.
+  press/generative-ai-to-become-a-1-                            https://rocm.blogs.amd.com/software-
+  3-trillion-market-by-2032-research-                           tools-optimization/disaggregation/
+  finds/. Accessed: 2025-10-28.                                 README.html, August 2025. ROCm Blog.
+                                    Power Aware Dynamic Reallocation For Inference
+
+Jerrom, R.   The rise of small language models in               of-gpu-designed-for-massive-context-
+  enterprise AI.     https://www.redhat.com/                    inference, September 2025. Press release.
+  en/blog/rise-small-language-models-
+  enterprise-ai, 2025.                                        OpenAI. Priority Processing for API Customers. https:
+                                                               //openai.com/api-priority-processing/,
+Jiang, Y., Yan, R., and Yuan, B. HexGen-2: Disaggregated        October 2025. Accessed: 2025-10-15.
+   Generative Inference of LLMs in Heterogeneous Envi-
+                                                              OpenAI.      AMD and OpenAI Announce Strategic
+   ronment, 2025. URL https://arxiv.org/abs/
+                                                                Partnership to Deploy 6 Gigawatts of AMD GPUs.
+   2502.07903.
+                                                                https://openai.com/index/openai-amd-
+Kakolyris, A. K., Masouros, D., Vavaroutsos, P., Xydis, S.,     strategic-partnership/, October 2025. Press
+  and Soudris, D. throttLL’eM: Predictive GPU Throttling        release.
+  for Energy Efficient LLM Inference Serving. In 2025
+                                                              Patel, P., Choukse, E., Zhang, C., Goiri, I. n., Warrier,
+  IEEE International Symposium on High Performance
+                                                                B., Mahalingam, N., and Bianchini, R. Characteriz-
+  Computer Architecture (HPCA), pp. 1363–1378, 2025.
+                                                                ing Power Management Opportunities for LLMs in the
+  doi: 10.1109/HPCA61900.2025.00103.
+                                                                Cloud. In Proceedings of the 29th ACM International
+Kamath, A. K., Prabhu, R., Mohan, J., Peter, S., Ram-           Conference on Architectural Support for Programming
+  jee, R., and Panwar, A. POD-Attention: Unlocking              Languages and Operating Systems, Volume 3, ASPLOS
+  Full Prefill-Decode Overlap for Faster LLM Inference.         ’24, pp. 207–222, New York, NY, USA, 2024a. Associa-
+  In Proceedings of the 30th ACM International Confer-          tion for Computing Machinery. ISBN 9798400703867.
+  ence on Architectural Support for Programming Lan-            doi: 10.1145/3620666.3651329. URL https://doi.
+  guages and Operating Systems, Volume 2, ASPLOS                org/10.1145/3620666.3651329.
+ ’25, pp. 897–912, New York, NY, USA, 2025. Associa-          Patel, P., Choukse, E., Zhang, C., Shah, A., Goiri, I. n.,
+  tion for Computing Machinery. ISBN 9798400710797.             Maleki, S., and Bianchini, R. Splitwise: Efficient Gener-
+  doi: 10.1145/3676641.3715996. URL https://doi.                ative LLM Inference Using Phase Splitting. In 2024
+  org/10.1145/3676641.3715996.                                  ACM/IEEE 51st Annual International Symposium on
+Kramer, J. Solving AI’s growing pains at the edge               Computer Architecture (ISCA), pp. 118–132, 2024b. doi:
+  with modular data centers. https://blog.se.                   10.1109/ISCA59077.2024.00019.
+  com/datacenter/2024/09/26/solving-                          Ruan, C., Chen, Y., Tian, D., Shi, Y., Wu, Y., Li, J., and Li, C.
+  ai-growing-pains-edge-modular-data-                           DynaServe: Unified and Elastic Execution for Dynamic
+  centers/, 2024.                                               Disaggregated LLM Serving, 2025. URL https://
+Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu,         arxiv.org/abs/2504.09285.
+ C. H., Gonzalez, J. E., Zhang, H., and Stoica, I. Effi-      Shehabi, A., Smith, S., Hubbard, A., Newkirk, A., Lei,
+ cient Memory Management for Large Language Model               N., Siddik, M., Holecek, B., Koomey, J., Masanet, E.,
+ Serving with PagedAttention. In Proceedings of the ACM         and Sartor, D. 2024 United States Data Center Energy
+ SIGOPS 29th Symposium on Operating Systems Princi-             Usage Report. Lawrence Berkeley National Laboratory,
+ ples, 2023.                                                    December 2024.
+Nguyen, V., Gao, W., Apsey, E., Kudleppanavar, G., Shah,      Stojkovic, J., Zhang, C., Goiri, I. n., Torrellas, J., and
+  N., and Bermudez, E. LLM Inference Benchmark-                 Choukse, E. DynamoLLM: Designing LLM Inference
+  ing: Fundamental Concepts, 2025. URL https:                   Clusters for Performance and Energy Efficiency. In 2025
+ //developer.nvidia.com/blog/llm-                               IEEE International Symposium on High Performance
+  benchmarking-fundamental-concepts/.                           Computer Architecture (HPCA), pp. 1348–1362, 2025.
+                                                                doi: 10.1109/HPCA61900.2025.00102.
+NVIDIA. Dynamo Disaggregation: Separating Prefill
+ and Decode for Enhanced Performance. https:                  vLLM Project Contributors. vLLM: High-throughput
+ //docs.nvidia.com/dynamo/latest/                               and memory-efficient LLM inference and serving.
+ architecture/disagg_serving.html, Octo-                        https://github.com/vllm-project/vllm,
+ ber 2025. NVIDIA Dynamo Documentation.                         2025. vLLM Project, commit 60e9e6a, accessed
+                                                                2025-08-03.
+NVIDIA. NVIDIA Unveils Rubin CPX: A New Class
+ of GPU Designed for Massive-Context Inference.               Zhong, Y., Liu, S., Chen, J., Hu, J., Zhu, Y., Liu,
+ https://nvidianews.nvidia.com/news/                            X., Jin, X., and Zhang, H. DistServe: Disaggregat-
+ nvidia-unveils-rubin-cpx-a-new-class-                          ing Prefill and Decoding for Goodput-optimized Large
+                              Power Aware Dynamic Reallocation For Inference
+
+Language Model Serving. In 18th USENIX Sympo-
+sium on Operating Systems Design and Implementa-
+tion (OSDI 24), pp. 193–210, Santa Clara, CA, July
+2024. USENIX Association. ISBN 978-1-939133-40-3.
+URL https://www.usenix.org/conference/
+osdi24/presentation/zhong-yinmin.
+

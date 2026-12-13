@@ -1,0 +1,402 @@
+URL: https://zap-hosting.com/en/blog/new-feature-configure-vps-ballooning-now-available
+Scaricata: 2026-12-13 23:27 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+New feature: Configure VPS ballooning now available! | ZAP-Hosting
+Skip to content
+🧮
+Is Lifetime with ZapX Pass worth it?
+Work it out for your own servers in 30 seconds.
+Open the Lifetime calculator →
+Game Server
+FiveM
+Minecraft
+VPS
+Dedicated
+Hosting
+ZapX Pass
+Blog
+Minecraft build contest: win €500 with your Frozen Base
+Integrated Boogaloo explained: the new CrazyCraft-style modpack
+Palworld update 1.1: What Side by Side brings on December 15
+News
+Guides
+Company
+Offers
+Insights
+All articles
+ZapX Maker
+ZapX AI Agent
+AI clients via MCP
+View ZapX Pass
+FiveM
+Minecraft
+Palworld
+Hytale
+Valheim
+Satisfactory
+Garry's Mod
+ARK: Survival Evolved
+Arma Reforger
+Rust
+Counter-Strike 2
+Counter-Strike 1.6
+Stormforge
+Silica
+7 Days to Die: Darkness Falls
+Mindustry
+Black Mesa
+Mount & Blade II: Bannerlord
+Minecraft Bedrock Edition
+Minecraft
+FiveM
+CS2
+Rust
+Palworld
+Valheim
+View All Tools
+View all 95+ games
+Rent a Game Server
+8 Best Palworld Server Hosting Providers in 2026 (Compared)
+More gaming news
+Vanilla
+Paper
+Fabric
+Forge
+Spigot
+RLCraft
+All the Mods 10 - ATM10
+The Pixelmon Modpack
+Fabulously Optimized
+Better MC [FORGE] BMC4
+Zombie Invade 100 Days
+SkyFactory 4
+Arachnid Terror - Face Your Arachnophobia
+Trainworks
+JJKSerisi
+OG Collection
+CRAFTBOUND - a sburb story
+All the Mods 9 Expert - ATM9 E
+A Bit o' Everything
+Config generator
+Server Status Checker
+RAM calculator
+Startup script generator
+Log Analyzer
+Skin Editor
+Minecraft server list
+View All Tools
+View all Modpacks
+Minecraft build contest: win €500 with your Frozen Base
+More about Minecraft
+Domains
+Web hosting
+TeamSpeak
+Discord Bot
+Go to shop
+Server monitoring
+Port Checker
+SSL Checker
+DNS Propagation Checker
+Crontab Generator
+CHMOD Calculator
+View All Tools
+View 775+ One-Click Apps
+Dedicated Server
+FiveM
+RedM
+SA:MP
+MTA
+Server Configuration Generator
+fxmanifest Generator
+server.cfg Generator
+View all FiveM tools
+Install FiveM on your own VPS
+How to create a FiveM server: self-hosted or rented
+All articles
+n8n
+Nextcloud
+OpenClaw
+Ollama with Open WebUI
+Immich
+Vaultwarden
+WordPress with MariaDB
+Hermes Agent
+Odoo
+Plex
+Uptime Kuma
+All apps in the directory
+Server monitoring
+Port Checker
+SSL Checker
+DNS Propagation Checker
+Crontab Generator
+CHMOD Calculator
+View All Tools
+View 775+ One-Click Apps
+Windows VPS
+VPS Hosting
+How Fast Is Your vServer's Disk? What We Measured and Improved
+More about VPS
+EUR
+Log in
+Sign up
+Dashboard
+Game Server
+FiveM
+Minecraft
+VPS
+Dedicated Server
+Hosting
+ZapX Pass
+Blog
+234 articles
+Latest article
+·
+11 Dec 2026
+Minecraft build contest: win €500 with your Frozen Base
+Community
+Feedback
+Roadmap
+Changelog
+Sign up
+Log in
+Dashboard
+Classic Panel
+Home
+Blog
+Company
+New feature: Configure VPS ballooning now available!
+New feature: Configure VPS ballooning now available!
+Jacob
+·
+Developer
+1
+min
+1
+min read
+21 July 2025
+41
+Views
+This promotion has ended
+The discounts and coupon codes in this post are no longer valid.
+Go to recent posts
+Now at
+ZAP‑Hosting
+: You can configure ballooning on your VPSs — ideal for apps that require constant reserved RAM without memory sharing.
+Follow our guide to safely turn off ballooning:
+view the guide
+.
+Plus: If you're still on an
+LXC-based VPSs
+, a simple reinstall lets you move to a full
+KVM system
+— giving you dedicated resources, stronger isolation and support for any OS you choose.
+Rent a VPS
+Ballooning Guide
+💸 Code: ballooning0725
+Use the code
+ballooning0725
+to get 50 % off your first VPS billing cycle — just enter it at checkout!
+Newsletter
+10% welcome code
+New articles, tutorials and server news straight to your inbox.
+After confirming your email — only for new customers with no previous orders.
+Email address
+Subscribe
+Unsubscribe anytime. No spam.
+About the author
+Jacob
+Developer
+Jacob helps develop the ZAP-Hosting panel and writes about new features and products, from VPS and dedicated servers to TeamSpeak, domains, and payment options.
+All articles by Jacob
+Feedback
+Was this blog post helpful?
+Your feedback helps us prioritize and improve blog articles.
+Yes
+No
+Matching offer
+VPS Hosting
+Full root control, NVMe SSD, and guaranteed resources.
+Root access
+From €5.79/mo.
+NVMe SSD
+Host now
+From category
+More about
+Company
+More posts on the same topic—curated for you from our blog.
+All articles in Company
+Company
+3
+min
+28 Nov 2026
+A week of backlash: my take on lifetime and ZapX
+For a week I've been reading your comments about lifetime and the ZapX Pass. Many of them are fair. Here's the explanation that should have come earlier.
+Read more
+In this category
+Company
+8
+min
+Eight years of prices compared: what changed at ZAP-Hosting and at other providers
+Company
+2
+min
+PHP security update of 19 November: what you should do now
+Company
+4
+min
+ZapX Is Live: Meet the New ZAP-Hosting
+Company
+4
+min
+New Panel, New Prices: What's Inside ZapX
+Company
+3
+min
+Critical PHP vulnerabilities: patched less than 30 minutes after the release
+Company
+10
+min
+Lifetime Behind a Paywall? Our Honest Answer
+Company
+1
+min
+New at ZAP-Hosting: Alchemy Factory Servers
+Explore more
+More
+interesting articles
+Discover the latest news, tutorials, and tips from other categories.
+All articles
+News
+4
+min
+Minecraft build contest: win €500 with your Frozen Base
+Guides
+7
+min
+Integrated Boogaloo explained: the new CrazyCraft-style modpack
+News
+4
+min
+Palworld update 1.1: What Side by Side brings on December 15
+Offers
+3
+min
+30% off all Lifetime upgrades: code LIFETIME30, December 10–20
+News
+6
+min
+Minecraft 26.4: The Deep Freeze is out with ice caves
+Guides
+12
+min
+8 Best Palworld Server Hosting Providers in 2026 (Compared)
+News
+3
+min
+New: pay for your server with Bitcoin
+News
+6
+min
+Server lists: find new servers and get your own to the top
+Copy for AI
+Server hosting from €2.49 / month, online instantly, DDoS protection included.
+©
+2026
+ZAP-Hosting GmbH
+Preferred source on Google
+Game Server
+Game Server Hosting
+FiveM Server
+Minecraft Server
+ARK Server
+Palworld Server
+Valheim Server
+Project Zomboid Server
+Rust Server
+DayZ Server
+7 Days to Die Server
+Enshrouded Server
+ARK: Survival Ascended Server
+Servers & Hosting
+VPS Hosting
+Windows VPS hosting
+Dedicated Server
+TeamSpeak Server
+Discord Bot Hosting
+Lifetime Servers
+Pay with Bitcoin
+Web hosting
+Database VPS
+Docker Hosting
+Storage VPS
+ZAPX
+ZapX Panel
+ZapX Pass
+Black Friday
+ZapX AI Agent
+ZapX Maker
+Tools
+Self-Hosted Apps
+Minecraft Modpacks
+Server lists
+Developer API
+MCP Servers
+AI server management
+Free tools
+Developer Tools
+Network & Monitoring
+Calculators & converters
+Image & Design
+Gaming Tools
+Discord tools
+PC & peripherals
+Text & characters
+Server tools
+Teams & organization
+Steam tools
+QR codes & barcodes
+Resources
+Help Center
+Status
+Blog
+Community
+Give feedback
+Roadmap
+Changelog
+ZAP-Hosting
+About us
+Reviews
+Jobs
+Hosting comparison
+ZapX Partner
+Business partnership
+Affiliate program
+Our Partners
+Community Partners
+Branding
+Available payment methods depend on country and currency.
+Legal notice
+Privacy
+Terms and Conditions
+Security
+AI Grounding Page
+Cookie Settings
+Which 🍪 cookies can we use?
+For analytics, personalization and external content, sometimes involving transfers to third countries. Choose by category in
+Cookie Settings
+.
+·
+Privacy
+·
+Legal notice
+We use cookies for analytics, personalization and external content, sometimes involving transfers to third countries. Find details and choose by category in
+Cookie Settings
+.
+·
+Privacy
+·
+Legal notice
+Necessary only
+Accept all

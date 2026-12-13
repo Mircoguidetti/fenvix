@@ -1,0 +1,486 @@
+URL: https://digi.com/products/embedded-systems/digi-connectcore/security-services
+Scaricata: 2026-12-13 23:24 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Digi ConnectCore Security Services | Digi International
+Skip to content
+→
+Skip to footer
+→
+Skip to search
+→
+Connect with
+Confidence
+English
+Deutsch
+Español
+Français
+中文
+Blog
+Sign In
+How to Buy
+Contact Us
+Search
+Popular Searches:
+XCTU
+XBee
+AnywhereUSB
+Industrial Routers
+Drivers & Firmware
+Solutions
+Solutions Home
+By Industry
+Agriculture
+Education
+Energy and Utilities
+Industrial
+Medical
+Oil and Gas
+Retail
+Smart Cities
+Transportation
+All Industries
+By Application
+Asset and Inventory Management
+Digital Signage
+Environmental Monitoring
+Green Technology
+Logistics
+Public Safety and Emergency Services
+Public Transit
+Traffic Management
+All Applications
+By Technology
+5G Connectivity
+Anterix Spectrum
+Digi Artificial Network Intelligence (DANI)
+Edge Computing
+LoRaWAN
+MCP Server
+USB Over IP
+Wi-SUN
+Zigbee Wireless Mesh
+All Technologies
+Products
+Products Home
+Embedded Systems
+Digi XBee
+Digi XBee Home
+Cellular Modems
+RF Modules
+Gateways and Border Routers
+Development Kits
+Software and Tools
+XBee Studio
+XCTU
+Global Connect Data Plans
+Digi XBee for Wi-SUN
+Digi ConnectCore
+Digi ConnectCore Home
+System-on-Modules
+Single Board Computers
+Development Kits
+Software and Tools
+Cloud Services
+Security Services
+Digi X-ON
+Cellular and Networking
+Cellular Routers and Extenders
+Cellular Routers and Extenders Home
+Enterprise Routers and Extenders
+Industrial Routers
+Transportation Routers
+Software and Tools
+Digi Remote Manager
+Digi Containers
+Digi eSIM
+Mobile VPN
+Modbus Apps
+WAN Bonding
+DANI
+Digi 360
+Infrastructure Management
+Infrastructure Management Home
+Industrial Automation
+USB Connectivity
+Serial Connectivity
+Console Servers
+Software and Tools
+Digi Navigator
+Digi Remote Manager
+Digi Axess
+Digi LifeCycle Assurance
+Professional Services
+Managed Connectivity Services
+Implementation Services
+Application Development
+Wireless Design Services
+Managed Services
+Digi
+Digi 360
+Digi LifeCycle Assurance
+Digi Axess
+Digi X-ON
+Professional Services
+Implementation Services
+Application Development
+Wireless Design Services
+Digi Ventus
+Managed Connectivity
+Genesis
+Opengear
+NetOps Automation
+Network Resilience
+Out-of-Band Management
+Particle
+Managed Embedded Devices
+Particle Console
+SmartSense
+Advanced Asset Analytics
+Asset Monitoring
+Food Safety Monitoring
+Moving Asset Monitoring
+Pharmacy Monitoring
+VFC Monitoring
+Resources
+Resources Home
+Resource Library
+Datasheets
+Ebooks
+Solution Briefs
+Technical Briefs
+Videos
+White Papers
+All Library Resources
+Customer Stories
+Events
+Examples and Guides
+IoT Terminology
+Digi Logos and Photos
+Product Certifications
+Project Gallery
+Security Center
+Webinars
+More Videos
+Support
+Support Home
+Technical Support
+Select your product for firmware, drivers, software, knowledge base articles and manuals.
+Select Your Product
+Customer Portal
+Product Certifications
+Professional Services
+Security Center
+Support Forum
+Support Services
+Company
+Company Home
+About Digi
+Awards and Recognition
+Careers
+History
+Investor Relations
+Leadership
+Locations
+Media Coverage
+Press Releases
+Partners
+Partner Portal Login
+Network Operators
+Technology Alliances
+Value-Added Resellers
+Opengear, A Digi Company
+Smart Out-of-Band Management
+Visit Opengear
+SmartSense by Digi
+Sensing-as-a-Service Solutions
+Visit SmartSense
+Digi Ventus
+Managed Connectivity Solutions
+Visit Digi Ventus
+Blog
+Sign In
+How to Buy
+Home
+/
+IoT Products and Services
+/
+Embedded Systems
+/
+Digi ConnectCore
+/
+Security Services
+X
+Compare
+Digi ConnectCore
+System-on-Modules
+Single Board Computers
+Development Kits
+Find a SOM
+Digi ConnectCore Security Services
+Keep your product secure during the entire product lifecycle
+Make security easier and more accessible by providing a curated security analysis
+Provide visibility on the security status of Digi Embedded Yocto (DEY), making vulnerability reports available
+Identify security issues in Digi ConnectCore DEY-based customer products
+Monitor and maintain security in devices throughout the entire product lifecycle
+Utilize Digi engineering and consulting services to help resolve security issues
+Take advantage of SBOM analysis and CVE monitoring
+Review binary image scans for additional vulnerability insights
+Overview
+Part Numbers
+& Accessories
+Related
+Content
+Compare Features
+Maintaining the security for connected devices after product release is challenging. Digi ConnectCore Security Services enable customers to keep products secure.
+Digi ConnectCore Security Services are services and tools that enable you to maintain the security of your devices throughout the entire product lifecycle.
+These services enable the monitoring and analysis of security risks and vulnerabilities for a custom software bill of material (SBOM) and binary image running on Digi ConnectCore system-on-modules (SOMs).
+To help remediate identified issues, the services include a curated vulnerability report highlighting critical issues, a security software layer including patches for common vulnerabilities, consulting services and leveraging our close collaboration with our technology partner Timesys.
+Digi ConnectCore Security Services provide additional security tools for Digi Embedded Yocto (DEY) with added protection and support.
+META-DIGI-SECURITY LAYER
+A collection of pre-integrated security patches for Digi Embedded Yocto
+A collection of pre-integrated security patches for the board support package (BSP), Linux kernel and bootloader
+DIGI SECURITY TOOLS
+Includes tools and documentation to diagnose systems
+Additional diagnostics capabilities to analyze system security
+SBOM Analysis and CVE Monitoring
+Optimized for embedded systems with native Yocto integration
+Vulnerability database with intelligence for improved accuracy, security rating and remediation information
+More actionable information for developers compared to National Vulnerability Database (NVD)
+Transparency — readable reports that can be shared
+Additional security insights through binary image scans
+Digi ConnectCore Security Services Lifecycle
+Leverage Digi’s embedded security proficiency to shield your product, end-to-end
+Complete system-on-module solution
+Digi ConnectCore SOM solutions
+provide a highly integrated hardware and software platform that supports rapid development and time-to-market, with a full suite of tools and services for scalability of design and ease of maintenance. With robust, industrial system-on-modules, integrated
+Digi TrustFence
+security, sophisticated open systems software and device management tools, Digi’s embedded solutions reduce total cost of ownership and help catapult OEMs to market success.
+Digi ConnectCore Security and Cloud Services
+Digi ConnectCore Security Services
+,
+Digi ConnectCore Cloud Services
+,
+Engineering Services
+and
+Expert Support
+provide additional capabilities for development, deployment and maintenance throughout the entire product lifecycle.
+Download datasheet
+Related products
+Add to compare
+Digi ConnectCore Security Services
+Keep your product secure during the entire product lifecycle
+Request Now
+Browse Embedded System-on-Module Families
+Digi ConnectCore MP2
+ST STM32MP25 processor
+Coming Soon
+Digi ConnectCore MP1
+ST STM32MP1 processor
+New
+Digi ConnectCore 91/93
+NXP i.MX91/93 processor
+New
+Digi ConnectCore 8M Mini
+NXP i.MX 8M Mini processor
+Digi ConnectCore 8M Nano
+NXP i.MX 8M Nano processor
+Digi ConnectCore 8X
+NXP i.MX 8X processor
+Digi ConnectCore 6UL
+NXP i.MX 6UL processor
+Digi ConnectCore 6+
+NXP i.MX 6Plus processor
+Mature Embedded System-on-Module Solutions
+Tap Into Worldwide Experience and Expert Resources
+Webinars
+Watch our webinars to gain technical insights and knowledge about IoT.
+Join or watch a recorded webinar
+Videos
+View our library of videos including product tours and helpful technical tips.
+Watch a video
+Related Content
+Browse our extensive collection of white papers, videos, brochures and more.
+Find related content
+Related Products
+System-on-Modules
+Cloud Services
+Digi ConnectCore MP2 SOM | STMicroelectronics STM32MP25
+Digi ConnectCore MP1 SOM | STMicroelectronics STM32MP13 and STM32MP15
+Digi ConnectCore 91/93 SOM | NXP i.MX 91 and i.MX 93
+Digi ConnectCore 8M Mini SOM | NXP i.MX 8M Mini
+Digi ConnectCore 8M Nano SOM | NXP i.MX 8M Nano
+Digi ConnectCore 8X SOM | NXP i.MX 8X
+Digi ConnectCore 6UL SOM | NXP i.MX 6UL
+Digi ConnectCore 6+ SOM | NXP i.MX 6Plus
+Digi ConnectCore 6N SOM | NXP i.MX 6
+Digi ConnectCore Security Services provide the essential tools and functionality you need, with options for advanced capabilities and premium features for scaling to your enterprise needs.
+Services / Level
+Free
+Essential
+Premium
+Enterprise
+DEY standard security report (including whitelisting) Digi Embedded Yocto 5.0+ LTS releases
+1/year
+4/year
+4/year
+4/year
+Access to Digi security tools for cybersecurity analysis
+✓
+✓
+✓
+Access to meta-digi-security to apply patches
+✓
+✓
+Number of products supported (based on DEY-5.0+ LTS)
+1
+1
+Multiple
+Custom SBOM scans
+4/year
+12/year
+On demand
+Consulting — review customer reports
+8 hours
+16 hours
+Support for integration of patches and fixes
+8 hours
+32 hours
+Collaboration with Digi vulnerability monitoring and remediation tools (Timesys Vigiles)
+✓
+Binary image scan (Vdoo / Centrifuge)
+4/year
+Additional product / same DEY-5.0+ LTS release
+– Additional binary scans: 2
+– Additional consulting: 16 hours
+✓
+Subscriptions
+Digi ConnectCore Security Services — Essential 1-year
+CC-SEC-ESS
+How to Buy
+Digi ConnectCore Security Services — Premium 1-year
+CC-SEC-PRM
+How to Buy
+Digi ConnectCore Security Services —Enterprise 1-year
+CC-SEC-ENT
+How to Buy
+Digi ConnectCore Security Services — Additional product (same duration as main contract)
+CC-SEC-ENT-ADD
+How to Buy
+Access the official support website for this product to obtain firmware updates, driver updates, software downloads, knowledge base articles, and user manuals.
+Digi ConnectCore Product Comparison Guide
+Digi ConnectCore® system-on-module (SOM) embedded product feature comparison guide
+View Datasheet
+System-on-Modules
+Best-in-class, secure, reliable embedded SOM solution with integrated wireless connectivity
+View Products
+Digi ConnectCore Cloud Services
+The world of IoT is changing, and today OEMs building connected products are expected to build in the capability to perform...
+Length: 1:14
+Watch Video
+Digi ConnectCore Security Services Datasheet
+Keep your product secure during the entire product lifecycle
+View Datasheet
+Digi ConnectCore MP25: Unlock the Full Potential of Edge AI and Computer Vision
+Introducing the newest member of the Digi ConnectCore® ecosystem of OEM solutions, the Digi ConnectCore MP25 system-on-module...
+Length: 1:29
+Watch Video
+Emerging Medical Device Cybersecurity Legislation
+Today governments are making a more proactive move from best practice guidance to enforcement by turning that guidance into law.
+View White Paper
+Digi ConnectCore Security Services
+The Digi ConnectCore® ecosystem of system-on-modules, tools, libraries and services enables rapid development of commercial...
+Length: 1:20
+Watch Video
+Embedded Market Opportunities for OEMs in the EV Charging Industry
+The electrical vehicle charging market is exploding today, due to the ongoing development of the infrastructure network to...
+Length: 50:55
+Recorded Webinar
+Embedded System Security, Lifecycle Management and Recurring Revenue
+Developers of embedded systems are increasingly being expected to provide integrated and ongoing cybersecurity management with...
+Length: 35:15
+Watch Video
+Exploring Digi ConnectCore Cloud Services: Demo from Embedded World 2024
+Discover how OEMs can seamlessly integrate ongoing device management into their connected products with Digi ConnectCore® Cloud...
+Length: 4:56
+Watch Video
+How to Make OTA Firmware Updates Reliable and Secure
+Discover how OEMs can manage ongoing OTA (over-the-air) device updates in their connected products with Digi ConnectCore® Cloud...
+Length: 01:02:54
+Watch Video
+Meeting the Cyber Resilience Act — A Compliance Roadmap for Engineers
+The importance of cyber security for developers of connected products is now more in focus than ever before — in particular now...
+Length: 30:01
+Watch Video
+Multi-Mode IoT Connectivity Revolution Opens Embedded Doors
+Digi joins emnify, G+D and Finite State at the 2026 Embedded IoT Summit to explain how OEMs can add cellular, satellite and...
+Length: 01:03:10
+Recorded Webinar
+Particle by Digi and Embedded Security at embedded world North America 2026
+Jordan Nolen of Digi International joins the IoT M2M Council at embedded world North America 2026 to discuss Particle by Digi...
+Length: 03:28
+Watch Video
+Recently Viewed
+Contact Information
+1-877-912-3444
+952-912-3444
+Contact Digi sales
+Security Inquiries
+Newsletter Signup
+Solutions
+By Industry
+By Application
+By Technology
+Packaged Solutions
+Digi 360
+Digi LifeCycle Assurance
+Digi X-ON
+Managed Services
+Opengear
+Particle
+SmartSense
+Digi Ventus
+Products
+Embedded Systems
+Cellular and Networking
+Professional Services
+Technical Support
+Customer Portal
+Return Authorization (RA) Policy
+Support Forum
+Support Policy
+Support Services
+Warranty Registration
+Resources
+Blog
+Customer Stories
+Digi Logos and Photos
+Events
+How to Buy
+Resource Library
+Sign In
+Videos
+Webinars
+Company
+About Digi
+Awards
+Careers
+Environment
+Export Policy
+Investor Relations
+Leadership
+Locations
+Media Coverage
+Other Digi Sites
+Press Releases
+Quality
+Privacy Policy
+|
+Cookie Policy
+|
+Legal
+|
+Site Map
+©
+2026
+Digi International Inc. All rights reserved.

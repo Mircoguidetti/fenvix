@@ -1,0 +1,183 @@
+URL: https://www.whmcs.com/resellers
+Scaricata: 2026-12-13 23:26 UTC
+HTTP: 200 text/html 
+---
+WHMCS Reseller Program | Hosting License Reseller Benefits
+Skip to main content
+Skip to footer
+Why WHMCS Reseller
+Overview
+Pricing
+FAQs
+Log In
+Become a Reseller
+Reseller Program
+Boost Your Hosting Business with  WHMCS Reseller Program
+Enjoy
+15-55% Discounts
+, Free Level 1 Support, and Minimal Upfront Costs!
+Become a Reseller Today
+Reseller Benefits
+Why WHMCS reseller program?
+Unlock reseller pricing, priority support, and immediate savings when you add WHMCS licenses to your offering.
+Significant Discounts
+Access 15-55% off on every WHMCS license, enhancing your business growth and competitive edge.
+Complimentary Level 1 Support
+Our operation team handles Level 1 support for your customers at no extra charge, so you can focus your team on what you do best.
+Low Setup Investment
+Unlock access with a minimal one-time investment today, and we'll provision your first 5 licenses upon setup.
+Immediate Savings
+Add your existing WHMCS license to the reseller program from day one, instantly reducing your own costs.
+TESTIMONIALS
+Trusted by the best in hosting
+The top reseller hosts trust WHMCS. According to PCMag 2025, 6 of the 10 best reseller hosting services rely on WHMCS to power their billing, automation, and customer management. It’s the industry standard for scaling smarter and staying competitive.
+PCMag, 2025 Rankings
+Sign Up Now and Maximize Your Profits
+Built for Growth
+Program overview
+The WHMCS reseller program empowers hosting providers to seamlessly offer WHMCS licenses to their customers at exclusive discounted rates (
+15-55% off
+). This not only reduces costs but also enhances profitability by adding a valuable revenue stream to your business.
+Get Started Instantly
+Reseller Tools
+Features and
+benefits
+Everything you need to become a profitable WHMCS reseller.
+Get Started
+Automated License Management
+Utilize our API and the WHMCS module to automate license issuance and management, streamlining your operations.
+Flexible Tiered Pricing
+Benefit from pricing structures that offer significant discounts s you grow in volume, supporting increased profit margins.
+Dedicated Reseller Portal
+Access real-time statistics, manage licenses, and manage your licenses efficiently through our user-friendly portal.
+Complimentary Level 1 Support
+We've got your customers covered. WHMCS provides dedicated Level 1 support at no extra cost, so your team can stay focused on what they do best - growing your business.
+Tiered Savings
+Flexible reseller pricing
+We have a flexible tier pricing that reduces automatically as your license volume grows.
+Licenses
+5-10
+11-25
+26-50
+51-75
+76-100
+101+
+Starter
+$13.60
+$12.80
+$11.20
+$9.60
+$8.00
+$7.20
+Reseller Special
+Plus
+$27.60
+$26.80
+$25.20
+$23.60
+$22.00
+$21.20
+Professional
+$47.60
+$46.80
+$45.20
+$43.60
+$42.00
+$41.20
+Business
+$74.60
+$73.80
+$72.20
+$70.60
+$69.00
+$68.20
+Transparent pricing
+15%-55%
+off.
+Scale and save with flexible tier pricing as your license volume grows automatically.
+Join the WHMCS Reseller Program
+Upgrade to a reseller license and turn your license into a revenue growth engine today.
+Apply Now
+Contact Us
+Getting Started
+Ok, I'm in - what's next?
+Here's how to get started:
+1
+Create your reseller account
+Click the “Get Started” button below and sign up as a WHMCS reseller.
+Get Started
+2
+Access your reseller portal
+Login to you WHMCS account. You will see a new reseller portal with all the info you need.
+3
+Start selling and growing revenue
+Start offering WHMCS licenses with your hosting plans and start growing your revenue today.
+Frequently asked questions
+Who supports the end user?
+We want every WHMCS user to have the best possible experience with our platform. That’s why we provide direct ticket support to both our reseller partners and their end users at no additional cost. For more information about reseller support,
+click here.
+How does billing work?
+Invoices are generated on the first day of each month based on all active licenses and account activity from the previous month. License additions, removals, upgrades, and downgrades are billed on a prorated basis. Active licenses include all license keys available within your account, whether assigned to an installation or awaiting deployment.
+Who can I sell these licenses to?
+The WHMCS Reseller Program is intended for web hosting providers who wish to offer WHMCS licenses to their reseller hosting, VPS, and dedicated server customers. Reseller licenses may not be sold directly to the general public or offered as a standalone product.
+How do I use my license?
+License keys can be issued individually or in bulk as needed. Once created, licenses can be assigned to customers during signup or at any point throughout their service lifecycle, giving you complete flexibility in how you manage deployments.
+What do you need to get started as a WHMCS Reseller?
+Getting started is simple. Agree to the WHMCS Reseller Provider Agreement and maintain a minimum of five active licenses in your account. Once enrolled, you’ll gain access to discounted reseller pricing, automated license management tools, and dedicated support designed to help grow your hosting business.
+Product
+WHMCS Self Hosted
+WHMCS Cloud
+Integrations
+Services
+Pricing
+What's New
+Solutions
+Web Hosting
+Domain Reselling
+Software Developers
+Cloud Hosting
+Web Designers
+ISP Billing
+Billing Automation
+Support Tools
+cPanel & WHM
+Addons
+Project Management
+SSL Automation
+Software Licensing
+Programs
+Affiliate Program
+Reseller Program
+Support
+Ask a Question
+FAQs
+Help & Support
+Community Forums
+Documentation
+Resources
+Free Tools
+Marketplace
+Download
+Subscribe
+Feature Requests
+Media Resources
+Developer Portal
+License Verification
+Responsible Disclosure
+Company
+About Us
+Blog
+Customers
+Partners
+Careers
+Contact
+The World's Leading Web Hosting Automation Platform
+Registered in England & Wales #6265962 (VAT GB 927 774 676)
+Privacy Policy
+Terms of Service
+Legal
+Copyright © 2026 WHMCS Limited. All rights reserved.
+Part of the
+WebPros®
+Family
+4380

@@ -1,0 +1,414 @@
+URL: https://docs.nvidia.com/dsx/maxlps/overview.html
+Scaricata: 2026-12-13 23:24 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+NVIDIA DSX MaxLPS Overview | NVIDIA DSX Documentation
+For AI agents: a documentation index is available at the root level at /llms.txt. Append /llms.txt to any URL for a page-level index, or .md for the markdown version of any page.
+DSX Documentation
+DSX MaxLPS
+DSX MaxLPS
+AI Factory Power Optimization
+Search
+/
+MaxLPS Overview
+Introduction to MaxLPS DPS
+Skip to navigation
+NVIDIA DSX MaxLPS Overview
+Copy page
+|
+View as Markdown
+|
+Open in Claude
+|
+More actions
+This page is for DSX MaxLPS.
+MaxLPS Overview
+Facilities and Site Design
+Dynamic Power Software
+Workload Perf Optimization
+FAQ
+Next Steps
+Glossary
+Design and operate AI factories for more throughput per megawatt
+NVIDIA DSX™ MaxLPS is an AI factory design and operating framework that coordinates facilities and site design, NVIDIA Dynamic Power Software (DPS), and advanced performance-per-watt techniques to help NVIDIA Cloud Partners (NCPs) and other AI factory operators maximize performance per watt within a fixed power budget. Planning AI factories for MaxLPS can also make more GPU capacity available to tenants and increase throughput per megawatt.
+The site’s power budget covers cooling and other facility needs as well as GPU workloads. MaxLPS connects facility planning with GPU power management and workload choices to make more productive use of that budget. This approach can benefit AI factories running training, inference, or a mix of both.
+Select a component or connection to view its details.
+Facilities and site design
+The site power budget covers IT equipment, cooling, power distribution, and other facility loads. Where site conditions support efficient 45°C cooling, lower cooling overhead can leave more power available to IT. Facility planning covers power distribution, cooling, networking, and rack positions for the intended MaxLPS capacity.
+Dynamic Power Software (DPS)
+DPS uses power measurements to identify unused allocation and adjust GPU power limits across managed groups within configured policies and budgets. Facility controls and electrical protections continue to operate and protect the physical infrastructure.
+Performance-per-watt techniques
+Workload and serving choices affect how productively GPUs use available power. For supported inference workloads, GPU power profiles can align configured power with the workload’s performance objective.
+GPU racks
+The racks run AI workloads. Their baseboard management controllers (BMCs) accept power limits and report power use.
+Power available to IT
+Cooling, power distribution, and other facility loads share the site’s power budget with IT equipment. Facility design and operating conditions shape the power available for DPS-managed GPU groups.
+Power and cooling capacity
+Facility planning establishes the power distribution and cooling capacity needed to support the intended GPU rack population.
+GPU power profiles and serving choices
+The model, traffic, and performance objective guide the choice of supported GPU power profiles and serving configurations.
+Power limits
+DPS adjusts GPU power limits within configured policies, group budgets, and hardware limits as demand changes.
+Telemetry
+Power measurements from managed systems help DPS identify unused allocation and determine where more power can be used.
+×
+As shown above, MaxLPS can operate on its own. With DSX Flex and DSX Exchange, it can also help the site respond to utility power requirements. For new AI factories, plan for all three together.
+Select a component or connection to view its details.
+Grid / utility
+What it does
+Supplies the site’s power and sets the rules for using it, including programs that ask large loads to flex when the grid is constrained.
+What comes in
+Status from the site, through Flex, showing whether it responded as committed.
+What goes out
+Grid signals and utility commitments, such as a request to reduce load for a set time.
+What the customer gets
+Not a customer itself, but a site that can flex reliably is easier for a utility to approve and connect.
+DSX Flex: sets the power target
+What it does
+Interprets grid signals and the site’s utility commitments, and turns them into a time-bound load target for the site.
+What comes in
+Grid signals and utility programs, usually through a grid partner (a grid ISV).
+What goes out
+A load target onto DSX Exchange, and status back to the grid partner showing how the site responded.
+What the customer gets
+A credible way to commit to grid flexibility. Depending on the jurisdiction, that can mean more approved megawatts, or power sooner.
+DSX Exchange: carries the signals
+What it does
+The communication layer between IT and facility (OT) systems: an event bus plus shared schemas (the Flex power schema and the BMS schema), plus an agent gateway for AI agent tools.
+What comes in
+Load targets from Flex, and power, cooling, and energy readings from facility systems.
+What goes out
+The same signals, in a shared format, to DPS and to partner software.
+What the customer gets
+Integrate IT and facility systems once instead of building custom connections for every vendor. Partners plug in through the schemas.
+DSX MaxLPS: keeps GPUs productive
+What it does
+Combines facility planning, Dynamic Power Software (DPS), and performance-per-watt techniques. DPS reallocates unused power within configured budgets.
+What comes in
+The site power budget and targets, facility signals through Exchange, and live power telemetry from the GPU racks.
+What goes out
+Per-GPU power limits from DPS, applied through each server’s BMC (its management chip) over Redfish.
+What the customer gets
+More GPUs inside the same fixed power, and more tokens per watt. The site can also respond to a grid request without stranding compute.
+GPU racks
+What it does
+Run the customer’s AI workloads. Each server’s BMC accepts power limits and reports power use.
+What comes in
+Power limits from DPS.
+What goes out
+Power telemetry reporting GPU and rack power use.
+What the customer gets
+Workloads keep running on their existing scheduler. DPS manages power, not job placement.
+Facility systems
+What it does
+Cooling, building management systems (BMS), electrical monitoring, and onsite energy like batteries (BESS) and generation.
+What comes in
+Not shown here: their own control systems keep running the building.
+What goes out
+Power, cooling, and energy readings onto Exchange through the BMS schema.
+What the customer gets
+Facility conditions, like cooling headroom, can shape how much power the GPUs get.
+Grid signals: Grid to Flex
+Requests and commitments from the utility, such as reduce load by a set amount for a set time. Usually delivered through a grid partner.
+Status: Flex to grid
+Reported site response, so the grid partner can see whether the site did what it committed to. Site metering and reconciliation decide program compliance.
+Load target: Flex to Exchange
+A time-bound power target for the site, published in the Flex power schema.
+Facility readings: facility to Exchange
+Power, cooling, and onsite energy readings, published in the BMS schema. When partners follow the schema, integrations work across the stack.
+Signals: Exchange to MaxLPS
+Targets and facility conditions delivered to DPS, which decides how to allocate power across GPU groups within the budget.
+Capacity and efficiency: MaxLPS to GPU racks
+Facility planning establishes rack power and cooling capacity. Within that capacity, DPS manages GPU power limits while supported profiles and serving choices shape how productively the power is used.
+DPS sets per-GPU power limits through each server’s BMC over Redfish, updating them on a loop of seconds. Power demand can briefly spike for only milliseconds, faster than this loop can adjust the limits. These millisecond spikes are handled by hardware and electrical protection, not DPS.
+Telemetry: GPUs to MaxLPS
+DPS compares reported power use with configured group budgets to identify unused allocation and adjust GPU power limits.
+×
+Up to 40% more GPUs within the same site-power envelope
+MaxP
+and
+MaxQ
+are static GPU-level power settings: MaxP is the highest GPU power setting, while MaxQ targets the best application performance per watt.
+MaxLPS
+extends optimization across the AI factory by combining facilities and site design, DPS for dynamic power allocation, and advanced performance-per-watt techniques within a fixed site power envelope.
+Select MaxP, MaxQ, or MaxLPS to update the GPU capacity and AI factory outcome within the same fixed power budget.
+Deliver more inference throughput from a fixed power budget
+Compare the MaxP, MaxQ, and MaxLPS reference modes. Selecting a mode updates the GPU capacity and token throughput relative to MaxP for the illustrative one megawatt inference scenario.
+Use the left and right arrow keys to move between modes. Home and End move to the first and last mode.
+MaxP
+Static allocation
+GPU-level
+Highest power setting for the GPU, used to design rack- and row-level power and cooling infrastructure.
+MaxQ
+Static allocation
+GPU-level
+Best application performance-per-watt setting for the GPU.
+MaxLPS
+Dynamic allocation
+AI factory-wide
+Effective average utilized power with stranded power recovery, maximize data center throughput. It is used to determine data center sizing and GPU count.
+SELECTED POWER DESIGN APPROACH
+MaxLPS
+GPU capacity per fixed 1 MW power basis
+400 GPUs
+AI FACTORY OUTCOME
+Token throughput relative to MaxP
+1.35×
+Illustrative Vera Rubin NVL72 inference scenario from
+Sizing DSX AI Factory Infrastructure for MaxLPS
+(NVOnline #1161311). Values assume PUE 1.1. Vera Rubin testing remains in progress.
+The capacity comparison above shows the potential AI factory outcome. Realizing this potential requires planning for the full MaxLPS target, including a facility design that supports 45°C cooling, even when day-one workloads with higher GPU-power requirements, such as training, offer less headroom than inference. Planning the AI factory to support the power, cooling, and network capacity of that target gives operators flexibility to expand quickly as the workload mix changes over time.
+The next three tabs show how MaxLPS applies these connected optimizations at the site, rack, and workload levels: facilities and site-design innovations help make more of the fixed site-power envelope available to IT; Dynamic Power Software manages available IT power, including reclaiming unused allocation; and workload performance-per-watt optimization makes managed capacity more productive.
+45°C cooling increases efficiency and power available for compute
+What this unlocks
+Realizing the full MaxLPS benefit—including up to 40% more GPU capacity within the same site-power envelope—requires a facility design that supports 45°C cooling. Where site conditions support efficient 45°C operation, more of the site-power envelope can be available to IT. That gives the project a basis to plan the full MaxLPS design point—power, cooling, East-West network capacity, and rack positions—before infrastructure choices are finalized, even when the MaxLPS GPU count will not be deployed on day one.
+In many AI factory designs, site-power allocation is largely fixed. That allocation must cover IT, power distribution, cooling, and other facility overhead; when the cooling system maintains the thermal design point with less power, more of the fixed site-power envelope is available to IT, and the reverse is also true.
+How 45°C cooling can make more site power available to IT
+The 45°C
+Technology Cooling System (TCS)
+design point can widen the opportunity for
+dry cooling
+and reduce cooling overhead when site and ambient conditions permit. Conditions differ by location and time of year; for example, a cooler location such as Ireland may need trim support only during the hottest part of the year, while an Arizona site may need trim support for much of the year and
+mechanical cooling
+during the hottest conditions. These operating patterns must be validated during facilities planning.
+At the rack, the TCS is designed for a 45°C supply design point. A
+coolant distribution unit (CDU)
+transfers that rack-level heat to a separate facility cooling loop, which carries it to on-site heat-rejection equipment.
+The diagram also shows a separate, lower-temperature air-cooling loop for CRAHs and air-cooled support equipment. This loop is distinct from the liquid TCS loop serving the liquid-cooled racks.
+45°C cooling from rack to heat rejection
+The CDU transfers heat from the rack-level TCS loop to the facility cooling loop. Where site conditions permit, the 45°C design point can increase opportunities for dry cooling and reduce cooling overhead.
+Liquid-cooled data center racks use the rack-level Technology Cooling System loop, which returns heat to a coolant distribution unit. The CDU transfers heat to the facility liquid-cooling loop for liquid-loop heat rejection. A separate, lower-temperature facility air-cooling loop supplies the Computer Room Air Handler, or CRAH, fan wall and air-cooled data center racks before returning heat to air-loop heat-rejection equipment.
+* The temperature difference between facility supply and TCS supply is defined with NVIDIA for the deployment conditions.
+Put this into practice
+Plan the full MaxLPS design point before infrastructure choices are finalized, then deploy the GPU count needed for the day-one workload and expand within the planned site capacity as workload needs evolve.
+Establish the approved site-power envelope and the share allocated to IT, power distribution, cooling, and other facility loads.
+Evaluate cooling operation against expected site and seasonal conditions, including when dry cooling, trim, or mechanical cooling may be required to maintain the thermal design point.
+Plan electrical distribution, cooling, network capacity, and physical space for the full MaxLPS capacity target.
+Use site-specific analysis to decide whether recovered power supports population of additional planned GPU rack positions, operational headroom, or both.
+Reclaim stranded rack power from static provisioning
+What this unlocks
+NVIDIA Dynamic Power Software (DPS) reallocates unused allocation across managed GPU and rack groups within configured policies and the validated topology. This helps operators make deployed capacity more productive as demand changes and, where the site was planned for it, supports later population of additional GPU rack positions.
+To protect the facility, static configurations allocate power capacity at individual racks for credible peaks, failures, and other operating extremes. Actual demand is less uniform: tenant activity, workload mix, and operating conditions mean that not every GPU and rack needs its maximum power at the same time. The gap between allocated capacity and observed use can strand power that could otherwise support productive AI compute. Across a fleet, workload-specific demand can sit below static rack allocations, creating headroom that
+MaxLPS
+can manage within the same fixed site-power envelope.
+For example, if a site’s workload mix shifts over time from mostly training toward inference, average power use per rack can fall, leaving more headroom for DPS to manage.
+Using an approved Vera Rubin 227 kW MaxP
+Thermal Design Power (TDP)
+as the fixed per-rack allocation basis, the rack comparison below shows how workload demand below static allocation bands creates stranded rack power and how MaxLPS can manage that headroom within the same planned rack-power budget.
+How MaxLPS reclaims stranded rack power
+Under static MaxP provisioning, four racks are allocated 908 kilowatts and a fifth rack cannot be enabled. The four enabled racks have 614 kilowatts of workload power and 294 kilowatts of allocated but unused capacity. With MaxLPS, the same 908 kilowatt rack-power budget supports five racks with 780 kilowatts of illustrative workload power, averaging 156 kilowatts per enabled rack, with 128 kilowatts of available headroom.
+Allocated rack-power band
+Allocated but unused
+Workload power
+Static MaxP provisioning
+4 rack positions × 227 kW MaxP TDP = 908 kW allocation
+614 kW workload · 294 kW allocated but unused
+61
+kW
+166
+kW
+Rack 1
+86
+kW
+141
+kW
+Rack 2
+69
+kW
+158
+kW
+Rack 3
+78
+kW
+149
+kW
+Rack 4
+No power budget
+Rack 5
+MaxLPS dynamic allocation
+Same 908 kW rack-power budget · 156 kW average across five racks
+780 kW workload · 128 kW headroom
+166
+kW
+Rack 1
+141
+kW
+Rack 2
+158
+kW
+Rack 3
+149
+kW
+Rack 4
+166
+kW
+Rack 5
+– added
+Values are shown for relative allocation only; they are not measured workload utilization or a site-sizing commitment.
+How DPS coordinates power
+To apply DPS at a site, an operator models the equipment to manage, its power connections, and shared electrical limits in a power topology. They organize selected compute systems into resource groups, managed under power budgets and policies. DPS provides a built-in MaxLPS policy bundle for this power-management role.
+DPS uses that configuration and live power measurements to propose GPU power adjustments and check them against the applicable budgets and limits. The workflow shows how validated changes are applied and reassessed, alongside a separate, configured response to power events.
+Scroll horizontally to follow the complete loop.
+Put this into practice
+Before enabling DPS power control, check that its model accurately represents your equipment and power connections, and that configured policies reflect the applicable power limits. Alongside the
+dpsctl
+command-line interface, DPS provides a web UI for configuration and operating workflows, described in the
+DPS UI Operator Guide
+.
+Check shared supply limits and unmanaged loads. Managed GPU and rack groups can share a power supply with other equipment. DPS uses the topology to account for those shared limits and can reserve power for unmanaged loads using conservative allowances.
+Use
+GPU power telemetry
+to check how managed systems respond to power adjustments. Confirming that actual power use stays within a rack or site limit requires meter readings that cover all loads subject to that limit and meet its timing and measurement-quality requirements.
+Facility controls and electrical protections remain responsible for operating and protecting the physical infrastructure.
+Advanced performance-per-watt techniques for AI factory workloads
+What this unlocks
+MaxLPS-managed capacity creates the opportunity to improve useful inference output from the AI factory GPUs. Workload and serving choices determine how productively that capacity is used for the intended service objective.
+Once NVIDIA DSX MaxLPS manages available power within configured policies, workload and serving choices determine how productively inference services use that capacity. Model behavior, traffic patterns, serving topology, and performance targets can affect GPU power demand. Power-aware orchestration can also coordinate inference services with MaxLPS-managed capacity—for example, with NVIDIA Dynamo. For supported inference workloads, GPU power profiles can align configured power to the workload’s power-performance objective.
+Aligning workload fit with managed capacity
+Workload decisions shape GPU demand; MaxLPS manages the capacity within which inference services operate.
+Workload fit determines a supported workload power profile. That profile and the MaxLPS-managed GPU and rack-group capacity come together in power-aware inference serving. NVIDIA Dynamo is one example of a distributed inference framework that can use this managed capacity, leading to more productive use of allocated power.
+Workload fit
+The workload determines the power-performance objective to validate.
+Model
+Traffic pattern
+Performance target
+MaxLPS-managed capacity
+Available GPU and rack-group power within configured policies
+Workload power profile
+Select a supported power-performance objective
+Power-aware serving uses the selected profile and available capacity.
+Power-aware inference serving
+NVIDIA Dynamo is one example of a distributed inference framework that can take advantage of MaxLPS-managed capacity.
+More productive use of allocated power
+Match GPU behavior and serving decisions to the available power envelope.
+For Vera Rubin workload power profiles and application power-management guidance, see
+Power Management for NVIDIA Vera Rubin Data Center Systems (NVOnline #1153760)
+.
+Put this into practice
+Apply the checks below to validate workload fit and serving behavior before committing capacity to the intended workload.
+Select and validate pre-tuned GPU
+workload power profiles
+against the intended model, traffic pattern, and power-performance objective.
+Evaluate serving and operational controls under the expected workload mix and available MaxLPS-managed capacity.
+Frequently asked questions
+When should an AI factory operator consider MaxLPS?
+AI factory operators should plan for MaxLPS from the start. Site power is constrained, and recovering stranded power can improve AI factory performance per watt within the available power envelope.
+Which hardware platforms does MaxLPS DPS support?
+Current support includes Blackwell HGX platforms (B200 and B300), NVL72 platforms (GB200 and GB300), Vera Rubin NVL72, and NVIDIA HGX Rubin NVL8.
+Can MaxLPS be considered for an existing AI factory as well as a new deployment?
+MaxLPS can be evaluated for both existing and planned AI factories. New-site planning can build in capacity optionality early. For existing sites that have stranded power, an assessment of cooling, networking, and space is required.
+Should an AI factory’s power and cooling design requirements be set for MaxLPS?
+MaxLPS should be used for site-level system planning, including rack population, the operating power envelope, and peak concurrency. Local electrical distribution and rack-side cooling capacity should be sized for MaxP, while the facility water loop should be sized for MaxQ. This layered approach provides the local peak capacity needed to allocate and cap power dynamically while keeping total site demand within the planned power envelope.
+What does MaxLPS control, and what remains under facilities control?
+NVIDIA DSX MaxLPS uses DPS to manage available power across configured GPU and rack groups within defined policies and budgets. Facility controls and electrical protections continue to operate and protect the physical power and cooling infrastructure; MaxLPS does not replace those systems.
+How can I evaluate DPS for my environment?
+Review the DPS documentation to understand the dynamic power-allocation model and deployment requirements. DPS can also be installed as a developer preview. For site-specific deployment and support guidance, contact your NVIDIA representative.
+What needs to be validated before a MaxLPS or DPS pilot?
+A MaxLPS pilot or a DPS developer-preview pilot begins with a bounded scope and a validated deployment plan. This includes confirming the expected inference-focused workload mix and operating objective to gauge fit, as well as a supported management environment, a validated power topology and device model, usable telemetry, and operator-approved policies, targets, and recovery steps.
+Choose your next step
+MaxLPS design and sizing
+Explore the broader MaxLPS design rationale and sizing examples connecting power management, cooling, and workload efficiency to AI factory capacity.
+Read the MaxLPS technical blog
+DPS rollout concepts
+Learn the DPS operating concepts and site considerations that support rollout planning, with links to evaluation and setup guidance.
+Read Introduction to MaxLPS DPS
+Resources for your work
+Also in this tab:
+Plan power management
+Optimize workload performance per watt
+Resources labeled NVOnline require partner access. Contact your NVIDIA representative for details.
+Plan for the MaxLPS design point
+Engage NVIDIA early to work through the planning sequence and the reference-design resources below.
+Select the GPU product family.
+The selected family establishes the GPU-rack power range and the applicable GPU Compute (East-West) network reference architecture.
+Determine usable IT power for 45°C cooling.
+Account for facility cooling needs and site efficiency to determine the IT power available for compute and network. Where site conditions support 45°C operation, more of the fixed site-power budget may be available to IT.
+Size the
+East-West network
+to the MaxLPS GPU count.
+Determine the number of GPUs that fit within the available IT power at the MaxLPS setting, then size the GPU Compute (East-West) network for that count.
+Determine the number of GPU rack positions.
+After accounting for network power, calculate how many physical rack positions can be populated with GPU racks.
+Build for MaxLPS; deploy for the day-one workload.
+Build space, power, cooling, and network for the full MaxLPS design point, then set the initial number of populated GPU rack positions to match the expected workload.
+Supporting references for site planning
+Use these references to work through infrastructure sizing and platform-specific requirements.
+DSX Facilities Infrastructure Reference Design Overview
+introduces the infrastructure components and technologies.
+Sizing DSX AI Factory Infrastructure for
+MaxLPS
+(NVOnline) provides MaxLPS infrastructure-sizing guidance.
+NVIDIA DSX – Vera Rubin Facilities Infrastructure Reference
+Design
+(NVOnline) covers electrical-power provisioning and capacity planning for Vera Rubin deployments.
+Vera Rubin NVL72 Rack System
+Specification
+(NVOnline) provides rack-level thermal, electrical, and power-system specifications.
+Plan power management
+For simulator, installation, configuration, and pilot procedures, continue with the
+DPS product
+documentation
+. For Vera Rubin-specific guidance, review
+Power Management for NVIDIA Vera Rubin Data Center
+Systems
+(NVOnline) with your NVIDIA representative as you develop a deployment or pilot plan.
+Optimize workload performance per watt
+The
+Workload Power
+Profiles
+article introduces workload-aware GPU power profiles as a starting point for performance-per-watt tuning.
+Glossary
+Plain-language definitions for terms used across the MaxLPS overview.
+Term
+Definition
+Power Usage Effectiveness (PUE)
+A measure of how much facility power reaches IT equipment compared with the total power used by the data center.
+MaxP
+MaxP is the highest GPU power setting, applied through static power allocation. It is used to design rack- and row-level power and cooling infrastructure. In practice, use it when maximum throughput matters and the site’s power envelope allows it.
+MaxQ
+MaxQ is the GPU setting that provides the best application performance per watt, applied through static power allocation. It caps GPU power below MaxP but, by itself, does not coordinate power across the AI factory.
+NVIDIA DSX MaxLPS
+An AI factory framework that combines facilities and site design, DPS, and advanced performance-per-watt techniques to maximize AI factory performance per watt and throughput per megawatt, improving efficiency and utilization within fixed AI factory power envelopes. Unlike static GPU-level settings, MaxLPS coordinates power dynamically across the AI factory.
+Thermal Design Power (TDP)
+A specified power level used for thermal and infrastructure planning for a product or rack operating configuration. It is not a prediction of observed workload power.
+Technology Cooling System (TCS)
+The rack-level cooling loop that carries heat from liquid-cooled IT equipment to the CDU.
+Coolant distribution unit (CDU)
+A heat-exchange system that transfers heat from the rack-level TCS loop to the facility cooling loop.
+Dry cooling
+Heat rejection to ambient air through equipment such as dry coolers, reducing reliance on mechanical cooling when site and ambient conditions permit.
+Mechanical cooling
+Cooling that uses equipment such as chillers when dry cooling alone cannot meet site conditions.
+Dynamic Power Software (DPS)
+NVIDIA software that monitors power consumption and manages available power across configured GPU and rack groups within defined policies and budgets.
+GPU power telemetry
+Power-consumption data reported by GPUs and used by DPS to verify allocations and manage available capacity.
+Workload power profiles
+Pre-tuned GPU configurations selected to better match supported workloads and their power-performance objectives.
+East-West network
+The GPU Compute network that carries traffic between GPUs and racks within the AI factory.
+MaxLPS Overview
+Introduction to MaxLPS DPS
+Overview
+Overview
+DSX MaxLPS
+DSX Flex
+Facilities Infrastructure
+NCP
+Developer-friendly docs for your API
+Privacy Policy
+|
+Your Privacy Choices
+|
+Terms of Service
+|
+Accessibility
+|
+Corporate Policies
+|
+Product Security
+|
+Contact
+Copyright ©
+2026
+, NVIDIA Corporation.

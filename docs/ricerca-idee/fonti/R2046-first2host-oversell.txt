@@ -1,0 +1,434 @@
+URL: https://first2host.co.uk/blog/oversell-kvm/
+Scaricata: 2026-12-13 23:27 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+How to oversell resources on KVM nodes with KSM Tuned - First2Host
+Wednesday, December 2 2026
+Currently Being Read
+NEW – cPanel Account Replication and Cross-Region Failover
+JetBackup Debian SSH RSYNC Destination Errors
+The Network Operations Centre Is Live
+Install/Reinstall Your Dedicated Server
+Configure Additional Hard Drive Linux (/sdb) In Your Server
+Install CyberPanel on Ubuntu. A FREE Linux Control Panel
+Adaptable HAProxy URL Based Routing. HAProxy Path Based Routing
+Create Custom cPanel Icons and Custom Sections in cPanel Jupiter Theme
+Free Windows Hosting Control Panel – Install SolidCP on Windows Server 2025
+Install a First2Host Instance From ISO
+Reinstall a First2Host Virtual Instance
+Free Way 2 Protect against cPanel Symlink Race Conditions
+Let’s Deep Dive Into Proxmox CV4PVE-AutoSnap Snapshots
+2 New Ways To Take Automated Proxmox Snapshots of Virtual Machines
+How To Configure Additional IPs Using NMCLI
+Use NMCLI To Manage Networking In RockyLinux 9 & AlmaLinux 9
+The £39 Cheap Dedicated Server With NVMe Drives
+Network Firewall & cPanel Firewall Security Groups
+Yes, you can use OneDrive For Linux to Sync/Backup files to OneDrive.
+Install and Configure CheckMK Linux Server Monitoring
+Facebook
+X
+Log In
+Random Article
+Sidebar
+Menu
+Search for
+Home
+Linux
+cPanel & WHM
+MySQL/MariaDB
+WordPress
+Hosting & Servers
+Promotions
+NVMe VPS Servers
+Dedicated Server Hosting
+High Availability VPS Servers
+High Availability Web Hosting
+London
+13
+℃
+Random Article
+Search for
+Home
+/
+Virtualization
+/
+How to oversell resources on KVM nodes with KSM Tuned
+Virtualization
+Linux
+How to oversell resources on KVM nodes with KSM Tuned
+First2Host
+Follow on X
+Send an email
+February 6, 2024
+0
+979
+1 minute read
+Facebook
+X
+LinkedIn
+Tumblr
+Pinterest
+Reddit
+VKontakte
+Odnoklassniki
+Pocket
+Unlike OpenVZ virtualization, KVM is a full virtualization product which means you cannot oversell KVM some resources as standard. KVM nodes can oversell on
+CPU
+resources using KSM Tuned but you can’t oversell the space or the memory usage. This can cause issues with your available resources. For example, if you create a virtual server with 100GB of space and 10GB of RAM. You will immediately notice 100GB of space is lost and 10GB of RAM is also lost. This is quite wasteful because even though the new
+server
+will not be using 100GB of space or, anywhere near 10GB of ram. Those resources are no longer available for you to use.
+Oversell Resources on KVM Nodes
+Firstly, before we proceed you cannot oversell
+KVM
+space on KVM nodes, it’s just not possible. However, you can oversell memory by using a little program called KSM (kernel same-page merging). KSM was originally developed by Red Hat and it’s been included since Kernel version 2.6.32. You can save between 30% to 60% of your memory resources by activating KSM. After an hour look at your resource usage. You should see a vast improvement in the resources that you have available to use.
+Install KSM Tuned
+To oversell resources on KSM nodes install
+KSM
+Tuned. login to the host node as the root user and issue the below command to start KSM. Note, this should also start the ksmtuned service.
+CentOS
+/
+AlmaLinux
+/
+RockyLinux
+yum
+install
+ksm
+systemctl
+start
+ksm
+Ubuntu
+/
+Debian
+apt
+install
+ksmtuned
+systemctl
+start
+ksmtuned
+Ensure KSM is running by issuing the status commands
+CentOS
+/
+AlmaLinux
+/
+RockyLinux
+systemctl
+status
+ksm
+systemctl
+status
+ksmtuned
+Ubuntu
+/
+Debian
+systemctl
+start
+ksmtuned
+To automatically start KSM on boot turn it on using the chkconfig script or systemctl
+CentOS
+/
+AlmaLinux
+/
+RockyLinux
+systemctl
+enable
+ksm
+Ubuntu
+/
+Debian
+systemctl
+enable
+ksmtuned
+You can use other switches with this
+script
+. Just swap start for the one required.
+start
+stop
+restart
+force
+-
+reload
+condrestart
+try-
+restart
+status
+retune
+help
+Extreme care should be taken when using KSM. If you overcommit too much of your resources your
+VPS Servers
+and the host will suffer problems. Only use KSM if you need it.
+Tags
+KSM
+KVM
+Linux
+Node
+Oversell
+Resources
+Server
+Tuned
+First2Host
+Follow on X
+Send an email
+February 6, 2024
+0
+979
+1 minute read
+Facebook
+X
+LinkedIn
+Tumblr
+Pinterest
+Reddit
+VKontakte
+Odnoklassniki
+Pocket
+Share
+Facebook
+X
+LinkedIn
+Tumblr
+Pinterest
+Reddit
+VKontakte
+Odnoklassniki
+Pocket
+Share via Email
+Print
+First2Host
+Website
+Facebook
+X
+Read Next
+Backup
+June 3, 2026
+JetBackup Debian SSH RSYNC Destination Errors
+First2Host
+November 27, 2025
+Configure Additional Hard Drive Linux (/sdb) In Your Server
+Proxmox
+January 27, 2025
+Let’s Deep Dive Into Proxmox CV4PVE-AutoSnap Snapshots
+Proxmox
+January 26, 2025
+2 New Ways To Take Automated Proxmox Snapshots of Virtual Machines
+Linux
+December 11, 2024
+How To Configure Additional IPs Using NMCLI
+Linux
+December 8, 2024
+Use NMCLI To Manage Networking In RockyLinux 9 & AlmaLinux 9
+Linux
+August 11, 2024
+Yes, you can use OneDrive For Linux to Sync/Backup files to OneDrive.
+Monitoring
+April 28, 2024
+Install and Configure CheckMK Linux Server Monitoring
+PHP
+April 27, 2024
+Install phpMyAdmin on Ubuntu/Debian OpenLiteSpeed Server
+MySQL/MariaDB
+April 19, 2024
+Automatically Restart MariaDB Galera On Failure Ubuntu
+June 3, 2026
+JetBackup Debian SSH RSYNC Destination Errors
+November 27, 2025
+Configure Additional Hard Drive Linux (/sdb) In Your Server
+January 27, 2025
+Let’s Deep Dive Into Proxmox CV4PVE-AutoSnap Snapshots
+January 26, 2025
+2 New Ways To Take Automated Proxmox Snapshots of Virtual Machines
+December 11, 2024
+How To Configure Additional IPs Using NMCLI
+December 8, 2024
+Use NMCLI To Manage Networking In RockyLinux 9 & AlmaLinux 9
+August 11, 2024
+Yes, you can use OneDrive For Linux to Sync/Backup files to OneDrive.
+April 28, 2024
+Install and Configure CheckMK Linux Server Monitoring
+April 27, 2024
+Install phpMyAdmin on Ubuntu/Debian OpenLiteSpeed Server
+April 19, 2024
+Automatically Restart MariaDB Galera On Failure Ubuntu
+The VIRSH Cheat Sheet. Common VIRSH Commands
+The VIRSH Cheat Sheet. Common VIRSH Commands
+How to use Maldet. Common Maldet commands
+How to use Maldet. Common Maldet commands
+Leave a Reply
+Cancel reply
+Your email address will not be published.
+Required fields are marked
+*
+Comment
+*
+Name
+*
+Email
+*
+Website
+Save my name, email, and website in this browser for the next time I comment.
+Δ
+Follow Us
+17,967
+10,653
+Fans
+7,314
+Followers
+Weather
+London
+Scattered Clouds
+13
+℃
+14º - 9º
+92%
+6.69 km/h
+14
+℃
+Wed
+11
+℃
+Thu
+10
+℃
+Fri
+8
+℃
+Sat
+10
+℃
+Sun
+Popular
+Recent
+Comments
+How To Fix Proxmox Detected Hardware Unit Hang On Intel NICs
+February 5, 2024
+How To Set up A Proxmox DHCP Server To Assign IPs To Guests
+February 8, 2024
+How To Load Balance Exchange Services Using HAProxy
+February 7, 2024
+How To Configure A Proxmox Private/Internal Network
+February 8, 2024
+Proxmox VE 8 Routed Network Configuration
+February 8, 2024
+NEW – cPanel Account Replication and Cross-Region Failover
+September 16, 2026
+JetBackup Debian SSH RSYNC Destination Errors
+June 3, 2026
+The Network Operations Centre Is Live
+April 26, 2026
+Install/Reinstall Your Dedicated Server
+April 25, 2026
+Configure Additional Hard Drive Linux (/sdb) In Your Server
+November 27, 2025
+Jan de Jongh
+Had this issue on and off for two years at least. NUC11TNHi7...
+First2Host
+Thank you to everyone who has shared their NIC models — it’s...
+Nicklas
+Thank you very much for this I'm using i219 lm ver 7 in prox...
+Dirk
+Not sure the listed "Lenovo M93 Tiny I217-LM" is the same as...
+Ruslan
+Ethernet controller: Intel Corporation Ethernet Connection (...
+Recent News
+JetBackup Debian SSH RSYNC Destination Errors
+June 3, 2026
+The Network Operations Centre Is Live
+April 26, 2026
+Install/Reinstall Your Dedicated Server
+April 25, 2026
+Configure Additional Hard Drive Linux (/sdb) In Your Server
+November 27, 2025
+Most Viewed Posts
+February 5, 2024
+How To Fix Proxmox Detected Hardware Unit Hang On Intel NICs
+February 8, 2024
+How To Set up A Proxmox DHCP Server To Assign IPs To Guests
+February 7, 2024
+How To Load Balance Exchange Services Using HAProxy
+Last Modified Posts
+Tags
+AlmaLinux
+CentOS
+Configure
+cPanel
+Database
+Debian
+Email
+Error
+Install
+IP
+Linux
+MySQL
+Proxmox
+RockyLinux
+Server
+Ubuntu
+Update
+WHM
+ServersCTL
+First2Host.co.uk and F2H.Cloud provides bespoke virtualization products, NVMe VPS servers, High Availability VPS servers and Cloud Hosting.
+Get The Latest News
+Enter your Email address
+© Copyright 2026, All Rights Reserved  |  With
+From
+First2Host
+| Powered by
+High Availability Servers
+NVMe VPS
+High Availability VPS
+SEO Link Building
+Promotions
+Facebook
+X
+Facebook
+X
+WhatsApp
+Telegram
+Viber
+Back to top button
+Close
+Search for:
+Facebook
+X
+Popular Posts
+Linux
+How To Fix Proxmox Detected Hardware Unit Hang On Intel NICs
+February 5, 2024
+How To Set up A Proxmox DHCP Server To Assign IPs To Guests
+February 8, 2024
+How To Load Balance Exchange Services Using HAProxy
+February 7, 2024
+How To Configure A Proxmox Private/Internal Network
+February 8, 2024
+Proxmox VE 8 Routed Network Configuration
+February 8, 2024
+Most Commented
+February 5, 2024
+How To Fix Proxmox Detected Hardware Unit Hang On Intel NICs
+February 8, 2024
+Proxmox VE 8 Routed Network Configuration
+August 11, 2024
+Yes, you can use OneDrive For Linux to Sync/Backup files to OneDrive.
+January 11, 2024
+How To Connect Your cPanel Server To A SmartHost Relay
+September 16, 2026
+NEW – cPanel Account Replication and Cross-Region Failover
+January 17, 2024
+How To Delete MySQL Databases & Users
+Recent Comments
+Jan de Jongh
+Had this issue on and off for two years at least. NUC11TNHi7...
+First2Host
+Thank you to everyone who has shared their NIC models — it’s...
+Nicklas
+Thank you very much for this I'm using i219 lm ver 7 in prox...
+Dirk
+Not sure the listed "Lenovo M93 Tiny I217-LM" is the same as...
+Ruslan
+Ethernet controller: Intel Corporation Ethernet Connection (...
+Close
+Search for
+Close
+Log In
+Forget?
+Remember me
+Log In

@@ -1,0 +1,96 @@
+URL: https://foundries.io/insights/news/new-pricings/
+Scaricata: 2026-12-13 23:24 UTC
+HTTP: 200 text/html 
+---
+New pricing makes FoundriesFactory™ service more affordable for smaller OEMs and easier for Linux product developers to evaluate
+Home
+Company
+Overview
+Key benefits
+FAQs
+Products
+FoundriesFactory
+Releases
+Software stack
+Get in touch
+Documentation
+Insights
+Blog
+Press releases
+Industry news
+Events
+Use Cases & Customer Stories
+Videos
+Whitepapers
+Contact
+Contact us
+Support
+Privacy policy
+Terms of service
+Acceptable use policy
+Cookie policy
+Search
+Search
+Login
+My Factory
+Get in touch
+New pricing makes FoundriesFactory™ service more affordable for smaller OEMs and easier for Linux product developers to evaluate
+Insights
+Blog
+Press Releases
+Industry News
+Events
+Use Cases & Customer Stories
+Videos
+Whitepapers
+Mar 11, 2025
+NUREMBERG, Germany, March 11, 2025
+— Foundries.io, an independent subsidiary of Qualcomm Innovation Center, Inc. ("QUIC"), today announced a new, tiered pricing scheme which reduces the cost of its highly regarded FoundriesFactory™ service for OEMs in the development phase of a new edge AI or Linux® OS-based product, while offering added value to high-volume manufacturers of embedded products for the platform's production and fleet maintenance features.
+The new scheme replaces the fixed annual subscription with immediate effect for all new customers.
+Coinciding with the new pricing arrangement, Foundries.io has introduced a new branding, reflecting its evolving identity as an independent subsidiary of QUIC. The Foundries.io team is rapidly growing, and our mission is both to help our customers to accelerate building Linux® and AI-based Edge products, and to reduce development, maintenance and management costs.
+Under the new tiered pricing scheme, customers start to pay a monthly subscription fee for the Professional Edition in the product development phase for their own hardware. OEMs' hardware designs can be based on a range of SoCs produced by supported manufacturers, currently including Intel, Texas Instruments, NXP Semiconductor and Qualcomm Technologies, Inc.
+Pre-revenue startups qualify for lower pricing at the start of product development. A free Community Edition with a limited set of development and security functions opens up the FoundriesFactory service for use by the maker community, and also enables individual developers to evaluate the service at no risk.
+When a product moves from development into production, an OEM can access the FoundriesFactory Production edition of the service, with per-device costs dropping to zero at higher device volumes. The Enterprise edition gives OEMs the option to implement a managed private cloud instance of the FoundriesFactory platform for greater control of their own assets.
+George Grey, VP of Technology at Qualcomm Technologies International, Ltd, said: 'The FoundriesFactory service has proved to be a powerful tool for OEM developers who have used the Yocto Project for the development of embedded and edge AI products, accelerating their time to market and helping to reduce costs.
+'Now the new pricing model, under which developers can build, connect and update new designs using the FoundriesFactory service at a lower cost than before, brings the benefits of the service within reach of even more Linux OS-based product developers.
+'We are really excited about the prospect of opening up our service to a global pool of developers who are familiar with building on the Linux OS and using containers, but who have not yet had the chance to experience the professional FoundriesFactory DevSecOps environment for embedded devices.'
+More information about the new editions of the FoundriesFactory service and corresponding prices is available at
+the FoundriesFactory page
+.
+The FoundriesFactory service running on Qualcomm Dragonwing™ RB3 Gen 2 hardware is available to view at the Foundries.io booth 4A-133 at Embedded World (Nuremberg, Germany, 11-13 March 2025).
+Press contacts
+Anna Chadenkova, Sr. Marketing Manager at Foundries.io,
+[email protected]
+Rhianna Ogle, TKO Marketing Consultants,
+[email protected]
+About Foundries.io
+In April 2024, Foundries.io Ltd was acquired by Qualcomm Innovation Center, Inc. (QUIC). Foundries.io plays an important role in QUIC's offering to the embedded computing industry: it provides valuable expertise in the development and deployment of open-source software and is helping its customers to successfully commercialize products that incorporate a Linux distribution.
+FoundriesFactory is a trademark or registered trademark of Foundries.io Limited.
+The Linux Foundation and The Linux Foundation logo design are registered trademarks of The Linux Foundation. Linux is a registered trademark of Linus Torvalds.
+Note: Certain services and materials may require you to accept additional terms and conditions before accessing or using those items. Materials that are as of a specific date, including but not limited to press releases, presentations, blog posts and webcasts, may have been superseded by subsequent events or disclosures. Nothing in these materials is an offer to sell or license any of the services or materials referenced herein.
+Company
+Overview
+Key Benefits
+FAQ
+Privacy Policy
+Terms of Service
+Acceptable Use Policy
+Website Terms of Use
+Cookie Policy
+Cookie Settings
+Products
+FoundriesFactory
+Releases
+Software Stack
+Documentation
+Insights
+Blog
+Press Releases
+Industry News
+Events
+Use Cases & Customer Stories
+Videos
+Contact Us
+Support
+Copyright 2026 Foundries.io
+All rights reserved

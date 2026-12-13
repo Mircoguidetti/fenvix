@@ -1,0 +1,256 @@
+URL: https://lowendbox.com/?p=51116
+Scaricata: 2026-12-13 23:26 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+What's Your Prediction for RAM Prices on December 31, 2026? - LowEndBox
+Skip to content
+Hosting deals, news and practical resources since 2008
+About
+LowEndTalk
+ServerVerify
+Submit Tip
+Mailing List
+Advertise
+Submit Offer
+Hosting Deals
+VPS Under $1
+Best VPS Hosting
+Best Cheap VPS Hosting
+VPS Under $2
+Best Windows VPS
+Best AMD Ryzen VPS
+Best NVMe VPS
+Best Los Angeles VPS
+Dedicated Servers
+AI Hosting
+VPS for AI Agents
+GPU Server Price List
+Latest GPU Hosting Deals
+AI / LLM / GPU Guide
+News & Guides
+Latest News
+Latest Tutorials
+Tutorial Library
+Interviews
+Giveaways
+LowEndBoxTV
+Hosting Guide (FAQ)
+Search
+Search LowEndBox
+Search
+Search LowEndBox
+Hosting Deals
+VPS Under $1
+Best VPS Hosting
+Best Cheap VPS Hosting
+VPS Under $2
+Best Windows VPS
+Best AMD Ryzen VPS
+Best NVMe VPS
+Best Los Angeles VPS
+Dedicated Servers
+AI Hosting
+VPS for AI Agents
+GPU Server Price List
+Latest GPU Hosting Deals
+AI / LLM / GPU Guide
+News & Guides
+Latest News
+Latest Tutorials
+Tutorial Library
+Interviews
+Giveaways
+LowEndBoxTV
+Hosting Guide (FAQ)
+LowEndTalk
+↗
+ServerVerify
+↗
+About
+Submit Tip
+Mailing List
+Advertise
+Submit a Hosting Offer
+Editorial & News
+What’s Your Prediction for RAM Prices on December 31, 2026?
+raindog308
+•
+Jan 11, 2026
+•
+0 comments
+ddr4
+ddr5
+dram
+micron
+ram
+samsung
+sk hynix
+Share
+Post
+Share
+Reddit
+RAM prices are
+brutal
+now.
+There’s a
+nice site
+which tracks RAM prices over time, and the chart is a hockey stick on steroids with a side habit of snorting coke.
+That’s for DDR4-3200 2x32GB.  What would have cost something like $130 back in August of 2024 is going for nearly $600 today.
+I don’t need to tell you that the culprit is AI.  The AI buildout is happening so rapidly that RAM manufacturers are getting squeezed on supply.  RAM manufacturing is not like a lot of commodities where you can just add more shifts at the factory or mine and a few weeks later you’ve caught up.  Making semiconductors requires large capital investments with specialized gear.
+And there’s a double whammy when you consider how those factories are made.  Let me give you a parallel: some years ago, there was an ammunition shortage.  Prices of nearly all ammo got very expensive, because of the US military using a ton of capacity and some new regulations.  The most popular handgun ammo, 9mm, became expensive like everything else.  But .380 became virtually unavailable.  Why?  Because 9mm and .380 were made using the same machines and there was such red-hot demand for 9mm that companies decided to just run 9mm and not make any .380.
+In a similar fashion, in the RAM market today, the most in-demand RAM are the biggest, fastest sticks because that’s what AI servers are using.  DDR5-5600 2x32GB has gone from (Aug 2024-Dec 2025) about $200 to about $800, a 400% increase.  But DDR5-5600 2x16GB (which is unlikely to be used in AI servers) has seen the same increase, as have other smaller packages.  It’s not a perfect parallel to the example with ammo I gave because it’s a completely different market and manufacturing process, but my point is that factories are going to prioritize their most profitable products.  Ain’t nobody got time for the consumer!
+Where will it end and when?
+The good news is that these prices won’t stay at these levels forever.  The world is not running low on silicon.  The bad news is that unless there is a dramatic AI bubble crash, we could see these prices last for a considerable time – maybe into 2027.  The suppliers are being very disciplined about not rushing to build out capacity, because the last thing they want is to be stuck with idle factories.  Many of the biggest buyers have locked in prices through long-term contracts, so there isn’t a ton of screaming among the companies that are buying by the container.
+It’s just us DIY types and the consumer that is feeling the pain.  My guess is that we don’t see real relief until 2027 unless there is a dramatic popping of the AI bubble.
+What is
+your
+predication?  Let us know in the comments below!
+Related Posts:
+The AI Killing Spree Has Begun.  The First Victims: Crucial and MinIO
+Are We on the Threshold of Fabulous New RAM Technology?
+RackNerd's Mammoth November Giveaway: Tablets, Espresso Makers, NVMe, and MORE!
+Evolution Host - Unique offer for LEB! Free Enterprise grade VPS - For those who qualify
+raindog308
+raindog308 is a longtime community LETizen, technical writer, and self-described techno polymath. With deep roots in the *nix world, he has a passion for systems both modern and vintage, ranging from Unix, Perl, Python, and Golang to shell scripting and mainframe-era operating systems like MVS. He’s equally comfortable with relational database systems, having spent years working with Oracle, PostgreSQL, and MySQL.
+As an avid user of LowEndBox providers, raindog308 runs an empire of LEBs, from tiny boxes for VPNs, to mid-sized instances for application hosting, and heavyweight servers for data storage and complex databases. He brings both technical rigor and real-world experience to every piece he writes.
+Beyond the command line, raindog308 has a life-long love of German Shepherd Dogs, high-quality knives, target shooting, theology, tabletop RPGs, playing guitar, and hiking in deep, quiet forests.
+His goal with every article is to help users, from beginners to seasoned sysadmins, get more value, performance, and enjoyment out of their infrastructure.
+You can find him daily in the forums at
+LowEndTalk
+under the handle
+@raindog308
+.
+No Comments
+Leave a Reply
+Cancel reply
+Before you comment
+Please use your hosting provider's support system for service issues.
+Comments may be held temporarily for spam review.
+Use
+<pre>...</pre>
+for terminal output, or link to a paste service.
+Your email address will not be published.
+Required fields are marked
+*
+Comment
+*
+Email
+*
+Name
+*
+Website
+Notify me of followup comments via e-mail. You can also
+subscribe
+without commenting.
+Δ
+About
+Low
+End
+Box
+LowEndBox is a long-running resource for cheap VPS, budget hosting deals, and hosting industry news.
+LowEndTalk
+is our active hosting discussion forum, while
+ServerVerify
+helps users compare real-world server performance and provider data.
+Learn more about LowEndBox
+→
+LOWENDBOX GUIDES
+Find your next hosting plan
+Practical starting points for comparing providers, budgets and platforms.
+VPS under $1
+→
+Best cheap VPS hosting
+→
+Windows VPS hosting
+→
+Dedicated server offers
+→
+Hosting tutorials
+→
+Support LowEndBox by allowing ads
+Ads help keep LowEndBox free. To support us, allow ads for lowendbox.com in your ad blocker, then refresh.
+Recent Posts
+ServerHost’s OpenClaw VPS Lineup in Now Live!
+on 13 December 2026
+Hey Guys, Keep This Quiet: DediRock Forgot Black Friday is Over – Get a 2GB VPS for Only $12.88/YEAR!
+on 12 December 2026
+“We Cannot Slow Down”: Interview with Matt Russell, CEO of CloudLinux, About the Hosting Industry and Its Future
+on 11 December 2026
+Dataforest has GPU Hosting at Great Hourly Prices in Frankfurt, Germany!
+on 10 December 2026
+From Inside the Mad Scientist’s Lab: Interview with Eric Yingling, CEO of Synteq (formerly Crunchbits)
+on 09 December 2026
+Community
+Popular on LowEndTalk
+View all
+↗
+01
+[PureVoltage] BLACK FRIDAY ϟ WIN A MACBOOK NEO ϟ Dedicated from $60/mo ϟ 16GB VPS $75/yr
+PureVoltage
+•
+Nov 27, 2026
+↗
+02
+NAT VPS - Spain -20 Ports + SSH | Port Mapping | 30+ Apps & 10 OS | $11/Year Giveaway - Dewlance
+DewlanceVPS
+•
+Dec 13, 2026
+↗
+03
+NolimitHost Budget Sale│Offers from €12.99/year! | NVMe KVM VPS | Freebie | DE, NL, CHI
+NolimitHost
+•
+Dec 10, 2026
+↗
+04
+Latitude allegedly hacked
+averagedatahoarder
+•
+Dec 7, 2026
+↗
+05
+Looking for optimized network routes to Japan, Singapore, and the United States for around $35/year.
+flyingppp
+•
+Dec 13, 2026
+↗
+Cheap hosting deals, independent industry coverage and practical resources for infrastructure enthusiasts since 2008.
+f
+𝕏
+▶
+Hosting Deals
+All Hosting Deals
+VPS Under $1
+VPS Under $2
+Best VPS Hosting
+Dedicated Servers
+AI Hosting
+VPS for AI Agents
+GPU Server Price List
+Latest GPU Hosting Deals
+AI / LLM / GPU Guide
+Explore
+Latest News
+Latest Tutorials
+Tutorial Library
+Interviews
+Giveaways
+LowEndBoxTV
+Hosting Guide (FAQ)
+LowEnd Network
+LowEndTalk ↗
+Community discussion and live offers
+ServerVerify ↗
+Benchmarks, reviews and provider data
+About LowEndBox
+Submit an Offer
+Submit a News Tip
+Advertise With Us
+© 2008–2026 LowEndBox. Part of
+WNY IT Services, Inc.
+Archive
+Contact
+Privacy
+RSS
+Site Map
+↑

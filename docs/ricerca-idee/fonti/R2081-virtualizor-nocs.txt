@@ -1,0 +1,347 @@
+URL: https://www.virtualizor.com/?p=7943
+Scaricata: 2026-12-13 23:30 UTC
+HTTP: 200 text/html;charset=UTF-8 
+---
+Virtualizor NOC Program - Bulk Licensing for Hosts & Datacenters
+Skip to content
+Features
+Virtualization
+Networking & VPC
+Storage & Backup
+Clustering & HA
+Billing & Resellers
+API & Automation
+Whitelabel & Branding
+Backuply Engine
+Load Balancer
+Docker & Containers
+IP & DNS Management
+OS Templates & Apps
+Firewall & Security
+All features →
+NOC
+NOC program
+Partners directory
+Pricing
+Compare
+Templates
+Download
+Blog
+Docs
+Contact
+Free trial
+Free trial
+Home
+/ NOC
+Bulk licensing · Softaculous Client Center
+NOC program for hosts & datacenters
+Volume slab pricing, a dedicated NOC panel, monthly invoicing, auto-renewals, and a billing API - built for fleets of roughly 10+ Unlimited VPS licenses. Ideal for large web hosts, VPS providers, and dedicated server operators.
+Become a NOC
+View NOC pricing
+NOC partners
+Why NOC
+NOC vs standalone
+Benefits
+Pricing
+How to apply
+Demo
+FAQ
+$50
+Advance to join - credited against purchases & renewals
+$20
+Minimum monthly bill when usage is lower
+3 slabs
+Rates drop at ≤10, above 10, and above 20 licenses
+1st
+Monthly invoice for all NOC activity
+Why NOC
+Built for fleets, not one-off licenses
+Standalone pricing works for a few nodes. When you run a real host fleet, NOC rates are slabbed by active license count, and renewals, invoices, and the billing API live in one panel.
+Special per-license pricing vs buying licenses one by one
+Slabs based on how many active Unlimited VPS licenses you hold
+Same Softaculous Client Center you already use for trials and support
+Optional listing among
+hundreds of NOC partners
+worldwide
+View NOC pricing
+Standalone pricing
+Best for
+Hosts that license Virtualizor across many nodes and want volume rates plus a dedicated NOC panel.
+Large web hosts
+Many Virtualizor masters under one Softaculous account
+VPS providers
+High-volume provisioning and renewals
+Dedicated / colo providers
+Panel licenses tied to a growing node fleet
+Resellers & groups
+Consolidated Softaculous billing in one place
+Only need a handful of licenses? Start on
+standard pricing
+or a free trial instead.
+NOC vs standalone
+Which path fits your fleet?
+Two clear options - pick standalone for a few nodes, or NOC when you want volume slabs and a dedicated license panel.
+Standalone
+Standard licenses
+Best when you run a few nodes or are still testing scale.
+Per-license catalog on the
+pricing page
+Buy and renew in the Client Center as needed
+No $50 NOC advance or $20 monthly minimum
+Fine for trials, labs, and small fleets
+View standalone pricing
+Recommended for scale
+NOC program
+Bulk licensing
+Best around
+10+ Unlimited VPS licenses
+- lower slabs, one panel, monthly invoice.
+Volume slabs at ≤10, above 10, and above 20 licenses
+Dedicated NOC panel after a $50 advance (credited to usage)
+Consolidated bill on the 1st · fleet auto-renew · billing API
+Optional listing on the
+NOC Partners
+directory
+Minimum
+$20/month
+if that month’s usage totals less.
+Become a NOC
+See slab rates
+Benefits
+What you get with a NOC panel
+When you become a NOC you unlock a dedicated panel for purchases, renewals, search, invoicing, and API access.
+Buy & renew in seconds
+Issue or renew licenses from the NOC panel without waiting on sales tickets.
+Monthly consolidated billing
+Activity is invoiced on the 1st of every month. Advances settle against that invoice.
+Edit licenses in one place
+Manage IPs, reissues, and license details for your whole fleet from a single panel.
+Auto-renewal
+Optionally renew expiring licenses a day before expiry so panels never go unlicensed.
+Billing-system API
+Wire purchases and renewals into WHMCS, Blesta, or your custom billing stack.
+Search & detailed invoices
+Find any license quickly and open every transaction line on the monthly invoice.
+Partner directory listing
+Optionally appear on our NOC Partners page, ordered by license volume with Softaculous.
+Volume slab pricing
+Per-license rates drop as your active Unlimited VPS license count grows.
+NOC pricing
+Unlimited VPS - monthly per license
+Flat rates per active license. The more licenses you run, the lower each one costs. Standalone (non-NOC) plans stay on the
+pricing page
+.
+Premium
+Core Virtualizor for VPS hosting fleets
+Professional
+Fuller multi-tenant / cloud feature set
++ Backuply
+Adds incremental backup licensing per server
+Premium vs Professional details →
+Minimum bill:
+A minimum of
+$20/month
+is charged if your monthly total is lower - e.g. two Unlimited VPS licenses bill
+$20
+instead of $18.
+Active licenses
+Premium
+Premium + Backuply
+Professional
+Professional + Backuply
+≤ 10 licenses
+Entry NOC slab
+$9
+/mo
+$19
+/mo
+$18
+/mo
+$22.50
+/mo
+Above 10
+Growing fleets
+$8
+/mo
+$17.50
+/mo
+$16
+/mo
+$20
+/mo
+Above 20
+Best rate
+Best per-license rates
+$7
+/mo
+$16
+/mo
+$14
+/mo
+$18
+/mo
+Prices are per Unlimited VPS license per month under the NOC program. Confirm current slabs in the Client Center before purchase.
+How to apply
+Four steps to NOC rates
+No separate sales form required - start from the Softaculous Client Center.
+1
+Open Client Center
+Log in at softaculous.com/clients with your Softaculous account.
+2
+Click Become NOC
+Deposit a $50 advance. It is set off against licenses you buy or renew - a balance shows once paid.
+3
+Use the NOC panel
+Purchase, renew, auto-renew, search licenses, and pull the billing API into your stack.
+4
+Grow into better slabs
+As active licenses pass 10 and 20, your per-license monthly rates drop automatically.
+Open Client Center
+Questions? Contact sales
+Try before you join
+NOC panel demo
+Explore the same Client Center area NOCs use for licenses and renewals. We also ship a NOC API for billing-system integration.
+Live demo account in Softaculous Client Center
+API available for purchase / renew automation
+Production access unlocks after Become NOC + advance
+Open demo panel
+Demo credentials
+Login
+demonoc
+Password
+demonoc
+URL
+softaculous.com/clients
+Use only the demo account above. Do not enter production credentials on shared screenshots.
+NOC partners
+Join a global partner roster
+Hosts and datacenters that license Virtualizor at volume can optionally appear in our public directory - ordered by Softaculous license volume, with permission only.
+Browse partners directory
+Become a NOC
+FAQ
+Frequently asked questions
+Short answers from the NOC program rules. Sales can confirm edge cases for your volume.
+How do I become a NOC?
+Log in to the
+Client Center
+and click “Become NOC”. You deposit
+$50
+as an advance, which is set off against licenses you purchase or renew. A balance appears in your account once paid.
+How is billing done?
+A NOC is billed on the
+1st of every month
+for all activity and an invoice is raised. Any advance is settled against that invoice. A minimum of
+$20/month
+is charged if your bill for the month is less - e.g. two Unlimited VPS licenses would still bill $20 instead of $18.
+What does auto-renewal do?
+The NOC panel can auto-renew any license a day before it expires - e.g. a license expiring on the 8th renews on the 7th and is charged on that month’s bill. You never have to renew licenses manually.
+Is there a NOC panel demo?
+Yes. Demo login:
+demonoc
+/
+demonoc
+at
+softaculous.com/clients
+. A NOC API is also available for billing-system integration.
+Can our logo appear in the partners list?
+After you become a NOC, your logo and company details can appear on our
+NOC Partners
+page - only if you permit it. The list is ordered by license volume with Softaculous.
+What is the refund policy?
+We follow a
+7-day refund policy
+for NOC partners.
+Who is NOC for?
+Hosts and datacenters that need roughly
+more than 10 licenses
+. Large web hosts, VPS providers, and dedicated server providers get the most value from slab pricing and the NOC panel.
+What is the difference between Premium and Professional?
+Both plans are available under NOC slabs. Professional unlocks the fuller feature set for multi-tenant cloud products. See
+Premium vs Professional
+for a feature-level breakdown, then confirm plan choice in the Client Center.
+Ready for bulk licensing?
+Apply for the NOC program from the Client Center, try the demo panel, or talk to sales about your volume estimates.
+Become a NOC
+View partners
+Contact sales
+Newsletter
+Subscribe for Virtualizor news & tutorials
+Optional product updates, tips, and offers for hosting providers. Explicit consent required. Unsubscribe anytime.
+Email address
+Subscribe
+I agree to receive marketing emails from Virtualizor / Softaculous about product updates, tips, and offers. I can unsubscribe at any time. See
+Privacy
+and
+Cookie & email notice
+.
+We only send your email if a live subscribe service is connected. If it is not, the form will say so - we will not pretend you were added to a list. Double opt-in may apply in your region.
+The multi-hypervisor control plane for hosting providers - provision, network, protect, and monetize infrastructure from one panel.
+Built for hosting providers worldwide
+Community forum →
+Product
+Features
+VPC
+Virtualization
+Storage & Backup
+Whitelabel
+Clustering & HA
+API & Automation
+Pricing
+Compare
+Download
+Backuply Incremental
+Resources
+Documentation
+Admin API
+Enduser API
+Install guides
+Admin demo
+Client demo
+Learn
+Blog
+OS templates
+Premium vs Pro
+Virtualizor vs others
+Forum
+Company
+Contact
+sales[@]virtualizor[dot]com
+Client center
+About Softaculous
+NOC Program
+NOC Partners
+Privacy Policy
+Terms of Use
+Cookie Policy
+Other products
+Softaculous
+Webuzo
+SitePad
+wpCentral
+AMPPS
+©
+2026
+Virtualizor by Softaculous. All rights reserved.
+Privacy Policy
+Terms of Use
+Cookies
+Newsletter
+Upcoming events
+×
+Contact sales
+Upcoming events
+Cookies on this site
+We use essential storage for theme and to remember this choice. Optional analytics loads only if configured and you accept. See our
+Cookie Policy
+.
+Reject
+Accept
+×
+Subscribe to Virtualizor Updates
+Get quarterly release notes, security advisories, and hypervisor performance guides delivered to your inbox.
+Email address
+Subscribe
+I agree to receive marketing emails from Virtualizor / Softaculous. Unsubscribe anytime. See
+Privacy Policy
+.
+We only send your email if a live subscribe service is connected. If it is not, the form will say so - we will not pretend you were added to a list.

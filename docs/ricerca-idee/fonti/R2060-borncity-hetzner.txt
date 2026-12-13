@@ -1,0 +1,481 @@
+URL: https://borncity.com/blog/2026/02/24/hetzner-erhoeht-cloud-preise-ki-schuld-oder-guenstige-gelegenheit/
+Scaricata: 2026-12-13 23:28 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Hetzner erhöht Cloud-Preise: KI schuld, oder „günstige Gelegenheit“?Borns IT- und Windows-Blog
+Zum Inhalt springen
+Borns IT- und Windows-Blog
+IT-Themen, Sicherheit & Co.
+Start
+About/Impressum
+Datenschutzerklärung
+Diskussion
+Kommentieren im Blog
+Spenden
+Werben im IT-Blog
+Inhalt (Vista Blog)
+←
+KI-Folgen: Preiswelle rollt über Technik-Markt
+Sammlung von KI-Splittern und -Torheiten (Feb. 2026)
+→
+Hetzner erhöht Cloud-Preise: KI schuld, oder "günstige Gelegenheit"?
+Veröffentlicht am
+24. Februar 2026
+von
+Günter Born
+Der Hoster Hetzner informiert Kunden derzeit über eine Preiserhöhung bei seinen Cloud-Paketen. Begründet wird dies mit Preissteigerungen beim RAM, SSD etc., als Folge des KI-Hypes. Andererseits stellt sich die Frage, ob hier nicht eine "günstige Gelegenheit" beim Schopf gepackt wird.
+Irre Preissteigerungen durch KI-Hype
+Aktuell explodieren die Preise für RAM-Bausteine oder andere Komponenten wie SSDs etc. am Markt. Grund ist der KI-Hype, der dazu führt, dass RAM-Bausteine von den Betreibern großer AI-Rechenzentren aufgekauft und in diesen Rechenzentren verwendet werden.
+Im Artikel
+OVH-CEO rechnet 2026 mit Kostensteigerungen in der Cloud von 5-10 %
+hatte ich das Thema bereits im November 2025 angesprochen. Der Chef des Cloud-Anbieters OVH rechnet 2026 damit, dass die Preise für Cloud-Leistungen um 5-10% anziehen müssen. Der Grund ist die Nachfrage im KI-Bereich. Die gesamte weltweite Produktionskapazität verlagert sich auf die sehr rentablen Speicher, die in GPUs für KI-Anwendungen verwendet werden. Die Speicherhersteller haben ihre Produktion bereits auf HBM-Speicher für GPUs umgestellt.
+Im Beitrag
+Exorbitante Preissteigerung bei RAMs etc., wie geht ihr damit um?
+hatte ich nach den Implikationen für das Tagesgeschäft der Blog-Leserschaft gefragt. Scheint viele nicht zu tangieren, da wird immer noch fröhlich "wir wollen KI" geflötet. Die Marktbeobachter von IDC gehen davon aus (siehe Links am Artikelende), dass diese Engpässe noch bis 2027 anhalten – ich tippe sogar darauf, dass es noch bis 2028 Engpässe geben wird. Gestern hat billiger.de Zahlen veröffentlicht (siehe
+KI-Folgen: Preiswelle rollt über Technik-Markt
+), die eine massive Preiswelle am Technik-Markt konstatieren.
+Hetzner informiert Kunden über Preiserhöhung
+Ich hatte es bereits die Tage gelesen, Kunden des Hosters und Cloud-Anbieters Hetzner werden gerade über Preiserhöhungen bei bestehenden Verträgen für Cloud-Pakete
+informiert
+. Mir ist ein entsprechendes Schreiben gerade untergekommen (siehe folgendes Bild).
+Der Anbieter teilt den Kunden mit, dass er sich auf Grund der "seit einiger Zeit" drastisch steigenden Kosten in unterschiedlichen Bereichen seine eigenen Preise zum 1. April 2026 anheben muss. Sowohl die Betriebskosten für die Infrastruktur als auch die Beschaffungskosten für neue Hardware seien gestiegen.
+Als Ursache für diese Kostensteigerungen gibt Hetzner die stark gestiegene, globale Nachfrage nach KI-Rechenleistung und Cloud-Diensten, an. Die Kosten für RAM und SSDs hätten sich drastisch erhöht und seien seit September 2025 um 500 % gestiegen.
+Daher sieht sich der Anbieter gezwungen, die Preise für Neubestellungen und Bestandskunden zum 1.4.2026 anzupassen (kein verfrühter April-Scherz). Hetzner hat
+diese Tabelle
+mit einer Auflistung der Preise veröffentlicht. heise hatte sich die Daten angeschaut und schreibt
+hier
+von Preiserhöhungen um 32 Prozent bei Cloud-Servern, sowie 14 Prozent bei dedizierten Servern.
+Unverständnis bei einigen Kunden
+Ich habe mal im Kommentarbereich bei heise nachgeschaut, und auch beim Poster des obigen Bildes nachgelesen. Das neue Buchungen die entsprechend gestiegenen Hardware-Preise abbilden müssen, ist für die Leute nachvollziehbar. Auch wenn es zum Haare raufen ist, dass die letzte jetzt auf breiter Front für die KI-Fantasien einige Tech-Milliardäre bluten müssen.
+Auf Unverständnis stößt bei vielen Kommentatoren aber die pauschale Erhöhung der Preise um ca. 30% für Bestandskunden, da für diese ja keine neue Hardware gekauft werden muss. An einer Stelle habe ich gelesen, dass jemand für alte Bestandsprodukte bei einigen (älteren) Verträgen von 3-4 % Preissteigerungen schrieb, die meisten Verträge seien zwischen 14 % und 21 % teurer geworden.
+Ein IT-Dienstleister argumentierte, dass er, wenn er Infrastruktur bei Hetzner bucht, auf dieser Preisstruktur langfristig für seine Kunden kalkuliere. Auf den Systemen laufen Backups und Replikationen ein. Wenn sich die Preise plötzlich um ca. 30 Prozent erhöhen, trifft dies Managed-Services-Verträge und bedeutet das Ende der Kalkulationssicherheit. Hier schwingt etwas mit, dass Hetzner die Gunst der Stunde genutzt hat, um die Preise generell anzupassen. Wie wird das bei euch gesehen, und wie wirkt sich das aus? Alles "scheiß egal, wir feiern weiter KI-Party, als gäbe es kein Morgen" (bezahlen müssen wir alle), oder großes Ärgernis, was man irgendwie umgehen oder abmildern kann?
+Ähnliche Artikel
+OVH-CEO rechnet 2026 mit Kostensteigerungen in der Cloud von 5-10 %
+Exorbitante Preissteigerung bei RAMs etc., wie geht ihr damit um?
+IDC-Warnung: RAM-Preissteigerung führt zu schrumpfendem PC- und Mobilgeräte-Markt
+KI-Folgen: Preiswelle rollt über Technik-Markt
+Dieser Beitrag wurde unter
+AI
+,
+Allgemein
+,
+Cloud
+,
+Onlinespeicher
+abgelegt und mit
+AI
+,
+Cloud
+,
+Preise
+verschlagwortet. Setze ein Lesezeichen für den
+Permalink
+.
+←
+KI-Folgen: Preiswelle rollt über Technik-Markt
+Sammlung von KI-Splittern und -Torheiten (Feb. 2026)
+→
+39 Kommentare zu
+Hetzner erhöht Cloud-Preise: KI schuld, oder "günstige Gelegenheit"?
+Anon
+sagt:
+24. Februar 2026 um 12:03 Uhr
+Localhost wird bei uns wieder populärer.
+Ob es ein NAS für Backupauslagerung, oder Server für APP-Server sind. ¯\_(ツ)_/¯
+Serverkosten sind hoch ja, aber wenn das mit der Cloud, der Abhängigkeit, der Erpressbarkeit vergleicht..
+Tja. Konnte ja keiner wissen das die Cloud irgendwann teuer werden könnte.
+Antworten
+Jaja
+sagt:
+24. Februar 2026 um 15:46 Uhr
+Cloud war schon immer teuer. Wobei Hetzner immer sehr transparent war/ist.
+Antworten
+Froschkönig
+sagt:
+24. Februar 2026 um 18:57 Uhr
+Auch OnPrem wird teurer, unser letztes Jahr im Herbst geplantes Server-Hardwarebudget reicht bei den jetztigen Preisen nur noch für 70% dessen was wir für dieses Jahr eingeplant hatten. Und es gibt teils krasse Lieferverzögerungen fürs Blech. Das bestellte SAN-Storage was jetzt eigentlich Ende März kommen sollte kommt vorraussichlich erst Anfang Mai. Immerhin bekommen wir für das alte SAN solange länger Support.
+Antworten
+Anonym
+sagt:
+25. Februar 2026 um 00:03 Uhr
+Was für dieses Jahr eingeplant war, wurde in der Regel im letzten Jahr bereits verhandelt und zu alten Preisen bestellt. Sonst wäre man sehr sehr spät dran…
+Antworten
+M.D.
+sagt:
+24. Februar 2026 um 12:15 Uhr
+Server bei Hostern sind nun mal Verschleißartikel, die in regelmäßigen zeitlichen Abständen proaktiv ausgetauscht werden müssen, wenn man dauerhaft sicheren Betrieb gewährleisten will. Bei den massiven Preissteigerungen, insbesondere bei RAM, SSDs und nun auch Festplatten, sind Preissteigerungen unausweichlich. Ob es so gravierend sein muss … schwierig zu beurteilen, ich tendiere aber eher zu ja als zu nein, denn ECC-RAM bspw. ist kaum noch zu bekommen, und wenn, dann zu unglaublichen Preisen.
+Der Hype um KI hat so den netten Nebeneffekt, dass jeglicher Aufbau digitaler Souveränität preislich torpediert wird. Sollte das vorher so geplant gewesen sein: chapeau, alles richtig gemacht.
+Antworten
+Sleeping Bit
+sagt:
+24. Februar 2026 um 13:10 Uhr
+Der Meinung bin ich auch. Auch für Bestandskunden wird proaktiv regelmäßig Hardware erneuert/"aufgefrischt". Die Preise bereits jetzt entsprechend im Vorlauf anzupassen spricht für ein gesundes Management bei Hetzner und schafft bei mir eher mehr vertrauen auf stabile und hohe Servicequalität.
+Schlussendlich wird die Frage aber erst dann abschließend beantwortet werden können, wenn die RAM-Preise sinken und man sieht, ob Hetzner dann kundenfreundlich die Preise auch wieder senken wird.
+Antworten
+Werner
+sagt:
+25. Februar 2026 um 15:55 Uhr
+"Server bei Hostern sind nun mal Verschleißartikel, die in regelmäßigen zeitlichen Abständen proaktiv ausgetauscht werden müssen, wenn man dauerhaft sicheren Betrieb gewährleisten will."
+Da gehe ich bei mechanischen Festplatten noch mit, aber beim Rest? In den letzten 20 Jahren ist mir ein Server wirklich defekt gegangen, alle anderen sind gelaufen, bis ich wirklich keine alte Anwendung mehr für hatte. Die größten ausfallraten gibts noch bei Lüftern und Netzteilen, aber die sind bei Servern redundant und daher nicht kriegsentscheidend.
+Ich hab hier (aus Nostalgiegründen) noch nen DL380G1 rumstehen, voll funktionsfähig…
+Also dass man Server dauernd rotierend tauschen MUSS, glaub ich nicht.
+Antworten
+M.D.
+sagt:
+25. Februar 2026 um 17:34 Uhr
+Ein MUSS ist natürlich nicht gegeben. Aber die Haltbarkeit von SSDs ist nicht unendlich, was bereits aus der begrenzten zeitlichen Garantie sowie aus den TBW- und DWPD-Werten und der Error-Rate hervorgeht. RAM macht ebenfalls nicht unendlich viele Belastungsspiele mit, irgendwann fällt eine Zelle aus, dann muss der Riegel getauscht werden.
+Die Wahrscheinlichkeit eines Fehlers steigt mit dem Alter. Die Last, die in Hostingfarmen auf die Bauteile einwirkt, ist mit privaten Lastfällen nicht vergleichbar, die wird im Hosting deutlich höher sein. Dafür verwenden sie dort wertigere Bauteile (Server, Enterprise, …), aber auch die halten nicht ewig.
+Das Einzige, was ich im bisher im Betrieb noch nicht habe kaputt gehen sehen, war eine CPU. Ansonsten habe ich privat wie beruflich alle möglichen Schäden erlebt: RAM-Riegel, SSDs (Controller Totalausfall),  diverse Festplatten (Controller defekt, mechanische Defekte), Grafikkarte (VRAM defekt), Mainboards (Chipsatz, LAN), Netzteile, und mehrfach und ganz schrill: SATA-Kabel — nach dem Tausch der Kabel waren die Datenübertragungsfehler weg.
+Hier was von Google über Google:
+=====
+Google tauscht Festplatten (HDDs), Solid-State-Drives (SSDs) und RAM-Riegel in seinen Rechenzentren nicht nach einem fixen Kalenderdatum aus, sondern basierend auf einer Kombination aus Lebensdauererwartung, Ausfallraten und Leistungsanforderungen.
+Hier sind die typischen Nutzungsdauern, basierend auf Berichten und Branchenstandards für Hyperscaler wie Google:
+Allgemeiner Server-Lebenszyklus:
+Google hat die Nutzungsdauer seiner Server von früher etwa 3–4 Jahren auf bis zu sechs Jahre erhöht, um Kosten zu sparen und die Nachhaltigkeit zu verbessern.
+Festplatten (HDDs):
+Typischerweise werden HDDs im Rechenzentrumsumfeld über einen Zeitraum von 3 bis 5 Jahren betrieben. Da Google eine jährliche Ausfallrate von etwa 3 % verzeichnet, werden Laufwerke kontinuierlich ausgetauscht, wenn sie Anzeichen von Schwäche zeigen.
+SSDs:
+SSDs haben oft eine längere nutzbare Lebensdauer als HDDs, da sie keine mechanischen Teile haben, halten aber nicht ewig. In Servern werden sie oft 5 bis 10 Jahre genutzt, wobei dies stark von der Schreiblast abhängt. Bei hoher Arbeitslast (viele Schreibvorgänge) können SSDs jedoch auch deutlich früher ausfallen oder ausgetauscht werden.
+RAM-Riegel:
+Arbeitsspeicher (RAM) ist im Allgemeinen sehr langlebig und wird meistens zusammen mit dem gesamten Server (alle 4–6 Jahre) ausgetauscht, sofern keine Defekte auftreten.
+Proaktiver Austausch:
+Komponenten werden oft proaktiv ersetzt, bevor sie ausfallen, basierend auf Überwachungsdaten, um Ausfallzeiten der Dienste zu vermeiden.
+Zusammenfassend lässt sich sagen, dass Festplatten eher am kürzeren Ende (3–5 Jahre) und SSDs/RAM oft bis zum Ende des 5–6 jährigen Server-Lebenszyklus genutzt werden.
+KI-Antworten können Fehler enthalten
+=====
+Antworten
+mvo
+sagt:
+24. Februar 2026 um 13:43 Uhr
+Obwohl rechtlich unzulässig, kommt es ja immer mehr in Mode, dass die Preise während eines laufenden Vertrages vom Anbieter einfach einseitig erhöht werden.
+Rechtlich sauber ließe sich das nur abbilden, in dem Hetzner die Verträge fristgerecht kündigt und neue Verträge zu anderen (=für den Kunden schlechteren) Konditionen anbietet. Als Hetzner Kunde würde ich einfach genau darauf hinweisen, dass Vertragsbestandteile, insbesondere Preise nicht einseitig geändert werden dürfen. Ende 24 hat Anydesk das auch bei uns versucht. Die haben einfach gesagt, dass sie das Produkt so nicht mehr anbieten würden, das neue kostete ein Vielfaches. Da hatte sich der Vertrag aber bereits automatisch um ein weiteres Jahr verlängert. War Pech für Anydesk.
+Antworten
+robbi
+sagt:
+24. Februar 2026 um 17:16 Uhr
+Klar, dann geht eben Hetzner ganz einseitig Out of Business.
+Macht aber nix, gehste eben zu Host-Europe und Co die ja viel kundenfreundlicher sind.
+Bei Hetzner gibt es im Gegensatz zu Dannydesk & Co nämlich valide Gründe für die Preiserhöhung (zb.die explodierenden Stromkosten die garantiert nicht wieder nach unten gehen)
+Antworten
+Anonym
+sagt:
+24. Februar 2026 um 17:25 Uhr
+Zu Host-Europe gehste eben nicht, sondern eher von dort weg…
+Antworten
+Anonym
+sagt:
+24. Februar 2026 um 18:02 Uhr
+Genau, siehe
+https://borncity.com/blog/2026/02/21/hosteurope-stoppt-migration-zu-microsoft-365-feb-2026/
+Antworten
+Christian Krause
+sagt:
+24. Februar 2026 um 21:29 Uhr
+Dein Ironie Detektor ist defekt. bitte prüfen.
+Antworten
+mvo
+sagt:
+25. Februar 2026 um 10:18 Uhr
+Ob es nun valide Gründe gibt, die Preise anzuheben, ist für einen laufenden Vertrag aber völlig irrelevant. Das ist einfach unzulässig. Als Kunde kann ich ja auch nicht als validen Grund nennen, dass ich weniger Geld zur Verfügung habe und deshalb nur noch die Hälfte zahlen kann. Wozu macht man Verträge, wenn eine Partei meint sich nicht mehr daran halten zu müssen? Wie der Kunde mit einer Kündigung umgeht, ist für diese Frage auch völlig irrelevant.
+Antworten
+Lukas
+sagt:
+25. Februar 2026 um 10:28 Uhr
+Meines Wissens nach bietet Hetzner gar keine Verträge mit einer längeren Laufzeit als 30 Tage an?
+Somit ist doch zum 1.4. rechtlich gesehen alles in Ordnung.
+Antworten
+mvo
+sagt:
+25. Februar 2026 um 12:32 Uhr
+Und nach 30 Tagen enden die dann? Kann ich kaum glauben. Wenn diese sich automatisch verlägern, dann zu den bisherigen Konditionen. Will eine Seite das nicht, muss sie kündigen.
+Antworten
+FriedeFreudeEierkuchen
+sagt:
+25. Februar 2026 um 16:25 Uhr
+Hetzner schreibt alle Kunden an. Wenn du die neuen Kosten nicht willst, kannst du kündigen. Hetzner macht keine Preisgarantie und hat (soweit ich weiß) nirgendwo Laufzeitvertrtäge. Also können sie jederzeit erhöhen. Die Nutzer haben das Recht zur Sonderkündigung, aber es gibt kein Recht auf Preisgarantie. Das würde bei einer solchen Dienstleistung auch überhaupt keinen Sinn machen, da kein Anbieter seriös die Preisentwicklung auf Jahre kalkulieren kann. Die Preise müssten sonst von Anfang an deutlich zu teuer sein, um eventuelle zukünftige Steigerungen abzufangen.
+Antworten
+Kerstin
+sagt:
+25. Februar 2026 um 10:54 Uhr
+Die meisten Produkte von Hetzner sind täglich oder sehr kurzfristig kündbar.
+Antworten
+mvo
+sagt:
+25. Februar 2026 um 12:35 Uhr
+Mag sein. Aber dann MUSS man sie auch kündigen.
+Antworten
+Anonym
+sagt:
+24. Februar 2026 um 13:46 Uhr
+Netcup hat seinen Winter-Sale wegen Preisen/Nichtlieferung abgesagt:
+https://forum.netcup.de/informationen/netcup-community/netcup-updates/21752-rampocalypse-an-honest-update-on-the-hardware-situation/
+Antworten
+Wolfgang
+sagt:
+24. Februar 2026 um 13:49 Uhr
+Es gibt den Begriff der Menükarten-Inflation.
+Restaurants haben aufwendig gedruckte und laminieren Menükarten. Deren Preise bleiben, trotz Inflation jahrelang stabil.
+Wenn jetzt irgendwann mal die Notwendigkeit besteht, die Menükarte zu erneuern, machen die Preise gleich einen gehörigen Sprung, denn sie werden jetzt jahrelang wieder nicht problemlos angepasst (angehoben) werden können.
+Und ja, auch Bestands-Server müssen regelmäßig ausgetauscht werden.
+So iss Lebe!
+Antworten
+SaxnPaule
+sagt:
+24. Februar 2026 um 13:52 Uhr
+Bei netcup hat sich auch der CEO gemeldet und den für heute geplanten Wintersale abgesagt:
+https://forum.netcup.de/informationen/netcup-community/netcup-updates/21752-rampocalypse-an-honest-update-on-the-hardware-situation/
+Mir geht diese "KI" dermaßen auf den S@ck und ich hoffe, dass die Blase bald platzt. Den Mehrwert sehe ich nicht, da vieles einfach falsch ist, was in der KI beantwortet wird. Man braucht noch nicht einmal viel Fachwissen, um die KI durcheinanderzubringen. Die Ergebnisse von diesem Blödsinn findet man dann in vielen Supportforen. Es ist oft nichts anderes als eine bessere Suche, das geht auch mit Machine Learning. Davon unabhängig, was Altman so alles Menschenunwürdiges und Verachtendes dieser Tage ablässt. Scheinbar hat ChatGPT schon die Kontrolle über ihn übernommen. Kann weg…
+Allerdings sehe ich auch ein staatliches Versagen und ein Finanzproblem. Durch die ständigen und ausufernden selbst erzeugten Krisen und die dazugehörende Inflation, Zinsen, Edelmetalle, Kryptowährung usw. sind die Anleger und Firmen auch auf der Suche nach einem neuen Goldrausch, da bei anderen bereits die Grenzen erreicht sind. Es wird auch nicht die letzte Sau sein, die durch das Dorf getrieben wird. Irgendwie funktioniert das jetzige System nicht mehr richtig bzw. ist die Achse nicht mehr zentriert und das System taumelt. Eventuell hilft ja eine höhere Besteuerung der gigantischen Gewinne zum Wohle der Allgemeinheit. Nvidia ist immer an vorderster Stelle dabei. Diese Gewinne sind auch nicht mehr mit der Marktwirtschaft erklärbar und unappetitlich, sondern ein reiner Selbstbedienungsladen. Wenn da nicht nachgesteuert wird, wird das wieder zu einem großen Knall und Verwerfung kommen.
+Antworten
+Anonym
+sagt:
+24. Februar 2026 um 23:40 Uhr
+Ich glaube du hast noch nie richtig mit KI gearbeitet. Es ist in vielen Bereichen eine Arbeitsentlastung und vereinfacht viele Dinge, sei es jetzt das simple übersetzen von Texten, erstellen von Code oder das Zusammenfassen von Dokumenten. Ich gehe davon aus, dass es eher noch mehr KI wird als weniger.
+Antworten
+Anonym
+sagt:
+25. Februar 2026 um 00:00 Uhr
+Und die nötige Nacharbeit mit Plausibilitätsprüfung und das Herausfinden, was in den KI Ergebnissen alles falsch ist und dazuhalluziniert wurde, ist in vielen Bereichen dann eine neue Arbeitsbelastung .
+Antworten
+Martin S.
+sagt:
+25. Februar 2026 um 14:53 Uhr
+Oh ja, gerade technisch simple aber komplexe Powershell Scripte sind eine enorme Arbeitsentlastung für mich.
+Klar, es ist viel Bullshit dabei, aber unterm Strich lohnt es sich.
+Mistral ist übrigens imho leider ncoh keine ALternative.
+Antworten
+Matze
+sagt:
+24. Februar 2026 um 17:41 Uhr
+Logisch nutzen die die gegenwärtige Situation – nennt sich Mitnahme-Effekt.
+Wer schon mal im Handel gearbeitet hat, weiß, dass alles getan wird, um die Marge zu verbessern – solange der Kunde mitspielt…
+Antworten
+robbi
+sagt:
+24. Februar 2026 um 22:15 Uhr
+Sieht man an der Gastronomie.
+Alles mitgenommen ohne die Kundschaft mitzunehmen.
+Gehen jetzt reihenweise pleite.
+Mitleid der Kundschaft ; hält sich arg in Grenzen.
+Antworten
+FriedeFreudeEierkuchen
+sagt:
+25. Februar 2026 um 16:19 Uhr
+Was würdest du als hypothetischer Geschäftsfüher tun, wenn die Beschaffungskosten um 100% und mehr steigen?
+Bei allen neuen Buchungen 100% aufschlagen? Oder vielleicht doch lieber eine Mischkalkulation machen und nur 35% für alle erhöhen?
+Oder würdest du die Kosten einfach stillschweigend schultern?
+Wie warst du in Mathe in der Schule?
+Antworten
+Matze
+sagt:
+25. Februar 2026 um 17:37 Uhr
+Keine Sorge – ich war ganz gut in Mathe (und in Physik Abi gemacht).
+Antworten
+Anonym
+sagt:
+26. Februar 2026 um 08:50 Uhr
+Den Job wechseln, wenn meine Planung & Verträge so schlecht waren, dass solche +100% Kosten direkt durchschlagen können…
+Antworten
+Phadda
+sagt:
+25. Februar 2026 um 07:02 Uhr
+Dann sollte Hetzner mal ein selbst eine Kurierkette aufziehen und die Teile in USA einkaufen, da scheint wohl doch noch ein GAP zwischen EuropaUSA zu sein :-D
+https://www.reddit.com/r/DataHoarder/comments/1rb9ot4/decided_to_fly_to_the_us_to_buy_some_hard_drives/
+Wenn wer mit allen Unkosten noch ein Gewinn bzw. Einsparung hat, wie oben im Reddit (wenn es war ist), dann läuft doch was schief.
+Antworten
+Marco
+sagt:
+25. Februar 2026 um 07:29 Uhr
+Ich nutze die Storage Box bei Hetzner und bisher habe ich noch keine Info über Preisänderungen bekommen.
+Antworten
+H.V.
+sagt:
+25. Februar 2026 um 10:17 Uhr
+Das geht doch seit Jahren so, ist die Gelegenheit da wird zugepackt – in allen Bereichen unseres Lebens…
+Antworten
+Lukas
+sagt:
+25. Februar 2026 um 10:25 Uhr
+"Ein IT-Dienstleister argumentierte, dass er, wenn er Infrastruktur bei Hetzner bucht, auf dieser Preisstruktur langfristig für seine Kunden kalkuliere."
+Selbst schuld, sowas macht man auch nicht. Entweder man hat feste Verträge mit einer gewissen Laufzeit mit seinen Lieferanten oder darf so nicht kalkulieren. Ich habe die Storage Box auch vereinzelt bei meinen Kunden im Einsatz, da ist aber der Kunde selbst Vertragspartner mit Hetzner. Somit bin ich als DL fein raus.
+Antworten
+robbi
+sagt:
+25. Februar 2026 um 12:46 Uhr
+So ist dat.
+Vor 5 Jahren war es die Preisexplosion bei Nvdia-Karten.
+Kurz darauf die "Speiseölkrise" mit Preisen von über 6 Euro pro Liter.
+Komischerweise waren die Preise im benachbarten (EU)Ausland absolut unverändert….seltsam.
+Bei Fahrrädern das gleiche Spiel, aber die Kundschaft hat sich gerächt.
+Antworten
+Martin S.
+sagt:
+25. Februar 2026 um 14:49 Uhr
+Ich habe im Herbst 2025 noch einem Kunden 4 MiniPCs mit 64 GB 5600 mhz SoDimm verkauft.
+Der Ram hatte damals 150€ gekostet, heute kostet der gleiche bei Mindfactory 750€
+Schwein gehabt würde ich sagen…
+Antworten
+Werner
+sagt:
+25. Februar 2026 um 16:01 Uhr
+Ja, ich hab zum Glück auch schon im November angefangen zu reagieren und gegen den Mainstream auf Vorrat gekauft. Normalerweise wird ja alles mit der Zeit billiger, da macht Vorrat keinen Sinn. Im Moment ist das anders…
+Ich denke, ich werde mindestens bis in den Herbst ohne Hardwarekäufe auskommen. Dann sehen wir weiter.
+Antworten
+FriedeFreudeEierkuchen
+sagt:
+25. Februar 2026 um 16:15 Uhr
+Diese Argumentation "aber mein Server ist doch bezahlt" ist sehr eng gedacht. Natürlich macht hier Hetzner eine Mischkalkulation, sonst müssten sie allen Neukunden bzw. für jede dazu gemietete Leitung 100% und mehr drauf schlagen. Und natürlich muss eine virtuelle Maschine auch gelegentlich auf eine neue Maschine verschoben werden. Das würde dann nach der in den Foren vorherschenden Denke eine plötzliche Preisexplosion bedeuten.
+Ich habe die Kommentare auf diversen Webseiten verfolgt und die Masse der User findet es ungerecht. Was soll man sagen… Deutschland ein Land der Rechenschwachen?
+Antworten
+Daniel77
+sagt:
+26. Februar 2026 um 08:01 Uhr
+Mein Server erhöht sich um 3%
+Produkt: Server Auction
+von 125,40€ auf 129,16€
+Verstehe ich auch, auch wenn mein Server seit 4 Jahren "bezahlt" ist.
+Aber die brauchen ja das ganze Management dahinter auch, das kostet.
+Antworten
+Schreibe einen Kommentar
+Antwort abbrechen
+Deine E-Mail-Adresse wird nicht veröffentlicht.
+Erforderliche Felder sind mit
+*
+markiert
+Kommentar
+*
+Name
+*
+E-Mail-Adresse
+*
+Website
+Ich habe die
+Datenschutzerklärung
+gelesen und akzeptiert.
+*
+Hinweis: Bitte
+beachtet die Regeln
+zum
+Kommentieren im Blog
+(Erstkommentare und Verlinktes landet in der Moderation, gebe ich alle paar Stunden frei, SEO-Posts/SPAM lösche ich rigoros. Kommentare abseits des Themas bitte unter
+Diskussion
+. Kommentare, die gegen die Regeln verstoßen, werden rigoros gelöscht. Wegen Missbrauchs bin ich gezwungen, Name und E-Mail als Pflichtfelder beim Kommentieren zu aktivieren. Wählt ggf. einen (noch nicht benutzten) Alias-Namen und verwendet ggf. eine Dummy-Mail-Adresse (z.B. t@hotkev.com).
+Du findest den Blog gut, hast aber Werbung geblockt? Du kannst diesen Blog auch durch
+eine Spende
+unterstützen.
+Translate
+Suchen
+Suchen nach:
+Blogs auf Borncity
+Borncity.com
+Startseite
+Borns IT- und Windows Blog
+Born's Tech and Windows World
+Bücher-Blog
+Günnis Seniorentreff 50+
+Mein Reiseblog
+Mein Japan-Blog
+E-Scooter-Blog
+Spenden und Sponsoren
+Den Blog durch
+Spenden
+unterstützen.
+Werben im Blog
+Hinweise für sponsored Posts finden sich unter
+Werben im Blog
+.
+Aus dem DNV-Netzwerk
+d-you-Wallet: Android 14 oder iOS 26.4 und PIN sind Voraussetzung
+News
+13. Dezember 2026
+AirPods nach zehn Jahren: Vom verspotteten Design zum Apple-Erfolg
+News
+13. Dezember 2026
+Microsoft 365: Anmeldefehler in Desktop-Apps nach acht Stunden behoben
+News
+13. Dezember 2026
+Bazzite für Spiele: 8 GB RAM nötig, NTFS-Laufwerke nicht unterstützt
+News
+13. Dezember 2026
+macOS 27.3: Apple führt Warnsystem für Apps mit Mac-Kontrolle ein
+News
+13. Dezember 2026
+Links
+Impressum
+Datenschutzerklärung
+Werben im Blog
+Diskussion
+Amazon
+Awards
+MVP:
+2013 – 2016
+WIMVP:
+2017 – 2020
+2015
+Blogroll
+Windows Pro
+Ghacks
+Hans Brenders Blog
+Ingos-Blog
+tech-faq.net
+administrator.de
+MSXFAQ
+CompeFF Blog
+Deskmodder.de
+Dr. Windows
+Frankys Web
+Soziale Netzwerke-Seiten
+Foren
+Um mir den Moderationsaufwand zu ersparen, empfehle ich eines der unter
+Websites
+verlinkten Angebote. Im
+Microsoft Answers-Forum
+bin ich gelegentlich noch als Moderator zu Windows-Themen unterwegs.
+Neueste Kommentare
+CareGummyBeer
+zu
+Cyberangriffswelle weltweit und in den USA (NemesIIS, ASP.NET) – Teil 1
+Gernot
+zu
+Cyberangriffswelle weltweit und in den USA (NemesIIS, ASP.NET) – Teil 1
+R.St.
+zu
+Cyberangriffswelle weltweit und in den USA (NemesIIS, ASP.NET) – Teil 1
+SArmstrong
+zu
+US Trace Act und Chinas AI-Restriktion befeuern LLM-Downloads
+R.S.
+zu
+Cyberangriffswelle weltweit und in den USA (NemesIIS, ASP.NET) – Teil 1
+Visitator
+zu
+Cyberangriffswelle weltweit und in den USA (NemesIIS, ASP.NET) – Teil 1
+Torsten
+zu
+Sicherheitsvorfälle: Klinikum Chemnitz und Online-Apotheke Apolux.de
+Cassy
+zu
+US Trace Act und Chinas AI-Restriktion befeuern LLM-Downloads
+Ich bin glücklich.
+zu
+Windows 11: Task-Manager-Bug durch Nov. 2026-Update
+Matze
+zu
+Windows 11: Task-Manager-Bug durch Nov. 2026-Update
+xx
+zu
+Sicherheitsvorfälle Reisebuchungen: Jugendherbergen, FeWo, Premier Inn
+Günter Born
+zu
+Sicherheitsvorfälle Reisebuchungen: Jugendherbergen, FeWo, Premier Inn
+grüner-messenger-nutzer
+zu
+Sicherheitsvorfälle Reisebuchungen: Jugendherbergen, FeWo, Premier Inn
+R.S.
+zu
+Sicherheitsvorfälle Reisebuchungen: Jugendherbergen, FeWo, Premier Inn
+js
+zu
+Windows 11: Out-of-Band-Updates KB5143899, KB5143901 für Bluetooth-Bug
+Borns IT- und Windows-Blog
+Stolz präsentiert von WordPress.

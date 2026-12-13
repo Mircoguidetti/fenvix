@@ -1,0 +1,233 @@
+URL: https://www.theregister.com/2026/02/20/ai_blamed_again_as_hard_drives_sell_out/
+Scaricata: 2026-12-13 23:28 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+AI blamed again as hard drives are sold out for this year
+Jump to main content
+Search
+TOPICS
+Security
+All Security
+Cyber-crime
+Patches
+Research
+CSO
+Off-Prem
+All Off-Prem
+Edge and IoT
+Channel
+PaaS and IaaS
+SaaS
+On-Prem
+All On-Prem
+Systems
+Storage
+Networks
+HPC
+Personal Tech
+Cx0
+Public Sector
+Software
+All Software
+AI and ML
+Applications
+Databases
+DevOps
+OS Platforms
+Virtualization
+Offbeat
+All Offbeat
+Columnists
+BOFH
+Legal
+Site News
+About Us
+Special Features
+All Special Features
+SC 26
+Supercomputing Month 2026
+Nvidia GTC Berlin 2026
+Cybersecurity Month 2026
+VMware Explore 2026
+Cloud Infrastructure Month 2026
+HPE: AI Explainers
+Agentic AI
+The Future of the Datacenter
+Nvidia GTC
+Computex 2026
+AI Infrastructure Month 2026
+The State of Storage 2026
+RSA Conference
+Vendor Voice
+All Vendor Voice
+Modernizing Financial Services with FIS and AWS
+Barco
+Infinidat
+Everpure
+Rubrik
+Make it real with Capgemini and AWS
+Money Movement Hub
+ZTE
+Nutanix: Scale Kubernetes. Not Chaos.
+AWS New Horizon
+Digicert
+Netscout
+Resources
+Intelligence
+Webinars & Events
+Newsletters
+Search
+Sign in
+AI
+Security
+Software
+Microsoft
+DevOps
+Open Source
+BOFH
+Who, Me?
+On Call
+Podcasts
+REG AD
+Storage
+Hard drives already sold out for this year – AI to blame
+Oh snap! The hyperscalers bought all the HDDs
+Dan Robinson
+Dan
+Robinson
+Published
+fri 20 Feb 2026 // 14:00 UTC
+Make us preferred on Google
+Hard drive manufacturers have already sold all the units they will make this year, and it looks like the AI infrastructure boom is to blame, with hyperscalers soaking up all the high-capacity storage.
+Seagate and Western Digital, two of the Big Three makers of rotating disk drives, confirmed during recent earnings conference calls that they have already flogged all of their manufacturing output.
+Western Digital chief Tiang Yew Tan told analysts "We're pretty much sold out for calendar '26. We have firm purchase orders with our top seven customers. And we've also established long term agreements with two of them for calendar year '27 and one of them for calendar year '28."
+REG AD
+Seagate CEO Dave Mosley said on his own company’s call: "Our nearline capacity is fully allocated through calendar year 2026, and we expect to begin accepting orders for the first half of calendar year 2027 in the coming months… additionally, multiple cloud customers are discussing their demand growth projections for calendar 2028, underscoring that supply assurance remains their highest priority."
+REG AD
+Great for WD and Seagate. Not so much for everyone else.
+It is understood that the third major disk producer, Toshiba, is likely to be in a similar situation. We asked the drive maker and will update if we get an answer.
+Hard drives have pretty much been displaced from everyday PCs and laptops, but the makers continue to bump up their capacities, making them attractive for applications requiring large volumes of data storage at low cost – such as cloud storage and AI training. Western Digital
+recently announced
+it will ship 44 TB drives this year, for example, with a roadmap to 100 TB by 2029.
+What are the implications for this impending shortage? "In my view this means no meaningful open production remains for discretionary buyers except the hyperscalers," said Sid Nag, President and Chief Research Officer at Tekonyx.
+"I am guessing these include locked-in purchase agreements extending into 2027 and 2028 for certain customers including those building AI datacenters. So there should be no impact to that business. This also implies HDD manufacturing capacity is now almost exclusively prioritized for large AI/cloud players because of predictable, high-volume demand," Nag told us.
+"This will, however, impact the mid-size market who depend on server technology."
+Omdia Senior Research Director for Enterprise Infrastructure Vlad Galabov agreed.
+"I think it will be a very tough year for the standard enterprise general purpose server and for enterprise storage. We have downgraded our forecast for those markets," Galabov told
+The Register
+.
+REG AD
+Despite this, Omdia raised its overall 2026 server spend forecast to $590 billion and its datacenter capex forecast to more than $1 trillion because the top ten cloud providers keep upping their investment plans.
+Corporate IT projects will likely take a hit if they were counting on using hard drives as a capacity tier in their storage plans, but there are already shortages of
+DRAM and NAND flash
+silicon, the latter used in solid state drives (SSDs) – all due to AI-driven demand putting a strain on supply chains.
+"We are seeing shortages of memory, storage and
+even CPU silicon
+and all of these will be dynamically affecting each other for some significant time based on announced capex spend and (datacenter) land leases," said IDC's senior research director for European Enterprise Infrastructure, Andrew Buss.
+MORE CONTEXT
+Don't believe the hyperscalers! AI can't cure the climate crisis
+Broadband rollouts feel the burn from AI memory frenzy
+As memory shortage persists, vendor price quotes are not long remembered
+Secondhand laptop market goes 'mainstream' amid memory crunch
+"The growth of AI demands storage, and lots of it, and also networking to move the stored data around, so expect there to also be high-performance networking shortages as well going forwards. And with next-generation Rubin GPUs apparently needing 20TB+ of fast SSD storage capacity per GPU, this will become even more acute," Buss told us.
+"This has been consuming large amounts of fast flash-based NVMe SSDs, and the increase in price and shortage of media is now encouraging many who need storage to reconsider HDDs. We would expect hybrid flash arrays to have a resurgence, but also HDD only arrays where the traffic patterns are suitable," he added.
+So it looks like it might be a bad year for a server refresh, unless you happen to be one of the hyperscalers, with shortages and price hikes affecting many components.
+Omdia forecasts the top ten cloud service providers (Google, Amazon, Microsoft, Meta, Oracle, CoreWeave, ByteDance, xAI, Alibaba, and Tencent) to account for more than 70 percent of the server capex this year and AI-optimized servers for 80 percent of the total server spend. ®
+storage
+hdd
+state of storage 2026
+on_prem
+Make us preferred on Google
+REG AD
+Voyager 1 resumes talking to engineers after a computer reset
+Have you tried turning it off and on again? Allow two days for a reply
+Rustifarians or cRustacean? Rust grows ever more important in Linux
+Rust in peace – Linux completely replaces its C Binder driver with a safer Rust version
+AWS European Sovereign Cloud: architecture, assurance, and compliance
+PARTNER CONTENT: How to evaluate sovereign cloud infrastructure beyond certifications
+Meta, Nvidia team up to juice PyTorch training performance for Muse
+Tech titans claim up to 2x uplift in performance through software optimization alone. Up to 4x the perf on latest gen Vera Rubin GPUs
+Claude and chums' math-mangling antics will change, not kill encryption and mathematics itself
+It might sting a bit. Let's pray they nobble the blockchain, though. Worth a trillion of anyone's capex
+Crypto-wizards beg OpenAI and Anthropic for access to latest super-models
+New limits on AI-assisted cryptanalysis hinder legitimate security research, signatories say in open letter
+TOP STORIES
+Pour one out for TensorFlow as Google stops working on its groundbreaking ML library
+Google doubles API prices for Gemini coding models
+Updated
+Critical Microsoft NemesIIS bug under widespread attack just hours after disclosure
+Newly approved P802.3dj standard spins Ethernet to 1.6 terabits per second
+Claude likes to silently change your contracts
+Cloudflare to ditch Belgian DNS service rather than play copyright cop
+AI
+Meta, Nvidia team up to juice PyTorch training performance for Muse
+Tech titans claim up to 2x uplift in performance through software optimization alone. Up to 4x the perf on latest gen Vera Rubin GPUs
+1 day ago
+Disgruntled Claude user gins up benchmark to nab nerfing AIs
+Biotech CEO tries to prove Claude is sabotaging his code, a charge Anthropic denies
+4 days ago
+AI companies are trying to avoid scrutiny by banning benchmark tests
+Academic researchers say the prevalence of benchmark gag clauses has surged
+5 days ago
+UPDATED
+Now we’re starting to see AI bots fake sign-in credentials after learning from past attacks
+AI agent helps intruder raid a logistics firm and two insurers in 5 days
+5 days ago
+AI giants try to solve problem of too many agent standards by creating yet another standards group
+Another competing standard? More like the IEEE of agentic AI
+5 days ago
+Infosec
+Crypto-wizards beg OpenAI and Anthropic for access to latest super-models
+New limits on AI-assisted cryptanalysis hinder legitimate security research, signatories say in open letter
+1 day ago
+Another critical Microsoft IIS zero-day under attack as crims keep hammering NemesIIS
+'One of the most dangerous vulnerabilities I’ve seen in my career,' ThreatLocker CEO tells The Reg
+2 days ago
+GitLab caught prompt-injecting its users with instructions to use its tools, follow rules
+Repo slinger softens prompt language but leaves admins without an opt-out
+2 days ago
+ShinyHunters FBI data raid affected 100,000+ people, congressman reveals
+Jamie Raskin tears into director Kash Patel for litany of failures related to cybersecurity and broader conduct
+2 days ago
+VIP passports exposed by Swiss cheese border security
+Researcher accessed millions of records from 6 countries, including docs of world leaders, tech bosses, and royals
+2 days ago
+FOSS
+LibreOffice downloads and donations surge as Europe grows wary of US tech
+Maybe threats, tariffs, and capricious policies aren't great for business
+5 days ago
+SQLite 3.55.0 ends the database's entirely human-written run
+Creator turns to coding assistants as AI-generated bug reports swamp small team
+5 days ago
+LLMs are driving Lisp OS experimentation
+Claude and kin lend a hand to computing's more unconventional projects
+5 days ago
+Alpine Linux gives the all clear for AI-assisted code
+New contribution policy bars chatbot credits in commits, while downstream Nura maintains its ban
+5 days ago
+Good news, everyone! Fortnite on Linux is in beta
+Commercial reality pushes for signed, sealed kernels and more
+9 days ago
+Microsoft techie recreates 365 companion apps destined for the Redmond scrapheap
+Scott Hanselman's open source Calendar and People alternatives offer somewhere to go after December 16 retirement
+9 days ago
+Biting the hand that feeds IT
+About Us
+Contact us
+Advertise with us
+Who we are
+Newsletter
+Our Websites
+The Next Platform
+DevClass
+Blocks and Files
+Situation Publishing
+Your Privacy
+Cookies Policy
+Privacy Policy
+Ts & Cs
+Do not share my personal information
+Your Consent Options
+Archives
+27 years of articles
+Copyright. All rights reserved © 1998-2026.

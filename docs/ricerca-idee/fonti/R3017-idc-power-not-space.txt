@@ -1,0 +1,267 @@
+URL: https://www.idc.com/resource-center/blog/power-not-space-the-new-price-of-ai-infrastructure/
+Scaricata: 2026-12-13 23:25 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+IDC - Colocation Prices Follow Power - What Buyers Should Ask
+Skip to main
+Skip to search
+Skip to footer
+Home
+Research
+Data & Analytics
+IDC Quanta
+IDC Quanta Overview
+For Tech Suppliers
+For Tech Leaders
+Use Cases
+Custom Solutions
+Events
+All Events
+Upcoming Events
+IDC Directions
+Become a Sponsor
+CIO Summit
+IT Security Summit
+AI Leadership Summit
+Single Sponsor Event
+IDC at Events
+AWS re:Invent
+Our Analysts
+About IDC
+Press Room
+Careers
+Offices
+Resources
+All Resources
+Resource Center
+Executive Insights
+Blogs
+Webinars
+Customer Stories
+AI Hub
+AI Resource Center
+Agentic AI
+Trending Topics
+FutureScape
+Middle East War
+Sustainability
+MyIDC
+IDC Global
+IDC Global
+Asia/Pacific
+China
+Europe
+Japan
+Latin America (Spanish)
+Middle East, Türkiye & Africa
+Search
+Search
+Account
+My Account
+Logout
+Login to MyIDC
+Register
+Become a Client
+Menu
+(Opens dialog)
+Become a Client
+Research
+Data & Analytics
+IDC Quanta
+IDC Quanta Overview
+For Tech Suppliers
+For Tech Leaders
+Use Cases
+Custom Solutions
+Events
+All Events
+Upcoming Events
+IDC Directions
+Become a Sponsor
+CIO Summit
+IT Security Summit
+AI Leadership Summit
+Single Sponsor Event
+IDC at Events
+AWS re:Invent
+Our Analysts
+About IDC
+Press Room
+Careers
+Offices
+Resources
+All Resources
+Resource Center
+Executive Insights
+Blogs
+Webinars
+Customer Stories
+AI Hub
+AI Resource Center
+Agentic AI
+Trending Topics
+FutureScape
+Middle East War
+Sustainability
+MyIDC
+You have reached the bottom of the dialog. Focus is being moved to the close button.
+Back
+Blogs home
+Resources
+Infrastructure & Hardware
+November 12, 2026
+5 min
+Power, Not Space: The New Price of AI Infrastructure
+Share
+Share on LinkedIn
+Share on X
+A client contacted me recently, a few weeks before they renewed a datacenter colocation contract they had held for six years. They planned the usual way: last year’s rate, plus a small uplift for inflation. Their provider’s opening offer came back almost 20% higher. The client had not leased more racks. The provider had repriced around power, and the client had not asked about it.
+The market has flipped
+For close to fifteen years, colocation prices largely moved one way: down. That has reversed, and IDC’s research shows prices up 17% over the last five years. AI is the cause, and so is the fight for the power to run it.
+IDC’s latest forecast puts worldwide colocation revenue at $61.0 billion in 2025, growing to $99.6 billion by 2030, a 10.3% annual growth rate.
+Asia/Pacific and Latin America are among the fastest-growing regions, at 12.5% and 14.1% a year, as AI-ready capacity attracts a growing share of investment.
+Olga Yashkova, an IDC Research Manager
+covering this market, put it this way:
+“
+The colocation market has moved past its growth-story phase into something closer to a supply crisis… Providers that can secure power and execute fast are commanding real pricing power for the first time in over a decade.
+—
+Olga Yashkova
+, Senior Research Manager, Enterprise Networks, IDC
+The numbers back her up. U.S. colocation capacity grew 48% in a year, yet only 1.2% sits empty. Vacancy in Northern Virginia, the world’s largest colocation hub, hit 0.3% in early 2026. Atlanta hit 1%. Both are historic lows, and in my experience, these vacancy levels reduce a provider’s willingness to negotiate.
+It’s kilowatts now, not cabinets
+Buyers used to count the racks they needed and ask for a per-rack rate. That approach assumed power was a given, quietly bundled into the price of space.
+Average rack power demand has climbed from 4-10 kW to 20-40 kW today, and every increase in density needs more cooling and more electrical infrastructure. Providers are planning 60-100 kW racks within two years, and some installations already exceed 200 kW.
+IDC research projects a U.S. power shortfall of around 45 GW by 2028. Nearly 7 GW of planned 2026 U.S. capacity has already been delayed or canceled because of a lack of power.
+Providers are now building their own supply, and the largest cloud companies have signed 13 nuclear deals totaling more than 9.8 GW of capacity. Construction costs, which show up at your next renewal, have also risen from around $8 million per megawatt to $11.5-$12 million today.
+What IDC benchmarks show
+This is consistent with our most recent market price guidance, published in September 2026, which covers 51 markets worldwide. When we price in dollars per kilowatt, the differences between markets become clear.
+Market
+Region
+Monthly price per kW
+Montreal
+North America
+$107-$157
+Dubai
+Middle East & Africa
+$165-$228
+Northern Virginia
+North America
+$195-$240
+Frankfurt
+Europe
+$238-$268
+Singapore
+Asia/Pacific
+$335-$480
+Tier III wholesale asking rates for 250-500 kW requirements. Power pass-through charges, cross-connects, remote hands, and bandwidth are excluded.
+Singapore costs roughly three times as much as a power-advantaged market such as Montreal, a gap a per-rack quote would not show you.
+Certainty has a price, too
+Some large buyers are making a different choice. A global financial markets operator I advise is negotiating its next colocation contracts on a fully allocated, all-in basis. They pay a flat rate that already includes the provider’s margin and risk premium, instead of paying for what they use. It is the more expensive path (at least in the near term), but they are choosing it anyway, for around three years of price certainty. The alternative is a metered structure tied to real cost drivers, where your bill will move with the market.
+What to ask for, and what to do with it
+Most of the quotes we benchmark lack the information buyers need because providers rarely volunteer it. Ask for the following:
+Facility tier.
+Get Tier III or Tier IV in writing. Ask for Uptime Institute’s “Constructed Facility” certification, since design documents alone don’t confirm it.
+Power.
+Get the figure in kW. If the provider quotes kVA, ask for the power factor too. Without it, the conversion will be wrong.
+Pricing basis.
+Find out whether the rate is all-in or metered. If it is all-in, check whether cooling and power are included or billed separately.
+Escalation.
+Are increases fixed or tied to CPI or RPI, and when does the first increase apply?
+Term.
+The contract term, checked against any ramp schedule or step-down, and any free period.
+One-off charges.
+Get every one-off charge up front, including installation, plus fit-out and customization work.
+Utility rate and PUE.
+Ask for both, if the provider will share them.
+What the rate includes.
+Confirm exactly what you get: space, power, cooling, security, cross-connects, bandwidth, and remote hands.
+Market and validity.
+Confirm the market so you can compare against the right benchmark, and check the quote’s validity date.
+With this in hand, benchmark in dollars per kilowatt, not dollars per rack. Weigh the premium of a primary hub, such as Northern Virginia or Frankfurt, against a secondary market. Then decide deliberately whether you want metered exposure or fully allocated certainty.
+The bottom line
+Your provider has already repriced around power. They know their construction costs and their position in the grid queue. They also know how much leverage a 0.3% vacancy rate in Northern Virginia gives them. Most buyers still walk into a renewal, compare this year’s quote with last year’s, and call that preparation. In my view, the old colocation price is not coming back. The buyers who hold their ground bring an independent, power-normalized benchmark to the table before the conversation starts.
+If you are approaching a datacenter colocation renewal,
+contact the IDC benchmarking team or me
+to discuss a power-normalized review before you negotiate.
+Tom Collins								 -
+Research Director of Global IT Sourcing & Benchmarking
+-
+IDC
+LinkedIn
+Tom Collins is IDC's Research Director of Global IT Sourcing & Benchmarking, advising organizations on IT cost management, sourcing strategy, and technology procurement.
+Subscribe to our blog
+Stay ahead in a rapidly evolving market. Get timely insights, trusted research, and actionable guidance to help you make smarter technology and business decisions — whether you’re driving innovation, evaluating solutions, or shaping strategy.
+Subscribe now
+Executive Summary
+• Colocation prices are up 17% over the last five years, after close to fifteen years of decline, and AI’s demand for power is driving the reversal.
+• Racks now average 20-40 kW, up from 4-10 kW, and U.S. vacancy is 1.2%, with Northern Virginia at 0.3%.
+• IDC’s benchmarks put monthly prices at $107-$157 per kW in Montreal and $335-$480 in Singapore, about three times higher.
+• Before a renewal, buyers should ask providers for facility tier, kW, pricing basis, escalation, term, one-off charges, utility rate and PUE, then choose metered or fully allocated pricing.
+Related Posts
+122181
+AI Is Short of Capacity, Not Demand
+121907
+Keep Your Negotiating Evidence After the Vendor Leaves at Signature
+118267
+The 90-Day IT Contract Audit: What to Do Before Your MSP Arrives Ready to Negotiate
+Subscribe to our blog
+IDC Environmental Policy
+International Data Group is committed to protecting the environment, the health and safety of our employees, and the community in which we conduct our business. It is our policy to seek continual improvement throughout our business operations to lessen our impact on the local and global environment. We are committed to environmental excellence, pollution prevention and to purchasing products that reduce the use of natural resources.
+We fulfill this mission by a commitment to:
+Encouraging all partners to share in our mission
+Understanding environmental issues and sharing information with our partners
+Recognizing that fiscal responsibility is essential to our environmental future
+Instilling environmental responsibility as a corporate value
+Developing innovative and flexible solutions to bring about change
+Using our platforms and position in the IT industry to promote sustainability
+Minimize air travel to help reduce our impact on the environment
+Minimize use of materials and energy consumption in our offices
+Create a working environment that efficiently uses our office space
+Develop and maintain a hybrid working model that benefits both our employees and business partners
+Encourage employees to measure, minimize and collaborate on reducing energy consumption at home and in the office
+Engaging employees and promoting active participation in environmental and sustainability initiatives
+×
+Home
+IDC Corporate
+One Beacon St
+Suite 33100
+Boston MA 02108
++1.508.872.8200
+Products
+Research
+Data & Analytics
+IDC Quanta
+Custom Solutions
+Events
+Company
+About IDC
+Analysts
+Careers
+Offices
+Contact Us
+IDC Environmental Policy
+Resources
+MyIDC
+Events & Webinars
+Blog
+Resource Center
+Definitions
+Social Media
+IDC on LinkedIn
+IDC on X
+Copyright 2026 IDC. All rights reserved. IDC is an IDG company.
+Legal Links
+Trust
+Privacy Policy
+CCPA
+Support
+Terms of Use
+Permissions
+Subscribe
+Unsubscribe
+Copyright 2026 IDC. All rights reserved. IDC is an IDG company.
+Leaving?
+You are about to leave this section. Do you wish to continue?
+Cancel
+Continue
+×

@@ -1,0 +1,447 @@
+URL: https://www.bnl.gov/modsim/events/2026/files/talks/srilatha-manne.pdf
+Scaricata: 2026-12-13 23:27 UTC
+HTTP: 200 application/pdf 
+---
+Thinking Bigger With AI
+
+Srilatha (Bobbie) Manne
+Senior Fellow
+Research and Advanced Development
+Advanced Micro Devices, Inc.
+             What’s Under the Hood of Power Management
+                                  di/dt droops, power
+                                       excursions
+        Power Model Resolution
+
+
+
+
+                                            Temperature, current, SoC
+                                              power management
+
+                                                               Node/application/request
+                                                                performance, energy
+                                                                      efficiency
+
+                                                                                   Datacenter level performance,
+                                                                                         energy efficiency
+
+
+
+
+                                 ns-us                  ms              seconds           hours             days
+2   |          MODSIM 2026
+                                                                Time Scale
+        Power Bottlenecks at Every Level
+        It’s not just about energy efficiency
+
+
+                          Socket                               Node                              Data Center
+
+
+
+
+           • Physical Limits:                    • Platform Limits:                   • Infrastructure Impact:
+               • Thermal design power (TDP)        • Cooling solutions                  •   Data Center level voltage swings
+                 limits                            • Power delivery and reliability   • Operational & Procurement
+               • Power delivery infrastructure                                          Costs → TCO
+                                                 • Quality of Service
+                 constraints                                                          • Environmental Impact:
+                                                   • Power = shared resource
+               • Temperature constraints                                                •   Growing carbon footprint
+
+
+
+                                                  𝑝𝑒𝑟𝑓 = 𝑓(𝑝𝑜𝑤𝑒𝑟)
+3   |   MODSIM 2026
+        We Want Cross-Stack Optimization
+
+
+
+
+                                                                                           Software/Application Visibility
+         • Power is not incorporated into decisions at the
+           higher levels of software stack
+
+
+
+
+                                                                  HW Cognizant Solutions
+         • Lower levels oblivious of the software stack
+
+         • It is critical to integrate all the “power concepts”
+           into the SW stack
+
+         • And make SW more “visible” at the hardware
+           levels
+
+
+                                   Goal:
+                       Power management with higher
+                          returns on performance
+4   |   MODSIM 2026
+        Power & Performance → Two Sides of the Same Coin
+
+
+
+
+5   |   MODSIM 2026
+         Model Sparsity
+         Sparse Expert Routing → Uneven GPU Usage               EPLB for load balancing
+
+
+
+
+         GPU Variation When Power Limited
+
+
+                                               Solution: Lean into HW variability to
+        Relative Latency
+
+
+
+
+                                                improve application performance
+
+
+
+                                       ViBE: Co-Optimizing Workload Skew and Hardware Variability for MoE Serving
+
+6   |      MODSIM 2026
+            Model/HW Co-Optimization
+                                       TTFT: Time To First Token
+                                       TPOT: Time Per Output Token
+    Lower Is Better
+
+
+
+
+                                       •   Variations manifest when
+                                           GPU is power limited
+
+                                       •   Prefill (TTFT) is more
+                                           power limited than
+                                           decode (TPOT)
+
+
+
+
+7   |       MODSIM 2026
+        Power Management & Model Configuration
+
+                                     Llama 3 405B, 8-AMD InstinctTM MI300X GPUs, TP = 8
+                               12%            B        C
+           TTFT Improvement
+
+
+
+
+                                       A
+                               10%                               D          D
+                                8%
+                                6%
+                                4%
+                                2%                                                   D       E
+                                0%
+                                      <2k   2k-4k    4k-8k     8k-16k     16k-32k 32k-64k   >64k
+                                                           Input Tokens
+
+
+           •                  Dense models such as Llama3 benefit from PMFW modifications
+                              based on input tokens
+           •                  Sparse models such as DeepSeek V3 prefer default settings
+
+
+
+
+8   |   MODSIM 2026
+        Energy Efficiency and Application Behavior
+
+                                       AMD INSTINCT TM MI300A NODE ANALYSIS
+                                 1.8
+                                 1.6
+             ENERGY EFFICIENCY
+
+
+
+
+                                 1.4
+                                 1.2
+                                  1
+                                 0.8
+                                 0.6
+                                 0.4
+                                 0.2
+                                  0
+
+
+
+
+9   |   MODSIM 2026
+         System Level Optimization
+
+          ORNL–Frontier 64 nodes
+           Workload                                   Energy               Perf Impact            Frequency
+                                                      Reduction                                   Cap [MHz]
+           Cholla (CFD)                               ~15%                 ~2%                    1100
+           HPG-MxP (linear algebra)                   ~15%                 ~3%                    1000
+
+
+                                                                                                       Double Precision
+                                                                      HPG-MxP
+                                             Cholla
+
+
+                                                                             Mixed Precision
+
+
+
+
+               • Compute-bound workloads (HACC-cosmology, HPL) do not
+                 benefit from frequency caps
+
+              Bridging the Gap: User-Centric Energy Monitoring for Policy-Driven Application Optimization in HPC Data Centers
+
+10   |   MODSIM 2026
+         Balancing System Variability/Network Latency
+
+                                          25
+                  Completion Time (hrs)
+
+
+
+
+                                          20
+
+                                          15
+
+                                          10
+
+                                          5
+
+                                          0
+                                                   C1.0        C1.5        C2.0           C2.5        C3.0
+                                                                      Locality Penalty
+
+                                               Random-Sticky      Gandiva                Random-Non-Sticky
+                                               Tiresias           PM-First               PAL
+
+               PAL: A Variability-Aware Policy for Scheduling ML Workloads in GPU Clusters
+
+
+
+
+11   |   MODSIM 2026
+         Performance Through Software Optimization
+
+
+
+
+         Algorithms presented in Hawkeye: Hardware-Aware GPU Kernel Optimization with Minimal Supervision
+
+
+
+
+12   |   MODSIM 2026
+         AMD | ROCm Hyperloom
+
+
+
+
+              ROCm
+              Hyperloom
+                            An end-to-end
+                            agentic system.
+              Workload in.
+              Optimized, production code out.   No human in the loop.
+                                                Let me show you how.
+
+
+
+13   |   MODSIM 2026
+         AMD | ROCm Hyperloom
+
+
+                                   ROCm                    Hyperloom                                                 HOW IT WORKS
+
+                                   Agentic Workload Optimization
+
+
+                Input           Workload Profiling               Kernel + Self-Evolving Optimization                Apply Changes
+
+
+                                  TraceLens Agent                 Arbor – Self-Evolving Optimization Search
+
+                                        Intellikit
+                                                              Agent loop: Think → Decide → Implement → Benchmark
+                                 Low-level GPU Profiling
+
+
+
+               Workload                 Magpie                                                                          Prepare PR
+                                                                   Dynamic Specialist Agent + Knowledge Base
+               Inference            Trace Collection                                                                with optimized code
+
+
+                                      TraceLens
+                                     Trace Analysis                          Kernel Optimization
+                                                                                  AGENTS
+
+                                                                                   GEAK
+                                Gap Analysis and Bridge       ClaudeCode         OpenAI Codex           OtherAPIs
+                                       Planning
+
+
+
+
+14   |   MODSIM 2026                                                                                                                      4
+         AMD | ROCm Hyperloom
+
+
+         The Loop Delivered.
+         14,000+ models. Autonomous optimization. No human in the loop.
+                                                         Autonomous optimization across:
+
+                        At Scale      14,000+            •   Text Gen
+                                      models             •   Text-to-Image
+                                                         •   Image-Text-to-Text
+
+                                                         •   Optimization + CI/CD running
+                                                                                                   Top Models:
+                        Automation    11,000+                continuously
+                                                                                                   •   GPTOSS 120B
+                                                         •   Per-run leaderboard
+                                      positive gain
+                                                         •   Zero manual benchmarking              •   MiniMax M3
+                                                                                                   •   Kimi K2.6
+                                                         •   Self-evolving Optimization search +   •   Qwen 3.5
+                        No Human In   +38.36%                Knowledge base
+                                                                                                   •   DeepSeek v4
+                        The Loop                         •   GEAK
+                                      avg geomean gain                                             •   GLM 5.2
+                                                         •   Claude Code · OpenAI Codex
+                                                                                                   •   MiniMax2.5
+                                                         From prototype to production CI           •   Qwen3 14B
+
+                        Lead Time     2                  •   437 merged PRs                        •   DS v4 Pro
+
+                                      months             •   275 fixed issues                      •   Kimi K2.7
+                                                         •   8 releases shipped
+
+15   |   MODSIM 2026
+         Opportunity
+                                                                                                                                               Power Availability
+
+
+
+                                                                                                                                                            Carbon Intensity
+                  M
+
+                          M
+          A       B            C
+                                   M
+              A           DB            C
+                                            M
+                      A            DB            C
+                  M                                  M
+                               A            DB            C
+                          M                                   M
+                                        A            DB            C
+                                   M                                   M
+                                                              DB
+                                                                                                                                                                    Application
+                                                 A                          C
+                                            M                                   M
+                                                          A            DB            C
+                                                     M                                   M
+                                                              M
+                                                                   A
+
+                                                                            A
+                                                                                DB
+
+                                                                                         DB
+                                                                                              C
+                                                                                                  M
+                                                                                                       C
+                                                                                                                                                                     Behavior
+                                                                       M                                   M
+                                                                                     A            DB            C
+                                                                                M                                   M
+                                                                                              A            DB           C
+                                                                                         M
+                                                                                                       A        DB          C
+                                                                                                  M
+                                                                                                                        D
+                                                                                                           M
+
+                                                                                                                    M
+                                                                                                                                                              Compilation
+                                                                                                                                  Guided
+                                                                                                                                Optimization
+                                                                                                                                  Agent
+                                                                                                                                                      User
+                                                                                                                                                   Requirements
+
+16   |   MODSIM 2026
+                                                                                              Agile
+         Complexity                                Users   Operator                  Secure
+                                                                                           Accurate
+                                                                                      Autonomous
+                                                                                                  Fair
+                                                                                          Robust
+                                                                                       Stable Auditable
+                                                                         Telemetry        Timely
+                                                                                                      SAFE
+                       Communication
+                             User/Operator
+                       requirements, application
+                           type/input, model
+                       configurations, framework
+                           settings, firmware
+                        settings, hardware type
+
+
+
+                                                                                       Centralized and/or
+                                                                                            Distributed
+                                                                                     Intelligent Management
+                                                              Controls
+
+
+17   |   MODSIM 2026
+         Conclusion
+
+
+
+
+          Configurable software/hardware   Intelligent optimization across   Agentic Frameworks For Bespoke
+              plus detailed telemetry       SLOs, efficiency goals, user                Solutions
+                                                  requirements, etc
+
+18   |   MODSIM 2026
+          Copyright and disclaimer
+         ©2026 Advanced Micro Devices, Inc. All rights reserved.
+         AMD, the AMD Arrow logo, AMD InstinctTM , ROCmTM and combinations thereof are trademarks of Advanced Micro Devices, Inc. Other product names used in this
+         publication are for identification purposes only and may be trademarks of their respective companies.
+
+
+         The information presented in this document is for informational purposes only and may contain technical inaccuracies, omissions, and typographical errors. The
+         information contained herein is subject to change and may be rendered inaccurate releases, for many reasons, including but not limited to product and roadmap
+         changes, component and motherboard version changes, new model and/or product differences between differing manufacturers, software changes, BIOS flashes,
+         firmware upgrades, or the like. Any computer system has risks of security vulnerabilities that cannot be completely prevented or mitigated. AMD assumes no
+         obligation to update or otherwise correct or revise this information. However, AMD reserves the right to revise this information and to make changes from time to
+         time to the content hereof without obligation of AMD to notify any person of such revisions or changes.
+
+
+         THIS INFORMATION IS PROVIDED 'AS IS." AMD MAKES NO REPRESENTATIONS OR WARRANTIES WITH RESPECT TO THE CONTENTS HEREOF AND
+         ASSUMES NO RESPONSIBILITY FOR ANY INACCURACIES, ERRORS, OR OMISSIONS THAT MAY APPEAR IN THIS INFORMATION. AMD SPECIFICALLY
+         DISCLAIMS ANY IMPLIED WARRANTIES OF NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR ANY PARTICULAR PURPOSE. IN NO EVENT
+         WILL AMD BE LIABLE TO ANY PERSON FOR ANY RELIANCE, DIRECT, INDIRECT, SPECIAL, OR OTHER CONSEQUENTIAL DAMAGES ARISING FROM THE
+         USE OF ANY INFORMATION CONTAINED HEREIN, EVEN IF AMD IS EXPRESSLY ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+
+
+
+19   |
+

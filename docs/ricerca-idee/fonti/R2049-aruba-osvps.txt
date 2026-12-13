@@ -1,0 +1,660 @@
+URL: https://www.arubacloud.com/vps/
+Scaricata: 2026-12-13 23:27 UTC
+HTTP: 200 text/html;charset=UTF-8 
+---
+VPS - Choose your Virtual Private Server | Cloud
+Go to start page
+Go to content
+HOSTING
+SERVER
+CLOUD
+ESIM
+€ / English
+Login
+Bare Metal and VPS
+Bare Metal and VPS
+Cutting-edge technology for your servers in Italy's leading data centers.
+Dedicated Servers
+Dedicated Servers
+Dedicated Servers
+High computing power and maximum freedom for the configuration of your projects.
+QuickStart Server
+Affordable dedicated servers activated in minutes.
+VPS
+VPS
+VPS - Virtual Private Server
+Simple and affordable VPS.
+Ready-to-use apps
+Templates to activate apps, stacks and AI tools under your control.
+Network
+Network
+Hybrid Connect
+Connect physical and virtual servers to other cloud environments over a private network.
+Network Components
+Tools for creating secure network infrastructures: firewalls, physical switches, and Switch as a Service (SWaaS).
+Storage and Backup
+Storage and Backup
+Smart Storage
+Storage for your server data.
+Cloud Backup
+Protect. Restore. Get back on track. 50% off Cloud Backup Commvault.
+Private Cloud
+Public Cloud
+Public Cloud
+Maximum scalability and flexibility for your IT resources: compute, storage, containers, data protection, databases and monitoring.
+Compute
+Compute
+OpenStack Cloud Server
+Unlimited traffic and guaranteed performance. Ideal for test and production environments.
+Virtual Data Center
+Your virtual infrastructure, ready to grow with all the services of the Aruba Cloud ecosystem.
+Container
+Container
+Go to page
+Aruba Managed Kubernetes
+Create and manage Kubernetes clusters.
+Container Registry
+Manage container images.
+Hyper Hosting
+Cloud Hosting for high-traffic websites and apps.
+Storage
+Storage
+Go to page
+Smart Storage
+Storage for your server data.
+Cloud Object Storage
+S3 storage for archiving and backup.
+Hybrid Cloud Storage
+File and Block Storage for hybrid environments.
+Aruba Block Storage
+Block storage for use as additional disks.
+Data Protection and Backup
+Data Protection and Backup
+Cloud Backup
+50% Off Commvault Packages
+Data and application backups securely stored in the cloud: efficiency, protection, and ease of use.
+Agentless Backup
+Protect your VDC and Kubernetes volumes: no agent installation needed, zero complexity.
+Backup for Microsoft 365
+Advanced security and Veeam technology to protect your data hosted on Microsoft 365 applications.
+Database as a Service
+Monitoring
+Network
+Network
+Hybrid Connect
+Connect physical and virtual servers to other cloud environments over a private network.
+Network Services
+Connetti ambienti cloud e infrastrutture on-premises in modo semplice e controllato.
+VMware on Aruba Cloud
+VMware on Aruba Cloud
+Go to page
+VMware on Aruba Cloud
+Reliability and power for your business with VMware optimized solutions: compute, storage and data protection.
+Compute
+Compute
+VMware Hosted Private Cloud
+The fully managed, secure and scalable VMware VCF private cloud.
+Virtual Private Cloud
+Highly customizable IT infrastructure creation with virtual machines, firewalls, networks, and management via VMware Cloud Director.
+VMware Cloud Server
+High performance and maximum reliability for your virtual servers optimized for VMware.
+Unified Storage
+Data Protection and Backup
+Data Protection and Backup
+Disaster Recovery for VMware
+Protection and resilience for your VMware infrastructures with Zerto, Veeam, or VMware vCav.
+Backup for VMware
+The solution to keep your Virtual Private Cloud data safe with Cloud Bare Metal Backup by Veeam.
+Hybrid Connect
+Private and Hybrid Cloud
+Private and Hybrid Cloud
+Go to page
+Private and Hybrid Cloud
+Customized cloud solutions for all requirements: managed or autonomous hybrid and private infrastructure.
+Microsoft Azure
+Microsoft Azure
+Azure Local on Aruba Cloud
+Your Azure workloads on a dedicated infrastructure, hosted in Aruba’s Data Centers with unified governance through Azure Arc.
+Red Hat Openshift
+Red Hat Openshift
+Aruba Managed Hybrid Cloud
+The full technological flexibility of Red Hat OpenShift for redundant and uncompromising cloud management.
+VMware
+VMware
+VMware Hosted Private Cloud
+The fully managed, secure and scalable VMware VCF private cloud.
+Virtual Private Cloud
+High customization in building IT infrastructures with virtual machines, firewalls, networks, and management via VMware Cloud Director.
+Proxmox
+Proxmox
+Metal Cloud Infrastructure
+Create your dedicated cloud with a cluster of bare metal servers entirely at your disposal.
+Vates
+Vates
+Vates VMS on Aruba Cloud
+Cloud privato Vates, open source e sviluppato in Europa.
+Hybrid Connect
+AI
+AI
+Go to page
+AI
+Stack de IA componible, desde la infraestructura GPU hasta la inferencia vía API, con control sobre datos, modelos y gobernanza.
+Private AI Infrastructure
+Private AI Infrastructure
+Go to page
+Server with GPU
+GPU infrastructure for compute-intensive workloads, AI, and machine learning.
+GPU on Demand
+GPU power when you need it: scalable resources for AI, ML, and professional rendering.
+VMware Hosted Private Cloud
+Fully managed VMware private cloud, designed for enterprise applications and AI projects.
+Metal Cloud Infrastructure
+Private cloud based on Proxmox VE, ideal for creating dedicated AI-ready environments.
+AI Platform
+AI Platform
+AI Models
+Advanced, multimodal AI models available via API, with automatic scalability and controlled costs.
+AI Tools
+Specialized AI features for text, documents and knowledge bases, available via API with workflow-ready outputs.
+Dedicated AI Infrastructure
+Solutions
+Solutions
+We design and manage tailored IT infrastructures, with a consulting approach focused on security, efficiency, and continuity.
+Cybersecurity
+Cybersecurity
+Aruba Cloud Cybersecurity
+Services with European technologies to protect data, systems, applications and infrastructures from cyber threats, in partnership with Bitdefender.
+Migration and repatriation
+Migration and repatriation
+Cloud Repatriation
+Take back control of your cloud, reduce costs, and ensure full data sovereignty.
+Cloud Migration
+Transfer workloads and applications to the cloud securely and without interruptions to operational continuity.
+Sovereign Cloud
+Choose to keep your data in Europe, safe in Aruba’s proprietary data centers.
+Data security and resilience
+Data security and resilience
+Disaster Recovery and Business Continuity
+Resilience strategies to protect data and operations and reduce recovery times in critical scenarios.
+Strategie di backup
+Backup solutions to protect business data, simplify recovery and support business continuity.
+Data Protection and Storage
+Data storage and protection services for a solid, compliant, and resilient business.
+Public sector
+Public sector
+Cloud for Public Sector
+Sovereign, secure, and compliant cloud solutions for the digital transformation of Public Administration.
+Ecosystem
+Ecosystem
+Go to page
+Ecosystem
+Innovation, security, data sovereignty: discover the technological foundations and use cases of our cloud solutions.
+Why choose Aruba Cloud
+Why choose Aruba Cloud
+Go to page
+Data Center Network
+Technology
+Sovereignty and European Cloud
+Security
+Data Protection
+Contact us
+Pricing
+Login
+Main Menu
+Bare Metal and VPS
+Bare Metal and VPS
+Dedicated Servers
+Dedicated Servers
+Dedicated Servers
+QuickStart Server
+VPS
+VPS
+VPS - Virtual Private Server
+Ready-to-use apps
+Network
+Network
+Hybrid Connect
+Network Components
+Storage and Backup
+Storage and Backup
+Smart Storage
+Cloud Backup
+Private Cloud
+Public Cloud
+Public Cloud
+Compute
+Compute
+OpenStack Cloud Server
+Virtual Data Center
+Container
+Container
+Go to page
+Aruba Managed Kubernetes
+Container Registry
+Hyper Hosting
+Storage
+Storage
+Go to page
+Smart Storage
+Cloud Object Storage
+Hybrid Cloud Storage
+File and Block Storage for hybrid environments.
+Aruba Block Storage
+Data Protection and Backup
+Data Protection and Backup
+Cloud Backup
+Agentless Backup
+Backup for Microsoft 365
+Database as a Service
+Monitoring
+Network
+Network
+Hybrid Connect
+Network Services
+VMware on Aruba Cloud
+VMware on Aruba Cloud
+Go to page
+Compute
+Compute
+VMware Hosted Private Cloud
+The fully managed, secure and scalable VMware VCF private cloud.
+Virtual Private Cloud
+VMware Cloud Server
+Unified Storage
+Data Protection and Backup
+Data Protection and Backup
+Disaster Recovery for VMware
+Backup for VMware
+Hybrid Connect
+Private and Hybrid Cloud
+Private and Hybrid Cloud
+Go to page
+Microsoft Azure
+Microsoft Azure
+Azure Local on Aruba Cloud
+Red Hat Openshift
+Red Hat Openshift
+Aruba Managed Hybrid Cloud
+VMware
+VMware
+VMware Hosted Private Cloud
+Virtual Private Cloud
+Proxmox
+Proxmox
+Metal Cloud Infrastructure
+Vates
+Vates
+Vates VMS on Aruba Cloud
+Hybrid Connect
+AI
+AI
+Go to page
+Private AI Infrastructure
+Private AI Infrastructure
+Go to page
+Server with GPU
+GPU on Demand
+VMware Hosted Private Cloud
+Metal Cloud Infrastructure
+AI Platform
+AI Platform
+AI Models
+AI Tools
+Dedicated AI Infrastructure
+Solutions
+Solutions
+Cybersecurity
+Cybersecurity
+Aruba Cloud Cybersecurity
+Services with European technologies to protect data, systems, applications and infrastructures from cyber threats, in partnership with Bitdefender.
+Migration and repatriation
+Migration and repatriation
+Cloud Repatriation
+Take back control of your cloud, reduce costs, and ensure full data sovereignty.
+Cloud Migration
+Transfer workloads and applications to the cloud securely and without interruptions to operational continuity.
+Sovereign Cloud
+Choose to keep your data in Europe, safe in Aruba’s proprietary data centers.
+Data security and resilience
+Data security and resilience
+Disaster Recovery and Business Continuity
+Resilience strategies to protect data and operations and reduce recovery times in critical scenarios.
+Strategie di backup
+Data Protection and Storage
+Data storage and protection services for a solid, compliant, and resilient business.
+Public sector
+Public sector
+Cloud for Public Sector
+Sovereign, secure, and compliant cloud solutions for the digital transformation of Public Administration.
+Ecosystem
+Ecosystem
+Go to page
+Why choose Aruba Cloud
+Why choose Aruba Cloud
+Go to page
+Data Center Network
+Technology
+Sovereignty and European Cloud
+Security
+Data Protection
+Data Protection
+Thank you
+Contact us
+Pricing
+All Aruba services
+All Aruba services
+HOSTING
+PEC
+SERVER
+CLOUD
+SSL
+FIBRA
+ESIM
+PRATICHE
+PARTNER
+Personal Area
+English
+Select Currency / Language
+English
+Italiano
+Español
+Français
+zł / Polski
+€ / Slovenčina
+Kč / Čeština
+Ft / Magyar
+English
+€ / English
+€ / Italiano
+€ / Español
+€ / Français
+zł / Polski
+€ / Slovenčina
+Kč / Čeština
+Ft / Magyar
+Confirm
+Support
+Login
+Cloud VPS OpenStack
+Powerful, affordable Virtual Servers starting from
+€2,99
++ VAT/month
+Latest generation hardware
+Up to 100 TB/month of traffic
+Up to 320 GB SSD storage
+1 Gb/s connectivity
+BUY CLOUD VPS
+Overview
+Aruba Cloud VPS Hosting Pricing
+Use cases
+FAQ
+Create your Cloud VPS in Europe
+Aruba Cloud technical infrastructure offers
+flexible, scalable solutions
+suitable for any type of project, from the most basic website to the most complex development environment. Using a VPS in Europe offers numerous benefits, including
+optimal performance, low latency
+and
+regulatory compliance
+, as well as guaranteeing fast access and reliable connectivity for users and companies of all sizes.
+CONFIGURE CLOUD VPS
+Cloud VPS Pricing
+Harness the power and scalability of Virtual Private Servers, compare preconfigured servers. What's more, our VPS come with 1 public IP and the option to use either a Linux or Windows operating system.
+VPS Hosting
+Linux
+Windows
+Model
+vCPUs
+RAM
+Storage
+Data transfer
+IPv6
+IPv4
+Price
+VPS H.1-1
+vCPUs
+1
+RAM
+1 GB
+Storage
+20 GB SSD
+Data transfer
+2 TB/month
+IPv6
+IPv4
+€ 2.99
++ VAT
+/ month
+VPS H.1-2
+vCPUs
+1
+RAM
+2 GB
+Storage
+40 GB SSD
+Data transfer
+5 TB/month
+IPv6
+IPv4
+€ 3.99
++ VAT
+/ month
+VPS H.2-4
+vCPUs
+2
+RAM
+4 GB
+Storage
+40 GB SSD
+Data transfer
+25 TB/month
+IPv6
+IPv4
+€ 5.49
++ VAT
+/ month
+VPS H.4-8
+vCPUs
+4
+RAM
+8 GB
+Storage
+80 GB SSD
+Data transfer
+50 TB/mese
+IPv6
+IPv4
+€ 10.49
++ VAT
+/ month
+VPS H.8-16
+vCPUs
+8
+RAM
+16 GB
+Storage
+160 GB SSD
+Data transfer
+100 TB/mese
+IPv6
+IPv4
+€ 18.99
++ VAT
+/ month
+VPS H.16-32
+vCPUs
+16
+RAM
+32 GB
+Storage
+320 GB SSD
+Data transfer
+100 TB/m
+IPv6
+IPv4
+€ 37.99
++ VAT
+/ month
+Model
+vCPUs
+RAM
+Storage
+Data transfer
+IPv6
+IPv4
+Price
+VPS H.2-4
+vCPUs
+2
+RAM
+4 GB
+Storage
+40 GB SSD
+Data transfer
+25 TB/month
+IPv6
+IPv4
+€ 11.49
++ VAT
+/ month
+VPS H.4-8
+vCPUs
+4
+RAM
+8 GB
+Storage
+80 GB SSD
+Data transfer
+50 TB/mese
+IPv6
+IPv4
+€ 22.49
++ VAT
+/ month
+VPS H.8-16
+vCPUs
+8
+RAM
+16 GB
+Storage
+160 GB SSD
+Data transfer
+100 TB/mese
+IPv6
+IPv4
+€ 44.49
++ VAT
+/ month
+VPS H.16-32
+vCPUs
+16
+RAM
+32 GB
+Storage
+320 GB SSD
+Data transfer
+100 TB/month
+IPv6
+IPv4
+€ 88.49
++ VAT
+/ month
+Cloud VPS is perfect for
+VPS Hosting
+Hosting your web projects on your own dedicated virtual private server gives you greater stability and improved performance compared to a shared hosting solution.
+Trading online
+In addition to guaranteed costs, a VPS guarantees a high speed, low latency internet connection, vital for sending and receiving trading orders as fast as possible.
+Gaming
+A VPS gives you a smoother online gaming experience with a more stable connection and reduced lag. Also provides the option to configure private gaming servers.
+VPN connection
+A VPS provides the option to configure a VPN to encrypt internet traffic and protect sensitive data. What's more, using a VPN means you can bypass restrictions on geographical locations.
+Haven't found what you're looking for?
+We offer technological solutions to meet all requirements: from the simplest to the most complex.
+OpenStack Cloud Server
+Rely on virtual servers powered by OpenStack, a reliable and proven open‑source platform based on cutting‑edge technologies and available in preconfigured packages that deliver maximum performance and cost efficiency.
+Create your Cloud Server
+Virtual Private Cloud
+Create and manage IT infrastructures in real time with virtual machines, firewalls, and networks. VPC is ideal for complex infrastructures, such as Disaster Recovery or Business Continuity projects, and enables real‑time resource management with VMware Cloud Director.
+Go to Virtual Private Cloud
+Bare Metal Server
+The Aruba Cloud Bare Metal Server range offers latest generation hardware, simplified management and all the configuration options you want. Choose between different lines of servers:  Ready, Advanced. Professional, Storage and GPU.
+Go to Bare Metal Server
+FAQs on VPS Servers
+What do you mean by VPS server?
+A
+Virtual Private Server
+is a virtual hosting environment that
+functions like a dedicated physical server
+even if it is in fact just a part of a larger server that is divided into multiple virtual servers.
+Each VPS server has its own isolated resources including memory, CPU and archive storage and offers greater control and flexibility than a shared hosting solution.
+How do you use a VPS server?
+Once you have configured the VPS server as you need it, you can access it via a
+remote connection client
+, such as
+SSH for Linux
+or
+Remote Desktop for Windows
+.
+Once you have signed in using the client,
+you can install and configure the applications
+you need, manage files and folders and customize the settings.
+Aruba Cloud provides detailed documentation and technical support to help guide you through the process.
+What are the main features of a VPS server?
+Isolated resources
+Each VPS server has its own virtual resources, including CPU, memory and archive storage and guarantees a dedicated, isolated environment to work in.
+Full control
+Users have root or administrator access to their VPS server and can install customized software, configure server settings and manage resources according to their requirements.
+Scalable flexibility
+VPS servers allow you to scale resources according to the requirements of the website or application being used. Users can dynamically add or remove resources such as CPU, RAM or archive storage.
+Reliability and stability
+Because each VPS server is isolated from the others, any malfunctions in one of the servers do not affect the others, guaranteeing stability and reliability.
+Value for money
+Compared to a dedicated server, VPS servers are generally more affordable because they share physical resources with other virtual servers, but nevertheless offer a high level of performance and control.
+These features make VPS servers a popular choice for many websites and applications that need a flexible, reliable and scalable hosting environment.
+How many websites can a VPS server host?
+The number of websites that a VPS server can host depends on the resources allocated to each website and their requirements. Generally, a VPS server can host a number of websites according to the size and traffic on the sites themselves.
+It is nevertheless important to balance the workload to guarantee optimal performance for all websites hosted on the server. Aruba Cloud offers VPS plans with different resource configurations to meet the needs of different types of website.
+Are VPS servers secure and reliable?
+VPS servers are designed to offer security and reliability and are constantly monitored to guarantee optimal performance and stability.
+Aruba Cloud uses the latest
+monitoring and defense systems
+and implements
+advanced security measures
+to protect customer data. For more details,
+see our page on security
+.
+Get started with Aruba Cloud
+Want to try Aruba Cloud?
+You only need a few minutes to get started.
+Set up an account
+Looking for a custom solution?
+Have a chat with our solution architects.
+Get in touch
+Tools and support
+Set up account
+Top up credit
+Sign in to Aruba Cloud
+Request support
+Whistleblowing
+Report abuse
+Contact us
+Info
+Data protection
+Data sovereignty
+Price list
+See the guides
+Protect yourself from scams
+Company
+Ecosystem
+Certifications
+Press
+Data Center Network
+Auditorium
+Reseller Program
+Enterprise solutions
+Privacy Policy
+Cookie policy
+Customize cookies
+Terms and conditions
+© 2026 Aruba S.p.A. - Via San Clemente, 53 - 24036 Ponte San Pietro (BG)
+P.IVA 01573850516 - C.F. 04552920482 - C.S. € 4.000.000,00 i.v. - Numero REA: BG – 434483 - All rights reserved
+Socials

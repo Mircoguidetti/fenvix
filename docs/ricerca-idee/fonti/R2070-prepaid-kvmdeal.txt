@@ -1,0 +1,124 @@
+URL: https://prepaid-host.com/en/aktion/2026-deal
+Scaricata: 2026-12-13 23:29 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Deals & offers – servers at a promotional price
+Skip to content
+Blog
+Datacenter
+Technology
+EN
+Deutsch
+English
+中文
+Sign up
+Log in
+Server
+Rootserver overview
+Compare all root servers
+Rootserver
+Configure your own KVM root server
+One-click apps
+WordPress, n8n, Nextcloud & more on your root server
+Rent a VPS / vServer
+The root server by its other name
+Rootserver packages
+Ready-made KVM packages
+Storage Server
+Plenty of HDD storage with root access
+S3 Object Storage
+S3-compatible object storage
+DDoS protection
+Included with every product
+Webhosting
+Webhosting
+With Plesk, SSL and one-click WordPress
+Domain
+Register a domain, DNS included
+Nextcloud Hosting
+Your own cloud with online office
+Gameserver Cloud
+Order Cloud
+Book a RAM pool, create as many servers as you like
+Games
+Minecraft Server Hosting
+FiveM Server Hosting
+Rust Server Hosting
+Garry's Mod Server Hosting
+Satisfactory Server Hosting
+CS2 Server Hosting
+Valheim Server Hosting
+Rent Palworld Server
+Rent TF2 Server
+Hytale Server Hosting
+Monitoring
+Business
+Information
+About us
+Who is behind Prepaid-Host
+Blog
+News and guides
+Technology
+Our hardware and network
+Datacenter
+A look inside our data centre
+Payment methods
+PayPal, card, crypto and more
+DDoS protection
+Included with every product
+FAQ
+Answers to common questions
+Contact
+Get in touch with our team
+Log in
+Sign up
+Deutsch
+English
+中文
+0
+Home
+Deals
+Deals
+Our deals show up here as soon as they start – with price, quota and end date at a glance.
+deal-01
+Ubuntu 24.04 · Frankfurt am Main
+Running
+IPv4
+203.0.113.57
+Memory
+1.4 / 4 GB
+NVMe storage
+18 / 60 GB
+No deal is running right now
+New deals appear here as soon as they start. Until then, every server is available at the regular price – prepaid and without a minimum term.
+Configure a root server
+See root server packages
+Prepaid-Host has been providing powerful game servers, root servers, web hosting & domains for gamers and businesses since 2018.
+Products
+Gameserver Cloud
+KVM Rootserver
+Rent a VPS / vServer
+One-click apps
+Web Hosting
+Domain
+Nextcloud Hosting
+Monitoring
+About Us
+About us
+Blog
+Datacenter
+Technology
+payment methods
+DDoS Protection
+FAQ
+System Status
+Legal
+Legal Notice
+Privacy Policy
+Cancellation policy
+Terms and Conditions
+DPA (Art. 28 GDPR)
+Cookie settings
+© 2026
+Prepaid-Host
+. All prices are in Euro and include VAT

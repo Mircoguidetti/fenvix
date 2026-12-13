@@ -141,3 +141,12 @@ Schede in `temi/Q1-*.md` ... `temi/Q3-*.md`. Revisione: nel giro del memo aggior
 | Q1 | recupero somme pagate in più ai fornitori dalle fatture SdI | regge con condizioni, debole come servizio a percentuale | corregge P2: lo 0,05% del Texas è il tasso di errore, il recuperato è lo 0,00038%; fatture nell'area AdE solo fino al 31/12 del secondo anno; delega solo a commercialisti e CAF; a noi 0,005-6 k€ per cliente mediano in 2 anni |
 | Q2 | perdite F-gas nei supermercati italiani | regge con condizioni | taglio quote 2027 verificato sul testo; Matelex già in Italia con Climalife; software "indiretto" accettato negli USA, in Italia non confermato; a noi 52-737 € a negozio dal basso, 589-2.227 € dall'alto (non coincidono) |
 | Q3 | memoria a livelli KVM: cosa vendere e a che prezzo | regge con condizioni | strumento "cosa succede se" per KVM non esiste (pilot naturale); nessun software per hosting a percentuale, precedente SPLA; proposta: pilot 10 host × 3 mesi a 431-5.825 €, poi 25% del valore verificato (GB liberati × listino pubblico − dischi), 172-2.330 € per host l'anno |
+
+## Giro 13 (14/12 notte)
+
+Schede in `temi/R1-*.md` ... `temi/R3-*.md`. Revisione: nel giro del memo aggiornato.
+| # | Candidato | Verdetto del ricercatore | Perché (in breve; prove nella scheda) |
+|---|---|---|---|
+| R1 | CRA kernel: cosa vendere e a che prezzo | regge con condizioni | date e obblighi verificati sul testo del Reg. 2024/2847; alternative: Timesys 23 k€ per scheda l'anno (2020), CIP 9,2 k€ senza patch NXP, freelance 90 €/h; PHYTEC, embeddedTS e Toradex uniscono già le stable; pilot 3,6-10,8 k€, poi 30% del valore con tetto: 3,6-13,5 k€ per ramo l'anno, interessante solo con più clienti sullo stesso ramo |
+| R2 | memoria a livelli KVM: primi clienti | regge con condizioni | 16 provider con segnali pubblici; più probabili netcup, ZAP-Hosting, HostSlim, First2Host, Prepaid-Host (RAM già non garantita); contrari Seeweb, Aruba, Servereasy, Space-Node; canale: elenco NOC Virtualizor (87 provider UE27), WHMCS Marketplace, vetrina Proxmox; 35.700-134.000 host KVM nei provider medi UE27 |
+| R3 | candidati sfuggiti, quarta passata | più GPU negli stessi kW (Hopper, A100, AMD): regge con condizioni; kW interrompibili dei colocation: regge con condizioni, più incerto; CPU, SSD/NAND, dischi, acqua, tecnici, IPv4: deboli | Nvidia DPS solo Blackwell e in anteprima; Hammerhead stesso modello di prezzo; a noi 26-306 k$ per MW l'anno (ipotesi) |

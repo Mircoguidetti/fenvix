@@ -1,0 +1,4 @@
+URL: https://www.cyberresilienceact.eu/news/cra-standardisation-deadlines-pushed-back-two-months.html
+Scaricata: 2026-12-13 23:27 UTC
+HTTP: 000 curl: (35) Recv failure: Connection reset by peer
+---

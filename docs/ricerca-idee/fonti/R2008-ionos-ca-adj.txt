@@ -1,0 +1,75 @@
+URL: https://www.ionos.ca/help/2026/vps-information-on-the-2026-price-adjustment/
+Scaricata: 2026-12-13 23:24 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+VPS - Information on the 2026 price adjustment - IONOS Help
+Help Center
+Home
+VPS - Information on the 2026 price adjustment
+Please use the “Print” function at the bottom of the page to create a PDF.
+In this article, you will find important information about the price adjustment for VPS.
+Note
+You have been notified by
+email
+if your product is affected. Attached to the email is a
+PDF file
+containing a list of your contracts and the
+new prices
+.
+You can also find emails sent to you in your
+IONOS account
+. Once you have logged in, click on the bell icon to view them there.
+Why is this adjustment necessary?
+To ensure we can continue to guarantee you the highest level of reliability and compliance with the strictest security standards in the future, we are constantly investing in optimizing our platforms.
+Due to a general increase in the costs of operating and maintaining our infrastructure, as well as heightened security requirements, we are obliged to adjust the prices for your VPS. This is the only way we can continue to guarantee the performance you have come to expect and the high security standards of our infrastructure, even for older product generations.
+What do I need to do?
+Nothing. The price adjustment will take effect on the date stated in the communication. All technical specifications and individual configurations of your IONOS products remain unaffected.
+Will the price adjustment result in any downtime for my IONOS product?
+No. The price adjustment will not affect the availability or functionality of your IONOS product in any way.
+Will I lose any of the included features or additions?
+No. All current features and add-ons included in your IONOS contract will remain in place.
+Where can I view the configuration of my VPS?
+You can view the configuration of your VPS in your
+IONOS account
+. To do this, complete the following:
+After logging in, click on
+Menu
+>
+Servers & Cloud
+in the title bar. If you have several contracts, locate the desired Servers & Cloud contract and click on it. The Cloud Panel will open.
+In the
+Infrastructure
+>
+Servers
+section, select the relevant VPS.
+Scroll down to the
+Configuration
+section.
+Can I cancel any products affected by the price increase?
+If you do not agree with the price adjustment, you can cancel your contract at any time via your IONOS account with immediate effect. You can find instructions on how to do this in the following article:
+Cancelling your entire IONOS contract
+Please Note
+If you delete a server, all data stored on it will also be permanently deleted.
+I still have some questions about the change. Who can I contact?
+Of course, your Personal Consultant or IONOS Customer Support is on hand to answer any further questions you may have. Once you have logged in, click on the
+speech bubble with the question mark
+in the top right-hand corner to view all contact options.
+Content
+Why is this adjustment necessary?
+What do I need to do?
+Will the price adjustment result in any downtime for my IONOS product?
+Will I lose any of the included features or additions?
+Where can I view the configuration of my VPS?
+Can I cancel any products affected by the price increase?
+I still have some questions about the change. Who can I contact?
+To top
+This document is available online at the following address:
+https://www.ionos.ca/help/2026/vps-information-on-the-2026-price-adjustment/
+Print Page
+IONOS Mobile App
+IONOS Inc.
+• 2026
+T&C
+Privacy policy
+about
+Digital Guide

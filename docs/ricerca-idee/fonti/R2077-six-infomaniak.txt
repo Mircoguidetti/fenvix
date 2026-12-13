@@ -1,0 +1,358 @@
+URL: https://www.six-group.com/en/newsroom/media-releases/2026/20261001-infomaniak-listing.html
+Scaricata: 2026-12-13 23:30 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Swiss Cloud Pioneer Infomaniak Joins SIX Swiss Exchange
+Find
+Back
+Menu
+Personal Investing
+Country/Language
+English
+Login
+Menu
+Choose your language
+English
+Deutsch
+Français
+Español
+Select your Service
+Swiss Stock Exchange
+Banking Services
+Financial Information
+Securities Services
+Recruiting
+Corporate
+Select your Login
+Member Section (Swiss Exchange)
+To the login page
+Login (Test system)
+ASAP Automated Symbol Allocation Platform
+To the login page
+Login (Test system)
+CONNEXOR® Reporting
+To the login page
+Data Service Client Area
+To the login page
+IBE - Internet Based Events
+To the login page
+Login (Test system)
+IBT - Internet Based Terms
+To the login page
+Login (Test system)
+IBT Editor - Internet Based Terms Editor
+To the login page
+Login (Test system)
+Indices Data Center
+To the login page
+Management Transactions
+To the login page
+Disclosure of Shareholdings
+To the login page
+Trade/Transaction Reporting
+To the login page
+eBill Bank portal
+To the login page
+Login (test system)
+Direct Debit (LSV) Bank portal
+To the login page
+Member Section eBill & Direct Debit (LSV)
+To the login page
+payCOMweb for companies
+To the login page
+SIC Service Desk
+To the login page
+Extranet Interbank Clearing
+To the login page
+SIC Web Portal (Production Environment)
+RTGS and IP Service
+Login via internet
+Login via SSFN
+SIC Web Portal (Test Environments)
+XCR_E / XCI_E (next release – test data)
+Login via internet
+Login via SSFN
+ACR_E / ACI_E (next release – prod data)
+Login via internet
+Login via SSFN
+XCR_P / XCI_P (current release – test data)
+Login via internet
+Login via SSFN
+ACR_P / ACI_P (current release – prod data)
+Login via internet
+Login via SSFN
+euroSIC Web Portal (Production Environment)
+Login via internet
+Login via SSFN
+euroSIC Web Portal (Test Environments)
+XER_E (next release – test data)
+Login via internet
+Login via SSFN
+AER_E (next release – prod data)
+Login via internet
+Login via SSFN
+XER_P (current release – test data)
+Login via internet
+Login via SSFN
+AER_P (current release – prod data)
+Login via internet
+Login via SSFN
+Portal
+To the login page
+Indices Data Center
+To the login page
+Securities Services Private
+To the login page
+Custody Cockpit
+To the login page
+Login (Test system)
+SIX SIS Web Services
+To the login page
+Login (Test system)
+Clearing
+SIX Clearing Platform
+To the login page
+Login (Test system)
+Member Section
+To the login page
+Repo Participant Section
+To the login page
+Triparty Agent
+Collateral Cockpit
+To the login page
+Login (Test system)
+Member Section
+To the login page
+Collateralized Products
+To the login page
+Login (Test system)
+e-Recruiting (SAP SuccessFactors)
+To the login page
+Brand Identity Portal
+To the login page
+Procurement Portal (eTender)
+To the login page
+Products & Services
+SIX Swiss Exchange
+Listing
+Trading
+Market Data
+Education
+Insights
+Securities Services
+Clearing Services
+Settlement and Custody
+Securities Finance
+Tax Services
+Trade Repository
+Digital Assets
+Insights
+Data Products
+Indices
+Market & Reference Data
+Regulatory & Compliance
+ESG Data & Services
+Delivery Methods
+Our Partners
+Insights
+BME Exchange
+Banking Services
+Billing & Payments
+Debit Services
+Bancomat Services
+Open Banking
+Interbank Clearing
+Payment Standardization
+Our Purpose
+Specialized Offerings
+SIX ConventionPoint
+Swiss Finance Museum
+Terravis
+Trading Solutions
+SIX Developer Portal
+Company
+Newsroom
+Blog
+Events
+Careers
+Sustainability
+Contacts
+Menu
+Newsroom
+Media Releases
+News
+SIX Newsletter
+PAY Content Hub
+Podcast
+SIX Podcast
+SIX Swiss Exchange Podcast
+SIX
+Newsroom
+Imagery
+Media Contacts
+Personal Investing
+Country/Language
+English
+Login
+Products & Services
+SIX Swiss Exchange
+Listing
+Trading
+Market Data
+Education
+Insights
+Securities Services
+Clearing Services
+Settlement and Custody
+Securities Finance
+Tax Services
+Trade Repository
+Digital Assets
+Insights
+Data Products
+Indices
+Market & Reference Data
+Regulatory & Compliance
+ESG Data & Services
+Delivery Methods
+Our Partners
+Insights
+BME Exchange
+Banking Services
+Billing & Payments
+Debit Services
+Bancomat Services
+Open Banking
+Interbank Clearing
+Payment Standardization
+Our Purpose
+Specialized Offerings
+SIX ConventionPoint
+Swiss Finance Museum
+Terravis
+Trading Solutions
+SIX Developer Portal
+SIX
+Company
+Newsroom
+Blog
+Events
+Careers
+Sustainability
+Back
+Menu
+Breadcrumb
+Title
+Overview
+Newsroom
+Media Releases
+News
+SIX Newsletter
+PAY Content Hub
+Podcast
+Podcast
+Experts from SIX and other representatives of the financial center talk about their inspirations.
+Overview
+SIX Podcast
+SIX Swiss Exchange Podcast
+Imagery
+Media Contacts
+Personal Investing
+Country/Language
+English
+Login
+Find
+Search
+SIX
+Newsroom
+Media Releases
+Listen
+Swiss Cloud Pioneer Infomaniak Joins SIX Swiss Exchange
+Today, Infomaniak SA (Ticker "INFO"), a Swiss sovereign cloud and digital collaboration provider, started trading on SIX Swiss Exchange. Based on an opening price of CHF 56.00 per share, the market capitalization of the listed B-Shares stood at approximately CHF 262 million. The listing marks a significant milestone in Infomaniak's more than thirty-year growth journey and provides access to the public capital markets to support the company's next phase of development.
+Published at
+Oct 1, 2026
+Medium
+Media
+Tomas Kindler (Global Head Exchanges, SIX), Marc Oehler (CEO, Infomaniak), Boris Siegenthaler (Chief Strategy Officer, Infomaniak) (from left)
+Download
+Infomaniak listed on SIX Swiss Exchange via a reverse takeover of Perrot Duval Holding SA, becoming the first certified B Corp and the first sovereign cloud pure player listed on SIX Swiss Exchange. Following the completion of the transaction, the issued share capital of Infomaniak comprises 8,050,226 unlisted registered A-Shares, with a nominal value of CHF 0.025 each and 4,670,103 listed B-Shares, with a nominal value of CHF 0.25 each.
+Infomaniak will be included in the Swiss Performance Index (SPI) family.
+Founded in Geneva in 1994, Infomaniak has established itself as an independent cloud and digital infrastructure provider, offering sovereign cloud infrastructure, collaboration tools, AI services, data storage, web hosting and streaming solutions. The listing gives Infomaniak access to the capital markets, which could, where appropriate, support the continued expansion of its sovereign cloud infrastructure, including additional data center capacity in Switzerland, the enhancement of its cloud and collaboration services with deeper integration of AI, and its commercial expansion across Europe. At the same time, the company remains committed to its independence, Swiss roots, and sustainability. The Infomaniak Foundation will continue to hold the majority of the voting power through unlisted A-Shares. This structure ensures that strategic control remains aligned with the company's mission and values.
+Marc Oehler, CEO, Infomaniak
+, says: “Today opens a new chapter for Infomaniak. Companies and organisations in Switzerland and across Europe are looking for sovereign alternatives in the cloud and in AI, and we have been building one in Switzerland for more than 30 years. Access to the capital markets would allow us to accelerate: more data center capacity, more research and development, more talent, and a stronger presence in Europe. We approach this listing with a long-term perspective and look forward to welcoming shareholders who share this vision and ambition.”
+Tomas Kindler, Global Head Exchanges, SIX
+, says: “Infomaniak’s listing is an important milestone for Switzerland as a technology and innovation hub. The company demonstrates how innovative Swiss technology companies can grow, scale and access the Swiss public markets. It also highlights the role of SIX Swiss Exchange in connecting pioneering companies with investors and supporting long-term value creation. I am particularly pleased that, as a SIX IPO Academy alumnus, Infomaniak’s journey to the public markets has now culminated in a successful listing.”
+Further information about Infomaniak:
+www.infomaniak.com
+.
+Marc Oehler (CEO, Infomaniak), Boris Siegenthaler (Chief Strategy Officer, Infomaniak) (from left)
+Download
+Marc Oehler (CEO, Infomaniak), Boris Siegenthaler (Chief Strategy Officer, Infomaniak), Patricia Solioz (Vice-Chairwoman, Infomaniak), Franck Guemara (Chairman, Infomaniak), Nicolas Eichenberger (Director, Infomaniak)  (from left)
+Download
+Marc Oehler (CEO, Infomaniak), Boris Siegenthaler (Chief Strategy Officer, Infomaniak), René Luria (CTO, Infomaniak), Céline Morey (CFO, Infomaniak), Adrien Pedrina (CCO, Infomaniak), Maxime Joris (CPO, Infomaniak), Martial Fol (VP of Infrastructure & Services, Infomaniak) (from left)
+Download
+Any questions?
+Please do not hesitate to contact Stephan Meier.
+Stephan Meier
+Media Relations
++41 58 399 3290
+Send Inquiry
+Generate PDF
+About SIX
+SIX serves the Swiss and Spanish financial centers and a broad international client base, offering stable and efficient infrastructure services. SIX operates stock exchanges and provides services in post trading, financial information as well as the payments business. The company is owned by its users (about 120 financial institutions). With over 4,300 employees and a presence in 19 countries, SIX generated operating income of CHF 1.7 billion and EBITDA of CHF 460 million in 2025.
+www.six-group.com
+View all Media Releases
+Share on
+LinkedIn
+Facebook
+Email
+Print
+back to top
+Find Out More
+Newsroom
+Contact our Media Relations team and find updates about SIX: our latest media releases, upcoming events or news.
+Find Out More
+The SIX Blog
+Read interviews, commentaries, and announcements about the latest news.
+Find Out More
+Company
+SIX operates the infrastructure for the Swiss and Spanish financial centers, catering to a broad international client base. We provide services in the securities, financial information as well as the payments business.
+Find Out More
+SIX
+Company
+Careers
+Sustainability
+Events
+Media Releases
+Annual Report
+Services
+Swiss Stock Exchange
+Spanish Stock Exchanges (BME)
+Market Data
+Securities Services
+Financial Information
+Banking Services
+Specialized Offerings
+SIX Developer Portal
+Discover
+Newsroom
+SIX Newsletter
+Blog
+Future Finance
+Finance Museum
+Support
+All Contacts
+Headquarters
+Press Office
+Human Resources
+Procurement
+Privacy Statements
+Terms and Conditions
+Cookie Policy
+Fraud Prevention
+Accessibility Statement
+Follow us
+LinkedIn
+Facebook
+Instagram
+YouTube

@@ -1,0 +1,318 @@
+URL: https://www.seeweb.it/en/products/cloud-server-high-memory
+Scaricata: 2026-12-13 23:24 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Cloud Server High Memory - Caratteristiche piano di servizio | Seeweb
+Language:
+Choose a language:
+Italiano
+English
+customer area
+technical support
+Seeweb
+Menu
+Choose a language:
+Italiano
+English
+customer area
+technical support
+Products
+Compute
+Cloud Server
+Cloud Server Shared CPU
+Cloud Server High Memory
+Cloud Server GPU
+Serverless GPU
+Cloud Server NPU
+Cloud Hosting
+Shared Hosting
+Services
+Cloud Mail
+Cloud DB
+Cloud Streaming
+Proxmox Infrastructure
+Plesk & cPanel
+Technical Support
+Storage
+Cloud Object Storage
+Cloud ScaleOut Filer
+Kubernetes
+Kubernetes Service
+Kubernetes Storage
+Dedicated Infrastructures
+Virtual Private Cloud
+Foundation Server
+Housing & Colocation
+Cloud Appliance
+Security
+SSL certificates
+Server Antivirus
+Cloud Backup
+Cloud Data Protection
+Solutions
+Disaster Recovery
+Quick Security Assessment
+Backup Recovery Test
+Ransomware Scanner
+NIS2
+Data Center
+Our Data Centers
+Data Center SLA
+Direct traceroute
+Bandwidth usage
+Community
+FAQ
+Success Cases
+White Paper
+Partner Program
+Work with us
+Developer Area
+Company
+About Us
+The DHH Group
+Our contacts
+Corporate Social Responsibility
+European Cloud
+Certifications
+Blog
+Contact Us
++39 0775 880041
+Home
+Products
+Cloud Server High Memory
+Cloud Server High Memory
+Do you need fast performances for your cloud workloads?
+With Cloud Server High Memory you can manage projects, caching systems and databases that process
+large data volumes in memory
+.
+Get the power of our cloud servers on demand and choose the RAM option that better fits your requirements.
+Horizontally scalable and available with more configurations, CS High Memory is ideal for obtaining maximum performances for all your
+memory-intensive workloads
+.
+Cloud Technology
+Run your in-memory data bases with Cloud Server High Memory
+Create your ideal infrastructure with our on demand, high memory cloud istances. Ideal for all the applications, they can be used for running big databases, complex services and elastic architectures. Manage your IaaS platform via web or API, personalize your infrastructure and optimize investments thanks to the pay-per-use model offered.
+Specifications
+Cloud Server High Memory is the ideal solution for memory-intensive workloads, offering various configuration plans. All high-memory instances include:
+Memory-intensive workload management
+Access to a self-provisioning platform with multiple available instances
+Load balancing, RAM, and disk space
+Linux Operating System
+Manual or automatic snapshots
+Uptime above 99.99%
+Network with dedicated VLAN, IPv4, and IPv6
+10 Gbps available bandwidth
+24x7x365 Service Desk with three support levels
+Suggested links
+Cloud Server Shared CPU
+Cloud Server
+Cloud Server GPU
+Show details
+High Memory
+ECS1HM
+128 GB
+RAM |
+8
+CPU Core
+400 GB
+Disk space (SSD)
+10 TB
+Traffic included
+Hourly Cost
+0.434
+€
+?
+This order allows you to have at your disposal a cloud platform for creating and destroying all the server images you need, even for just one hour
+3 mths:
+0.391
+€/hr
+6 mths:
+0.369
+€/hr
+12 mths:
+0.347
+€/hr
+Order now
+High Memory
+ECS2HM
+256 GB
+RAM |
+16
+CPU Core
+800 GB
+Disk space (SSD)
+10 TB
+Traffic included
+Hourly Cost
+0.719
+€
+?
+This order allows you to have at your disposal a cloud platform for creating and destroying all the server images you need, even for just one hour
+3 mths:
+0.647
+€/hr
+6 mths:
+0.611
+€/hr
+12 mths:
+0.575
+€/hr
+Order now
+High Memory
+ECS3HM
+512 GB
+RAM |
+32
+CPU Core
+1.5 TB
+Disk space (SSD)
+10 TB
+Traffic included
+Hourly Cost
+1.338
+€
+?
+This order allows you to have at your disposal a cloud platform for creating and destroying all the server images you need, even for just one hour
+3 mths:
+1.204
+€/hr
+6 mths:
+1.137
+€/hr
+12 mths:
+1.070
+€/hr
+Order now
+High Memory
+ECS4HM
+1 TB
+RAM |
+32
+CPU Core
+1.5 TB
+Disk space (SSD)
+10 TB
+Traffic included
+Hourly Cost
+2.537
+€
+?
+This order allows you to have at your disposal a cloud platform for creating and destroying all the server images you need, even for just one hour
+3 mths:
+2.283
+€/hr
+6 mths:
+2.156
+€/hr
+12 mths:
+2.030
+€/hr
+Order now
+High Memory cloud instances optimize the balance between RAM and storage and are ideal for serving infrastructures based on MongoDB, MySQL in-memory, Elasticsearch.
+You can activate our memory intensive cloud autonomously from your account and use it for running large databases reducing investment and improving performances for all the projects that process
+large data sets in memory
+.
+If I shut down my Cloud Server High Memory, will billing stop?
+When you shut down the server, the instance and its associated hardware resources remain dedicated and continue to be billed. From the moment the server is shut down, a 20 per cent discount is automatically applied to the hourly rate for as long as the server remains shut down.
+Charges for the subscription will only cease once you delete it from the Seeweb control panel.
+You could be interested to
+Cloud Server
+Cloud Server is a real virtual HA server with guaranteed parameters. It is realized on multiprocessor, multicores machines with an N+1 redundancy and high availability SAN. Horizontal and vertical scalability.
+Discover more
+Foundation Server
+Ideal for your business critical projects and virtualized infrastructures, Foundation Server is the dedicated server with the best storage available on the market.
+Discover more
+Cloud Appliance
+Cloud Appliances are flexible software solutions that enhance performance and security, offering features such as web acceleration, DDoS mitigation, and IP failover.
+Discover more
+Seeweb
+Email
+info@seeweb.it
+Contact Us
++39 0775 880041
+Sedi
+Milano
+Via Caldera 21
+Blue Building, ala 1
+20153 - Italia
+(+39) 02 87365100
+Frosinone
+Via A. Vona 66
+03100 Italia
+(+39) 0775 880 041
+Lugano
+Via Vergiò - Breganzona
+6932 Svizzera
+Zurigo
+Hofwisenstrasse 56 - Rümlang
+8153 Svizzera
+Sofia
+16V Barzaritsa Str.
+Ovcha Kupel District
+1618 Bulgaria
+Products
+Compute
+Cloud Server
+Cloud Server Shared CPU
+Cloud Server High Memory
+Cloud Server GPU
+Serverless GPU
+Cloud Server NPU
+Cloud Hosting
+Shared Hosting
+Services
+Cloud Mail
+Cloud DB
+Cloud Streaming
+Proxmox Infrastructure
+Plesk & cPanel
+Technical Support
+Storage
+Cloud Object Storage
+Cloud ScaleOut Filer
+Kubernetes
+Kubernetes Service
+Kubernetes Storage
+Dedicated Infrastructures
+Virtual Private Cloud
+Foundation Server
+Housing & Colocation
+Cloud Appliance
+Security
+SSL certificates
+Server Antivirus
+Cloud Backup
+Cloud Data Protection
+Solutions
+Disaster Recovery
+Quick Security Assessment
+Backup Recovery Test
+Ransomware Scanner
+NIS2
+Data Center
+Our Data Centers
+Data Center SLA
+Direct traceroute
+Bandwidth usage
+Community
+FAQ
+Success Cases
+White Paper
+Partner Program
+Work with us
+Developer Area
+Company
+About Us
+The DHH Group
+Our contacts
+Corporate Social Responsibility
+European Cloud
+Certifications
+Blog
+Seeweb
+© srl 1998-2026 – c.s. 103.000 EURO - CCIAA 17793/98 - REA 126233 - p.iva e c/f 02043220603
+ACCESSIBILITY
+GENERAL CONDITIONS
+PRIVACY POLICY
+COOKIE CONSENT
+SITEMAP

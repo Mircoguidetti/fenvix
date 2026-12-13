@@ -1,0 +1,122 @@
+URL: https://bootlin.com/blog/free-mainlining
+Scaricata: 2026-12-13 23:26 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Kernel and BSP development and mainlining – Bootlin
+Skip to content
+Bootlin
+Embedded Linux and kernel engineering
+Menu
+Home
+Engineering
+Training
+Docs
+Community
+Company
+Youtube
+LinkedIn
+Kernel and BSP development and mainlining
+Offering free mainlining for Linux kernel, device driver and BSP development
+Note:
+Due to the number of requests we get for
+mainlining work
+, we can no longer continue the offer described below.
+Bootlin is best known worldwide for its
+kernel and embedded Linux system
+training sessions and its
+free training materials
+, and also perhaps for sharing videos from technical conferences.
+However, did you know that Bootlin is not a training company?
+We are actually embedded Linux system and kernel developers like the people we support, train and work for. This is essential to be good trainers, in addition to our passion for sharing what we learn. For example, have you ever had a look at the
+description of our engineering services
+?
+In our training activity, we differentiate with other suppliers by offering custom sessions, being completely transparent with our
+training materials
+,
+costs
+and
+customer evaluations
+.  Here’s how we can also make a difference in our development activity:
+As in all our activities, by focusing only on the Linux kernel, device drivers, bootloaders, embedded and real-time system development.
+By offering free mainlining to any customer who orders Linux board support packages or Linux device drivers from us. Having our code accepted in the official Linux and U-boot sources brings
+terrific benefits
+to our customers and can be a key contributor to the success of their products.
+By working inside the Linux development community. Being part of it, we know this community very well: its people, its rules, its best practices and its best resources. This helps us to make the right decisions (if needed, collecting advice from the right people), and quickly obtain the expected results.
+Author:
+Michael Opdenacker
+Michael Opdenacker is the founder of Bootlin, and was its CEO until 2021. He is best known for all the
+free embedded Linux and kernel training materials
+that he created together with
+Thomas Petazzoni
+.
+He is always looking for ways to increase performance,
+reduce size and boot time, and to maximize Linux' world domination.
+More details...
+View all posts by Michael Opdenacker
+Author
+Michael Opdenacker
+Posted on
+February 2, 2009
+July 27, 2018
+Categories
+News
+,
+Technical
+Tags
+bsp
+,
+development
+,
+kernel
+Leave a Reply
+Cancel reply
+Comment
+*
+Nickname
+Post navigation
+Previous
+Previous post:
+2008 contributions
+Next
+Next post:
+Embedded Linux Conference Europe 2008 videos
+Search for:
+Search
+Next training sessions dates
+Embedded Linux
+Linux kernel
+Buildroot
+Yocto / OpenEmbedded
+Embedded Linux audio
+Real-time Linux with PREEMPT_RT
+Debugging, profiling, tracing in Linux
+Embedded Linux Security
+Embedded Linux Networking
+Linux graphics
+Useful links
+Version française
+Youtube
+LinkedIn
+Follow new articles
+Recent articles
+Linux Real-Time Performance: Enabling PREEMPT_RT and Investigating Latency Spikes
+sbom-cve-check 1.4.0 released
+Bootlin at Capitole du Libre in Toulouse, November 14-15
+A safety net for eBPF: adding KASAN support to JITed programs
+Yocto Blacksail released, Bootlin contributions inside
+Rockchip SoCs: a foray into eFuse territory
+Linux 7.3 released, Bootlin contributions inside
+Device tree addons: describing non-discoverable addon boards and connectors
+Welcome to Thomas Païta and Paul Cercueil
+audio-iio-aux: when IIO meets audio
+Home
+Engineering
+Training
+Docs
+Community
+Company
+Youtube
+LinkedIn
+Bootlin
+Privacy Policy
+Proudly powered by WordPress

@@ -1,0 +1,79 @@
+URL: https://docs.elest.io/books/announcement/export/pdf
+Scaricata: 2026-12-13 23:23 UTC
+HTTP: 200 text/html 
+---
+Announcements | Elestio Docs
+Skip to main content
+Documentation
+API
+Dashboard
+Getting Started
+Platform Features
+Software Guides
+Developer Tools
+Account & Billing
+FAQ
+Announcements
+Announcements
+Snapshot Backups Discontinued - Effective August 6th
+Hetzner Price Change Notice - Effective April 1st
+Netcup Price Change Notice - Effective April 1st
+Announcements
+Announcements
+Announcements
+Notices from Elestio about changes that affect your services, such as cloud provider price changes or discontinued features. The most recent notice is listed first.
+Date
+Announcement
+August 6, 2026
+Snapshot Backups Discontinued - Effective August 6th
+April 1, 2026
+Hetzner Price Change Notice - Effective April 1st
+April 1, 2026
+Netcup Price Change Notice - Effective April 1st
+note
+Notices are kept as they were published. The prices they list are the ones that applied at the time. For current prices, check the
+Elestio pricing page
+or the plan list when you create a service.
+Previous
+Troubleshooting
+Next
+Snapshot Backups Discontinued - Effective August 6th
+The managed DevOps platform. Deploy nearly 450 open-source tools on any cloud. We handle the rest.
+ISO 27001
+SOC2
+HIPAA
+GDPR
+Services
+Databases
+Applications
+Dev Tools
+Hosting
+All Services
+Platform
+Pricing
+CI/CD
+AI Skills
+Terraform
+API
+Company
+What is Elestio?
+About
+Blog
+Security
+Status
+Support
+Resources
+Documentation
+Community
+Terms
+Enterprise Support
+Contact
+Compare
+vs Heroku
+vs Railway
+vs Render
+vs Self-Hosting
+vs Coolify
+©
+2026 Elestio. All rights reserved.
+29 Merrion Square, Dublin 2, D02 RW64, Ireland

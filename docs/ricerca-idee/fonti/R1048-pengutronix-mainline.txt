@@ -1,0 +1,84 @@
+URL: https://pengutronix.de/en/services/mainline-kernel-development.html
+Scaricata: 2026-12-13 23:26 UTC
+HTTP: 200 text/html 
+---
+Pengutronix - Mainline Kernel Development
+DE
+|
+EN
+Toggle navigation
+Pengutronix
+Home
+Company
+About Pengutronix
+Jobs
+Directions
+Services
+Consulting for Embedded Linux Projects
+Board Support, Integration & Testing
+Mainline Kernel Development
+Open Source Multimedia
+Labgrid Training
+Additional Services
+Blog
+Open Source
+Overview
+barebox
+RAUC
+Labgrid
+PTXdist
+de
+|
+en
+Mainline Kernel Development
+Kernel
+,
+Mainline Linux
+In many embedded Linux projects, drivers must be developed or existing kernel
+frameworks have to be modified to meet the requirements of the product.
+Open Source has the advantage that one does not have to accumulate workarounds
+around the existing functionality of the kernel, but can adapt it so that it
+meets the requirements.
+The Pengutronix kernel team has been working closely with the international
+kernel community for years.
+This way drivers or framework changes and kernel ports for new ARM processors
+find their way through the review process and into the official Mainline kernel.
+In our experience, the mainlining of changes is a small amount of time that is
+worthwhile in the long term.
+In addition to the quality advantage achieved through the open review process,
+the customer receives support for the features he needs directly in the official
+kernel, and there are fewer local changes in the BSPs that have to be maintained
+over the years.
+Kernel Maintenance
+In addition to the conventional development of features for Linux, Pengutronix
+also offers maintenance projects. The kernel patches for Mainline, which were
+created during a functionally completed project, are submitted to the Linux
+quality assurance process.
+Step by step, the customer system gets closer to the mainline kernel maintained
+by the international community and can thus be maintained cost-effectively in
+the long term.
+Imprint
+Data Protection
+Jobs
+Security Policy
+Services
+POSIX & Realtime
+Bootloader Ports
+Driver Development
+Linux Kernel Ports
+Graphical User Interfaces
+Software Architecture & Design
+Our Offers
+Consulting
+Training
+Development
+Contact
+Pengutronix e.K.
+Steuerwalder Straße 21
+31137 Hildesheim
+Germany
+Phone: +49 51 21 / 20 69 17 - 0
+E-Mail:
+info@pengutronix.de
+The Pengutronix logo is a registered figurative trade mark of Pengutronix e.K. (all rights reserved)
+© Pengutronix e.K.
