@@ -49,6 +49,28 @@ vuol dire "non dichiarato pubblicamente", non "non lo fanno".
 | Ramp (agente Inspect) | Gira su Modal: la RAM la gestisce Modal | blog Modal |
 | Lovable, Vercel/v0, Cursor, Bolt, Google, AWS, Modal, Blaxel | Motivi già scritti | `agenti-mercato.md`, sezione 5 |
 
+## Se il prodotto fosse pronto oggi anche per le microVM (domanda di Mirko, 13/12 sera)
+
+Mirko: "immaginati il prodotto già pronto oggi e noi andiamo a venderlo. A chi lo vendiamo? Voglio nomi e cognomi."
+Con container **e** microVM la lista si allarga. Nomi delle persone: solo fondatori e capi pubblici, con la fonte.
+
+| # | Azienda | Tipo | Chi decide (pubblico) | Nota |
+|---|---|---|---|---|
+| 1 | Daytona | container + microVM, server propri | **Ivan Burazin**, CEO | Sopra, primo in lista |
+| 2 | Upstash (Box) | container, AWS | **Enes Akar**, cofondatore | Sopra |
+| 3 | Beam | container + microVM | **Eli Mernit** e **Luke Lombardi**, fondatori | Sopra |
+| 4 | Render (Sandboxes, beta) | microVM Firecracker | **Anurag Goel**, fondatore e CEO | Libera la RAM solo con la sospensione dopo 15 min [blog Render] |
+| 5 | Tensorlake | microVM | **Diptanu Choudhury**, CEO e cofondatore | Snapshot con ripresa pigra; RAM ferma prima della sospensione (600 s di base, `piattaforme.md` riga 41) |
+| 6 | Freestyle | VM (KVM) su server propri | **Ben Swerdlow**, CEO (podcast Mastra: "runs his cloud from a house") | Pausa con memoria a tempo configurabile |
+| 7 | Northflank | microVM (Kata, Firecracker), anche dentro il Kubernetes del cliente | **Will Stewart**, CEO; **Frederik Brix**, CTO | Vende anche ai team piattaforma delle aziende (BYOC): possibile canale |
+| 8 | Coder (canale) | pod, Docker o VM del cliente | non cercato | Sopra |
+| — | E2B | microVM | **Vasek Mlejnsky**, CEO; **Tomas Valenta**, cofondatore | **Ultimo**: libera già la RAM in casa (free page hinting, virtio-mem, oversubscription). Venderci vuol dire battere il loro lavoro [deduzione mia] |
+
+Restano fuori anche con le microVM: Google, AWS, Vercel, Modal, Blaxel (Baseten), Cloudflare, DigitalOcean, Koyeb
+(Mistral), perché sono grandi cloud o lo costruiscono da sé (`agenti-mercato.md`, sezione 5; `concorrenti-microvm.md`).
+Per nessuna di queste aziende sappiamo se comprerebbe: si scopre solo parlandoci (serve il sì di Mirko per scrivere a
+terzi).
+
 ## Cosa vuol dire
 
 1. **I nomi veri, oggi, sono tre: Daytona, Upstash, Beam.** Sono sui container, dove `fenvixd` funziona già, e non ho
@@ -73,6 +95,7 @@ vuol dire "non dichiarato pubblicamente", non "non lo fanno".
 - Northflank: https://northflank.com/blog/sandboxes-on-kubernetes
 - Ona: https://ona.com/docs/ona/runners/overview.md
 - Ramp: https://modal.com/blog/how-ramp-built-a-full-context-background-coding-agent-on-modal
+- Persone: Daytona https://www.latent.space/p/daytona; Upstash https://yespress.io/enes-akar; Beam https://www.ycombinator.com/companies/beam; Render https://www.heavybit.com/library/podcasts/the-kubelist-podcast/ep-53-render-and-the-new-cloud-stack-with-anurag-goel; Tensorlake https://tensorlake.ai/people/diptanu-choudhury; Freestyle https://mastra.ai/podcasts/freestyles-ceo-runs-his-cloud-from-a-house-ben-swerdlow-on-agent-vms (titolo); Northflank https://northflank.com/about/team; E2B https://yespress.io/vasek-mlejnsky.md
 - Clienti ScaleOps: https://scaleops.com/case-study e https://scaleops.com/blog/resource_type/case-studies; swap per agenti solo EKS con Karpenter: https://scaleops.com/blog/agentic-workload-optimization-autonomous-orchestration-for-bursts-failures-and-idle-time/
 
 ## Revisione
