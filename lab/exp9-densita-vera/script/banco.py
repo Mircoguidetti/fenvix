@@ -303,7 +303,12 @@ def main():
     ris["falliti"] = FALLITI
     ris["eccezioni"] = ECCEZIONI
     ris["oom"] = leggi(f"{m}/memory.oom_control")
-    ris["oom_figli"] = sum(int(leggi(f"{sb['mem']}/memory.oom_control").split("oom_kill ")[1].split()[0]) for sb in sbs)
+    def oom_figlio(sb):  # se l'OOM uccide il pid 1, il container si ferma e il suo cgroup sparisce: conta come OOM
+        try:
+            return int(leggi(f"{sb['mem']}/memory.oom_control").split("oom_kill ")[1].split()[0])
+        except OSError:
+            return 1
+    ris["oom_figli"] = sum(oom_figlio(sb) for sb in sbs)
     ris["oom_docker"] = sum(sh(f"docker inspect -f '{{{{.State.OOMKilled}}}}' {sb['nome']}", check=False).strip() == "true"
                             for sb in sbs)
     ris["vite_errori"] = {}

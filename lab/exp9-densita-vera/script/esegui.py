@@ -1,6 +1,7 @@
 """Prova 6: la griglia (corretta dopo la revisione esterna). Salta i punti già fatti.
 1. Nlib a 4 sandbox: la soglia è il suo p99 + 0,5 s (N a 4 lavora già sotto pressione: revisione, punto 4).
-2. N, K (swappiness 60 e 100), S, F: K = 4, 8, ... 48, fino al primo che non regge.
+2. N, K (swappiness 60), S, F: K = 4, 8, ... 48, fino al primo che non regge; swappiness 100 si prova dal primo
+   punto dove 60 non regge (per tempo: una griglia intera in più costerebbe ore).
 3. Rifinitura a passo 1 sopra l'ultimo K che regge, per il migliore dei due K e per F e S (revisione, punto 3).
 4. F vale se il suo massimo è almeno ceil(1,3 x massimo di K).
 5. Punto decisivo rifatto a 1x (tempo reale): F a ceil(1,3 x Kmax) e K a Kmax.
@@ -42,21 +43,37 @@ def cerca(cond, sw="60", da=4, passo=4, fino=48):
 
 
 m = {}
-for cond, sw in (("N", "60"), ("K", "60"), ("K", "100"), ("S", "60"), ("F", "60")):
+for cond, sw in (("N", "60"), ("K", "60")):
     m[cond + (sw if cond == "K" else "")] = cerca(cond, sw)
+# swappiness 100 si prova sul primo punto dove 60 non regge; se lì regge, si continua la griglia con 100
+m["K100"] = cerca("K", "100", m["K60"] + 4) if m["K60"] < 48 else 0
+for cond in ("S", "F"):
+    m[cond] = cerca(cond)
 print("passo 4:", m, flush=True)
-swk = "100" if m["K100"] > m["K60"] else "60"
-for cond, sw, chiave in (("K", swk, "K" + swk), ("F", "60", "F"), ("S", "60", "S")):
-    if 4 <= m[chiave] < 48:
-        m[chiave] = max(m[chiave], cerca(cond, sw, m[chiave] + 1, 1, m[chiave] + 3))
+# rifinitura a passo 1 sopra il massimo, per TUTTE e due le swappiness (revisione gstack, punto 1)
+base_k = max(m["K60"], m["K100"])
+for sw in ("60", "100"):
+    if 4 <= base_k < 48:
+        m["K" + sw] = max(m["K" + sw], cerca("K", sw, base_k + 1, 1, base_k + 3)) if m["K" + sw] >= base_k else m["K" + sw]
+for c in ("F", "S"):
+    if 4 <= m[c] < 48:
+        m[c] = max(m[c], cerca(c, "60", m[c] + 1, 1, m[c] + 3))
 print("rifinito:", m, flush=True)
+swk = "100" if m["K100"] > m["K60"] else "60"
 kmax = m["K" + swk]
 obiettivo = math.ceil(1.3 * kmax)
-print(f"F vale se regge {obiettivo}: F regge fino a {m['F']} ->", "VALE" if m["F"] >= obiettivo else "NON VALE",
-      flush=True)
+print(f"F vale se regge {obiettivo}: F regge fino a {m['F']} ->", "VALE (da confermare a 1x)" if m["F"] >= obiettivo
+      else "NON VALE", flush=True)
+# punto decisivo a 1x: 900 s, cioè lo stesso tratto di sessione dei punti a 3x (revisione gstack, punto 7)
+DURATA_1X = str(int(float(DURATA) * 3))
 if kmax >= 4:
     for cond, sw, k in (("K", swk, kmax), ("F", "60", obiettivo)):
-        print("1x", cond, k, "regge" if regge(punto(cond, k, sw, "1"), soglia) else "NON regge", flush=True)
+        nome = f"{D}/{cond}{sw if cond == 'K' else ''}_{k:02d}_x1.json"
+        if not os.path.exists(nome):
+            subprocess.run(["timeout", "5400", "python3", f"{QUI}/banco.py", cond, str(k), "1", DURATA_1X, nome, L, sw],
+                           stdout=open(nome + ".log", "w"), stderr=subprocess.STDOUT)
+        r = json.load(open(nome)) if os.path.exists(nome) else {"errore_avvio": "nessun risultato", "oom": ""}
+        print("1x", cond, k, "regge" if regge(r, soglia) else "NON regge", flush=True)
 for k in range(8, 41, 8):
     punto("Nlib", k)
     print("Nlib", k, "fatto", flush=True)

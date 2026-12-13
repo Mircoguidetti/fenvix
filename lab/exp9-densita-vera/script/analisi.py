@@ -6,7 +6,7 @@ Cosa conta, per ogni file COND_K.json:
 - errori: lavori o anteprime falliti (timeout 30 s o risposta diversa da 200) + processi uccisi per memoria (oom_kill);
 - failcnt (quante volte si è toccato il limite) si riporta ma non è un errore: sotto pressione lo tocca anche K per lavorare;
 - RAM media del padre (usage) e swap medio, letture e scritture di swap al secondo, CPU media della macchina, PSI medi;
-- regge = p99 lavoro <= p99 di N a 4 + 0,5 s, p99 anteprima < 1 s, zero errori (con meno di 200 campioni si usa p95).
+- regge = p99 lavoro <= p99 di Nlib a 4 + 0,5 s, p99 anteprima < 1 s, zero errori (con meno di 200 campioni si usa p95).
 Scrive anche CARTELLA/lavori.csv (cond,K,tipo,ritardo,ok) per il controllo indipendente con awk."""
 import glob, json, math, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -29,7 +29,7 @@ def leggi(f):
     m = re.search(r"oom_kill (\d+)", r["oom"])
     oom = max(int(m.group(1)) if m else 0, r.get("oom_figli", 0), r.get("oom_docker", 0))
     err = errori(r)
-    c = [x for x in r["campioni"] if x[0] >= 0]
+    c = [x for x in r["campioni"] if x[0] >= 60]  # senza l'assestamento (revisione gstack, punto 8)
     dt = c[-1][0] - c[0][0]
     cpu = (c[-1][9] - c[0][9]) / max(1, c[-1][10] - c[0][10])
     cond = r["cond"] + (str(r["swappiness"]) if r["cond"] == "K" else "")

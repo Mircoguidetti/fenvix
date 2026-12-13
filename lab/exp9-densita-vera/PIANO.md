@@ -118,3 +118,18 @@ Accettate tutte, perché i difetti sono veri e li ho verificati sul codice:
 9. fenvixd ora è un processo a sé, su socket unix, usato da tutte le condizioni (in N e K non fa niente): stesso costo di chiamata per tutti.
 10. Il punto decisivo si rifà a 1x (F a ceil(1,3 x Kmax), K a Kmax).
 11. `segmenti.py`: il tempo tra due chiamate consecutive non si aggiunge al lavoro. Vale per tutte le condizioni; lasciato così e dichiarato.
+
+## Terza revisione (gstack `review` + revisore esterno indipendente), 13/12 mattina
+Fatte durante la griglia, senza cambiare il comportamento di fenvixd a metà misura:
+1. **CRITICO, corretto:** la rifinitura a passo 1 di K si fa con tutte e due le swappiness (60 e 100) e si prende il massimo; a K=20 swappiness 100 va molto meglio di 60 (p99 0,75 contro 1,30 s).
+7. Il punto a 1x dura 900 s (stesso tratto di sessione dei punti a 3x); il verdetto "vale" va confermato a 1x.
+8. Le medie di RAM, CPU e PSI escludono l'assestamento.
+4. Se l'OOM uccide il pid 1 di un container, il punto si registra lo stesso e conta come OOM.
+
+Dichiarati, non corretti a metà misura (valgono per S e F, si correggono nella versione in Go):
+2. La rilettura legge un tratto in swap in un colpo solo: il buffer sta in fenvixd, fuori dal limite di 1 GiB. È RAM che S e F usano in più e non è misurata (al massimo 2 riletture insieme, circa 120-190 MiB l'una). Va contro la correttezza del confronto a favore di S e F: nella versione in Go si legge a pezzi da 1 MiB.
+3. La rilettura non si ferma se arriva un nuovo "dormi": va contro S e F.
+5. Coda di connessioni del socket di fenvixd = 5: può rallentare S e F, va contro di loro. Se il campionatore muore, sparisce in silenzio (non è successo: nessun traceback nei log).
+6. Le anteprime previste e mai fatte non contano come errori (sono 1-11 per punto).
+9. Le attese uniscono umano e modello senza tetto complessivo (la più lunga 7367 s compressa a 2456 s); uguale per tutte le condizioni.
+- K con swappiness 100 non è stato misurato sotto 16 sandbox: si assume che regga dove regge 60.
