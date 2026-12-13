@@ -1,0 +1,9 @@
+{"nodi": 2,
+ "gke_e2_standard_4_usd_h": 0.13402284,
+ "gke_e2_custom_vcpu_usd_h": 0.02290217, "gke_e2_custom_gib_usd_h": 0.003069707,
+ "gke_gestione_usd_h": 0.10, "gke_credito_mese_usd": 74.40,
+ "eks_gestione_usd_h": 0.10,
+ "fonti": {"gke_nodi": "https://cloud.google.com/products/compute/pricing/general-purpose (e2-standard-4, on-demand; la tabella non nomina la regione)",
+           "gke_gestione": "https://cloud.google.com/kubernetes-engine/pricing (0,10 $/h, credito 74,40 $/mese per account, solo cluster zonali e Autopilot)",
+           "eks": "https://aws.amazon.com/eks/pricing/ (0,10 $/h supporto standard)"},
+ "letto": "2026-12-13"}

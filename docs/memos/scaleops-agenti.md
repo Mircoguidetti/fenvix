@@ -27,8 +27,9 @@ questo memo resta sugli agenti e su cosa deve fare la v1.
 | Installazione | "installs in your clusters with Helm and keeps its data there"; niente cambi a codice, immagini o SDK | Self-hosted, ScaleOps Cloud, Air-gapped |
 | Prova | i clienti partono in sola lettura per controllare le raccomandazioni, poi accendono l'automazione (fonte 2) | — |
 | Numeri | "up to ten times more agents and sandboxes" sugli stessi server (fonte 2, intervista, di parte) | la pagina 1 non dà numeri |
-| Prezzo | non pubblicato; "free trial" e demo | non l'ho verificato |
+| Prezzo | non pubblicato sulla pagina; "free trial" e demo | Sacra riporta piani da 500 a oltre 2.000 $ al mese per la piattaforma, più prezzi su misura ([Sacra](https://sacra.com/c/scaleops/), letto il 13/12); per la funzione agenti nessun prezzo pubblico trovato |
 | Runtime | la pagina non nomina gVisor, Kata o microVM | — |
+| Disponibilità | la pagina (26/11/2026) descrive la funzione al presente ma non dice se è disponibile a tutti, in anteprima o in beta: la trattiamo come **annunciata** | — |
 
 Confronti che fa ScaleOps stessa (fonte 1):
 - **Google Agent Substrate** (open source, 1.0, donato alla CNCF): salva la memoria dell'agente su disco e la
@@ -42,7 +43,7 @@ Confronti che fa ScaleOps stessa (fonte 1):
 1. **ScaleOps vende tre cose insieme**: swap degli agenti fermi, memoria riservata più bassa (è questa che fa
    risparmiare soldi, perché Kubernetes riempie i nodi guardando le richieste), e gestione dei picchi e dei guasti. La
    v1 deve coprire almeno le prime due e avere una risposta per la terza.
-2. **Dove ScaleOps è debole oggi** [deduzione dalla pagina, non verificato sul prodotto]:
+2. **Dove ScaleOps è debole oggi** [deduzione dalla pagina: il prodotto non è disponibile da provare senza account, che richiede il sì di Mirco]:
    - capisce chi è fermo **dal comportamento**, quindi in ritardo e per stima; noi abbiamo il segnale dell'agente
      (aggancio SDK già scritto e provato, `lab/exp12-aggancio-sdk/RISULTATI.md`, 34 prove su 34) e un risveglio
      anticipato con preavviso mediano di 9,5 s sui messaggi dell'utente (prova 5);
@@ -59,17 +60,31 @@ Confronti che fa ScaleOps stessa (fonte 1):
    livelli lenti (CXL, SSD) e compressione, prevedendo il tempo fermo; dichiara 5,9 volte più agenti per server con p99
    che cresce al massimo del 6,3%. È ricerca, non prodotto. Conferma il problema e dà un obiettivo di numeri.
 
-## 3. Cose non verificate
-- Come ScaleOps riconosce un agente fermo nel dettaglio, quanto è veloce il suo risveglio, quanto costa.
-- Se ScaleOps gestisca pod con Kata o gVisor dall'esterno (swap della VM intera dal cgroup del pod).
-- I numeri "10 volte" (fonte di parte) e "3 volte" (blog Kubernetes su carichi diversi dai nostri).
-- Abbassare la memoria di un pod acceso: la 1.35 lo permette "best-effort", con un controllo del kubelet che l'uso
-  stia sotto il nuovo limite (fonte 5, secondaria; la documentazione ufficiale non sono riuscito a leggerla oltre
-  l'introduzione). Abbassare la **richiesta** (che conta per lo scheduler) è un'altra cosa: da provare nella prova B.
+## 3. Cosa si sa e cosa no (dopo le verifiche del 13/12 sera)
+
+**Verificato sulle fonti ufficiali** (testi grezzi della documentazione di Kubernetes e codice del kubelet, ramo
+principale, letti il 13/12):
+- Abbassare il **limite** di memoria di un pod acceso è "best-effort": il kubelet lo salta se l'uso supera il nuovo
+  limite (`resize-container-resources.md`). La classe QoS non cambia: un pod Guaranteed deve tenere richiesta =
+  limite.
+- **Un pod con lo swap di Kubernetes acceso non può cambiare la richiesta di memoria** senza riavvio
+  (`resize-container-resources.md`, "Swap"). Nel codice (`pkg/kubelet/allocation/handlers.go`) il controllo guarda il
+  modo di swap del kubelet, non lo swap usato: con `NoSwap` il ridimensionamento passa. Come lo risolve ScaleOps non
+  lo dice; crea un suo gruppo di nodi con swap e usa eBPF. La nostra strada è nel piano v1, sezione 2.
+- Con LimitedSwap solo i pod Burstable usano swap; Guaranteed, BestEffort e pod ad alta priorità no
+  (`swap-memory-management.md`).
+
+**Non si sa, dopo aver cercato** (pagina di ScaleOps, intervista, video di re:Invent, Sacra):
+- come ScaleOps riconosce nel dettaglio un agente fermo, quanto è veloce il suo risveglio e quanto costa la funzione
+  agenti: nessuna fonte pubblica lo dice;
+- se ScaleOps gestisce pod con Kata o gVisor dall'esterno: le sue pagine non li nominano;
+- i numeri "10 volte" (fonte di parte) e "3 volte" (blog Kubernetes su carichi diversi dai nostri) non si possono
+  rifare senza il prodotto: M3 del piano li confronta con un'imitazione fedele.
 
 ## Fonti
 1. ScaleOps, Agentic Workload Optimization, 26/11/2026: https://scaleops.com/blog/agentic-workload-optimization-autonomous-orchestration-for-bursts-failures-and-idle-time/
-2. ScaleOps a re:Invent, 4/12/2026: https://dealroom.co/news/talk-hjSF0LGo3Bk-scaleops-packs-up-to-10x-more-ai-agents-onto-the-same-nodes/
+2. ScaleOps a re:Invent, 4/12/2026, intervista di SiliconANGLE theCUBE (ripresa da un aggregatore): https://dealroom.co/news/talk-hjSF0LGo3Bk-scaleops-packs-up-to-10x-more-ai-agents-onto-the-same-nodes/ ; video di ScaleOps dal palco: https://scaleops.com/resources/videos/aws-reinvent-2026-autonomous-orchestration/
 3. Kubernetes, Scaling Kubernetes Workloads with Node Swap, 5/10/2026: https://kubernetes.io/blog/2026/10/05/scaling-kubernetes-workloads-with-node-swap/
 4. Ambar: Memory Management for Agentic AI Sandboxes at Scale: https://arxiv.org/abs/2611.35212
+6. Documentazione ufficiale di Kubernetes (testi grezzi da github.com/kubernetes/website, ramo main, 13/12): `resize-container-resources.md`, `swap-memory-management.md`, `cgroups.md`, `node-pressure-eviction.md`; codice del kubelet: `pkg/kubelet/allocation/handlers.go`, `pkg/kubelet/kuberuntime/kuberuntime_container_linux.go`.
 5. Kubernetes 1.35 In-Place Pod Vertical Scaling GA (riassunto di terzi): https://dev.to/alishaikh/kubernetes-135-in-place-pod-vertical-scaling-reaches-ga-4b06 ; annuncio ufficiale: https://kubernetes.io/blog/2025/12/19/kubernetes-v1-35-in-place-pod-resize-ga/
