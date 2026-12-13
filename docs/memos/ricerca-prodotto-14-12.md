@@ -1,10 +1,10 @@
-# Ricerca di un prodotto da costruire: risultato del 13/12/2026 sera, aggiornato nella notte (giri 8, 9 e 10)
+# Ricerca di un prodotto da costruire: risultato del 13/12/2026 sera, aggiornato nella notte (giri 8-11)
 
 ## Cosa ha verificato / cosa NON ha verificato
 
 **Verificato:**
-- 10 giri di ricerca con 41 ricercatori (giri 8, 9 e 10 nella notte: schede M1-M5, N1-N3, O1-O3) (istanze di Claude): ogni pagina usata è scaricata intera con
-  `docs/ricerca-idee/strumenti/prendi.py` e salvata in `docs/ricerca-idee/fonti/` (2.387 file dopo il giro 10, di cui 491 con risposta diversa da HTTP 200: 486 vuoti o bloccati e 5 registri di comandi git letti). Ogni fatto qui sotto rimanda a una scheda in `docs/ricerca-idee/temi/`, dove c'è la fonte con l'ID.
+- 11 giri di ricerca con 44 ricercatori (giri 8-11 nella notte: schede M1-M5, N1-N3, O1-O3, P1-P3) (istanze di Claude): ogni pagina usata è scaricata intera con
+  `docs/ricerca-idee/strumenti/prendi.py` e salvata in `docs/ricerca-idee/fonti/` (2.527 file dopo il giro 11, di cui 517 con risposta diversa da HTTP 200: 512 vuoti o bloccati e 5 registri di comandi git letti). Ogni fatto qui sotto rimanda a una scheda in `docs/ricerca-idee/temi/`, dove c'è la fonte con l'ID.
 - I calcoli dei candidati sono in `docs/ricerca-idee/calcoli/`, ognuno rifatto in un secondo modo (Python e awk).
 - L'elenco di tutte le idee guardate, con l'esito, è in `docs/ricerca-idee/registro.md`.
 
@@ -13,7 +13,7 @@
   sì di Mirko.
 - Nessun cliente è stato contattato: se qualcuno paga una percentuale lo dice solo una conversazione (serve il sì).
 - I numeri dei venditori (risparmi, clienti, ricavi) restano numeri dei venditori.
-- Le pagine lette per intero sono circa 1.620 (1.150 nei giri 1-7, 244 al giro 8 comprese 15 riletture, 125 al giro 9 comprese 3 riletture, più 7 riletture di fonti del giro 8 non contate, 104 al giro 10 comprese 6 riletture): è la somma di quanto dichiarato dai ricercatori, comprese alcune
+- Le pagine lette per intero sono circa 1.720 (96 al giro 11 comprese 9 riletture; prima: 1.150 nei giri 1-7, 244 al giro 8 comprese 15 riletture, 125 al giro 9 comprese 3 riletture, più 7 riletture di fonti del giro 8 non contate, 104 al giro 10 comprese 6 riletture): è la somma di quanto dichiarato dai ricercatori, comprese alcune
   riletture; non le ho ricontate una per una.
 
 **Cosa vendiamo e a chi:** cambia per candidato; ogni sezione ha la sua riga.
@@ -128,6 +128,16 @@ server nuovi non arrivano.
 latenza p99, con CPU condivisa e misurando lo steal time; partire dai provider che hanno o accettano una linea "RAM
 garantita più parte elastica" scontata (come netcup e il modello Azure), non dalle linee vendute come "garantite";
 arrivare prima di Red Hat; leggere Sangfor appena si apre (bloccata anche al giro 8; al giro 10 letta solo da terzi).
+
+**Giro 11: nessuno ha misurato quello che vogliamo vendere** (`temi/P1-misure-kernel-tarato.md`). Red Hat stessa
+scrive "We lack benchmark results for KVM using NVMe swap" [O1019]. Le misure gratuite pubbliche contano la memoria
+liberata, non le VM in più: Amazon (DAOS, VM QEMU/KVM, zram nel guest) 25% con perdita dello 0,6-2% o 37,1% con
+perdita del 13,66% [P1014]; Meta (TMO, container) 20-32% [P1005]; cioè 1,25-1,59 volte la densità, contro le 2 volte
+dichiarate da VMware con perdita sotto il 10% quando la memoria attiva sta sotto metà della DRAM [M2038, calcolo P1].
+Il kernel gratuito ha limiti misurati: con MGLRU tempi di TPC-H da 700 a 2.000 secondi tra un'esecuzione e l'altra
+[P1013]; lo swap Linux si ferma intorno a 4 GB/s qualunque sia il numero di SSD [P1012]. La prova 1 costa poco a
+listino: circa 40 $ per una settimana su un server da 128 GB con 2 NVMe, circa 185 $ con 512 GB (phoenixNAP, IVA
+esclusa) [P1025]; benchmark HammerDB con licenza GPLv3 [P1032]. È comunque una spesa: serve il sì di Mirco.
 
 **Giro 10: il rischio Red Hat e il dolore dei provider, misurati meglio** (`temi/O1-rischio-red-hat.md`,
 `temi/O2-dolore-provider.md`).
@@ -248,6 +258,18 @@ memoria uguale tra sandbox in parte è già gratis, e tra clienti diversi è vie
 (Substrate sospende a fine turno e riprende in circa 500 ms [J5021]). Va misurato contro una versione "tipo ScaleOps"
 sullo stesso banco (sezione 6).
 
+**Giro 11: la nicchia si stringe** (`temi/P3-fenvix-novita.md`). Google Agent Compute Engine fa la stessa cosa
+dentro Google (anteprima annunciata "in the coming months" [G3018 r.240]): quando l'agente aspetta il modello la sandbox lo segnala e viene messa in pausa con "zero
+active resources" [G3018 r.176]. Blaxel (ora di Baseten) mette in pausa le sandbox dopo circa 5 secondi senza attività
+e le riprende in circa 25 ms [P3031 r.361]. AWS AgentCore libera la memoria "entro minuti" e fa pagare quella usata
+[P3037, P3039]. Le altre piattaforme sono più lente: E2B circa 17 secondi tra pausa e ripresa per 4 GiB (4 s per GiB
+per la pausa più circa 1 s di ripresa [P3017 r.407-408], calcolo P3); Fly Sprites mette in pausa dopo circa 30 secondi senza
+attività e riprende in 100-500 ms [P3018 r.87-89]. In Kubernetes dalla 1.37 il kubelet riporta `memory.high` a "max" quando riconcilia, per esempio a un riavvio
+o a un ridimensionamento [P3015 r.1032-1035]: un demone
+che scrive nei cgroup rischia di essere sovrascritto. ScaleOps: nessuna novità dopo il 26/11/2026 [P3025]. Nessuno
+compra componenti "libera RAM": si comprano aziende intere. Verdetto aggiornato: più debole; resta solo per chi ha
+server propri e attese del modello tra circa 5 e 30 secondi, con ripresa misurata sotto circa 100 ms.
+
 ## 5. Gli altri candidati
 
 | Candidato | Esito | Perché (scheda) |
@@ -261,6 +283,8 @@ sullo stesso banco (sezione 6).
 | **Nuovo, giro 9:** batterie di accumulo in Italia, software per ottimizzarne i ricavi | debole, regge con condizioni | le batterie delle aste MACSE le muove Terna; le batterie grandi in funzione sono per oltre l'85% di Enel; quelle delle aziende tra 100 kWh e 1 MWh sono 628 per 102 MWh; molti ottimizzatori sono già attivi o elencati per l'Italia, con commissioni tipiche del 3-10% del ricavo secondo uno di loro (Sympower); a noi 650-3.240 €/MW/anno (ipotesi). Idea più furba: le offerte pubblicate dal GME dopo 7 giorni per ogni impianto permettono di misurare il ricavo perso senza chiedere accesso (N2) |
 | **Nuovo, giro 9:** perdite di refrigerante (F-gas) in supermercati e magazzini frigoriferi, a percentuale dei kg non ricaricati | regge con condizioni | il risparmio si conta sulla Banca dati F-gas nazionale; Matelex: 28% di ricariche in meno su 109 supermercati Auchan; Axiom (solo software) ha raccolto oltre 12 M$; sul solo gas a noi 56-680 € a negozio l'anno, il valore vero sta in gas più visite del tecnico più energia (N3) |
 | **Nuovo, giro 9:** rimborso del contributo CONAI sugli imballaggi esportati, dalle fatture elettroniche | regge con condizioni (piccolo) | procedure per l'export facoltative e, per i piccoli, il tempo pesa rispetto al beneficio (quanti non le usano non è verificato); BDO vende già il servizio; a noi 0,8-8 k€ per PMI; regole facili da copiare (N3) |
+| **Nuovo, giro 11:** recupero delle somme pagate in più ai fornitori, per aziende medie italiane, dalle fatture XML dello SdI, al 20-30% di quanto recuperato | regge con condizioni | modello a percentuale già in uso nel mercato; le fatture passive dal 2019 si scaricano in blocco con delega; contro: Xelix (160 M$ raccolti) fa l'audit storico gratis ai suoi clienti, con controlli buoni si recupera solo lo 0,05% della spesa, sconti presi per email non stanno nell'XML; a noi 11-79 k€ per il primo audit su un cliente da 50 M€ di spesa (ipotesi) (P2) |
+| **Nuovo, giro 11:** dazi UE, preferenze non usate e rimborso dei dazi pagati in più | debole, regge con condizioni (piccolo per cliente) | l'UE usa già il 90% delle preferenze all'import; KPMG lo fa già; a noi circa 31 k€ una volta e 10 k€ l'anno per un cliente tipo (ipotesi) (P2) |
 | **Nuovo, giro 8:** congestione di rete in Olanda | debole | 14.000 aziende in attesa, ma mercato affollato (Tibo, Eddy Grid, una piattaforma pubblica) e circa 35.000 €/anno di risparmio per sito da 1 MW (M5) |
 | **Cadute con prove** (decisione a Mirko) | | agenti vocali a percentuale: Vapi e Retell lo includono (I3); rimborsi dazi USA: riservato ai broker con licenza, 19 CFR 111.1 (J3); Fenvix nei rollout RL (K4); aiuti energia alle micro imprese: circa 327 €/anno (J4) |
 
@@ -268,7 +292,7 @@ sullo stesso banco (sezione 6).
 
 | # | Prova | Per quale candidato | Costo | Serve il sì di Mirko? |
 |---|---|---|---|---|
-| 1 | Nostro controllo contro memtierd e kernel tarato (zswap, DAMON, la configurazione che Red Hat giudica competitiva [O1019]) su VM tipo hosting: VM in più a parità di p99, con CPU condivisa, steal time e scritture sul disco misurati | 1 | serve una macchina con KVM (questa non ce l'ha) | Sì (spesa) |
+| 1 | Nostro controllo contro memtierd e kernel tarato (zswap, DAMON, la configurazione che Red Hat giudica competitiva [O1019]) su VM tipo hosting: VM in più a parità di p99, con CPU condivisa, steal time e scritture sul disco misurati | 1 | serve una macchina con KVM (questa non ce l'ha): circa 40-185 $ a settimana di noleggio a listino [P1025] | Sì (spesa) |
 | 2 | Backport fatti da agenti su casi pubblici già risolti a mano (CIP, rami NXP), confronto patch per patch | 2 | chiamate API | Sì (spesa) |
 | 3 | Calcolo sulle tracce: quanta RAM-tempo sta nelle attese corte dentro il turno | 3 | gratis | No (calcolo su dati che abbiamo) |
 | 4 | Versione "tipo ScaleOps" contro i segnali sullo stesso banco, p50/p99 | 3 | gratis, ma lavoro nuovo | Sì (lavoro nuovo) |
@@ -277,8 +301,8 @@ sullo stesso banco (sezione 6).
 
 ## 7. Pagine e revisione
 
-- Pagine salvate intere: 2.387 file in `docs/ricerca-idee/fonti/` (491 con risposta diversa da HTTP 200: 486 vuoti o bloccati, segnati nelle schede, e 5 registri di comandi git del giro 10, O3001-O3004 e O3039); erano 1.604 e 297 prima del giro 8, 2.009 e 400 prima del giro 9, 2.206 e 444 prima del giro 10.
-- Pagine lette per intero dichiarate dai ricercatori: circa 1.620 (1.150 prima del giro 8, 1.394 prima del giro 9, 1.519 prima del giro 10).
+- Pagine salvate intere: 2.527 file in `docs/ricerca-idee/fonti/` (517 con risposta diversa da HTTP 200: 512 vuoti o bloccati, segnati nelle schede, e 5 registri di comandi git del giro 10, O3001-O3004 e O3039); erano 1.604 e 297 prima del giro 8, 2.009 e 400 prima del giro 9, 2.206 e 444 prima del giro 10, 2.387 e 491 prima del giro 11.
+- Pagine lette per intero dichiarate dai ricercatori: circa 1.720 (1.150 prima del giro 8, 1.394 prima del giro 9, 1.519 prima del giro 10, 1.623 prima del giro 11).
 - Revisione di questo memo: vedi la sezione "Revisione" in fondo (aggiunta dopo i giri).
 
 ## GSTACK REVIEW REPORT (plan-ceo-review, modalità HOLD SCOPE)
@@ -471,3 +495,36 @@ come nei report precedenti; sezione 11 saltata.
 
 **Esito dell'aggiornamento del giro 10:** 3 giri. Rilievi per giro (critici/alti/medi/bassi): 1) 0/0/1/5; 2) 0/0/1/2;
 3) 0/0/0/0. Tutti i giri puliti.
+
+## GSTACK REVIEW REPORT, aggiornamento del giro 11 (plan-ceo-review, HOLD SCOPE)
+
+Skill: gstack `plan-ceo-review` sull'aggiornamento (HOLD SCOPE, deciso da Claude, da rivedere). **0A Premessa:**
+misurare quanto è grande il buco contro il kernel tarato, cercare altri candidati, aggiornare Fenvix. **Controllo a
+campione:** "zero active resources" (G3018 r.176); Blaxel "about 5 seconds of inactivity" e "roughly 25ms" (P3031
+r.361); E2B 4 s per GiB e 1 s di ripresa (P3017 r.407-408); kubelet e `memory.high` (P3015 r.1032-1035); "We lack
+benchmark results" (O1019 r.5); phoenixNAP 0,24 $/ora (P1025 r.339); fonti P1005, P1012, P1013, P1014, M2038, P1032
+presenti e leggibili. Confermati.
+**Rilievo della revisione CEO:** BASSO, i 17 secondi di E2B sono un calcolo (4 s per GiB × 4 + 1 s), non un dato della
+fonte. Scritto nel memo.
+**Esito strategico:** il candidato 1 si rafforza (nessuno ha misurato il buco tra 1,25-1,59 volte del gratuito e le 2
+volte di VMware, e la prova costa circa 40-185 $); Fenvix si indebolisce (Google e Blaxel coprono la stessa nicchia
+nelle loro piattaforme); nuovo candidato piccolo: recupero delle somme pagate in più ai fornitori. Sezioni 1-10 come
+nei report precedenti; sezione 11 saltata.
+
+### Revisione dell'aggiornamento del giro 11
+
+- **Giro 1** (revisore esterno nuovo, 42 controlli, calcoli P1-P3 rilanciati): 0 critici, 0 alti, 1 medio, 4 bassi;
+  verdetto PULITO. MEDIO: Google ACE non è ancora in anteprima, è annunciata "in the coming months" [G3018 r.240].
+  Corretto nel memo, nel registro e in P3. BASSI: fonte phoenixNAP per le ore intere (P1026); conteggi delle pagine
+  lette in parte di P2; intervallo dei dazi in P2; righe di P3015 nel report gstack. Corretti.
+- **Giro 2** (revisore esterno nuovo, 28 controlli, rilettura delle correzioni): 0 critici, 0 alti, 1 medio, 3 bassi;
+  verdetto PULITO. MEDIO: i 30 secondi di Fly sono l'attesa prima della pausa, la ripresa è 100-500 ms. Corretto.
+  BASSI: "anteprima pubblica" senza base (tolto "pubblica"); verdetto dei dazi allineato tra P2, registro e memo; stato
+  in cima alla scheda P2 aggiornato (P1 e P3 non avevano la riga). Corretti.
+- **Giro 3** (revisore esterno nuovo, 19 controlli, rilettura delle correzioni del giro 2): 0 critici, 0 alti, 0 medi,
+  4 bassi; verdetto PULITO. Bassi corretti: "Fly Sprites" invece di "Fly"; il kubelet riporta `memory.high` a "max"
+  quando riconcilia (riavvio o ridimensionamento), non "a ogni cambio"; titolo del verdetto dei dazi in P2 allineato.
+  Sono correzioni di parole su righe già rilette due volte; si chiude qui il giro.
+
+**Esito dell'aggiornamento del giro 11:** 3 giri. Rilievi per giro (critici/alti/medi/bassi): 1) 0/0/1/4; 2) 0/0/1/3;
+3) 0/0/0/4. Tutti i giri puliti.

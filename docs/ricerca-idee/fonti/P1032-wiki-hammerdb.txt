@@ -1,0 +1,378 @@
+URL: https://en.wikipedia.org/wiki/HammerDB
+Scaricata: 2026-12-13 22:42 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+HammerDB - Wikipedia
+Jump to content
+Main menu
+Main menu
+move to sidebar
+hide
+Navigation
+Main page
+Contents
+Current events
+Random article
+About Wikipedia
+Contact us
+Contribute
+Help
+Learn to edit
+Community portal
+Recent changes
+Upload file
+Special pages
+Search
+Search
+Appearance
+Donate
+Create account
+Log in
+Personal tools
+Donate
+Create account
+Log in
+Contents
+move to sidebar
+hide
+(Top)
+1
+Features
+2
+See also
+3
+References
+4
+External links
+Toggle the table of contents
+HammerDB
+Add languages
+Add links
+Article
+Talk
+English
+Read
+Edit
+View history
+Save
+Tools
+Tools
+move to sidebar
+hide
+Actions
+Read
+Edit
+View history
+Save
+General
+What links here
+Related changes
+Upload file
+Permanent link
+Page information
+Cite this page
+Get shortened URL
+Switch to legacy parser
+Print/export
+Download as PDF
+Printable version
+In other projects
+Wikidata item
+Appearance
+move to sidebar
+hide
+From Wikipedia, the free encyclopedia
+Load testing software for databases
+HammerDB
+Developer
+Steve Shaw
+Stable release
+6.0
+/ June
+26, 2026
+;
+5 months ago
+(
+2026-06-26
+)
+[
+1
+]
+Available
+in
+English
+Type
+Load testing
+License
+GPLv3
+Website
+www
+.hammerdb
+.com
+Repository
+github
+.com
+/TPC-Council
+/HammerDB
+HammerDB
+is an
+open source
+database
+benchmarking application developed by Steve Shaw. HammerDB supports databases such as Oracle, SQL Server, Db2, MySQL and MariaDB. HammerDB is written in
+TCL
+and
+C
+, and is licensed under the
+GPL v3
+.
+[
+2
+]
+Features
+[
+edit
+]
+HammerDB is a database load testing and benchmarking tool. HammerDB is used to create a test schema, load it with data and simulate the workload of multiple virtual users against the database for both transactional and analytic scenarios. HammerDB makes it possible to run derived workloads of the industry standard TPROC-C & TPROC-H (known by trademarks
+TPC-C
+and
+TPC-H
+respectively) so they can compare and contrast systems, databases and database cloud services.
+[
+2
+]
+[
+3
+]
+HammerDB supports
+Oracle Database
+,
+Microsoft SQL Server
+,
+IBM Db2
+,
+TimesTen
+,
+MySQL
+,
+MariaDB
+,
+PostgreSQL
+,
+Greenplum
+,
+Postgres Plus Advanced Server
+,
+Amazon Aurora
+and
+Amazon Redshift
+. HammerDB also includes deprecated workloads for
+Redis
+and
+Apache Trafodion
+.
+[
+2
+]
+[
+3
+]
+[
+4
+]
+[
+5
+]
+[
+6
+]
+[
+7
+]
+HammerDB is developed in the languages
+TCL
+and
+C
+- this is to avoid a common 'feature' of
+Python
+called the
+Global Interpreter Lock
+or GIL.
+[
+2
+]
+[
+8
+]
+HammerDB is hosted on GitHub by
+TPC-Council
+.
+[
+9
+]
+The Transaction Processing Performance Council (TPC) is described as "a worldwide consortium that establishes standards intended to promote the fast, efficient and reliable execution of e-commerce and database transactions".
+[
+10
+]
+[
+11
+]
+See also
+[
+edit
+]
+Load testing
+Database testing
+Software performance testing
+Web server benchmarking
+References
+[
+edit
+]
+↑
+"Release v6.0"
+.
+GitHub
+. June 26, 2026
+. Retrieved
+September 23,
+2026
+.
+1
+2
+3
+4
+"HammerDB"
+.
+www.hammerdb.com
+. Retrieved
+April 27,
+2022
+.
+1
+2
+"How to benchmark performance of Citus and Postgres with HammerDB on Azure"
+.
+www.citusdata.com
+. Retrieved
+April 27,
+2022
+.
+↑
+"HammerDB"
+.
+www.hammerdb.com
+. Retrieved
+April 27,
+2022
+.
+↑
+"Benchmark Amazon RDS SQL Server performance using HammerDB"
+.
+Amazon Web Services
+. November 17, 2021
+. Retrieved
+April 27,
+2022
+.
+↑
+"MySQL vs MariaDB vs Aurora performance and cost comparison"
+.
+SQLPipe
+. January 17, 2022
+. Retrieved
+April 27,
+2022
+.
+↑
+"Accelerate Oracle Database with the Next-Gen FlashArray // X"
+.
+Pure Storage Blog
+. March 18, 2020
+. Retrieved
+April 27,
+2022
+.
+↑
+"HammerDB Concepts and Architecture – HammerDB Blog"
+. November 30, 2018
+. Retrieved
+April 27,
+2022
+.
+↑
+"TPC - Transaction Processing Performance Council"
+.
+GitHub
+. Retrieved
+April 27,
+2022
+.
+↑
+"What is Transaction Processing Performance Council (TPC)? - Definition from WhatIs.com"
+.
+SearchAppArchitecture
+. Retrieved
+April 27,
+2022
+.
+↑
+"Twitter @Daniel_Bowers regarding TCP and HammerDB"
+.
+Twitter
+. Retrieved
+April 27,
+2022
+.
+External links
+[
+edit
+]
+hammerdb.com
+HammerDB
+on
+GitHub
+Retrieved from "
+https://en.wikipedia.org/w/index.php?title=HammerDB&oldid=1388596625
+"
+Categories
+:
+Free software testing tools
+Load testing tools
+Software using the GNU General Public License
+Free software programmed in Tcl
+Hidden categories:
+Articles with short description
+Short description matches Wikidata
+Use mdy dates from February 2025
+This page was last edited on 28 November 2026, at 23:48
+(UTC)
+.
+Page was rendered with
+Parsoid
+.
+Text is available under the
+Creative Commons Attribution-ShareAlike 4.0 License
+;
+additional terms may apply. By using this site, you agree to the
+Terms of Use
+and
+Privacy Policy
+. Wikipedia® is a registered trademark of the
+Wikimedia Foundation, Inc.
+, a non-profit organization.
+Privacy policy
+About Wikipedia
+Disclaimers
+Contact Wikipedia
+Legal & safety contacts
+Code of Conduct
+Developers
+Statistics
+Cookie statement
+Mobile view
+Search
+Search
+Toggle the table of contents
+HammerDB
+Add languages
+Add topic

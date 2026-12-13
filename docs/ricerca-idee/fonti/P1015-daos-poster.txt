@@ -1,0 +1,143 @@
+URL: https://damonitor.github.io/misc/daos_hpdc_2022_poster.pdf
+Scaricata: 2026-12-13 22:38 UTC
+HTTP: 200 application/pdf 
+---
+The International ACM Symposium on High-Performance Parallel and Distributed Computing (HPDC), Minneapolis, Minnesota, United States, June 27 – July 1, 2022
+
+
+DAOS: Data Access-aware Operating System
+                                   SeongJae Park                                                   Madhuparna Bhowmik                                                                      Alexandru Uta
+
+Abstract
+In data-intensive workloads, data placement and memory management are inherently difficult: the programmer and the operating system have to choose between (combinations of) DRAM and storage, replacement policies, as well as
+paging sizes. Efficient memory management is based on fine-grained data access patterns driving placement decisions. Current solutions in this space cannot be applied to general workloads and production systems due to either
+unrealistic assumptions or prohibitive monitoring overheads.
+To overcome these issues, we introduce DAOS, an open-source system for general data access-aware memory management. DAOS provides a data access monitoring framework that utilizes practical best-effort trade-offs between overhead
+and accuracy. The memory management engine of DAOS allows users to implement their access-aware management with no code, just simple configuration schemes. For system administrators, DAOS provides a runtime system that auto
+tunes the schemes for user-defined objectives in a finite time. We evaluated DAOS on commercial service production systems as well as state-of-the-art benchmarks. DAOS achieves up to 12% performance improvement and 91% memory
+saving. DAOS is upstreamed and available in the Linux kernel.
+
+
+
+We Need Data Access-aware Operating System                                                           DAMON: Data Access MONitor
+                                                                                                                                                                                   ●   To be used for DAOS, DAMON needs to fulfill below
+     ●    Because DAOS can predict future memory usage better                                            ●    Data access monitoring component for DAOS                                requirements
+     ●    Because it helps making better data management decision                                                –    Provides access frequency of each address range                  –   Accuracy: The monitoring result should be useful for DRAM
+     ●    Because it can improve memory efficiency and performance                                               –    DAOS gets data access patterns of the system online                  level MM
+                                                                                                                      using this component                                             –   Overhead: Should light-weight enough for online monitoring
+     ●    Because DRAM is a major infrastructure expense
+                                                                                                                                                                                       –   Scalability: The upper-bound overhead should be controllable
+                                     User                  Workload                                                                                                                        regardless of the size of the monitoring target systems and
+                                     Space
+                                                        Spawn               Read performance                                                                                               workloads
+
+                                                                                                                     Address
+                                                           Runtime
+                                                       Automated tuner
+                                                                                                                                                                                   ●   DAMON fulfills the requirement in below steps
+                                                          Read system memory utilization,                                                                                              –   Straightforward Access Monitoring (collect basic information)
+                                                          Write pattern-based operation schemes
+                                                                                                                                                                                       –   Region-based Sampling (optimize overhead)
+                                                      Pseudo File Systems
+                                    Kernel                                                                                                                                             –   Adaptive Regions Adjustment (make best-effort accuracy)
+                                    Space        Read utilization Operation schemes
+                                                                                                                                              Time
+                                                     Memory Schemes
+                                                            Engine
+                                                   Request monitoring Control management                 Region-based Sampling
+                                                      Data Access      (Swap, LRU, THP)
+                                                        Monitor                                      ●   Defines data objects in access pattern oriented way
+                                                   Check access
+
+                                                       System Memory
+                                                                                                             –   “A data object is a contig memory region that all page frames in the region have similar access frequencies”
+                                                                                                             –   By the definition, if a page in a region is accessed, other pages of the region has probably accessed, and vice versa
+                                                                                                             –   Thus, checks for the other pages can be skipped
+DAMOS: DAMON-based Operation Schemes                                                                 ●   By limiting the number of regions, we can control the monitoring overhead regardless of the target size
+                                                                                                                                                                                                                                                      Merge
+ ●       DAMON-based memory management schemes engine for DAOS                                       ●   However, the accuracy will degrade if the regions are not properly setp
+ ●       Receives ‘schemes’; each scheme is constructed with                                                                                                                                                                                          Split
+
+         –    Target access pattern: ranges of size, access frequency, and age
+                                                                                                             Adaptive Regions Adjustment                                                                                   AF:     0.5    0       0        0
+         –    1 memory management action                                                                                                                                                                                                              Merge
+                                                                                                     ●       Starts with minimum number of regions covering entire target memory areas
+               ●
+                     Currently supported actions include:
+                     WILLNEED, COLD, PAGEOUT, HUGEPAGE, NOHUGEPAGE                                   ●       For each aggregation interval,                                                                                                           Split
+
+ ●       DAMOS automatically finds the memory region of the target pattern from                              –       merges adjacent regions having similar access frequencies to one region
+         DAMON results and applies the action to the region                                                                                                                                                                AF: 0    0.9       0        0
+                                                                                                             –       Splits each region into two (or three, depend on state) randomly sized smaller regions                                           Merge
+
+ ●       Now users can make DAMON-based optimizations with no-code                                           –       Avoid merge/split if the number of regions might be out of the user-defined range
+ # format is:                                                                                                                                                                                                                AF: (Observed) Access Frequency
+ # <min/max size> <min/max frequency (0-100)> <min/max age> <action>
+                                                                                                     ●       If a split was meaningless, next merge process will revert it (vice versa)
+                                                                                                                                                                                                                                     Hot region (AF 1.0)
+ #
+ # if a region of size >=4KB didn’t accessed for >=2mins, page out                                   ●       In this way, we can let users control the upper bound overhead while preserving minimum                                 Cold region (AF 0)
+ 4K max       0 0      2m max       pageout                                                                  and best-effort accuracy                                                                                                Target region
+
+
+
+
+DAMOOS: DAMON-based Optimal Operation Schemes                                                                        Evaluation
+(Auto-tuning Runtime for DAOS)                                                                                         ●       DAMON consumes <=2% single CPU time for all cases
+                                                                                                                       ●       DAMON monitoring results that visualized in heatmap
+         Simplifying The Problem                                                                                               format shows reasonable results
+ ●       We care only memory efficiency and performance at last                                                        ●       ‘ethp’ applies THP for regions having >=5% access
+          –   These can be consolidated into one metric (score) with different priorities                                      frequency and applies regular pages for regions >=2MB
+                                                                                                                               and not accessed for >=7 seconds
+          –   Giving the priorities could be easy for users (depends on users’ SLO)
+                                                                                                                                –   On average, preserves 39% of ‘thp’ speedup while
+ ●       The target access pattern is only the aggressiveness of the scheme                                                         removing 64.28% of ‘thp’ memory overhead
+ ●       The multi-dimension search space can be reduced to 2-dimension                                                ●       ‘prcl’ pages out regions not accessed for >=5 seconds
+          –   Aggressiveness as X-axis, Score as Y-axis
+                                                                                                                                –   On average, saves 37.10% memory with 13.66%
+ ●       We can further expect six simple patterns in common cases                                                                  slowdown
+                                                                                               1                       ●       Auto-tuning runtime obtains score improvements of
+               Performance
+
+
+
+
+                                                                                               2                               20.02%, 6.16%, and 6.25% on three different types of h/w
+                                         efficiency
+                                          Memory
+
+
+
+
+                                                                         Score
+
+
+
+
+                                                                                               4
+                                                                                               3
+                                                                                               5
+                                                                                               6
+                             Aggressiveness            Aggressiveness            Aggressiveness
+
+     Sampling
+●    Calculate how many times we can measure the score for different
+     aggressiveness (‘nr_samples’)
+         –    The user-specified tuning time limit divided by the unit work time
+●    Run the workload with 60% of ‘nr_samples’ schemes having random
+     aggressiveness and measure one score for each scheme
+●    Run the workload with 40% of ‘nr_samples’ schemes having random but
+     near to the best of the 60% sample results aggressiveness
+
+         Estimation and Selection
+ ●       Find the relationship between the
+         aggressiveness and score by applying
+         Polynomial curve fitting to the
+         ‘nr_samples’ data points
+                                                                                                                     DAOS is OpenSource
+ ●       On the curve, we find an
+         aggressiveness value that generates                                                                          ●        Kernel parts of DAOS are merged in the Linux; User-space parts of DAOS are available
+         maximum score and use it as the best                                                                                  at https://github.com/damonitor
+         scheme aggressiveness
+                                                                                                                      ●        Visit https://damonitor.github.io for quick start
+

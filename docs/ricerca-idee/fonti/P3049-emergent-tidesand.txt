@@ -1,0 +1,203 @@
+URL: https://emergent.sh/news/tidesand-multiplexes-llm-agent-sandboxes
+Scaricata: 2026-12-13 22:41 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+TideSand Multiplexes LLM Agent Sandboxes Accurately
+Products
+Sites & Pages
+AI Website Builder
+Build and publish websites fast
+AI Landing Page Builder
+Launch pages that convert
+AI Form Builder
+Create forms, collect responses
+AI Survey and Quiz Builder
+Build surveys and quizzes fast
+Apps & Products
+AI App Builder
+Create & launch mobile apps fast
+AI Web App Builder
+Build and ship web apps fast
+AI SaaS Builder
+Build complete SaaS products
+AI Schedule Builder
+Create schedules & automate
+Data & AI
+AI Dashboard Builder
+Build dashboards and track KPIs
+AI CRM Builder
+Build CRMs, manage leads
+AI Automation Builder
+Automate workflows across tools
+AI Agent Builder
+Create AI agents to automate tasks
+Solutions
+SMB Owners
+Build internal tools without dev
+IT Agencies
+Deliver client apps faster
+Product Managers
+Turn requirements into real apps
+Operations Teams
+Automate operations
+Resources
+Get Started
+Tutorials
+Step-by-step guides to build
+Blog
+Product, tech, and updates
+Integrations
+Connect tools and workflows
+AI Contest
+Join build projects and win
+Insights
+Learn
+Ideas, insights, and lessons
+Case Studies
+How teams build products
+News
+Evolution in AI
+Glossary
+Understand AI terminology
+Help
+Docs
+Technical guides to build well
+Community
+Connect with builders
+Enterprise
+Pricing
+Sign up
+Sign up
+Home
+/
+News
+/
+TideSand Multiplexes LLM Agent Sandboxes Accurately
+TideSand Multiplexes LLM Agent Sandboxes Accurately
+Emergent News Desk
+•
+Dec 9, 2026 7:27 PM
+•
+0
+min read
+Select
+Emergent
+as your
+Preferred news source
+Select
+Emergent
+as your
+💡 TL;DR
+A new arXiv paper named TideSand proposes performance-accurate sandbox multiplexing, a way to share sandboxes across LLM agent workloads.
+The title signals a focus on keeping measured performance trustworthy even when many agents share the same execution infrastructure.
+Only the title was available at publication time, so technical claims, benchmarks, and code availability remain unverified.
+A new research paper titled TideSand: Performance-Accurate Sandbox Multiplexing for LLM Agents has appeared on arXiv and was flagged on Hacker News. Based on its title, the work targets a growing infrastructure problem: how to run many isolated agent environments efficiently without distorting the performance measurements that agent developers depend on.
+What TideSand appears to address
+LLM agents increasingly act inside execution environments. They run code, call tools, edit files and operate command lines. Each of those runs typically needs an isolated environment, and every
+agent sandbox
+consumes compute, memory and startup time. At scale, for example during evaluation or training runs with thousands of parallel episodes, that overhead becomes a significant cost.
+Multiplexing is the standard systems answer: let multiple workloads share the same underlying resources rather than dedicating a full environment to each. The title suggests TideSand applies that idea to agent sandboxes. The qualifier "performance-accurate" is the notable part. It implies the authors care about ensuring that results observed under sharing, such as latency, throughput or task timing, still reflect what an agent would experience in a dedicated environment.
+Why performance accuracy matters for agents
+Sharing resources can introduce noise. If two agents compete for CPU or I/O inside a multiplexed system, timing-sensitive results may shift. That matters in several common scenarios:
+Benchmarking agents on tasks where wall-clock time or timeouts affect success.
+Comparing agent versions, where infrastructure noise can mask real differences.
+Collecting training trajectories where execution speed shapes agent behavior.
+Capacity planning for production agent fleets.
+A method that packs more sandboxes onto fewer machines while preserving faithful performance would let teams run larger experiments at lower cost. Whether TideSand achieves that is something only the full paper can establish.
+What is and is not known
+The source material for this story consists of the arXiv listing and a Hacker News post with minimal engagement at the time of writing. No abstract, benchmark numbers, system architecture or code repository details were included in the information available. Readers should therefore treat any specific claims about speedups, resource savings or supported isolation technologies as unconfirmed until they check the paper itself.
+Questions worth looking for when reading the paper include:
+Which isolation layer is used (containers, microVMs or another approach).
+How "performance-accurate" is defined and validated.
+What overhead or density gains are reported compared with one sandbox per agent.
+Whether an implementation will be open sourced.
+Availability
+The paper was officially released on December 09, 2026, through arXiv, the open preprint server. As a preprint, it has not necessarily gone through peer review. No commercial product, hosted service or model accompanies the listing based on the information provided.
+Context in the agent infrastructure race
+Interest in execution environments for agents has grown alongside agentic coding and tool-use systems. Practitioners are discussing everything from
+real environments for AI agents
+built on container orchestration to lighter-weight isolation techniques. TideSand fits into this thread by focusing on the efficiency and measurement fidelity of the sandbox layer rather than on the agent model itself.
+What this means:
+If TideSand's approach holds up, it could lower the cost of large-scale agent evaluation and training while keeping results comparable across runs. For now, it is an early signal that sandbox efficiency is becoming a research topic in its own right. Engineers building agent platforms should read the full paper, check how performance accuracy is validated, and wait for independent replication before changing infrastructure plans.
+About the writer
+Emergent News Desk
+Emergent Staff
+Emergent News Desk covers the latest in artificial intelligence, from new models and tools to research breakthroughs, industry moves and the people shaping the field. Written and reviewed by Emergent staff, our coverage aims to make fast-moving AI news clear and useful for builders, founders and anyone curious about where the technology is heading.
+More in this category
+Claude Sonnet 5.5 Release Date: What Anthropic Has Confirmed
+September 28, 2026
+Gage Scans Claude Sessions for Bugs Developers Miss
+September 5, 2026
+Meta Launches Muse Spark 1.1 and Its First Paid AI Model API
+July 11, 2026
+Grok 4.5: SpaceXAI's New Model Bets on Speed and Cost Over Power
+July 10, 2026
+GPT-5.6 Launches Today: Everything You Need to Know
+July 10, 2026
+Latest News
+All News Post
+Naver Bud AI Agent Could Launch as Soon as December 16
+December 12, 2026 2:02 PM
+•
+AI Technology
+Ai2 Previews Next Olmo, Targeting Early 2027 Release
+December 12, 2026 1:05 PM
+•
+AI Technology
+Cerebras Opens Inkling 2 Small Preview at 2,000 Tokens/Sec
+December 12, 2026 4:58 AM
+•
+AI Technology
+Start Building
+on Emergent today
+Try Emergent
+Start Building
+Build production-ready apps through conversation. Chat with AI agents that design, code, and deploy your application from start to finish.
+Product
+Pricing
+AI Website Builder
+AI Landing Page Builder
+AI Form Builder
+AI Survey and Quiz Builder
+AI App Builder
+AI Web App Builder
+AI Dashboard Builder
+AI CRM Builder
+AI SaaS Builder
+AI Schedule Builder
+AI Automation Builder
+AI Agent Builder
+AI Chatbot Builder
+Resources
+Docs
+Blog
+Tutorials
+Case Studies
+Learn
+News
+Integrations
+Glossary
+Community
+AI Contests
+Sitemap
+Solutions
+Enterprise
+IT Agencies
+SMB Owners
+Product Managers
+Operations Team
+Company
+Affiliates
+About us
+Careers
+Info
+Privacy Policy
+Cookie Policy
+Terms of Service
+DPA
+Sub Processors
+IP Addresses
+Copyright
+Emergentlabs 2026
+Designed and built by
+the awesome people of Emergent 🩵

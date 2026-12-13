@@ -1,0 +1,5 @@
+URL: https://app.dealroom.co/news/feed/stackgen-acquires-shipyard-to-add-ephemeral-environments-for-ai-agent-code-testing
+Scaricata: 2026-12-13 22:40 UTC
+HTTP: 403 application/json 
+---
+{"code":403,"error":true,"message":"Access from your current VPN, proxy or hosting network is not allowed. Turn it off or switch networks and try again.","reason":"hosting_network"}

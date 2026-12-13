@@ -1,0 +1,253 @@
+URL: https://siliconangle.com/2026/06/11/openai-acquires-ai-agent-orchestration-startup-ona/
+Scaricata: 2026-12-13 22:40 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+OpenAI acquires AI agent orchestration startup Ona - SiliconANGLE
+Skip to content
+[the voice of enterprise and emerging tech]
+OUR NETWORK
+search
+Search SiliconANGLE
+search
+Submit search
+THE SILICONANGLE 120
+Market Data Provided by
+Search SiliconANGLE
+search
+Submit search
+Home
+TechForward
+Cloud
+Cloud Native
+AI
+Security
+Infra
+Blockchain
+Big Data
+Emerging Tech
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+More
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+Sign In
+THE SILICONANGLE 120
+Market Data Provided by
+SHARE
+UPDATED 20:41 EDT / JUNE 11 2026
+AI
+OpenAI acquires AI agent orchestration startup Ona
+by
+Maria Deutscher
+OpenAI Group PBC today
+announced
+plans to acquire Ona, a startup with a platform for managing long-running artificial intelligence agents.
+The terms of the deal were not disclosed.
+Developers often run the AI agents they use to write code on their local machines. When a workstation is turned off, the AI agents that it runs end their work. That limits their ability to perform long-running tasks spanning multiple days.
+Ona, officially Gitpod GmbH, provides a platform that enables AI agents to run in cloud-based sandboxes. Ona sandboxes remain online when the developers who use them shut down their workstations, which means AI agents’ work is not interrupted.
+The company says that its software also provides other benefits. The cloud offers access to more computing resources than a developer workstation, which enables agents to complete tasks quicker. Additionally, Ona deletes the sandboxes in which it runs AI agents when they’re no longer needed. Local AI agent environments aren’t always deleted as promptly, which increases the risk of data theft.
+Administrators can configure an Ona sandbox to prevent agents from accessing risky programs. According to the company, its platform can block a malicious application even if hackers rename it, move it to a different file path or hide it in a script.
+The software detects obfuscation attempts using a method called hashing. It generates a hash, or unique cryptographic signature, for every program that administrators wish to block. The signature enables Ona to identify a blocked application even if parameters such as its file name change.
+The company’s platform also includes other security guardrails. It can prevent AI agents from accessing parts of the file system that contain sensitive credentials such as encryption keys. According to Ona, the software also blocks outbound connections to potentially malicious servers.
+OpenAI will use the company’s technology to enhance its Codex AI assistant. Codex launched last year with a focus on speeding up software development projects. This month, OpenAI added upgrades that make the tool better at non-technical tasks such as creating ad visuals. The company says that Codex has more than 5 million weekly users.
+According to OpenAI, Ona will improve Codex’s ability to perform long-running tasks that take hours or days. In particular, it will enable users to review the work of agents and provide input when necessary. The Ona team will join the Codex team to help OpenAI implement the upgrades.
+The deal comes three months after the ChatGPT developer’s previous acquisition. OpenAI bought Promptfoo Inc. in March to enhance the cybersecurity features of its OpenAI Frontier platform, which enables companies to build custom AI agents. Promptfoo developed a set of tools that can detect and fix vulnerabilities in AI applications.
+Image: OpenAI
+A message from John Furrier, co-founder of SiliconANGLE:
+Support our mission to keep content open and free by engaging with theCUBE community.
+Join theCUBE’s Alumni Trust Network
+, where technology leaders connect, share intelligence and create opportunities.
+15M+ viewers of theCUBE videos
+, powering conversations across AI, cloud, cybersecurity and more
+11.4k+ theCUBE alumni
+— Connect with more than 11,400 tech and business leaders shaping the future through a unique trusted-based network
+Are you an AWS customer?
+Support SiliconANGLE financially by buying your AWS services from our
+Marketplace portal page and links:
+https://siliconangle.com/aws-marketplace/
+About SiliconANGLE Media
+SiliconANGLE Media is a recognized leader in digital media innovation, uniting breakthrough technology, strategic insights and real-time audience engagement. As the parent company of
+SiliconANGLE
+,
+theCUBE Network
+,
+theCUBE Research
+,
+CUBE365
+,
+theCUBE AI
+and theCUBE SuperStudios — with flagship locations in Silicon Valley and the New York Stock Exchange — SiliconANGLE Media operates at the intersection of media, technology and AI.
+Founded by tech visionaries John Furrier and Dave Vellante, SiliconANGLE Media has built a dynamic ecosystem of industry-leading digital media brands that reach 15+ million elite tech professionals. Our new proprietary theCUBE AI Video Cloud is breaking ground in audience interaction, leveraging theCUBEai.com neural network to help technology companies make data-driven decisions and stay at the forefront of industry conversations.
+LATEST STORIES
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+LATEST STORIES
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+EMERGING TECH
+- BY
+DAVE VELLANTE
+.
+1 DAY AGO
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+AI
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+AI
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+INFRA
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+AI
+- BY
+SAM WESTON
+.
+2 DAYS AGO
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+CLOUD
+- BY
+VICTORIA GAYTON
+.
+2 DAYS AGO
+CUBE EVENT COVERAGE
+help_outline
+LATEST FROM THECUBE
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+Oracle wants the database, not the model, to be the trust layer for agentic AI
+What to expect during the GSA Awards Celebration: Join theCUBE Dec. 15 for post-event coverage
+As telecom connectivity becomes a commodity, GPU rentals offer a new revenue stream
+DIVE INTO DAVE VELLANTE’S BREAKING ANALYSIS SERIES
+help_outline
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+AWS and the economics of expertise
+Predictions 2027 and beyond: Amazon's Werner Vogels on the human advantage in AI
+Sovereign AI: Where control becomes an architectural requirement
+Sovereign or not? The 2026 Hyperscaler Buyer’s Guide
+Sign Up for Our Weekly Newsletter
+SUBSCRIBE
+UPCOMING CUBE EVENTS
+SEE MORE
+RECENT CUBE EVENTS
+AWS re:Invent 2026
+SC26
+Dell at SC26
+KubeCon + CloudNativeCon NA 2026
+Oracle AI World 2026
+PRIVACY POLICY
+TERMS
+ABOUT US
+CONTACT US
+BRAND GUIDELINES
+Send us a News tip
+Join our community
+theCUBE
+theCUBE Research
+© 2026 SiliconANGLE Media Inc. All rights reserved.
+×
+Send us a news tip
+Send us a News Tip
+Facebook
+This field is for validation purposes and should be left unchanged.
+Name
+*
+First
+Last
+Type of Pitch
+*
+Consumer or Enterprise?
+Enterprise
+Startup News
+Emerging Technology
+Email
+*
+What's your story?
+*
+File
+Max. file size: 244 MB.
+CAPTCHA
+×
+Sign in
+SIGN IN
+...
+Remember me
+LOGIN
+Forgot Password?
+×
+Bio
+Ethics statement
+×
+Extract the signal from the noise
+Get SiliconANGLE updates and analysis.
+×
+Contact us
+Inquire about guest posts
+All other inquiries
+×
+Partner with us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+×
+Contact us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+×
+Guest inquiry
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+We use cookies for analytics and measurement. You can accept or reject tracking cookies. See our
+Privacy Policy
+.
+Accept
+Reject

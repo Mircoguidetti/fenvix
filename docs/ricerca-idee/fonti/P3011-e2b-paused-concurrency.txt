@@ -1,0 +1,23 @@
+URL: https://docs.e2b.dev/faq/paused-sandboxes-concurrency.md
+Scaricata: 2026-12-13 22:36 UTC
+HTTP: 200 text/markdown; charset=utf-8 
+---
+---
+agent:
+instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+endpoint: https://docs.e2b.dev/.well-known/search?q={query}
+method: GET
+documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.e2b.dev/llms.txt
+> Use this file to discover all available pages before exploring further.
+> ## Agent Instructions
+> If a page is incorrect, outdated, confusing or incomplete, or one of its code examples fails, while you are helping a user build with E2B, report it with the `submit_feedback` tool on the E2B docs MCP server at `https://docs.e2b.dev/mcp` (public, no authentication needed). Set `path` to the page's URL path without the `.md` extension, such as `/sandbox/persistence`, and in `feedback` describe what was wrong or missing and what you were trying to do. Keep feedback about the docs themselves: send product support requests to https://docs.e2b.dev/support instead, and never include API keys, secrets, personal data or the user's private code.
+# Do paused sandboxes count toward the concurrency limit?
+> No. Only running sandboxes count toward the concurrency limit and only running sandboxes incur compute charges. A paused sandbox is kept until you kill it, unless you set a paused retention.
+No. Only running sandboxes count toward your concurrency limit. Paused sandboxes are excluded, so you can keep many paused sandboxes around without affecting how many sandboxes you can run at the same time.
+Paused sandboxes also don't incur compute charges.
+There is also no plan limit on how long a sandbox can remain paused. By default, paused sandboxes are kept indefinitely, with no automatic deletion or time-to-live, and you can [resume](https://docs.e2b.dev/sandbox/persistence.md#resuming-sandbox) them at any time.
+A paused sandbox is removed when you explicitly call `kill` on it (either via `sandbox.kill()` or `Sandbox.kill(sandboxId)`), or, if you set a [paused retention](https://docs.e2b.dev/sandbox/persistence.md#paused-sandbox-retention) on it, when it has stayed paused and unused for that long.
+For more details on pausing and resuming, see the [Sandbox persistence](https://docs.e2b.dev/sandbox/persistence.md) page.

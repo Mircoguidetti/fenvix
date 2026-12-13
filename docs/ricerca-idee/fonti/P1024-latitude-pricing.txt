@@ -1,0 +1,132 @@
+URL: https://www.latitude.sh/pricing
+Scaricata: 2026-12-13 22:39 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Pricing overview - Latitude.sh
+Latitude.sh
+Products
+Solutions
+Developers
+Customers
+Pricing
+Log in
+Contact
+Get started
+Latitude.sh
+ls /pricing
+Pricing that scales with you
+Compute
+View
+Metal / GPUs / VMs
+Storage
+View
+Block / File / Object
+Networking
+View
+Bandwidth / IPs / Public Network / Firewall
+Metal GPU
+Dedicated GPU clusters for AI
+Hourly
+Monthly
+Paid yearly
+Pricing is unavailable right now. Please try again later.
+LSH GPU Wishlist
+Tell us what you need, where you need, and our team will reach out
+Metal
+Global, fully automated bare metal servers
+Hourly
+Monthly
+Paid yearly
+Pricing is unavailable right now. Please try again later.
+Virtual machines
+General-purpose virtual machines
+Hourly
+Monthly
+Paid yearly
+Pricing is unavailable right now. Please try again later.
+Reduce costs
+on your compute usage
+Explore ways to reduce your compute costs on Latitude.sh
+Reserved instances
+Learn more
+Pay upfront for monthly or yearly instances and get reduced rates.
+Paid yearly
+65% cheaper than hourly
+Monthly
+50% cheaper than hourly
+Learn more
+Frequently asked questions
+How long does it take to create a server?
+Are taxes included on my invoices?
+Can I customize servers?
+How does technical support work?
+What forms of payment are accepted?
+What's the difference between On Demand and Reserved?
+How does Latitude.sh calculate bandwidth usage?
+What are your bandwidth fees?
+Does Latitude.sh have a SOC 2 Type 2 attestation?
+bespoke bare metal
+Deploy one or a thousand fully automated bare metal servers specific to your needs.
+Latitude for Enterprise
+Get started on your terms
+Start now
+Contact sales
+Footer
+Stay updated with our latest news and updates
+Loading...
+Platform
+Locations
+Network
+Pricing
+Products
+Metal
+Metal GPU
+Kubernetes (LKS)
+Virtual machines
+Storage
+Cloud Gateway
+Global Gateway
+Private Networks
+Firewall
+DDoS Protection
+Solutions
+AI
+Web3 & Crypto
+Solana
+Confidential Compute
+Ethereum
+AdTech
+Gaming
+Cloud Migration
+Video Streaming
+Build
+Partners
+Developers
+Docs
+API reference
+SDKs
+CLI
+Terraform
+Examples
+Blog
+Changelog
+Service status
+Looking glass
+Company
+Customers
+About us
+Careers
+Contact sales
+Contact support
+Brand assets
+Legal
+DPA
+Terms of Service
+Privacy Policy
+Fair Usage Policy
+Security
+Trust Center
+Manage cookies
+© Latitude.sh
+////////////////////////////////////////////////////////////////////////////////////////////////
+Start a quote

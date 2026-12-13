@@ -1,0 +1,121 @@
+URL: https://corridor-suite.pages.dev/duty-recovery-audit/
+Scaricata: 2026-12-13 22:37 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+FTA Duty Savings Calculator — Stop Overpaying EU Import Duties
+Are you overpaying EU import duties?
+Most importers pay the full MFN tariff rate. EU Free Trade Agreements could cut your duties by 50–100%. Check in seconds.
+Get Early Access
+The FTA gap: what you pay vs. what you could pay.
+The EU has 40+ Free Trade Agreements covering 180+ countries. If your goods qualify under Rules of Origin, you pay a preferential rate — often
+0%
+instead of the standard MFN rate.
+Real examples from our test dataset:
+Product
+Origin
+HS Code
+MFN Rate
+FTA Rate
+Savings
+Wooden furniture
+Vietnam
+9403.60
+2.7%
+0%
+100%
+Refrigerators
+Japan
+8418.10
+2.5%
+0%
+100%
+Cotton T-shirts
+Bangladesh
+6109.10
+12%
+0%
+100%
+Auto parts
+South Korea
+8708.29
+3.5%
+0%
+100%
+Olive oil
+Tunisia
+1509.10
+€124.50/100kg
+Reduced
+~60%
+On a
+€65,000 test basket
+across 20 products, FTA preferential rates saved
+€47,000
+— a
+72.5% reduction
+in total duty payable.
+One API call. Instant duty comparison.
+GET /v1/duty?hs=94036090&origin=VN
+Send your HS code and country of origin. Get back MFN rate, preferential rate, applicable FTA, and savings amount:
+{
+"hs_code": "9403.60.90",
+"origin": "VN",
+"mfn_rate": "2.7%",
+"preferential_rate": "0.0%",
+"applicable_fta": "EU-Vietnam FTA (EVFTA)",
+"regulation": "R2020/0735",
+"duty_savings_pct": 100,
+"note": "Preferential rate available. Rules of Origin apply."
+}
+Data sourced from the EU TARIC database (official EU tariff schedule). Updated in real-time via the European Commission's web services.
+Built for trade professionals
+Customs brokers
+Check every declaration for FTA eligibility before filing. Catch missed preferential claims that cost your clients real money.
+Importers & procurement
+Compare landed cost across sourcing countries. An FTA-eligible origin can shift the economics of your entire supply chain.
+Trade compliance teams
+Automate FTA screening across your product catalog. No more manual TARIC lookups for every HS code × origin combination.
+ERP & TMS integrations
+Embed duty optimization into your existing systems. Pre-calculate FTA savings at PO creation, not after customs clearance.
+Coverage
+40+
+EU Free Trade Agreements
+180+
+Partner countries
+All
+TARIC HS codes
+Live
+Real-time TARIC data
+EVFTA, EU-Japan EPA, EU-Korea, EU-Canada CETA, EU-UK TCA, EBA, GSP, GSP+, Pan-Euro-Med, and all other active EU preferential arrangements.
+Pricing
+Plan
+Price
+Lookups/mo
+For
+Free
+€0
+50
+Try it out
+Starter
+€49/mo
+2,000
+Small importers, brokers
+Professional
+€149/mo
+20,000
+Mid-size importers, compliance teams
+Enterprise
+€499/mo
+Unlimited
+Platforms, TMS, ERP integrations
+All plans include MFN + preferential rates, FTA identification, and regulation references. Enterprise adds Rules of Origin eligibility checks and batch processing.
+Request Early Access
+We're opening the API to 50 early-access partners. Get 3 months on the Professional plan free, plus direct roadmap input.
+Monthly import volume (approx.)
+Under 50 declarations
+50–200 declarations
+200–1,000 declarations
+1,000+ declarations
+Request Early Access
+Thanks! We'll reach out within 48 hours.
+Corridor Economics — Trade compliance tools built by importers, for importers.

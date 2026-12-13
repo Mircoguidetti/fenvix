@@ -1,0 +1,213 @@
+URL: https://fintech.global/?p=257377
+Scaricata: 2026-12-13 22:38 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Soteris raises $8m seed to fix hidden P&C profit leaks
+News
+Industry News
+Company News
+Funding Rounds
+Partnerships
+M&A
+People News
+Sector Updates
+Blockchain & Cryptocurrencies
+CyberTech
+Data & Analytics
+ESG FinTech
+Funding Platforms
+Infrastructure & Enterprise Software
+InsurTech
+Marketplace Lending
+PayTech
+PropTech
+RegTech
+WealthTech
+Industry Research
+Whitepaper: Addressing Advisor Movement in Wealth Management
+Features
+Events
+AI FinTech Forum
+AML & FinCrime Tech Forum
+AML & FinCrime Tech Forum – USA
+Data Management Tech Forum
+ESG FinTech Summit
+CX in Financial Services Forum
+Global InsurTech Summit – Europe
+Global InsurTech Summit – USA
+Global RegTech Summit – Europe
+Global RegTech Summit – APAC
+Global RegTech Summit – USA
+Global WealthTech Summit – Europe
+Global WealthTech Summit – USA
+FinTech Rankings
+AIFinTech100
+CyberTech100
+ESGFinTech100
+InsurTech100
+RegTech100
+WealthTech100
+Market Maps
+ESG FinTech
+WealthTech
+FinCrime Tech
+Newsletters
+Marketing
+About Us
+Search
+LOG IN
+Welcome! Log into your account
+Forgot your password?
+Recover your password
+FinTech Global
+News
+Industry News
+Company News
+Funding Rounds
+Partnerships
+M&A
+People News
+Sector Updates
+Blockchain & Cryptocurrencies
+CyberTech
+Data & Analytics
+ESG FinTech
+Funding Platforms
+Infrastructure & Enterprise Software
+InsurTech
+Marketplace Lending
+PayTech
+PropTech
+RegTech
+WealthTech
+Industry Research
+Whitepaper: Addressing Advisor Movement in Wealth Management
+Features
+Events
+AI FinTech Forum
+AML & FinCrime Tech Forum
+AML & FinCrime Tech Forum – USA
+Data Management Tech Forum
+ESG FinTech Summit
+CX in Financial Services Forum
+Global InsurTech Summit – Europe
+Global InsurTech Summit – USA
+Global RegTech Summit – Europe
+Global RegTech Summit – APAC
+Global RegTech Summit – USA
+Global WealthTech Summit – Europe
+Global WealthTech Summit – USA
+FinTech Rankings
+AIFinTech100
+CyberTech100
+ESGFinTech100
+InsurTech100
+RegTech100
+WealthTech100
+Market Maps
+ESG FinTech
+WealthTech
+FinCrime Tech
+Newsletters
+Marketing
+About Us
+FinTech News
+Funding Rounds
+Sector Updates
+InsurTech
+Soteris raises $8m seed to fix hidden P&C profit leaks
+September 22, 2026
+Soteris
+, a YC-backed machine learning company serving the property and casualty insurance sector, has come out of stealth with a new AI-driven product designed to boost profitability for carriers and managing general agents.
+The launch follows more than five years of product development and comes alongside the disclosure that Soteris has raised over $8m in seed funding.
+The round was led by Spider Capital, with additional backing from Intact Private Capital, Amplify Partners, DCVC, the Webb Investment Network and Overlook Ventures.
+Soteris’s original offering, which has been helping carriers and MGAs sharpen their loss ratios since 2020, has already scored more than 100 million policy submissions covering upwards of $180bn in premiums, growth the company attributes to founder-led sales rather than marketing spend. Its newly unveiled AI profit optimisation tool goes a step further, aiming squarely at insurers’ bottom lines by identifying individual policies that quietly drag down profitability, something that has traditionally been near-impossible to spot.
+The problem Soteris is targeting stems from how the insurance industry has always had to measure risk. Because insurers don’t learn the true cost of a policy, its claims losses, until long after it has been sold, they have relied on grouping similar policies into segments and treating any variation inside those groups as statistical noise. A segment only becomes reliable once it contains enough policies, meaning the performance of any single policy gets lost in the average.
+Soteris says this creates a substantial blind spot, one that consultancy research has linked to underwriting gains of 30 to 50% when insurers act on portfolio pruning and profitability recovery in segments that otherwise look fine on paper.
+Soteris’s proprietary machine learning approach is built to close that gap. Rather than the handful of credible segment analyses typically produced through spreadsheets, its models generate millions, sometimes billions, of simultaneous segmentations from a policy history, cross-referencing them to assess each policy individually. In effect, this turns every single policy into its own credible sample size. Insurers can put the system live within 90 days, after which it delivers analysis at any stage of a policy’s life, quote, bind, or afterwards, in under 250 milliseconds via an API.
+Customers using Soteris’s original loss-ratio product have reported improvements of five to 15 points within a year of implementation.
+Soteris founder and CEO Sunit Shah said, “
+Every insurer knows they’re writing policies that will lose them money. They just can’t find those policies with the resources currently at their disposal. That’s the blind spot we built Soteris to close. For the first time, an insurer can look at a single policy and know exactly what it’s worth, in time to act on that information.”
+Spider Capital partner Minsoo Chi said,
+“With his rare combination of finance, insurance, and quantitative experience, Dr. Shah is uniquely positioned to crack the toughest mathematical problems in insurance. Soteris already moved analytics from segment averages to policy-level expected loss. Extending that same resolution to predicting profit generation is the natural next step.”
+Read the daily FinTech news
+Copyright © 2026 FinTech Global
+Enjoying the stories?
+Subscribe to our daily FinTech newsletter and get the latest industry news & research
+Investors
+The following investor(s) were tagged in this article.
+TAGS
+Artificial Intelligence
+insurtech
+Intact Private Capital
+Machine Learning
+P&C insurance
+Seed funding
+Soteris
+Spider Capital
+Previous article
+Georgia Farm Bureau Mutual selects ZestyAI’s ZORRO tool
+Next article
+KYC’s next fight: stopping AI-made fraud
+James Haxell
+James Haxell is an NCTJ-qualified financial journalist and Editor at FinTech Global, where he has spent nine years covering the global financial technology industry. Specialising in B2B financial technology intelligence and financial services innovation, his editorial coverage spans the full FinTech ecosystem, including regulatory technology (RegTech), wealth management technology (WealthTech), insurance technology (InsurTech), payments technology (PayTech), and environmental, social and governance (ESG) FinTech.
+A key focus of his work is interviewing senior executives, founders, investors and influential leaders across the global FinTech ecosystem, exploring the strategies, innovations and market developments shaping the future of financial services. Through in-depth interviews and editorial features, he examines industry challenges, emerging technologies, investment trends and business growth, providing insight into the perspectives and decisions of the people driving innovation across financial services worldwide.
+RELATED ARTICLES
+MORE FROM AUTHOR
+Capital Planning/Stress Testing
+DFSA puts Agentic AI to work at the heart of regulation
+Company News
+Rogo lands $400m as AI reshapes Wall Street workflows
+Company News
+Databricks bets on firm-specific context to win bank AI
+FinTech News
+GSB Private taps WealthAi to embed AI firm-wide
+Company News
+HERE launches app store to bring AI into capital markets
+Company News
+PetPlace unveils data-driven pet insurance comparison tool
+Latest Analysis
+FinTech News
+UK cemented its place as the European FinTech hub attracting half...
+December 11, 2026
+FinTech News
+Only 23% of asset managers lead with new capabilities, as legacy...
+December 10, 2026
+FinTech News
+UK FinTech investment halved QoQ in Q3 as investors prioritised smaller...
+December 7, 2026
+FinTech News
+US cemented its position as the main global WealthTech hub attracting...
+December 3, 2026
+FinTech News
+Seven countries represented among the top 10 FinTech deals in Q1...
+November 30, 2026
+News Stories
+A total of $1.6bn raised across 15 deals this week
+December 11, 2026
+Across 15 deals reported on by FinTech Global this week, a total of $1.6bn was raised by firms across a wide range of financial...
+Feedzai and Ciklum target fraud gaps in bank onboarding
+December 11, 2026
+Feedzai has partnered with Ciklum to give banks a way to overhaul ageing digital onboarding systems while tightening their defences against fraud, scams and...
+Mesh buys Aurex to bridge stablecoins and Pix in Brazil
+December 11, 2026
+Mesh, the payments network, has bought Aurex Capital, a São Paulo platform that uses stablecoins and modern FX rails to link Latin America with...
+Six compliance tasks your team should stop doing by hand
+December 11, 2026
+Compliance teams spend a lot of their week on work that gives little back. Bloomberg Regology names six jobs that take up the most...
+DFSA puts Agentic AI to work at the heart of regulation
+December 11, 2026
+The Dubai Financial Services Authority (DFSA), the independent regulator of financial services conducted in and from the Dubai International Financial Centre (DIFC), has deployed...
+Terms & Conditions
+Privacy Policy
+FinTech Global’s Editorial mission
+Contact Us
+© Copyright 2026 FinTech Global. All Right Reserved
+Technology partner
+120,000+ FinTech leaders get exclusive industry stories delivered every week
+I WANT IN TOO!
+MORE STORIES
+COVID-19 has highlighted insurers’ need to update the tools they use...
+June 1, 2020
+Maduro asks expat Venezuelans to send money via the state-run cryptocurrency
+August 30, 2019

@@ -1,0 +1,10 @@
+E2B          4GiB/ora 0.0648  15% 0.0097  26% 0.0168  1000x730h 26% 12299
+Vercel       4GiB/ora 0.0848  15% 0.0127  26% 0.0220  1000x730h 26% 16095
+Cloudflare   4GiB/ora 0.0360  15% 0.0054  26% 0.0094  1000x730h 26% 6833
+Modal        4GiB/ora 0.0960  15% 0.0144  26% 0.0250  1000x730h 26% 18221
+Sprites      4GiB/ora 0.0875  15% 0.0131  26% 0.0227  1000x730h 26% 16608
+Blaxel       4GiB/ora 0.1656  15% 0.0248  26% 0.0431  1000x730h 26% 31431
+GitHub       4GiB/ora 0.0432  15% 0.0065  26% 0.0112  1000x730h 26% 8199
+Vercel quota memoria 76.8%
+E2B 4GiB pausa+ripresa 17 s
+Google risparmio nodi 43.8%

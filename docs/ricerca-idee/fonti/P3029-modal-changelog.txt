@@ -1,0 +1,256 @@
+URL: https://modal.com/changelog
+Scaricata: 2026-12-13 22:39 UTC
+HTTP: 200 text/html 
+---
+Changelog | Modal
+Skip to content
+GLM 5.4 is now on Model APIs: GPT-6 Sol class intelligence at up to 200 tok/s.
+GLM 5.4 is now on Model APIs: GPT-6 Sol class intelligence at up to 200 tok/s.
+Learn more
+Download mark as .svg
+Download lockup as .svg
+Go to brand kit
+Product
+Resources
+Customers
+Pricing
+Docs
+Log in
+Sign up
+Product
+Inference
+Serve LLMs, image, video, and audio models, from real-time to batch
+Sandboxes
+Isolated environments for coding agents, RL rollouts, and untrusted code
+Training
+Fine-tune, run RL, and evaluate models on GPUs that spin up in seconds
+Model APIs
+Access the latest open weight models, optimized for production performance and security
+Featured models
+Kimi K3.1 Pro
+GLM 5.4
+DeepSeek v4.1 Flash 1017
+GLM 5.3
+See all models
+Tools
+GPU Glossary
+A fast guide to GPU concepts
+LLM Engine Advisor
+Pick the right model
+Resources
+Blog
+Changelog
+Startup Credits
+Partners
+Slack Community
+Company
+About
+Careers
+Events
+Featured
+Scaling to 1 million concurrent sandboxes in seconds
+Engineering
+Product
+Product
+Inference
+Serve LLMs, image, video, and audio models, from real-time to batch
+Sandboxes
+Isolated environments for coding agents, RL rollouts, and untrusted code
+Training
+Fine-tune, run RL, and evaluate models on GPUs that spin up in seconds
+Model APIs
+Access the latest open weight models, optimized for production performance and security
+Featured models
+Kimi K3.1 Pro
+GLM 5.4
+DeepSeek v4.1 Flash 1017
+GLM 5.3
+See all models
+Resources
+Tools
+GPU Glossary
+A fast guide to GPU concepts
+LLM Engine Advisor
+Pick the right model
+Resources
+Blog
+Changelog
+Startup Credits
+Partners
+Slack Community
+Company
+About
+Careers
+Events
+Featured
+Scaling to 1 million concurrent sandboxes in seconds
+Engineering
+Customers
+Pricing
+Docs
+Log in
+Sign up
+Modal
+Changelog
+Product updates and improvements to Modal.
+December 1, 2026
+December 1, 2026
+Dec 1
+2026
+Audit Logs are now accessible via CLI and SDK
+Audit Logs are now programmatically accessible via version 1.7.0 of the CLI and Python SDK.
+November 14, 2026
+November 14, 2026
+Nov 14
+2026
+Inkling 2 Small is now available on Modal
+Inkling 2 Small is the latest open-weight model from Thinking Machines. Built for agentic coding, visual reasoning, and long-running research tasks, it supports text and image input and a 1M-token context window.
+November 12, 2026
+November 12, 2026
+Nov 12
+2026
+New Sandbox Events UI for execs, TCP tunnels, and HTTP requests
+Using the new Sandbox Events UI, you can see what's happening inside a sandbox, right in your dashboard.
+November 12, 2026
+November 12, 2026
+Nov 12
+2026
+Sandbox cost attribution available in the Python SDK
+The Python SDK now lets you see more granular cost data on Sandbox spend.
+November 11, 2026
+November 11, 2026
+Nov 11
+2026
+View invoices directly in the Modal dashboard
+Workspace managers can now view all historical invoices in the new Invoices tab under Usage & Billing. Check invoice status and line items, download PDFs, and filter to unpaid invoices without leaving the dashboard.
+November 4, 2026
+November 4, 2026
+Nov 4
+2026
+Kimi K3.1 Pro is now available on Shared Endpoints
+Access Moonshot AI’s Kimi K3.1 Pro through a Shared Endpoint with per-token billing on Modal. A major post-training update to Kimi K3, it supports coding, financial research, and long-horizon agentic work, with text and image input and a 1M-token context window.
+November 2, 2026
+November 2, 2026
+Nov 2
+2026
+New Image Builder version 2026.10 with updated trust stores
+We’ve released Image Builder version 2026.10, which includes updates such as refreshed trust stores following the recent eMudhra CA compromise and improvements to build caching.
+October 27, 2026
+October 27, 2026
+Oct 27
+2026
+DeepSeek V4.1 Flash 1017 is now available on Shared Endpoints
+Access DeepSeek V4.1 Flash 1017 through a Shared Endpoint with per-token billing on Modal. This model is an updated checkpoint of DeepSeek V4.1 Flash, which  improves coding, reasoning, and agentic capabilities; it includes support for text and image input and a 1M-token context window.
+October 27, 2026
+October 27, 2026
+Oct 27
+2026
+Exit Snapshots for Sandboxes available in Beta
+Exit Snapshots take a filesystem snapshot automatically on both graceful and ungraceful Sandbox exits, including terminate(), entrypoint completion, idle timeout, lifetime expiry, and OOM.
+October 23, 2026
+October 23, 2026
+Oct 23
+2026
+Sunsetting Modal Notebooks, effective today
+As of October 23rd, Modal Notebooks are no longer available. Users have changed the ways they work with Modal, with many preferring the IDE or agent harness of their choice. Existing notebooks can be downloaded indefinitely as IPython notebook files.
+If you have any questions or concerns, please contact support@modal.com.
+October 16, 2026
+October 16, 2026
+Oct 16
+2026
+New Logs Search Experience
+App logs and audit logs have a new search bar experience. You type your query as plain text, so you can edit filters with the keyboard like any other text instead of clicking through dropdowns. New operators are also available within app logs.
+October 16, 2026
+October 16, 2026
+Oct 16
+2026
+Reflection Beam is now available on Modal
+Deploy Reflection’s Beam as a Dedicated Endpoint on Modal. Built for coding, reasoning, and agentic workloads, Beam has 501B total parameters, 23B active per token, and a 1M-token context window.
+October 15, 2026
+October 15, 2026
+Oct 15
+2026
+Muse Spark Open is now available on Modal
+Access Meta’s Muse Spark Open through a Shared Endpoint with per-token billing on Modal. Built for agentic coding and long-horizon tasks, Muse Spark Open supports multimodal understanding and a 1M-token context window.
+October 15, 2026
+October 15, 2026
+Oct 15
+2026
+NVIDIA Nemotron 3.5 Super VL is now available on Modal
+Deploy NVIDIA’s Nemotron 3.5 Super VL as a Dedicated Endpoint on Modal. With 120B total parameters and 12B active per token, it supports visual reasoning across text, images, and video for document understanding and agentic workflows.
+October 15, 2026
+October 15, 2026
+Oct 15
+2026
+Step 5 Preview is now available on Modal
+Deploy StepFun’s Step 5 Preview as a Dedicated Endpoint on Modal. This multimodal model supports software engineering and long-horizon agentic tasks, with 600B total parameters, 27B active per token, and a 1M-token context window.
+October 12, 2026
+October 12, 2026
+Oct 12
+2026
+Faster grep on Volumes v2 for Sandboxes
+We've recently made grep faster on Volumes v2 (~10x on cold caches and ~6x on warm caches).
+October 1, 2026
+October 1, 2026
+Oct 1
+2026
+Give agents a full computer with VM Sandboxes
+VM Sandboxes give your agent access to a full Linux computer.
+October 1, 2026
+October 1, 2026
+Oct 1
+2026
+Faster Containers and Storage pages
+Filtering, sorting, and navigation are now faster on the Containers and Storage pages.
+October 1, 2026
+October 1, 2026
+Oct 1
+2026
+Sandbox Sidecars, a new isolation primitive, are now in Beta
+Sidecars are containers that run alongside your main Sandbox on the same host, but with the same isolation as separate sandboxes.
+September 28, 2026
+September 28, 2026
+Sep 28
+2026
+Python SDK 1.6.0 and JavaScript and Go SDKs 0.11.0
+We’ve released version 1.6.0 of the Python SDK and version 0.11.0 of the JavaScript and Go SDKs.
+Page 1 of 3
+Older
+Ship
+your first app
+in minutes
+Get started
+Contact us
+$30 / month free compute
+Product
+Inference
+Sandboxes
+Training
+Model APIs
+Batch
+Modal Platform
+Solutions
+LLM Inference
+Coding Agents
+Image + Video Inference
+Audio Transcription
+Life Sciences
+View all examples
+Resources
+Documentation
+Pricing
+Blog
+Changelog
+Slack Community
+Model Library
+Tools
+LLM Engine Advisor
+GPU Glossary
+Serverless GPU Calculator
+Company
+About
+Careers
+Events
+Privacy Policy
+Terms & Conditions
+© Modal 2026

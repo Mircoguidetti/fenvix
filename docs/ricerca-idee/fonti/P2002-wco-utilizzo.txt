@@ -1,0 +1,105 @@
+URL: https://mag.wcoomd.org/magazine/wco-news-104-issue-2-2024/explaining-utilization-of-preferential-tariffs/
+Scaricata: 2026-12-13 22:36 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Explaining utilization of preferential tariffs: new perspectives – WCO
+Latest
+Previous Editions
+Contact
+SUBSCRIBE
+en
+|
+fr
+|
+es
+Advance Search
+<< Previous Article
+Back to Edition Contents
+Next Article >>
+Home
+WCO News 104 - Issue 2 / 2024
+>
+Dossier: measuring performance
+Explaining utilization of preferential tariffs: new perspectives
+Dossier: measuring performance
+Other articles in this Edition >>
+Explaining utilization of preferential tariffs: new perspectives
+25 June 2024
+By
+Sebastian Ahlstich, PhD Fellow, Copenhagen Business School
+and
+Lars Karlsson, Global Head of Trade and Customs Consulting, A.P. Møller-Maersk
+For many years, Maersk, a company that provides shipping, logistics and trade consultancy services, has supported a number of research projects. This article offers a snapshot of a forthcoming academic paper that examines and proposes an explanation for the levels of utilization of preferential tariffs by importers in the European Union.
+Over the past 20 years, preferential trade agreements (PTAs) have become a common feature of the international trade landscape. By the end of 2023, the World Trade Organization (WTO) had received notifications for 365 such agreements, with over 80% entering into force after 2000.
+[1]
+Consequently, the share of international trade eligible for preferential tariff treatment has significantly expanded.
+Monitoring the use of preferential agreements is of great interest for academic research, and recent studies have been exploring why importers pass on the opportunity to save on Customs fees, including by not claiming the tariff benefits made available through PTAs.
+Two principal factors have been identified to explain the non-utilization of preferential tariffs:
+high administrative costs, particularly those associated with proving compliance with preferential rules of origin requirements; and
+low preferential margins, i.e., the difference between most-favoured-nation (MFN) tariff rates and preferential tariff rates.
+PTAs specify Customs tariffs and requirements for determining origin for individual products or product categories identified according to their respective Harmonized System (HS) codes. If administrative costs and preferential margins were the sole determinant factors in the use of PTAs, similar levels of preference utilization across importers would be expected for a given product under the same agreement.
+EU-Korea FTA
+To test this prediction, we decided to carry out a study by focusing, in particular, on one agreement and on the use of preferential treatment at HS chapter level (first 2 digits of commodity tariff codes). We chose the agreement between the Republic of Korea and the European Union (EU) and examined operations involving EU importers in 2022. Given that the European Commission has the exclusive mandate to negotiate trade deals for the EU 27 Member States, PTA-specific administrative requirements and preferential margins are identical across all EU countries. We would thus expect no significant variation in the utilization rates of preferential treatment across the 27 EU Member States for the same product imported from Korea.
+Using data on preference-eligible imports and on imports that ultimately entered under the preferential rate, we calculated the preference utilization rates (PURs) for each HS chapter and for each EU Member State. Figure 1 illustrates the range of preference utilization across EU countries’ imports from the Republic of Korea by HS chapter. Each line represents the interquartile range (statistical distribution) of the Member States’ utilization rates in a particular HS chapter. Shorter lines mean that utilization in this chapter is similar across all 27 Member States. In contrast, longer lines indicate a high variation in a product utilization rate across EU countries.
+Figure 1: Range of preference utilization across EU countries’ imports from the Republic of Korea by HS chapter (the lines related to Chapter 39 and Chapter 74 analyzed in more detail below are shown in bold)
+We then compared figures related to the imports of two categories of products from South Korea: HS Chapter 39 (Plastics and articles thereof) and HS Chapter 74 (Copper and articles thereof). For plastics, the rate of utilization of available preferences was relatively high – between 93% and 97% (with a median rate of 95%). However, for copper, the utilization rate varied much more widely – from just 2% to 90% (the median rate being below 34%). Taken together, we can conclude that the utilization of available preferences for products of Chapter 39 was generally high, and the variation of utilization rates across EU countries was reasonably small, which means that traders in most countries make similar use of the available preferences. This can be logically expected and is in line with our theoretical prediction, as firms in all EU countries are exposed to the same administrative requirements and have access to the same benefits.
+In contrast, the utilization rates for Chapter 74 are much lower and more spread out: while traders in some countries make good use of available preferences, traders in other countries hardly use them at all. This is at odds with the above theoretical prediction.
+Figure 2: Range of preference utilization across EU countries’ imports for HS Chapter 39 (Plastics and articles thereof) and HS Chapter 74 (Copper and articles thereof)
+Looking at Figure 1 again, and in comparison with other HS chapters, we can observe that the first example (Chapter 39) represents more of an exception, while the second example (Chapter 74) appears to be more of a rule. This means that, despite administrative requirements and preferential margins being identical, utilization rates for the same product often vary significantly across EU Member States.
+Takeaways
+This analysis offers two key takeaways. Firstly, preference utilization varies significantly across products. As the administrative requirements for proving compliance with preferential rules of origin are the same across the EU, the observed variation appears to be driven mostly by the interplay between the preferential margins and the stringency of rules of origin requirements, which make the utilization of preferential rates more appealing in some HS chapters compared to others.
+Secondly and more importantly for this study, even though preferential margins and rules of origin requirements are identical across the EU, there exists a significant variation in preference utilization for the same product across importing EU countries. Similar patterns were observed when conducting the analysis for HS headings (first 4 digits of tariff codes) or HS subheadings (first 6 digits of tariff codes). An exclusive focus on product-level determinants therefore fails to explain the significant cross-country variation in utilization rates within the same product category.
+Widening the study scope
+This finding naturally leads to the question of whether firms in some countries are systematically better at utilizing equivalent preferences. To answer this question, we analysed the distribution of preference utilization rates across all EU PTAs and EU Member States. The initial analysis suggests that there are traders in some EU countries that make generally good use of preferential tariff rates. For example, in 2022, the rate of utilization of PTAs by importers based in Greece fell between 90% and 100%. In contrast, the rate of utilization by importers in other countries is not only generally lower, but also shows a much higher variability depending on the agreement. While some PTAs in those countries remain well utilized with a utilization rate often reaching around 90%, others are much less used, with rates ranging between 50% and 60%.
+To rationalize these significant cross-country differences, our study suggests two possible explanations:
+National Customs authorities of EU Member States show different levels of stringency in their control and enforcement of administrative requirements. Consequently, although the basic rules and legal requirements for receiving preferential treatment are identical across the EU, it is more difficult to benefit from preferences in some countries than in others.
+Traders in some EU countries might be less interested in, or capable of, applying for preferential tariff treatment than in others. If companies in some countries systematically request less preferential treatment (e.g., due to low awareness of their products’ eligibility for preferential treatment), utilization rates in those countries would naturally be lower.
+Private-sector experience
+As part of the study, we interviewed importers and analysed specific transactions. One of our findings is that national Customs authorities within the EU have a significant discretionary power to determine what specific documentary evidence should be submitted by importers in order to benefit from preferential duty rates.
+Firstly, Customs authorities would have to decide whether there are reasons to believe that the importer did not comply with the rules and whether further information is needed. Dealing with identical or similar cases, some administrations would consider the importer as compliant, while others, following a stricter approach or simply having more capacity to carry out extra checks, would require that the importer produce additional information.
+Secondly, as all situations are different, EU Member States’ Customs authorities have the discretion to decide which evidence is to be provided by importers. There is no centrally managed and fully harmonized list of documents that can be requested and accepted by all EU Customs administrations in that regard.
+These realities should also be taken into consideration when examining the rates of utilization of preferences.
+Way forward
+The study concludes by offering two main paths for further research.
+First, we show that the existing explanations for under-utilization at product level are insufficient to demystify the reasons for significant cross-country differences in preference utilization. Based on the figures obtained during the study, we suggest focusing more attention on the work of national Customs authorities and their interactions with traders in the quest for a better understanding of the phenomenon of under-utilization of preferential trade agreements.
+Second, on a more general level, our current research is intended as a call for a more comprehensive investigation into preference utilization, one that goes beyond product-specific features and incorporates the role of all relevant stakeholders. This effort will require increased cooperation between academia and both public- and private-sector stakeholders.
+More information
+sa.egb@cbs.dk
+lars.karlsson@maersk.com
+[1]
+WTO, Regional trade agreements database, 1 2024,
+https://rtais.wto.org/UI/PublicMaintainRTAHome.aspx
+.
+Share:
+Share:
+Print:
+contents
+Dossier: measuring performance
+Measuring to learn, innovate and continually improve
+Enhancing performance measurement systems using the WCO PMM: the experience of the Eswatini Revenue Service
+India’s trade facilitation journey: viewed through the lens of the National Time Release Study
+Namibia’s experience of conducting its first Time Release Study
+Relieving congestion at land borders: joint TRS sets South Africa and Eswatini on the right track
+Assessing China’s trade facilitation progress – observations from an independent institution
+How the Customs Integrity Perception Survey helped reinforce integrity in El Salvador and Mozambique
+Accountability and transparency features in the United States’ Customs Trade Partnership Against Terrorism (CTPAT) programme
+Explaining utilization of preferential tariffs: new perspectives
+Panorama
+Automating image analysis: China Customs implements new model for the development and deployment of algorithms
+French Customs rewards its officers’ innovative practices
+Detector dogs: Polish Customs aims to foster regional cooperation
+Managing risk in the context of electronic commerce: Spotlight on Burkina Faso Customs
+Implementing Nuclear Security Detection Architecture at borders: Cuba Customs shares its experience
+Digitization of ATA Carnets: from pilot to implementation
+A diversity and inclusion approach through traineeships
+Point of View
+Why connection formulas in the WCO Harmonized System should be amended
+Customs Information Systems: a brief historical overview and recommendations
+Leveraging AI for Proactive Customs Compliance: Giving Shipments a Voice
+EU ICS2 – the DHL Express journey
+Tags:
+#Performance
+<< Previous Article
+Back to Edition Contents
+Next Article >>
+Copyright World Customs Organization

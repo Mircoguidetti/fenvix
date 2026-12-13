@@ -1,0 +1,43 @@
+(A) Costo di listino della prova 1 (ore * tariffa, con tetto mensile se esiste)
+offerta                                             val       72h      120h      168h  fonte
+Hetzner AX41 (orario, tetto mese)                   EUR      6.80     11.34     15.88  P1019 RAM/NVMe esatti non verificati
+Hetzner Server Auction (solo mese)                  EUR     86.70     86.70     86.70  P1018 prezzo 'da', mese intero
+Scaleway Elastic Metal (da)                         EUR      5.54      9.24     12.94  P1026 modello piu' piccolo
+Vultr bare metal (da)                               USD     19.80     33.00     46.20  P1026 tetto 672 h
+Cherry Gold 5315Y 32GB                              USD     21.46     35.76     50.06  P1019 32 GB: troppo poca RAM
+phoenixNAP s1.c1.medium 128GB 2x1TB NVMe            USD     17.28     28.80     40.32  P1025 
+phoenixNAP s4.c3.medium EPYC 128GB 2x2TB NVMe       USD     41.04     68.40     95.76  P1025 
+phoenixNAP d2.m1.xlarge 2x5315Y 512GB 2x4TB NVMe    USD     79.20    132.00    184.80  P1025 
+phoenixNAP d3.m4.xxlarge 1TB                        USD    161.28    268.80    376.32  P1025 
+OVH Metal Small (da)                                AUD     56.16     93.60    131.04  P1027 listino australiano
+OVH Metal Medium (da)                               AUD     95.76    159.60    223.44  P1027 
+OVH Metal Large (da)                                AUD    162.72    271.20    379.68  P1027 
+AWS i4i.metal on-demand 1TB 3750GB NVMe             USD    790.70   1317.84   1844.98  P1020 
+AWS i4i.metal spot                                  USD    203.83    339.72    475.61  P1020 puo' essere interrotto
+
+(B) Memoria liberata -> densita' equivalente = 1/(1 - liberata)
+VMware VCF9 rapporto 1:1 (densita' dichiarata 2x)    liberata  50.0%  densita' 2.00x  M2038 perdita <10%
+DAOS auto-tuned (VM KVM, zram nel guest) min         liberata  24.7%  densita' 1.33x  P1014 rallentamento 0,59-2,04%
+DAOS auto-tuned max                                  liberata  25.1%  densita' 1.34x  P1014 
+DAOS prcl (pageout >=5 s)                            liberata  37.1%  densita' 1.59x  P1014 rallentamento medio 13,66%
+TMO flotta Meta min (container)                      liberata  20.0%  densita' 1.25x  P1005 nessuna perdita notevole
+TMO flotta Meta max (container)                      liberata  32.0%  densita' 1.47x  P1005 
+TMO solo memoria applicazione max                    liberata  19.0%  densita' 1.23x  P1005 
+Distanza VMware 2x - miglior misura gratuita pubblicata in VM (DAOS prcl): 0.41x
+Distanza VMware 2x - DAOS a perdita <=2%: 0.66x
+
+(C) Rapporto di prezzo DRAM/NVMe
+ScaleSwap FAST'26: DDR4 4,22 $/GB / NVMe 0,16 $/GB = 26.4x (P1012)
+Hetzner add-on: RAM 1.859 EUR/GB/mese, NVMe 1TB 0.0380, NVMe DC 3,84TB 0.0398 (P1021)
+Rapporto Hetzner RAM DDR5 RegECC/NVMe consumer = 48.9x ; /NVMe DC = 46.7x
+Hetzner DDR4 Reg ECC (64 GB a 64 EUR/mese) = 1.000 EUR/GB/mese; /NVMe DC = 25.1x (P1021)
+
+(D) Rapporti dal whitepaper VMware (M2038)
+CPU VDI 63,5% -> 74%: +10.5 punti, +16.5% relativo
+vMotion 23,5 s -> 82 s: 3.49x
+
+(E) Budget scritture
+NVMe 0.96 TB a 3 DWPD (consiglio VMware, M2038): 2.88 TB/giorno = 33 MB/s medi
+NVMe 1.92 TB a 3 DWPD (consiglio VMware, M2038): 5.76 TB/giorno = 67 MB/s medi
+NVMe 3.84 TB a 3 DWPD (consiglio VMware, M2038): 11.52 TB/giorno = 133 MB/s medi
+TMO regola le scritture SSD a 1 MB/s (P1005) = 86.4 GB/giorno

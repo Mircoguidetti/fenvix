@@ -1,0 +1,615 @@
+URL: https://www.arxiv.org/pdf/1811.10220
+Scaricata: 2026-12-13 22:37 UTC
+HTTP: 200 application/pdf 
+---
+                                           Evaluation of Intel Memory Drive Technology Performance for
+                                                                Scientific Applications
+                                                         Vladimir Mironov                                           Andrey Kudryavtsev                                  Yuri Alexeev
+                                                 Department of Chemistry,                                            Intel Corporation                         Argonne National Laboratory,
+                                             Lomonosov Moscow State University                                    Folsom, California, USA                     Computational Science Division
+                                                Moscow, Russian Federation                                    andrey.o.kudryavtsev@intel.com                      Argonne, Illinois, USA
+                                                vmironov@lcc.chem.msu.ru                                                                                            yuri@alcf.anl.gov
+
+                                                     Alexander Moskovsky                                                   Igor Kulikov                                Igor Chernykh
+arXiv:1811.10220v1 [cs.PF] 26 Nov 2018
+
+
+
+
+                                                        RSC Technologies                                        Institute of Computational                      Institute of Computational
+                                                    Moscow, Russian Federation                                Mathematics and Mathematical                    Mathematics and Mathematical
+                                                       moskov@rsc-tech.ru                                           Geophysics SB RAS                               Geophysics SB RAS
+                                                                                                              Novosibirsk, Russian Federation                 Novosibirsk, Russian Federation
+                                                                                                                   kulikov@ssd.sscc.ru                            chernykh@ssd.sscc.ru
+
+                                         ABSTRACT                                                                                     1   INTRODUCTION
+                                         In this paper, we present benchmark data for Intel Memory Drive                              In the recent years the capacity of system memory for high perfor-
+                                         Technology (IMDT), which is a new generation of Software-defined                             mance computing (HPC) systems has not been kept with the pace
+                                         Memory (SDM) based on Intel ScaleMP collaboration and using                                  of the increased central processing unit (CPU) power. The amount
+                                         3D XPoint TM based Intel Solid-State Drives (SSDs) called Optane.                            of system memory often limits the size of problems that can be
+                                         We studied IMDT performance for synthetic benchmarks, scientific                             solved. System memory is typically based on dynamic random ac-
+                                         kernels, and applications. We chose these benchmarks to represent                            cess memory (DRAM). DRAM prices have significantly grown up
+                                         different patterns for computation and accessing data on disks and                           in the recent year. In 2017, DRAM prices were growing up approxi-
+                                         memory. To put performance of IMDT in comparison, we used two                                mately 10-20% quarterly [10]. As a result, memory can contribute
+                                         memory configurations: hybrid IMDT DDR4/Optane and DDR4                                      up to 90% to the cost of the servers.
+                                         only systems. The performance was measured as a percentage                                      A modern memory system is a hierarchy of storage devices with
+                                         of used memory and analyzed in detail. We found that for some                                different capacities, costs, latencies, and bandwidths intended to
+                                         applications DDR4/Optane hybrid configuration outperforms DDR4                               reduce price of the system. It makes a perfect sense to introduce yet
+                                         setup by up to 20%.                                                                          another level in the memory hierarchy between DRAM and hard
+                                                                                                                                      disks to drive price of the system down. Solid-State Drives (SSDs)
+                                         CCS CONCEPTS                                                                                 are a good candidate because they are cheaper than DRAM up to 10
+                                         • Hardware → Non-volatile memory; • Computing method-                                        times. What is more important, over the last 10 years, SSDs based
+                                         ologies → Massively parallel and high-performance simulations; •                             on NAND technology emerged with higher read/write speed and
+                                         Applied computing; • Software and its engineering → Mem-                                     Input/Ouput Operations per Second (IOPS) metric than hard disks.
+                                         ory management;                                                                                 Recently, Intel announced [21] a new SSD product based on
+                                                                                                                                      novel 3D XPointTM technology under the name Intel® OptaneTM .
+                                                                                                                                      It was developed to overcome the drawbacks of NAND-technology:
+                                         KEYWORDS
+                                                                                                                                      block-based memory addressing and limited write endurance. To
+                                         Intel Memory Drive Technology, Solid State Drives, Intel Optane,                             be more specific, with 3D XPoint each memory cell can be ad-
+                                         ScaleMP                                                                                      dressed individually and write endurance of 3D XPoint memory is
+                                         ACM Reference Format:                                                                        significantly higher than NAND SSDs. As a result, 3D XPoint flash
+                                         Vladimir Mironov, Andrey Kudryavtsev, Yuri Alexeev, Alexander Moskovsky,                     memory can be used instead of DRAM, albeit as a slow memory,
+                                         Igor Kulikov, and Igor Chernykh. 2018. Evaluation of Intel Memory Drive                      which can be still an attractive solution given that Intel Optane is
+                                         Technology Performance for Scientific Applications. In MCHPC’18: Work-                       notably cheaper than random access memory (RAM) per gigabyte.
+                                         shop on Memory Centric High Performance Computing (MCHPC’18), No-                            A novel Intel Memory Drive Technology (IMDT) allows to use Intel
+                                         vember 11, 2018, Dallas, TX, USA. ACM, New York, NY, USA, 8 pages.                           Optane drives as a system memory. Another important advantage
+                                         https://doi.org/10.1145/3286475.3286479                                                      of 3D XPoint compared to DRAM is that it has a high density of
+                                                                                                                                      memory cells, which allows to build compact systems with massive
+                                         MCHPC’18, November 11, 2018, Dallas, TX, USA                                                 memory banks.
+                                         © 2018 Copyright held by the owner/author(s). Publication rights licensed to ACM.               In this work, we evaluated the capabilities of Intel Optane drives
+                                         This is the author’s version of the work. It is posted here for your personal use. Not for
+                                         redistribution. The definitive Version of Record was published in MCHPC’18: Workshop
+                                                                                                                                      together with IMDT for numerical simulations requiring large
+                                         on Memory Centric High Performance Computing (MCHPC’18), November 11, 2018,                  amount of memory. We started with the overview of IMDT tech-
+                                         Dallas, TX, USA, https://doi.org/10.1145/3286475.3286479.                                    nology in section 2. In section 3, we described the methodology. In
+MCHPC’18, November 11, 2018, Dallas, TX, USA                                                                                      V. Mironov et al.
+
+                                                                   Operating                                   RAM
+                                                                    system
+
+                                                                                                                     Cache
+
+                                                                                          IMDT
+                          Application            CPU
+                                                   MMU             Phys. addr.
+                                                                                                       Predict and
+                          PN   offset          Phys. addr.                              Per-OS page     prefetch
+                                                                                          directory
+                                              PN    offset
+                                                                                                               Optane SSD
+                                                   TLB
+                                                                                                                 Optane SSD
+                                                                   Per-process
+                                                                  page directory
+                                                                                                                     Back store
+
+
+
+
+Figure 1: This figure describes how Intel Memory Drive Technology works. Solid lines represent inquiry, dashed lines represent
+data transfer, and double lines represent commands issued.
+
+
+Sections 4 and 5 we described all benchmarks and corresponding              transparently used as an extension to the DRAM capacity of the
+performance results. In section 6 we discussed the performance              system.
+results, and in Section 7 we presented our conclusions and plans               IMDT is implemented as an operating system (OS)-transparent
+for the future work.                                                        virtual machine (Figure 1). In IMDT, Intel Optane SSDs are used as
+                                                                            part of the system memory to present the aggregated capacity of the
+2   OVERVIEW OF INTEL MEMORY DRIVE                                          DRAM and NVM installed in the system as one coherent, shared
+    TECHNOLOGY                                                              memory address space. No changes are required to the operating
+                                                                            system, applications, or any other system components. Additionally
+For effective use of Intel Optane in hybrid RAM-SSD memory sys-
+                                                                            IMDT implements advanced memory access prediction algorithms
+tems, Intel corporation and ScaleMP developed a technology called
+                                                                            to optimize memory access performance.
+IMDT [4, 7]. IMDT integrates the Intel Optane into the memory sub-
+                                                                               A popular approach to virtualize disk memory is to store part
+system and makes it appear like RAM to the operating system and
+                                                                            of virtual memory (VM) pages on special disk partition or file is
+applications. Moreover, IMDT increases memory capacity beyond
+                                                                            implemented in all popular operating systems nowadays. However,
+RAM limitations and performs in a completely transparent manner
+                                                                            the resulting performance is very sensitive not only to the storage
+without any changes in operating system and applications. The
+                                                                            speed but also to VM manager implementation. It is very important
+key feature of IMDT is that RAM is effectively used as cache. As a
+                                                                            to correctly predict which memory page on disk will be needed soon
+result, IMDT can achieve good performance compared to all-RAM
+                                                                            and to load it in RAM to avoid program spinning in a page fault state.
+systems for some applications at a fraction of the cost as we have
+                                                                            The built-in OS swap in Linux kernel is not very intelligent and
+shown in this paper.
+                                                                            usually affected by this problem. On the contrary, IMDT analyzes
+   ScaleMP initially has developed a technology to make virtual non-
+                                                                            memory access patterns and prefetches the data into the RAM
+uniform memory access (NUMA) system using high speed node
+                                                                            “cache” (Figure 1) before it is used, resulting in better performance.
+interconnect of modern high performance computational clusters.
+                                                                               IMDT leverage the low-latency media access provide by Intel
+NUMA systems are typically defined as any contemporary multi-
+                                                                            Optane SSDs. NAND SSD latency cannot be improved by simply
+socket system. It allows a processor to access memory at varying
+                                                                            aggregating multiple drives. Transitioning to Intel Optane SSDs is
+degrees of latency or “distance” (e.g. memory attached to another
+                                                                            another step forward to the reductions of the gap between DRAM
+processor), over a network or fabric. In some cases, this fabric is
+                                                                            and SSD performance by using lower latency media based on the
+purpose-built for such processor communication, like Intel® Quick-
+                                                                            3D XPoint technology. However, DRAM still has lower latency
+Path and UltraPath Interconnects (Intel® QPI and UPI respectively).
+                                                                            than Intel Optane, which can potentially affect the performance
+In other cases, standard fabrics such as Peripheral Component In-
+                                                                            of applications with DRAM+Optane configuration studied in this
+terconnect Express (PCIe) or Intel® Omni-Path Fabric are used for
+                                                                            paper.
+the same purpose along with software-defined memory (SDM) to
+provide memory coherency, operating as if additional memory was
+installed in the system.                                                     3     METHODOLOGY
+   Accessing memory at varying lower performance over networks
+has proven to be feasible and useful by using predictive memory              IMDT architecture is based on the hypervisor layer which manages
+access technologies that support advanced caching and replication,           paging exclusively. This makes a hybrid memory transparent from
+effectively trading latency for bandwidth. This is exactly what              one side, however, standard CPU counters become unavailable to
+IMDT is doing to enable non-volatile memory (NVM) to be used                 performance profiling tools. Thus, we took an approach to make a
+as system memory. Instead of doing it over fabric, however, it does          comparison with DRAM-based system side by side. The efficiency
+so with storage. With IMDT, most of the Intel Optane capacity is             metric was calculated as a ratio of software defined performance
+Evaluation of Intel Memory Drive Technology Performance for Scientific Applications         MCHPC’18, November 11, 2018, Dallas, TX, USA
+
+
+counters, if available, or simply the ratio of the time-to-solution on    of the benchmark by changing the degree of computed polynomials.
+DRAM-based system and IMDT-based system.                                  From this point of view STREAM benchmark is a particular case
+                                                                          of the polynomial benchmark when the polynomial degree is zero
+3.1    Hardware and software configuration                                (STREAM copy) or one (STREAM scale). We used Horner’s method
+In this study, we used dual-socket Intel Broadwell (Xeon E5 2699          of polynomial evaluation which is efficiently translated to the fused
+v4, 22 cores, 2.2 GHz) node with latest version of BIOS. We have          multiply-add (FMA) operations.
+used two memory configurations for this node. In the first configu-          We have calculated performance for polynomials of degrees
+ration, it was equipped with 256 GB DDR4 registered ECC memory            16, 64, 128, 256, 512, 768, 1024, 2048, and 8192 using various data
+(16×16 GB Kingston 2133 MHz DDR4) and four Intel® OptaneTM                sizes (from 50 to 900 GB). We studied two data access patterns. In
+SSDs P4800X (320 GB memory mode). We used Intel Memory Drive              the first one we just read the value from the array of arguments,
+Technology 8.2 to expand system memory with Intel SSDs up to              calculate the polynomial value and add it to a thread-local variable.
+approximately 1,500 GB. In the second configuration, the node was         There is only one (read) data stream to the IMDT disk storage
+exclusively equipped by 1,536 GB of DDR4 registered ECC memory            in this case. In another case the result of polynomial calculation
+(24×64 GB Micron 2666 MHz DDR4). In both configurations we used           updates corresponding value in the array of arguments. There are
+a stripe of four 400 GB Intel DC P3700 SSD drives as a local storage.     two data streams here (read and write). Arithmetic intensity of this
+Intel Parallel Studio XE 2017 (update 4) was used to compile the          benchmark was calculated as follows:
+code for all benchmarks. Hardware counters on non-IMDT setup                                           polynomial deдree
+                                                                                              AI = 2 ·                     ,                 (1)
+were collected using Intel® Performance Counter Monitor [5].                                             sizeo f (double)
+                                                                          where factor two corresponds to the one addition and one multipli-
+3.2    Data size representation                                           cation for each polynomial degree in Horner’s method of polyno-
+IMDT assumes that all data is loaded in the RAM before it is actu-        mial evaluation.
+ally used. It is important to note that if the whole dataset fits in      4.1.3 GEMM. (GEneral Matrix Multiplication) is one of the core
+the RAM, it is very unlikely that it will be moved to the Optane          routines in Basic Linear Algebra Subprograms (BLAS) library. It is
+disks. In this case, the difference between IMDT and RAM should           a level 3 BLAS operation defining matrix-matrix operation. GEMM
+be negligible. The difference will be more visible only when the          is often used for performance evaluations and it is our first bench-
+data size is significantly larger than the available RAM. Since the       mark to evaluate IMDT performance. GEMM is a compute-bound
+performance results are connected to the actual RAM size, we find         operation with O(N 3 ) arithmetic operations and O(N 2 ) memory
+more convenient to represent benchmark sizes in parts of RAM in           operations, where N is a leading dimension of matrices. Arithmetic
+IMDT configuration (256 GB) and not in GB or problem dimensions.          intensity grows as O(N ) depending on matrix size and is flexible.
+Such representation of data sets is more general and the results can      The source code of the benchmark used in our tests is available
+be extrapolated to different hardware configurations.                     here [6].
+
+4     DESCRIPTION OF BENCHMARKS                                           4.2    Scientific kernels
+In this section, we described various types of benchmarks to evalu-       4.2.1 LU decomposition. (where “LU” stands for “lower upper” of a
+ate performance of IMDT. We broadly divided benchmarks in three           matrix, and also called LU factorization) is a commonly used kernel
+classes – synthetic benchmarks, scientific kernels, and scientific        in a number of important linear algebraic problems like solving
+applications. The goal is to test performance for a diverse set of sci-   system of linear equations, finding eigenvalues, etc. In current study,
+entific applications, which have different memory access patterns         we used Intel Math Kernel Library (MKL) [3] implementations of
+with various memory bandwidth and latency requirements.                   LU decomposition, more specifically dgetrf and mkl_dgetrfnpi.
+                                                                          We also studied the performance of an LU decomposition algorithm
+4.1    Synthetic benchmarks                                               using tile algorithm, which dramatically improved performance
+4.1.1 STREAM. [17] is a simple benchmark commonly used to                 of IMDT. The source code of the latter was taken from the hetero-
+measure sustainable bandwidth of the system memory and cor-               streams code base [2].
+responding computation rate for a few simple vector kernels. In
+                                                                          4.2.2 Fast Fourier Transform (FFT). is an algorithm that samples a
+this work, we have used multi-threaded implementation of this
+                                                                          signal over a period of time or space and divides it into its frequency
+benchmark. We studied memory bandwidth for a test requiring
+                                                                          components. FFT is an important kernel in many scientific codes. In
+≈ 500 GB memory allocation on 22, 44, and 88 threads.
+                                                                          this work, we have studied the performance of the FFT implemented
+4.1.2 Polynomial benchmark. was used to compute polynomials               in MKL library [3]. We have used three-dimensional decomposition
+of various degree of complexity. Polynomials are commonly used            of the N × N × N grid data. The benchmark sizes were N = (500 ÷
+in mathematical libraries for fast and precise evaluation of various      5800) resulting in 0.001-1.5 TB memory footprint.
+special functions. Thus, they are virtually present in all scientific
+programs. In our tests, we calculated polynomials of predefined           4.3    Scientific applications
+degree over a large array of double precision data stored in memory.      4.3.1 LAMMPS. (Large-scale Atomic/Molecular Massively Parallel
+   Memory access pattern is similar to the STREAM benchmark.              Simulator) is a popular molecular simulation package developed in
+The only difference that we can finely tune the arithmetic intensity      Sandia National Laboratory [18]. Its main focus is a force-field based
+MCHPC’18, November 11, 2018, Dallas, TX, USA                                                                                       V. Mironov et al.
+
+                                                                                      2048
+molecular dynamics. We have used scaled Rhodopsin benchmark                           1024                    A-1                     A-2      180%
+
+
+distributed with the source code. Benchmark set was generated                          512
+                                                                                                                                               160%
+
+
+
+from the original chemical system (32,000 atoms) by its periodical                     256                                                     140%
+
+
+
+replication in X , Y (8 times) and Z (8-160 times) dimensions. The
+
+
+
+
+                                                                         FLOPs/byte
+
+
+
+
+                                                                                                                                                      Efficiency
+                                                                                       128                                                     120%
+
+
+
+largest chemical system comprises 328,000,000 atoms (≈ 1.1 TB                           64                                                     100%
+
+
+
+memory footprint). Performance metrics – number of molecular                            32
+                                                                                                                                               80%
+
+                                                                                        16
+dynamics steps per second.                                                                                                                     60%
+
+                                                                                         8
+                                                                                                                                               40%
+                                                                                         4
+4.3.2 GAMESS. (General Atomic and Molecular Electronic Struc-                         2048                                                     140%
+
+
+ture System) is one of the most popular quantum chemistry pack-                       1024                    B-1                     B-2
+                                                                                                                                               120%
+
+ages. It is a general purpose program, where a large number of                         512
+
+                                                                                                                                               100%
+                                                                                       256
+quantum chemistry methods are implemented. We used the latest
+
+
+
+
+                                                                         FLOPs/byte
+
+
+
+
+                                                                                                                                                      Efficiency
+                                                                                       128
+version of code distributed from GAMESS website [8]. In this work,                                                                             80%
+
+                                                                                        64
+we have studied the performance of the Hartree-Fock method. We                          32
+                                                                                                                                               60%
+
+
+
+have used stacks of benzene molecules as a model chemical system.                       16                                                     40%
+
+
+By changing the number of benzene molecules in stack we can vary                         8                                                     20%
+
+
+memory footprint of the application. 6-31G(d) basis set was used in                      4
+                                                                                             100%    200%   300%    100%    200%   300%
+the simulations.                                                                                    % RAM                  % RAM
+
+
+
+4.3.3 AstroPhi. is a hyperbolic PDE engine which is used for nu-         Figure 2: Polynomial benchmark results. (A) – one data
+merical simulation of astrophysical problems [1]. AstroPhi realizing     stream for 44 (A-1) and 88 (A-2) threads. (B) – two data
+a multi-component hydrodynamic model for astrophysical objects           streams for 44 (B-1) and 88 (B-2) threads. The efficiency is
+interaction. The numerical method of solving hydrodynamic equa-          denoted by color with a legend on corresponding row. See
+tions is based on a combination of an operator splitting approach,       text for more details.
+Godunov’s method with modification of Roe’s averaging, and a
+piecewise-parabolic method on a local stencil [19, 20]. The rede-
+fined system of equations is used to guarantee the non-decrease of       node we got 10 GB/s memory bandwidth for the benchmarks re-
+entropy [15] and for speed corrections [11]. The detailed descrip-       questing maximum available memory. In other words, we are com-
+tion of a numerical method can be found in [16]. In this work, we        paring best case scenario for DRAM bandwidth with the worst
+used the numerical simulation of gas expansion into vacuum for           case scenario on IMDT. Thus, we can expect the worst possible
+benchmarking. We have used 3D arrays with up to 20003 size (≈ 1.5        efficiency of 10/80 = 12.5% IMDT vs DRAM. It should be noted that
+TB memory footprint) for this benchmark.                                 running benchmarks which fit in DRAM cache of IMDT results in
+                                                                         the bandwidth equal to (80-100 GB/s), which is comparable to the
+4.3.4 PARDISO. is a package for sparse linear algebra calculations.      DRAM bandwidth. This is what we expected and it is the proof that
+It is a part of Intel MKL library [3]. In our work, we studied the       IMDT utilizes optimally DRAM cache. The measured bandwidth
+performance of the Cholesky decomposition of sparse (O(N ) non-          actually depends only on the number of threads and it was higher
+zero elements) N × N matrices, where N = (5, 10, 20, 25, 30, 35, 40) ·   for the less concurrent jobs. It applies only to IMDT benchmarks
+106 . Memory footprint of benchmarks varied from 36 to 790 GB.           requesting memory smaller than the size of DRAM cache. Mem-
+                                                                         ory bandwidth of DRAM-configured node does not depend on the
+4.3.5 Intel-QS. (former qHiPSTER) is a distributed high-performance      workload size nor on the number of threads.
+implementation of a quantum simulator on a classical computer,
+that can simulate general single-qubit gates and two-qubit con-          5.1.2 Polynomial benchmark. Results of the polynomial bench-
+trolled gates [22]. The code is fully parallelized with MPI and          marks are presented in Figure 2. As one can see in Figure 2, patterns
+OpenMP. The code is architectured in the way that memory con-            of efficiency are very similar. If the data fits in the RAM cache of
+sumption exponentially grows as more qubits are being simulated.         IMDT then IMDT typically shows better performance than DRAM-
+We benchmarked a provided quantum FFT test for 30-35 qubit sim-          configured node, especially for short polynomials. High concur-
+ulations. 35 qubits simulation required more than 1.5TB of memory.       rency (88 threads, Figure 2 (A-2 and B-2)) is also beneficial to IMDT
+The code used in our benchmarks was taken from Intel-QS reposi-          in these benchmarks. However, a better efficiency can be obtained
+tory on Github [9].                                                      for benchmarks with higher order of polynomials. In terms of arith-
+                                                                         metic intensity (eq. (1)), it is required to have at least 256 floating-
+                                                                         point operations (FLOPs) per byte to get IMDT efficiency close to
+5 RESULTS                                                                100%. It will be discussed later in detail (see Section 5.4).
+5.1 Synthetic benchmarks                                                 5.1.3 GEMM benchmark. According to our benchmarks shown in
+5.1.1 STREAM. benchmark was used as a reference to a worst case          Figure 3, GEMM shows very good efficiency for every problem size.
+scenario, where application has low CPU utilization and high mem-        All observed efficiencies vary from 90% for large benchmarks to
+ory bandwidth requirements. We obtained 80 GB/s memory band-             125% for small benchmarks. Such efficiency is expected because
+width for the DRAM-configured node, while for IMDT-configured            GEMM is purely compute bound. To be more specific, the arithmetic
+Evaluation of Intel Memory Drive Technology Performance for Scientific Applications       MCHPC’18, November 11, 2018, Dallas, TX, USA
+
+
+                                                                         matrices. However, the efficiency decreases down to ≈ 30% for
+                                                                         very large matrices with leading dimension equal or greater than
+                                                                         ≈ 2·105 . This result was unexpected; in fact, our LU implementation
+                                                                         calls BLAS level 3 functions such as GEMM, which has excellent
+                                                                         efficiency on IMDT as we demonstrated in previous section. We
+                                                                         can provide two explanations for unfavorable memory access pat-
+                                                                         terns in LU decomposition. First one is the partial pivoting which
+                                                                         interchanges rows and columns in the original matrix. Second, ma-
+                                                                         trix is stored as a contiguous array in memory that is known for
+                                                                         its inefficient memory access to the elements of the neighboring
+Figure 3: IMDT efficiency plot for GEMM benchmark.                       columns (rows in case of Fortran). Both problems are absent in a
+Higher efficiency is better. 100% efficiency corresponds to              special tile-based LU decomposition benchmark implemented in
+DRAM performance.                                                        hetero-streams code base. We also ran benchmarks for this opti-
+                                                                         mized LU decomposition benchmark. Tiling of the matrix not only
+                                                                         improved the performance by about 20% for both “DRAM” and
+                                                                         “IMDT” memory configurations, but also improved the efficiency
+                                                                         of IMDT to ≈90% (see Figure 4). Removing of pivoting only with-
+                                                                         out introducing matrix tiling does not significantly improve the
+                                                                         efficiency of LU decomposition.
+                                                                         5.2.2 Fast Fourier Transform. The results of MKL-FFT benchmark
+                                                                         are similar to those obtained for MKL-LU as shown in Figure 4. For
+                                                                         small problem sizes the efficiency of IMDT exceeds 100%, but for
+                                                                         large benchmarks the efficiency drops down to ≈ 40%. Performance
+                                                                         drop occurs at 100% of RAM utilization. FFT problems typically have
+                                                                         relatively small arithmetic intensity (small ratio of FLOPs/byte).
+                                                                         Thus, obtaining relatively low IMDT efficiency was expected. We
+                                                                         still believe that the FFT benchmark can be optimized for memory
+                                                                         locality to improve IMDT efficiency even higher (see [12–14] for
+                                                                         the examples of memory-optimized FFT implementations).
+
+                                                                         5.3    Scientific applications
+Figure 4: IMDT efficiency plots for LU and FFT benchmarks.               The benchmarking results for different scientific applications are
+Two implementations (MKL and tiled) of LU decomposition                  shown in Figure 5 and Figure 6. The applications are PARDISO,
+were benchmarked. Higher efficiency is better. 100% effi-                AstroPhi, LAMMPS, Intel-QS, and GAMESS. All applications ex-
+ciency corresponds to DRAM performance.                                  cept PARDISO show similar efficiency trends. When a benchmark
+                                                                         requests memory smaller than the amount of available DRAM, the
+                                                                         application performance on the IMDT-configured node is typically
+intensity even for a relatively small GEMM benchmark is much             higher than for DRAM-configured node. At a certain threshold,
+higher than the required value of 250 FLOP/byte per data stream,         which is typically a multiple of DRAM size, the IMDT efficiency
+which was estimated in polynomial benchmarks. In our tests, we           declines based on the CPU Flop/S and memory bandwidth require-
+have used custom (“segmented”) GEMM benchmark with improved              ments.
+data locality: all matrices are stored in a tiled format (arrays of
+“segments”) and matrix multiplication goes tile-by-tile. Thus the        5.3.1 MKL-PARDISO. PARDISO is very different from other stud-
+arithmetic intensity of all benchmarks is constant and equal to the      ied benchmarks. The observed IMDT efficiency is 120-140% of
+arithmetic intensity of a simple tile-by-tile matrix multiplication.     “DRAM”-configured node for all studied problem sizes. It was not
+It is approximately equal to 2 FLOPs multiplied by tile dimension        very surprising because Cholesky decomposition is known to be
+and divided by the size of data type in bytes (4 for float and 8 for     compute intensive. MKL-PARDISO is optimized for the disk-based
+double). In our benchmark with a single-precision GEMM with typ-         out-of-core calculations resulting in excellent memory locality to
+ical tile dimension size of ≈43000, the arithmetic intensity is ≈21500   access data structures. As a result, this benchmark always benefits
+FLOPs/byte, which is far beyond the required 250 FLOPs/byte.             from faster access to the non-local NUMA memory on IMDT which
+                                                                         results in the improved performance on “IMDT”-configured node.
+5.2    Scientific kernels                                                5.3.2 AstroPhi. In Figure 5 we presented the efficiency plot of
+5.2.1 LU decomposition. The efficiency of LU decomposition im-           Lagrangian step of the gas dynamic simulation, which is the most
+plemented in MKL library strongly depends on the problem size.           time consuming step (> 90% compute time). This step describes
+The efficiency is excellent when a matrix fits into the memory (Fig-     the convective transport of the gas quantities with the scheme
+ure 4). We observe about 150% − 180% speedup on IMDT for small           velocity for the gas expansion into vacuum problem. The number
+MCHPC’18, November 11, 2018, Dallas, TX, USA                                                                                   V. Mironov et al.
+
+
+                                                                           the long-range electrostatics interactions in particle-particle mesh
+                                                                           algorithm. The results of benchmarks are presented in Figure 5.
+                                                                           It is obvious that LAMMPS efficiency follows the same pattern as
+                                                                           AstroPhi and FFT: it is more than 100% when tests fit in the DRAM
+                                                                           cache of the IMDT and it is dropping down when tests do not fit.
+                                                                           For tests with high memory usage the efficiency is ≈50%.
+
+                                                                           5.3.4 Intel-QS. We benchmarked Intel-QS using provided quan-
+                                                                           tum FFT example for 30-35 qubits. Actually, each additional qubit
+                                                                           doubles the amount of memory required for the job. For that reason
+                                                                           we had to stop at 35 qubit test which occupy about 1 TB of memory.
+                                                                           The observed IMDT efficiency was greater than 100% for 30-34
+                                                                           qubits and drops down to ≈70% at 35 qubit simulation. A signifi-
+                                                                           cant portion of the simulation take FFT steps. Thus, degradation
+                                                                           of the performance at high memory utilization was not surprising.
+                                                                           However, the overall efficiency is almost two times better than for
+Figure 5: IMDT efficiency plots for various scientific appli-              FFT benchmark.
+cations. Higher efficiency is better. 100% efficiency corre-
+sponds to DRAM performance.                                                5.3.5 GAMESS. We studied the performance of the two Hartree-
+                                                                           Fock method (HF) algorithms. HF is solved iteratively and for each
+                                                                           iteration a large number of electron-repulsion integrals (ERIs) need
+                                                                           to be re-computed (direct HF) or read from disk or memory (conven-
+                                                                           tional HF). In the special case of conventional HF called incore HF,
+                                                                           ERIs are computed once before HF iterations and stored in DRAM.
+                                                                           In the subsequent HF iterations, the computed ERIs are read from
+                                                                           memory. We benchmarked both direct and incore HF methods. The
+                                                                           former algorithm has small memory footprint, but re-computation
+                                                                           of all ERIs each iteration (typical number of iterations is 20) results
+                                                                           in much longer time to solution compared to incore HF method if
+                                                                           ERIs fit in memory.
+                                                                               The performance of the direct HF method on “DRAM” and
+                                                                           “IMDT”-configured nodes is very similar (see Figure 6 (A), green
+                                                                           line). However, the performance of the incore method differs be-
+                                                                           tween “DRAM” and “IMDT” (see Figure 6 (A), red and yellow lines).
+                                                                           The efficiency shown in Figure 6 (B) for incore IMDT vs incore
+                                                                           DRAM (purple line) behaves similar to other benchmarks – when
+                                                                           benchmarks fits in the DRAM cache of the IMDT then the efficiency
+                                                                           is close to 100%, otherwise it decreases to ≈50%. But for incore IMDT
+                                                                           vs direct DRAM (blue line) the efficiency is much better. The effi-
+                                                                           ciency varies between approximately 200% and 350%. Thus, IMDT
+Figure 6: GAMESS Hartree-Fock simulation (10 iterations)                   can be used to speed up Hartree-Fock calculations when the amount
+for stacks of benzene molecules with 6-31G(d) basis set. (A)               of DRAM is not available to fit all ERIs in memory.
+Time to solution in seconds, lower is better. (B) IMDT ef-
+ficiency, higher efficiency is better, 100% efficiency corre-              5.4    Analysis of IMDT performance
+sponds to DRAM performance. The performance of the di-                     Modern processors can overlap data transfer and computation very
+rect Hartree-Fock on “IMDT” and “DRAM”-configured node                     efficiently. A good representative example is the Polynomial bench-
+(see text for details) is the same ((A), green line).                      mark (see Section 4.1.2). When the polynomial degree is low the
+                                                                           time required to move data from system memory to CPU is much
+                                                                           higher than the time of polynomial computation (Section 5.1.2, Fig-
+of FLOPs/byte is not very high and the efficiency plot follows the
+                                                                           ure 2). In this case, the performance is bound by memory bandwidth.
+trend we described above. We observe a slow decrease in efficiency
+                                                                           By increasing the amount of computation, the overlap between data
+down to ≈50% when the data does not fit into DRAM cache of IMDT.
+                                                                           transfer and computation becomes more efficient and the bench-
+Otherwise the efficiency is close to 100%.
+                                                                           mark gradually transforms from a memory-bound to a compute-
+5.3.3 LAMMPS. We studied the performance of the molecular                  bound problem. Increasing of arithmetic intensity is achieved by
+dynamics of the Rhodopsin benchmark provided with LAMMPS                   increasing the degree of polynomials (see eq. (1)).
+distribution. It is an all-atom simulation of the solvated lipid bilayer      On Figure 7 the dependence of average DRAM bandwidths on
+surrounding Rhodopsin protein. The calculations are dominated by           the arithmetic intensity is shown for polynomial benchmarks with
+Evaluation of Intel Memory Drive Technology Performance for Scientific Applications                                       MCHPC’18, November 11, 2018, Dallas, TX, USA
+
+                               90
+                                                                         1 data stream, 44 threads      5.5    Summary
+                               80
+   Avg. DRAM bandwidth, GB/s
+
+
+
+
+                                                                         1 data stream, 88 threads      To sum up our benchmarking results, our tests show that there is
+                               70
+                                                                         2 data streams, 44 threads     virtually no difference between using DRAM and IMDT if a bench-
+                               60
+                                                                         2 data streams, 88 threads     mark requires memory less than the amount of available RAM.
+                               50
+                                                                                                        IMDT correctly handles these cases, if the test fits in RAM and
+                               40
+                                                                                                        there is no need to use Optane memory. In fact, IMDT frequently
+                               30
+                                                                                                        outperforms RAM because IMDT has advanced memory manage-
+                               20
+                                                                                                        ment system. The situation is very different for large tests. For some
+                               10
+                                                                                                        tests like dense linear algebra, PARDISO and Intel-QS efficiency
+                                0
+                                                                                                        remains high, while for other applications like LAMMPS, AstroPhi,
+                                    4   8   16     32      64     128     256      512   1024    2048
+                                                 Arithmetic intensity, FLOP/byte
+                                                                                                        and GAMESS the efficiency slowly declines to about 50%. Even in
+                                                                                                        the latter case IMDT can be attractive for scientific users since it
+Figure 7: Average DRAM bandwidth in the polynomial                                                      enables larger problem sizes to be addressed.
+benchmark depending on the arithmetic intensity (poly-
+nomial degree), number of data streams (1 data stream –
+read-only access pattern, 2 data streams – read/write ac-                                               6     DISCUSSION
+cess pattern, see text for details), and the number of work-                                            One of the most important benefits of IMDT is that it significantly
+ing threads. The results were obtained by Intel Processor                                               reduces data traffic trough Intel QuickPath Interconnect (QPI) bus
+Counter Monitor (sum of System READ and WRITE coun-                                                     on NUMA systems. For example, GEMM unoptimized benchmark
+ters).                                                                                                  on “DRAM”-configured node performs about 20-50% slower for
+                                                                                                        large datasets compared to a small ones. The main reason is over-
+                                                                                                        loaded QPI bus. When a benchmark saturates QPI bandwidth then
+                                                                                                        it causes CPU stalls waiting for data. QPI bandwidth in our sys-
+                                                                                                        tem is 9.6 GT/s (1 GT/s= 109 transfers per second) or ≈10 GB/s
+different number of data streams. The improvement of overlap                                            unidirectional (≈20 GB/s bidirectional) and it can easily become a
+between data transfer and computation is observed at about 16-                                          bottleneck. It is an inherent issue of multisocket NUMA-systems
+32 FLOP/byte. The computation of low-order polynomials (less                                            which adversely affects performance of not only GEMM, but any
+than 16 FLOP/byte) is not limited by the compute power, resulting                                       other applications.
+in high memory bandwidth. The bandwidth value depends on I/O                                                There are a few ways to resolve this issue. For example, in opti-
+pattern (i.e. the number of data streams) and it is limited by the                                      mized GEMM implementation [6] matrices are split to tiles, which
+DRAM memory bandwidth, which is about 80 GB/s.                                                          are placed in memory intelligently taking into the account the “first-
+   The bandwidth dependence on the number of data streams of                                            touch” memory allocation policy in Linux OS. As a result, QPI bus
+low-order polynomials results from NUMA memory access. If the                                           load drops to 5-10% and performance significantly improves achiev-
+benchmark was optimized for NUMA, the highest bandwidth for                                             ing almost theoretical peak. It was observed in our experiments
+one and two data streams would be the same. However, in IMDT                                            with GEMM by using Intel Performance Counter Monitor (PCM)
+architecture, while application thread accesses the remote NUMA                                         software [5].
+node for writes, IMDT places the data to the DRAM attached to the                                           There is no such issue with IMDT and performance is consis-
+local NUMA node. This can significantly reduce the pressure on                                          tently close to theoretical peak even for the unoptimized GEMM
+the cross-socket link and as a result the performance can become                                        implementation. IMDT provides optimal access to the data on the
+better than DRAM based system performance. It is exactly what                                           remote NUMA node improving the efficiency of almost all applica-
+we observed in our tests when all the data fits in the DRAM cache                                       tions. This is why we almost never seen in practice a very low IMDT
+(see Figure 2).                                                                                         efficiency even for strongly memory-bandwidth bound benchmarks
+   When the arithmetic intensity grows beyond 16 FLOP/byte, the                                         like FFT and AstroPhi. Theoretical efficiency minimum of 12.5%
+memory bandwidth starts decreasing. At 64 FLOP/byte and beyond                                          was observed only for the specially designed synthetic benchmarks
+the benchmark becomes compute bound. It means that the memory                                           like STREAM and polynomial benchmark.
+bandwidth does not depend on the number of data streams but on                                              However, IMDT is not a solution to all memory-related issues.
+the availability of computational resources (i.e. number of threads).                                   For example, it cannot help in situations when an application has
+However, the memory bandwidth decreases slowly with the arith-                                          random memory access patterns across a large number of mem-
+metic intensity (Figure 7). Taking into account that the memory                                         ory pages with a low degree of application parallelism. While the
+bandwidth of our IMDT system is capped by 10 GB/s, we expect                                            performance penalty is not very high for DRAM memory, frequent
+that only those benchmarks that are below this threshold will have                                      access of the IMDT backstore on SSD can be limited by the band-
+good efficiency. It is expected that it will apply to all benchmarks                                    width of Intel Optane SSD, and IMDT can only compensate for that
+with different problem sizes. In terms of the arithmetic intensity, it                                  if the workload has a high degree of parallel memory accesses (us-
+corresponds to ≈ 128 − 256 FLOP/byte. This correlation is shown                                         ing many threads or many processes concurrently). In such cases,
+on Figure 2. The same analysis can be applied to any benchmark to                                       it may be beneficial to redesign data layout for better locality of
+estimate the potential efficiency of the IMDT approach.                                                 data structures. In this work, we observed it when we ran MKL
+MCHPC’18, November 11, 2018, Dallas, TX, USA                                                                                             V. Mironov et al.
+
+
+implementation of LU decomposition. Switching to the tiled imple-        ICMMG SB RAS for providing access to hardware, and Gennady
+mentation of the LU algorithm results in the significantly improved      Fedorov for help with Intel® PARDISO benchmark. This work was
+efficiency of IMDT because of better data locality. The similar ap-      partially supported by the Russian Fund of Basic Researches grant
+proach can be applied to other applications. However, it is beyond       18-07-00757, 18-01-00166 and by the Grant of the Russian Science
+the scope of this paper and it is a subject for our future studies.      Foundation (project 18-11-00044).
+
+7   CONCLUSIONS AND FUTURE WORK                                          REFERENCES
+                                                                          [1] 2018. AstroPhi. The hyperbolic PDE engine . https://github.com/IgorKulikov/
+IMDT is a revolutionary technology that flattens the last levels              AstroPhi
+of memory hierarchy: DRAM and disks. One of the major IMDT                [2] 2018. Hetero Streams Library. https://github.com/01org/hetero-streams
+                                                                          [3] 2018. Intel Math Kernel Library. https://software.intel.com/mkl
+advantages is the high density of memory. It will be feasible in the      [4] 2018. Intel Memory Drive Technology. https://www.intel.com/content/www/
+near future to build systems with many terabytes of Optane memory.            us/en/software/intel-memory-drive-technology.html
+In fact, the bottleneck will not be the amount of Optane memory,          [5] 2018. Intel Performance Counter Monitor – A better way to measure CPU
+                                                                              utilization. www.intel.com/software/pcm
+but the amount of available DRAM cache for IMDT. It is currently          [6] 2018. Segmented SGEMM benchmark for large memory systems. https://github.
+possible to build an IMDT system with 24 TB of addressable memory             com/ScaleMP/SEG_SGEMM
+(with 3 TB DRAM cache), which is not possible to build with DRAM.         [7] 2018.     Software Defined Memory at a Fraction of the DRAM Cost –
+                                                                              white paper. https://www.intel.com/content/www/us/en/solid-state-drives/
+Even if it was possible to build a such system, IMDT offers a more            intel-ssd-software-defined-memory-with-vm.html
+cost effective solution.                                                  [8] 2018. The General Atomic and Molecular Electronic Structure System (GAMESS).
+                                                                              http://www.msg.ameslab.gov/gamess/index.html
+    There are HPC applications with large memory requirements.            [9] 2018. The Intel Quantum Simulator. https://github.com/intel/Intel-QS
+It is a common practice for such applications to store data in par-      [10] 2018. TrendForce. http://www.trendforce.com
+allel network storage or use distributed memory. In this case, the       [11] Vitaly A. Vshivkov, Galina G. Lazareva, Alexei V. Snytnikov, I Kulikov, and
+                                                                              Alexander V. Tutukov. 2011. Computational methods for ill-posed problems of
+application performance can be limited by network bandwidth.                  gravitational gasodynamics. 19 (05 2011).
+There is now another alternative which is to use DRAM+Optane             [12] Berkin Akin, Franz Franchetti, and James C. Hoe. 2016. FFTs with Near-
+configuration with IMDT. In theory, the bandwidth of the multiple             Optimal Memory Access Through Block Data Layouts: Algorithm, Architec-
+                                                                              ture and Design Automation. J. Signal Process. Syst. 85, 1 (Oct. 2016), 67–82.
+striped Optane drives exceeds network bandwidth. IMDT especially              https://doi.org/10.1007/s11265-015-1018-0
+benefits the applications that poorly scale on the multi-node envi-      [13] D. H. Bailey. 1989. FFTs in External of Hierarchical Memory. In Proceedings of
+                                                                              the 1989 ACM/IEEE Conference on Supercomputing (Supercomputing ’89). ACM,
+ronment due to high communication overhead. A good example of                 New York, NY, USA, 234–242. https://doi.org/10.1145/76263.76288
+such application is a quantum simulator. Indeed, Intel-QS simulator      [14] Thomas H Cormen and David M Nicol. 1998. Performing out-of-core FFTs on
+efficiency shown in Figure 5 is excellent compared to other applica-          parallel disk systems. Parallel Comput. 24, 1 (1998), 5–20.
+                                                                         [15] S. K. Godunov and I. M. Kulikov. 2014. Computation of discontinuous solutions
+tions. Another good application that fits profile is the visualization        of fluid dynamics equations with entropy nondecrease guarantee. Computational
+of massive amount of data. We plan to explore the potential of                Mathematics and Mathematical Physics 54, 6 (01 Jun 2014), 1012–1024. https:
+IMDT for such applications in our future work.                                //doi.org/10.1134/S0965542514060086
+                                                                         [16] I.M. Kulikov, I.G. Chernykh, A.V. Snytnikov, B.M. Glinskiy, and A.V. Tutukov.
+    IMDT prefetching subsystem analyzes memory access patterns                2015. AstroPhi: A code for complex simulation of the dynamics of astrophysical
+in the real time and makes appropriate adjustments according to               objects using hybrid supercomputers. Computer Physics Communications 186,
+                                                                              Supplement C (2015), 71 – 80. https://doi.org/10.1016/j.cpc.2014.09.004
+workload characteristics. This feature is crucial for IMDT perfor-       [17] John D. McCalpin. 1995. Memory Bandwidth and Machine Balance in Current
+mance and differentiates it from other solutions such as OS swap.             High Performance Computers. IEEE Computer Society Technical Committee on
+We plan to analyze it in detail in our future work.                           Computer Architecture (TCCA) Newsletter (Dec. 1995), 19–25.
+                                                                         [18] Steve Plimpton. 1995. Fast Parallel Algorithms for Short-Range Molecular Dynam-
+    This work is important because we systematically studied per-             ics. J. Comput. Phys. 117, 1 (1995), 1–19. https://doi.org/10.1006/jcph.1995.1039
+formance of IMDT technology for a diverse set of scientific appli-       [19] M. V. Popov and S. D. Ustyugov. 2007. Piecewise parabolic method on local
+cations. We have demonstrated that applications and benchmarks                stencil for gasdynamic simulations. Computational Mathematics and Math-
+                                                                              ematical Physics 47, 12 (01 Dec 2007), 1970–1989. https://doi.org/10.1134/
+exhibit reasonable performance level, when the system main mem-               S0965542507120081
+ory is extended with the help of IMDT by Optane SSD. In some             [20] M. V. Popov and S. D. Ustyugov. 2008. Piecewise parabolic method on a lo-
+                                                                              cal stencil for ideal magnetohydrodynamics. Computational Mathematics and
+cases, we have seen DRAM+Optane configuration to outperform                   Mathematical Physics 48, 3 (01 Mar 2008), 477–499. https://doi.org/10.1134/
+DRAM-only system by up to 20%. Based on performance analysis,                 S0965542508030111
+we provide recipes how to unlock full potential of IMDT technology.      [21] Navin Shenoy. 2018.            What Happens When Your PC Meets In-
+                                                                              tel Optane Memory?                        https://newsroom.intel.com/editorials/
+It is our hope that this work will educate professionals about this           what-happens-pc-meets-intel-optane-memory/
+new exciting technology and promote its wide-spread use.                 [22] M. Smelyanskiy, N. P. D. Sawaya, and A. Aspuru-Guzik. 2016. qHiPSTER: The
+                                                                              Quantum High Performance Software Testing Environment. ArXiv e-prints (Jan.
+                                                                              2016). arXiv:quant-ph/1601.07195 https://arxiv.org/abs/1601.07195v2
+8   ACKNOWLEDGEMENTS
+This research used the resources of the Argonne Leadership Com-
+puting Facility, which is a U.S. Department of Energy (DOE) Of-
+fice of Science User Facility supported under Contract DE-AC02-
+06CH11357. We gratefully acknowledge the computing resources
+provided and operated by the Joint Laboratory for System Evalua-
+tion (JLSE) at Argonne National Laboratory. We thank the Intel®
+Parallel Computing Centers program for funding, ScaleMP team for
+technical support, RSC Group and Siberian Supercomputer Center
+

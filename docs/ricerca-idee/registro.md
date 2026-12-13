@@ -123,3 +123,12 @@ Schede in `temi/O1-*.md` ... `temi/O3-*.md`. Revisione: nel giro del memo aggior
 | O1 | memoria a livelli KVM: rischio Red Hat | regge con condizioni | concorrente gratuito di oggi = kernel tarato (Red Hat, 27/2/2026); patch QEMU non pubblicate; Proxmox e OpenStack senza piani; "accendi e funziona" solo in OpenShift; partire entro circa un anno |
 | O2 | memoria a livelli KVM: dolore dei provider | regge con condizioni | OVH, netcup, Hetzner dichiarano il dolore con cifre; contrari: Hetzner -15% a Helsinki, Contabo -5-11%; netcup rifiuta l'overbooking nascosto; 250-380 provider medi UE; Sangfor letto da terzi |
 | O3 | CRA: primi clienti e forma del prodotto | regge con condizioni | rami BSP fermi dopo un anno (72-139 stable di arretrato); prima il merge delle stable, poi backport; 6.1 e 6.6 finiscono a dicembre 2027; DAVE e PHYTEC concorrenti o canali |
+
+## Giro 11 (14/12 notte)
+
+Schede in `temi/P1-*.md` ... `temi/P3-*.md`. Revisione: nel giro del memo aggiornato.
+| # | Candidato | Verdetto del ricercatore | Perché (in breve; prove nella scheda) |
+|---|---|---|---|
+| P1 | memoria a livelli KVM: misure del kernel tarato | regge con condizioni | nessuna misura pubblica di KVM con swap NVMe sugli stessi benchmark di VMware (lo scrive Red Hat); il gratuito misurato fa 1,25-1,59x, VMware dichiara 2x; prova 1 a circa 40-185 $ a settimana di noleggio (serve il sì) |
+| P2 | candidati sfuggiti, terza passata | recupero somme pagate in più dalle fatture SdI: regge con condizioni; dazi UE e preferenze: debole, regge con condizioni (piccolo per cliente); corrieri, telecomunicazioni, turni infermieri, assicurazioni: deboli | vedi scheda |
+| P3 | Fenvix: novità | regge con condizioni, più debole | Google Agent Compute Engine fa la stessa nicchia dentro Google (anteprima annunciata nei prossimi mesi); Blaxel pausa dopo circa 5 s e riprende in 25 ms; AWS AgentCore; kubelet 1.37 riscrive memory.high; ScaleOps senza novità |
