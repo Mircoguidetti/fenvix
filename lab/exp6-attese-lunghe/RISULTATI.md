@@ -1,6 +1,6 @@
 # Prova 3: attese di 5 minuti, risultati
 
-Deciso da Claude, da rivedere. Dati in `risultati/` (prima tornata, 40 prove) e `risultati/ripetizione/` (S-libero e F-pigro rifatte, 20 prove). Calcolo in due modi: `script/analisi.py` (metodo 1) e `script/analisi2.py` (metodo 2, indipendente, legge solo i JSON, media pesata sul tempo, densità contata a interi). Uscite in `risultati/analisi.txt` e `risultati/analisi2.txt`.
+Deciso da Claude, da rivedere. Dati in `risultati/` (prima tornata, 40 prove) e `risultati/ripetizione/` (S-libero e F-pigro rifatte, 20 prove). Calcolo in due modi: `script/analisi.py` (metodo 1) e `script/analisi2.py` (metodo 2, indipendente, legge solo i JSON, media pesata sul tempo, densità contata a interi). Uscite in `risultati/analisi2.txt` (tutte le prove valide) e `risultati/analisi.txt` (metodo 1, solo prima tornata; sulla ripetizione dà S 57,7 e F 7,7 MiB).
 
 ## In breve
 
@@ -17,7 +17,7 @@ Deciso da Claude, da rivedere. Dati in `risultati/` (prima tornata, 40 prove) e 
 | Spegnere e riaccendere (R-tardi) | 348 | 12 MiB | 2,25 / 2,97 s |
 
 - F fa entrare circa **1,6 volte** le sandbox dello swap stile ScaleOps (585 contro 376).
-- La regola fissata prima riguardava R: **R NON VALE**. R batte lo swap solo se u < 0,11 core e non batte mai F, perché ogni riaccensione costa circa 3,5 s di CPU.
+- La regola fissata prima riguardava R: **R NON VALE**. R batte lo swap solo se u < 0,085 core e non batte mai F, perché ogni riaccensione costa circa 3,5 s di CPU.
 
 ## La correzione del revisore (perché c'è una ripetizione)
 
@@ -56,7 +56,7 @@ Deciso da Claude, da rivedere. Dati in `risultati/` (prima tornata, 40 prove) e 
   - È reale: in S-libero, nello stesso istante, scende anche lo swap.
   - È un timer dentro il container. Quale processo sia non l'ho verificato.
   - Conseguenza: sulle attese lunghe il vantaggio contro "non fare niente" è più piccolo di quello calcolato sul primo minuto. Per questo la tabella dà anche le letture con N medio.
-- **S-libero risale**: dopo l'uscita in swap passa da 50 a 62 MiB in 5 minuti (lavoro periodico del dev server). Congelato (F), resta fermo a 7,4 MiB.
+- **S-libero risale**: appena tolto il limite riprende circa 42 MiB in 2 s, poi fa uno scalino verso i 110 s, insieme al timer di N (minuti: 53 / 53 / 61 / 62 / 62 MiB). Congelato (F), resta fermo a 7,4 MiB per tutti i 300 s, con zero pagine rilette dal disco durante l'attesa.
 - **Le 5 prove prima del riavvio della macchina** (20:43 UTC) sono le più lente della loro condizione.
   - Medie quasi uguali senza di loro (R-tardi 356 invece di 348).
   - I massimi di R-tardi vanno letti con questa nota.
@@ -84,3 +84,19 @@ La tecnica da mettere nel prodotto per le attese lunghe è F guidato dai segnali
 3. la scongela quando arriva la risposta.
 
 Lo swap dei nodi non sa quando la sandbox è ferma, quindi la lascia ritoccare le pagine. Il prossimo passo è la prova 4: lo stesso con l'agente vivo dentro la sandbox.
+
+## Seconda revisione esterna (sui risultati corretti)
+
+- Il revisore ha rifatto tutti i numeri con un suo metodo (media semplice e densità continua): coincidono.
+- Ha confermato che lo svuotamento non favorisce S e F:
+  - la page cache è esclusa per tutti;
+  - S e F tornano a freddo: 80 MiB riletti dal disco dopo l'attesa, zero durante;
+  - la CPU dello svuotamento è contata (0,21-0,29 s).
+- Correzioni applicate:
+  - la soglia u* passa da 0,11 a 0,085 (veniva dalla prima tornata);
+  - la descrizione di come risale S-libero.
+- Note lievi:
+  - con 10 prove, il p95 è uguale al massimo;
+  - 0,45 s di F sta sotto i 500 ms con poco margine;
+  - la lettura "solo processi" è pessimista per F e R di circa 11 MiB.
+- Verdetto del revisore: **la conclusione regge**, nei limiti dichiarati (un container, cgroup v1, agente fuori dalla sandbox).
