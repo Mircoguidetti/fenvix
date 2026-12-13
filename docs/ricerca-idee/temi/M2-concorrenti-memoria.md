@@ -119,8 +119,8 @@ sulla stessa RAM. Ogni concorrente fuori da questa riga (memoria per GPU, cache 
 
 ### memtierd di Intel
 
-- Ultima versione con tag: **v0.1.1 del 15/3/2024** [fonte: M2021][fonte: M2019]; unico modulo noto che lo importa:
-  `containers/nri-plugins` [fonte: M2022]. nri-plugins è attivo (v0.15.2 del 20/11/2026) [fonte: M2024, file dati],
+- Ultima versione con tag: **v0.1.1 del 15/3/2024** [fonte: M2021][fonte: M2019]; moduli noti che lo importano: 2,
+  pacchetti 1, cioè `containers/nri-plugins` [fonte: M2022]. nri-plugins è attivo (v0.15.2 del 20/11/2026) [fonte: M2024, file dati],
   ma non ho potuto verificare se il plugin memtierd c'è ancora (GitHub bloccato, doc v0.15 in 404).
 - Utenti in produzione: nessuno trovato (cercato). [deduzione] È codice libero riusabile, non un prodotto mantenuto.
 
@@ -134,7 +134,7 @@ sulla stessa RAM. Ogni concorrente fuori da questa riga (memoria per GPU, cache 
 
 - **RFE-8136 "Virtual Machine Memory Tiering to Support High Workload Density": stato "In Progress"**, creata il
   9/9/2025, aggiornata il 27/11/2026; il cliente scrive che "cold versus warm pages [were] around a 4 to 1 ratio" e
-  chiede "a NVME or CXL backed memory tiering solution" [fonte: M2072]. Nessuna data di uscita.
+  chiede "a NVME or CXL backed memory tiering solution" [fonte: M2072]. La pagina scaricata non mostra versione né scadenza (non le chiedeva).
 - Lavoro QEMU di Peter Xu (guest-memfd come backend delle VM): RHEL-123710 in stato "New" [fonte: M2073].
 - Oggi Red Hat offre: right-sizing, free page reporting via balloon, overcommit provato al 25% [fonte: M2095].
 
@@ -190,11 +190,11 @@ Majestic, TeRAM, Enfabrica, Graphon, Mem0). Un approccio diverso per la densità
 - **Avvocato del diavolo:** (a) Red Hat sta facendo il tiering delle VM [M2072]: quando esce, OpenShift (e forse
   QEMU, quindi Proxmox) lo avranno gratis; (b) Microsoft scrive che i cloud non amano il tiering software nelle VM per
   l'overhead [M2081]; (c) il tiering per pagine recupera meno di quanto la memoria fredda promette (frammentazione) [M2082].
-- **Difensore:** (a) l'RFE è aperta da 15 mesi senza data, e il pezzo kernel per lo swap per VM è stato fermato dal
+- **Difensore:** (a) l'RFE è aperta da 15 mesi e la pagina scaricata non mostra una data (non chiede versioni né scadenza), e il pezzo kernel per lo swap per VM è stato fermato dal
   manutentore il 22/7/2026 [M2072][M2091]: la finestra c'è ancora; (b) l'obiezione di Microsoft riguarda CXL (memoria
   solo un po' più lenta, dove l'overhead per pagina pesa); con NVMe un tiering in hardware a livello di riga di cache
   non esiste, e VMware dimostra che il tiering software per pagine nelle VM si vende [M2038][deduzione]; (c) memtierd
-  è fermo dal marzo 2024 [M2021]: non c'è un prodotto libero mantenuto da battere, solo codice.
+  non ha versioni nuove dal marzo 2024 (ultima con tag; i commit non sono leggibili, M2016 e M2017 bloccate) [M2021]: non c'è un prodotto libero mantenuto da battere, solo codice.
 
 ## 5. Domande da investitore: perché noi e non loro
 
@@ -226,7 +226,7 @@ Cosa cambia nel memo, con prove:
 1. **Il "perché MEXT non va sull'hosting" ora è provato dal documento AMD**: MEXT gira dentro l'ospite, non
    sull'hypervisor, e ogni ospite deve avere ≥64 GB, ≥8 vCPU e CPU EPYC [M2006]. Il memo lo diceva con fonti di
    giornali; ora è la guida ufficiale. Rafforza il candidato.
-2. **memtierd è fermo dal 15/3/2024** e lo importa solo nri-plugins [M2021][M2022]: il "controllore base gratis"
+2. **memtierd non ha versioni nuove dal 15/3/2024** (ultima con tag) e tra i moduli che lo importano è noto nri-plugins (2 moduli, 1 pacchetto) [M2021][M2022]: il "controllore base gratis"
    esiste come codice, non come prodotto mantenuto.
 3. **Il rischio più grande è Red Hat**: RFE "Virtual Machine Memory Tiering" in corso [M2072]. Va aggiunto al memo
    come minaccia alla finestra, insieme al fatto che lo swap per cgroup nel kernel è fermo [M2091].

@@ -1,7 +1,7 @@
 # M3: conti per la scheda temi/M3-perche-non-in-casa.md
 # Cosa si conta: (A) costo memoria host DRAM-only vs DRAM+NVMe [fonte M3050];
 # (B) budget di scrittura NVMe in MB/s per 1 e 3 DWPD contro la velocita' di
-#     default di memtierd 50 MB/s [fonti M3047, K2044];
+#     configurazione d'esempio di memtierd nella documentazione NRI, 50 MB/s [fonti M3047, K2044];
 # (C) fattori di miglioramento migrazione dalle slide Red Hat [fonte M3043];
 # (D) metadati pghot: 1 byte per pagina 4 KiB per 1 TiB [fonte M3010];
 # (E) memoria recuperabile con/senza THP [fonte M3034].

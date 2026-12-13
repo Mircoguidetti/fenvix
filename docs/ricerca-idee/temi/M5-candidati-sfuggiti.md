@@ -39,10 +39,10 @@ Nel registro **non** c'erano CBAM, congestione di rete NL, EAA, EUDR, BESS Itali
 | **B. Congestione di rete NL (contratti non-firm e di gruppo)** | **Debole, regge solo con condizioni** | Problema enorme (14.000 aziende in attesa), ma il mercato è affollato, c'è una piattaforma pubblica e aperta e il risparmio per sito è piccolo (circa 35 k€/anno su 1 MW). |
 | C. EAA (accessibilità) | Debole | Vende conformità, non risparmio; multe piccole [M5014, M5015]. |
 | D. EUDR | Debole | Conformità; scadenza 30/12/2026 e 30/6/2027, obblighi a valle semplificati [M5028]. |
-| E. BESS Italia e MACSE | Cade per i vincoli | Servono licenze di trading e solidità finanziaria; il mercato è affollato [M5009, M5011, M5012]. |
+| E. BESS Italia e MACSE | Non approfondito (corretto dopo la revisione: il "cade" non era provato) | Le fonti lette (M5009, M5011, M5012) mostrano un mercato con molti ottimizzatori e ricavi in calo (MACSE a circa 13 k€/MWh/anno), ma non dicono che servano licenze o solidità finanziaria; resta da approfondire. |
 | F. Coda di connessione USA | Debole | Si vende alle utility; sovvenzioni DOE ai concorrenti [M5002, M5003]. |
 | G. Germania, connessioni "first ready" | Non valutabile ora | 574 GW di richieste di batterie, ~15% accettate [M5033, M5034]; è il gestore di rete a decidere, non c'è un risparmio per il cliente. |
-| H. HBM e memoria | Fatto nuovo per il candidato 1 del memo | IDC: la scarsità dura oltre il 2027 [M5036]. |
+| H. HBM e memoria | Fatto nuovo per il candidato 1 del memo | IDC: la scarsità dura oltre il 2027 in alcuni segmenti [M5036 r.148]. |
 | I. Acqua dei data center, trasformatori, tecnici | Non approfondito | Fonti bloccate, temi hardware; K3 aveva già dato "No". |
 
 ---
@@ -100,7 +100,7 @@ Nel registro **non** c'erano CBAM, congestione di rete NL, EAA, EUDR, BESS Itali
 
 ### 1. Concorrenti
 
-- **Software:** 39 venditori elencati; 9 pubblicano un prezzo, tutti in abbonamento da 0 a 2.990 €/anno [fonte: M5056, M5058]. Alcuni esempi:
+- **Software:** 39 venditori elencati; 9 pubblicano un prezzo (M5058 r.53; M5056 r.52, che però a r.297 si contraddice con "28 of 39"): per gli importatori UE da 0 a 2.990 €/anno (M5056 r.198, 296; M5058 r.471); i prezzi in sterline sono di strumenti pensati anche o solo per il CBAM del Regno Unito: CBAMable, spazio di lavoro per spedizionieri che servono importatori UE e UK, fino a 999 GBP al mese (M5056 r.118; M5058 r.132); Oportax, solo CBAM UK per importatori, 200-850 GBP al mese (M5058 r.287, 486); CBAMBOO 9-19 k€ (M5056 r.219) [fonte: M5056, M5058]. Alcuni esempi:
   - Dubrink 1.990/2.990 €;
   - CbamTrack 79-199 €/mese;
   - CBAMDesk 145 €/mese;
@@ -216,5 +216,5 @@ Nel registro **non** c'erano CBAM, congestione di rete NL, EAA, EUDR, BESS Itali
 
 ## Fatto nuovo per i candidati del memo `ricerca-prodotto-14-12.md`
 
-- IDC (M5036): "Memory is no longer a cyclical commodity"; la scarsità dura oltre il 2027.
+- IDC (M5036): "Memory is no longer a cyclical commodity"; la scarsità dura oltre il 2027 in alcuni segmenti ("in key segments", r.148).
 - Questo riduce il rischio di durata del candidato 1 (memoria a livelli KVM): il problema che risolve non sparisce nel 2027.

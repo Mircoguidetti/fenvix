@@ -1,10 +1,10 @@
-# Ricerca di un prodotto da costruire: risultato del 13/12/2026 sera
+# Ricerca di un prodotto da costruire: risultato del 13/12/2026 sera, aggiornato nella notte (giro 8)
 
 ## Cosa ha verificato / cosa NON ha verificato
 
 **Verificato:**
-- 7 giri di ricerca con 30 ricercatori (istanze di Claude): ogni pagina usata è scaricata intera con
-  `docs/ricerca-idee/strumenti/prendi.py` e salvata in `docs/ricerca-idee/fonti/` (1.604 file, di cui 297 con risposta diversa da HTTP 200, cioè vuoti
+- 8 giri di ricerca con 35 ricercatori (il giro 8 nella notte: schede M1-M5) (istanze di Claude): ogni pagina usata è scaricata intera con
+  `docs/ricerca-idee/strumenti/prendi.py` e salvata in `docs/ricerca-idee/fonti/` (2.009 file dopo il giro 8, di cui 400 con risposta diversa da HTTP 200, cioè vuoti
   o bloccati). Ogni fatto qui sotto rimanda a una scheda in `docs/ricerca-idee/temi/`, dove c'è la fonte con l'ID.
 - I calcoli dei candidati sono in `docs/ricerca-idee/calcoli/`, ognuno rifatto in un secondo modo (Python e awk).
 - L'elenco di tutte le idee guardate, con l'esito, è in `docs/ricerca-idee/registro.md`.
@@ -14,7 +14,7 @@
   sì di Mirko.
 - Nessun cliente è stato contattato: se qualcuno paga una percentuale lo dice solo una conversazione (serve il sì).
 - I numeri dei venditori (risparmi, clienti, ricavi) restano numeri dei venditori.
-- Le pagine lette per intero sono circa 1.150: è la somma di quanto dichiarato dai ricercatori, comprese alcune
+- Le pagine lette per intero sono circa 1.390 (1.150 nei giri 1-7 più 244 al giro 8, comprese 15 riletture): è la somma di quanto dichiarato dai ricercatori, comprese alcune
   riletture; non le ho ricontate una per una.
 
 **Cosa vendiamo e a chi:** cambia per candidato; ogni sezione ha la sua riga.
@@ -36,7 +36,8 @@ Nessun candidato è "da costruire domani": tutti reggono solo a condizioni che v
 3. **Fenvix contro ScaleOps**: debole ma non chiuso. Lo spazio che resta è "liberare RAM senza rallentare" nelle attese
    corte dentro il turno; va misurato.
 
-Gli altri candidati sono più deboli o sono caduti con prove (sezione 5).
+Gli altri candidati sono più deboli o sono caduti con prove (sezione 5). Il giro 8 (notte) ha aggiunto un candidato
+nuovo da approfondire: il CBAM per gli importatori italiani di acciaio (sezione 5).
 
 ## 2. Candidato 1: memoria a livelli DRAM+NVMe per host KVM (hosting e MSP)
 
@@ -49,7 +50,16 @@ più vendute sulla stessa RAM. Schede: `temi/A-memoria.md`, `temi/J1-memoria-liv
 - VMware lo include in VCF 9 (tiering su NVMe) e AWS lo rivende sui suoi bare metal [K2016].
 - AMD ha comprato MEXT: oggi solo su CPU EPYC, licenza a pagamento venduta tramite partner (HPE è il primo), e dentro
   le VM chiede un core per VM [K2030, K2031]. Si installa anche su server e istanze cloud già esistenti ("no changes
-  required to your existing infrastructure" [K2031]). Prima di AMD costava 3,99 $/GB/anno [K2035].
+  required to your existing infrastructure" [K2031]). Ma la guida ufficiale AMD v1.2 (ottobre 2026) dice che nelle VM
+  MEXT si installa "at the guest operating system level and not at the hypervisor level", e chiede 64 GB o più di RAM
+  e 8 o più vCPU su EPYC o Threadripper (CPU AMD) [M2006 r.124-129, 214]: una VPS da 4-32 GB è esclusa. Giro 8: `temi/M2-concorrenti-memoria.md`.
+- Red Hat ha aperto la richiesta "Virtual Machine Memory Tiering" (RFE-8136, "In Progress", aperta il 9/9/2025; la pagina scaricata non mostra versione né scadenza) [M2072] e al
+  KVM Forum del 12/11/2026 ha mostrato una correzione piccola a QEMU per la migrazione live con pagine su disco [M3043]:
+  **è il rischio più grande**: la richiesta è per OpenShift Virtualization (CNV), e se le patch entrano in QEMU
+arriverebbero gratis a tutti gli utenti KVM [M2072, M3043 r.268-274]. La stessa richiesta è anche una prova di
+domanda: un cliente Red Hat con pagine fredde e calde in rapporto circa 4 a 1, e la DRAM al 50-70% del costo del
+server quando servono i moduli più densi [M2072]. memtierd di Intel non ha versioni nuove (ultima versione con tag
+  15/3/2024) [M2021]. Nessuna startup nuova del 2025-2026 trovata per le VM (cercata apposta) [M2]. Prima di AMD costava 3,99 $/GB/anno [K2035].
 - Google (E2) e AWS (istanze T) fanno overcommit della memoria con software proprio [K2010, K2015]: la domanda è
   provata da chi lo fa in casa.
 - Sangfor (su KVM) vende un tiering della memoria: **le sue pagine erano tutte bloccate**, so solo i titoli [K2053-K2056, K2059, K2061].
@@ -58,13 +68,22 @@ più vendute sulla stessa RAM. Schede: `temi/A-memoria.md`, `temi/J1-memoria-liv
 
 **Perché MEXT non va sull'hosting** (regola di Mirko): non perché manchino i soldi (Hostinger compra migliaia di server
 con la RAM a circa 47 €/GB; OVH ha 49,5 M€ di scorte di memoria e dischi per il 2027 [K2062, K2039]), ma per come è
-fatto e venduto: un core per VM su host con decine di VPS piccole, solo EPYC, venduto tramite partner, swap disattivato [K2030,
-K2031]. **Perché Proxmox non lo fa:** limite tecnico di QEMU e del kernel (migrazione live con pagine su disco; la
-"promozione" delle pagine calde nel kernel è ferma) [J1, K2047].
+fatto e venduto: si installa dentro ogni VM e solo in VM da 64 GB in su [M2006], un core per VM su host con decine di
+VPS piccole, solo EPYC, venduto tramite partner, swap disattivato [K2030, K2031]. **Perché Proxmox non lo fa:** limite tecnico di QEMU e del kernel (migrazione live con pagine su disco; la
+"promozione" delle pagine calde nel kernel è ferma) [J1, K2047]. Giro 8: la parte della migrazione la sta risolvendo
+Red Hat [M3043]; la promozione dal disco nel kernel manca ancora [M3]; e Proxmox non ha date per il tiering [M3].
 
 **(2) I clienti se lo fanno in casa?** I giganti sì. Per i provider medi nessuna pagina ufficiale dà un rapporto di
 overcommit; l'unica misura indipendente (Contabo, 6 mesi) dice "la RAM è reale" [J1015]. Nessun post di ingegneria di
-Hetzner, OVH, Contabo, IONOS, Scaleway o Aruba sul tema (cercato) [K2].
+Hetzner, OVH, Contabo, IONOS, Scaleway o Aruba sul tema (cercato) [K2]. Giro 8 (`temi/M3-perche-non-in-casa.md`):
+la regola del mestiere è "mai overcommit" (Proxmox, Nutanix), le scelte di default portano fuori strada (nel forum Proxmox si
+rimanda alla pagina wiki su zram [M3014], e a Cloudflare zram ha causato blocchi di 20-30 minuti [M3]) e non esiste nessuna misura pubblica che confronti una buona configurazione gratuita con un prodotto
+commerciale sulla stessa macchina [M3]. Il metodo invece è studiato da Azure: Coach dà fino a circa il 26% di VM in più in una simulazione sulle tracce di produzione
+(sul server vero hanno misurato solo il calo di prestazioni) [M1042 r.1846-1847, 1882-1883],
+con una parte di memoria garantita e una "in più", e Microsoft propone di venderlo come opzione scontata scelta dal
+cliente [M1042 r.188, 360]; non è venduto a terzi. Alcuni provider medi vendono già RAM non garantita: netcup sui
+VPS ("allocated dynamically"), ZAP-Hosting con ballooning acceso [M1045, M1025]; il contratto VPS di OVH dice risorse
+"virtuellement dédiée" [M1050].
 
 **(3) Chi paga e quanto.** Firma il COO o il fondatore [K2062, K2063]. Il dolore 2026 è capacità oltre al prezzo:
 Hetzner limita la creazione di server nuovi dal 26/6/2026 per scarsità di hardware [K2005]; Hostinger: 64 GB di DDR5
@@ -75,7 +94,10 @@ che proponiamo (VM in più sulla RAM che il provider ha già) si conta in un alt
 `calcoli/R1_vm_in_piu.py`, rifatto in `R1_vm_in_piu.awk`): host da 512 GB, quota fredda 25-35% [J1034, A029], prezzo
 Hetzner CX23 5,99 €/mese per 4 GB [K2005] → al massimo circa **3.000-5.000 € l'anno di ricavo in più per host** (tetto: il prezzo della VM comprende anche CPU e disco), cioè 770-1.240 €
 l'anno per host a noi con una quota del 25%; per un provider con 1.000 host circa 1 M€ l'anno a noi. Non verificato:
-che la CPU dell'host regga le VM in più. Riferimento di prezzo: MEXT costa circa il 18% della DRAM
+che la CPU dell'host regga le VM in più. Giro 8 (`calcoli/M1_ricavo_host.py` e `.awk`, 11 listini letti): togliendo
+il costo dei dischi delle VM in più e del livello NVMe, a noi restano da 172 € (Contabo, 25% freddo) a 3.773 € l'anno
+per host (DigitalOcean e Linode, 35% freddo); il caso Hetzner CX23 sta in basso [M1]. In Azure la CPU è il limite che
+blocca le VM nuove nel 69% dei casi [M1042 r.600]: le VM in più valgono solo dove la CPU è condivisa. Riferimento di prezzo: MEXT costa circa il 18% della DRAM
 evitata nel caso AMD IT (dato AMD) [K2028, calcolo K2]; con il listino pre-AMD per 3 anni sarebbe circa il 22%
 (ipotesi del calcolo K2).
 
@@ -83,18 +105,26 @@ evitata nel caso AMD IT (dato AMD) [K2028, calcolo K2]; con il listino pre-AMD p
 Il valore deve stare nella parte difficile: riportare in RAM le pagine prima che servano (prefetch), che il kernel non
 ha e che Samsung chiama il buco [K2047, K2067]. Attenzione: il prefetch è proprio il cuore di MEXT (un modello che
 prevede le pagine circa 150 microsecondi prima [K2030]), quindi ci distingue dal kernel e da memtierd, non da MEXT;
-contro MEXT restano solo forma e canale (qualsiasi CPU, nessun core per VM, venduto direttamente al provider); la garanzia per VM che permette di vendere ancora "RAM garantita"; la
-migrazione live.
+contro MEXT restano solo forma e canale (qualsiasi CPU, nell'hypervisor e non dentro ogni VM, anche VM piccole,
+venduto direttamente al provider); la garanzia per VM che permette di vendere ancora "RAM garantita". Giro 8: la
+migrazione live non è più un nostro vantaggio (la risolve Red Hat [M3043]); restano il regolatore per ogni VM (Red Hat
+stessa lo mette tra i lavori futuri [M3043]), un budget di scrittura per non consumare i dischi (memtierd con la
+configurazione d'esempio della documentazione, 50 MB/s [K2044], se scrivesse di continuo, farebbe 4,32 scritture complete al giorno su un disco da 1 TB, oltre le 3 che
+VMware chiede [M3, calcolo M3]) e la misura "cosa succede se" prima di accendere.
 
 **Domande da investitore.** *Perché noi e non VMware?* Chi è su KVM non può usarlo senza tornare a VCF. *Perché noi e
-non MEXT?* Qualsiasi CPU (anche Intel e ARM), nessun core per ogni VM su host con molte VPS piccole. *Perché noi e non il kernel gratis?*
+non MEXT?* Qualsiasi CPU (anche Intel e ARM), lavora nell'hypervisor e quindi anche sulle VPS piccole che MEXT
+esclude (sotto 64 GB) [M2006]. *Perché noi e non Red Hat?* Solo se arriviamo prima e misuriamo meglio: è il rischio
+principale. *Perché noi e non il kernel gratis?*
 Solo se la prova 1 lo dimostra (sezione 6). *Il metodo diverso:* non "meno RAM nel preventivo" (risparmio che
 arriva una volta l'anno, quando si compra), ma "più VM vendibili sulla RAM che il provider ha già", in un mercato dove i
 server nuovi non arrivano.
 
 **Verdetto: regge con condizioni.** Condizioni: battere nettamente memtierd e il kernel tarato senza peggiorare la
-latenza p99; leggere Sangfor appena si apre; un provider che vende "RAM garantita" deve accettare un livello NVMe
-sotto (si sa solo parlandoci).
+latenza p99, con CPU condivisa e misurando lo steal time; partire dai provider che hanno o accettano una linea "RAM
+garantita più parte elastica" scontata (come netcup e il modello Azure), non dalle linee vendute come "garantite";
+arrivare prima di Red Hat; leggere Sangfor appena si apre (bloccata anche al giro 8). Fatto in più: IDC dice che la
+scarsità di memoria dura oltre il 2027 in alcuni segmenti [M5036 r.148].
 
 ## 3. Candidato 2: backport del kernel per il Cyber Resilience Act
 
@@ -118,20 +148,32 @@ però scrive "AI-driven remediation runs directly inside Yocto and CI/CD pipelin
 la descrivono come "automated remediation guidance" [K5001 r.60] e passi che "help developers ... implement fixes"
 [I5069 r.66-70], e nessuna pagina letta dice che produca il backport nel kernel del fornitore del chip. Quindi oggi la
 differenza è la patch del kernel BSP pronta e provata, non la "correzione" in generale; Exein è il primo concorrente
-che potrebbe arrivarci (oltre 170 M€ raccolti nel 2025 [I5013 r.28]).
+che potrebbe arrivarci (oltre 170 M€ raccolti nel 2025 [I5013 r.28]). Giro 8 (`temi/M4-cra-correzioni.md`): su
+57 pagine lette, nessuna di Exein dice che generi patch; nessuno degli altri venditori trovati (ONEKEY, Finite State,
+NetRise, Wind River, Lynx, Canonical, CIP, Toradex, Tria, Ezurio) scrive patch del kernel con l'AI [M4]. Il metodo ha
+però già un mercato fuori dal kernel: Root, che fa backport con agenti sui pacchetti delle immagini container, è stata
+comprata da Aikido (prezzo stimato 70-100 M$, stima di stampa) [M4009, M4010, M4012]. Il CIP usa già gli LLM per
+rivedere i backport, non per scriverli [M4062, M4063].
 
 **(2) In casa?** I grandi sì: Microsoft usa agenti per il backport (dal 50% all'80% di successo con il ciclo compila e
 prova) [I5007], Red Hat ne ha parlato a LPC 2026 [K5062]. Le PMI con 1-3 BSP no: serve un esperto dei driver ("highly
-specialized skill-set" [K5047]) e il 61% delle imprese UE fatica ad assumere esperti cyber [K5014].
+specialized skill-set" [K5047]) e il 61% delle imprese UE fatica ad assumere esperti cyber [K5014]. Studi pubblici
+(giro 8): PortGPT 62% sui casi difficili, ma 2 patch su 18 che si applicavano davano regressioni [M4005, letto in
+parte]; MigGPT 74% in circa il 2% del tempo degli esperti [M4006, letto in parte]; Kroah-Hartman: delle 60 patch
+scritte da un LLM due terzi erano giuste [M4037]. L'80% è raggiungibile; "zero patch sbagliate" deve venire dal ciclo
+di prova e dalla revisione, non dal modello.
 
 **(3) Chi paga e quanto.** Firma un responsabile tecnico di sicurezza; la dichiarazione CE la firma la qualità [K5019].
 Stime K5 (ipotesi dichiarate, due modi): 18.000-40.000 € per BSP all'anno; 1.600-9.700 BSP nell'UE, 200-1.200 in
 Italia; tetto 30-390 M€/anno nell'UE. Linux Foundation 2026: solo il 41% dei produttori pensa di essere conforme entro
-dicembre 2027 e il 51% aspetta la correzione a monte [K5011].
+dicembre 2027 e il 51% aspetta la correzione a monte [K5011]. Prezzi trovati al giro 8 (numeri del venditore, webinar
+NXP/Timesys del 2020): farlo in casa 90.000 $/anno per una scheda, il loro servizio 75.000 $/anno per 3 schede, cioè
+25.000 $ a scheda [M4].
 
 **(4) Difendibile?** Debole-medio. Non si copia in fretta: la libreria condivisa dei conflitti risolti per ogni BSP di
 fornitore (le circa 6.659 patch NXP del kernel 4.14.98 sono le stesse per tutti i clienti i.MX [K5047]) e i numeri di
-qualità misurati in pubblico. Rischio principale: Lynx o Wind River adottano gli agenti.
+qualità misurati in pubblico. Rischio principale: Lynx, Wind River, il CIP, Root/Aikido o Canonical portano gli
+agenti sui kernel dei fornitori di chip.
 
 **Il metodo diverso:** stessi soldi che oggi vanno ai servizi di manutenzione; agenti con ciclo compila-e-prova invece
 di ingegneri a giornata; correzione a ogni CVE invece che 1-4 volte l'anno; niente board farm nostra (prova nella CI
@@ -139,8 +181,9 @@ del cliente).
 
 **Verdetto: regge con condizioni** (il passaggio dal triage al backport è un cambio di direzione: decisione di Mirko).
 Condizioni: circa 80% di backport corretti e zero patch sbagliate che passano come buone, misurati su casi pubblici;
-clienti con CI e banco prova automatici (restringe il mercato iniziale); prezzo confrontato con il preventivo che
-hanno già.
+clienti con CI e banco prova automatici (restringe il mercato iniziale: primo cliente probabile un produttore medio
+su NXP i.MX o ST STM32MP con CI e schede vere, deduzione del giro 8 [M4]); partire dalle schede più diffuse con una
+libreria condivisa; prezzo confrontato con il preventivo che hanno già.
 
 ## 4. Fenvix contro ScaleOps (la domanda di Mirko delle 20:07)
 
@@ -178,13 +221,15 @@ sullo stesso banco (sezione 6).
 | Bolletta Datadog prima del rinnovo, a percentuale | debole | Datadog e Grafana regalano le leve; Tero, stessa idea, comprata da Cribl (I4) |
 | Freddo industriale in Italia (prodotto completo) | debole | 30-95 mila €/sito ma mercato italiano piccolo; lo spostamento puro vale il 2% della bolletta (J2) |
 | Aiuti energia per PMI 50-1.000 MWh | debole | la norma non è ancora legge e può diventare uno sconto automatico (J4) |
+| **Nuovo, giro 8:** CBAM per importatori italiani di acciaio e cemento (scegliere i fornitori e raccogliere i loro dati verificati invece dei valori predefiniti; pilot fisso, poi percentuale del risparmio) | regge con condizioni | Italia primo importatore UE di merci CBAM (23,02 Mt nel 2025, dato di un sito editoriale che prende commissioni dai fornitori); prima restituzione dei certificati il 30/9/2027, 100 € di multa per certificato mancante; barre turche 2027: 121,52 €/t con il valore predefinito, 88-105 €/t risparmiati con dati veri (calcolo in due modi); 39 software CBAM, di cui 9 pubblicano il prezzo: da 0 a 2.990 €/anno per gli importatori UE (i prezzi in sterline, fino a 999 GBP al mese, sono di strumenti pensati anche o solo per il CBAM del Regno Unito), gli altri su preventivo [M5056 r.198, M5058 r.53, 132], nessun prezzo a percentuale visto; condizione: una parte del risparmio arriva comunque se il fornitore fa verificare i suoi dati (M5) |
+| **Nuovo, giro 8:** congestione di rete in Olanda | debole | 14.000 aziende in attesa, ma mercato affollato (Tibo, Eddy Grid, una piattaforma pubblica) e circa 35.000 €/anno di risparmio per sito da 1 MW (M5) |
 | **Cadute con prove** (decisione a Mirko) | | agenti vocali a percentuale: Vapi e Retell lo includono (I3); rimborsi dazi USA: riservato ai broker con licenza, 19 CFR 111.1 (J3); Fenvix nei rollout RL (K4); aiuti energia alle micro imprese: circa 327 €/anno (J4) |
 
 ## 6. Cosa va testato, in ordine (il prodotto non è finito con la ricerca)
 
 | # | Prova | Per quale candidato | Costo | Serve il sì di Mirko? |
 |---|---|---|---|---|
-| 1 | Nostro controllo contro memtierd e kernel tarato (zswap, DAMON) su VM tipo hosting: VM in più a parità di p99 | 1 | serve una macchina con KVM (questa non ce l'ha) | Sì (spesa) |
+| 1 | Nostro controllo contro memtierd e kernel tarato (zswap, DAMON) su VM tipo hosting: VM in più a parità di p99, con CPU condivisa, steal time e scritture sul disco misurati | 1 | serve una macchina con KVM (questa non ce l'ha) | Sì (spesa) |
 | 2 | Backport fatti da agenti su casi pubblici già risolti a mano (CIP, rami NXP), confronto patch per patch | 2 | chiamate API | Sì (spesa) |
 | 3 | Calcolo sulle tracce: quanta RAM-tempo sta nelle attese corte dentro il turno | 3 | gratis | No (calcolo su dati che abbiamo) |
 | 4 | Versione "tipo ScaleOps" contro i segnali sullo stesso banco, p50/p99 | 3 | gratis, ma lavoro nuovo | Sì (lavoro nuovo) |
@@ -192,8 +237,8 @@ sullo stesso banco (sezione 6).
 
 ## 7. Pagine e revisione
 
-- Pagine salvate intere: 1.604 file in `docs/ricerca-idee/fonti/` (297 con risposta diversa da HTTP 200, vuoti o bloccati, segnati nelle schede).
-- Pagine lette per intero dichiarate dai ricercatori: circa 1.150.
+- Pagine salvate intere: 2.009 file in `docs/ricerca-idee/fonti/` (400 con risposta diversa da HTTP 200, vuoti o bloccati, segnati nelle schede); erano 1.604 e 297 prima del giro 8.
+- Pagine lette per intero dichiarate dai ricercatori: circa 1.390 (1.150 prima del giro 8).
 - Revisione di questo memo: vedi la sezione "Revisione" in fondo (aggiunta dopo i giri).
 
 ## GSTACK REVIEW REPORT (plan-ceo-review, modalità HOLD SCOPE)
@@ -273,3 +318,57 @@ il candidato 1 vale finché dura la scarsità. Sezione 11 (interfaccia): saltata
 
 **Esito:** 5 giri. Rilievi per giro (critici/alti/medi/bassi): 1) 0/1/1/2; 2) 0/0/1/5; 3) 0/0/0/6; 4) 0/0/0/3;
 5) 0/0/0/0. Ultimo giro pulito.
+
+## GSTACK REVIEW REPORT, aggiornamento del giro 8 (plan-ceo-review, HOLD SCOPE)
+
+Skill: gstack `plan-ceo-review` rilanciata sull'aggiornamento (HOLD SCOPE, deciso da Claude, da rivedere). Telemetria
+gstack lasciata spenta (deciso da Claude: è un invio di dati all'esterno, non serve al lavoro).
+
+**0A Premessa.** Il coordinatore ha chiesto, per conto di Mirco, di continuare la sola ricerca fino alle 12:00:
+approfondire i tre candidati, soprattutto la memoria a livelli, e cercare candidati sfuggiti. Il giro 8 risponde a
+questo; nessuna prova pratica né spesa.
+
+**Controllo a campione delle affermazioni nuove (fonte, riga):** netcup "allocated dynamically" (M1045 r.28) e
+"assigned to you exclusively" (r.37); ZAP ballooning (M1025); OVH "virtuellement dédiée" (M1050 r.59) e "obligation
+de moyens" (r.250); Azure Coach 26% (M1042 r.188), opzione scontata (r.360), CPU 69% (r.600); MEXT nella VM ospite e
+64 GB (M2006 r.129, 214); RFE Red Hat "In Progress", aggiornata il 27/11/2026 (M2072); memtierd v0.1.1 del 15/3/2024
+(M2021); Red Hat lavori futuri "Dynamic tiering ratio per VM" (M3043 r.273); IDC "persist beyond 2027 in key segments"
+(M5036 r.148); Kroah-Hartman "two-thirds of the patches were right" (M4037 r.523); CIP gateway LLM e Codex (M4063
+r.271, 307). Tutte confermate.
+
+**Rilievi della revisione CEO (corretti nel memo):**
+1. MEDIO: "arriverebbe gratis a chi usa KVM" era troppo largo: la richiesta Red Hat è per OpenShift Virtualization;
+   a tutti gli utenti KVM arriverebbe solo se le patch entrano in QEMU. Corretto, e aggiunta la richiesta stessa come
+   prova di domanda (rapporto freddo/caldo circa 4 a 1).
+
+**Sezioni 1-10:** come nel primo report (memo di strategia, niente codice). Futuro a 6 mesi: il rischio nuovo è il
+tempo (Red Hat, CIP, Root/Aikido possono arrivare prima); la scarsità di memoria regge oltre il 2027 in alcuni
+segmenti secondo IDC [M5036]. Sezione 11 saltata (nessuna interfaccia).
+
+### Revisione dell'aggiornamento del giro 8
+
+- **Giro 1** (revisore esterno nuovo, 48 controlli, calcoli M1-M5 rilanciati): 0 critici, 1 alto, 2 medi, 6 bassi.
+  - ALTO: nella scheda M5 e nel registro le batterie in Italia (MACSE) erano "cadute" senza prova. Corretto: "non
+    approfondito".
+  - MEDI: CBAM, solo 9 software su 39 pubblicano il prezzo; Azure Coach: il 26% è una simulazione. Corretti.
+  - BASSI: data KVM Forum 12/11; 50 MB/s è una configurazione d'esempio, non il default; MEXT anche su Threadripper;
+    memtierd "senza versioni nuove" invece di "fermo"; zram citato dal forum Proxmox, non dal wiki; IDC "in alcuni
+    segmenti". Corretti.
+- **Giro 2** (revisore esterno nuovo, 66 controlli, calcoli rilanciati): 0 critici, 0 alti, 1 medio, 4 bassi; verdetto
+  PULITO. MEDIO: i prezzi CBAM pubblicati arrivano a circa 12.000 GBP l'anno, non 3.000 €. Corretto nel memo e in M5.
+  BASSI: "fermo" e "default" di memtierd rimasti in M2, M3, nel registro e nel commento di `M3_in_casa.py`; "in alcuni
+  segmenti" mancante in M5; la richiesta Red Hat è di un cliente e il 50-70% vale con i moduli più densi. Corretti.
+- **Giro 3** (revisore esterno nuovo, 44 controlli, rilettura delle correzioni del giro 2): 0 critici, 0 alti, 1 medio,
+  5 bassi; verdetto PULITO. MEDIO: i 12.000 GBP erano di uno strumento per il CBAM del Regno Unito; per gli importatori
+  UE i prezzi pubblicati vanno da 0 a 2.990 €/anno. Corretto (memo e M5, anche il "9-11" del giro 2 torna "9").
+  BASSI: RFE Red Hat "senza data" non provabile dalla pagina scaricata; Coach "fino a circa" il 26% (anche nel
+  registro); memtierd importato da 2 moduli. Corretti.
+- **Giro 4** (revisore esterno nuovo, 35 controlli, rilettura delle correzioni del giro 3): 0 critici, 0 alti, 0 medi,
+  3 bassi; verdetto PULITO. Bassi corretti in M2 (r.122 e r.137, rimasti dal giro 3), nel memo e in M5 (CBAMable serve
+  importatori UE e UK tramite spedizionieri; Oportax è solo UK per importatori). Le ultime correzioni sono testuali,
+  rilette al giro 5.
+- **Giro 5** (revisore esterno nuovo, 27 controlli mirati sulle correzioni del giro 4): 0 critici, 0 alti, 0 medi,
+  1 basso informativo (la richiesta RFE-8136 oggi ha la chiave CNV-75356, già citata sopra); verdetto PULITO.
+
+**Esito dell'aggiornamento:** 5 giri. Rilievi per giro (critici/alti/medi/bassi): 1) 0/1/2/6; 2) 0/0/1/4; 3) 0/0/1/5;
+4) 0/0/0/3; 5) 0/0/0/1. Ultimi quattro giri puliti.

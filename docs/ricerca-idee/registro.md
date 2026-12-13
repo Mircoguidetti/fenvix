@@ -94,3 +94,14 @@ Schede in `temi/K1-*.md` ... `temi/K5-*.md`. Non ancora passate da gstack né da
 | K3 | mercati mancanti (Atomico, PitchBook, CB Insights, Sequoia) | nuovo candidato forte da testare: provare le patch su copia del server con traffico vero, per banche | >100.000 CVE nel 2026 contro 48.000 nel 2025; nessuno prova la patch sul vero (Reclaim, Cogent, CyDeploy) |
 | K4 | Fenvix nei rollout RL dei laboratori | il segmento **cade** come mercato principale (decisione a Mirko) | RAM delle sandbox = 3,3-3,7% del costo GPU (dati Amazon Sandman); DeepSeek e Moonshot lo fanno in casa e in open source |
 | K5 | CRA: dal triage al backport delle correzioni del kernel | triage debole; backport regge con condizioni | Finite State già fa triage+VEX con agenti; il lavoro caro è il backport sui kernel dei BSP, venduto a mano (CIP 20.000 $/scheda/anno, Lynx, Wind River) |
+
+## Giro 8 (13-14/12 notte, dopo il memo)
+
+Schede in `temi/M1-*.md` ... `temi/M5-*.md`. Revisione: nel giro del memo aggiornato.
+| # | Candidato | Verdetto del ricercatore | Perché (in breve; prove nella scheda) |
+|---|---|---|---|
+| M1 | memoria a livelli KVM: chi compra | regge con condizioni | Azure Coach fino a circa +26% VM in simulazione, proposto come opzione scontata; netcup e ZAP vendono già RAM non garantita; CPU limite vero; a noi 172-3.773 €/anno per host secondo il provider |
+| M2 | memoria a livelli KVM: concorrenti | regge con condizioni | MEXT si installa dentro la VM e chiede VM da 64 GB in su (esclude le VPS); Red Hat RFE-8136 in corso è il rischio più grande; memtierd senza versioni nuove dal 3/2024 (ultima con tag); nessuna startup nuova |
+| M3 | memoria a livelli KVM: perché non in casa | regge con condizioni | regola "mai overcommit"; Red Hat risolve la migrazione live (non è più un nostro vantaggio); manca la promozione dal disco nel kernel; usura NVMe; nessuna misura pubblica gratuito contro commerciale |
+| M4 | CRA: correzioni del kernel | regge con condizioni | nessuno scrive patch del kernel BSP con l'AI (Exein dà indicazioni); Root/Aikido lo fa sui container; NXP/Timesys 25.000 $ a scheda; studi LLM 62-80% |
+| M5 | candidati sfuggiti | CBAM acciaio Italia: regge con condizioni (nuovo); congestione rete NL: debole; EAA, EUDR, code USA: deboli o fuori vincoli; batterie in Italia (MACSE): non approfondito, il "cade" della scheda non era provato | vedi scheda |
