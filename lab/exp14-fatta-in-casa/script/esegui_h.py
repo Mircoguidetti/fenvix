@@ -13,6 +13,7 @@ Il prezzo della RAM del demone (K effettivo) si calcola in analisi, non qui."""
 import json, os, shlex, subprocess, sys
 
 QUI = os.path.dirname(os.path.abspath(__file__))
+sys.dont_write_bytecode = True  # non riscrivere i .pyc della prova 6 (sono nel repo)
 P6 = os.path.normpath(f"{QUI}/../../exp9-densita-vera/script")
 sys.path.insert(0, P6)
 from regola import q, regge  # noqa: E402

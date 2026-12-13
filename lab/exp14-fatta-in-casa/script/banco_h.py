@@ -18,6 +18,7 @@ I primi 60 s del rigioco non si contano (assestamento)."""
 import json, os, random, subprocess, sys, threading, time, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
+sys.dont_write_bytecode = True  # non riscrivere i .pyc della prova 6 (sono nel repo)
 P6 = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../exp9-densita-vera/script"))
 sys.path.insert(0, P6)
 from fenvixd import Cliente  # noqa: E402
