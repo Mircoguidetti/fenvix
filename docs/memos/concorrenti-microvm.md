@@ -10,7 +10,7 @@
 - Le citazioni vengono dal riassunto di uno strumento, non dal testo originale delle pagine.
 - Nessuna prova su una microVM: questa macchina non ha `/dev/kvm`.
 - Se ScaleOps può mandare in swap una VM intera dall'esterno; se su Nitro il limite è la CPU e non la RAM: deduzioni.
-- I numeri dei venditori; Northflank, Beam e Namespace non cercati.
+- I numeri dei venditori; per Northflank, Beam e Namespace ho letto solo una pagina ciascuno (sotto la tabella).
 - Che Google ACE usi davvero la stessa idea dei segnali; quanti clienti paghino questi servizi.
 
 Domande di Mirko del 13/12: "Cosa vuol dire? Cosa fanno i competitors?" e "Ma ScaleOps come gestisce questo
@@ -71,7 +71,7 @@ container, dove i programmi si vedono uno per uno. Nelle microVM va rifatto, ma 
   dichiarava le hugepage nel 2024; se sono hugetlbfs lo swap dall'esterno non va, se sono THP sì ma con rallentamento
   (`microvm-fenvixd.md`, ostacolo 2) [non verificato quale usi oggi].
 - Rispetto a noi indovina chi è fermo dal comportamento; noi usiamo i segnali dell'agente, che probabilmente
-  richiedono il controllo del codice dell'agente (`rischio-ai-rifare-software.md`, riga 79, deduzione mia).
+  richiedono il controllo del codice dell'agente (`rischio-ai-rifare-software.md`, riga 80, deduzione mia).
 
 **Cast AI** [fonte: documentazione Container Live Migration]:
 - Sposta i container accesi da un server all'altro senza riavviarli (CRIU), per riempire meglio i server.
@@ -102,7 +102,16 @@ container, dove i programmi si vedono uno per uno. Nelle microVM va rifatto, ma 
 | **Vercel Sandbox** | Fa pagare al cliente tutta la memoria riservata, "including idle time" | niente (la paga il cliente) |
 | **Modal** | Snapshot di memoria, ma lo snapshot chiude la sandbox (`piattaforme.md`, riga 34); la VM sandbox è opzionale | snapshot |
 
-Numeri dichiarati dai venditori, non verificati da noi. Northflank, Beam e Namespace non li ho cercati.
+Numeri dichiarati dai venditori, non verificati da noi. Cercati al 4° giro (13/12 sera), una pagina ciascuno:
+- **Northflank** (microVM Kata o Firecracker, `northflank.com/product/sandboxes`): la pausa è a mano e "ends any
+  running processes"; scalare a zero ha "the same billing effect". Niente su liberare RAM a sandbox accesa
+  (documentazione "Configure and manage sandboxes").
+- **Beam**: le VM si mettono in pausa dopo N minuti fermi e la pausa "keeps both" (memoria e disco); per le sandbox
+  lo snapshot della memoria è un'azione a mano (`docs.beam.cloud/v2/sandbox/snapshots`). Niente su liberare RAM a
+  sandbox accesa.
+- **Namespace**: "gives every agent a full VM"; la pagina non parla di memoria, pausa o snapshot.
+Nessuno dei tre cambia la conclusione del punto 2 sotto: tutti fermano o mettono in pausa, nessuno dichiara di
+liberare RAM dentro una VM accesa guidato dai segnali.
 
 ## 3. I mattoni gratis (chiunque li può usare, anche noi)
 
@@ -129,7 +138,7 @@ Ambar (Meta, 5,9 volte più agenti), TideSand (open source, solo container). Det
 
 1. **Il problema è riconosciuto dai grandi**: Google (ACE, Substrate, GKE), AWS (AgentCore), ScaleOps, E2B, Meta,
    DeepSeek ci lavorano. Che qualcuno **paghi un terzo** per questo è dimostrato poco: ACE è un annuncio, ScaleOps
-   dice di vendere a clienti che pagano ma da soli 17 giorni (`rischio-ai-rifare-software.md`, riga 77), il resto è
+   dice di vendere a clienti che pagano ma da soli 17 giorni (`rischio-ai-rifare-software.md`, riga 90), il resto è
    ricerca o uso interno [non verificato quanti paghino].
 2. **Il concorrente principale è la pausa della sandbox intera.** Con le attese del modello di 5-30 s
    (`piattaforme.md`, riga 21) chi va in pausa presto e riprende in fretta (Blaxel, Substrate, ACE) ne prende già una
@@ -148,29 +157,31 @@ Ambar (Meta, 5,9 volte più agenti), TideSand (open source, solo container). Det
    **Una cosa da imparare da ACE:** il segnale "dormi" lo dà **la sandbox stessa** ("the sandbox signals that no
    active commands or background tasks are in flight"), non il codice dell'agente. Un segnale preso dal lato della
    piattaforma (i comandi in corso dentro la sandbox) non richiede di toccare il codice dell'agente: potrebbe superare
-   il rischio 2c (`rischio-ai-rifare-software.md`, riga 79), proprio per le piattaforme che ospitano agenti di altri.
-   **Non è un'idea nuova:** è già in `tabella-di-marcia.md` (riga 59, "capire l'attesa dal traffico verso la sandbox"),
-   e TideSand la fa con un proxy davanti al modello (`agenti-dopo-prova1.md`, riga 65). ACE conferma che conviene
-   tenerla tra le varianti dei segnali [non verificato che funzioni per noi].
+   il rischio 2c (`rischio-ai-rifare-software.md`, riga 80), proprio per le piattaforme che ospitano agenti di altri.
+   **Non è un'idea nuova:** è già in `tabella-di-marcia-revisione-ceo.md` (riga 24, "capire l'attesa dal traffico"),
+   TideSand la fa con un proxy davanti al modello (`agenti-dopo-prova1.md`, riga 77), ed è **già nel piano v1** come
+   sorgente (2), "traffico verso la sandbox" (`fenvixd-v1-piano.md`, riga 88). ACE conferma la scelta del piano
+   [non verificato che funzioni per noi: va misurata].
 4. **Il secondo concorrente è "lo faccio da solo, gratis".** E2B lo fa in casa ed è open source; Substrate è gratis.
    Alle piattaforme medie si vende solo se battiamo questi con i numeri [non verificato].
 5. **ScaleOps è forte sui container, più debole sulle VM.** Se le sandbox su Kubernetes passano a microVM (AWS Nitro
-   Sandboxes, Kata) o gVisor (GKE), il suo metodo vede meno (agisce alla cieca sulla VM intera) [deduzione mia]. Ma su Nitro le sandbox per nodo hanno un tetto di 5 volte
-   le CPU del nodo, dimezzato sui tipi con CPU in overcommit, e non c'è snapshot né migrazione (InfoQ): lì la RAM
+   Sandboxes, Kata) o gVisor (GKE), il suo metodo vede meno (agisce alla cieca sulla VM intera) [deduzione mia]. Ma su Nitro la somma delle vCPU delle sandbox di un nodo non può superare 5 volte
+   le vCPU del nodo, dimezzato sui tipi con CPU in overcommit, e non c'è snapshot né migrazione (InfoQ): lì la RAM
    potrebbe non essere il limite [non verificato]. Non è un buco sicuro, è da controllare.
-6. **La strada concreta sulle microVM, dopo la v1** (il piano v1 le esclude: `fenvixd-v1-piano.md`, riga 43; portarle
-   nella v1 è una decisione di Mirko). Dal memo `microvm-fenvixd.md`: **strada A**, `fenvixd` fuori dalla VM manda in
+6. **La strada concreta sulle microVM è già nel piano v1.** Mirco ha deciso il 13/12 alle 17:56 che "le microVM sono
+   un obiettivo" (`fenvixd-v1-piano.md`, righe 18-19): la prova della strada A su Kata è dentro la tappa T5 (riga O6,
+   riga 47), il prodotto microVM è in v2 (T7, sezione 4). Dal memo `microvm-fenvixd.md`: **strada A**, `fenvixd` fuori dalla VM manda in
    swap la memoria della VM intera al segnale "dormi" (per esempio con `memory.reclaim` sul cgroup della VM);
    **strada B**, dentro la VM l'ospite restituisce la memoria libera con free page reporting, balloon o virtio-mem.
    Attriti: per la B il reporting va acceso prima dell'avvio della VM (configurazione del cliente) e serve un
    programma nostro nell'immagine della VM; per la A le hugepage (sopra). Altri l'hanno fatto in ricerca su Firecracker
    (Tide, AgentZip, DSec); **noi** non l'abbiamo provato su una VM vera: serve KVM.
 
-## 6. Prossimo passo proposto (serve il "sì" di Mirko)
+## 6. Prossimo passo
 
-Prova della strada A su una microVM Firecracker vera, come descritta in `microvm-fenvixd.md`, sezione 5, punto 2.
-Questa macchina non ha KVM: servono il computer di Mirko (se ha Linux) o una macchina a noleggio, da decidere e
-approvare prima.
+Nessun passo nuovo da questo memo: la prova sulle microVM è già pianificata in `fenvixd-v1-piano.md` (T5: strada A
+su Kata su un nodo GKE con virtualizzazione annidata, 85-203 $ + IVA; T7: Firecracker su server Hetzner AX42 con KVM,
+129-182 € + IVA, più 60-100 € + IVA per la macchina di T6 e T8). Entrambe le spese aspettano il sì di Mirco al piano.
 
 ## Fonti
 
@@ -226,7 +237,7 @@ approvare prima.
      dichiarato.
   10. ScaleOps stesso dice che la differenza è sapere chi è fermo (ricontrollato sulla pagina). Aggiunto.
 - **Revisore esterno, 2° giro** (nuova istanza, stesse regole, finito entro i 5 minuti): `VERDICT: FINDINGS`, 10 punti.
-  Ha ricontrollato e confermato quasi tutte le righe citate e le pagine di ScaleOps e ACE. Accettati, ricontrollati:
+  Ha detto di aver ricontrollato quasi tutte le righe citate (il 4° giro ha poi trovato 3 righe sbagliate). Accettati:
   1. (alto) In ACE il segnale "dormi" viene **dalla sandbox**, non dal codice dell'agente (ricontrollato sul blog di
      Google): un segnale dal lato della piattaforma potrebbe superare il rischio 2c. Aggiunto al punto 5.3.
   2. (alto) Contraddizione: se la strada A funziona per noi dall'esterno della VM, ScaleOps può fare lo swap della VM
@@ -242,12 +253,12 @@ approvare prima.
   - Ha detto anche che "cosa significa per noi" è sparso in 6 punti e con parole difficili: la risposta a Mirko in chat
     lo dice in parole semplici.
 - **Revisore esterno, 3° giro** (nuova istanza, sulle correzioni del 2°, finito entro i 5 minuti): `VERDICT: FINDINGS`.
-  Ha confermato tutte le righe citate. Accettati, ricontrollati sui file:
+  Ha detto di aver confermato le righe citate (il 4° giro ne ha trovate 3 sbagliate). Accettati:
   1. Hugepage: avevo detto più della fonte (E2B nel 2024, hugetlbfs o THP non verificato). Corretto.
   2. **Avevo scambiato strada A e strada B** rispetto a `microvm-fenvixd.md`. Corretto il punto 5.6.
-  3. **Falso "nei memo non l'ho trovata"**: il segnale dal traffico è già in `tabella-di-marcia.md` riga 59, e
-     TideSand lo fa (`agenti-dopo-prova1.md` riga 65). Corretto.
-  4. Il punto 5.6 contraddiceva il piano v1, che esclude le microVM. Ora dice "dopo la v1, decisione di Mirko".
+  3. **Falso "nei memo non l'ho trovata"**: il segnale dal traffico era già nei memo. Corretto, ma con due righe
+     sbagliate (sistemate al 4° giro).
+  4. Il punto 5.6 contraddiceva il piano v1. La correzione era sbagliata anch'essa (sistemata al 4° giro).
   5-10. Pausa nelle attese del modello presentata come fatto; 4 s per GiB generalizzato da E2B; 25 ms del venditore
      contro una nostra misura di caso peggiore; punto 2 incoerente con la tabella; AgentCore con fonti in
      contraddizione; proposta E2B #3823 mancante. Corretti ed etichettati.
@@ -258,4 +269,24 @@ approvare prima.
     completa". Difesa: la skill stessa prescrive la profondità "solo strategia" quando si chiede strategia e dice di
     saltare la sezione 11 senza interfaccia ("SKIPPED (no UI scope)"); non è un accorciamento. Le sezioni 1-10 sono
     state lette tutte.
-  - **Le correzioni del 3° giro non sono state rilette da un quarto revisore.**
+- **Giro finale, 4° giro** (13/12 sera, nuova istanza, regola di Mirco: si ripassa finché CLEAN): `VERDICT: FINDINGS`,
+  8 punti, ognuno ricontrollato da me sul file prima di correggere:
+  1. (alto) Il punto 5.6 diceva che il piano v1 esclude le microVM, citando la riga 43. La riga 43 è O2
+     (risveglio anticipato); il piano attuale dice "le microVM sono un obiettivo" (righe 18-19) e mette la prova su
+     Kata in T5 (O6, riga 47). Corretto.
+  2. (alto) La sezione 6 riproponeva come passo nuovo una prova già pianificata (T5 e T7). Corretta.
+  3. (alto) `tabella-di-marcia.md` riga 59 è vuota: la frase è in `tabella-di-marcia-revisione-ceo.md` riga 24.
+     Corretto.
+  4. (alto) Il segnale dal traffico è già nel piano v1 (riga 88). Corretto il punto 5.3.
+  5. (medio) TideSand è a riga 77 di `agenti-dopo-prova1.md`, non 65. Corretto.
+  6. (medio) ScaleOps "a clienti che pagano" è a riga 89 di `rischio-ai-rifare-software.md`, non 77. Corretto.
+  7. (medio) La revisione diceva "tutte le righe confermate" anche se non lo erano. Corretto.
+  8. (basso) Nitro: il tetto è sulla somma delle vCPU delle sandbox, non sul numero (ricontrollato da lui su InfoQ).
+     Corretto.
+- **5° giro** (nuova istanza, regola di Mirko: solo errori seri e provati, con la prova): `VERDICT: FINDINGS`, 1 punto.
+  Ha confermato tutte le altre righe citate, con la prova. Il punto: il memo diceva "Northflank, Beam e Namespace non
+  cercati", contro CLAUDE.md (la ricerca era gratis). Fatto: cercati e scritti sotto la tabella; la conclusione del
+  punto 2 non cambia.
+- **6° giro** (nuova istanza, stessa regola): `VERDICT: CLEAN`. Ha ricontrollato con la prova tutte le righe citate
+  (piattaforme, prove, piano v1, rischio, tabella di marcia, microvm-fenvixd) e 4 citazioni del blog ScaleOps.
+- **Giro di conferma** dopo l'unione con le modifiche di un'altra sessione e le righe riallineate (nuova istanza, sui 3 memo insieme, solo errori seri e provati): `VERDICT: CLEAN` per tutti e tre. **Fine: giro pulito.**
