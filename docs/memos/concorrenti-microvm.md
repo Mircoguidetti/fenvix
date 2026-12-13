@@ -289,3 +289,4 @@ su Kata su un nodo GKE con virtualizzazione annidata, 85-203 $ + IVA; T7: Firecr
   punto 2 non cambia.
 - **6° giro** (nuova istanza, stessa regola): `VERDICT: CLEAN`. Ha ricontrollato con la prova tutte le righe citate
   (piattaforme, prove, piano v1, rischio, tabella di marcia, microvm-fenvixd) e 4 citazioni del blog ScaleOps.
+- **Giro di conferma** dopo l'unione con le modifiche di un'altra sessione e le righe riallineate (nuova istanza, sui 3 memo insieme, solo errori seri e provati): `VERDICT: CLEAN` per tutti e tre. **Fine: giro pulito.**

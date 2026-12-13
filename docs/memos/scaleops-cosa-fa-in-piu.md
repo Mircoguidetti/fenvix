@@ -130,7 +130,7 @@ https://siliconangle.com/?p=853972 ; https://www.scworld.com/brief/autonomous-or
 | Capire chi è fermo | "tracks each workload's idle and active pattern" (come, non lo dice) | Segnali dell'agente (aggancio SDK scritto); dal comportamento non ancora (piano P4) |
 | Liberare la RAM | "moves the memory pages it isn't using to swap on the same node, which frees the RAM" | Uguale: swap a pezzi, più svuotamento della cache (prototipo) |
 | Trasformarla in soldi | "lowers the workload's memory request to match its active memory" | Non costruito (piano P3) |
-| Risveglio | "immediately brings its memory back into RAM before work resumes" | Uguale; anticipato dai segnali solo nel piano (O2) |
+| Risveglio | "When the workload wakes up, ScaleOps immediately brings its memory back into RAM before work resumes" | Uguale; anticipato dai segnali solo nel piano (O2). **Il risveglio anticipato non è un nostro differenziatore certo:** anche ScaleOps riporta la memoria in RAM prima che il lavoro riparta; se il nostro anticipo valga di più va misurato (O2) |
 | Dove | "needs eBPF ... starts on Amazon EKS", con Karpenter | Prototipo su Docker, cgroup v1 |
 
 **Dove coincide:** problema, mercato (sandbox degli agenti) e metodo base (swap della memoria ferma e ritorno prima
@@ -186,3 +186,4 @@ mia dalle pagine; prezzi e clienti della funzione non pubblici].
 - **Giro finale, 4° giro** (nuova istanza, stessa regola, sulla sezione nuova): `VERDICT: CLEAN`. Ha ritrovato parola
   per parola le citazioni del blog del 26/11; per SiliconANGLE lo strumento dà un riassunto, quindi le due citazioni
   brevi corrispondono nel senso ma non sono confermate parola per parola.
+- **Giro di conferma** dopo l'unione con le modifiche di un'altra sessione e le righe riallineate (nuova istanza, sui 3 memo insieme, solo errori seri e provati): `VERDICT: CLEAN` per tutti e tre. **Fine: giro pulito.**

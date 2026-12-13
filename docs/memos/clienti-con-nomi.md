@@ -177,3 +177,4 @@ terzi).
 - **Giro finale, 4° giro** (nuova istanza, regola di Mirko: solo errori seri e provati): `VERDICT: CLEAN`. Ha
   ricontrollato con la prova il codice di Daytona v0.190.0 (riga 54 di `resize.go`, riga 106 di `sandbox.go`, grep
   vuoto), il codice di Coder, l'avviso "private codebase" di Daytona, i nomi di Coder e le righe del piano.
+- **Giro di conferma** dopo l'unione con le modifiche di un'altra sessione e le righe riallineate (nuova istanza, sui 3 memo insieme, solo errori seri e provati): `VERDICT: CLEAN` per tutti e tre. **Fine: giro pulito.**
