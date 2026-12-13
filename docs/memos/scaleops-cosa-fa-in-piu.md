@@ -83,6 +83,34 @@ per le righe "agenti"; AWS Marketplace per Helm e prezzo; G2 (terzi) per i piani
    il motivo per cui pagano non è provato. La prova 14 (`lab/exp14-fatta-in-casa/PIANO.md`) misura proprio se il
    nostro pezzo si rifà in casa.
 
+## A chi vende ScaleOps la funzione per gli agenti? (domanda di Mirko, 13/12 sera)
+
+**Risposta: nessun cliente è nominato pubblicamente per la funzione agenti.** Cercato il 13/12 su: sito di ScaleOps
+(home, case study, blog dei case study, blog agenti), AWS Marketplace, comunicati, articoli di stampa.
+
+- **Clienti di ScaleOps in generale** (piattaforma Kubernetes), nominati sul sito: ServiceNow, BMC, Wiz, Cato,
+  Cyera, DocuSign, DraftKings, Kore.ai, Talkdesk, Arctic Wolf, OutSystems, Rubrik, Salesforce, Vantor, Outbrain,
+  Akamai, Island, Armis, Orca Security, Western Union, KBRA, AccessFintech, Kingfisher, Booksy, Rokt, Adobe, Roku,
+  Dazz. Alcuni nomi della home vengono dai nomi dei file dei loghi e potrebbero essere sbagliati.
+- **Per gli agenti:** la home mette "Agents" e "Sandboxes" tra i tipi di carico, ma senza nessun cliente accanto. Gli
+  articoli di dicembre (TokenPost 3/12, Wisevoter 3/12) citano solo "one customer workload" che è salito da 0 a 42
+  CPU in meno di un minuto, senza nome.
+- **Unico accenno:** SiliconANGLE (17/11/2026, "Autonomous orchestration helps Kubernetes keep up with AI agents")
+  nomina Adobe e Salesforce, che hanno provato la piattaforma "in read-only mode on their hardest environments". Non
+  dice che usino la funzione agenti. Un riassunto di SC Media (18/11) lo rende più forte del vero ("have begun
+  adopting these automated strategies").
+- **Lettura:** la funzione agenti è stata pubblicata sul blog il 26/11/2026 (SiliconANGLE ne scriveva già il 17/11).
+  Probabilmente la venderanno prima ai clienti che hanno già la piattaforma [deduzione mia]. A chi, oggi, non è
+  pubblico.
+- Revisione di questa sezione: gstack `plan-ceo-review` (HOLD SCOPE) e revisore esterno (altra istanza di Claude):
+  `VERDICT: FINDINGS`. Aveva trovato l'articolo originale di SiliconANGLE, che io non avevo trovato: ricontrollato e
+  usato al posto del riassunto. Non ha trovato altri clienti nominati.
+
+Fonti di questa sezione: https://scaleops.com/ ; https://scaleops.com/case-study ;
+https://scaleops.com/blog/resource_type/case-studies ; https://www.tokenpost.com/news/technology/67774 ;
+https://wisevoter.com/world/2026/12/03/scaleops-ai-agent-resource-allocation-platform ;
+https://siliconangle.com/?p=853972 ; https://www.scworld.com/brief/autonomous-orchestration-addresses-rising-cloud-costs-for-ai-agents
+
 ## Fonti
 
 - Scheda prodotto (nov. 2025): https://scaleops.com/content/uploads/2025/11/ScaleOps_OnePager_NOv25__Front.pdf
