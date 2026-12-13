@@ -30,11 +30,18 @@ def punto(prefisso, cond, k, sw, seme):
 
 
 def massimo(seme, cond, da):
-    for k in range(da, 3, -1):
+    """Scende di 1 per i primi 3 punti, poi di 2; quando regge a k dopo un salto di 2, prova k+1."""
+    k, passo, fatti = da, 1, 0
+    while k >= 4:
         if punto(f"rip{seme}", cond, k, "60", seme):
+            if passo == 2 and punto(f"rip{seme}", cond, k + 1, "60", seme):
+                k += 1
             if k - 4 >= 4:
                 punto(f"rip{seme}", cond, k - 4, "60", seme)  # controllo: regge anche più in basso
             return k
+        fatti += 1
+        passo = 1 if fatti < 3 else 2
+        k -= passo
     return 0
 
 

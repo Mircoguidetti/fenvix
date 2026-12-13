@@ -80,10 +80,12 @@ def pageout(pidlist, continua=lambda: True):
             os.close(fd)
 
 
-def rilettura(pidlist):
-    """Rilegge le pagine anonime finite in swap (bit 62 di pagemap)."""
+def rilettura(pidlist, continua=lambda: True):
+    """Rilegge le pagine anonime finite in swap (bit 62 di pagemap). Si ferma se arriva un nuovo dormi."""
     n = 0
     for p in pidlist:
+        if not continua():
+            return n
         try:
             pm = os.open(f"/proc/{p}/pagemap", os.O_RDONLY)
             mem = os.open(f"/proc/{p}/mem", os.O_RDONLY)
@@ -99,6 +101,8 @@ def rilettura(pidlist):
                 for i, j in zip(np.flatnonzero(d == 1), np.flatnonzero(d == -1)):  # tratti consecutivi in swap
                     # a pezzi da 1 MiB: il buffer resta piccolo (revisione: la RAM di fenvixd sta fuori dal limite)
                     for o in range(int(i), int(j), 256):
+                        if not continua():
+                            return n
                         try:
                             os.pread(mem, min(256, int(j) - o) * 4096, a + o * 4096)
                         except OSError:
@@ -118,8 +122,8 @@ class Sandbox:
         self.lock = threading.Lock()
         self.gen = 0
         self.stato = "SVEGLIA"
-        self.fermo = threading.Event()  # nessun dormi in corso
-        self.fermo.set()
+        self.attivi = 0  # dormi in corso (protetto da lock); la rilettura aspetta che sia 0
+        self.cond = threading.Condition(self.lock)
         self.conta = dict(dormi=0, annullati=0, sveglie=0, pageout_s=0.0, svuota_s=0.0, rilette=0)
 
     def pids(self):
@@ -136,6 +140,9 @@ class Fenvixd:
         self.lock_cpu = threading.Lock()
 
     def aggiungi(self, nome, mem_cg, freezer_cg):
+        for c, base in ((mem_cg, "/sys/fs/cgroup/memory/"), (freezer_cg, "/sys/fs/cgroup/freezer/")):
+            if not os.path.realpath(c).startswith(base) or not os.path.isdir(c):
+                raise ValueError(f"cgroup non valido: {c}")
         self.sb[nome] = Sandbox(nome, mem_cg, freezer_cg)
 
     def congelate(self):
@@ -167,12 +174,15 @@ class Fenvixd:
             if prima == "SVEGLIA":
                 return
             if self.modo == "F":
-                _scrivi(f"{s.fr}/freezer.state", "THAWED")
+                try:
+                    _scrivi(f"{s.fr}/freezer.state", "THAWED")
+                except OSError:
+                    s.conta["errori"] = s.conta.get("errori", 0) + 1  # cgroup sparito (container morto)
             s.stato = "SVEGLIA"
             s.conta["sveglie"] += 1
             if prima == "IN_DORMI":
                 s.conta["annullati"] += 1
-        threading.Thread(target=self._rileggi, args=(s,), daemon=True).start()
+        threading.Thread(target=self._rileggi, args=(s, s.gen), daemon=True).start()
 
     # ----- lavoro in sottofondo -----
     def _ancora(self, s, g):
@@ -184,12 +194,12 @@ class Fenvixd:
         with s.lock:
             if not self._ancora(s, g):
                 return
-            s.fermo.clear()
+            s.attivi += 1
             s.stato = "IN_DORMI"
             s.conta["dormi"] += 1
+        try:
             if self.modo == "F":
                 _scrivi(f"{s.fr}/freezer.state", "FROZEN")
-        try:
             t = time.time()
             pageout(s.pids(), lambda: self._ancora(s, g))
             s.conta["pageout_s"] += time.time() - t
@@ -198,29 +208,41 @@ class Fenvixd:
             t = time.time()
             f = f"{s.mem}/memory.reclaim" if CGV2 else f"{s.mem}/memory.force_empty"
             v = str(1 << 40) if CGV2 else "1"  # v2 non provato su questa macchina
-            figlio = subprocess.Popen(["sh", "-c", f"echo {v} > {f}"], stderr=subprocess.DEVNULL)
-            while figlio.poll() is None:
+            # il percorso passa come argomento, non dentro il comando (revisione di sicurezza)
+            figlio = subprocess.Popen(["sh", "-c", 'echo "$1" > "$2"', "sh", v, f], stderr=subprocess.DEVNULL)
+            while True:
+                try:
+                    figlio.wait(timeout=0.05)
+                    break
+                except subprocess.TimeoutExpired:
+                    pass
                 if not self._ancora(s, g):
                     figlio.kill()  # il kernel interrompe lo svuotamento quando c'è un segnale in attesa
                     figlio.wait()
                     s.conta["svuota_interrotti"] = s.conta.get("svuota_interrotti", 0) + 1
                     break
-                time.sleep(0.005)
             s.conta["svuota_s"] += time.time() - t
             with s.lock:
                 if self._ancora(s, g):
                     s.stato = "ADDORMENTATA"
+        except OSError:
+            s.conta["errori"] = s.conta.get("errori", 0) + 1
         finally:
-            s.fermo.set()
+            with s.lock:
+                s.attivi -= 1
+                s.cond.notify_all()
             self._cpu(c0)
 
-    def _rileggi(self, s):
-        s.fermo.wait(5)  # non rileggere mentre un dormi interrotto sta ancora finendo
+    def _rileggi(self, s, g):
+        with s.lock:  # non rileggere mentre un dormi interrotto sta ancora finendo
+            s.cond.wait_for(lambda: s.attivi == 0, timeout=5)
         with self.riletture:
             c0 = time.thread_time()
             try:
-                if s.stato == "SVEGLIA":
-                    s.conta["rilette"] += rilettura(s.pids())
+                if self._ancora(s, g):
+                    s.conta["rilette"] += rilettura(s.pids(), lambda: self._ancora(s, g))
+            except OSError:
+                pass
             finally:
                 self._cpu(c0)
 
@@ -266,19 +288,29 @@ class Cliente:
         return self._chiedi("riassunto")
 
 
+COMANDI = ("aggiungi", "dormi", "sveglia", "congelate", "riassunto")
+
+
 def servi(modo, percorso):
     fx = Fenvixd(modo)
 
     class Gestore(socketserver.StreamRequestHandler):
         def handle(self):
             p = self.rfile.readline().decode().split()
-            r = getattr(fx, p[0])(*p[1:])
+            try:
+                if not p or p[0] not in COMANDI:
+                    raise ValueError(f"comando sconosciuto: {p[:1]}")
+                r = getattr(fx, p[0])(*p[1:])
+            except Exception as e:  # risposta d'errore invece di chiudere la connessione (revisione)
+                r = {"errore": f"{type(e).__name__}: {e}"}
             self.wfile.write((json.dumps(r) + "\n").encode())
 
     if os.path.exists(percorso):
         os.unlink(percorso)
     socketserver.ThreadingUnixStreamServer.daemon_threads = True
+    socketserver.ThreadingUnixStreamServer.request_queue_size = 128
     with socketserver.ThreadingUnixStreamServer(percorso, Gestore) as srv:
+        os.chmod(percorso, 0o600)
         srv.serve_forever()
 
 
