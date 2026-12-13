@@ -1,5 +1,16 @@
 # Decision memo: il modo diverso per gli agenti è "ricalcolare invece di conservare"
 
+## Cosa ha verificato / cosa NON ha verificato
+
+**Verificato:**
+- Le misure dell'esperimento 0 sul metodo "ricalcolare" (spegnere e riaccendere i programmi ricostruibili), calcoli rifatti con awk.
+- Le citazioni di Ambar, Serena #2250, aft #1179 e degli altri strumenti, lette sulle fonti.
+
+**NON verificato (o non trattato):**
+- **Il metodo di questo memo è superato** dalle prove 1, 2 e dalla stima C0 (`agenti-dopo-prova1.md`): non va usato come stato attuale.
+- Tutto il "Cosa non è dimostrato" (sezione dedicata): agente simulato, progetto piccolo, annuncio del tool a 1,5 s ipotizzato, confronto solo con la compressione semplice.
+- Che nessuno lo faccia oltre le ricerche del 12/12.
+
 Generato con /office-hours (gstack) il 12 dicembre 2026, sessione memo, modalità Discovery.
 Branch: claude/agenti. Stato: da rivedere con Mirko.
 Mandato di Mirko: "devi trovare quello che stavamo cercando adesso. Cosa fa e come lo facciamo in modo diverso stile Olix?".

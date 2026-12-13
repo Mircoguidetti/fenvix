@@ -1,5 +1,15 @@
 # Revisione gstack `plan-ceo-review` della tabella di marcia (13/12/2026)
 
+## Cosa ha verificato / cosa NON ha verificato
+
+**Verificato:**
+- La revisione CEO completa della tabella di marcia del mattino del 13/12, con tre giri del revisore esterno e le righe di realtà controllate.
+
+**NON verificato (o non trattato):**
+- È la revisione della versione 2 della tabella di marcia: le versioni 3 e 4 (direzione ScaleOps, stima 6,5-10,5 settimane) hanno le loro revisioni nel piano v1.
+- 6 affermazioni erano non verificate al momento della revisione (riga premise-table), tra cui i numeri parziali della prova 6, poi superati.
+- Le durate sono stime.
+
 Skill: gstack `plan-ceo-review`, completa (audit, Step 0 0A-0I, sezioni 1-11, revisore esterno). Modalità HOLD SCOPE. Profondità: strategia (la tabella di marcia non progetta codice). Le scelte ai punti di approvazione sono "deciso da Claude, da rivedere" (`CLAUDE.md`, sezione gstack).
 Piano rivisto: `docs/memos/tabella-di-marcia.md`.
 Nota: la prima versione della pagina (13/12, ore 10:14) ha avuto una revisione accorciata (solo revisore esterno, 9 obiezioni). Questa revisione la sostituisce.

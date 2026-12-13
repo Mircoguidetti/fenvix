@@ -1,5 +1,17 @@
 # Agenti: dove siamo dopo la prova 1 e cosa fare (memo di strada)
 
+## Cosa ha verificato / cosa NON ha verificato
+
+**Verificato:**
+- Le prove 1-4 e la stima C0, con i dati nei `lab/exp3`-`exp7` e `exp5` citati (misure nostre, su una sola macchina, sandbox Vite).
+- Le fonti sui concorrenti citate (blog Kubernetes, guida GKE, E2B, TideSand, Ambar, SpecBox), lette sulle pagine.
+
+**NON verificato (o non trattato):**
+- Che i numeri valgano su sandbox vere di clienti: le prove usano una sola app Vite, attese scelte o rigiocate, una sola macchina.
+- La densità della prova 3 (585 contro 376 sandbox) è un calcolo da misure su poche sandbox, non una prova con molte sandbox insieme (lo misura la prova 6: stato in `lab/exp9-densita-vera/RISULTATI.md`).
+- Se un cliente paga per questo: il memo non lo tratta.
+- Lo stato di oggi: le prove 5 e 6 e la direzione su Kubernetes sono in altri file (`lab/exp8-tracce`, `lab/exp9-densita-vera`, `fenvixd-v1-piano.md`).
+
 Deciso da Claude, da rivedere. Stato: bozza per la revisione CEO di gstack.
 
 ## Cosa vendiamo e a chi (una riga)

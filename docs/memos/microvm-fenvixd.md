@@ -1,5 +1,18 @@
 # `fenvixd` sulle microVM: quante piattaforme le usano e si può liberare la RAM lì? (13/12/2026)
 
+## Cosa ha verificato / cosa NON ha verificato
+
+**Verificato:**
+- Quali piattaforme usano container o microVM: da una fonte di parte e dalle pagine delle piattaforme (vedi tabella).
+- Che liberare RAM nelle microVM si può: lo mostrano lavori pubblicati (Tide, AgentZip, swap delle VM, DSec).
+- Che questa macchina non ha `/dev/kvm` (controllato il 13/12).
+
+**NON verificato (o non trattato):**
+- Nessuna prova su una microVM vera: le strade A, B, C sono da provare.
+- Gli ostacoli (hugepage, swap sull'host, tipi di memoria): nessuno verificato come blocco o come risolto.
+- Il "28 contro 19" citato nel punto 4: giro 1 della prova 6, superato; lo stato della prova 6 si legge solo in `lab/exp9-densita-vera/RISULTATI.md` (oggi mostra ancora il giro 1, superato; il giro 2 lo aggiorna il thread della prova 6).
+- Cosa usa E2B oggi; l'elenco delle aziende con sandbox in container su Kubernetes; la proposta E2B #3823 non valutata con i conti.
+
 Passo chiesto da Mirco il 13/12 ("Sì" alla proposta 0 di `docs/memos/rischio-ai-rifare-software.md`): ricerca gratis.
 Il piano v1 (`docs/memos/fenvixd-v1-piano.md`, "Cosa non è nella versione 1") esclude microVM (Firecracker, Kata) e
 gVisor: `fenvixd` lavora sui cgroup dei container. Domande:
@@ -96,7 +109,7 @@ potrebbe farlo al segnale "dormi".
    da snapshot va provato.
 4. **Lo "svuotamento" di S dall'host non si fa.** S = `process_madvise` (uscita in swap) più `memory.force_empty`
    (v1); `memory.reclaim` su v2 è "scritto ma NON provato" (`fenvixd.py`, righe 4-6). Dall'host la cache dell'ospite
-   va in swap invece di essere buttata: il 28 contro 19 della prova 6 non si trasferisce così com'è.
+   va in swap invece di essere buttata: il 28 contro 19 della prova 6 (giro 1, superato: conta il giro 2) non si trasferisce così com'è.
 5. **Permessi.** Il cgroup della VM lo crea il "jailer" di Firecracker o Kata: `fenvixd` deve lavorare su cgroup non
    suoi (integrazione, non blocco). Al risveglio il prototipo rilegge le pagine via `/proc/<pid>/mem` (righe
    83-112), cioè leggerebbe la memoria dei clienti: problema di sicurezza. **Alternativa non provata:**

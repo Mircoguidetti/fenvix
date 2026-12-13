@@ -1,5 +1,17 @@
 # Decision memo: il modo diverso per gli agenti è "pulire prima di comprimere"
 
+## Cosa ha verificato / cosa NON ha verificato
+
+**Verificato:**
+- La misura sull'esperimento 0: la pulizia del garbage collector su Node **non** riduce la memoria (188,0 contro 190,7 MB, 3 prove per tipo, rifatto con awk).
+- I paper letti sul testo originale e controllati con la ricerca di parole, segnati [fonte] nel corpo (Ambar, TideSand, AgentZip, TenonAgent, SpecBox, DeltaBox, Uvac, Desiccant); nessuna parte del corpo è segnata [riassunto] (controllato con grep).
+
+**NON verificato (o non trattato):**
+- Quanta parte dell'heap è spazzatura negli agenti veri (P2): solo il dato del serverless (53-63%).
+- Python: non misurato (P4, proposta mai fatta).
+- Che nessun prodotto lo faccia: non trovato nelle ricerche, non escluso.
+- Se la pulizia rompe la condivisione delle pagine tra sandbox (P5).
+
 Generato da /office-hours (gstack) il 12 dicembre 2026, sessione memo, modalità Discovery.
 Branch: claude/agenti. Stato: BOZZA.
 Autorizzazione di Mirko: "sì, leggi i paper con gstack e trova il modo diverso". Ho letto e cercato, senza fare esperimenti.

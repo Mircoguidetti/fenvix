@@ -1,5 +1,16 @@
 # Revisione CEO (gstack plan-ceo-review, HOLD SCOPE), 13/12 mattina
 
+## Cosa ha verificato / cosa NON ha verificato
+
+**Verificato:**
+- TraceLab e TideSand: letti su articolo, blog e dataset; i numeri del tempo di sessione rifatti poi in `lab/exp8-tracce`.
+- Le decisioni della revisione CEO del 13/12 mattina e la correzione sulla voce esterna (91,6% blog contro 92,3% articolo).
+
+**NON verificato (o non trattato):**
+- I progetti aperti agent-freeze, agentbox #481, cheese #5099: solo i titoli dei risultati di ricerca, pagine non lette.
+- Lo svuotamento su cgroup v2 (`memory.reclaim`), i risvegli in massa, le connessioni durante il congelamento, lo swap cifrato: elencati come rischi, non provati qui.
+- Se un cliente paga: non trattato.
+
 Deciso da Claude, da rivedere. Il prodotto e il cliente sono fissi (decisione di Mirco): liberare la RAM delle sandbox degli agenti durante le attese, per aziende che fanno girare quelle sandbox sui propri server.
 
 ## Premessa (0A)

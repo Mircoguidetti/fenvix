@@ -1,5 +1,18 @@
 # Cosa fa ScaleOps per gli agenti AI, e cosa deve fare `fenvixd` v1 per batterlo (13/12/2026)
 
+## Cosa ha verificato / cosa NON ha verificato
+
+**Verificato:**
+- Cosa dichiara ScaleOps per gli agenti: pagina del 26/11/2026, intervista e video di re:Invent.
+- I limiti di Kubernetes su swap e ridimensionamento: documentazione ufficiale e codice del kubelet (sezione 3).
+
+**NON verificato (o non trattato):**
+- Come ScaleOps riconosce un agente fermo, quanto è veloce il suo risveglio e quanto costa la funzione agenti: nessuna fonte pubblica lo dice.
+- Se la funzione agenti è già disponibile a tutti o in anteprima; se gestisce Kata o gVisor.
+- I numeri "10 volte" e "3 volte": non rifatti; il prodotto non è stato provato (serve un account).
+- "Dove ScaleOps è debole" (sezione 2): deduzione dalla pagina del venditore, non provata sul prodotto.
+- Le citazioni vengono dal riassunto di uno strumento, non dal testo originale delle pagine.
+
 Direzione di Mirco del 13/12 (17:56): il concorrente di riferimento è ScaleOps sugli agenti; la v1 deve fare almeno
 quello che fa ScaleOps e andare oltre; le microVM entrano nella tabella di marcia; ogni rischio arriva con la strada
 per superarlo.
