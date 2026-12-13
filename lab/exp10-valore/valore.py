@@ -1,36 +1,55 @@
-"""Quanto vale il risparmio di RAM per un'azienda tipo, solo con dati pubblici.
+"""Quanto vale il risparmio di RAM per un'azienda tipo, solo con dati pubblici (versione 2, dopo la revisione).
+
 Cosa vendiamo e a chi: liberare la RAM delle sandbox degli agenti AI mentre aspettano, ad aziende che fanno girare
-quelle sandbox sui propri server. Si conta SOLO la RAM delle sandbox (non CPU, disco, rete, modello).
-Uso: python3 valore.py KMAX_SWAP_KERNEL SMAX_O_FMAX   (sandbox che reggono nella stessa RAM, prova 6)
+quelle sandbox sui propri server. Si conta SOLO la RAM prenotata per le sandbox: non CPU, disco, rete, modello.
 
-Dati pubblici (fonti in RISULTATI.md):
-- AWS us-east-1 on-demand, 8 vCPU: r7i.2xlarge 64 GiB 0,529 $/h; c7i.2xlarge 16 GiB 0,357 $/h
-  -> prezzo implicito della RAM = (0,529 - 0,357) / 48 $/GiB-h (stesso processore, cambia solo la RAM);
-- prezzo di listino della RAM per sandbox: Daytona 0,0162 $/GiB-h; E2B 0,0000045 $/GiB-s (= 0,0162 $/GiB-h);
-- Daytona 1 vCPU 0,0504 $/h; giro d'affari annuo dichiarato da Daytona: 100 M$ (CEO, 3/11/2026, non certificato);
-- dimensione della sandbox: E2B base 0,5 GiB, code interpreter 2 GiB; si usa 2 GiB (1 vCPU + 2 GiB).
+Uso: python3 valore.py K S [RSS_FENVIXD_MIB]
+  K = sandbox che reggono con lo swap del kernel, S = con fenvixd, nella stessa RAM della prova 6 (L = 1 GiB);
+  RSS_FENVIXD_MIB = picco di RAM di fenvixd fuori dal limite (si aggiunge alla RAM della condizione S).
+
+Dati pubblici (fonti in LEGGIMI.md):
+- AWS us-east-1 on-demand, 8 vCPU stesso processore: c7i.2xlarge 16 GiB 0,357 $/h; m7i.2xlarge 32 GiB 0,403 $/h;
+  r7i.2xlarge 64 GiB 0,529 $/h. Il prezzo della RAM si ricava dalla differenza (cambia solo la RAM).
+- Daytona: 0,0504 $/vCPU-h e 0,0162 $/GiB-h; giro d'affari annuo dichiarato dal CEO: 100 M$ (3/11/2026, non certificato).
+Ipotesi (non dati): sandbox da 1 vCPU e 2 GiB (taglia del code interpreter di E2B); variante da 0,5 GiB (taglia base).
+
+Il fattore di risparmio viene dalla prova 6 così: RAM per sandbox con lo swap del kernel = L / K;
+con fenvixd = (L + RSS_FENVIXD) / S. Risparmio = 1 - (RAM con fenvixd) / (RAM con swap del kernel).
+Vale solo se la RAM è il limite del server (nella prova 6 la CPU era al 19-24%: va dichiarato).
 """
-import sys
+import math, sys
 
-K, F = float(sys.argv[1]), float(sys.argv[2])
-ram_gib_h = (0.529 - 0.357) / 48          # $/GiB-h, costo della RAM per chi compra server AWS
-quota = 1 - K / F                          # RAM risparmiata a parità di sandbox, rispetto allo swap del kernel
+K, S = float(sys.argv[1]), float(sys.argv[2])
+RSS = float(sys.argv[3]) if len(sys.argv) > 3 else 0.0
+L = 1024.0
 ORE = 8760
+quota = 1 - ((L + RSS) / S) / (L / K)
+print(f"Risparmio di RAM rispetto allo swap del kernel: {quota:.1%} (K={K:.0f}, S={S:.0f}, fenvixd {RSS:.0f} MiB)")
 
-# Metodo 1: dal giro d'affari -> sandbox attive in media -> RAM -> costo -> risparmio
-prezzo_sb_h = 0.0504 * 1 + 0.0162 * 2      # Daytona, sandbox da 1 vCPU e 2 GiB
-sb_medie = 100e6 / (prezzo_sb_h * ORE)
-costo_ram = sb_medie * 2 * ram_gib_h * ORE
-print(f"Metodo 1: sandbox attive in media {sb_medie:,.0f}; costo RAM sui server {costo_ram / 1e6:.2f} M$/anno; "
-      f"risparmio {quota:.0%} = {costo_ram * quota / 1e6:.2f} M$/anno")
+# ---- prezzo della RAM, due coppie di server indipendenti ----
+p_a = (0.529 - 0.357) / 48   # r7i - c7i
+p_b = (0.403 - 0.357) / 16   # m7i - c7i
+print(f"Prezzo della RAM: {p_a:.5f} $/GiB-h (r7i-c7i), {p_b:.5f} $/GiB-h (m7i-c7i)")
 
-# Metodo 2: per server. Server da 64 GiB (r7i.2xlarge): quante sandbox ci stanno con lo swap del kernel e con noi,
-# a parità di comportamento misurato (stesso rapporto K:F della prova 6). Servono meno server: si risparmia la parte
-# RAM del prezzo del server (la CPU serve comunque, quindi si toglie solo la RAM, in modo prudente).
-sb_server_k = 64 / 2 * (K / K)             # riferimento: 32 sandbox da 2 GiB per server con lo swap del kernel
-sb_server_f = sb_server_k * F / K
-server_k = sb_medie / sb_server_k
-server_f = sb_medie / sb_server_f
-risparmio2 = (server_k - server_f) * 64 * ram_gib_h * ORE
-print(f"Metodo 2: server da 64 GiB {server_k:,.0f} -> {server_f:,.0f}; risparmio solo RAM {risparmio2 / 1e6:.2f} M$/anno")
-print(f"(prezzo RAM usato {ram_gib_h:.5f} $/GiB-h; fattore di densità {F / K:.2f})")
+# ---- quante sandbox attive in media ha un'azienda come Daytona ----
+prezzo_sb_h = 0.0504 * 1 + 0.0162 * 2
+sb = 100e6 / (prezzo_sb_h * ORE)
+print(f"Sandbox attive in media (100 M$/anno / {prezzo_sb_h:.4f} $ per sandbox-ora): {sb:,.0f}")
+
+for gib in (2.0, 0.5):
+    # Metodo 1: lineare. RAM prenotata x prezzo x ore x quota.
+    m1 = [sb * gib * p * ORE * quota for p in (p_b, p_a)]
+    # Metodo 2: per server, contando i server interi. Server r7i.2xlarge (64 GiB, 8 vCPU). Con lo swap del kernel
+    # ogni sandbox prenota gib; con fenvixd ne prenota gib*(1-quota). Server = ceil(sandbox / per server), dove per
+    # server = min(RAM / prenotazione, limite di CPU). Il limite di CPU usa la CPU misurata nella prova 6 per sandbox
+    # (0,03 vCPU) con margine 2x. Il risparmio è la parte RAM del prezzo dei server in meno (prudente: la CPU dei
+    # server tolti non si conta come risparmio).
+    cpu_per_sb = 0.03 * 2
+    def server(pren):
+        per = min(math.floor(64 / pren), math.floor(8 / cpu_per_sb))
+        return math.ceil(sb / per), per
+    nk, pk = server(gib)
+    nf, pf = server(gib * (1 - quota))
+    m2 = [(nk - nf) * 64 * p * ORE for p in (p_b, p_a)]
+    print(f"Sandbox da {gib} GiB: metodo 1 {m1[0] / 1e6:.2f}-{m1[1] / 1e6:.2f} M$/anno; metodo 2 server {nk:,} -> {nf:,} "
+          f"({pk} -> {pf} sandbox per server), {m2[0] / 1e6:.2f}-{m2[1] / 1e6:.2f} M$/anno")

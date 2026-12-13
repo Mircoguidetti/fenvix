@@ -62,12 +62,15 @@ print("rifinito:", m, flush=True)
 swk = "100" if m["K100"] > m["K60"] else "60"
 kmax = m["K" + swk]
 obiettivo = math.ceil(1.3 * kmax)
-print(f"F vale se regge {obiettivo}: F regge fino a {m['F']} ->", "VALE (da confermare a 1x)" if m["F"] >= obiettivo
-      else "NON VALE", flush=True)
+for c in ("S", "F"):
+    print(f"{c} vale se regge {obiettivo}: regge fino a {m[c]} ->", "VALE (da confermare a 1x e con le ripetizioni)"
+          if m[c] >= obiettivo else "NON VALE", flush=True)
 # punto decisivo a 1x: 900 s, cioè lo stesso tratto di sessione dei punti a 3x (revisione gstack, punto 7)
 DURATA_1X = str(int(float(DURATA) * 3))
 if kmax >= 4:
-    for cond, sw, k in (("K", swk, kmax), ("F", "60", obiettivo)):
+    for cond, sw, k in (("K", swk, kmax), ("S", "60", obiettivo), ("F", "60", obiettivo)):
+        if cond != "K" and m[cond] < obiettivo:
+            continue  # non regge già a 3x: il punto a 1x non cambierebbe il verdetto
         nome = f"{D}/{cond}{sw if cond == 'K' else ''}_{k:02d}_x1.json"
         if not os.path.exists(nome):
             subprocess.run(["timeout", "5400", "python3", f"{QUI}/banco.py", cond, str(k), "1", DURATA_1X, nome, L, sw],
