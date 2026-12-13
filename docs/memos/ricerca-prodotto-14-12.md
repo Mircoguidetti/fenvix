@@ -523,8 +523,12 @@ nei report precedenti; sezione 11 saltata.
   in cima alla scheda P2 aggiornato (P1 e P3 non avevano la riga). Corretti.
 - **Giro 3** (revisore esterno nuovo, 19 controlli, rilettura delle correzioni del giro 2): 0 critici, 0 alti, 0 medi,
   4 bassi; verdetto PULITO. Bassi corretti: "Fly Sprites" invece di "Fly"; il kubelet riporta `memory.high` a "max"
-  quando riconcilia (riavvio o ridimensionamento), non "a ogni cambio"; titolo del verdetto dei dazi in P2 allineato.
-  Sono correzioni di parole su righe già rilette due volte; si chiude qui il giro.
+  quando riconcilia (riavvio o ridimensionamento), non "a ogni cambio"; titolo del verdetto dei dazi in P2 allineato,
+  e con esso la frase della revisione del giro 2 che lo dava già per allineato (quarto basso).
+- **Giro 4** (revisore esterno nuovo, 11 controlli, rilettura delle correzioni del giro 3): 0 critici, 0 alti, 0 medi,
+  2 bassi; verdetto PULITO. Bassi: il conteggio del giro 3 (spiegato qui sopra); la frase su `memory.high` vale nel
+  caso con la funzione di riserva della memoria spenta [P3015 r.1020-1035], lasciata così con il motivo: con la
+  funzione accesa il kubelet scrive il suo valore, quindi il rischio per un demone che scrive nei cgroup resta.
 
-**Esito dell'aggiornamento del giro 11:** 3 giri. Rilievi per giro (critici/alti/medi/bassi): 1) 0/0/1/4; 2) 0/0/1/3;
-3) 0/0/0/4. Tutti i giri puliti.
+**Esito dell'aggiornamento del giro 11:** 4 giri. Rilievi per giro (critici/alti/medi/bassi): 1) 0/0/1/4; 2) 0/0/1/3;
+3) 0/0/0/4; 4) 0/0/0/2. Tutti i giri puliti.
