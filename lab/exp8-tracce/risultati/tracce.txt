@@ -1,0 +1,19 @@
+Sessioni 8058, giri 665453, pause umane 84102
+Pause umane (s): mediana 85, p90 905, media 2356
+
+metodo 1 (per giri): quote del tempo acceso
+  spegnimento  5 min: umano  37.3%, modello  21.4%, strumenti  36.3%, altro   5.0%  (ore accese 8,454)
+  spegnimento 15 min: umano  49.9%, modello  17.1%, strumenti  29.0%, altro   4.0%  (ore accese 10,570)
+  spegnimento 30 min: umano  56.6%, modello  14.8%, strumenti  25.1%, altro   3.4%  (ore accese 12,214)
+  spegnimento    mai: umano  91.2%, modello   3.0%, strumenti   5.1%, altro   0.7%  (ore accese 60,347)
+
+metodo 2 (spazzata): quote del tempo acceso
+  spegnimento  5 min: umano  37.3%, modello  26.2%, strumenti  36.5%, altro   0.0%  (ore accese 8,456)
+  spegnimento 15 min: umano  49.8%, modello  21.0%, strumenti  29.2%, altro   0.0%  (ore accese 10,571)
+  spegnimento 30 min: umano  56.6%, modello  18.2%, strumenti  25.3%, altro   0.0%  (ore accese 12,215)
+  spegnimento    mai: umano  91.2%, modello   3.7%, strumenti   5.1%, altro   0.0%  (ore accese 60,347)
+
+Preavviso dopo messaggio dell'utente fino alla prima chiamata a strumento (s): p10 3.8, mediana 9.5, p90 33.1, n 51580
+Preavviso dopo risultato di strumento, dall'ultimo blocco di testo/ragionamento alla chiamata (s): p10 0.01, mediana 1.18, p90 6.76, n 279383; giri senza blocco prima della chiamata: 110297
+  quota con preavviso >= 1,5 s: 30.9% (i giri senza blocco prima contano come preavviso zero)
+Argomenti delle chiamate (caratteri): mediana 197, p90 1122; durata stimata a 47 tok/s: mediana 1.05 s, p90 5.97 s; quota >= 1,5 s: 37.9%
