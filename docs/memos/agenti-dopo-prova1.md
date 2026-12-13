@@ -84,3 +84,33 @@ Lettura onesta a oggi:
 - Le varianti di congelamento danno pochi punti di N in più dello swap.
 - Non è ancora un motivo per chiudere: mancano le prove 3 e 4 e i carichi da agente di codice (language server).
 - Ma il vantaggio, se c'è, sarà piccolo in RAM. Andrà cercato nella granularità (agente vivo) e nei casi dove lo swap non arriva.
+
+## Aggiornamento (notte del 12-13/12): prova 3 finita e rivista
+
+Indicazione di Mirco (12/12 sera): prodotto e cliente restano fissi. I risultati negativi servono a cambiare tecnica dentro il prodotto, non a rimettere in discussione il prodotto. Sono d'accordo: la tecnica cambia, il prodotto no.
+
+**Prova 3** (`lab/exp6-attese-lunghe/RISULTATI.md`): 60 prove, due analisi indipendenti, due revisioni esterne.
+- Attese di 5 minuti.
+- Tecnica vincente F: congelare la sandbox, mandare la memoria in swap su disco, svuotare la RAM rimasta (`force_empty`).
+- RAM in attesa: 8 MiB contro 210 di N (−96%); con lo swap stile ScaleOps 58 MiB.
+- Pronta in 0,34 s di mediana e 0,45 s al massimo.
+- Densità a u = 0,1 core (server da 8 vCPU e 30 GiB):
+
+  | Tecnica | Sandbox per server |
+  |---|---|
+  | F | 585 |
+  | Swap stile ScaleOps | 376 |
+  | R | 348 |
+  | N | 131 |
+
+  F è prima in tutte e 4 le letture della RAM.
+- Cosa la rende diversa dallo swap dei nodi:
+  - sa quando la sandbox è ferma (segnale dell'agente) e la congela, così le pagine non risalgono;
+  - svuota la swap cache, che senza pressione resta in RAM (80-95 MiB misurati).
+- Limite: vale con l'agente fuori dalla sandbox. È il caso delle piattaforme dove l'agente chiama la sandbox come strumento, lo schema "Sandbox as Tool" di LangChain.
+- Errore trovato dal revisore e corretto: nella prima tornata quella swap cache non era contata.
+
+Direzione (deciso da Claude, da rivedere): il prodotto unisce due tecniche.
+- Con l'agente fuori dalla sandbox: congelamento + swap + svuotamento, guidati dai segnali dell'agente.
+- Con l'agente dentro: lo stesso, ma solo sui processi di contorno (prova 4, in corso).
+- R (spegnere e ricostruire) resta un'opzione solo per processi che si ricostruiscono a costo quasi zero, non come tecnica principale.
