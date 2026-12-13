@@ -23,21 +23,59 @@ fisso poi percentuale del risparmio o del valore; un concorrente prova la domand
 concorrente non lo fa" serve il perché, con prove; un'idea "cade" solo con prove, e la decisione di ritirarla resta a
 Mirko.
 
-## 1. Risposta breve
+## 1. Risposta breve (consolidata dopo i giri 1-13)
 
-Nessun candidato è "da costruire domani": tutti reggono solo a condizioni che vanno provate. Ordine, dal più forte:
+Nessun candidato è "da costruire domani": tutti reggono solo a condizioni che vanno provate, e le prove che decidono
+costano o sono lavoro nuovo (sezione 6, serve il sì di Mirco). Ordine, dal più forte; i dettagli e le fonti sono nelle
+sezioni 2-5.
 
-1. **Memoria a livelli per hosting e server KVM** ("più VM con la RAM che hai già"). È la scarsità del 2027 che Mirko
-   aveva indicato, il mercato è validato e il motore è lo stesso che sappiamo fare con `fenvixd`.
-2. **Correzioni del kernel (backport) per i produttori soggetti al Cyber Resilience Act.** Lavoro caro che oggi si
-   paga a mano; gli scanner oggi danno indicazioni per correggere, non la patch del kernel del fornitore del chip
-   provata nella CI del cliente (Exein però dice "AI-driven remediation" dentro Yocto: è il rischio da seguire).
-3. **Fenvix contro ScaleOps**: debole ma non chiuso. Lo spazio che resta è "liberare RAM senza rallentare" nelle attese
-   corte dentro il turno; va misurato.
+1. **Memoria a livelli per host KVM di hosting provider** ("più VM con la RAM che hai già"). Resta il più forte.
+   - Perché: è la scarsità che Mirco aveva indicato e i capi dei provider la dichiarano (OVH, netcup, Hetzner,
+     Infomaniak: RAM al 61% del costo di un server); su Proxmox e OpenStack un "accendi e funziona" con regolazione per
+     VM oggi non c'è (stima: la sola correzione della migrazione su Proxmox in 11-22 mesi, 5 nel caso
+     più rapido e poco probabile; la regolazione per VM non ha data); Red Hat lo costruisce solo in OpenShift; nessuno ha misurato
+     pubblicamente le VM in più su KVM con swap NVMe (Red Hat: "We lack benchmark results"; le misure pubbliche contano
+     la memoria liberata, non le VM in più).
+   - Il rischio: il concorrente gratuito è il kernel tarato (1,25-1,59 volte la densità nelle misure pubbliche, contro
+     le 2 volte dichiarate da VMware); il prodotto deve batterlo senza peggiorare la latenza.
+   - Cosa vendere (proposta, il prezzo lo decide Mirco): pilot a prezzo fisso con la misura "cosa succede se" su 10 host
+     per 3 mesi (431-5.825 €), poi il 25% del valore verificato, contato sui GB liberati e sul listino pubblico del
+     provider (172-2.330 € per host l'anno).
+   - Primi clienti con segnali pubblici: chi vende già RAM non garantita (netcup, ZAP-Hosting, HostSlim, First2Host,
+     Prepaid-Host); canale: l'elenco pubblico dei partner di Virtualizor (87 provider nell'UE27), WHMCS, la vetrina
+     Proxmox. Mercato dei provider medi UE27: 35.700-134.000 host KVM (stima in due modi, ipotesi larghe).
+   - Prova che decide: la prova 1 (circa 40-185 $ a settimana di noleggio): serve il sì.
+2. **Manutenzione del kernel per i produttori soggetti al Cyber Resilience Act.** Regge con condizioni, più piccolo.
+   - Perché: date certe sul testo (segnalazioni dall'11/9/2026, piena applicazione dall'11/12/2027, supporto per almeno
+     5 anni, multe fino a 15 M€ o 2,5% del fatturato); il prodotto è "unire le stable sui rami BSP del fornitore del
+     chip, poi i backport".
+   - Il rischio: chi compra moduli PHYTEC, embeddedTS o Toradex ha già il merge incluso; le ore vere di un merge non
+     sono pubbliche (ipotesi da 136 a 2.816 h l'anno per ramo).
+   - Cosa vendere (proposta): pilot fisso 3.600-10.800 €, poi il 30% del valore verificato con tetto: 3,6-13,5 k€ per
+     ramo l'anno; diventa interessante solo vendendo lo stesso ramo NXP a più clienti (132 k€ l'anno con 20).
+   - Prove che decidono: la prova 6 (unire una stable sul ramo NXP e contare i conflitti e le ore: gratis, ma lavoro nuovo) e la
+     prova 2 (backport fatti da agenti su casi pubblici già risolti a mano, chiamate API: spesa): serve il sì per tutte e due.
+3. **Fenvix contro ScaleOps**: più debole. Google (Agent Compute Engine, annunciato) e Blaxel coprono la stessa nicchia
+   dentro le loro piattaforme; resta solo chi ha server propri e attese del modello tra circa 5 e 30 secondi, con ripresa
+   misurata sotto circa 100 ms.
 
-Gli altri candidati sono più deboli o sono caduti con prove (sezione 5). Il giro 8 (notte) ha aggiunto un candidato
-nuovo, il CBAM per gli importatori italiani di acciaio, che il giro 9 ha indebolito; il giro 9 ha aggiunto tre candidati
-deboli o piccoli (batterie in Italia, perdite F-gas, rimborso CONAI): nessuno supera i candidati 1 e 2 (sezione 5).
+**Nuovo al giro 13, da tenere d'occhio:** "più GPU negli stessi kW" per le flotte Hopper, A100 e AMD che il software di
+Nvidia non copre (regge con condizioni; concorrente diretto Hammerhead con lo stesso prezzo a quota del valore). Usa lo
+stesso motore del candidato 1 (agente sul server, regolatore, misura): può essere il secondo prodotto se Mirco sceglie
+il candidato 1.
+
+**Gli altri** (tabella della sezione 5):
+- reggono con condizioni, ma più deboli dei primi due: provare le patch su copia del server per le banche; modelli
+  piccoli addestrati per il cliente ("perché noi" non trovato); perdite di refrigerante F-gas nei supermercati; rimborso
+  CONAI (piccolo); kW "interrompibili" dei colocation (più incerto); recupero delle somme pagate in più ai fornitori
+  dalle fatture SdI (debole come servizio a percentuale, regge come strumento per commercialisti o con pilot fisso);
+- deboli: bolletta Datadog, freddo industriale, aiuti energia per le PMI, CBAM per l'acciaio, batterie in Italia, dazi
+  UE (piccoli per cliente), rete olandese; e le scarsità guardate al giro 13 senza un candidato buono: CPU,
+  SSD/NAND, dischi, acqua, tecnici, IPv4;
+- quattro idee sono cadute con prove (la decisione di ritirarle resta a Mirco).
+
+**Decisioni per Mirco:** quale candidato seguire; il sì alla prova 1 (spesa) e, se interessa il CRA, alle prove 2
+(spesa) e 6 (gratis, lavoro nuovo); i prezzi del pilot.
 
 ## 2. Candidato 1: memoria a livelli DRAM+NVMe per host KVM (hosting e MSP)
 
@@ -663,3 +701,32 @@ L'ordine dei candidati non cambia. Sezioni 1-10 come nei report precedenti; sezi
 
 **Esito dell'aggiornamento del giro 13:** 3 giri. Rilievi per giro (critici/alti/medi/bassi): 1) 0/0/2/1; 2) 0/0/0/1;
 3) 0/0/0/0. Tutti i giri puliti.
+
+## GSTACK REVIEW REPORT, sezione 1 consolidata (plan-ceo-review, HOLD SCOPE)
+
+Skill: gstack `plan-ceo-review` sulla sezione 1 riscritta dopo i giri 1-13 (HOLD SCOPE, deciso da Claude, da rivedere).
+**0A Premessa:** Mirco deve poter leggere solo la sezione 1 e sapere ordine, perché, rischio, cosa vendere, prova che
+decide e cosa deve decidere lui. **Controllo:** ogni numero della sezione 1 confrontato con le sezioni 2-5 (61% e
+Infomaniak, 1,25-1,59 contro 2 volte, 431-5.825 €, 172-2.330 €, 87 provider, 35.700-134.000 host, 40-185 $, date CRA,
+3.600-10.800 €, 3,6-13,5 k€, 132 k€ con 20 clienti, 5-30 secondi). Nessun numero nuovo: la sezione 1 riassume.
+**Esito strategico:** ordine invariato (memoria a livelli, CRA, Fenvix); nuovo da seguire "più GPU negli stessi kW";
+tre decisioni per Mirco scritte in fondo alla sezione. Sezioni 1-10 come nei report precedenti; sezione 11 saltata.
+
+### Revisione della sezione 1 consolidata
+
+- **Giro 1** (revisore esterno nuovo, circa 32 controlli contro le sezioni 2-6 e alcune fonti): 0 critici, 0 alti, 2
+  medi, 2 bassi; verdetto PULITO. MEDI: "nessuno ha misurato quanto rende su KVM" contraddiceva la misura Amazon su VM
+  KVM [P1014]: ora dice "le VM in più su KVM con swap NVMe"; "Gli altri" lasciava fuori tre candidati che reggono con
+  condizioni (patch per le banche, modelli piccoli, kW interrompibili) e tre deboli: ora la lista è completa. BASSI: il
+  recupero fatture era detto solo "debole" (ora come nel corpo); per il CRA mancava la prova 2 (aggiunta anche alle
+  decisioni). In più, senza voto: per Fenvix aggiunta la ripresa sotto circa 100 ms. Le correzioni vanno al giro 2.
+- **Giro 2** (revisore esterno nuovo, circa 35 controlli): 0 critici, 0 alti, 1 medio, 0 bassi; verdetto PULITO. MEDIO:
+  la lista dei deboli non riportava la riga "guardati al giro 13" (CPU, SSD/NAND, dischi, acqua, tecnici, IPv4), quindi
+  "la lista è completa" del giro 1 non era vero. Aggiunta. Senza voto: nella sezione 1 il nome è ora scritto sempre
+  "Mirco". Va al giro 3.
+- **Giro 3** (revisore esterno nuovo, circa 45 controlli): 0 critici, 0 alti, 0 medi, 1 basso; verdetto PULITO. BASSO:
+  per la prova 6 mancava il costo ("gratis"). Aggiunto nei due punti. Va al giro 4.
+- **Giro 4** (revisore esterno nuovo, 8 controlli): 0 rilievi; verdetto PULITO.
+
+**Esito della sezione 1 consolidata:** 4 giri. Rilievi per giro (critici/alti/medi/bassi): 1) 0/0/2/2; 2) 0/0/1/0;
+3) 0/0/0/1; 4) 0/0/0/0. Tutti i giri puliti.
