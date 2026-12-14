@@ -1,0 +1,23 @@
+data: Mon Dec 14 08:15:01 UTC 2026
+runner:  ubuntu26 20261129.15.1
+Linux runnervm5g69j 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux
+CPU: 2 x  AMD EPYC 9V74 80-Core Processor
+               total        used        free      shared  buff/cache   available
+Mem:            7931         957        5349          44        1945        6974
+Swap:           3071           0        3071
+THP: always [madvise] never defrag: always defer defer+madvise [madvise] never
+page-cluster: 3 swappiness: 60
+zswap enabled: N
+zswap compressor: lzo
+zswap zpool: 
+zswap max_pool_percent: 20
+zswap shrinker_enabled: Y
+DAMON nel kernel:  param: 
+NAME      TYPE SIZE USED PRIO
+/swapfile file   3G   0B   -1
+--- DAMON
+# CONFIG_DAMON is not set
+# DAMON Samples
+# end of DAMON Samples
+ls: cannot access '/sys/kernel/mm/damon': No such file or directory
+ls: cannot access '/sys/module/damon_reclaim': No such file or directory

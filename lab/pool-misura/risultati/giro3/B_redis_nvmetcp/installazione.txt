@@ -1,0 +1,15 @@
+ok qemu-system-x86
+ok qemu-utils
+ok cloud-image-utils
+ok nbd-server
+ok nbd-client
+ok nvme-cli
+ok redis-server
+ok memcached
+FALLITO linux-modules-extra-7.0.0-1020-azure
+ok memtier (apt redis.io)
+memtier_benchmark v=2.6.2 sha=00000000:0 bits=64 libevent=2.1.12-stable openssl=OpenSSL 3.5.5 27 Jan 2026 prometheus=yes
+Copyright (C) 2011-2026 Redis Ltd.
+This is free software.  You may redistribute copies of it under the terms of
+the GNU General Public License <http://www.gnu.org/licenses/gpl.html>.
+There is NO WARRANTY, to the extent permitted by law.
