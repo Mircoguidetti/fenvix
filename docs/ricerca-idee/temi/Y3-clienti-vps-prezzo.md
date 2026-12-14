@@ -2,7 +2,8 @@
 
 **Cosa vendiamo e a chi:** software per aziende che affittano server virtuali (VPS) su KVM/Proxmox, che sposta la
 memoria fredda delle VM su NVMe locale o nella RAM libera di server vicini, così ogni server ospita più VM con la stessa
-RAM. Prezzo: pilot fisso, poi 25% della RAM risparmiata verificata. Concorrente diretto: AMD MEXT. Ogni numero fuori da
+RAM. Prezzo: pilot fisso, poi 25% del risparmio verificato (definizione unica in sezione 3: acquisto di RAM evitato
+per anno, solo sulla parte in più rispetto alla configurazione gratuita). Concorrente diretto: AMD MEXT. Ogni numero fuori da
 questa riga (RAM dei PC, server AI/GPU, hyperscaler) non è contato.
 
 ## Fonti
@@ -30,7 +31,7 @@ Y3025 (Counterpoint, 403), Y3027 e Y3030 (SHI/Gartner, 403), Y3038 (Linode, 403)
 
 | # | Provider | Paese | Prova KVM/Proxmox | Dimensione pubblica | Fatturato pubblico |
 |---|---|---|---|---|---|
-| 1 | Hetzner Online | DE | "We are running KVM as a hypervisor" [Y3039] | "several thousand servers" (Hetzner su di sé) [Y3009] | non trovato (bilancio in Bundesanzeiger non scaricato) |
+| 1 | Hetzner Online | DE | "We are running KVM as a hypervisor" [Y3039] | "several thousand servers" (testo standard del comunicato, Hetzner su di sé [Y3009 r.201]: non usato come misura) | non trovato (bilancio in Bundesanzeiger non scaricato) |
 | 2 | OVHcloud | FR | VPS KVM [Y3052]; Public Cloud OpenStack, hypervisor KVM [Y3059] | 250 MW connessi, 140 MW in uso [Y3042] | FY26 (a fine agosto 2026) 1.145,1 M€; Private Cloud 690,4; Public Cloud 255,1 [Y3042] |
 | 3 | netcup | DE | "KVM-based root server" [Y3035] | non trovato | non trovato |
 | 4 | Hostinger | LT | piani VPS "KVM 1/2/4/8" [Y3036]; pagina di aiuto sul KVM [Y3056] | non trovato | non trovato |
@@ -67,13 +68,17 @@ appena possono scappano da licenze care: un prezzo "a percentuale del risparmio"
 | Prezzo | Tipo | Data | Fonte |
 |---|---|---|---|
 | 450 $ -> oltre 900 $ | contratto (Counterpoint) 4Q25 -> 1Q26 | feb. 2026 | [Y3026] |
-| 1.240 $ (19,4 $/GB) | "benchmark" Samsung modulo server 64 GB | estate 2026 | [W1010] |
+| 1.240 $ (19,4 $/GB) | "benchmark" Samsung modulo server 64 GB | giugno 2026 ("around the same time" del COMPUTEX) | [W1010 r.71] |
 | +13-18% / +10-15% sul trimestre | contratti server 3Q26 / DRAM convenzionale 4Q26 (TrendForce) | 2026 | [Y3023], [Y3019] |
 | 2.488,00 $ (38,9 $/GB) e 2.799,99 $ (43,75 $/GB) | dettaglio Amazon, NEMIX RDIMM 4800/5600 | 14/12/2026 | [Y3017], [Y3016] |
 | 890-1.200 $ | usato, ultimi 12 mesi (+310% sull'anno) | 2026 | [Y3018] |
 
-Stima per dicembre in contratto [deduzione]: 1.240 $ x 1,10-1,15 = **1.364-1.426 $ (21,3-22,3 $/GB)**. Il prezzo
-contrattuale esatto di dicembre non è pubblico (TrendForce dietro abbonamento [Y3020, Y3021]).
+Stima per dicembre in contratto [deduzione] (corretta dopo la revisione Y giro 1, M1): 1.240 $ è il riferimento
+"around the same time" del COMPUTEX 2026, cioè giugno [W1010 r.71]; dopo vengono il 3Q26 (+13-18% [Y3023 r.73]) e il
+4Q26 (+10-15% [Y3019 r.126]). Quindi 1.240 × 1,13-1,18 × 1,10-1,15 = **1.541-1.683 $ (24,1-26,3 $/GB)**
+[`calcoli/Y_modello_unico.py` sezione 1 e `.awk`, uscite uguali]. Il prezzo contrattuale esatto di dicembre non è
+pubblico (TrendForce dietro abbonamento [Y3020, Y3021]). Un provider con 100+ server compra a contratto o da
+distributore, non al dettaglio Amazon: i prezzi al dettaglio restano solo come riferimento.
 
 **Quota della RAM nel costo di un server (fonti in disaccordo):**
 - ~50% nel 2023, 60-90% a metà 2026, media ~75% [RV002] (articolo di giornale, cita MEXT/Counterpoint).
@@ -84,43 +89,58 @@ contrattuale esatto di dicembre non è pubblico (TrendForce dietro abbonamento [
 - AMD: una configurazione da ~25.000 $ nove mesi prima ora quotata 35-40.000 $ [Y3029].
 Intervallo usabile: **50-75%**.
 
-**Spesa in RAM di un provider** (programma `calcoli/Y3_ram_vps_prezzo.py`, secondo modo in moduli da 64 GB
-`calcoli/Y3_ram_vps_prezzo.awk`, risultati identici in `.out` e `_awk.out`).
-Cosa si conta: RAM installata (server x 512 GB x $/GB) e spesa annua = quella cifra divisa per 5 anni di vita.
-512 GB per server: HorizonIQ ha 9,7 TB su 19 nodi = ~511 GB per nodo [Y3047, deduzione]. Vita 5 anni: **ipotesi mia**.
+**Spesa in RAM di un provider** (programma `calcoli/Y_modello_unico.py` sezione 4; secondo modo `.awk`, uscite uguali).
+Cosa si conta: RAM installata (server × R × $/GB) al prezzo contrattuale di dicembre, e la stessa cifra / 5 anni.
+- **R = RAM per server: intervallo 256-768 GB, nessuna fonte dà il valore tipico** (revisione, M2). Appoggi: Hetzner
+  AX162 (EPYC 48 core) si vende con 128 GB "up to 512 GB" [Y2020 r.177, r.198]; HorizonIQ ha 9,7 TB di RAM **delle VM**
+  su 19 nodi in cluster HA [Y3047 r.301-308], quindi ≥ ~511 GB installati per nodo (in HA serve scorta per il
+  failover) [deduzione]; Squark ha 2.000 core e 30 TB di RAM per zona [Y3045 r.297], cioè 15 GB per core, coerente con
+  l'intervallo per nodi da qualche decina di core [deduzione]. Il vecchio "512 GB da HorizonIQ" leggeva come RAM installata la RAM
+  delle VM: corretto.
+- **È un valore di rimpiazzo, non la spesa vera** (revisione, M3, accettato): server comprati nel 2023-2025 hanno
+  pagato la RAM 3,5-5 volte meno [RV002 r.44]. Il risparmio si incassa quando il provider compra server nuovi o
+  rinnova. Per questo il modello di prezzo unico divide per 5 anni: in regime ogni anno si rinnova 1/5 del parco.
 
-| Server | RAM installata (contratto 19,4-22,3 $/GB) | Spesa/anno contratto | RAM installata (dettaglio 38,9-43,75 $/GB) | Spesa/anno dettaglio |
-|---|---|---|---|---|
-| 100 | 0,99-1,14 M$ | 198.000-228.000 $ | 1,99-2,24 M$ | 398.000-448.000 $ |
-| 1.000 | 9,9-11,4 M$ | 1,98-2,28 M$ | 19,9-22,4 M$ | 3,98-4,48 M$ |
+| Server | RAM installata (24,1-26,3 $/GB, R 256-768 GB) | Acquisto RAM per anno in regime (/5) |
+|---|---|---|
+| 100 | 0,62-2,02 M$ | 123.000-404.000 $ |
+| 1.000 | 6,2-20,2 M$ | 1,23-4,04 M$ |
 
 Segnale coerente: OVHcloud ha messo nel capex FY26 ~49,5 M€ di componenti memoria e disco per il FY27 [Y3042].
 
-## 3. Prezzo a confronto: noi (25%) contro MEXT (3,99 $/GB/anno)
+## 3. Prezzo a confronto: noi contro MEXT (3,99 $/GB/anno), col modello di prezzo unico
+
+(Riscritta dopo la revisione Y giro 1, rilievi C1, M1, B2, B3. La versione precedente confrontava un nostro 25% una
+tantum con MEXT su 5 anni, e Y2 usava un altro modello: superata.)
 
 **Su quale base è il 3,99 $/GB?** Il comunicato di lancio dice solo "licensed as a subscription with an annual list price
 of $3.99 / GB" [Y3001]; RV002 dice "$3.99 per GB per year" [RV002]. **Nessuna fonte letta dice se il GB è di DRAM, di
-memoria estesa (flash) o di capacità totale.** mext.ai ora rimanda ad AMD, senza prezzi [Y3010]; archive.org bloccato
-[Y3015]. Dopo l'acquisto AMD lo vende come licenza tramite OEM, solo su hardware AMD [Y1008, letto da Y1]. Calcolo
-quindi due casi: A = per GB di DRAM del server (512 GB); B = per GB spostato su flash (= GB risparmiati).
+memoria estesa (flash) o di capacità totale.** Indizi nei due sensi in Y1 sezione 1d (Y1001 r.316-322, RW004 r.65
+verso B; Y1014 r.328-342 verso A): la base resta **non verificata**. mext.ai ora rimanda ad AMD, senza prezzi [Y3010];
+archive.org bloccato [Y3015]; una ricerca del 14/12/2026 non trova un prezzo dopo l'acquisto. Due casi: A = per GB di
+DRAM del server (R GB); B = per GB spostato su flash (= GB liberati).
 
-Server 512 GB. Noi = 25% del valore della RAM non comprata (una tantum). MEXT su 5 anni.
+**Modello di prezzo unico (uguale in Y1, Y2, Y3):** risparmio verificato all'anno = GB liberati in più rispetto alla
+configurazione gratuita × prezzo d'acquisto contrattuale / 5 anni; a noi 25%, dopo un pilot a prezzo fisso. Con
+24,1-26,3 $/GB: **noi = 1,20-1,32 $ per GB liberato per anno**. Tutti e due i prezzi sono quindi "per anno": il
+confronto non dipende più da quanti anni il cliente tiene il prodotto.
 
-| Risparmio | GB | Noi, contratto 21,3-22,3 $/GB | Noi, dettaglio 38,9-43,75 $/GB | MEXT caso B (5 anni) | MEXT caso A (5 anni) |
-|---|---|---|---|---|---|
-| 10% | 51,2 | 273-285 $ | 498-560 $ | 1.021 $ (204 $/anno) | 10.214 $ (2.043 $/anno) |
-| 20% | 102,4 | 546-570 $ | 995-1.120 $ | 2.043 $ (409 $/anno) | 10.214 $ |
-| 30% | 153,6 | 818-856 $ | 1.493-1.680 $ | 3.064 $ (613 $/anno) | 10.214 $ |
+Un server da 512 GB, $/anno (programma `calcoli/Y_modello_unico.py` sezione 2; per 256 e 768 GB tutto scala):
 
-**Risposta: siamo più economici.** Sui 5 anni MEXT costa 1,8-4,1 volte noi (caso B) e 6-41 volte (caso A).
-Eccezione: se il cliente usa MEXT meno di **1,2-1,4 anni** (prezzi contratto) o **2,4-2,7 anni** (prezzi dettaglio),
-MEXT caso B costa meno di noi [calcolo D nei due programmi].
-Fatto notevole [deduzione]: MEXT caso B su 5 anni = 19,95 $ per GB risparmiato, cioè **90-103% del prezzo contrattuale
-della RAM**: a prezzi di contratto MEXT si mangerebbe quasi tutto il risparmio. Il caso A sopra il 10-30% di risparmio
-costa più della RAM risparmiata: ha senso solo con risparmi del 50% (la configurazione che MEXT consiglia [RV002, Y1002]).
+| Risparmio | GB liberati | Noi | MEXT caso B | MEXT caso A |
+|---|---|---|---|---|
+| 10% | 51,2 | 62-67 $ | 204 $ | 2.043 $ |
+| 20% | 102,4 | 123-135 $ | 409 $ | 2.043 $ |
+| 30% | 153,6 | 185-202 $ | 613 $ | 2.043 $ |
+| 50% | 256 | 308-337 $ | 1.021 $ | 2.043 $ |
 
-**Attenzione:** il confronto vale se il nostro 25% è calcolato sul prezzo d'acquisto della RAM. Se lo calcolassimo sul
-valore di rivendita (RAM venduta come VM in più), il nostro prezzo sarebbe più alto: non l'ho calcolato.
+**Risposta: con un solo modello di prezzo siamo più economici in tutti e due i casi.** Per GB liberato MEXT costa
+**3,0-3,3 volte** noi nel caso B e **6,1-33 volte** nel caso A (dal 50% al 10% di risparmio). Il rapporto non dipende
+dalla RAM per server. Questo vale per il listino MEXT di prima dell'acquisto; il prezzo AMD di oggi non è pubblico.
+Nota (B2, corretta): MEXT caso A su 5 anni costa 1,5-1,7 volte il valore della RAM liberata anche al 50% di risparmio
+(la configurazione che MEXT consiglia [RV002, Y1002]); al 10% costa 7,6-8,3 volte.
+Il valore che il cliente tiene: col nostro modello il 75% del risparmio; con MEXT caso B il risparmio annuo per GB
+(4,8-5,3 $) meno 3,99 $, cioè solo il 17-24% [`Y_modello_unico.py` sezione 6 e `.awk`, uscite uguali].
 
 ## 4. Segnali di domanda: provider che hanno alzato i prezzi nel 2026
 
@@ -129,10 +149,17 @@ valore di rivendita (RAM venduta come VM in più), il nostro prezzo sarebbe più
 | Hetzner | annuncio feb., in vigore 1/4/2026 | nuovi ed esistenti (percentuale non letta in pagina intera) | costi di esercizio e hardware "increased dramatically" | [Y3009], [W1018] |
 | Hetzner | 15/6/2026 (nuovi ordini e rescale) | media +99% Germania, +158% USA, ~+78% Singapore; CPX41 USA da 38,99 a 120,49 €; CX/CAX +30-38%, CCX/CPX +107-204% | costi d'acquisto hardware | [Y3005], [Y3008] |
 | OVHcloud | da settembre 2026 | server in affitto +40-59%, server gaming 2026 +87%; rinnovi su hardware 2024 aumento 3-6 volte minore | memoria pagata 6x in un anno, 9x a settembre, 12x previsto l'anno dopo (dichiarazione del CEO) | [W4011]; risultati FY26: "measured adjustments to our pricing" per RAM e storage [Y3042] |
-| Leaseweb | contratti nuovi dal 1/8/2026 | media +20% (NL e DE +16%, UK +24%, USA +41%) | carenza di chip memoria e storage, IP, inflazione; costi VPS "+49% da inizio 2026" | [Y3006] |
+| Leaseweb | contratti nuovi dal 1/8/2026 | media +20% (NL, DE e CA +16%, UK +24%, USA +41%, Giappone +7%); i **prezzi** VPS sono saliti "by as much as 49% since early 2026" (fino a, non media; sono prezzi, non costi) | carenza di chip memoria e storage, IP, inflazione | [Y3006 r.73-104] (corretto dopo la revisione, M8) |
 | Scaleway | 1/6/2026 | istanze PRO2/GP1/DEV1 ~+2%; serverless +39-100% | inflazione, hardware, IP | [Y3008] (riassunto di terzi) |
 | IONOS | 2026 | VPS, percentuale non indicata | costi di esercizio e sicurezza (la RAM non è nominata) | [Y3007] |
 | Contabo | 2026 | percentuali non lette (blog bloccato) | titoli "RAMageddon" sul blog | [Y3003, Y3004 bloccate] |
+
+**Forbice degli aumenti 2026 (solo server, VPS e istanze; esclusi serverless, DNS e rete, fuori dalla nostra riga):**
+14 voci da Hetzner, OVH, Leaseweb (per paese) e Scaleway; **da +2% a +204%, mediana dei punti medi circa +37%**
+(quartili +16% e +87%) [`calcoli/Y_modello_unico.py` sezione 5 e `.awk`, uscite uguali]. Il "Total 20%" e il "fino a
+49%" di Leaseweb non sono contati per non contare due volte. Hetzner CX/CAX e CCX/CPX vengono da una fonte di terzi
+[Y3008]. Le voci non pesano per numero di clienti: la mediana dice "di solito decine di punti", non una media di
+mercato.
 
 ## Scheda
 
@@ -141,21 +168,28 @@ valore di rivendita (RAM venduta come VM in più), il nostro prezzo sarebbe più
   prima dell'acquisto [Y3001]; ora licenza via OEM, solo AMD [Y1008]; casi dichiarati: studio di Hollywood, produttore
   di chip, azienda di videogiochi [Y3001] (**venditore**). Nessun caso VPS/hosting dichiarato nelle fonti lette.
 - **(2) Se lo fanno in casa?** Non cercato in questo giro (fuori dalle 4 domande).
-- **(3) Chi paga e quanto:** provider con 100-1.000 server spendono ~0,2-4,5 M$/anno in RAM (tabella sezione 2); hanno
-  alzato i prezzi del 16-200% nel 2026 (sezione 4). Con risparmio del 20% e prezzi di contratto, 1.000 server valgono
-  per noi ~546.000-570.000 $ una tantum [calcolo, deduzione]. Se pagano: non verificabile.
+- **(3) Chi paga e quanto:** provider con 100-1.000 server comprano in regime ~0,12-4,0 M$/anno di RAM a prezzi di
+  dicembre (sezione 2, valore di rimpiazzo); hanno alzato i prezzi del 2-204% nel 2026, mediana ~37% (sezione 4). Col
+  modello di prezzo unico il **tetto** per 100 server è circa 1.400-27.000 $/anno (Y2 sezione 3, tiering intero);
+  il nostro è la parte in più rispetto alla configurazione gratuita (Δ rispetto alla configurazione gratuita: vedi
+  lab/pool-misura/README.md). Se pagano: non verificabile.
 - **(4) Difendibile?** Non analizzato in questo giro.
-- **Il modo diverso:** MEXT è per un solo server (DRAM + flash locale) e dopo l'acquisto è legato ad AMD [Y1008]; noi
-  su KVM/Proxmox qualsiasi CPU, anche RAM di server vicini, e paghi solo se risparmi. Il prezzo regge il confronto.
-- **Esito:** **candidato forte sul prezzo e sulla domanda** (deciso da Claude, da rivedere). Restano da verificare la
-  tecnica (quanto risparmio reale su VPS) e la base del prezzo MEXT.
+- **Il modo diverso:** MEXT è per un solo server (DRAM + flash locale), supportato solo nella VM ospite (regola di
+  supporto, non limite tecnico provato: Y1 1b) e annunciato solo AMD [Y1008]; noi su KVM/Proxmox qualsiasi CPU, anche
+  RAM di server vicini, e paghi solo sul risparmio in più rispetto alla configurazione gratuita. Il prezzo regge il
+  confronto col modello unico: MEXT costa 3,0-3,3 volte noi (caso B) e 6,1-33 volte (caso A) per GB liberato.
+- **Esito (allineato a Y1 dopo la revisione, A4):** il **prezzo** resta favorevole a noi, ora con un solo modello e
+  nei due casi MEXT; la **domanda** ha un segnale (aumenti di prezzo 2026) ma nessun cliente pagante verificato.
+  Esito dell'idea: **candidato debole-medio, NON scartato**, come Y1 (deciso da Claude, da rivedere). Non è "forte"
+  perché i punti (2) e (4) non sono analizzati qui e il guadagno in più rispetto a zswap/DAMON/Senpai gratuiti non è
+  ancora misurato (lab/pool-misura).
 
 ## Cosa non ho potuto verificare
 
 - Base del prezzo MEXT (GB di DRAM o di flash); prezzo MEXT dopo l'acquisto AMD.
-- Prezzo contrattuale esatto della RDIMM 64 GB a dicembre 2026 (stima 21,3-22,3 $/GB da catena di fonti).
+- Prezzo contrattuale esatto della RDIMM 64 GB a dicembre 2026 (stima 24,1-26,3 $/GB da catena di fonti).
 - KVM per Contabo, DigitalOcean, Vultr, Linode, Scaleway, Leaseweb, UpCloud (pagine bloccate o senza la parola).
 - Fatturato di Hetzner, netcup, Contabo, Ikoula, Squark, Webglobe, Seeweb (registri non scaricati).
 - Quota RAM nel costo del server: fonti tra 50% e 75%, Gartner 59% non letto.
-- Vita dei server 5 anni e 512 GB per server: ipotesi (il secondo ha un solo appoggio, HorizonIQ).
+- Vita dei server 5 anni: ipotesi. RAM per server: intervallo 256-768 GB, nessuna fonte dà il valore tipico.
 - Percentuali Hetzner di aprile e di Contabo (pagine bloccate).

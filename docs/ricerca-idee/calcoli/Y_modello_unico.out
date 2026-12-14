@@ -1,0 +1,59 @@
+(1) Prezzo contrattuale dicembre 2026 e nostro prezzo per GB liberato per anno
+  1240 x 1.13 x 1.1 / 64 =  24.08 $/GB -> noi 1.204 $/GB/anno
+  1240 x 1.13 x 1.15 / 64 =  25.18 $/GB -> noi 1.259 $/GB/anno
+  1240 x 1.18 x 1.1 / 64 =  25.15 $/GB -> noi 1.257 $/GB/anno
+  1240 x 1.18 x 1.15 / 64 =  26.29 $/GB -> noi 1.315 $/GB/anno
+  NOI: 1.204-1.315 $/GB liberato/anno | MEXT B: 3.99 -> MEXT_B/noi = 3.04-3.31
+  MEXT A per GB liberato = 3,99 / s (s = quota liberata della RAM del server):
+    s=10%: MEXT_A  39.90 $/GB liberato/anno -> MEXT_A/noi =  30.4- 33.1
+    s=20%: MEXT_A  19.95 $/GB liberato/anno -> MEXT_A/noi =  15.2- 16.6
+    s=30%: MEXT_A  13.30 $/GB liberato/anno -> MEXT_A/noi =  10.1- 11.0
+    s=50%: MEXT_A   7.98 $/GB liberato/anno -> MEXT_A/noi =   6.1-  6.6
+
+(2) Un server: noi contro MEXT, $/anno (R = 256/512/768 GB)
+  R=256 s=10% GB=  25.6: noi     31-    34 | MEXT_B    102 | MEXT_A   1021 | RAM liberata vale    617-   673 $ una volta, MEXT_A 5 anni = 7.59-8.28 x quel valore
+  R=256 s=20% GB=  51.2: noi     62-    67 | MEXT_B    204 | MEXT_A   1021 | RAM liberata vale   1233-  1346 $ una volta, MEXT_A 5 anni = 3.79-4.14 x quel valore
+  R=256 s=30% GB=  76.8: noi     92-   101 | MEXT_B    306 | MEXT_A   1021 | RAM liberata vale   1850-  2019 $ una volta, MEXT_A 5 anni = 2.53-2.76 x quel valore
+  R=256 s=50% GB= 128.0: noi    154-   168 | MEXT_B    511 | MEXT_A   1021 | RAM liberata vale   3083-  3365 $ una volta, MEXT_A 5 anni = 1.52-1.66 x quel valore
+  R=512 s=10% GB=  51.2: noi     62-    67 | MEXT_B    204 | MEXT_A   2043 | RAM liberata vale   1233-  1346 $ una volta, MEXT_A 5 anni = 7.59-8.28 x quel valore
+  R=512 s=20% GB= 102.4: noi    123-   135 | MEXT_B    409 | MEXT_A   2043 | RAM liberata vale   2466-  2692 $ una volta, MEXT_A 5 anni = 3.79-4.14 x quel valore
+  R=512 s=30% GB= 153.6: noi    185-   202 | MEXT_B    613 | MEXT_A   2043 | RAM liberata vale   3699-  4038 $ una volta, MEXT_A 5 anni = 2.53-2.76 x quel valore
+  R=512 s=50% GB= 256.0: noi    308-   337 | MEXT_B   1021 | MEXT_A   2043 | RAM liberata vale   6165-  6731 $ una volta, MEXT_A 5 anni = 1.52-1.66 x quel valore
+  R=768 s=10% GB=  76.8: noi     92-   101 | MEXT_B    306 | MEXT_A   3064 | RAM liberata vale   1850-  2019 $ una volta, MEXT_A 5 anni = 7.59-8.28 x quel valore
+  R=768 s=20% GB= 153.6: noi    185-   202 | MEXT_B    613 | MEXT_A   3064 | RAM liberata vale   3699-  4038 $ una volta, MEXT_A 5 anni = 3.79-4.14 x quel valore
+  R=768 s=30% GB= 230.4: noi    277-   303 | MEXT_B    919 | MEXT_A   3064 | RAM liberata vale   5549-  6058 $ una volta, MEXT_A 5 anni = 2.53-2.76 x quel valore
+  R=768 s=50% GB= 384.0: noi    462-   505 | MEXT_B   1532 | MEXT_A   3064 | RAM liberata vale   9248- 10096 $ una volta, MEXT_A 5 anni = 1.52-1.66 x quel valore
+
+(3) Tetto per 100 server (tiering intero, NON ancora il nostro delta), $/anno
+  R=256 K= 4.8%:    1,162 GB liberati ->   1,399-  1,527 $/anno (MEXT_B stessi GB:    4,635)
+  R=256 K= 6.4%:    1,575 GB liberati ->   1,897-  2,071 $/anno (MEXT_B stessi GB:    6,286)
+  R=256 K= 7.0%:    1,734 GB liberati ->   2,088-  2,280 $/anno (MEXT_B stessi GB:    6,919)
+  R=256 K=19.0%:    5,404 GB liberati ->   6,508-  7,105 $/anno (MEXT_B stessi GB:   21,564)
+  R=256 K=20.0%:    5,760 GB liberati ->   6,936-  7,572 $/anno (MEXT_B stessi GB:   22,982)
+  R=256 K=22.9%:    6,843 GB liberati ->   8,240-  8,996 $/anno (MEXT_B stessi GB:   27,305)
+  R=512 K= 4.8%:    2,323 GB liberati ->   2,798-  3,054 $/anno (MEXT_B stessi GB:    9,270)
+  R=512 K= 6.4%:    3,151 GB liberati ->   3,794-  4,142 $/anno (MEXT_B stessi GB:   12,572)
+  R=512 K= 7.0%:    3,468 GB liberati ->   4,176-  4,560 $/anno (MEXT_B stessi GB:   13,839)
+  R=512 K=19.0%:   10,809 GB liberati ->  13,016- 14,209 $/anno (MEXT_B stessi GB:   43,127)
+  R=512 K=20.0%:   11,520 GB liberati ->  13,872- 15,144 $/anno (MEXT_B stessi GB:   45,965)
+  R=512 K=22.9%:   13,687 GB liberati ->  16,481- 17,992 $/anno (MEXT_B stessi GB:   54,609)
+  R=768 K= 4.8%:    3,485 GB liberati ->   4,197-  4,581 $/anno (MEXT_B stessi GB:   13,905)
+  R=768 K= 6.4%:    4,726 GB liberati ->   5,691-  6,213 $/anno (MEXT_B stessi GB:   18,857)
+  R=768 K= 7.0%:    5,203 GB liberati ->   6,265-  6,839 $/anno (MEXT_B stessi GB:   20,758)
+  R=768 K=19.0%:   16,213 GB liberati ->  19,523- 21,314 $/anno (MEXT_B stessi GB:   64,691)
+  R=768 K=20.0%:   17,280 GB liberati ->  20,808- 22,716 $/anno (MEXT_B stessi GB:   68,947)
+  R=768 K=22.9%:   20,530 GB liberati ->  24,721- 26,988 $/anno (MEXT_B stessi GB:   81,914)
+  INTERVALLO UNICO (tetto, 100 server): 1,399-26,988 $/anno
+  solo R=512: 2,798-17,992 $/anno
+
+(4) Spesa RAM del provider (valore di rimpiazzo a prezzo di dicembre, e /5 anni = acquisto annuo in regime)
+  N=  100: RAM installata       616,528-    2,019,216 $ | per anno      123,306-     403,843 $
+  N= 1000: RAM installata     6,165,280-   20,192,160 $ | per anno    1,233,056-   4,038,432 $
+
+(5) Aumenti di prezzo 2026 (punto medio degli intervalli)
+  14 voci, minimo 2%, massimo 204% (estremi degli intervalli); mediana dei punti medi = 37.5%
+  quartili grezzi (posizioni n/4, 3n/4): 16.0% - 87.0%
+
+(6) Quanto del risparmio annuo resta al cliente (per GB liberato): noi = 75%; MEXT caso B = 1 - 3,99/(p/5)
+  p=24.08: risparmio 4.817 $/GB/anno; con MEXT_B resta 17.2%; con noi resta 75%
+  p=26.29: risparmio 5.258 $/GB/anno; con MEXT_B resta 24.1%; con noi resta 75%

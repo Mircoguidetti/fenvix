@@ -2,7 +2,8 @@
 
 Data: 14/12/2026. Ricercatore: sottoagente Y1. Nessun commit, nessun contatto, nessuna registrazione, nessuna spesa.
 Idea esaminata: software per provider di VPS (KVM/Proxmox) che sposta la memoria fredda delle VM su NVMe locale e/o
-nella RAM libera dei server vicini, così ogni server ospita più VM. Prezzo: pilot fisso, poi % della RAM risparmiata.
+nella RAM libera dei server vicini, così ogni server ospita più VM. Prezzo: pilot fisso, poi 25% del risparmio
+verificato (definizione unica nella Domanda 4, "Modello di prezzo unico").
 
 ## Fonti
 
@@ -48,7 +49,9 @@ server. Si contano solo i provider di VPS/hosting su KVM. Questo file non fa num
 
 ### 1a. Gira su Intel Xeon o solo AMD EPYC (oggi)?
 
-**Oggi solo AMD, per le fonti ufficiali e la stampa. Prima dell'acquisto anche Intel e ARM.**
+**Annunciato solo AMD ("will be exclusive", al futuro [Y1008 r.145]) e requisiti scritti solo EPYC/Threadripper
+[Y1001 r.125-128]. Che il programma si rifiuti di partire su Intel non è provato. Prima dell'acquisto anche Intel e
+ARM.** (corretto dopo la revisione Y giro 1, controllo #3)
 - Guida ufficiale v1.2 (8/10/2026), requisiti CPU: "AMD EPYC 7003 Series processors (or newer)" e "AMD Ryzen
   Threadripper 5000 Series processors (or newer)"; servono i flag avx e constant_tsc [Y1001 r.123-128]. Nessuna CPU
   Intel nell'elenco. Attenzione: la stessa guida, nella panoramica, scrive anche "works with any configuration ... with
@@ -64,15 +67,22 @@ server. Si contano solo i provider di VPS/hosting su KVM. Questo file non fa num
 
 ### 1b. Funziona lato host su KVM/Proxmox o solo dentro il sistema operativo?
 
-**Solo dentro il sistema operativo (nella VM ospite), non nell'hypervisor.**
+**La guida lo supporta solo dentro il sistema operativo della VM ospite. È una regola di supporto, non un limite
+tecnico provato: se funzioni sull'host KVM non si sa.** (corretto dopo la revisione Y giro 1, rilievo A2)
+- Prove che sull'host potrebbe girare: su KVM l'hypervisor è un Linux e le VM sono processi QEMU; il "MEXT Driver" è
+  un modulo del kernel caricabile, "compiled at installation time to match the host operating system and kernel
+  version" [Y1001 r.236-238]; il kernel di Proxmox VE 8 "is based on the upcoming Ubuntu 24.04 Noble" [RW006 r.63],
+  la stessa famiglia della riga Ubuntu 24.04 della tabella supportata [Y1001 r.176]; la guida dice che altre
+  combinazioni "run without modification" [Y1001 r.149-151]. Non l'ho verificato (il pacchetto non è pubblico).
 - "For virtualized environments, MEXT is deployed at the guest operating system level and not at the hypervisor
   level" [Y1001 r.213-214]. Uguale a quanto già scritto nel memo da M2006.
 - Requisiti per ogni installazione [Y1001 cap. 2]: 8+ core o vCPU; **64 GB+ di DRAM**; un SSD NVMe **non usato e non
   montato**, visto dal sistema come NVMe nativo (es. /dev/nvme1n1); **nessuno swap su disco configurato**; Secure Boot
   spento; nelle VM la CPU virtuale va messa a tipo "host".
 - Sistemi supportati: RHEL, Oracle Linux (solo kernel RHCK), SLES, Ubuntu [Y1001 tab. 2]. **Debian e Proxmox non sono
-  nella tabella** (la pagina prodotto cita Debian [RV001], la guida no). Quindi installarlo sull'host Proxmox (kernel
-  Proxmox su Debian) è fuori dal supportato [deduzione dalle due fonti].
+  nella tabella** (la pagina prodotto cita Debian [RV001], la guida no). Quindi installarlo sull'host Proxmox è fuori
+  dal **supportato**, ma il kernel di Proxmox è della stessa famiglia di quello di Ubuntu 24.04 [RW006 r.63]: è una
+  regola che AMD può cambiare, non un ostacolo tecnico [deduzione].
 - The Next Platform dice che funziona "on bare metal machines as well as those that have workloads orchestrated by
   virtual machine hypervisors" [RV002]: si riferisce alle VM come ambiente dove gira, non a una gestione dall'host
   [deduzione, confermata da Y1001].
@@ -82,12 +92,13 @@ server. Si contano solo i provider di VPS/hosting su KVM. Questo file non fa num
 
 ### 1c. Serve un core per VM?
 
-**Sì: due core per ogni installazione (quindi per ogni VM in cui lo metti).**
+**Sì: 1-2 core per ogni installazione (quindi per ogni VM in cui lo metti, se resta nella VM).**
 - FAQ AMD: "AMD MEXT requires two CPU cores: one for the AI Engine and one for the daemon" [RV001 r.399].
 - Test Azure: "174 schedulable CPUs and 2 CPUs reserved for MEXT" [Y1003].
 - The Register: "in virtualized environments, the software requires one core per VM or VPC, so the overhead scales
   with virtualization" (AMD non aveva ancora chiarito) [Y1008]. La guida dice che il motore AI gira "on a single CPU
   core" [Y1001 r.243]. Le fonti dicono 1 o 2 core per istanza; il punto comune è che il costo cresce col numero di VM.
+  Se un giorno girasse sull'host (1b), il costo sarebbe 1-2 core per host, come il nostro [deduzione].
 
 ### 1d. Prezzo attuale e come si compra
 
@@ -97,6 +108,12 @@ server. Si contano solo i provider di VPS/hosting su KVM. Questo file non fa num
   325 per 512, 650 per 1 TB, 2.600 per 4 TB [Y1014] → **7,50-7,62 $/GB-anno** se diviso sulla memoria totale [calcolo
   Y1, due modi]. Non so su quale base contassero (memoria totale o solo la parte su flash): è un dato vecchio (settembre
   2025) e diverso da 3,99.
+- **Indizi sulla base del prezzo (aggiunti dopo la revisione Y giro 1, rilievo A5), nessuno decisivo:**
+  verso "per GB su flash" (caso B): il prodotto si configura in GB di "MEXT Memory" (`mextMemory`, di default 20%
+  della DRAM) [Y1001 r.316-322]; RCRTech scrive "per GB per year of managed memory" [RW004 r.65] (terzi, ambiguo).
+  Verso "per GB di memoria totale" (caso A): nelle slide 2025 il ricavo MEXT è lo stesso per 50% e per 25% di DRAM
+  [Y1014 r.328-342]. La base resta **non verificata**. Il caso A ci favorisce sempre; nel caso B, col modello di
+  prezzo unico (sotto, "Modello di prezzo unico") MEXT costa 3,0-3,3 volte noi per GB liberato.
 - **Oggi (dopo AMD):** prezzo non pubblico; non trovato dopo 3 ricerche. Come si compra: "license sold through OEM
   partners"; fase 1 = rendere i sistemi "Mext ready" con OEM "like HPE"; fase 2 = vendere licenze e spedire EPYC con
   RAM View preinstallato [Y1008]. Prova di valutazione: "work with your AMD Sales representative" / "no-cost
@@ -153,7 +170,8 @@ prodotti nuovi del 2026 (Liqid, UnifabriX, Panmnesia) sono **hardware CXL**. MEX
 | **memory.reclaim / memory.high (cgroup v2)** | Recupero proattivo: "echo 1G > memory.reclaim" toglie RAM a un cgroup; con chiave `swappiness` | sì: ogni VM di Proxmox ha il suo cgroup (da 9.0 Proxmox mostra la memoria e la pressione PSI del cgroup di ogni VM) | [Y1032 r.1072-1137; Y1030 r.3372-3376] |
 | **DAMON_RECLAIM** | Nel kernel: trova zone non toccate da N secondi (default 120 s) e le manda fuori, con limite di velocità e soglie; la doc cita proprio la virtualizzazione con overcommit | su tutto l'host; con DAMON "usage" anche per processo (pid di QEMU) e con filtri per cgroup | [Y1028; Y1033 r.1085-1130] |
 | **DAMOS migrate_hot/migrate_cold** | Sposta pagine calde/fredde tra nodi NUMA (serve a memoria CXL, non a NVMe) | per processo/cgroup | [Y1033 r.740-745] |
-| **memtierd (Intel, open source)** | Daemon che traccia gli accessi per cgroup e "moves data to different NUMA nodes or swaps it out, based on last access times or access frequency" | sì | [Y1031]; ultima versione 15/3/2024 secondo M2021 (memo, non riletto) |
+| **memtierd (Intel, open source)** | Daemon che traccia gli accessi per cgroup e "moves data to different NUMA nodes or swaps it out, based on last access times or access frequency"; sa anche riportare in RAM ("swapping data out and back into RAM") | sì | [Y1031 r.10-15]; ultima versione 15/3/2024 secondo M2021 (memo, non riletto) |
+| **DAMOS `willneed`** | Chiama `madvise(MADV_WILLNEED)` su una zona scelta da DAMON in base agli accessi [RW005 r.711-719]; nel kernel, su memoria anonima e shmem, rilegge dallo swap le pagine della zona (`swapin_walk_pmd_entry` → `read_swap_cache_async`) [RX001 r.169-200, r.248-268]. È un prefetch grezzo per zone, non predittivo per pagina | per processo (pid di QEMU) | [RW005; RX001] |
 | **Senpai (Meta, open source)** | Recupero proattivo guidato da PSI per cgroup | sì | [S1 da S1024] |
 | **Swap Tiers (livelli di swap per cgroup, es. NVMe/rete)** | **Non nel kernel.** Il 22/7/2026 il manutentore memcg Johannes Weiner: "We will not be merging a memcg swap tier interface until the swap side has a story for indirection and backend migration" (citato nella risposta) | — | [Y1035]; a fine ottobre 2026 ancora "ongoing swap tier work" [Y1034] |
 | **Proxmox "memory tiering"** | **Non c'è** nella Roadmap pubblica (sezioni SDN, CRS/HA, Cattle and Pets, Health Checks, Storage, Virtualization, Installation): l'unica voce memoria è quote/limiti per pool | — | [Y1030 r.719-815] |
@@ -164,12 +182,16 @@ swap su NVMe + zswap sull'host, limitare lo swap per VM, e con un piccolo script
 ("se basta una configurazione non è un prodotto"), il "spostare le pagine fredde su NVMe" in sé NON è un prodotto.**
 
 **Cosa la configurazione NON dà (verificato nelle fonti):**
-1. **Riportare le pagine in RAM prima che servano (prefetch).** Lo swap/zswap/DAMON riportano la pagina solo al
-   page fault [Y1027 "During a page fault ... the swapin code calls the zswap load"]; DAMON_RECLAIM fa solo "page out"
-   [Y1028]. È proprio quello che MEXT vende [RV002; Y1001 cap. 4.2] (e lo dice anche XPU.pub: l'OS "doesn't begin
-   fetching a page until it's needed" [Y1015]).
+1. **Prefetch predittivo per pagina (sequenze apprese).** La configurazione dà un prefetch **grezzo**: DAMOS
+   `willneed` riporta in RAM zone intere secondo lo schema di accesso [RW005 r.711-719; RX001 r.248-268], memtierd sa
+   riportare in RAM [Y1031], e il readahead dello swap porta le pagine vicine al page fault. Non dà un prefetch che
+   impara la sequenza delle pagine e le riporta prima del fault: DAMON_RECLAIM fa solo "page out" [Y1028], zswap
+   riporta al fault [Y1027]. Il prefetch predittivo è quello che MEXT vende [RV002; Y1001 cap. 4.2] (XPU.pub: l'OS
+   "doesn't begin fetching a page until it's needed" [Y1015]). (corretto dopo la revisione Y giro 1, rilievo A3)
 2. **Livelli di swap per VM (es. "prima la RAM di un altro host, poi l'NVMe").** Swap Tiers è fermo [Y1035].
-3. **Un livello "RAM di un altro host" su rete normale:** nessun prodotto (Domanda 2).
+3. **Un livello "RAM di un altro host" su rete normale:** nessun prodotto (Domanda 2). Con la sola configurazione si
+   può forse usare come swap ad alta priorità un ramdisk di un altro host esportato con NVMe/TCP (idea del revisore,
+   non provata; rischio noto di stallo dello swap su disco di rete): non l'ho verificato.
 4. **Una regola che decide quanto togliere a ogni VM senza rovinare il servizio e misura il risparmio** (serve per farsi
    pagare a percentuale): gli strumenti danno le leve, non la misura né la garanzia [deduzione]. Senpai e memtierd
    coprono una parte della regola (open source).
@@ -184,7 +206,8 @@ swap su NVMe + zswap sull'host, limitare lo swap per VM, e con un piccolo script
 (NVMe, e se serve RAM di altri host), le riporta prima che servano e misura le VM in più; lo compra il provider VPS.
 
 **(1) Chi lo vende già e quanto bene.**
-- AMD MEXT: stesso meccanismo (offload + prefetch con AI) [RV001; Y1001], ma **dentro la VM**, una VM grande (64 GB+),
+- AMD MEXT: stesso meccanismo (offload + prefetch con AI) [RV001; Y1001], ma supportato solo **dentro la VM** (regola
+  di supporto, vedi 1b), una VM grande (64 GB+),
   8+ vCPU, NVMe dedicato visto come nativo, 1-2 core per istanza, swap vietato, solo EPYC/Threadripper, venduto con OEM
   [Y1001; Y1008; RV001]. Numeri buoni ma del venditore: ~87-99,7% delle prestazioni con metà DRAM [Y1002; Y1004], +40%
   di lavoro sulla stessa VM Azure [Y1003].
@@ -201,23 +224,41 @@ Y1]. Nessun numero di mercato qui.
 
 **(4) Difendibile contro "lo rifaccio con Claude e open source"?**
 - Debole la parte base (è configurazione).
-- Più forte la parte "prefetch dall'host per tante VM piccole": il kernel non la fa [Y1027; Y1028]; MEXT la fa ma
-  solo dentro una VM grande e solo su AMD [Y1001; Y1008]. Che un prefetch dall'hypervisor funzioni bene su VM
+- Più forte la parte "prefetch predittivo dall'host per tante VM piccole": il kernel ha solo un prefetch grezzo
+  (DAMOS `willneed`, readahead) [RW005; RX001]; MEXT fa quello predittivo ma, secondo la guida, solo dentro una VM
+  grande e solo su AMD [Y1001; Y1008]. Che un prefetch dall'hypervisor funzioni bene su VM
   piccole e miste: **non verificato** (nessuna misura pubblica trovata).
 
 **Il modo diverso (cosa resta, con le prove):**
 
 | Punto | Noi | MEXT oggi | Prova |
 |---|---|---|---|
-| Dove gira | sull'host (hypervisor), un solo processo per host | nella VM ospite, "not at the hypervisor level" | [Y1001 r.214] |
-| Dimensione VM | anche VPS piccole | 64 GB+ e 8+ vCPU per istanza | [Y1001 r.123-133] |
-| Costo CPU | fisso per host [obiettivo, non provato] | 1-2 core per istanza, "scales with virtualization" | [RV001; Y1008; Y1003] |
+| Dove gira | sull'host (hypervisor), un solo processo per host | supportato nella VM ospite, "not at the hypervisor level": **regola di supporto, che AMD può cambiare**; sull'host KVM non provato in nessuna direzione (1b) | [Y1001 r.214, r.236-238; RW006 r.63] |
+| Dimensione VM | anche VPS piccole | 64 GB+ e 8+ vCPU per istanza (requisito scritto; sull'host varrebbe per l'host, non per la VM) | [Y1001 r.123-133] |
+| Costo CPU | fisso per host [obiettivo, non provato] | 1-2 core per istanza, "scales with virtualization"; **se girasse sull'host, 1-2 core per host** | [RV001; Y1008; Y1003] |
 | CPU dell'host | Intel e AMD | "exclusive to AMD hardware"; requisiti solo EPYC/Threadripper | [Y1008; Y1001] |
 | Disco | NVMe già nell'host, condiviso | NVMe dedicato, non montato, "native NVMe" | [Y1001 r.123-133] |
 | Swap e zswap esistenti | convive | "No disk swap devices may be configured" | [Y1001 r.197] |
-| Sistema | Proxmox/Debian | Debian/Proxmox non nella tabella supportata | [Y1001 tab. 2] |
+| Sistema | Proxmox/Debian | Debian/Proxmox non nella tabella supportata: **regola di supporto**; il kernel di Proxmox è della famiglia Ubuntu 24.04, che è supportata | [Y1001 tab. 2; RW006 r.63] |
 | RAM di altri host | possibile livello in più | non fa rete | [RV001] |
-| Vendita | diretta al provider, a % del risparmio | licenza tramite OEM | [Y1008] |
+| Prefetch | predittivo dall'host per VM [obiettivo, non provato] | predittivo nella VM | [Y1001 cap. 4.2] |
+| Vendita | diretta al provider: pilot fisso, poi 25% del risparmio verificato (modello unico sotto) | licenza tramite OEM | [Y1008] |
+
+**Lettura della tabella dopo la revisione:** le righe "Dove gira", "Costo CPU" e "Sistema" sono **regole di supporto**
+di MEXT, non limiti tecnici provati. Restano come differenze scritte e annunciate: solo AMD [Y1008], niente rete
+[RV001 r.401], niente misura del risparmio per farsi pagare a percentuale, vendita via OEM. Se AMD supportasse l'host
+KVM, ci resterebbero: Intel, il livello "RAM di altri host", il modello di prezzo a risparmio, il canale diretto.
+
+### Modello di prezzo unico (vale per Y1, Y2, Y3; aggiunto dopo la revisione Y giro 1, rilievo C1)
+
+- **Risparmio verificato, per anno** = GB di RAM liberati **in più rispetto alla configurazione gratuita del cliente**
+  (zswap/DAMON/Senpai, misurata nel pilot) × prezzo d'acquisto contrattuale della RAM / 5 anni di vita del server.
+  È l'acquisto di RAM evitato, per anno (in regime ogni anno si rinnova 1/5 del parco).
+- **Nostro prezzo:** pilot a prezzo fisso, poi 25% di quel risparmio, ogni anno in cui c'è. Con la RAM a contratto di
+  dicembre 2026 (24,1-26,3 $/GB, vedi Y3) fa **1,20-1,32 $ per GB liberato per anno**.
+- **Contro MEXT (3,99 $/GB/anno, prezzo prima di AMD):** caso B (per GB su flash) costa **3,0-3,3 volte** noi per GB
+  liberato; caso A (per GB di DRAM) **6,1-33 volte** (risparmio dal 50% al 10%). Programma
+  `calcoli/Y_modello_unico.py`, secondo modo `Y_modello_unico.awk`, uscite uguali.
 
 **Limiti onesti (non gonfiare):**
 - Il vantaggio contro MEXT è di **forma e canale**, non di metodo: il prefetch con AI è loro, e il loro gruppo
@@ -227,10 +268,14 @@ Y1]. Nessun numero di mercato qui.
 - La parte base è configurazione gratis (Domanda 3); il valore deve venire dal prefetch dall'host e dalla misura
   garantita del risparmio. Nessuno dei due è ancora provato da noi.
 
-**Esito: candidato debole-medio, NON scartato.** Motivo: il mercato è validato (AMD ha comprato MEXT, 145 sistemi,
-prezzo per GB pubblico prima dell'acquisto [Y1008; RV002]); il segmento VPS con VM piccole, host Intel o Proxmox è
-**escluso dalle regole scritte di MEXT** [Y1001; Y1008]; nessun prodotto per quel segmento trovato. Non è "forte"
-perché la base è configurazione, il prefetch dall'host non è misurato e il concorrente ha le competenze per coprire il
+**Esito: candidato debole-medio, NON scartato.** Motivo: l'interesse è validato da un acquisto (AMD ha comprato
+MEXT; prezzo per GB pubblico prima dell'acquisto [Y1008; RV002]); clienti paganti non pubblici (145 sistemi è un
+numero del venditore; le licenze sono in "fase 2", AMD "aims to begin selling" [Y1008 r.147]); il nostro segmento è
+nel radar della stampa (RCRTech indica le "second-tier clouds" come primo mercato naturale [RW004 r.81]: un rischio,
+non un'esclusione). Il segmento VPS con VM piccole, host Intel o Proxmox è **fuori dalle regole scritte di MEXT**
+[Y1001; Y1008] (regole di supporto, non limiti tecnici provati); nessun prodotto per quel segmento trovato. Non è "forte"
+perché la base è configurazione, il guadagno **in più** rispetto a zswap/DAMON/Senpai gratuiti non è misurato
+(Δ rispetto alla configurazione gratuita: vedi lab/pool-misura/README.md), il prefetch predittivo dall'host non è misurato e il concorrente ha le competenze per coprire il
 buco. **Prossimo passo possibile (serve il "sì" di Mirko):** misura gratuita già proposta in `notte-14-12.md`
 (confronto con DAMON_RECLAIM/zswap e page fault NVMe vs RAM remota), più una prova di prefetch semplice dall'host su
 VM piccole.
@@ -240,7 +285,8 @@ VM piccole.
 ## Cosa non ho potuto verificare
 
 - Prezzo MEXT dopo l'acquisto (non pubblico); se HPE o Dell lo vendano già (nessuna pagina OEM trovata).
-- Se MEXT si rifiuti davvero di partire su Intel, e se si possa installare sull'host Proxmox (non ho il pacchetto).
+- Se MEXT si rifiuti davvero di partire su Intel, e se funzioni sull'host Proxmox (non ho il pacchetto): non
+  l'ho verificato in nessuna direzione.
 - Base di calcolo della colonna "MEXT Revenue" delle slide SDC 2025 (memoria totale o solo flash).
 - Il brevetto MEXT ("patent-pending" [Y1001]): numero non trovato; il PDF USPTO 12131065 è un'immagine e non so di chi sia.
 - Le slide FMS 2025 di Smerdon (timeout).

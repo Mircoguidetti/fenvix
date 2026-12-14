@@ -2,7 +2,7 @@
 
 Data: 14/12/2026. Ricercatore Y2. Idea: tiering/pool della memoria delle VM per provider VPS (schede `S3-*.md`).
 
-**Fonti lette (21 file in `fonti/`):** Y2001 (schema Azure V2), Y2003 (schema Alibaba 2018), Y2004 (documento Alibaba
+**Fonti (21 file in `fonti/`: 18 letti da me + 3 ripresi da S3 senza rileggerli):** Y2001 (schema Azure V2), Y2003 (schema Alibaba 2018), Y2004 (documento Alibaba
 2018), Y2005 (schema Azure V1), Y2006 (schema Google 2011), Y2008 (Reiss et al., analisi traccia Google, SoCC 2012),
 Y2009 (Micron 7500, product brief: testo quasi tutto in immagini), Y2010 (Micron 7500/7450, tech brief), Y2011
 (Samsung PM9A3, datasheet), Y2012 (PM9A3 whitepaper: grafici per coda, valori solo in immagine), Y2013 (Kioxia CD8P,
@@ -52,7 +52,7 @@ poi la stessa quota sull'intero parco (pesata con la memoria assegnata) e la mem
 | p25 - p75 (solo Python) | 44,2-92,2% | 1,9-31,0% |
 | **Parco, pesato con la memoria assegnata** | **49,3% / 44,0%** | **22,9% / 22,9%** |
 | Parco, senza page cache non mappata (solo Python) | 55,0% | non nel dataset |
-| Server: memoria libera, mediana (p10-p90) | 51,3% (30,4-77,2%) / uguale | 9,3% (8,2-12,5%) / uguale |
+| Server: memoria libera, mediana (p10-p90) | 51,3% (30,4-77,2%) / uguale | 9,3% (8,2-12,5%) / uguale (vedi nota su Memtrade) |
 | Server: parco | 53,8% della capacità / uguale | media 11,9% |
 
 Note di lettura:
@@ -67,8 +67,15 @@ Note di lettura:
   nella documentazione: che `mem_util_percent` del contenitore sia in percentuale della sua `mem_size` (lo schema non
   lo dice [Y2003]). Sono contenitori Java di servizi online, già compattati insieme a lavori batch: il server ha solo il
   9% di memoria libera (mediana).
-- **"Non usata" non vuol dire "fredda".** In tutte e due le tracce l'uso misurato **include la page cache** del kernel
-  [Y2008]; nessuna traccia dà gli accessi alle pagine. Quindi: (a) la quota "usata ma poco cambiata" **non si può
+- **Alibaba, 9,3% libero contro "almeno 30%" di Memtrade (nota, revisione Y giro 1, M6):** Memtrade, sulla stessa
+  traccia 2018 [S3002 r.1041], scrive "at least 30% of the total memory capacity always remains unused" [S3002
+  r.199-201], su 36 ore [S3002 r.196-198]. Io ho letto solo l'inizio di `machine_usage` (primi 300 MB) e uso
+  `mem_util_percent` del server, che lo schema non definisce [Y2003]. Le cause possibili (finestra di tempo diversa,
+  definizione diversa di "usata", page cache dentro o fuori) **non le ho verificate**: servirebbe riscaricare il file
+  intero. S3 r.70 usa il numero di Memtrade: lo segnalo, non modifico S3.
+- **"Non usata" non vuol dire "fredda".** Nella traccia Google l'uso misurato **include la page cache** del kernel
+  [Y2008]; per Alibaba non si sa (Y2003 e Y2004 non nominano la cache; corretto dopo la revisione, M4). Nessuna
+  traccia dà gli accessi alle pagine. Quindi: (a) la quota "usata ma poco cambiata" **non si può
   stimare** da questi dati; l'unica cosa vicina è la page cache non mappata di Google (porta la quota da 49% a 55%);
   (b) Reiss et al. aggiungono che l'uso di memoria dei task lunghi "changes very little" nel tempo [Y2008]: stabile non
   vuol dire freddo, ma è coerente con molta memoria toccata una volta e poi ferma [deduzione].
@@ -102,46 +109,55 @@ Note di lettura:
   rete, con 3 copie [Y2022]). Nei 3 VPS misurati la lettura a coda 1 sta tra 38 e 120 µs di media, ma la coda (p99,9)
   arriva a 157-561 µs [Y2018]. Per il candidato 1 conta il disco **dell'host**, non quello del VPS: il dato del VPS è
   solo un limite alto (aggiunge virtualizzazione ed eventuale rete) [deduzione].
-- Conclusione per M3 di S3: la D "da scheda tecnica" (60-90 µs) è confermata dai VPS reali **in media**; la coda lunga
-  (fino a 0,56 ms al p99,9 nel VPS peggiore) non c'è nelle schede tecniche e va misurata sull'host del cliente.
+- Conclusione per M3 di S3: la D "da scheda tecnica" (60-90 µs) è confermata **in media da due VPS su tre (89-119
+  µs)**. Il terzo (38 µs di media, ma 0,56 ms al p99,9) sta sotto la latenza tipica di un NVMe Gen4 e probabilmente
+  risponde la cache dell'host [deduzione, non verificata: un Gen5 veloce arriva a ~30 µs, S5005]; lo tolgo dalla
+  conferma (revisione, M5). La coda lunga non c'è nelle schede tecniche e va misurata sull'host del cliente.
 
 ---
 
-## 3. Valore del candidato 1 (100 server, a noi 25%) con la quota misurata come limite
+## 3. Valore del candidato 1 (100 server) col modello di prezzo unico
 
-**Cosa vendiamo e a chi:** livelli DRAM + NVMe (candidato 1) a un provider VPS KVM medio. **Cosa si conta:** solo la RAM
-vendibile in più su 100 server × 512 GB, con 90 server limitati dalla RAM (ipotesi di S3), al prezzo di listino (tetto
-Hetzner CX23, 17,97 €/GB/anno), di cui a noi il 25%. Formula di S3/RG: GB in più = 0,9 × 51.200 × K/(1−K).
+(Riscritta dopo la revisione Y giro 1, rilievi C1, A1, M7. La versione precedente usava il 25% del **listino** annuo
+CX23, cioè 4,49 €/GB/anno, più caro di MEXT caso B: era un modello diverso da Y3. I numeri vecchi, 9.700-61.500
+€/anno, sono superati.)
 
-- **Caso centrale:** K = quote davvero spostate dagli iperscalatori (RG): Google 4,8-6,4%, Meta 7-19% (applicazioni)
-  e 20-32% (con i sidecar).
-- **Limite:** K non supera la quota di RAM assegnata e non usata misurata al punto 1. Prendo la più bassa tra i parchi
-  e tra i due metodi: **22,9%** (Alibaba; Google dà 44-49% e non limiterebbe nulla). Effetto: solo il caso Meta con
-  sidecar (32%) viene tagliato a 22,9%; tutti gli altri restano sotto.
+**Cosa vendiamo e a chi:** livelli DRAM + NVMe (candidato 1) a un provider VPS KVM che paga i server. **Cosa si conta:**
+solo la RAM che il provider non deve più comprare, su 100 server, con 90 server limitati dalla RAM (ipotesi di S3).
 
-**Risultato (programma `calcoli/Y2_valore_c1.py`; secondo modo `Y2_valore_c1.awk`, simulazione server per server a
-passi di VM da 4 GB):** vedi le uscite `Y2_valore_c1.out` e `Y2_valore_c1_awk.out`.
+**Modello di prezzo unico (uguale in Y1, Y2, Y3):** risparmio verificato all'anno = GB liberati × prezzo d'acquisto
+contrattuale della RAM (24,1-26,3 $/GB a dicembre 2026, vedi Y3) / 5 anni; a noi il 25%, dopo un pilot a prezzo fisso.
+Fa **1,20-1,32 $ per GB liberato per anno**. Tutto in dollari: nessun cambio euro/dollaro da indovinare.
+Formula dei GB liberati (S3/RG): GB = 0,9 × 100 × R × K/(1−K), con R = RAM per server.
 
-| K (quota spostata) | dopo il limite 22,9% | GB in più (Python / awk) | a noi €/anno (Python / awk) |
+- **K, scenari (non limiti):** quote spostate dagli iperscalatori (RG): Google 4,8-6,4%, Meta 7-19% (applicazioni) e
+  20% (con i sidecar); 22,9% è la quota di RAM assegnata e non usata di Alibaba (punto 1), usata come **scenario
+  alto**, non come limite fisico: su KVM la RAM mai toccata dall'ospite si recupera già con overcommit, ballooning e
+  KSM, e quello che conta è la RAM **usata ma fredda**, che queste tracce non misurano (rilievo M7, accettato).
+- **R = 256-768 GB per server** (nessuna fonte dà il valore tipico; vedi Y3 sezione 2).
+
+**Risultato (programma `calcoli/Y_modello_unico.py`, sezione 3; secondo modo `Y_modello_unico.awk`, bisezione server
+per server; uscite uguali):**
+
+| K | R = 256 GB | R = 512 GB | R = 768 GB |
 |---|---|---|---|
-| Google 4,8% | 4,8% | 2.323 / 2.160 | 10.438 / 9.704 |
-| Google 6,4% | 6,4% | 3.151 / 2.880 | 14.155 / 12.938 |
-| Meta app. 7% | 7% | 3.468 / 3.240 | 15.582 / 14.556 |
-| Meta app. 19% | 19% | 10.809 / 10.800 | 48.559 / 48.519 |
-| Meta con sidecar 20% | 20% | 11.520 / 11.520 | 51.754 / 51.754 |
-| Meta con sidecar 32% | **22,9% (tagliata)** | 13.687 / 13.680 | 61.487 / 61.457 |
+| Google 4,8% | 1.399-1.527 $/anno | 2.798-3.054 | 4.197-4.581 |
+| Meta app. 7% | 2.088-2.280 | 4.176-4.560 | 6.265-6.839 |
+| Meta app. 19% | 6.508-7.105 | 13.016-14.209 | 19.523-21.314 |
+| Alibaba non usata 22,9% (scenario alto) | 8.240-8.996 | 16.481-17.992 | 24.721-26.988 |
 
-Lo scarto tra i due modi (fino a 7% in basso) viene dai passi da 4 GB dell'awk, che arrotonda per difetto.
+**TETTO (tiering intero), 100 server: circa 1.400-27.000 $/anno; con 512 GB per server 2.800-18.000 $/anno.**
 
-**INTERVALLO FINALE: K = 4,8-22,9% → 2.160-13.687 GB in più → a noi circa 9.700-61.500 €/anno per 100 server
-(tetto di listino).** Con il limite di Google (44-49%) invece di Alibaba il tetto torna a 32%: 97.419 €/anno (RG).
+**Attenzione: questo è il valore del tiering intero, non il nostro.** Le quote Google (zswap) e Meta (TMO = Senpai +
+zswap/SSD) sono ottenute con strumenti che Y1 classifica come configurazione gratuita. **Il nostro valore è solo il
+guadagno IN PIÙ rispetto a zswap/DAMON/Senpai gratuiti** (a parità di rallentamento), cioè la parte di K che la
+configurazione da sola non raggiunge, più l'eventuale livello "RAM di altri host". Il modello di prezzo unico conta
+proprio solo quella parte. Valore a noi = tetto × (ΔK / K), con
+**Δ rispetto alla configurazione gratuita: vedi lab/pool-misura/README.md** (misura in corso, non ancora disponibile).
 
-Lettura: il valore usato in S3 nel caso 1 (K = 30%, 88.720 €/anno) **sta sopra** questo intervallo se il limite è
-Alibaba, **dentro** se il limite è Google. Non è un motivo per chiudere il candidato 1: anche il minimo (Google, 4,8%)
-dà circa 10.400 €/anno per 100 server a noi, e il centro dell'intervallo (Meta applicazioni, 7-19%) dà 15.582-48.559
-€/anno. Per arrivare al caso 1 serve sapere quanta RAM del provider è davvero ferma: si misura sul cliente (pilot).
-
----
+Lettura: anche nello scenario più basso (Google 4,8%, 256 GB) il tiering intero vale circa 1.400 $/anno per 100 server.
+Non è un motivo per chiudere il candidato 1: per sapere quanto è nostro serve il Δ misurato (lab/pool-misura) e la RAM
+davvero fredda del provider (pilot).
 
 ## Cosa non ho potuto verificare
 
@@ -154,4 +170,5 @@ dà circa 10.400 €/anno per 100 server a noi, e il centro dell'intervallo (Met
 - La latenza a coda 1 di Micron 7500, Samsung PM9A3 e Kioxia CD8/CD8P: non trovata in numeri nelle pagine lette.
 - Quali dischi montano Hetzner, OVH, Scaleway: non dichiarato (OVH e Scaleway non cercati per mancanza di tempo).
 - Nomi dei 3 VPS di Y2018 (anonimi) e se il loro disco fosse locale o di rete.
-- Il 90% di server limitati dalla RAM e il prezzo CX23 sono ipotesi/valori presi da S3, non riletti qui.
+- Il 90% di server limitati dalla RAM è un'ipotesi presa da S3, non riletta qui (il prezzo CX23 non è più usato).
+- Il guadagno in più rispetto alla configurazione gratuita (Δ): vedi lab/pool-misura/README.md.
