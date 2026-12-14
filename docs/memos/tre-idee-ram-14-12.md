@@ -38,18 +38,20 @@ in un mercato con soldi, e il motivo non è il prezzo: è un modo diverso di far
 ## 1. Verdetto
 
 1. **Scelta: (b) più VM sulla stessa RAM per hosting medi su KVM (Proxmox, Virtualizor).** Il modo diverso proposto:
-   **"RAM elastica scelta dal cliente finale"**. Oggi il provider medio o vende RAM garantita, o fa overcommit di
-   nascosto. Noi gli diamo un piano nuovo da mettere a listino: "VPS 8 GB, di cui 4 garantiti, a prezzo scontato",
-   scelto apertamente dal cliente finale, con il rallentamento misurato e mostrato VM per VM. Chi decide è il cliente
-   finale, come in Bumble decidono le donne. Motivi: è solo software (regola del CLAUDE.md), i soldi ci sono e sono
+   **"RAM elastica scelta dal cliente finale, con la promessa misurata"**. La RAM elastica dichiarata esiste già in
+   pochi posti (Falconcloud [B02 r.166], netcup [M1045 r.28]; l'idea era già nel memo `ricerca-prodotto-14-12.md`
+   r.166-167), ma senza una promessa misurata. Noi diamo al provider KVM un piano da mettere a listino: "VPS 8 GB, di
+   cui 4 garantiti, a prezzo scontato", scelto apertamente dal cliente finale, con la parte garantita mai toccata e il
+   rallentamento misurato e mostrato VM per VM. Chi decide è il cliente finale, come in Bumble decidono le donne. Di
+   nuovo c'è la garanzia misurata VM per VM, non il piano in sé. Motivi: è solo software (regola del CLAUDE.md), i soldi ci sono e sono
    detti in pubblico, la prova costa 0 € e dà un numero vero.
-2. **Seconda: (c) DDR4 dismessa su schede CXL.** Soldi veri e domanda provata (DDR4 usata 4,3-11,6 volte meno cara
+2. **Seconda: (c) DDR4 dismessa su schede CXL.** Soldi veri e domanda provata (DDR4 usata 4,3-13,2 volte meno cara
    al GB della DDR5 nuova [calcolo T1]), ma è soprattutto hardware: la parte software (spostare i dati tra RAM e CXL) la fanno
    già il kernel o la CPU stessa (Intel Flat Memory mode [C02 r.240-253]). Diventa utile come **secondo livello di (b)**,
    quando i provider avranno server con CXL.
 3. **Terza: (a) chip DRAM difettosi resi utili dal software.** Il mercato dei chip "parzialmente buoni" esiste (SpecTek,
    marchio di Micron, li vende con resa ~50% e "Customer must test" [A01 r.277-282]), ma la mappa delle celle deboli non
-   resta ferma nel tempo (VRT: "even a safety margin of 2x may not suffice" [A03 r.92-93]) e il software che esclude le
+   resta ferma nel tempo (VRT: "even a safety margin of 2x may not suffice" [A03 r.93-94]) e il software che esclude le
    pagine rotte è già gratis in Linux (BadRAM [A09 r.60-62]). Prova lunga, cliente non trovato.
 
 Nessuna delle tre è "da chiudere": l'ordine dice solo da dove partire.
@@ -89,8 +91,8 @@ chi assembla moduli o dispositivi con quei chip, per carichi che tollerano error
 - **Soldi.** Il mercato dei chip declassati esiste ed è venduto da Micron stessa: SpecTek, grado "PG", "Partially Good
   components", resa ~50% misurata con MemTest, "No RMA", "Customer must test the product before assembly" [A01
   r.277-282]; grado XCB su modulo, resa ~75% [A01 r.267-271]. I prezzi non sono pubblici: **non so quanto costano
-  meno**, quindi nessun numero di risparmio. Segnale indiretto: con la scarsità si riusano anche chip DDR4 dissaldati
-  dai server e rimessi in kit nuovi [A06 r.574-584].
+  meno**, quindi nessun numero di risparmio. Segnale indiretto, ma vecchio: già nel 2023 (articolo del 1/8/2023, quando i prezzi
+  crollavano) chip DDR4 dissaldati dai server venivano rimessi in kit nuovi [A06 r.550, 574-584].
 - **Modo diverso (inventato, da provare):** non "tollerare gli errori" (serve riaddestrare il modello: EDEN, ETH
   Zurigo, ricerca con errori presi da chip veri [A02 r.31-49]; SAVE, ricerca 2025 sulla memoria delle GPU: protegge i bit
   "vulnerabili" con meno del 9% di rallentamento [A12 r.40-53]), ma **mettere sulla RAM di seconda scelta solo dati che
@@ -101,7 +103,7 @@ chi assembla moduli o dispositivi con quei chip, per carichi che tollerano error
   affidabile della GPU.
 - **Cosa la può rendere impossibile:**
   - La mappa non è stabile: le celle cambiano tempo di ritenzione a caso (VRT), "even a safety margin of 2x may not
-    suffice to guarantee correctness" [A03 r.92-93]; dipende anche dai dati scritti nelle celle vicine [A03 r.43-55].
+    suffice to guarantee correctness" [A03 r.92-94]; dipende anche dai dati scritti nelle celle vicine [A03 r.43-55].
     Questo colpisce l'idea "mappo una volta e poi evito".
   - Escludere pagine note è già gratis: Linux BadRAM con GRUB, e MemTest86 genera da solo la stringa [A09 r.60-78].
   - Non è solo software: qualcuno deve comprare chip e montare moduli. Nei server serve ECC e moduli qualificati
@@ -133,8 +135,12 @@ ridare a ogni VM con un rallentamento garantito, venduto ai provider medi di VPS
   con un rallentamento entro il 5% [misurato lì, rifatto con awk lì]. Quindi **il meccanismo non è il prodotto**: è
   gratis. Quello che quelle misure non hanno provato è "chi decide quanto togliere a ogni VM" (lì il limite lo fissava
   lo script, README r.133-134).
-- **Modo diverso (inventato):** "RAM elastica scelta dal cliente finale".
-  - Oggi: overcommit nascosto (il cliente non lo sa) o RAM garantita (il provider non guadagna niente dalla RAM ferma).
+- **Modo diverso:** "RAM elastica scelta dal cliente finale, con la promessa misurata".
+  - Oggi: quasi tutti vendono RAM garantita (il provider non guadagna niente dalla RAM ferma) o fanno overcommit senza
+    dirlo; pochi vendono RAM elastica dichiarata, ma senza misura né garanzia (Falconcloud "burstable RAM as a standard
+    feature" [B02 r.166]; netcup "Resources – CPU, RAM, storage – are allocated dynamically" [M1045 r.28]). L'idea
+    "garantita + elastica scontata" era già nel memo `ricerca-prodotto-14-12.md` r.166-167: qui la riprendo, non è
+    nuova. Di nuovo c'è solo la parte sotto (garanzia e misura VM per VM).
   - Noi: un piano nuovo a listino, venduto apertamente. Il cliente finale sceglie "4 GB garantiti + 4 GB elastici" a
     prezzo più basso. Il nostro "cervello" decide ogni minuto quanto togliere a ogni VM elastica, non tocca mai la
     parte garantita, e pubblica per ogni VM il rallentamento misurato (la promessa diventa un numero, non una parola).
@@ -142,7 +148,8 @@ ridare a ogni VM con un rallentamento garantito, venduto ai provider medi di VPS
     ad altri; la RAM "burstable" di OpenVZ era la stessa idea sui container, senza misura e senza garanzia [B01
     r.82-103].
   - Per chi: provider medi che vendono già RAM non garantita o la vorrebbero vendere (netcup, ZAP-Hosting, HostSlim,
-    First2Host, Prepaid-Host [R2]). Non per chi vende "RAM garantita" come pregio (Seeweb, Aruba, Space-Node [R2, B01]).
+    First2Host, Prepaid-Host [R2]). Segnale contrario su netcup: ha pensato di alzare l'overbooking e l'ha scartato,
+    "That's not our strategy" [O2053 r.160]; vale contro l'overbooking nascosto, non dice niente sul piano dichiarato. Non per chi vende "RAM garantita" come pregio (Seeweb, Aruba, Space-Node [R2, B01]).
   - Perché non MEXT: si installa dentro ogni VM e solo sopra 64 GB [M2006]; qui le VM sono da 2-16 GB.
 - **Cosa la può rendere impossibile:**
   - Il cervello non batte Linux tarato a mano (stesso numero di VM allo stesso rallentamento): allora il prodotto è
@@ -165,12 +172,13 @@ ridare a ogni VM con un rallentamento garantito, venduto ai provider medi di VPS
 **Cosa vendiamo e a chi (una riga):** un software che collauda la DDR4 dismessa e la fa usare bene come RAM in più su
 schede CXL, venduto a chi ha server nuovi con CXL e DDR4 vecchia in magazzino.
 
-- **Soldi [calcolo T1, `calcoli/T1_ddr4_cxl.py`, rifatto con `T1_ddr4_cxl.awk`, uscite uguali]:** 9 inserzioni eBay di
-  DDR4 server usata da 32 GB in su [fonte `cxl-ddr4-14-12/ebay_ddr4_rdimm.txt`]: 4,37-11,72 $/GB, mediana 5,47 $/GB.
+- **Soldi [calcolo T1, `calcoli/T1_ddr4_cxl.py`, rifatto con `T1_ddr4_cxl.awk`, uscite uguali]:** 16 inserzioni eBay di
+  DDR4 server usata da 32 GB in su [fonte `cxl-ddr4-14-12/ebay_ddr4_rdimm.txt`], estratte tutte da `T1_estrai.py`
+  (contate anche con awk: 16; esclusa la r.93 perché il nome non scrive il taglio): 3,84-11,72 $/GB, mediana 5,22 $/GB.
   DDR5 nuova: oltre 3.000 € per 64 GB [K2062 r.102], cioè almeno 46,88 €/GB = 50,88 $/GB al cambio BCE del 10/12/2026
-  (1,0855 [C10 r.194-195]). Rapporto: 4,3-11,6 volte (mediana 9,3). Una scheda da 512 GB pareggia la DDR5 nuova se
-  costa meno di circa 20.000-23.800 $. Il prezzo vero delle schede non è pubblico (Penguin: "for qualified customer opportunities"
-  [`cxl-ddr4-14-12/penguin2.txt` r.98]). Attenzione: 9 inserzioni, prezzi chiesti e non pagati.
+  (1,0855 [C10 r.194-195]). Rapporto: 4,3-13,2 volte (mediana 9,7). Una scheda da 512 GB pareggia la DDR5 nuova se
+  costa meno di circa 20.000-24.100 $. Il prezzo vero delle schede non è pubblico (Penguin: "for qualified customer opportunities"
+  [`cxl-ddr4-14-12/penguin2.txt` r.98]). Attenzione: 16 inserzioni, prezzi chiesti e non pagati.
 - **Concorrenti:** Penguin Solutions (scheda + recupero + collaudo Zefr [penguin2.txt r.94-96]); Sims Lifecycle (10.000
   moduli al giorno per un hyperscaler [sims1.txt r.82]); Meta in casa; Marvell vende il controller.
 - **Modo diverso (cercato):** il pezzo software possibile è il collaudo (Penguin lo fa già, Zefr) e lo spostamento
@@ -193,8 +201,8 @@ schede CXL, venduto a chi ha server nuovi con CXL e DDR4 vecchia in magazzino.
 
 | | Soldi | Modo diverso | Solo software | Prova che dà un numero vero |
 |---|---|---|---|---|
-| (b) VM in più | detti dai provider [K2062, R2015] | RAM elastica scelta dal cliente, misurata VM per VM | sì | gratis, settimane |
-| (c) DDR4 su CXL | 4,3-11,6 volte meno al GB [T1] | debole: lo spostamento lo fa la CPU [C02, C08] | no (scheda) | scheda + server Xeon 6, prezzo non pubblico |
+| (b) VM in più | detti dai provider [K2062, R2015] | RAM elastica scelta dal cliente, con garanzia misurata VM per VM | sì | gratis, settimane |
+| (c) DDR4 su CXL | 4,3-13,2 volte meno al GB [T1] | debole: lo spostamento lo fa la CPU [C02, C08] | no (scheda) | scheda + server Xeon 6, prezzo non pubblico |
 | (a) chip difettosi | prezzi non pubblici [A01] | dati rileggibili dal disco; ricerca vicina (SAVE [A12]) | no (moduli) | moduli difettosi (prezzo non trovato) + 2-4 settimane |
 
 ## 5. Prima prova proposta
@@ -218,3 +226,9 @@ passo preciso.
   (medio) l'11% di C08 è una quota di miss, non un rallentamento; (medio) il valore M1 contava anche la RAM che Linux
   libera gratis; (basso) riga del README 133-134; (basso) A01 non dice chi compra i chip; (basso) Hetzner "limita",
   non "blocca".
+- **Revisore esterno, giro 2 (revisore nuovo):** CLEAN; 0 critici, 0 alti, 2 medi, 1 basso, tutti controllati e
+  corretti: (medio) T1 usava 9 inserzioni su quelle che rispettano il criterio: ora `T1_estrai.py` le prende tutte (16,
+  contate anche con awk; il revisore ne contava 17 includendo la r.93, che non scrive il taglio) e i numeri cambiano
+  poco (rapporto 4,3-13,2 invece di 4,3-11,6); (medio) la RAM elastica dichiarata esiste già (Falconcloud, netcup) e
+  l'idea era nel memo del 14/12: il modo diverso ora dice che di nuovo c'è solo garanzia + misura VM per VM; aggiunto
+  il segnale contrario di netcup; (basso) A06 è del 2023, A03 riga 94.

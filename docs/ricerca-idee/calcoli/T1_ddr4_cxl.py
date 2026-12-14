@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""T1: quanto costa al GB la DDR4 server usata (eBay, inserzioni "Used" da 32 GB in su) contro la DDR5 nuova
+"""T1: quanto costa al GB la DDR4 server usata (eBay, tutte le inserzioni "Used" da 32 GB in su, estratte da T1_estrai.py) contro la DDR5 nuova
 (Hostinger: 64 GB DDR5 "more than 3.000 EUR", fonte K2062 r.102), e prezzo massimo di una scheda CXL da 8 RDIMM
 da 64 GB (512 GB) perché DDR4 usata + scheda costi al GB quanto la DDR5.
 Cambio 1 EUR = 1,0855 USD: riferimento BCE del 10/12/2026, fonti/tre-idee-14-12/C10-cambi-bdi-20261210.txt r.194-195.
