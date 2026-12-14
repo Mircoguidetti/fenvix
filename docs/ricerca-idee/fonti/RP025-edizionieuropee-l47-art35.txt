@@ -1,0 +1,4 @@
+URL: https://edizionieuropee.it/law/html/15/zn38_02_009.html
+Scaricata: 2026-12-14 07:11 UTC
+HTTP: 000 curl: (35) Recv failure: Connection reset by peer
+---

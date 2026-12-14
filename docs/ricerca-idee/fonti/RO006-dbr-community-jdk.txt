@@ -1,0 +1,371 @@
+URL: https://community.databricks.com/t5/administration-architecture/databricks-runtime-jdk-17-upgrade/m-p/39084
+Scaricata: 2026-12-14 07:12 UTC
+HTTP: 200 text/html;charset=UTF-8 
+---
+Re: Databricks Runtime JDK 17 upgrade - Databricks Community - 39050
+registration-reminder-modal
+Learning & Certification
+Certifications
+Learning Paths
+Databricks Product Tours
+Get Started Guides
+Free Instructor-Led Training
+Discussions
+Databricks Platform Discussions
+Administration & Architecture
+Data Engineering
+Data Governance
+Generative AI
+Machine Learning
+Warehousing & Analytics
+Community Discussions
+Certifications
+Training offerings
+Get Started Discussions
+Databricks Free Edition Help
+Resources
+Get Started Resources
+Announcements
+Community Articles
+Databricks TV
+Learning Events
+MVP Articles
+Product Platform Updates
+Support FAQs
+Technical Blog
+Community Events
+BrickTalks TV
+Lakebase Hub
+Lakebase Articles
+Lakebase Blogs
+Lakebase Discussions
+Groups
+Databricks Academy Learners
+Databricks Academy Learners
+Forum
+Regional and Interest Groups
+Private Groups
+Databricks Asia Pacific Community
+India Partner Ecosystem
+India Partner Sellers
+Partner Champions India
+Partner Community
+Community Cove
+Databricks Community Champions
+Khoros Community Forums Support (Not for Databricks Product Questions)
+Databricks Community Code of Conduct
+DAIS 2026
+Genie Hub
+Register to join the community
+Databricks Community
+Learning & Certification
+Certifications
+Learning Paths
+Databricks Product Tours
+Get Started Guides
+Free Instructor-Led Training
+Register to join the community
+Discussions
+Databricks Platform Discussions
+Administration & Architecture
+Data Engineering
+Data Governance
+Generative AI
+Machine Learning
+Databricks Platform Discussions
+Warehousing & Analytics
+Community Discussions
+Certifications
+Training offerings
+Get Started Discussions
+Databricks Free Edition Help
+Register to join the community
+Resources
+Lakebase Hub
+Lakebase Articles
+Lakebase Blogs
+Lakebase Discussions
+Get Started Resources
+Announcements
+Community Articles
+Databricks TV
+Learning Events
+MVP Articles
+Product Platform Updates
+Support FAQs
+Technical Blog
+Community Events
+BrickTalks TV
+Register to join the community
+Groups
+Databricks Academy Learners
+Databricks Academy Learners
+Forum
+Private Groups
+Databricks Asia Pacific Community
+India Partner Ecosystem
+India Partner Sellers
+Partner Champions India
+Regional and Interest Groups
+Partner Community
+Register to join the community
+Community Cove
+Databricks Community Champions
+Khoros Community Forums Support (Not for Databricks Product Questions)
+Databricks Community Code of Conduct
+DAIS 2026
+Register to join the community
+Genie Hub
+cancel
+Turn on suggestions
+Auto-suggest helps you quickly narrow down your search results by suggesting possible matches as you type.
+Showing results for
+Search instead for
+Did you mean:
+Help
+Login/
+Register
+Administration & Architecture
+Explore discussions on Databricks administration, deployment strategies, and architectural best practices. Connect with administrators and architects to optimize your Databricks environment for performance, scalability, and security.
+All community
+This category
+This board
+Knowledge base
+Users
+Products
+cancel
+Turn on suggestions
+Auto-suggest helps you quickly narrow down your search results by suggesting possible matches as you type.
+Showing results for
+Search instead for
+Did you mean:
+Databricks Community
+Administration & Architecture
+Re: Databricks Runtime JDK 17 upgrade
+Options
+Subscribe to RSS Feed
+Mark Topic as New
+Mark Topic as Read
+Float this Topic for Current User
+Bookmark
+Subscribe
+Mute
+Printer Friendly Page
+Databricks Runtime JDK 17 upgrade
+orlik
+New Contributor II
+Options
+Mark as New
+Bookmark
+Subscribe
+Mute
+Subscribe to RSS Feed
+Permalink
+Print
+Report Inappropriate Content
+‎08-03-2023
+10:56 AM
+Hey
+I'm using Databricks Runtime 13.2
+https://docs.databricks.com/en/release-notes/runtime/13.2.html#system-environment
+It uses JDK 8.
+Question: Is it possible to upgrade the Java version to JDK 17?
+Thanks!
+0
+Kudos
+LinkedIn
+X (Twitter)
+Copy URL
+Reply
+All forum topics
+Previous Topic
+Next Topic
+3 REPLIES
+3
+sroeena34
+New Contributor II
+Options
+Mark as New
+Bookmark
+Subscribe
+Mute
+Subscribe to RSS Feed
+Permalink
+Print
+Report Inappropriate Content
+‎08-04-2023
+01:57 AM
+- edited
+‎08-06-2023
+10:39 PM
+To determine if Databricks Runtime supports JDK 17 or if there have been any updates since my knowledge cutoff date, I recommend checking the official Databricks documentation or contacting their support directly. Keep in mind that software compatibility and supported versions may change over time, so it's always best to refer to the most up-to-date information provided by the software vendor.
+screen mirroring android
+1
+Kudo
+LinkedIn
+X (Twitter)
+Copy URL
+Reply
+orlik
+New Contributor II
+In response to
+sroeena34
+Options
+Mark as New
+Bookmark
+Subscribe
+Mute
+Subscribe to RSS Feed
+Permalink
+Print
+Report Inappropriate Content
+‎08-04-2023
+02:40 AM
+Official docs - say nothing about it, but, the oldest Databricks Runtime release, has the ability to use JDK 11 (default JDK
+😎
+https://docs.databricks.com/en/release-notes/runtime/11.2.html#databricks-runtime-graviton-images-no...
+So it seems the newest version of Databricks Runtime probably should have the same ability... , but related to JDK 17
+2
+Kudos
+LinkedIn
+X (Twitter)
+Copy URL
+Reply
+Venugopal
+New Contributor III
+Options
+Mark as New
+Bookmark
+Subscribe
+Mute
+Subscribe to RSS Feed
+Permalink
+Print
+Report Inappropriate Content
+‎02-01-2024
+01:40 AM
+@orlik
+@sroeena34
+JDK 17 is in public preview for Databricks runtime versions 13.1 and above. Pls refer to this
+https://docs.databricks.com/en/dev-tools/sdk-java.html#create-a-cluster-that-uses-jdk-17
+1
+Kudo
+LinkedIn
+X (Twitter)
+Copy URL
+Reply
+Post Reply
+Preview
+Exit Preview
+never-displayed
+Additional options
+Associated Products
+You do not have permission to remove this product association.
+Announcements
+Love our content but not a Community member yet? Join for a chance to win Databricks swag!
+415
+Views
+1
+replies
+9
+kudos
+on Thursday
+🌟 Community Pulse: Your Weekly Roundup! November 30 – December 06, 2026
+263
+Views
+0
+replies
+1
+kudos
+on Wednesday
+🏆 We're nominated! Help Databricks Community win Customer Support Community of the Year!
+293
+Views
+0
+replies
+3
+kudos
+on Tuesday
+Databricks Community Champion - November 2026 - Sai Saran
+634
+Views
+7
+replies
+7
+kudos
+on Tuesday
+Solution Accelerator Series | Digital Pathology Image Analysis
+204
+Views
+0
+replies
+1
+kudos
+on Tuesday
+Related Content
+Your Mask Stops at the First Copy - How row filters and column masks behave once data leaves the tab
+in
+Data Engineering
+Monday
+Serverless outbound internet still restricted after upgrading to Premium (default-policy / DNS resol
+in
+Administration & Architecture
+2 weeks ago
+I selected a paid version of databricks and am unable to equip GPUs
+in
+Administration & Architecture
+2 weeks ago
+Classic Compute: Operating Systems Versions are not matching
+in
+Data Engineering
+2 weeks ago
+Python dependency conflicts in Databricks notebooks
+in
+Administration & Architecture
+2 weeks ago
+Product
+Expand View
+Collapse View
+Platform Overview
+Pricing
+Open Source Tech
+Try Databricks
+Demo
+Learn & Support
+Expand View
+Collapse View
+Documentation
+Glossary
+Training & Certification
+Help Center
+Legal
+Online Community
+Solutions
+Expand View
+Collapse View
+By Industries
+Professional Services
+Company
+Expand View
+Collapse View
+Company
+About Us
+Careers at Databricks
+Diversity and Inclusion
+Company Blog
+Contact Us
+See Careers
+at Databricks
+Databricks Inc.
+160 Spear Street, 13th Floor
+San Francisco, CA 94105
+1-866-330-0121
+© Databricks 2026. All rights reserved.
+Apache, Apache Spark, Spark and the Spark logo are trademarks of the Apache Software Foundation.
+Privacy Notice
+|
+Terms of Use
+|
+Your Privacy Choices
+|
+Your California Privacy Rights

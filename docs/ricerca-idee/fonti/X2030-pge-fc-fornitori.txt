@@ -1,0 +1,63 @@
+URL: https://www.pge.com/assets/pge/docs/clean-energy/electric-vehicles/flex-connect-approved-solution-provider-list.pdf
+Scaricata: 2026-12-14 07:11 UTC
+HTTP: 200 application/pdf 
+---
+Flex Connect Approved Solution Provider List
+
+
+PG&E has tested and certified the following IEEE 2030.5 Common Smart Inverter Profile
+(CSIP)-certified vendors for interoperability with PG&E’s DERMS headend server to offer Flex
+Connect solutions.
+The list of certified-interoperable vendors is expected to expand as PG&E continues to work
+with interested vendors to provide Flex Connect solutions. Prospective CSIP certified vendors
+will be required to be tested and configured for interoperability with PG&E’s DERMS headend
+server.
+For vendors wishing to certify interoperability with PG&E, PG&E will provide a cost estimate
+and timeline to complete an evaluation of the requested solutions.
+
+For more information contact: FLEXCONNECT@pge.com
+Certified-interoperable Flex Connect Solution Providers:
+
+ Solution Provider
+                                 Contact Info                      Solution Description
+       Name
+                      Emails: sales@ase-systems.com
+Applied Systems                                            ASE-PG&E Flex Connect Integration
+Engineering Inc.                                           Solutions-Brochure-0825
+                      Phone: (408)-364-0500
+                      Email: npr@openegrid.com
+OpenEGrid                                                  OpenEGrid IEEE 2030.5 Solutions
+                      Phone: (408)-464-3236
+                      Email: sashko@getflipturn.com
+                                                           Flipturn | Your comprehensive EV
+Flipturn
+                                                           charging solution
+                      Phone: (858)-758-1770
+                      Email: contact@ampcontrol.io
+                                                           Ampcontrol - Enabling Electrification
+Ampcontrol
+                                                           for Commercial Operations
+                      Phone: (347)-223-7026
+                      Email: sales@criticalloop.com
+Critical Loop                                              https://criticalloop.com/technology-
+Equipment, Inc.                                            overview
+                      Phone: (310)-704-9658
+
+NOTE: PG&E does not endorse any vendor, product, or service but certifies the interoperability
+of their devices or services with PG&E’s IEEE 2030.5 headend server. PG&E does not attest to
+the cybersecurity and cyber hygiene of, or recommend, any certified interoperable vendor. The
+material and information presented herein is not exhaustive, and readers should not rely upon the
+material or information as a basis for making any business, legal or any other decision.
+Please note that this document provides links to other websites that may have different terms of
+use and privacy policies. Please refer to those websites and mobile applications for the
+appropriate information; PG&E has no control over the content of these third-party websites and
+mobile applications. In addition, a hyperlink to a non-PG&E website or link to access a third-
+party mobile application does not mean that PG&E endorses or accepts any responsibility for the
+content, or the use, of the website or mobile application. If you decide to access any of the third-
+party websites or mobile applications linked to this website, you do so entirely at your own risk.
+
+
+PG&E MAKES NO REPRESENTATIONS OR WARRANTIES OF ANY KIND, WHETHER EXPRESS OR IMPLIED, WITH REGARD TO
+THIS DOCUMENT OR INFORMATION HEREIN, THIRD-PARTY PRODUCTS, THIRD-PARTY CONTENT OR ANY SOFTWARE,
+EQUIPMENT, OR HARDWARE FROM THIRD-PARTIES.
+

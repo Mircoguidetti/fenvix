@@ -1,0 +1,768 @@
+URL: https://www.datadoghq.com/blog/introducing-datadog-byoc-logs
+Scaricata: 2026-12-14 07:12 UTC
+HTTP: 200 text/html 
+---
+Store and search logs at petabyte scale in your own infrastructure with Datadog BYOC Logs | Datadog
+Named a Leader in 2026 Gartner® Magic Quadrant™ for Cloud and AI Financial Management Tools
+Named a Leader in 2026 Gartner® Magic Quadrant™ for Cloud and AI Financial Management Tools
+Product
+The integrated platform for monitoring & security
+Observability
+Security
+Digital Experience
+Software Delivery
+Service Management
+AI
+Platform Capabilities
+View pricing
+Observability
+End-to-end, simplified visibility into your stack’s health & performance
+Infrastructure
+Infrastructure Monitoring
+Custom Metrics
+Network Monitoring
+End User Device Monitoring
+Container Monitoring
+Kubernetes Autoscaling
+Serverless Monitoring
+Cloud Cost Management
+Storage Management
+GPU Monitoring
+Applications
+Application Performance Monitoring
+Universal Service Monitoring
+Continuous Profiler
+Dynamic Instrumentation
+Agent Observability
+Data
+Database Monitoring
+Data Observability
+Data Streams Monitoring
+Logs
+Log Management
+Audit Trail
+Observability Pipelines
+Error Tracking
+Bring Your Own Cloud Log Management
+Sensitive Data Scanner
+Infrastructure
+Applications
+Data
+Logs
+Security
+Outpace AI-powered attacks with unified security and observability
+Code Security
+Code Security
+Software Composition Analysis
+Static Code Analysis
+Runtime Code Analysis
+IaC Security
+Secret Scanning
+Cloud Security
+Cloud Security
+Cloud Security Posture Management
+Cloud Infrastructure Entitlement Management
+Vulnerability Management
+Compliance
+Cloud Workload Protection
+App & API Protection
+SIEM
+Cloud SIEM
+Bits Security Analyst
+AI & Data Security
+AI Guard
+Sensitive Data Scanner
+Digital Experience
+Unify product and engineering insights around the journeys that matter most
+Digital Experience
+Product Analytics
+Experiments
+Real User Monitoring
+Session Replay
+Synthetic Monitoring
+Mobile App Testing
+Continuous Testing
+Error Tracking
+Dashboards
+Software Delivery
+Build, test, secure and ship quality code faster
+Software Delivery
+Continuous Testing
+Internal Developer Portal (IDP)
+CI Visibility
+Test Optimization
+Feature Flags
+Code Coverage
+Software Composition Analysis
+DORA Metrics + AI Impact
+Service Management
+Integrated, streamlined workflows for faster time-to-resolution
+Incident Response
+Incident Management
+Work Management
+Service Level Objectives
+Actions
+Workflow Automation
+Datadog Apps
+Event Management
+Context Graph
+Internal Developer Portal (IDP)
+Software Catalog
+AI
+Monitor and improve model performance. Pinpoint root causes and detect anomalies
+AI for Datadog
+Bits Investigation
+Bits AI
+Bits Chat
+Bits Agent Builder
+Bits Code
+Bits Security Analyst
+Datadog for AI
+Agent Observability
+AI Guard
+MCP Server
+Pup CLI
+GPU Monitoring
+Platform Capabilities
+Built-in features & integrations that power the Datadog platform
+Built-in Features
+Bits AI
+Bits Chat
+Bits Agent Builder
+Alerts
+Custom Metrics
+Dashboards
+Notebooks
+Mobile App
+Fleet Automation
+Access Control
+Governance Console
+DORA Metrics + AI Impact
+Incident Management
+Work Management
+Workflow Automation
+Teams
+Extensibility
+OpenTelemetry
+Integrations
+IDE Plugins
+MCP Server
+Agent Directory
+Datadog Apps
+API
+Marketplace
+Pup CLI
+Software Catalog
+Service Level Objectives
+Customers
+Pricing
+Solutions
+Industry
+Financial Services
+Manufacturing & Logistics
+Healthcare/Life Sciences
+Retail/E-Commerce
+Government
+Education
+Media & Entertainment
+Technology
+Gaming
+Technology
+Amazon Web Services Monitoring
+Azure Monitoring
+Google Cloud Monitoring
+Oracle Cloud Monitoring
+Kubernetes Monitoring
+Red Hat OpenShift
+Pivotal Platform
+OpenAI
+SAP Monitoring
+OpenTelemetry
+Use Case
+Application Security
+Cloud Migration
+Monitoring Consolidation
+Unified Commerce Monitoring
+SOAR
+DevOps
+FinOps
+Shift-Left Testing
+Digital Experience Monitoring
+Security Analytics
+Compliance for CIS Benchmarks
+Hybrid Cloud Monitoring
+Edge Device Monitoring
+Real-Time BI
+On-Premises Monitoring
+Log Analysis & Correlation
+CNAPP
+Database Visibility
+Docs
+About
+Contact
+Partners
+Newsroom
+Events & Webinars
+Leadership
+Careers
+Analyst Reports
+Investor Relations
+ESG Report
+Trust Hub
+Blog
+The Monitor
+Engineering
+AI
+Security Labs
+Login
+GET STARTED FREE
+Free Trial
+Toggle navigation
+Product
+Infrastructure
+Infrastructure Monitoring
+Custom Metrics
+Network Monitoring
+End User Device Monitoring
+Container Monitoring
+Kubernetes Autoscaling
+Serverless Monitoring
+Cloud Cost Management
+Storage Management
+GPU Monitoring
+Applications
+Application Performance Monitoring
+Universal Service Monitoring
+Continuous Profiler
+Dynamic Instrumentation
+Agent Observability
+Data
+Database Monitoring
+Data Observability
+Data Streams Monitoring
+Logs
+Log Management
+Audit Trail
+Observability Pipelines
+Error Tracking
+Bring Your Own Cloud Log Management
+Sensitive Data Scanner
+Security
+Overview
+Code Security
+Software Composition Analysis
+Static Code Analysis
+Runtime Code Analysis
+IaC Security
+Secret Scanning
+Cloud Security
+Cloud Security Posture Management
+Cloud Infrastructure Entitlement Management
+Vulnerability Management
+Compliance
+Cloud Workload Protection
+App & API Protection
+Cloud SIEM
+Bits Security Analyst
+AI Guard
+Sensitive Data Scanner
+Digital Experience
+Overview
+Product Analytics
+Experiments
+Real User Monitoring
+Session Replay
+Synthetic Monitoring
+Mobile App Testing
+Continuous Testing
+Error Tracking
+Dashboards
+Software Delivery
+Continuous Testing
+Internal Developer Portal (IDP)
+CI Visibility
+Test Optimization
+Feature Flags
+Code Coverage
+Software Composition Analysis
+DORA Metrics + AI Impact
+Service Management
+Incident Management
+Work Management
+Service Level Objectives
+Workflow Automation
+Datadog Apps
+Event Management
+Internal Developer Portal (IDP)
+Software Catalog
+AI
+Bits Investigation
+Bits AI
+Bits Chat
+Bits Agent Builder
+Bits Code
+Bits Security Analyst
+Agent Observability
+AI Guard
+MCP Server
+Pup CLI
+GPU Monitoring
+Platform Capabilities
+Bits AI
+Bits Chat
+Bits Agent Builder
+Alerts
+Custom Metrics
+Dashboards
+Notebooks
+Mobile App
+Fleet Automation
+Access Control
+Governance Console
+DORA Metrics + AI Impact
+Incident Management
+Work Management
+Workflow Automation
+Teams
+OpenTelemetry
+Integrations
+IDE Plugins
+MCP Server
+Agent Directory
+Datadog Apps
+API
+Marketplace
+Pup CLI
+Software Catalog
+Service Level Objectives
+Customers
+Pricing
+Solutions
+Industry
+Financial Services
+Manufacturing & Logistics
+Healthcare/Life Sciences
+Retail/E-Commerce
+Government
+Education
+Media & Entertainment
+Technology
+Gaming
+Technology
+Amazon Web Services Monitoring
+Azure Monitoring
+Google Cloud Monitoring
+Oracle Cloud Monitoring
+Kubernetes Monitoring
+Red Hat OpenShift
+Pivotal Platform
+OpenAI
+SAP Monitoring
+OpenTelemetry
+Use Case
+Application Security
+Cloud Migration
+Monitoring Consolidation
+Unified Commerce Monitoring
+SOAR
+DevOps
+FinOps
+Shift-Left Testing
+Digital Experience Monitoring
+Security Analytics
+Compliance for CIS Benchmarks
+Hybrid Cloud Monitoring
+Edge Device Monitoring
+Real-Time BI
+On-Premises Monitoring
+Log Analysis & Correlation
+CNAPP
+Database Visibility
+About
+Contact
+Partners
+Newsroom
+Events & Webinars
+Leadership
+Careers
+Analyst Reports
+Investor Relations
+ESG Report
+Trust Hub
+Blog
+The Monitor
+Engineering
+AI
+Security Labs
+Docs
+Login
+Get Started
+Get Started with Datadog
+Close modal
+The Monitor
+Store and search logs at petabyte scale in your own infrastructure with Datadog BYOC Logs
+log management
+observability pipelines
+Published
+Oct 31, 2025
+Updated
+Apr 29, 2026
+Read time
+9m
+François Massot
+Senior Product Manager
+Edith Méndez
+Zara Boddula
+Senior Product Manager
+As AI workloads and cloud-native applications expand, organizations are generating more log data than ever. Each service, container, and model inference produces continuous telemetry that must be stored, secured, and analyzed. As telemetry grows more complex, teams must balance full visibility with new retention and residency needs. Security teams often retain logs for a year or longer to investigate threats and meet stricter compliance requirements, while new regulations increasingly require sensitive data to stay within regional boundaries.
+To manage these pressures, many teams turn to a mix of self-hosted log management solutions that are either custom-built or provided by specialized vendors. But this approach comes at the expense of manageability and visibility: Scaling is slow and costly, maintenance is challenging, and data is left fragmented across tools. Additionally, teams who host logs in their own environment normally lose the advantages of a SaaS platform—such as ease of infrastructure maintenance, ease of use, correlation across all telemetry data, AI-powered analysis, and centralized governance control.
+Datadog BYOC (Bring Your Own Cloud) Logs
+removes the traditional drawbacks of hosting logs in your environment. A hybrid log management solution that runs in your own infrastructure, BYOC Logs remains fully integrated with the Datadog SaaS platform. It gives you full control over your data, correlation across all telemetry, AI-powered agents and insights, and high performance based on the
+Quickwit
+engine. With Datadog BYOC Logs, you can store and search logs at petabyte scale in any region while keeping the full Datadog experience that your teams already know.
+In this post, we’ll show how BYOC Logs helps you:
+Easily scale a modern, cost-efficient infrastructure for self-hosted logs
+Understand system health with built-in monitors and pipelines
+Troubleshoot faster with unified correlation and AI assistance
+Cost-effectively normalize, consolidate, and store high-volume security logs
+Meet data residency and compliance requirements without sacrificing visibility
+Easily scale a modern, cost-efficient infrastructure for logs
+Self-hosted log management solutions are typically difficult to scale. Adding new nodes often means redistributing large amounts of data across disks, a time-consuming process that impacts performance. Managing local or network-attached storage adds even more overhead, requiring constant tuning and rebalancing to maintain stability.
+Efficient scaling
+BYOC Logs removes this complexity with a modern architecture that is built to scale easily, flexibly, and cost-effectively. It separates compute from storage, using low-cost object storage as the primary, durable storage layer. This object storage can be located either in your own on-premises cluster or in a cloud storage solution such as Amazon S3, Google Cloud Storage, or Azure Blob Storage. Because compute is truly decoupled from storage in BYOC Logs, you can add or remove search nodes in seconds to match demand, scaling up during spikes and down to save costs, all without rebalancing data. Combined with advanced compression algorithms, this scalable architecture significantly reduces infrastructure and operational costs compared to legacy self-hosted systems.
+High performance
+The architecture is also designed to search data directly from object storage with high performance. As logs are ingested, indexers write optimized index pieces called splits directly to your object storage, while a central metastore tracks those splits and makes them available for querying almost instantly. Another advantage is that the search layer is entirely stateless. When you run a query, a coordinator node consults the metastore to locate relevant splits and distributes the request across peer search nodes. Each node fetches data directly from object storage in parallel, without maintaining local index data—making the clusters both resilient and easy to operate.
+Close dialog
+Understand system health with built-in monitors and pipelines
+Managing multiple clusters across regions and cloud providers can make it difficult to maintain a clear picture of system health. BYOC Logs simplifies this by bringing management and monitoring together in one place. From the Datadog UI, you can view cluster health, track ingestion rates, and identify performance degradation—all within the same dashboards you already use for metrics and logs. Built-in monitors help you spot issues early so you can take action before they impact performance.
+Close dialog
+You can also centrally manage indexes for fine-grained data segmentation. With this capability, you can easily separate log data by value, application, or type—such as audit or security logs—and assign specific retention and quota policies to each index. This gives you granular control over storage costs and compliance requirements.
+Finally, BYOC Logs integrates natively with
+Datadog Observability Pipelines
+, eliminating the need to build separate pipelines. Observability Pipelines let you process, enrich, redact, and normalize logs before routing them into BYOC Logs for unified search and analysis. With out-of-the-box support for open log formats and integrations, third-party SIEMs, and data lakes, you can ensure that every log stored in BYOC Logs is consistent, compliant, and optimized for cost and visibility.
+Troubleshoot faster with unified correlation and AI assistance
+As daily log volumes increase—coming from different teams and systems and in various formats—troubleshooting becomes increasingly difficult. The challenge becomes worse when engineers have to jump between multiple tools, each with its own UI, dashboards, and alerting workflows to understand issues.
+With Datadog BYOC Logs, teams can search and correlate their self-hosted logs in one central interface while still accessing the full breadth of Datadog’s SaaS platform capabilities. You can investigate logs, metrics, and traces side by side without switching tools or losing context.
+Let’s say you’re a developer overseeing a checkout API that suddenly starts timing out. You receive a change throughput alert, and
+Bits AI SRE
+immediately steps in as your co-pilot. The agent generates several hypotheses and begins reasoning over all available signals—automatically correlating logs stored in BYOC Logs with metrics and traces collected in Datadog SaaS.
+Close dialog
+Following one of Bits’ investigations, you ask it to show you recent web-store error logs. At the same time, you notice another hypothesis focused on authentication issues and decide to dig into those as well. Within Log Explorer, you use
+Natural Language Queries (NLQ)
+to type: “Show error logs for the auth service over the past 30 minutes.”
+Close dialog
+Datadog automatically translates this request into a structured query—understanding your context, services, tags, and time ranges—and correlates relevant traces and metrics. In the following screenshot, you can see how BYOC Logs data is correlated with APM traces in the same window, facilitating your troubleshooting investigations just like when your logs are stored in Datadog SaaS.
+Close dialog
+BYOC Logs is also MCP-ready, supporting the Model Context Protocol for AI and LLM interoperability. This enables customers to use their own agents—such as those built on OpenAI, Anthropic, or Gemini frameworks—to discover datasets, generate structured queries, and retrieve insights directly from BYOC Logs. With MCP, AI systems can reason natively over your observability data, enabling intelligent analytics and faster decision-making without any custom integration.
+By correlating your self-hosted logs with metrics and traces in a single view, you can now investigate issues faster, reduce context switching, and make decisions with full visibility across your system.
+Consolidate and preprocess security logs at scale in your infrastructure
+Security teams are especially familiar with the pains of log growth. Every firewall connection, CDN request, and VPC flow produces chatty, high-volume data that’s too important to discard and too expensive to store in a traditional SIEM. To control costs, many teams stitch together a SIEM for active alerts, a cheap storage tier for long-term retention, and custom scripts to bridge the gap. The result is fragmented data, high operational overhead, and visibility gaps that block investigations.
+BYOC Logs consolidates these security workloads into one place. You can retain petabytes of security telemetry from Akamai, Palo Alto Firewall, Zscaler, and more without worrying about SIEM ingestion limits or vendor pricing tiers.
+For teams that want to preprocess or enrich data before indexing, logs can also
+flow through Observability Pipelines
+. Pipelines make it easy to
+normalize logs with OCSF
+; enrich logs with GeoIP, threat-intelligence feeds, and contextual metadata; or apply filters to control cost. Out-of-the-box Packs extend these capabilities with prebuilt rules for popular security sources, helping you reduce noisy traffic and standardize enrichment policies across environments. This helps ensure that incoming security data is structured and enriched with the context needed to spot patterns quickly.
+Close dialog
+Once ingested, BYOC Logs automatically organizes this data for investigation. Using AI-based parsing, Datadog detects common security log formats and extracts key fields, while Datadog’s correlation engine links related events across metrics, traces, and logs. Because it shares the same indexing and pipeline framework as Datadog SaaS, security teams get scalable retention and unified visibility without losing the Datadog experience they rely on.
+Meet data residency and compliance requirements without sacrificing visibility
+For many organizations, data location is dictated by policy or regulation. Countries such as India, Singapore, Brazil, and China are introducing stricter data-residency laws, requiring organizations to keep sensitive data within national or regional boundaries. Whether you’re processing financial transactions in the European Union, managing patient data in healthcare, or securing government systems, some logs simply can’t leave your network.
+BYOC Logs helps you meet these data residency, privacy, and security requirements without giving up unified observability and security. Your logs stay where they must—but everything else, from correlation to AI-assisted analysis, works exactly as it normally does in Datadog.
+BYOC Logs also includes the same enterprise governance features that power Datadog’s SaaS platform:
+Role-Based Access Control (RBAC)
+: Fine-grained permissions for sensitive data.
+Audit Trail
+: Track configuration changes and user activity across teams.
+Sensitive Data Scanner
+: Automatically detect and redact personally identifiable information (PII) before indexing.
+Flexible ingestion: Route logs using the Datadog Agent, Observability Pipelines, Cribl, or Vector.
+Get started with Datadog BYOC Logs
+Datadog BYOC Logs enables you to retain control of logs in your own infrastructure while still providing full access to Datadog platform capabilities—combining scalability, ease of use, compliance, and AI-powered analysis in one consistent, integrated experience. With BYOC Logs, you can manage petabytes of logs efficiently, support regional data-residency requirements, and maintain full visibility across hybrid environments.
+To learn more about BYOC Logs, visit the
+BYOC Logs documentation
+.
+If you’re new to Datadog, sign up for a 14-day
+free trial
+.
+Store and search logs at petabyte scale in your own infrastructure with Datadog BYOC Logs
+Easily scale a modern, cost-efficient infrastructure for logs
+Efficient scaling
+High performance
+Understand system health with built-in monitors and pipelines
+Troubleshoot faster with unified correlation and AI assistance
+Consolidate and preprocess security logs at scale in your infrastructure
+Meet data residency and compliance requirements without sacrificing visibility
+Get started with Datadog BYOC Logs
+Close feedback prompt
+Did you find this article helpful?
+Article thumbs up
+Article thumbs down
+Further reading
+Product Brief: Logging without Limits™
+Learn to cost-effectively collect, process, and archive logs.
+Download to learn more
+Related jobs at Datadog
+We're always looking for talented people to collaborate with
+Featured positions
+We have
+positions
+View all
+Start monitoring your metrics in minutes
+find out how
+Product
+Observability
+Infrastructure
+Infrastructure Monitoring
+Custom Metrics
+Network Monitoring
+End User Device Monitoring
+Container Monitoring
+Kubernetes Autoscaling
+Serverless Monitoring
+Cloud Cost Management
+Storage Management
+GPU Monitoring
+Applications
+Application Performance Monitoring
+Universal Service Monitoring
+Continuous Profiler
+Dynamic Instrumentation
+Data
+Database Monitoring
+Data Observability
+Data Streams Monitoring
+Logs
+Log Management
+Audit Trail
+Observability Pipelines
+Error Tracking
+Bring Your Own Cloud Log Management
+Security
+Code Security
+Code Security
+Software Composition Analysis
+Static Code Analysis
+Runtime Code Analysis
+IaC Security
+Secret Scanning
+Cloud Security
+Cloud Security
+Cloud Security Posture Management
+Cloud Infrastructure Entitlement Management
+Vulnerability Management
+Compliance
+Cloud Workload Protection
+App & API Protection
+SIEM
+Cloud SIEM
+AI & Data Security
+AI Guard
+Sensitive Data Scanner
+Digital Experience
+Digital Experience
+Product Analytics
+Experiments
+Real User Monitoring
+Session Replay
+Synthetic Monitoring
+Mobile App Testing
+Software Delivery
+Software Delivery
+Continuous Testing
+Internal Developer Portal (IDP)
+CI Visibility
+Test Optimization
+Feature Flags
+Code Coverage
+DORA Metrics + AI Impact
+Service Management
+Incident Response
+Incident Management
+Work Management
+Actions
+Workflow Automation
+Datadog Apps
+Event Management
+Context Graph
+Software Catalog
+AI
+AI for Datadog
+Bits Investigation
+Bits AI
+Bits Chat
+Bits Agent Builder
+Bits Code
+Bits Security Analyst
+Datadog for AI
+Agent Observability
+AI Guard
+MCP Server
+Pup CLI
+Platform Capabilities
+Built-in Features
+Alerts
+Dashboards
+Notebooks
+Mobile App
+Fleet Automation
+Access Control
+Governance Console
+Teams
+Extensibility
+OpenTelemetry
+Integrations
+IDE Plugins
+Agent Directory
+API
+Marketplace
+Service Level Objectives
+Observability
+Infrastructure
+Infrastructure Monitoring
+Custom Metrics
+Network Monitoring
+End User Device Monitoring
+Container Monitoring
+Kubernetes Autoscaling
+Serverless Monitoring
+Cloud Cost Management
+Storage Management
+GPU Monitoring
+Applications
+Application Performance Monitoring
+Universal Service Monitoring
+Continuous Profiler
+Dynamic Instrumentation
+Data
+Database Monitoring
+Data Observability
+Data Streams Monitoring
+Logs
+Log Management
+Audit Trail
+Observability Pipelines
+Error Tracking
+Bring Your Own Cloud Log Management
+Digital Experience
+Digital Experience
+Product Analytics
+Experiments
+Real User Monitoring
+Session Replay
+Synthetic Monitoring
+Mobile App Testing
+Security
+Code Security
+Code Security
+Software Composition Analysis
+Static Code Analysis
+Runtime Code Analysis
+IaC Security
+Secret Scanning
+Cloud Security
+Cloud Security
+Cloud Security Posture Management
+Cloud Infrastructure Entitlement Management
+Vulnerability Management
+Compliance
+Cloud Workload Protection
+App & API Protection
+SIEM
+Cloud SIEM
+AI & Data Security
+AI Guard
+Sensitive Data Scanner
+Software Delivery
+Software Delivery
+Continuous Testing
+Internal Developer Portal (IDP)
+CI Visibility
+Test Optimization
+Feature Flags
+Code Coverage
+DORA Metrics + AI Impact
+Service Management
+Incident Response
+Incident Management
+Work Management
+Actions
+Workflow Automation
+Datadog Apps
+Event Management
+Context Graph
+Software Catalog
+AI
+AI for Datadog
+Bits Investigation
+Bits AI
+Bits Chat
+Bits Agent Builder
+Bits Code
+Bits Security Analyst
+Datadog for AI
+Agent Observability
+AI Guard
+MCP Server
+Pup CLI
+Platform Capabilities
+Built-in Features
+Alerts
+Dashboards
+Notebooks
+Mobile App
+Fleet Automation
+Access Control
+Governance Console
+Teams
+Extensibility
+OpenTelemetry
+Integrations
+IDE Plugins
+Agent Directory
+API
+Marketplace
+Service Level Objectives
+Resources
+Pricing
+Events and Webinars
+Product Preview Program
+Documentation
+Knowledge Center
+Learning Resources
+Support
+Services & Enablement
+Certification
+Open Source
+Architecture Center
+Blog
+The Monitor
+Engineering
+AI
+Security Labs
+About
+Contact Us
+Partners
+Press
+Leadership
+Careers
+Investor Relations
+Analyst Reports
+ESG Report
+Vendor Help
+Legal
+Privacy Center
+Trust Hub
+Download mobile app
+© Datadog 2026
+Terms
+|
+Privacy
+|
+Cookies
+English
+English
+English
+日本語
+Japanese
+한국어
+Korean

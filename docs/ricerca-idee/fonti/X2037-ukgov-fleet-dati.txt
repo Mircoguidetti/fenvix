@@ -1,0 +1,98 @@
+URL: https://www.data.gov.uk/dataset/ev-fleet-chargepoint-use
+Scaricata: 2026-12-14 07:12 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+EV Fleet Chargepoint use - National Data Library
+Cookies on data.gov.uk
+We use some essential cookies to make this website work. We’d like to set additional cookies to understand how you use data.gov.uk and improve the service.
+Accept additional cookies
+Reject additional cookies
+View cookies
+You can
+change your cookie settings
+at any time.
+Hide this message
+Skip to main content
+Menu
+Collections
+Collections
+Business and economy
+Environment
+Government and Parliament
+Land and property
+People
+Transport
+Early years
+Spotlight
+Directory
+Directory
+Help
+Help
+Directory
+Publish your data
+Documentation
+Support
+Menu
+Publish your data
+Documentation
+Support
+Search directory
+Search
+EV Fleet Chargepoint use
+Publisher
+Data Mill North
+Updated
+25 September 2026
+Topic
+Not set
+Licence
+Not set
+Summary
+Data set showing the use of Electric Vehicle chargepoints by Council EV Fleet.
+View full summary
+More from this publisher
+All datasets from Data Mill North
+Data links
+Link
+Format
+Preview
+Updated
+Depot Usage July-Sept 2020
+(97 KB)
+CSV
+Preview
+Depot Usage July-Sept 2020
+25/9/2026
+Depot Usage 2023 May to November .csv
+(580 KB)
+CSV
+Preview
+Depot Usage 2023 May to November .csv
+25/9/2026
+Is this data useful?
+Give us feedback
+Additional information
+Source Metadata
+XML
+,
+HTML
+Harvest GUID
+e7ljx
+View additional information
+More from this publisher
+All datasets from Data Mill North
+Support links
+About
+Accessibility
+Cookies
+Privacy and terms
+Publish data
+Roadmap
+Sitemap
+Support
+Built by the
+National Data Library team
+All content is available under the
+Open Government Licence v3.0
+, except where otherwise stated.
+© Crown copyright

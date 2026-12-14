@@ -1,0 +1,408 @@
+URL: https://www.canarymedia.com/articles/electrification/california-flexible-service-connections-ev-charging
+Scaricata: 2026-12-14 07:11 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+California to speed up grid connections for… | Canary Media
+California to speed up grid connections for EV-charging hubs and more
+Account
+Donate
+Account
+Donate
+Clean energy journalism for a cooler tomorrow
+Solar
+Wind
+Batteries
+Electrification
+U.S. regions
+Northeast
+Southeast
+Midwest
+West
+Newsletters
+Subscribe to Canary Media newsletters
+You selected
+1
+newsletter
+s
+This site is protected by reCAPTCHA and the Google
+Privacy Policy
+and
+Terms of Service
+apply.
+This signup form requires necessary cookies.
+Allow marketing cookies to load the newsletter signup form.
+Update cookie preferences
+Events
+Browse all
+White papers
+PV Supply, Technology, and Policy Report
+Northeast Freight Corridor Charging Plan
+Browse all
+Solar
+Wind
+Batteries
+Electrification
+View All Topics
+U.S. regions
+Northeast
+Southeast
+Midwest
+West
+Newsletters
+Events
+White papers
+Canary Media
+About
+Our team
+Careers
+Donate
+Supporters
+Advertise
+View all topics
+Affordability
+Air travel
+Balcony solar
+Batteries
+Canary Media
+Carbon capture
+Carbon removal
+Carbon-free buildings
+Clean aluminum
+Clean energy
+Clean energy jobs
+Clean energy manufacturing
+Clean energy supply chain
+Clean fleets
+Clean industry
+Climate crisis
+Climate justice
+Climatetech finance
+Corporate procurement
+Culture
+Data centers
+Distributed energy resources
+Electric vehicles
+Electrification
+Emissions reduction
+Energy efficiency
+Energy equity
+Energy markets
+Energy storage
+ENN
+EV charging
+Food and farms
+Fossil fuels
+Fun stuff
+Geothermal
+Green steel
+Grid edge
+Guides and how-tos
+Heat pumps
+Hydrogen
+Hydropower
+Just transition
+Land use
+Liquefied natural gas
+Long-duration energy storage
+Marine transport
+Methane
+Nuclear
+Ocean energy
+Offshore wind
+Policy & regulation
+Politics
+Public transit
+Recycling renewables
+Solar
+Sponsored
+Transmission
+Transportation
+Utilities
+Virtual power plants
+Wind
+Workforce diversity
+About
+Our team
+Careers
+Donate
+Supporters
+Advertise
+Search
+California to speed up grid connections for EV-charging hubs and more
+Big utilities will soon need to offer
+​
+“
+flexible service connections” — a change that will curb grid costs and make it easier for businesses and households to electrify.
+By
+Jeff  St. John
+9 December 2026
+Link copied to clipboard
+An electric vehicle charges in a lot in Monrovia, California. (Justin Sullivan/Getty Images)
+To get off fossil fuels, California needs to bring a lot more electric equipment online, from big EV-charging hubs to residential heat pumps. A fresh decision from regulators will make it faster and cheaper to do that without overwhelming utility power grids.
+Last week, the California Public Utilities Commission
+ordered
+the state’s three biggest utilities to make
+​
+“
+flexible service connections” a standard offering for all customers. Currently, businesses and households that want to add big new electric loads often must wait months or years and pay thousands of dollars for upgrades to their utility service or electric panels. Flexible service connections would let consumers skip those steps — as long as systems are in place to make sure they don’t draw power from the grid when it’s overstrained.
+Utilities in California and other states are running flexible-connection pilot projects, but the
+CPUC
+’s decision will make California the first state to adopt the approach at a large scale, said Brian Turner, senior director of Western regulatory affairs at trade group Advanced Energy United. Pacific Gas
+&
+Electric, Southern California Edison, and San Diego Gas
+&
+Electric must submit their plans to implement the decision by early next year.
+The goal is to
+​
+“
+make the most of the electric grid we already have while ensuring customers can connect to our grid efficiently,”
+CPUC
+Commissioner Darcie Houck said in a statement. Flexible connection
+​
+“
+can help control costs for ratepayers while supporting California’s growing electrification needs.”
+Those two things are intertwined. California’s three big utilities have among the
+highest electricity rates
+in the country, and the cost of upgrading their distribution grids is
+driving those rates higher
+. Meeting power demand from the millions of EVs and heat pumps needed to meet the state’s decarbonization targets could
+require tens of billions of dollars more
+in spending on distribution grids.
+But if California can help people avoid charging EVs and powering heat pumps, air conditioners, and household appliances during the relative handful of hours per year when the grid can’t handle it, utilities can
+defer or avoid those costly buildouts
+.
+Flexible service connections are one way to do that, Turner said. He explained that the strategy puts downward pressure on electricity bills for everyone: It reduces utilities’ grid-upgrade costs and increases electricity sales, allowing the companies to collect from a larger pool of sources to fund their operations.
+The technologies to make flexible service connections happen already exist, and so do the utility programs to put them to use. Among California’s three major utilities,
+PG
+&
+E has made the most progress with a series of pilot projects in recent years, Turner said — experiments that the
+CPUC
+has ordered it to expand and the other two utilities to copy.
+“
+The technical requirements are pretty straightforward,” Turner said.
+​
+“
+PG
+&
+E has done a lot with its pilots that we can base
+SCE
+and
+SDG
+&
+E implementation on.”
+Pilots prove that flexible connections work
+PG
+&
+E launched its first flexible-connection pilot,
+Flex Connect
+, in
+2024
+, prompted by a
+2023
+state law that requires utilities to
+overcome grid bottlenecks
+preventing the connection of
+EV-charging hubs
+and other large customers. As of this month,
+PG
+&
+E has connected nine sites under the program and is reviewing proposals for
+99
+more.
+In a
+September update
+on the program, Alex Collins,
+PG
+&
+E’s manager of distributed energy resource management systems, reported that some customers had been facing delays of one to three years to get their full capacity. Using Flex Connect shortened that timeline to four to eight months, while still allowing them to receive their full power about
+90
+% of the time.
+That’s a valuable option for companies like EV-charging network
+Ionna
+, which is using Flex Connect for five of the
+37
+projects it’s building or operating in
+PG
+&
+E territory.
+​
+“
+It’s really empowered us to move with speed,” said Emily McCullum, Ionna’s head of utility and government affairs.
+​
+“
+This enables us to be where the demand is, and where customers want our service.”
+Southern California Edison is doing similar work with its Load Management Control System pilot program. The nine participants in the pilot will be able to energize their sites five months to three years earlier than if they had to wait for grid upgrades, the utility
+reported
+in March.
+Critical Loop
+, a startup that designs on-site battery and energy-control systems for industrial and commercial sites, has worked with the
+SCE
+pilot program to
+energize a future manufacturing facility
+, using batteries and onsite generators to provide the flexible power the site needs to avoid overstressing the grid.
+‘
+Electrify everything’ hits the global stage
+After a gas furnace leak, this retiree went all-electric — for free
+This group-buy campaign makes it easier to switch to induction cooking
+This site is protected by reCAPTCHA and the Google
+Privacy Policy
+and
+Terms of Service
+apply.
+This signup form requires necessary cookies.
+Allow marketing cookies to load the newsletter signup form.
+Update cookie preferences
+“
+Typically, when you go to a utility company and ask to get interconnected, the utility takes a look and asks,
+​
+‘
+Can I support this customer
+24
+/
+7
+/
+365
+during the worst of the worst?’ Oftentimes the answer is no, due to a few critical peak periods,” said Cody Thornton, Critical Loop’s vice president for commercial.
+With flexible interconnection, on the other hand,
+​
+“
+the utility is able to sell power with the confidence that anytime you’re trying to draw more power than they’re able to [deliver], the breaker will open and they’ll be disconnected — and the developer is able to get their commercial operation date pulled in. They don’t have to wait
+36
+months to get firm capacity.”
+After getting Flex Connect rolling,
+PG
+&
+E launched two other flexible-connection pilots earlier this year, this time geared toward smaller customers like households. Those programs are
+ChargeBoost
+and
+PanelBoost
+, which use software to
+limit how much power
+newly installed
+EV
+chargers, electrical panels, and smart meters pull from the system.
+Startup
+Span
+, which makes smart electrical panels that modulate home energy use, has begun its first installations under the PanelBoost pilot and seen
+​
+“
+a robust interest from customers,” said Richard Caperton, the company’s vice president for public policy.
+“
+There has been rapid evolution in the technology that can be used to manage the grid,” Caperton said. The firm last year released the
+purpose-built Span Edge devices
+being used by
+PG
+&
+E, which were designed to connect directly to a utility meter. Also in
+2025
+, safety standards organization
+UL
+Solutions codified the
+UL
+3141
+Power Control System technical standard
+that Span’s technology uses, which gives device makers and utilities a common way to communicate and manage how devices respond to signals to curb power use.
+With that work done, regulators have a clear path to require utilities to move ahead with allowing standards-compliant devices to be installed without lengthy additional testing, Caperton said. The
+CPUC
+’s decision states that utilities
+​
+“
+must allow usage of any
+UL
+3141
+[power control system] without additional testing or certification requirements.” It also allows utilities and customers to work together to approve other technologies that can get the job done.
+Building a foundation for virtual power plants
+The
+CPUC
+decision lays out a series of increasingly complicated approaches that utilities and their customers will be asked to use over time.
+Utilities may want to start with the simplest approach:
+​
+“
+limited power” settings that
+cap how much power
+a home or business can use at any time. Utilities could then move on to
+​
+“
+static operating envelopes,” which pre-schedule hours of the day during which customers must keep power consumption under certain limits.
+Beyond that,
+​
+“
+dynamic operating envelopes” can schedule homes and businesses to provide more grid relief during heat waves and other events that add strain to the grid. And
+​
+“
+variable operating envelopes” can call on customers’ devices in real time to respond to unexpected circumstances, like local grid failures and circuit reconfigurations.
+These more complicated approaches align with California’s broader regulatory efforts to integrate virtual power plants (VPPs) — aggregations of solar-charged backup batteries, grid-responsive
+EV
+chargers, and smart thermostats and appliances — into how utilities plan, invest in, and operate their grids, Turner of Advanced Energy United said. California was
+one of the first states
+to make this concept part of its energy and climate plans.
+Progress on flexible service connections has been slow and halting — but recent months have seen a resurgence of regulatory and policy work. Last week’s order from the
+CPUC
+builds on an
+October decision
+that orders utilities to develop an
+​
+“
+orchestration framework” for how to control the devices that make up VPPs. Both of those moves could play a role in implementing
+recently passed state laws
+that order the
+CPUC
+and utilities to find ways to use VPPs to reduce utility costs.
+Turner emphasized that even as California makes progress on this front, the
+CPUC
+should ensure that utilities keep their flexible service connections simple and easily accessible, particularly for households and small businesses that lack the expertise of big industrial customers and EV-charging developers.
+“
+As we talk about these options increasing in complexity, let’s make sure that on-ramp has a pretty low entry point,” he said,
+​
+“
+so that it’s offered in ways that are straightforward and with all the information customers need.”
+Hey, you read the whole thing! That must mean you appreciate Canary Media’s reporting. Can you
+make a donation
+to keep our nonprofit newsroom up and running?
+Electrification
+EV
+charging
+Policy
+&
+regulation
+Utilities
+West
+California
+This site is protected by reCAPTCHA and the Google
+Privacy Policy
+and
+Terms of Service
+apply.
+This signup form requires necessary cookies.
+Allow marketing cookies to load the newsletter signup form.
+Update cookie preferences
+Jeff St. John
+is chief reporter and policy specialist at Canary Media. He covers innovative grid technologies, rooftop solar and batteries, clean hydrogen, EV charging, and more.
+read next
+Batteries
+Duke Energy set to build battery bigger than its entire storage fleet
+Geothermal
+Hotbed: The future of US geothermal energy is emerging in rural Utah
+Politics
+Can North Carolina Democrats make progress on affordable clean energy?
+Solar
+Global solar growth slumped this year — but the boom isn’t over
+Subscribe to our newsletters
+About
+Our team
+Donate
+Supporters
+Careers
+Events
+White papers
+Advertise
+Contact
+U.S. regions
+Northeast
+Southeast
+Midwest
+West
+Canary Media, Inc. is a nonprofit, tax-deductible 501(c)(3) organization. EIN: 86‑2478288
+Privacy policy
+RSS feed
+© 2026 Canary Media

@@ -1,0 +1,3816 @@
+URL: https://learn.microsoft.com/en-us/azure/databricks/release-notes/runtime/19
+Scaricata: 2026-12-14 07:12 UTC
+HTTP: 200 text/html 
+---
+Databricks Runtime 19 - Azure Databricks | Microsoft Learn
+Skip to main content
+Skip to Ask Learn chat experience
+This browser is no longer supported.
+Upgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support.
+Download Microsoft Edge
+More info about Internet Explorer and Microsoft Edge
+Table of contents
+Exit editor mode
+Ask Learn
+Ask Learn
+Reading mode
+Table of contents
+Read in English
+Add
+Add to Plans
+Edit
+Copy Markdown
+Print
+Note
+Access to this page requires authorization. You can try
+signing in
+or
+changing directories
+.
+Access to this page requires authorization. You can try
+changing directories
+.
+Databricks Runtime 19
+Feedback
+Summarize this article for me
+In this article
+This page contains unified release notes for Databricks Runtime 19, powered by Apache Spark 4.3.0. It lists all features, behavioral changes, and fixes shipped throughout the Databricks Runtime 19 release cycle. Clusters receive updates when they restart.
+Databricks Runtime 19 has been generally available (GA) since July 23, 2026, and is in its GA feature development phase. For information about the Databricks Runtime support lifecycle, see
+Databricks support lifecycles
+.
+Note
+Releases are staged. Your Azure Databricks account might not update for a few days after the initial release date.
+Databricks Runtime 19: December 7, 2026
+Library and environment updates
+Updated Java from
+Zulu21.52+203-CA
+to
+Zulu21.54+201-CA
+.
+Updated Java libraries:
+com.databricks.databricks-sdk-java
+from 0.53.0 to 0.141.0
+com.github.ben-manes.caffeine.caffeine
+from 2.9.3 to 3.2.4
+com.google.errorprone.error_prone_annotations
+from 2.47.0 to 2.49.0
+io.delta.delta-sharing-client_2.13
+from 1.4.0 to 1.5.0
+io.netty.netty-all
+from 4.2.13.Final to 4.2.18.Final
+io.netty.netty-buffer
+from 4.2.13.Final to 4.2.18.Final
+io.netty.netty-codec
+from 4.2.13.Final to 4.2.18.Final
+io.netty.netty-codec-base
+from 4.2.13.Final to 4.2.18.Final
+io.netty.netty-codec-classes-quic
+from 4.2.13.Final to 4.2.18.Final
+io.netty.netty-codec-compression
+from 4.2.13.Final to 4.2.18.Final
+io.netty.netty-codec-http
+from 4.2.13.Final to 4.2.18.Final
+io.netty.netty-codec-http2
+from 4.2.13.Final to 4.2.18.Final
+io.netty.netty-codec-native-quic
+from 4.2.13.Final to 4.2.18.Final
+io.netty.netty-codec-socks
+from 4.2.13.Final to 4.2.18.Final
+io.netty.netty-common
+from 4.2.13.Final to 4.2.18.Final
+io.netty.netty-handler
+from 4.2.13.Final to 4.2.18.Final
+io.netty.netty-handler-proxy
+from 4.2.13.Final to 4.2.18.Final
+io.netty.netty-resolver
+from 4.2.13.Final to 4.2.18.Final
+io.netty.netty-tcnative-boringssl-static
+from 2.0.77.Final-db-r0 to 2.0.84.Final-db-r0
+io.netty.netty-tcnative-classes
+from 2.0.77.Final to 2.0.84.Final
+io.netty.netty-transport
+from 4.2.13.Final to 4.2.18.Final
+io.netty.netty-transport-classes-epoll
+from 4.2.13.Final to 4.2.18.Final
+io.netty.netty-transport-classes-kqueue
+from 4.2.13.Final to 4.2.18.Final
+io.netty.netty-transport-native-epoll
+from 4.2.13.Final to 4.2.18.Final
+io.netty.netty-transport-native-kqueue
+from 4.2.13.Final to 4.2.18.Final
+io.netty.netty-transport-native-unix-common
+from 4.2.13.Final to 4.2.18.Final
+org.postgresql.postgresql
+from 42.7.11 to 42.7.12
+Added Java libraries:
+com.fasterxml.jackson.datatype.jackson-datatype-guava
+2.18.9
+com.fasterxml.jackson.datatype.jackson-datatype-jdk8
+2.18.9
+org.glassfish.hk2.external.jakarta.inject
+2.6.1
+org.jspecify.jspecify
+1.0.0
+Removed Java libraries:
+org.checkerframework.checker-qual
+version 3.43.0
+Bug fixes
+Operating system security updates.
+Databricks Runtime 19: December 2, 2026
+Behavioral changes
+CREATE OR REPLACE VIEW
+now preserves grants, comments, and tags by default
+:
+CREATE OR REPLACE VIEW
+now preserves grants, tags, and comments by updating views in-place, instead of dropping and re-creating the view. One caveat applies: you must first remove
+governed tags
+on a view column before dropping the column via
+CREATE OR REPLACE VIEW
+. Otherwise, the statement fails with a
+CANNOT_DROP_TAGGED_COLUMN
+error to protect the
+attribute-based access control (ABAC)
+policies that depend on them (
+learn more
+).
+Use
+CREATE OR REPLACE VIEW <catalog>.<schema>.<view> NOCOPY * …
+to drop grants, tags and comments on the view explicitly (governed tags are still retained).
+See
+CREATE VIEW
+and
+Upcoming change to CREATE OR REPLACE VIEW metadata preservation
+.
+Databricks Runtime 19: November 23, 2026
+Library and environment updates
+Updated Java from
+Zulu21.52+15-CA
+to
+Zulu21.52+203-CA
+.
+Bug fixes
+Operating system security updates.
+Databricks Runtime 19: November 16, 2026
+Behavioral changes
+Starting with this release, new streaming queries in real-time mode use real-time watermark propagation by default. Stateful operators advance the event-time watermark within a batch, so late events are filtered against the live watermark and state is evicted sooner than before. Queries restarted from an existing checkpoint keep their original behavior. To keep the previous behavior for a new query, set
+spark.databricks.streaming.realTimeMode.realTimeWatermark.enabled
+to
+false
+before starting it.
+Bug fixes
+Operating system security updates and miscellaneous fixes.
+Databricks Runtime 19: November 13, 2026
+Apache Spark version
+Databricks Runtime 19 is now based on Apache Spark 4.3.0. It was originally based on Apache Spark 4.2.0 when it became generally available (GA) on July 23, 2026.
+Databricks Runtime 19: November 9, 2026
+Bug fixes
+Fix real-time mode reservation liveness and occupied-slot accounting when tasks execute through Aether.
+Databricks Runtime 19: November 2, 2026
+New features and improvements
+ALTER SHARE ADD/ALTER VIEW
+now accepts
+WITH HISTORY
+and
+WITHOUT HISTORY
+; existing history defaults are unchanged.
+Library and environment updates
+Updated Python libraries:
+pytz
+from 2025.2 to 2026.5
+tzdata
+from 2026.2 to 2026.5
+Databricks Runtime 19: October 26, 2026
+Library and environment updates
+Updated Python libraries:
+certifi
+from 2022.12.7 to 2026.10.19
+Bug fixes
+Operating system security updates and miscellaneous fixes.
+Databricks Runtime 19: October 19, 2026
+New features and improvements
+SQL PATH is enabled:
+SET PATH
+is a supported SQL statement,
+CURRENT_PATH()
+returns the current path, and the PATH is persisted in view and SQL function definitions and included in
+DESCRIBE
+output.
+Behavioral changes
+Spark Connect DataFrame execution metrics now hide internal operators and metrics associated with row filters and column masks. This protects information about policy execution when inspecting
+df.executionInfo.metrics
+, including its text representation. The boundary of the protected portion of the plan and its own metrics remain visible. Query results are unchanged. Notebooks or tools that depend on detailed metrics inside protected subplans may need to be updated.
+Databricks Runtime 19: September 21, 2026
+New features and improvements
+truncate
+function
+: SQL and the Scala and Python DataFrame APIs now support
+truncate
+, which truncates a number to a specified scale without rounding.
+trim_array
+function
+: SQL and the Scala and Python DataFrame APIs now support
+trim_array
+, which removes elements from the end of an array when the count is positive or from the beginning when the count is negative.
+Session environment variables for Python user-defined function workers
+: Set a session-scoped Python worker environment variable using the
+spark.pythonWorkerEnv.<variable-name>
+configuration prefix. The variables apply when workers for regular scalar Python user-defined functions (UDFs) are launched.
+Auto-optimized shuffle v2 enabled by default
+: Auto-optimized shuffle v2 is now used when you do not set a fixed number of shuffle partitions. Workloads that explicitly set a fixed shuffle partition count are unchanged.
+Behavioral changes
+current_oauth_custom_identity_claim()
+returns NULL when no identity claim is present
+:
+current_oauth_custom_identity_claim()
+now returns NULL instead of raising
+OAUTH_CUSTOM_IDENTITY_CLAIM_NOT_PROVIDED
+(SQLSTATE
+22KD2
+) when the session has no custom identity claim, so a row filter that ORs the claim with another predicate can still evaluate its other branches. A comparison against the claim never matches when the claim is absent. This change is rolling out gradually.
+Databricks Runtime 19: September 1, 2026
+New features and improvements
+Automatic change data feed is generally available
+: Automatic change data feed (Auto CDF) computes row-level changes at query time. It works with batch queries, Structured Streaming, and Delta Sharing, and requires Databricks Runtime 19 or above with row tracking enabled. See
+Automatic change data feed
+.
+variant_strip_nulls
+function
+: SQL and the Scala and Python DataFrame APIs now support
+variant_strip_nulls
+, which recursively removes object fields whose values are variant nulls.
+parse_sql
+function
+: The new
+parse_sql
+function parses a SQL statement and returns structured JSON containing statement metadata, table references, select-list expressions, or parser error information.
+Behavioral changes
+from_protobuf
+skips malformed unselected fields when schema pruning is enabled
+: When protobuf schema pruning is enabled,
+from_protobuf
+no longer decodes or validates fields that a query does not select. A malformed unselected field no longer nulls the row in
+PERMISSIVE
+mode or fails the query in
+FAILFAST
+mode.
+JDBC pushdown correctly handles null literals
+: Data Source v2 JDBC pushdown now emits the SQL
+NULL
+literal instead of the string
+'null'
+. Queries that group expressions such as
+NULLIF
+now produce a null group instead of a separate
+'null'
+string group.
+HTTP and AI functions no longer follow redirects
+:
+http_request
+and AI functions no longer follow HTTP 3xx redirects. Calls that receive a redirect now return a remote HTTP failure for the redirect status. File-source connector downloads are unaffected.
+Library and environment updates
+This release restores JupyterLab and notebook-related Python libraries to the standard runtime environment to resolve an issue that prevented ipywidgets from rendering in notebook cells. The Python library changes are:
+Downgraded Python libraries:
+ipywidgets
+from 8.1.7 to 7.8.1
+jupyterlab_widgets
+from 3.0.15 to 1.1.11
+widgetsnbextension
+from 4.0.14 to 3.6.6
+Added Python libraries:
+argon2-cffi
+21.3.0
+argon2-cffi-bindings
+25.1.0
+arrow
+1.4.0
+async-lru
+2.0.5
+attrs
+25.4.0
+babel
+2.16.0
+beautifulsoup4
+4.13.5
+bleach
+6.2.0
+defusedxml
+0.7.1
+fastjsonschema
+2.21.2
+fqdn
+1.5.1
+httpcore
+1.0.9
+httpx
+0.28.1
+ipython-genutils
+0.2.0
+isoduration
+20.11.0
+json5
+0.12.1
+jsonpointer
+3.1.1
+jsonschema
+4.25.0
+jsonschema-specifications
+2025.9.1
+jupyter-events
+0.12.0
+jupyter-lsp
+2.2.5
+jupyter_server
+2.16.0
+jupyter_server_terminals
+0.5.3
+jupyterlab
+4.4.7
+jupyterlab_pygments
+0.3.0
+jupyterlab_server
+2.28.0
+lark
+1.3.1
+mistune
+3.1.2
+nbclient
+0.10.2
+nbconvert
+7.16.6
+nbformat
+5.10.4
+notebook
+7.4.5
+notebook_shim
+0.2.4
+overrides
+7.7.0
+pandocfilters
+1.5.1
+prometheus_client
+0.21.1
+python-json-logger
+3.2.1
+referencing
+0.37.0
+rfc3339-validator
+0.1.4
+rfc3986-validator
+0.1.1
+rfc3987-syntax
+1.1.0
+rpds-py
+0.28.0
+Send2Trash
+1.8.2
+soupsieve
+2.5
+terminado
+0.18.1
+tinycss2
+1.4.0
+uri-template
+1.3.0
+webcolors
+25.10.0
+webencodings
+0.5.1
+websocket-client
+1.8.0
+Databricks Runtime 19: August 24, 2026
+Library and environment updates
+Updated Java from
+Zulu21.50+19-CA
+to
+Zulu21.52+15-CA
+.
+Updated Java libraries:
+com.fasterxml.jackson.core.jackson-annotations
+from 2.21 to 2.22
+com.fasterxml.jackson.core.jackson-core
+from 2.21.2 to 2.22.1
+com.fasterxml.jackson.core.jackson-databind
+from 2.21.2 to 2.22.1
+com.fasterxml.jackson.datatype.jackson-datatype-joda
+from 2.21.2 to 2.22.1
+com.fasterxml.jackson.datatype.jackson-datatype-jsr310
+from 2.21.2 to 2.22.1
+com.fasterxml.jackson.module.jackson-module-paranamer
+from 2.21.2 to 2.22.1
+com.fasterxml.jackson.module.jackson-module-scala_2.13
+from 2.21.2 to 2.22.1
+Databricks Runtime 19: August 10, 2026
+New features and improvements
+collect_union
+aggregate function
+: SQL and the Scala and Python DataFrame APIs now support
+collect_union
+, which returns the distinct union of the elements in arrays within each group.
+Behavioral changes
+HAVING
+is evaluated before window functions in queries with generators
+: For queries that include generators, such as
+explode
+, window functions are now evaluated after the
+HAVING
+filter. Window results therefore include only rows retained by
+HAVING
+.
+DataFrame.observe
+reports metrics from the last successful attempt
+: When a stage backing an observed operator is recomputed, observed metrics now reflect only the last successful attempt instead of combining values from multiple attempts.
+Policy logic is hidden in query plans by default
+: Query plans no longer expose row filter and column mask policy logic unless the user has the
+INSPECT_POLICY_EXECUTION
+metastore privilege.
+CREATE OR REPLACE VIEW
+preserves metadata atomically
+: For Unity Catalog views,
+CREATE OR REPLACE VIEW
+now performs an atomic replacement that preserves the view identity, grants, tags, and comments by default. Governed tag protections continue to apply.
+Delta API DML uses policy-definer rights
+:
+DeltaTable.delete
+,
+DeltaTable.update
+, and
+DeltaTable.merge
+now resolve row filter and column mask policy functions with the policy definer's rights, matching SQL DML. Callers no longer need
+EXECUTE
+on those policy functions when they have the required table permissions.
+Library and environment updates
+Updated Java from
+Zulu21.48+15-CA
+to
+Zulu21.50+19-CA
+.
+Databricks Runtime 19: July 23, 2026
+Databricks Runtime 19 is now generally available (GA). For lifecycle details, see
+Databricks Runtime support lifecycles
+.
+Behavioral changes
+Arrow-optimized Python UDFs enabled by default
+: Regular Python UDFs now use Arrow-based serialization by default. This can change type-coercion behavior for some UDFs compared to previous releases. To restore the previous behavior, set
+spark.databricks.execution.pythonUDF.arrow.enabled
+to
+false
+.
+New features and improvements
+TopN pushdown for fine-grained access control on dedicated compute
+: Fine-grained access control on dedicated compute now pushes down
+ORDER BY ... LIMIT
+(TopN) operations to the remote cluster that performs the filtering, improving query performance.
+parquet-java
+upgraded to 1.17.0
+: The
+apache/parquet-java
+dependency is upgraded to version 1.17.0. For the full list of changes, see the
+apache/parquet-java release notes
+.
+Databricks Runtime 19 (Beta): June 26, 2026
+Behavioral changes
+Environment variable availability restricted in standard access mode
+: In
+standard access mode
+, only a predefined set of environment variables is available to the Spark engine and init scripts. This set includes common configuration variables, such as proxy settings (
+HTTP_PROXY
+), cloud credentials (
+AWS_ACCESS_KEY_ID
+,
+AZURE_CLIENT_ID
+), and catalog variables (
+CATALOG
+). Other variables that you set on a cluster remain available to your user code, including UDFs, but are not available to the Spark engine or init scripts. Previously, all cluster environment variables were available to the Spark engine and init scripts. See
+Environment variable limitations
+.
+Restricted Spark configurations in standard access mode
+: In
+standard access mode
+, you can no longer set certain Spark configuration properties. Creating or editing a cluster that sets a restricted property (matched by prefix) fails with an error. Restricted properties include
+spark.driver.extraJavaOptions
+,
+spark.executor.extraJavaOptions
+,
+spark.jars
+,
+spark.files
+,
+spark.executorEnv.*
+, and
+spark.kubernetes.*
+, among others. Previously, you could set these properties in standard access mode. Remove them from your cluster configuration before upgrading. For the complete list, see
+Spark configuration limitations
+.
+Databricks Runtime 19 (Beta): June 15, 2026
+Databricks Runtime 19 is now available in Beta, powered by Apache Spark 4.2.0.
+Behavioral changes
+JDK 17 removed
+: Databricks Runtime 19 only supports JDK 21. Previously, Databricks Runtime 18 included JDK 17 as a fallback option that could be selected using the
+JNAME
+environment variable. That fallback is no longer available in Databricks Runtime 19. Clusters that set
+JNAME=zulu17-ca-amd64
+(or the ARM equivalent) must remove that environment variable before upgrading.
+Python packages removed
+: Compared to Databricks Runtime 18, approximately 90 standard runtime packages are removed in Databricks Runtime 19. Notable removals include
+plotly
+,
+seaborn
+,
+openai
+,
+langchain-core
+,
+langchain-openai
+,
+huggingface_hub
+,
+psycopg2
+, and
+pyodbc
+. The JupyterLab bundled server is split out of the base image, removing around 54 Jupyter-related packages. Workloads that depend on these packages must install them explicitly using a cluster library or init script. For the full list of packages included in Databricks Runtime 19, see
+Installed Python libraries
+. For ML runtime-specific removals, see
+Databricks Runtime 19 for Machine Learning
+.
+Reserved table property
+pipelines.pipelineId
+: Databricks Runtime 19 reserves the
+pipelines.pipelineId
+table property on all tables. Attempting to set this property manually results in an error. Remove any explicit
+pipelines.pipelineId
+assignments from your table DDL before upgrading.
+Real-time mode watermark delay shifted by +1 ms
+: In real-time mode (RTM) streaming queries, when the watermark advances mid-batch via real-time watermark propagation, a record whose event time equals the current watermark was previously treated as late and dropped. The event-time watermark delay is now shifted by +1 ms so the late-record check is effectively strict, and records whose event time equals the current watermark are now retained. Micro-batch mode is unaffected.
+DStream checkpoint class allowlist required for custom types
+: Apache Spark 4.2.0 introduces a security control for DStream checkpoint deserialization. Users who rely on custom or third-party types inside DStream closures must set
+spark.streaming.checkpoint.allowedClasses
+to a comma-separated list of fully qualified class names or wildcard patterns before attempting checkpoint recovery. The default built-in allowlist covers standard Spark types only.
+Apache Spark fixes and improvements
+Databricks Runtime 19 includes Apache Spark 4.2.0. This release includes all Spark fixes and improvements included in
+Databricks Runtime 18 LTS
+, as well as the following additional bug fixes and improvements made to Spark:
+is_valid_variant
+expression
+: SQL now supports
+is_valid_variant(expr)
+, which returns
+true
+if the input is a well-formed
+VARIANT
+value and
+false
+otherwise. Use this to validate variant data before downstream processing.
+INSERT INTO ... REPLACE ON/USING
+syntax
+: SQL now supports
+INSERT INTO ... REPLACE ON <columns>
+and
+INSERT INTO ... REPLACE USING <subquery>
+syntax, enabling upsert-style writes that replace existing rows based on matching column values.
+DSv2 transaction management
+: Data Source v2 catalogs now support transaction management, enabling atomic multi-table writes and consistent reads across catalog operations.
+Batch CDC post-processing with
+ChangelogTable
+: SQL now supports reading Change Data Capture (CDC) output as a changelog and computing net changes in batch mode. The
+ResolveChangelogTable
+analyzer validates changelog schema and computes merged results from raw CDC rows.
+TABLESAMPLE SYSTEM
+block sampling with DSv2 pushdown
+:
+TABLESAMPLE SYSTEM
+is now supported with Data Source v2 tables, allowing percentage-based block-level sampling to be pushed down to the data source for improved performance.
+CREATE VIEW
+and
+ALTER VIEW
+for DSv2 catalogs
+: Data Source v2 catalogs now support
+CREATE VIEW
+and
+ALTER VIEW
+statements, bringing view DDL parity to non-Hive catalogs.
+CREATE METRIC VIEW
+on V2 catalogs
+:
+CREATE METRIC VIEW
+is now supported on Data Source v2 catalogs.
+KLL quantile functions in SQL
+: SQL now natively supports KLL quantile sketch functions powered by Apache DataSketches, including aggregation and CDF computation functions for approximate quantile queries.
+Tuple Sketch functions in SQL
+: SQL now natively supports Apache Tuple Sketch aggregation functions, enabling approximate set intersection and union operations over arbitrarily typed payloads.
+withSchemaEvolution()
+in DataFrame writer API
+: The DataFrame writer API now includes
+withSchemaEvolution()
+, which enables automatic schema evolution when writing to tables that support it.
+Dataset.zipWithIndex
+in Scala API
+: The Scala
+Dataset
+API now includes
+zipWithIndex
+, pairing each element with its index position, consistent with the existing Python and Java APIs.
+Scalar UDFs in table-valued function arguments
+: SQL now supports using scalar user-defined functions as arguments to table-valued functions, enabling richer parameterization.
+DataFrameGroupBy.cov
+in pandas API on Spark
+: The pandas API on Spark now supports
+DataFrameGroupBy.cov
+, computing pairwise covariance of columns within each group.
+SeriesGroupBy.describe
+in pandas API on Spark
+: The pandas API on Spark now supports
+SeriesGroupBy.describe
+, generating descriptive statistics for each group.
+Plan download links in Spark UI
+: The Spark UI execution page now includes download links for query plans in SVG, DOT, and TXT formats.
+pa.ChunkedArray
+support in
+createDataFrame
+:
+createDataFrame()
+now correctly handles pandas DataFrames with PyArrow
+ChunkedArray
+columns, preventing type errors when using Arrow-backed pandas data.
+Codegen support for array higher-order functions
+: Array higher-order functions such as
+filter
+,
+transform
+, and
+aggregate
+now benefit from JVM bytecode generation during query compilation, improving performance for workloads that use these functions heavily.
+Fix:
+exceptAll
+correctness after
+dropDuplicates
+with column subset
+: A bug is fixed where
+df.dropDuplicates(subset).exceptAll(other)
+produced incorrect results. The fix ensures duplicate-tracking logic correctly handles subset deduplication.
+Fix: SQL parser preserves statements ending with block comments
+: A bug is fixed where SQL statements ending with a block comment were silently dropped by the semicolon splitter. All statements are now correctly parsed regardless of trailing comment style.
+Fix: stream-stream join correctness in state format V4
+: A bug is fixed in stream-stream joins with time window predicates when using RocksDB state store format V4, preventing incorrect join results during stateful streaming queries.
+Library upgrades
+Libraries are only upgraded when there is a security risk with an older version. When a vulnerability is identified, Databricks upgrades to the earliest version that resolves the issue. If a library was upgraded during this release cycle due to a confirmed security patch, the previous version is also listed to document the transition.
+Python
+Library
+Version
+Date introduced
+anyio
+4.10.0
+June 15, 2026
+argon2-cffi
+21.3.0
+September 1, 2026
+argon2-cffi-bindings
+25.1.0
+September 1, 2026
+arro3-core
+0.8.0
+June 15, 2026
+arrow
+1.4.0
+September 1, 2026
+async-lru
+2.0.5
+September 1, 2026
+attrs
+25.4.0
+September 1, 2026
+azure-core
+1.41.0
+June 15, 2026
+azure-identity
+1.25.3
+June 15, 2026
+azure-mgmt-web
+10.1.0
+June 15, 2026
+azure-storage-blob
+12.29.0
+June 15, 2026
+azure-storage-file-datalake
+12.24.0
+June 15, 2026
+babel
+2.16.0
+September 1, 2026
+beautifulsoup4
+4.13.5
+September 1, 2026
+black
+25.9.0
+June 15, 2026
+bleach
+6.2.0
+September 1, 2026
+boto3
+1.40.46
+June 15, 2026
+botocore
+1.40.46
+June 15, 2026
+certifi
+2026.10.19
+October 26, 2026
+cffi
+2.0.0
+June 15, 2026
+charset-normalizer
+3.4.4
+June 15, 2026
+click
+8.2.1
+June 15, 2026
+cloudpickle
+3.1.1
+June 15, 2026
+comm
+0.2.3
+June 15, 2026
+contourpy
+1.3.3
+June 15, 2026
+cryptography
+46.0.3
+June 15, 2026
+databricks-agents
+1.11.0
+June 15, 2026
+databricks-sdk
+0.108.0
+June 15, 2026
+debugpy
+1.8.16
+June 15, 2026
+decorator
+5.2.1
+June 15, 2026
+defusedxml
+0.7.1
+September 1, 2026
+deltalake
+1.5.1
+June 15, 2026
+Deprecated
+1.3.1
+June 15, 2026
+distlib
+0.4.0
+June 15, 2026
+executing
+2.2.1
+June 15, 2026
+fastapi
+0.136.3
+June 15, 2026
+fastjsonschema
+2.21.2
+September 1, 2026
+filelock
+3.29.0
+June 15, 2026
+fonttools
+4.60.1
+June 15, 2026
+fqdn
+1.5.1
+September 1, 2026
+GitPython
+3.1.45
+June 15, 2026
+google-api-core
+2.30.3
+June 15, 2026
+google-auth
+2.53.0
+June 15, 2026
+google-cloud-core
+2.6.0
+June 15, 2026
+google-cloud-storage
+3.10.1
+June 15, 2026
+google-resumable-media
+2.9.0
+June 15, 2026
+googleapis-common-protos
+1.71.0
+June 15, 2026
+grpcio
+1.76.0
+June 15, 2026
+grpcio-status
+1.76.0
+June 15, 2026
+httpcore
+1.0.9
+September 1, 2026
+httpx
+0.28.1
+September 1, 2026
+idna
+3.11
+June 15, 2026
+importlib_metadata
+8.7.0
+June 15, 2026
+iniconfig
+2.1.0
+June 15, 2026
+ipyflow-core
+0.0.227
+June 15, 2026
+ipykernel
+6.31.0
+June 15, 2026
+ipython
+9.7.0
+June 15, 2026
+ipython-genutils
+0.2.0
+September 1, 2026
+ipywidgets
+7.8.1
+September 1, 2026
+isoduration
+20.11.0
+September 1, 2026
+joblib
+1.5.2
+June 15, 2026
+json5
+0.12.1
+September 1, 2026
+jsonpointer
+3.1.1
+September 1, 2026
+jsonschema
+4.25.0
+September 1, 2026
+jsonschema-specifications
+2025.9.1
+September 1, 2026
+jupyter-events
+0.12.0
+September 1, 2026
+jupyter-lsp
+2.2.5
+September 1, 2026
+jupyter_core
+5.8.1
+June 15, 2026
+jupyter_server
+2.16.0
+September 1, 2026
+jupyter_server_terminals
+0.5.3
+September 1, 2026
+jupyterlab
+4.4.7
+September 1, 2026
+jupyterlab_pygments
+0.3.0
+September 1, 2026
+jupyterlab_server
+2.28.0
+September 1, 2026
+jupyterlab_widgets
+1.1.11
+September 1, 2026
+lark
+1.3.1
+September 1, 2026
+matplotlib
+3.10.6
+June 15, 2026
+matplotlib-inline
+0.2.1
+June 15, 2026
+mdurl
+0.1.2
+June 15, 2026
+mistune
+3.1.2
+September 1, 2026
+mlflow-skinny
+3.12.0
+June 15, 2026
+mmh3
+5.2.1
+June 15, 2026
+msal
+1.36.0
+June 15, 2026
+nbclient
+0.10.2
+September 1, 2026
+nbconvert
+7.16.6
+September 1, 2026
+nbformat
+5.10.4
+September 1, 2026
+notebook
+7.4.5
+September 1, 2026
+notebook_shim
+0.2.4
+September 1, 2026
+numpy
+2.3.4
+June 15, 2026
+opentelemetry-api
+1.42.1
+June 15, 2026
+opentelemetry-proto
+1.42.1
+June 15, 2026
+opentelemetry-sdk
+1.42.1
+June 15, 2026
+opentelemetry-semantic-conventions
+0.63b1
+June 15, 2026
+overrides
+7.7.0
+September 1, 2026
+packaging
+25.0
+June 15, 2026
+pandas
+2.3.3
+June 15, 2026
+pandocfilters
+1.5.1
+September 1, 2026
+parso
+0.8.5
+June 15, 2026
+pathspec
+0.12.1
+June 15, 2026
+pexpect
+4.9.0
+June 15, 2026
+pillow
+12.0.0
+June 15, 2026
+pip
+25.3
+June 15, 2026
+platformdirs
+4.5.0
+June 15, 2026
+prometheus_client
+0.21.1
+September 1, 2026
+proto-plus
+1.28.0
+June 15, 2026
+protobuf
+6.33.5
+June 15, 2026
+psutil
+7.0.0
+June 15, 2026
+pyasn1
+0.6.1
+June 15, 2026
+pyccolo
+0.0.83
+June 15, 2026
+pycparser
+2.23
+June 15, 2026
+pydantic
+2.13.3
+June 15, 2026
+pydantic_core
+2.46.3
+June 15, 2026
+Pygments
+2.19.2
+June 15, 2026
+pyiceberg
+0.11.1
+June 15, 2026
+pyparsing
+3.2.5
+June 15, 2026
+pyright
+1.1.409
+June 15, 2026
+pyroaring
+1.1.0
+June 15, 2026
+pytest
+8.4.2
+June 15, 2026
+python-dotenv
+1.2.2
+June 15, 2026
+python-json-logger
+3.2.1
+September 1, 2026
+pytz
+2026.5
+November 2, 2026
+PyYAML
+6.0.3
+June 15, 2026
+pyzmq
+27.1.0
+June 15, 2026
+referencing
+0.37.0
+September 1, 2026
+regex
+2025.9.1
+June 15, 2026
+requests
+2.32.5
+June 15, 2026
+rfc3339-validator
+0.1.4
+September 1, 2026
+rfc3986-validator
+0.1.1
+September 1, 2026
+rfc3987-syntax
+1.1.0
+September 1, 2026
+rich
+14.2.0
+June 15, 2026
+rpds-py
+0.28.0
+September 1, 2026
+scikit-learn
+1.7.2
+June 15, 2026
+scipy
+1.16.3
+June 15, 2026
+Send2Trash
+1.8.2
+September 1, 2026
+setuptools
+80.9.0
+June 15, 2026
+soupsieve
+2.5
+September 1, 2026
+starlette
+0.52.1
+June 15, 2026
+tenacity
+9.1.2
+June 15, 2026
+terminado
+0.18.1
+September 1, 2026
+tiktoken
+0.13.0
+June 15, 2026
+tinycss2
+1.4.0
+September 1, 2026
+tokenize_rt
+6.2.0
+June 15, 2026
+typing_extensions
+4.15.0
+June 15, 2026
+tzdata
+2026.5
+November 2, 2026
+uri-template
+1.3.0
+September 1, 2026
+urllib3
+2.5.0
+June 15, 2026
+uvicorn
+0.48.0
+June 15, 2026
+virtualenv
+20.35.4
+June 15, 2026
+wcwidth
+0.2.13
+June 15, 2026
+webcolors
+25.10.0
+September 1, 2026
+webencodings
+0.5.1
+September 1, 2026
+websocket-client
+1.8.0
+September 1, 2026
+widgetsnbextension
+3.6.6
+September 1, 2026
+zipp
+3.23.0
+June 15, 2026
+zstandard
+0.25.0
+June 15, 2026
+R
+Library
+Version
+Date introduced
+arrow
+24.0.0
+June 15, 2026
+backports
+1.5.1
+June 15, 2026
+base
+4.6.0
+June 15, 2026
+base64enc
+0.1-6
+June 15, 2026
+bit64
+4.8.0
+June 15, 2026
+blob
+1.3.0
+June 15, 2026
+broom
+1.0.12
+June 15, 2026
+bslib
+0.10.0
+June 15, 2026
+cli
+3.6.6
+June 15, 2026
+clock
+0.7.4
+June 15, 2026
+compiler
+4.6.0
+June 15, 2026
+cpp11
+0.5.5
+June 15, 2026
+curl
+7.1.0
+June 15, 2026
+data.table
+1.18.4
+June 15, 2026
+datasets
+4.6.0
+June 15, 2026
+DBI
+1.3.0
+June 15, 2026
+dbplyr
+2.5.2
+June 15, 2026
+devtools
+2.5.2
+June 15, 2026
+dplyr
+1.2.1
+June 15, 2026
+dtplyr
+1.3.3
+June 15, 2026
+e1071
+1.7-17
+June 15, 2026
+ellipsis
+0.3.3
+June 15, 2026
+fs
+2.1.0
+June 15, 2026
+future
+1.70.0
+June 15, 2026
+future.apply
+1.20.2
+June 15, 2026
+gargle
+1.6.1
+June 15, 2026
+gert
+2.3.1
+June 15, 2026
+ggplot2
+4.0.3
+June 15, 2026
+glmnet
+5.0
+June 15, 2026
+globals
+0.19.1
+June 15, 2026
+glue
+1.8.1
+June 15, 2026
+graphics
+4.6.0
+June 15, 2026
+grDevices
+4.6.0
+June 15, 2026
+grid
+4.6.0
+June 15, 2026
+gt
+1.3.0
+June 15, 2026
+hardhat
+1.4.3
+June 15, 2026
+highr
+0.12
+June 15, 2026
+htmltools
+0.5.9
+June 15, 2026
+httpuv
+1.6.17
+June 15, 2026
+httr
+1.4.8
+June 15, 2026
+httr2
+1.2.2
+June 15, 2026
+isoband
+0.3.0
+June 15, 2026
+knitr
+1.51
+June 15, 2026
+later
+1.4.8
+June 15, 2026
+lava
+1.9.0
+June 15, 2026
+lifecycle
+1.0.5
+June 15, 2026
+listenv
+0.10.1
+June 15, 2026
+litedown
+0.9
+June 15, 2026
+lubridate
+1.9.5
+June 15, 2026
+magrittr
+2.0.5
+June 15, 2026
+methods
+4.6.0
+June 15, 2026
+mlflow
+3.10.1
+June 15, 2026
+openssl
+2.4.0
+June 15, 2026
+parallel
+4.6.0
+June 15, 2026
+parallelly
+1.47.0
+June 15, 2026
+pkgload
+1.5.2
+June 15, 2026
+processx
+3.9.0
+June 15, 2026
+prodlim
+2026.03.11
+June 15, 2026
+progressr
+0.19.0
+June 15, 2026
+proxy
+0.4-29
+June 15, 2026
+ps
+1.9.3
+June 15, 2026
+purrr
+1.2.2
+June 15, 2026
+ragg
+1.5.2
+June 15, 2026
+rappdirs
+0.3.4
+June 15, 2026
+Rcpp
+1.1.1-1.1
+June 15, 2026
+reactable
+0.4.5
+June 15, 2026
+readr
+2.2.0
+June 15, 2026
+recipes
+1.3.2
+June 15, 2026
+rlang
+1.2.0
+June 15, 2026
+rmarkdown
+2.31
+June 15, 2026
+RODBC
+1.3-26.1
+June 15, 2026
+roxygen2
+8.0.0
+June 15, 2026
+Rserve
+1.8-19
+June 15, 2026
+RSQLite
+3.52.0
+June 15, 2026
+rstudioapi
+0.18.0
+June 15, 2026
+S7
+0.2.2
+June 15, 2026
+selectr
+0.5-1
+June 15, 2026
+shiny
+1.13.0
+June 15, 2026
+sourcetools
+0.1.7-2
+June 15, 2026
+sparklyr
+1.9.4
+June 15, 2026
+SparkR
+4.2.0
+June 15, 2026
+sparsevctrs
+0.3.6
+June 15, 2026
+splines
+4.6.0
+June 15, 2026
+sqldf
+0.4-12
+June 15, 2026
+SQUAREM
+2026.1
+June 15, 2026
+stats
+4.6.0
+June 15, 2026
+stats4
+4.6.0
+June 15, 2026
+swagger
+5.32.1
+June 15, 2026
+systemfonts
+1.3.2
+June 15, 2026
+tcltk
+4.6.0
+June 15, 2026
+testthat
+3.3.2
+June 15, 2026
+textshaping
+1.0.5
+June 15, 2026
+tibble
+3.3.1
+June 15, 2026
+tidyr
+1.3.2
+June 15, 2026
+timechange
+0.4.0
+June 15, 2026
+timeDate
+4052.112
+June 15, 2026
+tinytex
+0.59
+June 15, 2026
+tools
+4.6.0
+June 15, 2026
+utils
+4.6.0
+June 15, 2026
+uuid
+1.2-2
+June 15, 2026
+V8
+8.2.0
+June 15, 2026
+vctrs
+0.7.3
+June 15, 2026
+viridisLite
+0.4.3
+June 15, 2026
+vroom
+1.7.1
+June 15, 2026
+xfun
+0.57
+June 15, 2026
+xml2
+1.5.2
+June 15, 2026
+xtable
+1.8-8
+June 15, 2026
+yaml
+2.3.12
+June 15, 2026
+Java
+Library
+Version
+Date introduced
+com.databricks.databricks-sdk-java
+0.141.0
+December 7, 2026
+com.fasterxml.jackson.core.jackson-annotations
+2.22
+August 24, 2026
+com.fasterxml.jackson.core.jackson-core
+2.22.1
+August 24, 2026
+com.fasterxml.jackson.core.jackson-databind
+2.22.1
+August 24, 2026
+com.fasterxml.jackson.datatype.jackson-datatype-guava
+2.18.9
+December 7, 2026
+com.fasterxml.jackson.datatype.jackson-datatype-jdk8
+2.18.9
+December 7, 2026
+com.fasterxml.jackson.datatype.jackson-datatype-joda
+2.22.1
+August 24, 2026
+com.fasterxml.jackson.datatype.jackson-datatype-jsr310
+2.22.1
+August 24, 2026
+com.fasterxml.jackson.module.jackson-module-paranamer
+2.22.1
+August 24, 2026
+com.fasterxml.jackson.module.jackson-module-scala_2.13
+2.22.1
+August 24, 2026
+com.github.ben-manes.caffeine.caffeine
+3.2.4
+December 7, 2026
+com.github.luben.zstd-jni
+1.5.7-8
+June 15, 2026
+com.google.api.grpc.proto-google-common-protos
+2.41.0
+June 15, 2026
+com.google.code.gson.gson
+2.13.2
+June 15, 2026
+com.google.crypto.tink.tink
+1.20.0
+June 15, 2026
+com.google.errorprone.error_prone_annotations
+2.49.0
+December 7, 2026
+com.google.guava.guava
+33.6.0-jre
+June 15, 2026
+com.google.j2objc.j2objc-annotations
+3.1
+June 15, 2026
+com.google.protobuf.protobuf-java
+4.33.0
+June 15, 2026
+com.google.protobuf.protobuf-java-util
+4.33.0
+June 15, 2026
+com.microsoft.sqlserver.mssql-jdbc
+13.2.1.jre11
+June 15, 2026
+com.ning.compress-lzf
+1.2.0
+June 15, 2026
+com.thoughtworks.paranamer.paranamer
+2.8.3
+June 15, 2026
+commons-cli.commons-cli
+1.11.0
+June 15, 2026
+commons-codec.commons-codec
+1.22.0
+June 15, 2026
+commons-io.commons-io
+2.22.0
+June 15, 2026
+dev.ludovic.netlib.arpack
+3.2.0
+June 15, 2026
+dev.ludovic.netlib.blas
+3.2.0
+June 15, 2026
+dev.ludovic.netlib.lapack
+3.2.0
+June 15, 2026
+io.airlift.aircompressor
+2.0.3
+June 15, 2026
+io.delta.delta-sharing-client_2.13
+1.5.0
+December 7, 2026
+io.netty.netty-all
+4.2.18.Final
+December 7, 2026
+io.netty.netty-buffer
+4.2.18.Final
+December 7, 2026
+io.netty.netty-codec
+4.2.18.Final
+December 7, 2026
+io.netty.netty-codec-base
+4.2.18.Final
+December 7, 2026
+io.netty.netty-codec-classes-quic
+4.2.18.Final
+December 7, 2026
+io.netty.netty-codec-compression
+4.2.18.Final
+December 7, 2026
+io.netty.netty-codec-http
+4.2.18.Final
+December 7, 2026
+io.netty.netty-codec-http2
+4.2.18.Final
+December 7, 2026
+io.netty.netty-codec-native-quic
+4.2.18.Final-windows-x86_64
+December 7, 2026
+io.netty.netty-codec-socks
+4.2.18.Final
+December 7, 2026
+io.netty.netty-common
+4.2.18.Final
+December 7, 2026
+io.netty.netty-handler
+4.2.18.Final
+December 7, 2026
+io.netty.netty-handler-proxy
+4.2.18.Final
+December 7, 2026
+io.netty.netty-resolver
+4.2.18.Final
+December 7, 2026
+io.netty.netty-tcnative-boringssl-static
+2.0.84.Final-db-r0-windows-x86_64
+December 7, 2026
+io.netty.netty-tcnative-classes
+2.0.84.Final
+December 7, 2026
+io.netty.netty-transport
+4.2.18.Final
+December 7, 2026
+io.netty.netty-transport-classes-epoll
+4.2.18.Final
+December 7, 2026
+io.netty.netty-transport-classes-kqueue
+4.2.18.Final
+December 7, 2026
+io.netty.netty-transport-native-epoll
+4.2.18.Final-linux-x86_64
+December 7, 2026
+io.netty.netty-transport-native-kqueue
+4.2.18.Final-osx-x86_64
+December 7, 2026
+io.netty.netty-transport-native-unix-common
+4.2.18.Final
+December 7, 2026
+jakarta.annotation.jakarta.annotation-api
+2.1.1
+June 15, 2026
+jakarta.servlet.jakarta.servlet-api
+6.0.0
+June 15, 2026
+jakarta.ws.rs.jakarta.ws.rs-api
+3.1.0
+June 15, 2026
+joda-time.joda-time
+2.14.1
+June 15, 2026
+org.apache.arrow.arrow-compression
+19.0.0
+June 15, 2026
+org.apache.arrow.arrow-format
+19.0.0
+June 15, 2026
+org.apache.arrow.arrow-memory-core
+19.0.0
+June 15, 2026
+org.apache.arrow.arrow-memory-netty
+19.0.0
+June 15, 2026
+org.apache.arrow.arrow-memory-netty-buffer-patch
+19.0.0
+June 15, 2026
+org.apache.arrow.arrow-vector
+19.0.0
+June 15, 2026
+org.apache.commons.commons-configuration2
+2.15.0
+June 15, 2026
+org.apache.commons.commons-lang3
+3.20.0
+June 15, 2026
+org.apache.commons.commons-text
+1.15.0
+June 15, 2026
+org.apache.derby.derby
+10.16.1.1
+June 15, 2026
+org.apache.hadoop.hadoop-client-runtime
+3.5.0
+June 15, 2026
+org.apache.logging.log4j.log4j-1.2-api
+2.25.4
+June 15, 2026
+org.apache.logging.log4j.log4j-api
+2.25.4
+June 15, 2026
+org.apache.logging.log4j.log4j-core
+2.25.4
+June 15, 2026
+org.apache.logging.log4j.log4j-layout-template-json
+2.25.4
+June 15, 2026
+org.apache.logging.log4j.log4j-slf4j2-impl
+2.25.4
+June 15, 2026
+org.apache.orc.orc-core
+2.3.0-shaded-protobuf
+June 15, 2026
+org.apache.orc.orc-mapreduce
+2.3.0-shaded-protobuf
+June 15, 2026
+org.apache.orc.orc-shims
+2.3.0
+June 15, 2026
+org.apache.xbean.xbean-asm9-shaded
+4.30
+June 15, 2026
+org.apache.zookeeper.zookeeper
+3.9.5
+June 15, 2026
+org.apache.zookeeper.zookeeper-jute
+3.9.5
+June 15, 2026
+org.eclipse.jetty.jetty-alpn-client
+12.1.8
+June 15, 2026
+org.eclipse.jetty.jetty-client
+12.1.8
+June 15, 2026
+org.eclipse.jetty.jetty-http
+12.1.8
+June 15, 2026
+org.eclipse.jetty.jetty-io
+12.1.8
+June 15, 2026
+org.eclipse.jetty.jetty-jndi
+12.1.8
+June 15, 2026
+org.eclipse.jetty.jetty-plus
+12.1.8
+June 15, 2026
+org.eclipse.jetty.jetty-security
+12.1.8
+June 15, 2026
+org.eclipse.jetty.jetty-server
+12.1.8
+June 15, 2026
+org.eclipse.jetty.jetty-util
+12.1.8
+June 15, 2026
+org.eclipse.jetty.jetty-xml
+12.1.8
+June 15, 2026
+org.glassfish.hk2.external.aopalliance-repackaged
+3.0.6
+June 15, 2026
+org.glassfish.hk2.external.jakarta.inject
+2.6.1
+December 7, 2026
+org.glassfish.hk2.hk2-api
+3.0.6
+June 15, 2026
+org.glassfish.hk2.hk2-locator
+3.0.6
+June 15, 2026
+org.glassfish.hk2.hk2-utils
+3.0.6
+June 15, 2026
+org.glassfish.jersey.containers.jersey-container-servlet
+3.1.11
+June 15, 2026
+org.glassfish.jersey.containers.jersey-container-servlet-core
+3.1.11
+June 15, 2026
+org.glassfish.jersey.core.jersey-client
+3.1.11
+June 15, 2026
+org.glassfish.jersey.core.jersey-common
+3.1.11
+June 15, 2026
+org.glassfish.jersey.core.jersey-server
+3.1.11
+June 15, 2026
+org.glassfish.jersey.inject.jersey-hk2
+3.1.11
+June 15, 2026
+org.javassist.javassist
+3.30.2-GA
+June 15, 2026
+org.jspecify.jspecify
+1.0.0
+December 7, 2026
+org.objenesis.objenesis
+3.5
+June 15, 2026
+org.postgresql.postgresql
+42.7.12
+December 7, 2026
+org.roaringbitmap.RoaringBitmap
+1.6.10
+June 15, 2026
+org.tukaani.xz
+1.12
+June 15, 2026
+org.xerial.snappy.snappy-java
+1.1.10.8
+June 15, 2026
+Databricks ODBC/JDBC driver support
+Databricks supports ODBC/JDBC drivers released in the past 2 years. Please download the recently released drivers and
+upgrade (
+download ODBC
+,
+download JDBC
+).
+System environment
+Operating System
+: Ubuntu 24.04.4 LTS
+Java
+: Zulu21.54+201-CA
+Scala
+: 2.13.18
+Python
+: 3.12.3
+R
+: 4.6.0
+Delta Lake
+: 4.2.0
+Installed Python libraries
+Library
+Version
+Library
+Version
+Library
+Version
+annotated-doc
+0.0.4
+annotated-types
+0.7.0
+anyio
+4.10.0
+argon2-cffi
+21.3.0
+argon2-cffi-bindings
+25.1.0
+arro3-core
+0.8.0
+arrow
+1.4.0
+asttokens
+3.0.0
+astunparse
+1.6.3
+async-lru
+2.0.5
+attrs
+25.4.0
+autocommand
+2.2.2
+azure-core
+1.41.0
+azure-identity
+1.25.3
+azure-mgmt-core
+1.6.0
+azure-mgmt-web
+10.1.0
+azure-storage-blob
+12.29.0
+azure-storage-file-datalake
+12.24.0
+babel
+2.16.0
+backports.tarfile
+1.2.0
+beautifulsoup4
+4.13.5
+black
+25.9.0
+bleach
+6.2.0
+blinker
+1.7.0
+boto3
+1.40.46
+botocore
+1.40.46
+cachetools
+5.5.1
+certifi
+2026.10.19
+cffi
+2.0.0
+charset-normalizer
+3.4.4
+click
+8.2.1
+cloudpickle
+3.1.1
+comm
+0.2.3
+contourpy
+1.3.3
+cryptography
+46.0.3
+cycler
+0.11.0
+databricks-agents
+1.11.0
+databricks-sdk
+0.108.0
+dataclasses-json
+0.6.7
+dbus-python
+1.3.2
+debugpy
+1.8.16
+decorator
+5.2.1
+defusedxml
+0.7.1
+deltalake
+1.5.1
+Deprecated
+1.3.1
+distlib
+0.4.0
+executing
+2.2.1
+fastapi
+0.136.3
+fastjsonschema
+2.21.2
+filelock
+3.29.0
+fonttools
+4.60.1
+fqdn
+1.5.1
+fsspec
+2023.5.0
+gitdb
+4.0.11
+GitPython
+3.1.45
+google-api-core
+2.30.3
+google-auth
+2.53.0
+google-cloud-core
+2.6.0
+google-cloud-storage
+3.10.1
+google-crc32c
+1.8.0
+google-resumable-media
+2.9.0
+googleapis-common-protos
+1.71.0
+grpcio
+1.76.0
+grpcio-status
+1.76.0
+h11
+0.16.0
+httpcore
+1.0.9
+httplib2
+0.20.4
+httpx
+0.28.1
+idna
+3.11
+importlib_metadata
+8.7.0
+inflect
+7.3.1
+iniconfig
+2.1.0
+ipyflow-core
+0.0.227
+ipykernel
+6.31.0
+ipython
+9.7.0
+ipython-genutils
+0.2.0
+ipython_pygments_lexers
+1.1.1
+ipywidgets
+7.8.1
+isodate
+0.7.2
+isoduration
+20.11.0
+jaraco.collections
+5.1.0
+jaraco.context
+5.3.0
+jaraco.functools
+4.0.1
+jaraco.text
+3.12.1
+jedi
+0.19.2
+Jinja2
+3.1.6
+jmespath
+1.0.1
+joblib
+1.5.2
+json5
+0.12.1
+jsonpointer
+3.1.1
+jsonschema
+4.25.0
+jsonschema-specifications
+2025.9.1
+jupyter-events
+0.12.0
+jupyter-lsp
+2.2.5
+jupyter_client
+8.6.3
+jupyter_core
+5.8.1
+jupyter_server
+2.16.0
+jupyter_server_terminals
+0.5.3
+jupyterlab
+4.4.7
+jupyterlab_pygments
+0.3.0
+jupyterlab_server
+2.28.0
+jupyterlab_widgets
+1.1.11
+kiwisolver
+1.4.8
+lark
+1.3.1
+launchpadlib
+1.11.0
+lazr.restfulclient
+0.14.6
+lazr.uri
+1.0.6
+markdown-it-py
+2.2.0
+MarkupSafe
+3.0.2
+marshmallow
+3.26.2
+matplotlib
+3.10.6
+matplotlib-inline
+0.2.1
+mccabe
+0.7.0
+mdurl
+0.1.2
+mistune
+3.1.2
+mlflow-skinny
+3.12.0
+mmh3
+5.2.1
+more-itertools
+10.3.0
+msal
+1.36.0
+msal-extensions
+1.3.1
+msrest
+0.7.1
+mypy-extensions
+1.0.0
+nbclient
+0.10.2
+nbconvert
+7.16.6
+nbformat
+5.10.4
+nest-asyncio
+1.6.0
+nodeenv
+1.10.0
+notebook
+7.4.5
+notebook_shim
+0.2.4
+numpy
+2.3.4
+oauthlib
+3.2.2
+opentelemetry-api
+1.42.1
+opentelemetry-proto
+1.42.1
+opentelemetry-sdk
+1.42.1
+opentelemetry-semantic-conventions
+0.63b1
+overrides
+7.7.0
+packaging
+25.0
+pandas
+2.3.3
+pandocfilters
+1.5.1
+parso
+0.8.5
+pathspec
+0.12.1
+pexpect
+4.9.0
+pillow
+12.0.0
+pip
+25.3
+platformdirs
+4.5.0
+pluggy
+1.5.0
+prometheus_client
+0.21.1
+prompt_toolkit
+3.0.52
+proto-plus
+1.28.0
+protobuf
+6.33.5
+psutil
+7.0.0
+ptyprocess
+0.7.0
+pure_eval
+0.2.3
+pyarrow
+21.0.0
+pyasn1
+0.6.1
+pyasn1_modules
+0.4.2
+pyccolo
+0.0.83
+pycparser
+2.23
+pydantic
+2.13.3
+pydantic_core
+2.46.3
+pyflakes
+3.2.0
+Pygments
+2.19.2
+PyGObject
+3.48.2
+pyiceberg
+0.11.1
+PyJWT
+2.10.1
+pyparsing
+3.2.5
+pyright
+1.1.409
+pyroaring
+1.1.0
+pytest
+8.4.2
+python-dateutil
+2.9.0.post0
+python-dotenv
+1.2.2
+python-json-logger
+3.2.1
+pytokens
+0.2.0
+pytz
+2026.5
+PyYAML
+6.0.3
+pyzmq
+27.1.0
+referencing
+0.37.0
+regex
+2025.9.1
+requests
+2.32.5
+requests-oauthlib
+2.0.0
+rfc3339-validator
+0.1.4
+rfc3986-validator
+0.1.1
+rfc3987-syntax
+1.1.0
+rich
+14.2.0
+rpds-py
+0.28.0
+s3transfer
+0.14.0
+scikit-learn
+1.7.2
+scipy
+1.16.3
+Send2Trash
+1.8.2
+setuptools
+80.9.0
+six
+1.17.0
+smmap
+5.0.0
+sniffio
+1.3.0
+soupsieve
+2.5
+sqlparse
+0.5.5
+ssh-import-id
+5.11
+stack-data
+0.6.3
+starlette
+0.52.1
+strictyaml
+1.7.3
+tenacity
+9.1.2
+terminado
+0.18.1
+threadpoolctl
+3.5.0
+tiktoken
+0.13.0
+tinycss2
+1.4.0
+tokenize_rt
+6.2.0
+tomli
+2.0.1
+tornado
+6.5.1
+tqdm
+4.67.1
+traitlets
+5.14.3
+typeguard
+4.3.0
+typing-inspect
+0.9.0
+typing-inspection
+0.4.2
+typing_extensions
+4.15.0
+tzdata
+2026.5
+unattended-upgrades
+0.1
+uri-template
+1.3.0
+urllib3
+2.5.0
+uvicorn
+0.48.0
+virtualenv
+20.35.4
+wadllib
+1.3.6
+wcwidth
+0.2.13
+webcolors
+25.10.0
+webencodings
+0.5.1
+websocket-client
+1.8.0
+wheel
+0.45.1
+whenever
+0.7.3
+widgetsnbextension
+3.6.6
+wrapt
+1.17.0
+zipp
+3.23.0
+zstandard
+0.25.0
+Installed R libraries
+R libraries are installed from the
+Posit Package Manager CRAN snapshot on PACKAGES
+.
+Library
+Version
+Library
+Version
+Library
+Version
+arrow
+24.0.0
+askpass
+1.2.1
+assertthat
+0.2.1
+backports
+1.5.1
+base
+4.6.0
+base64enc
+0.1-6
+bigD
+0.3.1
+bit
+4.6.0
+bit64
+4.8.0
+bitops
+1.0-9
+blob
+1.3.0
+boot
+1.3-30
+brew
+1.0-10
+brio
+1.1.5
+broom
+1.0.12
+bslib
+0.10.0
+cachem
+1.1.0
+callr
+3.7.6
+caret
+7.0-1
+cellranger
+1.1.0
+chron
+2.3-62
+class
+7.3-22
+cli
+3.6.6
+clipr
+0.8.0
+clock
+0.7.4
+cluster
+2.1.6
+codetools
+0.2-20
+commonmark
+2.0.0
+compiler
+4.6.0
+config
+0.3.2
+conflicted
+1.2.0
+cpp11
+0.5.5
+crayon
+1.5.3
+credentials
+2.0.3
+curl
+7.1.0
+data.table
+1.18.4
+datasets
+4.6.0
+DBI
+1.3.0
+dbplyr
+2.5.2
+desc
+1.4.3
+devtools
+2.5.2
+diagram
+1.6.5
+diffobj
+0.3.6
+digest
+0.6.39
+downlit
+0.4.5
+dplyr
+1.2.1
+dtplyr
+1.3.3
+e1071
+1.7-17
+ellipsis
+0.3.3
+evaluate
+1.0.5
+fansi
+1.0.7
+farver
+2.1.2
+fastmap
+1.2.0
+fontawesome
+0.5.3
+forcats
+1.0.1
+foreach
+1.5.2
+foreign
+0.8-86
+fs
+2.1.0
+future
+1.70.0
+future.apply
+1.20.2
+gargle
+1.6.1
+generics
+0.1.4
+gert
+2.3.1
+ggplot2
+4.0.3
+gh
+1.5.0
+git2r
+0.36.2
+gitcreds
+0.1.2
+glmnet
+5.0
+globals
+0.19.1
+glue
+1.8.1
+googledrive
+2.1.2
+googlesheets4
+1.1.2
+gower
+1.0.2
+graphics
+4.6.0
+grDevices
+4.6.0
+grid
+4.6.0
+gridExtra
+2.3
+gsubfn
+0.7
+gt
+1.3.0
+gtable
+0.3.6
+hardhat
+1.4.3
+haven
+2.5.5
+highr
+0.12
+hms
+1.1.4
+htmltools
+0.5.9
+htmlwidgets
+1.6.4
+httpuv
+1.6.17
+httr
+1.4.8
+httr2
+1.2.2
+ids
+1.0.1
+ini
+0.3.1
+ipred
+0.9-15
+isoband
+0.3.0
+iterators
+1.0.14
+jquerylib
+0.1.4
+jsonlite
+2.0.0
+juicyjuice
+0.1.0
+KernSmooth
+2.23-22
+knitr
+1.51
+labeling
+0.4.3
+later
+1.4.8
+lattice
+0.22-5
+lava
+1.9.0
+lifecycle
+1.0.5
+listenv
+0.10.1
+litedown
+0.9
+lubridate
+1.9.5
+magrittr
+2.0.5
+markdown
+2.0
+MASS
+7.3-60.0.1
+Matrix
+1.6-5
+memoise
+2.0.1
+methods
+4.6.0
+mgcv
+1.9-1
+mime
+0.13
+miniUI
+0.1.2
+mlflow
+3.10.1
+ModelMetrics
+1.2.2.2
+modelr
+0.1.11
+nlme
+3.1-164
+nnet
+7.3-19
+numDeriv
+2016.8-1.1
+openssl
+2.4.0
+otel
+0.2.0
+pak
+0.9.5
+parallel
+4.6.0
+parallelly
+1.47.0
+pillar
+1.11.1
+pkgbuild
+1.4.8
+pkgconfig
+2.0.3
+pkgdown
+2.2.0
+pkgload
+1.5.2
+plyr
+1.8.9
+praise
+1.0.0
+prettyunits
+1.2.0
+pROC
+1.19.0.1
+processx
+3.9.0
+prodlim
+2026.03.11
+profvis
+0.4.0
+progress
+1.2.3
+progressr
+0.19.0
+promises
+1.5.0
+proto
+1.0.0
+proxy
+0.4-29
+ps
+1.9.3
+purrr
+1.2.2
+R6
+2.6.1
+ragg
+1.5.2
+randomForest
+4.7-1.2
+rappdirs
+0.3.4
+rcmdcheck
+1.4.0
+RColorBrewer
+1.1-3
+Rcpp
+1.1.1-1.1
+RcppEigen
+0.3.4.0.2
+reactable
+0.4.5
+reactR
+0.6.1
+readr
+2.2.0
+readxl
+1.4.5
+recipes
+1.3.2
+rematch
+2.0.0
+rematch2
+2.1.2
+reprex
+2.1.1
+reshape2
+1.4.5
+rlang
+1.2.0
+rmarkdown
+2.31
+RODBC
+1.3-26.1
+roxygen2
+8.0.0
+rpart
+4.1.23
+rprojroot
+2.1.1
+Rserve
+1.8-19
+RSQLite
+3.52.0
+rstudioapi
+0.18.0
+rversions
+3.0.0
+rvest
+1.0.5
+S7
+0.2.2
+sass
+0.4.10
+scales
+1.4.0
+selectr
+0.5-1
+sessioninfo
+1.2.3
+shape
+1.4.6.1
+shiny
+1.13.0
+sourcetools
+0.1.7-2
+sparklyr
+1.9.4
+SparkR
+4.2.0
+sparsevctrs
+0.3.6
+spatial
+7.3-17
+splines
+4.6.0
+sqldf
+0.4-12
+SQUAREM
+2026.1
+stats
+4.6.0
+stats4
+4.6.0
+stringi
+1.8.7
+stringr
+1.6.0
+survival
+3.5-8
+swagger
+5.32.1
+sys
+3.4.3
+systemfonts
+1.3.2
+tcltk
+4.6.0
+testthat
+3.3.2
+textshaping
+1.0.5
+tibble
+3.3.1
+tidyr
+1.3.2
+tidyselect
+1.2.1
+tidyverse
+2.0.0
+timechange
+0.4.0
+timeDate
+4052.112
+tinytex
+0.59
+tools
+4.6.0
+tzdb
+0.5.0
+urlchecker
+1.0.1
+usethis
+3.2.1
+utf8
+1.2.6
+utils
+4.6.0
+uuid
+1.2-2
+V8
+8.2.0
+vctrs
+0.7.3
+viridisLite
+0.4.3
+vroom
+1.7.1
+waldo
+0.6.2
+whisker
+0.4.1
+withr
+3.0.2
+xfun
+0.57
+xml2
+1.5.2
+xopen
+1.0.1
+xtable
+1.8-8
+yaml
+2.3.12
+zeallot
+0.2.0
+zip
+2.3.3
+Installed Java and Scala libraries (Scala 2.13 cluster version)
+Group ID
+Artifact ID
+Version
+antlr
+antlr
+2.7.7
+at.yawk.lz4
+lz4-java
+1.11.0
+com.clearspring.analytics
+stream
+2.9.8
+com.databricks
+Rserve
+1.8-3
+com.databricks
+databricks-sdk-java
+0.141.0
+com.databricks
+jets3t
+0.7.1-0
+com.databricks.scalapb
+scalapb-runtime_2.13
+0.4.15-11
+com.esotericsoftware
+kryo-shaded
+4.0.3
+com.esotericsoftware
+minlog
+1.3.0
+com.fasterxml
+classmate
+1.5.1
+com.fasterxml.jackson.core
+jackson-annotations
+2.22
+com.fasterxml.jackson.core
+jackson-core
+2.22.1
+com.fasterxml.jackson.core
+jackson-databind
+2.22.1
+com.fasterxml.jackson.dataformat
+jackson-dataformat-yaml
+2.15.2
+com.fasterxml.jackson.datatype
+jackson-datatype-guava
+2.18.9
+com.fasterxml.jackson.datatype
+jackson-datatype-jdk8
+2.18.9
+com.fasterxml.jackson.datatype
+jackson-datatype-joda
+2.22.1
+com.fasterxml.jackson.datatype
+jackson-datatype-jsr310
+2.22.1
+com.fasterxml.jackson.module
+jackson-module-paranamer
+2.22.1
+com.fasterxml.jackson.module
+jackson-module-scala_2.13
+2.22.1
+com.github.ben-manes.caffeine
+caffeine
+3.2.4
+com.github.blemale
+scaffeine_2.13
+4.1.0
+com.github.fommil
+jniloader
+1.1
+com.github.fommil.netlib
+native_ref-java
+1.1
+com.github.fommil.netlib
+native_ref-java
+1.1-natives
+com.github.fommil.netlib
+native_system-java
+1.1
+com.github.fommil.netlib
+native_system-java
+1.1-natives
+com.github.fommil.netlib
+netlib-native_ref-linux-x86_64
+1.1-natives
+com.github.fommil.netlib
+netlib-native_system-linux-x86_64
+1.1-natives
+com.github.luben
+zstd-jni
+1.5.7-8
+com.github.virtuald
+curvesapi
+1.08
+com.github.wendykierp
+JTransforms
+3.1
+com.google.api.grpc
+proto-google-common-protos
+2.41.0
+com.google.auth
+google-auth-library-credentials
+1.20.0
+com.google.auth
+google-auth-library-oauth2-http
+1.20.0
+com.google.auto.value
+auto-value-annotations
+1.10.4
+com.google.code.findbugs
+jsr305
+3.0.0
+com.google.code.gson
+gson
+2.13.2
+com.google.crypto.tink
+tink
+1.20.0
+com.google.errorprone
+error_prone_annotations
+2.49.0
+com.google.flatbuffers
+flatbuffers-java
+25.2.10
+com.google.guava
+failureaccess
+1.0.3
+com.google.guava
+guava
+33.6.0-jre
+com.google.http-client
+google-http-client
+1.43.3
+com.google.http-client
+google-http-client-gson
+1.43.3
+com.google.j2objc
+j2objc-annotations
+3.1
+com.google.protobuf
+protobuf-java
+4.33.0
+com.google.protobuf
+protobuf-java-util
+4.33.0
+com.helger
+profiler
+1.1.1
+com.ibm.icu
+icu4j
+75.1
+com.jcraft
+jsch
+0.1.55
+com.lihaoyi
+sourcecode_2.13
+0.1.9
+com.microsoft.azure
+azure-data-lake-store-sdk
+2.3.10
+com.microsoft.sqlserver
+mssql-jdbc
+13.2.1.jre11
+com.ning
+compress-lzf
+1.2.0
+com.sun.mail
+javax.mail
+1.5.2
+com.sun.xml.bind
+jaxb-core
+2.2.11
+com.sun.xml.bind
+jaxb-impl
+2.2.11
+com.tdunning
+json
+1.8
+com.thoughtworks.paranamer
+paranamer
+2.8.3
+com.trueaccord.lenses
+lenses_2.13
+0.4.13
+com.twitter
+chill-java
+0.10.0
+com.twitter
+chill_2.13
+0.10.0
+com.twitter
+util-app_2.13
+19.8.1
+com.twitter
+util-core_2.13
+19.8.1
+com.twitter
+util-function_2.13
+19.8.1
+com.twitter
+util-jvm_2.13
+19.8.1
+com.twitter
+util-lint_2.13
+19.8.1
+com.twitter
+util-registry_2.13
+19.8.1
+com.twitter
+util-stats_2.13
+19.8.1
+com.typesafe
+config
+1.4.3
+com.typesafe.scala-logging
+scala-logging_2.13
+3.9.2
+com.uber
+h3
+3.7.3
+com.univocity
+univocity-parsers
+2.9.1
+com.zaxxer
+HikariCP
+4.0.3
+com.zaxxer
+SparseBitSet
+1.3
+commons-cli
+commons-cli
+1.11.0
+commons-codec
+commons-codec
+1.22.0
+commons-collections
+commons-collections
+3.2.2
+commons-dbcp
+commons-dbcp
+1.4
+commons-fileupload
+commons-fileupload
+1.6.0
+commons-httpclient
+commons-httpclient
+3.1
+commons-io
+commons-io
+2.22.0
+commons-lang
+commons-lang
+2.6
+commons-logging
+commons-logging
+1.1.3
+commons-pool
+commons-pool
+1.5.4
+dev.ludovic.netlib
+arpack
+3.2.0
+dev.ludovic.netlib
+blas
+3.2.0
+dev.ludovic.netlib
+lapack
+3.2.0
+info.ganglia.gmetric4j
+gmetric4j
+1.0.10
+io.airlift
+aircompressor
+2.0.3
+io.delta
+delta-sharing-client_2.13
+1.5.0
+io.dropwizard.metrics
+metrics-core
+4.2.37
+io.dropwizard.metrics
+metrics-graphite
+4.2.37
+io.dropwizard.metrics
+metrics-healthchecks
+4.2.37
+io.dropwizard.metrics
+metrics-jmx
+4.2.37
+io.dropwizard.metrics
+metrics-json
+4.2.37
+io.dropwizard.metrics
+metrics-jvm
+4.2.37
+io.dropwizard.metrics
+metrics-servlets
+4.2.37
+io.github.java-diff-utils
+java-diff-utils
+4.16
+io.jsonwebtoken
+jjwt-api
+0.13.0
+io.jsonwebtoken
+jjwt-impl
+0.13.0
+io.jsonwebtoken
+jjwt-jackson
+0.13.0
+io.netty
+netty-all
+4.2.18.Final
+io.netty
+netty-buffer
+4.2.18.Final
+io.netty
+netty-codec
+4.2.18.Final
+io.netty
+netty-codec-base
+4.2.18.Final
+io.netty
+netty-codec-classes-quic
+4.2.18.Final
+io.netty
+netty-codec-compression
+4.2.18.Final
+io.netty
+netty-codec-http
+4.2.18.Final
+io.netty
+netty-codec-http2
+4.2.18.Final
+io.netty
+netty-codec-native-quic
+4.2.18.Final-linux-aarch_64
+io.netty
+netty-codec-native-quic
+4.2.18.Final-linux-x86_64
+io.netty
+netty-codec-native-quic
+4.2.18.Final-osx-aarch_64
+io.netty
+netty-codec-native-quic
+4.2.18.Final-osx-x86_64
+io.netty
+netty-codec-native-quic
+4.2.18.Final-windows-x86_64
+io.netty
+netty-codec-socks
+4.2.18.Final
+io.netty
+netty-common
+4.2.18.Final
+io.netty
+netty-handler
+4.2.18.Final
+io.netty
+netty-handler-proxy
+4.2.18.Final
+io.netty
+netty-resolver
+4.2.18.Final
+io.netty
+netty-tcnative-boringssl-static
+2.0.84.Final-db-r0-linux-aarch_64
+io.netty
+netty-tcnative-boringssl-static
+2.0.84.Final-db-r0-linux-x86_64
+io.netty
+netty-tcnative-boringssl-static
+2.0.84.Final-db-r0-osx-aarch_64
+io.netty
+netty-tcnative-boringssl-static
+2.0.84.Final-db-r0-osx-x86_64
+io.netty
+netty-tcnative-boringssl-static
+2.0.84.Final-db-r0-windows-x86_64
+io.netty
+netty-tcnative-classes
+2.0.84.Final
+io.netty
+netty-transport
+4.2.18.Final
+io.netty
+netty-transport-classes-epoll
+4.2.18.Final
+io.netty
+netty-transport-classes-kqueue
+4.2.18.Final
+io.netty
+netty-transport-native-epoll
+4.2.18.Final
+io.netty
+netty-transport-native-epoll
+4.2.18.Final-linux-aarch_64
+io.netty
+netty-transport-native-epoll
+4.2.18.Final-linux-riscv64
+io.netty
+netty-transport-native-epoll
+4.2.18.Final-linux-x86_64
+io.netty
+netty-transport-native-kqueue
+4.2.18.Final-osx-aarch_64
+io.netty
+netty-transport-native-kqueue
+4.2.18.Final-osx-x86_64
+io.netty
+netty-transport-native-unix-common
+4.2.18.Final
+io.opencensus
+opencensus-api
+0.31.1
+io.opencensus
+opencensus-contrib-http-util
+0.31.1
+io.prometheus
+simpleclient
+0.16.1-databricks
+io.prometheus
+simpleclient_common
+0.16.1-databricks
+io.prometheus
+simpleclient_dropwizard
+0.16.1-databricks
+io.prometheus
+simpleclient_pushgateway
+0.16.1-databricks
+io.prometheus
+simpleclient_servlet
+0.16.1-databricks
+io.prometheus
+simpleclient_servlet_common
+0.16.1-databricks
+io.prometheus
+simpleclient_tracer_common
+0.16.1-databricks
+io.prometheus
+simpleclient_tracer_otel
+0.16.1-databricks
+io.prometheus
+simpleclient_tracer_otel_agent
+0.16.1-databricks
+io.prometheus.jmx
+collector
+0.18.0
+jakarta.annotation
+jakarta.annotation-api
+2.1.1
+jakarta.enterprise
+jakarta.enterprise.cdi-api
+4.0.1
+jakarta.enterprise
+jakarta.enterprise.lang-model
+4.0.1
+jakarta.inject
+jakarta.inject-api
+2.0.1
+jakarta.interceptor
+jakarta.interceptor-api
+2.1.0
+jakarta.servlet
+jakarta.servlet-api
+6.0.0
+jakarta.transaction
+jakarta.transaction-api
+2.0.1
+jakarta.validation
+jakarta.validation-api
+2.0.2
+jakarta.ws.rs
+jakarta.ws.rs-api
+3.1.0
+javax.activation
+activation
+1.1.1
+javax.annotation
+javax.annotation-api
+1.3.2
+javax.el
+javax.el-api
+2.2.4
+javax.jdo
+jdo-api
+3.0.1
+javax.servlet
+javax.servlet-api
+4.0.1
+javax.transaction
+jta
+1.1
+javax.transaction
+transaction-api
+1.1
+javax.xml.bind
+jaxb-api
+2.2.11
+javolution
+javolution
+5.5.1
+jline
+jline
+2.14.6
+joda-time
+joda-time
+2.14.1
+net.java.dev.jna
+jna
+5.8.0
+net.razorvine
+pickle
+1.5
+net.sf.jpam
+jpam
+1.1
+net.sf.opencsv
+opencsv
+2.3
+net.sf.supercsv
+super-csv
+2.2.0
+net.snowflake
+snowflake-ingest-sdk
+0.9.6
+net.sourceforge.f2j
+arpack_combined_all
+0.1
+org.acplt.remotetea
+remotetea-oncrpc
+1.1.2
+org.antlr
+ST4
+4.0.4
+org.antlr
+antlr-runtime
+3.5.2
+org.antlr
+antlr4-runtime
+4.13.1
+org.antlr
+stringtemplate
+3.2.1
+org.apache.ant
+ant
+1.10.11
+org.apache.ant
+ant-jsch
+1.10.11
+org.apache.ant
+ant-launcher
+1.10.11
+org.apache.arrow
+arrow-c-data
+19.0.0
+org.apache.arrow
+arrow-compression
+19.0.0
+org.apache.arrow
+arrow-format
+19.0.0
+org.apache.arrow
+arrow-memory-core
+19.0.0
+org.apache.arrow
+arrow-memory-netty
+19.0.0
+org.apache.arrow
+arrow-memory-netty-buffer-patch
+19.0.0
+org.apache.arrow
+arrow-vector
+19.0.0
+org.apache.avro
+avro
+1.12.1
+org.apache.avro
+avro-ipc
+1.12.1
+org.apache.avro
+avro-mapred
+1.12.1
+org.apache.commons
+commons-collections4
+4.5.0
+org.apache.commons
+commons-compress
+1.28.0
+org.apache.commons
+commons-configuration2
+2.15.0
+org.apache.commons
+commons-crypto
+1.1.0
+org.apache.commons
+commons-lang3
+3.20.0
+org.apache.commons
+commons-math3
+3.6.1
+org.apache.commons
+commons-text
+1.15.0
+org.apache.curator
+curator-client
+5.9.0
+org.apache.curator
+curator-framework
+5.9.0
+org.apache.curator
+curator-recipes
+5.9.0
+org.apache.datasketches
+datasketches-java
+6.2.0
+org.apache.derby
+derby
+10.16.1.1
+org.apache.derby
+derbyshared
+10.16.1.1
+org.apache.derby
+derbytools
+10.16.1.1
+org.apache.hadoop
+hadoop-client-runtime
+3.5.0
+org.apache.hive
+hive-beeline
+2.3.10
+org.apache.hive
+hive-cli
+2.3.10
+org.apache.hive
+hive-jdbc
+2.3.10
+org.apache.hive
+hive-llap-client
+2.3.10
+org.apache.hive
+hive-llap-common
+2.3.10
+org.apache.hive
+hive-serde
+2.3.10
+org.apache.hive
+hive-shims
+2.3.10
+org.apache.hive
+hive-storage-api
+2.8.1
+org.apache.hive.shims
+hive-shims-0.23
+2.3.10
+org.apache.hive.shims
+hive-shims-common
+2.3.10
+org.apache.hive.shims
+hive-shims-scheduler
+2.3.10
+org.apache.httpcomponents
+httpclient
+4.5.14
+org.apache.httpcomponents
+httpcore
+4.4.16
+org.apache.ivy
+ivy
+2.5.3
+org.apache.logging.log4j
+log4j-1.2-api
+2.25.4
+org.apache.logging.log4j
+log4j-api
+2.25.4
+org.apache.logging.log4j
+log4j-core
+2.25.4
+org.apache.logging.log4j
+log4j-layout-template-json
+2.25.4
+org.apache.logging.log4j
+log4j-slf4j2-impl
+2.25.4
+org.apache.orc
+orc-core
+2.3.0-shaded-protobuf
+org.apache.orc
+orc-format
+1.1.1-shaded-protobuf
+org.apache.orc
+orc-mapreduce
+2.3.0-shaded-protobuf
+org.apache.orc
+orc-shims
+2.3.0
+org.apache.poi
+poi
+5.4.1
+org.apache.poi
+poi-ooxml
+5.4.1
+org.apache.poi
+poi-ooxml-full
+5.4.1
+org.apache.poi
+poi-ooxml-lite
+5.4.1
+org.apache.thrift
+libfb303
+0.9.3
+org.apache.thrift
+libthrift
+0.16.0
+org.apache.ws.xmlschema
+xmlschema-core
+2.3.1
+org.apache.xbean
+xbean-asm9-shaded
+4.30
+org.apache.xmlbeans
+xmlbeans
+5.3.0
+org.apache.yetus
+audience-annotations
+0.13.0
+org.apache.zookeeper
+zookeeper
+3.9.5
+org.apache.zookeeper
+zookeeper-jute
+3.9.5
+org.codehaus.janino
+commons-compiler
+3.0.16
+org.codehaus.janino
+janino
+3.0.16
+org.datanucleus
+datanucleus-api-jdo
+4.2.4
+org.datanucleus
+datanucleus-core
+4.1.17
+org.datanucleus
+datanucleus-rdbms
+4.1.19
+org.datanucleus
+javax.jdo
+3.2.0-m3
+org.eclipse.jetty
+jetty-alpn-client
+12.1.8
+org.eclipse.jetty
+jetty-client
+12.1.8
+org.eclipse.jetty
+jetty-http
+12.1.8
+org.eclipse.jetty
+jetty-io
+12.1.8
+org.eclipse.jetty
+jetty-jndi
+12.1.8
+org.eclipse.jetty
+jetty-plus
+12.1.8
+org.eclipse.jetty
+jetty-security
+12.1.8
+org.eclipse.jetty
+jetty-server
+12.1.8
+org.eclipse.jetty
+jetty-session
+12.1.8
+org.eclipse.jetty
+jetty-util
+12.1.8
+org.eclipse.jetty
+jetty-xml
+12.1.8
+org.eclipse.jetty.compression
+jetty-compression-common
+12.1.8
+org.eclipse.jetty.compression
+jetty-compression-gzip
+12.1.8
+org.eclipse.jetty.compression
+jetty-compression-server
+12.1.8
+org.eclipse.jetty.ee
+jetty-ee-webapp
+12.1.8
+org.eclipse.jetty.ee10
+jetty-ee10-plus
+12.1.8
+org.eclipse.jetty.ee10
+jetty-ee10-proxy
+12.1.8
+org.eclipse.jetty.ee10
+jetty-ee10-servlet
+12.1.8
+org.eclipse.jetty.ee10
+jetty-ee10-servlets
+12.1.8
+org.eclipse.jetty.ee10
+jetty-ee10-webapp
+12.1.8
+org.fusesource.leveldbjni
+leveldbjni-all
+1.8
+org.glassfish.hk2
+hk2-api
+3.0.6
+org.glassfish.hk2
+hk2-locator
+3.0.6
+org.glassfish.hk2
+hk2-utils
+3.0.6
+org.glassfish.hk2
+osgi-resource-locator
+1.0.3
+org.glassfish.hk2.external
+aopalliance-repackaged
+3.0.6
+org.glassfish.hk2.external
+jakarta.inject
+2.6.1
+org.glassfish.jersey.containers
+jersey-container-servlet
+3.1.11
+org.glassfish.jersey.containers
+jersey-container-servlet-core
+3.1.11
+org.glassfish.jersey.core
+jersey-client
+3.1.11
+org.glassfish.jersey.core
+jersey-common
+3.1.11
+org.glassfish.jersey.core
+jersey-server
+3.1.11
+org.glassfish.jersey.inject
+jersey-hk2
+3.1.11
+org.hibernate.validator
+hibernate-validator
+6.2.5.Final
+org.ini4j
+ini4j
+0.5.4
+org.javassist
+javassist
+3.30.2-GA
+org.jboss.logging
+jboss-logging
+3.4.1.Final
+org.jdbi
+jdbi
+2.63.1
+org.jline
+jline
+3.29.0-jdk8
+org.joda
+joda-convert
+1.7
+org.json4s
+json4s-ast_2.13
+4.0.7
+org.json4s
+json4s-core_2.13
+4.0.7
+org.json4s
+json4s-jackson-core_2.13
+4.0.7
+org.json4s
+json4s-jackson_2.13
+4.0.7
+org.json4s
+json4s-scalap_2.13
+4.0.7
+org.jspecify
+jspecify
+1.0.0
+org.locationtech.jts
+jts-core
+1.20.0
+org.mlflow
+mlflow-spark_2.13
+2.22.1
+org.objenesis
+objenesis
+3.5
+org.postgresql
+postgresql
+42.7.12
+org.roaringbitmap
+RoaringBitmap
+1.6.10
+org.rosuda.REngine
+REngine
+2.1.0
+org.scala-lang
+scala-compiler_2.13
+2.13.17
+org.scala-lang
+scala-library_2.13
+2.13.17
+org.scala-lang
+scala-reflect_2.13
+2.13.17
+org.scala-lang.modules
+scala-collection-compat_2.13
+2.11.0
+org.scala-lang.modules
+scala-java8-compat_2.13
+0.9.1
+org.scala-lang.modules
+scala-parallel-collections_2.13
+1.2.0
+org.scala-lang.modules
+scala-parser-combinators_2.13
+2.4.0
+org.scala-lang.modules
+scala-xml_2.13
+2.4.0
+org.scala-sbt
+test-interface
+1.0
+org.scalacheck
+scalacheck_2.13
+1.18.0
+org.scalactic
+scalactic_2.13
+3.2.19
+org.scalanlp
+breeze-macros_2.13
+2.1.0
+org.scalanlp
+breeze_2.13
+2.1.0
+org.scalatest
+scalatest-compatible
+3.2.19
+org.scalatest
+scalatest-core_2.13
+3.2.19
+org.scalatest
+scalatest-diagrams_2.13
+3.2.19
+org.scalatest
+scalatest-featurespec_2.13
+3.2.19
+org.scalatest
+scalatest-flatspec_2.13
+3.2.19
+org.scalatest
+scalatest-freespec_2.13
+3.2.19
+org.scalatest
+scalatest-funspec_2.13
+3.2.19
+org.scalatest
+scalatest-funsuite_2.13
+3.2.19
+org.scalatest
+scalatest-matchers-core_2.13
+3.2.19
+org.scalatest
+scalatest-mustmatchers_2.13
+3.2.19
+org.scalatest
+scalatest-propspec_2.13
+3.2.19
+org.scalatest
+scalatest-refspec_2.13
+3.2.19
+org.scalatest
+scalatest-shouldmatchers_2.13
+3.2.19
+org.scalatest
+scalatest-wordspec_2.13
+3.2.19
+org.scalatest
+scalatest_2.13
+3.2.19
+org.slf4j
+jcl-over-slf4j
+2.0.16
+org.slf4j
+jul-to-slf4j
+2.0.16
+org.slf4j
+slf4j-api
+2.0.16
+org.slf4j
+slf4j-simple
+1.7.25
+org.threeten
+threeten-extra
+1.8.0
+org.tukaani
+xz
+1.12
+org.typelevel
+algebra_2.13
+2.8.0
+org.typelevel
+cats-kernel_2.13
+2.8.0
+org.typelevel
+spire-macros_2.13
+0.18.0
+org.typelevel
+spire-platform_2.13
+0.18.0
+org.typelevel
+spire-util_2.13
+0.18.0
+org.typelevel
+spire_2.13
+0.18.0
+org.wildfly.openssl
+wildfly-openssl
+1.1.3.Final
+org.xerial
+sqlite-jdbc
+3.42.0.0
+org.xerial.snappy
+snappy-java
+1.1.10.8
+org.yaml
+snakeyaml
+2.0
+oro
+oro
+2.0.8
+pl.edu.icm
+JLargeArrays
+1.5
+software.amazon.cryptools
+AmazonCorrettoCryptoProvider
+2.5.0-linux-x86_64
+stax
+stax-api
+1.0.1
+Feedback
+Was this page helpful?
+Yes
+No
+No
+Need help with this topic?
+Want to try using Ask Learn to clarify or guide you through this topic?
+Ask Learn
+Ask Learn
+Suggest a fix?
+Additional resources
+Last updated on
+2026-12-10
+In this article
+Was this page helpful?
+Need help with this topic?
+Want to try using Ask Learn to clarify or guide you through this topic?
+Ask Learn
+Ask Learn
+Suggest a fix?
+en-us
+Your Privacy Choices
+Theme
+Light
+Dark
+High contrast
+AI Disclaimer
+Previous Versions
+Blog
+Contribute
+Privacy
+Consumer Health Privacy
+Terms of Use
+Trademarks
+© Microsoft 2026

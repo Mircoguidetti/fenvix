@@ -1,0 +1,1018 @@
+URL: https://www.databricks.com/wp-content/uploads/2022/07/Photon-A-Fast-Query-Engine-for-Lakehouse-Systems.pdf
+Scaricata: 2026-12-14 07:12 UTC
+HTTP: 200 application/pdf 
+---
+Industrial Track Paper                                                                                            SIGMOD ’22, June 12–17, 2022, Philadelphia, PA, USA
+
+
+
+
+                  Photon: A Fast Query Engine for Lakehouse Systems
+        Alexander Behm, Shoumik Palkar, Utkarsh Agarwal, Timothy Armstrong, David Cashman,
+           Ankur Dave, Todd Greenstein, Shant Hovsepian, Ryan Johnson, Arvind Sai Krishnan,
+      Paul Leventis, Ala Luszczak, Prashanth Menon, Mostafa Mokhtar, Gene Pang, Sameer Paranjpye,
+        Greg Rahn, Bart Samwel, Tom van Bussel, Herman van Hovell, Maryann Xue, Reynold Xin,
+                                              Matei Zaharia
+                                                                  photon-paper-authors@databricks.com
+                                                                             Databricks Inc.
+ABSTRACT                                                                                               1   INTRODUCTION
+Many organizations are shifting to a data management paradigm                                          Enterprises today store a vast majority of their data in scalable,
+called the “Lakehouse,” which implements the functionality of                                          elastic data lakes such as Amazon S3, Azure Data Lake Storage,
+structured data warehouses on top of unstructured data lakes.                                          and Google Cloud Storage. These data lakes hold raw, often un-
+This presents new challenges for query execution engines. The                                          curated datasets in open file formats such as Apache Parquet or
+engine needs to provide good performance on the raw uncurated                                          Delta Lake [4, 18], and can be accessed with a variety of engines,
+datasets that are ubiquitous in data lakes, and excellent perfor-                                      such as Apache Spark and Presto [49, 58], to run workloads ranging
+mance on structured data stored in popular columnar file formats                                       from SQL to machine learning. Traditionally, for the most demand-
+like Apache Parquet. Toward these goals, we present Photon, a                                          ing SQL workloads, enterprises have also moved a curated subset
+vectorized query engine for Lakehouse environments that we devel-                                      of their data into data warehouses to get high performance, gov-
+oped at Databricks. Photon can outperform existing warehouses on                                       ernance and concurrency. However, this two-tier architecture is
+SQL workloads and also supports the Apache Spark API. We discuss                                       complex and expensive, as only a subset of data is available in the
+the design choices we made in Photon (e.g., vectorization vs. code                                     warehouse, and this data may be out of sync with the raw data due
+generation) and describe its integration with our existing SQL and                                     to issues in the extract, transform and load (ETL) process [19].
+Apache Spark runtimes, its task model, and its memory manager.                                            In response, many organizations are shifting to a data manage-
+Photon has accelerated some customer workloads by over 10× and                                         ment architecture called the Lakehouse [19], which implements data
+has recently allowed Databricks to set a new audited performance                                       warehouse features such as governance, ACID transactions and rich
+record for the official 100TB TPC-DS benchmark.                                                        SQL support directly over a data lake. This single-tier approach
+                                                                                                       promises to simplify data management, as users can govern and
+CCS CONCEPTS                                                                                           query all their data in a uniform way, and there are fewer ETL
+• Information systems → Database management system en-                                                 steps and query engines to manage. Recently, new storage layers
+gines; Main memory engines; Database query processing.                                                 such as Delta Lake [18] have enabled many of the management fea-
+                                                                                                       tures of data warehouses—such as transactions and time travel—on
+                                                                                                       data lakes, and have provided useful tools for optimizing storage
+KEYWORDS                                                                                               access, such as data clustering and data skipping indices. However,
+main memory engines, query processing, vectorization                                                   maximizing the performance of Lakehouse workloads requires op-
+                                                                                                       timizing not only the storage layer, but also query processing.
+ACM Reference Format:
+ Alexander Behm, Shoumik Palkar, Utkarsh Agarwal, Timothy Armstrong,                                      This paper presents Photon, a new vectorized query engine we
+David Cashman, Ankur Dave, Todd Greenstein, Shant Hovsepian, Ryan John-                                developed at Databricks for Lakehouse workloads that can exe-
+son, Arvind Sai Krishnan, Paul Leventis, Ala Luszczak, Prashanth Menon,                                cute queries written in either SQL or in Apache Spark’s DataFrame
+Mostafa Mokhtar, Gene Pang, Sameer Paranjpye, Greg Rahn, Bart Samwel,                                  API [20]. Photon has already executed tens of millions of queries
+Tom van Bussel, Herman van Hovell, Maryann Xue, Reynold Xin, Matei Za-                                 from hundreds of customers. With Photon, our customers have
+haria . 2022. Photon: A Fast Query Engine for Lakehouse Systems. In Proceed-                           observed average speedups of 3× over our previous Databricks
+ings of the 2022 International Conference on Management of Data (SIGMOD                                Runtime (an optimized engine based on Apache Spark), and maxi-
+’22), June 12–17, 2022, Philadelphia, PA, USA. ACM, New York, NY, USA,                                 mum speedups of over 10×. Databricks also set an audited 100TB
+14 pages. https://doi.org/10.1145/3514221.3526054
+                                                                                                       TPC-DS world record in November 2021 with Photon on a Lake-
+                                                                                                       house system using the Delta Lake format on Amazon S3, showing
+Permission to make digital or hard copies of all or part of this work for personal or                  that state-of-the-art SQL performance is attainable with open data
+classroom use is granted without fee provided that copies are not made or distributed                  formats and commodity cloud storage.
+for profit or commercial advantage and that copies bear this notice and the full citation
+on the first page. Copyrights for components of this work owned by others than the                        Designing Photon required tackling two key challenges. First, un-
+author(s) must be honored. Abstracting with credit is permitted. To copy otherwise, or                 like a traditional data warehouse engine, Photon needed to perform
+republish, to post on servers or to redistribute to lists, requires prior specific permission          well on raw, uncurated data, which can include highly irregular
+and/or a fee. Request permissions from permissions@acm.org.
+SIGMOD ’22, June 12–17, 2022, Philadelphia, PA, USA                                                    datasets, poor physical layout, and large fields, all with no useful
+© 2022 Copyright held by the owner/author(s). Publication rights licensed to ACM.                      clustering or data statistics. Second, we wanted Photon to support,
+ACM ISBN 978-1-4503-9249-5/22/06. . . $15.00                                                           and be semantically compatible with, the existing Apache Spark
+https://doi.org/10.1145/3514221.3526054
+
+
+
+
+                                                                                                2326
+Industrial Track Paper                                                                    SIGMOD ’22, June 12–17, 2022, Philadelphia, PA, USA
+
+
+
+
+DataFrame API that is widely used for data lake workloads. This                found that the performance of native code was generally easier
+was critical to deliver the Lakehouse promise of a single query en-            to explain than the performance of the JVM engine, since aspects
+gine with uniform semantics for all of an organization’s workloads,            like memory management and SIMD were under explicit control.
+but created difficult engineering and testing challenges. Of course,           The native engine not only delivered a performance boost, but also
+subject to these two challenges, we wanted Photon to be as fast as             allowed us to handle large record sizes and query plans more easily.
+possible. We describe how these two challenges led us to Photon’s              Challenge 2: Supporting existing Spark APIs. Organizations
+design: a vectorized engine written in C++, that interfaces cleanly            already run a variety of applications over their data lakes, ranging
+with Apache Spark’s memory manager and that includes a variety                 from ETL workloads to advanced analytics such as machine learn-
+of optimizations for raw, uncurated data.                                      ing. On the Databricks platform, these workloads leverage Apache
+Challenge 1: Supporting raw, uncurated data. The Lakehouse                     Spark’s APIs, using a mix of DataFrame or SQL code that goes
+environment challenges query engines with a greater variety of data            through a SQL optimizer and user-defined code that is treated as a
+than traditional SQL warehouses. On one end of the spectrum, for               black box. To accelerate these existing workloads and ensure that
+the “clean" tabular datasets in the Lakehouse, users take great care           SQL workloads on Databricks experience the same semantics as
+to clean and organize their data for read performance by designing             Spark workloads, we designed Photon to integrate with the Spark
+schemas with constraints, statistics, and indices. On the other end            engine and to support Spark workloads (with a mix of SQL opera-
+of the spectrum, uncurated raw data may have sub-optimal data                  tors and UDFs) as well as pure SQL workloads. This was challenging
+layouts like small files, many columns, sparse or large data values,           because Photon had to be able to share resources with user-defined
+and no useful clustering or statistics—but many users also wish to             code (as happens in Spark), and had to match the semantics of
+query such data. In addition, strings are convenient and prevalent             Apache Spark’s existing Java-based SQL engine.
+in raw data, even to represent numeric data like integers and dates.              To address this challenge, Photon integrates closely with the
+This data is also frequently denormalized, so string columns may               Apache Spark-based Databricks Runtime (DBR). DBR is a fork of
+additionally use placeholder values for unknown or missing values              Apache Spark that provides the same APIs, but contains improve-
+instead of NULL, and schema information such as nullability or                 ments to reliability and performance. Photon fits into DBR as a new
+string encoding (e.g., ASCII vs. UTF-8) is typically absent.                   set of physical operators that can be used for part of the query plan
+   As a result, an execution engine for the Lakehouse must have a              by DBR’s query optimizer, and that integrate with Spark’s memory
+design that is flexible enough to deliver good performance on arbi-            manager, monitoring, and I/O systems. By integrating with DBR
+trary uncurated data, and excellent performance on data following              at the operator level, customers can continue to run their work-
+Lakehouse best practices—multidimensional clustering [19], rea-                loads unmodified and obtain the benefits of Photon transparently.
+sonable file sizes, and appropriate data types, for example—across a           Queries can partially run in Photon and fall back to Spark SQL for
+variety of use cases such as data science, ETL, ad hoc SQL, and BI.            unsupported operations, while Photon features are being contin-
+   We addressed this challenge with two early design decisions.                uously added to reduce these transitions. This ability to partially
+First, we chose to build the engine using the vectorized-interpreted           roll out Photon has given us valuable operational experience in
+model in lieu of code generation, unlike Spark SQL’s choice to use             using Photon in the field. Photon also plugs into features like live
+code generation [20]. Vectorized execution enabled us to support               metrics, so queries that use Photon will show up in the Spark UI
+runtime adaptivity, wherein Photon discovers, maintains, and ex-               just as before. Finally, we rigorously test Photon to ensure that
+ploits micro-batch data characteristics with specialized code paths            its semantics do not diverge from Spark SQL’s, thus preventing
+to adapt to the properties of Lakehouse datasets for optimal per-              unexpected behavior changes in existing workloads.
+formance. For example, Photon runs optimized per-batch code for
+columns that rarely have NULL values, or mostly-ASCII string data.             2     BACKGROUND
+   We also observed other engineering advantages with the vec-                 To provide context for how Photon fits into a production Lakehouse
+torized approach. Although we found some scenarios where the                   system, this section describes Databricks’ Lakehouse product.
+code generation model delivers better performance (e.g., complex
+conditional expressions), our experience while prototyping both                2.1    Databricks’ Lakehouse Architecture
+approaches and from working on other engines was that the vec-
+                                                                               Databricks’ Lakehouse platform consists of four main components:
+torized model was easier to build, profile, debug, and operate at
+                                                                               a raw data lake storage layer, an automatic data management layer
+scale. This allowed us to invest more time in specializations that
+                                                                               to enable warehouse-style transactions and features such as roll-
+narrowed the performance gap between the two. Preserving abstrac-
+                                                                               back, an elastic execution layer to execute analytics workloads, and
+tion boundaries such as query operators also facilitates collecting
+                                                                               a user interface through which customers interact with their data.
+rich metrics to help end users better understand query behavior.
+   Second, we chose to implement Photon in a native language                   Data Lake Storage. Databricks’ platform decouples data storage
+(C++) rather than following the existing Databricks Runtime en-                from compute, allowing customers to choose their own low-cost
+gine, which used the Java VM. One reason for this decision was that            storage provider (e.g., S3, ADLS, GCS). This design prevents cus-
+we were hitting performance ceilings with the existing JVM-based               tomer data lock-in, and also avoids expensive migrations, as cus-
+engine. Another reason for switching to native code was internal               tomers can connect Databricks to their existing large datasets in
+just-in-time compiler limits (e.g., on method size) that created per-          cloud storage. Databricks accesses customer data using connectors
+formance cliffs when JVM optimizations bailed out. Finally, we                 between a compute service and the data lake. The data itself is
+                                                                               stored in open file formats such as Apache Parquet.
+
+
+
+
+                                                                        2327
+Industrial Track Paper                                                                     SIGMOD ’22, June 12–17, 2022, Philadelphia, PA, USA
+
+
+
+
+                                                             Databricks Runtime
+                                                                                                                              Photon
+                                                                                                                Join           Task
+                                                        Driver                     Executor
+                 Databricks Runtime
+                 Clusters                                                                                      Filter
+                                                   Task Scheduler               CPU0     CPU1
+                                                                                                              FileScan
+                                                   Query analyzer
+                                                                                CPU2     CPU3
+                                                   and optimizer
+
+
+                                                                                                              Metadata
+                    df.select($”col1”).filter($”col2” > 0).join(df2)
+                    SELECT * FROM t1, t2 WHERE col2 > 0 AND t1.id = t2.id                                        Parquet
+                                                                                                                 data files
+
+                                   User Queries (DataFrame APIs, SQL)                                    User cloud storage
+
+
+Figure 1: Databricks’ execution layer. Photon runs as part of the Databricks Runtime, which executes queries on a distributed
+cluster of public cloud VMs. Within these clusters, Photon executes tasks on partitions of data on a single thread.
+
+
+Automatic Data Management. A majority of Databricks cus-                        2.2    The Databricks Runtime
+tomers have migrated their workloads to use Delta Lake [18], an                 The Databricks Runtime (DBR) is the component that handles all
+open source ACID table storage layer over cloud object stores. Delta            query execution (Figure 1). It provides all of Apache Spark’s APIs,
+Lake enables warehouse-style features such as ACID transactions,                but contains several performance and robustness improvements on
+time travel, audit logging, and fast metadata operations over tabular           top of the open source codebase. Photon is positioned at the lowest
+datasets. Delta Lake stores both its data and metadata as Parquet.              level of DBR, and handles single-threaded task execution within the
+   In contrast with Delta Lake, traditional warehouses ingest cus-              context of DBR’s multi-threaded shared-nothing execution model.
+tomer data into a proprietary format in the name of query perfor-                  Applications submitted to DBR are called jobs, and each job
+mance [13, 21]. With Delta Lake, we have found that with the right              is broken up into stages. A stage represents a part of a job that
+access layer, many of the storage optimizations in proprietary data             reads one or more files or data exchanges and ends with either a
+warehouses are also possible with open file formats. Databricks                 data exchange or a result. Stages themselves are broken up into
+implements several other optimizations, such as automatic data                  individual tasks, which execute the same code on different partitions
+clustering and caching, on top of the Delta Lake format to further              of data. Stage boundaries in DBR are blocking, i.e., the next stage
+improve performance, e.g., by clustering records based on common                starts after the previous stage ends. This allows fault tolerance
+query predicates to enable data skipping and reduce I/O [18].                   or adaptive execution to occur by replaying stages or re-planning
+Elastic Execution Layer. Figure 1 illustrates Databricks’ execu-                queries at stage boundaries.
+tion layer. This layer implements the “data plane" on which all data               DBR uses a single driver node for scheduling, query planning,
+processing runs. The execution layer is responsible for executing               and other centralized tasks. The driver node manages one or more
+both “internal” queries such as auto data-clustering and metadata               executor nodes, each of which runs a task execution process to
+access and customer queries such as ETL jobs, machine learning,                 scan data, process it, and produce results. This process is multi-
+and SQL. At Databricks, the execution layer reads and processes                 threaded, and contains a task scheduler and a thread pool to execute
+exabytes of data per day. As a result, this component must be scal-             independent tasks submitted by the driver in parallel.
+able, reliable, and deliver excellent performance in order to reduce               SQL queries share the same execution framework as all other
+costs for our customers and enable interactive data analysis. Pho-              queries, and can constitute one or more jobs. For example, file
+ton fits into this execution layer by handling single-threaded query            metadata queries and SQL sub-queries may all execute as separate
+execution on each partition of the data processed.                              jobs within the same overall query. The driver is responsible for
+   The execution layer uses cloud computing VMs on AWS, Azure                   converting SQL text or a DataFrame object constructed using the
+and Google Cloud. Databricks manages these VMs at the granularity               Apache Spark’s DataFrame APIs into a query plan.
+of clusters, which contain a centralized driver node that orchestrates             A query plan is a tree of SQL operators (e.g., Filter, Project,
+the execution and one or more executor nodes that read and process              Shuffle) that maps to a list of stages. After query planning, the
+data. These VMs run an execution framework that handles user                    driver launches tasks to execute each stage of the query. Each
+queries (Databricks Runtime), as well as management software to                 task runs uses the in-memory execution engine to process data.
+handle log collection, access control, etc. We discuss the Databricks           Photon is an example of such an execution engine; it supersedes
+Runtime in more detail in Section 2.2.                                          the previous engine based on Apache Spark SQL.
+
+
+
+
+                                                                         2328
+Industrial Track Paper                                                                          SIGMOD ’22, June 12–17, 2022, Philadelphia, PA, USA
+
+
+
+
+SELECT                                                                              interpreted vectorization instead of code generation to implement
+    upper(c_name), sum(o_price)                                                     its operators: these differences mean that the in-memory data layout
+FROM                                                                                that Photon and the Java operators expect may be different. In the
+    customer, orders                                                                remainder of this section, we motivate these differences between
+WHERE                                                                               the existing and new engines in more detail.
+  o_shipdate > '2021-01-01' AND
+    customer.c_age > 25 AND                                                         3.2    JVM vs. Native Execution
+    customer.c_orderid = orders.o_orderid
+                                                                                    An early design choice we made was to move away from the JVM
+GROUP BY
+                                                                                    and implement the new execution engine in native code. This was
+  c_name
+                                                                                    a significant decision because the existing Databricks Runtime is
+                                                                                    JVM-based, so shifting to a native engine that integrates with the
+Listing 1: An example SQL query. This query can benefit                             rest of the runtime was a challenging endeavor.
+from both storage optimizations such as file clustering, as                            Our decision to move away from a JVM-based engine was rooted
+well as runtime engine optimizations that Photon provides,                          in the observation that our workloads were becoming CPU-bound,
+such as SIMD vectorized execution.                                                  and that improving the performance of the existing engine was
+                                                                                    increasingly difficult. Several factors contributed to this. First, low-
+                                                                                    level optimizations such as local NVMe SSD caching [38] and auto-
+2.3      Example: End-to-end SQL Query Execution                                    optimized shuffle [55] have significantly reduced IO latency. Sec-
+Consider the SQL query in Listing 1, which a user submits to                        ond, techniques such as data clustering, enabled by Delta Lake,
+Databricks. The query executes against two logical tables customer                  allow queries to more aggressively skip unneeded data via file prun-
+and orders, both backed by Delta files in the user’s cloud account.                 ing [32], further reducing IO wait times. Finally, the Lakehouse has
+   The Databricks service will first route the query to a cluster’s                 introduced new workloads that require heavy data processing over
+driver node. The driver is responsible for creating a query plan,                   un-normalized data, large strings, and unstructured nested data
+including logical optimizations such as operator re-ordering and                    types: this further stresses in-memory performance.
+physical planning such as choosing join strategies. For the example                    The consequence of this was that the in-memory execution car-
+query, several optimizations apply: if the orders table is partitioned              ried out by JVM-based execution engine was becoming more of
+by date, we can prune partitions to avoid scanning unnecessary                      a bottleneck, but squeezing more performance out of it requiring
+data. If the data is clustered, we may be able to skip additional files if          heavy knowledge of JVM internals to ensure that the JIT compiler
+the predicates on age are known not to match. Databricks supports                   produced optimal code (e.g., loops that used SIMD instructions).
+both these optimizations in its Lakehouse by providing features                     Anecdotally, the only engineers that regularly updated the gener-
+such as Hilbert clustering [32]. The Delta format additionally makes                ated Java code were ones that had worked on JVM internals in the
+metadata operations such as listing the files for the latest snapshot               past. In addition, we found that the lack of control over lower-level
+of a table fast [18].                                                               optimizations such as memory pipelining and custom SIMD kernels
+   Once the driver chooses the files to scan and finalizes a physical               also contributed to a performance ceiling in the existing engine.
+query plan, the driver converts the query plan to executable code via                  We also found that we were also starting to hit performance cliffs
+the Apache Spark RDD API, and sends the serialized code to each                     within the JVM on queries in production. For example, we observed
+executor node. The executors run this code as tasks on partitions of                that garbage collection performance was seriously impacted on
+the input data. These tasks fetch data from the user’s cloud storage                heaps greater than 64GB in size (a relatively small limit given the
+(or from a local SSD cache, if the user has executed a query over this              memory sizes of modern cloud instances). This required us to use
+table before), and then evaluate the remaining query operators.                     manually managed off-heap memory within even the JVM-based
+                                                                                    execution engine, leading to code that wasn’t necessarily easier to
+3      EXECUTION ENGINE DESIGN DECISIONS                                            write or maintain compared to code written in a native language.
+In this section, we first provide an overview of Photon’s architecture.             Similarly, the existing execution engine, which performs Java code
+Then, we dive into the main design decisions in the query engine.                   generation [54], was constrained by limits on generated method
+                                                                                    size or code cache size and would need to fall back to a far slower
+3.1      Overview                                                                   Volcano-style [31] interpreted code path. For wide tables (e.g., 100s
+                                                                                    of columns, common in the Lakehouse), we hit this limit regularly
+Photon is a native (i.e., implemented in C++) execution engine that
+                                                                                    in production deployments. In all, after evaluating the engineering
+is compiled into a shared library and invoked from DBR. Photon
+                                                                                    effort it would require to sidestep the performance ceilings and
+runs as part of a single-threaded task in DBR, within an executor’s
+                                                                                    scalability limitations of the JVM, we chose to implement a native
+JVM process. Like DBR, Photon structures a SQL query as as tree
+                                                                                    query execution runtime.
+of operators, where each operator uses a HasNext()/GetNext() API
+to pull batches of data from its child. This API is also used to pull
+data from operators that are implemented in Java, using the Java                    3.3    Interpreted Vectorization vs. Code-Gen
+Native Interface [8]. Similarly, operators on top of Photon can pull                Modern high performance query engines predominantly follow
+data from it using this same API. Photon also differs from the                      one of two designs: either an interpreted vectorized design like in
+Java operators because it operates over columnar data, and uses                     the MonetDB/X100 system [23], or a code-generated design like the
+
+
+
+
+                                                                             2329
+Industrial Track Paper                                                                       SIGMOD ’22, June 12–17, 2022, Philadelphia, PA, USA
+
+
+
+
+ones used in Spark SQL, HyPer [41], or Apache Impala [3]. In short,               time and startup overhead. In fact, even HyPer [41], the bench-
+interpreted vectorized engines use a dynamic dispatch mechanism                   mark for code-generating engines today, includes an interpreter to
+(e.g., virtual function calls) to choose the code to execute for a given          circumvent these costs under certain scenarios.
+input but process data in batches to amortize virtual function call               Specialization is still possible. Code-generation has clear perfor-
+overhead, enable SIMD vectorization, and better utilize the CPU                   mance advantages in some scenarios. For example, complex trees
+pipeline and memory hierarchy. Code-generated systems do away                     of expressions may be simplified using classic compiler optimiza-
+with virtual function calls by using a compiler at runtime to produce             tions such as common sub-expression elimination, unused column
+code specialized for the query.                                                   references may automatically be pruned via dead-store elimination,
+   When prototyping our native engine, we tried native imple-                     and problems such as sparse batches of data are non-issues since
+mentations of both of the above approaches, using Weld [45] as                    tuples are processed without interpretation overhead.
+a starting point for the code-generating approach. At the end, we                    Despite these advantages, we found that in many cases, we could
+chose to proceed with the vectorized approach for a combination                   get similar benefits with our vectorized engine by creating special-
+of technical and practical reasons, described below.                              ized fused operators for the most common cases. For example, we
+Easier to develop and scale. One early observation for the code                   observed that the between expression, which evaluates col >= left
+generation approach was that it was harder to build and debug.                      and col <= right, is common in our customers’ queries but could
+Since the engine generates the executing code at runtime, we would                lead to high interpretation overhead if expressed as a conjunction.
+manually need to inject code that would make finding issues easier.               We thus created a special fused operator for it. In general, we felt
+In addition, we found that existing tooling (e.g., debuggers, stack               that the trade-off in complexity allowed us to divert engineering
+trace tools, etc.) were difficult to use without manually adding                  time for these kinds of specializations, which has allowed us to
+instrumentation. In contrast, the interpreted approach was “just                  close the performance gap between the two models in many cases.
+C++”, for which existing tools are highly tailored. Techniques such
+as print debugging were also much easier in the interpreted engine.               3.4    Row vs. Column-Oriented Execution
+   Interestingly, we found that a majority of the work in using                   A third design choice we made was to default to a columnar in-
+a code generating runtime in the context of a larger system was                   memory data representation in Photon rather than adopting Spark
+around adding tooling and observability rather than building the                  SQL’s row-oriented data representation. In a columnar represen-
+compiler. For example, Weld had a few performance issues that                     tation, values of a particular column are stored contiguously in
+we needed to address before comparing the two approaches, but                     memory, and a row is logically assembled by accessing a specific
+debugging these issues was difficult without tools such as perf.                  element within each column.
+Anecdotally, it took our engineers two months to prototype aggre-                    The advantages of columnar execution have been detailed in
+gation with a code-generating engine, and a couple weeks with the                 prior works [35, 51]. To summarize, columnar layouts are more
+vectorized engine.                                                                amenable to SIMD, enable more efficient data pipelining and pre-
+Observability is easier. Code generation typically eliminates in-                 fetching by enabling operators to be implemented as tight loops,
+terpretation and function call overheads by collapsing and inlining               and can lead to more efficient data serialization for exchanges and
+operators into a small number of pipelined functions. Although                    spilling. An additional advantage in the Lakehouse context is that
+this is great for performance, it makes observability difficult. For              our execution engine predominantly interfaces with columnar file
+example, it is challenging to efficiently report metrics on how much              formats such as Parquet: a columnar representation can thus skip
+time is spent within each query operator given that the operator                  a possibly expensive column-to-row pivoting step when scanning
+code may be fused into a row-at-a-time processing loop. The vec-                  data. Additionally, we can maintain dictionaries to reduce memory
+torized approach maintains the abstraction boundaries between                     usage, which is important especially for string and other variable-
+operators and amortizes overhead by processing batches of data at                 length data (again, common in our Lakehouse setting). Finally,
+a time: each operator can thus maintain its own set of metrics. This              writing columnar data is also easier with a columnar engine.
+is especially useful after deploying the engine to customers, since                  In practice, Photon does pivot columns to rows in certain scenar-
+these metrics are the primary interface to debugging performance                  ios. For example, we generally buffer data in data structures such
+issues in customer workloads where queries may not be shareable                   as hash tables as rows, since storing data as columns here requires
+or directly executable by the engine developers.                                  expensive random accesses when performing operations such as
+Easier to adapt to changing data. As we discuss in §4.6, Photon                   key comparisons during hash table probing.
+can adapt to batch-level properties by choosing a code-path at run-
+time. This is particularly important in the Lakehouse context, since              3.5    Partial Rollout
+traditional constraints and statistics may not be available for all               A final design choice was to enable partial rollout of the new execu-
+classes of queries. An interpreted-vectorized execution model made                tion engine. This meant that the new engine needed to integrate not
+adaptivity much easier, since dynamic dispatch is already fundamen-               only with the execution framework (i.e., task scheduling, memory
+tal to the engine. To achieve the same effect with a code-generating              management, etc.), but also the existing SQL engine.
+engine, we would have had to either compile a prohibitive number                     This decision was made for entirely practical reasons. The exist-
+of branches at runtime or re-compile parts of the query dynami-                   ing SQL engine, which is based on open-source Apache Spark, is a
+cally, which would impact query execution time, memory usage, etc.                moving target. The open source community actively contributes
+Although this is certainly possible, it incurs additional compilation             improvements, features, and bug fixes regularly. For example, in
+
+
+
+
+                                                                           2330
+Industrial Track Paper                                                                      SIGMOD ’22, June 12–17, 2022, Philadelphia, PA, USA
+
+
+
+
+      data    nulls            data            nulls                               Data in Photon flows through operators (e.g., Project, Filter), at
+                                                         position               the granularity of column batches. Each operator receives a column
+      10           0         “hello”            0
+                                                           list                 batch from its child and produces one or more output batches.
+      11           0            ??              1            0
+                                                                                4.2    Vectorized Execution Kernels
+      ??           1        “photon”            0            2
+                                                                                Photon’s columnar execution is built around the concept of exe-
+       col0: int                col1: string                                    cution kernels, which are functions that execute highly optimized
+                                                                                loops over one or more vectors of data. This idea was first proposed
+                                                                                in the X100 system [23]. Almost all operations on the data plane
+Figure 2: A column batch in Photon. This batch represents                       are implemented as kernels. For example, expressions, probes into
+the schema {int, string} with the tuples (10, “hello”) and (null,               a hash table, serialization for data exchange, and runtime statistics
+“photon”). Data at inactive row indices may still be valid.                     calculation are all implemented as kernels at the lowest level. These
+                                                                                kernels can sometimes use hand-coded SIMD intrinsics, but often
+                                                                                we rely on the compiler to auto-vectorize the kernel (and provide
+                                                                                hints such as RESTRICT annotations [1] on the inputs to aid in auto-
+July 2021, the open source Spark project had 321 commits, of which
+                                                                                vectorization). Kernels can be specialized for different input types
+47% were to the SQL package. As a result, building a new execution
+                                                                                using C++ templates.
+engine that supports all the features of the existing one would
+                                                                                   Photon invokes operators and expressions at the granularity of
+simply be impossible. The consequence of this is a design that can
+                                                                                vectors. Each kernel takes vectors and the column batch position list
+partially execute a query in the new engine, and then gracefully fall
+                                                                                as input and produces a vector as output. Operators pass vectors
+back to the old engine for features that are thus far unsupported.
+                                                                                among to other operators until eventually being passed out of
+   The next two sections describe how the design decisions outlined
+                                                                                Photon for external use (e.g., by Spark). Listing 2 shows an example
+in this section are realized in our implementation. §4 describes
+                                                                                kernel, for an expression that computes the square root of a value.
+our native, vectorized, column-oriented execution engine, Photon,
+in more detail. §5 discusses the specific challenges of integrating
+Photon with our existing JVM-based framework and execution                      4.3    Filters and Conditionals
+engine, and how we have enabled partial rollout.                                Filters in Photon are implemented by modifying the position list of
+                                                                                a column batch. A filtering expression takes column vectors as input
+4     VECTORIZED EXECUTION IN PHOTON                                            and returns a position list (which is a subset of the input position
+In this section, we describe the implementation of Photon’s vector-             list) as output. To implement conditional expressions such as CASE
+ized columnar execution engine.                                                   WHEN, we modify the position list so only some rows are “turned
+                                                                                on” within the kernel invocation for each branch, while writing
+                                                                                to the same output vector. Note that this means that modifying
+4.1     Batched Columnar Data Layout
+                                                                                inactive rows (e.g., to enable SIMD) is disallowed, since inactive
+Photon represents data in a columnar data format, where each                    row positions may still contain valid data.
+column value is stored contiguously in memory. Groups of columns
+(which logically form a group of rows) are broken and processed in
+batches to bound memory usage and exploit cache locality.                       4.4    Vectorized Hash Table
+   The basic unit of data in Photon is thus a single column holding             Unlike a standard scalar-access hash table, Photon’s hash table is
+a single batch worth of values, called a column vector. In addition             optimized for vectorized access. Lookups to the hash table occur
+to a contiguous buffer of values, the column vector holds a byte                in three steps. First, a hash function is evaluated on a batch of
+vector to indicate the NULL-ness of each value. Column vectors                  keys using a hashing kernel. Next, a probe kernel uses the hash
+can also hold batch-level metadata such as string encoding.                     values to load pointers to hash table entries (entries in the hash
+   A column batch is a collection of column vectors, and represents             table are stored as rows, so a single pointer can represent composite
+rows. Figure 2). In addition to holding a column vector for each                keys). Finally, the entries in the hash table are compared against the
+column in the row, a column batch contains a position list data                 lookup keys column-by-column, and a position list is produced for
+structure, which stores the indices of the rows in batch that are               non-matching rows. Non-matching rows continue probing the hash
+“active” (i.e., have not been filtered out and should be considered by          table by advancing their bucket index for filled buckets according
+expressions, operators, etc.). Accessing a row in the column batch              to the probing strategy (we use quadratic probing).
+requires indirection through the position list, as shown in Listing 2.             Each step benefits from vectorized execution. The hashing and
+   Another possible design for designating rows as active vs. in-               key comparison benefit from SIMD. Since the probe step issues
+active is a byte vector. This design is more amenable to SIMD,                  random memory accesses, it also benefits from vectorization. The
+but requires iterating over all rows even in sparse batches. Our                independent loads are close to each other in the kernel code, and can
+experiments showed that in most cases this led to worse overall                 therefore be parallelized by the hardware. Note that other designs
+performance for all but the simplest queries, since loops must iter-            might be able to achieve similar effects via software prefetching, but
+ate over O(batch size) elements instead of O(active rows) elements.             in our experience, manual prefetching is difficult to tune and tends
+Recent work confirms our conclusions [42].                                      to have different optimal configurations for different hardware.
+
+
+
+
+                                                                         2331
+Industrial Track Paper                                                                     SIGMOD ’22, June 12–17, 2022, Philadelphia, PA, USA
+
+
+
+
+template <bool kHasNulls, bool kAllRowsActive>
+                                                                                     JVM                     JVM                   Photon
+void SquareRootKernel(const int16_t* RESTRICT pos_list,
+    int num_rows, const double* RESTRICT input,                                      Execution               Execution             Execution
+    const int8_t* RESTRICT nulls, double* RESTRICT result) {
+    for (int i = 0; i < num_rows; i++) {                                              ToObject                ToObject              Transition
+        // branch compiles away since condition is
+        // compile-time constant.                                                     Shuffle                                     PhotonShuffle
+        int row_idx = kAllRowsActive ? i : pos_list[i];
+        if (!kHasNulls || !nulls[row_idx]) {                                           Filter                                     PhotonFilter
+            result[row_idx] = sqrt(input[row_idx]);
+        }                                                                             FileScan                FileScan               Adapter
+    }
+}
+                                                                                   Figure 3: A Spark SQL plan converted to a Photon plan.
+Listing 2: A Photon kernel that is specialized on the pres-
+ence of NULLs and inactive rows. Branches over compile-                        lookup via the position list, which again improves performance and
+time constant template parameters are optimized away.                          enables SIMD. Listing 2 shows an example of these specializations.
+                                                                                  Photon specializes several other kernels on a case-by-case basis.
+                                                                               For example, many string expressions can be executed with an opti-
+4.5         Vector Memory Management                                           mized code path if the strings are all ASCII encoded (as opposed to
+Memory management is an important consideration in any exe-                    general UTF-8). Photon can thus compute and store metadata about
+cution engine. To prevent expensive OS-level allocations, Photon               ASCII-ness within a column vector and use this information to
+allocates memory for transient column batches using an internal                choose the correct kernel at runtime. As another example, Photon
+buffer pool, which caches allocations and allocates memory using               can selectively choose to compact batches that are sparse at run-
+a most-recently-used mechanism. This keeps hot memory in use                   time in order to improve performance. This is especially impactful
+for repeated allocations for each input batch. Since the query oper-           when probing large hash tables using a vectorized API, since dense
+ators are fixed during execution, the number of vector allocations             batches can better exploit memory parallelism by issuing loads
+required to process a single input batch end-to-end is fixed.                  from the hash table in parallel; on the other hand, sparse batches
+    Variable length data (e.g., buffers for strings) is managed sepa-          incur high memory latency without saturating memory bandwidth.
+rately, using an append-only pool that is freed before processing                 We have also explored adaptivity in other scenarios, e.g., adaptive
+each new batch. Memory used by this pool is tracked by a global                shuffle encoding by finding patterns in user data at runtime. For
+memory tracker, so the engine could in theory adjust the batch size            example, we found that many users encode unique identifiers as
+if it encounters large strings that it cannot accommodate.                     36-character strings instead of (an equivalent) 128-bit integer. We
+    Large persistent allocations that outlive any single batch (e.g.,          have also observed numeric data (e.g., integers) encoded as strings,
+for aggregations or joins) are tracked separately using an external            which can be serialized more efficiently using a binary format.
+memory manager. We discuss these allocations in more detail in
+§5. We have found fine-grained memory allocation to be valuable                5     INTEGRATION WITH DATABRICKS
+because, unlike the Spark SQL engine, we can more robustly handle                    RUNTIME
+large input records that are frequent in our Lakehouse setting.                Photon integrates with the Databricks Runtime (DBR). Unlike a
+                                                                               traditional data warehouse, Photon shares resources with all other
+4.6         Adaptive Execution                                                 workloads that execute over DBR and the Lakehouse storage archi-
+   A major challenge in the Lakehouse context is the lack of sta-              tecture, ranging from data cleaning for machine learning models
+tistics, metadata, or normalization of the query input. While some             to ETL. In addition, Photon co-exists with the old Spark SQL-based
+tables will have statistics available for planner decisions, others            execution engine for queries with operators that do not yet support
+will have no information beyond the schema. In addition, NULL                  the new execution engine. For these reasons, Photon must integrate
+data is common, and expressions that manipulate and normalize                  tightly with DBR’s query planner and memory manager.
+strings also appear frequently. The execution engine thus bears the
+burden of efficient execution on queries over such data. To solve              5.1     Converting Spark Plans to Photon Plans
+this, our engine supports batch-level adaptivity. In short, Photon             To integrate with the legacy Spark SQL-based engine, we convert
+can at runtime build metadata about a batch of data and use it to              a physical plan that represents execution using the legacy engine
+optimize its choice of execution kernel.                                       into one that represents execution with Photon. This transforma-
+   Every execution kernel in Photon can adapt to at least two vari-            tion is done via new rule in Catalyst [20], Spark SQL’s extensible
+ables: whether there are any NULLs in the batch, and whether there             optimizer. A Catalyst rule is a list of pattern matching statements
+are any inactive rows in the batch. Lack of NULLs allows Photon                and corresponding substitutions that are applied to a query plan. If
+to remove branching, which improves performance. Similarly, if                 a pattern matches on any query plan node, that node is replaced
+there are no inactive rows in a batch, Photon can avoid the indirect           with the corresponding substitution. Figure 3 shows an example.
+
+
+
+
+                                                                        2332
+Industrial Track Paper                                                                     SIGMOD ’22, June 12–17, 2022, Philadelphia, PA, USA
+
+
+
+
+   The rule proceeds as follows. First, we walk the input plan bottom           regressions vs. Spark (both the Spark plan and Photon plan each
+up, starting at file scan nodes, and map each supported legacy                  have a single pivot). However, if we were to eagerly convert arbi-
+engine node to a Photon node. When we see a node that Photon                    trary parts of the plan to use Photon, we could have an arbitrary
+does not support, we insert a transition node that converts the                 number of pivots, which could lead to regressions. Today, we elect
+columnar Photon format to the row-wise format that the legacy                   to be conservative and choose not to do this. In the future, we may
+engine uses. We do not transform nodes starting in the middle of                investigate weighing this tradeoff. of the speedup Photon would
+the plan to avoid regressions from too many column-to-row pivots.               provide vs. the slowdown caused by adding an additional column-
+We also add an adapter node between the file scan and the first                 to-row pivot.
+Photon node: this maps the legacy scan input to Photon columnar
+batches, but is zero-copy since the scan produces columnar data.
+                                                                                5.3    Unified Memory Management
+5.2    Executing Photon Plans                                                   Photon and Apache Spark share the same cluster and thus must
+                                                                                have a consistent view of memory and disk usage to avoid being
+After query planning, DBR launches tasks to execute the stages of
+                                                                                OOM-killed by the OS or the JVM. As a result, Photon hooks into
+the plan. In a task with Photon, the Photon execution node first
+                                                                                Apache Spark’s memory manager.
+serializes the Photon part of the plan into a Protobuf [6] message.
+                                                                                   To handle this, we separate the concept of memory reservations
+This message is passed via the Java Native Interface (JNI) [8] to the
+                                                                                from allocations in Photon. A memory reservation asks for memory
+Photon C++ library, which deserializes the Protobuf and converts
+                                                                                from Spark’s unified memory manager. Like all requests to the
+it into a Photon-internal plan. Internally, the execution plan in
+                                                                                memory manager, this can cause a spill, where Spark asks some
+Photon looks similar to its DBR counterpart: each operator is a
+                                                                                memory consumer to release memory to satisfy a new request. Pho-
+node with a HasNext()/GetNext() interface, and data is pulled (at
+                                                                                ton hooks into this memory consumer API, so Spark can ask Photon
+the granularity of column batches) by a parent node from the child
+                                                                                to spill data on behalf of other memory-consuming operators that
+node. Note that Photon runs in the JVM process and communicates
+                                                                                are executing (e.g., a sort task in Spark may ask a Photon operator
+with the Java runtime using JNI.
+                                                                                to spill). Similarly, Photon can make reservations that cause other
+    For plans that end with a data exchange, Photon writes a shuffle
+                                                                                Spark operators to spill, or cause Photon itself to spill (leading to
+file that conforms to Spark’s shuffle protocol, and passes metadata
+                                                                                a “recursive spill” where one Photon operator spills memory on
+about the shuffle file to Spark. Spark then performs the shuffle using
+                                                                                behalf of another one). This differs slightly from many other data-
+this metadata, and a new Photon task (in a new stage) reads the
+                                                                                base engines, where operators are given a fixed memory budget
+relevant partitions from the shuffle. Since we use a custom data
+                                                                                and can only “self-spill.” Spilling is dynamic because we often do
+serialization format that is not compatible with Spark’s format, a
+                                                                                not have information on how much data an operator will consume,
+Photon shuffle write must be accompanied by a Photon shuffle read.
+                                                                                especially if SQL operators are co-existing with user-defined code
+Adapter node to read Scan data. The leaf node in a Photon plan                  that also reserves memory.
+is always an “adapter” node. The Photon adapter node works by                      We use the same policy as open source Apache Spark to deter-
+taking columnar data produced by Spark’s scan node and passing                  mine which operator to spill. To summarize, if we need to spill 𝑁
+pointers to this data to Photon. Within Photon, the adapter node’s              bytes to satisfy a memory reservation request, we sort the memory
+GetNext() method makes a C++ to Java JNI call that passes a list                consumers from least to most allocated memory, and spill the first
+of native pointers to the JVM. We pass two pointers per column:                 consumer that holds at least 𝑁 bytes. The rationale behind this is
+one to represent the vector of column values, and one to represent              that we minimize the number of spills and avoid spilling more data
+the NULL values for each column value. On the Java side, the                    than necessary.
+scan node directly produces columnar data that is stored in off-                   After reserving memory, Photon can allocate memory safely
+heap memory via the open-source OffHeapColumnVector [9] class                   without spilling. Allocation is purely local to Photon: Spark only
+in Spark. Like Photon, this class stores values as primitives back-             accounts for the memory that Photon asks for. In spilling operators
+to-back in off-heap memory, and stores NULLs as an off-heap byte                such as hash join and grouping aggregation the processing of an
+array (one byte per value). Thus, the adapter node just needs to take           input batch is thus broken up into two phases: a reservation phase
+the pointers provided by Photon and point them to the off-heap                  where memory is acquired for the new input batch and spilling
+column vector memory without copying. We make one JNI call per                  is handled, and an allocation phase where transient data can be
+batch to consume the scan data. We note that, in our measurements,              produced since no spilling can occur. This flexible spilling mech-
+the overhead of making a JNI call is comparable to a C++ virtual                anism has been critical in the Lakehouse context, where queries
+function call (roughly 23ns per call).                                          often exceed the available memory.
+Transition node to pass Photon data to Spark. The last node
+in a Photon plan is a “transition”node. Unlike the adapter node, the
+transition node must pivot columnar data to row data so the row-                5.4    Managing On-heap vs. Off-heap memory
+wise legacy Spark SQL engine can operate over it. Since Apache                  Both DBR and Apache Spark support requesting off-heap and on-
+Spark’s scan always produces columnar data when reading colum-                  heap memory from the memory manager. To manage off-heap
+nar formats, we note that one such pivot is required even without               memory, the Spark cluster is configured with a static “off-heap size”
+Photon. Since we only convert plans to Photon starting at the scan              per node, and the memory manager is responsible for handing out
+node, adding a single pivot on top of a Photon plan does not cause              memory from this allocation. It is the responsibility of each memory
+
+
+
+
+                                                                         2333
+Industrial Track Paper                                                                        SIGMOD ’22, June 12–17, 2022, Philadelphia, PA, USA
+
+
+
+
+consumer to only use the memory allocated; overuse can lead to                    (e.g., no NULLs, with NULLs, no inactive rows, etc.) and compares
+OOM-kills by the operating system.                                                the result to the expected output. This also ensures that inactive
+   Unfortunately, just provisioning memory is not sufficient for                  rows are not incorrectly overwritten.
+stable operation. The JVM usually performs garbage collection                        We also integrate with Spark’s existing open source expression
+when it detects high on-heap memory usage. However, with Photon,                  unit tests. These tests hook in with our function registry, which
+most of the memory usage is off-heap, so garbage collection seldom                determine whether the test case is supported in Photon. If it is, we
+occurs. This is problematic if Photon relies on on-heap memory for                compile a query for the unit test (e.g., SELECT expression(inputs)
+parts of its query. One example of this is with broadcasts. Photon                FROM in_memory_table) and execute it against both Spark and Pho-
+uses Spark’s builtin broadcasting mechanism to share data with                    ton, and then compare the results. This gives us the full unit test cov-
+each node in a cluster (e.g., for broadcast hash join). The broadcast             erage contributed by the open source community and Databricks.
+mechanism is implemented in Java, so it requires a copy from off-                 End-to-end tests. End-to-end tests test query operators by submit-
+heap Photon memory to on-heap Spark memory. However, this                         ting a query against Spark and Photon and comparing the results.
+transient memory is not garbage collected frequently, and can lead                We have a dedicated set of tests that are executed only when Photon
+to Java OutOfMemory errors if some other Spark code tries to make                 is enabled (e.g., to test out-of-memory behavior or certain Photon-
+a large allocation. We solved this by adding a listener that cleans up            specific plan transformations), but we also enable Photon on the
+Photon-specific state after the query terminates: this ties Photon                full suite of Spark SQL tests for additional coverage. We have found
+state to the lifetime of a query instead of a GC generation.                      several “unexpected” bugs this way, e.g., memory corruption caused
+                                                                                  by enabling off-heap memory in Spark and producing incompati-
+5.5    Interaction with Other SQL Features                                        ble/corrupt data from the file scan.
+Photon represents a plan change in a DBR query. Despite this, many                Fuzz tests. A final source of compatibility testing comes from fuzz
+of the non-trivial performance features in both DBR and Apache                    testing, in which we test random queries against Spark and Photon.
+Spark are compatible with Photon. For example, Photon can partic-                 Our fuzz testing consists of a fully general random data and query
+ipate in adaptive query execution [29], in which runtime statistics               generator as well as surgical fuzzers for specific features.
+are used to re-partition and re-plan a query at runtime at the stage                  One specialized fuzz tester we use is for Photon’s decimal imple-
+boundaries. Photon’s operators implement the interfaces required                  mentation. Photon’s decimal differs in behavior from Spark, in that
+to export statistics for such decisions (e.g., the size of shuffle files          it can operate over inputs of different types for performance (in
+and the number of output rows produced at the end of a stage).                    contrast, Spark always casts its decimal inputs to the output type
+Similarly, Photon can take advantage of optimizations such as shuf-               first, which can leads to worse performance). This difference leads
+fle/exchange/subquery reuse and dynamic file pruning, all features                to some unavoidable differences in behavior, which our fuzz tester
+that are particularly critical in the Lakehouse context to enable effi-           checks for by using a behavior whitelist.
+cient data skipping. Finally, Photon also supports integration with
+Spark’s metrics system, and can provide live metrics that appear in               6     EXPERIMENTAL EVALUATION
+the Spark UI during query execution.                                              In this section, we experimentally demonstrate Photon’s speedups
+                                                                                  over DBR. In particular, we seek to answer the following questions:
+5.6    Ensuring Semantics Consistency                                             (1) What query shapes benefit the most from Photon?
+Another interesting challenge we faced was ensuring that Photon’s
+                                                                                  (2) How does Photon perform end-to-end vs. our existing engine?
+behavior was identical to Apache Spark’s. This is because the same
+query expression can run in either Photon or Spark depending on                   (3) What is the impact of tactical optimizations like adaptivity?
+whether some other part of the query was able to run in Photon,
+and the results must be consistent. For example, Java and C++ im-                 6.1    Which Queries will Photon Benefit?
+plement integer-to-floating point casts differently, which can lead               Photon primarily improves the performance of queries that spend a
+to different results in some scenarios. As another example, many                  bulk of their time on CPU-heavy operations such as joins, aggrega-
+time-based expressions rely on the IANA timezone database [14].                   tions, and SQL expression evaluation. Queries with these operations
+The JVM ships with a particular version of this database, and if Pho-             are most impacted by Photon’s differences over DBR: native code,
+ton were to use a different version, many time-based expressions                  columnar, vectorized execution, and runtime adaptivity. Photon can
+would return different results. To check results against Spark, we                also provide speedups on other operators such as data exchanges
+use three kinds of testing: (1) unit tests that explicitly enumerate              and writes by either speeding up the in-memory execution of these
+test cases for, e.g., SQL expressions, (2) end-to-end tests that explic-          operators or by using a better encoding format when transferring
+itly compare results vs. Spark on SQL queries, and (3) fuzz tests that            data over the network. We do not expect Photon to significantly
+randomly generate input data and compare the results with Spark.                  improve the performance of queries that are IO or network bound.
+We discuss each below.                                                               We first compare Photon vs. DBR on micro-benchmarks for
+Unit tests. We use two kinds of unit tests. In native code, we have               queries we expect Photon to benefit: joins, aggregations, expression
+built a unit testing framework for SQL expressions (e.g., upper(),                evaluation, and Parquet writes. we then show how these improve-
+sqrt(), etc.) that allows specifying input and output values for any ex-          ments translate to end-to-end query performance on TPC-H.
+pression in a table: the framework then loads the table into column               Micro-benchmark Setup. We run our micro-benchmark experi-
+vectors, evaluates the expression on all the available specializations            ments on a single i3.2xlarge Amazon EC2 instance with 11GB of
+
+
+
+
+                                                                           2334
+Industrial Track Paper                                                                                                  SIGMOD ’22, June 12–17, 2022, Philadelphia, PA, USA
+
+
+
+
+                                  30                                         DBR (SMJ,                           6000                 5427               DBR + ASCII
+                                                                                                                              4343
+                  Runtime (sec)
+
+
+
+
+                                                                                                  Runtime (ms)
+                                             18.9 19.4                       Default)                                                                    Opt.
+                                  20                                                                             4000
+                                                                             DBR (SHJ)                                                                   Photon + No
+                                  10                         5.3                                                 2000                        1384        ASCII Opt.
+                                                                             Photon                                                                      Photon + SIMD
+                                  0                                                                                0                                     ASCII Opt.
+                                                 Hash Join                                                               Upper() String Expression
+
+Figure 4: SELECT count(*)from t1, t2 WHERE t1.id = t2.id.                                        Figure 6: Performance benefits of vectorization and native
+The join runs 3× faster in Photon with the vectorized hash                                       code, exemplified by a custom SIMD ASCII check kernel.
+table. We compare against DBR’s sort-merge join (SMJ) and                                        The custom kernel provides a 3× speedup over DBR.
+shuffled-hash join (SMJ).
+                                                                                                                 100
+
+
+
+
+                                                                                                  Time (sec)
+                 100                                               76                                                                                         Compress
+ Runtime (sec)
+
+
+
+
+                                                   63                                                             50
+                                       48                                                                                                                     IO
+                  50                                                             DBR
+                                                                        22
+                                            10          11                                                         0                                          Encoding
+                                                                                 Photon
+                        0                                                                                                    Photon             DBR
+                                   10 Groups 10K Groups 10M Groups
+                                                                                                 Figure 7: Benefits of using Photon to write Parquet. Opti-
+Figure 5: SELECT collect_list(strcol)GROUP BY intcol. Native                                     mized column encoders provide a 2× speedup.
+memory management and a fast vectorized hash table pro-
+duce an up to 5.7× speedup.                                                                         Figure 5 shows the results. Photon outperforms DBR on this
+                                                                                                 microbenchmark by up to 5.7×. Like the join, Photon benefits from
+                                                                                                 a vectorized hash table while resolving the groups to aggregate
+memory for the JVM and 35GB of off-heap memory for Photon1 .                                     into. Photon also employs techniques such as memory pooling to
+The benchmarks run on a single thread. We read from an in-memory                                 improve performance while evaluating the aggregation expression
+table to isolate the effects of Photon’s execution improvements.                                 itself, by coalescing allocations for lists across groups instead of
+Hash Joins. To benchmark join performance, we compare Spark’s                                    managing the state for each group independently.
+sort merge join and hash join vs. Photon’s hash join2 . We create                                Expression Evaluation. To show the impact of evaluating expres-
+two artificial tables with 1GB of integer data each and perform an                               sions in Photon, we ran a benchmark that runs the upper expres-
+inner equi-join over the integer columns.                                                        sion to uppercase a string. Both DBR and Photon special-case the
+   Figure 4 shows the results. Photon’s vectorized hash table out-                               upper-casing expression for ASCII strings: ASCII strings can be
+performs DBR by 3.5×, primarily due to better memory hierarchy                                   uppercased using a simple byte-wise subtraction operation, but
+utilization by parallelizing loads: an optimization facilitated by                               general UTF-8 strings require use of a Unicode library that maps
+interpreted-vectorized execution. Photon also reduces memory al-                                 each UTF-8 codepoint to its uppercased equivalent. In Photon the
+location churn by leveraging the vector buffer pool, leading to                                  string ASCII check and the upper-casing kernel both use SIMD.
+further speedups. Although Photon also uses SIMD for hashing and                                    Figure 6 shows the results. As a baseline, we also show Photon
+key comparison, most joins are memory-intensive, so the improve-                                 without specializing for ASCII at all: each string is uppercased
+ments to load parallelism during probing have the most impact on                                 using the ICU [7] library (the same one DBR would use for its UTF-
+performance.                                                                                     8 codepath). Photon’s custom SIMD ASCII check and the upper-
+Aggregations. To demonstrate the benefits of Photon on aggrega-                                  casing kernel together contribute to a 3× speedup over DBR, and a
+tion queries, in this benchmark we run a grouping aggregation on                                 4× speedup over the ICU-based implementation.
+a string column on a varying number of integer groups with the                                      Overall, Photon supports over 100 expressions from Apache
+CollectList aggregation function. This function collects input rows                              Spark. Expression evaluation in Photon benefits heavily from native
+into an array data type. The DBR implementation of this function                                 code and buffer reuse via the buffer pool, and is especially impactful
+uses Scala collections to perform the aggregation and does not                                   in cases where DBR relies on generic Java libraries for computation.
+support code generation, in large part because the Spark SQL code                                Parquet Writes. Photon supports writing Parquet/Delta files. This
+generation framework is incompatible with aggregation functions                                  operation is used for creating new tables or appending to existing
+that require variable size aggregation states. Photon uses a custom                              ones. DBR performs this operation using the open source Java-based
+vectorized implementation of the expression.                                                     Parquet-MR library [11]. To compare Photon’s performance on Par-
+1 This is the default setting on this instance type on Photon-enabled clusters.                  quet writes vs. DBR, We ran a benchmark that writes a 200M row
+2 Photon does not support sort-merge join, but Apache Spark uses it by default because           Parquet table with six columns (integers, longs, dates, timestamps,
+its shuffled hash join implementation does not support spilling.                                 strings, and booleans). These types cover the most popular Parquet
+
+
+
+
+                                                                                          2335
+Industrial Track Paper                                                                      SIGMOD ’22, June 12–17, 2022, Philadelphia, PA, USA
+
+
+
+
+column encodings [10]. Unlike the other benchmarks, to show the                       Configuration             Runtime (ms)     Data Size (MB)
+impact of writing to cloud storage we run this benchmark on a
+                                                                                      DBR                       31501            1759.6
+single-node i3.2xlarge cluster with eight threads and 16 partitions,
+                                                                                      Photon + No Adaptivity    17324            1715.1
+with the table stored in S3. Figure 7 shows the result with a break-
+                                                                                      Photon + Adaptivity       15069            763.2
+down in runtime. Photon outperforms DBR by 2× end-to-end, with
+the main speedup coming from the column encoding. This is from                  Table 1: Impact of adaptive UUID encoding in Photon on arti-
+a faster hash table to dictionary encode [5] the string columns, and            ficial data. Adaptivity reduces the amount of data LZ4 needs
+also by using optimized bit-packing [12] and statistics computation             to compress and can reduce spilling.
+kernels. Both DBR and Photon spend roughly the same amount of
+time compressing pages and writing to storage.
+
+                                                                                6.3     Overhead of JVM Transitions
+6.2    Comparison vs. DBR on TPC-H
+                                                                                Photon uses the JNI to interface with Spark and also transition
+We now evaluate end-to-end query performance on a cluster using
+                                                                                operators to pass data between Spark and Photon. To measure the
+the queries from the TPC-H benchmark. We ran the 22 TPC-H
+                                                                                overhead of these operators, we ran a simple query that reads a
+queries on an 8-node AWS cluster and one driver node. Each node
+                                                                                single integer column from an in-memory table. This shows the
+is an i3.2xlarge instance with 64GB of memory and 8 vCPUs (Intel
+                                                                                worst case overhead of the transition nodes since the query does
+Xeon E5 2686 v4). We ran the benchmark with SF=3000 with the
+                                                                                no other work, and Photon must convert all rows from the Photon
+Delta format, stored in Amazon S3. Figure 8 shows the minimum
+                                                                                representation to the Spark representation. We observed that 0.06%
+time across three runs for all queries, after a warm-up run.
+                                                                                of the execution time was spent in JNI-internal methods, and 0.2%
+    Overall, Photon achieves a maximum speedup of 23×, and an
+                                                                                of the time was spent in the adapter node feeding into Photon. The
+average speedup of 4× across all queries. Since Photon and DBR use
+                                                                                rest of the profile was identical for Photon and DBR: roughly 95% of
+identical logical plans during execution, to better understand the
+                                                                                the time was spent serializing rows into Scala objects so they could
+source of speedups we separately profiled one run of each query
+                                                                                be processed with a no-op UDF, and the remaining time went into
+using a Databricks-internal cluster profiling tool. The profiles show
+                                                                                various Spark iterators. We found no additional overhead from the
+that speedups predominantly come from the operations discussed
+                                                                                column-to-row operation, since Spark must apply this operation
+in §6.1: faster joins and aggregations due to the vectorized hash
+                                                                                as well. In all, we have not found the JNI or the transition nodes to
+table, faster expression evaluation, and in some cases, more effi-
+                                                                                be a significant source of overhead, especially when these calls are
+cient serialization during shuffles. Most queries are bottlenecked
+                                                                                amortized via batching.
+on either a large join or aggregation.
+    Q1 shows the largest speedup of all queries—23× faster than
+                                                                                6.4     Benefits of Runtime Adaptivity
+DBR—because it is heavily bottlenecked on Decimal arithmetic.
+Photon vectorizes Decimal arithmetic with native integer types.                 In this section, we run microbenchmarks to show the impact of
+DBR only uses native integers for decimals with low precision, but              adaptivity in Photon. We demonstrate two kinds of adaptivity.
+uses infinite-precision Java Decimal for all other operations, leading          Adapting to Sparse Batches. Photon compacts column batches
+to an over 80× speedup on some expressions. Simple scan-and-                    before probing hash tables in order to increase memory parallelism.
+aggregate queries such as Q6 exhibit speedups for the same reason;              This feature is adaptive because Photon tracks the sparsity of col-
+aggregations in Photon are vectorized by using native kernels.                  umn batches at runtime. To illustrate its benefits, we ran TPC-DS
+    Q9 is a representative query bottlenecked on a large join (exe-             query 24 on a 16-node cluster with and without adaptive join com-
+cuted as a shuffled hash join in Photon). We observe that the join              paction. Figure 9 shows the results. Overall, compaction produces a
+operator consumes fewer cycles in Photon than in DBR (compared                  1.5× improvement compared to probing the sparse batches directly.
+to both DBR’s shuffled hash join and sort-merge join). Most of this             In addition, we note that Photon without compaction regresses vs.
+speedup comes from masking cache miss latency by parallelizing                  DBR: this is a consequence of the vectorized execution model, since
+loads to the hash table, though smaller optimizations like avoiding             sparse column batches additionally cause high interpretation over-
+copies during hash table resizing also contribute to the speedup.               head in downstream operators after the join. DBR’s code-generation
+With these optimizations, Q9 in Photon is dominated by writing                  model does not incur this interpretation overhead by nature, since
+files for data shuffles (50% of the total time).                                the engine processes value tuple at a time, but “inlines” operators
+TPC-DS Performance. As further validation of Photon’s perfor-                   to eliminate overheads. This optimization shows that carefully en-
+mance, the TPC council independently ran the full TPC-DS bench-                 gineering a vectorized execution engine can also eliminate such
+mark on DBR with Photon enabled, on the 100TB scale factor. The                 overheads, but requires additional specialization.
+data was stored in Amazon S3, and the queries ran on a 256-node                 Adaptive String Encoding Microbenchmark. Data shuffles are
+cluster of i3.2xlarge instances on AWS. The full benchmark in-                  still a dominant bottleneck in many queries. In addition to consum-
+cludes a power run with all queries run back-to-back, a concurrency             ing network bandwidth, large shuffles also cause memory pressure,
+run, and a database update run. As of February 2022, DBR with Pho-              which can lead to spilling and thus reduced performance.
+ton holds the TPC world record on the overall benchmark [15, 53].                   One adaptive mechanism we prototyped in Photon encodes
+Photon speeds up TPC-DS for many of the same reasons as TPC-H:                  UUID strings as 128-bit integers. UUIDs are a standardized con-
+faster expression evaluation, joins, and aggregations.                          cept [37] and have a canonical 36-byte string format. They appear
+
+
+
+
+                                                                         2336
+Industrial Track Paper                                                                     SIGMOD ’22, June 12–17, 2022, Philadelphia, PA, USA
+
+
+
+
+                                                                   DBR          Photon                                                    30
+      Runtime (sec)
+
+
+
+
+                                                                                                                                               Speedup
+                      1.E+6                                                                                                               20
+                                                                                                                                          10
+                      0.E+0                                                                                                               0
+                              Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 Q9 Q10 Q11 Q12 Q13 Q14 Q15 Q16 Q17 Q18 Q19 Q20 Q21 Q22
+
+
+                    Figure 8: TPC-H performance of Photon vs. DBR (SF=3000). Photon speeds up DBR by an average of 4× per query.
+
+
+                    150       118 120                  DBR                      to Polychroniou et al. [46], though our table contains additional
+    Runtime (sec)
+
+
+
+
+                                                                                optimizations to fully utilize memory bandwidth.
+                    100                    76                                      Several other systems have implemented and evaluated the code
+                                                       Photon + No
+                                                       Compaction               generation model, the most notable being HyPer [41]. Prior work [34,
+                      50
+                                                       Photon + Join            50] has also explored this topic, and some systems have experi-
+                       0                               Compaction               mented with a hybrid approach [36, 40]. Our engine specializes ex-
+                                TPC-DS Q24                                      ecution kernels to common patterns as a form of “offline” code-gen,
+                                                                                but we have observed that code-gen is likely to help for complex
+Figure 9: Impact of adaptive join compaction in Photon on                       expressions. We consider hybrid approaches future work.
+TPC-DS Q24. Compaction allows vectorization to outper-                             Photon is embedded in the Databricks Runtime, which is based
+form code-gen and produces a 1.55× speedup over DBR.                            on Apache Spark [57] and Spark SQL [20]. Several other systems
+                                                                                have explored optimizing SQL query execution within a more gen-
+                                                                                eral MapReduce-style framework [17, 24, 27, 28, 30, 44, 48, 56].
+frequently in the data lake, and are commonly generated directly                Flare [28] in particular embeds a native execution engine within
+from Apache Spark as well. Because of their canonical format,                   Spark, but does not discuss issues such as memory management
+UUIDs can be represented using a compact 128-bit representation.                and spilling. The Apache Arrow project [2] provides an in-memory
+Photon can detect string columns with UUIDs before writing a                    format similar to Photon’s column vectors, and contains a similar
+shuffle file and switch to this optimized encoding on demand.                   concept of kernels to execute expressions over Arrow buffers.
+   To evaluate this feature, we ran a single-machine micro-benchmark               Photon addresses some of the query processing challenges spe-
+that repartitions a dataset with a UUID string column with 50M                  cific to the Lakehouse storage architecture [19]. End-to-end effi-
+rows. We measured the end-to-end execution time and the reduc-                  ciency is made possible by also addressing challenges related to data
+tion in shuffle data volume. All schemes compress the data using                storage, data management, and efficient file retrieval, which the
+LZ4 compression before writing the shuffle file. Table 1 shows the              Delta Lake [18] storage layer and columnar Parquet file format [4]
+results. Overall, we see a modest 15% reduction in end-to-end exe-              enable. Many of the optimizations specific to Parquet and Delta
+cution time on this microbenchmark, primarily from reducing the                 have been discussed by Abadi et al. [16], e.g., maintaining column
+amount of data that LZ4 needs to compress. However, the new com-                compression from the file format throughout the execution engine.
+pression scheme leads to an over 2× reduction in data volume. In                   Finally, Photon was motivated by several long-standing observa-
+memory-intensive queries, this reduction can avoid spilling data to             tions: that hardware is becoming increasingly parallel, I/O speeds
+disk or causing memory pressure on downstream operators, which                  have outpaced the performance of a single core, and optimizing for
+can have an outsized impact on end-to-end performance.                          the memory hierarchy is critical for performance [22, 25, 33, 39, 43,
+                                                                                52]. These trends will only become important in the future.
+7            RELATED WORK
+Photon builds on a rich lineage of academic and industrial work on              8   CONCLUSION
+database engine design. Photon’s vectorized execution model was                 We have presented Photon, a new vectorized query engine for
+introduced by MonetDB/X100 [23], and industrial OLAP DBMSes                     Lakehouse environments that underlies the Databricks Runtime.
+such as C-Store [51] and others [26, 35] have proved its practicality.          Photon’s native design has solved many of the scalability and per-
+    The batch-level adaptivity scheme described in this paper is simi-          formance issues that we had faced with our previous JVM-based
+lar to micro-adaptivity in the Vectorwise system [47], where queries            execution engine. Its vectorized processing model enables rapid
+adapt at a fine-grained scale to changing data. The position list-              development, rich metrics reporting, and micro-adaptive execution
+based representation of row filters was concurrently explored by                for handling the unstructured “raw” data that is ubiquitous in data
+Ngom et al. [42]: this work reached similar conclusions to our exper-           lakes. Our incremental rollout has allowed us to enable Photon for
+iments and showed that positions lists outperform byte vectors for              hundreds of customers and millions of queries, even in scenarios
+all but the simplest queries. The reliance on SIMD for better perfor-           where the full query is not yet supported. Through standardized
+mance in database operators has also been discussed before [46, 59].            benchmarks and micro-benchmarks, we have shown that Photon
+For example, Photon’s hash table contains similar access to patterns            achieves state-of-the-art performance on SQL workloads.
+
+
+
+
+                                                                         2337
+Industrial Track Paper                                                                                         SIGMOD ’22, June 12–17, 2022, Philadelphia, PA, USA
+
+
+
+
+REFERENCES                                                                                      [29] Wenchen Fan, Herman van Hövell, and MaryAnn Xue. 2020. Adaptive Query
+ [1] 2017. Restrict-qualified pointers in LLVM. https://llvm.org/devmtg/2017-02-                     Execution: Speeding Up Spark SQL at Runtime. https://databricks.com/blog/
+     04/Restrict-Qualified-Pointers-in-LLVM.pdf.                                                     2020/05/29/adaptive-query-execution-speeding-up-spark-sql-at-runtime.html.
+ [2] 2018. Apache Arrow. https://arrow.apache.org/.                                             [30] Ionel Gog, Malte Schwarzkopf, Natacha Crooks, Matthew P. Grosvenor, Allen
+ [3] 2021. Apache Impala. https://impala.apache.org/.                                                Clement, and Steven Hand. 2015. Musketeer: All for One, One for All in Data
+ [4] 2021. Apache Parquet. https://parquet.apache.org.                                               Processing Systems. In Proc. ACM EuroSys (Bordeaux, France). Article 2, 16 pages.
+ [5] 2021.         Dictionary encoding.           https://github.com/apache/parquet-                 https://doi.org/10.1145/2741948.2741968
+     format/blob/master/Encodings.md#dictionary-encoding-plain_dictionary--2-                   [31] Goetz Graefe. 1990. Encapsulation of Parallelism in the Volcano Query Processing
+     and-rle_dictionary--8.                                                                          System. Vol. 19. ACM.
+ [6] 2021. Google Protocol Buffers. https://developers.google.com/protocol-buffers/.            [32] Adrian Ionescu. 2018. Processing Petabytes of Data in Seconds with Databricks
+ [7] 2021. ICU - International Components for Unicode. https://icu.unicode.org/.                     Delta. https://databricks.com/blog/2018/07/31/processing-petabytes-of-data-in-
+ [8] 2021. JNI APIs and Developer Guides. https://docs.oracle.com/javase/8/docs/                     seconds-with-databricks-delta.html.
+     technotes/guides/jni/.                                                                     [33] A Kagi, James R Goodman, and Doug Burger. 1996. Memory Bandwidth Limi-
+ [9] 2021.       OffHeapColumnVector.          https://github.com/apache/spark/blob/                 tations of Future Microprocessors. In Computer Architecture, 1996 23rd Annual
+     master/sql/core/src/main/java/org/apache/spark/sql/execution/vectorized/                        International Symposium on. IEEE, 78–78.
+     OffHeapColumnVector.java.                                                                  [34] Timo Kersten, Viktor Leis, Alfons Kemper, Thomas Neumann, Andrew Pavlo, and
+[10] 2021. Parquet Encodings. https://github.com/apache/parquet-format/blob/                         Peter Boncz. 2018. Everything you always wanted to know about compiled and
+     master/Encodings.md.                                                                            vectorized queries but were afraid to ask. Proceedings of the VLDB Endowment
+[11] 2021. Parquet-MR. https://github.com/apache/parquet-mr.                                         11, 13 (2018), 2209–2222.
+[12] 2021. RLE/Bit-packing encoding. https://github.com/apache/parquet-format/                  [35] Andrew Lamb, Matt Fuller, Ramakrishna Varadarajan, Nga Tran, Ben Vandier,
+     blob/master/Encodings.md#run-length-encoding--bit-packing-hybrid-rle--3.                        Lyric Doshi, and Chuck Bear. 2012. The Vertica analytic database: C-store 7 years
+[13] 2021. Snowflake Database Storage. https://docs.snowflake.com/en/user-guide/                     later. arXiv preprint arXiv:1208.4173 (2012).
+     intro-key-concepts.html#database-storage.                                                  [36] Harald Lang, Tobias Mühlbauer, Florian Funke, Peter A. Boncz, Thomas Neumann,
+[14] 2021. Time Zone Database. https://www.iana.org/time-zones.                                      and Alfons Kemper. 2016. Data Blocks: Hybrid OLTP and OLAP on Compressed
+[15] 2021. TPC-DS Result Details. http://tpc.org/tpcds/results/tpcds_result_detail5.                 Storage Using Both Vectorization and Compilation. In Proceedings of the 2016
+     asp?id=121103001.                                                                               International Conference on Management of Data (San Francisco, California, USA)
+[16] Daniel Abadi, Peter Boncz, Stavros Harizopoulos Amiato, Stratos Idreos, and                     (SIGMOD ’16). ACM, New York, NY, USA, 311–326. https://doi.org/10.1145/
+     Samuel Madden. 2013. The Design and Implementation of Modern Column-oriented                    2882903.2882925
+     Database Systems. Now Hanover, Mass.                                                       [37] P. Leach, M. Mealling, and R. Salz. 2005. RFC 4122: A Universally Unique IDentifier
+[17] Sameer Agarwal, Davies Liu, and Reynold Xin. 2016. Apache Spark as a Compiler:                  (UUID) URN Namespace. https://datatracker.ietf.org/doc/html/rfc4122.
+     Joining a Billion Rows per Second on a Laptop. https://databricks.com/blog/                [38] Alicja Luszczak, Michał Szafrański, Michał Switakowski, and Reynold Xin. 2018.
+     2016/05/23/                                                                                     Databricks Cache Boosts Apache Spark Performance. https://databricks.com/
+[18] Michael Armbrust, Tathagata Das, Liwen Sun, Burak Yavuz, Shixiong Zhu, Mukul                    blog/2018/01/09/databricks-cache-boosts-apache-spark-performance.html.
+     Murthy, Joseph Torres, Herman van Hovell, Adrian Ionescu, Alicja undefine-                 [39] John D McCalpin et al. 1995. Memory bandwidth and Machine Balance in Current
+     duszczak, Michał undefinedwitakowski, Michał Szafrański, Xiao Li, Takuya                        High Performance Computers. IEEE Computer Society Technical Committee on
+     Ueshin, Mostafa Mokhtar, Peter Boncz, Ali Ghodsi, Sameer Paranjpye, Pieter                      Computer Architecture (TCCA) 1995 (1995), 19–25.
+     Senster, Reynold Xin, and Matei Zaharia. 2020. Delta Lake: High-Performance                [40] Prashanth Menon, Todd C Mowry, and Andrew Pavlo. 2017. Relaxed opera-
+     ACID Table Storage over Cloud Object Stores. Proc. VLDB Endow. 13, 12 (August                   tor fusion for in-memory databases: Making compilation, vectorization, and
+     2020), 3411–3424. https://doi.org/10.14778/3415478.3415560                                      prefetching work together at last. Proceedings of the VLDB Endowment 11, 1
+[19] Michael Armbrust, Ali Ghodsi, Reynold Xin, and Matei Zaharia. 2021. Lakehouse:                  (2017), 1–13.
+     A New Generation of Open Platforms that Unify Data Warehousing and Advanced                [41] Thomas Neumann. 2011. Efficiently Compiling Efficient Query Plans for Modern
+     Analytics. CIDR.                                                                                Hardware. Proc. VLDB 4, 9 (2011), 539–550. https://doi.org/10.14778/2002938.
+[20] Michael Armbrust, Reynold S. Xin, Cheng Lian, Yin Huai, Davies Liu, Joseph K.                   2002940
+     Bradley, Xiangrui Meng, Tomer Kaftan, Michael J. Franklin, Ali Ghodsi, and Matei           [42] Amadou Ngom, Prashanth Menon, Matthew Butrovich, Lin Ma, Wan Shen Lim,
+     Zaharia. 2015. Spark SQL: Relational Data Processing in Spark. In Proc. ACM                     Todd C. Mowry, and Andrew Pavlo. 2021. Filter Representation in Vectorized
+     SIGMOD (Melbourne, Victoria, Australia). 1383–1394. https://doi.org/10.1145/                    Query Execution. In Proceedings of the 17th International Workshop on Data
+     2723372.2742797                                                                                 Management on New Hardware (Virtual Event, China) (DAMON’21). Association
+[21] Benoit Dageville. 2021.        Striking a balance with ’open’ at Snowflake.                     for Computing Machinery, New York, NY, USA, Article 6, 7 pages. https://doi.
+     https://www.infoworld.com/article/3617938/striking-a-balance-with-open-at-                      org/10.1145/3465998.3466009
+     snowflake.html.                                                                            [43] Kay Ousterhout, Ryan Rasti, Sylvia Ratnasamy, Scott Shenker, Byung-Gon Chun,
+[22] Peter A Boncz, Stefan Manegold, Martin L Kersten, et al. 1999. Database ar-                     and V ICSI. 2015. Making Sense of Performance in Data Analytics Frameworks.
+     chitecture optimized for the new bottleneck: Memory access. In VLDB, Vol. 99.                   In NSDI, Vol. 15. 293–307.
+     54–65.                                                                                     [44] Shoumik Palkar, James Thomas, Deepak Narayanan, Pratiksha Thaker, Rahul
+[23] Peter A Boncz, Marcin Zukowski, and Niels Nes. 2005. MonetDB/X100: Hyper-                       Palamuttam, Parimajan Negi, Anil Shanbhag, Malte Schwarzkopf, Holger Pirk,
+     Pipelining Query Execution.. In CIDR, Vol. 5. 225–237.                                          Saman Amarasinghe, et al. 2018. Evaluating End-to-end Optimization for Data
+[24] Yingyi Bu, Bill Howe, Magdalena Balazinska, and Michael D. Ernst. 2010. HaLoop:                 Analytics Applications in Weld. Proceedings of the VLDB Endowment 11, 9 (2018),
+     Efficient Iterative Data Processing on Large Clusters. Proc. VLDB Endow. 3, 1–2                 1002–1015.
+     (September 2010), 285–296. https://doi.org/10.14778/1920841.1920881                        [45] Shoumik Palkar, James Thomas, Anil Shanbhag, Deepak Narayanan, Holger
+[25] Björn Daase, Lars Jonas Bollmeier, Lawrence Benson, and Tilmann Rabl. 2021.                     Pirk, Malte Schwarzkopf, Saman Amarasinghe, and Matei Zaharia. 2017. Weld:
+     Maximizing persistent memory bandwidth utilization for OLAP workloads. In                       A Common Runtime for High Performance Data Analytics. In Conference on
+     Proceedings of the 2021 International Conference on Management of Data. 339–351.                Innovative Data Systems Research (CIDR).
+[26] Benoit Dageville, Thierry Cruanes, Marcin Zukowski, Vadim Antonov, Artin                   [46] Orestis Polychroniou, Arun Raghavan, and Kenneth A. Ross. 2015. Rethinking
+     Avanes, Jon Bock, Jonathan Claybaugh, Daniel Engovatov, Martin Hentschel,                       SIMD Vectorization for In-Memory Databases. In Proceedings of the 2015 ACM
+     Jiansheng Huang, Allison W. Lee, Ashish Motivala, Abdul Q. Munir, Steven Pelley,                SIGMOD International Conference on Management of Data (Melbourne, Victoria,
+     Peter Povinec, Greg Rahn, Spyridon Triantafyllis, and Philipp Unterbrunner. 2016.               Australia) (SIGMOD ’15). Association for Computing Machinery, New York, NY,
+     The Snowflake Elastic Data Warehouse. In Proceedings of the 2016 International                  USA, 1493–1508. https://doi.org/10.1145/2723372.2747645
+     Conference on Management of Data (San Francisco, California, USA) (SIGMOD                  [47] Bogdan Răducanu, Peter Boncz, and Marcin Zukowski. 2013. Micro Adaptivity
+     ’16). Association for Computing Machinery, New York, NY, USA, 215–226. https:                   in Vectorwise. In Proceedings of the 2013 ACM SIGMOD International Conference
+     //doi.org/10.1145/2882903.2903741                                                               on Management of Data. ACM, 1231–1242.
+[27] J. Dees and P. Sanders. 2013. Efficient many-core query execution in main                  [48] Christopher J. Rossbach, Yuan Yu, Jon Currey, Jean-Philippe Martin, and Dennis
+     memory column-stores. In Data Engineering (ICDE), 2013 IEEE 29th International                  Fetterly. 2013. Dandelion: A Compiler and Runtime for Heterogeneous Systems.
+     Conference on. 350–361. https://doi.org/10.1109/ICDE.2013.6544838                               In Proc. ACM SOSP (Farmington, Pennsylvania, USA). ACM, 49–68. https://doi.
+[28] Grégory M. Essertel, Ruby Y. Tahboub, James M. Decker, Kevin J. Brown, Kunle                    org/10.1145/2517349.2522715
+     Olukotun, and Tiark Rompf. 2018. Flare: Optimizing Apache Spark with Native                [49] Raghav Sethi, Martin Traverso, Dain Sundstrom, David Phillips, Wenlei Xie,
+     Compilation for Scale-up Architectures and Medium-Size Data. In Proceedings                     Yutian Sun, Nezih Yegitbasi, Haozhun Jin, Eric Hwang, Nileema Shingte, and
+     of the 13th USENIX Conference on Operating Systems Design and Implementation                    Christopher Berner. 2019. Presto: SQL on Everything. In 2019 IEEE 35th Inter-
+     (Carlsbad, CA, USA) (OSDI’18). USENIX Association, USA, 799–815.                                national Conference on Data Engineering (ICDE). 1802–1813. https://doi.org/10.
+                                                                                                     1109/ICDE.2019.00196
+
+
+
+
+                                                                                         2338
+Industrial Track Paper                                                                                       SIGMOD ’22, June 12–17, 2022, Philadelphia, PA, USA
+
+
+
+
+[50] Juliusz Sompolski, Marcin Zukowski, and Peter Boncz. 2011. Vectorization                 [56] Yuan Yu, Michael Isard, Dennis Fetterly, Mihai Budiu, Úlfar Erlingsson,
+     vs. compilation in query execution. In Proceedings of the Seventh International               Pradeep Kumar Gunda, and Jon Currey. 2008. DryadLINQ: A System for General-
+     Workshop on Data Management on New Hardware. 33–40.                                           Purpose Distributed Data-Parallel Computing Using a High-Level Language.. In
+[51] Mike Stonebraker, Daniel J Abadi, Adam Batkin, Xuedong Chen, Mitch Cherniack,                 OSDI, Vol. 8. 1–14.
+     Miguel Ferreira, Edmond Lau, Amerson Lin, Sam Madden, Elizabeth O’Neil, et al.           [57] Matei Zaharia, Mosharaf Chowdhury, Tathagata Das, Ankur Dave, Justin Ma,
+     2018. C-store: a column-oriented DBMS. In Making Databases Work: the Pragmatic                Murphy McCauley, Michael J. Franklin, Scott Shenker, and Ion Stoica. 2012. Re-
+     Wisdom of Michael Stonebraker. 491–518.                                                       silient Distributed Datasets: A Fault-tolerant Abstraction for In-memory Cluster
+[52] Wm. A. Wulf and Sally A McKee. 1995. Hitting the memory wall: implications of                 Computing. In Proceedings of the 9th USENIX conference on Networked Systems
+     the obvious. ACM SIGARCH Computer Architecture News 23, 1 (1995), 20–24.                      Design and Implementation. USENIX Association, 2–2.
+[53] Reynold Xin and Mostafa Mokhtar. 2021. Databricks Sets Official Data Ware-               [58] Matei Zaharia, Reynold S. Xin, Patrick Wendell, Tathagata Das, Michael Armbrust,
+     housing Performance Record. https://databricks.com/blog/2021/11/02/databricks-                Ankur Dave, Xiangrui Meng, Josh Rosen, Shivaram Venkataraman, Michael J.
+     sets-official-data-warehousing-performance-record.html.                                       Franklin, Ali Ghodsi, Joseph Gonzalez, Scott Shenker, and Ion Stoica. 2016. Apache
+[54] Reynold Xin and Josh Rosen. 2015. Project Tungsten: Bringing Apache Spark                     Spark: A Unified Engine for Big Data Processing. Commun. ACM 59, 11 (October
+     Closer to Bare Metal. https://databricks.com/blog/2015/04/28/project-tungsten-                2016), 56–65. https://doi.org/10.1145/2934664
+     bringing-spark-closer-to-bare-metal.html.                                                [59] Jingren Zhou and Kenneth A Ross. 2002. Implementing database operations
+[55] MaryAnn Xue and Allison Wang. 2018. Faster SQL: Adaptive Query Execution in                   using SIMD instructions. In Proceedings of the 2002 ACM SIGMOD international
+     Databricks. https://databricks.com/blog/2020/10/21/faster-sql-adaptive-query-                 conference on Management of data. 145–156.
+     execution-in-databricks.html.
+
+
+
+
+                                                                                       2339
+

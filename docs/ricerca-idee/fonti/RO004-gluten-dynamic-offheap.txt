@@ -1,0 +1,218 @@
+URL: https://gluten.apache.org/docs/v1.5.0/developers/VeloxDynamicSizingOffheap.html
+Scaricata: 2026-12-14 07:12 UTC
+HTTP: 200 text/html 
+---
+VeloxDynamicSizingOffheap | Apache Gluten
+Skip to main content
+Downloads
+Blog
+Gluten References
+Powered by Gluten
+Contributing to Gluten
+Community
+Documentations
+Documentation(Latest)
+Archives
+v1.5.0
+Getting-Started
+ClickHouse
+GlutenUI
+Velox
+VeloxABFS
+VeloxGCS
+VeloxGPU
+Velox Local Caching
+VeloxIceberg
+VeloxLocalCache
+VeloxQAT
+VeloxS3
+VeloxStageResourceAdj
+build guide
+Velox Backend
+velox backend aggregate function support
+velox backend generator function support
+velox backend limitations
+velox backend scalar function support
+velox backend support progress
+velox backend troubleshooting
+velox backend window function support
+Developers
+CppCodingStyle
+HowTo
+MicroBenchmarks
+NewToGluten
+PartialProject
+ProfileMemoryOfGlutenWithVelox
+QueryTrace
+SubstraitModifications
+UsingGperftoolsInCH
+UsingJemallocWithCH
+VeloxDynamicSizingOffheap
+VeloxUDF
+clickhouse backend debug
+improvement proposals
+velox backend CI
+velox backend build in docker
+velox function development guide
+Configuration
+v1.1.1
+v1.1.1/Documentation
+v1.1.1/Velox Backend
+v1.1.1/Getting-Started with Velox Backend
+v1.1.1/Build Parameters for Velox Backend
+v1.1.1/Using S3 with Gluten
+v1.1.1/Using GCS with Gluten
+v1.1.1/ClickHouse Backend
+v1.1.1/Getting Started with ClickHouse Backend
+v1.1.1/Developers
+v1.1.1/New To Gluten
+v1.1.1/How To Use Gluten
+v1.1.1/Micro Benchmarks for Velox Backend
+v1.1.1/CPP Code Style
+v1.1.1/Velox Function Development
+v1.1.1/Docker script for Ubuntu 22.04/20.04
+v1.1.1/Docker script for CentOS 8
+v1.1.1/Docker script for CentOS 7
+v1.1.1/Substrait Modifications
+v1.1.1/How To Release
+v1.4.0
+Getting-Started
+ClickHouse
+GlutenUI
+Velox
+VeloxABFS
+VeloxGCS
+VeloxHBM
+Velox Local Caching
+VeloxIAA
+VeloxIceberg
+VeloxLocalCache
+VeloxQAT
+VeloxS3
+VeloxStageResourceAdj
+build guide
+Velox Backend
+velox backend limitations
+velox backend scalar function support
+velox backend support progress
+velox backend troubleshooting
+Developers
+CppCodingStyle
+HowTo
+MicroBenchmarks
+NewToGluten
+ProfileMemoryOfGlutenWithVelox
+QueryTrace
+SubstraitModifications
+UsingGperftoolsInCH
+UsingJemallocWithCH
+VeloxUDF
+clickhouse backend debug
+improvement proposals
+velox backend CI
+velox backend build in docker
+velox function development guide
+Configuration
+v1.2.1
+Documentations(v1.2.1)
+Getting-Started(v1.2.1)
+Getting Start with Velox Backend(v1.2.1)
+Getting start with ClickHouse Backend(v1.2.1)
+Build Parameters for Velox Backend(v1.2.1)
+Using S3 with Gluten(v1.2.1)
+Using GCS with Gluten(v1.2.1)
+Using ABFS with Gluten(v1.2.1)
+Velox Local Caching(v1.2.1)
+Configuration(v1.2.1)
+Developers(v1.2.1)
+How To Use Gluten(v1.2.1)
+New To Gluten(v1.2.1)
+Micro Benchmarks for Velox Backend(v1.2.1)
+CPP Code Style(v1.2.1)
+Velox Function Development(v1.2.1)
+Docker script for Ubuntu 22.04/20.04(v1.2.1)
+Docker script for CentOS 7(v1.2.1)
+Docker script for CentOS 8(v1.2.1)
+Substrait Modifications(v1.2.1)
+How To Release(v1.2.1)
+How To Scan Security issues(v1.2.1)
+Velox Backend(v1.2.1)
+Supported Operators & Functions(v1.2.1)
+Limitations(v1.2.1)
+Troubleshooting(v1.2.1)
+Velox UDF(v1.2.1)
+v1.3.0
+Getting-Started
+Getting Start with Velox Backend
+Getting start with ClickHouse Backend
+Build Parameters for Velox Backend
+Using S3 with Gluten
+Using GCS with Gluten
+Using ABFS with Gluten
+Velox Local Caching
+Velox Backend
+Supported Operators & Functions
+Limitations
+Troubleshooting
+Velox UDF
+Developers
+How To Use Gluten
+New To Gluten
+Micro Benchmarks for Velox Backend
+Velox Function Development
+Docker script for Ubuntu 22.04/20.04
+Docker script for CentOS 7
+Docker script for CentOS 8
+Substrait Modifications
+How To Scan Security issues
+Configuration
+CPP Code Style
+This site uses
+Just the Docs
+, a documentation theme for Jekyll.
+Search Apache Gluten
+ASF
+Foundation
+Event
+License
+Sponsorship
+Security
+Privacy
+Thanks
+Apache Gluten Github
+Archives
+v1.5.0
+Developers
+VeloxDynamicSizingOffheap
+Dynamic Off-heap Sizing
+Gluten requires setting both on-heap and off-heap memory sizes, which initializes different memory layouts. Improper configuration of these settings can lead to lower performance.
+To fix this issue, dynamic off-heap sizing is an experimental feature designed to simplify this process. When enabled, off-heap settings are ignored, and Velox uses the on-heap size as the memory size.
+Detail implementations
+To understand the details, it’s essential to learn the basics of JVM memory management. There are many resources discussing JVM internals:
+https://exia.dev/blog/2019-12-10/JVM-Memory-Model/
+https://docs.oracle.com/cd/E13150_01/jrockit_jvm/jrockit/geninfo/diagnos/garbage_collect.html
+https://www.scaler.com/topics/memory-management-in-java/
+https://developers.redhat.com/articles/2021/09/09/how-jvm-uses-and-allocates-memory#
+In general, the feature works as follows:
+Spark first attempts to allocate memory based on the on-heap size. Note that the maximum memory size is controlled by
+spark.executor.memory
+.
+When Velox tries to allocate memory, Gluten attempts to allocate from system memory and records this in the memory allocator.
+If there is sufficient memory, allocations proceed normally.
+If memory is insufficient, Spark performs garbage collection (GC) to free on-heap memory, allowing Velox to allocate memory.
+If memory remains insufficient after GC, Spark reports an out-of-memory (OOM) issue.
+We then enforce a total memory quota, calculated as the sum of committed and in-use memory in the Java heap (using
+Runtime.getRuntime().totalMemory()
+) plus tracked off-heap memory in
+TreeMemoryConsumer
+. If an allocation exceeds this total committed memory, the allocation fails and triggers an OOM.
+With this change, the “quota check” is performed when Gluten receives an memory allocation request. In practice, this means the Java codebase can oversubscribe memory within the on-heap quota, even if off-heap usage is sufficient to fail the allocation.
+Limitations
+This feature is in the preliminary stages of development and will be improved in future updates.
+Back to top
+Copyright © 2024 The Apache Software Foundation, Licensed under the Apache License, Version 2.0. Apache Gluten, Gluten, Apache, the Apache feather logo, and the Apache Gluten project logo are either registered trademarks or trademarks of the Apache Software Foundation in the United States and/or other countries. All other marks mentioned may be trademarks or registered trademarks of their respective owners.
+Apache Gluten is a Top Level Project under the Apache Software Foundation.
+Privacy Policy
+This site uses
+Just the Docs
+, a documentation theme for Jekyll.
