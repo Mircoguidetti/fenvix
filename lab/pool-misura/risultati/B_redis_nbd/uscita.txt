@@ -1,0 +1,7 @@
+sudo: preserving the entire environment is not supported, '-E' is ignored
+[07:33:20] zswap enabled=N
+Negotiation: ..size = 4096MB
+Connected /dev/nbd0
+[07:33:22] swap attivo: /dev/nbd0 partition 4G 0B -1 
+[07:48:35] nessun servizio avviato
+uscita 1
