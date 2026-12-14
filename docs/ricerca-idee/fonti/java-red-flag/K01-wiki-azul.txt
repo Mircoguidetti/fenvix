@@ -1,0 +1,466 @@
+Azul Systems - Wikipedia
+Jump to content
+From Wikipedia, the free encyclopedia
+Computer manufacturer of appliances for executing Java-based applications
+This article has multiple issues.
+Please help
+improve it
+or discuss these issues on the
+talk page
+.
+(
+Learn how and when to remove these messages
+)
+This article
+contains
+promotional content
+.
+Please help
+improve it
+by removing
+promotional language
+and inappropriate
+external links
+, and by adding encyclopedic text written from a
+neutral point of view
+.
+See our
+advice if the article is about you
+and read our
+scam warning
+in case someone asks for money to edit this article.
+(
+October 2018
+)
+(
+Learn how and when to remove this message
+)
+This article's
+lead section
+may be too short to adequately
+summarize
+the key points
+.
+Please consider expanding the lead to
+provide an accessible overview
+of all important aspects of the article.
+(
+October 2018
+)
+(
+Learn how and when to remove this message
+)
+This article
+relies excessively on
+references
+to
+primary sources
+.
+Please improve this article by adding
+secondary or tertiary sources
+.
+Find sources:
+"Azul Systems"
+–
+news
+·
+newspapers
+·
+books
+·
+scholar
+·
+JSTOR
+(
+October 2018
+)
+(
+Learn how and when to remove this message
+)
+(
+Learn how and when to remove this message
+)
+CEO, President, and Co-Founder</small><br>Gil Tene, <small>CTO, Co-Founder</small><br>Leonid Leniashin, <small>VP of Engineering</small>"},"industry":{"wt":"Computer Software"},"products":{"wt":""},"website":{"wt":"{{URL|https://www.azul.com/}}"}},"i":0}}]}'>
+Azul Systems
+Type
+Private
+Industry
+Computer Software
+Founded
+2002
+Headquarters
+Sunnyvale, California
+, United States
+Key
+people
+Scott Sellers,
+CEO, President, and Co-Founder
+Gil Tene,
+CTO, Co-Founder
+Leonid Leniashin,
+VP of Engineering
+Website
+www
+.azul
+.com
+Azul Systems, Inc.
+(also known as
+Azul
+) is a company that develops and distributes
+runtimes
+(
+JDK
+,
+JRE
+,
+JVM
+) for executing
+Java
+-based applications. The company was founded in March 2002. Azul Systems has headquarters in
+Sunnyvale, California
+.
+[
+1
+]
+History
+[
+edit
+]
+Azul Systems was founded by Scott Sellers (now President & CEO), Gil Tene (CTO), and Shyam Pillalamarri. Initially founded as a hardware appliance company, Azul's Java Compute Appliances (JCAs) were designed to massively scale up the usable computing resources available to Java applications. The first compute appliances, offered in April 2005, were the Vega 1-based models.
+[
+2
+]
+[
+3
+]
+With the introduction of Azul Platform Prime in 2010,
+[
+4
+]
+the company transitioned to producing software-only products. It retired its hardware appliance Vega product lines in 2013. Stephen DeWitt previously held the position of CEO.
+[
+5
+]
+On April 1, 2020, Azul announced that it had closed a strategic growth equity investment led by London-based
+Vitruvian Partners
+and New York-based Lead Edge Capital.
+[
+6
+]
+In the agreement, Azul shareholders were expected to receive a total of approximately $340 million in consideration. Based on public filings, Azul had raised more than $200M in financing to date.
+In November 2025, Azul announced a definitive agreement for a majority strategic investment from
+Thoma Bravo
+, a leading software investment firm.
+[
+7
+]
+Existing backers
+Vitruvian Partners
+and Lead Edge Capital participated with additional capital and will maintain significant minority positions. The investment is intended to further scale Azul’s operations and broaden its footprint in global enterprise and cloud markets.
+Guggenheim Securities
+acted as exclusive financial advisor to the company.
+[
+8
+]
+Later in 2025, Azul acquired Payara.
+[
+9
+]
+Products
+[
+edit
+]
+Azul Platform Prime (formerly Zing)
+[
+edit
+]
+Azul produced
+Platform Prime
+, a Java virtual machine (JVM) and runtime platform for Java applications.
+Platform Prime is compliant with the associated Java SE version standards. It is based on the same
+HotSpot
+JVM and JDK code base used by the Oracle and OpenJDK JDKs, with enhancements relating to
+garbage collection
+,
+JIT compilation
+, and Warmup behaviors, all aimed at producing improved application execution metrics and performance indicators.
+Key feature areas in Platform Prime include:
+C4
+(Continuously Concurrent Compacting Collector):
+[
+10
+]
+A garbage collector reported to maintain concurrent, disruption-free application execution across wide ranges of heap sizes and allocation rates [from sub-GB to multi-TB, from MBs/sec to tens of GB/sec]
+Falcon
+:
+[
+11
+]
+An
+LLVM
+-based JIT
+compiler
+that delivers dynamically and heavily optimized application code at runtime
+ReadyNow
+:
+[
+12
+]
+A feature aimed at improving application startup and warmup behaviors, reducing the amount of slowness experienced by Java applications as they get started or restarted
+Formerly known as Zing, it first became available on October 19, 2010.
+[
+4
+]
+The company was formerly known for its
+Vega Java Compute Appliances
+, specialized hardware designed to use compute resources available to Java applications. Zing utilized and improved on the software technology initially developed for the Vega hardware.
+[
+13
+]
+Platform Prime is available for
+Linux
+, and requires x86-based hardware powered by Intel or AMD processors.
+Azul Platform Core (formerly Zulu and Zulu Embedded JVM)
+[
+edit
+]
+Azul distributes and supports Zulu and Zulu Enterprise, a certified binary build of
+OpenJDK
+. The initial release in September 2013 supported Java 7 ran on Windows 2008 R2 and 2012 on the Windows Azure Cloud.
+[
+14
+]
+On January 21, 2014, Azul announced Zulu support for multiple
+Linux
+versions, Java 6, as well as Zulu Enterprise, which has subscription support options.
+[
+15
+]
+Support for Java 8 was added in April 2014 and Mac OS X support was added in June 2014. In September 2014, Zulu was extended to support Docker.
+[
+16
+]
+Zulu Embedded, which allows developers to customize the build footprint, was released in March, 2015.
+[
+17
+]
+Azul produces the jHiccup open-source performance measurement tool for Java applications. It is designed to measure the stalls or "hiccups" caused by an application's underlying Java platform.
+[
+18
+]
+Azul Intelligence Cloud
+[
+edit
+]
+In December 2021, Azul launched Intelligence Cloud,
+[
+19
+]
+a family of products that apply cloud resources to analyze and optimize Java fleets and provide actionable intelligence. The first product, Cloud Native Compiler,
+[
+20
+]
+uses a cloud-centric approach that decouples just-in-time (JIT) compilation from the Java virtual machine (JVM); it is compatible with all Java applications and retains the full advantages of JIT compilation.
+References
+[
+edit
+]
+↑
+"Company Locations"
+. Azul Systems.
+↑
+"Azul Systems at Purdue University"
+.
+sss.cs.purdue.edu
+. Retrieved
+June 18,
+2026
+.
+↑
+"Azul Systems® Extends Leadership in Business-Critical Java™ Applications Performance with the New Vega Series"
+.
+Azul | Better Java Performance, Superior Java Support
+. Retrieved
+June 18,
+2026
+.
+1
+2
+"Azul Zing: moving its JVM from silicon to software"
+.
+ZDNET
+. Retrieved
+June 18,
+2026
+.
+↑
+"HP Hires Azul Systems Exec to Head U.S. Personal Systems Group | InformationWeek"
+.
+Information Week
+. Retrieved
+June 18,
+2026
+.
+↑
+"Azul Systems receives growth equity investment"
+.
+spglobal.com
+. Retrieved
+January 7,
+2022
+.
+↑
+"Thoma Bravo completes a majority investment in Azul"
+.
+news.mergerlinks.com
+. December 5, 2025
+. Retrieved
+December 3,
+2026
+.
+↑
+Bravo, Thoma.
+"Azul Announces Strategic Investment from Thoma Bravo"
+.
+www.thomabravo.com
+. Retrieved
+November 20,
+2025
+.
+↑
+Dotson, Kyt (December 10, 2025).
+"Azul acquires Payara to enhance enterprise Java solutions"
+.
+SiliconANGLE
+. Retrieved
+October 11,
+2026
+.
+↑
+Tene, Gil; Iyengar, Balaji; Wolf, Michael (2011).
+"C4: the continuously concurrent compacting collector"
+(PDF)
+.
+ISMM '11: Proceedings of the international symposium on Memory management
+.
+doi
+:
+10.1145/1993478
+.
+ISBN
+9781450302630
+.
+↑
+Falcon: An optimizing Java JIT
+, The 11th meeting of LLVM developers and users Keynote
+↑
+Harris, Richard (March 12, 2014).
+"New ReadyNow From Azul Systems Solves The Java Warmup Problem"
+.
+App Developer Magazine
+. Retrieved
+July 30,
+2026
+.
+↑
+Ryan Slobojan (December 30, 2010).
+"Azul Puts the Zing in Java"
+. Retrieved
+March 15,
+2018
+.
+↑
+"Microsoft, Azul to put open source Java on Azure cloud"
+.
+InfoWorld
+. Retrieved
+July 8,
+2026
+.
+↑
+Azul Systems press releases
+Azul Systems® Launches Zulu™ Enterprise, a Commercialized, Fully-Supported Version of OpenJDK™
+and
+Azul Systems® Extends Zulu™ to Support Java 6 and Major Linux Distributions
+↑
+"Run anywhere again: Java hooks up with Docker"
+.
+InfoWorld
+. Retrieved
+July 8,
+2026
+.
+↑
+Wilson, Richard.
+"Java-based platforms certified for IoT | Electronics Weekly"
+. Retrieved
+July 8,
+2026
+.
+↑
+"Azul Releases Open Source jHiccup Tool to Provide Response Time Analysis of the Java Run"
+.
+InfoQ
+. Retrieved
+July 8,
+2026
+.
+↑
+Hainzinger, Brittany.
+"Intelligence cloud lands from Azul"
+.
+App Developer Magazine
+. Retrieved
+January 13,
+2022
+.
+↑
+Krill, Paul (December 15, 2021).
+"Azul brings Java compilation to the cloud"
+.
+InfoWorld
+. Retrieved
+January 13,
+2022
+.
+External links
+[
+edit
+]
+Azul Systems
+official website
+Priming Java for Speed
+– Azul CTO Gil Tene's presentation from QCon SF 2014 (video)
+Understanding Java Garbage Collection
+- Azul CTO Gil Tene's presentation from SpringOne 2GX 2013 (video)
+C4 white paper
+- White paper from the ACM conference describing the C4 (Continuously Concurrent Compacting Collector) garbage collection algorithm. Authors: Gil Tene, Balaji Iyengar and Michael Wolf, all of Azul Systems
+Enabling Java in Latency-Sensitive Environments
+- Video of Azul CTO Gil Tene's presentation from QCon New York 2013
+Retrieved from "
+https://en.wikipedia.org/w/index.php?title=Azul_Systems&oldid=1390701994
+"
+Categories
+:
+Companies based in Sunnyvale, California
+Software companies of the United States
+Software companies established in 2002
+2002 establishments in California
+Hidden categories:
+Articles with short description
+Short description matches Wikidata
+Articles with a promotional tone from October 2018
+All articles with a promotional tone
+Wikipedia introduction cleanup from October 2018
+All pages needing cleanup
+Articles covered by WikiProject Wikify from October 2018
+All articles covered by WikiProject Wikify
+Articles lacking reliable references from October 2018
+All articles lacking reliable references
+Articles with multiple maintenance issues
+Use mdy dates from March 2014
+Search
+Search
+Azul Systems
+Add languages
+Add topic

@@ -1,0 +1,81 @@
+Using Java 17 with Amazon EMR Serverless - Amazon EMR
+View a markdown version of this page
+Using Java 17 with Amazon EMR Serverless - Amazon EMR
+Documentation
+Amazon EMR Documentation
+Amazon EMR Serverless User Guide
+JAVA_HOME
+spark-defaults
+Using Java 17 with Amazon EMR Serverless
+With Amazon EMR releases 6.11.0 and higher, configure EMR Serverless Spark jobs to use
+Java 17 runtime for the Java Virtual Machine (JVM). Use one of the following methods to
+configure Spark with Java 17.
+JAVA_HOME
+To override the JVM setting for EMR Serverless 6.11.0 and higher, supply the
+JAVA_HOME
+setting to its
+spark.emr-serverless.driverEnv
+and
+spark.executorEnv
+environment classifications.
+x86_64
+Set the required properties to specify Java 17 as the
+JAVA_HOME
+configuration for the Spark driver and
+executors:
+--conf spark.emr-serverless.driverEnv.JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto.x86_64/
+--conf spark.executorEnv.JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto.x86_64/
+arm_64
+Set the required properties to specify Java 17 as the
+JAVA_HOME
+configuration for the Spark driver and
+executors:
+--conf spark.emr-serverless.driverEnv.JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto.aarch64/
+--conf spark.executorEnv.JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto.aarch64/
+spark-defaults
+Alternatively, you can specify Java 17 in the
+spark-defaults
+classification to override the JVM setting for EMR Serverless 6.11.0 and higher.
+x86_64
+Specify Java 17 in the
+spark-defaults
+classification:
+{
+"applicationConfiguration": [
+{
+"classification": "spark-defaults",
+"properties":
+{
+"spark.emr-serverless.driverEnv.JAVA_HOME" : "/usr/lib/jvm/java-17-amazon-corretto.x86_64/",
+"spark.executorEnv.JAVA_HOME": "/usr/lib/jvm/java-17-amazon-corretto.x86_64/"
+}
+}
+]
+}
+arm_64
+Specify Java 17 in the
+spark-defaults
+classification:
+{
+"applicationConfiguration": [
+{
+"classification": "spark-defaults",
+"properties":
+{
+"spark.emr-serverless.driverEnv.JAVA_HOME" : "/usr/lib/jvm/java-17-amazon-corretto.aarch64/",
+"spark.executorEnv.JAVA_HOME": "/usr/lib/jvm/java-17-amazon-corretto.aarch64/"
+}
+}
+]
+}
+Javascript is disabled or is unavailable in your browser.
+To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.
+Document Conventions
+Tutorials
+Using Hudi
+Did this page help you? - Yes
+Thanks for letting us know we're doing a good job!
+If you've got a moment, please tell us what we did right so we can do more of it.
+Did this page help you? - No
+Thanks for letting us know this page needs work. We're sorry we let you down.
+If you've got a moment, please tell us how we can make the documentation better.

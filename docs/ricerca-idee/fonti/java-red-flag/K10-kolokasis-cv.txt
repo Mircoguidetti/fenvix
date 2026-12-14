@@ -1,0 +1,372 @@
+Iacovos G. Kolokasis
+
+ICS-FORTH, 100 N. Plastira Av. Vassilika Vouton, Heraklion, GR-70013, Greece
+ kolokasis@ics.forth.gr
+
+|  www.csd.uoc.gr/~kolokasis
+
+|  jackkolokasis
+
+Research Interests
+• Large Scale Distributed Systems
+• Memory and Storage Systems
+
+• Big Data Computations
+• Java Virtual Machines
+
+• Computer Systems
+• Operating Systems
+
+Research Experience
+ICS–FORTH
+
+Heraklion, Greece
+
+GRADUATE RESEARCH ASSISTANT
+
+Sep. 2017 - Present
+
+• Evaluate different approaches to expand memory address space for JVM-based large-scale data analytics frameworks using fast storage devices
+• Implement an extra storage level on Apache Spark to cache data off-heap on non-volatile memories.
+• Supervision: Angelos Bilas and Polyvios Pratikakis
+
+ICS–FORTH
+
+Heraklion, Greece
+
+UNDERGRADUATE RESEARCH ASSISTANT
+
+Jan. 2017 - Aug. 2017
+
+• Schedule techniques for data placement for large scale graph analytics (Apache Spark GraphX).
+• Supervisor: Polyvios Pratikakis
+
+Industrial Experience
+SAP HANA VORA
+
+Walldorf, Germany
+
+INTERN RESEARCH STUDENT
+
+Jun. 2019 - Sep. 2019
+
+• Improve/Enhance the Data Structure of the Syntax Tree of the SQL Parser
+
+Education
+University of Crete
+
+Heraklion, Greece
+
+PH.D IN COMPUTER SCIENCE
+
+Jan 2021 - Present
+
+• Area of Study:
+– Parallel and Distributed Systems
+– Arhitecture of Microelectronic Systems
+• Supervision: Angelos Bilas
+
+University of Crete
+
+Heraklion, Greece
+
+M.SC. IN COMPUTER SCIENCE
+
+Sep. 2017 - Oct 2020
+
+• Area of Study:
+– Parallel and Distributed Systems
+– Arhitecture of Microelectronic Systems
+• GPA: 9.43/10
+• Thesis Topic: TeraCache: Efficient Caching over Fast Storage Devices
+• Supervision: Polyvios Pratikakis and Angelos Bilas
+
+University of Crete
+
+Heraklion, Greece
+
+B.SC. IN COMPUTER SCIENCE
+
+Sep. 2011 - Jul. 2017
+
+• GPA: 7.62/10 (9th out of 65 in B.Sc. Graduates 2017)
+• Thesis Topic: Locality optimizations for distributed graph analytics computations
+• Supervisor: Polyvios Pratikakis
+
+Publications
+FULL PAPERS / ARTICLES . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Iacovos G. Kolokasis, Anastasios Papagiannis, Foivos Zakkak, Polyvios Pratikakis, and Angelos Bilas.Say Goodbye to Off-heap Caches! On-heap
+Caches Using Memory-Mapped I/O. In Presented as part of the 12th USENIX Workshop on Hot Topics in Storage and File Systems (HotStorage
+’20), Boston, MA, 2020. USENIX. (Best Presentation Award)
+Iacovos G. Kolokasis and Polyvios Pratikakis. Cut to Fit: Tailoring the Partitioning to the Computation. 2nd Joint International Workshop on
+Graph Data Management Experiences & Systems (GRADES) and Network Data Analytics (NDA), June 30-July 2019, Amsterdam, Netherlands
+AUGUST 5, 2021
+
+IACOVOS G. KOLOKASIS · CURRICULUM VITAE
+
+1
+
+POSTERS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Iacovos G. Kolokasis, Anastasios Papagiannis, Foivos Zakkak, Shoaib Akram, Christos Kozanitis, Polyvios Pratikakis, and Angelos
+Bilas.TeraCache: Efficient Caching over Fast Storage Devices. MSR Cambridge PhD Virtual Workshop on Next-Generation Cloud Infrastructure’21.
+Iacovos G. Kolokasis, Anastasios Papagiannis, Foivos Zakkak, Polyvios Pratikakis, and Angelos Bilas.Garbage Collection or Serialization?
+Between a Rock and a Hard Place! 16th International Summer School on Advanced Computer Architecture and Compilation for
+High-Performance and Embedded Systems (ACACES).
+
+TECHNICAL REPORTS . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
+Iacovos G. Kolokasis and Polyvios Pratikakis. Cut to Fit: Tailoring the Partitioning to the Computation. Technical Report 469, ICS – FORTH, Apr
+2018
+
+Teaching Experience
+Systems Programming Lab (CS-255)
+
+University of Crete
+
+TEACHING ASSISTANT | INSTRUCTOR: ANGELOS BILAS
+
+Spring 2021
+
+• Answering students quentions about the assignments
+• Marking assignments submissions and examination scripts
+• Part of my responsibilities was to teach tutorials for students, design assignments with the professor and another TA, and mark assignments
+and exams
+
+Introduction to Computer Science (CS-100)
+
+University of Crete
+
+TEACHING ASSISTANT | INSTRUCTOR: POLYVIOS PRATIKAKIS
+
+Fall 2018, 2019, 2020
+
+• Part of my responsibilities was to teach tutorials for students, design assignments with the professor and another TA, and mark assignments
+and exams
+
+Parallel Computing (CS-342)
+
+University of Crete
+
+TEACHING ASSISTANT | INSTRUCTOR: POLYVIOS PRATIKAKIS
+
+Spr. 2018, 2019
+
+• Part of my responsibilities was to teach tutorials for students on a weekly basis, mark assignments and exams
+
+Data Structures (CS-240)
+
+University of Crete
+
+TEACHING ASSISTANT | INSTRUCTOR: PANAGIOTA FATOUROU
+
+Spr. 2018, 2020
+
+• Part of my responsibilities was to co-design the project with the professor and another TA, project presentation, answer students questions,
+and mark assignments and exams
+
+Digital Design (CS-120)
+
+University of Crete
+
+TEACHING ASSISTANT | INSTRUCTOR: MANOLIS G.H. KATEVENIS
+
+Fall 2017
+
+• Rensponsible for two hour laboratories where undergraduate strudents learn the basics of digital design and implement a simple processor,
+mark assignments and exams
+
+Talks
+Jul. 2021 TeraCache: Efficient Caching over Fast Storage Devices, HPC I/O in the Data Center Workshop
+Mar. 2021
+
+TeraCache: Efficient Caching over Fast Storage Devices, MSR Cambridge PhD Virtual Workshop on
+Next-Generation Cloud Infrastructure
+
+Virtual
+Virtual
+
+Nov. 2020 TeraCache: Efficient Caching over Fast Storage Devices, Data and AI Summit Europe’20
+
+Virtual
+
+Jul. 2020 Say Goodbye to Off-heap Caches! On-heap Caches Using Memory-Mapped I/O, HotStorage’20
+
+Virtual
+
+Oct. 2019 In-Memory Computing at Scale? Look Beyond Physical DRAM, University of Crete
+
+Heraklion, Greece
+
+Sep. 2019 Improve/Enhance the Data Structure of the Syntax Tree of the SQL Parser, SAP HANA
+
+Walldorf, Germany
+
+Sep. 2019 Scaling In-Memory Computing for JVM-based Big Data Analytics, SAP HANA
+
+Walldorf, Germany
+
+Sep. 2019 Cut to Fit: Tailoring the Partitioning to the Computation, SAP HANA
+
+Walldorf, Germany
+
+Jun. 2019 Cut to Fit: Tailoring the Partitioning to the Computation, GRADES-NDA 2019
+Jul. 2018 Cut to Fit: Tailoring the Partitioning to the Computation, 14th ACACES Summer School - HiPEAC
+
+Amsterdam,
+Netherlands
+Fiuggi, Italy
+
+Honors & Awards
+
+AUGUST 5, 2021
+
+IACOVOS G. KOLOKASIS · CURRICULUM VITAE
+
+2
+
+Jul. 2021
+Feb. 2021
+
+Scholarship, Received a full scholarship from Usenix Association to attend the 14th Usenix Symposium on
+Operating Systems Design and Implementation (OSDI’21)
+Scholarship, Received a full scholarship from Usenix Association to attend the 19th Usenix Conference on
+File and Storage Technologies (FAST ’21)
+
+Dec. 2020 Scholarship, Received a full scholarship from Independent Power Transmission Operator (ADMIE)
+Jul. 2020
+
+Scholarship, Received a full scholarship from Usenix Association to attend the 14th Usenix Symposium on
+Operating Systems Design and Implementation (OSDI’20)
+
+Virtual Conference
+Virtual Conference
+Heraklion
+Virtual Conference
+
+Sep. 2020 Scholarship, Received Scolarship from Independent Power Transmittion Operator (IPTO)
+
+Heraklion, Greece
+
+Jul. 2020 Award, Received Best Presentation Award in HotStorage 2020
+
+Virtual Conference
+
+Jul. 2020
+Oct. 2019
+
+Scholarship, Received a full scholarship from Usenix Association to attend the Usenix Annual Technical
+Conference 2020 (ATC’20)
+Scholarship, Received a full scholarship from Huawei to attend the 27𝑡ℎ ACM Symposium on Operating
+Systems Principles
+
+Sep. 2018 Scholarship, Received a full scholarship from SAP SE to attend the 6𝑡ℎ Heidelberg Laureate Forum
+Jul. 2018 Scholarship, Received a full scholarship from HiPEAC to attend the 14𝑡ℎ ACACES Summer School
+Mar. 2017
+Jul. 2017
+
+Scholarship, Received five full graduate research scholarships from ICS–FORTH while I was working on my
+master thesis
+Scholarship, Received a full undergraduate research scholarship from ICS–FORTH (3 months) while I was
+working on my thesis
+
+Sep. 2012 Scholarship, My second year at the university was supported fully by fellowships ”Stelios Orphanoudakis”
+Jun. 2009 Finalist, Programming contest organized by CYTA
+
+Virtual Conference
+Ontario, Canada
+Heidelberg,
+Germany
+Fiuggi, Italy
+Heraklion, Crete
+Heraklion, Crete
+Heraklion, Greece
+Nicosia, Cyprus
+
+Service
+Jul. 2021 Member, OSDI’21 Artifact Evaluation Committee
+
+Virtual
+
+Apr. 2021 Member, ASPLOS’21 Artifact Evaluation Committee
+
+Virtual
+
+Apr. 2021 Member, EuroSys’21 Artifact Evaluation Committee
+
+Edinburgh
+
+Feb. 2021 Member of Organization Committee, 1st Career Day CSD, UoC
+2019 Present
+
+Heraklion, Greece
+
+Student Member, Association of Computing Machinery (ACM)
+
+Apr. 2021 Volunteer (Host social media), EuroSys 2021
+
+Edinburgh, UK
+
+Jun. 2020 Volunteer (Host zoom sessions), 2nd Summit on Gender Equality in Computing (GEC 2020)
+
+Virtual Conference
+
+Apr. 2020 Volunteer (Lead EuroSys’20 Slack workspace and be a co-host in zoom sessions), EuroSys 2020
+
+Virtual Conference
+
+Mar. 2020 Member, ASPLOS’20 Artifact Evaluation Committee
+
+Switzerland
+
+Oct. 2019 Co-head of Organization Committee, 1st Graduate Students Conference CSD, UoC
+
+Heraklion, Greece
+
+Sep. 2019 Deputy Graduate Students Representative, Computer Science Dept., University of Crete (2019-2020)
+
+Heraklion, Greece
+
+Jan. 2018 Graduate Students’ Association Representative, Computer Science Dept., University of Crete (2018-2020)
+
+Heraklion, Greece
+
+May 2012 Public Relation Officer, Board Council of the Cypriot Students’ Union (2012-2015)
+
+Heraklion, Greece
+
+Skills
+Languages
+
+Greek (native), English (fluent; TOEFL), French
+
+References
+Angelos Bilas
+
+Heraklion, Greece
+
+PROFESSOR AT UNIVERSITY OF CRETE & ASSOCIATE RESEARCHER AT ICS–FORTH
+
+bilas@ics.forth.gr
+
+Polyvios Pratikakis
+
+Heraklion, Greece
+
+PROFESSOR AT UNIVERSITY OF CRETE & ASSOCIATE RESEARCHER AT ICS–FORTH
+
+polyvios@ics.forth.gr
+
+Christos Kozanitis
+
+Heraklion, Greece
+
+RESEARCH SCIENTIST AT ICS–FORTH
+
+kozanitis@ics.forth.gr
+
+AUGUST 5, 2021
+
+IACOVOS G. KOLOKASIS · CURRICULUM VITAE
+
+3
+
+
