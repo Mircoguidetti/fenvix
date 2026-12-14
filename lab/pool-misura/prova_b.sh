@@ -8,7 +8,7 @@
 # Uscite: risultati/B_<carico>_<backend>/livelli.csv + uscite grezze di memtier.
 D=$(cd "$(dirname "$0")" && pwd); . $D/comune.sh
 CAR=$1; BK=$2; O=$D/risultati/${GIRO:-giro2}/B_${CAR}_${BK}; mkdir -p $O/grezzi; exec > >(tee -a $O/log.txt) 2>&1
-N=${N:-1600000}; SMP=${SMP:-2}; RISC=${RISC:-20}; DUR=${DUR:-60}; VMMB=${VMMB:-3072}; LIMITE=${LIMITE:-3000}
+N=${N:-1600000}; ASSEST=${ASSEST:-8}; LIVELLI=${LIVELLI:-"100 100 100 95 90 85 80 75 70 65 60 55 50 45 40 35 30"}; SMP=${SMP:-2}; RISC=${RISC:-20}; DUR=${DUR:-60}; VMMB=${VMMB:-3072}; LIMITE=${LIMITE:-3000}
 PINVM=""; PINMT=""; [ "${PIN:-0}" = 1 ] && { PINVM="taskset -c 0"; PINMT="taskset -c 1"; }   # giro 3: VM sulla CPU 0, memtier sulla CPU 1
 W=/mnt/poolw; mkdir -p $W; CG=/sys/fs/cgroup/poolvm; mkdir -p $CG
 info_sistema > $O/sistema.txt 2>&1
@@ -89,7 +89,7 @@ mf() { awk '$1=="pgmajfault"{print $2}' $CG/memory.stat; }
 CSV=$O/livelli.csv
 echo "carico,backend,modo,passo,livello_pct,parametro,high_bytes,durata_reclaim_s,mem_current,swap_current,zswap_current,zswapped,anon,file,majflt,ops,p50_ms,p99_ms,avg_ms" > $CSV
 misura() {  # $1 passo $2 livello $3 min_age $4 high $5 durata_reclaim
-  timeout 60 $CARICO --test-time=8 > /dev/null 2>&1
+  timeout $((ASSEST+90)) $CARICO --test-time=$ASSEST > /dev/null 2>&1   # assestamento dopo il cambio di livello
   local f0=$(mf); local g=$O/grezzi/passo$1.txt
   timeout $((DUR+90)) $CARICO --test-time=$DUR > $g 2>&1
   local f1=$(mf); local r=$(python3 $D/parse_memtier.py $g | tr ' ' ',')
@@ -97,7 +97,7 @@ misura() {  # $1 passo $2 livello $3 min_age $4 high $5 durata_reclaim
 }
 if [ $BK != damon ]; then
   i=0
-  for L in 100 100 100 95 90 85 80 75 70 65 60 55 50 45 40 35 30; do
+  for L in ${LIVELLI//,/ }; do
     i=$((i+1)); [ $SECONDS -gt $LIMITE ] && { log "tempo finito, mi fermo a $L%"; break; }
     if [ $L = 100 ]; then HB=max; PR=base; else HB=$((M100*L/100)); PR=NA; fi
     t0=$(date +%s.%N); timeout 600 sh -c "echo $HB > $CG/memory.high"; t1=$(date +%s.%N)

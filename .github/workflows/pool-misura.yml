@@ -1,7 +1,7 @@
 # Misure del "pool di memoria": latenza dei page fault (A) e rallentamento di Redis/memcached in VM
 # quando l'host sposta in swap parte della memoria della VM (B). Script in lab/pool-misura/.
-# Giro 3: 6 job in parallelo. Gira solo quando cambia questo file, solo su questo ramo; ogni job scrive in lab/pool-misura/risultati/<nome>/.
-# giro: 3 (ripetizione per ridurre il rumore: VM con 1 vCPU sulla CPU 0, memtier sulla CPU 1, riscaldamento 120 s, controllo deriva finale)
+# Giro 4: 6 job in parallelo. Gira solo quando cambia questo file, solo su questo ramo; ogni job scrive in lab/pool-misura/risultati/<nome>/.
+# giro: 4 (come il 3, ma 60 s di assestamento col carico acceso dopo ogni cambio di livello: misura lo stato stabile, non il transitorio)
 name: pool-misura
 on:
   push:
@@ -17,12 +17,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {nome: giro3/B_redis_disco, cmd: "prova_b.sh redis disco", env: "GIRO=giro3 PIN=1 SMP=1 RISC=120 FINALE=1"}
-          - {nome: giro3/B_redis_nvmetcp, cmd: "prova_b.sh redis nvmetcp", env: "GIRO=giro3 PIN=1 SMP=1 RISC=120 FINALE=1"}
-          - {nome: giro3/B_redis_zswap, cmd: "prova_b.sh redis zswap", env: "GIRO=giro3 PIN=1 SMP=1 RISC=120 FINALE=1"}
-          - {nome: giro3/B_memcached_disco, cmd: "prova_b.sh memcached disco", env: "GIRO=giro3 PIN=1 SMP=1 RISC=120 FINALE=1"}
-          - {nome: giro3/B_memcached_nvmetcp, cmd: "prova_b.sh memcached nvmetcp", env: "GIRO=giro3 PIN=1 SMP=1 RISC=120 FINALE=1"}
-          - {nome: giro3/B_memcached_zswap, cmd: "prova_b.sh memcached zswap", env: "GIRO=giro3 PIN=1 SMP=1 RISC=120 FINALE=1"}
+          - {nome: giro4/B_redis_disco, cmd: "prova_b.sh redis disco", env: "GIRO=giro4 PIN=1 SMP=1 RISC=120 FINALE=1 ASSEST=60 LIVELLI=100,100,100,90,80,70,60,50,40,30"}
+          - {nome: giro4/B_redis_nvmetcp, cmd: "prova_b.sh redis nvmetcp", env: "GIRO=giro4 PIN=1 SMP=1 RISC=120 FINALE=1 ASSEST=60 LIVELLI=100,100,100,90,80,70,60,50,40,30"}
+          - {nome: giro4/B_redis_zswap, cmd: "prova_b.sh redis zswap", env: "GIRO=giro4 PIN=1 SMP=1 RISC=120 FINALE=1 ASSEST=60 LIVELLI=100,100,100,90,80,70,60,50,40,30"}
+          - {nome: giro4/B_memcached_disco, cmd: "prova_b.sh memcached disco", env: "GIRO=giro4 PIN=1 SMP=1 RISC=120 FINALE=1 ASSEST=60 LIVELLI=100,100,100,90,80,70,60,50,40,30"}
+          - {nome: giro4/B_memcached_nvmetcp, cmd: "prova_b.sh memcached nvmetcp", env: "GIRO=giro4 PIN=1 SMP=1 RISC=120 FINALE=1 ASSEST=60 LIVELLI=100,100,100,90,80,70,60,50,40,30"}
+          - {nome: giro4/B_memcached_zswap, cmd: "prova_b.sh memcached zswap", env: "GIRO=giro4 PIN=1 SMP=1 RISC=120 FINALE=1 ASSEST=60 LIVELLI=100,100,100,90,80,70,60,50,40,30"}
     steps:
       - uses: actions/checkout@v4
       - name: Installa
