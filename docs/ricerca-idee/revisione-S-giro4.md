@@ -124,7 +124,7 @@ provato; **medio** = errore o omissione che cambia il peso di un argomento; **ba
 - **Problema:** "con un NVMe da 80 µs (A) scende del 60%" vale solo se il rallentamento accettato è quello di un disco
   da 25 µs con il 30% fuori. Se il 25-35% di memoria fredda del memo è stato misurato su dischi comuni (o su memoria
   compressa o swap: "persistent memory, in-memory compression, or a real swap device" [S1021 r.55-57]), l'ancora giusta può essere un'altra, e allora a D = 80 (A) **non scende
-  affatto**. Lo stesso calcolo mostra che il modello porta K' fino al 47% a D = 6 e oltre l'80% con ancore alte: più
+  affatto**. Lo stesso calcolo mostra che il modello porta K' fino al 47% a D = 6 e al 77-80% con ancore 80-90 µs: più
   della memoria "idle" (32% [S1021 r.61]) — il modello sposta pagine usate. Il massimo di 184.000 €/anno è per un SSD
   tipo Optane, fuori produzione (S3 r.160).
 - **Cosa resta vero:** la direzione (a rallentamento fisso, disco più lento → meno GB per il candidato 1) e quindi
