@@ -3,7 +3,7 @@
 ## Cosa ha verificato / cosa NON ha verificato
 
 **Verificato:**
-- 60 file di fonti (U001-U060; alcuni sono pagine bloccate, segnate nel testo), scaricati interi con
+- 61 file di fonti (U001-U061; alcuni sono pagine bloccate, segnate nel testo), scaricati interi con
   `docs/ricerca-idee/strumenti/prendi.py` e salvati in `docs/ricerca-idee/fonti/`. Ogni numero qui sotto ha l'ID della fonte e la riga del file; i numeri sono stati cercati parola per
   parola nel file prima di scriverli.
 - Changelog di Claude Code (U050) e di Codex (U047) cercati per "specul", "prefetch", "prewarm".
@@ -49,7 +49,10 @@ Chi ci lavora tra le grandi aziende (autori dei paper, non prodotti): Microsoft 
 DualSpec [U048 r.63-65]), Microsoft Azure Research (Sherlock [U013 r.8-11]), AWS (un autore [U009 r.8]),
 Salesforce Research [U011 r.10], LinkedIn [U006]. OpenAI nel changelog di Codex fa avvio anticipato dei thread
 ("history-aware prewarming for idle threads" [U047 r.13506]; "managed thread prewarming" [U047 r.7174]) e una
-"speculative remote V2 compaction" [U047 r.11204], cioè la sintesi del contesto, non i tool. Il rischio è che i
+"speculative remote V2 compaction" [U047 r.11204], cioè la sintesi del contesto, non i tool. Anche Claude Code ha processi "pre-warm" (`prewarm()` [U050 r.8612],
+un worker pre-scaldato [U050 r.19848]), non tool eseguiti in anticipo. Microsoft ha pubblicato il 10/12/2026
+ToolVisor, esecuzione speculativa dei tool già in produzione in Copilot Tuning, ma per addestrare e
+valutare agenti, non per farli andare più veloci [U061 r.53, r.95]. Il rischio è che i
 grandi lo mettano dentro i loro agenti senza venderlo a parte.
 
 ## 2. Chi lo fa già
@@ -68,6 +71,7 @@ grandi lo mettano dentro i loro agenti senza venderlo a parte.
 | Nichols e altri (LLNL, dic 2025) [U003] | tool speculativi dentro vLLM, propone una API "tool cache" ai fornitori di modelli | +196 token/s con 32 agenti (r.42) |
 | Altri [U004, U009-U012, U017, U019, U023, U024, U041, U048] | varianti: costo in dollari, memoria del predittore, fasci di rami, agenti vocali, setup degli ambienti | esempi: 1,3-1,7x e 1,6-2,2x [U004 r.44, r.48]; fino a −40% [U017 r.36]; fino a 1,65x [U024 r.47]; gli altri non riportati qui |
 | Reading the Plan (NeurIPS 2026) [U038] | legge le prossime chiamate dallo stato interno del modello (serve accesso al modello, quindi non con modelli chiusi) | predice 1, 3, 5 passi avanti in 0,09 ms (r.91) |
+| **ToolVisor** (Microsoft, 10/12/2026) [U061] | esecuzione speculativa anche dei tool che scrivono (email, Teams, MCP), tenendo le scritture in un registro privato; "deployed in Microsoft's Copilot Tuning" (r.53), in produzione da febbraio (r.95). Scopo diverso: addestramento, valutazione e ricerca di strade, non indovinare la prossima chiamata per fare prima | — |
 | Ghost Tool Calls [U018] | rischio privacy: le chiamate speculative rivelano l'intenzione a servizi esterni | — |
 
 ### Codice aperto e aziende
@@ -93,12 +97,14 @@ Sì, ci sono prove, ma i numeri cambiano molto a seconda di cosa si conta:
 
 - **Nome del tool soltanto:** 74,6-99,6% con SPORK [U015 r.39-41]; 42,2% con un semplice modello statistico sulle
   tracce di coding [U026 r.270].
-- **Chiamata esatta (nome e argomenti), un passo avanti:** fino al 27,8% top-1 in PASTE (43,9% tra le prime tre)
-  [U002 r.836]; 46% in TomasuLLM (accettato 42%) [U008 r.834]; dopo l'addestramento 61,2% e 66,3% su due modelli
+- **Prossima chiamata, un passo avanti:** PASTE fino al 27,8% top-1 e 43,9% tra le prime tre, contando il tool
+  (la definizione non nomina gli argomenti) [U002 r.816-818, r.836]; e il 93,8% di "hit rate", cioè la probabilità
+  che almeno una delle chiamate eseguite in anticipo sia quella giusta [U002 r.824-826, r.838]; 46% in TomasuLLM (accettato 42%) [U008 r.834]; dopo l'addestramento 61,2% e 66,3% su due modelli
   (prima 44,1% e 48,9%), ricerca e conversazione, non coding [U006 r.48-49]; 40% in media per gli agenti di ricerca
-  [U024 r.64]; 20,9% su Terminal-Bench [U007 r.125]. Speculative Actions arriva al 55% ma contando "almeno una di 3
+  [U024 r.64]. Speculative Actions arriva al 55% ma contando "almeno una di 3
   ipotesi giusta", e in un gioco [U001 r.390-396].
-- **Più passi avanti:** crolla, da 20,9% a 2,4% a tre passi e 1,2% a cinque [U007 r.125-126].
+- **Più passi avanti:** AOSpec misura che i metodi precedenti, che chiedono di indovinare tutta la catena, crollano
+  dal 20,9% a un passo al 2,4% a tre e all'1,2% a cinque, su Terminal-Bench [U007 r.124-126].
 - **Su 8.754 tracce pubbliche di coding agent** (quasi tutte tracce di addestramento; solo 82 di utenti veri
   [U026 r.245-246, r.264]), con un modello statistico semplice e solo chiamate di sola lettura: 5,0% top-1,
   risparmio 0,1-0,2% del tempo, tetto 0,8-1,8% anche con un predittore perfetto [U026 r.27-29, r.278-279]. Il motivo:
@@ -141,4 +147,4 @@ U028 dev.to · U029 spex · U030 blog di Chanl · U031 sPTC · U032 TechCrunch I
 U034 agents-best-practices · U035 SpecPTC · U036 genpark · U037 SpeculativeExecutor · U038 Reading the Plan ·
 U039 Auton (marginale) · U040 riassunto LLNL · U041 SpecBuild · U042 Morph · U043 Cursor (ByteByteGo) · U044 Lacuna ·
 U045-U046, U049 Google Patents (bloccato) · U055-U056 FreePatentsOnline (nessuna risposta) · U057-U059 Justia (bloccato; U058 era la domanda di brevetto 20240403603 sui modelli che prevedono le chiamate di dati, non letta) · U049 era US20230367602A1 (esecuzione speculativa di programmi dataflow, non letta) · U047 changelog Codex · U048 DualSpec (Microsoft Research, arXiv 2603.07416) · U050 changelog Claude Code ·
-U051-U052 confronti sandbox · U053 Factory (bloccato) · U054 DeltaBox · U060 pagina ICLR 2026 di Speculative Actions.
+U051-U052 confronti sandbox · U053 Factory (bloccato) · U054 DeltaBox · U060 pagina ICLR 2026 di Speculative Actions · U061 ToolVisor (Microsoft).
