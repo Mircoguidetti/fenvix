@@ -1,0 +1,20 @@
+sudo: preserving the entire environment is not supported, '-E' is ignored
+[07:33:33] zswap enabled=N
+[07:33:33] swap attivo: /swapdisco file 4G 0B -1 
+[07:33:33] zswap enabled=N
+[07:34:29] VM pronta dopo 50 s, servizio su 192.168.77.2:11211 (vhost=on)
+[07:34:29] carico dei dati: 1600000 chiavi da 1000 byte (100 connessioni, ordine intercalato)
+[07:35:14] popola: 35805.09 2.46300 7.64700 2.79231
+[07:35:34] memoria del cgroup a regime (100%): 3394531328 byte
+[07:35:34] DAMON_RECLAIM non c'e' nel kernel: ripiego su memory.reclaim proattivo periodico (ogni 1 s)
+memcached,reclaimproattivo,vm,1,100,NA,max,0,3403153408,0,0,0,2889232384,492302336,0,23161.49,0.58300,2.01500,0.68884
+memcached,reclaimproattivo,vm,2,100,NA,max,0,3402752000,0,0,0,2889134080,492302336,0,22704.73,0.58300,2.20700,0.70276
+memcached,reclaimproattivo,vm,3,90,NA,max,0,3043639296,0,0,0,2889138176,142962688,0,21941.77,0.59900,2.36700,0.72724
+memcached,reclaimproattivo,vm,4,80,NA,max,0,2697003008,389926912,0,0,2503286784,57344,1815,21940.89,0.59900,2.51100,0.72723
+memcached,reclaimproattivo,vm,5,70,NA,max,0,2372153344,651931648,0,0,2247798784,376832,414,22168.55,0.59100,2.31900,0.71975
+memcached,reclaimproattivo,vm,6,60,NA,max,0,2036527104,922755072,0,0,2004729856,4096,6801,20537.61,0.63100,2.70300,0.77679
+memcached,reclaimproattivo,vm,7,50,NA,max,0,1697210368,2147110912,0,0,1639374848,4096,14625,17769.93,0.68700,3.48700,0.89805
+memcached,reclaimproattivo,vm,8,40,NA,max,0,1290698752,2342977536,0,0,1180385280,4096,8012,20490.91,0.62300,2.79900,0.77878
+memcached,reclaimproattivo,vm,9,30,NA,max,0,1020309504,2314256384,0,0,942952448,4096,1038,20920.77,0.60700,2.67100,0.76276
+[07:43:44] fine; swap usato: /swapdisco file 4G 2.2G -1 
+uscita 0
