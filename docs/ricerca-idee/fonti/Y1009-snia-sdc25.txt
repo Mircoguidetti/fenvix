@@ -1,0 +1,50 @@
+URL: https://www.snia.org/sniadeveloper/session/18475
+Scaricata: 2026-12-14 07:25 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+What can Storage do for AI? | SNIA | Experts on Data
+| SNIA | Experts on Data
+Skip to main content
+SNIA Developer
+Attend
+Why attend
+Pricing/register
+Hotel and venue
+Agenda
+Conference schedule
+Full Conference Agenda
+Speakers
+Call for presentations/Present a Birds of a Feather session
+Sponsorship Opportunities
+Plugfests/Birds of a Feather
+SMB3 Plugfest
+Cloud Object Storage Plugfest
+STA Storage Plugfest
+Present a Birds of a Feather Session
+Archives
+Contact
+SNIA Home
+Speakers Directory
+What can Storage do for AI?
+Cypress
+Tue Sep 17 | 2:00pm
+Abstract
+With the increased business value that AI enabled applications can unlock, there is a need to support Gen AI models at varying degrees of scale - from foundational model training in data centers to inference deployment on edge and mobile devices. Flash Storage and PCIe/NVMe storage in particular, can play an important role in enabling this with their density and cost benefits. Enabling NVMe offload for Gen AI requires a combination of careful ML model design and its effective deployment on a memory-flash storage tier. Using inference as an example, with the Microsoft Deep Speed library, we highlight the benefits of NVMe offload and call out specific optimizations and improvements that NVMe storage can target to demonstrate improved LLM inference metrics
+Learning Objectives
+Recognize the need to democratize training and inference at scale
+Understand  what does enabling NVMe offload of LLMs require
+Be aware of opportunities for NVMe flash to enable improved LLM inference performance
+Suresh Rajgopal
+SSD Systems Architect - DMTS,
+Micron Technology
+Sujit Somandepalli
+Principal Storage Solutions Engineer
+Micron Technology
+Katya Giannios
+Principal Engineer, Machine Learning
+Micron Technology
+Rate this Session
+Description
+SNIA Developer Conference(SDC) - September 27-29, 2027
+Follow us on LinkedIn
+SDC 2027 is brought to you by SNIA. SNIA is an industry association committed to its mission of worldwide leadership developing and promoting architectures, standards, education and vendor-neutral collaboration.

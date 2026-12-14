@@ -103,3 +103,4 @@ Non riprendere T, U, V, W, X senza un sì di Mirko. Il lavoro parziale degli age
 
 Trovato concorrente diretto: AMD MEXT (RV001, RV002), tiering DRAM+flash solo software, anche con VM, 3,99 $/GB/anno prima dell'acquisto AMD (giugno 2026).
 Lanciati [deciso da Claude, da rivedere]: Y1 (MEXT e concorrenti del pool, cosa resta di diverso), Y2 (RAM ferma da tracce pubbliche di VM, latenza NVMe pubblica, valore del candidato 1 in un solo intervallo). Poi un revisore. Niente misure sul Mac senza Mirko.
+- [deciso da Claude, da rivedere] Misura vera gratuita su GitHub Actions (agente Z, lab/pool-misura/): latenza page fault disco vs RAM remota via nbd/TCP, curva rallentamento/memoria spostata con Redis e memcached, confronto con DAMON_RECLAIM (regola severa: basta una configurazione di Linux?). Ricerca Y3: clienti VPS concreti e prezzo contro MEXT.
