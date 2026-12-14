@@ -20,10 +20,11 @@ quindi il risparmio che dipende da noi e' B (o C). Passkey dentro Twilio Verify:
 risparmio per login scende a ~0,0083 $ (NON verificato).
 
 Punti di sostituzione "in piu' grazie a noi" (stessa finestra dove possibile):
- 1) 20 punti = 30% VicRoads a 7 settimane [U3019 r.53] - 10% fai-da-te [U3018 r.82-87]: finestre
+ 1) 20 punti = 30% VicRoads a 7 settimane [U3019 r.54] - 10% fai-da-te [U3018 r.87]: finestre
     DIVERSE (7 settimane contro 3 anni), tenuto solo come caso storico di U3.
  2) stessa finestra (3 anni), stessa fonte del venditore: risparmio SMS fai-da-te 5-10% contro 60-90%
-    con Corbado [U3018 r.85-87]: punti in piu' da 60-10 = 50 a 90-5 = 85. NUMERI DEL VENDITORE.
+    con Corbado [U3018 r.84-87; la riga del risparmio non scrive la finestra, le righe vicine su
+    adozione e login sono "3 yrs", r.77 e r.81]: punti in piu' da 60-10 = 50 a 90-5 = 85. NUMERI DEL VENDITORE.
 Quota nostra 20% (ipotesi).
 """
 A = 0.05 + 0.0083
