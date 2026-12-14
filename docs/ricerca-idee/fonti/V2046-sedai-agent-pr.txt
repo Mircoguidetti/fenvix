@@ -1,0 +1,429 @@
+URL: https://cioinfluence.com/machine-learning/sedai-launches-the-first-autonomous-platform-for-ai-agent-optimization/
+Scaricata: 2026-12-14 12:11 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Sedai Launches the First Autonomous Platform for AI Agent Optimization
+Search for:
+Search
+CIO Influence Radar
+A
+AIOps
+Analytics
+Apple
+Application Security
+Apps
+Assistive Technologies
+Augmented Reality
+Automatic Programming
+Automation
+Autonomous Vehicles
+B
+Big Data
+Blockchain
+Bots/Intelligent Assistants
+Business
+Business Intelligence
+C
+Cars
+Challenges
+CIO Influence Interviews
+CIO Influence News
+CIO insights
+Cloud
+Cognitive
+Cognitive Science
+Collaboration
+Computer Vision
+Computer Vision
+Computing
+Containers
+Cryptocurrency
+D
+Data Center and Co-location
+Data Management
+Data Storage
+Datacentre
+Decision Tree Learning
+Deep Learning
+Design
+Diagnosis
+Digital Transformation
+Distributed Architectures
+Drones
+E
+Edge Computing
+Education and Research
+End-point Security
+Energy management
+Enterprise software
+Evolutionary Systems
+F
+Fashion
+Featured
+featured-posts
+Financial Services
+Fitness
+Food
+Funding
+G
+Gadgets
+Gaming
+Google
+GovTech
+Industry Perspectives
+H
+Hardware
+Hot Startups
+HR Technology
+Human-Centered Computing
+I
+Image Understanding
+Information Fusion
+Information Management
+InfoSec
+Internet
+Interview1
+Interview2
+Investment
+IoT
+IT and DevOps
+IT Ops
+IT services
+IT skills
+ITech Featured Posts
+L
+Life Sciences
+Life Style
+Logic & Formal Reasoning
+M
+Machine Translation
+Manufacturing
+Martech
+Memory-Based Learning
+Mergers and Acquisitions
+Metadata
+Microsoft
+Mobile
+Mobility
+Model-Based Reasoning
+N
+Native and Programmatic Advertising
+Natural Language
+Navigation
+Networking
+O
+Object-Oriented Architecture
+Optical Character Recognition
+Optimization
+Operating Systems
+P
+Photography
+Predictive
+Primers
+Programming Languages
+Q
+Quantum Computing
+Quantum Computing
+R
+Regulation and Compliance Managment
+Reviews
+Robots
+Robots / Drones
+S
+SaaS
+Sales and Customer Support
+Search
+Security
+Semantic Networks
+Social Issues
+Storage and Recovery
+Semiconductors
+Systems & Languages
+T
+Tech
+Technology
+The Future
+Travel
+V
+Video
+Video Understanding
+Virtual Reality
+Virtual Reality
+Vision
+Voice
+W
+Wearables
+Wisdom
+Trending News
+INSIGHTS
+Interviews
+Featured
+Industry Perspectives
+Subscribe
+CONTACT US
+Primary Menu
+Search for:
+Search
+Home
+Machine Learning
+Sedai Launches the First Autonomous Platform for AI Agent Optimization
+CIO Influence News
+Machine Learning
+Sedai Launches the First Autonomous Platform for AI Agent Optimization
+by
+PR Newswire
+June 9, 2026
+Share
+0
+The platform intelligently routes AI agents to models from OpenAI, Anthropic, VertexAI, Bedrock and more, optimizing token costs across every AI agent and LLM call.
+Sedai
+, the self-driving cloud™, launched AI Agent Optimization: the first platform that autonomously optimizes the cost, performance, and accuracy of running AI agents. The platform gives enterprise engineering teams centralized governance, real-time observability, and intelligent model routing across every AI agent and LLM call.
+The average large enterprise now spends $11.6 million annually on AI models — up from $4.5 million in 2024, and some Fortune 500 companies are exceeding $100 million per year when cloud infrastructure costs are included. Yet most organizations lack any centralized visibility or control over how those models are being selected, used, or optimized across their teams.
+Sedai CEO: “Most engineering teams are picking AI models based on intuition, not data. But that’s about to change.”
+Sedai for AI Agent Optimization sits transparently between an organization’s agents and LLM providers. The platform deploys with minimal disruption to existing code and integrates directly with the tools engineering teams already use. Organizations like GSK, KnowBe4, and Informed are already using Sedai to optimize their AI agent strategy.
+The release includes:
+Governance
+: Two-tier model access control at the org and project level, per-model fallback routing including cross-provider, and API key management, enforced automatically without relying on developer self-governance.
+Observability
+: Consolidated cost, token, and latency visibility across every provider, project, and model in real time, with cross-provider drill-down, anomaly detection, and usage attribution by team and project.
+Smart Routing
+: Automated, traffic-aware model routing tailored to each agent’s actual production queries, delivering latency and token cost optimization without sacrificing accuracy.
+Reliability
+: Automatic retries, cross-provider fallbacks, and load balancing, built in by default, without requiring teams to rebuild this infrastructure independently.
+“Most engineering teams are picking AI models based on intuition, not data,” said Suresh Mathew, CEO and Founder of Sedai. “The result is that teams can’t control their skyrocketing AI costs or keep pace as models continue to change. Sedai solves this at the infrastructure level, autonomously, and without requiring engineering teams to change how they work. It dramatically reduces both the cost and the headache of operating AI agents at enterprise scale.”
+The Critical Challenge at the Heart of Enterprise AI
+While enterprises now depend on AI to build and run their products, they struggle to govern their AI usage to ensure costs don’t spiral out of control. Engineering teams independently select models and manage their own reliability logic, often without any centralized oversight of what is being used or what it costs. The result is fragmented LLM usage, uncontrolled spend, and duplicated work across the organization.
+Compounding the problem, the model landscape moves faster than any team can track. New models ship every week. A model that delivered the best performance-per-dollar last quarter may cost twice as much, or score significantly lower on accuracy, today. Manual re-evaluation at the scale of dozens of agents simply isn’t feasible.
+“AI agents are now table stakes for the enterprise. The real differentiator is how well you optimize them,” said Mohamed Khalid, Senior Director of Engineering at GSK. “Today, model selection is still a manual process — but we’re looking to Sedai to change that. By automatically routing each agent to the right foundational model for the task, we stop burning budget on over-engineered solutions for simple work, and ensure our most critical workflows always have the best tools available. This is how we stay ahead, and Sedai is the partner helping us get there.”
+Also Read:
+CIO Influence Interview with Hugo Dozois-Caouette, CTO and Co-founder at MaintainX
+How Sedai Approaches the Problem
+Most model routing tools rely on generic public benchmarks to decide which model to use. Sedai takes a different approach. It analyzes each organization’s actual production traffic, automatically groups queries by type and task, and finds the best model for each group, so a customer service agent, for example, might use one model for complex billing inquiries and a faster, cheaper model for routine lookups.
+To measure model quality, Sedai trains a custom AI judge on human feedback from each organization. This means model performance is evaluated against each company’s own standards, not a one-size-fits-all benchmark that may have little relevance to their actual workloads. Sedai then continuously repeats the evaluation process as new models enter the market, so agents stay optimized over time without any manual effort.
+“As an engineering executive in 2026, it’s my job to make sure we’re ahead of the curve when there are advances in AI,” said Matt Duren, VP of Engineering at KnowBe4. “The problem is, we have agents across the entire KnowBe4 platform, with each agent having its own set of goals, and it’s incredibly time-consuming for human engineers to pick the optimal model for each use case. Meanwhile, the maintenance of keeping up with new model versions at scale can quickly monopolize a teams’ time and stifle innovation. That’s where Sedai comes in. The platform analyzes how each model performs on our specific queries — in terms of token cost, latency, and accuracy. The result is a better experience for our customers, and more control over our budget.”
+Sedai is also the only platform that addresses both sides of the AI cost equation. In addition to optimizing how AI calls are routed, Sedai optimizes the underlying cloud infrastructure the agents run on. This means companies get lower AI inference costs and lower compute costs from a single platform.
+“If you’re serious about controlling your AI costs, you need to optimize both the AI models and the underlying infrastructure, like your cloud, your Kubernetes clusters, and your GPUs,” said Ethan Andyshak, SVP of Product at Sedai. “Sedai is the first solution that does all of that, autonomously. This launch extends Sedai’s proven optimization engine to the AI agents running on that cloud, giving customers one platform to govern and optimize everything.”
+Sedai for AI Agent Optimization is available today in early access. General availability is planned for later in 2026. The platform supports OpenAI, AWS Bedrock, Vertex AI, and Azure Foundry at launch, with others being added over time.
+Catch more CIO Insights:
+What Does “Job-Ready” Really Mean in IT and Cybersecurity?
+[To share your insights with us, please write to
+psen@itechseries.com
+]
+AI Agent Optimization
+API key management
+Ethan Andyshak
+GSK
+KnowBe4
+Real-Time Observability
+Sedai
+SVP of product
+Share
+0
+previous post
+Linx Security Launches Agentic Access Control to Deliver Real-Time Governance Over AI Agents
+next post
+Dataminr Announces Strategic Partnership with TD SYNNEX to Accelerate AI-Powered Cyber Defense
+PR Newswire
+Cision distribution by PR Newswire empowers communicators to identify and engage with key influencers, craft and distribute meaningful stories, and measure the financial impact of their efforts. Cision is a leading global provider of earned media software and services to public relations and marketing communications professionals.
+Related posts
+RelationalAI Closes the AI Value Gap with New Agentic Decision Intelligence Capabilities for the Snowflake AI Data Cloud
+GlobeNewswire
+June 3, 2026
+Veritas Revolutionizes Software-Defined Infrastructure for Container Environments
+CIO Influence News Desk
+October 15, 2021
+Proven Cybersecurity Sales Leader Joins Avocado Systems to Bring Application Security Innovation to Global Organizations
+CIO Influence News Desk
+May 26, 2022
+Follow Us!
+CIOInfluence.com is a B2B digital publishing platform designed to cater to Chief Information Officers (CIOs), Chief Information Security Officers  (CISOs) and senior IT decision-makers. It is part of the same media family as AiThority.com and SalesTechStar.com. The platform provides daily updates on IT, Cloud Computing, and InfoSec, covering topics across data management, cybersecurity, and digital transformation. CIOInfluence.com features CIO Interviews and Guest Columns from industry experts, focusing on the strategic challenges of modern enterprise technology.
+Quick Links
+CIO Influence News
+CIO Influence Interviews
+Industry Perspectives
+Featured Posts
+Event Partnerships
+Services ▾
+Editorial
+Lead Generation
+Contact Us
+Visit Our Other Sites
+Follow Us!
+Interested in our Customized Editorial Services?
+Please fill your details and we'll get in touch with you!
+Fill Your Details
+Brought to you by
+To repurpose or use any of the content or material on this and our sister sites, explicit written permission needs to be sought.
+Copyright © 2026 CIO Influence. All Rights Reserved.
+Privacy Policy
+Facebook
+Twitter
+Linkedin
+CIO Influence News
+CIO Influence Interviews
+Industry Perspectives
+Featured Posts
+Event Partnerships
+Services ▾
+Editorial
+Lead Generation
+Contact Us
+Facebook
+Twitter
+Linkedin
+CIO Influence Radar
+A
+AIOps
+Analytics
+Apple
+Application Security
+Apps
+Assistive Technologies
+Augmented Reality
+Automatic Programming
+Automation
+Autonomous Vehicles
+B
+Big Data
+Blockchain
+Bots/Intelligent Assistants
+Business
+Business Intelligence
+C
+Cars
+Challenges
+CIO Influence Interviews
+CIO Influence News
+CIO insights
+Cloud
+Cognitive
+Cognitive Science
+Collaboration
+Computer Vision
+Computer Vision
+Computing
+Containers
+Cryptocurrency
+D
+Data Center and Co-location
+Data Management
+Data Storage
+Datacentre
+Decision Tree Learning
+Deep Learning
+Design
+Diagnosis
+Digital Transformation
+Distributed Architectures
+Drones
+E
+Edge Computing
+Education and Research
+End-point Security
+Energy management
+Enterprise software
+Evolutionary Systems
+F
+Fashion
+Featured
+featured-posts
+Financial Services
+Fitness
+Food
+Funding
+G
+Gadgets
+Gaming
+Google
+GovTech
+Industry Perspectives
+H
+Hardware
+Hot Startups
+HR Technology
+Human-Centered Computing
+I
+Image Understanding
+Information Fusion
+Information Management
+InfoSec
+Internet
+Interview1
+Interview2
+Investment
+IoT
+IT and DevOps
+IT Ops
+IT services
+IT skills
+ITech Featured Posts
+L
+Life Sciences
+Life Style
+Logic & Formal Reasoning
+M
+Machine Translation
+Manufacturing
+Martech
+Memory-Based Learning
+Mergers and Acquisitions
+Metadata
+Microsoft
+Mobile
+Mobility
+Model-Based Reasoning
+N
+Native and Programmatic Advertising
+Natural Language
+Navigation
+Networking
+O
+Object-Oriented Architecture
+Optical Character Recognition
+Optimization
+Operating Systems
+P
+Photography
+Predictive
+Primers
+Programming Languages
+Q
+Quantum Computing
+Quantum Computing
+R
+Regulation and Compliance Managment
+Reviews
+Robots
+Robots / Drones
+S
+SaaS
+Sales and Customer Support
+Search
+Security
+Semantic Networks
+Social Issues
+Storage and Recovery
+Semiconductors
+Systems & Languages
+T
+Tech
+Technology
+The Future
+Travel
+V
+Video
+Video Understanding
+Virtual Reality
+Virtual Reality
+Vision
+Voice
+W
+Wearables
+Wisdom
+Trending News
+INSIGHTS
+Interviews
+Featured
+Industry Perspectives
+Subscribe
+CONTACT US

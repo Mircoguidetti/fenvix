@@ -1,0 +1,475 @@
+URL: https://aws.amazon.com/marketplace/pp/B07S8C45JR
+Scaricata: 2026-12-14 12:10 UTC
+HTTP: 200 text/html;charset=UTF-8 
+---
+Xosphere Instance Orchestrator | AWS Marketplace
+Agent Mode
+English
+Sign in
+or
+Create a new account
+About
+Categories
+Delivery Methods
+Solutions
+Resources
+Become a Channel Partner
+Sell in AWS Marketplace
+Amazon Web Services Home
+Help
+AWS Marketplace
+...
+Infrastructure as Code
+Software as a Service (SaaS)
+Xosphere Instance Orchestrator
+AWS Marketplace
+Infrastructure as Code
+Software as a Service (SaaS)
+Xosphere Instance Orchestrator
+Xosphere Instance Orchestrator
+Info
+Sold by:
+Xosphere
+Xosphere instantly saves enterprises tons of money on their cloud costs.
+5
+(17)
+View purchase options
+Overview
+Features
+Pricing
+Legal
+Usage
+Support
+Comparison
+Reviews
+Overview
+Try agent mode
+Create proposal
+Ask question
+Xosphere is the world's only intelligent cloud orchestration company empowering enterprises to seamlessly move applications to the right place at the right time. Xosphere's intelligent cloud software transforms unreliable Spot instances into robust resources that have the same reliability as On-Demand, yielding unparalleled savings up to 80%. For enterprises that want to reduce cloud costs, Xosphere's optimization engine maximizes savings with the fastest speed of implementation in the industry.
+Highlights
+Save up to 80% on your Amazon EC2
+Secure private SaaS - no access to your account required
+Fastest implementation time in the industry
+Details
+Sold by
+Xosphere
+Categories
+Infrastructure as Code
+Application Stacks
+IT Business Management
+Delivery method
+Software as a Service (SaaS)
+Deployed on AWS
+No
+Features and programs
+Financing for AWS Marketplace purchases
+AWS Marketplace now accepts line of credit payments through the PNC Vendor Finance program. This program is available to select AWS customers in the US, excluding NV, NC, ND, TN, & VT.
+View financing details
+Pricing
+Xosphere Instance Orchestrator
+Info
+View purchase options
+Pricing is based on actual usage, with charges varying according to how much you consume. Subscriptions have no end date and may be canceled any time.
+Additional AWS infrastructure costs may apply. Use the
+AWS Pricing Calculator
+to estimate your infrastructure costs.
+Usage costs
+(1)
+Info
+Dimension
+Cost/unit
+10% of the EC2 On-Demand rate for each managed instance per hour
+$0.001
+AI Insights
+Info
+Dimensions summary
+You pay one usage-based fee tied to your compute activity. The charge equals 10% of the EC2 On-Demand rate for each managed instance, billed per hour. There are no tiers or fixed plans to choose from. Your cost scales directly with how many instances the product manages and how long they run. When you manage more instances or run them longer, your fee rises in step. When you manage fewer, your fee falls. There is no upfront commitment, so billing reflects actual usage each hour.
+Top-of-mind questions for buyers
+What counts as one managed instance for billing purposes?
+A managed instance is any Auto Scaling Group instance you tag for the product to control. It launches a Spot replacement for each eligible On-Demand instance. Each running replacement instance meters at 10% of its equivalent On-Demand rate, charged per hour it runs.
+Am I charged when a managed instance is stopped, terminated, or replaced?
+The fee meters per running instance per hour. Instances that are not running do not accrue the fee. When the product terminates an On-Demand instance and attaches a Spot replacement, billing follows the actively running instance. There is no upfront commitment, so charges reflect live hours only.
+Does the fee depend on which instance type or size runs?
+Yes. The fee is 10% of the EC2 On-Demand rate for each managed instance. Larger or more expensive instance types carry a higher On-Demand rate, so their 10% fee is higher. Smaller instance types carry a lower rate and a lower fee. The percentage stays fixed across types.
+www.xosphere.io
++1
+Helpful?
+Vendor refund policy
+If you don't save money with Xosphere, we will refund you your license fees.
+How can we make this page better?
+Tell us how we can improve this page, or report an issue with this product.
+Give us feedback
+Report a problem with this product or seller
+Legal
+Vendor terms and conditions
+Upon subscribing to this product, you must acknowledge and agree to the terms and conditions outlined in the vendor's
+End User License Agreement (EULA)
+.
+Content disclaimer
+Vendors are responsible for their product descriptions and other product content. AWS does not warrant that vendors' product descriptions or other product content are accurate, complete, reliable, current, or error-free.
+Usage information
+Info
+Delivery details
+Software as a Service (SaaS)
+SaaS delivers cloud-based software applications directly to customers over the internet. You can access these applications through a subscription model. You will pay recurring monthly usage fees through your AWS bill, while AWS handles deployment and infrastructure management, ensuring scalability, reliability, and seamless integration with other AWS services.
+Resources
+Vendor resources
+Product Overview
+Support
+Vendor support
+Email
+support@xosphere.io
+AWS infrastructure support
+AWS Support is a one-on-one, fast-response support channel that is staffed 24x7x365 with experienced and technical support engineers. The service helps customers of all sizes and technical abilities to successfully utilize the products and features provided by Amazon Web Services.
+Get support
+Comparison
+Info
+Edit products
+Download CSV
+Updated weekly
+Xosphere Instance Orchestrator
+By Xosphere
+Commitment Optimization
+By Zesty
+RightSpend Flex by CloudFix
+By CloudFix
+Accolades
+Info
+Top
+10
+In Application Stacks
+Top
+10
+In Log Analysis, Application Servers, Monitoring
+Customer reviews
+Info
+Sentiment is AI generated from actual customer reviews on AWS and G2
+Reviews
+Functionality
+Ease of use
+Customer service
+Cost effectiveness
+17 reviews
+Positive
+Positive
+Positive
+Positive
+84 reviews
+Positive
+Positive
+Positive
+Positive
+0 reviews
+Insufficient data
+Insufficient data
+Insufficient data
+Insufficient data
+Positive reviews
+Mixed reviews
+Negative reviews
+Overview
+Info
+AI generated from product descriptions
+Spot Instance Reliability Management
+Transforms unreliable Spot instances into robust resources with equivalent reliability to On-Demand instances
+Cloud Cost Optimization Engine
+Intelligent optimization engine that maximizes savings on Amazon EC2 compute resources
+Multi-Region Application Placement
+Enables seamless movement of applications across cloud regions to optimal locations based on cost and performance criteria
+Private SaaS Architecture
+Secure private Software-as-a-Service deployment model that operates without requiring access to customer accounts
+Rapid Deployment Capability
+Implements cloud orchestration changes with the fastest speed of implementation in the industry
+Dynamic Commitment Adjustment
+Micro-commitments that automatically adjust to match changing workload demands
+Multi-Resource Optimization
+Optimization coverage for both compute and database resources
+Automated Cost Optimization
+Automated system that optimizes resource commitments without requiring manual engineering or FinOps intervention
+Risk Mitigation
+Reduces commitment lock-in risk through flexible commitment strategies
+Workload-Based Scaling
+Commitment coverage that adapts based on actual workload demand patterns
+Discount Optimization
+Achieves up to 55% discounts on EC2 on-demand pricing without requiring time-based or spend-based commitments
+Commitment-Free Pricing Model
+Applies discounts to fluctuating usage patterns without locking into reserved instances or savings plans
+Non-Intrusive Architecture
+Operates without modifying or accessing existing cloud resources
+Usage-Based Cost Model
+Charges based on actual savings generated rather than fixed fees
+Contract
+Info
+Standard contract
+No
+No
+No
+Show more
+Customer reviews
+Leave a review
+Ratings and reviews
+Info
+5
+17 ratings
+5 star
+4 star
+3 star
+2 star
+1 star
+100%
+0%
+0%
+0%
+0%
+0 AWS reviews
+|
+17 external reviews
+External reviews are from
+G2
+.
+Marko D.
+Cool Tool
+Reviewed on
+Mar 08, 2023
+Review provided by G2
+What do you like best about the product?
+Simple to set it up. Doesn't require much maintenance or any human interaction. Great business model.
+What do you dislike about the product?
+You tend to forget you have it running :)
+What problems is the product solving and how is that benefiting you?
+Reduces cost by spinning up spot instances.
+I.Josh G.
+Well worth the investment
+Reviewed on
+Mar 07, 2023
+Review provided by G2
+What do you like best about the product?
+Xospohere Instance Orchestrator was extremely easy to set up and use. We are running a large set of EC2 instances across several regions - overall, it exceeds 5000 nodes daily. XOSphere helps us to leverage the spot and realize significant savings daily. The support team is very responsive and helpful.
+What do you dislike about the product?
+Since it is a newer product, there are learning and pain points. However, the team is highly responsive to these issues. Despite not enjoying these issues, I like that they are constantly fixing and improving the product and care about our experience
+What problems is the product solving and how is that benefiting you?
+Xosphere helps us with our cost management. EC2 costs account for 80% of our AWS spend and this helps to limit that spending significantly.
+Markus N.
+Simply Awesome!
+Reviewed on
+Feb 28, 2023
+Review provided by G2
+What do you like best about the product?
+Easy on-boarding, very simple to use, almost like fire and forget and enjoy your savings. Good dashboard for tracking cost savings. No up-front investments required just pay-as-you-go.
+What do you dislike about the product?
+Nothing, Xosphere Instance Orchestrator has worked almost flawlessly from beginning.
+What problems is the product solving and how is that benefiting you?
+Problem: Growing usage of On-Demand EC2 instances
+Solution: Instance Orchestrator to convert them to Spot
+Jim B.
+Xosphere saves you money and stress.
+Reviewed on
+Feb 16, 2023
+Review provided by G2
+What do you like best about the product?
+Xospohere Instance Orchestrator was extremely easy to set up and use. We run a very large, CI/CD, EC2 environment in multiple regions and the "one lambda to rule them all" made this integration very easy. Some simple updates to tagging and the Orchestrator did the rest.
+What do you dislike about the product?
+There has been nothing so far to dislike. We have been running the Orchestrator for 4 months and so far it has worked very smoothly.
+What problems is the product solving and how is that benefiting you?
+We run an extensive EC2 environment with very large (8xlarge/12xlarge) instances, and cost has always been a hot topic. Xospere has shown tangible savings already in just 4 months.
+Alistair G.
+Great solution
+Reviewed on
+Feb 16, 2023
+Review provided by G2
+What do you like best about the product?
+Simple to bring into use and provides cost saving benefits straight away. little to no maintenance, just simply add tags to things you want covered. We experienced no detrimental effect to availability or performance. The pay as you go model ensures that there is always a net benefit and no financial risk at all. Honestly i cant think of a single reason not to use Xosphere.
+What do you dislike about the product?
+there is nothing i dislike about xosphere, as stated in the benefits it truely is a no brainer solution. if i had to raise one thing it might be nice if they applied their clear skills and expertise in even more innovative solutions to spend management across other domains and areas.
+What problems is the product solving and how is that benefiting you?
+It lowers the cost of our AWS spend significantly without causing any detrimental effect and without introducing any financial risk as a result of potentially costly up-front contracts.
+View all reviews
+Loading content
+AWS Marketplace Blog
+AWS Partners LinkedIn
+AWS on X
+Solutions
+AI Agents & Tools
+AWS Well-Architected
+Business Applications
+CloudOps
+Data & Analytics
+Data Products
+DevOps
+Digital Sovereignty
+Generative AI
+Infrastructure Software
+Internet of Things
+Machine Learning
+Managed Services Providers
+Migration
+Security
+Advertising & Marketing
+Energy
+Financial Services
+Healthcare
+Industrial
+Life Sciences
+Media & Entertainment
+Nonprofit
+Public Health
+Public Sector
+Retail
+Sustainability
+Telecommunications
+AWS Control Tower
+AWS PrivateLink
+Pre-trained Amazon SageMaker Models
+Ad Tech
+Ad Verification
+Brand Safety
+Curation
+Data Enrichment
+Fraud Detection
+Traffic Shaping
+AI Agents & Tools
+AI Security
+Content Creation
+Customer Experience Personalization
+Customer Support
+Data Analysis
+Finance & Accounting
+IT Support
+Legal & Compliance
+Observability
+Procurement & Supply Chain
+Quality Assurance
+Research
+Sales & Marketing
+Scheduling & Coordination
+Software Development
+Business Applications
+Blockchain
+Collaboration & Productivity
+Contact Center
+Content Management
+CRM
+eCommerce
+eLearning
+Human Resources
+IT Business Management
+Project Management
+Cloud Operations
+Cloud Financial Management
+Cloud Governance
+Data Products
+Automotive Data
+Environmental Data
+Financial Services Data
+Gaming Data
+Healthcare & Life Sciences Data
+Manufacturing Data
+Media & Entertainment Data
+Public Sector Data
+Resources Data
+Retail, Location & Marketing Data
+Telecommunications Data
+DevOps
+Agile Lifecycle Management
+Application Development
+Application Servers
+Application Stacks
+Continuous Integration and Continuous Delivery
+Infrastructure as Code
+Issue & Bug Tracking
+Log Analysis
+Monitoring
+Source Control
+Testing
+Industries
+Automotive
+Education & Research
+Energy
+Financial Services
+Healthcare & Life Sciences
+Industrial
+Media & Entertainment
+Infrastructure Software
+Backup & Recovery
+Data Analytics
+High Performance Computing
+Migration
+Network Infrastructure
+Operating Systems
+Security
+Storage
+IoT
+Analytics
+Applications
+Device Connectivity
+Device Management
+Device Security
+Industrial IoT
+Smart Home & City
+Machine Learning
+Audio
+Computer Vision
+Data Labeling Services
+Generative AI
+Human Review Services
+Image
+Intelligent Automation
+ML Solutions
+Natural Language Processing
+Speech Recognition
+Structured
+Text
+Video
+Professional Services
+Assessments
+Implementation
+Managed Services
+Premium Support
+Training
+Resources
+All resources
+Developer tools & tutorials
+Blog
+Events & webinars
+Analyst reports
+Customer success stories
+Buyer guide
+Frequently asked questions
+Sell in AWS Marketplace
+Management Portal
+Sign up as a Seller
+Seller Guide
+Partner Application
+Partner Success Stories
+About
+What is AWS Marketplace?
+Why AWS Marketplace?
+Get started in AWS Marketplace
+Procurement options
+Cost management tools
+Governance & control features
+Free trials
+Sell in AWS Marketplace
+Featured Categories
+SaaS Subscriptions
+Windows Server
+Manage Your Account
+Management Console
+Billing & Cost Management
+Subscribe to Updates
+Personal Information
+Payment Method
+AWS Identity & Access Management
+Security Credentials
+Request Service Limit Increases
+Contact Us
+AWS Marketplace is hiring!
+Amazon Web Services (AWS) is a dynamic, growing business unit within Amazon.com. We are currently hiring Software Development Engineers, Product Managers, Account Managers, Solutions Architects, Support Engineers, System Engineers, Designers and more. Visit our
+Careers page
+to learn more.
+Amazon Web Services is an Equal Opportunity Employer.
+AWS Terms
+Privacy Policy
+Cookie Consent
+©2012-2026, Amazon Web Services, Inc. or its affiliates. All rights reserved.

@@ -1,0 +1,273 @@
+URL: https://www.flexera.com/about-us/press-center/flexera-finds-cloud-value-is-rising-while-ai-waste-grows
+Scaricata: 2026-12-14 12:10 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Flexera Finds Cloud Value is Rising While AI Waste Grows
+Skip to main content
+Menu
+Ask
+How do I identify wasted cloud spend?
+How Does Flexera One FinOps help control AI spend?
+How do I reduce Kubernetes costs?
+How do I implement cloud cost governance?
+What business value does Flexera One Data Cloud Optimization deliver?
+How do I allocate cloud costs to business units?
+How does Flexera provide optimization recommendations?
+Main navigation v2
+Platform
+Back
+Platform
+Flexera One
+The unified platform for IT visibility, cost optimization and risk management across cloud, SaaS and on-prem.
+See How It Works
+Solution Areas
+Column 1
+AI Cost Management
+The only AI Cost Management solution spanning apps, agents, models, data and compute
+FinOps
+The only platform that spans every technology category and autonomously optimizes cloud workloads and commitment discounts
+SaaS Management
+Flexera’s market-leading SaaS management solution to detect known and shadow SaaS and AI waste
+IT Asset Management
+The most accurate and complete system of record for reducing compliance risk and improving vendor renewal outcomes
+Technology vendors supported
+The Flexera One platform provides visibility and control across your entire technology ecosystem.
+See All Vendors
+See All Products
+Solutions
+Back
+Solutions
+AI Cost Management
+Column 1
+AI Apps & Agents
+Visibility of your AI consumption across apps and agents
+AI Models & Tokenomics
+Allocate and track AI usage across vendors, models and projects
+AI Data Cloud Management
+Optimize AI data cloud spend with visibility and control
+AI Cost Management
+Manage and optimize AI compute for performance and cost efficiency
+FinOps
+Column 2
+Cloud Cost Optimization
+Multi-cloud and multi-tenant visibility to forecast and control spend
+Rate Optimization
+Autonomous discount management of RIs, SPs and CUDs
+Data Cloud Optimization
+Visibility and rightsizing for Databricks and Snowflake
+Workload Optimization
+Autonomous rightsizing, autoscaling and spot management for VMs and K8s
+SaaS & IT Asset Management
+Column 3
+SaaS Management
+Reduce SaaS spend and find shadow AI
+IT Asset Management
+Spend less on contract renewals and vendor audits
+Lifecycle & Risk Management
+Strengthen compliance, reduce tech debt, risks and redundancies
+Cloud License Management
+Find where you are overpaying for cloud licenses
+Flexera’s 2026 AI Innovation Roadmap
+Discover how Flexera One restores clarity and control so you can unlock the full value of your technology investments.
+Watch Now
+Ask Flexera
+Customers
+Back
+Customers
+Driven by Results
+Column 1
+Customer Support
+Learn how Flexera supports customers throughout their journey
+Case Studies
+See how organizations use Flexera to reduce cost and risk
+By Industry
+Column 2
+Financial Services
+Gain full visibility and control across your technology estate
+Healthcare and Insurance
+Gain full visibility across your technology estate
+High Tech
+Get full visibility across cloud, SaaS and AI so engineering moves fast
+Column 3
+Manufacturing
+Get full visibility across software, Saas, cloud and AI—globally
+Public Sector
+Get the precise, accurate, comprehensive insights needed
+Trade and Transportation
+Connect technology spend to operations so you can optimize costs
+Flexera Live
+Flexera Live is a one-day, in-person roadshow for ITAM and FinOps leaders seeking clarity across SaaS, cloud, and technology spend. Connect with peers, explore best practices, and learn how to drive smarter business decisions.
+Register Now
+Resources
+Back
+Resources
+Learn & Explore
+Column 1
+Blog
+Insights and perspectives on IT, cloud, and SaaS management
+White Papers & Reports
+In-depth research and strategic guidance
+Webinars
+On-demand sessions with experts and practitioners
+Demos & Trials
+Experience Flexera solutions firsthand with guided demos and product trials
+Column 2
+Videos
+Watch product overviews, expert insights, and customer stories
+Events
+Upcoming conferences, webinars, and live sessions
+Datasheets
+Product and capability overviews at a glance
+View All Resources
+Customer Resources
+Column 3
+Community
+Documentation
+Learning Center
+Flexera 2026 State of ITAM Report: Insights from 500+ ITAM professionals
+See how IT teams manage rising costs, reduce audit risk and navigate AI adoption—and where to focus next to improve visibility and drive value.
+View Report
+Company
+Back
+Company
+Inside Flexera
+Column 1
+About Us
+Learn about Flexera’s mission and history
+Leadership
+Meet the team guiding Flexera’s strategy
+Careers
+Explore opportunities to join Flexera
+Partners
+Technology and strategic partner ecosystem
+Column 2
+Press Center
+News, announcements, and media resources
+Social Responsibility
+Advancing environmental, social and governance commitments
+Belonging and Inclusion
+Ensuring every employee feels they can bring their whole self to work
+Column 3
+ROI & Business Value
+Quantify the financial impact of Flexera solutions
+Analyst Recognition
+Independent validation from leading industry analysts
+Flexera 2026 AI Pulse Report
+AI is everywhere. Control isn’t. Discover what it takes to manage AI at scale in the
+Flexera 2026 AI Pulse Report
+.
+Read the Report
+External Links
+Login
+Community
+Flexera One Login
+Snow Atlas Login
+Data Cloud Optimization Login
+Spot Login
+Partner Portal
+Community
+Contact
+Book a demo
+How can we help?
+Ask
+How do I identify wasted cloud spend?
+How Does Flexera One FinOps help control AI spend?
+How do I reduce Kubernetes costs?
+How do I implement cloud cost governance?
+What business value does Flexera One Data Cloud Optimization deliver?
+How do I allocate cloud costs to business units?
+How does Flexera provide optimization recommendations?
+View all press releases
+Flexera Finds Cloud Value is Rising While AI Waste Grows
+State of the Cloud Report shows FinOps maturing as AI adoption accelerates cost, risk and governance demands
+Itasca, IL - March 18, 2026
+Flexera
+, the global leader in technology spend and risk intelligence, today released its
+2026 State of the Cloud Report
+, which shows FinOps taking its next step in maturity as organizations shift from cost control to measurable business value. While managing cloud spend remains a top challenge (85%), organizations are applying more mature FinOps practices, with 63% having established FinOps teams and 64% reporting value delivered to business units.
+This elevated level of maturity reflects stronger governance and centralization, with 71% of organizations now operating a Cloud Center of Excellence (CCOE), together with greater involvement from FinOps, business units and software asset management (SAM) teams.
+Alongside this shift, the report shows cloud-based AI workloads are surging, causing an increase in wasted cloud spend (29%) for the first time in five years. AI has quickly moved from experimentation to operation, with 81% of respondents stating they are using generative AI, compared to 72% last year and 47% in 2024.
+In addition, organizations are now focused on how to deploy AI securely and reliably at scale. More than half (53%) of cloud leaders cite security and compliance as their top challenge for cloud-based AI initiatives, followed closely by data quality for AI model training (40%). With these challenges, increasing wasted spend, and the rising stakes of AI oversight top of mind, it’s not surprising that 47% of large enterprises are establishing dedicated AI governance teams or leaders.
+“Cloud is maturing and visibility across technology is increasing,”
+said Brian Shannon, Chief Technology Officer, Flexera.
+“We’ve moved beyond treating the cloud as a cost-cutting exercise and now see it as the essential foundation for growth and the engine that allows us to turn ideas into global products. That shift requires bringing FinOps, IT asset management and governance together. As AI is reshaping cloud economics and risk, having centralized oversight is more critical than ever.”
+Based on a global survey of more than 750 cloud decision-makers and users, the 15th annual report finds that as cloud environments grow more complex and AI adoption moves from experimentation to scale, organizations can no longer rely on ad hoc governance or cost‑only metrics. The report shows that cloud success in 2026 hinges on disciplined oversight, value measurement and proactive AI governance. These are the capabilities that separate mature cloud organizations from those struggling to control cost, risk and complexity.
+Additional key findings include:
+Hybrid and multi‑cloud environments drive cost and governance complexity.
+73% of organizations operating hybrid environments, while multi‑cloud adoption continues to rise—often driven by mergers, SaaS sprawl and decentralized teams rather than deliberate strategy.
+Enterprise cloud spend continues to climb.
+More than three‑quarters (76%) of large enterprises now spend over $5 million monthly on cloud services. The upward trend in public cloud spending continues and is closely linked to company size.
+Generative AI adoption accelerates into production.
+Nearly half (45%) surveyed report using it extensively, up from 36% in 2025, highlighting how quickly AI has moved from experimentation to operational use.
+Cloud spend remains concentrated across leading providers.
+For public cloud provider usage, AWS (83%) was slightly ahead of Azure (79%) for active enterprise workloads; Google Cloud Platform remains a distant third.
+Managed Service Providers (MSPs) evolve as AI reshapes service demand.
+MSPs remain critical for managing complexity, with nearly half planning to offer AI consulting and SaaS management services and two‑thirds adopting AI for cybersecurity, as customers retain greater ownership of governance and cost accountability.
+For more information on the Flexera 2026 State of the Cloud report, please visit:
+https://info.flexera.com/CM-REPORT-State-of-the-Cloud
+Follow Flexera
+on
+LinkedIn
+on
+X
+on
+Instagram
+About Flexera
+Flexera helps organizations understand and maximize the value of their technology, including the rising costs and risks introduced by AI, saving billions of dollars in wasted spend. Our Flexera One platform connects the dots between what technology you have, how it is used, what it costs, and where it creates risk, helping teams take control of the increasingly complex IT estate across cloud, SaaS and on-premises. We are leading the way to unify IT Asset Management, FinOps, and SaaS Management with high fidelity data from Technopedia, our proprietary reference library of technology asset data, and intelligent automation fueled by AI. That's why thousands of global organizations rely on the Flexera One platform and Technopedia. Learn more at
+flexera.com
+.
+For more information, contact:
+publicrelations@flexera.com
+View all press releases
+* All third-party trademarks are the property of their respective owners.
+Footer Menu
+Column
+Business challenge
+Software renewals and audits
+Software license management and optimization
+SaaS spend management
+IT asset lifecycle management
+CMDB data quality
+Accurate IT inventory
+Security and regulatory risk management
+Sustainable IT
+AI-powered transformation
+Public sector
+Column
+Spend management by vendor
+IBM
+Oracle
+Microsoft
+SAP
+VMware
+ServiceNow
+AWS
+Salesforce
+BMC
+Adobe
+Column
+Products
+Flexera One
+Snow Atlas
+Application Readiness
+Security
+Integrations
+All products
+FAQ hub
+Column
+Company
+About
+Careers
+Contact us
+Contact support
+Leadership
+Media / press center
+Partners
++1.800.374.4353
+© 2026 Flexera. All Rights Reserved.
+Footer
+Privacy policy
+Terms and conditions
+Impressum
+×
+...

@@ -1,0 +1,320 @@
+URL: https://6sense.com/tech/cluster-management/kubernetes-market-share
+Scaricata: 2026-12-14 12:10 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Kubernetes - Market Share, Competitor Insights in Cluster Management
+BOOK A DEMO
+✕
+Solutions
+6sense Revenue AI™ for Marketing
+6sense Revenue AI™ for Sales
+BOOK A DEMO
+Technographics
+/
+Cluster Management
+/
+Kubernetes
+Technology Profile
+Market Share
+Top Competitors
+Customers
+Customers by Products and Services
+Customers by Size
+Customers by Geo
+Employees
+FAQs
+Save for later
+Copy link
+Copied
+Kubernetes
+Kubernetes helps to manage a cluster of Linux containers as a single system to accelerate development and simplify operations.
+Cluster Management
+Market Share of Kubernetes
+Current Customer(s)
+97910
+Market Share (Est.)
+96.37%
+Ranking
+#1
+Top Competitors and Alternatives of Kubernetes
+The top three of Kubernetes’s competitors in
+the Cluster Management category are Tanzu for Kubernetes Operations with
+1.09%, Veritas Cluster Server with
+1.06%,
+Elastic Cloud on Kubernetes with
+0.38% market share.
+Technology
+Domains
+Market Share (Est.)
+Versus page
+Tanzu for Kubernetes Operations
+1108
+1.09%
+Kubernetes vs Tanzu for Kubernetes Operations
+Veritas Cluster Server
+1073
+1.06%
+Kubernetes vs Veritas Cluster Server
+Elastic Cloud on Kubernetes
+389
+0.38%
+Kubernetes vs Elastic Cloud on Kubernetes
+SUSE Rancher
+301
+0.30%
+Kubernetes vs SUSE Rancher
+Katello
+252
+0.25%
+Kubernetes vs Katello
+Tanzu Kubernetes Grid
+197
+0.19%
+Kubernetes vs Tanzu Kubernetes Grid
+Apache Helix
+162
+0.16%
+Kubernetes vs Apache Helix
+Red Hat Advanced Cluster Management
+113
+0.11%
+Kubernetes vs Red Hat Advanced Cluster Management
+Tanzu Mission Control
+30
+0.03%
+Kubernetes vs Tanzu Mission Control
+KubeSphere Container Platform
+30
+0.03%
+Kubernetes vs KubeSphere Container Platform
+Lens by Mirantis
+11
+0.01%
+Kubernetes vs Lens by Mirantis
+Kubermatic Kubernetes Platform
+9
+0.01%
+Kubernetes vs Kubermatic Kubernetes Platform
+Tanzu Hub
+8
+0.01%
+Kubernetes vs Tanzu Hub
+Tanzu Intelligence Services
+3
+0.00%
+Kubernetes vs Tanzu Intelligence Services
+Compare
+Popular Comparisons
+Top Competitors and Alternatives of Kubernetes
+The top three of Kubernetes’s competitors in
+the Cluster Management category are Tanzu for Kubernetes Operations with
+1.09%, Veritas Cluster Server with
+1.06%,
+Elastic Cloud on Kubernetes with
+0.38% market share.
+Kubernetes vs Tanzu for Kubernetes Operations
+Kubernetes vs Veritas Cluster Server
+Kubernetes vs Elastic Cloud on Kubernetes
+Kubernetes vs SUSE Rancher
+Kubernetes vs Katello
+Kubernetes vs Tanzu Kubernetes Grid
+Kubernetes vs Apache Helix
+Kubernetes vs Red Hat Advanced Cluster Management
+Customers of Kubernetes
+Around the world in 2026, over 96784 companies have
+started using Kubernetes as Cluster Management tool.
+Customers
+Employee Range
+City
+Region
+Country
+Social Links
+Smith & Nephew
+10,000+
+Watford
+England
+United Kingdom
+PT. Pelabuhan Indonesia
+10,000+
+Surabaya
+East Java
+Indonesia
+BJC HealthCare
+10,000+
+St. Louis
+Missouri
+United States
+King County
+10,000+
+Seattle
+Washington
+United States
+Salesforce
+10,000+
+San Francisco
+California
+United States
+Disneyland Paris
+10,000+
+Chessy
+Ile-de-France
+France
+UNFI
+10,000+
+Providence
+Rhode Island
+United States
+DFAS
+10,000+
+Indianapolis
+Indiana
+United States
+Leiden University
+10,000+
+Leiden
+South Holland
+Netherlands
+Blue Bird Group
+10,000+
+Jakarta
+Jakarta
+Indonesia
+Uncover hidden demand and identify accounts ready to buy with 6sense Intent Data.
+Get a demo
+Know More
+Kubernetes Customers by Products and Services
+The top three products and services offering customers that use
+Kubernetes for Cluster Management are
+Machine Learning (3086), Software Development (2971), Artificial Intelligence (2651).
+Customers
+Download the 6sense Chrome Extension to get verified contact data of Kubernetes employees
+Install Now
+Kubernetes Customers by Employee Size
+The majority of Kubernetes's customers for
+the cluster-management category fall in the company size of 100 - 249 employees (25788 companies), 20 - 49 employees (23779 companies), 250 - 499 employees (10484 companies).
+Employee Size
+Kubernetes Customers by Geography
+The top three geographies of Kubernetes
+for cluster-management are the United States with 32420(47.58%), India with 7280(10.68%), United Kingdom with 5510(8.09%) customers respectively.
+Customers
+Employees of Kubernetes
+Also see other Products/Services by Kubernetes
+in:
+Cluster Management
+FAQ
+Find answers to the most often asked questions by users.
+Who are the top Kubernetes competitors?
+Kubernetes’s Top competitors in the
+cluster-management category are Tanzu for Kubernetes Operations, Veritas Cluster Server, Elastic Cloud on Kubernetes. You can view a
+full list of Kubernetes competitors
+here
+.
+6sense uses advanced data mining and AI algorithms to track customers and
+competitors
+of Kubernetes and 40,000 other
+technologies on the internet. You can also compare Kubernetes
+and its feature with top competitors here :
+Kubernetes vs Tanzu for Kubernetes Operations
+Kubernetes vs Veritas Cluster Server
+Kubernetes vs Elastic Cloud on Kubernetes
+.
+What is Kubernetes customer distribution based on
+company size?
+The majority of Kubernetes’s customers for the
+cluster-management category fall in the company size
+of 100 - 249 employees (25,788 companies). You can view a distribution chart of
+Kubernetes customers by company size
+here
+.
+What is Kubernetes market share in the
+cluster-management?
+Kubernetes has market share of
+96.37%
+in cluster-management market.
+Kubernetes competes
+with 14 competitor tools in
+cluster-management category. The top alternatives for
+Kubernetes cluster-management tool are
+Tanzu for Kubernetes Operations with
+1.09%, Veritas Cluster Server with
+1.06%, Elastic Cloud on Kubernetes with
+0.38% market share.
+What are the top countries that use Kubernetes?
+Around the world in 2026, over
+96,784 companies
+have started using Kubernetes as
+cluster-management tool. Companies using
+Kubernetes for cluster-management are majorly
+from United States with
+32,420 customers.
+47.58% of Kubernetes
+customers are from the United States. Other top countries
+using Kubernetes are
+India and United Kingdom with 7,280(10.68%) and 5,510(8.09%) customers respectively.
+What are the top industries that use Kubernetes?
+Top industries that use Kubernetes for
+cluster-management are Machine Learning (3086), Software Development (2971), Artificial Intelligence (2651).
+Get everything in one place
+Close deals faster by understanding your clients well. Know their technology stack, contract renewal date, top decision-makers, hiring trends, and top company news in one place.
+Get a demo
+Interested in 6sense for your organization?
+Book a Demo
+Marketing
+Account Identification
+Intent Data
+Data Enrichment & Management
+Predictive Analytics
+Orchestrations & Workflows
+Audience Building
+Advertising
+Conversational Email
+Pipeline Intelligence
+Integrations
+Sales
+Company & People Search
+Account Intelligence
+Prioritization Dashboards
+Chrome Extension
+Predictive Analytics
+Intent Data
+Prospecting Workflows
+Integrations
+Learn more and sign up
+Solutions
+Business Services
+Financial Services
+Transportation & Logistics
+Manufacturing
+Technology
+Customers
+Meet Our Customers
+Customer Stories
+Customer Reviews
+RevCity
+Knowledge Base
+Resources
+Blog
+Guides
+6sense for 6sense
+Reports & Ebooks
+Research
+Tools
+Videos
+TalkingSense
+Events & Webinars
+The Science of B2B
+Glossary
+Company
+About
+Leadership Team
+Careers
+Newsroom
+Community
+Browse 6sense Data
+Technographics
+Comparing Technologies
+Terms
+Privacy Policy
+Privacy Center
+Do Not Sell or Share My Personal Information
+© 2026 6sense

@@ -1,0 +1,184 @@
+URL: https://tech.eu/2026/09/24/clastix-bags-eur29m-to-tackle-the-complexity-of-kubernetes-at-scale/
+Scaricata: 2026-12-14 12:09 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Clastix bags €2.9M to tackle the complexity of Kubernetes at scale - Tech.eu
+News
+News
+Videos
+Insights: Premium articles
+Subscribe to Newsletters
+Topics
+Fintech
+Healthtech
+SaaS
+Deeptech
+Mobility
+Sustainability
+Artificial Intelligence
+Insights
+Tech.eu Insights
+Premium articles
+Reports
+Podcasts
+Funding Explorer
+NOTIFICATIONS
+Sign in to your account, or Sign up to stay up to date with the hottest European tech startup news.
+Sign in
+Sign up
+Search on Tech.eu...
+News
+News
+Videos
+Insights: Premium articles
+Funding Explorer
+Subscribe to Newsletters
+Topics
+Fintech
+Healthtech
+SaaS
+Deeptech
+Mobility
+Sustainability
+Artificial Intelligence
+Tech.eu
+About
+Authors
+Contribute
+Contact
+Pitch Your Startup
+Advertise
+Sign in to your account, or Sign up to stay up to date with the hottest European tech startup news.
+Sign in
+Sign up
+FUNDING
+EXPLORER
+Tech.eu Funding Explorer is a free and open platform built to help founders, investors, operators, researchers and ecosystem builders explore European tech funding data more easily.
+Tech.eu Insights creates insight and guides strategies with its comprehensive content and reports.
+Tech.eu Reports stand out with their comprehensive content and in-depth research reports.
+Tech.eu Events connects the global tech and startup ecosystem through real conversations and meaningful connections at the Tech.eu Summit London.
+RECENT POSTS
+Monzo’s valuation jumps to $9.4B as it raises $500M
+European tech weekly recap: More than 75 tech funding deals worth over €1.6B
+Building a women's health startup? First, convince your bank you're not an adult entertainment business
+PulpoSemi raises $10.5M to cut power-delivery losses in AI data centres by over 50%
+Europe’s next Tech Champions are here. Who will find, fund and buy from them?
+Keep the pulse of the technology world with the Tech.eu Newsletter.
+Subscribe
+Dark Theme
+Tech.eu Insights creates insight and guides strategies with its comprehensive content and reports. Browse popular Insights content.
+Europe’s tech funding cools in April as investors grow more selective
+Fewer deals, bigger bets: Europe’s venture market resets in Q1 2026
+Funding dips, but fundamentals hold: European tech raises €7.5B in March
+February funding rebounds to €7.8B as UK startups capture the lion’s share of European capital
+Cloover’s billion-dollar round headlines a fintech-heavy month led by Germany
+Software development
+Clastix bags €2.9M to tackle the complexity of Kubernetes at scale
+The investment will support the development of kMetal, Clastix's platform for managing Kubernetes at scale while reducing infrastructure requirements, operational complexity and costs.
+Tamara Djurickovic
+24 September 2026
+Share
+Facebook
+Twitter
+Linkedin
+Share
+Send email
+Copy link
+Italy-based
+Clastix
+, a company developing
+technology for managing Kubernetes operations at scale, has raised €2.9 million
+in seed funding to expand its team and accelerate the development of its
+platform. The round was led by CDP Venture Capital Sgr, with participation from
+Mistral and VERTIS SGR through its Vertis Venture 6 Digital Sud fund, which is
+partially financed by the European Union's Next-Generation EU programme.
+Clastix develops infrastructure technology for
+organisations running Kubernetes across multiple teams, environments and
+workloads. The company is targeting the operational complexity that can arise
+as the number of Kubernetes clusters grows, including the dedicated machines
+and infrastructure traditionally required to operate a control plane for each
+cluster.
+Its technology moves Kubernetes control planes
+onto shared infrastructure, allowing platform teams to reduce infrastructure
+overhead, simplify operations and manage deployments at a larger scale.
+Clastix's technology includes Kamaji, its
+open-source Hosted Control Plane engine, and kMetal, its commercial platform
+for managing Kubernetes operations across fleets. Kamaji will remain open
+source under the Apache 2.0 licence, while kMetal will continue to be developed
+for fleet management, governance and production operations.
+According to the company, its technology is
+already being used in production by infrastructure teams in Europe and North
+America across AI labs, telecommunications, cloud services and the public
+sector.
+Adriano Pezzuto
+, co-founder and CEO of
+Clastix, said the infrastructure layer supporting AI workloads will become
+increasingly important as the technology develops.
+The next phase of AI won't be decided by
+models alone but by who controls the infrastructure layer beneath them,” said
+Pezzuto. “This funding goes toward building that layer for what's coming:
+expanding our R&D to better support AI-scale workloads, and growing our
+team to bring it into new markets as they build their AI infrastructure.
+Timothée Lacroix
+, co-founder and CTO of
+Mistral, said Clastix supports the company's Kubernetes infrastructure, with
+its work on multi-tenancy and managed control planes helping Mistral operate
+training and inference clusters at scale:
+By backing Clastix, we're investing in
+Europe's AI stack. A sovereign AI ecosystem isn't just about models – it's
+about the infrastructure layer that makes them run.
+Clastix will use the funding to support
+product development, customer success, solutions engineering and go-to-market
+expansion as it expands kMetal.
+The company also plans to increase its R&D
+capabilities to support AI workloads and continue investing in Kamaji. Over the
+next three years, Clastix expects to grow its headcount as it responds to
+customer demand and builds out its capabilities for enterprise teams.
+IT-as-a-Service
+Clastix
+Write Comment
+Clastix bags €2.9M to tackle the complexity of Kubernetes at scale
+Comments
+Would you like to write the first comment?
+Login to post comments
+Follow the developments in the technology world. What would you like us to deliver to you?
+Weekly Newsletter
+Daily Newsletter
+Event Announcements
+Save my choices
+Your subscription registration has been successfully created.
+Next news
+NEXT
+DTCP closes €455M defence fund to scale Europe’s strategic tech capabilities
+Defencetech fund DTCP today closed DTCP Defence Fund I, securing €455 million in commitments. …
+Cate Lawrence
+News
+News
+Insights: Premium articles
+Subscribe to Newsletters
+Topics
+Fintech
+Healthtech
+SaaS
+Deeptech
+Mobility
+Sustainability
+Artificial Intelligence
+Tech.eu
+About
+Authors
+Contribute
+Advertise
+Pitch Your Startup
+Contact
+Events
+Cookie Settings
+Privacy Policy
+Terms & Conditions
+A
+webrazzi
+company
+A
+webrazzi
+company
+All Rights Reserved. © 2026

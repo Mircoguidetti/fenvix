@@ -1,0 +1,81 @@
+URL: https://sedai.io/index.md
+Scaricata: 2026-12-14 12:09 UTC
+HTTP: 200 text/markdown; charset=utf-8 
+---
+# Lower Your Infrastructure Costs with AI
+Sedai is autonomous AI that safely optimizes your entire stack. Save 50% on AWS, Microsoft Azure, Google Cloud, on-prem Kubernetes, AI agents, and GPUs.
+## Optimize
+Sedai is autonomous AI that lowers your infrastructure costs, from right-sizing Kubernetes clusters to routing AI agents. There’s no toil. No tuning. Just 50% savings on infra.
+## The AI that Lowers Costs
+Without Breaking Prod.
+Sedai uses patented, purpose-built AI to learn what every application & agent actually needs to run at peak efficiency. Then it acts on that knowledge to cut your costs in small, verified steps.
+## You Control Exactly
+How Sedai Optimizes.
+Sedai lets you choose its operating mode, speed settings, and hard limits for each resource. You can switch to full Autopilot as you build trust.
+Recommendations you review
+and apply yourself.
+Pre-checked changes you
+approve in one click.
+Continuous optimization, 24/7
+inside your hard limits.
+## The Top Engineering Teams Trust Sedai.
+Palo Alto Networks. GSK. Avis. HP. These customers rely on Sedai to manage their critical infrastructure — autonomously — because we’ve never caused an issue. Never.
+You can hire an army of SREs. Or you can turn on Sedai.
+### $5M
+“Sedai has helped us save millions of dollars by optimizing and managing our own back-end services. [The] autonomous system is transformative.”
+### SVP of Engineering
+### 1,000+
+“Nothing is more important than eliminating toil for my team. Now, Sedai handles thousands of cloud optimizations for us, completely on Autopilot.”
+### Director of Data Engineering
+### 42%
+“By having Sedai in place, we’re not just saving money. We’re preventing would-be customer problems before they become an issue.”
+### VP of Engineering
+### 77%
+“The AI manages and optimizes every application, every second of the day, so Belcorp’s cloud is always efficient and reliable. Sedai gives us that confidence.”
+### Chief Digital Officer
+## Supercharge Your Stack
+Sedai boosts your entire stack to peak performance.
+### Containers
+### Sedai rightsizes workloads, tunes scaling, and optimizes nodes & clusters to cut costs while meeting SLOs.
+### VMs
+### Sedai rightsizes instances & tunes autoscaling policies to balance performance, resilience, & cloud spend across environments — without manual analysis or tuning.
+### Serverless
+### Sedai tunes memory, concurrency, & scheduling to hit latency targets at the best price-per-ms across AWS Lambda, Azure Functions, & Cloud Functions.
+### Storage
+### Sedai trims storage spend while meeting retention and performance requirements—automating lifecycle tiering, right-sizing IOPS/throughput, and cleaning up waste across clouds.
+### Data & Streaming
+### Sedai cuts data & streaming platform costs by right-sizing clusters, tuning autoscaling, & aligning configurations with real workload behavior. Teams get lower cost per run & clear visibility into realized savings.
+## Sedai is the Safe Way
+(Because we literally patented safety.)
+Yes, there are other tools that reduce cloud & AI costs. No, they’re not safe in production. Sedai holds eight U.S. patents on the ability to take autonomous action, without ever causing an incident. Zero. That’s a promise only we can make.
+## We Kill Toil
+So engineers can bring new products to life.
+Today, engineering teams are still stuck doing repetitive tasks,
+like rightsizing resources and firefighting issues. We built Sedai to
+eliminate this toil — so we can all focus on building new things.
+Because we’re engineers, too.
+## Become a Cloud Guru.
+## How Palo Alto Networks takes control of Its high-stakes cloud
+## Sign up for our newsletter to see cloud innovations — before anyone else.
+Your boss will be jealous.
+## FAQ about Sedai
+### How much does Sedai cost? How does pricing work?
+Sedai uses a simple, volume-based pricing model, designed to ensure our customers achieve a positive ROI. For example, we charge 1 Sedai Billing Unit (SBU) for each vCPU that our platform manages. There are no overage penalties — if you exceed your monthly commitment, you simply pay the same rate for the extra usage. You can also adjust your commitment, as your needs change over time. Please [book a demo](http://sedai.io/demo) to discuss our specific pricing options & discounts.
+### How does Sedai make sure that optimizations never cause availability issues or degrade performance?
+Safe optimization is our secret sauce. When Sedai identifies a potential cost or performance improvement, our platform makes that optimization in gradual steps, while continuously validating the impact of the change on your environment. For example, if Sedai determines it can lower the memory limit of a container without impacting performance, it won’t make a big change all at once, from say 12 to 4 GB. Instead, Sedai will gradually lower the memory to achieve maximum cost savings, until the exact point where performance is impacted.
+### Which cloud providers does Sedai support? And what specific services can Sedai optimize?
+Sedai supports the widest range of cloud services & on-prem workloads in our industry. This includes all the major cloud providers: AWS, Microsoft Azure, Google Cloud Platform, & Oracle Cloud Infrastructure. We’re the experts at optimizing Kubernetes — think EKS, AKS, & GKE, as well as on-prem, self-managed clusters. But our platform is unique in going way beyond K8s. Sedai also optimizes storage, data platforms, and AI/ML workloads. Check out our [integrations page](http://sedai.io/integrations) for the full list.
+### What makes Sedai different from competitors? Why choose Sedai?
+Only Sedai deeply understands how your applications behave, which is why our platform can optimize safely without causing performance or availability issues. Most tools either stop at recommendations or make risky changes based on surface-level metrics like CPU and memory utilization. Sedai goes deeper. Our patented ML models learn what your applications actually need by analyzing traffic patterns, dependencies, and golden signals like latency, errors, traffic, and saturation. That application-aware approach is what makes Sedai safe in production. To date, Sedai has performed more than 25 million optimizations with zero incidents.
+### Will I be able to control Sedai’s actions? What if we want to roll back a change?
+Sedai offers three operating modes that give you full control. In Datapilot mode, Sedai provides read-only recommendations, for you to implement. In Copilot mode, Sedai lets your team approve optimizations with one click, which Sedai then safely executes. Once you trust the platform, you can turn on Autopilot mode for resources or environments that you select, which enables Sedai to make optimizations autonomously. Across the board, Sedai enables your team to instantly roll back a change, schedule maintenance windows, & pause optimizations for any reason.
+### How does Sedai integrate with our CI/CD pipeline? Does it lead to IaC drift?
+Sedai is built to work alongside your existing CI/CD & GitOps workflows. Whenever Sedai optimizes a resource, it automatically opens a pull request in your Git repository reflecting the changes, keeping your IaC in sync across Terraform, Helm, & Kustomize. If your pipeline would otherwise overwrite Sedai's changes, our built-in overwrite protection (including a Kubernetes Admission Controller for GitOps tools like Argo CD or Flux) ensures optimizations are preserved, without disrupting your workflow. The result: full auditability, no hidden drift, & no rip-and-replace required.
+### What is the difference between an “automated” system and a truly “autonomous” system, like Sedai?
+This is the #1 most important question to ask when you’re evaluating any system that will make changes in production, without a human in the loop. Automated systems follow rigid instructions & scripts: “if X, then do Y.” Meanwhile, autonomous systems make decisions in real time to achieve big-picture goals, like upholding your SLO for latency when your website traffic spikes. Sedai is able to make these intelligent, contextual decisions, because our platform uses ML to understand the behavior of your apps. For a deeper answer, check out this [in-depth blog](https://sedai.io/blog/automated-vs-autonomous-why-the-difference-matters-for-modern-cloud-operations).
+### How do you assess Sedai’s impact on application performance? What metrics does the platform look at?
+Sedai uses a combination of metrics to paint a full picture of your application behavior. This includes the “golden signals” of latency, traffic, errors, & saturation — as well as seasonal trends. Our platform integrates with your existing APM tools, and then it applies patented machine learning to develop a thorough understanding of each app & microservice.
+### Do we have to install agents for Sedai to work?
+Sedai offers both agent-based and agentless deployment options, dependent on your use case. For most cloud resources, Sedai connects securely via IAM permissions, without requiring an agent. However, for Kubernetes clusters, we recommend using our Smart Agent for deeper integration. You can also choose agentless setups for AKS, EKS, & GKE clusters, if you prefer. Onboarding is quick — typically just 15 minutes.
+### I have a technical question that isn’t answered here. Now what?
+You can try asking our website chatbot. But the best way is to [schedule a meeting](http://sedai.io/demo) with our team. This will be a 30-minute conversation with a technical expert, who can address any question about how Sedai works with your infrastructure and tools.

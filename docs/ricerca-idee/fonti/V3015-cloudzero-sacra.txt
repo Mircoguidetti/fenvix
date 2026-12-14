@@ -1,0 +1,197 @@
+URL: https://sacra.com/research/cloudzero-at-42m-arr-growing-757-yoy/
+Scaricata: 2026-12-14 12:10 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+CloudZero at $42M ARR growing 757% YoY | Sacra
+Features
+Customers
+Docs
+Pricing
+Unlock
+Full Access
+Sign In
+Your Feed
+Workspace
+Saves
+Charts
+Questions
+Explore
+Companies
+Categories
+Reports
+About
+Features
+Customers
+Docs
+Pricing
+Community
+New Chat
+Your Feed
+Briefings
+Workspace
+Saves
+Charts
+Questions
+Explore
+Companies
+Categories
+Reports
+Community
+CloudZero
+#b2b
+CloudZero at $42M ARR growing 757% YoY
+Save
+Jan-Erik Asplund
+Published Mar 30th, 2026
+View PDF
+Embed PDF
+Highlight
+Unhighlight
+TL;DR: As spend on tokens, GPU-hours, and model calls floods enterprise cloud bills,
+CloudZero
+is doing for AI spend what it did for traditional cloud spend: making it attributable & comprehensible for SaaS CFOs. Sacra estimates
+CloudZero hit $42M ARR in March 2026, up ~757% YoY
+. For more, check out our
+full report
+and
+dataset
+on
+CloudZero
+.
+Key points via Sacra AI:
+As enterprise cloud spend doubled from $300B to $600B+ between 2019 and 2024, SaaS CFOs looking at their AWS, Azure, and GCP bills still couldn’t answer basic questions about which customers were profitable, which features were expensive, and which products had low gross margins—creating the opening for
+CloudZero
+(founded in 2016, $112M raised, Matrix) to launch as a cloud cost management platform that produces unit-cost metrics like cost per customer and cost per feature by inferring actual cost-to-serve from billing data, resource metadata, and usage telemetry without manual tagging.
+Rather than charging per seat, CloudZero monetizes as tiered enterprise SaaS priced against the size of a customer's cloud bill
+—charging a blended take rate of roughly 0.5% of spend under management—with unlimited users, scaling as customers’ infrastructure budgets grow & selling primarily into engineering, FinOps, finance, and DevOps teams.
+After building its early base in mid-market digital-native SaaS companies,
+CloudZero's growth has increasingly come from moving upmarket into enterprises
+like DraftKings, Expedia,
+Grammarly
+, Moody's, and PetSmart with $50M+ annual infrastructure budgets and multi-vendor deployments that make managing spend with native hyperscaler tools impossible, with
+Sacra estimating that CloudZero hit $42M ARR in March 2026, growing roughly 757% year-over-year
+.
+Compare to public cloud observability platforms that have cloud cost management products for finops teams like Datadog (NASDAQ: DDOG) at $3.43B revenue in 2025, up 28% YoY, valued at $40.4B for an 11.8x multiple and New Relic (formerly NYSE: NEWR) at $926M revenue in 2023, up 18% YoY, valued at $6.5B (acquired by PE) for a 7.0x multiple.
+With enterprises shifting from buying just cloud compute (storage, EC2, networking) to also buying AI inference (tokens, GPU-hours, model calls), AI spend on
+CloudZero
+'s platform is growing ~2x faster than traditional cloud spend, with every dollar of new AI infrastructure budget expanding the billable base without requiring a new sales motion.
+As cloud & AI cost management becomes more autonomously-managed via AI agents,
+the source of value moves up the stack, from visibility & dashboards of spend to actively controlling the flow of spend and saving customers money
+, a transition that provides a huge opening for startups like
+CloudZero
+, Vantage ($25M raised, Scale Venture Partners), Finout ($85M raised, Team8 Capital), and Sedai ($39M raised, Norwest Venture Partners).
+Read more from
+CloudZero
+Save
+CloudZero
+CloudZero revenue, growth, and valuation
+#b2b
+Unlocked Report
+Continue Reading
+Read more from
+#b2b
+Save
+Neo4j
+Neo4j revenue, growth, and valuation
+#machine-learning
+#modern-data-stack
+#databases
+#b2b
+Unlocked Report
+Continue Reading
+Save
+Vanta
+Vanta revenue, growth, and valuation
+#soc-2
+#b2b
+Unlocked Report
+Continue Reading
+Save
+Oneleet
+Oneleet revenue, growth, and valuation
+#soc-2
+#b2b
+Unlocked Report
+Continue Reading
+Create a free account, or log in.
+Gain access to limited free reports, models, datasets, interviews and memos.
+Continue with Google
+or
+Email
+Continue
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Free article limit reached.
+Upgrade your account to get unlimited access to all reports, interviews, and community features.
+Upgrade
+Cancel anytime. No commitment required.
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Standard membership required.
+Upgrade your account to get unlimited access to all reports, interviews, and community features
+Upgrade
+Cancel anytime. No commitment required.
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Standard membership required.
+Sign up or log in to your Standard account to get unlimited access to all reports, interviews, and community features
+Continue with Google
+or
+Email
+Continue
+By continuing, you agree to our
+Privacy Policy
+and
+Terms of Service
+.
+Drop files to attach
+Add files
+Skills
+›
+View PDF
+Embed PDF
+Featuring
+CloudZero
+Boston, United States
+Cloud cost optimization platform that ingests, allocates, and analyzes multi-cloud and AI infrastructure spend to surface savings and unit economics
+Listed In
+#b2b
+Embed Document PDF
+Embed code is missing!
+Embed options
+Height
+Width
+By embedding Sacra content on your site, you are agreeing to
+Sacra Terms of Service
+Copy
+The private markets research you need to be a better investor.
+Privacy Policy
+|
+Terms of Service
+Sacra 2025 © All Rights Reserved
+Home
+Features
+Customers
+Pricing
+About
+Sign Up
+Login
+Support
+Companies
+Categories
+Reports
+Q&A
+Search
+Docs
+Integrations
+Join the Sacra community and get private markets research and data straight to your inbox.
+Join

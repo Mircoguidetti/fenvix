@@ -1,0 +1,184 @@
+URL: https://www.docker.com/blog/enterprise-shift-in-agent-strategy/
+Scaricata: 2026-12-14 12:11 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Flexibility Over Lock-In: The Enterprise Shift in Agent Strategy | Docker
+Skip to content
+Products
+Product
+Sandboxes
+New
+Isolated environments for coding agents
+AI Governance
+New
+Govern agents and Claws across every team
+Hardened Images (DHI)
+Ship with secure, enterprise-ready images
+MCP Enterprise Gateway
+New
+Connect and manage MCP tools
+Hub
+Discover and share container images
+Desktop
+Containerize your applications
+Offload
+Run your Docker workloads in the cloud
+Solutions
+Support
+Developers
+Documentation
+Find guides for Docker products
+Getting Started
+Learn the Docker basics
+Resources
+Search a library of helpful materials
+Training
+Skill up your Docker knowledge
+Community
+Extensions SDK
+Create and share your own extensions
+Community
+Connect with other Docker developers
+Open Source
+Explore open source projects
+Preview Program
+Help shape the future of Docker
+Customers
+Customer Stories
+Get inspired with customer stories
+Onboarding
+Get started with Docker Onboarding
+Newsletter
+Get the latest Docker news
+Pricing
+Blog
+Docs
+Search
+Sign in
+Contact sales
+Toggle menu
+Flexibility Over Lock-In: The Enterprise Shift in Agent Strategy
+Posted Mar 12, 2026
+Yiwen Xu
+Building agents is now a strategic priority for 95% of respondents in our latest
+State of Agentic AI research
+, which surveyed more than 800 developers and decision-makers worldwide. The shift is happening quickly: agent adoption has moved beyond experiments and demos into early operational maturity. But the road to enterprise-scale adoption is still complex. The foundations are forming, yet far from fully integrated, production-grade platforms that teams can confidently build on.
+Security
+continues to surface as a top blocker to agent adoption. But it’s not the only one. Technical complexity is rising fast as well. Vendor lock-in is a big concern for the vast majority of the respondents surveyed.
+So how do teams cut through the complexity and prepare for a world of multi-model, multi-tool, and multi-framework agents, while avoiding vendor lock-in in their agent workflows? In this blog, we break down the key findings from our research: what teams are actually using to power their agentic workloads, and what it takes to build a more scalable, future-ready agent architecture.
+Multi-model and multi-cloud are the new normal. And complexity is rising
+Our
+recent Agent AI study
+found that enterprises are embracing multi-model and multi-cloud architectures to gain greater control over performance, customization, privacy, and compliance. Multi-model is now the norm. Nearly two-thirds of organizations (61%) combine cloud-hosted and local models. And complexity doesn’t stop there: 46% report using between four and six models within their agents, while just 2% rely on a single model.
+Deployment environments are just as diverse. 79% of respondents operate agents across two or more environments; 51% in public clouds, 40% on-premises, and 32% on serverless platforms.
+This architectural flexibility delivers control, but it also multiplies orchestration and governance efforts. Coordinating models, tools, frameworks, and environments is consistently cited as one of the hardest parts of building agents. Nearly half of respondents (48%) identify operational complexity in managing multiple components as their biggest challenge, while 43% point to increased security exposure driven by orchestration sprawl.
+The strategic shift away from vendor lock-in
+As organizations double down on agent investments, concerns about supply chain fragility are rising. Seventy-six percent of global respondents report active worries about vendor lock-in.
+Seventy-six percent of global respondents report active concerns about vendor lock-in
+Rather than consolidating, teams are responding by diversifying. They’re distributing workloads across multiple models, tools, and cloud environments to reduce dependency and maintain leverage. Among the 61% of organizations using both cloud-hosted and locally hosted models, the primary drivers are control (64%), data privacy (60%), and compliance (54%). Cost ranks significantly lower at 41%, underscoring that flexibility and governance, not cost savings are shaping architectural decisions.
+Containers power the next wave of agent adoption
+Containerization is already foundational to agent development. Nearly all organizations surveyed (94%) use containers in their agent development or production workflows and the remainder plan to adopt them.
+Nearly all organizations surveyed (94%) use containers in their agent development or production workflows and the remainder plan to adopt them.
+As agent initiatives scale, teams are extending the same cloud-native practices that power their application pipelines such as microservices architectures, CI/CD, and container orchestration to support agent workloads. Containers are not an add-on; they are the operational backbone. In fact, 94% of teams building agents rely on them.
+At the same time, early signs of orchestration standardization are emerging. Among teams building agents with Docker, 40% are using Docker Compose as their orchestration layer, a signal that familiar, container-based tooling is becoming a practical coordination layer for increasingly complex agent systems.
+The agentic future won’t be monolithic
+The agentic future won’t be monolithic. It’s already multi-cloud, multi-model, and multi-environment. That reality makes open standards and portable infrastructure foundational for sustaining enterprise trust and long-term flexibility.
+What’s needed next isn’t reinvention, but standardization around an open, interoperable and portable infrastructure: the flexibility to work across any model, tool, and agent framework, secure-by-default runtimes, consistent orchestration and integrated policy controls. Teams that invest now in a trust layer built on container principles of isolation, portability and simplicity can move beyond point productivity gains to sustainable enterprise-wide outcomes while reducing vendor lock-in risk.
+Download the
+full Agentic AI report
+for more insights and recommendations on how to scale agents for enterprise.
+Join us on March 25, 2026, for
+a webinar
+where we’ll walk through the key findings and the strategies that can help you prioritize what comes next.
+Learn more:
+Get your copy of the latest
+State of Agentic AI report
+!
+Learn more about
+Docker’s AI solutions
+Read more about
+why AI agents challenge existing governance approaches and explore a new framework designed for agentic AI
+.
+AI/ML
+Docker
+Enterprise
+Enterprise
+Research
+Table of contents
+Related Posts
+Nov 19, 2026
+Meet the New Docker: Built to Run on Trust
+Docker launches a new brand built on trust. Learn why Docker is evolving for AI agents, what stays the same, and how to run agents securely with Docker.
+Terri Avnaim
+Read now
+Dec 9, 2026
+Ito.ai is Joining Docker
+Among the many reasons I was personally so excited to join Docker was it was clear to me that the company is determined to find and hire the best. Everywhere you look at Docker, you find innovative, fast-moving teams who know the developer space like the backs of their hands. They know what keeps developers up at night, often because it’s the same thing that keeps them up at night, too. Docker was built on developers and will continue to invest in developers and their agents.
+Ori Bendet
+Read now
+Docker Captain
+Dec 8, 2026
+How to Use Docker Sandboxes with Aider
+Run Aider in Docker Sandboxes with a credentials kit that keeps your API key on the host, and use clone mode so agent-written Git hooks never reach your repo.
+Vladimir Mikhalev
+Read now
+Docker Captain
+Dec 7, 2026
+How to use Docker Sandboxes with Zed and Claude Code
+Run Claude Code in Zed inside Docker Sandboxes. Connect the sandbox over ACP so the agent builds and runs containers in a microVM, away from your host Docker.
+Pradumna Saraf
+Read now
+Products
+Products Overview
+Sandboxes
+AI Governance
+MCP Enterprise Gateway
+Hardened Images
+Hub
+Desktop
+Offload
+Resources
+Documentation
+Getting Started
+Resource Library
+Trainings
+Extensions SDK
+Community
+Open Source
+Preview Program
+Newsletter
+Pricing
+Pricing Overview
+Docker Desktop Plans
+Docker Desktop Business
+Premium Support and TAM
+Pricing FAQ
+Contact Sales
+Company
+About Us
+Blog
+Why Docker
+Trust
+Customer Success
+Partners
+Events
+Docker System Status
+Newsroom
+Brand Guidelines
+Trademark Guidelines
+Careers
+Contact Us
+Social
+GitHub
+X
+LinkedIn
+YouTube
+Instagram
+Languages
+English
+Japanese
+© 2026 Docker Inc. All rights reserved
+Terms of Use
+Privacy
+Legal
+Cookie Settings

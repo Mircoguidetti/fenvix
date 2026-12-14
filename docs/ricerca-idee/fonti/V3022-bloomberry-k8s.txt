@@ -1,0 +1,837 @@
+URL: https://bloomberry.com/data/kubernetes/
+Scaricata: 2026-12-14 12:10 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Companies that use Kubernetes (customer list)
+Bloomberry
+Explore Data
+Signup
+Login
+API
+Research
+Companies that use Kubernetes
+Analyzed and validated by
+Henley Wing Chiu
+·
+Updated
+December 7, 2026
+All
+›
+container orchestration management
+›
+Kubernetes
+We detected 1,397 companies using
+Kubernetes
+and 14 customers with upcoming renewal in the next 3 months. The most common industry is Software Development (31%) and the most common company size is 11-50 employees (41%). We find new customers by monitoring new entries and modifications to company DNS records.
+Note: We can only detect Kubernetes External DNS users and likely using Infrastructure as Code
+All Industries
+Abrasives and Nonmetallic Minerals Manufacturing
+Accessible Architecture and Design
+Accessible Hardware Manufacturing
+Accommodation and Food Services
+Accounting
+Administration of Justice
+Administrative and Support Services
+Advertising Services
+Agricultural Chemical Manufacturing
+Agriculture, Construction, Mining Machinery Manufacturing
+Airlines and Aviation
+Air, Water, and Waste Program Management
+Alternative Dispute Resolution
+Alternative Fuel Vehicle Manufacturing
+Alternative Medicine
+Ambulance Services
+Amusement Parks and Arcades
+Animal Feed Manufacturing
+Animation
+Animation and Post-production
+Apparel & Fashion
+Apparel Manufacturing
+Appliances, Electrical, and Electronics Manufacturing
+Architectural and Structural Metal Manufacturing
+Architecture and Planning
+Armed Forces
+Artificial Rubber and Synthetic Fiber Manufacturing
+Artists and Writers
+Arts & Crafts
+Audio and Video Equipment Manufacturing
+Automation Machinery Manufacturing
+Automotive
+Aviation & Aerospace
+Aviation and Aerospace Component Manufacturing
+Baked Goods Manufacturing
+Banking
+Bars, Taverns, and Nightclubs
+Bed-and-Breakfasts, Hostels, Homestays
+Beverage Manufacturing
+Biomass Electric Power Generation
+Biotechnology
+Biotechnology Research
+Blockchain Services
+Blogs
+Boilers, Tanks, and Shipping Container Manufacturing
+Book and Periodical Publishing
+Book Publishing
+Breweries
+Broadcast Media Production and Distribution
+Building Construction
+Building Equipment Contractors
+Building Finishing Contractors
+Building Materials
+Building Structure and Exterior Contractors
+Business Consulting and Services
+Business Content
+Business Intelligence Platforms
+Business Supplies & Equipment
+Cable and Satellite Programming
+Capital Markets
+Caterers
+Chemical Manufacturing
+Chemical Raw Materials Manufacturing
+Child Day Care Services
+Chiropractors
+Circuses and Magic Shows
+Civic and Social Organizations
+Civil Engineering
+Claims Adjusting, Actuarial Services
+Clay and Refractory Products Manufacturing
+Climate Data and Analytics
+Climate Technology Product Manufacturing
+Coal Mining
+Collection Agencies
+Commercial and Industrial Equipment Rental
+Commercial and Industrial Machinery Maintenance
+Commercial and Service Industry Machinery Manufacturing
+Commercial Real Estate
+Communications Equipment Manufacturing
+Community Development and Urban Planning
+Community Services
+Computer and Network Security
+Computer Games
+Computer Hardware
+Computer Hardware Manufacturing
+Computer Networking
+Computer Networking Products
+Computers and Electronics Manufacturing
+Conservation Programs
+Construction
+Construction Hardware Manufacturing
+Consumer Electronics
+Consumer Goods
+Consumer Goods Rental
+Consumer Services
+Correctional Institutions
+Cosmetics
+Cosmetology and Barber Schools
+Courts of Law
+Credit Intermediation
+Cutlery and Handtool Manufacturing
+Dairy
+Dairy Product Manufacturing
+Dance Companies
+Data Infrastructure and Analytics
+Data Security Software Products
+Defense and Space Manufacturing
+Defense & Space
+Dentists
+Design
+Design Services
+Desktop Computing Software Products
+Digital Accessibility Services
+Distilleries
+Economic Programs
+Education
+Education Administration Programs
+Education Management
+E-learning
+E-Learning Providers
+Electrical Equipment Manufacturing
+Electric Lighting Equipment Manufacturing
+Electric Power Generation
+Electric Power Transmission, Control, and Distribution
+Electronic and Precision Equipment Maintenance
+Embedded Software Products
+Emergency and Relief Services
+Energy Technology
+Engineering Services
+Engines and Power Transmission Equipment Manufacturing
+Entertainment
+Entertainment Providers
+Environmental Quality Programs
+Environmental Services
+Equipment Rental Services
+Events Services
+Executive Offices
+Executive Search Services
+Fabricated Metal Products
+Facilities Services
+Family Planning Centers
+Farming
+Farming, Ranching, Forestry
+Fashion Accessories Manufacturing
+Financial Services
+Fine Art
+Fine Arts Schools
+Fire Protection
+Fisheries
+Flight Training
+Food and Beverage Manufacturing
+Food and Beverage Retail
+Food and Beverage Services
+Food & Beverages
+Food Production
+Footwear and Leather Goods Repair
+Footwear Manufacturing
+Forestry and Logging
+Fossil Fuel Electric Power Generation
+Freight and Package Transportation
+Fruit and Vegetable Preserves Manufacturing
+Fuel Cell Manufacturing
+Fundraising
+Funds and Trusts
+Funeral Services
+Furniture
+Furniture and Home Furnishings Manufacturing
+Gambling Facilities and Casinos
+Geothermal Electric Power Generation
+Glass, Ceramics and Concrete Manufacturing
+Glass Product Manufacturing
+Golf Courses and Country Clubs
+Government Administration
+Government Relations
+Government Relations Services
+Graphic Design
+Ground Passenger Transportation
+Health and Human Services
+Health, Wellness & Fitness
+Higher Education
+Highway, Street, and Bridge Construction
+Historical Sites
+Holding Companies
+Home Health Care Services
+Horticulture
+Hospitality
+Hospitals
+Hospitals and Health Care
+Hotels and Motels
+Household and Institutional Furniture Manufacturing
+Household Appliance Manufacturing
+Household Services
+Housing and Community Development
+Housing Programs
+Human Resources
+Human Resources Services
+HVAC and Refrigeration Equipment Manufacturing
+Hydroelectric Power Generation
+Import & Export
+Individual and Family Services
+Industrial Automation
+Industrial Machinery Manufacturing
+Industry Associations
+Information Services
+Information Technology & Services
+Insurance
+Insurance Agencies and Brokerages
+Insurance and Employee Benefit Funds
+Insurance Carriers
+Interior Design
+International Affairs
+International Trade and Development
+Internet Marketplace Platforms
+Internet News
+Internet Publishing
+Interurban and Rural Bus Services
+Investment Advice
+Investment Banking
+Investment Management
+IT Services and IT Consulting
+IT System Custom Software Development
+IT System Data Services
+IT System Design Services
+IT System Installation and Disposal
+IT System Operations and Maintenance
+IT System Testing and Evaluation
+IT System Training and Support
+Janitorial Services
+Landscaping Services
+Language Schools
+Laundry and Drycleaning Services
+Law Enforcement
+Law Practice
+Leasing Non-residential Real Estate
+Leasing Residential Real Estate
+Leather Product Manufacturing
+Legal Services
+Legislative Offices
+Leisure, Travel & Tourism
+Libraries
+Lime and Gypsum Products Manufacturing
+Loan Brokers
+Luxury Goods & Jewelry
+Machinery Manufacturing
+Magnetic and Optical Media Manufacturing
+Manufacturing
+Maritime
+Maritime Transportation
+Marketing Services
+Market Research
+Mattress and Blinds Manufacturing
+Measuring and Control Instrument Manufacturing
+Meat Products Manufacturing
+Mechanical Or Industrial Engineering
+Media and Telecommunications
+Media Production
+Medical and Diagnostic Laboratories
+Medical Device
+Medical Equipment Manufacturing
+Medical Practices
+Mental Health Care
+Metal Ore Mining
+Metal Treatments
+Metal Valve, Ball, and Roller Manufacturing
+Metalworking Machinery Manufacturing
+Military and International Affairs
+Mining
+Mobile Computing Software Products
+Mobile Food Services
+Mobile Gaming Apps
+Motor Vehicle Manufacturing
+Motor Vehicle Parts Manufacturing
+Movies and Sound Recording
+Movies, Videos, and Sound
+Museums
+Museums, Historical Sites, and Zoos
+Music
+Musicians
+Nanotechnology Research
+Natural Gas Distribution
+Natural Gas Extraction
+Newspaper Publishing
+Nonmetallic Mineral Mining
+Non-profit Organization Management
+Non-profit Organizations
+Nonresidential Building Construction
+Nuclear Electric Power Generation
+Nursing Homes and Residential Care Facilities
+Office Administration
+Office Furniture and Fixtures Manufacturing
+Oil and Coal Product Manufacturing
+Oil and Gas
+Oil Extraction
+Oil, Gas, and Mining
+Online and Mail Order Retail
+Online Audio and Video Media
+Online Media
+Operations Consulting
+Optometrists
+Outpatient Care Centers
+Outsourcing and Offshoring Consulting
+Outsourcing/Offshoring
+Packaging and Containers Manufacturing
+Packaging & Containers
+Paint, Coating, and Adhesive Manufacturing
+Paper and Forest Product Manufacturing
+Paper & Forest Products
+Pension Funds
+Performing Arts
+Performing Arts and Spectator Sports
+Periodical Publishing
+Personal and Laundry Services
+Personal Care Product Manufacturing
+Personal Care Services
+Pet Services
+Pharmaceutical Manufacturing
+Philanthropic Fundraising Services
+Philanthropy
+Photography
+Physical, Occupational and Speech Therapists
+Physicians
+Pipeline Transportation
+Plastics and Rubber Product Manufacturing
+Plastics Manufacturing
+Political Organizations
+Postal Services
+Primary and Secondary Education
+Primary Metal Manufacturing
+Printing Services
+Professional Organizations
+Professional Services
+Professional Training and Coaching
+Program Development
+Public Assistance Programs
+Public Health
+Public Policy
+Public Policy Offices
+Public Relations and Communications Services
+Public Safety
+Racetracks
+Radio and Television Broadcasting
+Railroad Equipment Manufacturing
+Rail Transportation
+Ranching
+Ranching and Fisheries
+Real Estate
+Real Estate Agents and Brokers
+Real Estate and Equipment Rental Services
+Recreational Facilities
+Regenerative Design
+Religious Institutions
+Renewable Energy Equipment Manufacturing
+Renewable Energy Power Generation
+Renewable Energy Semiconductor Manufacturing
+Renewables & Environment
+Repair and Maintenance
+Research
+Research Services
+Residential Building Construction
+Restaurants
+Retail
+Retail Apparel and Fashion
+Retail Appliances, Electrical, and Electronic Equipment
+Retail Art Dealers
+Retail Art Supplies
+Retail Books and Printed News
+Retail Building Materials and Garden Equipment
+Retail Florists
+Retail Furniture and Home Furnishings
+Retail Gasoline
+Retail Groceries
+Retail Health and Personal Care Products
+Retail Luxury Goods and Jewelry
+Retail Motor Vehicles
+Retail Musical Instruments
+Retail Office Equipment
+Retail Office Supplies and Gifts
+Retail Pharmacies
+Retail Recyclable Materials & Used Merchandise
+Reupholstery and Furniture Repair
+Robotics Engineering
+Robot Manufacturing
+Rubber Products Manufacturing
+Satellite Telecommunications
+Savings Institutions
+School and Employee Bus Services
+Seafood Product Manufacturing
+Secretarial Schools
+Securities and Commodity Exchanges
+Security and Investigations
+Security Guards and Patrol Services
+Security Systems Services
+Semiconductor Manufacturing
+Semiconductors
+Services for Renewable Energy
+Services for the Elderly and Disabled
+Sheet Music Publishing
+Shipbuilding
+Shuttles and Special Needs Transportation Services
+Sightseeing Transportation
+Skiing Facilities
+Smart Meter Manufacturing
+Soap and Cleaning Product Manufacturing
+Social Networking Platforms
+Software Development
+Solar Electric Power Generation
+Sound Recording
+Space Research and Technology
+Specialty Trade Contractors
+Spectator Sports
+Sporting Goods
+Sporting Goods Manufacturing
+Sports and Recreation Instruction
+Sports Teams and Clubs
+Spring and Wire Product Manufacturing
+Staffing and Recruiting
+Steam and Air-Conditioning Supply
+Strategic Management Services
+Subdivision of Land
+Sugar and Confectionery Product Manufacturing
+Surveying and Mapping Services
+Taxi and Limousine Services
+Technical and Vocational Training
+Technology, Information and Internet
+Technology, Information and Media
+Telecommunications
+Telecommunications Carriers
+Telephone Call Centers
+Temporary Help Services
+Textile Manufacturing
+Theater Companies
+Think Tanks
+Tobacco
+Tobacco Manufacturing
+Translation and Localization
+Transportation Equipment Manufacturing
+Transportation, Logistics, Supply Chain and Storage
+Transportation Programs
+Transportation/Trucking/Railroad
+Travel Arrangements
+Truck Transportation
+Trusts and Estates
+Turned Products and Fastener Manufacturing
+Urban Transit Services
+Utilities
+Utilities Administration
+Utility System Construction
+Vehicle Repair and Maintenance
+Venture Capital and Private Equity Principals
+Veterinary
+Veterinary Services
+Vocational Rehabilitation Services
+Warehousing
+Warehousing and Storage
+Waste Collection
+Waste Treatment and Disposal
+Water Supply and Irrigation Systems
+Water, Waste, Steam, and Air Conditioning Services
+Wellness and Fitness Services
+Wholesale
+Wholesale Alcoholic Beverages
+Wholesale Apparel and Sewing Supplies
+Wholesale Appliances, Electrical, and Electronics
+Wholesale Building Materials
+Wholesale Chemical and Allied Products
+Wholesale Computer Equipment
+Wholesale Drugs and Sundries
+Wholesale Food and Beverage
+Wholesale Footwear
+Wholesale Furniture and Home Furnishings
+Wholesale Hardware, Plumbing, Heating Equipment
+Wholesale Import and Export
+Wholesale Luxury Goods and Jewelry
+Wholesale Machinery
+Wholesale Metals and Minerals
+Wholesale Motor Vehicles and Parts
+Wholesale Paper Products
+Wholesale Petroleum and Petroleum Products
+Wholesale Photography Equipment and Supplies
+Wholesale Raw Farm Products
+Wholesale Recyclable Materials
+Wind Electric Power Generation
+Wineries
+Wine & Spirits
+Wireless Services
+Women's Handbag Manufacturing
+Wood Product Manufacturing
+Writing and Editing
+Zoos and Botanical Gardens
+All Sizes
+1 employee
+2-10
+11-50
+51-200
+201-500
+501-1,000
+1,001-5,000
+5,001-10,000
+10,001+
+All Countries
+🇦🇷 Argentina
+🇦🇺 Australia
+🇦🇹 Austria
+🇧🇪 Belgium
+🇧🇷 Brazil
+🇨🇦 Canada
+🇨🇱 Chile
+🇨🇳 China
+🇨🇴 Colombia
+🇨🇿 Czech Republic
+🇩🇰 Denmark
+🇪🇬 Egypt
+🇫🇮 Finland
+🇫🇷 France
+🇩🇪 Germany
+🇬🇷 Greece
+🇮🇩 Indonesia
+🇮🇳 India
+🇮🇪 Ireland
+🇮🇱 Israel
+🇮🇹 Italy
+🇯🇵 Japan
+🇰🇷 South Korea
+🇲🇾 Malaysia
+🇲🇽 Mexico
+🇳🇱 Netherlands
+🇳🇿 New Zealand
+🇳🇴 Norway
+🇵🇭 Philippines
+🇵🇱 Poland
+🇵🇹 Portugal
+🇷🇺 Russia
+🇸🇦 Saudi Arabia
+🇸🇬 Singapore
+🇿🇦 South Africa
+🇪🇸 Spain
+🇸🇪 Sweden
+🇨🇭 Switzerland
+🇹🇭 Thailand
+🇹🇷 Turkey
+🇦🇪 UAE
+🇺🇦 Ukraine
+🇬🇧 United Kingdom
+🇺🇸 United States
+🇻🇳 Vietnam
+All Regions
+Africa
+Asia
+Europe
+North America
+Oceania
+South America
+Apply Filters
+🔔 Create Alert
+Export All
+All Companies (1397)
+Estimated annual anniversary in next 3 months (14)
+⏱️ Data is delayed by 1 month. To show real-time data,
+sign up for a free trial
+or
+login
+Company
+Employees
+Industry
+Country
+Region
+Usage Start Date
+Danalock ApS
+11–50
+Appliances, Electrical, and Electronics Manufacturing
+Denmark
+Europe
+2026-11-09
+PeopleSpheres
+51–200
+Software Development
+France
+Europe
+2026-11-07
+webassign.net
+2–10
+N/A
+N/A
+North America
+2026-11-03
+Function Point
+11–50
+IT Services and IT Consulting
+Canada
+North America
+2026-11-02
+Viafoura
+51–200
+Software Development
+Canada
+North America
+2026-11-01
+Gift Card Cencosud
+10,001+
+Retail
+Chile
+South America
+2026-10-31
+TradeStation
+501–1,000
+Financial Services
+United States
+North America
+2026-10-23
+BeProfit
+11–50
+Software Development
+United States
+North America
+2026-10-23
+Aquant
+51–200
+Software Development
+United States
+North America
+2026-10-22
+Quantiix
+11–50
+Automation Machinery Manufacturing
+Israel
+Europe
+2026-10-16
+Schub
+11–50
+IT Services and IT Consulting
+United States
+North America
+2026-10-13
+Printify
+501–1,000
+Software Development
+United States
+North America
+2026-10-12
+emax digital
+11–50
+IT Services and IT Consulting
+Germany
+Europe
+2026-10-10
+Nivo
+11–50
+Software Development
+United Kingdom
+Europe
+2026-10-10
+Chainflip Labs
+11–50
+Software Development
+Germany
+Europe
+2026-10-10
+Melbourne Owners Corporation Services (MOCS)
+11–50
+Real Estate
+Australia
+Oceania
+2026-10-09
+Dillien
+11–50
+Software Development
+Norway
+Europe
+2026-10-05
+GCPay - An Autodesk Company
+11–50
+Software Development
+United States
+North America
+2026-10-04
+Nuvidio
+51–200
+Software Development
+Brazil
+South America
+2026-10-03
+Teleo
+2–10
+Mental Health Care
+N/A
+N/A
+2026-09-29
+← Previous
+Showing
+1-20
+Next →
+New Users (Companies) Detected Over Time
+i
+The count of new companies shown here may differ from the total in the table above. This is intentional. We apply a consistent baseline to ensure month-over-month comparisons are apples-to-apples rather than affected by when data was first collected.
+Only include users that were initialized before:
+Only show trends after:
+Update
+Loading trends...
+No trend data available for this vendor.
+Market Insights
+🏢 Top Industries
+Software Development
+405 (31%)
+Technology, Information and Internet
+154 (12%)
+Financial Services
+124 (9%)
+IT Services and IT Consulting
+81 (6%)
+Computer and Network Security
+33 (3%)
+📏 Company Size Distribution
+11-50 employees
+573 (41%)
+51-200 employees
+393 (28%)
+2-10 employees
+203 (15%)
+201-500 employees
+102 (7%)
+501-1,000 employees
+58 (4%)
+📊 Who usually uses Kubernetes and for what use cases?
+Source: Analysis of job postings that mention Kubernetes (using the Bloomberry Jobs API)
+Job titles that mention Kubernetes
+i
+Based on an analysis of job titles from postings that mention Kubernetes.
+Job Title
+Share
+Director, Software Engineering
+11%
+Vice President, Engineering
+11%
+Director, DevOps
+9%
+Head of Engineering
+7%
+I noticed that Kubernetes purchasing decisions are concentrated among engineering leadership, with Directors of Software Engineering and Vice Presidents of Engineering each representing 11% of postings, followed by Directors of DevOps at 9%. These leaders are focused on platform modernization and cloud transformation. They're hiring for capabilities around container orchestration, microservices architecture, and multi-cloud strategies, indicating they view Kubernetes as foundational infrastructure for enterprise digital transformation.
+The hands-on users are a diverse group spanning DevOps engineers, site reliability engineers, platform engineers, and full-stack developers. These practitioners work with Kubernetes daily to deploy containerized applications, manage CI/CD pipelines, ensure high availability, and maintain observability across distributed systems. Individual contributor roles emphasize skills in Docker, Helm, Jenkins, Terraform, and cloud platforms like AWS and Azure, showing that Kubernetes sits at the center of modern development workflows.
+The core pain points revolve around scalability, reliability, and modernization. Companies want to "deliver world-class customer experiences faster, easier, and more efficiently" and build "scalable, reliable, maintainable, high-performing" systems. Many are "migrating from on-premises to cloud-native architectures" and need to "ensure 99.999%+ uptime" for mission-critical services. The emphasis on "automation," "infrastructure as code," and "observability" reveals organizations struggling to manage complexity at scale while maintaining security and compliance across hybrid environments.
+👥 What types of companies use Kubernetes?
+Source: Analysis of Linkedin bios of 1,397 companies that use Kubernetes
+Company Characteristics
+i
+Shows how much more likely Kubernetes customers are to have each trait compared to all companies. For example, 2.0x means customers are twice as likely to have that characteristic.
+Trait
+Likelihood
+Funding Stage:
+Series D
+106.1x
+Funding Stage:
+Series C
+73.7x
+Funding Stage:
+Series B
+67.2x
+Industry:
+Blockchain Services
+29.2x
+Industry:
+Data Infrastructure and Analytics
+23.5x
+Country:
+Cyprus
+21.2x
+I noticed that Kubernetes users span an enormous range, but they share a common trait: they're building complex digital products that need to scale. These aren't simple websites. They're companies running SaaS platforms (Tonkean's process orchestration, Hostfully's property management), fintech infrastructure (Bluebulb's cross-border payments, LINA's Open Finance integration), AI and machine learning products (Arcee AI's language models, Terra Security's agentic penetration testing), and real-time data systems (NetSpring's analytics, Health Gorilla's health data exchange). Many are two-sided marketplaces or platforms connecting multiple parties.
+The stage distribution surprised me. While there are Series A and B companies with significant funding (Enter with $35M, Tonkean with $50M, Provable with $200M), I also found many smaller teams under 50 employees, including pre-seed startups and bootstrapped companies. The larger enterprises (OTTO with 6,000 employees, Doctoralia Brasil with 700+) appear to be mature digital-first businesses. The common thread isn't size but technical ambition.
+🔧 What other technologies do Kubernetes customers also use?
+Source: Analysis of tech stacks from 1,397 companies that use Kubernetes
+Commonly Paired Technologies
+i
+Shows how much more likely Kubernetes customers are to use each tool compared to the general population. For example, 287x means customers are 287 times more likely to use that tool.
+Technology
+Likelihood
+Argo CD
+208.2x
+Atlassian StatusPage
+113.7x
+Auth0
+98.3x
+Docker Hub
+49.2x
+AWS Route 53
+29.2x
+Hubspot
+25.0x
+I analyzed the tech stack correlations and found that Kubernetes users are typically high-growth technology companies with sophisticated cloud infrastructure needs and strong product-led growth motions. The presence of tools like Auth0, Argo CD, and Docker Hub tells me these are developer-centric organizations building complex applications at scale, while HubSpot Marketing Hub and StatusPage indicate they're also focused on customer acquisition and retention through modern SaaS playbooks.
+The pairing of Kubernetes with Argo CD makes perfect sense because companies running containerized infrastructure need automated deployment pipelines. These teams are practicing GitOps and continuous delivery, which means they're shipping code frequently and need reliability. The strong correlation with Auth0 suggests these companies are building multi-tenant applications where authentication is critical infrastructure, not just a feature. They're choosing to outsource security rather than build it themselves, which is typical of teams focused on their core product. The StatusPage correlation is particularly telling because it shows these companies have enough customers that uptime communication has become a business priority.
+My analysis reveals these are primarily product-led growth companies in expansion mode. They have the technical sophistication to manage Kubernetes but also invest heavily in marketing automation through HubSpot. This combination suggests they've found product-market fit and are scaling both their infrastructure and their go-to-market efforts simultaneously. They're likely Series B or later, with engineering teams large enough to justify complex orchestration but still nimble enough to adopt modern DevOps practices.
+Alternatives and Competitors to Kubernetes
+Explore vendors that are alternatives in this category
+Portainer
+Kubernetes
+Amazon EKS
+Bloomberry vs Builtwith
+Wappalyzer alternatives
+LinkedIn
+Email
+© 2018 - 2025 Bloomberry, a product from
+Revealera
+×
+Error
+×
+Export Limit
+Only 20 rows are exported for anonymous users. To export more,
+sign up for a free trial
+or
+login
+OK, Download CSV
+Loading data...

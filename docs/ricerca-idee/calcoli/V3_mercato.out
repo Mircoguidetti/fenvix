@@ -1,0 +1,21 @@
+V3 modo 1 (dal basso). Quota media della spesa cloud su Kubernetes (CNCF 2023): 0.276
+
+--- scenario basso ---
+A tutte (>=50k$/mese cloud)  aziende=    9,124  spesa K8s/azienda/anno=   2.78 M$  spesa totale=   25.32 G$  risparmio=20%  quota=15%  FONDO COMMISSIONI=    759.6 M$/anno
+B Europa                     aziende=    2,322  spesa K8s/azienda/anno=   0.92 M$  spesa totale=    2.13 G$  risparmio=20%  quota=15%  FONDO COMMISSIONI=     63.8 M$/anno
+C agenti su K8s proprio      aziende=       10  spesa K8s/azienda/anno=   0.50 M$  spesa totale=    0.01 G$  risparmio=30%  quota=25%  FONDO COMMISSIONI=      0.4 M$/anno
+  (quota aziende target=9.4%)
+
+--- scenario alto ---
+A tutte (>=50k$/mese cloud)  aziende=   39,121  spesa K8s/azienda/anno=   4.92 M$  spesa totale=  192.38 G$  risparmio=50%  quota=30%  FONDO COMMISSIONI=  28856.6 M$/anno
+B Europa                     aziende=    7,354  spesa K8s/azienda/anno=   4.92 M$  spesa totale=   36.16 G$  risparmio=50%  quota=30%  FONDO COMMISSIONI=   5424.5 M$/anno
+C agenti su K8s proprio      aziende=      782  spesa K8s/azienda/anno=   2.00 M$  spesa totale=    1.56 G$  risparmio=50%  quota=25%  FONDO COMMISSIONI=    195.6 M$/anno
+  (quota aziende target=20.6%)
+
+FORBICE (fondo commissioni annuo, tutti i venditori, tetto teorico):
+  A: 759.6 - 28,856.6 M$/anno
+  B: 63.8 - 5,424.5 M$/anno
+  C: 0.4 - 195.6 M$/anno
+Controllo basso: spesa K8s totale A = 25 G$/anno (tetto: 600 G$+ di spesa cloud mondiale 2024, V3015, x 17-28% su Kubernetes)
+Controllo alto: spesa K8s totale A = 192 G$/anno (tetto: 600 G$+ di spesa cloud mondiale 2024, V3015, x 17-28% su Kubernetes)
+CONTROLLO sondaggio alla lettera (d=1, N alto): 475 G$/anno -> impossibile, escluso.

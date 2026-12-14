@@ -1,0 +1,178 @@
+URL: https://itassetmanagement.net/2026/01/07/flexera-buys-prosperops-and-chaos-genius-from-dashboards-to-execution/
+Scaricata: 2026-12-14 12:09 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Flexera buys ProsperOps (and Chaos Genius): from dashboards to execution - ITAM Review
+Skip to content
+Menu
+Home
+About the ITAM Review
+Market Briefing
+Contact
+Subscribe
+Flexera buys ProsperOps (and Chaos Genius): from dashboards to execution
+Flexera have acquired FinOps automation technology provider ProsperOps. This strengthens Flexera’s position in cloud cost optimisation and FinOps. It also reinforces a trend we’ve been tracking for a while: ITAM and FinOps are converging, and
+Written by: Martin Thompson
+Published on: January 7, 2026
+Flexera
+have acquired FinOps automation technology provider
+ProsperOps
+.
+This strengthens Flexera’s position in cloud cost optimisation and FinOps. It also reinforces a trend we’ve been tracking for a while: ITAM and FinOps are converging, and the tooling market is now responding to that reality.
+This also lands at a time when FinOps and ITAM are being pushed closer together, not just in theory, but through community and standards work.
+The acquisition is part of a dual deal that also includes Chaos Genius, a data cloud cost optimisation platform for Snowflake and Databricks.
+Flexera are gunning for two things here: Breadth of optimisation across the technology landscape (We do everything) and autonomy (we execute the saving rather than just telling you what you could do). Since ProsperOps is about carving out savings and actually executing on them, rather than just generating a report to highlight opportunities for savings. As Jim Ryan, Flexera’s CEO, states, “organisations need more than dashboards, they need execution”.
+What ProsperOps does
+Flexera acquires ProsperOps
+ProsperOps is essentially “autopilot for cloud discounts.” Cloud providers (AWS/Azure/GCP) will often give you big discounts if you commit to a certain level of usage or spend for 1–3 years. The catch is: your cloud usage changes all the time, so humans end up either over-committing (wasting money when usage drops) or under-committing (missing savings).
+ProsperOps watches your real, changing cloud usage and automatically manages those commitments for you, so you get strong savings without locking yourself into the wrong long-term deals.
+What it’s doing under the hood
+Manages “commitment-based” discounts (e.g., Reserved Instances / Savings Plans equivalents) across AWS, Azure, and Google Cloud.
+Moves you from “here are recommendations” to “we took action and captured savings” (i.e., automated execution rather than dashboards-only).
+Focuses heavily on rate optimisation (getting the best effective unit price) and measures outcomes using metrics like Effective Savings Rate (ESR), a way to summarise how well you’re doing versus paying on-demand pricing.
+Autonomy is the future, but governance is the job
+From an ITAM and FinOps career perspective, this type of autonomy is where the market is heading.
+If your role is mainly button-clicking and repetitive optimisation execution, the clock is ticking. Tools like ProsperOps are explicitly designed to remove that manual work.
+Autonomy means careers are about governance and executing policy rather than generating dashboards.
+Questions IT leaders should ask before going “autonomous”
+Treat autonomous commitment buying like algorithmic stock trading. It can be very effective, but only with controls and visibility.
+If you’re reviewing this space, I’d be asking:
+Who authorises commitment purchases today?
+What’s the ROI case, and will it genuinely move the needle?
+Where’s the kill switch?
+Where’s the audit trail showing the tool met policy?
+How do we prevent cost optimisation from degrading resilience, performance, or SLAs?
+How does this intersect with our software licensing position, contract terms, and renewals?
+Finally, an integration reality check. We’ve seen this film before. Acquisitions deliver breadth quickly, but turning multiple products into one console and one operating model “Single pane of glass for technology optimisation” is a serious engineering lift. Flexera says it will run ProsperOps as a standalone product. What the roadmap for full integration into the main Flexera portfolio and will I need a Phd to operate it?
+Further reading
+Flexera press release (6 January 2026). (
+Flexera
+)
+ITAM Forum + FinOps Foundation strategic partnership (2 June 2025). (
+ITAM Forum
+)
+Finalising the ITAM Forum’s move to the Linux Foundation (2 December 2025). (
+ITAM Forum
+)
+Flexera expands cloud capabilities with Spot by NetApp acquisition (ITAM Review, 5 February 2025). (
+ITAM Review
+)
+ITAM Review analysis on Flexera buying Snow (30 November 2023). (
+ITAM Review
+)
+Flexera completes acquisition of Snow Software (16 February 2024). (
+ITAM Review
+)
+Flexera acquires BDNA (ITAM Review, 12 September 2017). (
+ITAM Review
+)
+Flexera Software buys ManageSoft (ITAM Review, 11 May 2010). (
+ITAM Review
+)
+Related posts:
+Flexera Expands Cloud Capabilities with Spot by NetApp Acquisition
+The Forrester Wave SAM Solutions Report (Q1 2025)
+Podcast episode 83: COVID-19 and ITAM
+Flexera 2024 State of ITAM Report is Here (Key Takeaways)
+Categories
+ITAM Tools and Technology
+Tags
+Flexera
+,
+ProsperOps
+,
+Chaos Genius
+Leave a Comment
+Comment
+Name
+Email
+Website
+Δ
+About Martin Thompson
+Martin Thompson owns ITAM Review, which he launched in 2008. He is also founder of
+LISA
+, the training and certification platform for ITAM, SAM, and software licensing professionals.
+Connect with Martin on
+LinkedIn
+.
+More from this author
+Recent Analysis
+Two markets that should be talking: SaaS Management and AI long tail negotiation
+The pros and cons of vibe coding ITAM tools
+Where are ITAM salaries going? Up, down or sideways?
+SPLA is alive and well. Is anyone looking after it?
+Free sample ITAM data: 10,000 seat environment, built for reconciliation practice
+Search
+Search for:
+Categories
+AI
+(16)
+Audits
+(40)
+Best Practice
+(1,020)
+Careers
+(38)
+FinOps
+(8)
+HAM
+(58)
+IaaS Management
+(79)
+ISO/IEC 19770
+(42)
+ITAM News & Analysis
+(779)
+ITAM Review Updates
+(3)
+ITAM Tools and Technology
+(9)
+Managed Services
+(1)
+Podcasts
+(140)
+Resources
+(22)
+SaaS Management
+(124)
+SAM
+(502)
+Security
+(29)
+Software Publishers
+(324)
+Sustainability
+(60)
+Uncategorized
+(1)
+White Papers & eBooks
+(40)
+Previous
+The ITAM Review, rebooted: independent analysis for a changing industry
+Next
+AI innovation vendor briefings: call for participants
+About
+ITAM Review,
+Vena, Turnball,
+Chiseldon, Wiltshire,
+SN4 0LH
+Recent Posts
+Two markets that should be talking: SaaS Management and AI long tail negotiation
+The pros and cons of vibe coding ITAM tools
+Where are ITAM salaries going? Up, down or sideways?
+SPLA is alive and well. Is anyone looking after it?
+Free sample ITAM data: 10,000 seat environment, built for reconciliation practice
+Looking for something
+Search for:
+x
+Privacy Policy
+|
+Contact
+Copyright ITAM Review © 2026
+Home
+About the ITAM Review
+Market Briefing
+Contact
+Subscribe
+Close
+Search for:

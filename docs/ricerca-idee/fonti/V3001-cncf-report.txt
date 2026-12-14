@@ -1,0 +1,930 @@
+URL: https://www.linuxfoundation.org/hubfs/Research%20Reports/CNCF_Annual_Survey_Report_1.15.26.pdf?hsLang=en
+Scaricata: 2026-12-14 12:09 UTC
+HTTP: 200 application/pdf 
+---
+CNCF
+Annual Cloud
+Native Survey
+The infrastructure
+of AI’s future
+
+
+Adrienn Lawson, The Linux Foundation
+
+Jeffrey Sica, Cloud Native Computing Foundation (CNCF)
+
+Foreword by Jonathan Bryce, Executive Director, Cloud and
+Infrastructure, The Linux Foundation
+
+January 2026
+CNCF Annual Cloud Native Survey: The infrastructure of AI’s future
+
+
+
+
+  Copyright © 2026 The Linux Foundation | January 2026. This report is licensed under the Creative Commons Attribution-NoDerivatives 4.0 International Public License.
+
+  Please cite this research report when using the infographics. See guidance on the report’s back page.”
+Contents
+Foreword ............................................................................................................................................ 4
+
+Executive summary ........................................................................................................................... 5
+
+Introduction ....................................................................................................................................... 5
+
+Kubernetes as the AI platform ......................................................................................................... 6
+
+The maturity of cloud native infrastructure ................................................................................... 9
+
+Cloud native maturity profiles ..........................................................................................................13
+
+CNCF Projects ......................................................................................................................................18
+
+Conclusion ........................................................................................................................................... 20
+
+Methodology ....................................................................................................................................... 21
+
+About the authors .............................................................................................................................. 26
+
+Acknowledgments .............................................................................................................................. 26
+Foreword
+This year, we celebrate the 10-year anniversary of the Cloud              If we cut through the hype of chatbots and agents, we can clearly
+Native Computing Foundation. A decade ago, the concepts we                see that we will need to greatly decrease the difficulty of serving
+now consider industry standards were a revolutionary vision.              AI workloads while massively increasing the amount of inference
+Today, they are the undisputed foundation of modern software              capacity available across the industry. I believe this is the next
+systems.                                                                  great cloud native workload. Our community has the experience
+                                                                          and expertise to run, scale, and observe models–all while
+I was honored to step into the role of Executive Director midway
+                                                                          openly sharing the technology and practices that enable global
+through this banner year. This report’s findings confirm that
+                                                                          innovation.
+cloud native has truly arrived. 98% of organizations have adopted
+cloud native techniques, and Kubernetes usage in production has           This new wave of AI also brings a new responsibility. As the report
+soared to 82% among container users.                                      warns, “machine-driven automated usage” puts a strain on the
+                                                                          open source systems we all depend on. Our next decade must be
+This maturity has revealed our community’s next great
+                                                                          defined not just by innovation, but by continuing to evolve and
+opportunities. The primary challenge in cloud native is no longer
+                                                                          support our incredible contributors.
+technical complexity; 47% of organizations now cite “cultural
+changes with the development team” as their top obstacle. This is         Thank you to everyone who contributed code, documentation,
+the “why” behind Platform Engineering. Our community is leading           testing, stories, and support this year. If you’re new to CNCF,
+this charge, building the standard platforms that tame complexity         welcome; you’ll find a community that turns hard problems into
+and unlock developer velocity. We can see this in GitOps adoption         shared solutions. If you’ve been with us since the early days, thank
+among other practices. Across industries, teams are productizing          you for building the foundation we continue to strengthen—
+the path from code to production with paved roads, sensible               together.
+defaults, and clear guardrails. The payoff is less undifferentiated
+                                                                          Onward to the next decade of cloud native!
+repetition for developers and faster, safer delivery for the
+business.                                                                 JONATHAN BRYCE,
+                                                                          Executive Director, Cloud and Infrastructure,
+This stable, platform-centric foundation is also enabling the next
+                                                                          The Linux Foundation
+major shift impacting the entire industry: Artificial Intelligence.
+
+This report is titled “The infrastructure of AI’s future,” and its data
+reveals the emerging substrate: 66% of organizations are already
+using Kubernetes to host their generative AI workloads. But the
+real story isn’t the one in the headlines. It’s not about training
+LLMs. Most enterprises do not build or train their own models—
+they are consumers. The real challenge is deployment, and the
+gap between ambition and reality is stark.
+
+
+
+                                                                             CNCF ANNUAL CLOUD NATIVE SURVEY: THE INFRASTRUCTURE OF AI’S FUTURE   4
+Executive summary
+The 2025 CNCF Annual Report reveals a cloud native ecosystem        essential systems that help build, test, deploy, and distribute
+that has reached a critical inflection point. What began as an      software.
+experimental architectural approach has solidified into an
+                                                                    Second, the data demonstrates that cloud native maturity follows
+enterprise infrastructure standard, with 98% of organizations
+                                                                    a predictable progression model. Organizations advance through
+now employing cloud native techniques. The story, however,
+                                                                    four distinct stages: explorers, adopters, practitioners, and
+is no longer about technology adoption. It’s about maturity,
+                                                                    innovators. Each characterized by specific technology adoption
+sustainability, and the quiet revolution happening beneath the AI
+                                                                    patterns and development velocities. GitOps serves as a north star
+hype cycle.
+                                                                    metric: not one of the explorers have implemented it, while 58%
+Three key themes define 2025:                                       of innovators run GitOps-compliant deployments.
+
+First, Kubernetes has evolved from container orchestrator to        Third, the report reveals a profound gap between AI ambition
+AI infrastructure platform, with 66% of organizations running       and infrastructure reality. While headlines concentrate on
+generative AI workloads on it. The primary obstacles have shifted   model breakthroughs, 47% of organizations deploy AI models
+from technical complexity to organizational transformation,         only occasionally, and 52% do not train models at all. The real
+with cultural resistance now the leading challenge at 47%. The      competitive advantage lies not in algorithms but rather in the
+sustainability of open source infrastructure has emerged as an      unglamorous infrastructure capabilities: robust CI/CD pipelines,
+existential concern, as machine-driven automated usage strains      and resource optimization.
+
+
+
+
+Introduction
+Cloud native technologies have become fundamental to modern         technology adoption and maturity, revealing not just current
+enterprise infrastructure. As organizations deploy AI workloads,    practices but also trajectory and evolution of the cloud native
+modernize applications, and pursue operational agility,             ecosystem.
+understanding actual adoption patterns and implementation
+                                                                    The Cloud Native Computing Foundation (CNCF) ecosystem now
+practices is critical for informed decision-making.
+                                                                    comprises 234 projects at various maturity levels, supported by
+This report presents findings from the 2025 CNCF Annual Survey,     over 270,000 contributors from all over the globe. This report
+which examines organizational perspectives on containers,           analyzes adoption patterns, deployment practices, and emerging
+Kubernetes, and cloud native adoption trends. The survey            trends across the cloud native landscape, providing benchmark
+collected data from 628 respondents across multiple industries,     data for organizations to assess their own cloud native maturity
+company sizes, and geographies during September 2025. As            and strategy.
+an annual study, this survey enables year-over-year tracking of
+
+
+
+                                                                       CNCF ANNUAL CLOUD NATIVE SURVEY: THE INFRASTRUCTURE OF AI’S FUTURE   5
+Kubernetes as the AI platform
+While headlines tout AI breakthroughs, a quieter revolution is happening in the    proprietary ML platforms, concerns about operational complexity, or the need
+infrastructure layer. CNCF survey data reveals that 66% of organizations are       to retrain their teams.
+betting on Kubernetes to run their generative AI workloads. However, success
+                                                                                   Moving AI workloads to Kubernetes isn’t simply about containerization.
+depends on mastering the unglamorous challenges of resource management
+                                                                                   Organizations must address unique requirements such as managing large
+and deployment pipelines.
+                                                                                   model artifacts through container registries or object storage. They also need
+The rise of Kubernetes as the de facto AI platform represents a fundamental        to ensure that models land on appropriately resourced nodes with GPU affinity,
+shift in how organizations approach machine learning operations. Traditional       architecting different patterns for training pipelines versus low-latency serving,
+ML infrastructure often relied on specialized, monolithic platforms that created   and implementing canary deployments and rollback strategies specifically
+silos between data science teams and production engineering. Kubernetes            designed for ML models.
+bridges this gap by providing a unified orchestration layer that handles both
+traditional application workloads and compute-intensive AI tasks. Projects such
+as Kubeflow provide end-to-end ML workflows, while KServe handles model
+                                                                                       FIGURE 1
+serving at scale. The introduction of GPU scheduling capabilities, node affinity
+rules, and sophisticated resource quota management allows organizations                KUBERNETES USAGE FOR HOSTING AI WORKLOADS
+to efficiently share expensive hardware resources across multiple teams and            Do you use Kubernetes to host your generative
+workloads.                                                                             AI workloads? (select one)
+
+Kubernetes AI adoption wave
+
+As shown in Figure 1, Kubernetes has become the de facto orchestration
+layer for production AI, but the split between full adoption (23%) and partial
+adoption (43%) reveals organizations are taking a measured, infrastructure-first
+approach.
+
+The 23% with full Kubernetes adoption for inference workloads represent
+organizations that have achieved true MLOps maturity. These teams have likely
+implemented GitOps workflows for model deployment, established robust
+monitoring through Prometheus and Grafana for model performance metrics,
+and integrated AI workloads into their existing CI/CD pipelines.
+
+The 43% partial adoption group typically starts with Kubernetes for specific use
+                                                                                      2025 CNCF Annual Survey, Q41, Sample size = 213, shown to organizations
+cases, often batch inference jobs or development and staging environments,            who host AI workloads based on Q39 and Q40, DKNS excluded
+
+while maintaining legacy systems for production serving. The 18% planning to
+adopt Kubernetes could be facing obstacles including existing investments in
+
+
+                                                                                                         CNCF ANNUAL CLOUD NATIVE SURVEY: THE INFRASTRUCTURE OF AI’S FUTURE   6
+                                                                                                      CPU-based inference for less demanding workloads and reserving
+                             Most organizations are consumers of AI                                   GPU resources for latency-sensitive applications.
+
+                             The contrast between inference hosting and training tells a              The 37% using managed APIs represent organizations prioritizing
+                             crucial story in Figure 2. Most organizations are consumers, not         speed-to-market over infrastructure control. However, even these
+                             producers, of AI models. 52% of surveyed organizations do not            teams benefit from Kubernetes-based orchestration layers that
+                             build or train AI models and those who do likely do not build            can implement retry logic and fallback strategies across multiple
+                             from scratch but rather fine-tune based on their own data. This          providers, cache common responses to reduce API costs, abstract
+                             has implications for infrastructure needs as inference workloads         provider-specific APIs behind unified interfaces, and monitor
+                             require different scalability and cost optimization strategies.          usage and costs across different services. The 25% self-hosting
+                                                                                                      models have made the economic calculation that ownership costs
+                             Organizations consuming pre-trained models face a distinct set           justify the infrastructure investment, which typically makes sense
+                             of infrastructure challenges. The primary focus shifts to inference      when request volumes exceed one million inferences monthly,
+                             optimization through techniques like model quantization, ONNX            data privacy regulations prohibit cloud API usage, or latency
+                             runtime optimization, and batching strategies. While training            requirements demand local deployment. On an even more local
+                             requires expensive GPUs for hours or days, inference runs                level. Edge deployment (13%) is an emerging pattern requiring
+                             continuously, making cost management critical. Organizations             specialized orchestration.
+                             implement sophisticated autoscaling policies, potentially using
+
+
+
+FIGURE 2
+
+AI HOSTING
+
+
+
+
+           2025 CNCF Annual Survey, Q39, Sample size = 497, DKNS excluded.                      2025 CNCF Annual Survey, Q40, Sample size = 482, DKNS excluded
+
+
+
+
+                                                                                                         CNCF ANNUAL CLOUD NATIVE SURVEY: THE INFRASTRUCTURE OF AI’S FUTURE   7
+Deployment maturity
+                                                         FIGURE 3
+The deployment frequency data shows a reality            FREQUENCY OF AI MODEL DEPLOYMENT
+check (Figure 3). 47% deploy occasionally, only
+                                                         How frequently does your organization deploy generative
+7% daily. The AI revolution is methodical. It is a
+                                                         AI models into production? (select one)
+production-grade deployment requiring robust CI/
+CD, monitoring, and governance infrastructure.
+
+
+Unlike traditional code where unit tests and
+integration tests provide confidence, AI models
+require statistical validation through testing
+model performance on holdout datasets among
+other complex tests. These validation gates
+slow deployment velocity but are essential for
+production reliability.
+
+
+The small minority achieving daily AI deployments,       2025 CNCF Annual Survey, Q42, Sample size = 183, DKNS excluded
+
+only 7%, have likely implemented automated
+                                                         FIGURE 4
+retraining pipelines that continuously incorporate
+new data. These organizations treat models               TYPES OF AI/ML WORKLOADS
+as living systems requiring constant updating            Are you running AI/ML workloads on Kubernetes? If so, which
+rather than static artifacts. The remaining 93% of       types of tasks and workloads? (select all that apply)
+organizations are far from this state.
+
+
+Diversity in AI workloads
+Among those who run AI/ML workloads on
+Kubernetes, there’s significant diversity in use cases
+beyond the hype (Figure 4). Real AI/ML adoption is
+about practical infrastructure challenges, not just
+buzzwords.
+
+
+
+
+                                                         2025 CNCF Annual Survey Q29, Sample size = 81, shown to end-user organizations who use Kubernetes based on
+                                                         Q9, Q10 and Q23, DKNS and NA excluded
+
+
+
+
+                                                                                               CNCF ANNUAL CLOUD NATIVE SURVEY: THE INFRASTRUCTURE OF AI’S FUTURE     8
+                                                                                    workloads, which the letter explicitly identifies as drivers of “machine-driven,
+Infrastructure-first approach                                                       often wasteful automated usage”, this sustainability challenge is acute.
+
+The organizations succeeding with AI aren’t just those with the best models.        The letter’s authors note that “commercial-scale workloads often run without
+They’re those with the infrastructure maturity to deploy and scale these            caching, throttling, or even awareness of the strain they impose”. This is a
+workloads reliably. Kubernetes is emerging as the foundation, but success           description that fits AI workloads perfectly. Organizations deploying models
+requires treating AI/ML as a first-class infrastructure challenge, not just an      occasionally (47% of respondents) may assume minimal infrastructure impact.
+algorithmic one.                                                                    However, outsized strain is still created on the infrastructure.
+
+As organizations race to deploy AI workloads, a September 2025 open letter          The path forward for AI requires an infrastructure-first approach. This
+from open source infrastructure stewards issued a stark warning. Critical           means implementing caching strategies, using resource quotas, monitoring
+systems operate under “a dangerously fragile premise,” relying on goodwill          consumption, and contributing to the open source projects that make AI
+rather than sustainable funding models aligned with usage. For AI/ML                workloads possible. The CNCF ecosystem provides tools for sustainable
+                                                                                    orchestration, but only if organizations use them intentionally.
+
+
+
+The maturity of cloud native infrastructure
+Years of CNCF survey data tells us that cloud native adoption has matured
+from experimental to standard, Kubernetes has become infrastructure, and the             FIGURE 5
+
+                                                                                         CLOUD NATIVE ADOPTION
+biggest bottleneck may not be the technology but organizational change and
+the changing regulatory environment.
+                                                                                         To what extent has your organization adopted
+Between 2023 and 2025, the cloud native landscape shifted. What was once                 cloud native techniques? (select one)
+a forward-thinking architectural choice has become table stakes, where 98%
+of organizations now use cloud native techniques in at least some capacity,
+with early-stage adoption dropping to just 8%. Container usage in production
+applications increased from 41% to 56%, while Kubernetes cemented its
+position as the de facto orchestration platform, running in 82% of containerized
+environments.
+
+
+Cloud native adoption is still high
+
+Organizations reporting extensive use (“much” or “nearly all” development and
+deployment) grew from 54% in 2023 to 60% in 2024, and stayed at 59% in 2025
+(Figure 5). Meanwhile, organizations just beginning or not yet using cloud native
+technologies dropped from 13% in 2023 to just 10% in 2025, suggesting the                                                            2023-2025 CNCF Annual Survey, Q15, Sample size
+                                                                                                                                     = 522, 409, 386, shown to end-user organizations
+technology has moved well beyond early adoption.                                                                                     based on Q9 and Q10 in 2024 and 2025, Q14 in
+                                                                                                                                     2023, DKNS excluded
+
+
+
+                                                                                                      CNCF ANNUAL CLOUD NATIVE SURVEY: THE INFRASTRUCTURE OF AI’S FUTURE                9
+Container usage steadily increasing
+                                                         FIGURE 6
+The percentage using containers for most or all          CONTAINER USAGE
+production applications increased from 41% in
+                                                         How are containers used within your organization? (select one)
+2023 to 56% in 2025 (Figure 6). Organizations still
+piloting containers dropped from 11% to just 6%.
+This increase in two years represents significant
+progress, reflecting the maturity of container tooling
+where Docker and containerd provide reliable
+runtimes, image registries offer secure storage, and
+security scanning tools identify vulnerabilities.
+
+Organizations have made decisions: either
+containers fit their needs and they move to
+production, or they don’t and they abandon pilots.
+Few remain in indefinite experimentation.                2023-2025 CNCF Annual Survey, Q19, Q20, Sample size = 522, 408, 365, shown to enduser
+                                                         organizations based on Q9 and Q10 in 2024 and 2025, Q14 in 2023, DKNS excludedexcluded
+As shown in Figure 7, the top challenge in 2025
+is “cultural changes with the development team”
+                                                         FIGURE 7
+(47%), followed by lack of training (36%) and security
+(36%). This marks a shift from 2023 when technical       THE CHALLENGES OF CONTAINER USE
+challenges like security and complexity dominated.       What are your challenges in using / deploying containers? (select all that apply)
+Security will still be important for the years to come
+with new regulations coming in, such as the CRA.
+
+Cultural resistance may manifest in multiple ways
+across organizations. Developers can express
+skepticism that containers add unnecessary
+complexity for simple applications or question
+whether Kubernetes is production-ready.
+Operations teams resist what they perceive
+as developer toys and express concern about
+troubleshooting containerized systems.
+Management worries about costly distractions from
+feature delivery and dependencies on specialized
+                                                         2023-2025 CNCF Annual Survey, Q21, Q22, Sample size = 477, 373, 351, Total mentions = 1,720, 1,425, 1,312,
+knowledge.
+                                                         shown to end-user organizations based on Q9 and Q10 in 2024 and 2025, Q14 in 2023, DKNS excluded
+
+
+
+
+                                                                                                CNCF ANNUAL CLOUD NATIVE SURVEY: THE INFRASTRUCTURE OF AI’S FUTURE    10
+                                                                                                          This increase in two years reflects technology maturation where
+                              “Kubernetes is boring” as the highest praise
+                                                                                                          Kubernetes removed deprecated features and stabilized APIs, major
+                              Among container users, 82% are using Kubernetes in production in            cloud providers achieved feature parity, Helm charts and operators
+                              2025, up from 66% in 2023 (Figure 8). This represents near-universal        simplified application deployment, and the CRD ecosystem matured.
+                              adoption within the container ecosystem. The characterization               Kubernetes won because it reached a standard stage and has
+                              of Kubernetes as “boring” uses the term as highest praise. In               network effects through ecosystem, knowledge, and tooling that
+                              technology, boring means reliable without unexpected failures,              alternatives can’t match.
+                              predictable with well-understood and documented behavior,
+                              mature with edge cases discovered and addressed, and stable with
+                              APIs that don’t break with every release.
+
+
+
+
+FIGURE 8
+
+KUBERNETES USAGE
+Does your organization use Kubernetes? (select one)
+
+
+
+
+2023-2025 CNCF Annual Survey, Q22, Q23 Sample size = 477, 373, 351, shown to end-user organizations based on Q9 and Q10 in 2024 and 2025, Q14 in 2023, DKNS excluded.
+
+
+
+
+                                                                                                              CNCF ANNUAL CLOUD NATIVE SURVEY: THE INFRASTRUCTURE OF AI’S FUTURE   11
+                                                                                                environments. WebAssembly offers compelling advantages
+                              WebAssembly still waiting for the inflection point
+                                                                                                including language agnosticism, near-native performance,
+                              About 65% of organizations report no WebAssembly experience       sandboxed security, portability, and small footprint. In theory, Wasm
+                              consistently across all three years, with only 5% having full     could replace containers for many workloads, offering faster cold
+                              deployment experience in 2025 (Figure 9). This suggests           starts, better density, and improved security.
+                              WebAssembly hasn’t yet had its inflection point in cloud native
+
+
+
+
+FIGURE 9
+
+WEBASSEMBLY ADOPTION
+Have you or your organization ever deployed an application using WebAssembly? (select one)
+
+
+
+
+2023-2025 CNCF Annual Survey, Q37, Q39, Q43, Sample size = 988, 403, 347, DKNS excluded
+
+
+
+
+                                                                                                   CNCF ANNUAL CLOUD NATIVE SURVEY: THE INFRASTRUCTURE OF AI’S FUTURE   12
+                                                                                                           • Cloud native practitioners (34%): Using cloud native
+                              Cloud native maturity profiles                                                  for much of their development and deployment. These
+                                                                                                              organizations have mainstream adoption across most
+                              To better understand where organizations are in their cloud
+                                                                                                              initiatives.
+                              native journey, we categorized them by their native adoption
+                              levels resulting in four distinct maturity proﬁles:                          • Cloud native innovators (25%): Using cloud native for
+                                                                                                              nearly all development and deployment. These organizations
+                                • Cloud native explorers (8% of organizations): Beginning to
+                                                                                                              achieved comprehensive, organization-wide transformation.
+                                  use cloud native techniques. These organizations experiment
+                                  with containers and basic deployments.                                 The survey reveals a maturity progression model in cloud native
+                                                                                                         adoption. It shows that as organizations advance from “explorers”
+                                • Cloud native adopters (32%): Using cloud native for some
+                                                                                                         to “innovators” (based on how extensively they use cloud native
+                                  of their development and deployments. These organizations
+                                                                                                         techniques), they systematically adopt more sophisticated
+                                  have selective application to speciﬁc projects or teams.
+                                                                                                         practices and tooling. It’s an illustration that cloud native maturity
+                                                                                                         isn’t just about running containers. It’s also about embracing an
+                                                                                                         entire ecosystem of modern development practices.
+
+
+FIGURE 10
+
+CLOUD NATIVE ADOPTION
+To what extent has your organization adopted cloud native techniques? (select one)
+
+
+
+
+2025 CNCF Annual Survey, Q15, Sample size = 386, shown to end-user organizations based on Q9 and Q10, DKNS excluded
+
+
+
+
+                                                                                                             CNCF ANNUAL CLOUD NATIVE SURVEY: THE INFRASTRUCTURE OF AI’S FUTURE   13
+Cloud native explorers
+                                                        FIGURE 11
+
+                                                        CLOUD NATIVE EXPLORERS
+Cloud native explorers are now the exception rather
+than the rule, comprising just 8% of organizations
+(Figure 10). As shown in Figure 11, The heavy           Organizations beginning to use cloud native computing techniques
+representation of large enterprises (45% with 5,000+
+employees) suggests that size creates complexity.
+The large enterprise skew reveals that thousands
+of applications across diverse technology stacks,
+decades of accumulated technical debt, risk-
+averse cultures requiring extensive evaluation, and
+distributed decision-making slow adoption for these
+organizations. These organizations are in learning
+mode, with minimal revenue tied to cloud native
+technologies. Averaging at 10%, indicating that cloud
+native is experimental rather than business-critical,   2025 CNCF Annual Survey, Q12, Q13, Q14 by Q15, Sample size = 31 (organizations beginning to use cloud native)
+with traditional systems still generating revenue.
+
+                                                        FIGURE 12
+Cloud native adopters
+                                                        CLOUD NATIVE ADOPTERS
+Adopters are in the early expansion phase. The
+                                                        Organizations using cloud native computing
+average revenue they derive from cloud native
+                                                        techniques for some of their development
+is only 26%, suggesting these organizations are
+still building internal capabilities before further
+commercializing their expertise (Figure 12).
+
+Geographic distribution shows Europe leading at
+58%, Americas at 29%, and Asia-Pacific at 13%. The
+modest revenue percentage reflects that cloud
+native workloads remain in development and
+staging rather than production, internal platforms
+are being built but not yet revenue-generating, and
+migration is in progress while traditional systems
+remain dominant.
+                                                        2025 CNCF Annual Survey, Q12, Q13, Q14 by Q15, Sample size = 123 (organizations using cloud native for some of
+                                                        their development)
+
+
+
+
+                                                                                               CNCF ANNUAL CLOUD NATIVE SURVEY: THE INFRASTRUCTURE OF AI’S FUTURE        14
+Cloud native practitioners
+Organizations at this maturity level typically treat    FIGURE 13
+cloud native as the default for new development,        CLOUD NATIVE PRACTITIONERS
+have platform engineering teams providing self-
+                                                        Organizations using cloud native computing
+service capabilities, use GitOps workflows as
+                                                        techniques for much of their development
+standard across teams. As shown in Figure 13,
+the average revenue derived from cloud native
+technologies is 35%, indicating that advanced
+adoption correlates with business model evolution.
+This revenue inflection point suggests that the
+majority of production workloads run on cloud native
+infrastructure, new products are built cloud-native-
+first, and legacy migration is substantially complete
+for tier-1 applications. They also likely maintain
+comprehensive observability through metrics, logs,
+and traces, automate security policies via admission    2025 CNCF Annual Survey, Q12, Q13, Q14 by Q15, Sample size = 131 (organizations using cloud native for much of
+controllers, operate multi-cluster deployments across   their development)
+environments, and regularly test disaster recovery
+procedures.                                             FIGURE 14
+
+Cloud native innovators                                 CLOUD NATIVE INNOVATORS
+                                                        Organizations using cloud native computing techniques
+Small companies (1-499 employees) dominate
+                                                        for nearly all of their development
+the innovator category at 55%, suggesting agility
+advantages (Figure 14). Over half of their revenue
+is derived from cloud native technologies. This can
+show startup advantages where there may be no
+legacy infrastructure to migrate, technical cultures
+are engineering-driven with DevOps DNA, small
+teams can transform faster than large enterprises,
+and economic necessity requires infrastructure
+efficiency to compete. The majority revenue share
+indicates that cloud native is core infrastructure
+rather than experiment, business models depend
+on cloud native capabilities, and competitive           2025 CNCF Annual Survey, Q12, Q13, Q14 by Q15, Sample size = 95 (organizations using cloud native for nearly all
+advantage is derived from infrastructure maturity as    oftheir development)
+well as cloud native innovation.
+
+
+                                                                                                CNCF ANNUAL CLOUD NATIVE SURVEY: THE INFRASTRUCTURE OF AI’S FUTURE         15
+Technology roadmap and release
+practices                                               FIGURE 15
+Advanced technologies require foundational maturity.    TECHNOLOGY ROADMAP
+Innovators are almost 3x more likely than explorers
+                                                        % of organizations running in production
+to run service mesh in production. And stateful
+containers and serverless show high adoption among
+mature organizations. Development velocity is a clear
+diﬀerentiator between maturity levels. Innovators
+operate at a fundamentally diﬀerent cadence, where
+they check in code more often and automating
+deployments at rates explorers and adopters haven’t
+yet approached.
+
+The data reveals that as organizations advance from
+explorers to innovators, they systematically adopt
+more sophisticated practices and tooling (Figure 15).
+Technology adoption follows maturity, where more        2025 CNCF Annual Survey, Q51-53 by Q15, Sample size = 380, Q15 was only shown to end-user organizations
+mature organizations have universally adopted core
+technologies such as stateful containers at 79% for
+innovators, serverless at 64%, and service mesh at      FIGURE 16
+39%. Development velocity scales with maturity,         CODE, RELEASE CYCLES, AND AUTOMATION
+where innovators check in code multiple times daily
+                                                        % of organizations
+at 74%, run daily releases at 41%, and automate most
+deployments at 59%, practices that explorers barely
+engage in (Figure 16).
+
+
+
+
+                                                        2025 CNCF Annual Survey, Q56-58 by Q15, Sample size = 380, Q15 was only shown to end-user organizations
+
+
+
+
+                                                                                              CNCF ANNUAL CLOUD NATIVE SURVEY: THE INFRASTRUCTURE OF AI’S FUTURE   16
+                                                                                                       practice that requires extensive foundational work.
+                              GitOps and CI/CD
+                                                                                                       CI/CD is the gateway to cloud native maturity (Figure 18). Even
+                              As Figure 17 shows,GitOps represents advanced cloud native               organizations just starting their journey have adopted it at 42%,
+                              maturity. Zero percent of explorers have embraced it, while 58% of       and it becomes nearly universal (91%) among innovators, making it
+                              innovators run GitOps-compliant deployments. GitOps is a capstone        perhaps the most fundamental practice in the cloud native toolkit.
+
+
+
+FIGURE 17
+
+GITOPS PRINCIPLES
+% of organizations where much or all of their deployment practices and tools adhere to GitOps principles
+
+
+
+
+2025 CNCF Annual Survey, Q59 by Q15, Sample size = 380, Q15 was only shown to end-user organizations
+
+FIGURE 18
+
+CI/CD TOOLS
+% of organizations using CI/CD tools in production to manage pipelines
+
+
+
+
+2025 CNCF Annual Survey, Q60 by Q15, Sample size = 380, Q15 was only shown to end-user organizations
+
+
+
+
+                                                                                                          CNCF ANNUAL CLOUD NATIVE SURVEY: THE INFRASTRUCTURE OF AI’S FUTURE   17
+CNCF Projects                                             FIGURE 19
+
+                                                          CNCF GRADUATED PROJECTS
+Graduated projects                                        Which of these graduated CNCF projects is your organization
+CNCF graduated projects represent the most                using in production or evaluating? (select one response)
+mature, production-ready technologies in the
+cloud native ecosystem (Figure 19). These projects
+have demonstrated widespread adoption, strong
+governance, and sustained contribution patterns.
+The data reveals a hierarchy of adoption with
+foundational infrastructure projects like Kubernetes,
+Helm, and etcd achieving near-universal production
+use (81-87%). Newer or more specialized projects
+show lower but growing adoption rates. The
+‘evaluating’ percentages indicate ongoing interest
+and future growth potential, particularly for
+emerging projects like KEDA (16% evaluating), Open
+Policy Agent (20%) and Argo (20%).
+
+Core observability and security projects show
+strong but varied adoption. Prometheus reaches
+77% production use with 12% evaluating, CoreDNS
+achieves 76% with 5% evaluating, and containerd
+reaches 74% with 7% evaluating. These tools have
+become standard components of cloud native
+infrastructure. Cert Manager at 58% production use
+and Argo at 52% demonstrate solid adoption for
+specific use cases around certificate management
+and GitOps workflows. Projects such as fluentd at
+41%, Istio at 36%, cri-o at 34%, Envoy at 33%, and
+Harbor at 32% show more specialized adoption
+patterns reflecting their use in specific architectural
+patterns or as alternatives within their respective
+categories.                                               2025 CNCF Annual Survey, Q32, Sample size = 395-596, DKNS excluded
+
+
+
+
+                                                                                                       CNCF ANNUAL CLOUD NATIVE SURVEY: THE INFRASTRUCTURE OF AI’S FUTURE   18
+Incubating projects
+CNCF incubating projects represent the next               FIGURE 20
+generation of cloud native infrastructure technologies
+that have proven viability but haven’t yet achieved the
+                                                          CNCF INCUBATING PROJECTS
+widespread adoption of graduated projects (Figure         Which of these incubating CNCF projects is your organization
+20). These projects address emerging needs, ﬁll           using in production or evaluating? (select one)
+ecosystem gaps, and often target speciﬁc use cases
+rather than universal problems. The data reveals a
+wide spectrum: from nearly-graduated projects with
+50%+ production use to early-stage incubations with
+single-digit adoption.
+
+Leading incubating projects include CNI at 52%
+production use, demonstrating its critical role in
+Kubernetes networking. OpenTelemetry reaches
+49% production use with 26% evaluating, showing
+strong momentum in the observability space as
+organizations standardize on this emerging standard.
+gRPC at 44% and KeyCloak at 42% show solid
+adoption for their respective domains of remote
+procedure calls and identity management. Projects
+such as Operator Framework, Thanos, and Crossplane
+demonstrate growing adoption as organizations
+mature their Kubernetes operations and multi-cloud
+strategies.
+
+Emerging projects show varied adoption reflecting
+their specialized nature or earlier stage of
+development. Chaos Mesh at 11% evaluating
+alongside 3% production use indicates growing
+interest in chaos engineering practices. Projects like
+KubeVirt, Backstage, and Keptn show single-digit
+production use but healthy evaluation numbers,
+suggesting they’re gaining traction in their specific
+domains of virtual machine management, developer
+portals, and application lifecycle orchestration          2025 CNCF Annual Survey, Q33, Sample size = 395-502, DKNS excluded
+
+respectively.
+
+
+
+                                                                                                       CNCF ANNUAL CLOUD NATIVE SURVEY: THE INFRASTRUCTURE OF AI’S FUTURE   19
+Conclusion
+With 98% adoption across organizations, the conversation has        machine-driven automated usage, the open source projects
+shifted from whether to adopt cloud native to how to maximize       underpinning this infrastructure face unprecedented pressure.
+its value. The convergence of AI workloads and cloud native         Organizations benefiting from cloud native must move beyond
+infrastructure represents the most significant development          passive consumption to active stewardship through funding,
+of 2025, with 66% of organizations running generative AI            contribution, and responsible resource usage. The alternative is
+on Kubernetes. However, the gap between AI ambition and             a tragedy of the commons where critical infrastructure degrades
+deployment reality remains stark. While organizations rush to       under load.
+experiment with AI models, only 7% achieve daily deployments,
+                                                                    Looking forward, cloud native is no longer the destination but the
+and most consume rather than train models.
+                                                                    foundation. The organizations succeeding in 2025 and beyond will
+The progression from explorer to innovator follows predictable      be those that treat infrastructure as a first-class capability, invest
+patterns, with GitOps adoption serving as a reliable indicator of   in organizational transformation alongside technical adoption,
+organizational maturity. Organizations at 0% GitOps adoption        and recognize that sustainable infrastructure requires sustainable
+remain in early stages, while those at 58% have achieved            funding models. The survey data provides not just a snapshot of
+comprehensive transformation. This predictability provides a        current adoption but a preview of what separates leaders from
+roadmap for organizations seeking to advance their cloud native     followers in an increasingly infrastructure-dependent world.
+journey.                                                            As cloud native becomes boring infrastructure, the competitive
+                                                                    advantage shifts to those who can build reliable, scalable, and
+The sustainability of open source infrastructure has emerged as
+                                                                    sustainable systems on that foundation.
+an important concern. As AI workloads strain systems through
+
+
+
+
+                                                                       CNCF ANNUAL CLOUD NATIVE SURVEY: THE INFRASTRUCTURE OF AI’S FUTURE    20
+Methodology
+                                                                     TABLE 1
+
+                                                                     SURVEY DESIGN
+This study is based on a web survey conducted by Linux
+                                                                     Section          Questions      Question categories              Who answers the questions
+Foundation Research and its partners during September 2025.
+                                                                                                     Tell us about yourself & the     All respondents except
+The survey’s goal was to understand organizational perspectives      Demographics     Q1 – Q14
+                                                                                                     organization you work for        unemployed students
+on containers, Kubernetes, and other cloud native adoption
+                                                                                                     Cloud and cloud native           For orgs who are end-users, SIs
+trends. In this section, we present the study methodology and        Cloud Native     Q15 – Q19
+                                                                                                     computing at your organization   or consultants
+context regarding how we analyzed the data followed by the
+                                                                                                                                      For orgs who are end-users, SIs
+demographics of the respondents.                                     Containers       Q20 – Q22      Container use
+                                                                                                                                      or consultants
+
+From a research perspective, it was important to ensure high                                         Kubernetes use, follow-up, &     For orgs who are end-users, SIs
+                                                                     Kubernetes       Q23 – Q31
+data quality. We addressed data quality through extensive                                            autoscaling                      or consultants
+
+prescreening, survey screening questions, and data quality
+                                                                     CNCF Projects    Q32 – Q34      CNCF projects                    All respondents
+checks to ensure that respondents had sufficient professional
+experience to answer questions accurately on behalf of the
+                                                                     Security         Q35 – Q36      Security and compliance          All respondents
+organization they worked for.
+
+We collected survey data from industry-specific companies,           Observability    Q37 – Q38      Observability                    All respondents
+IT vendors and service providers, nonprofit, academic, and
+government organizations. Respondents spanned many vertical                                          Generative AI, self-hosting,
+                                                                     Generative AI    Q39 – Q42                                       All respondents
+                                                                                                     Kubernetes use
+industries and companies of all sizes, and we collected data from
+several geographies, including the Americas, Europe, Asia-Pacific,   WebAssembly      Q43 – Q49      WebAssembly                      All respondents
+and the Middle East and Africa.
+                                                                     Tech Roadmap     Q50 – Q53      Technology roadmap               All respondents
+The 2025 CNCF Annual Survey comprised 65 questions that
+addressed screening, respondent demographics, cloud native
+                                                                     Infrastructure   Q54 – Q55      Infrastructure platforms         All respondents
+computing, containers, Kubernetes, CNCF projects, and six other
+                                                                                                     Code, release cycles, and
+topical areas. The high-level design of the survey is shown in       CI/CD            Q56 – Q61                                       All respondents
+                                                                                                     automation
+Table 1.
+                                                                                                     Student only technology
+                                                                     Students only    Q62 – Q65                                       Students only
+                                                                                                     questions
+
+
+
+
+                                                                                             CNCF ANNUAL CLOUD NATIVE SURVEY: THE INFRASTRUCTURE OF AI’S FUTURE         21
+Survey screening involves the use of three variables to select         Some of the analyses in this report exclude DKNS responses. This
+respondents who have sufficient experience that will allow them        is done when comparing data year-over-year because the sample
+to answer some or all questions in the survey.                         size and percentage of DKNS responses always varies from year
+                                                                       to year. Excluding DKNS responses enables us to normalize the
+ • Must be familiar with cloud native technologies                     data so that year-over-year comparisons and growth rates can be
+                                                                       accurately calculated.
+ • Must identify as a human
+
+ • Must be employed full-time or part-time                             The percentage values in this report may not total to exactly 100%
+A total of 628 respondents completed the survey. The margin of         due to rounding.
+error for this sample size was +/- 3.3% at a 90% confidence level.
+                                                                       Availability of results
+The data was primarily segmented by geographic region, company
+size, type of organization, and extent of organizational adoption of   LF Research makes each of its empirical project datasets and this
+cloud native techniques.                                               2025 CNCF Annual Survey available on Data.World. Included in
+                                                                       this dataset are the survey instrument, raw survey data, screening
+Although respondents were required to answer nearly all                and filtering criteria, and frequency charts for each question in the
+questions in the survey, a provision was made when a respondent        survey. LF research datasets, including this project, can be found
+was unable to answer a question. This is accomplished by               at data.world/thelinuxfoundation. Access to Linux Foundation
+adding a “Don’t know or not sure” (DKNS) response to the list of       datasets is free but does require you to create a data.world
+responses for every question. However, this creates a variety of       account.
+analytical challenges.
+                                                                       Respondent demographics
+One approach was to treat a DKNS just like any other response          These demographics provide you with a profile of the 2025 CNCF
+so that the percentage of respondents that answered the DKNS is        Annual Survey respondents (Figures 21, 22 and 23). For the
+known. The advantage of this approach is that it shows the exact       original source data and study frequencies, please see the data.
+distribution of data collected. The challenge with this approach       world access described above.
+is that it can distort the distribution of valid responses, i.e.,
+responses where respondents could answer the question.
+
+
+
+
+                                                                          CNCF ANNUAL CLOUD NATIVE SURVEY: THE INFRASTRUCTURE OF AI’S FUTURE   22
+FIGURE 21
+
+GEOGRAPHIC DISTRIBUTION OF SURVEYED ORGANIZATIONS
+What is the geographic location of your organization’s headquarters? (select one)
+
+
+
+
+2025 CNCF Annual Survey, Q12, Sample size = 628
+
+
+
+
+                                                                               CNCF ANNUAL CLOUD NATIVE SURVEY: THE INFRASTRUCTURE OF AI’S FUTURE   23
+FIGURE 22
+
+SELECTED DEMOGRAPHICS I
+What title most accurately
+describes your role? (select one)                     How many employees does your
+                                                      organization have worldwide?
+
+
+
+
+2025 CNCF Annual Survey, Q8, Q13, Sample size = 628
+
+
+
+
+                                                      CNCF ANNUAL CLOUD NATIVE SURVEY: THE INFRASTRUCTURE OF AI’S FUTURE   24
+FIGURE 23
+
+SELECTED DEMOGRAPHICS II                                                                                       About how much of your organization’s
+How many years of professional                            Which option best describes the                      main source of revenue is derived from
+experience in IT do you have? (select one)                organization you work for? (select one)              providing cloud native technologies,
+                                                                                                               products, or services? (select one)
+
+
+
+
+2025 CNCF Annual Survey, Q5, Q9, Q14, Sample size = 628
+
+
+
+
+                                                                                         CNCF ANNUAL CLOUD NATIVE SURVEY: THE INFRASTRUCTURE OF AI’S FUTURE   25
+About the authors
+Adrienn Lawson is Director of Quantitative Research at the         that inform strategic decision-making within the open source
+Linux Foundation, where she leads data-driven initiatives to       community.
+understand open source ecosystems. With expertise in social data
+                                                                   Jeffrey Sica is Head of Projects at the CNCF, with a focus on
+science from the University of Oxford and a background spanning
+                                                                   improving maintainer experience, building communities, and
+academic and governmental research, she brings methodological
+                                                                   project automation. Before that, he worked at Red Hat and the
+rigor to analyzing distributed collaboration networks. At the
+                                                                   University of Michigan focusing on cloud native technologies
+Linux Foundation, Adrienn leads a team conducting cross-
+                                                                   and CICD patterns. Jeffrey has been a contributor to upstream
+sectional research across industry verticals and geographic
+                                                                   Kubernetes, helping in SIG-Contribex, SIG-Release, and SIG-UI.
+regions to provide comprehensive insights into open source
+                                                                   He passionately advocates for open source development and
+dynamics. Her work encompasses empirical investigations into
+                                                                   recognizing and alleviating burnout.
+regulatory compliance, the implications of AI, and sustainable
+funding models. She produces evidence-based recommendations
+
+
+
+
+Acknowledgments
+We thank all the people who participated in the survey. Special
+thanks to Linux Foundation colleagues for their involvement
+in the various stages of the research process: Chris Aniszczyk,
+Jonathan Bryce, Hilary Carter, Mia Chaszeyka, Anna Hermansen,
+and Allison Price as well as the Linux Foundation’s Creative
+Services team.
+
+
+
+
+                                                                      CNCF ANNUAL CLOUD NATIVE SURVEY: THE INFRASTRUCTURE OF AI’S FUTURE   26
+Cloud native computing empowers organizations to build and run scalable     Founded in 2021, Linux Foundation Research explores the growing scale
+applications with an open source software stack in public, private, and     of open source collaboration, providing insight into emerging technology
+hybrid clouds. The Cloud Native Computing Foundation (CNCF) hosts           trends, best practices, and the global impact of open source projects. By
+critical components of the global technology infrastructure, including      leveraging project databases and networks and committing to best prac-
+Kubernetes, Prometheus, and Envoy. CNCF brings together the industry’s      tices in quantitative and qualitative methodologies, Linux Foundation
+top developers, end users, and vendors and runs the largest open source     Research is creating the go-to library for open source insights for the
+developer conferences in the world. Supported by nearly 800 members,        benefit of organizations worldwide.
+including the world’s largest cloud computing and software companies, as
+well as over 200 innovative startups, CNCF is part of the nonprofit Linux
+Foundation. For more information, please visit www.cncf.io.
+
+
+
+
+      https://twitter.com/cloudnativefdn                                           twitter.com/linuxfoundation
+
+      https://www.facebook.com/                                                    facebook.com/TheLinuxFoundation
+      CloudNativeComputingFoundation/
+                                                                                   linkedin.com/company/the-linux-foundation
+      https://www.linkedin.com/company/
+      cloud-native-computing-foundation/                                           youtube.com/user/TheLinuxFoundation
+
+      https://www.youtube.com/c/cloudnativefdn                                     github.com/LF-Engineering
+
+      https://github.com/cncf
+
+
+
+
+                      Copyright © 2026 The Linux Foundation
+
+
+
+This report is licensed under the Creative Commons Attribution-NoDerivatives 4.0 International Public License.
+
+
+To reference this work, please cite as follows: Adrienn Lawson and Jeffrey Sica, “CNCF Annual Cloud Native Survey: The infrastructure of AI’s future”
+foreword by Jonathan Bryce, The Linux Foundation, January 2026.
+

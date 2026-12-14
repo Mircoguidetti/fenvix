@@ -1,0 +1,1014 @@
+URL: https://cast.ai/blog/kubernetes-optimization-deployment-models
+Scaricata: 2026-12-14 12:11 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Self-Hosted vs SaaS Kubernetes Optimization Tools
+CAST RADAR
+: Kubernetes context for your team and AI agents.
+Learn more →
+Skip to content
+Blog
+News and insights
+Cloud cost optimization
+Kubernetes security
+Cloud management
+LLM cost optimization
+Cut your cloud bill
+Platform
+Kubernetes and data
+Kubernetes Optimization
+Right-size workloads with Karpenter or Cast AI’s
+autoscaler.
+CAST RADAR
+Cost, error rate and latency across every cluster.
+Storage Autoscaler
+Grow volumes before they fill. Tune IOPS to demand.
+Database Optimizer
+Find slow queries. Cache reads and pool connections.
+GPU and AI
+OMNI Compute
+Use GPUs in other clouds and regions when yours run out.
+GPU sharing
+Share one GPU across workloads, and rightsize them.
+Kimchi by Cast AI
+↗
+Governed AI coding agents.
+Agents and operations
+Kimchi Agents
+Agents open PRs for infra fixes. You review and merge.
+CastPilot
+Ask about pods, costs and health in plain English.
+MCP server
+Query cluster cost and health from your AI assistant.
+Environments
+Cast AI Anywhere
+Optimize on-prem and bare metal with your autoscaler.
+Clouds
+Runs on AWS, GCP, Azure and Oracle Cloud.
+On-premises
+Supports OpenShift, Tanzu, kOps and bare metal.
+Solutions
+Cost and performance
+Reduce infrastructure waste
+Right-size resources and consolidate capacity.
+Autoscale persistent volumes
+Expand storage as usage grows.
+Reduce repeated database reads
+Cache queries to reduce database load.
+GPU and AI
+Access and optimize GPU capacity
+Source GPUs across clouds and improve utilization.
+Operations
+Reduce manual operations
+Automate routine tuning within your policies.
+Verify production impact
+Start read-only and validate changes before expanding.
+Customers
+Pricing
+Resources
+Explore
+Documentation
+Guides and API reference.
+Integrations
+Connect your tools.
+Supported environments
+Find support for your setup.
+Spot availability map
+Check regional Spot capacity.
+GPU availability map
+Check regional GPU capacity.
+Learn
+Blog
+Ideas from our engineers.
+Reports
+Cloud cost and performance.
+Webinars
+Conversations with experts.
+Automation Academy
+Learn cloud automation.
+Customer stories
+Real results from real teams.
+Community
+Our Community
+Connect with other users.
+APA Hero Program
+Share automation expertise.
+Captain Program
+Meet cloud-native leaders.
+KubeAuto Day
+Events for Kubernetes teams.
+Company
+Cast AI
+About us
+Our team, mission, and story.
+Newsroom
+The latest from Cast AI.
+Events
+Find us online and in person.
+Contact
+Careers
+Build what comes next with us.
+Partner program
+Grow with Cast AI.
+Contact us
+Find the right team to talk to.
+Book a call
+Sign in
+Start free trial
+Cloud cost optimization
+,
+Engineering
+SaaS, Self-Hosted or Air-Gapped: Choosing a Deployment Model for Kubernetes Optimization
+The deployment model question comes before the feature comparison. This guide covers what data each model exposes, which regulatory frameworks dictate your choice, and the operational trade-offs of moving from SaaS to self-hosted to air-gapped Kubernetes optimization.
+By
+Kunal Das
+Nov 11, 2026
+Table of contents
+Will display ToC list here.
+Kubernetes optimization platforms deploy in three ways. SaaS runs the control plane in the vendor’s cloud and sends telemetry out of your environment. Self-hosted runs the control plane in your own account, keeping data inside your boundary while still calling out for updates. Air-gapped runs entirely without external connectivity. The trade is capability against containment: each step inward keeps more data in and gives up some of the cross-customer intelligence, managed upgrades and immediate feature access that come with SaaS. Regulated industries and public-sector buyers frequently cannot choose the first option, which makes this a qualification question rather than a preference.
+For a side-by-side of the platforms that automate this, see the
+best Kubernetes cost optimization tools
+.
+Key Takeaways
+SaaS delivers the most automation and continuous feature updates. Telemetry leaves your network boundary.
+Self-hosted keeps data inside your VPC or data center. It adds operational burden and typically still requires some outbound connectivity for license checks or update metadata.
+Air-gapped means zero external connectivity. You lose cross-cluster intelligence, automated updates, and some feature depth.
+Regulatory frameworks, specifically FedRAMP, GDPR Article 44, ITAR, and DoD IL5/IL6, often determine which model is permissible, not merely preferred.
+Vendor air-gapped feature parity claims lack independent verification. Confirm specifics before committing.
+Start with your compliance constraints, then evaluate capability gaps, then calculate total cost of ownership including your own operational overhead.
+Kubernetes clusters waste resources at scale. According to the
+Cast AI 2026 State of Kubernetes Optimization Report
+, average CPU utilization across production clusters sits at just 8% (Cast AI fleet data, April 2026). That waste exists regardless of how your optimization platform is deployed. The deployment model determines who has visibility into your cluster, not whether the problem is worth solving.
+This guide covers the three deployment models available for Kubernetes cost optimization platforms: SaaS, self-hosted, and air-gapped. For each model, we examine what data leaves your environment, what capability you retain, and which regulatory requirements push you toward a specific option.
+The Three Models Defined
+SaaS
+In the SaaS model, the vendor runs the control plane in their cloud. A lightweight agent deploys into your cluster, typically via Helm. The agent collects telemetry and sends it to the vendor’s control plane for processing. In return, you receive recommendations or autonomous actions. The vendor handles upgrades, scaling, and infrastructure. Cross-customer intelligence (meaning the vendor’s ML models improve from seeing anonymized utilization patterns across many clusters, not just yours) is possible because the vendor sees patterns across their entire customer fleet simultaneously.
+The trade is direct: data leaves your network. Specifically, node metadata, workload names, resource requests and limits, and cluster state information travel outbound. For most commercial environments, this is acceptable. For regulated environments, it requires careful scrutiny.
+Self-Hosted
+Self-hosted means the vendor’s control plane runs inside your own VPC, cloud account, or data center. Your data stays within your network boundary. Most self-hosted platforms still require some outbound connectivity, typically for license validation, update checks, or telemetry aggregation at a reduced scope. Request the vendor’s complete outbound network requirements (specific endpoints, ports, and protocols) before architecture review. That detail matters when you are writing a CISO approval request or configuring egress firewall rules.
+Self-hosting trades vendor-managed infrastructure for operational ownership. You manage upgrades, certificate rotation, high availability, and scaling. Cast AI Anywhere upgrades via Helm chart version pin; the recommended practice is to pin to a specific chart version and test in a non-production cluster before rolling to production. The benefit is data residency: your cluster metadata never leaves your environment. For regulated industries, this is frequently the minimum acceptable architecture.
+Air-Gapped
+Air-gapped takes isolation to the logical extreme: the platform operates with zero external network connectivity. No data leaves your environment under any circumstances. Updates arrive via manual transfer, typically a secure USB, air-gapped file transfer, or internal artifact repository.
+Air-gapped deployment applies to the most restricted environments: DoD Impact Level 5 and 6 networks, ITAR-controlled systems, classified government infrastructure, and certain financial-sector environments with zero-egress network policies. The operational cost is substantial: manual update management, no cross-cluster intelligence from other customers, and typically reduced feature sets.
+What Data Leaves Your Environment in Each Model
+SaaS Data Egress
+Under a SaaS deployment, the following categories of data typically travel to the vendor’s control plane:
+Node metadata: instance type, CPU/memory capacity, availability zone, OS version, labels
+Workload names and identifiers (most vendors describe this as the most sensitive operational data they collect)
+Resource requests and limits per container
+Cluster state snapshots: node status, pod scheduling events
+Cost signals: instance pricing data, usage attribution
+SaaS vendors vary in what they exclude. Cast AI’s agent does not collect Kubernetes Secrets, ConfigMaps, sensitive environment variables, PII, PCI card data, or HIPAA-regulated health data. Cast AI does not use customer data to train models shared across customers. Workload names and cluster topology do leave your network boundary and are retained for varying periods.
+For Cast AI SaaS specifically: the in-cluster agent communicates via HTTPS/443 to two endpoints, console.cast.ai and api.cast.ai. At idle, the agent pod requests approximately 50m CPU and 128Mi memory. Those specifics let you write an egress NetworkPolicy and scope a CISO approval request accurately, rather than estimating from data category descriptions alone.
+Self-Hosted Data Egress
+In self-hosted mode, all operational data stays inside your environment. The control plane processes cluster telemetry locally. Outbound traffic, if present, is limited to license validation pings, update manifest checks (version numbers only), and optional aggregated anonymized telemetry if opted in.
+Cast AI Anywhere in self-hosted mode still requires outbound connectivity for license validation and update checks. Request the specific endpoints and ports from Cast AI before finalizing egress firewall rules. For other vendors, confirm what their self-hosted product requires. Some require persistent outbound connections; others allow fully offline operation after initial activation.
+Air-Gapped Data Egress
+Zero. By definition, air-gapped environments permit no outbound network connections from the optimization platform. All data collection, processing, and storage occurs within the isolated environment.
+Comparison: SaaS vs Self-Hosted vs Air-Gapped
+Feature
+SaaS
+Self-Hosted
+Air-Gapped
+Capability
+Full (including cross-customer intelligence)
+Near-full (minus some SaaS-only features)
+Reduced (no cross-cluster intelligence, delayed features)
+Data residency control
+Low (vendor’s cloud)
+High (your VPC/DC)
+Absolute (no egress)
+Upgrade path
+Automatic (vendor-managed)
+Manual or semi-automated (Helm chart version pins)
+Fully manual (secure transfer)
+Operational burden
+Low (vendor-managed infra)
+High (you manage infra, certs, HA)
+Very high (manual updates, isolated ops)
+Cost model
+Subscription (typically % of savings or $ per cluster)
+Subscription + your infra cost
+Subscription + significant internal ops overhead
+When SaaS Is the Right Choice
+Most Kubernetes environments are suitable for SaaS optimization tools. SaaS works well when:
+No regulatory framework prohibits outbound data egress from the cluster
+The vendor holds relevant certifications (ISO 27001, SOC 2 Type II) and offers a data processing agreement
+EU data residency is required but not data localization: vendors offering EU regions (for example, Frankfurt) can satisfy GDPR for operational metadata
+You want autonomous optimization with minimal operational overhead
+Cross-customer intelligence improves recommendation quality for your workload mix
+For most commercial technology companies, SaaS is the fastest path to optimization results. SaaS platforms receive feature updates continuously, meaning you always run the latest optimization logic without managing deployments.
+FedRAMP-Authorized SaaS tools satisfy the FedRAMP compliance path for federal agencies and contractors without requiring self-hosting. Cast AI is not yet FedRAMP-Authorized, so federal environments with a FedRAMP mandate must use a FedRAMP-Authorized alternative rather than Cast AI SaaS.
+When Self-Hosted Is Required
+Self-hosted becomes necessary when regulatory or organizational policy prohibits sending cluster telemetry to a third-party cloud. Consider self-hosted when:
+Your cluster runs workloads in PCI-DSS cardholder data environments (CDE), where strict egress controls are required by scope
+You operate under HIPAA and prefer to avoid a Business Associate Agreement with your optimization vendor
+Your organization requires all third-party tooling to run inside your own cloud account (BYOC policies)
+Data sovereignty requirements in your jurisdiction restrict operational data from leaving the country
+EU DORA (Digital Operational Resilience Act) or similar frameworks require you to demonstrate control over third-party ICT risk
+FedRAMP-required environments where no FedRAMP-Authorized SaaS option exists need a self-hosted or on-premises deployment
+On DORA specifically: SaaS vendors with appropriate contractual resilience clauses, audit rights, and exit strategies can satisfy DORA for optimization tooling. Self-hosted is one path to compliance, not the only one.
+For organizations requiring data residency within their own infrastructure, Cast AI Anywhere is Cast AI’s self-hosted option. It installs via Helm into customer-owned infrastructure, whether cloud or on-premises, and does not require Cast AI cloud node provisioning. The agent requires a ClusterRole with read access to nodes, pods, events, and replicationcontrollers. Request the vendor’s full ClusterRole manifest before submitting for security review so your team can audit permissions before deployment.
+Self-hosted tools for Kubernetes cost optimization include ScaleOps and Kubecost (IBM) with its open-source upstream OpenCost (CNCF). Kubecost installs via Helm with no data egress in self-hosted mode. OpenCost runs entirely inside your cluster with no vendor dependency. For the Kubernetes on-premises challenge more broadly, see our
+guide to running Kubernetes on-premises
+.
+When Air-Gapped Is the Only Option
+Air-gapped deployment is typically mandatory, not optional. It applies when:
+You operate under DoD IL5 or IL6 (classified networks with CMMC Level 3+ requirements where CUI cannot transit commercial networks)
+Your environment is subject to ITAR or EAR: defense contractors with controlled technical data cannot allow vendor engineers potential access to optimization telemetry
+Your network policy enforces zero external egress as an architectural control, not just a preference
+You operate in a classified government network with no approved external connectivity
+In these environments, optimization tools must be fully self-sufficient. Updates arrive via air-gap transfer (CD/USB/internal artifact server), and all ML model updates are bundled with software releases. These deployments typically lag SaaS equivalents by one or more release cycles on feature availability.
+No major Kubernetes optimization vendor has independently verified a fully air-gapped deployment with complete feature parity. ScaleOps claims full parity in self-hosted mode; confirm specifics with the vendor before committing. Open-source tools such as OpenCost (CNCF) and Goldilocks (Fairwinds) can operate in air-gapped environments because they have no vendor dependency by design, but they provide cost visibility and recommendations only, without autonomous enforcement.
+What You Give Up Going Inward
+Each step toward greater isolation carries a cost.
+Moving from SaaS to self-hosted, you lose:
+Vendor-managed infrastructure, upgrades, and certificates
+Cross-customer intelligence (recommendations informed by anonymized patterns across many clusters)
+Instant feature access (self-hosted releases lag SaaS releases by weeks to months)
+Automatic scale management of the optimization control plane itself
+Moving from self-hosted to air-gapped, you additionally lose:
+Any ML model updates that require internet connectivity to fetch
+Vendor support tooling that requires telemetry visibility
+License simplicity (air-gapped licensing typically requires explicit offline activation keys)
+Access to real-time cloud pricing APIs (must be bundled or manually updated)
+The operational overhead is real. Self-hosting or air-gapping should be driven by a documented compliance requirement, not by a general preference for data control. If your compliance posture permits SaaS with appropriate vendor certifications and data processing agreements, that is almost always the lower-TCO path.
+Questions to Ask a Vendor
+Before selecting a deployment model, ask these questions:
+What specific data does your agent send outbound? Request a full data dictionary, not a summary.
+Is your self-hosted product a true self-contained control plane, or does it require persistent connectivity to your SaaS infrastructure?
+What is the release cadence delta between SaaS and self-hosted? How many release cycles do self-hosted customers lag?
+What outbound network connections does your self-hosted product require? Can it operate with a firewall allowlist?
+For Cast AI SaaS: agent egress targets are console.cast.ai and api.cast.ai on HTTPS/443. A sample Kubernetes NetworkPolicy egress selector can restrict the agent to these endpoints by domain.
+Do you offer an air-gapped deployment mode? If so, which features are unavailable?
+What are your data retention policies? How long is cluster metadata stored, and who can access it?
+Do you offer contract guarantees about data use (no cross-customer training, no data brokering)?
+Review vendor lock-in implications before committing to any optimization platform. For more on that dimension, see our analysis of
+Kubernetes optimization vendor lock-in
+.
+Conclusion
+The deployment model question is a qualification question. It comes before the feature comparison. Before you evaluate which tool optimizes your cluster best, determine which deployment model your compliance posture permits.
+SaaS is the right default for most commercial environments. Cast AI operates SaaS-first but addresses regulated-environment requirements directly: Cast AI Anywhere supports on-premises and hybrid deployments without requiring cloud node provisioning; the Frankfurt region (GCP europe-west3) provides EU data residency for GDPR purposes within the SaaS model; and Cast AI holds ISO 27001 and SOC 2 Type II certifications. For environments where Cast AI’s SaaS model still does not meet requirements, ScaleOps and Kubecost offer self-hosted alternatives. Air-gapped optimization remains a largely unsolved problem for platforms that require cross-cluster intelligence.
+Start with your constraints. Then select the highest-capability tool that fits within them. For a full view of optimization approaches and Cast AI’s place in the landscape, see our
+complete guide to Kubernetes cost optimization
+. When you are ready to explore Cast AI’s deployment options and pricing, visit our
+pricing page
+.
+Frequently Asked Questions
+Can Kubernetes optimization tools run self-hosted?
+Yes. Several Kubernetes optimization tools offer self-hosted deployment. ScaleOps is self-hosted by design. Kubecost (IBM) installs via Helm with no data egress in self-hosted mode; its open-source upstream, OpenCost (CNCF), runs entirely inside your cluster with no vendor dependency. SaaS-first platforms such as Cast AI offer EU data regions, on-premises deployment via Cast AI Anywhere, and compliance certifications as alternative paths for regulated environments that can work within SaaS data residency guarantees.
+What data does an optimization platform send to the vendor?
+In SaaS mode, a Kubernetes optimization platform typically sends: node metadata (instance type, CPU/memory, availability zone), workload names and identifiers, container resource requests and limits, cluster state snapshots, and cost signals. Well-designed platforms exclude Kubernetes Secrets, ConfigMaps, sensitive environment variables, PII, PCI card data, and HIPAA-regulated data. Always request a complete data dictionary from any vendor before deployment.
+Is there an air-gapped Kubernetes cost tool?
+Open-source tools such as OpenCost (CNCF) and Goldilocks (Fairwinds) can operate in air-gapped environments because they have no vendor dependency. They provide cost allocation and rightsizing recommendations, but do not offer autonomous node provisioning or enforcement. ScaleOps claims air-gapped support with full self-hosted functionality; verify specifics directly with the vendor. No major commercial optimization platform has independently verified a fully air-gapped product with complete feature parity to their SaaS equivalent.
+What should I budget for self-hosted Kubernetes optimization?
+Self-hosting shifts cost from subscription-only to subscription plus infrastructure and operational overhead. Budget for: compute and storage to run the optimization control plane inside your environment; engineering time to manage upgrades and certificate rotation (typically 0.5 to 1 SRE-day per release cycle); integration work for high availability and disaster recovery; and delayed access to new features, since self-hosted releases commonly lag SaaS by weeks to months. Open-source options like OpenCost eliminate the subscription cost entirely but shift full ownership of feature coverage, security patching, and maintenance to your team.
+What about data residency in the EU?
+GDPR Chapter V (Articles 44-49) restricts transfers of EU personal data outside the EEA. For Kubernetes optimization platforms, this applies if operational metadata includes personal data. A SaaS vendor with an EU data region (such as Cast AI’s Frankfurt region, europe-west3) can satisfy data residency for GDPR purposes when the vendor’s data processing agreement covers operational metadata. Self-hosted deployment inside the EEA eliminates the Article 44 transfer analysis entirely. Organizations in highly regulated EU sectors such as financial services subject to DORA may additionally need to demonstrate control over third-party ICT risk; SaaS vendors with appropriate contractual resilience clauses, audit rights, and exit strategies can satisfy DORA requirements for optimization tooling without requiring self-hosted deployment.
+How do I evaluate a vendor’s data egress claims?
+Start by requesting the vendor’s full data dictionary, not their marketing summary. Map each data category against your organization’s data classification policy. For SaaS tools, confirm the specific egress endpoints and protocols (for Cast AI SaaS: HTTPS/443 to console.cast.ai and api.cast.ai), then apply a NetworkPolicy in a non-production cluster before approving for regulated workloads. Get contractual confirmation of what the vendor excludes, such as Secrets, PII, and health data; a verbal assurance is not sufficient. Finally, review the vendor’s data retention schedule and confirm who has internal access to stored telemetry before signing.
+Cast AI
+›
+Blog
+›
+SaaS, Self-Hosted or Air-Gapped: Choosing a Deployment Model for Kubernetes Optimization
+Cut Kubernetes costs with automation
+Rightsize workloads
+Reduce overprovisioning
+Scale clusters efficiently
+See how it works
+Start free
+More articles
+Kubernetes security
+Container Image Scanning Explained: Protect Your Kubernetes Applications from Day One
+Kubernetes speeds up development, but also security risks. This blog breaks down why container image…
+News and insights
+Cast AI: New Look, Same Mission
+We’re unveiling our redesigned website, refined logo, updated colors, and more to match the evolution…
+News and insights
+,
+Product & Company News
+Meet OpsPilot: Your AI SRE Agent Built Into Cast AI
+Stop switching between kubectl, cost dashboards, and event logs. Ask OpsPilot and get the answer…
+4.8/5 250+ reviews
+Boost Kubernetes performance, security, and cost optimization
+Start free trial
+Book a demo
+More from
+every resource.
+Ask about Cast AI on
+Platform
+Kubernetes Optimization
+CAST RADAR
+Storage Autoscaler
+Database Optimizer
+OMNI Compute
+GPU sharing
+Agentic workflows
+CastPilot
+New
+MCP server
+Cast AI Anywhere
+Customers
+Customer stories
+Community
+Solutions
+Reduce infrastructure waste
+Reduce manual operations
+Access and optimize GPU capacity
+Reduce repeated database reads
+Verify production impact
+Autoscale persistent volumes
+Resources
+Documentation
+Integrations
+Blog
+Reports
+Webinars
+Automation Academy
+Release notes
+Cast AI vs PerfectScale
+Cast AI vs ScaleOps
+Cast AI vs Komodor
+Company
+About us
+Newsroom
+Events
+Careers
+Hiring
+Partner program
+Contact us
+Brand assets
+Referral program
+Pricing
+© 2026 CAST AI Group Inc.
+Privacy policy
+Terms of service
+Customer data processing
+EU projects
+Information security policy
+Try it out
+Book a demo
+Book a demo
+See how Cast AI can transform your cloud-native operations and maximize Kubernetes cost savings.
+First name
+(Required)
+Last name
+(Required)
+Work email
+(Required)
+Job title
+(Required)
+Which product you are interested in?
+(Required)
+Pick a product
+Workload Autoscaler
+Node Autoscaler
+Karpenter Enterprise Suite
+CAST RADAR
+OMNI Compute
+Database Optimizer
+Storage Autoscaler
+Kimchi
+Other
+Country
+(Required)
+Select country
+United States
+Canada
+Israel
+United Kingdom
+India
+Germany
+Albania
+Algeria
+Andorra
+Angola
+Anguilla
+Antarctica
+Antigua and Barbuda
+Argentina
+Armenia
+Aruba
+Australia
+Austria
+Azerbaijan
+Bahamas
+Bahrain
+Bangladesh
+Barbados
+Belarus
+Belgium
+Belize
+Benin
+Bermuda
+Bhutan
+Bolivia
+Bonaire
+Bosnia and Herzegovina
+Botswana
+Bouvet Island
+Brazil
+British Indian Ocean Territory
+Brunei Darussalam
+Bulgaria
+Burkina Faso
+Burundi
+Cambodia
+Cameroon
+Cayman Islands
+Central African Republic
+Chad
+Chile
+China
+Christmas Island
+Cocos (Keeling) Islands
+Colombia
+Comoros
+Congo
+Congo,
+Cook Islands
+Costa Rica
+Croatia
+Cuba
+Curaçao
+Cyprus
+Czech Republic
+Côte d'Ivoire
+Denmark
+Djibouti
+Dominica
+Dominican Republic
+Ecuador
+Egypt
+El Salvador
+Equatorial Guinea
+Eritrea
+Estonia
+Ethiopia
+Falkland Islands (Malvinas)
+Faroe Islands
+Fiji
+Finland
+France
+French Guiana
+French Polynesia
+French Southern Territories
+Gabon
+Gambia
+Georgia
+Ghana
+Gibraltar
+Greece
+Greenland
+Grenada
+Guadeloupe
+Guam
+Guatemala
+Guernsey
+Guinea
+Guinea-Bissau
+Guyana
+Haiti
+Heard Island and McDonald Islands
+Holy See
+Honduras
+Hong Kong
+Hungary
+Iceland
+Indonesia
+Iran
+Iraq
+Ireland
+Isle of Man
+Italy
+Jamaica
+Japan
+Jersey
+Jordan
+Kazakhstan
+Kenya
+Kiribati
+Kuwait
+Kyrgyzstan
+Lao People's Democratic Republic
+Latvia
+Lebanon
+Lesotho
+Liberia
+Libya
+Liechtenstein
+Lithuania
+Luxembourg
+Macao
+Madagascar
+Malawi
+Malaysia
+Maldives
+Mali
+Malta
+Marshall Islands
+Martinique
+Mauritania
+Mauritius
+Mayotte
+Mexico
+Micronesia
+Moldova
+Monaco
+Mongolia
+Montenegro
+Montserrat
+Morocco
+Mozambique
+Myanmar
+Namibia
+Nauru
+Nepal
+Netherlands
+New Caledonia
+New Zealand
+Nicaragua
+Niger
+Nigeria
+Niue
+Norfolk Island
+Macedonia
+Norway
+Oman
+Pakistan
+Palau
+Palestine
+Panama
+Papua New Guinea
+Paraguay
+Peru
+Philippines
+Pitcairn
+Poland
+Portugal
+Qatar
+Romania
+Russian Federation
+Rwanda
+Réunion
+Saint Barthélemy
+Saint Helena, Ascension and Tristan da Cunha
+Saint Kitts and Nevis
+Saint Lucia
+Saint Martin (French part)
+Saint Pierre and Miquelon
+Saint Vincent and the Grenadines
+Samoa
+San Marino
+Sao Tome and Principe
+Saudi Arabia
+Senegal
+Serbia
+Seychelles
+Sierra Leone
+Singapore
+Sint Maarten (Dutch part)
+Slovakia
+Slovenia
+Solomon Islands
+Somalia
+South Africa
+South Georgia and the South Sandwich Islands
+South Korea
+South Sudan
+Spain
+Sri Lanka
+Sudan
+Suriname
+Svalbard and Jan Mayen
+Sweden
+Switzerland
+Syrian Arab Republic
+Taiwan
+Tajikistan
+Tanzania
+Thailand
+Timor-Leste
+Togo
+Tokelau
+Tonga
+Trinidad and Tobago
+Tunisia
+Turkmenistan
+Turks and Caicos Islands
+Tuvalu
+Turkey
+US Minor Outlying Islands
+Uganda
+Ukraine
+United Arab Emirates
+Uruguay
+Uzbekistan
+Vanuatu
+Venezuela
+Viet Nam
+Virgin Islands, British
+Wallis and Futuna
+Western Sahara
+Yemen
+Zambia
+Zimbabwe
+Aland Islands
+State
+(Required)
+Alabama
+Alaska
+American Samoa
+Arizona
+Arkansas
+California
+Colorado
+Connecticut
+Delaware
+District of Columbia
+Florida
+Georgia
+Guam
+Hawaii
+Idaho
+Illinois
+Indiana
+Iowa
+Kansas
+Kentucky
+Louisiana
+Maine
+Maryland
+Massachusetts
+Michigan
+Minnesota
+Mississippi
+Missouri
+Montana
+Nebraska
+Nevada
+New Hampshire
+New Jersey
+New Mexico
+New York
+North Carolina
+North Dakota
+Northern Mariana Islands
+Ohio
+Oklahoma
+Oregon
+Pennsylvania
+Puerto Rico
+Rhode Island
+South Carolina
+South Dakota
+Tennessee
+Texas
+Utah
+U.S. Virgin Islands
+Vermont
+Virginia
+Washington
+West Virginia
+Wisconsin
+Wyoming
+Armed Forces Americas
+Armed Forces Europe
+Armed Forces Pacific
+Canada State
+(Required)
+Alberta
+British Columbia
+Manitoba
+New Brunswick
+Newfoundland and Labrador
+Nova Scotia
+Ontario
+Quebec
+Saskatchewan
+India State
+(Required)
+Andaman and Nicobar
+Andhra Pradesh
+Arunachal Pradesh
+Assam
+Bihar
+Chandigarh
+Chhattisgarh
+Dadra and Nagar Haveli
+Delhi
+Goa
+Gujarat
+Haryana
+Himachal Pradesh
+Jammu and Kashmir
+Jharkhand
+Karnataka
+Kerala
+Ladakh
+Lakshadweep
+Madhya Pradesh
+Maharashtra
+Manipur
+Meghalaya
+Mizoram
+Nagaland
+Odisha
+Puducherry
+Punjab
+Rajasthan
+Sikkim
+Tamil Nadu
+Telangana
+Tripura
+Uttar Pradesh
+Uttarakhand
+West Bengal
+Daman and Diu
+Germany State
+(Required)
+Berlin
+Brandenburg
+Bremen
+Hamburg
+Hesse
+Mecklenburg-Vorpommern
+Lower Saxony
+North Rhine-Westphalia
+Saxony-Anhalt
+Saxony
+Schleswig-Holstein
+Thuringia
+Baden-Württemberg
+Bavaria
+Rhineland-Palatinate
+Saarland
+UK Location
+(Required)
+Aberdeen City
+Abergavenny
+Aberystwyth
+Abingdon
+Accrington
+Addlestone
+Alderley Edge
+Alnwick
+Altrincham
+Amersham
+Andover
+Ashby de la Zouch
+Ashford
+Aylesbury
+Ayr
+Bagshot
+Banbury
+Barnsley
+Basildon
+Basingstoke
+Bath
+Bedford
+Belfast
+Bescot
+Beverley
+Birmingham
+Blackpool
+Blaenau Gwent
+Bolton
+Borehamwood
+Bracknell
+Bradford
+Brentford
+Brentwood
+Bridgwater
+Brighton
+Bristol
+Burnley
+Bury
+Bury Saint Edmunds
+Caerdydd
+Camberley
+Cambridge
+Cardiff
+Carlisle
+Ceredigion
+Cheadle
+Chelmsford
+Cheltenham
+Chertsey
+Chester
+Chichester
+Chippenham
+Christchurch
+Cirencester
+Clifton
+Coalville
+Colchester
+Cossington
+Coventry
+Craigavon
+Crawley
+Crewe
+Cumbria
+Datchet
+Denham
+Derby
+Derbyshire
+Derry
+Didcot
+Diss
+Doncaster
+Dorchester
+Dundee
+Dunstable
+Durham
+Eastleigh
+Edinburgh
+Egham
+Elland
+Ely
+Enderby
+Epsom
+Ewell
+Exeter
+Farnborough
+Farnham
+Feltham
+Fleet
+Folkestone
+Frimley
+Glasgow
+Gloucester
+Gloucestershire
+Godalming
+Goole
+Goonhavern
+Goring-by-Sea
+Great Malvern
+Guildford
+Gurgaon
+Halton
+Hampshire
+Handforth
+Harpenden
+Harrogate
+Havant
+Haywards Heath
+Hemel Hempstead
+Hereford
+Hertford
+Hertfordshire
+High Wycombe
+Hinckley
+Hook
+Horley
+Horsforth
+Huddersfield
+Hungerford
+Huntingdon
+Hythe
+Inverness
+Ipswich
+Keele
+Kent
+Kingston upon Hull
+Knowsley District (B)
+Krakow
+Lancashire
+Lancaster
+Larbert
+Lasswade
+Leeds
+Leicester
+Leicestershire
+Leominster
+Lewes
+Lichfield
+Lincoln
+Liverpool
+Livingston
+Loughborough
+London
+Lowestoft
+Luton
+Maidenhead
+Maidstone
+Malmesbury
+Manchester
+Marlow
+Melton Mowbray
+Milton Keynes
+Mold
+Motherwell
+Nelson
+Newbury
+Newcastle upon Tyne
+Newport
+Newry
+Newtownabbey
+Normanton
+North Yorkshire
+Northampton
+Norwich
+Nottingham
+Oakham
+Oxford
+Oxfordshire
+Paisley
+Perth
+Peterborough
+Petersfield
+Pontypridd
+Poole
+Preston
+Purfleet
+Reading
+Redditch
+Redhill
+Reigate
+Renfrewshire
+Rickmansworth
+Rochdale
+Rode
+Royal Leamington Spa
+Royal Tunbridge Wells
+Royston
+Runcorn
+Saint Albans
+Sale
+Salford
+Sandwell
+Sevenoaks
+Sheffield
+Shirebrook
+Shrewsbury
+Skipton
+Slough
+Smethwick
+Snodland
+Solihull
+Somerset
+Southampton
+Southport
+Stafford
+Staffordshire
+Staines-upon-Thames
+Stevenage
+Stockton-on-Tees
+Stoke-on-Trent
+Stone
+Stroud
+Suffolk
+Sunderland
+Surrey
+Swindon
+Taunton
+Telford and Wrekin
+Thames Ditton
+Trafford
+Trowbridge
+Truro
+Twyford
+Wakefield
+Walsall
+Warrington
+Warwick
+Warwickshire
+Welwyn Garden City
+West Bromwich
+West End
+West Malling
+Weston-super-Mare
+Weybridge
+Winchester
+Windermere
+Windsor
+Witney
+Wokingham
+Worcester
+Worcestershire
+Yate
+York
+Consent
+Allow email activity tracking
+Which Kubernetes cloud services do you use?
+(Required)
+EKS
+GKE
+AKS
+OpenShift on AWS
+Migrating to Kubernetes
+How did you hear about us?
+(Required)
+By submitting this form, you acknowledge and agree that Cast AI will process your personal information in accordance with the
+Privacy Policy
+.
+UTM Source Current
+UTM Medium Current
+UTM Campaign Current
+UTM Term Current
+UTM Content Current
+Ref ID Current
+gclid Current
+Current URL
+Select time and date
