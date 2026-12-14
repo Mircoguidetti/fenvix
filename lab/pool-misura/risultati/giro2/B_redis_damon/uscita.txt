@@ -1,0 +1,26 @@
+sudo: preserving the entire environment is not supported, '-E' is ignored
+[07:50:35] zswap enabled=N
+[07:50:35] swap attivo: /swapdisco file 4G 0B -1 
+[07:50:35] zswap enabled=N
+[07:51:32] VM pronta dopo 50 s, servizio su 192.168.77.2:6379 (vhost=on)
+[07:51:32] carico dei dati: 1600000 chiavi da 1000 byte (100 connessioni, ordine intercalato)
+[07:52:18] popola: 35666.84 2.67100 5.85500 2.80313
+[07:52:38] memoria del cgroup a regime (100%): 2855723008 byte
+[07:52:38] DAMON_RECLAIM non c'e' nel kernel: ripiego su memory.reclaim proattivo a ritmo fisso (ogni 2 s), il ritmo sale a ogni passo
+redis,reclaimritmo,vm,1,100,base,max,0,2857410560,0,0,0,2846892032,3129344,0,26586.94,0.51900,1.60700,0.60106
+redis,reclaimritmo,vm,2,100,base,max,0,2857631744,0,0,0,2846879744,3129344,0,25866.64,0.52700,1.68700,0.61778
+redis,reclaimritmo,vm,3,100,base,max,0,2857910272,0,0,0,2846879744,3129344,0,26964.06,0.51900,1.55900,0.59269
+[07:56:03] reclaim a 2 MB/s: assestamento 120 s con il carico acceso
+redis,reclaimritmo,vm,4,NA,2,max,120,1761517568,1120608256,0,0,1749696512,0,10542,22779.94,0.54300,1.96700,0.70156
+[07:59:11] reclaim a 4 MB/s: assestamento 120 s con il carico acceso
+redis,reclaimritmo,vm,5,NA,4,max,120,1366790144,1592430592,0,0,1350270976,0,52648,16962.77,0.74300,3.13500,0.94230
+[08:02:19] reclaim a 8 MB/s: assestamento 120 s con il carico acceso
+redis,reclaimritmo,vm,6,NA,8,max,120,543535104,2295582720,0,0,530956288,0,101511,11540.73,1.01500,6.17500,1.38547
+[08:05:28] reclaim a 16 MB/s: assestamento 120 s con il carico acceso
+redis,reclaimritmo,vm,7,NA,16,max,120,21311488,2791096320,0,0,8228864,0,168466,5773.38,1.52700,7.29500,2.77035
+[08:08:39] reclaim a 32 MB/s: assestamento 120 s con il carico acceso
+redis,reclaimritmo,vm,8,NA,32,max,120,23957504,2787143680,0,0,11116544,0,167026,5787.57,1.53500,6.87900,2.76338
+[08:11:50] reclaim a 64 MB/s: assestamento 120 s con il carico acceso
+redis,reclaimritmo,vm,9,NA,64,max,120,22745088,2789154816,0,0,8912896,0,166508,5791.01,1.55100,7.16700,2.76171
+[08:15:02] fine; swap usato: /swapdisco file 4G 2.6G -1 
+uscita 0
