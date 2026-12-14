@@ -32,13 +32,13 @@ licenze, accreditamenti, contratti con le società elettriche o con gli editori)
 solo codice e si copia in settimane.
 
 **La più vicina, una sola: codifica automatica dei ricoveri (modello: Solventum, AKASA) → SDO in ICD-10-IM e CIPI per
-le 567 case di cura private accreditate italiane.** È buona su tre punti e debole su tre:
+le 567 case di cura private accreditate italiane.** È buona su due punti e debole su quattro:
 
 - **Cambiamento nuovo, con data certa:** dal 1° gennaio 2027 tutte le SDO passano da ICD-9-CM a ICD-10-IM e CIPI
   [X4041 art. 1]. CIPI esiste solo in Italia: i prodotti USA (AKASA, Arintra) non la coprono [X4038, X4057].
 - **Scarsità di persone, misurata:** ricodificare una SDO richiede 5-60 minuti negli ospedali pilota; gli uffici
   codifiche riducono gli altri controlli per mancanza di tempo [X4044, X4052, X4053].
-- **Soldi del prodotto da copiare:** Solventum, segmento Health Information Systems, 1.360 M$ di ricavi nel 2025
+- **Debole, i soldi del prodotto da copiare:** Solventum, segmento Health Information Systems, 1.360 M$ di ricavi nel 2025
   [X4056 r.367]. Ma Solventum (ex 3M) non è nata nel 2023-2026, e AKASA non dichiara ricavi.
 - **Debole 0, nessuna prova che paghino:** Domus Nova, casa di cura privata tra le sperimentatrici in
   Emilia-Romagna, codifica con le tabelle ministeriali e "Codfinder pro di Solventum": due impiegate dell'ufficio
@@ -70,7 +70,7 @@ non dichiarano ricavi) e 4 (disponibilità a pagare). Il passo 2 non dipende da 
 più vecchio (Solventum) o la coppia resta fuori dal mandato; lo decide Mirko. Gli altri due si possono cercare: (a) una prova che le case di cura paghino per la codifica (oggi la Regione Emilia-Romagna dà lo strumento
 gratis; vanno guardate le altre regioni e le gare per consulenti di codifica); (b) una difesa che esista prima dei dati, per
 esempio un accordo con chi vende il gestionale alle case di cura. Tutte e due si cercano con fonti pubbliche (gare,
-listini, elenchi dei fornitori dei gestionali); è lavoro nuovo, quindi serve il sì di Mirco.
+listini, elenchi dei fornitori dei gestionali); è lavoro nuovo, quindi serve il sì di Mirko.
 
 **Attenzione:** è fuori dall'idea attiva (agenti, `fenvixd`). Cambiare idea è una decisione di Mirko.
 
@@ -81,7 +81,7 @@ listini, elenchi dei fornitori dei gestionali); è lavoro nuovo, quindi serve il
 | X1 | Nira Energy: studi di connessione che rifanno quelli degli operatori di rete | modelli della rete protetti (CEII), dati solo a chi chiede la connessione [X1009 r.234, X1014 r.342] | "profitable", nessun numero [X1011 r.467]; nata nel 2021 | in Italia il portale di Terna oggi non è aperto ai richiedenti; lo sarà "secondo le modalità stabilite da ARERA", senza data [X1040 r.3454-3457] |
 | X1 | UIG (microreti per data center, comprata da Vertiv per 1,45 mld $) | impianti e ingegneria [X1058] | indiretti (circa 111,5 M$ di EBITDA 2027 atteso) | hardware |
 | X2 | Scimplify: materiali chimici da fonti non cinesi | oltre 500 fabbriche partner, laboratori [X2061] | circa 200 M$ di run rate, dichiarato [X2061 r.89] | fabbriche e capitale |
-| X2 | Runpod: GPU in cloud senza data center propri | capacità a contratto, 1,2 M di sviluppatori [X2069] | 325 M$ di ARR, dichiarato [X2069, X2070]; nata a fine 2021 | servono GPU e anticipi fino al 100% [X2050] |
+| X2 | Runpod: GPU in cloud senza data center propri (si presenta come "AI Developer Cloud" [X2069]: è al confine con gli strumenti per sviluppatori, esclusi dal mandato) | capacità a contratto, 1,2 M di sviluppatori [X2069] | 325 M$ di ARR, dichiarato [X2069, X2070]; nata a fine 2021 | servono GPU e anticipi fino al 100% [X2050] |
 | X3 | Knox Systems: autorizzazione FedRAMP condivisa per software AI | 18 autorizzazioni federali; farlo da soli costa 2-5 M$ [X3005, X3006, X3023] | non dichiarati (calcolo 10-19 M$, deduzione) | in Italia la qualificazione dei servizi cloud per la PA è comune: 596 servizi qualificati da AgID già nel 2020 (oggi la fa ACN) [X3029] |
 | X3 | Componenti contro i deepfake per chi identifica a distanza (eIDAS) | test di laboratori accreditati [X3030] | iProov 28,3 M£ nel 2024 [X3033]; nata nel 2011 | biometria e laboratorio |
 | X4 | OpenEvidence: medici italiani dopo l'uscita dall'UE (aprile 2026) | licenze degli editori; in UE MDR e AI Act [X4036, X4058, X4060] | circa 300 M$, stima Sacra [X4036] | senza certificazione è codice; con certificazione fuori budget |
@@ -90,8 +90,8 @@ listini, elenchi dei fornitori dei gestionali); è lavoro nuovo, quindi serve il
 **Scartati al filtro 1 (solo codice o dati pubblici):** Paces, Grid Status, Interconnection.fyi (X1); software per
 l'origine dei magneti, Zenode, Amplio, indice europeo dei prezzi GPU (X2); Vanta, Drata, Delve, Credo AI, Holistic AI,
 Saidot, Zenity, Lakera, Keycard, Astrix, Reality Defender, GetReal (X3); Basis, Rillet, AI per doganalisti, Augment,
-Freight Hero, accreditamento al FSE 2.0 come difesa (X4). Delve, nata nel 2023, ha copiato Vanta e superato 500 clienti
-in due anni [X3004]: è la prova che in questi mercati il codice da solo non difende.
+Freight Hero, accreditamento al FSE 2.0 come difesa (X4). Delve, nata nel 2023, fa la stessa cosa di Vanta (scheda X3) e ha superato 500
+clienti in due anni [X3004 r.82]: è la prova che in questi mercati il codice da solo non difende.
 
 ## 3. Cosa insegna questo giro
 
@@ -124,3 +124,7 @@ come modello un prodotto nato prima del 2023). Altrimenti si ferma.
     un prodotto nato nel 2023-2026) manca per la SDO (corretto). Bassi: Nira (2021) e Reserv (2022) fuori dalla
     finestra senza dirlo (corretto); scheda X4 e calcolo X4 ancora al 31,7% (scritto in testa al memo). Correzioni
     del giro 2: giro 3.
+  - giro 3: 0 critici, 0 alti, 1 medio, 2 bassi; **pulito**. Medio: "soldi del prodotto da copiare" era tra i punti
+    buoni ma è debole (corretto: due buoni, quattro deboli). Bassi: Runpod al confine con gli strumenti per
+    sviluppatori (scritto); "Delve ha copiato Vanta" non è nella fonte X3004 (riscritto come deduzione della scheda).
+    Correzioni del giro 3: giro 4.
