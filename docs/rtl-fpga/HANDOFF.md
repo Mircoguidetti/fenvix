@@ -11,7 +11,7 @@ repo (regole del fondatore, valgono sempre), poi `docs/rtl-fpga/PIANO.md`.
 ## Cosa ha verificato / cosa NON ha verificato
 
 - **Verificato:** tutto quello che è nel memo `docs/memos/rtl-fpga-verifica-14-12.md` (5 giri di revisore esterno)
-  e nel piano (1 giro): numeri degli articoli, prezzi AWS dal listino, conti rifatti in due modi.
+  e nel piano (3 giri, l'ultimo pulito): numeri degli articoli, prezzi AWS dal listino, conti rifatti in due modi.
 - **NON verificato:** se un cliente paga e quanto; collegamento diretto tra le FPGA di f2.48xlarge; licenza Vivado
   sull'AMI AWS per la VU47P; se Parendi si compila senza l'SDK Graphcore; le durate del piano.
 
@@ -62,8 +62,9 @@ Totale circa 5-6 mesi e circa 1.185 $, solo nelle fasi 3-6, meno i crediti gratu
 
 - **Fatto:** verifica (memo), piano, revisioni gstack (`docs/memos/rtl-fpga-verifica-14-12-revisione-ceo.md`,
   `docs/rtl-fpga/PIANO-revisione.md`).
-- **Aperto:** le correzioni dell'ultimo giro (memo giro 5, piano giro 1) non sono state rilette da un secondo
-  revisore, per decisione di Mirko sulla velocità.
+- **Aperto:** le correzioni del giro 5 del memo non sono state rilette; il piano è pulito al giro 3 (restano non
+  rilette tre correzioni di testo). Per la base A di fase 1 serve un container (SDK Poplar su Ubuntu 20.04): Docker è
+  installato ma spento, avviarlo chiede il sì di Mirko; la base B (circt-verilog) non ne ha bisogno.
 - **Prossimo passo:** (1) verificare i crediti gratuiti (AWS Activate e simili); (2) fase 1 a 0 € su questa macchina,
   con i chip RISC-V piccoli e medi, strumenti compilati da sorgente in una cartella del progetto. Un pacchetto di
   sistema o qualsiasi spesa chiede il sì di Mirko, con il motivo per cui non si può fare gratis.

@@ -65,13 +65,14 @@ chiude i tempi (frequenza ridotta e registrata); differenza con Verilator (stop 
 numero della fase 2 è confrontabile con quello della fase 4.
 **Rilievo eng (corretto nel piano):** base A Parendi aggiunta; fase 1 riscritta per verificarla.
 
-## 4. Revisore esterno (un giro, come deciso da Mirko)
+## 4. Revisore esterno
 
 **Giro 1** (istanza nuova, solo file e domanda): VERDICT FINDINGS. 0 CRITICO, 1 ALTO, 4 MEDIO, 2 BASSO. Costi e durate
 controllati e giusti; soglia 3× raggiungibile solo se la comunicazione mangia meno del 41%.
 - ALTO, fasi 1-2 "qui a costo 0" ma i SoC grandi chiedono fino a 55 GiB (Parendi) e 1.043 GiB (Verilator), questa
-  macchina ha 15 GB: **accettato.** Aggiunta un'istanza r7i.8xlarge (256 GiB) per 60 h, 127 $, da approvare; se
-  Verilator non ci sta, si scende a un SoC medio.
+  macchina ha 15 GB: **accettato.** Prima correzione: istanza r7i.8xlarge per 60 h, 127 $. Cambiata dopo la regola
+  di Mirko sulle spese (14/12): le fasi 1-2 usano solo SoC piccoli e medi su questa macchina a 0 €; l'istanza resta
+  fuori dal totale, solo se dimostrata indispensabile.
 - MEDIO, ripiego su 1 FPGA con 8,7 M istruzioni: **accettato**, sono 5,3 M.
 - MEDIO, il ripiego non raggiunge il 3× su lr10 (1,82× al massimo): **accettato**, scritto nel rischio 1.
 - MEDIO, la soglia della fase 3 (300 MHz, 200 core) lasciava passare configurazioni senza speranza: **accettato**,
@@ -82,4 +83,25 @@ controllati e giusti; soglia 3× raggiungibile solo se la comunicazione mangia m
 - BASSO, due soglie diverse per la regressione: **corretto** (obiettivo 2×, pareggio come caso migliore).
 - In più, dal revisore: la shell AWS dà un clock di 250 MHz; aggiunto come rischio 6 (letto dal revisore, non da me).
 
-Le correzioni non sono state rilette da un secondo revisore: Mirko ha chiesto un solo giro sul piano.
+Le correzioni del giro 1 sono state rilette nel giro 2 (Mirko ha chiesto di far passare dai revisori anche il piano
+aggiornato).
+
+**Giro 2** (dopo la regola di Mirko "prima gratis, poi AWS", rilegge anche le correzioni del giro 1): VERDICT
+FINDINGS. 0 CRITICO, 1 ALTO, 1 MEDIO, 1 BASSO. Le correzioni del giro 1 risultano applicate e giuste (controllati
+4,13×, 27,8 kHz e 41%, 5,3 M istruzioni, 1,82×, soglia della fase 3, 1.184,98 $). Il revisore ha trovato che l'SDK
+Poplar 3.3 si scarica gratis e vuole Ubuntu 20.04; qui Docker è installato (il revisore del giro 3 ha visto che è spento: avviarlo chiede il sì di Mirko).
+- ALTO, la riga della fase 1 parlava ancora di AWS e del SoC grande: **accettato**, riscritta (0 €, piccoli e medi,
+  container per Poplar).
+- MEDIO, gli script davano 1.311,98 $ e non 1.184,98: **accettato**, tolta la riga delle fasi 1-2 dal totale (resta
+  stampata a parte), risultati rigenerati.
+- BASSO, il registro descriveva la vecchia correzione: **corretto.**
+
+**Giro 3** (rilegge le correzioni del giro 2): **VERDICT CLEAN.** 0 CRITICO, 0 ALTO, 2 MEDIO, 1 BASSO. Costi, tetti e
+numeri di Parendi ricontrollati e giusti; totale 1.184,98 $ uguale nei tre file e negli script.
+- MEDIO, Docker è installato ma spento, e avviarlo tocca la macchina (CLAUDE.md, Autorizzazione punto 4):
+  **accettato**, scritto nella fase 1 che serve il sì di Mirko; la base B (circt-verilog) non ne ha bisogno.
+- MEDIO, stato delle revisioni contraddittorio tra i file: **corretto** qui e nell'HANDOFF.
+- BASSO, 300 × 373 = 111.900 sotto 112.000: **corretto** a 375 MHz.
+Queste ultime tre correzioni sono di testo e non sono state rilette.
+
+**Stato:** 3 giri; rilievi CRITICO/ALTO per giro: 0/1, 0/1, 0/0. Esito dell'ultimo giro: pulito.

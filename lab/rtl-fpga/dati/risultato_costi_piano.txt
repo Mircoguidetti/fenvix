@@ -1,6 +1,6 @@
-fase 1-2 SoC grandi (r7i.8xlarge)   127.01 $
 fase 3 core su 1 FPGA             263.95 $
 fase 4 otto FPGA, SoC grande      604.22 $
 fase 5 testbench                  158.40 $
 fase 6 prodotto da mostrare       158.40 $
-totale 1311.98 $
+totale 1184.98 $
+fuori dal totale, solo se dimostrato indispensabile: 60 h di r7i.8xlarge = 127.01 $
