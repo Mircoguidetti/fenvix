@@ -1,0 +1,302 @@
+URL: https://www.ciodive.com/news/flexera-acquires-prosperops-chaos-genius-finops/809266/
+Scaricata: 2026-12-14 12:09 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Flexera expands its FinOps footprint to take on data cloud costs | CIO Dive
+Skip to main content
+Don't miss tomorrow's tech industry news
+Let CIO Dive's free newsletter keep you informed, straight from your inbox.
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Informa TechTarget
+|
+Channel Dive
+Cybersecurity Dive
+InformationWeek
+TechTarget CIO
+Explore our brands
+An Informa TechTarget Publication
+Deep Dive
+Opinion
+Library
+Events
+Press Releases
+Topics
+Sign up
+Search
+Sign up
+Search
+Searching our publications…
+People also ask
+Loading questions...
+IT Strategy
+Cloud
+Security
+Big Data
+AI
+Software
+Leadership
+An article from
+Dive Brief
+Flexera expands its FinOps footprint to take on data cloud costs
+The company broadened its spend management capabilities with the acquisition of ProsperOps and Chaos Genius.
+Published Jan. 9, 2026
+Matt Ashare
+Lead Editor
+Share
+Copy link
+Email
+LinkedIn
+X/Twitter
+Facebook
+Print
+License
+Add us on Google
+Getty Images
+First published on
+Dive Brief:
+Flexera bolstered its enterprise cloud cost control arsenal through the acquisitions of the hyperscaler billing optimization platform ProsperOps and the data cloud spend management platform Chaos Genius. The IT asset management company
+announced the additions jointly
+on Tuesday.
+ProsperOps leverages AI to align public cloud billing rates with enterprise workload requirements, helping organizations take advantage of committed spend rate reductions, savings plans and
+other hyperscaler discounts
+. Venture capital-backed startup Chaos Genius uses agentic automation to
+manage costs across Databricks and Snowflake
+data cloud environments.
+“Technology spend is arguably the second largest line item in any CEO’s budget,” Flexera CEO Jim Ryan said. “Our vision is to bring together as many capabilities as we can to give our customers visibility into their spending so they can maximize the value of that technology.”
+Dive Insight:
+FinOps gained enterprise traction when cloud costs began to spiral, but has since found
+multiple footholds across IT estates
+, managing SaaS deployments, data centers and AI adoption initiatives.
+Flexera has followed suit, expanding its capabilities through a series of moves that brought NetApp’s Spot container cost control team and MSP partner ecosystem on board last year, and added
+Snow Software’s SaaS spend management platform
+in 2024.
+“Technology is spread across on premises, SaaS, cloud containers, VMs and now data centers with GPUs and everything else — it’s just hard to keep track of all of that,” Ryan said. “Our calculus is pretty straightforward: Tell me who your top 10 suppliers are, and we’ll be the ones to lose sleep over avoiding audits and overspend.”
+Optimization hasn’t reduced global IT spending, which is expected to hurtle
+past $6 trillion
+as it grows nearly 10% year over year in 2026, according to Gartner. But FinOps has given organizations a better sense of where those dollars are going and what they’re getting in return.
+ProsperOps, which will retain its name post-acquisition, got its start analyzing AWS bills to help organizations find built-in discounts that can be difficult to tease out of complex cloud invoices. Chaos Genius emerged as data clouds laid a foundation for machine learning, predictive analytics and AI.
+“In order to feed the AI beast that everybody's lathered up on, you need data, so people are investing in these data clouds,” Ryan said. “It was obvious that we needed to do something.”
+Flexera wasn’t immune. The company grappled with internal data cloud cost issues as it expanded its FinOps and IT asset management capabilities.
+“If you asked me two years ago about my Databricks spend, I would have said I had no idea — it was just one of dozens or hundreds of software suppliers we have,” said Ryan. “Now, I can tell you that our number two supplier is Databricks and I know exactly what I spend there because we’ve spent hours working with our product management and engineering teams trying to predict what our consumption is going to look like for the next three years.”
+Add us on Google
+Share
+Copy link
+Email
+LinkedIn
+X/Twitter
+Facebook
+Print
+License
+Filed Under:
+IT Strategy
+,
+Cloud
+,
+Hardware & Infrastructure
+CIO Dive news delivered to your inbox
+Get the free daily newsletter read by industry experts
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Editors' picks
+Sean Gallup via Getty Images
+Expedia’s AI chief: Models are fungible, data isn’t
+Ten months into his role, Xavier Amatriain details why the organization aims to keep flexible with the AI models it deploys  — and its tech team.
+By Paige Gross •
+Oct. 16, 2026
+Getty Images
+A look inside the AI playbook at Morgan Stanley’s wealth division
+The financial services firm flipped the script on how it approached data to enable AI, said Hina Shamsi, CIO of wealth management technology.
+By Makenzie Holland •
+Oct. 26, 2026
+Get the free newsletter
+Subscribe to CIO Dive for top news, trends & analysis
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Take your
+knowledge further with
+Sign up for the free
+newsletter.
+Interested? Explore more of what
+has to offer.
+One-click newsletter signup
+You're all set
+Thanks for signing up!
+Please keep an eye out for a confirmation email from
+[email protected]
+To ensure we make it into your inbox regularly,
+add us to your allow list, mark us as a safe sender, or add us to your address book.
+Check out more from
+Most Popular
+How CIOs can gain visibility into AI ROI
+Why Estée Lauder is building a unified data hub
+TD Bank, Yum Brands appoint chief AI officers
+How Citi, Ally and Charles Schwab gain value from AI investments
+Library resources
+Webinar - on demand
+Why AI governance has to be built in
+Custom content for
+Pegasystems Inc.
+Webinar - on demand
+Closing the IT/OT Gap: Building Visibility Both Teams Can Trust
+Custom content for
+Tanium
+Webinar - on demand
+Controlling AI Spend:  Lessons from 1Password
+Custom content for
+1Password
+View all
+Company Announcements
+View all
+|
+Post a press release
+What We're Reading
+Forbes
+Microsoft President Warns AI Agents Are Using ‘Neuralese’ — A Language Humans Can’t Understand
+Reuters
+Britain publishes draft AI safety standards before G20 talks
+TIME
+Why Dario Amodei is TIME’s 2026 Person of the Year
+View all
+Events
+View all
+|
+Promote an event
+Industry Intel
+Confidently Migrate, Modernize, and Scale AI Workloads Across Edge and Cloud
+Webinar - on demand
+•
+Provided by Wind River
+AI for professional services: Turn firm expertise into faster client delivery
+Webinar - on demand
+•
+Provided by Glean
+Fuel Autonomous Networks with Trusted Data
+Webinar - on demand
+•
+Provided by Splunk
+CIO Dive news delivered to your inbox
+Get the free daily newsletter read by industry experts
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.
+Company Announcements
+View all
+|
+Post a press release
+GovAI raises $18M to bring AI Agents to local governments across North America
+From GovAI
+December 02, 2026
+Exalate Strengthens Governance of Enterprise Integrations Across Company Boundaries
+From Exalate
+December 01, 2026
+Modern data platforms are not making companies AI-ready, N-iX Data Index 2027
+From N-iX ltd.
+November 24, 2026
+Exalate Publishes Field Report on Enterprise Integration Across Teams and Companies
+From Exalate
+November 24, 2026
+Editors' picks
+Sean Gallup via Getty Images
+Expedia’s AI chief: Models are fungible, data isn’t
+Ten months into his role, Xavier Amatriain details why the organization aims to keep flexible with the AI models it deploys  — and its tech team.
+By Paige Gross •
+Oct. 16, 2026
+Getty Images
+A look inside the AI playbook at Morgan Stanley’s wealth division
+The financial services firm flipped the script on how it approached data to enable AI, said Hina Shamsi, CIO of wealth management technology.
+By Makenzie Holland •
+Oct. 26, 2026
+Latest in IT Strategy
+AWS tackles agentic AI costs with tokenomics framework
+By Makenzie Holland
+Attackers pounce on critical Microsoft vulnerability within hours of disclosure
+By David Jones
+How CIOs can gain visibility into AI ROI
+By Paige Gross
+Agentic AI calls for new operating models: Forrester
+By Paige Gross
+Explore
+About
+Editorial Team
+Contact Us
+Newsletter
+Purchase Licensing Rights
+Press Releases
+What We're Reading
+Reach our audience
+Advertising
+Post a press release
+Submit an opinion piece
+Promote an event
+Related Publications
+Channel Dive
+Cybersecurity Dive
+InformationWeek
+TechTarget CIO
+This website is owned and operated by
+Informa TechTarget
+,
+a global network that informs, influences and connects the world's technology buyers and sellers.
+© 2026 TechTarget, Inc. or its subsidiaries. All rights reserved. An Informa PLC company.
+Privacy policy
+|
+Terms of use
+|
+Take down policy
+|
+Cookie Preferences / Do Not Sell
+Search
+Searching our publications…
+Home
+Topics
+IT Strategy
+Cloud
+Security
+Big Data
+AI
+Software
+Leadership
+Deep Dive
+Opinion
+Library
+Events
+Press Releases
+Get CIO Dive in your inbox
+The free newsletter covering the top industry headlines
+Email:
+Select user consent:
+By signing up to receive our newsletter, you agree to our
+Terms of Use
+and
+Privacy Policy
+. You can unsubscribe at anytime.
+Sign up
+A valid email address is required.
+Please select at least one newsletter.

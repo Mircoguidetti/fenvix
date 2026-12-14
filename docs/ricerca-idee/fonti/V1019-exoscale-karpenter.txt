@@ -1,0 +1,944 @@
+URL: https://changelog.exoscale.com/sks-karpenter-autoscaling-integration-ga/
+Scaricata: 2026-12-14 12:09 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+SKS: Karpenter autoscaling integration is now Generally Available – Exoscale Changelog
+Skip to content
+Blog
+Changelog
+Documentation
+Newsletter
+Support
+Contact Us
+Exoscale
+Products
+Compute
+Virtual machines, GPUs and Kubernetes
+Concrete AI
+Our AI infrastructure suite, from GPUs to inference endpoints
+Storage
+Store any volume of data in Europe
+DBaaS
+Open-source database and analytics engines, fully operated
+Networking
+Connect, route and protect your traffic
+Security
+Keys, access and encryption
+Compute Instances
+SSD-backed VMs billed by the second
+GPU Servers
+1 to 8 NVIDIA cards per instance
+Managed Kubernetes
+Exoscale runs the control plane
+GPU Models
+NVIDIA A30
+24 GB, for AI inference and HPC
+NVIDIA V100
+16 GB, for deep learning and training
+NVIDIA A40
+48 GB, for rendering, simulation and AI
+NVIDIA RTX 3080 Ti
+12 GB, for model training and image processing
+NVIDIA A5000
+24 GB, liquid-cooled all-rounder
+NVIDIA RTX Pro 6000
+96 GB, for AI, rendering and simulation
+NVIDIA B300
+288 GB per GPU, for AI training at scale
+Concrete AI
+Overview
+New
+The whole AI suite at a glance
+Inference
+Dedicated
+Inference
+New
+Any model as an API on dedicated GPUs
+On-Demand
+Inference
+New
+Pay-as-you-go AI model catalog
+GPUs and Databases
+GPU Servers
+1 to 8 NVIDIA cards per instance
+Vector Databases
+Store and search AI embeddings
+Object Storage
+Object Storage
+S3-compatible storage across 8 European zones
+Archival
+Storage
+New
+Cold archives and long-term backups
+Block Storage
+Block Storage
+Persistent volumes you can reattach to other instances
+Managed Databases
+Plans, pricing and how DBaaS works
+Relational
+Managed PostgreSQL
+The feature-rich open-source relational database
+Managed MySQL
+The most widely deployed relational database
+NoSQL
+Managed OpenSearch
+Full-text search, log analytics and dashboards
+Managed Valkey
+In-memory key-value store for caching
+Streaming and Analytics
+Managed Kafka
+Event streaming for real-time pipelines
+Managed
+ClickHouse
+New
+Columnar analytics at real-time speed
+Vector Databases
+pgvector
+Vector similarity search inside PostgreSQL
+Vector Search
+Semantic search over your own data
+Observability
+Managed Grafana
+Dashboards for your metrics and logs
+Managed Thanos
+Long-term storage for Prometheus metrics
+Networking Overview
+Explore all networking products
+Private Networking
+VPC
+New
+Virtual Private Cloud: subnets, routing, Security Groups
+DNS and Content Delivery
+DNS
+Anycast resolution at low latency
+CDN
+Deliver content directly from your buckets
+Security Overview
+Encryption, key management and keys you hold yourself
+Key Management
+Service
+New
+Create and control your own encryption keys
+IAM
+Roles, API keys and fine-grained access control
+Audit Trails
+A record of every action taken on your account
+Encryption
+Encryption at rest and in transit
+Browse All Products
+Resources
+Documentation
+Everything you need to start and integrate
+Trust and Compliance
+Certifications, security and data protection
+Infrastructure
+Where and how the platform runs
+News and Learning
+Product news, training and events
+Support
+Plans, status and how to reach us
+Company
+Who runs the platform
+Platform
+Quick Start
+First setup, registration and verification
+Billing
+Billed by the exact time or unit consumed
+Products
+Compute
+Instances and dedicated hypervisors
+Containers (SKS)
+Cluster setup, operations and recipes
+Concrete AI
+OpenAI-compatible inference endpoints
+Storage
+Object Storage and Block Storage
+DBaaS
+Engines, plans and service boundaries
+Networking
+Load balancing, DNS, CDN and VPC
+Security
+Key Management Service and IAM
+Support
+Support priorities and SLA
+Reference
+API
+The public Exoscale API
+CLI
+Manage your resources with the exo CLI
+Terraform Provider
+Declare your infrastructure as code
+SDKs
+Client libraries per language
+Integrations
+Terraform, Kubernetes, Packer, Pulumi
+Compliance
+GDPR
+European Union data protection law
+Swiss FDPA
+Swiss federal act on data protection
+BSI C5
+German cloud computing security criteria
+ISO 27001
+Information security management system
+Commitments
+Security
+How we secure the platform
+Data Portability
+Take your data out whenever you want
+SLA
+Availability commitments per product
+Datacenters
+European zones and data residency
+Sustainability
+Renewable energy and heat reuse
+Liquid Cooling
+Liquid-cooled GPU racks
+Changelog
+What changes on the platform
+Blog
+Announcements and engineering write-ups
+Academy
+Training and certification
+Learning Center
+Hands-on Kubernetes and cloud-native workshops
+Tutorials
+Step-by-step guides for selected topics
+Newsletter
+Subscribe to product news by email
+Events
+Meetups and conferences
+Support Plans
+Free support included, paid plans available
+FAQ
+Answers to common questions
+Status
+Incidents and planned maintenance
+Report Abuse
+How to submit a report
+About Us
+Exoscale and the A1 Group
+Jobs
+Join the team
+Contact
+Questions about your next cloud project
+Browse the Documentation
+Partners
+Marketplace
+Ready-to-deploy applications
+Become a Partner
+Resell, integrate or refer Exoscale
+Marketplace
+Appliances, managed services and VM templates
+Templates
+Linux and Windows images for Compute Instances
+Partner Programs
+Overview of the programs
+Value Added Partners
+Resell with added value
+Agents
+Refer clients and earn over the whole contract
+Technology Providers
+Software vendors and technology partners
+Pricing
+Pricing
+Rates per product, billed by the second
+Pricing Calculator
+Estimate the cost of a deployment
+Advanced Calculator
+A detailed estimate across all products
+Volume Discounts
+Reduced rates for larger volumes
+Log in
+Register
+Menu
+Products
+Resources
+Partners
+Pricing
+Blog
+Changelog
+Documentation
+Newsletter
+Support
+Contact Us
+Back to
+Main Menu
+Products
+Products
+Compute
+Virtual machines, GPUs and Kubernetes
+Concrete AI
+Our AI infrastructure suite, from GPUs to inference endpoints
+Storage
+Store any volume of data in Europe
+DBaaS
+Open-source database and analytics engines, fully operated
+Networking
+Connect, route and protect your traffic
+Security
+Keys, access and encryption
+Browse All Products
+Back to
+Products
+Compute
+Compute
+Virtual machines, GPUs and Kubernetes
+Compute Instances
+SSD-backed VMs billed by the second
+GPU Servers
+1 to 8 NVIDIA cards per instance
+Managed Kubernetes
+Exoscale runs the control plane
+GPU Models
+NVIDIA A30
+24 GB, for AI inference and HPC
+NVIDIA V100
+16 GB, for deep learning and training
+NVIDIA A40
+48 GB, for rendering, simulation and AI
+NVIDIA RTX 3080 Ti
+12 GB, for model training and image processing
+NVIDIA A5000
+24 GB, liquid-cooled all-rounder
+NVIDIA RTX Pro 6000
+96 GB, for AI, rendering and simulation
+NVIDIA B300
+288 GB per GPU, for AI training at scale
+Back to
+Products
+Concrete AI
+Concrete AI
+Our AI infrastructure suite, from GPUs to inference endpoints
+Concrete AI
+Overview
+New
+The whole AI suite at a glance
+Inference
+Dedicated
+Inference
+New
+Any model as an API on dedicated GPUs
+On-Demand
+Inference
+New
+Pay-as-you-go AI model catalog
+GPUs and Databases
+GPU Servers
+1 to 8 NVIDIA cards per instance
+Vector Databases
+Store and search AI embeddings
+Back to
+Products
+Storage
+Storage
+Store any volume of data in Europe
+Object Storage
+Object Storage
+S3-compatible storage across 8 European zones
+Archival
+Storage
+New
+Cold archives and long-term backups
+Block Storage
+Block Storage
+Persistent volumes you can reattach to other instances
+Back to
+Products
+DBaaS
+DBaaS
+Open-source database and analytics engines, fully operated
+Managed Databases
+Plans, pricing and how DBaaS works
+Relational
+Managed PostgreSQL
+The feature-rich open-source relational database
+Managed MySQL
+The most widely deployed relational database
+NoSQL
+Managed OpenSearch
+Full-text search, log analytics and dashboards
+Managed Valkey
+In-memory key-value store for caching
+Streaming and Analytics
+Managed Kafka
+Event streaming for real-time pipelines
+Managed
+ClickHouse
+New
+Columnar analytics at real-time speed
+Vector Databases
+pgvector
+Vector similarity search inside PostgreSQL
+Vector Search
+Semantic search over your own data
+Observability
+Managed Grafana
+Dashboards for your metrics and logs
+Managed Thanos
+Long-term storage for Prometheus metrics
+Back to
+Products
+Networking
+Networking
+Connect, route and protect your traffic
+Networking Overview
+Explore all networking products
+Private Networking
+VPC
+New
+Virtual Private Cloud: subnets, routing, Security Groups
+DNS and Content Delivery
+DNS
+Anycast resolution at low latency
+CDN
+Deliver content directly from your buckets
+Back to
+Products
+Security
+Security
+Keys, access and encryption
+Security Overview
+Encryption, key management and keys you hold yourself
+Key Management
+Service
+New
+Create and control your own encryption keys
+IAM
+Roles, API keys and fine-grained access control
+Audit Trails
+A record of every action taken on your account
+Encryption
+Encryption at rest and in transit
+Back to
+Main Menu
+Resources
+Resources
+Documentation
+Everything you need to start and integrate
+Trust and Compliance
+Certifications, security and data protection
+Infrastructure
+Where and how the platform runs
+News and Learning
+Product news, training and events
+Support
+Plans, status and how to reach us
+Company
+Who runs the platform
+Browse the Documentation
+Back to
+Resources
+Documentation
+Documentation
+Everything you need to start and integrate
+Platform
+Quick Start
+First setup, registration and verification
+Billing
+Billed by the exact time or unit consumed
+Products
+Compute
+Instances and dedicated hypervisors
+Containers (SKS)
+Cluster setup, operations and recipes
+Concrete AI
+OpenAI-compatible inference endpoints
+Storage
+Object Storage and Block Storage
+DBaaS
+Engines, plans and service boundaries
+Networking
+Load balancing, DNS, CDN and VPC
+Security
+Key Management Service and IAM
+Support
+Support priorities and SLA
+Reference
+API
+The public Exoscale API
+CLI
+Manage your resources with the exo CLI
+Terraform Provider
+Declare your infrastructure as code
+SDKs
+Client libraries per language
+Integrations
+Terraform, Kubernetes, Packer, Pulumi
+Back to
+Resources
+Trust and Compliance
+Trust and Compliance
+Certifications, security and data protection
+Compliance
+GDPR
+European Union data protection law
+Swiss FDPA
+Swiss federal act on data protection
+BSI C5
+German cloud computing security criteria
+ISO 27001
+Information security management system
+Commitments
+Security
+How we secure the platform
+Data Portability
+Take your data out whenever you want
+SLA
+Availability commitments per product
+Back to
+Resources
+Infrastructure
+Infrastructure
+Where and how the platform runs
+Datacenters
+European zones and data residency
+Sustainability
+Renewable energy and heat reuse
+Liquid Cooling
+Liquid-cooled GPU racks
+Back to
+Resources
+News and Learning
+News and Learning
+Product news, training and events
+Changelog
+What changes on the platform
+Blog
+Announcements and engineering write-ups
+Academy
+Training and certification
+Learning Center
+Hands-on Kubernetes and cloud-native workshops
+Tutorials
+Step-by-step guides for selected topics
+Newsletter
+Subscribe to product news by email
+Events
+Meetups and conferences
+Back to
+Resources
+Support
+Support
+Plans, status and how to reach us
+Support Plans
+Free support included, paid plans available
+FAQ
+Answers to common questions
+Status
+Incidents and planned maintenance
+Report Abuse
+How to submit a report
+Back to
+Resources
+Company
+Company
+Who runs the platform
+About Us
+Exoscale and the A1 Group
+Jobs
+Join the team
+Contact
+Questions about your next cloud project
+Back to
+Main Menu
+Partners
+Partners
+Marketplace
+Marketplace
+Appliances, managed services and VM templates
+Templates
+Linux and Windows images for Compute Instances
+Become a Partner
+Partner Programs
+Overview of the programs
+Value Added Partners
+Resell with added value
+Agents
+Refer clients and earn over the whole contract
+Technology Providers
+Software vendors and technology partners
+Back to
+Main Menu
+Pricing
+Pricing
+Pricing
+Rates per product, billed by the second
+Pricing Calculator
+Estimate the cost of a deployment
+Advanced Calculator
+A detailed estimate across all products
+Volume Discounts
+Reduced rates for larger volumes
+Log in
+Register
+Changelog
+New products and features
+Subscribe
+RSS
+CTRL K
+CTRL K
+Auto unseal HashiCorp Vault with Exoscale KMS
+AI: On-Demand Inference is Now in Public Preview
+SKS Control Plane Patched to Mitigate CVE-2026-124275
+Auto unseal HashiCorp Vault with Exoscale KMS
+¡Hola, España! Exoscale Arrives in Madrid
+SKS: Restrict API server access with an IP allow-list
+Sign container images and files with cosign and Exoscale KMS
+SKS Node Templates Updated to Mitigate CVE-2026-98432
+KMS External Key Store (XKS) is now in private preview
+Virtual Private Cloud (VPC) is now available
+New on the Marketplace: MonitOP, powered by Exoscale
+SOS: Native Bucket Lifecycle Rules
+KMS now supports asymmetric encryption and digital signatures
+Network Load Balancer now supports IPv6
+Managed ClickHouse® is now generally available
+New Works with Exoscale Partner: Airlock Microgateway
+New on the Marketplace: DigLM, Swiss AI for companies
+New on the Marketplace: SOKKAN, an AI-development cockpit built on Exoscale
+SKS: Kubernetes 1.37 Now Available
+New partner: CC-Interactive joins Works with Exoscale
+New partner: Lombiq joins Works with Exoscale
+Managed ClickHouse®: Real-Time Analytics, Fully Managed in Europe
+SKS: Container registry mirroring for Karpenter nodes
+New on the Marketplace: BunkerWeb Community
+SKS: CPU Manager policies for Karpenter-provisioned nodes
+New on the Marketplace: Anapaya EDGE for secure SCION connectivity
+SKS: GPU MIG partitioning support
+Archival Storage: Cold Data at 77% Below Standard Pricing
+Exoscale Key Management Service (KMS) is now available
+New on the Marketplace: Anantis TrapEye
+Manage Exoscale infrastructure with Crossplane
+AI: Dedicated Inference is Now Generally Available
+New on the Marketplace: Zephior AI and its AI Agent Ziva
+Encryption at Rest for Compute and Block Storage
+SOS: Block SSE-C Encryption per Bucket
+GPU: A40 (GPU3) price reduction - 30% off from June 2026
+SKS Node Templates update for Copy Fail and Dirty Frag
+Block Storage is now available in Munich
+SKS: Karpenter autoscaling integration is now Generally Available
+Compute: Munich infrastructure upgrade completed
+Compute: Windows VSS Support for Application Consistent Snapshot
+SKS: Veeam Ready Kubernetes
+DBaaS: Managed Thanos Is Now Available (all zones)
+SOS: Veeam Ready Repository – Capacity Target
+SKS: New GPU node template - NVIDIA RTX Pro 6000 support
+SOS: Full-Object Checksums for Multipart Uploads
+GPU: NVIDIA RTX Pro 6000 now available + A40 (GPU3) price reduction
+SKS: Kubernetes 1.35 Now Available
+Compute: Frankfurt Infrastructure Upgrade Completed
+SKS: Karpenter Autoscaling Integration (Public Preview)
+SOS: Encryption at rest with SSE-SOS
+New on the Marketplace: Panop Unified Security Posture Management
+Portal & Billing: Additional Invoice Email
+SKS: Kubernetes Audit Webhook Support
+SKS: Kubernetes 1.34 Now Available
+SSO: Available for all organizations
+New on Exoscale Marketplace – SUSE Linux Enterprise Server (SLES)
+SOS: Conditional Requests and Conditional Delete
+Anonymization of custom Object Storage ACLs
+Exoscale Calculator – Major Update
+DNS: Discontinuing the SPF Record (Type 99)
+SKS: Option to Automatically Create Security Group Rules on Cluster Creation
+GPU1 Instances Retrofit: Upgrading from NVIDIA P100 to A30 in Geneva
+Dobro jutro, Hrvatska! Exoscale Arrives in Zagreb
+Support Plans price update
+Decoupled CCM & CSI Add-ons
+TPM 2.0 Support for Virtual Machines
+General Availability – Liquid-Cooled A5000 & 3080 Ti GPU Instances
+SKS Enhancements – Now Supporting Kubernetes 1.30 to 1.33 with Improved Security Defaults
+CPU-Optimized PostgreSQL Plans
+Rancher Integration for SKS Management
+Exoscale Pricing Calculator 2.0
+Valkey is now available via CLI & Terraform
+New Feature: Bucket Replication (SOS)
+Windows Server Update: Multilingual Support, 2025 Template, 2019 Deprecation & Price Stability
+Block Storage Now Available in Sofia & Vienna-2
+Preview Availability: Liquid-Cooled A5000 & 3080 Ti GPUs
+Valkey is now available on Exoscale!
+SKS Now Ships Kubernetes 1.32
+Block Storage: Minimum Volume Size Now 1 GiB
+Valkey is Coming Soon to Exoscale: The Future of NoSQL Caching
+Introducing External Integrations for DBaaS
+New CLI Features for DBaaS User Management
+Block Storage now available in Zurich!
+SOS now supports conditional writes!
+Portal Now Internationalized [EN, Partial FR, DE planned]
+Enhanced DHCP Option Control for Managed Private Networks via CLI
+Conditional Writes Now Supported in SOS
+Exoscale obtains BSI C5 attestation
+Block Storage now in Frankfurt
+SOC-2 Type 2 attestation
+IAM Users
+Marketplace: Quickwit for search & analytics
+Introducing advanced support plans
+Container Storage Interface (CSI) is GA
+Object Storage: Redesigned Interface. New Pricing Structure.
+Introducing Block Storage (Preview)
+New certificate: Health Data Hosting (HDS)
+DE-MUC-1 is back to full availability
+Advanced Settings for DBaaS available
+Deprecation API v1 as of May 1st, 2024
+Exoscale Achieves SOC-2 Type 1
+Marketplace: HashiCorp Vault as a Service
+New Exoscale Status Page
+Marketplace: Metabase as a Service
+Marketplace: Matomo as a Service
+Marketplace: Gitea & Gitlab as a Service
+Object Storage - Encryption at Rest (SSE-C)
+Servus AT-VIE-2
+Python-exoscale revamp
+Managed Grafana now available
+Simple Object Storage Versioning
+Integrated Kafka Connect
+New Integration available: Crossplane
+New Integration available: Pulumi
+New Compliance Section
+Support of Kubernetes 1.25.0
+Supported Backup Solutions
+Palo Alto VM Series Template available on the Marketplace
+PgBouncer enabled in Portal
+Metrics for DBaaS
+DBaaS Backup Plans in CLI
+Cilium CNI & SKS
+SKS Cluster Autoscaler
+Linux Ubuntu 22.04 LTS Template released
+DBaaS Service Logs in the Portal
+GPU3 Instances released
+Managed OpenSearch now available
+Linux CentOS Stream 9 Template released
+New Academy Exams: SKS Starter & Advanced
+Support of Kubernetes 1.23.0 & 1.22.4
+New Academy Basics Course: DBaaS Intro
+Exoscale DBaaS is accessible from the web portal
+SKS supports OpenID & Taints
+Managed PostgreSQL supports version 14
+oneclick™ VDI & DaaS Packages are available on the Exoscale marketplace
+OpenBSD 7.0 Template released
+Windows Server 2022 Template released
+Managed MySQL now available
+Introducing Container Registry on the Exoscale Marketplace
+New Academy Courses
+Support of Kubernetes 1.22.2 & 1.21.5
+Web Portal Sessions are now always limited to 24 hours
+DBaaS has reached General Availability
+Account / Organization UI changes
+Support of Kubernetes 1.22.1 & 1.21.4
+Debian 11 (Bullseye) & Rocky Linux Template released
+Exoscale Flexible Storage Template
+New SKS features and support of Kubernetes 1.21.3 & 1.20.9
+Introducing Database as a Service (DBaaS)
+Marketplace: Regdata Data Protection suite is available
+Join our Exoscale Academy
+Marketplace: Storage Made Easy - Enterprise File Fabric is now available
+Marketplace: oneclick™ VDI & DaaS VDI and DaaS is now available.
+SKS supports Kubernetes 1.21
+SKS has reached General Availability
+Introducing Scalable Kubernetes Service
+QNAP QuTScloud - Cloud NAS now available
+ED25519 keys for SSH now supported in our portal
+Marketplace: SnapShooter.io backup automation service is now available.
+Introducing the Exoscale CDN Integrated Service
+Open Pryv.io personal data management platform is now available.
+IPFire Open Source Firewall now available.
+API v2 introduction
+exo CLI 1.20.0 release
+SUSE Linux Enterprise Server now available
+exo CLI 1.19.0 release
+packer-builder-exoscale 0.2.0 release
+Pre-built Windows Recovery Images
+exo CLI 1.18.0 release
+terraform-provider-exoscale 0.20.0 release
+exo CLI 1.17.0 release
+terraform-provider-exoscale 0.19.0 release
+Exoscale Official Hashicorp Packer Builder Plugin Release
+Exoscale Kubernetes Cloud Controller Manager release
+Marketplace: APPUiO OpenShift Container Platform - by VSHN
+exo CLI 1.16.0 release
+New CPU Optimized and Memory Optimized Instances
+exo CLI 1.14.0 release
+Marketplace: Backup Ninja - Database Backup by Severalnines
+Announcing Network Load Balancer General Availability
+Custom Templates Price Drop
+exo CLI 1.12.0 release
+Templates: Ubuntu 20.04 LTS and Fedora CoreOS 31
+IAM: you can now manage secrets with an official backend plugin for HashiCorp's Vault
+IAM: restrict commands to a single bucket
+Marketplace: Compliant Kubernetes - by Elastisys
+exo CLI 1.11.0 release
+Marketplace: FortiAnalyzer™ 6.2.3 BYOL & FortiManager™ 6.2.3 BYOL
+exo CLI 1.10.0 release
+IAM release
+terraform-provider-exoscale 0.16.0 release
+Customizable Credit Threshold Alert
+exo CLI 1.9.0 release
+terraform-provider-exoscale 0.15.0 release
+exo CLI 1.8.0 release
+Introducing Instance Pools
+terraform-provider-exoscale 0.14.0 release
+exo CLI 1.7.0 release
+terraform-provider-exoscale 0.13.2 release
+exo CLI 1.6.0 release
+terraform-provider-exoscale 0.13.1 release
+Releasing the official Python bindings for the Exoscale API
+terraform-provider-exoscale 0.13.0 release
+Exoscale CLI available as Ubuntu Snap
+Marketplace Opening
+Windows Server 2019 template release
+exo CLI 1.5.1 release
+Object Storage API change
+terraform-provider-exoscale 0.12.1 release
+exo CLI 1.5.0 release
+Custom Templates
+Auto-provisioned Private Networks deletion
+Announcing Munich Zone General Availability
+exo CLI 1.4.1 release
+Managed Setup and Health Check for Elastic IP
+exo CLI 1.4.0 release
+terraform-provider-exoscale 0.11.0 release
+New GPU2 instance types based on Tesla V100
+exo CLI 1.3.0 release
+Announcing Sofia Zone General Availability
+Partner programs launch
+Portal organization-level 2FA enforcement
+exo CLI 1.1.3 release
+terraform-provider-exoscale 0.10.0 release
+exo CLI 1.1.1 release
+exo CLI 1.1.2 release
+terraform-provider-exoscale 0.9.46 release
+exo CLI 1.0.10 release
+terraform-provider-exoscale 0.9.45 release
+exo CLI 1.0.8 release
+exo CLI 1.0.9 release
+terraform-provider-exoscale 0.9.44 release
+terraform-provider-exoscale 0.9.43 release
+SOS de-fra-1 zone upgrade
+terraform-provider-exoscale 0.9.42 release
+exoip 0.4.3 release
+exo CLI 1.0.7 release, exo lab kube launch
+Compute console-proxy upgrade
+exo CLI 1.0.6 release
+Exoscale security certificates for ISO27001, ISO27018 and CSA
+terraform-provider-exoscale 0.9.41 release
+terraform-provider-exoscale 0.9.40 release
+exo CLI 1.0.5 release
+USD support
+New organization creation in the portal
+Portal URL format change
+Larger SSD disk sizes and introduce jumbo instance profile
+Check your email
+Recent changes
+Subscribe to the Exoscale Changelog
+Thank you for subscribing!
+Unsubscribe from the Exoscale Changelog
+Unsubscribed from the Exoscale Changelog
+Scroll to top
+SKS: Karpenter autoscaling integration is now Generally Available
+March 19, 2026
+New
+SKS
+Karpenter
+We’re happy to announce that the Karpenter autoscaling integration for Exoscale Scalable Kubernetes Service (SKS) is now Generally Available.
+With this release, Exoscale becomes the first European cloud provider to offer a fully integrated Karpenter experience for managed Kubernetes, enabling modern, workload-aware autoscaling for production environments.
+Check it out:
+https://github.com/kubernetes-sigs/karpenter?tab=readme-ov-file#karpenter-implementations
+Why move beyond traditional autoscaling?
+Karpenter doesn’t just scale, it optimizes, provisioning the exact compute resources needed in real time.
+Simplified autoscaling:
+No manual node pool configuration.
+Continuous auto-healing:
+Automatic replacement of unhealthy nodes.
+Cost efficiency:
+Reduced overprovisioning and lower cloud costs.
+This provides a powerful, sovereign foundation for elastic workloads like AI pipelines, CI/CD, and high-traffic applications, all while keeping your data strictly within European infrastructure.
+Ready to streamline your Kubernetes operations?
+Check out our documentation to get started with Karpenter on SKS today
+Cloud Products
+Compute and AI
+Compute Instances
+GPU Servers
+Managed Kubernetes
+Concrete
+AI
+New
+Dedicated
+Inference
+New
+On-Demand
+Inference
+New
+Storage
+Object Storage
+Archival
+Storage
+New
+Block Storage
+Backup Solutions
+DBaaS
+Managed PostgreSQL
+Managed MySQL
+Managed OpenSearch
+Managed Valkey
+Managed Kafka
+Managed
+ClickHouse
+New
+Managed Grafana
+Managed Thanos
+Networking
+Networking Overview
+VPC
+New
+DNS
+CDN
+Security
+Key Management
+Service
+New
+IAM
+Audit Trails
+Encryption
+Browse All Products
+Exoscale and Resources
+Learn and Develop
+Documentation
+API
+Changelog
+Blog
+Academy
+Learning Center
+Events
+Trust and Compliance
+Compliance
+Security
+Data Portability
+Support
+Support Plans
+FAQ
+Status
+Report Abuse
+Partners
+Marketplace
+Partner Programs
+Value Added Partners
+Agents
+Technology Providers
+Pricing
+Pricing Overview
+Pricing Calculator
+Advanced Calculator
+Volume Discounts
+Exoscale
+About Us
+Jobs
+Datacenters
+Sustainability
+Contact Us
+© 2026 Exoscale
+Privacy
+Terms and Conditions
+SLA
+Data Processing Addendum
+End User Service Agreement (EUSA)
+Member of
+A1 Digital

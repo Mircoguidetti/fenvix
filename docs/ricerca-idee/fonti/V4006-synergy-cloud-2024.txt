@@ -1,0 +1,36 @@
+URL: https://www.srgresearch.com/articles/cloud-market-jumped-to-330-billion-in-2024-genai-is-now-driving-half-of-the-growth
+Scaricata: 2026-12-14 12:31 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Cloud Market Jumped to $330 billion in 2024 – GenAI is Now Driving Half of the Growth | Synergy Research Group
+Press
+Research
+Database
+About Us
+Sign In ›
+Cloud Market Jumped to $330 billion in 2024 – GenAI is Now Driving Half of the Growth
+RENO, NV, February 6, 2025
+New data from Synergy Research Group shows that Q4 enterprise spending on cloud infrastructure services was $91 billion worldwide, up $17 billion or 22% from the fourth quarter of 2023. The full-year 2024 market reach $330 billion, up $60 billion from 2023 and an increase of $102 billion from 2022. It is notable that ChatGPT was launched at the end of 2022, and generative AI services and technology have helped to propel the market since then. Synergy data and analysis shows that generative AI has driven half of the market growth over the last two years, through a combination of new GenAI platform services, GPU as a service, and enhancements to a wide range of other cloud services. In terms of competitive positioning, Amazon maintains a strong lead in the market though Microsoft and Google once again had a higher percentage of growth. Their Q4 worldwide market shares were 30%, 21% and 12% respectively. Among the tier two cloud providers, those with the highest year-on-year growth rates include CoreWeave, Oracle, Snowflake, Cloudflare and Databricks. Notably, CoreWeave has now broken into the top twenty ranking of cloud providers thanks to its AI and GPU services.
+With most of the major cloud providers having now released their earnings data for Q4, Synergy estimates that quarterly cloud infrastructure service revenues (including IaaS, PaaS and hosted private cloud services) were $90.6 billion, with full-year 2024 revenues reaching $330.4 billion. Public IaaS and PaaS services account for the bulk of the market and those grew by 24% in Q4. The dominance of the major cloud providers is even more pronounced in public cloud, where the top three account for 68% of the market. Geographically, the cloud market continues to grow strongly in all regions of the world. When measured in local currencies the major countries with the strongest growth included Brazil, Spain, Italy, India and Japan, all growing at rates above the worldwide average. The US remains by far the largest cloud market, with its scale far surpassing the whole APAC region. The US market grew by 23% in Q4. In Europe the largest cloud markets are the UK and Germany, but the big markets with the highest growth rates were Ireland, Spain and Italy.
+“Q4 was another strong quarter for cloud services, helping to drive a full-year growth rate that was a full four percentage points higher than 2023. For such a big market that is an impressive acceleration of growth,” said John Dinsdale, a Chief Analyst at Synergy Research Group. “How much of that was down to AI? ChatGPT was launched at the end of 2022 and helped to bolster service development through 2023 and then boost more aggressive market growth through 2024. Our assessment is that since ChatGPT was launched, GenAI has been responsible for at least half of the increase in cloud service revenues. That has come from either newly launched GenAI/GPU services or from AI-driven improvements to existing cloud services.”
+About Synergy Research Group
+Synergy Research Group
+, now part of TechInsights, delivers quarterly analyses of global IT and Cloud markets, offering detailed breakouts of vendor revenues and shipments by segment and region. Market shares and forecasts are provided through Synergy Interactive Analysis (SIA™) — the industry's only fully proprietary SaaS platform purpose-built for market share and forecasting analytics.
+For more than 25 years, Synergy has been a trusted source of quantitative research and market intelligence across emerging communications and technology sectors. By combining syndicated research with specialized consulting, we deliver actionable intelligence to marketing and strategy executives worldwide.
+A trusted source of accurate market data, Synergy is cited by industry leaders as well as leading financial, business, and trade publications such as The Economist, The New York Times, The Wall Street Journal, United States Federal Reserve Board, NPR, Forbes, Bloomberg, Financial Times, Bank of England, Fortune, and The Guardian.
+About TechInsights
+Regarded as the most trusted source of actionable, in-depth intelligence related to semiconductor innovation and surrounding markets, TechInsights’ content informs decision makers and professionals whose success depends on accurate knowledge of the semiconductor industry—past, present, or future.
+Over 650 companies and 100,000 users access the TechInsights Platform, the world’s largest vertically integrated collection of unmatched reverse engineering, teardown, and market analysis in the semiconductor industry. This collection includes detailed circuit analysis, imagery, semiconductor process flows, device teardowns, illustrations, costing and pricing information, forecasts, market analysis, and expert commentary. TechInsights’ customers include the most successful technology companies who rely on TechInsights’ analysis to make informed business, design, and product decisions faster and with greater confidence. For more information, visit
+www.techinsights.com
+.
+Subscriptions:
+sales@srgresearch.com
+Press inquiries:
+heather.gallo@techinsights.com
+Press
+Research
+Database
+About Us
+Support
+Sign In ›
+© 2026 Synergy Research Group

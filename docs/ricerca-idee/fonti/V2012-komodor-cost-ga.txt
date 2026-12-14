@@ -1,0 +1,254 @@
+URL: https://siliconangle.com/2025/06/24/komodor-expands-kubernetes-platform-real-time-cost-optimization-tools
+Scaricata: 2026-12-14 12:09 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Komodor expands Kubernetes platform with real-time cost optimization tools - SiliconANGLE
+Skip to content
+[the voice of enterprise and emerging tech]
+OUR NETWORK
+search
+Search SiliconANGLE
+search
+Submit search
+THE SILICONANGLE 120
+Market Data Provided by
+Search SiliconANGLE
+search
+Submit search
+Home
+TechForward
+Cloud
+Cloud Native
+AI
+Security
+Infra
+Blockchain
+Big Data
+Emerging Tech
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+More
+AWS Marketplace Newsroom
+Policy
+Apps
+Iot
+Women In Tech
+theCUBE Research
+Special Reports
+Video Exclusives
+CUBE SPECIAL FEATURES
+RECENT CUBE EVENTS
+AWARDS
+Sign In
+THE SILICONANGLE 120
+Market Data Provided by
+SHARE
+UPDATED 09:00 EDT / JUNE 24 2025
+CLOUD
+Komodor expands Kubernetes platform with real-time cost optimization tools
+by
+Duncan Riley
+Komodor Ltd.
+today unveiled new cost optimization capabilities to its Kubernetes management platform that allow organizations to reduce cloud spend while maintaining performance and reliability across their entire Kubernetes estate.
+Kubernetes is an open-source orchestration platform for containers, which contain microservices, the components of modern applications — something of an operating systems for clusters of computers running applications.
+Komodor’s new features assist with Kubernetes workloads that grow in size and complexity, driving up cloud spend at the same time, along with engineering teams that regularly overprovision infrastructure “just in case,” resulting in idle resource waste. Komodor argues that while this happens, mission-critical workloads can’t be evicted, limiting autoscaler efficiency, but optimizing for cost alone often leads to misconfigured workloads, scaling failures or reduced application reliability.
+The platform’s new enhancements are designed to extend and augment real-time workload right-sizing, to deliver up to 40% to 60% in additional savings, without compromising stability or speed.
+“In large-scale Kubernetes environments, cutting costs without visibility into application behavior is a recipe for downtime,” explains Itiel Shwartz, co-founder and chief technology officer of Komodor. “What organizations need is a way to optimize cost and performance — across the full scope of infrastructure and application operations. That’s what we’ve built.”
+Komodor’s new cost optimization features are designed to move teams away from static resource planning and toward dynamic, real-time optimization. The platform now offers visibility into cloud, hybrid and on-premises environments, with drill-down filters by cluster, service and namespace. The result helps teams better understand where resources are going and make smarter, more accountable decisions.
+The platform introduces intelligent workload right-sizing based on real usage patterns. Komodor recommends the appropriate resources to prevent both waste and underperformance by analyzing processor, memory, throttling and scheduling signals.
+Additional new features such as advanced bin-packing and pod placement enhancements help resolve common blockers like pod disruption budgets and affinity rules to improve node utilization and reduce fragmentation. A new Autopilot mode also allows for continuous optimization with built-in safety guardrails. Teams can choose from conservative to aggressive profiles, while smart headroom management ensures spare capacity is available when needed without overprovisioning.
+Komodor is a venture capital-backed startup that has raised $72 million over three rounds, including rounds of $21 million in
+June 2021
+and $42 million in
+May 2022
+. Investors in the company include Tiger Global Management, Accel Partners LP, Felicis Ventures Management Co., NFX Guild, Oldslip Group, Pitango Venture Capital Ltd. and Vine Ventures.
+Image: Komodor
+A message from John Furrier, co-founder of SiliconANGLE:
+Support our mission to keep content open and free by engaging with theCUBE community.
+Join theCUBE’s Alumni Trust Network
+, where technology leaders connect, share intelligence and create opportunities.
+15M+ viewers of theCUBE videos
+, powering conversations across AI, cloud, cybersecurity and more
+11.4k+ theCUBE alumni
+— Connect with more than 11,400 tech and business leaders shaping the future through a unique trusted-based network
+Are you an AWS customer?
+Support SiliconANGLE financially by buying your AWS services from our
+Marketplace portal page and links:
+https://siliconangle.com/aws-marketplace/
+About SiliconANGLE Media
+SiliconANGLE Media is a recognized leader in digital media innovation, uniting breakthrough technology, strategic insights and real-time audience engagement. As the parent company of
+SiliconANGLE
+,
+theCUBE Network
+,
+theCUBE Research
+,
+CUBE365
+,
+theCUBE AI
+and theCUBE SuperStudios — with flagship locations in Silicon Valley and the New York Stock Exchange — SiliconANGLE Media operates at the intersection of media, technology and AI.
+Founded by tech visionaries John Furrier and Dave Vellante, SiliconANGLE Media has built a dynamic ecosystem of industry-leading digital media brands that reach 15+ million elite tech professionals. Our new proprietary theCUBE AI Video Cloud is breaking ground in audience interaction, leveraging theCUBEai.com neural network to help technology companies make data-driven decisions and stay at the forefront of industry conversations.
+LATEST STORIES
+AI hacking agents stop to play video games planted in their path
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+LATEST STORIES
+AI hacking agents stop to play video games planted in their path
+SECURITY
+- BY
+DUNCAN RILEY
+.
+12 HOURS AGO
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+EMERGING TECH
+- BY
+DAVE VELLANTE
+.
+2 DAYS AGO
+OpenAI launches flagship GPT-6.3 model with efficiency, video processing improvements
+AI
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Anthropic shares AI risk update based on data from internal ‘Model 7’
+AI
+- BY
+MARIA DEUTSCHER
+.
+2 DAYS AGO
+Data center cooling startup Karman Industries closes $320M round backed by Google, Microsoft
+INFRA
+- BY
+MARIA DEUTSCHER
+.
+3 DAYS AGO
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+AI
+- BY
+SAM WESTON
+.
+3 DAYS AGO
+CUBE EVENT COVERAGE
+help_outline
+LATEST FROM THECUBE
+Enterprise AI spend pushes FinOps beyond cloud bills toward automated guardrails
+What to expect during 'The AI Cloud Built for Human Discovery' event: Join theCUBE Dec. 17
+Oracle wants the database, not the model, to be the trust layer for agentic AI
+What to expect during the GSA Awards Celebration: Join theCUBE Dec. 15 for post-event coverage
+As telecom connectivity becomes a commodity, GPU rentals offer a new revenue stream
+DIVE INTO DAVE VELLANTE’S BREAKING ANALYSIS SERIES
+help_outline
+From MIPs to qubits: Can quantum become a $30B business for IBM?
+AWS and the economics of expertise
+Predictions 2027 and beyond: Amazon's Werner Vogels on the human advantage in AI
+Sovereign AI: Where control becomes an architectural requirement
+Sovereign or not? The 2026 Hyperscaler Buyer’s Guide
+Sign Up for Our Weekly Newsletter
+SUBSCRIBE
+UPCOMING CUBE EVENTS
+SEE MORE
+RECENT CUBE EVENTS
+AWS re:Invent 2026
+SC26
+Dell at SC26
+KubeCon + CloudNativeCon NA 2026
+Oracle AI World 2026
+PRIVACY POLICY
+TERMS
+ABOUT US
+CONTACT US
+BRAND GUIDELINES
+Send us a News tip
+Join our community
+theCUBE
+theCUBE Research
+© 2026 SiliconANGLE Media Inc. All rights reserved.
+×
+Send us a news tip
+Send us a News Tip
+Instagram
+This field is for validation purposes and should be left unchanged.
+Name
+*
+First
+Last
+Type of Pitch
+*
+Consumer or Enterprise?
+Enterprise
+Startup News
+Emerging Technology
+Email
+*
+What's your story?
+*
+File
+Max. file size: 244 MB.
+CAPTCHA
+×
+Sign in
+SIGN IN
+...
+Remember me
+LOGIN
+Forgot Password?
+×
+Bio
+Ethics statement
+×
+Extract the signal from the noise
+Get SiliconANGLE updates and analysis.
+×
+Contact us
+Inquire about guest posts
+All other inquiries
+×
+Partner with us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+×
+Contact us
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+×
+Guest inquiry
+NAME OF INDIVIDUAL
+*
+NAME OF COMPANY
+*
+EMAIL
+*
+COMMENTS
+*
+CAPTCHA
+We use cookies for analytics and measurement. You can accept or reject tracking cookies. See our
+Privacy Policy
+.
+Accept
+Reject

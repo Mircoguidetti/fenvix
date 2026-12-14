@@ -1,0 +1,184 @@
+URL: https://techcrunch.com/2025/04/30/cast-ai-raises-108m-to-get-the-max-out-of-ai-kubernetes-and-other-workloads
+Scaricata: 2026-12-14 12:10 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Cast AI raises $108M to get the most out of AI, Kubernetes, and other workloads | TechCrunch
+TechCrunch Desktop Logo
+TechCrunch Mobile Logo
+Latest
+Startups
+Venture
+Apple
+Security
+AI
+Apps
+Disrupt
+Events
+Podcasts
+Newsletters
+Search
+Submit
+Site Search Toggle
+Mega Menu Toggle
+Topics
+Latest
+AI
+Amazon
+Apps
+Biotech & Health
+Climate
+Cloud Computing
+Commerce
+Crypto
+Enterprise
+EVs
+Fintech
+Fundraising
+Gadgets
+Gaming
+Google
+Government & Policy
+Hardware
+Instagram
+Layoffs
+Media & Entertainment
+Meta
+Microsoft
+Privacy
+Robotics
+Security
+Social
+Space
+Startups
+TikTok
+Transportation
+Venture
+More from TechCrunch
+Staff
+Events
+Startup Battlefield
+StrictlyVC
+Newsletters
+Podcasts
+Videos
+Partner Content
+TechCrunch Brand Studio
+Contact Us
+Image Credits:
+Hiroshi Watanabe / Getty Images
+Enterprise
+Cast AI raises $108M to get the most out of AI, Kubernetes, and other workloads
+Ingrid Lunden
+5:02 AM PDT · April 30, 2025
+The crush of traffic going into training and running AI has quickly turned into a major cost and resource headache for organizations. Today,
+Cast AI
+, a startup building tools to ease and optimize workloads for AI and other tasks with automation, is raising a major round of funding on the back of strong growth and partnerships with major players in the space.
+The company has raised a $108 million Series C that it will be using for more R&D and to expand its business in core markets like the U.S. and elsewhere. Sources familiar with the deal told TechCrunch that the round has the company at “near unicorn” valuation, post-money — close to $900 million from what I understand.
+“It’s all about GPU, compute, and electricity,” said Yuri Frayman, Cast’s CEO and co-founder. “Our play is to ensure that we create efficiency, to be able to promote more workloads across GPUs. That is what we are about.”
+For context, when Cast last raised capital, $35 million in
+November 2023
+, it was valued at $300 million post-money, per PitchBook. Prior to this latest round, the startup had raised just over $86 million.
+Cast AI is based out of Miami, Florida, but “is heavily situated in Europe,” and Frayman describes it as “a European company,” with most of its development done in Lithuania, Poland, Romania, and Bulgaria.
+It has amassed 2,100 customers in the last three years of business. Companies like Akamai, BMW, FICO, Hugging Face, NielsenIQ, and Swisscom are among those using its technology to analyze cloud and on-premise capacity and find the optimal cost-performance ratio for distributing compute workloads across them. Frayman says it integrates with all major cloud providers and anything else that a customer may be using.
+At a time when companies are facing a shortage of processors to train and run AI models, there’s a strong need for better resource allocation. Cast AI, citing its
+own research
+, claims that on average only 10% of CPUs and 23% of memory are utilized, and the same extends to GPU usage.
+This Series C — both in size and participants — underscores what else the startup is working on, and who else it is working with.
+G2 Venture Partners and SoftBank Vision Fund 2 are co-leading the round. Aglaé Ventures (LVMH chairman and CEO Bernard Arnault’s investment firm) and previous backers Hedosophia, Cota Capital, Vintage Investment Partners, Creandum, and Uncorrelated Ventures are also participating.
+Notably, Frayman pointed out that the oversubscribed round puts the company in the same portfolio stable as OpenAI and AI infrastructure provider Crusoe Energy — two companies that are, with SoftBank, Oracle, and others, working on the massive
+Stargate
+AI infrastructure project in the U.S.
+Frayman said his company counts a number of these companies as partners and customers already. “We are partnering with Crusoe, where we’re inside their stack, and we are partnering with SoftBank to be able to facilitate the efficiency in their AI data centers,” he said, adding that the startup is also part of the large project between OpenAI and SoftBank to
+build services in Japan
+. “We are partnering with the entire ecosystem,” he added.
+Cast AI is talking and doing a lot with AI these days, but that was not where the company got its start. Ukraine-born Frayman, who founded the company with Leon Kuperman and Laurent Gil in 2019, started his career in finance before pivoting to software development.
+Back in 2006, he and Gil built Viewdle, what Frayman described as one of the “earliest machine learning startups.” There, they built some of the earliest applications that used Nvidia GPUs to train classifiers for image searches. “That’s how far back we go in terms of understanding the power of machine learning,” he said.
+That company would eventually get acquired by Google.
+The three founders later worked on cloud-based cybersecurity startup
+Zenedge
+, which was the inspiration for Cast — they were struggling to keep cloud costs under control as they scaled up. (Zenedge was eventually acquired by Oracle.)
+The first use case for Cast AI was born from their experience with that resource struggle. While Cast has always had “AI” in its name and ethos, it was about its application, specifically making cloud use and allocation more efficient for Kubernetes workloads.
+Kubernetes applications are still at the heart of the startup, Frayman said, both in terms of revenue and ethos (if you visit its site, you’ll see prominent messaging there, too). But it is the surge of activity around AI where all the buzz and growth are flowing from — both customers
+and
+investors.
+“Cast AI is setting a new standard for cloud efficiency at a time when infrastructure demands are surging,” said Tim Yap, investment director at SoftBank Investment Advisers, in a statement.
+“Right now in the world, everyone is talking about AI agents,” said Carl Fritjofsson, general partner at Creandum. “Cast was an AI agent before we started talking about that technology, you know. They’ve just been building this type of automation for a long time.”
+Topics
+AI
+,
+Automation
+,
+Cast
+,
+cast ai
+,
+containers
+,
+Enterprise
+,
+Europe
+,
+Fundraising
+,
+GPUS
+,
+Kubernetes
+,
+North America
+When you purchase through links in our articles,
+we may earn a small commission
+. This doesn’t affect our editorial independence.
+Ingrid Lunden
+Europe Editor
+Ingrid was a writer and editor for TechCrunch, from February 2012 through May 2025, based out of London.
+Before TechCrunch, Ingrid worked at paidContent.org, where she was a staff writer, and has in the past also written freelance regularly for other publications such as the Financial Times. Ingrid covers mobile, digital media, advertising and the spaces where these intersect.
+When it comes to work, she feels most comfortable speaking in English but can also speak Russian, Spanish and French (in descending order of competence).
+View Bio
+2027
+San Francisco
+Get an Early Peek at the Next TechCrunch Disrupt
+Disrupt, Startup Battlefield, and more will return next year, and you can be at the front of the line.
+Sign up for our waitlist
+Register Now
+Most Popular
+AI agent Instinct rolls out its own app ahead of WhatsApp removal
+Ivan Mehta
+Nvidia has reduced CEO Jensen Huang’s salary to $1
+Russell Brandom
+Founder who sold Fig to Amazon raises $41M to bring vibe coding to businesses
+Jagmeet Singh
+Google launches Gemini minis, cute assistants like Dots and Muse meant to help you with work
+Lucas Ropek
+Microsoft calls for AI laws, warning that agents are slipping out of human control
+Julie Bort
+The Commodore Callback is the coolest and most functional flip phone
+Amanda Silberling
+Allstate CEO says widespread tech outage was ‘necessary’ and done ‘intentionally’
+Sarah Perez
+Loading the next article
+Error loading the next article
+X
+LinkedIn
+Facebook
+Instagram
+youTube
+Mastodon
+Threads
+Bluesky
+TechCrunch
+Staff
+Contact Us
+Advertise
+Site Map
+Terms of Service
+Privacy Policy
+RSS Terms of Use
+Code of Conduct
+Jensen Huang
+Nvidia
+Trump
+Crowdstrike
+Anthropic
+Tech Layoffs
+ChatGPT
+© 2026 TechCrunch Media LLC.

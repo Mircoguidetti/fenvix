@@ -1,0 +1,608 @@
+URL: https://wz-it.com/en/knowledge/kubernetes/european-kubernetes-cloud-provider-comparison/
+Scaricata: 2026-12-14 12:09 UTC
+HTTP: 200 text/html 
+---
+Kubernetes in Europe: Hetzner, OVH, IONOS | WZ-IT
+New:
+White-box pentest for your software.
+Pentest for your software.
+Learn more
+Services
+Operations, Proxmox, software, AI
+All services
+Managed Services
+Have servers and systems run for you
+Managed Services
+Have servers and systems run for you
+Server Management
+Monitoring & Alerting
+Managed Backup
+CVE & Patch Monitoring
+Support on Demand
+Managed PostgreSQL
+Secure Access & VPN
+Managed NetBird
+Zero-Trust Access & Sites
+VPN Replacement
+Proxmox & Private Cloud
+Switch, build and operate
+Proxmox & Private Cloud
+Switch, build and operate
+VMware to Proxmox
+Hyper-V to Proxmox
+Proxmox Setup
+Managed Proxmox
+Managed Proxmox Hosting
+Managed Proxmox Cluster
+Cloud & On-Premises
+Cloud Migration
+PaaS & Cloud Exit
+On-Premises & Hybrid
+Software & IoT
+Build new, take over, connect devices
+Software & IoT
+Build new, take over, connect devices
+Custom Business Software
+Legacy Software Modernization
+APIs & Integrations
+Software Maintenance
+IoT, OT & Edge
+AI-generated software
+Production Readiness Audit
+Prototype to Production
+AI Code Review
+AI & Platforms
+Platform, assistants and your own models
+AI & Platforms
+Platform, assistants and your own models
+AI Platform
+AI Cube
+Managed GPU Server
+Internal AI Assistant
+AI Agents
+Platforms & Deployment
+Coolify & Deployment
+Supabase
+Managed Kubernetes
+Case study
+81% lower cloud costs after moving off AWS
+EVA Real Estate
+Not sure yet what fits?
+Free intro call with us
+All services at a glance
+Applications
+Open-source applications with hosting and support
+Open-source applications
+Selection from the catalogue
+Selection from the catalogue
+Nextcloud
+Files & office
+Zammad
+Helpdesk
+Moodle
+Learning platform
+Open WebUI
+AI chat
+n8n
+Automation
+Supabase
+Backend
+Coolify
+Deployment
+Paperless-ngx
+Documents
+BookStack
+Wiki
+GLPI
+IT management
+Mattermost
+Team chat
+Vaultwarden
+Passwords
+All applications in the catalogue
+Ready-made packages
+Ready-made packages
+Managed Open Source
+Hosting offer and all packages at a glance
+Files, Calendar & Office
+Team Chat with Matrix
+Company Wiki & Notes
+Helpdesk & Projects
+Documents & Signature
+Git, CI & Registry
+AI App Operations
+Monitoring Platform
+Zero-Trust VPN & Passwords
+By area
+By area
+Collaboration & Documents
+ERP, CRM & Business
+Databases, Identity & Monitoring
+Automation & DevOps
+AI Tools & Knowledge Systems
+CMS & Web Analytics
+IoT Platforms
+On your premises
+On-Premises & Hybrid
+Run applications in your own data centre or office, looked after by us.
+View on-premises
+Consulting & Industries
+Get assessed, select, solutions for your industry
+Advise, select, assess
+Advise & select
+Advise & select
+Intro Call & Consulting Hour
+Clarify your request and find the right starting point
+Orientation Workshop
+Microsoft 365 Alternative
+Wiki Selection
+DMS & E-Signature Selection
+Consulting overview
+Assess infrastructure
+Assess infrastructure
+Security Audit
+Have servers, Proxmox, Kubernetes and software assessed
+Server Audit
+Cloud Exit Assessment
+Virtualization Exit Check
+Secure Access Assessment
+Security overview
+Assess software & AI apps
+Assess software & AI apps
+Pentest for Software
+Prove what is exploitable, with proof per confirmed finding
+Audit for AI-Generated Apps
+New
+Production Readiness Audit
+AI Code Review
+Pentest subscription
+New
+Scoping Sprint
+IoT Architecture Check
+AI Opportunity Check
+Industries
+Section 203 & industries
+For law firms, tax advisers, practices and public bodies with confidential data.
+Section 203 Managed Cloud
+Operations for confidentiality professions
+AI for confidentiality professions
+Local AI for firms and practices
+AI platform by industry
+Public sector, industry, real estate and more
+Knowledge & References
+Knowledge base, blog, customer voices
+Knowledge & references
+Knowledge Base
+Knowledge Base
+AI & Company Knowledge
+Security & Pentesting
+New
+Proxmox & Virtualization
+Remote Access & VPN
+Kubernetes
+Supabase
+Server Care & Monitoring
+IoT
+Blog
+Blog
+All Posts
+Comparisons, guides and background
+Cloud & Migration
+Private Cloud
+Open Source Software
+Security
+References
+References
+Customer Voices
+Voices and project examples from our customers
+EVA Real Estate: Moving off AWS
+nextGYM: Remote Management
+ABCO Water Systems: Remote Access
+Overview
+Knowledge Base
+Guides and background on AI, Proxmox and secure access.
+Knowledge base overview
+All services
+All services and entry points at a glance
+Schedule a Call
+[email protected]
+Schedule callback
+Schedule a Call
+DE
+EN
+Knowledge
+›
+Kubernetes
+Comparing Kubernetes on European cloud providers
+Basics · Kubernetes
+Comparing Kubernetes on European cloud providers
+Timo Wevelsiep
+Updated:
+22.07.2026
+Editorial note:
+This guide was written to the best of our knowledge at the time of publication. Versions, commands, features, prices and licensing terms may change through vendor updates; the current information from the respective provider applies. Please verify critical steps independently before production use.
+All trademarks, product names and company names mentioned belong to their respective owners. As a rule, WZ-IT is not a partner of the vendors and projects mentioned and is not officially affiliated with them; existing partnerships are stated explicitly. This text does not replace individual professional, legal or tax advice. If any information is outdated or incorrect, please write to
+[email protected]
+.
+Planning Kubernetes on German or European infrastructure?
+WZ-IT compares providers and operating models against your applications, data, failure objectives and ownership requirements, then implements the selected platform. Cluster operations cost from €590 net per cluster and month (three worker nodes included, each additional worker node €129.90 per month; infrastructure not included).
+Book an initial consultation
+Explore European Kubernetes infrastructure
+European Kubernetes services differ primarily in their operating model.
+Hetzner provides cloud and bare-metal infrastructure with Kubernetes integrations. OVHcloud, IONOS, STACKIT, Open Telekom Cloud and Scaleway each offer managed Kubernetes. Behind the same product label are different regions, platform integrations, service levels and responsibility boundaries.
+The assessment follows operating model, infrastructure path, regions, platform integrations, service levels and responsibility boundaries. These criteria show which provider fits the target architecture.
+Contents
+Provider overview
+Hetzner
+OVHcloud
+IONOS Cloud
+STACKIT
+Open Telekom Cloud
+Scaleway
+Core selection criteria
+Why an EU region does not automatically mean sovereignty
+Decision matrix by starting point
+Provider overview
+Status: 22 July 2026. Product capabilities, regions and prices change. Review current service descriptions before making a decision.
+Provider
+Kubernetes model
+Infrastructure path
+Pay particular attention to
+Hetzner
+Self-managed or partner-operated
+Cloud VMs, dedicated servers, optionally Proxmox
+Customer-owned control plane, nodes, storage and platform operations
+OVHcloud
+Managed Kubernetes Service or self-managed
+Public Cloud, vRack, dedicated servers
+Service tier, regions, shared responsibility and supporting services
+IONOS Cloud
+Managed Kubernetes
+IONOS Cloud node pools and storage
+Regions, node types, networking and service integrations
+STACKIT
+STACKIT Kubernetes Engine
+STACKIT Cloud
+Regional availability, platform services, support and responsibility boundaries
+Open Telekom Cloud
+Cloud Container Engine, optionally additional managed services
+OTC compute, networking and storage
+Difference between the CCE product and additional Managed Containers operations
+Scaleway
+Kapsule or Kosmos
+Scaleway Cloud and, with Kosmos, external nodes
+Shared responsibility, Kapsule/Kosmos differences and external node pools
+This table is not a ranking. A managed service removes specific tasks but may create a stronger dependency on its cloud ecosystem. A self-managed cluster offers greater design control while moving lifecycle and incident handling to the internal team or operations partner.
+Hetzner
+Hetzner supports Kubernetes through its cloud and dedicated infrastructure and official integrations such as its
+Cloud Controller Manager
+and
+CSI driver
+. A native Hetzner managed Kubernetes product is not the basis of this model. Clusters are built and operated by customers or service providers.
+This supports several architectures:
+entirely on cloud VMs,
+control plane on cloud VMs and workers on dedicated servers,
+directly on bare metal,
+as VMs inside a Proxmox private cloud.
+Hetzner belongs on the shortlist when API-driven cloud resources or dedicated performance should be combined with a customer-defined Kubernetes stack. The complete operational scope must then be designed. See
+Kubernetes on Hetzner
+for details. Build and operations by WZ-IT are described under
+Managed Kubernetes on Hetzner
+.
+OVHcloud
+OVHcloud Managed Kubernetes Service
+provides a managed control plane, node pools, load-balancer and storage integration, and private networking within the OVHcloud ecosystem. OVHcloud publishes an explicit responsibility boundary: it maintains the control plane while customers remain responsible for areas including workers, Pods, containers, sizing and data protection.
+Self-managed clusters can additionally run on Public Cloud VMs, dedicated servers or Proxmox. OVHcloud therefore supports both native managed and self-managed architectures. Selection depends on the exact region, service tier and required connectivity across Public Cloud, vRack and dedicated resources. See
+Kubernetes on OVHcloud
+. Planning, migration and operations by WZ-IT are described under
+Kubernetes on OVHcloud
+.
+IONOS Cloud
+IONOS Cloud Managed Kubernetes
+operates the Kubernetes control plane and integrates node pools with IONOS Compute Engine. IONOS lists automated upgrades, autoscaling, CSI-based storage and a geographically redundant control plane as service capabilities.
+The service is relevant for organizations seeking Kubernetes as a German or European cloud service with integrated compute, storage and networking. As with every managed service, workload security, GitOps, observability, backup and application operations still require a separate assessment.
+STACKIT
+STACKIT Kubernetes Engine
+is a managed, CNCF-conformant Kubernetes service within STACKIT Cloud. Its documentation positions SKE for standard Kubernetes applications and containerized workloads, including the migration of existing applications into its European cloud.
+STACKIT belongs on a shortlist when a German cloud provider, managed Kubernetes and the STACKIT service ecosystem should be assessed together. Review available regions and zones, required platform services, network paths, support models and ownership above the control plane.
+Open Telekom Cloud
+Open Telekom Cloud provides the
+Cloud Container Engine
+, a Kubernetes-based cluster service. This should be distinguished from Telekom's additional Managed Containers scope, which can cover consulting, implementation and CCE cluster operations plus further platform tasks.
+That distinction matters in service comparisons: the cloud product and an additional managed service are not the same offering. Contractual, certification and support characteristics can be relevant for public-sector or regulated organizations, but suitability still depends on the specific requirements.
+Scaleway
+Scaleway has two models.
+Kapsule
+is a managed Kubernetes service on Scaleway infrastructure. Kosmos combines a managed control plane with nodes from other providers or private servers.
+The official
+shared-responsibility documentation
+details provider and customer duties. Kapsule fits a Scaleway-native platform, while Kosmos addresses multi-cloud or external node pools. Distributed nodes require particular attention to networking, latency, failure domains and the reduced automation available for external resources.
+Core selection criteria
+1. Responsibility boundary
+The word "managed" is not sufficient. Document ownership for:
+data centre, hardware and hypervisor,
+control plane and etcd,
+worker operating system and node lifecycle,
+CNI, CSI, ingress and platform add-ons,
+GitOps, registry and delivery,
+workloads, databases and data,
+monitoring, backup, recovery and incident response.
+2. Location and failure boundaries
+A region can contain one or several availability zones. Determine whether the control plane, workers, storage, load balancers and backups use the same or separate failure boundaries. Capacity and service levels can also differ by region.
+3. Networking
+Relevant questions include:
+Are private node networks and private load balancers available?
+How are the API, management services and internal applications reached?
+Can cloud, bare metal and on-premises networks connect?
+Which egress charges and stable outbound addresses apply?
+Which CNI and Network Policy options are supported?
+4. Storage and databases
+CSI integration alone does not define the data architecture. Review performance, zone binding, snapshots, encryption, replication and recovery. For stateful applications, a managed database may fit better than running the database inside the cluster.
+5. Lifecycle and automation
+Review supported Kubernetes versions, upgrade deadlines, maintenance windows, node replacement, Terraform or OpenTofu support, Cluster API, GitOps and auditability. Automated creation is only one lifecycle step; upgrades and recovery matter as well.
+6. Total cost
+TCO includes:
+control plane,
+worker compute and spare capacity,
+storage and snapshots,
+load balancers and public IPs,
+outbound traffic,
+registry, logging and monitoring,
+backups and a second location,
+support,
+internal or external operational labour.
+Why an EU region does not automatically mean sovereignty
+A data centre in Germany or the EU is relevant but not a complete sovereignty or GDPR assessment. Also review:
+contracting entity and applicable law,
+subprocessors and support locations,
+administrative access paths,
+key management and encryption,
+telemetry and external platform dependencies,
+application data flows,
+portability of images, data and Infrastructure as Code,
+deletion and exit processes.
+A European provider can still be misconfigured. Conversely, self-hosting alone does not create data control when backups, identities or SaaS dependencies are overlooked.
+Decision matrix by starting point
+Starting point
+Provider or model direction
+Cost-effective cloud or bare-metal foundation with a customer-defined operating model
+Hetzner self-managed
+Native managed platform plus Public Cloud and dedicated connectivity
+OVHcloud MKS or OVHcloud infrastructure
+Managed Kubernetes in a German cloud with integrated node pools
+Compare IONOS Cloud and STACKIT against detailed requirements
+Existing relationship with Telekom cloud and additional managed-service needs
+Review Open Telekom Cloud CCE plus exact operating scope
+European managed platform or external multi-cloud nodes
+Scaleway Kapsule or Kosmos
+Own hardware and classic VMs alongside Kubernetes
+Assess Proxmox plus Kubernetes as a joint target architecture
+WZ-IT derives a shortlist from the requirements, validates responsibility boundaries and then builds the platform on the selected model. Existing cloud estates can also include EKS, AKS and GKE in the assessment. Provider selection and operating models on German or European infrastructure are described under
+European Kubernetes infrastructure
+, operations of the cluster after the selection under
+Managed Kubernetes
+.
+Sources
+Hetzner Cloud Controller Manager
+OVHcloud Managed Kubernetes Service
+IONOS Cloud Managed Kubernetes
+STACKIT Kubernetes Engine
+Open Telekom Cloud Service Description
+Scaleway: Kapsule and Kosmos
+Scaleway Shared Responsibility Model
+Rather have it operated?
+You'd rather not run Kubernetes yourself? WZ-IT handles setup, operations and maintenance - privacy-focused from Germany.
+Managed Kubernetes
+Search knowledge
+Knowledge base
+Proxmox
+Kubernetes
+Basics & decision
+What is Kubernetes?
+Do we need Kubernetes?
+Kubernetes vs Docker Compose vs Coolify
+What is Talos Linux? An OS for Kubernetes
+Managed Kubernetes vs. self-hosted
+Kubernetes glossary: the key terms
+Clusters & infrastructure
+Proxmox vs Kubernetes: differences and combined use
+Install Kubernetes on Proxmox: k3s with three VMs
+Kubernetes on Proxmox
+Install Talos Linux on Proxmox
+Automate Talos on Proxmox with OpenTofu
+Kubernetes on Hetzner
+Kubernetes on OVHcloud
+European Kubernetes providers compared
+k3s vs. RKE2 vs. Talos
+kube-hetzner vs. hetzner-k3s vs. Talos
+Leaving EKS, AKS or GKE: a cloud exit in phases
+OpenShift alternatives: exit path and replacements
+Networking & access
+Access Kubernetes privately with NetBird
+Gateway API vs. Ingress
+MetalLB vs. kube-vip
+Migrate from ingress-nginx to the Gateway API
+Cilium vs Calico
+Istio vs. Linkerd vs. Cilium
+Delivery & platform engineering
+Migrate Docker Compose to Kubernetes with Kompose
+Migrate from Helm 3 to Helm 4
+Argo CD vs. Flux
+Migrate Terraform to OpenTofu
+Storage, data & backup
+Longhorn vs. Rook-Ceph
+Kubernetes backup: the four layers
+Security & governance
+Kubernetes hardening checklist: CIS, BSI and NIS2
+Kubernetes NIS2 and ISO 27001: cluster evidence
+Trivy for Kubernetes: scan images, clusters, operator
+Implementing the CIS Kubernetes Benchmark with kube-bench
+Operations, scaling & workloads
+Taking over a Kubernetes cluster: audit checklist
+Managed Kubernetes cost: platform rental and operations
+Kubernetes go-live checklist: 25 checks
+Kubernetes operations concept per APP.4.4
+Kubernetes upgrade: roadmap and emergency guide
+Kubernetes requests, limits, ResourceQuota and LimitRange
+Remote Access
+IoT
+Monitoring & Server Operations
+Supabase
+PaaS & Cloud Exit
+AI Code & Software Quality
+Security & Pentesting
+Section 203 & Managed Cloud
+Local AI for Business
+Open-source applications
+Enquiry
+Design, take over, or operate Kubernetes
+We design and operate Kubernetes on bare metal, Proxmox, and European cloud platforms, including networking, GitOps, observability, and backups.
+You speak directly with Timo and Robin, who are technically responsible
+A professional assessment of your situation
+Concrete next steps for infrastructure, software or AI
+Book an intro call
+The conversation is free and non-binding.
+WZ-IT supported us professionally with the provisioning and setup of NetBird. Alongside the technical implementation, we also received well-founded advice on connecting our Kubernetes clusters. The recommendations were concrete and directly actionable. The collaboration was consistently reliable, fast and on equal terms. We can recommend WZ-IT without reservation.
+Kai Clauß
+Head of Development, SweetConnect GmbH
+Email
+[email protected]
+Phone
+·
+Please arrange a callback
++49 2922 875068
+Callback
+Schedule callback
+Design, take over, or operate Kubernetes
+Design an architecture or new cluster
+Review or take over an existing cluster
+Migrate workloads or the platform
+Hand over ongoing operations
+Not sure yet what we need
+Another request
+Cluster, platform, and objective (optional)
+Business email
+I have read the
+privacy policy
+and consent to my data being processed.
+Send enquiry
+WZ-IT supported us professionally with the provisioning and setup of NetBird. Alongside the technical implementation, we also received well-founded advice on connecting our Kubernetes clusters. The recommendations were concrete and directly actionable. The collaboration was consistently reliable, fast and on equal terms. We can recommend WZ-IT without reservation.
+Kai Clauß
+Head of Development, SweetConnect GmbH
+Frequently Asked Questions
+Answers to the most important questions
+Which European cloud provider is best for Kubernetes?
++
+There is no universally best provider. Hetzner suits self-managed clusters on cloud or bare metal, while OVHcloud, IONOS, STACKIT, Open Telekom Cloud and Scaleway provide managed Kubernetes services with different integrations, regions and responsibility boundaries. The choice depends on workloads, operating model, failure objectives and compliance.
+Is Kubernetes at an EU provider automatically GDPR-compliant?
++
+No. Provider and data-centre location are only part of the assessment. Data flows, subprocessors, support access, encryption, identities, retention, contracts and application configuration must also be reviewed.
+What is the difference between managed and self-managed Kubernetes?
++
+With managed Kubernetes, the provider operates at least the control plane and often parts of the node lifecycle. Customers typically remain responsible for cluster configuration, workloads, data and backup. With self-managed Kubernetes, control-plane and node lifecycle also belong to the customer or operations partner.
+Can Kubernetes run on European bare metal?
++
+Yes. Providers such as Hetzner and OVHcloud offer dedicated servers on which Kubernetes can run directly or inside Proxmox. Load balancing, storage, cluster lifecycle, upgrades and recovery then require a customer-managed design.
+Which costs matter beyond worker nodes?
++
+Compare control-plane charges, load balancers, block and object storage, public IPs, egress, backups, registry, logs, support and operational labour. VM prices alone do not represent total platform cost.
+Can WZ-IT include several providers in the selection?
++
+Yes. WZ-IT creates a requirement-based shortlist, documents responsibility boundaries and designs the target platform. Delivery can use managed Kubernetes, cloud VMs, bare metal or a Proxmox private cloud.
+Knowledge
+More on Kubernetes
+All Kubernetes articles
+Migrate Docker Compose to Kubernetes with Kompose
+What is Kubernetes?
+Do we need Kubernetes?
+Kubernetes vs Docker Compose vs Coolify
+Proxmox vs Kubernetes: differences and combined use
+Install Kubernetes on Proxmox: k3s with three VMs
+Kubernetes on Proxmox
+Install Talos Linux on Proxmox
+What is Talos Linux? An OS for Kubernetes
+Automate Talos on Proxmox with OpenTofu
+Kubernetes on Hetzner
+Kubernetes on OVHcloud
+k3s vs. RKE2 vs. Talos
+Longhorn vs. Rook-Ceph
+Kubernetes backup: the four layers
+Access Kubernetes privately with NetBird
+Gateway API vs. Ingress
+MetalLB vs. kube-vip
+Migrate from ingress-nginx to the Gateway API
+Migrate from Helm 3 to Helm 4
+Taking over a Kubernetes cluster: audit checklist
+Managed Kubernetes vs. self-hosted
+Kubernetes glossary: the key terms
+kube-hetzner vs. hetzner-k3s vs. Talos
+Leaving EKS, AKS or GKE: a cloud exit in phases
+OpenShift alternatives: exit path and replacements
+Cilium vs Calico
+Istio vs. Linkerd vs. Cilium
+Argo CD vs. Flux
+Migrate Terraform to OpenTofu
+Kubernetes hardening checklist: CIS, BSI and NIS2
+Kubernetes NIS2 and ISO 27001: cluster evidence
+Trivy for Kubernetes: scan images, clusters, operator
+Managed Kubernetes cost: platform rental and operations
+Kubernetes go-live checklist: 25 checks
+Kubernetes operations concept per APP.4.4
+Implementing the CIS Kubernetes Benchmark with kube-bench
+Kubernetes upgrade: roadmap and emergency guide
+Kubernetes requests, limits, ResourceQuota and LimitRange
+Kubernetes overview
+Show all (40)
+A selection of our customers from mid-sized business, industry and the public sector, in Germany and internationally
+LISA - Landesinstitut für Schulqualität und Lehrerbildung
+Show all customer logos
+Read client reviews
+WZ-IT designs, modernizes and operates production systems - from infrastructure and networking to software, IoT and AI.
+Engineered in Germany · Deployed and operated worldwide
+[email protected]
++49 2922 875068
+Please arrange a callback
+Werl, Germany
+Discuss your project
+H
+o
+s
+t
+i
+n
+g
+made in Germany
+LinkedIn
+Infrastructure & Operations
+Proxmox & Private Cloud
+Kubernetes Platforms
+Cloud & Migration
+On-Premises & Hybrid
+Secure Access & Site Connectivity
+Managed Services
+Software, IoT & AI
+Software Development
+Managed Open Source
+Section 203 Managed Cloud
+IoT, OT & Edge
+AI & Automation
+AI platform (GDPR & Section 203)
+Local AI & AI Servers
+RAG & Knowledge Systems
+WZ-IT & Knowledge
+Services & Pricing
+References
+Knowledge Base
+Blog
+Contact by email
+Schedule an intro call
+Payment
+Bank transfer
+©
+2026
+WZ-IT.
+All rights reserved.
+Imprint
+Privacy
+Data portability
+No advertising cookies · cookieless web analytics

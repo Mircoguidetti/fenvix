@@ -1,0 +1,68 @@
+URL: https://invest-in.berlin/n/berlin-ai-startup-blocks-raises-6m-to-cut-cloud-costs/
+Scaricata: 2026-12-14 12:10 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Invest-in.Berlin: Berlin AI Startup Blocks Raises $6M to Cut Cloud Costs
+News
+Blog
+Events
+Why Berlin
+Services
+Search here:
+Search
+News
+Blog
+Events
+Why Berlin
+Services
+Suchen Sie hier:
+Suchen
+Subscribe to our
+Newsletter-
+Stay informed – Subscribe to our Newsletter
+Our newsletter offers the latest news as well as useful information about Berlin's economy. Receive regular information about new posts on why.berlin.
+Subscribe
+Share on
+13.04.2026 | Tech and Business News
+Berlin AI Startup Blocks Raises $6M to Cut Cloud Costs
+Blocks promises to reduce cloud costs. © Blocks
+Cloud costs are one of tech's most awkward open secrets: everyone knows they're ballooning, but few companies actively manage them. Berlin-based startup
+Blocks
+wants to change that, and it just raised $6 million to prove it can.
+As reported by
+Gründerszene
+, Blocks was co-founded by Oliver Merkel, previously a co-founder of delivery service
+Flink
+, alongside serial entrepreneur Andreas Schroeter. The company's platform uses AI-powered processes and agentic DevOps tools to continuously optimize cloud infrastructure. Crucially, it doesn't just flag problems or generate dashboards; it makes real-time adjustments to running systems.
+The $6 million pre-seed round was led by Speedinvest and included Caesar Ventures, as well as European founders from companies like JustEatTakeaway, Flix, and SellerX. The round was oversubscribed, signaling strong investor confidence.
+Blocks targets startups and fast-growing tech companies that rely heavily on cloud infrastructure but lack dedicated FinOps teams. It's a gap the Berlin team knows well. More than 50 companies across Europe are already using the platform, and expansion is planned for the coming months.
+By pooling cloud spending across its user base, Blocks also aims to negotiate volume discounts for its customers. Long-term, the goal is to embed cost management directly into existing cloud infrastructure as a seamless additional layer.
+Berlin keeps producing founders who don't stop at one idea, and Blocks looks like a strong next chapter.
+Thinking about launching a business, setting up premises, or creating partnerships in Berlin?
+We invite you to
+contact us
+.
+Our team is ready to help you with our free consultation services.
+Previous News
+Next News
+More Tech and Business News
+Berlin Space Firms Team Up for New Satellite Missions
+Planet and Exolaunch have signed a multi-launch agreement for future satellite missions.
+Learn More
+Berlin VC Planet A launches €200M deep tech fund
+New investments in industrial AI, space infrastructure and advanced technologies reflect Planet A’s broader investment strategy.
+Learn More
+Berlin’s HEAT secures €2.2M to grow energy platform
+The company’s platform already supports more than 30 energy projects across Europe and Latin America.
+Learn More
+Berlin Strengthens Its Life Sciences Lead
+New report highlights how research, startups and healthcare partners are turning scientific breakthroughs into growth.
+Learn More
+Berlin's dnl Brings AI Agents to US Auditors
+The hidden champion from Berlin has completed more than 60,000 audits on its platform and is taking its next international step.
+Learn More
+Berlin AI Firm ankerkern Wins Strategic Investor
+AI agents already support daily operations and could soon be rolled out across an entire business group.
+Learn More
+© Berlin Partner for Business and Technology
+Legal

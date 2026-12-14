@@ -1,0 +1,544 @@
+URL: https://learn.microsoft.com/en-us/azure/aks/intro-aks-automatic
+Scaricata: 2026-12-14 12:10 UTC
+HTTP: 200 text/html 
+---
+Introduction to Azure Kubernetes Service (AKS) Automatic - Azure Kubernetes Service | Microsoft Learn
+Skip to main content
+Skip to Ask Learn chat experience
+This browser is no longer supported.
+Upgrade to Microsoft Edge to take advantage of the latest features, security updates, and technical support.
+Download Microsoft Edge
+More info about Internet Explorer and Microsoft Edge
+Table of contents
+Exit editor mode
+Ask Learn
+Ask Learn
+Reading mode
+Table of contents
+Read in English
+Add
+Add to Plans
+Edit
+Copy Markdown
+Print
+Note
+Access to this page requires authorization. You can try
+signing in
+or
+changing directories
+.
+Access to this page requires authorization. You can try
+changing directories
+.
+What is Azure Kubernetes Service (AKS) Automatic?
+Feedback
+Summarize this article for me
+In this article
+Applies to
+: ✔️ AKS Automatic
+Azure Kubernetes Service (AKS) Automatic offers an experience that makes the most common tasks on Kubernetes fast and frictionless, while preserving the flexibility, extensibility, and consistency of Kubernetes. Azure takes care of your cluster setup, including node management, scaling, security, and preconfigured settings that follow AKS well-architected recommendations. Automatic clusters dynamically allocate compute resources based on your specific workload requirements and are tuned for running production applications.
+Production ready by default
+: Clusters are preconfigured for optimal production use, suitable for most applications. They offer fully managed node pools that automatically allocate and scale resources based on your workload needs. Pods are bin packed efficiently, to maximize resource utilization.
+Guaranteed pod readiness
+: AKS Automatic includes a
+pod readiness SLA
+that guarantees 99.9% of qualifying pod readiness operations complete within five minutes. This means your workloads start running promptly during scaling events and node provisioning, giving you confidence in your application's responsiveness without manual tuning.
+Built-in best practices and safeguards
+: AKS Automatic clusters have a hardened default configuration, with many cluster, application, and networking security settings enabled by default. AKS automatically patches your nodes and cluster components while adhering to any planned maintenance schedules.
+Code to Kubernetes in minutes
+: Go from a container image to a deployed application that adheres to best practices patterns within minutes, with access to the comprehensive capabilities of the Kubernetes API and its rich ecosystem.
+Important
+Starting on
+November 30, 2025
+, Azure Kubernetes Service (AKS) no longer supports or provides security updates for Azure Linux 2.0. The Azure Linux 2.0 node image is frozen at the
+202512.06.0
+release. Beginning on
+October 31, 2026
+, node images will be removed, and you'll be unable to scale your node pools. Migrate to a supported Azure Linux version by
+upgrading your node pools
+to a supported Kubernetes version or migrating to
+osSku AzureLinux3
+. For more information, see the
+Retirement GitHub issue
+and the
+Azure Updates retirement announcement
+. To stay informed on announcements and updates, follow the
+AKS release notes
+.
+Service level agreement
+The service level agreement (SLA) for AKS Automatic clusters includes the following components:
+Pod readiness
+Uptime
+For more information, see
+Service Level Agreements (SLA) for Online Services
+.
+Pod readiness SLA
+AKS Automatic includes a
+pod readiness SLA
+, a financially backed guarantee that 99.9% of qualifying pod readiness operations complete within 5 minutes. This SLA covers pod scheduling and node provisioning when needed.
+The pod readiness SLA benefits workloads that depend on predictable scaling behavior, such as:
+Web and API workloads
+that need to scale out quickly during traffic spikes without degrading response times.
+Event-driven processing
+where new consumer pods must be ready promptly to avoid message backlog.
+CI/CD and batch jobs
+that require consistent pod startup times for reliable pipeline execution.
+This guarantee is exclusive to AKS Automatic and is backed by the
+Microsoft Online Services SLA
+. You don't need to configure anything to enable it and it comes included with every AKS Automatic cluster.
+Uptime SLA
+AKS Automatic includes
+uptime SLA
+, a financially backed guarantee for 99.95% availability of the Kubernetes API server. You don't need to configure anything to enable it and it comes included with every AKS Automatic cluster.
+AKS Automatic and Standard feature comparison
+The following table provides a comparison of options that are available, preconfigured, and default in both AKS Automatic and AKS Standard. For more information on whether specific features are available in Automatic, you can check the documentation for that feature.
+Preconfigured
+features are always enabled and you can't disable or change their settings.
+Default
+features are configured for you but can be changed.
+Optional
+features are available for you to configure and aren't enabled by default.
+When enabling optional features, you can follow the linked feature documentation. When you reach a step for cluster creation, follow steps to create an
+AKS Automatic cluster
+instead of creating an AKS Standard cluster.
+Application deployment, monitoring, and observability
+Application deployment can be streamlined using
+automated deployments
+from source control, which creates Kubernetes manifest and generates CI/CD workflows. Additionally, the cluster is configured with monitoring tools such as Managed Prometheus for metrics, Managed Grafana for visualization, and Container Insights for log collection.
+Option
+AKS Automatic
+AKS Standard
+Application deployment
+Optional
+:
+• Use
+automated deployments
+to containerize applications from source control, create Kubernetes manifests, and continuous integration/continuous deployment (CI/CD) workflows.
+• Create deployment pipelines using
+GitHub Actions for Kubernetes
+.
+• Bring your own CI/CD pipeline.
+Optional
+:
+• Use
+automated deployments
+to containerize applications from source control, create Kubernetes manifests, and continuous integration/continuous deployment (CI/CD) workflows.
+• Create deployment pipelines using
+GitHub Actions for Kubernetes
+.
+• Bring your own CI/CD pipeline.
+Monitoring, logging, and visualization
+Default
+:
+•
+Managed Prometheus
+for metric collection when using Azure CLI or the Azure portal.
+•
+Container insights
+for log collection when using Azure CLI or the Azure portal.
+•
+Azure Monitor Dashboards with Grafana
+for visualization is built in when using the Azure portal.
+Optional
+:
+•
+Managed Grafana
+for visualization when using Azure CLI or the Azure portal.
+Default
+:
+Azure Monitor Dashboards with Grafana
+for visualization is built in when using the Azure portal.
+Optional
+:
+•
+Managed Prometheus
+for metric collection.
+•
+Managed Grafana
+for visualization.
+•
+Container insights
+for log collection.
+•
+Advanced Container Networking Services
+container network observability for pod metrics, DNS, L4 metrics, and network flow logs.
+Node management, scaling, and cluster operations
+Node management is automatically handled without the need for manual user node pool creation,
+system node pools and components are managed
+by AKS. Scaling is seamless, with nodes created based on workload requests. Additionally, features for workload scaling like Horizontal Pod Autoscaler (HPA),
+Kubernetes Event Driven Autoscaling (KEDA)
+, and
+Vertical Pod Autoscaler (VPA)
+are enabled. The
+pod readiness SLA
+that guarantees 99.9% of pod readiness operations complete within 5 minutes. Clusters are configured for automatic node repair, automatic cluster upgrades, and detection of deprecated Kubernetes standard API usage. You can also set a planned maintenance schedule for upgrades if needed.
+Option
+AKS Automatic
+AKS Standard
+System node pools
+Preconfigured
+:
+AKS Automatic with managed system node pools
+creates, scales, upgrades the system nodes and system components on your behalf and hosts them in the AKS subscriptions.
+Default
+: You create and manage system node pools.
+Node autoprovisioning
+Preconfigured
+: AKS Automatic manages the node pools using
+node autoprovisioning
+.
+Optional
+: AKS Standard manages user node pools using
+node autoprovisioning
+.
+Scaling
+Preconfigured
+: AKS Automatic creates nodes based on workload requests using
+Node Autoprovisioning
+.
+Horizontal Pod Autoscaler (HPA)
+,
+Kubernetes Event Driven Autoscaling (KEDA)
+, and
+Vertical Pod Autoscaler (VPA)
+are enabled on the cluster.
+Default:
+Manual scaling of node pools.
+Optional
+:
+•
+Cluster autoscaler
+•
+Node Autoprovisioning
+•
+Kubernetes Event Driven Autoscaling (KEDA)
+•
+Vertical Pod Autoscaler (VPA)
+Cluster tier and Service Level Agreement (SLA)
+Preconfigured
+: Standard tier cluster with up to 5,000 nodes, a
+cluster uptime SLA
+, and a
+pod readiness SLA
+that guarantees 99.9% of qualifying pod readiness operations complete within 5 minutes.
+Default
+: Free tier cluster with 10 nodes but can support up to 1,000 nodes.
+Optional
+:
+• Standard tier cluster with up to 5,000 nodes and a
+cluster uptime SLA
+.
+• Premium tier cluster with up to 5,000 nodes,
+cluster uptime SLA
+, and
+long term support
+.
+Node operating system
+Preconfigured for system node pool
+:
+Azure Linux
+Optional for user nodes
+:
+•
+Azure Linux
+• Ubuntu
+Default
+: Ubuntu
+Optional
+:
+•
+Azure Linux
+•
+Windows Server
+Node resource group
+Preconfigured
+:
+Fully managed node resource group
+to prevent accidental or intentional changes to cluster resources.
+Default
+: Unrestricted
+Optional
+:
+Read only
+with node resource group lockdown
+Node auto-repair
+Preconfigured
+: Continuously monitors the health state of worker nodes and performs
+automatic node repair
+if they become unhealthy.
+Preconfigured
+: Continuously monitors the health state of worker nodes and performs
+automatic node repair
+if they become unhealthy.
+Cluster upgrades
+Preconfigured
+: Clusters are
+automatically upgraded using the stable channel
+to minor version N-1, where N is the latest supported minor version.
+Default
+: Manual upgrade.
+Optional
+: Automatic upgrade using a selectable
+upgrade channel
+.
+Node OS image upgrades
+Preconfigured
+: Clusters are
+automatically upgraded using the NodeImage channel
+with security fixes and bug fixes.
+Default
+: Manual upgrade.
+Optional
+: Automatic upgrade using a selectable
+node OS upgrade channel
+Kubernetes API breaking change detection
+Preconfigured
+: Cluster upgrades are stopped on detection of
+deprecated Kubernetes standard API usage
+.
+Preconfigured
+: Cluster upgrades are stopped on detection of
+deprecated Kubernetes standard API usage
+.
+Planned maintenance windows
+Default
+: Set
+planned maintenance schedule
+configuration to control upgrades.
+Optional
+: Set
+planned maintenance schedule
+configuration to control upgrades.
+Security and policies
+Cluster authentication and authorization use
+Azure Role-based Access Control (RBAC) for Kubernetes authorization
+and applications can use features like
+workload identity with Microsoft Entra Workload ID
+and
+OpenID Connect (OIDC) cluster issuer
+to have secure communication with Azure services.
+Deployment safeguards
+enforce Kubernetes best practices through Azure Policy controls and the built-in
+image cleaner
+removes unused images with vulnerabilities, enhancing image security.
+Option
+AKS Automatic
+AKS Standard
+Cluster authentication and authorization
+Preconfigured
+:
+Azure RBAC for Kubernetes authorization
+for managing cluster authentication and authorization by using Azure role-based access control.
+Default
+: Local accounts.
+Optional
+:
+•
+Azure RBAC for Kubernetes authorization
+•
+Kubernetes RBAC with Microsoft Entra integration
+Cluster security
+Preconfigured
+:
+API server virtual network integration
+enables network communication between the API server and the cluster nodes over a private network without requiring a private link or tunnel.
+Optional
+:
+API server virtual network integration
+enables network communication between the API server and the cluster nodes over a private network without requiring a private link or tunnel.
+Application security
+Preconfigured
+:
+•
+Workload identity with Microsoft Entra Workload ID
+•
+OpenID Connect (OIDC) cluster issuer
+Optional
+:
+•
+Advanced Container Networking Services
+container network security for pod traffic with Wireguard node encryption.
+Optional
+:
+•
+Workload identity with Microsoft Entra Workload ID
+•
+OpenID Connect (OIDC) cluster issuer
+Optional
+:
+•
+Advanced Container Networking Services
+container network security for pod traffic with Wireguard node encryption.
+Image security
+Preconfigured
+:
+Image cleaner
+to remove unused images with vulnerabilities.
+Optional
+:
+Image cleaner
+to remove unused images with vulnerabilities.
+Policy enforcement
+Preconfigured
+:
+Deployment safeguards
+and
+baseline Pod Security Standards
+that enforce Kubernetes best practices in your AKS cluster through Azure Policy controls in enforce mode.
+•
+Security restrictions for managed system node pools
+protect managed system components and preserve the boundary between customer workloads and AKS-managed infrastructure.
+Optional
+:
+•
+Advanced Container Networking Services
+container network security for Cilium DNS and L7 policies.
+Optional
+:
+Deployment safeguards
+and
+Pod Security Standards
+enforce Kubernetes best practices in your AKS cluster through Azure Policy controls in enforce mode or warning mode.
+Optional
+:
+•
+Advanced Container Networking Services
+container network security for Cilium DNS and L7 policies.
+Managed namespaces
+Optional
+: Use
+Managed namespaces
+to create preconfigured namespaces where you can define network policies for ingress/egress, resource quotas for memory/CPU, and set-up labels/annotations.
+Optional
+: Use
+Managed namespaces
+to create preconfigured namespaces where you can define network policies for ingress/egress, resource quotas for memory/CPU, and set-up labels/annotations.
+Networking
+AKS Automatic clusters use
+managed Virtual Network powered by Azure CNI Overlay with Cilium
+for high-performance networking and robust security. Ingress is handled by
+managed NGINX using the application routing add-on
+, integrating seamlessly with Azure DNS and Azure Key Vault. Egress uses a
+managed NAT gateway
+for scalable outbound connections.
+Option
+AKS Automatic
+AKS Standard
+Virtual network
+Default
+:
+Managed Virtual Network using Azure CNI Overlay powered by Cilium
+combines the robust control plane of Azure CNI with the data plane of Cilium to provide high-performance networking and security.
+Optional
+:
+•
+Custom virtual network
+•
+Custom virtual network
+with private cluster.
+Default
+:
+Managed Virtual Network with kubenet
+Optional
+:
+•
+Azure CNI
+•
+Azure CNI Overlay
+•
+Azure CNI Overlay powered by Cilium
+•
+Bring your own CNI
+Ingress
+Default
+:
+• Starting on AKS 1.36,
+Kubernetes Gateway API via the application routing add-on
+for new clusters.
+• Older version before AKS 1.36,
+Managed NGINX using the application routing add-on
+with integrations for Azure DNS and Azure Key Vault.
+Optional
+:
+•
+Istio-based service mesh add-on for AKS
+ingress gateway with
+Istio CNI
+enabled. The add-on isn't auto-upgraded with the cluster, so you must
+upgrade it
+to keep it compatible and avoid blocking cluster auto-upgrade.
+Optional
+:
+•
+Kubernetes Gateway API via the application routing add-on
+•
+Istio-based service mesh add-on for AKS
+ingress gateway
+• Bring your own ingress or gateway.
+Egress
+Preconfigured
+:
+AKS managed NAT gateway
+for a scalable outbound connection flows when used with managed virtual network
+Optional (with custom virtual network)
+:
+•
+Azure Load Balancer
+•
+User-assigned NAT gateway
+•
+User-defined routing (UDR)
+Default
+:
+Azure Load Balancer
+Optional
+:
+•
+User-assigned NAT gateway
+•
+AKS managed NAT gateway
+•
+User-defined routing (UDR)
+LocalDNS
+Preconfigured
+for AKS Automatic.
+Optional
+for AKS Standard.
+Next steps
+To learn more about AKS Automatic, follow the quickstart to create a cluster.
+Create an Azure Kubernetes Service (AKS) Automatic cluster
+Feedback
+Was this page helpful?
+Yes
+No
+No
+Need help with this topic?
+Want to try using Ask Learn to clarify or guide you through this topic?
+Ask Learn
+Ask Learn
+Suggest a fix?
+Additional resources
+Last updated on
+2026-07-08
+In this article
+Was this page helpful?
+Need help with this topic?
+Want to try using Ask Learn to clarify or guide you through this topic?
+Ask Learn
+Ask Learn
+Suggest a fix?
+en-us
+Your Privacy Choices
+Theme
+Light
+Dark
+High contrast
+AI Disclaimer
+Previous Versions
+Blog
+Contribute
+Privacy
+Consumer Health Privacy
+Terms of Use
+Trademarks
+© Microsoft 2026
