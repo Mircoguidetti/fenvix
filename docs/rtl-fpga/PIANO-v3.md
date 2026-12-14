@@ -4,7 +4,7 @@ Dec 14, 2026 · @Mirco Guidetti
 
 ## Sintesi
 
-Il piano porta in 6 fasi, circa 20,5 settimane (STIMATO, senza contare le alternative), a un servizio che simula chip RTL su FPGA affittate più veloce del miglior Verilator multithread. Le fasi 0, 1 e 2 costano 0 €; le fasi 3-6 costano circa 1.548 € con IVA (STIMATO), con un tetto bloccato totale di 3.256,24 € (caso peggiore, alternative comprese). Nessuna fase parte e nessun euro si spende senza il sì di Mirco al passo preciso.
+Il piano porta in 8 fasi (0-6, con il passo 3a), circa 20,5 settimane (STIMATO, senza contare le alternative), a un servizio che simula chip RTL su FPGA affittate più veloce del miglior Verilator multithread. Le fasi 0, 1 e 2 costano 0 €; le fasi 3-6 costano circa 1.548 € con IVA (STIMATO), con un tetto bloccato totale di 3.256,24 € (caso peggiore, alternative comprese). Nessuna fase parte e nessun euro si spende senza il sì di Mirco al passo preciso.
 
 **Cosa vendiamo e a chi:** ore di simulazione RTL (Verilog/SystemVerilog) più veloci di Verilator, dentro la CI, a startup di chip (RISC-V, AI) che usano Verilator e non comprano emulatori. Nessun colloquio con clienti finché il prodotto non è pronto.
 
@@ -37,7 +37,7 @@ Perché non Parendi come base: è un Verilator modificato e legato all'SDK Graph
 
 ## Concorrenti
 
-Il concorrente più pericoloso è GEM: stesso cliente, gratis, su GPU che tutti hanno. Il nostro vantaggio da dimostrare in fase 4: compilazione in minuti (non ore di sintesi a ogni modifica, come FireSim) e chip più grandi di una FPGA (che Manticore non regge). Fonti: memo `docs/memos/rtl-fpga-verifica-14-12.md`, non rifatte.
+Tutti i numeri della tabella sono RIPORTATI dagli articoli e dai repository (memo di verifica). Il concorrente più pericoloso è GEM: stesso cliente, gratis, su GPU che tutti hanno. Il nostro vantaggio da dimostrare in fase 4: compilazione in minuti (non ore di sintesi a ogni modifica, come FireSim) e chip più grandi di una FPGA (che Manticore non regge). Fonti: memo `docs/memos/rtl-fpga-verifica-14-12.md`, non rifatte.
 
 | Concorrente | Metodo | Numeri | Licenza e stato | Punto debole per il cliente |
 | --- | --- | --- | --- | --- |
@@ -123,7 +123,7 @@ Totale circa 20,5 settimane di calendario, lavorando anche nel fine settimana co
 - **Durata:** insieme di istruzioni del core (2 g); generatore di istruzioni (1 sett.); programma degli scambi tra core e tra FPGA via memoria host (1 sett.); modello C++ (3 g); confronto con Verilator (3 g); numeri, gstack, revisore (3 g).
 - **Costo:** 0 €. Tetto 0 €. Il SoC grande si compila in fase 4 (ore già contate lì).
 - **Se non passa (stima sotto 3×), catena dal meno caro al più caro:**
-  - B: rifare il conto con i clock extra della shell (375-500 MHz): l'efficienza ammessa sale da 4,81 a 6,20 (tabella del piano v2), +1 g, 0 €;
+  - B: rifare il conto con i clock extra della shell (375-500 MHz): l'efficienza ammessa sale da 4,81 a 6,20 (STIMATO, tabella del piano v2), +1 g, 0 €;
   - C: ottimizzare il compilatore (meno istruzioni per ciclo, ordine migliore), +2 settimane, 0 €;
   - D: copiare un po' di logica nei pezzi per avere un solo scambio piccolo per ciclo (metodo RepCut, ASPLOS 2023: 3,81% di logica copiata su un SoC grande, RIPORTATO), +2-3 settimane, 0 €;
   - E: obiettivo sui SoC medi su 1 FPGA e sulla regressione (costo per test), +0 settimane, 0 €, cambia l'obiettivo di vendita: decisione di Mirko;
@@ -146,12 +146,12 @@ Totale circa 20,5 settimane di calendario, lavorando anche nel fine settimana co
 ### Fase 3. Core in RTL su 1 FPGA (5 settimane)
 
 - **Obiettivo:** core del motore in RTL per la VU47P; PicoRV32 e Rocket piccolo sulla FPGA con lo stesso risultato di Verilator; numero di core e frequenza dentro il traguardo calcolato da `soglia_fase3.py` con efficienza e scambio misurati.
-- **Durata:** core e prove con Verilator a 0 € (1,5 sett.); 30 sintesi in 3 macchine parallele, AFI comprese (2 sett.); prove su 1 FPGA (1 sett.); revisione (2-3 g).
+- **Durata:** core e prove con Verilator a 0 € (1,5 sett.); 30 sintesi in 3 macchine parallele (STIMATO), AFI comprese (2 sett.); prove su 1 FPGA (1 sett.); revisione (2-3 g).
 - **Perché non gratis:** sintesi per VU47P e FPGA vera. Prima si prova tutto in simulazione a 0 € La licenza Vivado per la VU47P (NON VERIFICATA) si controlla già in fase 1, a 0 €.
 - **Costo:** 370,59 € stimato (3a compreso). **Tetto bloccato: 619,94 €.**
 - **Se non passa, catena dal meno caro al più caro (spese nella riserva; solo ore di istanza, le prove su FPGA restano nelle ore della fase):**
   - B: meno core e obiettivo sui SoC medi su 1 FPGA, +1 settimana, 0 € in più;
-  - C: core su un clock extra della shell, fino a 450-500 MHz, 5 sintesi da 12 h 54,38 €, +1 settimana;
+  - C: core su un clock extra della shell, fino a 450-500 MHz (RIPORTATO, guida F2 Clock Recipes), 5 sintesi da 12 h (STIMATO) 54,38 €, +1 settimana;
   - D: istruzioni in parte nella HBM (460 GB/s per FPGA, RIPORTATO), 5 sintesi da 12 h 54,38 €, +2 settimane;
   - E: core che usa meno memoria (registri in LUT), 10 sintesi da 12 h 108,76 €, +1-2 settimane;
   - F: ultima voce: dopo 4 mesi di lavoro, bloccati qui, fermarsi è possibile e lo decide Mirko; prima si continua.
@@ -191,11 +191,11 @@ Totale circa 20,5 settimane di calendario, lavorando anche nel fine settimana co
   - C: +2 settimane per correggere i casi che falliscono, 10 h di f2.48xlarge 178,03 € nella riserva;
   - D: ultima voce: il prodotto non si ferma qui; si torna a B con un altro design pubblico.
 
-**Regola di Mirko sui 4 mesi.** Il prodotto non si ferma prima di 4 mesi di lavoro. Se una fase si blocca prima, si continua a provare le alternative della sua catena (e si riparte dall'inizio della catena con le misure nuove) fino ai 4 mesi. Fermarsi è possibile solo dopo 4 mesi, bloccati in fase 3 o 4, e lo decide Mirko. Se a 4 mesi siamo ancora in fase 1 o 2, non ci si ferma: si continua e si dice a Mirko dove siamo, con i numeri e il motivo del ritardo. In fase 5 o 6 il prodotto non si ferma: il numero vero esiste già. Ogni spesa resta soggetta al suo sì. Con le durate del piano la fase 4 finisce verso la settimana 15-16 (STIMATO), quindi i 4 mesi coincidono con il numero vero.
+**Regola di Mirko sui 4 mesi.** Il prodotto non si ferma prima di 4 mesi di lavoro. Se una fase si blocca prima, si continua a provare le alternative della sua catena (e si riparte dall'inizio della catena con le misure nuove) fino ai 4 mesi. Fermarsi è possibile solo dopo 4 mesi, bloccati in fase 3 o 4, e lo decide Mirko. Se a 4 mesi siamo ancora in fase 1 o 2, non ci si ferma: si continua e si dice a Mirko dove siamo, con i numeri e il motivo del ritardo. In fase 5 o 6 il prodotto non si ferma: il numero vero esiste già. Ogni spesa resta soggetta al suo sì. Con le durate del piano la fase 4 finisce verso la settimana 15-16 (STIMATO), circa 2 settimane prima dei 4 mesi (17,4 settimane): il numero vero arriva prima della scadenza.
 
 ## Revisione gstack e revisore esterno
 
-Il piano è passato da gstack (plan-ceo-review e plan-eng-review, modo HOLD SCOPE, letti dal codice di gstack) e da 3 giri di revisore esterno (un'altra istanza di Claude con solo il doc, i file e la domanda). Rilievi CRITICO/ALTO per giro: gstack 0/1; giro 1 0/2; giro 2 0/0; giro 3 0/0, solo 4 rilievi BASSO, corretti e non riletti.
+Il piano è passato da gstack (plan-ceo-review e plan-eng-review, modo HOLD SCOPE, letti dal codice di gstack) e da 3 giri di revisore esterno (un'altra istanza di Claude con solo il doc, i file e la domanda). Rilievi CRITICO/ALTO per giro: gstack 0/1; giro 1 0/2; giro 2 0/0; giro 3 0/0; giro 4 0/0.
 
 | Giro | Rilievi principali | Esito |
 | --- | --- | --- |
@@ -203,6 +203,8 @@ Il piano è passato da gstack (plan-ceo-review e plan-eng-review, modo HOLD SCOP
 | Revisore, giro 1 | costo della fase 3 senza il passo 3a; ore r7i.8xlarge della fase 4 fuori dal costo; tetti senza secondo calcolo; caso peggiore e riserva copiati dal piano v2 | corretti tutti |
 | Revisore, giro 2 | riserva non ricavata dalle catene; metodi diversi nelle voci della fase 3; regola dei 4 mesi incompleta; catene non in ordine di costo | corretti tutti |
 | Revisore, giro 3 | arrotondamento di 1 centesimo; prezzo f2.12xlarge mancante; ultima voce delle fasi 1-2; durata della fase 2 | corretti, non riletti |
+
+Giro 4 (revisore nuovo, lettura completa da capo): 0 CRITICO, 0 ALTO, 1 MEDIO (le fasi sono 8 con il passo 3a, non 6) e 4 BASSO (etichette mancanti, lettere delle voci nello script, 4 mesi = 17,4 settimane). Corretti, non riletti. Il cambio 1,0855 è RIPORTATO e non ricontrollato dal revisore.
 
 Decisioni prese da Claude ai punti di approvazione, da rivedere: frontend circt-verilog invece di Parendi; ripiego su GPU tolto (è un'altra idea); tetti dal caso peggiore del piano v2.
 
