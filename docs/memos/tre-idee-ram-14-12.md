@@ -64,15 +64,19 @@ Nessuna delle tre è "da chiudere": l'ordine dice solo da dove partire.
     container OpenVZ [B01 r.82-84] e qualcuno la vende ancora (Falconcloud [B02 r.166-167]).
   - (c) chi ha DDR4 la rivende o la butta; i grandi la riusano in casa (Meta) o tramite Sims e Penguin [memo
     `ram-ddr4-cxl-14-12.md`].
-  - (a) i produttori di moduli economici comprano i chip declassati e li testano con MemTest [A01 r.279-280].
+  - (a) SpecTek vende i chip declassati senza reso e scrive "Customer must test the product before assembly" [A01
+    r.282]; la resa la misura con MemTest [A01 r.280]. Chi li compra non è scritto nella fonte.
 - **Q3 Chi ne ha più bisogno (ruolo, non nome):** (b) il fondatore o COO di un provider medio che non riceve server
-  nuovi o li paga 10 volte (Hetzner blocca la creazione di server dal 26/6/2026 [K2005]; Hostinger: 64 GB DDR5 da
+  nuovi o li paga 10 volte (Hetzner limita la creazione di server nuovi dal 26/6/2026 [K2005 r.194, 226]; Hostinger: 64 GB DDR5 da
   300-400 € a oltre 3.000 € [K2062 r.102]). (c) chi compra server nuovi Xeon 6 o EPYC con CXL e ha DDR4 vecchia.
   (a) un produttore di moduli o di dispositivi a basso costo; per i server non l'ho trovato.
 - **Premesse (deciso da Claude, da rivedere):**
   1. Si sceglie una sola idea da provare per prima; le altre restano aperte.
   2. Il criterio è: soldi del cliente + modo diverso + solo software + prova economica che dà un numero vero.
-  3. Il concorrente gratuito di (b) è Linux tarato a mano: la prova deve batterlo, non lo swap di default.
+  3. Il concorrente gratuito di (b) è Linux configurato dal provider. Rivista dopo la seconda opinione (sezione 6):
+     il "Linux tarato" di pool-misura fissava il limite VM per VM sapendo quale carico girava (README r.133-134), cioè
+     è un tetto teorico; un provider con centinaia di VM usa un valore uguale per tutte. La prova confronta con tutti e
+     due.
 - **Seconda opinione di office-hours:** in fondo, sezione 6.
 
 ## 3. Le tre idee, una per una
@@ -115,9 +119,12 @@ ridare a ogni VM con un rallentamento garantito, venduto ai provider medi di VPS
 
 - **Soldi.** Detti in pubblico dai provider: Hostinger, 64 GB DDR5 oltre 3.000 € e consegne a ~30 settimane [K2062
   r.70, 102]; Infomaniak, RAM al 61% del costo di un server, listino sopra 16 GB fino a 3 volte dall'1/1/2027 [R2015];
-  Hetzner limita i server nuovi [K2005]. Valore per noi già calcolato in due modi nel repo: 172-3.773 € l'anno per host
-  dopo i costi [calcolo M1, `calcoli/M1_ricavo_host.py` e `.awk`]; host KVM dei provider medi UE27: 35.700-134.000
-  [calcolo R2, ipotesi pesanti non verificate].
+  Hetzner limita i server nuovi [K2005 r.226]. Tetto del valore, già calcolato in due modi nel repo: 172-3.773 € l'anno
+  per host dopo i costi [calcolo M1, `calcoli/M1_ricavo_host.py` e `.awk`]. **Attenzione:** M1 conta tutta la RAM
+  fredda (25-35%), e Linux da solo ne sposta già il 32-42% (punto sotto). Quindi M1 vale per un provider che oggi non
+  fa niente; il valore del nostro prodotto è solo il guadagno in più rispetto a quello che il provider può fare gratis,
+  e **non è ancora misurato**: è proprio quello che misura la prova della sezione 5. Host KVM dei provider medi UE27:
+  35.700-134.000 [calcolo R2, ipotesi pesanti non verificate].
 - **Concorrenti:** AMD MEXT (dentro ogni VM, solo VM da 64 GB in su, solo EPYC o Threadripper, venduto da partner
   [M2006]); Red Hat (solo OpenShift [M2072, M3043]); Linux tarato a mano (vedi sotto); RAM "burstable" di alcuni
   provider [B01, B02].
@@ -125,7 +132,7 @@ ridare a ogni VM con un rallentamento garantito, venduto ai provider medi di VPS
   letto):** Linux da solo (`memory.high` + swap) sposta il 41,8% (Redis) e il 32,1% (memcached) della RAM di una VM
   con un rallentamento entro il 5% [misurato lì, rifatto con awk lì]. Quindi **il meccanismo non è il prodotto**: è
   gratis. Quello che quelle misure non hanno provato è "chi decide quanto togliere a ogni VM" (lì il limite lo fissava
-  lo script, README r.135-137).
+  lo script, README r.133-134).
 - **Modo diverso (inventato):** "RAM elastica scelta dal cliente finale".
   - Oggi: overcommit nascosto (il cliente non lo sa) o RAM garantita (il provider non guadagna niente dalla RAM ferma).
   - Noi: un piano nuovo a listino, venduto apertamente. Il cliente finale sceglie "4 GB garantiti + 4 GB elastici" a
@@ -144,11 +151,14 @@ ridare a ogni VM con un rallentamento garantito, venduto ai provider medi di VPS
     interviste).
   - La CPU dell'host finisce prima della RAM: in Azure la CPU blocca le VM nuove nel 69% dei casi [M1042 r.600].
 - **Prova più piccola (gratis):** sul banco KVM (GitHub Actions come in `lab/pool-misura`, o il banco KVM di Mirko):
-  4-8 VM piccole con carichi diversi (Redis, memcached, un sito PHP con database). Tre modi a confronto, stesso host:
-  RAM fissa; Linux tarato a mano (`memory.high` fisso per VM, come pool-misura); il cervello (regola ogni VM elastica
-  ogni 10-60 s guardando i fault). Numero vero: **quante VM in più entrano a parità di rallentamento (p99 entro il 5%)**,
-  il cervello contro Linux tarato. Soglia proposta (deciso da Claude, da rivedere): almeno il 20% di VM in più rispetto
-  a Linux tarato. Costo: 0 € (minuti di Actions) e lavoro di Claude. Serve il sì.
+  4-8 VM piccole con carichi diversi e con picchi in orari diversi (Redis, memcached, un sito PHP con database). Quattro
+  modi a confronto, stesso host: RAM fissa; Linux con un solo valore per tutte le VM (quello che farebbe un provider);
+  Linux tarato VM per VM sapendo il carico (il tetto teorico, come pool-misura); il cervello (la parte garantita in
+  `memory.min`, mai toccata; la parte elastica regolata ogni 10-60 s guardando la pressione sulla memoria e i fault).
+  Numero vero: **quante VM in più entrano a parità di rallentamento (p99 entro il 5%)**, contando anche la CPU.
+  Soglia proposta (deciso da Claude, da rivedere): almeno il 20% di VM in più del valore unico, e non più del 10% sotto
+  il tetto teorico. Costo: 0 € e lavoro di Claude; i minuti di GitHub Actions sono una quota gratuita di Mirko, quindi
+  anche questi chiedono il sì.
 
 ### (c) DDR4 dismessa su schede CXL
 
@@ -165,8 +175,9 @@ schede CXL, venduto a chi ha server nuovi con CXL e DDR4 vecchia in magazzino.
   moduli al giorno per un hyperscaler [sims1.txt r.82]); Meta in casa; Marvell vende il controller.
 - **Modo diverso (cercato):** il pezzo software possibile è il collaudo (Penguin lo fa già, Zefr) e lo spostamento
   dei dati tra RAM e CXL. Ma lo spostamento lo fa già la CPU: Intel Flat Memory mode "completely managed at the
-  hardware level without any OS intervention" [C02 r.240-253], con prestazioni entro l'1-3% (fino all'11% nel caso più
-  grande) in una prova di Intel su MongoDB [C08 r.231-235, numero del venditore]; oppure il sistema operativo (modo "memory tiering",
+  hardware level without any OS intervention" [C02 r.240-253], con prestazioni entro l'1-3% della sola DRAM in una prova
+  di Intel su MongoDB (l'11% citato lì è la quota di accessi che non trovano il dato in DRAM, non un rallentamento)
+  [C08 r.231-235, 383-386, numero del venditore]; oppure il sistema operativo (modo "memory tiering",
   C02 r.214-222). Il modo diverso vero sarebbe **usare la DDR4 su CXL come livello lento del cervello di (b)**, al posto
   del disco NVMe: stessa idea, secondo livello più veloce.
 - **Cosa la può rendere impossibile:**
@@ -188,9 +199,22 @@ schede CXL, venduto a chi ha server nuovi con CXL e DDR4 vecchia in magazzino.
 
 ## 5. Prima prova proposta
 
-La prova di (b) della sezione 3: 4-8 VM su un host, Linux tarato contro il cervello, VM in più a parità di p99.
-Costo 0 €. Serve il "sì" di Mirko a questo passo preciso.
+La prova di (b) della sezione 3: 4-8 VM su un host, quattro modi (RAM fissa, valore unico, tetto teorico, cervello),
+VM in più a parità di p99. Costo 0 € (banco KVM di Mirko o minuti di GitHub Actions). Serve il "sì" di Mirko a questo
+passo preciso.
 
 ## 6. Registro gstack
 
-(si completa sotto: seconda opinione di office-hours e giri del revisore esterno)
+- **Skill:** `office-hours` di gstack, modo startup (prova di realtà, Q2, Q3, premesse, seconda opinione, alternative
+  = le tre idee). Codex non è installato: seconda opinione e revisore sono altre istanze di Claude, che hanno ricevuto
+  solo i file e la domanda.
+- **Seconda opinione di office-hours (fase 3.5):** versione più forte di (b) = "decisore + contatore verificabile":
+  la misura VM per VM è anche il contatore che permette il prezzo a quota del risparmio. Premessa contestata: la n. 3
+  (confrontarsi solo con il Linux tarato VM per VM, che è un tetto teorico). **Accolta** (deciso da Claude, da
+  rivedere): la prova ora ha quattro modi e la soglia è contro il valore unico. Prototipo suggerito: demone su cgroup
+  v2 con `memory.min` per la parte garantita, `memory.high` per l'elastica, pressione della memoria (PSI) come
+  segnale, registro per VM e per minuto.
+- **Revisore esterno, giro 1:** CLEAN; 0 critici, 0 alti, 2 medi, 3 bassi, tutti controllati e corretti:
+  (medio) l'11% di C08 è una quota di miss, non un rallentamento; (medio) il valore M1 contava anche la RAM che Linux
+  libera gratis; (basso) riga del README 133-134; (basso) A01 non dice chi compra i chip; (basso) Hetzner "limita",
+  non "blocca".
