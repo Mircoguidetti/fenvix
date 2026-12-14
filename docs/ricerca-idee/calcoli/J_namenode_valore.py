@@ -13,3 +13,4 @@ gb = heap_tot * 0.213
 print(f"Heap totale NameNode (tutti i nodi): {heap_tot:,.0f} GB; GB liberabili: {gb:,.0f}")
 print(f"Acquisto, una tantum: {gb*19.8:,.0f} - {gb*43.2:,.0f} $")
 print(f"Noleggio, all'anno: {gb*24.5:,.0f} - {gb*36.3:,.0f} $ ; nostra quota 30%: {0.3*gb*24.5:,.0f} - {0.3*gb*36.3:,.0f} $")
+print(f"Con la quota fredda raddoppiata, nostra quota massima: {2*0.3*gb*36.3:,.0f} $")

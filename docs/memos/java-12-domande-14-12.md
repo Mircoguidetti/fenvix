@@ -247,7 +247,7 @@ citazioni J, W, RB e lab controllate: combaciano. Rilievi e cosa ho fatto (prima
 - MEDIO, risposta 3 citava W1 al contrario e FlexHeap classificato male: **accettato** (W1 r.251, 303-304; W1049 r.17).
 - MEDIO, secondo modo del calcolo non indipendente: **accettato**. Ora il secondo modo somma nodo per nodo in GiB e usa
   prezzi di una fonte diversa (listino AWS, metodo C di W1), e i due modi danno lo stesso ordine di grandezza
-  (8-19 mila contro 15-22 mila $/anno).
+  (8-19 mila contro 15-22 mila $/anno; numeri del giro 1, poi superati nel giro 2).
 - BASSI (data di JEP 546, sezione di revisione mancante, NON VERIFICATO in fondo alla frase): corretti.
 
 **Giro 2 — PULITO: 0 critici, 0 alti, 5 medi, 4 bassi.** Calcoli rilanciati: identici; citazioni controllate. I medi e
@@ -271,4 +271,10 @@ i bassi provati sono stati corretti (prima ho riletto le fonti per difendere ogn
   diviso 5.018 MiB = 21,3%). Non c'è una seconda misura pubblica della quota fredda di una NameNode (i cataloghi veri
   sono privati, memo `idee-stile-olix.md`, "Rischi aperti"); ho scritto il limite nel testo e una prova di robustezza:
   anche raddoppiando la quota la nostra parte resta sotto 13 mila $/anno, quindi la conclusione non dipende da questo.
+  (Conto del raddoppio ora in tutti e due i programmi: 12.981 e 8.703 $/anno.)
 - BASSO, satellite contato come 1,1 miliardi di oggetti: dichiarato come sovrastima (va nella direzione del caso generoso).
+
+**Giro 4 — PULITO: 0 critici, 0 alti, 1 medio, 2 bassi.** Calcoli rilanciati: identici. Correzioni: commento in testa
+al file `.awk` allineato al memo (indipendente nei prezzi e nel peso per oggetto, non nella misura dei byte freddi);
+nota "numeri del giro 1, poi superati" nel registro; il conto del raddoppio della quota fredda messo in tutti e due i
+programmi.
