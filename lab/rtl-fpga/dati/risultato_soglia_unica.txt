@@ -1,0 +1,10 @@
+lr10 media    scambio  0.00 us -> core x MHz >=    111935; a 250 MHz servono    448 core per FPGA
+lr10 media    scambio  2.00 us -> core x MHz >=    118528; a 250 MHz servono    474 core per FPGA
+lr10 media    scambio  5.00 us -> core x MHz >=    130014; a 250 MHz servono    520 core per FPGA
+lr10 media    scambio 10.00 us -> core x MHz >=    155056; a 250 MHz servono    620 core per FPGA
+lr10 media    scambio 14.68 us -> core x MHz >=    189160; a 250 MHz servono    757 core per FPGA
+lr10 migliore scambio  0.00 us -> core x MHz >=     30243; a 250 MHz servono    121 core per FPGA
+lr10 migliore scambio  2.00 us -> core x MHz >=     32025; a 250 MHz servono    128 core per FPGA
+lr10 migliore scambio  5.00 us -> core x MHz >=     35128; a 250 MHz servono    141 core per FPGA
+lr10 migliore scambio 10.00 us -> core x MHz >=     41894; a 250 MHz servono    168 core per FPGA
+lr10 migliore scambio 14.68 us -> core x MHz >=     51108; a 250 MHz servono    204 core per FPGA

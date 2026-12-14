@@ -1,31 +1,33 @@
-# Piano di costruzione: simulatore di chip "spaziale" su FPGA affittate (14/12/2026)
+# Piano di costruzione: simulatore di chip "spaziale" su FPGA affittate (versione 2, 14-15/12/2026)
 
-## Cosa ha verificato / cosa NON ha verificato
+## Cosa ha verificato / cosa è stato cercato senza risposta pubblica
 
-- **Verificato** (memo `docs/memos/rtl-fpga-verifica-14-12.md`, 5 giri di revisore esterno): velocità di Manticore,
-  Parendi e WaferSim dalle tabelle degli articoli; prezzi AWS F2 dal listino pubblico; tetti della fase 2
-  (`lab/rtl-fpga/script/tetti_fase2.py`, rifatto in awk); il kit AWS per F2 supporta Vivado 2024.1-2025.2 e l'AMI per
-  sviluppatori FPGA è "free-to-use" [fonte: awsdocs-fpga-f2]; nell'f2.48xlarge ogni socket CPU è collegato a 4 FPGA
-  [fonte: guida AWS F2].
-- **Verificato il 14/12/2026 sera** (dettagli e fonti in `docs/rtl-fpga/VERIFICHE-PIANO.md`): prezzi dal listino
-  ufficiale AWS (Price List Bulk API, versione dell'11/12/2026), uguali a quelli usati; **le 8 FPGA di f2.48xlarge non
-  hanno un collegamento diretto supportato** (risposte AWS su re:Post e su GitHub aws/aws-fpga, issue 819): ogni
-  scambio passa dalla memoria della CPU; la licenza Vivado dell'AMI è gratuita per lo sviluppo F1/F2 su EC2 (risposta
-  AWS su re:Post; la VU47P non è nominata); nel listino EC2 non c'è nessuna voce di prezzo per creare un'AFI; AWS
-  Budgets aggiorna i dati di spesa almeno una volta al giorno (guida AWS).
-- **Cercato, senza un numero pubblico, e come lo misuriamo:** latenza di uno scambio FPGA -> memoria della CPU -> FPGA
-  su F2 (cercato su documentazione AWS, GitHub aws-fpga, re:Post, articoli: c'è solo 0,5-1,2 µs per una lettura DMA
-  su server Xeon; si misura nel passo 3a); quanto dura una sintesi del nostro circuito (AWS dichiara 30-90 minuti per
-  gli esempi del kit; si misura con la prima sintesi del passo 3a); prezzi degli emulatori e quanto pagherebbe un
-  cliente (non pubblici: si saprà parlando con i clienti, fase 6). Le durate delle fasi e le ore di macchina sono
-  stime: per questo la spesa ha un **tetto** per fase (sezione 6).
+- **Verificato** (dettagli, citazioni e link in `docs/rtl-fpga/VERIFICHE-PIANO.md`):
+  - velocità di Manticore, Parendi e WaferSim dalle tabelle degli articoli (memo `docs/memos/rtl-fpga-verifica-14-12.md`);
+  - prezzi dal listino ufficiale AWS (Price List Bulk API, versione dell'11/12/2026, letto il 14/12/2026);
+  - **le 8 FPGA di f2.48xlarge non hanno un collegamento diretto supportato**: ogni scambio passa dalla memoria
+    della CPU (risposta AWS su re:Post; risposta su GitHub aws/aws-fpga, issue 819);
+  - l'AMI per sviluppatori FPGA ha licenze Vivado complete per la XCVU47P, gratis su EC2 (ingegnere AWS F2 su re:Post);
+    la VU47P non è nel livello gratuito di Vivado fuori da AWS (guida AMD UG973): la sintesi si fa solo su EC2;
+  - nel listino EC2 non c'è nessun prezzo per creare un'AFI; AWS Budgets aggiorna la spesa almeno una volta al giorno;
+  - IVA AWS per l'Italia 22% con o senza partita IVA (tabella AWS EMEA); cambio 1,0820 $/€ (Banca d'Italia, 11/12/2026);
+  - IPv4 pubblico 0,005 $/h (blog AWS); dominio .com su Route 53 16 $/anno (listino Route 53).
+- **Cercato, senza un numero pubblico, e come lo misuriamo:**
+  - latenza di uno scambio FPGA -> memoria della CPU -> FPGA su F2: nessuna misura pubblica su F2 (cercato in
+    documentazione F2, GitHub aws-fpga, re:Post, articoli). Numero più vicino: lettura DMA da 64 byte 0,5-1,2 µs su
+    server Xeon (Neugebauer et al., SIGCOMM 2018). Si misura nel passo 3a;
+  - durata di una sintesi del nostro circuito: AWS dichiara 30-90 minuti per gli esempi del kit; si misura alla prima
+    sintesi del passo 3a;
+  - tempi con cui AWS concede la quota di vCPU per le F2: nessun tempo ufficiale; un caso su re:Post è rimasto in attesa
+    almeno 2 giorni. Si chiede nella fase 1, con il sì di Mirko;
+  - prezzi degli emulatori e quanto pagherebbe un cliente: nessun listino pubblico dei tre grandi; si sapranno parlando
+    con i clienti (fase 6).
 
 ## 0. Regola di Mirko sulle spese (14/12/2026, sopra a tutto il resto)
 
 Tutto quello che si può fare gratis non si fa su AWS. AWS (o qualsiasi spesa) si usa solo quando un passo è
-dimostrato impossibile gratis, e ogni richiesta di spesa dice perché non si può fare gratis (cosa è stato provato e
-cosa non ha funzionato). Prima di ogni spesa si controllano i crediti gratuiti (per esempio AWS Activate per
-startup) e si chiede il sì di Mirko.
+dimostrato impossibile gratis, e ogni richiesta di spesa dice perché non si può fare gratis. Prima di ogni spesa si
+controllano i crediti gratuiti e si chiede il sì di Mirko. Il tetto di spesa dell'intero piano è nella sezione 6.
 
 ## 1. Cosa vendiamo e a chi
 
@@ -33,216 +35,240 @@ Un servizio a ore che fa girare la simulazione RTL di un chip (Verilog/SystemVer
 dentro la CI di chi progetta chip. Cliente: startup di chip (RISC-V, AI, auto) da 10 a 200 ingegneri che oggi usano
 Verilator e non comprano emulatori. Chi decide: il responsabile della verifica.
 
-## 2. Il criterio di successo (corretto rispetto al memo di verifica)
+## 2. Il criterio di successo
 
-Il memo misurava "costare meno di Verilator su CPU". Il coordinatore propone "il cliente compra velocità". Sono
-d'accordo **a metà**, e il piano usa due misure:
-1. **Test lungo (un test alla volta, per esempio far partire Linux sul chip):** conta il tempo. Verilator qui non si
-   può accelerare all'infinito comprando più CPU: un test usa al massimo i core di una macchina (Parendi lr10: 20,6×
-   con 28 thread sul server migliore). Misura: **velocità contro il miglior Verilator multithread**, sullo stesso SoC.
-2. **Regressione (migliaia di test corti):** qui il cliente può già comprare velocità con più CPU in cloud, quindi il
-   prezzo per test conta. Misura: **costo per test contro Verilator su CPU in cloud**. Obiettivo: non oltre 2 volte la
-   CPU (il cliente paga un po' di più perché i risultati arrivano prima); il pareggio del memo (1 volta) è il caso
-   migliore, non la soglia.
-Il prezzo contro un emulatore commerciale è il tetto di prezzo che il cliente accetta, ma i prezzi degli emulatori
-non sono pubblici (cercati: nessun listino pubblico dei tre grandi), si usa solo come argomento di vendita, non come soglia.
+1. **Test lungo** (un test alla volta, per esempio far partire Linux sul chip): conta il tempo. Misura: **velocità
+   contro il miglior Verilator multithread**, sullo stesso SoC.
+2. **Regressione** (migliaia di test corti): misura **costo per test contro Verilator su CPU in cloud**. Obiettivo:
+   non oltre 2 volte la CPU.
 
-Obiettivo del prodotto da mostrare: sul SoC grande di riferimento, **almeno 3× il miglior Verilator multithread** nel
-test lungo (Parendi su IPU fa 4,13× il miglior multithread su lr10: 38,24 contro 9,27 kHz) e costo per test non oltre
-2× la CPU nella regressione. Su lr10 il 3× vuol dire 27,8 kHz: il tetto stimato su 8 FPGA è 47 kHz con l'efficienza
-media, quindi l'obiettivo regge se la comunicazione tra FPGA e le altre perdite si mangiano meno del 41%.
+Obiettivo del prodotto da mostrare: sul SoC grande di riferimento (lr10 di Parendi), **almeno 3× il miglior
+Verilator multithread** (9,27 kHz, Parendi tab. 3): 27,81 kHz, cioè 35,96 µs per ciclo RTL. Parendi su IPU fa 4,13×.
 [deciso da Claude, da rivedere]
 
-## 3. Cosa costruiamo (architettura)
+## 3. Cosa costruiamo noi e cosa riusiamo
+
+**Regola proposta a Mirko: nessuna modifica dentro librerie o strumenti esterni.** Ogni strumento esterno si usa così
+com'è, e passa al nostro codice solo attraverso un file in un formato scritto da noi o in un formato pubblico
+stabile. Così ogni strumento si può aggiornare o sostituire senza toccare il nostro codice. [deciso da Claude, da
+rivedere: chiede il sì di Mirko]
 
 ```
- progetto del cliente (SystemVerilog)
+ chip del cliente (SystemVerilog, oppure Chisel)
         |
         v
- [1 frontend]  base A: Parendi (Verilator modificato, LGPL-3.0: legge già i SoC Rocket grandi e li divide
-        |                in migliaia di pezzi per i core dell'IPU)
-        |      base B, di riserva: circt-verilog (slang) -> IR di CIRCT (WaferSim usa il suo Arcilator)
-        v
- [2 compilatore nostro]  prende i pezzi, li assegna ai core della FPGA, genera le istruzioni del nostro core,
-        |                 programma gli scambi tra core (stile Manticore: tutto deciso prima, niente attese)
-        v
- [3 motore]  griglia di piccoli processori nostri su FPGA VU47P, 1 o 8 FPGA (f2.6xlarge / f2.48xlarge)
-        |     istruzioni nella memoria interna (BRAM+URAM 42,6 MB per FPGA), resto dalla HBM
-        v
- [4 runtime]  programma sulla CPU dell'istanza: carica, avvia, legge i risultati, gestisce $display e test
+ [esterno, così com'è]  circt-verilog (SystemVerilog) oppure firtool (Chisel)  -->  file di IR di CIRCT (testo MLIR)
         |
         v
- [5 servizio]  riga di comando + azione per GitHub/GitLab CI, conteggio delle ore
+ [NOSTRO]  lettore dell'IR  -->  "netlist Fenvix" (formato nostro, documentato)
+        |
+        v
+ [NOSTRO]  compilatore: divide il chip, assegna i pezzi ai core, genera le istruzioni, programma gli scambi
+        |
+        v
+ [NOSTRO]  motore: griglia di piccoli processori in RTL, su 1 o 8 FPGA VU47P
+        |      sintetizzato con Vivado [esterno, così com'è, obbligatorio su F2] dentro la shell AWS [esterna, così com'è]
+        v
+ [NOSTRO]  runtime sulla CPU della macchina: carica, avvia, fa gli scambi tra FPGA, legge i risultati
+        |
+        v
+ [NOSTRO]  servizio: riga di comando, azione per la CI, conteggio delle ore
 ```
 
-Perché la base A: Parendi ha già risolto la parte che a Manticore mancava (leggere e dividere SoC grandi: lr10 e sr15
-in 5.888 pezzi). La licenza è LGPL-3.0, non AGPL: non ha la clausola sui servizi in rete, quindi un servizio che non
-distribuisce il programma non deve pubblicare il codice (lettura mia della licenza, non di un legale).
-Va sostituita solo la parte che genera codice per l'IPU. Rischio: si compila con l'SDK Graphcore Poplar 3.3; se non è
-più scaricabile o non serve per la sola parte di divisione, si passa alla base B (fase 1 lo verifica).
-[deciso da Claude, da rivedere]
+| Strumento esterno | Come lo usiamo | Dove si collega | Si modifica? | Se va sostituito |
+|---|---|---|---|---|
+| circt-verilog / firtool (CIRCT, Apache-2.0) | binario di una release fissata | scrive un file di IR; lo legge solo il nostro lettore | No | si cambia solo il lettore: altro frontend (Yosys, slang) che scrive la stessa "netlist Fenvix", 1-2 settimane |
+| Verilator | binario fissato, solo per confronto | confronto dei risultati ciclo per ciclo, e numeri di velocità | No | Icarus o Arcilator per il confronto, 1-2 giorni |
+| Vivado (sull'AMI AWS) | come lo dà AWS | sintesi del nostro motore in RTL | No | non sostituibile su F2 (lo impone AWS) |
+| Shell AWS F2 e kit aws-fpga | come li dà AWS, interfacce pubbliche della shell | il nostro motore si attacca alle interfacce della shell | No | si cambia solo il nostro adattatore se si passa ad altra piattaforma (piano B 3a-B3), 3-4 settimane |
+| Parendi | **non più usato come base** (andava modificato dall'interno: è la trappola da evitare) | solo come riferimento di numeri pubblicati | - | - |
+| Chipyard (Rocket, BOOM) | come generatore dei chip di prova | produce i chip su cui proviamo | No | altri chip pubblici (PicoRV32, CVA6) |
 
-Prima del motore vero su FPGA c'è un **modello software del motore** (simulatore ciclo per ciclo della griglia di
-processori, in C++), che dà i primi numeri gratis e controlla che il risultato sia identico a Verilator.
+## 4. Fasi, traguardi e tempi
 
-## 4. Fasi, traguardi e soglie di stop
+Partenza: **lunedì 21 dicembre 2026**. Le durate sono ricavate lavoro per lavoro (sezione 5), non copiate dal piano
+vecchio. Ogni data è un impegno: finire molto prima o molto dopo vuol dire che la stima era sbagliata.
 
-| Fase | Cosa | Traguardo misurabile | Soglia di stop | Durata stimata | Costo |
-|---|---|---|---|---|---|
-| 0 | Piano e passaggio (questo file) | piano approvato | - | 1 giorno | 0 |
-| 1 | Banco di prova **a 0 €, su questa macchina** (4 core, 15 GB): chip RISC-V piccoli e medi (PicoRV32, Rocket piccolo, il SoC Rocket più grande che ci sta), simulati con Verilator; Parendi capace di dividerli (base A; l'SDK Poplar 3.3 vuole Ubuntu 20.04: serve un container, ma Docker qui è installato e spento, e avviarlo chiede il sì di Mirko), altrimenti circt-verilog (base B). Strumenti compilati da sorgente in una cartella del progetto, senza pacchetti di sistema; se serve un pacchetto di sistema, si chiede il sì. Il SoC grande (fino a 55 GiB per Parendi e 1.043 GiB per Verilator, Parendi tab. 2) non è in fase 1 | i design piccoli e medi divisi in pezzi da almeno una base, con lo stesso risultato di Verilator | se nessuna base legge nemmeno i SoC medi: piano B (sezione 4b) | 2 settimane | 0 € |
-| 2 | Compilatore + modello software del motore, **a 0 €** su questa macchina | stesso risultato di Verilator ciclo per ciclo; **primo numero** sui SoC piccoli e medi: cicli-motore per ciclo RTL e velocità stimata a 250-475 MHz; per il SoC grande si usano i numeri di Verilator già pubblicati da Parendi | se la stima su 8 FPGA sta sotto 3× il miglior Verilator multithread: piano B (sezione 4b) | 4-6 settimane | 0 €. Un SoC grande (fino a 1.043 GiB per Verilator) solo se la stima sui medi non basta: allora si chiede, con il motivo |
-| 3a | **Primo passo della fase 3, prima di tutto il resto:** misura dello scambio tra FPGA passando dalla memoria della CPU, su f2.48xlarge, con un esempio del kit AWS (niente nostro core) | latenza di uno scambio tra due FPGA dello stesso socket e di socket diversi, misurata | scambio più lento di 14,68 µs: con l'efficienza media il 3× su lr10 è impossibile su 8 FPGA (`lab/rtl-fpga/script/budget_comunicazione.py`): piano B (sezione 4b) prima di spendere il resto | 1 settimana (dentro la fase 3) | tetto 66,01 $ (4 h di f2.48xlarge = 63,36 $, 2 sintesi di esempi da 1,5 h = 2,42 $, disco 0,23 $), dentro il tetto della fase 3 |
-| 3 | Core del motore in RTL, sintesi per VU47P, prova su 1 FPGA | motore su f2.6xlarge, PicoRV32 e Rocket piccolo con lo stesso risultato di Verilator, frequenza misurata | core × MHz per FPGA sotto il valore che serve per il 3×, ricavato dall'efficienza misurata in fase 2: core × MHz ≥ 3 × (miglior Verilator MT in kHz) × (istruzioni per ciclo RTL in milioni) / 8. Esempio lr10 con l'efficienza media: ≥ 112.000 (per esempio 300 core a 375 MHz). Sotto: piano B (sezione 4b) prima di spendere per la fase 4 | 5-7 settimane | base 303,59 $, **tetto 546,79 $** (3a compreso) |
-| 4 | 8 FPGA e SoC grande | SoC grande su f2.48xlarge, misura della comunicazione tra FPGA, **numero vero** contro Verilator | sotto 3× il miglior Verilator multithread: piano B (sezione 4b) | 4-6 settimane | base 610,47 $, **tetto 982,85 $** |
-| 5 | Test veri: supporto ai testbench (driver in Verilog, $display, $finish, memorie da file, un primo sottoinsieme di DPI) | riscv-tests e un benchmark che girano sul SoC grande da riga di comando | non girano entro il tetto di ore o entro 6 settimane: piano B (sezione 4b) | 3-4 settimane | base 159,88 $, **tetto 247,76 $** |
-| 6 | Prodotto da mostrare: servizio con riga di comando, azione CI, pagina con i numeri | un estraneo carica un design pubblico e ottiene il risultato e il tempo | non ci riesce entro il tetto o entro 5 settimane: piano B (sezione 4b) | 3 settimane | base 178,73 $, **tetto 258,09 $** (dominio compreso) |
+| Fase | Cosa | Traguardo misurabile | Se non passa | Durata | Date | Tetto di spesa |
+|---|---|---|---|---|---|---|
+| 1 | Banco di prova a 0 € su questa macchina: PicoRV32, Rocket piccolo, il Rocket più grande che ci sta in 15 GB; frontend esterno + nostro lettore + nostro divisore | i chip divisi in pezzi danno lo stesso risultato di Verilator ciclo per ciclo | piano B (4b) | 10 giorni | 21/12 - 30/12 | 0 € |
+| 2 | Compilatore + modello software del motore, a 0 € | stesso risultato di Verilator; **primo numero**: velocità stimata su 1 e 8 FPGA, con scambio di 0-15 µs e clock di 250 MHz | piano B (4b) | 4 settimane | 31/12 - 27/1 | 0 € |
+| 3a | Misura dello scambio tra le 8 FPGA via memoria della CPU, con un piccolo circuito di misura nostro | tempo di uno scambio fra tutte e 8 (anche tra socket diversi), misurato | piano B (4b) | 1 settimana | 28/1 - 3/2 | dentro la fase 3 |
+| 3 | Core del motore in RTL, sintesi per VU47P, prova su 1 FPGA | PicoRV32 e Rocket piccolo sulla FPGA con lo stesso risultato di Verilator; core × MHz misurati sopra la **soglia unica** (sotto) | piano B (4b) | 5 settimane | 4/2 - 10/3 | 3a + 3: vedi sezione 6 |
+| 4 | 8 FPGA e SoC grande | **numero vero** su lr10 contro il miglior Verilator multithread | piano B (4b) | 4 settimane | 11/3 - 7/4 | sezione 6 |
+| 5 | Testbench veri ($display, $finish, memorie da file, sottoinsieme di DPI) | riscv-tests e un benchmark sul SoC grande da riga di comando | piano B (4b) | 3 settimane | 8/4 - 28/4 | sezione 6 |
+| 6 | Prodotto da mostrare: riga di comando, azione CI, pagina con i numeri | un estraneo carica un design pubblico e ottiene risultato e tempo | piano B (4b) | 2 settimane | 29/4 - 12/5 | sezione 6 |
 
-**Totale: circa 5-6 mesi** dal sì sul piano al prodotto da mostrare ai clienti (fasi 1-6: 21-28 settimane).
-**Primo numero (fase 2): circa 6-8 settimane, a 0 €.**
-**Spesa AWS: base 1.260,72 $, TETTO 2.043,54 $** (fasi 3-6, disco e S3 compresi). Il tetto è il massimo: ogni fase si
-ferma quando arriva al suo tetto (sezione 6). Prima si cercano i crediti gratuiti (sezione 0).
+**Totale: dal 21/12/2026 al 12/5/2027, circa 4,7 mesi** (20 settimane e 3 giorni). Con tutti i piani B più lunghi
+scritti nella sezione 4b: fino a 14 settimane in più (agosto 2027).
+
+**Soglia unica per 3a e fase 3** (rilievo della revisione eng v2: le due soglie vecchie non stavano insieme). Per il
+3× su lr10: tempo di calcolo + tempo di scambio ≤ 35,96 µs per ciclo RTL. Quindi
+core × MHz per FPGA ≥ 4.025.000 / (35,96 − scambio misurato in µs) con l'efficienza media del compilatore
+(`lab/rtl-fpga/script/soglia_unica.py`, rifatto in awk):
+
+| Scambio misurato | core × MHz | core per FPGA a 250 MHz (clock della shell AWS) |
+|---|---|---|
+| 0 µs | 111.935 | 448 |
+| 2 µs | 118.528 | 474 |
+| 5 µs | 130.014 | 520 |
+| 10 µs | 155.056 | 620 |
+| 14,68 µs | 189.160 | 757 |
+
+Con l'efficienza migliore del compilatore bastano 121-204 core. A 250 MHz servono quindi più core di Manticore com'è
+(398 per FPGA, limite di 1 URAM per core): il nostro motore tiene le istruzioni in tutta la memoria interna (42,6 MB
+per FPGA = 5,3 M istruzioni; lr10 ne chiede 4,0 M per FPGA con l'efficienza media). 474 core × 545 LUT (Manticore,
+app. A.7) = 258.330 LUT. La fase 2 dice quale riga vale; la fase 3 misura.
 
 ## 4b. Se una fase non passa: il piano B
 
-Un test che non passa non ferma il prodotto: si passa al piano B della fase, che aggira il problema. Ogni piano B ha
-una fonte, un costo in tempo e in soldi, e chiede il sì di Mirko se spende. "Fermarsi" è solo l'ultima voce, dopo i
-piani B. Spesa massima fino a quel punto = tetti cumulati (sezione 6).
+Un test che non passa non ferma il prodotto: si passa al piano B, che aggira il problema. Ogni piano B ha una fonte e
+un costo in tempo e soldi; i soldi dei piani B sono già dentro il tetto unico (sezione 6, riserva). "Fermarsi" è solo
+l'ultima voce.
 
-**Fase 1, nessuna base legge i chip** (spesa fino a lì: 0 $)
-- B1: prendere il chip da Chisel direttamente come IR di CIRCT con `firtool`, senza passare dal Verilog. Rocket e BOOM
-  sono scritti in Chisel; Arcilator (CIRCT) li simula già così, almeno 2× più veloce di Verilator (DICHIARATO, talk
-  Arcilator, LLVM Dev Meeting 2023, Rocket 1-2 core e BOOM). Costo: +1-2 settimane, 0 $.
-- B2: dividere la netlist che produce Yosys (aperto, gratis). Costo: +2 settimane, 0 $.
-- Ultima voce: decisione di Mirko.
+**Fase 1, il frontend non legge un chip**
+- B1: per i chip in Chisel (Rocket, BOOM) si usa firtool invece di circt-verilog: stessa IR, nessun parser di
+  SystemVerilog. Arcilator (CIRCT) simula già Rocket e BOOM per questa strada (talk Arcilator, LLVM Dev Meeting 2023).
+  +2 giorni, 0 €.
+- B2: Yosys (aperto) legge il Verilog e scrive una netlist; un secondo lettore nostro la porta nella "netlist Fenvix".
+  +1-2 settimane, 0 €.
 
-**Fase 2, il modello dice meno di 3× su 8 FPGA** (spesa: 0 $)
-- B1: dividere il chip in modo che ci sia **un solo scambio per ciclo**, copiando un po' di logica nei pezzi che ne
-  hanno bisogno (metodo RepCut, Wang e Beamer, ASPLOS 2023: copia solo il 3,81% della logica su un SoC grande a 24
-  pezzi, meno del 25% su tutti i design provati, DICHIARATO). Costo: +2-3 settimane nel compilatore, 0 $.
-- B2: obiettivo sui SoC medi su 1 FPGA e sul costo per test nella regressione (il caso che il modello già regge).
-  Costo: 0 settimane in più, si cambia l'obiettivo di vendita (decisione di Mirko).
-- B3: motore su GPU partendo da GEM (NVIDIA, codice pubblico): fino a 64× sul miglior simulatore CPU (DICHIARATO,
-  pagina NVIDIA Research). Una prova costa una macchina g6.xlarge a 0,8048 $/h (listino ufficiale AWS): circa
-  20 h = 16,10 $, con il sì di Mirko.
-- Ultima voce: decisione di Mirko.
+**Fase 2, il modello dice meno di 3× su 8 FPGA**
+- B1: dividere il chip copiando un po' di logica nei pezzi che ne hanno bisogno, così ogni pezzo lavora da solo e c'è
+  un solo scambio per ciclo con meno dati (RepCut, Wang e Beamer, ASPLOS 2023: copia il 3,81% della logica su un SoC
+  grande a 24 pezzi, meno del 25% su tutti i design provati). Il modello rifà il conto con la logica copiata.
+  +2-3 settimane, 0 €.
+- B2: obiettivo sui SoC medi su 1 FPGA e sulla regressione (costo per test). 0 settimane, cambia l'obiettivo di
+  vendita: decisione di Mirko.
+- B3: motore su GPU partendo da GEM (NVIDIA, codice pubblico; dichiara fino a 64× sul miglior simulatore CPU).
+  Prova: 20 h di g6.xlarge a 0,8048 $/h, dentro la riserva. +3-4 settimane.
 
-**Passo 3a, lo scambio tra FPGA via memoria della CPU è più lento di 14,68 µs** (spesa: al massimo 66,01 $)
-- B1: meno scambi per ciclo con il metodo RepCut (sopra), e scambi raggruppati in un solo trasferimento DMA per
-  ciclo. Costo: +2 settimane nel compilatore, 0 $.
-- B2: meno FPGA. f2.12xlarge ha 2 FPGA a 3,96 $/h (listino ufficiale): meno scambi tra socket, ma tetto di calcolo
-  più basso; vale per i SoC che stanno in 2 FPGA. Costo: si rifà la stima della fase 2 a 0 $.
-- B3: un'altra piattaforma con FPGA collegate in rete. L'Open Cloud Testbed (NSF) ha FPGA collegate direttamente a uno
-  switch con due link da 100 Gbit/s, aperte ai ricercatori (pagina NSF PAR); per un uso commerciale va chiesto.
-  Costo: il porting del core, 3-4 settimane.
-- Ultima voce: motore su 1 FPGA per SoC medi (fase 2 B2) o decisione di Mirko.
+**Passo 3a, lo scambio fra le 8 FPGA è troppo lento per la soglia unica**
+- B1: meno dati per scambio (solo i segnali che cambiano, compressi) e un solo trasferimento DMA per FPGA per ciclo.
+  +2 settimane nel compilatore e nel runtime, 0 €.
+- B2: meno FPGA per test: f2.12xlarge (2 FPGA, 3,96 $/h): niente scambi tra socket; vale per i SoC che stanno in 2
+  FPGA. Il modello della fase 2 rifà il conto a 0 €; una misura di 4 h costa 15,84 $ + disco, dentro la riserva.
+- B3: un'altra piattaforma con FPGA collegate in rete: l'Open Cloud Testbed (NSF) ha FPGA collegate a uno switch con
+  due link da 100 Gbit/s, aperte alla ricerca; per un uso commerciale va chiesto. +3-4 settimane per l'adattatore.
 
-**Fase 3, il core è troppo lento o troppo grande** (spesa fino a lì al massimo: 546,79 $)
-- B1: frequenza più bassa e più core. La shell AWS dà 250 MHz; il core Manticore usa 545 LUT (DICHIARATO, app. A.7):
-  la soglia core × MHz ≥ 112.000 si raggiunge con 448 core a 250 MHz. Costo: +1-2 settimane, dentro il tetto.
-- B2: tenere una parte delle istruzioni nella HBM (460 GB/s per FPGA, AMD) invece che nella memoria interna.
-  Costo: +2 settimane, dentro il tetto.
-- Ultima voce: decisione di Mirko prima di spendere per la fase 4.
+**Fase 3, il core non arriva alla soglia unica**
+- B1: core più piccolo e più core: la riga "2 µs" chiede 474 core a 250 MHz, 258.330 LUT. +1-2 settimane, dentro la
+  riserva (10 sintesi in più).
+- B2: clock nostro sopra i 250 MHz della shell (la shell lo permette con un clock generato da noi). +1 settimana.
+- B3: parte delle istruzioni nella HBM (460 GB/s per FPGA, AMD). +2 settimane.
 
-**Fase 4, il numero vero sta sotto 3×** (spesa al massimo: 1.529,64 $)
-- B1: se il numero è vicino (per esempio 2-3×), è già un risultato buono: si vende come 2× nel test lungo, e si
-  lavora sul compilatore (RepCut, raggruppare gli scambi) per arrivare a 3×, senza nuove spese di hardware.
-- B2: vendere per SoC medi su 1 FPGA e regressione (costo per test).
+**Fase 4, il numero vero sta sotto 3×**
+- B1: se è vicino (per esempio 2-3×) è già un buon risultato: si mostra così e si lavora sul compilatore (RepCut,
+  scambi più piccoli) per arrivare a 3×. +2-3 settimane, 15 h di f2.48xlarge per rimisurare, dentro la riserva.
+- B2: SoC medi su 1 FPGA e regressione (costo per test). 0 settimane.
 - B3: GPU (fase 2 B3).
-- Ultima voce: decisione di Mirko.
 
-**Fase 5, i testbench usano DPI o C++ che il motore non esegue** (spesa al massimo: 1.777,39 $)
-- B1: far girare la parte C++/DPI sulla CPU della macchina e il chip sulle FPGA, scambiando dati a ogni ciclo con
-  DMA, come i "bridge" di FireSim (documentazione FireSim: modello sulla CPU collegato alla FPGA con MMIO e DMA).
-  Costo: +2-3 settimane, dentro il tetto della fase.
-- B2: prima versione del prodotto solo per test sintetizzabili, come Parendi.
+**Fase 5, i testbench usano DPI o C++ che il motore non esegue**
+- B1: la parte C++/DPI gira sulla CPU della macchina e scambia dati con il chip sulle FPGA, come i "bridge" di FireSim
+  (modello sulla CPU collegato alla FPGA con MMIO e DMA, documentazione FireSim). Attenzione: questo scambio usa lo
+  stesso tempo dello scambio fra FPGA; con testbench DPI a ogni ciclo il 3× nel test lungo va rifatto con il modello.
+  +3 settimane, 45 h di f2.6xlarge dentro la riserva.
+- B2: prima versione solo per test sintetizzabili, come Parendi. 0 settimane.
 
-**Fase 6, il servizio non regge un design sconosciuto** (spesa al massimo: 2.043,54 $)
+**Fase 6, il servizio non regge un design sconosciuto o nessuno lo prova**
 - B1: demo con design pubblici preparati prima (PicoRV32, Rocket, BOOM), presentata da Mirko.
-- B2: 1-2 settimane in più per i casi che falliscono, con il sì di Mirko.
+- B2: +2 settimane per i casi che falliscono, 10 h di f2.48xlarge dentro la riserva.
 
-## 5. Perché queste durate (responsabilità della stima)
+## 5. Tempi ricavati lavoro per lavoro
 
-- Il pezzo più lungo è il compilatore (fase 2): Manticore ha impiegato un dottorato, ma il frontend (CIRCT) e il
-  partizionamento (algoritmi pubblici, KaHyPar in Parendi) esistono già. Stima 4-6 settimane per un compilatore che
-  funziona sui 3 design, non per uno completo.
-- Il core in RTL (fase 3) è piccolo (Manticore: 545 LUT per core, app. A.7), ma la chiusura dei tempi su una FPGA
-  grande è lenta: ogni sintesi dura ore. Le 5-7 settimane sono soprattutto attese di sintesi e prove.
-- Le stime valgono per un lavoro fatto da Claude con Mirko che approva i passi; se i giri di revisione sono 3-5 per
-  passo (come nella verifica), le durate vanno verso il valore alto.
-- Rischio di sottostima più grande: il supporto ai testbench reali (fase 5) e il DPI. Lì le aziende grandi hanno
-  messo anni; noi ne facciamo un sottoinsieme.
+**Base dei tempi.**
+- Ritmo misurato di Claude in questo repo (git log del ramo `claude/agenti`): un esperimento completo con codice,
+  misura e revisione ha richiesto da 1 a 13 ore (per esempio `exp9-densita-vera` 13 ore e 15 commit,
+  `exp19-teraheap` 2 ore). I giri di revisione esterna del piano vecchio: 3 giri in un giorno.
+- Sintesi: AWS dichiara 30-90 minuti per gli esempi; per il nostro motore, che riempie la FPGA, il piano usa 6-12 ore
+  (fase 3) e 8-16 ore (fase 4) per sintesi. Le sintesi girano in parallelo su più macchine: stesso costo, meno giorni.
+- Creazione dell'AFI: "can take hours" (guida AFI AWS): mezza giornata per ogni immagine nuova.
+- Il tempo di attesa della quota F2 non entra nelle date: la richiesta parte nella fase 1, 5 settimane prima del
+  passo 3a.
 
-## 6. Costi: base e tetto (ogni spesa con il sì di Mirko)
+**Fase 1, giorno per giorno (0 €, questa macchina, 4 core, 15 GB)**
 
-**Prezzi** (MISURATI, listino ufficiale AWS, Price List Bulk API, US East, versione dell'11/12/2026, letto il
-14/12/2026, `lab/rtl-fpga/dati/prezzi_aws_ufficiali_14-12.txt` e `prezzi_aws_storage_14-12.txt`): m7i.4xlarge (sintesi
-Vivado, 16 vCPU, 64 GiB) 0,8064 $/h; f2.6xlarge (1 FPGA) 1,98 $/h; f2.48xlarge (8 FPGA) 15,84 $/h; disco EBS gp3
-0,08 $/GB-mese; S3 Standard 0,023 $/GB-mese.
+| Giorno | Lavoro | Perché questa durata |
+|---|---|---|
+| lun 21/12 | Strumenti in una cartella del progetto: Verilator da sorgente (versione fissata), release fissata di CIRCT (circt-verilog e firtool), sorgenti PicoRV32, compilatore RISC-V già pronto; script che rifà tutto da zero | download e compilazione di Verilator su 4 core; ogni versione fissata e scritta |
+| mar 22/12 | PicoRV32 con Verilator (riferimento) e con il firmware di prova; hash dello stato a ogni ciclo | primo confronto, il più piccolo |
+| mer 23/12 | Nostro lettore: IR di CIRCT -> "netlist Fenvix" (formato scritto e documentato), provato su PicoRV32 | il formato è il pezzo che ci rende indipendenti dagli strumenti: va fatto bene |
+| gio 24/12 | Nostro divisore v0: divide la netlist in N pezzi e la riscrive; PicoRV32 diviso = Verilator ciclo per ciclo | primo traguardo della fase su un chip piccolo |
+| ven 25/12 - sab 26/12 | Chipyard (solo la parte che genera i chip): Rocket piccolo in FIRRTL e Verilog, firtool -> IR, Verilator di riferimento con riscv-tests | Chipyard richiede Java, sbt e la generazione Scala: è la parte più lenta da preparare |
+| dom 27/12 | Rocket piccolo nel nostro lettore e divisore; confronto ciclo per ciclo | stesso lavoro del 24 su un chip 10-100 volte più grande |
+| lun 28/12 | Il Rocket più grande che sta in 15 GB (si misura la memoria usata); numeri: pezzi, segnali scambiati per ciclo; **richiesta quota F2 ad AWS, solo con il sì di Mirko** | dà ai modelli della fase 2 i dati veri |
+| mar 29/12 | Rapporto della fase 1 nel repo; gstack `review` completa | regola: ogni passo con skill gstack completa |
+| mer 30/12 | Revisore esterno, correzioni, nuovo giro fino a "pulito" | dato misurato: 3 giri in un giorno nel piano vecchio |
 
-**Ore** (STIMATE, nessuna misura): base = ore del piano; **tetto = caso peggiore**: ogni sintesi dura il doppio (12 h
-in fase 3, 16 h in fase 4), ore sulle FPGA × 1,5. Disco: 300 GB per ogni macchina accesa, cancellato allo spegnimento.
-S3: 50 GB per 7 mesi. Dominio: 20 $ (stima). Conti in `lab/rtl-fpga/script/tetto_spesa.py`, rifatti in
-`tetto_spesa_awk.sh`: stesso risultato.
+**Fasi 2-6, per lavori**
 
-| Fase | Ore base | Ore tetto | Base | Tetto | Tetto cumulato |
-|---|---|---|---|---|---|
-| 1-2 | nessuna, questa macchina | - | 0 $ | 0 $ | 0 $ |
-| 3 (con 3a) | 30 sintesi × 6 h, 60 h f2.6xlarge, 2 h f2.48xlarge | 30 × 12 h, 90 h, 4 h | 303,59 $ | 546,79 $ | 546,79 $ |
-| 4 | 20 sintesi × 8 h, 30 h f2.48xlarge | 20 × 16 h, 45 h | 610,47 $ | 982,85 $ | 1.529,64 $ |
-| 5 | 40 h f2.6xlarge, 5 h f2.48xlarge | 60 h, 8 h | 159,88 $ | 247,76 $ | 1.777,39 $ |
-| 6 | 10 h f2.48xlarge, dominio | 15 h, dominio | 178,73 $ | 258,09 $ | 2.035,49 $ |
-| S3 | 50 GB × 7 mesi | uguale | 8,05 $ | 8,05 $ | |
-| **Totale** | | | **1.260,72 $** | **2.043,54 $** | |
+| Fase | Lavori e durata | Totale |
+|---|---|---|
+| 2 | insieme di istruzioni del nostro core (2 giorni); generatore di istruzioni dalla netlist (1 settimana); programma degli scambi tra core e tra FPGA (1 settimana); modello ciclo per ciclo in C++ (3 giorni); confronto con Verilator sui 3 chip (3 giorni); numeri con scambio 0-15 µs e 250 MHz, rapporto, revisione (3 giorni) | 4 settimane |
+| 3a | account, protezioni di spesa (sezione 6) e circuito di misura (2 giorni); 2 sintesi brevi e AFI (1 giorno); misura su 8 FPGA e rapporto (2 giorni); revisione (2 giorni) | 1 settimana |
+| 3 | core in RTL e prove con Verilator a 0 € (1,5 settimane); 30 sintesi da 6-12 h, 3 macchine in parallelo = 10 turni (2 settimane, AFI comprese); prove su 1 FPGA e confronto (1 settimana); revisione (2-3 giorni) | 5 settimane |
+| 4 | runtime per 8 FPGA (1,5 settimane); SoC grande compilato su r7i.8xlarge (2 giorni); 20 sintesi da 8-16 h, 4 in parallelo = 5 turni (1 settimana); misura del numero vero e confronto con GEM (1 settimana) | 4 settimane |
+| 5 | $display, $finish, memorie da file (1 settimana); riscv-tests e benchmark sul SoC grande (1 settimana); primo sottoinsieme di DPI, revisione (1 settimana) | 3 settimane |
+| 6 | riga di comando e azione CI (1 settimana); pagina con i numeri, prova con design pubblico, revisione (1 settimana) | 2 settimane |
 
-Fuori dal totale, solo con un sì a parte e il motivo: r7i.8xlarge (256 GiB, 2,1168 $/h) per un SoC grande in fase
-1-2, 60 h = 127,01 $.
+**Quanto pesano i rischi sulle date.** La parte più incerta è il compilatore (fase 2): Manticore ha richiesto un
+dottorato, ma con frontend e divisione già pronti la fase 2 fa un compilatore per 3 chip, non completo. Se una fase
+supera la sua data di più del 20%, lo dico a Mirko subito, con il motivo.
 
-**Come il tetto diventa sicuro** (tre protezioni, perché AWS Budgets vede la spesa solo una volta al giorno e da solo
-non basta: in un giorno una f2.48xlarge dimenticata costa 380,16 $):
-1. ogni macchina parte con lo spegnimento automatico dal suo interno dopo le ore previste per quella sessione, con
-   "InstanceInitiatedShutdownBehavior = terminate" (guida EC2): la macchina e il suo disco spariscono da soli;
-2. un registro delle ore nel repo, aggiornato a ogni accensione: prima di accendere si controlla che la fase non
-   superi il suo tetto; al tetto, stop e decisione di Mirko;
-3. un budget AWS con allarme al 50% e 80% e un'azione automatica (policy che vieta di accendere nuove macchine) al
-   100% del tetto della fase (guida AWS Budgets).
-Creare il budget e le chiavi sull'account AWS chiede il sì di Mirko.
+## 6. Costi: tetto unico in euro, IVA compresa
 
-Perché le fasi 3-6 non si possono fare gratis: servono una FPGA VU47P vera (solo su F2, nessuna offerta gratuita
-trovata finora) e la sintesi Vivado per quella FPGA. Prima di spendere, in fase 3: (1) il core si prova gratis in
-simulazione con Verilator su questa macchina; (2) si controlla se la sintesi gira su una macchina gratuita; (3) si
-chiedono i crediti gratuiti. AWS solo per quello che resta.
+**Tetto proposto: 3.500 € IVA compresa per tutto il piano** (fasi 1-6 e tutti i piani B). [deciso da Claude, da
+rivedere: chiede il sì di Mirko]
 
-Lo storage del progetto Claude è pieno: immagini FPGA e risultati grossi vanno su S3 (costo a parte, piccolo) o
-fuori dal repo; nel repo solo file piccoli.
+Conto (`lab/rtl-fpga/script/tetto_euro.py`, rifatto in `tetto_euro_awk.sh`, stesso risultato):
+
+| Voce | Ore (caso peggiore) | $ senza IVA |
+|---|---|---|
+| Fase 3 (3a compreso): 2 sintesi brevi + 4 h di f2.48xlarge; 30 sintesi × 12 h; 90 h di f2.6xlarge | 457 h | 551,59 |
+| Fase 4: 20 sintesi × 16 h; 60 h di r7i.8xlarge per il SoC grande; 45 h di f2.48xlarge | 425 h | 1.113,95 |
+| Fase 5: 60 h di f2.6xlarge, 8 h di f2.48xlarge | 68 h | 248,10 |
+| Fase 6: 15 h di f2.48xlarge, dominio 16 $ | 15 h | 254,17 |
+| Riserva per i piani B: prova GPU 20 h; 10 sintesi × 12 h; 30 h + 45 h di f2.6xlarge; 15 h + 10 h di f2.48xlarge | 240 h | 666,45 |
+| S3: 50 GB per 12 mesi | - | 13,80 |
+| **Totale** | | **2.848,06 $** |
+| Con IVA 22% | | 3.474,64 $ |
+| **In euro (1,0820 $/€)** | | **3.211,31 €** |
+
+Ogni ora di macchina comprende 300 GB di disco gp3 e un IPv4 pubblico. Le fasi 1 e 2 costano 0 €. Il tetto di
+3.500 € regge finché il cambio non scende sotto 0,993 $/€. I crediti AWS (100-200 $ per un account nuovo; 1.000-5.000
+$ con Activate) abbassano la spesa ma non l'IVA. Uno Spot di f2.48xlarge a Francoforte costa molto meno (1,98-2,72
+$/h secondo un sito di terzi): il prezzo si legge sul listino ufficiale con `describe-spot-price-history` quando c'è
+l'account, ed è un modo per spendere meno, non per superare il tetto.
+
+**Tetto per fase** (si ferma la fase quando ci arriva; la riserva si usa solo per i piani B, con il sì di Mirko):
+fase 3: 551,59 $; fase 4: 1.113,95 $; fase 5: 248,10 $; fase 6: 254,17 $; riserva: 666,45 $.
+
+**Come il tetto diventa sicuro** (quattro protezioni):
+1. ogni macchina parte con lo spegnimento automatico dall'interno dopo le ore della sessione,
+   "InstanceInitiatedShutdownBehavior = terminate" e "DeleteOnTermination = true" su ogni disco (guida EC2);
+2. un allarme CloudWatch sulla macchina che la termina dopo le ore della sessione, anche se il sistema dentro è
+   bloccato;
+3. prima di ogni accensione: speso finora + ore della sessione × prezzo ≤ tetto della fase, controllato da uno script
+   nel repo con il registro delle ore; se no, niente accensione e decisione di Mirko;
+4. un budget AWS con allarmi al 50% e 80% e un'azione automatica al 100% che vieta di accendere nuove macchine (AWS
+   Budgets aggiorna la spesa almeno una volta al giorno: è l'ultima rete, non la prima).
+Creare account, chiavi, budget e chiedere la quota F2 chiede il sì di Mirko.
 
 ## 7. Rischi principali
 
-1. **Comunicazione tra le 8 FPGA** (fase 4): **verificato che passa solo dalla memoria della CPU** (AWS non supporta
-   collegamenti diretti, `VERIFICHE-PIANO.md`). Per il 3× su lr10 ogni ciclo RTL ha 35,96 µs; il calcolo ne usa 21,28
-   con l'efficienza media (5,78 con la migliore), quindi per lo scambio restano 14,68 µs (30,18 µs)
-   (`budget_comunicazione.py`, rifatto in awk). Una lettura DMA piccola dalla memoria della CPU dura circa 0,5-1,2 µs
-   su server Xeon (DICHIARATO, Neugebauer et al., SIGCOMM 2018, non su F2): sulla carta ci sta, ma va misurato su F2
-   (passo 3a) prima di spendere per il core e la fase 4. Ripiego: SoC che stanno in 1 FPGA (memoria interna 42,6 MB = circa
-   5,3 M istruzioni da 8 byte) e più FPGA usate per test diversi in parallelo. Il ripiego **non raggiunge l'obiettivo
-   su lr10**: su 1 FPGA il tetto è 16,84 kHz (1,82× il miglior multithread) con l'efficienza migliore e 2,14 kHz con
-   quella media; vale solo per SoC medi.
-2. **Efficienza del compilatore:** da 1,71 a 6,29 cicli per istruzione x86 nei benchmark di Manticore; decide se un
-   SoC grande sta o no. Si misura in fase 2, prima di spendere.
-3. **Testbench dei clienti** in C++/DPI (il flusso normale di Chipyard usa molto il DPI): senza, il prodotto vale solo
-   per test sintetizzabili. Fase 5 ne copre un sottoinsieme.
-4. **Concorrenza:** VeriFire (FPGA su AWS, chip messo direttamente sulla FPGA), FireSim gratuito, GEM/Jacquard su
-   GPU (5-40× dichiarati, Apache-2.0, nessuna sintesi FPGA). GEM è l'alternativa più pericolosa: stesso cliente,
-   hardware più comune. Il nostro vantaggio da dimostrare: compilazione in minuti invece di ore e chip più grandi di
-   una FPGA. In fase 4 il nostro numero va messo accanto a quello pubblicato da GEM sugli stessi tipi di design.
-5. **Nessun cliente sentito prima di 5-6 mesi di lavoro:** è la scelta di Mirko (parla con i clienti con il prodotto in
-   mano). Il rischio è costruire per un bisogno sbagliato; lo riducono le soglie di stop sui numeri, non sulla domanda.
-6. **Clock della shell AWS:** la shell dà al nostro circuito un clock di 250 MHz [fonte: specifica della shell AWS,
-   letta dal revisore, non da me]; frequenze più alte richiedono un clock generato da noi. I tetti usano 475 MHz e
-   tutta la VU47P: sono ottimisti.
-7. **Licenza Vivado:** AWS dice che l'AMI per sviluppatori FPGA ha una licenza gratuita per lo sviluppo F1/F2 su EC2
-   (re:Post). La VU47P non è nominata: si conferma con la prima sintesi del passo 3a.
-8. **Durata:** stima mia; se una fase supera la durata alta del 50%, lo dico a Mirko con il motivo.
+1. **Scambio tra le 8 FPGA**: verificato che passa dalla memoria della CPU. Per il 3× su lr10, con l'efficienza media
+   e 475 MHz restano 14,68 µs per lo scambio; a 250 MHz servono più core (soglia unica, sezione 4). Si misura nel
+   passo 3a, prima di spendere per il core e la fase 4. Piani B in 4b.
+2. **Efficienza del compilatore**: da 1,71 a 6,29 cicli per istruzione x86 nei benchmark di Manticore; si misura in
+   fase 2, a 0 €.
+3. **Quota F2**: un account nuovo può avere 0 o pochi vCPU per le F2 (f2.48xlarge ne chiede 192). Si chiede nella
+   fase 1; piani B: un'altra regione, f2.12xlarge (48 vCPU), il supporto AWS.
+4. **Testbench dei clienti** in C++/DPI: fase 5, piano B con lo scambio verso la CPU.
+5. **Concorrenza**: VeriFire (FPGA su AWS), FireSim gratuito, GEM su GPU (fino a 64× dichiarato da NVIDIA). Il nostro
+   vantaggio da dimostrare: compilazione in minuti invece di ore e chip più grandi di una FPGA. In fase 4 il nostro
+   numero va messo accanto a quello pubblicato da GEM.
+6. **Nessun cliente sentito prima di 4,7 mesi di lavoro**: scelta di Mirko; lo riducono le soglie sui numeri.
+7. **Durata**: se una fase supera la sua data del 20%, lo dico subito con il motivo.
 
 ## 8. Cosa NON fa questo piano
 
@@ -252,4 +278,5 @@ fuori dal repo; nel repo solo file piccoli.
 
 ## 9. Revisione
 
-Vedi `docs/rtl-fpga/PIANO-revisione.md`.
+Versione 1: `docs/rtl-fpga/PIANO-revisione.md`. Versione 2: `PIANO-revisione-eng-v2.md` e
+`PIANO-revisione-ceo-v2.md` (gstack), più i giri del revisore esterno in fondo a `VERIFICHE-PIANO.md`.

@@ -68,3 +68,20 @@ lettura DMA da 64 byte dalla memoria della CPU, mediana 547 ns (Xeon E5) e 1.213
 - Disco e S3 (listino ufficiale): EBS gp3 0,08 $/GB-mese; S3 Standard 0,023 $/GB-mese
   (`lab/rtl-fpga/dati/prezzi_aws_storage_14-12.txt`).
 - GPU per il piano B (listino ufficiale, us-east-1): g6.xlarge 0,8048 $/h, g5.xlarge 1,006 $/h, g6e.xlarge 1,861 $/h.
+
+## 6. Verifiche aggiunte dopo la revisione gstack v2 (14/12/2026 sera)
+
+- Licenza Vivado per la VU47P: ingegnere AWS F2 su re:Post: l'AMI per sviluppatori FPGA include "fully-featured
+  XCVU47P AMD Vivado licenses"; consiglia di sintetizzare su macchine normali e usare f2.6xlarge solo per provare l'AFI
+  (https://www.repost.aws/questions/QU8gFl099BSQ65D1_eUlj1qQ/). Stessa pagina: quota F2 concessa a 8 vCPU in us-east-1,
+  altra regione in attesa da 2 giorni.
+- IVA: tabella AWS EMEA, riga "ITALY | 22% | 22%" (https://aws.amazon.com/tax-help/emea-vat-tables/).
+- Cambio: 1,0820 dollari per euro, Banca d'Italia, cambi di riferimento dell'11/12/2026
+  (https://www.bancaditalia.it/compiti/operazioni-cambi/cambio/cambi_rif_20261211).
+- IPv4 pubblico: 0,005 $ per indirizzo per ora dal 1/2/2024
+  (https://aws.amazon.com/blogs/aws/new-aws-public-ipv4-address-charge-public-ip-insights).
+- Dominio .com su Route 53: 16 $ l'anno (listino Route 53 in PDF di AWS).
+- cl_mem_perf (esempio AWS): misura la latenza solo verso la HBM; verso la CPU (PCIM) misura la banda. AFI pubblica
+  agfi-064211c86af3e2d62, solo us-east-1. Per il passo 3a serve quindi un piccolo circuito di misura nostro.
+- XCVU47P: 2.852 K celle logiche, 16 GB di HBM (pagina prodotto AMD Virtex UltraScale+ HBM).
+- GPU per il piano B: g6.xlarge 0,8048 $/h (listino ufficiale, `prezzi_aws_ufficiali_14-12_us.txt`).
