@@ -1,0 +1,475 @@
+URL: https://bitrise.io/blog/post/cirrus-ci-shutting-down-move-to-build-hub
+Scaricata: 2026-12-14 15:29 UTC
+HTTP: 200 text/html 
+---
+Cirrus is shutting down: moving to Bitrise Build Hub is your best option - Bitrise Blog
+Platform
+Products
+CI
+Automate builds, tests, and deployment
+Build Cache
+Speed up your builds on any platform with remote caching
+Release Management
+Distribute your builds internally and externally
+CodePush
+Ship React Native updates in minutes
+Build Hub
+Build infrastructure for GitHub Actions
+Insights
+Identify exactly what's slowing your team down
+Bitrise AI
+Get intelligent fixes from context-aware tools
+Remote Dev Environments
+Code, build, and run AI agents in the cloud
+Bitrise Mobile DevOps Platform
+→
+Fully managed hosting
+Bitrise Public Cloud
+Bitrise Dedicated Cloud
+Bitrise Private Cloud
+Bitrise from GCP
+Self-hosted solutions
+Bitrise on AWS
+Bitrise Runners
+View all solutions
+→
+Documentation
+Support
+Learn how to speed up your builds in ten minutes
+Watch demo
+Solutions
+Company stage
+Enterprise
+Mobile DevOps for industry leaders
+Scaling
+Flexible automation to fuel growth
+Startup
+Fast mobile CI/CD for lean teams
+Industry
+Finance and Banking
+Secure, compliant DevOps solutions
+Ecommerce and retail
+Fast, reliable mobile experiences
+Nonprofits and charities
+Get your first year free
+Compare
+Bitrise vs Jenkins
+Bitrise vs App Center
+Bitrise vs GitHub Actions
+Bitrise vs CircleCI
+Build Hub vs GitHub-Hosted Runners
+CodePush vs Expo EAS Update
+Documentation
+Support
+Learn how to speed up your builds in ten minutes
+Watch demo
+Developers
+Learn & connect
+Documentation
+Community Forum
+Changelog
+Roadmap
+Stack updates
+Slack Community
+Support
+Technologies
+iOS
+Android
+Flutter
+React Native
+Ionic
+Cordova
+Unity
+Quickstart
+Getting started
+Add your project
+YAML configuration
+Migrate from Jenkins
+Migrate from App Center
+Code signing for iOS
+Go to docs
+→
+Popular steps
+CocoaPods
+Codecov
+DeployGate
+fastlane
+Gradle Runner
+400+ Workflow Steps
+→
+Documentation
+Support
+Learn how to speed up your builds in ten minutes
+Watch demo
+Resources
+Learn
+About us
+Blog
+Events
+Guides
+Library
+Webinars
+Go to resources
+→
+Customer stories
+Shopify
+Sped up builds and reduced toolstack by 50%
+Buzzfeed
+Shipping for mobile 85% faster with Bitrise
+N26
+60% reduction in regression testing time
+Maven Clinic
+Cut testing time by 80% and 3x release speed
+Read more stories
+→
+Substack
+75% reduction in CI tooling
+Back Market
+15 minute build-to-release pipeline
+Bitcoin.com
+Stable CI with x2 AI-driven velocity
+Rightmove
+83% faster builds across 5,000 releases yearly
+new
+Report
+React Native OTA updates: the complete guide for 2026
+Security incident report
+How we detected and stopped an AI-driven attack
+Documentation
+Support
+Learn how to speed up your builds in ten minutes
+Watch demo
+Pricing
+Login
+Contact us
+Start for free
+Documentation
+Support
+Learn how to speed up your builds in ten minutes
+Watch demo
+Platform
+Products
+CI
+Automate builds, tests, and deployment
+Build Cache
+Speed up your builds on any platform with remote caching
+Release Management
+Distribute your builds internally and externally
+CodePush
+Ship React Native updates in minutes
+Build Hub
+Build infrastructure for GitHub Actions
+Insights
+Identify exactly what's slowing your team down
+Bitrise AI
+Get intelligent fixes from context-aware tools
+Remote Dev Environments
+Code, build, and run AI agents in the cloud
+Bitrise Mobile DevOps Platform
+→
+Fully managed hosting
+Bitrise Public Cloud
+Bitrise Dedicated Cloud
+Bitrise Private Cloud
+Bitrise from GCP
+Self-hosted solutions
+Bitrise on AWS
+Bitrise Runners
+View all solutions
+→
+Documentation
+Support
+Learn how to speed up your builds in ten minutes
+Watch demo
+Solutions
+Company stage
+Enterprise
+Mobile DevOps for industry leaders
+Scaling
+Flexible automation to fuel growth
+Startup
+Fast mobile CI/CD for lean teams
+Industry
+Finance and Banking
+Secure, compliant DevOps solutions
+Ecommerce and retail
+Fast, reliable mobile experiences
+Nonprofits and charities
+Get your first year free
+Compare
+Bitrise vs Jenkins
+Bitrise vs App Center
+Bitrise vs GitHub Actions
+Bitrise vs CircleCI
+Build Hub vs GitHub-Hosted Runners
+CodePush vs Expo EAS Update
+Documentation
+Support
+Learn how to speed up your builds in ten minutes
+Watch demo
+Developers
+Learn & connect
+Documentation
+Community Forum
+Changelog
+Roadmap
+Stack updates
+Slack Community
+Support
+Technologies
+iOS
+Android
+Flutter
+React Native
+Ionic
+Cordova
+Unity
+Quickstart
+Getting started
+Add your project
+YAML configuration
+Migrate from Jenkins
+Migrate from App Center
+Code signing for iOS
+Go to docs
+→
+Popular steps
+CocoaPods
+Codecov
+DeployGate
+fastlane
+Gradle Runner
+400+ Workflow Steps
+→
+Documentation
+Support
+Learn how to speed up your builds in ten minutes
+Watch demo
+Resources
+Learn
+About us
+Blog
+Events
+Guides
+Library
+Webinars
+Go to resources
+→
+Customer stories
+Shopify
+Sped up builds and reduced toolstack by 50%
+Buzzfeed
+Shipping for mobile 85% faster with Bitrise
+N26
+60% reduction in regression testing time
+Maven Clinic
+Cut testing time by 80% and 3x release speed
+Read more stories
+→
+Substack
+75% reduction in CI tooling
+Back Market
+15 minute build-to-release pipeline
+Bitcoin.com
+Stable CI with x2 AI-driven velocity
+Rightmove
+83% faster builds across 5,000 releases yearly
+new
+Report
+React Native OTA updates: the complete guide for 2026
+Security incident report
+How we detected and stopped an AI-driven attack
+Documentation
+Support
+Learn how to speed up your builds in ten minutes
+Watch demo
+Pricing
+Login
+Contact us
+Start for free
+Documentation
+Support
+Learn how to speed up your builds in ten minutes
+Watch demo
+←
+Back to the blog
+Mobile DevOps
+Cirrus is shutting down: moving to Bitrise Build Hub is your best option
+Balázs Ilsinszki
+Principal Product Manager
+April 8, 2026
+Cirrus CI will shut down Monday, June 1, 2026. Cirrus Runners is closed to new customers and will wind down as existing contracts expire. Cirrus Labs
+announced
+they're joining OpenAI's Agent Infrastructure team, and there's no official migration path. If you have .cirrus.yml files in your repos, you've got eight weeks to move.
+The best place to move them is Bitrise Build Hub:
+54% faster Mac builds.
+14 cores, 54 GB RAM M4 Pro industry leading machine specs.
+31% faster Android builds.
+Best price performance with the biggest selection of x86 Linux machine types.
+Same-day Xcode.
+Beta and GA within 24 hours of Apple's release.
+99.9% uptime SLA.
+We own the hardware.
+100GB co-located cache.
+Same rack as your runners. Up to 90% build time reduction.
+Vertically integrated DevOps platform
+: with Xcode, Bazel, Gradle cache solutions along with mobile Release Management automation supporting CodePush.
+One-line migration.
+runs-on: bitrise-m4-pro. Done.
+Start your free trial within minutes.
+Nathan Hillyer, Director of Engineering at ForeFlight:
+"We'd gotten used to the reliability with Bitrise and its 54 GB of RAM. Once you have that, it's very hard to go back. CI isn't just a convenience or a quality check. It's critical to how we ship."
+How much faster is Bitrise Build Hub? Here's the data
+macOS 54% faster:
+Runner
+Specs
+Build time
+❌ GitHub M2 Pro
+5 vCPU, 14 GB
+4m 28s
+✅ Build Hub M4 Pro
+14 vCPU, 54 GB
+2m 04s
+Compiled using
+XcodeBenchmark
+with Xcode 26.3
+54% faster. 54GB of unified memory means Xcode compilation doesn't hit the memory wall that causes hard-to-reproduce crashes on GitHub's 14GB runners.
+Linux 31% faster:
+Runner
+vCPU
+Build time
+❌ GitHub Actions
+16
+7m 12s
+✅ Build Hub
+14
+4m 58s
+Compiled using
+Thunderbird Android
+, Gradle assemble
+31% faster with fewer cores. For the
+best cost-to-performance ratio
+, Bitrise is the only provider offering non-standard, granular Linux machine sizing: 4, 6, 8, 14, 16, 24, 32, and 48 vCPU on AMD EPYC Zen5/Zen4 servers, up to 192 vCPU for teams that genuinely need it. Usage-based vCPU pricing means your Android builds on 6 vCPU don't pay for 8.
+Why not just use GitHub's runners?
+As the ForeFlight quote on top indicated they tried running lighter iOS jobs on GitHub-hosted runners alongside Build Hub. On a 2 million-line codebase, they hit memory crashes almost immediately and shut it down after a week.
+Before choosing Build Hub, ForeFlight evaluated AWS, MacStadium, DIY infrastructure, and other CI providers. Build Hub won on reliability and pricing. That's the difference between a runner alternative and a vertically integrated platform: we control the full stack, from the custom rack chassis to the Xcode update pipeline. When something goes wrong at 9am on release day, there's one team to call, not three vendors pointing at each other.
+And with Cirrus Labs heading to OpenAI to build agent infrastructure, it's worth noting: whether your builds come from human developers or AI coding agents, our infrastructure can handle both. Build Hub already runs AI-generated code at production scale.
+Beyond runners: Bitrise is the complete mobile DevOps platform
+Build Hub isn't just faster runners. It's the entry point to the Bitrise Mobile DevOps Platform:
+Build Cache.
+Co-located in the same rack as your runners. 100GB KV storage (vs GitHub's 10GB). Xcode, Gradle, and Bazel build caching. Teams combining KV and build caching cut total build time by up to 90%.
+Release Management.
+Automated TestFlight delivery, phased Google Play releases, configurable approval stages, and Bitrise CodePush for React Native OTA updates. Your build passes, it ships. No manual uploads.
+Bitrise Insights.
+Visibility into build performance, cache hit rates, and pipeline health across your org.
+No other GitHub Actions runner alternative offers this. You're not stitching three vendors together.
+For OSS maintainers
+Cirrus CI's free tier was home to a lot of open-source projects. Build Hub's 14-day trial is a starting point, but if you need something longer-term for an OSS project, get in touch.
+Moving to Build Hub: step by step
+Cirrus CI was genuinely good. Early to Apple Silicon through Tart, per-second billing, generous OSS tiers. Tart, Vetu, and Orchard are being relicensed under more permissive terms, so the community keeps those tools. But your CI workflows need a new home.
+Step 1:
+Start a Build Hub trial
+by creating a Bitrise organization and integrating to your Github account with GitHub App,
+see guide
+.
+Step 2: move to GitHub Actions.
+For teams not already there, here's how Cirrus CI concepts map:
+Cirrus CI
+GitHub Actions
+task
+jobs.<job_id>
+osx_instance
+runs-on: bitrise-m4-pro
+container
+runs-on: bitrise-zen5-linux
+script
+steps
+with
+run
+cache
+actions/cache
+env
+env
+(workflow, job, or step level)
+matrix
+strategy.matrix
+depends_on
+needs
+Not a trivial conversion for complex configs, but it's a translation, not a rearchitecture. Plan a day or two. GitHub's
+workflow syntax docs
+are solid.
+Step 3: point your builds at Build Hub.
+Once you're in GitHub Actions, this takes minutes:
+# Before (GitHub-hosted)
+runs-on:
+macos-latest
+# After (Build Hub)
+runs-on:
+bitrise-m4-pro
+Your workflow files, triggers, secrets, matrix builds: all unchanged. The
+Build Hub docs walk through on how to setup machine pools with the needed machine type and build environment image
+.
+Your Cirrus workflows stop working June 1. Your Build Hub trial starts today.
+Start a Build Hub trial
+Balázs Ilsinszki
+Principal Product Manager
+Last updated:
+April 10, 2026
+contents
+0% read
+Get started for free
+Get a 30-day free trial and join the 400,000+ mobile developers who already love Bitrise.
+Start free trial
+More from the blog
+Mobile DevOps
+10 Dec 2026
+A year of faster Mac builds on GitHub Actions: what Build Hub shipped in 2026
+M5 Pro for Enterprise, M6 on every self-serve plan at no extra cost, and faster Linux in the US: everything Bitrise Build Hub shipped in 2026.
+Mobile DevOps
+10 Dec 2026
+M6 runners for GitHub Actions now power Build Hub’s Basic and Pro plans
+Bitrise Build Hub’s Basic and Pro plans now run on Apple’s M6 Mac mini at the same price, up to 12.6x faster than GitHub’s M1 runner.
+Mobile Testing & Security
+03 Dec 2026
+Self-hosted runner security and the problem with persistent runners
+Persistent self-hosted runners keep credentials between jobs. What that means for GitHub Actions self-hosted runner security, with a checklist.
+Bitrise is the mobile DevOps platform behind apps from Shopify, TripAdvisor, BuzzFeed and 8,500 other brands.
+Start for free
+Book a demo
+Platform
+Mobile DevOps Platform
+Bitrise CI
+Build Cache
+CodePush
+Build Hub
+Release Management
+Remote Dev Environments
+Developers
+Docs
+Getting Started
+Support Center
+Integrations
+Changelog
+Roadmap
+Status
+Resources
+Blog
+Guides
+Customer Stories
+Events
+Library
+Webinars
+Press Kit
+Company
+About
+Careers
+We're hiring
+Contact
+Pricing
+Security & Compliance
+Newsroom
+Our Impact
+Legal Terms
+Privacy Policy
+Terms of Service
+Compiled with 💜 remotely, worldwide

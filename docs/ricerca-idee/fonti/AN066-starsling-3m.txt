@@ -1,0 +1,17 @@
+URL: https://runtimewire.com/article/starsling-raises-3m-review-runners-code-review-agents
+Scaricata: 2026-12-14 15:31 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+StarSling raises $3M and brings bring-your-own-model agents to code review
+funding
+StarSling raises $3M and brings bring-your-own-model agents to code review
+Bessemer and Y Combinator backed the GitHub Actions startup, which charges for runner time while customers pay their own model providers.
+By
+Ryan Merket
+· Published
+Sep 22nd, 2026, 12:58pm CT
+Yonas Beshawred (@yonasbe) and Daniel Worku (@dbworku) have raised a $3 million pre-seed round for StarSling, their San Francisco developer infrastructure startup, and launched code review agents that run inside GitHub Actions using a customer's own model account.
+The round, announced on September 22nd, includes Bessemer Venture Partners and Y Combinator, along with Vermilion Cliffs Ventures, Precursor Ventures, Cervin Ventures, Outset Capital and Transpose Platform. StarSling said it will spend the capital on compute and additional founding engineers in the San Francisco Bay Area.…
+Choose how you keep reading.
+Create an account for a 7-day welcome period of unlimited reading of non-Pro stories. After that, your free account includes 3 stories per rolling 7 days. Already registered? Sign in to use your remaining allowance. Pro unlocks unlimited reading, including Pro-only reporting.
+Sign in or create an account
