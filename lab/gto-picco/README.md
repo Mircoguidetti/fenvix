@@ -1,5 +1,7 @@
 # Prova GTO: picco del gruppo contro somma dei picchi (dati aperti)
 
+> **Aggiornamento 14/12 (verificato):** l'ACM ha tolto il fattore 1,21 dal codice finale [fonte: R5001, righe 588-593 e 2020-2021: "neemt de ACM de voorgestelde correctiefactor ... dan ook niet over"]. Le frasi sotto con "con 1,21" valgono solo come caso storico: il risparmio in bolletta senza coordinamento è 1 − 0,755 = 24,5% (KIT, 20 aziende). Il valore del coordinamento è in `README-coordinamento.md`.
+
 Data: 14/12/2026. Lavoro di Claude. Domanda della scheda `docs/ricerca-idee/temi/U1-olix-scarsita.md` (idea A):
 per un gruppo di 10-30 aziende vicine, quanto vale il picco del gruppo rispetto alla somma dei picchi delle
 singole aziende? La scheda ipotizza 60% (dopo coordinamento) e dice che serve sotto il 70%
