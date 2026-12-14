@@ -1,0 +1,741 @@
+URL: https://administrator.de/info/vsphere-express-lizenzpaket-vmware-679355.html
+Scaricata: 2026-12-14 13:27 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+VSPHERE EXPRESS ab 02.11.2026 verfügbar | Administrator
+Zum Inhalt springen
+Administrator
+Forum
+Anmelden
+Registrieren
+Darstellung
+Wie das System
+Hell
+Dunkel
+Grün (Retro)
+Sprache
+Deutsch
+English
+Inhaltsbreite
+Standard (zentriert)
+Volle Breite
+App-Leiste
+App-Namen anzeigen
+Menüband
+Einklappen
+Stream
+Forum
+Anleitungen
+Jobbörse
+Chat
+Mitglieder
+Kanäle
+Showcase
+Magazin
+Sicherheitslücken
+Mehr
+Hilfe
+Beitrag hinzufügen
+Neueste Beiträge
+Heiß diskutiert
+Inhalte
+Offene Fragen
+Gelöste Fragen
+Allgemeine Diskussionen
+IMHO
+Informationen und News
+Report
+Beliebte Kanäle
+Microsoft
+128.878
+Windows Server
+43.827
+Netzwerke
+38.146
+Entwicklung
+32.025
+Hardware
+25.802
+Exchange Server
+17.763
+Internet
+16.127
+Sicherheit
+14.940
+Batch, Shell
+14.538
+Microsoft Office
+10.873
+Alle Kanäle
+Information
+Flat
+Threaded
+Zeitleiste
+Ansicht
+Aufsteigend (Standard)
+Absteigend
+Vorheriger Beitrag:
+SFOS 22.0.3 MR3-Build576 (22.0.3.576) erschienen
+Nächster Beitrag:
+Umfrage: RJ45-Keystone in Quetsch- oder Klappform?
+Globetrotter
+28.10.2026, 14:30
+VSPHERE EXPRESS ab 02.11.2026 verfügbar
+25 Kommentare
+2.949 Aufrufe
+3-mal in Leselisten
+#VMware
+Hallo zusammen,
+habe gerade eine Infomail einer meiner Lieferanten erhalten:
+Die wichtigsten Fakten
+•	Feste Paketgröße: 128 Cores pro Lizenzpaket
+•	Laufzeit: 1 Jahr
+•	Eine Bestellung pro Kunde möglich
+•	Keine Erweiterung des Pakets möglich
+•	Bezug nur für autorisierte Endkunden bzw. definierte Net-New-Kunden
+Enthaltene Funktionen
+•	vCenter Standard & ESX
+•	vMotion & High Availability (HA)
+•	TPM 2.0 / vTPM 2.0
+•	vSphere Distributed Switch (VDS)
+•	vCenter Quick Patch
+•	Verbesserte vMotion-Performance
+Mehr infos unter:
+Link
+Gruss Globe!
+2
+Antworten
+Zitieren
+Teilen
+2
+Gefällt mir
+2
+Antworten
+Zitieren
+Link kopieren
+Teilen
+Zur Leseliste hinzufügen
+Drucken
+Melden
+25 Kommentare
+Neuester Kommentar
+Mit Anmeldung: Kommentarübersicht und Threaded-Ansicht.
+Anmelden
+·
+Registrieren
+Delta9
+28.10.2026
+Lösung
+Moin
+@Globetrotter
+,
+woher hast du die Info's.
+In deinem Link steht nur:
+vSphere Express startet
+Anfang November
+2026. Vorgänger sind vSphere Standard und Enterprise Plus, die Ende Oktober 2026 End of Sale gehen.
+0
+Antworten
+Zitieren
+0
+Gefällt mir
+0
+Antworten
+Zitieren
+Link kopieren
+Melden
+MysticFoxDE
+28.10.2026
+Lösung
+Moin
+@Globetrotter
+,
+Mehr infos unter:
+Link
+riecht zumindest a Bissale, nach dem alten vSphere Essentials. 🙃
+Mal schauen was Broadcom dafür am Ende des Tages dann wirklich haben möchte.
+By the way, ich meine, dass die VMware vSphere 4 Essentials Kit, damals gerade mal um die 300,- € pro zwei Sockets und ohne jegliche Core Limitierung, gekostet haben.
+Gruss Alex
+0
+Antworten
+Zitieren
+0
+Gefällt mir
+0
+Antworten
+Zitieren
+Link kopieren
+Melden
+Globetrotter
+Autor
+28.10.2026
+bearbeitet
+Lösung
+Hi
+@Delta9
+..
+Infomail kam von Freicon...
+Gruss Globe!
+1
+Antworten
+Zitieren
+1
+Gefällt mir
+1
+Antworten
+Zitieren
+Link kopieren
+Melden
+Globetrotter
+Autor
+28.10.2026
+Lösung
+Tach @MyticFoxDE...
+Die 6er Essentials lag damals bei 578,43 € und 1 Jahr Subscription bei 82,89 €... bei max. 2 Sockets pro Host...
+Mal schauen was Sie nun machen..
+Gruss Globe!
+1
+Antworten
+Zitieren
+1
+Gefällt mir
+1
+Antworten
+Zitieren
+Link kopieren
+Melden
+MysticFoxDE
+28.10.2026
+bearbeitet
+Lösung
+Antwort auf Delta9
+Moin
+@Delta9
+,
+woher hast du die Info's.
+In deinem Link steht nur:
+vSphere Express startet
+Anfang November
+2026. Vorgänger sind vSphere Standard und Enterprise Plus, die Ende Oktober 2026 End of Sale gehen.
+ich habe zu diesem Thema bisher nur eine einzige weitere Quelle gefunden und hier heisst es, ...
+"Broadcom kondigde daarbij vSphere Express aan. Dat is geen vernieuwde versie van vSphere Standard, maar een volledig nieuwe uitvoering die speciaal voor deze markt is ontworpen: kleinere omgevingen van ongeveer 128 cores, mogelijk met nieuwe functies zoals memory tiering."
+... sprich, ...
+"Broadcom kündigte dabei vSphere Express an. Dabei handelt es sich nicht um eine aktualisierte Version von vSphere Standard, sondern um eine völlig neue Version, die speziell für diesen Markt entwickelt wurde: kleinere Umgebungen mit etwa 128 Kernen, möglicherweise mit neuen Funktionen wie Memory Tiering."
+Quelle:
+econocom.be/nl/newsroom/nieuws/waarom-dit-het-moment-om-uw-vmwar ...
+Und Heise schreibt zu dem Thema bisher nur dass folgende  ...
+"Ein im Vorfeld – auch aus VMware-Kreisen – kolportierter Nachfolger für vSphere 8, möglicherweise unter dem Namen „vSphere Express“, blieb aus. Auf Nachfrage betonten die VMware-Manager Paul Turner und Joe Baguley, es werde auf der Veranstaltung keine entsprechende Ankündigung geben, VMware wolle aber alle Kunden bedienen.
+Womöglich hat die Zurückhaltung mit dem Ende Oktober auslaufenden Geschäftsjahr zu tun.
+"
+Quelle:
+heise.de/news/VMware-HyperArmor-schuetzt-ESX-Hypervisor-vor-KI-A ...
+... . 🙃
+Gruss Alex
+0
+Antworten
+Zitieren
+0
+Gefällt mir
+0
+Antworten
+Zitieren
+Link kopieren
+Melden
+Delta9
+28.10.2026
+Lösung
+Moin
+@MysticFoxDE
+,
+Danke für die Info, war aber schon bekannt.
+Mir konnte bisher aber keiner ein genaues Startdatum nennen, geschweige denn Preise....
+Apropos Preis: Es soll auch 01.11. Auch generell eine neue Preisliste geben...
+0
+Antworten
+Zitieren
+0
+Gefällt mir
+0
+Antworten
+Zitieren
+Link kopieren
+Melden
+Globetrotter
+Autor
+28.10.2026
+Lösung
+@all..
+Die meisten werden schon auf Proxmox umgesattelt haben. Meine Subscription läuft noch bis Mitte 2027...
+VSAN wird nämlich niergends erwähnt..
+Und an einer "optimierten" Preisliste bin ich nicht.... ich unterstütze lieber solche Leute wie bei Proxmox.
+Gruss Globe!
+1
+Antworten
+Zitieren
+1
+Gefällt mir
+1
+Antworten
+Zitieren
+Link kopieren
+Melden
+Delta9
+28.10.2026
+Lösung
+Ich tippe auf einen Preis für die Express von ca 10-12 K.
+0
+Antworten
+Zitieren
+0
+Gefällt mir
+0
+Antworten
+Zitieren
+Link kopieren
+Melden
+MysticFoxDE
+28.10.2026
+Lösung
+Antwort auf Globetrotter
+Moin
+@Globetrotter
+,
+VSAN wird nämlich niergends erwähnt..
+doch, zumindest laut dem holländischen Artikel ...
+Tot de innovaties in de suite behoren onder meer:
+Memory tiering: efficiënter gebruik van fysiek RAM door NVMe als aanvullende geheugenlaag in te zetten.
+Shared storage: verdere integratie van vSAN, waarbij opslag over meerdere ESXi-hosts beschikbaar wordt gemaakt.
+was übersetzt heisst ...
+Zu den Innovationen der Suite gehören unter anderem:
+Memory Tiering: Effizientere Nutzung des physischen RAM durch den Einsatz von NVMe als zusätzliche Speicherebene.
+Shared Storage: Weitergehende Integration von vSAN, wodurch Speicher über mehrere ESXi-Hosts hinweg verfügbar gemacht wird.
+... sollte vSAN bei der Express-Suite auch mit dabei sein.
+Und an einer "optimierten" Preisliste bin ich nicht.... ich unterstütze lieber solche Leute wie bei Proxmox.
+👍👍👍
+Gruss Alex
+1
+Antworten
+Zitieren
+1
+Gefällt mir
+1
+Antworten
+Zitieren
+Link kopieren
+Melden
+Delta9
+28.10.2026
+Lösung
+Moin
+@MysticFoxDE
+„,
+Evtl. Als kostenpflichtiges Addon.
+Bei der vvg sind zb je Core 250GB inclusive.
+Bin mal auf die neuen Preise gespannt, vor allem bei dem Express. Auch da dort ja immer 128 Cores Lizenz werden.
+0
+Antworten
+Zitieren
+0
+Gefällt mir
+0
+Antworten
+Zitieren
+Link kopieren
+Melden
+Delta9
+03.11.2026
+Lösung
+Antwort auf Delta9
+Zitat von
+@Delta9
+:
+Ich tippe auf einen Preis für die Express von ca 10-12 K.
+Moin,
+Liegt wohl bei 75 $ pro Kern
+128 Kerne sind ja beim Express fix, also 9600$ Liste.
+0
+Antworten
+Zitieren
+0
+Gefällt mir
+0
+Antworten
+Zitieren
+Link kopieren
+Melden
+MysticFoxDE
+04.11.2026
+bearbeitet
+Lösung
+Antwort auf Delta9
+Moin
+@Delta9
+,
+Liegt wohl bei 75 $ pro Kern
+128 Kerne sind ja beim Express fix, also 9600$ Liste.
+sprich, über eine Laufzeit von 3 Jahren gesehen, kostet der Spass ...
+image
+Quelle:
+software-express.de/
+... Netto 28.895,31 € und wenn man dann noch ein vSAN für nur zwei Nodes mit dazubuchen möchte, dann kommt man auf Netto 53.171,79 €.
+Ist das richtig?
+Wenn ja, dann wird Broadcom damit fürchte ich nicht mehr viel (um)reissen können, denn Hyper-V oder Proxmox sind um Welten günstiger und liefern +- selbe Performance.
+Gruss Alex
+0
+Antworten
+Zitieren
+0
+Gefällt mir
+0
+Antworten
+Zitieren
+Link kopieren
+Melden
+Delta9
+04.11.2026
+Lösung
+Antwort auf MysticFoxDE
+Moin
+@MysticFoxDE
+,
+Richtig.
+Ist nein dem Einsatz von vSAN nicht evtl. Die VVF günstiger? Bei der VVF sind ja je Core 250GB VSAN je Core inclusive
+0
+Antworten
+Zitieren
+0
+Gefällt mir
+0
+Antworten
+Zitieren
+Link kopieren
+Melden
+Globetrotter
+Autor
+04.11.2026
+Lösung
+Tach
+@Delta9
+&
+@MysticFoxDE
+..
+Ich denke, Broadcom hat komplett die Realität verloren. Hoffen wir mal, daß Proxmox nicht zu sehr die Preise erhöhen wird (Enterprise Support) und auf dem Boden bleibt. Proxmox arbeitet ja gerade am 24/7 Support...
+Gruss Globe!
+0
+Antworten
+Zitieren
+0
+Gefällt mir
+0
+Antworten
+Zitieren
+Link kopieren
+Melden
+Delta9
+04.11.2026
+Lösung
+Antwort auf Globetrotter
+Moin
+@Globetrotter
+,
+Vom SLA ist eigentlich nur der Proxmox Premium halbwegs vergleichbar( 30 min Broadcom vs 2h Proxmox).
+Da bist du auch mittlerweile bei 1100 € pro Sockel.
+Und du hast immer noch keine HCL und die „Papier“ Freigaben der Soft und Hardware Anbieter.
+0
+Antworten
+Zitieren
+0
+Gefällt mir
+0
+Antworten
+Zitieren
+Link kopieren
+Melden
+Globetrotter
+Autor
+04.11.2026
+Lösung
+Antwort auf Delta9
+Delta9:
+Und du hast immer noch keine HCL und die „Papier“ Freigaben der Soft und Hardware Anbieter.
+Tach
+@Delta9
+...
+Das mag sein. Proxmox ist Debian. Wenn die Hardware für Debian freigegeben ist läuft auch Proxmox.. Was bringt mir eine HCL von VMWare wenn es auch da massive Probleme mit Netzwerkkarten jenseits 10GB gibt ? Anstatt die Kohle in überteuerte Software zu stecken, kaufe ich lieber gescheite Hardware..
+Gruss Globe!
+1
+Antworten
+Zitieren
+1
+Gefällt mir
+1
+Antworten
+Zitieren
+Link kopieren
+Melden
+AlRoDiSa
+05.11.2026
+bearbeitet
+Lösung
+Broadcom macht die Rolle rückwärts? Die Kunden kommen sich bestimmt veräppelt vor ...
+blogs.vmware.com/cloud-foundation/2026/11/04/broadcom-vcf-portfo ...
+Auszug:
+Furthermore, for customers in countries in the European Economic Area, vSphere Standard version 8 and vSphere Enterprise Plus version 8 will remain available for sale until October 31, 2027, and will have Extended Support included in any active subscriptions to those offerings until the earlier of the applicable subscription end date or October 31, 2028
+0
+Antworten
+Zitieren
+0
+Gefällt mir
+0
+Antworten
+Zitieren
+Link kopieren
+Melden
+Delta9
+05.11.2026
+Lösung
+Antwort auf AlRoDiSa
+Definitiv. Aber zu welchem Preis?
+0
+Antworten
+Zitieren
+0
+Gefällt mir
+0
+Antworten
+Zitieren
+Link kopieren
+Melden
+AlRoDiSa
+05.11.2026
+Lösung
+Antwort auf Delta9
+Das bekommen man vielleicht heute noch heraus, spätestens Morgen aber sollten mehr Infos zur Verfügung stehen.
+0
+Antworten
+Zitieren
+0
+Gefällt mir
+0
+Antworten
+Zitieren
+Link kopieren
+Melden
+AlRoDiSa
+05.11.2026
+bearbeitet
+Lösung
+Antwort auf Delta9
+Es bleibt doch noch relativ günstig: 59,66 € für Standard und 177,52 € für ENT Plus (Laut
+Software Express
+)
+Heise hat auch schon einen Artikel dazu
+heise.de/news/VMware-Schonfrist-fuer-Admins-11513407.html
+1
+Antworten
+Zitieren
+1
+Gefällt mir
+1
+Antworten
+Zitieren
+Link kopieren
+Melden
+Globetrotter
+Autor
+05.11.2026
+bearbeitet
+Lösung
+@AlRoDiSa
+..
+Hi.. alles klar... wird dann so aussehen, dass viele User den falschen Weg gehen...VMWare aufsetzen, einrichten und dann lizensieren... ahh geht "nix" mehr.. brauche Zusatzlizenzen. Daher schon mal vorab: Wer das Ding weiterhin betreiben will - Gundinstallation und Lizenz einspielen - Nur dann weißt Du auch was Du hast. Ob Dir nachträglich dann Dienste verweigert werden - weiß keiner. Die schubsen gerade hin und her.. Nach einer Jahreslizenz wirst Du gebeutelt werden... Mir wäre das bei aktueller Lage zu heiß - habe die ganze Geschichte seit VMWare Server 2.0 am laufen und nehme nun Abschied...
+Gruss Globe!
+2
+Antworten
+Zitieren
+2
+Gefällt mir
+2
+Antworten
+Zitieren
+Link kopieren
+Melden
+AlRoDiSa
+06.11.2026
+bearbeitet
+Lösung
+Antwort auf Globetrotter
+Ja, schon richtig, sehe ich ähnlich ... das weitere Jahr für die alten Produkte hilft aber als Überbrückung bis zu einer abschließenden Migration auf "verlässlichere" Anbieter. Manche haben das Ausmaß der Übernahme durch Broadcom noch gar nicht überblickt oder zumindest unterschätzt.
+0
+Antworten
+Zitieren
+0
+Gefällt mir
+0
+Antworten
+Zitieren
+Link kopieren
+Melden
+MysticFoxDE
+07.11.2026
+bearbeitet
+Lösung
+Antwort auf Delta9
+Moin
+@Delta9
+,
+Richtig.
+Ist nein dem Einsatz von vSAN nicht evtl. Die VVF günstiger? Bei der VVF sind ja je Core 250GB VSAN je Core inclusive
+so wie es momentan aussieht ...
+image
+Quelle:
+software-express.de/hersteller/vmware/vsan-lizenzierung/
+... ist vSAN bei vSphere Express wohl doch nicht dabei.
+Sprich, Broadcom möchte in Zeiten, in dennen man eine einzelne CPU mit 128 Kernen für unter 5000,- € bekommt, allen ernstes ~9,5K/Jahr für einen Hypervisor haben, der weder SR-IOV noch vGPU unterstützt.
+🤣😂🤣😂
+Ja, ist schon OK Broadcom, aber, verarschen kann ich mich auch selber, vor allem auch viel günstziger.
+Gruss Alex
+0
+Antworten
+Zitieren
+0
+Gefällt mir
+0
+Antworten
+Zitieren
+Link kopieren
+Melden
+Delta9
+07.11.2026
+Lösung
+Antwort auf MysticFoxDE
+Moin
+@MysticFoxDE
+,
+über die Preise kann man Streiten. Muss jeder für sich selber bewerten.
+Manchmal denke Ich Broadcom sitzt mehrmals täglich mit einem Knobelbecher und würfelt welches Produkt eingestellt wird oder Didelot Preise.
+Oder die haben Lois de Funes ausgegraben.
+0
+Antworten
+Zitieren
+0
+Gefällt mir
+0
+Antworten
+Zitieren
+Link kopieren
+Melden
+Globetrotter
+Autor
+07.11.2026
+Lösung
+.. unter DOS gab es damals
+DESQview
+.. damals haben wir damit unsere Multi-Node BBS-Systeme betrieben ;)... Naja.. es wird immer einfacher werden und die KI wird uns Admins tatkräftig dabei unterstützen.. damals lief das zumindest recht stabil... dann kam Windows und Linux...
+Gruss Globe!
+0
+Antworten
+Zitieren
+0
+Gefällt mir
+0
+Antworten
+Zitieren
+Link kopieren
+Melden
+Beitrag 679355 · https://administrator.de/info/vsphere-express-lizenzpaket-vmware-679355.html · gedruckt am 14.12.2026
+Melde dich an, um mitzudiskutieren.
+Anmelden
+Teilen
+VSPHERE EXPRESS ab 02.11.2026 verfügbar
+Teilen über …
+WhatsApp
+LinkedIn
+XING
+X
+Bluesky
+Facebook
+Telegram
+Reddit
+Hacker News
+E-Mail
+Link kopieren
+Impressum
+Datenschutz
+Nutzungsbedingungen
+Diskussionsregeln
+Business
+Kontakt
+RSS-Feeds
+Tracking-Einstellungen
+© 2026
+Administrator Technology
+120.769 registrierte Mitglieder
+463 User online
+Feedback
+10.26 ms · 0 q · Cache
+Willkommen zurück
+Melde dich an, um mitzudiskutieren, zu bewerten und alle Funktionen zu nutzen.
+Nutzername oder E-Mail-Adresse
+Passwort
+Passwort vergessen?
+Anmelden
+Du bleibst auf diesem Gerät 60 Tage angemeldet.
+Noch kein Konto?
+Kostenlos registrieren
+Schau in dein Postfach
+Wenn ein Konto mit
+existiert, ist eine E-Mail mit einem 8-stelligen Code und einem Link unterwegs. Gib den Code hier ein – oder klick auf den Link.
+Code aus der Mail
+Code bestätigen
+Die Mail kommt in der Regel innerhalb von ein bis zwei Minuten – schau notfalls auch im Spam-Ordner nach. Der Code gilt 15 Minuten, der Link 60 Minuten. Dein bisheriges Passwort bleibt gültig, bis du ein neues festlegst.
+Keine Mail bekommen?
+Noch einmal senden
+·
+Andere Adresse eingeben
+Zurück zur Anmeldung
+Neues Passwort festlegen
+Für dein Konto
+. Danach bist du angemeldet, alle anderen Geräte werden abgemeldet.
+Passwort
+Stärke:
+–
+Tipp: Ein Satz aus mehreren Wörtern ist sicherer als ein kurzes Passwort mit Sonderzeichen – und leichter zu merken.
+Passwort speichern und anmelden
+Passwort vergessen?
+Gib die E-Mail-Adresse deines Kontos ein. Wir schicken dir einen Link, mit dem du ein neues Passwort festlegst.
+E-Mail-Adresse
+Link anfordern
+Zurück zur Anmeldung
+Fast geschafft – bestätige deine E-Mail-Adresse
+Wir haben dir einen 6-stelligen Code an
+geschickt. Gib ihn hier ein – oder klick auf den Link in der Mail.
+Bestätigungscode
+Bestätigen und anmelden
+Die Mail kommt in der Regel innerhalb von ein bis zwei Minuten – schau notfalls auch im Spam-Ordner nach. Code und Link gelten 7 Tage.
+Keine Mail bekommen?
+Noch einmal senden
+Kostenlos registrieren
+Stell Fragen, hilf anderen und diskutiere mit – in der Community für IT-Profis.
+E-Mail-Adresse
+Dorthin schicken wir den Bestätigungslink. Sie ist für andere nie sichtbar.
+Nutzername
+6–30 Zeichen: Buchstaben, Ziffern, Punkt und Bindestrich. Er ist öffentlich und lässt sich später nicht ändern.
+Passwort
+Stärke:
+–
+Tipp: Ein Satz aus mehreren Wörtern ist sicherer als ein kurzes Passwort mit Sonderzeichen – und leichter zu merken.
+Wöchentlicher Newsletter mit den besten Beiträgen
+Mitgliedervorteile und Rabatte per E-Mail (nur wenn verfügbar)
+Ich akzeptiere die
+Nutzungsbedingungen
+, die
+Datenschutzerklärung
+und die
+Diskussionsrichtlinien
+der Administrator Technology GmbH und bin mindestens 16 Jahre alt.
+Website
+Sicherheitsabfrage: Gib die Zeichen aus dem Bild ein
+Konto erstellen
+Schon Mitglied?
+Anmelden

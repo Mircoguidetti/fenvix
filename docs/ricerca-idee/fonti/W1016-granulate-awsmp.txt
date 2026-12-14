@@ -1,0 +1,426 @@
+URL: https://aws.amazon.com/marketplace/pp/prodview-dr23won6srhvu
+Scaricata: 2026-12-14 13:26 UTC
+HTTP: 200 text/html;charset=UTF-8 
+---
+Intel Granulate - Application Level Optimization | AWS Marketplace
+Agent Mode
+English
+Sign in
+or
+Create a new account
+About
+Categories
+Delivery Methods
+Solutions
+Resources
+Become a Channel Partner
+Sell in AWS Marketplace
+Amazon Web Services Home
+Help
+AWS Marketplace
+...
+Cloud Financial Management
+Software as a Service (SaaS)
+Intel Granulate - Application Level Optimization
+AWS Marketplace
+Cloud Financial Management
+Software as a Service (SaaS)
+Intel Granulate - Application Level Optimization
+Intel Granulate - Application Level Optimization
+Info
+Sold by:
+Intel Granulate
+Intel® Granulate™ empowers enterprises and digital native businesses with real-time, continuous application-level performance optimization and capacity management for any type of workload, leading to up to 45% in reduced cloud and on-prem compute costs, with no code changes needed.
+(0)
+View purchase options
+Request private offer
+Request demo
+These options are for Intel Granulate - Application Level Optimization.
+View 2 other options
+Overview
+Features
+Pricing
+Legal
+Usage
+Resources
+Support
+Comparison
+Reviews
+Overview
+Try agent mode
+Create proposal
+Ask question
+Intel® Granulate™ empowers enterprises and digital native businesses with real-time, continuous application-level performance optimization and capacity management, on any type of workload, resulting in cloud and on-prem compute cost reduction.
+Available in the AWS marketplace, the AI-driven technology operates on the runtime level to optimize workloads and capacity management automatically and continuously without the need for code alterations.
+Intel Granulate offers a suite of optimization solutions, supporting containerized architecture, big data infrastructures, such as Spark, MapReduce, and Kafka, as well as resource management tools like Kubernetes and YARN.
+Intel Granulate provides DevOps teams with optimization solutions for all major programming languages, such as Python, Java, Scala, and Go. Customers are seeing improvements in their job completion time, throughput, response time, and carbon footprint while realizing up to 45% cost savings.
+Highlights
+Reduce costs by up to 45%
+Improve job completion time by 35%
+Increase throughput by 41%
+Details
+Sold by
+Intel Granulate
+Categories
+Cloud Financial Management
+Container Cost Optimization
+Delivery method
+Software as a Service (SaaS)
+Deployed on AWS
+No
+Features and programs
+Financing for AWS Marketplace purchases
+AWS Marketplace now accepts line of credit payments through the PNC Vendor Finance program. This program is available to select AWS customers in the US, excluding NV, NC, ND, TN, & VT.
+View financing details
+Pricing
+Intel Granulate - Application Level Optimization
+Info
+View purchase options
+Pricing is based on the duration and terms of your contract with the vendor. This entitles you to a specified quantity of use for the contract duration. If you choose not to renew or replace your contract before it ends, access to these entitlements will expire.
+Additional AWS infrastructure costs may apply. Use the
+AWS Pricing Calculator
+to estimate your infrastructure costs.
+1-month contract
+12-month contract
+1-month contract
+(3)
+Info
+Dimension
+Description
+Cost/month
+1,000 vCPU Units
+Number of vCPU managed (up to 1000)
+$8,640.00
+15,000 vCPU Units
+Number of vCPU managed (up to 15,000)
+$129,600.00
+50,000 vCPU Units
+Number of vCPU managed (up to 50,000)
+$432,000.00
+Vendor refund policy
+None
+Custom pricing options
+Request private offer
+Request a private offer to receive a custom quote.
+How can we make this page better?
+Tell us how we can improve this page, or report an issue with this product.
+Give us feedback
+Report a problem with this product or seller
+Legal
+Vendor terms and conditions
+Upon subscribing to this product, you must acknowledge and agree to the terms and conditions outlined in the vendor's
+End User License Agreement (EULA)
+.
+Content disclaimer
+Vendors are responsible for their product descriptions and other product content. AWS does not warrant that vendors' product descriptions or other product content are accurate, complete, reliable, current, or error-free.
+Usage information
+Info
+Request demo
+Delivery details
+Software as a Service (SaaS)
+SaaS delivers cloud-based software applications directly to customers over the internet. You can access these applications through a subscription model. You will pay recurring monthly usage fees through your AWS bill, while AWS handles deployment and infrastructure management, ensuring scalability, reliability, and seamless integration with other AWS services.
+Resources
+Vendor resources
+Links
+Videos
+What is Runtime Optimization?
+What is Capacity Optimization?
+Intel Granulate Blog
+Support
+AWS infrastructure support
+AWS Support is a one-on-one, fast-response support channel that is staffed 24x7x365 with experienced and technical support engineers. The service helps customers of all sizes and technical abilities to successfully utilize the products and features provided by Amazon Web Services.
+Get support
+Comparison
+Info
+Edit products
+Download CSV
+Updated weekly
+Intel Granulate - Application Level Optimization
+By Intel Granulate
+Pepperdata Automated Resource Optimization for Kubernetes and Amazon EMR
+By Pepperdata, Inc.
+ScaleOps - Autonomous Kubernetes Optimization Platform
+By ScaleOps
+Accolades
+Info
+Top
+25
+In Container Cost Optimization, Resource Cost Optimization
+Top
+25
+In Container Cost Optimization, Cost Allocation and Accountability, Resource Cost Optimization
+Top
+10
+In Analytic Platforms
+Customer reviews
+Info
+Sentiment is AI generated from actual customer reviews on AWS and G2
+Reviews
+Functionality
+Ease of use
+Customer service
+Cost effectiveness
+0 reviews
+Insufficient data
+Insufficient data
+Insufficient data
+Insufficient data
+39 reviews
+Positive
+Mixed
+Mixed
+Positive
+1 reviews
+Insufficient data
+Insufficient data
+Insufficient data
+Insufficient data
+Positive reviews
+Mixed reviews
+Negative reviews
+Overview
+Info
+AI generated from product descriptions
+Runtime-Level Performance Optimization
+AI-driven technology that operates at the runtime level to optimize workloads automatically and continuously without requiring code modifications
+Multi-Language Support
+Optimization solutions supporting major programming languages including Python, Java, Scala, and Go
+Container and Big Data Infrastructure Support
+Compatibility with containerized architectures, big data infrastructures such as Spark, MapReduce, and Kafka, as well as resource management tools like Kubernetes and YARN
+Continuous Capacity Management
+Real-time, continuous application-level capacity management for any type of workload on cloud and on-premises environments
+Workload Performance Metrics Improvement
+Optimization capabilities that improve job completion time, throughput, response time, and reduce carbon footprint across workloads
+Real-time Resource Optimization
+Patented algorithms optimize compute and memory allocation in real time based on actual usage patterns rather than allocated resources, enabling scheduling decisions that reduce waste across Kubernetes and Amazon EMR clusters.
+Continuous Intelligent Tuning
+Continuous stream of data-driven optimization that automatically tunes cluster resources and dynamically adjusts Cloud Autoscaler responses to changing application workloads without requiring application code modifications.
+Multi-platform Support
+Supports optimization across Amazon EKS, Spark, Amazon EMR on EKS, and Amazon EMR environments for comprehensive resource management across different deployment architectures.
+Automated Workload Consolidation
+Enables multiple workloads to run on the same pod by optimizing resource utilization, allowing more applications to execute on fewer instances while maintaining performance.
+Zero-touch Configuration
+Automatically optimizes node and pod performance without requiring manual tuning, code changes, or manual application of recommendations, eliminating the need for developer intervention in resource management.
+Real-time Pod Resource Optimization
+Automatically adjusts CPU, GPU, and memory requests and limits based on real-time workload behavior through continuous analysis and vertical scaling without pod restarts or downtime
+Node and Karpenter Cluster Optimization
+Optimizes node configurations and integrates with Karpenter to ensure efficient cluster-level resource utilization and node consolidation
+Spot Instance and GPU Resource Management
+Intelligently manages spot instances and optimizes GPU allocation for machine learning and AI workloads to reduce compute costs while maintaining workload reliability
+Self-Hosted Deployment Architecture
+Deploys entirely within customer infrastructure as a self-hosted platform, ensuring workload data and cluster metrics remain under customer control without external API dependencies
+Dynamic Replica Scaling and Cost Monitoring
+Dynamically adjusts replica counts based on actual demand patterns and provides real-time visibility into Kubernetes spending with actionable cost comparison dashboards
+Contract
+Info
+Standard contract
+No
+Show more
+Customer reviews
+Leave a review
+Ratings and reviews
+Info
+0 ratings
+5 star
+4 star
+3 star
+2 star
+1 star
+0%
+0%
+0%
+0%
+0%
+0 reviews
+No customer reviews yet
+Be the first to
+review this product
+. We've partnered with PeerSpot to gather customer feedback. You can share your experience by writing or recording a review, or scheduling a call with a PeerSpot analyst.
+Loading content
+AWS Marketplace Blog
+AWS Partners LinkedIn
+AWS on X
+Solutions
+AI Agents & Tools
+AWS Well-Architected
+Business Applications
+CloudOps
+Data & Analytics
+Data Products
+DevOps
+Digital Sovereignty
+Generative AI
+Infrastructure Software
+Internet of Things
+Machine Learning
+Managed Services Providers
+Migration
+Security
+Advertising & Marketing
+Energy
+Financial Services
+Healthcare
+Industrial
+Life Sciences
+Media & Entertainment
+Nonprofit
+Public Health
+Public Sector
+Retail
+Sustainability
+Telecommunications
+AWS Control Tower
+AWS PrivateLink
+Pre-trained Amazon SageMaker Models
+Ad Tech
+Ad Verification
+Brand Safety
+Curation
+Data Enrichment
+Fraud Detection
+Traffic Shaping
+AI Agents & Tools
+AI Security
+Content Creation
+Customer Experience Personalization
+Customer Support
+Data Analysis
+Finance & Accounting
+IT Support
+Legal & Compliance
+Observability
+Procurement & Supply Chain
+Quality Assurance
+Research
+Sales & Marketing
+Scheduling & Coordination
+Software Development
+Business Applications
+Blockchain
+Collaboration & Productivity
+Contact Center
+Content Management
+CRM
+eCommerce
+eLearning
+Human Resources
+IT Business Management
+Project Management
+Cloud Operations
+Cloud Financial Management
+Cloud Governance
+Data Products
+Automotive Data
+Environmental Data
+Financial Services Data
+Gaming Data
+Healthcare & Life Sciences Data
+Manufacturing Data
+Media & Entertainment Data
+Public Sector Data
+Resources Data
+Retail, Location & Marketing Data
+Telecommunications Data
+DevOps
+Agile Lifecycle Management
+Application Development
+Application Servers
+Application Stacks
+Continuous Integration and Continuous Delivery
+Infrastructure as Code
+Issue & Bug Tracking
+Log Analysis
+Monitoring
+Source Control
+Testing
+Industries
+Automotive
+Education & Research
+Energy
+Financial Services
+Healthcare & Life Sciences
+Industrial
+Media & Entertainment
+Infrastructure Software
+Backup & Recovery
+Data Analytics
+High Performance Computing
+Migration
+Network Infrastructure
+Operating Systems
+Security
+Storage
+IoT
+Analytics
+Applications
+Device Connectivity
+Device Management
+Device Security
+Industrial IoT
+Smart Home & City
+Machine Learning
+Audio
+Computer Vision
+Data Labeling Services
+Generative AI
+Human Review Services
+Image
+Intelligent Automation
+ML Solutions
+Natural Language Processing
+Speech Recognition
+Structured
+Text
+Video
+Professional Services
+Assessments
+Implementation
+Managed Services
+Premium Support
+Training
+Resources
+All resources
+Developer tools & tutorials
+Blog
+Events & webinars
+Analyst reports
+Customer success stories
+Buyer guide
+Frequently asked questions
+Sell in AWS Marketplace
+Management Portal
+Sign up as a Seller
+Seller Guide
+Partner Application
+Partner Success Stories
+About
+What is AWS Marketplace?
+Why AWS Marketplace?
+Get started in AWS Marketplace
+Procurement options
+Cost management tools
+Governance & control features
+Free trials
+Sell in AWS Marketplace
+Featured Categories
+SaaS Subscriptions
+Windows Server
+Manage Your Account
+Management Console
+Billing & Cost Management
+Subscribe to Updates
+Personal Information
+Payment Method
+AWS Identity & Access Management
+Security Credentials
+Request Service Limit Increases
+Contact Us
+AWS Marketplace is hiring!
+Amazon Web Services (AWS) is a dynamic, growing business unit within Amazon.com. We are currently hiring Software Development Engineers, Product Managers, Account Managers, Solutions Architects, Support Engineers, System Engineers, Designers and more. Visit our
+Careers page
+to learn more.
+Amazon Web Services is an Equal Opportunity Employer.
+AWS Terms
+Privacy Policy
+Cookie Consent
+©2012-2026, Amazon Web Services, Inc. or its affiliates. All rights reserved.

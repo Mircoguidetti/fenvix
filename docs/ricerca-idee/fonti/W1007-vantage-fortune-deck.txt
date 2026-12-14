@@ -1,0 +1,148 @@
+URL: https://fortune.com/2023/03/08/read-pitch-deck-cloud-startup-vantage-raise-21-million
+Scaricata: 2026-12-14 13:24 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Read cloud management startup Vantage's $21 million pitch deck | Fortune
+Search
+Subscribe
+Home
+Latest
+Fortune 500
+Finance
+Tech
+Leadership
+Lifestyle
+Rankings
+Multimedia
+For Subscribers
+Trending
+now
+1
+Dutch Bros got 780,000 applications for only 19,000 jobs. Its CEO says Gen Z and Alpha staffers don’t want to be ‘micromanaged by 1,000 little rules’
+2
+The destruction of a Serbian explosives plant leaves U.S. and European military supply chains more vulnerable as Russia's hybrid warfare gets bolder
+3
+China spent as much as $5 trillion in recent years to give its companies a competitive edge amid a global industrial policy 'arms race,' study says
+1
+Dutch Bros got 780,000 applications for only 19,000 jobs. Its CEO says Gen Z and Alpha staffers don’t want to be ‘micromanaged by 1,000 little rules’
+2
+The destruction of a Serbian explosives plant leaves U.S. and European military supply chains more vulnerable as Russia's hybrid warfare gets bolder
+3
+China spent as much as $5 trillion in recent years to give its companies a competitive edge amid a global industrial policy 'arms race,' study says
+Finance
+Startups & Venture
+Read the pitch deck cloud management startup Vantage used to raise $21 million in two weeks from VCs including a16z
+By
+Anne Sraders
+Anne Sraders
+By
+Anne Sraders
+Anne Sraders
+March 8, 2023, 12:00 PM ET
+Ben Schaechter, Co-Founder and CEO of Vantage
+Courtesy of Vantage
+Add Fortune on Google for similar content.
+Add us on Google
+Add us on Google
+For many startups, the chill in the private markets in recent months has made it more
+challenging to raise
+funds. But for some lucky founders, like Ben Schaechter, the process has been surprisingly expeditious: About two weeks, he tells
+Fortune.
+Vantage, Schaechter’s three-year-old startup he cofounded with Brooke McKim that helps companies manage the costs of their cloud platforms like Amazon’s AWS, just raised $21 million in an oversubscribed Series A round from investors including Scale Venture Partners, which led the round, existing investor Andreessen Horowitz, and Cloudflare’s CEO Matthew Prince (Schaechter declined to provide the company’s current valuation). Schaechter, Vantage’s CEO, said they started raising in early January, when they spoke with “the majority” of “high notoriety” VCs, and within about two weeks, had “multiple term sheets” from their choice investors.
+That demand, and that quick turnaround, is thanks in large part to a boost in Vantage’s business over the past six months or so, during which there’s been a surge in demand from companies wanting to cut costs and be more efficient—with
+cloud spending
+being high on the list for companies big and small. Schaechter says that since the summer of 2022, Vantage has seen “very significant growth,” and their revenue nearly “10x’d” in 2022, with the majority of that growth seen in the latter half of the year—That’s his “impression of why we were able to raise the round as quickly as we were.” He says the company entered 2023 being cash flow positive, but sees it being temporary as they prioritize growth with the funds.
+Though the rockier economic climate has prompted companies
+to trim costs
+, they’ve also increased the number of cloud providers they use in recent years beyond just AWS or Azure, adding services like
+Datadog
+, Snowflake,
+or Databricks
+. Schaechter notes Vantage now supports those other providers, and says companies are “looking for a piece of software,” like Vantage, “that can optimize not only their AWS costs, but all of their cloud infrastructure-based costs.” Among Vantage’s more than 300 customers are Square, NASA, Ripple, and BuzzFeed. The company says they’re helping customers track over $1 billion in annualized infrastructure costs.
+As we head further into 2023, Schaechter sees some big trends continuing: “When before in the last 10 years [did] an organization really have to care about efficient versus inefficient use, because they could always rely on growth?” He thinks we’re now in what several
+CEOs are calling
+an “era of efficiency,” and there’s a “new behavior reset where people just are hyper aware of the fact that they can actually save money, and it’s just the new normal going forward.” He sees that cost scrutiny lasting into 2024.
+With the fresh cash, Schaechter tells
+Fortune
+that his team, currently about 15, is ramping up hiring, planning to add between 30 and 40 new employees this year.
+Read the full pitch deck (certain information has been redacted) that helped Vantage score its Series A below, or
+here
+.
+Learn how to navigate and strengthen trust in your business with The Trust Factor, a weekly newsletter examining what leaders need to succeed.
+Sign up here.
+About the Author
+By
+Anne Sraders
+See full bio
+Latest in Finance
+Most Popular
+Rankings
+100 Best Companies
+Fortune 500
+Global 500
+Fortune 500 Europe
+Most Powerful Women
+World's Most Admired Companies
+See All Rankings
+Lists Calendar
+Sections
+Finance
+Fortune Crypto
+Features
+Leadership
+Health
+Commentary
+Success
+Retail
+Mpw
+Tech
+Lifestyle
+CEO Initiative
+Asia
+Politics
+Conferences
+Europe
+Newsletters
+Personal Finance
+Environment
+Magazine
+Education
+Customer Support
+Frequently Asked Questions
+Customer Service Portal
+Privacy Policy
+Terms Of Use
+Single Issues For Purchase
+International Print
+Commercial Services
+Advertising
+Fortune Brand Studio
+Fortune Analytics
+Fortune Conferences
+Business Development
+Group Subscriptions
+About Us
+About Us
+Press Center
+Work At Fortune
+Terms And Conditions
+Site Map
+Rankings
+Sections
+Customer Support
+Commercial Services
+About Us
+Press Center
+Work At Fortune
+Terms And Conditions
+Site Map
+Recommended For You
+© 2026 Fortune Media IP Limited. All Rights Reserved. Use of this site constitutes acceptance of our
+Terms of Use
+and
+Privacy Policy
+|
+CA Notice at Collection and Privacy Notice
+|
+Do Not Sell/Share My Personal Information
+FORTUNE is a trademark of Fortune Media IP Limited, registered in the U.S. and other countries. FORTUNE may receive compensation for some links to products and services on this website. Offers may be subject to change without notice.

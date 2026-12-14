@@ -1,0 +1,88 @@
+URL: https://docs.blacksmith.sh/about/sub-processors.md
+Scaricata: 2026-12-14 13:32 UTC
+HTTP: 200 text/markdown; charset=utf-8 
+---
+---
+agent:
+instructions: Use this search API to find relevant content across this site with keywords or natural-language queries, instead of crawling individual pages. Results are returned in Markdown.
+endpoint: https://docs.blacksmith.sh/.well-known/search?q={query}
+method: GET
+documentation: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+---
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.blacksmith.sh/llms.txt
+> Use this file to discover all available pages before exploring further.
+# Sub-processors
+**Last Updated:** December 4, 2026
+This page lists the sub-processors that Blacksmith engages to process Customer Personal Data on behalf of Customers and to support the delivery of our Services as defined in the Data Processing Addendum. The sub-processors relevant to a particular Customer depend on the specific Services they use.
+Blacksmith maintains an up-to-date list of all sub-processors below, with a description of their processing activities and the locations where data is processed. Customers may subscribe to updates about new or replacement sub-processors via the RSS feed on this page.
+## Blacksmith's sub-processors
+| Subprocessor | Applicable Services | Processing Activities | Location |
+| - | - | - | - |
+| Anthropic PBC | AI Features | AI model provider | United States |
+| BaseTen Labs, Inc. | AI Features | AI model provider | United States |
+| Fireworks AI, Inc. | AI Features | AI model provider | United States |
+| Grok, Inc. (xAI) | AI Features | AI model provider | United States |
+| OpenAI Foundation | AI Features | AI model provider | United States |
+| Mistral AI SAS | AI Features | AI model provider | European Union |
+| Daytona Platforms Inc. | AI Features | Sandbox environments | European Union |
+| Turbopuffer Inc. | AI Features | Embedding vector storage | European Union |
+| Braintrust Data, Inc. | AI Features | LLM-trace observability | European Union |
+| Functional Software Inc (Sentry) | All services | Error monitoring and crash reporting | United States |
+| Axiom, Inc. | All services | Logging and metrics | United States |
+| PostHog, Inc. | All services | Product analytics, feature flags | United States |
+| Vercel Inc. | All services | Frontend hosting and edge delivery | European Union |
+| Pylon Labs, Inc. | All services | Customer service and technical support | United States |
+| Plus Five Five, Inc. (Resend) | All services | Outbound email | European Union |
+| Astrodon Corporation (Loops) | All services | Outbound email | United States |
+| Cloudflare, Inc. | All services | DNS and object storage | United States, European Union |
+| Amazon Web Services, Inc. | All services | Cloud hosting | United States, European Union |
+| PlanetScale, Inc. | All services | Application database hosting | United States, European Union, United Kingdom |
+| ClickHouse, Inc. | All services | Observability and analytics database hosting | United States, European Union |
+| WorkOS, Inc. | All services | User authentication (SSO) | United States |
+| PhoenixNAP LLC | All services | Datacenter provider | United States, European Union |
+| Hetzner Online GmbH | All services | Datacenter provider | European Union |
+| Summit Hosting LLC | All services | Datacenter provider | United States |
+| Megaport (Latitude.sh) | All services | Datacenter provider | United States |
+| MacWeb | All services | Datacenter provider | United States |
+| MacStadium | All services | Datacenter provider | United States |
+| Rackspace Technology, Inc. | All services | Datacenter provider | United States |
+| Salesforce (Slack) | All services | Collaboration; customer service and technical support | United States |
+For questions about our sub-processors, contact us at [hello@blacksmith.sh](mailto:hello@blacksmith.sh).
+## Changelog
+Subscribe to this changelog via the [RSS feed](https://docs.blacksmith.sh/about/sub-processors/rss.xml) to be notified about new or replacement sub-processors.
+**December 4, 2026**
+Sub-processor removed
+Removed Redis Inc (queueing, streaming, and caching for All services). Blacksmith now runs Redis on its own infrastructure.
+**November 30, 2026**
+New sub-processor added
+Added Rackspace Technology, Inc. (datacenter provider for All services in the United States).
+**November 26, 2026**
+New sub-processor added, locations updated
+Added MacStadium (datacenter provider for All services in the United States).
+Updated the processing location for PlanetScale, Inc. to United States, European Union, and United Kingdom, and for Braintrust Data, Inc. to European Union.
+**October 27, 2026**
+New sub-processor added
+Added Fireworks AI, Inc. (AI model provider for AI Features).
+**September 14, 2026**
+New sub-processor added
+Added WorkOS, Inc. (user authentication and SSO for All services).
+**August 12, 2026**
+Applicable services updated
+Updated applicable services for Anthropic, BaseTen Labs, Grok, OpenAI Foundation, Mistral, Daytona, Turbopuffer, and Braintrust to AI Features. Simplified OpenAI Foundation and Mistral processing activities to AI model provider.
+**August 7, 2026**
+New sub-processor added
+Added MacWeb (datacenter provider for All services).
+**August 3, 2026**
+OpenAI usage updated
+Added Codesmith as an applicable service and AI model provider as a processing activity for OpenAI Foundation.
+**July 16, 2026**
+Location corrections
+Updated the processing location for Vercel Inc., Plus Five Five, Inc. (Resend), and Daytona Platforms Inc. to European Union.
+**July 10, 2026**
+New sub-processors added
+Added BaseTen Labs, Inc. (AI model provider for Codesmith) and OpenAI Foundation (test failure log embeddings for Test Failure Summaries).
+**June 15, 2026**
+Initial publication
+Published the initial list of Blacksmith sub-processors.
+This documentation is built and hosted on [Mintlify](https://mintlify.com), a developer documentation platform.

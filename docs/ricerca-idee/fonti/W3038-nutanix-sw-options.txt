@@ -1,0 +1,805 @@
+URL: https://www.nutanix.com/en_au/products/cloud-platform/software-options
+Scaricata: 2026-12-14 13:27 UTC
+HTTP: 200 text/html;charset=utf-8 
+---
+Nutanix Licensing and Cloud Platform Software Options | Nutanix
+Support
+Services
+Contact Us
+Australia (English)
+Deutschland (Deutsch)
+España (Español)
+France (Français)
+Italia (Italiano)
+English
+日本 (日本語)
+Latinoamérica (Español)
+Brasil (Português)
+台灣 (繁體中文)
+United Kingdom (English)
+Australia (English)
+Asia Pacific (English)
+대한민국(KR)
+Go to Section
+What We Do
+Products
+Products
+Nutanix Cloud Platform
+Nutanix Central
+Nutanix Central
+Prism
+Nutanix Cloud Infrastructure
+Nutanix Cloud Infrastructure
+AOS Storage
+AHV Virtualization
+Nutanix Kubernetes Platform
+Nutanix Disaster Recovery
+Flow Network Security
+Flow Virtual Networking
+Nutanix Cloud Clusters (NC2)
+Nutanix Kubernetes Platform
+NCI with External Storage
+Nutanix Database Service
+Nutanix Database Service
+Nutanix Database Service (NDB) on Public Cloud
+Nutanix Cloud Manager
+Nutanix Cloud Manager
+Intelligent Operations
+Self-Service
+Cost Governance
+Nutanix Security Central
+Nutanix Unified Storage
+Nutanix Unified Storage
+Files Storage
+Objects Storage
+Volumes Block Storage
+Nutanix Data Lens
+End User Computing
+For Deployment Success
+Nutanix Move
+Hardware Platforms
+Software Options
+Sizer Configuration Estimator
+X-Ray Performance & Reliability Tests
+LCM Full-stack Update Manager
+Insights Support Automation
+Nutanix Kubernetes® Platform
+Nutanix Kubernetes® Platform
+Nutanix Data Services for Kubernetes
+Cloud Native AOS
+Multicloud Kubernetes
+Nutanix Enterprise AI
+Solutions
+Solutions
+Cloud
+Business Continuity & Disaster Recovery
+Business-Critical Apps
+Cloud Native
+Sovereign Cloud
+Edge (& ROBO)
+Hybrid Cloud
+Private Cloud
+Security
+Sustainability & IT
+Databases
+Database-as-a-Service
+End-User Computing
+Citrix
+End-User Computing
+Applications
+AI / ML
+Industry Solutions
+Automotive
+Financial Services
+Government and Education
+Healthcare
+Legal
+Manufacturing
+Media & Entertainment
+Retail
+Service Providers
+Solutions Architecture Documentation
+Partners
+Partners
+Partner Network
+Find a Partner
+Technology Alliances
+System Integrators
+OEM Partnerships
+Consulting Partners
+Training Providers
+Reseller Partners
+Service Providers
+Not Yet a Partner?
+Become a Partner
+Already a Partner?
+Login
+Request Portal Access
+XPAND Demand Center
+Resources
+Resources
+Read
+Blog
+Resources Library
+Analyst Reports
+Customer Stories
+Glossary
+How to
+The Forecast
+CXO Focus
+Newsroom
+Tech Center
+Hybrid Multicloud Hub
+Watch
+On-Demand Webinars
+Videos
+Attend
+Events and Webinars
+Training
+Certifications
+Bootcamp
+Connect
+Support & Services
+Partner Portal
+Community
+Developer Portal
+Nutanix User Group
+Executive Briefing Experience
+Contact Us
+Test Drive
+Search
+Nutanix Cloud Platform
+Nutanix Cloud Platform Software Options
+Nutanix Cloud Platform packages are available in several editions to meet your infrastructure needs with the right set of capabilities.
+Go to Section
+Nutanix Cloud Infrastructure
+Nutanix Kubernetes Platform
+Nutanix Agentic AI
+Nutanix Cloud Manager
+Nutanix Unified Storage
+Nutanix Database Service
+NCI-VDI
+Nutanix Edge Solutions
+Nutanix Cloud Infrastructure (NCI)
+Nutanix Cloud Infrastructure (NCI)
+is a complete software stack to unify your hybrid cloud infrastructure including compute, storage and network, hypervisors and containers, in public or enterprise clouds; all with built-in resilience, self-healing, disaster recovery capabilities, and security. It includes enterprise data services and consolidated storage, data protection and disaster recovery, native virtualization and container management, networking and security.
+NCI Overview
+NCI-D Overview
+NCI-C Overview
+NCI Software Editions
+STARTER
+PRO
+ULTIMATE
+Core set of software functionality
+Rich data services, resilience and management features
+The full suite of Nutanix software capabilities to tackle complex infrastructure challenges
+Ideal For
+Small-scale deployments with a limited set of workloads (on-prem only)
+Running multiple applications or large-scale single workload deployments (on-prem or in public clouds)
+Multi-site deployments and advanced security requirements (on-prem or in public clouds)
+Enterprise Data Services
+STARTER
+PRO
+ULTIMATE
+Max Cluster Size
+12
+>12*
+>12*
+Heterogeneous Clusters
+VM-centric Snapshots & Clones
+Data Tiering
+Online Cluster Grow/Shrink
+Data Path Redundancy
+Tunable Redundancy Factor
+2
+2 or 3
+2 or 3
+Availability Domains
+Node
+Node, Block, Rack
+Node, Block, Rack
+Basic Compression (LZ4) - Inline and post process
+Deep Compression (LZ4HC) - Greater efficiency for cold data
+Cache Deduplication
+Capacity Deduplication
+Erasure Coding (EC-X)
+VM Centric Storage QoS
+VM Flash Mode
+Consolidated Storage Services
+Volume Groups
+- in-cluster VMs
+Volume Groups
+- external access
+Backup of Nutanix only
+Primary AND Backup Uses
+Primary AND Backup Uses
+Files/Objects Storage (included capacity)
+1
+1 TiB Free Capacity
+1 TiB Free Capacity
+1 TiB Free Capacity
+Cloud Storage (
+Amazon EBS
+attach for NC2 on AWS)
+Data Protection and Disaster Recovery
+Async Replication (RPO = 1 hr or greater)
+Application Consistent Snapshots
+Self-Service Restore
+Multicloud Snapshot Technology
+Multiple Site DR (many to one, one to many, many to many)
+2
+Metro Availability
+Adv Replication add-on license
+Sync Replication (RPO = 0)
+Adv Replication add-on license
+NearSync Replication (RPO = 1-15 min)
+Adv Replication add-on license
+Advanced Orchestration with Runbook Automation
+Adv Replication add-on license
+Security
+Client Authentication
+Cluster Lockdown
+Data-at-Rest Encryption (Software-based & SED)
+3
+**
+Native KMS
+3
+**
+Enterprise Compute
+Nutanix AHV Virtualization
+Credential Guard
+vGPU and GPU Passthrough
+HA Guaranteed Failover
+Nutanix Kubernetes Platform
+4
+NKP Starter
+NKP Starter
+VM-Host Affinity Policies
+Advanced Processor Compatibility
+Automatic Cluster Placement
+VM:VM anti-affinity
+Cross-Cluster Live Migration
+Data Services for Kubernetes
+App Centric local snapshots and restore
+Nutanix Data Services for Kubernetes add-on
+Nutanix Data Services for Kubernetes add-on
+App Centric Asynchronous DR (RPO > 1 hr)
+Nutanix Data Services for Kubernetes add-on
+Nutanix Data Services for Kubernetes add-on
+Networking and Network Security
+Overlay Networking
+Microsegmentation
+Security add-on license
+Management and Analytics
+Multi-Cluster management with Prism Central
+Infrastructure management, monitoring and health
+Enterprise authentication and RBAC
+REST APIs
+Comprehensive search
+Insights
+LCM
+Foundation
+Foundation Central
+* Refer to
+Nutanix Configuration Maximums
+on the Nutanix portal
+**included in Pro edition starting with NCI 7.3
+1: Files/Objects storage included with NCI Starter does not include Data-at-Rest Encryption (Software-based and SED). ​
+2: Multisite with SyncRep/Metro/MST requires NCI Pro + Advanced Replication or NCI Ultimate. Multisite with Async/MST requires NCI Pro​.
+3: Encryption support is subject to export laws. Contact your account representative to confirm eligibility. Refer to the hardware compatibility list for supported server models. Data-at-rest-encryption is required for Self Encrypting Drives (SED) or software-based encryption.
+4: Nutanix Kubernetes Platform Pro and Ultimate can be purchased as add-on licenses to any NCI cluster. Refer to the Nutanix Kubernetes Platform section below for license tier details.
+Nutanix supports freedom of choice of hypervisor and container platform, by offering a version called NCI Data that delivers rich data and storage services but does not include Nutanix compute and networking capabilities (grey rows in the table above are not included in NCI Data). Support for Hypervisor specific features, such as GPU support on ESXi, is not impacted by NCI Data licensing tiers.
+NCI licenses are purchased and applied on the number of physical CPU cores capacity in your deployment. Licenses are portable across hardware platforms and are available in 1 through 5-year term options.
+Nutanix Unified Storage (NUS)
+and
+Nutanix Database Service (NDB)
+can also be added to clusters running NCI (minimum Pro version required to add NDB, no minimum version to add NUS).
+Nutanix Kubernetes Platform
+NKP Overview
+Starter
+Pro
+Ultimate
+Ideal for
+The fastest, easiest way to run Kubernetes on Nutanix
+An enterprise-ready stack ready to take applications in a cluster to production
+True fleet management for clusters running on premises, in the cloud, or anywhere
+CSI
+RBAC & SSO
+Load Balancing
+Flow CNI
+Bring-Your-Own-OS
+No: Rocky Linux only
+Deployment Options
+NCI (AHV Only)
+NCI, vSphere, bare metal, public cloud
+NCI, vSphere, bare metal, public cloud
+NKP Metal
+Observability Stack
+Service Mesh/Serverless
+AI Navigator Chatbot
+NDK
+on NCI
+on NCI
+Fleet Management
+K8s Multitenancy & Insights
+K8s Catalog & Cost Mgmt.
+NKP licenses can be purchased and applied to worker nodes in both management and workload/attached clusters based on either the number of physical CPU cores if running on bare-metal, or the number of vCPUs in your deployment if running on VMs (including in the public cloud). Control plane nodes do not require licenses.
+NKP can either be purchased on its own for deployments on NCI, on vSphere, on public cloud, or on bare-metal, or it can be purchased as a Full Stack SKU that includes NCI, NKP, as well as NDK, NUS, and NDB for Pro and Ultimate editions. See below for additional information on Full Stack licensing.
+A separate “NKP Cloud Kubernetes” SKU is available for managing Amazon EKS or Azure AKS clusters. This is an NKP Ultimate SKU designed specifically for managing the EKS or AKS environments. A dedicated NKP management cluster is deployed for in these environments that requires and uses the same licenses.
+Nutanix Kubernetes Platform Full Stack Editions
+Starter
+Pro
+Ultimate
+NCI
+NCI Starter
+NCI Pro
+NCI Ultimate
+NKP
+NKP Starter
+NKP Pro
+NKP Ultimate
+NDK
+NUS
+NUS Pro 5 TiB (per cluster)
+NUS Pro 5 TiB (per cluster)
+NDB
+NDB 10 vCPUs (per cluster)
+NDB 10 vCPUs (per cluster)
+NKP Full Stack licenses are purchased and applied on the number of physical CPU cores capacity in your deployment with no additional NKP licenses required for worker nodes. Included entitlements for NDB and NUS within NKP Full Stack are provided strictly on a per cluster basis and cannot be pooled or reallocated across clusters.
+Nutanix Agentic AI
+Nutanix Agentic AI
+is a full-stack software platform that delivers a cloud operating model for AI Factories. With its AI Services Catalog, Nutanix Agent Gateway and Nutanix AI Inference components layered on an AI-optimized infrastructure platform, Nutanix Agentic AI unifies infrastructure, Kubernetes, and data so enterprises can build, run, and govern agentic AI with sovereign-ready security and token-efficient economics. It runs across on-premises, neoclouds, and OEM partner platforms with a single operating model, providing a unified AI platform across various substrates and form factors.
+Nutanix Agentic AI includes products such as Nutanix Agent Gateway and Nutanix AI Inference.
+Nutanix Agent Gateway & Nutanix AI Inference Overview
+Nutanix Agent Gateway
+Nutanix Agent Gateway
+is licensed by Access Keys. Each unique user, agent combination requires one Endpoint API Key and one MCP Key.
+Endpoint API Keys provide access to unified endpoints, which connect users and agents to large language models (LLMs).
+MCP Keys provide access to MCP connectors, which connect users and agents to business tools.
+Access Keys required = Number of unique user, agent combinations × 2
+The same Endpoint Key can be used across multiple unified endpoints, and the same MCP Key can be used across multiple MCP connectors.
+Nutanix Agent Gateway is available in a single license tier called Starter. Initial purchase requires a minimum quantity of 200 access keys. Additional access keys can be added-on with the Starter license.
+Starter
+Access Keys included
+200
+Deployment Options
+Manager Service Provider (on hosted Nutanix Kubernetes Platform)
+Hyperscaler (Amazon EKS, Azure AKS, Google Cloud GKE) or
+Existing Infrastructure (e.g., Nutanix Kubernetes Platform, OCP, K3S)
+Observability
+Dashboard for unified endpoint usage and performance metrics
+OpenTelemetry compliant logs and traces
+Audit logs for all management operations
+Control
+Unified Endpoint Policies (token-based rate limiting, fallback, load balancing)
+MCP Access Controls
+User Management
+Time to Value
+Simple UI
+Provider interface translation
+Agents with Unified Endpoints and MCP tools for quick experimentation in Labs
+Nutanix AI Inference
+Nutanix AI Inference
+is licensed per vCPUs or GPU RAM GBs.
+Nutanix AI Inference can be deployed on any supported Kubernetes distribution anywhere, including virtual or bare metal, and supported public clouds (AWS EKS, Azure AKS, and Google Cloud GKE).
+Nutanix AI Inference is metered by either aggregate GPU RAM for inference clusters with GPUs installed*, or by vCPUs used by worker nodes running inferencing for clusters with no GPU accelerators.
+*GPU RAM GB license is provided in 1 GB entitlement increments that are quantified across all GPUs in a cluster.
+Observability
+Built-in visual dashboards displaying usage and performance metrics
+Export granular metrics via OpenTelemetry collectors
+Control
+Model Role-Based Access Controls (RBAC)
+Model Active Directory Single Sign-On (AD SSO) Integration
+Model Audit Logging
+Palo Alto Networks Prisma AIRS® Integration: Model Scanning and Endpoint Security
+Support for airgapped deployment of open-weight and NVIDIA NIM models
+Time to Value
+Simple, Enterprise-Grade UI
+Curated model catalog with validated models from Hugging Face and NVIDIA
+Upload Your Own AI Models (LLMs) & Batch Inference
+Model Fine-Tuning
+vLLM Sandbox for testing and experimenting latest community versions of vLLM
+Nutanix Agentic AI Full Stack Solution
+Nutanix Agentic AI Full Stack Solution
+includes Nutanix Agent Gateway and Nutanix Kubernetes Platform as required products. Nutanix Cloud Manager, Nutanix Unified Storage, and Nutanix AI Inference are available as optional products.
+Product
+Note
+Nutanix Agent Gateway
+Mandatory
+Nutanix Kubernetes Platform Full Stack Starter, Pro, or Ultimate tier
+Nutanix Kubernetes Platform Pro or Ultimate tier
+Mandatory; choose only one option and any tier
+Nutanix Cloud Manager Starter, Pro, or Ultimate tier
+Optional add-on; choose any tier
+Nutanix Unified Storage Starter or Pro tier
+Optional add-on; choose any tier
+Nutanix AI Inference vCPU or GPU RAM GB
+Optional add-on; choose any option
+Nutanix Central
+Nutanix Central
+is a unified management console for Nutanix environments. It provides global visibility and control, streamlining governance, operations, and navigation for increased efficiency. The integrated Nutanix Marketplace streamlines the deployment of Nutanix and partner applications across domains.
+Nutanix Central is included with the following products and licenses:
+Any tier of Nutanix Cloud Platform (NCP)
+Any tier of Nutanix Cloud Infrastructure (NCI) AND Nutanix Cloud Manager (NCM)
+For customers on our
+legacy portfolio
+, Nutanix Central is included with any AOS tier license AND a Prism Pro, Prism Ultimate, or Calm license
+Nutanix Central is available in two deployment options:
+Nutanix Central SaaS
+Nutanix Central On-Premises
+Nutanix Central
+Nutanix Cloud Manager (NCM)
+Nutanix Cloud Manager (NCM)
+offers our customers simplicity and ease of use to build and grow their cloud deployments faster and realize rapid ROI, by providing intelligent operations, self service and orchestration, visibility and governance of spend, security and teams, all through a unified management solution.
+NCM Overview
+NCM Software Editions:
+Starter
+Pro
+Ultimate
+Ideal for
+Infrastructure AIOps: monitoring, planning, rightsizing and low code automation
+IaaS across private clouds, plus cost governance
+Enterprise deployments, supporting complex app automation, security features and governance workflows
+Intelligent Operations
+Reporting
+Customizable dashboard
+Capacity Forecast and Planning
+Resource Inefficiency Detection and Right-sizing
+Support for ESXi on non-NCI Environments
+Low-code/No-code Operations Automation
+SQL Server Monitoring for IT Ops
+Self-tuning with Machine Learning
+Cost Governance
+Cost Metering for Private Cloud Resources
+Budgeting and Chargeback
+Self-Service
+Self-Service Marketplace
+IaaS (Single VM) Blueprints
+Advanced Orchestration Runbooks
+App (Multi VM) Blueprints
+Governance (Approvals & Scheduler)
+Security Compliance
+Security Monitoring & Remediation
+Network Security Planning
+Regulatory Compliance
+NCM licenses can be purchased and applied on the number of physical CPU cores capacity in your deployment. Licenses are portable across hardware platforms and are available in 1 through 5-year term options.
+Nutanix Cloud Platform (NCP) Bundles
+Nutanix Cloud Infrastructure (NCI) and Nutanix Cloud Manager (NCM) can be purchased together in 3 ‘better together’ Nutanix Cloud Platform (NCP) bundles:
+Nutanix Cloud Platform (NCP) Edition
+Nutanix Cloud Infrastructure (NCI) Edition included
+Nutanix Cloud Manager (NCM) Edition included
+NCP Starter
+NCI Pro
+NCM Pro
+NCP Pro
+NCI Ultimate
+NCM Pro
+NCP Ultimate
+NCI Ultimate
+NCM Ultimate
+Nutanix Unified Storage
+Nutanix Unified Storage
+is a software-defined data services platform that consolidates file, object, and block storage services. Built on top of Nutanix Cloud Platform, Unified Storage is built for scale and performance with a rich set of advanced data services. NUS offers agility, flexibility, and simplicity to deploy and manage modern applications and services at the core, in the cloud, or edge.
+NUS Overview
+Nutanix Unified Storage can be deployed in two possible ways:
+Mixed Mode:
+Applications and storage services run on the same cluster. When running in mixed mode, NCI or NCP licenses are needed in addition to NUS licenses.
+Dedicated Mode:
+Cluster is used only for storage with applications running on external servers. Only NUS licenses are needed when running in dedicated mode.
+When running in dedicated mode, a max of
+1 user/application VM
+is allowed per node in the cluster excluding any system VMs (CVM and FSVMs). If more user/application VMs are needed, the cluster must be configured in mixed mode with the appropriate NCI or NCP licenses.
+Nutanix Unified Storage is licensed per usable TiB.
+Nutanix Unified Storage Editions:
+Starter
+Pro
+Ideal for
+Low-cost capacity-optimized files and objects use cases such as Backup, Archive and Video Surveillance
+All general-purpose and performance use cases such as AI/ML, HPC, Big Data Analytics, Manufacturing, Healthcare and Home Directories
+Storage Services
+Nutanix Files
+Archive use cases only with >500TiB per cluster and no/low random IO requirement
+Nutanix Objects
+Nutanix Volumes
+Performance and Efficiency
+Server Type
+Hybrid only
+All-Flash and Hybrid
+Performance Optimization
+Throughput only
+Throughput and Random IOPS
+Erasure Coding
+Inline Data Compression and Deduplication
+Files and Objects Tiering to Cloud/Objects Data Store
+User/Group Quotas for Files and Objects
+S3 Select
+Objects Multi-cluster
+Management
+Prism Central
+Objects Browser
+Global S3 Namespace
+Kubernetes CSI and COSI Support
+Data Protection
+Metro File Server Sync (Zero RPO with automatic failover)
+Advanced Replication add-on
+Smart DR File Share Snapshots and Replication (Few mins RPO
+Streaming Object Replication
+Change-file Tracking (CFT) Backup
+Security
+Data-at-Rest Encryption (Software-based and SED)
+Security add-on
+Flow Microsegmentation
+Security add-on
+Security add-on
+Files VPC
+Role-based Access Control (RBAC)
+Compliance
+WORM Compliance for Files and Objects
+S3 Object Locking
+Object Versioning
+Anti-virus Software Integration
+Data Migration and Mobility
+Built-in File Migration from 3rd Party (NFS and SMB)
+Smart Sync File Share Consolidation
+1: A cluster has a single identity; Starter and Pro cannot be applied to the same cluster.
+2: NUS licenses are not needed for Volume Groups if the storage is deployed on an NCI-Pro/Ultimate Cluster. For NCI-Starter licenses, Volume Group access is only supported for VMs running within the cluster.
+3: For data synchronization and disaster recovery replication, NUS licenses are required on both the source and target clusters, quantity should cover the consumed capacity at each site respectively.
+NUS Add-ons
+The following optional add-on licenses are available with NUS:
+Advanced Replication add-on
+includes Metro File Sync Replication, Near-sync FSVM-level Replication. Advanced Replication add-on is available only with NUS Pro and is licensed per usable TiB.
+Security add-on
+includes Data-at-Rest Encryption (Software-based and SED) and microsegmentation, and is licensed per usable TiB.
+Nutanix Data Lens (NDL)
+includes Ransomware Protection and Recovery, Permissions Risk Analysis, Auditing, Behavioral Analytics and Alerts, Active Risk Remediation. Data Lens is available for both NUS Pro and NUS Starter. For more information about various Data Lens options, refer to the NDL Software Options section.
+Depending on whether the cluster is deployed in mixed mode or dedicated mode, the appropriate NCI or NUS add-on license needs to be added as follows:
+Capability
+NCI Mode
+Dedicated Mode
+Advanced Replication
+NCI Advanced Replication Add-On
+NUS Advanced Replication Add-On
+Security
+NCI Security Add-On
+NUS Security Add-On
+NDL - Software Options
+Nutanix Data Lens
+is a cyberstorage solution offering ransomware resilience and global data visibility for unstructured data on Nutanix Cloud Platform (NCP). This data analytics service proactively assesses and mitigates data security risks by identifying anomalous activity, auditing user behavior, and adhering to compliance requirements. while enabling efficient data lifecycle management.
+Nutanix Data Lens has two possible deployment options:
+SaaS option:
+This deployment option is designed for scale, simplicity, and global visibility across regions and sites. The Nutanix Data Lens (SaaS) offering remains the recommended path as it offers the fastest time-to-value and unlimited scalability.
+Self-service onboarding for current Nutanix Unified Storage Customers through
+My Nutanix Portal
+.
+Self-managed on-prem option:
+The Nutanix Data Lens (On-Prem) deployment option is designed for dark sites, sovereignty, and strict compliance. It is recommended for organizations where data, including metadata, cannot be removed from the security perimeter. It runs entirely within your datacenter, providing the same core analytics and security capabilities as our SaaS offering, but with zero external data transmission. Data Lens (On-Prem) is available in two editions - Starter & Pro.
+Self-service onboarding for current Nutanix Unified Storage customers is available through Prism Central Marketplace.
+Data Lens is licensed per usable TiB.
+*For a limited time, NUS customers may be eligible for a 60-day trial. Please visit
+www.nutanix.com/data-lens-promo
+for more information.
+Starter (On-Prem)
+Pro (On-Prem)
+Starter (SaaS)
+Pro (SaaS)
+Ideal for
+Data Management & basic ransomware detection solution
+Comprehensive data security, compliance, and analytics solution
+Data Management & basic ransomware detection solution as a Service
+Comprehensive data security, compliance, and analytics solution as a Service
+Data Sources
+Nutanix Files Storage
+Nutanix Object Storage
+Amazon S3
+Data Management
+File metadata reporting (Data Aging, Duplicate data#, Consumption, File Type, Capacity)
+Smart Tiering#
+Data Growth Trend
+Capacity Forecasting#
+With the retention add-on
+With the retention add-on
+Aggregated analytics (Server / Share / Bucket-based)
+Reporting - Instant / Scheduled Reports
+Data Security & Compliance
+Activity Monitoring & Reporting
+Analytics Data retention
+1 month
+(Extendable up to 13 months)
+1 year
+(Extendable up to 2 years)
+1 month
+(Extendable up to 13 months)
+1 year
+(Extendable up to 3 years)
+Basic Ransomware Detection & Blocking
+Advanced Ransomware Detection (Behavior-based)**
+Automated Ransomware Recovery#
+Basic Anomaly Detection**
+Advanced Anomaly Detection / Behaviour Analytics#
+CIFS/SMB Permissions / Access Risk Reporting
+Performance and Scale
+Scale
+As per sizing
+As per sizing
+Unlimited
+Unlimited
+**Available for Nutanix Files & Objects
+#Available for Nutanix Files only
+1: Prism Central is a single entity for Data Lens (On-Prem) licensing. Either the NDL Starter or the Pro license can be applied to all the file servers managed by a single Prism Central. Starter and Pro cannot be applied to the same Prism Central.
+2: An Account is a single entity for Data Lens (SaaS) licensing. Either the NDL Starter or the Pro license can be applied to all the file servers subscribed to a single account. Starter and Pro cannot be applied to the same account.
+NDL Add-ons
+The following optional add-on licenses are available with NDL:
+The additional 1-Year Analytics Data Retention add-on
+extends the data retention period by 1 year for historical audit reporting and search capabilities, applicable to the base Starter or Pro license for Data Lens (On-Prem) or Data Lens (SaaS), and is licensed per usable TiB.
+The additional 2-Year Analytics Data Retention add-on
+extends the data retention period by 2 years for historical audit reporting and search capabilities, applicable to the Pro license for Data Lens (SaaS) only, and is licensed per usable TiB.
+Nutanix Database Service
+Nutanix Database Service (NDB)
+is a hybrid multicloud DBaaS platform that makes databases a seamless part of software development while reducing the administrative burden and delivering the performance, resilience and security needed for dev, test and production workloads.
+NDB is purchased and licensed on a per core basis and can be applied in two forms: Per cluster or per VM.
+Per physical cluster - License all physical cores on a cluster, gaining better cost efficiencies by allowing an unlimited number of VMs on the licensed clusters. NCI Ultimate functionality included.
+Per VM - License all vCPUs of virtual machines (VM) managed by NDB, buy core licenses only for the virtual cores assigned to the VM. Requires NCI to be licensed separately.
+vCPU licensing (as an add-on to NCI)
+Physical cluster licensing (as a standalone platform)
+NCI Ultimate Feature Set
+NDB Feature Set
+Purchased licensing can be split across the two modes as needed and also switched from one mode to another at any time.
+Nutanix Database Service (NDB) Feature Set
+Provisioning
+Provision single instance and highly available database clusters
+Integrated Best Practices
+Customized Images and T-shirt Sizes
+Support most popular Databases including Oracle, SQL Server, PostgreSQL, MySQL and MongoDB
+Data Protection
+Point in Time Backups
+In Place and Side by Side Recovery
+Hybrid / Multi-cloud Backup tiering
+Included Unified Storage to store log data
+1
+Patching and Upgrades
+Rolling Database Patching for single instance and Database Clusters
+Major upgrade support for Oracle
+Data Management
+Thin Database cloning
+Scheduled clone refreshes
+Scaling
+Online database storage scaling with best practices
+Database Fleet Management
+Manage both new and already deployed Databases
+Full control over Database Servers
+1
+Included Unified Storage (NUS) is exclusively for log backup storage of databases managed by NDB and is capped at 200GiB/core of NDB purchased.
+Nutanix Cloud Infrastructure - VDI
+The
+NCI-VDI
+per user model offers hybrid cloud infrastructure capabilities appropriate for on-prem virtual desktop infrastructure (VDI) and Desktop as a Service (DaaS) use cases with pricing based on the peak number of concurrent user sessions. For both dedicated and shared desktop deployments, licensing is determined by the total number of users simultaneously connected to the infrastructure.​ VDI per user is an alternative to the core-based NCI licensing option and is designed to provide simple, transparent licensing for all VDI users, regardless of the underlying hardware, hypervisor, or cloud.
+NCI-VDI Overview
+Agnostic:
+Works with any EUC management platform including Citrix Virtual Apps & Desktops and VMware Horizon
+Term license:
+6 month through 5-year options
+Term license must run on a dedicated software licensed VDI cluster with no core-based licensing. Mixing of non-VDI workloads is not supported.
+Unified Storage:
+Built-in and also available as a per TiB base add-on
+No additional license cost for DR site
+Portable across on-premises and public cloud, public cloud use requires Ultimate edition
+Available in Starter, Pro, and Ultimate editions
+Cloud Native and Database Service Add-ons not available with NCI VDI. Advanced Replication and Security Add-on features require NCI Ultimate edition
+VDI STARTER
+VDI PRO
+VDI ULTIMATE
+NCI Feature Set
+Everything in NCI Starter
+Everything in NCI Pro*
+Everything in NCI Ultimate
+Nutanix Unified Storage
+5 TiB Free Capacity
+50 GB Per User
+100GB Per User
+*No add-ons are supported on VDI Pro.
+Nutanix Cloud Infrastructure - Edge (NCI-Edge)
+NCI-Edge Overview
+NCI - Edge
+is an alternative to the core-based NCI licensing option and offers a per virtual machine pricing model appropriate for edge and remote office/branch office (ROBO) use cases. NCI-Edge is restricted to small clusters running up to 25 concurrently powered-on VMs, with each VM limited to 96GB memory allocation. NCI-Edge provides the same infrastructure capabilities and benefits as NCI in a pricing model suitable for small edge deployments..
+Term license must run on a dedicated software licensed Edge cluster with no core-based licensing. Mixing of NCI license types in a cluster is not supported.
+Term license: 6 month through 5-year options
+Unified Storage: 1 TiB per cluster included, additional capacity available as a per TiB add-on
+Disaster Recovery sites require separate licensing.
+Nutanix system VMs (CVMs, PCVMs, FSVMs) do not require NCI-Edge licenses. However, non-Nutanix system VMs (e.g., vSphere vCLS) must be licensed.
+Available in Starter, Pro, and Ultimate editions
+Cloud Native and Database Service Add-ons not available with NCI Edge. Advanced Replication and Security Add-on features require NCI Ultimate edition
+NCI-EDGE STARTER
+NCI-EDGE PRO
+NCI-EDGE ULTIMATE
+NCI Feature Set
+Everything in NCI Starter with the following restrictions
+Everything in NCI Pro* with the following restrictions
+Everything in NCI Ultimate with the following restrictions
+Maximum no. of nodes in NCI-Edge cluster
+5
+5
+5
+Maximum no. of VMs in NCI-Edge cluster
+25
+25
+25
+Maximum memory allocation per VM in an NCI-Edge cluster
+96GB
+96GB
+96GB
+Nutanix Kubernetes Platform
+NKP Starter
+NKP Starter
+*No add-ons are supported on NCI-Edge Pro.
+Nutanix Cloud Manager - Edge (NCM-Edge)
+NCM-Edge Overview
+A unified IT solution for intelligent operations, self-service, security compliance and costs
+Nutanix Cloud Manager (NCM) is a hybrid multi-cloud management platform that offers Intelligent Operations, Self-Service, Cost Governance, and Security, natively with the Nutanix Platform. Key features include:
+Self-service VMs and apps defined via simple blueprints, easily created and managed through GUI/CLI.
+IT lifecycle management, providing visibility, optimization, and financial control over multi-cloud deployments.
+Near real-time detection, monitoring, and remediation of security vulnerabilities and compliance issues across multiple cloud environments.
+Nutanix Cloud Manager – Edge (NCM-Edge) provides the same capabilities as NCM, enabling intelligent operations, self-service, cost governance, and security for small edge and End-User-Computing (EUC) deployments. NCM-Edge is limited to a maximum of 25 VMs in a cluster, with each VM being limited to a maximum of 96GB of memory. NCM-Edge provides centralized visibility and control to seamlessly manage and connect infrastructure across edge locations, data centers, and public clouds through a single pane of glass, enabling consistent operations and governance.
+NCM-Edge is available in Starter, Pro, and Ultimate editions.
+STARTER
+PRO
+ULTIMATE
+Nutanix Cloud Manager – Edge (NCM-Edge) Starter
+Easily and quickly gain back the control and visibility of AHV and ESXi virtual environments across the organization by implementing Infrastructure AIOps.
+Nutanix Cloud Manager – Edge (NCM-Edge) Pro
+Empower user innovation by providing self-service automation and advance service monitoring for on-premises and public cloud from the same console, but without losing control of the infrastructure resources and their cost. Includes all features in NCM-Edge Starter, and
+Nutanix Cloud Manager – Edge (NCM-Edge) Ultimate
+Unlock the possibility of providing tailored and advanced platform services from the marketplace console, and apply additional control mechanisms for ensuring a better utilization of the resources and their security at cloud scale. Includes all features in NCM-Edge Pro, and
+What you get
+Intelligent Ops
+Reporting
+Capacity Forecast and Planning
+Resource Inefficiency Detection and Right-sizing
+Support for ESXi on non-NCI Environments
+Low-code/No-code Operations Automation
+Intelligent Ops
+SQL Server Monitoring for IT Ops
+Application Discovery
+Self-tuning with Machine Learning
+Self-Service
+Self-Service Marketplace
+IaaS VM Blueprints
+Advanced Orchestration Runbooks
+Cost Governance
+Cost Metering
+Budgeting and Chargeback
+Self-Service
+App Blueprints
+Governance (Approvals & Scheduler)
+Security Compliance
+Security Monitoring & Remediation
+Network Security Planning
+Regulatory Compliance
+What We Do
+Solutions
+Products
+Resources
+Our Customers
+Tech Terms
+Company
+Careers
+Global Offices
+Leadership
+Press Releases
+Investor Relations
+Social Responsibility
+Trust
+Diversity and Inclusion
+Support
+Support Portal Login
+Contact Support
+Product Support
+Contact Us
+Partner Login
+NEXT Community
+Blog
+Events
+© Nutanix 2026
+Terms of Use
+Privacy Statement
+Terms of Use
+Privacy Statement

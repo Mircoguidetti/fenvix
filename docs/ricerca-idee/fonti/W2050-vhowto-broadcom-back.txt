@@ -1,0 +1,299 @@
+URL: https://www.virtualizationhowto.com/2026/11/broadcom-wants-vmware-customers-back-theres-just-one-problem/
+Scaricata: 2026-12-14 13:27 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Broadcom Wants VMware Customers Back. There's Just One Problem. - Virtualization Howto
+Skip to content
+YouTube
+Twitter
+LinkedIn
+GitHub
+Facebook
+Discord
+Pinterest
+Google Profile
+BlueSky
+Virtualization Howto
+Virtualization, Cloud, DevOps, Reviews
+Search for:
+Sign in
+Subscribe
+Subscribe
+Home Lab Deals
+Home Lab Deals
+Forum
+Home Lab Deals
+DevOps
+Virtualization
+Proxmox
+VMware
+Hyper-V
+XCP-ng
+Containers
+Kubernetes
+Mini PC & Server
+Home Lab
+My Home Lab
+Nested ESXi Lab
+Proxmox Build 2025
+About
+Contact
+Disclaimer
+Free E-Books
+Podcast
+Privacy
+Newsletter
+Sign In
+Premium
+Search for:
+Home
+2026
+November
+Broadcom Wants VMware Customers Back. There’s Just One Problem.
+Broadcom Wants VMware Customers Back. There’s Just One Problem.
+November 10, 2026
+November 10, 2026
+by Brandon Lee
+Follow
+7
+Comments
+Add Us
+Add Virtualization Howto on Google
+Preferred Source
+Google Profile
+Log In
+Premium
+Subscribe without JavaScript
+Since early 2024, VMware has never been the same with he Broadcom buyout. It seems that many customers have chosen to jump ship due to the tremendous price increases and elimination of products and solutions in favor of VCF only. This hasn’t resonated well with the major of small to medium sized customers and even large VMware customers. Many have chosen to move on from VMware to alternatives like Proxmox, Hyper-V, Nutanix, and others. If you haven’t heard as of yet, in an attempt to win back some of the smaller customers Broadcom has announced a new VMware vSphere Express offering. This definitely caught my attention and this is evidently the result of some of the references to an offering that might be coming back from VMware Explore. But, there is a problem with VMware vSphere Express. Surprisingly, the biggest one may not be the price.
+VMware vSphere Express is for smaller virtualization environments
+The official announcement was made on November 4, 2026. Broadcom
+announced VMware vSphere Express
+. This is a a new offering from Broadcom that is based on vSphere 9. It is supposed to fill the gap for customers who need
+essential virtualization
+capabilities without buying into the full suite of VMware Cloud Foundation (VCF) which most don’t want or need.
+Vmware esxi host client
+It is available now for purchase. According to the announcement from Broadcom, it targets environments with up to 128 cores across their deployments. All in all, this is a pretty significant development for customers. One of the extreme frustrations from smaller shops have been feeling like they have been forced into purchasing expensive bundles of software (a.k.a VCF), that they don’t need. If all you have wanted or needed is a few ESXi hosts, a vCenter server, vMotion, and HA, you probably don’t want to have an entire private cloud platform.
+Vmware vcf catalog of services
+Broadcom has finally come to their senses by offering this new product. The company is saying that the vSphere Express offering includes the following features and capabilities as part of the license:
+vMotion
+High Availability
+vSphere Distributed Switch
+vCenter Quick Patch
+TPM 2.0
+vTPM 2.0
+I think these at least from a features perspective are dialed in pretty well on what customers actually want. Most customers just simply don’t want everything that goes with VCF. And with hardware pricing the way it is, running an entire management cluster with all the resources needed for that is a bit of insanity.
+The elephant in the room question is whether or not this will be enough to bring customers back to the fold.
+The reported $9,600 price from Broadcom has a catch
+Also, this is where I think things get pretty interesting. Broadcom has not published a universal public list price for this new VMware vSphere Express offering. However,
+Channel Dive
+reported that the distributor TD SYNNEX has listed a one-year package for
+$9,600
+. What does this include? The listed package covers 128 cores. So, this works out to about $75 per core if you are actually using all 128 cores.
+This sounds a lot better than some of the large
+VMware bundles that organizations have been looking at from Broadcom
+. However, the report from resellers is that this is a fixed 128 core purchase. So, in other words, organizations who may need a lot fewer cores than even that may still have to pay for the entire package.
+We still don’t know all the details around purchasing restrictions, etc. Customers will really have to do their due diligence to find out the terms of the purchase from the reseller.
+Also, if it is true that customers are locked into 128 cores regardless, this is what that would look like from a cores perspective if customers didn’t use all the cores they were required to purchase at $9600:
+Billable cores used
+Reported annual package cost
+Effective cost per used core
+32
+$9,600
+$300
+64
+$9,600
+$150
+96
+$9,600
+$100
+128
+$9,600
+$75
+Also, something to keep in mind is that VMware licensing calculations usually have some type of minimum cores per processor stipulation. So, you will need to check and make sure on the billable count and not just add up what you think is installed.
+Realistically, if this pans out the way it looks like it will, the smaller the environment, the less appealing this new VMware vSphere Express offering looks to be. What do you think?
+Home labs?
+This really doesn’t do anything for home lab environments. Of course we aren’t going to pay $9600 a year for
+home lab environments
+. Also, the removal of the free licenses from a paid
+VMUG subscription
+has definitely stifled anyone wanting to run VMware in the home lab. Force certification on a platform, that many businesses are wanting to get off of isn’t that appealing either, just to get licensing for your home lab.
+Proxmox has won the home lab hypervisor war
+I think realistically speaking,
+Proxmox has already won the home lab
+hypervisor war and there is no question that it is the new/only favorite when compared to VMware.
+Classic Broadcom shenanigans may include who can buy it
+Pricing is only one aspect of the new offering I think. The “eligibility” discussion is even more surprising to be honest. According to
+Channel Dive’s reporting
+, it looks like Broadcom has to approve customers who can buy it. They may also be limited to a single package that they can’t expand on. I think these “devils in the details” are super important because they keep the product from being simply something you can get the right size and buy into something that you may need to get permission to purchase? What? Really?
+Discussions on this detail and what it means?
+There is already a pretty interesting
+discussion in the VMware subreddit
+that includes an admin that says they tried to get pricing for a customer that already had vSphere Standard. The admin was told the customer was not on the approved list. Other customers look to be seeing the same thing.
+This turns into a super weird situation if you ask me. Think about the irony of this. You are a smaller VMware customer who has loyally stayed with the platform. You have continued to pay for your licenses needed. You have held off on a migration because you like the technology and hoping there would be a license introduced that could help you stay. But then you find out that you may not be eligible to purchase this.
+This doesn’t seem like a great way if you ask me to help customers have confidence in Broadcom at leasI would also be curious to know that if an environment grows beyond the 128 core limit, or if the one package restriction applies, does that mean you would be looking at VMware vSphere Foundation (VVF) instead? I would definitely want to have this in writing before making the decision and pulling the trigger.
+VMware has a trust problem that new licensing won’t fix
+The main issue that many see with VMware at this point is around trust. Organizations know the software very well and trust it due to the miles behind them they have with the product. However, it is Broadcom they don’t trust. Buying into a solution means you are not only betting on the software, but you are betting on the vendor, and future renewals along with support. That decision has to make sense for several years from now.
+From what I have seen with the reactions to the introduction of the new VMware vSphere Express is definitely mixed. But it seems like the feeling from many is that this is “too little, too late.” I think most organizations are already in the stages of figuring out how they can get off the platform as quickly as possible with a different vendor.
+A reddit post from
+November 4 thread in r/sysadmin
+has administrators discussing whether the offering comes too late. Many have alreayd started their migration and aren’t looking back at this point. Others are saying they don’t want to put themselves in a position to have to trust or rely on Broadcom for future licensing decisions.
+Proxmox momentum is hard to ignore
+Also, in lieu of the Broadcom announcement for VMware vSphere Express, it is hard to not notice the tremendous momentum that is behind Proxmox right now. Vendors are piling on to add official support for the platform.
+If you have been following recently, Everpure, formerly Pure Storage, announced official support for its storage in Proxmox VE Server. The plugin is being actively developed as we speak. Lightbits also recently was announced as an official Proxmox storage vendor. Both of these announcements followed the TrueNAS announcement of an official Proxmox plugin.
+I can’t help but think that the VMware announcement is trying to stop the bleed from the Proxmox momentum to retain the smaller customers that are jumping ship. Take a look at my recent posts on these developments:
+VMware Has Another Problem: Pure Storage Just Made Its Proxmox Support Official
+Proxmox Has a New Shared Storage Option. What Does It Mean for Home Labs in 2026?
+I Installed the New TrueNAS Proxmox Plugin in My Home Lab. Here’s the Setup
+What I would check before I would consider vSphere Express
+Here are the questions I would ask about the new VMware vSphere Express offering:
+Can I get a written confirmation from Broadcom that I am eligible to buy it?
+Can you get the exact annual price in writing?
+What are the renewal terms?
+What happens if you need more capacity, then what?
+I would also make sure that even though on paper it says you are getting vMotion and HA, there have been rumblings that vSphere Express doesn’t include DRS, vSAN, SR-IOV and other features. I would want to verify on those details. Also, keep in mind this is built on top of vSphere 9. So, older ESXi cluster hardware might not meet the supported hardware requirements. I would think they should but don’t assume anything at this point. And, with hardware pricing, it is doubtful if you have to replace your server hardware that this license would be worth it.
+Wrapping up
+Is Broadcom too late with all of this? I honestly think it depends on which customers might be eligible for the new licensing and at what point they may be in with any type of migration. I think the new license definitely brings back the simpler approach to core virtualization that many of the small shops need for their virtualization stacks. For those that are already underway with a migration, this probably comes too late. If some of the details of restrictions on this license are true too, I think Broadcom may be alienating the people they were hoping to reach with it. How about you? Is your company still running VMware? Will VMware vSphere Express change your mind on migrating to something else?
+More in this topic
+Leaving VMware Just Got Harder After Broadcom Pulled VDDK Downloads
+The Great VMware Exodus, Real Migration Stories and Alternatives for 2025
+VMware Cloud Foundation VCF 9.0 Released New Features
+Free e-book
+Download Proxmox Up and Running free — then see the rest of the Premium library on the same page.
+Get the free e-book
+Add as a preferred source on Google
+Google is updating how articles are shown. Don’t miss our leading home lab and tech content, written by humans, by setting
+Virtualization Howto as a preferred source
+.
+About The Author
+Brandon Lee
+Brandon Lee is the Senior Writer, Engineer and owner at Virtualizationhowto.com, and a 7-time VMware vExpert, with over two decades of experience in Information Technology. Having worked for numerous Fortune 500 companies as well as in various industries, He has extensive experience in various IT segments and is a strong advocate for open source technologies. Brandon holds many industry certifications, loves the outdoors and spending time with family. Also, he goes through the effort of testing and troubleshooting issues, so you don't have to.
+See author's posts
+VMware
+Tagged
+home lab
+,
+home server
+,
+vmware
+5
+1
+vote
+Article Rating
+Subscribe
+Connect with
+Login
+I allow to create an account
+When you login first time using a Social Login button, we collect your account public profile information shared by Social Login provider, based on your privacy settings. We also get your email address to automatically create an account for you in our website. Once your account is created, you'll be logged-in to this account.
+Disagree
+Agree
+Notify of
+new follow-up comments
+new replies to my comments
+Label
+Name*
+Email*
+Connect with
+I allow to create an account
+When you login first time using a Social Login button, we collect your account public profile information shared by Social Login provider, based on your privacy settings. We also get your email address to automatically create an account for you in our website. Once your account is created, you'll be logged-in to this account.
+Disagree
+Agree
+Label
+Name*
+Email*
+7
+Comments
+Oldest
+Newest
+Most Voted
+Stephen
+1 month ago
+For my home-lab I migrated to Proxmox, for work we’ve migrated to Hyper-v — and not looking back. To Me, Broadcom is not trustworthy – I wouldn’t want to start using VMware again just to have it pulled because of a business redirection.
+4
+Reply
+Brandon Lee
+Author
+Reply to
+Stephen
+1 month ago
+Stephen,
+I appreciate you sharing your thoughts here. I think a LOT of customers feel this same way now and I don’t see the vSphere Express offering slowing down migrations for most. There always feel like so many strings attached to Broadcom’s offerings as well. It starts out seeming like a great new license offering, until you start reading the fine print. Also, as a side note, how are you liking Hyper-V as your new platform? Any gotchas using it so far?
+Brandon
+0
+Reply
+Max001
+1 month ago
+I think this express is useless, has some serious limitations (svmotion)  and if you were on a small two sites  cluster you can’t create two clusters and neither buy another express.
+As an ex VMware fan and vcp I am very disappointed on broadcom ” ransoVmware” as I call it .
+What’s missing in proxmox actually is the shared storage thinprovisioning snapshot. It won’t surprise me if someone will vibecode this feature sooner or later.
+As in Europe vsphere 8 support is extended  one more year , I’m just waiting  things to evolve into something  more sustainable
+2
+Reply
+Brandon Lee
+Author
+Reply to
+Max001
+1 month ago
+Max,
+I definitely agree with you. The vSphere Express offering seems doomed before it even gets off the ground due to the “strings attached”. Hey also you will be interested in this. Check out the post I did on two open source projects that are trying to do just that, bring a VMFS like file system to Proxmox:
+https://www.virtualizationhowto.com/2026/10/two-open-source-projects-are-bringing-vmware-vmfs-like-storage-to-proxmox/
+0
+Reply
+Jason Tozer
+1 month ago
+Fool me once…….
+Their timing was terrible as well, lots of alternatives and digital sovereignty becoming a thing.
+Couldn’t have happened to a more deserving company
+2
+Reply
+Brandon Lee
+Author
+Reply to
+Jason Tozer
+1 month ago
+Jason,
+Definitely with you here. It has been hard to see how they have destroyed VMware from a customer perception perspective. I still think it is the best out there without Broadcom. But with everything that has been done with licensing and bundling, it just no longer makes sense. The other offerings are getting better and better and honestly do what most need for a hypervisor to do.
+Brandon
+0
+Reply
+Steve venn
+1 month ago
+Well they FAFO. Our tiny footprint required a bear tripling in cost. As MS shop easy move to HyperV. Slam dunk no surprises. Broadcom made its own bed.
+1
+Reply
+Free updates
+Subscribe to the newsletter
+Between the Clouds, site updates, and optional Premium — pick what you want.
+Choose channels
+Copyright © 2026
+Virtualization Howto
+Insert
+×
+Sign in or create an account
+Continue with
+Google
+Continue with
+Discord
+or use email
+Email address
+Continue
+New or returning — enter your email to sign in or create an account.
+← Back
+Create a password
+Password
+At least 8 characters.
+Create account
+Forgot password?
+Your account has been registered. We've sent you a welcome email — please check your inbox and spam folders.
+Stay in the loop
+Pick where you want updates. You can change this later.
+Virtualization Howto
+Site updates and product notes via your account email
+Between the Clouds
+Substack newsletter — virtualization, homelab, and cloud
+Go Premium
+Go Premium
+Ad-free browsing plus exclusive learning videos, training, and e-books
+Monthly — $4.99/mo
+Annual — $50/yr (best value)
+If Go Premium is on, Continue goes to secure checkout in this tab. Between the Clouds opens after checkout when that toggle is on. Site updates are saved to your account.
+Continue

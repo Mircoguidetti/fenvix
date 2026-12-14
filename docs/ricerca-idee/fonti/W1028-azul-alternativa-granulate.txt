@@ -1,0 +1,356 @@
+URL: https://www.azul.com/blog/finding-an-alternative-to-intel-granulate/
+Scaricata: 2026-12-14 13:27 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Finding an Alternative to Intel Granulate - Azul | Better Java Performance, Superior Java Support
+Java4Shell (CVE-2026-114938) critical severity memory-corruption vulnerability affects OpenJDK 17, 21, 25 and 27 on x86-64 with AVX-512. Azul has your Security-only, Stability-first™ patch
+Get Patched
+east
+Search
+Downloads
+Speak to a Java Expert
+Products
+Solutions
+Customers
+Learning
+About Azul
+Java Security
+Products
+Java Runtimes
+Azul Core
+Drop-in Oracle Java replacement whose license savings help fund your AI initiatives.
+Azul Prime
+High-performance Java platform that absorbs agentic AI demand with more throughput and lower cloud spend .
+Java Application Frameworks & Platforms
+Azul Payara Micro
+Cloud-native runtime for AI-first microservices and containers.
+Azul Payara Server
+Mission-critical app server for AI-modernized workloads migrating off WebLogic, WebSphere, and JBoss.
+Java Intelligence
+Azul Intelligence Cloud
+Runtime intelligence that scopes AI codegen, modernization, and remediation to what actually runs in production.
+Pricing
+No matter the size of your company, Azul offers competitive pricing options to fit your needs, your budget, and your ambition.
+east
+Solutions
+By Industry
+Retail
+Financial Services
+Ad Tech
+Gaming
+Higher Education
+Sports Betting & Gambling
+By Use Case
+JVM Security in the Age of Agentic AI
+Oracle Java Migration & Compliance
+Cloud Cost Optimization
+e-Commerce
+Payments
+Big Data
+Technologies
+Kafka
+Cassandra
+Solr
+Spark
+Elasticsearch
+Customers
+Customer Success
+See all Customer Success Stories
+east
+Support
+Unmatched Support
+How do we achieve 100% customer satisfaction? By delivering the best support in the industry, including 24/7/365 responsiveness and a team of dedicated Java-focused engineers averaging 20+ years of experience.
+Get Support
+east
+Learning
+Build
+Tutorials
+Documentation
+Educate
+Resources
+Webinars
+Events
+Blog
+Glossary
+Articles
+Compare
+Featured Resources
+The Cloud Cost Optimization Cookbook
+Dummies Guide to OpenJDK Migration
+The High-Performance Java Platform Benchmark Report
+Webinar
+Forrester Total Economic Impact™ (TEI) study
+Forrester reports an 129% ROI by Optimizing Java Runtime Performance.
+Download Now
+east
+About Azul
+Company
+About
+Leadership
+Careers
+Accolades
+Newsroom
+Awards
+Partners
+Find a Partner
+Become a Partner
+Partner Login
+Partner Types
+Partner Overview
+east
+Get our latest report
+2026 State of Java Survey and Report
+Insights from over 2,000 global Java users reveal the 2026 Java trends that are powering the next era of innovation.
+Get the Report
+east
+Java Security
+Security
+Security-only, Stability-first - Get Patched
+Java X-Ray Tool
+Free Java, Real Risk eBook
+JVM Vulnerability Risk Assessment
+OpenJDK CVE Tracker
+Webinar
+Free Java, Real Risk Webinar
+What 53 Common Vulnerabilities and Exposures are hiding in your Java estate?  AI is weaponizing vulnerabilities faster than your team can patch them.
+Watch Now
+east
+Products
+Solutions
+Customers
+Learning
+About Azul
+Java Security
+Search
+Java Downloads
+Speak to a Java Expert
+Java Runtimes
+Azul Core
+Drop-in Oracle Java replacement whose license savings help fund your AI initiatives.
+Azul Prime
+High-performance Java platform that absorbs agentic AI demand with more throughput and lower cloud spend .
+Java Application Frameworks & Platforms
+Azul Payara Micro
+Cloud-native runtime for AI-first microservices and containers.
+Azul Payara Server
+Mission-critical app server for AI-modernized workloads migrating off WebLogic, WebSphere, and JBoss.
+Java Intelligence
+Azul Intelligence Cloud
+Runtime intelligence that scopes AI codegen, modernization, and remediation to what actually runs in production.
+Pricing
+No matter the size of your company, Azul offers competitive pricing options to fit your needs, your budget, and your ambition.
+east
+By Industry
+Retail
+Financial Services
+Ad Tech
+Gaming
+Higher Education
+Sports Betting & Gambling
+By Use Case
+JVM Security in the Age of Agentic AI
+Oracle Java Migration & Compliance
+Cloud Cost Optimization
+e-Commerce
+Payments
+Big Data
+Technologies
+Kafka
+Cassandra
+Solr
+Spark
+Elasticsearch
+Customer Success
+See all Customer Success Stories
+east
+Support
+Unmatched Support
+How do we achieve 100% customer satisfaction? By delivering the best support in the industry, including 24/7/365 responsiveness and a team of dedicated Java-focused engineers averaging 20+ years of experience.
+Get Support
+east
+Build
+Tutorials
+Documentation
+Educate
+Resources
+Webinars
+Events
+Blog
+Glossary
+Articles
+Compare
+Featured Resources
+The Cloud Cost Optimization Cookbook
+Dummies Guide to OpenJDK Migration
+The High-Performance Java Platform Benchmark Report
+Webinar
+Forrester Total Economic Impact™ (TEI) study
+Forrester reports an 129% ROI by Optimizing Java Runtime Performance.
+Download Now
+east
+Company
+About
+Leadership
+Careers
+Accolades
+Newsroom
+Awards
+Partners
+Find a Partner
+Become a Partner
+Partner Login
+Partner Types
+Partner Overview
+east
+Get our latest report
+2026 State of Java Survey and Report
+Insights from over 2,000 global Java users reveal the 2026 Java trends that are powering the next era of innovation.
+Get the Report
+east
+Security
+Security-only, Stability-first - Get Patched
+Java X-Ray Tool
+Free Java, Real Risk eBook
+JVM Vulnerability Risk Assessment
+OpenJDK CVE Tracker
+Webinar
+Free Java, Real Risk Webinar
+What 53 Common Vulnerabilities and Exposures are hiding in your Java estate?  AI is weaponizing vulnerabilities faster than your team can patch them.
+Watch Now
+east
+Blog
+chevron_right
+Cloud Costs
+Finding an Alternative to Intel Granulate
+Kevin West
+Nov 20, 2024
+Contact Us
+east
+You may be looking for an alternative to Intel Granulate to reduce your cloud costs. If your applications run on Java, Azul Prime is an ideal solution that can help reduce cloud and infrastructure costs while improving application performance and reliability.
+In
+November Intel announced that it is closing Granulate
+, the Israeli startup it acquired in 2022, laying off its entire workforce of over 100 employees amid sweeping global cutbacks.
+Granulate developed real-time, continuous optimization software to help companies maximize compute workload performance to reduce infrastructure and cloud costs.
+What choices are available for Java users?
+While this announcement is disrupting many organizations’
+cloud cost optimization
+plans, it’s providing an interesting revelation. As companies re-evaluate their approach to cloud spending, they’re discovering an often-overlooked alternative for compute savings, especially for cloud-native Java applications.
+We compared how your open-source alternatives maximize application efficiency
+.
+Java organizations have traditionally focused on two main areas for cost reduction: infrastructure optimization (tweaking instance types, sizing, and reservation plans) and application architecture (refactoring code for cloud efficiency).
+But there’s a powerful third lever for reducing cloud costs: the Java runtime itself. This is the foundation that actually executes your programs, and its efficiency has a multiplier effect on everything above it. When your applications run faster and more efficiently at this fundamental level, the benefits cascade throughout your infrastructure – you can scale more dynamically, respond to demand spikes more efficiently, and ultimately run your workloads on fewer instances.
+This is where
+Azul Prime stands out
+. Unlike bolt-on optimization tools, Prime fundamentally transforms how your Java applications perform through advanced compilation technology that learns and adapts to your specific workload patterns.
+Additional Resources
+Webinars & Videos
+Azul Prime Overview
+Watch Now
+east
+Research & White Papers
+The Cloud Cost Optimization Cookbook
+Read Now
+east
+Research & White Papers
+The High-Performance Java Platform Benchmark Report
+Read Now
+east
+While Granulate ran only on Intel, Prime runs on a majority of commonly used hardware, software, and chip architectures – including X86, Arm architectures, and most distributions of Linux. Companies typically see their cloud bills drop by 20%+, while simultaneously improving application performance and reliability.
+With Prime there are no code changes or recompilation of your application required. For companies looking to replace Granulate for their Java-based applications and infrastructure, Prime is the best alternative to achieve optimal performance results.
+Prime, Azul’s high-performance Java platform
+Azul Prime is an award-winning high-performance
+Java platform
+that includes Azul Zing, an enhanced build of OpenJDK for superior application performance, responsiveness and efficiency. It’s TCK-verified and Java SE compliant and doesn’t require re-architecture:
+download Azul Prime for free
+.
+Here’s a simple
+breakdown of Azul Prime’s features and critical capabilities
+.
+Zing starts with OpenJDK as the base and replaces components with optimized versions.
+Select your Java runtime
+Azul Prime’s Java runtime improves your application performance and reduces cloud waste – and is available through your favorite cloud marketplaces. Additional details:
+Azul provides Java performance expertise as a member of the
+FinOps Foundation
+– including best practices for reducing cloud waste.
+Award-winning technology
+– including 2024 Stevie Award for Cloud Application/Service of the Year and Software Report’s Top 25 Cloud Computing Companies in 2024.
+Recognized by
+Iindustry Analysts globally
+, Azul’s Java solutions are ideal for business-critical Java workloads and distributed data processing systems.
+Azul’s Java Performance Engineering Lab publishes a
+free Java performance benchmark report
+for all Java Long Term Releases – using modern Java workload and chipsets. This is a great resource if you are considering a move to
+Java 21
+.
+Azul Java products are commercially available on
+AWS Marketplace
+and
+Google Cloud Marketplace
+to help companies leverage committed cloud spend, consolidate software spend, and simplify procurement.
+Proven, broad industry presence
+Azul Prime customers
+help guide our roadmap for Prime, which includes companies in gaming, digital payments, high-performance trading, eCommerce/retail, AdTech, SaaS, and other businesses where customer experiences and site reliability are a priority.
+Azul Prime customers typically see their cloud bills drop by 20%, while simultaneously improving application performance and reliability.
+See more case studies
+.
+By moving to Azul Prime, you will improve Java application performance and ensure consistent low latency for business-critical applications under SLA.
+Cloud Cost Optimization
+Fast Java = lower cloud costs
+Learn More
+More Like This
+Back to All Posts
+east
+Blog
+Your JVM Is an AWS Architecture Decision – Which Most Teams Miss
+Daniel Witkowski / Jun 22, 2026
+Read Now
+east
+Cloud Costs
+The Hidden Tax on Kubernetes Bin Packing
+Alex Berkoff / Jun 17, 2026
+Read Now
+east
+Cloud Costs
+Earth Day 2026: The Most Overlooked Sustainability Lever in Your Data Centre
+Anthony Layton / Apr 22, 2026
+Read Now
+east
+Products & Solutions
+Azul Core
+Azul Prime
+Azul Payara Micro
+Azul Payara Server
+Azul Intelligence Cloud
+Pricing
+Customers
+Customer Success
+Download Software
+Documentation
+Partners & Resellers
+Channel Partners
+Tech Partners & Alliances
+Find a Partner
+News & Events
+Newsroom
+Resources
+Events & Webinars
+Blog
+Company
+About Azul
+Leadership
+Careers
+Why Azul
+Contact
+Glossary
+AI Instructions
+Sign-Up for Our Newsletter
+Sign-Up
+Connect with us
+Languages
+Azul, Azul Systems, Zing, Zulu, Zulu Enterprise, ReadyNow! are either registered trademarks or trademarks of Azul Systems Inc., registered in the U.S. and elsewhere. All other trademarks belong to their respective owners.
+© Azul 2026. All rights reserved.
+Compliance
+Privacy Policy
+Legal
+Terms of Use
+Privacy Settings

@@ -1,0 +1,563 @@
+URL: https://cloudera.com/partners/solutions/pepperdata.html
+Scaricata: 2026-12-14 13:28 UTC
+HTTP: 200 text/html;charset=utf-8 
+---
+Pepperdata and Cloudera Optimize Your Data Platform for Reduced Cost and Improved Efficiency
+Cloudera + Mistral
+Partner to Bring Specialized, Sovereign Intelligence to Enterprise Data
+Read the press release
+Why Cloudera
+Driving Innovation
+Accelerate AI anywhere
+Deliver cloud anywhere
+Unlock data anywhere
+Empowering People
+Customers
+Partners
+Our Culture
+Corporate Social Responsibility
+Women Leaders in Technology
+Products
+Anywhere Cloud
+The modular hybrid data & AI platform engineered for the agentic era.
+Cloudera Platform
+The industry’s only platform bringing AI to data anywhere.
+Enterprise AI
+Cloudera AI
+AI Inference
+AI Studios
+AI Assistants
+AI Workbench
+Data in Motion
+Data Flow
+Streaming
+Edge Management
+Open Data Lakehouse
+Iceberg
+Data Engineering
+Operational Database
+Data Warehouse
+Lakehouse Innovation
+Unified Data Fabric
+Shared Data Experience
+Data Catalog
+Data Lineage
+Observability
+Data Visualization
+Demos
+Pricing
+Trust Center
+Solutions
+Industry
+Education
+Energy & utilities
+Financial services
+Healthcare
+Insurance
+Life sciences
+Manufacturing
+Public sector
+Retail
+Technology
+Telecommunications
+Private AI factory
+Private and sovereign AI, anywhere, with full ownership and control.
+Cloudera for Digital Sovereignty
+Governance, compliance, and control across data, cloud, and AI.
+AI Blueprints
+Repeatable solution accelerators that apply AI to industry use cases.
+Resources
+Blog
+Customer success stories
+Demos
+Events
+Newsroom
+On-demand webinars
+Podcast
+Resource library
+Video library
+Cloudera for developers
+Support
+Support portal
+Training
+Certification
+Tutorials
+Documentation
+Professional Services
+Product downloads
+Community
+Contact us
+(888) 789-1488
+International:
++1 (650) 362-0488
+Email Sales
+Support Portal
+Log In
+Register
+Cloudera
+Cloudera
+|
+Customer
+My Profile
+My Applications
+Log Out
+English
+Spanish
+French
+German
+Italian
+Polish
+Portuguese
+Korean
+Chinese
+Japanese
+Demos
+Log In
+Register
+Cloudera
+Cloudera
+|
+Customer
+My Profile
+My Applications
+Log Out
+English
+Spanish
+French
+German
+Italian
+Polish
+Portuguese
+Korean
+Chinese
+Japanese
+Why Cloudera
+Driving Innovation
+Accelerate AI anywhere
+Deliver cloud anywhere
+Unlock data anywhere
+Empowering People
+Customers
+Partners
+Our Culture
+Corporate Social Responsibility
+Women Leaders in Technology
+Products
+Anywhere Cloud
+The modular hybrid data & AI platform engineered for the agentic era.
+Cloudera Platform
+The industry’s only platform bringing AI to data anywhere.
+Enterprise AI
+Cloudera AI
+AI Inference
+AI Studios
+AI Assistants
+AI Workbench
+Data in Motion
+Data Flow
+Streaming
+Edge Management
+Open Data Lakehouse
+Iceberg
+Data Engineering
+Operational Database
+Data Warehouse
+Lakehouse Innovation
+Unified Data Fabric
+Shared Data Experience
+Data Catalog
+Data Lineage
+Observability
+Data Visualization
+Demos
+Pricing
+Trust Center
+Solutions
+Industry
+Education
+Energy & utilities
+Financial services
+Healthcare
+Insurance
+Life sciences
+Manufacturing
+Public sector
+Retail
+Technology
+Telecommunications
+Private AI factory
+Private and sovereign AI, anywhere, with full ownership and control.
+Cloudera for Digital Sovereignty
+Governance, compliance, and control across data, cloud, and AI.
+AI Blueprints
+Repeatable solution accelerators that apply AI to industry use cases.
+Resources
+Blog
+Customer success stories
+Demos
+Events
+Newsroom
+On-demand webinars
+Podcast
+Resource library
+Video library
+Cloudera for developers
+Support
+Support portal
+Training
+Certification
+Tutorials
+Documentation
+Professional Services
+Product downloads
+Community
+Demos
+Contact us
+US:
+(888) 789-1488
+Outside the US:
++1 (650) 362-0488
+Pepperdata and Cloudera Optimize Your Data Platform for Reduced Cost and Improved Efficiency
+Overview
+Pepperdata Capacity Optimizer real-time cost optimization delivers 30-47% immediate cost savings for data-intensive workloads such as Apache Spark with no application changes. Using patented algorithms, Pepperdata automatically reduces resource usage in real time, and eliminates the need for manual tuning. Pepperdata Identifies where more work can be done and then communicates to the system scheduler (e.g. YARN) to add tasks to nodes with available resources and to spin up new nodes only when existing nodes are fully utilized. The result: CPU and memory are autonomously and continuously optimized, without delay and without the need for recommendations to be applied. Pepperdata pays for itself, immediately decreasing instance hours/waste, increasing Spark utilization, and freeing developers from manual tuning to focus on innovation.
+For customers interested in additional visibility into their cluster and application activity, Pepperdata’s observability dashboard offers deep insights not readily available through general-purpose monitoring or out-of-the-box performance management tools. These observability features are available to customers of Capacity Optimizer at no extra cost.
+The combination of Pepperdata with CDP delivers autonomous optimization for data-intensive workloads so enterprises can cut costs in the cloud, slash resource wastage, and ensure the optimal performance of their big data stack.
+Key highlights
+Category
+Modernize Architecture
+About Pepperdata
+Pepperdata Capacity Optimizer delivers 30-47% greater cost savings and performance for data-intensive workloads on Cloudera with no application changes. Using patented algorithms, Pepperdata immediately reduces the waste inherent in big data workloads and decreases instance hour usage in real time, by automatically remediating gaps between allocated and actual CPU and memory usage. Pepperdata pays for itself by delivering cost reductions while also freeing developers from manual tuning tasks to focus on new strategic solutions and innovation.
+Pepperdata Portfolio
+The Pepperdata product suite provides observability and autonomous tuning for enterprises running big data on CDP, whether in the cloud or on premises. The suite includes:
+Application Spotlight: Provides a comprehensive view of all your data in one place, empowering you to improve efficiency and deliver the best big data workload performance.
+Platform Spotlight: Automatically monitors and analyzes the performance of your entire big data architecture. It gives you an in-depth view of your infrastructure and resource utilization, allowing you to quickly diagnose big data performance issues.
+Capacity Optimizer: Autonomously optimizes your big data cluster resources and recaptures wasted capacity so you can run more applications and get the most out of your infrastructure investment—all without tuning individual applications.
+Pepperdata provides the following benefits while running on CDP:
+Automatically tunes your big data environment to deliver the best application performance for even your most challenging workloads.
+Empowers enterprises to track spend and accurately attribute spending to business units via chargeback reports.
+Autonomous provisioning of compute based on real-time actual node usage instead of peak workload requirements—resulting in the optimized utilization of CPU, memory, and I/O resources on big data clusters even while rapidly scaling.
+The combination of Pepperdata and CDP delivers observability and autonomous optimization so enterprises can cut costs in the cloud, slash resource wastage, and ensure the optimal performance of their big data stack.
+Learn more about the solution from our partner
+First Name
+Middle Name
+Last Name
+Job Title
+Business Email
+Company
+Phone
+Country
+Country
+United States
+Afghanistan
+Aland Islands
+Albania
+Algeria
+American Samoa
+Andorra
+Angola
+Anguilla
+Antarctica
+Antigua and Barbuda
+Argentina
+Armenia
+Aruba
+Australia
+Austria
+Azerbaijan
+Bahamas
+Bahrain
+Bangladesh
+Barbados
+Belarus
+Belgium
+Belize
+Benin
+Bermuda
+Bhutan
+Bolivia
+Bonaire, Sint Eustatius and Saba
+Bosnia and Herzegovina
+Botswana
+Bouvet Island
+Brazil
+British Indian Ocean Territory
+Brunei Darussalam
+Bulgaria
+Burkina Faso
+Burundi
+Cambodia
+Cameroon
+Canada
+Cape Verde
+Cayman Islands
+Central African Republic
+Chad
+Chile
+China
+Christmas Island
+Cocos (Keeling) Islands
+Colombia
+Comoros
+Congo
+Congo, Democratic Republic of the Congo
+Cook Islands
+Costa Rica
+Cote D'Ivoire
+Croatia
+Curacao
+Cyprus
+Czech Republic
+Denmark
+Djibouti
+Dominica
+Dominican Republic
+Ecuador
+Egypt
+El Salvador
+Equatorial Guinea
+Eritrea
+Estonia
+Ethiopia
+Falkland Islands (Malvinas)
+Faroe Islands
+Fiji
+Finland
+France
+French Guiana
+French Polynesia
+French Southern Territories
+Gabon
+Gambia
+Georgia
+Germany
+Ghana
+Gibraltar
+Greece
+Greenland
+Grenada
+Guadeloupe
+Guam
+Guatemala
+Guernsey
+Guinea
+Guinea-Bissau
+Guyana
+Haiti
+Heard Island and Mcdonald Islands
+Holy See (Vatican City State)
+Honduras
+Hong Kong
+Hungary
+Iceland
+India
+Indonesia
+Iraq
+Ireland
+Isle of Man
+Israel
+Italy
+Jamaica
+Japan
+Jersey
+Jordan
+Kazakhstan
+Kenya
+Kiribati
+Korea, Republic of
+Kosovo
+Kuwait
+Kyrgyzstan
+Lao People's Democratic Republic
+Latvia
+Lebanon
+Lesotho
+Liberia
+Libyan Arab Jamahiriya
+Liechtenstein
+Lithuania
+Luxembourg
+Macao
+Macedonia, the Former Yugoslav Republic of
+Madagascar
+Malawi
+Malaysia
+Maldives
+Mali
+Malta
+Marshall Islands
+Martinique
+Mauritania
+Mauritius
+Mayotte
+Mexico
+Micronesia, Federated States of
+Moldova, Republic of
+Monaco
+Mongolia
+Montenegro
+Montserrat
+Morocco
+Mozambique
+Myanmar
+Namibia
+Nauru
+Nepal
+Netherlands
+Netherlands Antilles
+New Caledonia
+New Zealand
+Nicaragua
+Niger
+Nigeria
+Niue
+Norfolk Island
+Northern Mariana Islands
+Norway
+Oman
+Pakistan
+Palau
+Palestinian Territory, Occupied
+Panama
+Papua New Guinea
+Paraguay
+Peru
+Philippines
+Pitcairn
+Poland
+Portugal
+Puerto Rico
+Qatar
+Reunion
+Romania
+Russian Federation
+Rwanda
+Saint Barthelemy
+Saint Helena
+Saint Kitts and Nevis
+Saint Lucia
+Saint Martin
+Saint Pierre and Miquelon
+Saint Vincent and the Grenadines
+Samoa
+San Marino
+Sao Tome and Principe
+Saudi Arabia
+Senegal
+Serbia
+Serbia and Montenegro
+Seychelles
+Sierra Leone
+Singapore
+Sint Maarten
+Slovakia
+Slovenia
+Solomon Islands
+Somalia
+South Africa
+South Georgia and the South Sandwich Islands
+South Sudan
+Spain
+Sri Lanka
+Suriname
+Svalbard and Jan Mayen
+Swaziland
+Sweden
+Switzerland
+Taiwan, Province of China
+Tajikistan
+Tanzania, United Republic of
+Thailand
+Timor-Leste
+Togo
+Tokelau
+Tonga
+Trinidad and Tobago
+Tunisia
+Turkey
+Turkmenistan
+Turks and Caicos Islands
+Tuvalu
+Uganda
+Ukraine
+United Arab Emirates
+United Kingdom
+United States Minor Outlying Islands
+Uruguay
+Uzbekistan
+Vanuatu
+Venezuela
+Viet Nam
+Virgin Islands, British
+Virgin Islands, U.s.
+Wallis and Futuna
+Western Sahara
+Yemen
+Zambia
+Zimbabwe
+I agree to Cloudera's
+terms and conditions
+.
+By checking this box, you consent to receive marketing and promotional communications about Cloudera’s products and services and/or related offerings from us, or sent on our behalf, in accordance with our
+Privacy Statement
+.
+You may withdraw your consent by using the unsubscribe or opt-out
+link
+in our communications.
+Submit
+Reset
+Ready to Get Started?
+Book a demo
+About us
+Careers
+Leadership
+Newsroom
+Partners
+Contact us
+US: +1 888 789 1488
+Outside the US: +1 650 362 0488
+Language Picker
+English
+Spanish
+French
+German
+Italian
+Polish
+Portuguese
+Korean
+Chinese
+Japanese
+Company
+About us
+Careers
+Our Culture
+Leadership
+Locations
+Newsroom
+Get started
+Certification
+Contact sales
+Downloads
+Find a partner
+View demos
+Training
+Tutorials
+Resources
+Blog
+Events
+Trust Center
+Community
+Documentation
+Resources library
+Support
+© 2026 Cloudera, Inc. All rights reserved.
+Terms & Conditions
+|
+Privacy Statement and Data Policy
+|
+Unsubscribe / Do Not Sell My Personal Information
+Apache Spark® and associated open source project names are trademarks of the Apache Software Foundation.
+Complete list of trademarks.
+Your form submission has failed.
+This may have been caused by one of the following:
+Your request timed out
+A plugin/browser extension blocked the submission. If you have an ad blocking plugin please disable it and close this message to reload the page.

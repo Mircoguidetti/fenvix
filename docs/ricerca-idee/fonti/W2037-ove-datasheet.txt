@@ -1,0 +1,324 @@
+URL: https://www.redhat.com/en/resources/red-hat-openshift-virtualization-engine-datasheet
+Scaricata: 2026-12-14 13:26 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Red Hat OpenShift Virtualization Engine
+Skip to content
+AI
+Overview
+AI news
+Technical blog
+Live AI events
+Inference explained
+See our approach
+Products
+Red Hat AI Enterprise
+Red Hat AI Inference
+Red Hat OpenShift AI
+Explore Red Hat AI
+Engage & learn
+Learning hub
+AI topics
+AI partners
+Services for AI
+Hybrid cloud
+Platform solutions
+Artificial intelligence
+Build, deploy, and monitor AI models and apps.
+Linux standardization
+Get consistency across operating environments.
+Application development
+Simplify the way you build, deploy, and manage apps.
+Automation
+Scale automation and unite tech, teams, and environments.
+Use cases
+Virtualization
+Modernize operations for virtualized and containerized workloads.
+Digital sovereignty
+Control and protect critical infrastructure.
+Security
+Code, build, deploy, and monitor security-focused software.
+Edge computing
+Deploy workloads closer to the source with edge technology.
+Explore solutions
+Solutions by industry
+Automotive
+Financial services
+Healthcare
+Industrial sector
+Media and entertainment
+Public sector (Global)
+Public sector (U.S.)
+Telecommunications
+Discover cloud technologies
+Learn how to use our cloud products and solutions at your own pace in the Red Hat® Hybrid Cloud Console.
+Products
+Platforms
+Red Hat AI
+Develop and deploy AI solutions across the hybrid cloud.
+New version
+Red Hat Enterprise Linux
+Support hybrid cloud innovation on a flexible operating system.
+Red Hat OpenShift
+Build, modernize, and deploy apps at scale.
+New version
+Red Hat Ansible Automation Platform
+Implement enterprise-wide automation.
+Featured
+Lightwell
+Red Hat AI Enterprise
+Red Hat OpenShift Virtualization Engine
+Red Hat Desktop
+See all products
+Try & buy
+Start a trial
+Buy online
+Integrate with major cloud providers
+Services & support
+Consulting
+Product support
+Services for AI
+Technical Account Management
+Explore services
+Training
+Training & certification
+Courses and exams
+Certifications
+Skills assessments
+Red Hat Academy
+Learning subscription
+Explore training
+Featured
+Red Hat Certified System Administrator exam
+Red Hat System Administration I
+Red Hat Learning Subscription trial (No cost)
+Red Hat Certified Engineer exam
+Red Hat Certified OpenShift Administrator exam
+Services
+Consulting
+Partner training
+Product support
+Services for AI
+Technical Account Management
+Learn
+Build your skills
+Documentation
+Hands-on labs
+Red Hat learning hub
+Interactive demos
+Training and certification
+More ways to learn
+Blog
+Events and webinars
+Podcasts and video series
+Red Hat TV
+Resource library
+For developers
+Discover resources and tools to help you build, deliver, and manage cloud-native applications and services.
+Partners
+For customers
+Our partners
+Red Hat Ecosystem Catalog
+Find a partner
+For partners
+Partner Connect
+Become a partner
+Training
+Support
+Access the partner portal
+Build solutions powered by trusted partners
+Find solutions from our collaborative community of experts and technologies in the Red Hat® Ecosystem Catalog.
+Console
+Docs
+Support
+Search
+×
+I'd like to:
+Start a trial
+Buy a learning subscription
+Manage subscriptions
+Contact sales
+Contact customer service
+See Red Hat jobs
+Help me find:
+Documentation
+Developer resources
+Tech topics
+Architecture center
+Security updates
+Customer support
+I want to learn more about:
+AI
+Application modernization
+Automation
+Cloud-native applications
+Linux
+Virtualization
+New
+For you
+Recommended
+We'll recommend resources you may like as you browse. Try these suggestions for now.
+Product trial center
+Courses and exams
+All products
+Tech topics
+Resource library
+Log in
+Get more with a Red Hat account
+Console access
+Event registration
+Training & trials
+World-class support
+Explore more account benefits
+Log in or register
+A subscription may be required for some services.
+Change page language
+简体中文
+English
+Français
+Deutsch
+Italiano
+日本語
+한국어
+Português
+Español
+Contact us
+Home
+Resources
+Red Hat OpenShift Virtualization Engine
+Red Hat OpenShift Virtualization Engine
+January 9, 2025
+•
+Resource type: Datasheet
+Download PDF
+Red Hat® OpenShift® Virtualization Engine is a virtualization offering focused solely on simplifying the deployment and management of virtual machines (VMs). OpenShift Virtualization Engine reduces unnecessary overhead and complexity to deliver the scalability and reliability enterprises may require for standalone virtualization, virtualization migration, or high-density workloads.
+Virtualization, simplified
+OpenShift Virtualization Engine includes the same core virtualization functionality (Red Hat OpenShift Virtualization) as all Red Hat OpenShift editions including Red Hat OpenShift Container Platform and Red Hat OpenShift Platform Plus. OpenShift Virtualization Engine is deployed and managed using the same processes and tools as bare-metal deployments of OpenShift, including supported bare-metal services like Amazon Web Services (AWS) bare-metal instances, but focuses exclusively on VMs. As your organization's needs evolve, you can explore other Red Hat OpenShift editions with containerization and modernization capabilities.
+Backed by decades of leadership in open source innovation and
+trusted support
+from Red Hat, OpenShift Virtualization Engine can be further enhanced by a global partner ecosystem of complementary technologies, including backup, storage, and networking. Whether you are managing critical VM-based workloads or scaling your infrastructure, Red Hat delivers the proven performance and flexibility to help you build your virtualized environment, your way.
+OpenShift Virtualization Engine is optimized for bare-metal servers, so you can make the most out of your infrastructure in a limited space. Support for per-node licensing allows organizations to take advantage of modern high-core servers, increasing node density by requiring less physical space, and improving cost efficiency by reducing the number of required subscriptions. This straightforward licensing model for bare-metal deployments retains the flexibility to add virtual clusters using core-based subscriptions. This approach ensures that organizations only pay for what they need, empowering them to scale their virtualized environments cost-effectively.
+Learn more about how you can migrate, deploy, and manage VMs exclusively with
+Red Hat OpenShift Virtualization Engine.
+Have additional questions about Red Hat OpenShift Virtualization Engine?
+Read
+the FAQ
+.
+Consistency across virtualized environments
+OpenShift Virtualization Engine is an edition of Red Hat OpenShift tailored for hosting and running VMs. It uses the assisted installer, agent-based installer, installer-provisioned infrastructure, and user-provisioned infrastructure methods for deploying bare-metal clusters, as well as the familiar set of OpenShift operators for adding cluster functionality. OpenShift Virtualization Engine is designed for virtualization use cases so you can get all the features you need, without paying for those that you do not.
+Additional features and capabilities of Red Hat OpenShift Virtualization Engine are detailed in Table 1.
+Table 1. Included features
+Feature
+Benefit
+Console-based virtualization management
+A tailored virtualization console focuses on the components that are most important to virtualization administrators and users.
+High availability for VMs
+Includes native Red Hat OpenShift functionality for node fencing and workload recovery.
+Resource distribution
+Use the descheduler and eviction policies to adjust cluster resources and avoid contention by rescheduling pods to more suitable nodes.
+Storage consumption analysis and management
+The Container Storage Interface (CSI) paradigm gives administrators per-disk granularity for storage features and functions, such as snapshots and clones.
+Host network configurability
+Host network configurability using the Kubernetes NMState operator to apply network configuration using labels and selectors to identify which nodes need what configuration automatically.
+VM connectivity
+Use Open vSwitch (OVS) to connect a virtual local area network (VLAN) and other external networks and the Red Hat OpenShift software-defined network, Open Virtual Networking (OVN)-Kubernetes, for intra-cluster communication.
+Global connectivity rules management
+Network policy, at both the per-VM and project level, allows administrators to enforce global connectivity rules at the platform level, while also allowing VM administrators to define and manage their own rules.
+Monitoring and logging
+Red Hat OpenShift’s workload monitoring and cluster logging features allow administrator teams to view, assess, and address issues using native dashboards and integrated tools.
+Explore next steps
+Read and learn: Learn more about how OpenShift Virtualization Engine simplifies virtualization for your enterprise. Download the “
+15 reasons to adopt Red Hat OpenShift Virtualization
+” e-book.
+Show and tell: Come and join us and get hands-on time with OpenShift virtualization solutions at one of our
+Red Hat OpenShift Virtualization Roadshows
+.
+Try and interact: Click through a
+high-level demonstration
+on migrating VMs to OpenShift Virtualization.
+Tags:
+Virtualization
+About Red Hat
+Red Hat is the open hybrid cloud technology leader, delivering a trusted, consistent and comprehensive foundation for transformative IT innovation and AI applications. Its portfolio of cloud, developer, AI, Linux, automation and application platform technologies enables any application, anywhere—from the datacenter to the edge. As the world's leading provider of enterprise open source software solutions, Red Hat invests in open ecosystems and communities to solve tomorrow's IT challenges. Collaborating with partners and customers, Red Hat helps them build, connect, automate, secure, and manage their IT environments, supported by consulting services and
+award-winning
+training and certification offerings.
+North America
+Asia Pacific
+Latin America
+Europe, Middle East, and Africa
+888-REDHAT1
++6564904200
++5443297300
++0080073342835
+www.redhat.com
+apace@redhat.com
+info-latam@redhat.com
+europe@redhat.com
+@red-hat
+@redhat
+@redhat
+@red_hat
+Copyright © 2026 Red Hat. Red Hat, the Red Hat logo, Ansible, and OpenShift are trademarks or registered trademarks of Red Hat, LLC or its subsidiaries in the United States and other countries. Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries. The OPENSTACK logo and word mark are trademarks or registered trademarks of OpenInfra Foundation, used under license. All other trademarks are the property of their respective owners.
+Platforms
+Red Hat AI
+Red Hat Enterprise Linux
+Red Hat OpenShift
+Red Hat Ansible Automation Platform
+See all products
+Tools
+Training and certification
+My account
+Customer support
+Developer resources
+Find a partner
+Red Hat Ecosystem Catalog
+Documentation
+Try, buy, & sell
+Product trial center
+Red Hat Store
+Buy online (Japan)
+Console
+Communicate
+Contact sales
+Contact customer service
+Contact training
+Social
+About Red Hat
+Red Hat is an open hybrid cloud technology leader, delivering a consistent, comprehensive foundation for transformative IT and artificial intelligence (AI) applications in the enterprise. As a
+trusted adviser to the Fortune 500
+, Red Hat offers cloud, developer, Linux, automation, and application platform technologies, as well as
+award-winning
+services.
+Our company
+How we work
+Customer success stories
+Newsroom
+Open source commitments
+Our social impact
+Jobs
+Change page language
+简体中文
+English
+Français
+Deutsch
+Italiano
+日本語
+한국어
+Português
+Español
+Red Hat legal and privacy links
+About Red Hat
+Jobs
+Events
+Locations
+Contact Red Hat
+Red Hat Blog
+Inclusion at Red Hat
+Cool Stuff Store
+Red Hat Summit
+Red Hat legal and privacy links
+Privacy statement
+Terms of use
+All policies and guidelines
+Digital accessibility
+© 2026 Red Hat

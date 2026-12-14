@@ -1,0 +1,231 @@
+URL: https://docs.blacksmith.sh/introduction/quickstart
+Scaricata: 2026-12-14 13:32 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Quickstart - Blacksmith
+Documentation Index
+Fetch the complete documentation index at:
+/llms.txt
+Use this file to discover all available pages before exploring further.
+Skip to main content
+Assistant
+Responses are generated using AI and may contain mistakes.
+Blacksmith
+home page
+Search...
+⌘
+K
+Ask Assistant
+⌘
+I
+Search...
+Navigation
+Getting Started
+Quickstart
+GitHub Actions
+[code]smith
+Proof
+Status
+Support
+Security
+Pricing
+Console
+Getting Started
+Quickstart
+GitHub Enterprise
+2x Faster Runners
+Instance Types
+CI optimizations
+Unlimited concurrency
+Flex scheduling
+Static IP
+Caching
+4x Faster Actions Cache
+40x Faster Docker Builds
+Faster Container Init
+Faster Git Checkouts
+Sticky Disks
+Blacksmith Machine Images
+Remote Build Cache
+Selective Execution
+Jobs
+Beta
+Vitest
+Beta
+Jest
+Beta
+Mocha
+Beta
+Testboxes
+Testboxes
+Beta
+CLI
+Overview
+Cache
+Sticky disks
+Jobs
+Logs
+Usage and cost reporting
+Testbox
+MCP
+Overview
+Observability
+Run History
+Logs
+SSH Access
+Monitors
+Metrics
+Test Analytics
+CI Analytics
+Administration
+Permissions
+GitHub App
+Spend limits
+Network & IP Allowlisting
+Support and Terms
+Settings
+Terms of Service
+Privacy Policy
+Support Terms
+Data Processing Addendum
+Sub-processors
+Getting Started
+Quickstart
+Copy page
+Copy page
+Try the fastest way to run your GitHub Actions in under 5 minutes
+Copy page
+Copy page
+1
+Set up our GitHub integration
+Start by going to
+app.blacksmith.sh
+and follow the steps to grant Blacksmith the necessary permissions to execute your GitHub Action jobs on Blacksmith’s infrastructure.
+Blacksmith is limited to GitHub organizations and not available for personal repositories.
+If your GitHub organization uses
+IP allowlists
+or network restrictions, you may need to allowlist
+Blacksmith’s control plane IPs so we can communicate with GitHub.
+See
+Network & IP Allowlisting
+for details.
+2
+Use our Migration Wizard to update your GitHub Actions workflow files
+Don't see your organization in the Blacksmith dashboard?
+This could be because of a few reasons:
+The GitHub organization has SSO enabled, but the current session is not authenticated. Make sure you authenticate with the SSO provider within GitHub and then refresh the Blacksmith dashboard.
+The GitHub organization does not have the Blacksmith app installed. Verify that the Blacksmith app is correctly installed in the organization.
+The GitHub user is not a member of the organization. Double-check that the user is a member of the organization.
+If you are still having issues, reach out to us at
+support@blacksmith.sh
+.
+If you’ve chosen to ignore the Migration Wizard (don’t, really), continue reading this step. To switch to a Blacksmith runner, just manually replace the current tag with the appropriate
+Blacksmith runner tag
+.
+Common mappings:
+GitHub-hosted tag
+Blacksmith tag
+ubuntu-latest
+blacksmith-2vcpu-ubuntu-2604
+windows-latest
+blacksmith-2vcpu-windows-2025
+macos-latest
+blacksmith-6vcpu-macos-latest
+.github/workflows/ci.yml
+jobs
+:
+build
+:
+runs-on
+:
+ubuntu-latest
+runs-on
+:
+blacksmith-2vcpu-ubuntu-2604
+If you want a pinned macOS image instead of
+macos-latest
+, use
+blacksmith-6vcpu-macos-15
+,
+blacksmith-6vcpu-macos-26
+, or
+blacksmith-6vcpu-macos-27
+.
+Workflow files may contain multiple jobs. Ensure you update all
+runs-on
+fields to utilize Blacksmith runners.
+3
+Cache dependencies and build outputs to run even faster (recommended)
+When you run jobs on Blacksmith, all official GitHub and popular third-party cache actions transparently interact
+with our 4x faster, colocated cache, instead of GitHub’s backend. Plus, enjoy
+25GB
+of free storage per repository each week, 2.5x what GitHub offers.
+.github/workflows/ci.yml
+# If it's running on Blacksmith, it will use our cache
+name
+:
+Cache Cargo dependencies
+uses
+:
+actions/cache@v5
+To learn more about how we achieve this, checkout our
+dependencies cache page
+.
+4
+Cache Docker layers to make your Docker builds even faster (recommended)
+Blacksmith lets your Docker builds in GitHub Actions reuse cached layers, rebuilding only what’s changed and speeding up your builds by up to 40x.
+.github/workflows/ci.yml
+name
+:
+Set up Docker Buildx
+uses
+:
+docker/setup-buildx-action@v4
+uses
+:
+useblacksmith/setup-docker-builder@v1
+name
+:
+Build and Push Docker Image
+uses
+:
+docker/build-push-action@v7
+uses
+:
+useblacksmith/build-push-action@v2
+with
+:
+push
+:
+true
+tags
+:
+user/app:latest
+cache-from
+:
+type=registry,ref=user/app:latest
+cache-to
+:
+type=inline
+To learn more about how we achieve this, checkout our
+Docker builds cache page
+.
+5
+Debug your CI pipeline using our observability features
+We fill the gap GitHub left: quickly seeing what’s happening in your CI pipeline when something goes wrong.
+Run History
+Search, filter, and debug past CI runs
+Logs
+Search and filter logs across your entire CI/CD pipeline
+SSH Access
+Debug running jobs and inspect VM state
+Test Analytics
+Quickly identify test failures and fix them
+CI Analytics
+Monitor your GitHub Actions across your team
+GitHub Enterprise
+twitter
+linkedin
+youtube
+Powered by
+This documentation is built and hosted on Mintlify, a developer documentation platform

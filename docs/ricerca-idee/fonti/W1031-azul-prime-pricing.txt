@@ -1,0 +1,31 @@
+URL: https://azul.com/prime-pricing
+Scaricata: 2026-12-14 13:28 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Azul Prime - Get Pricing - Azul | Better Java Performance, Superior Java Support
+Get a Quote
+for Azul Prime
+Boosted performance, throughput & infrastructure savings
+Get Pricing
+You’re just a step away
+from freedom.
+Azul Prime is priced per vCore on an annual basis – and available for Premium Support level. Please contact sales for details.
+Get in touch for a custom quote, because we offer:
+✅ lower prices for higher volumes and longer-term subscriptions
+✅ discounts for start-ups and companies with <$25M in annual revenue
+✅ deals for ISVs and manufacturers looking to embed/integrate Azul with their products
+“I’m just as enthusiastic today about Azul as when I started out with the product ten years ago as a performance engineer. Azul Prime removes the toil in operations.”
+Attila Bukta, Sr.,
+Director of OMS Service Reliability Engineering
+“Now, our engineering team is able to ignore performance maintenance and spend all their time building features.”
+Brett Vasconcellos,
+CTO
+“Azul Prime allows us to free up a lot of monetary resources to invest in other aspects of the company as well as other new upcoming products.”
+Ariel Pizetsky,
+VP of IT, Taboola
+arrow_back
+arrow_forward
+Azul delivers massive scale & performance to
+Azul, Azul Systems, Zing, Zulu, Zulu Enterprise, ReadyNow! are either registered trademarks or trademarks of Azul Systems Inc., registered in the U.S. and elsewhere. All other trademarks belong to their respective owners.
+© Azul 2026. All rights reserved.
+Connect with us
