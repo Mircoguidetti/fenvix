@@ -86,3 +86,10 @@ Prove:
 - **W1 (giro 1)**: unico "candidato forte da provare" (JVM a due heap per Spark; 1,3-4,6× meno DRAM). Test TeraHeap non fatto: serve il sì di Mirko.
 - **W2 (giro 2)**: B-progettisti (verifica dello stato legittimo prima del rogito) primo della scheda; la RTI non è obbligo di legge ma prassi notarile (Bologna dal 2017).
 - **Nuove ricerche lanciate** [deciso da Claude, da rivedere]: X1 (bollette IT con risparmio misurabile: log, egress, licenze), X2 (risorse fisiche scarse risparmiate solo con software).
+
+## Interruzione per limite di spesa (circa 05:00-07:10 UTC)
+
+Tutti gli agenti si sono fermati per il limite di spesa individuale (reset 05:30 UTC). Lavori parziali salvati nel commit 78abc7a.
+Alle 07:10 UTC ripresi 5 agenti (W1 revisione giro 2, ricerche X1 e X2, W2 correzioni giro 2, S revisione giro 5).
+In attesa, da riprendere quando questi finiscono: T correzioni giro 4, U2 revisione giro 4, V revisione giro 3, U1-U3 revisione giro 3.
+[deciso da Claude, da rivedere: ripresa a gruppi per non consumare il limite troppo in fretta]
