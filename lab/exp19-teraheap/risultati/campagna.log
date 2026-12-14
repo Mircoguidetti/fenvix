@@ -1,0 +1,15 @@
+A T=6442450944 heap=4831838208 rep=1 esito=ok stato=finito rc_driver=0
+A1 T=6442450944 heap=4831838208 rep=1 esito=ok stato=finito rc_driver=0
+A T=6442450944 heap=4831838208 rep=2 esito=ok stato=finito rc_driver=0
+A1 T=6442450944 heap=4831838208 rep=2 esito=ok stato=finito rc_driver=0
+A T=6442450944 heap=4831838208 rep=3 esito=ok stato=finito rc_driver=0
+A1 T=6442450944 heap=4831838208 rep=3 esito=ok stato=finito rc_driver=0
+B T=3221225472 heap=1825361101 rep=1 esito=fallito stato=finito rc_driver=1
+/home/user/fenvix/lab/exp19-teraheap/lancia_giro.sh: line 55: 26279 Killed                  bash -c "echo \$\$ > $CG/cgroup.procs || exit 9
+  $SPARK/sbin/start-master.sh >/dev/null 2>&1
+  $SPARK/sbin/start-worker.sh spark://127.0.0.1:7077 >/dev/null 2>&1
+  sleep 3
+  PR_SL=$SL exec $SPARK/bin/spark-shell --master spark://127.0.0.1:7077 --driver-memory 1g     --conf spark.executor.memory=${XMEM_MB}m --conf spark.executor.cores=4     --conf spark.serializer=org.apache.spark.serializer.KryoSerializer     --conf spark.memory.storageFraction=$SF --conf spark.ui.enabled=false     $(printf '%q ' "${EXTRA[@]}") -i $HERE/carichi/pagerank.scala" > "$D/driver.out" 2> "$D/driver.err" < /dev/null
+C T=3221225472 heap=912680550 rep=1 esito=tempo_massimo stato=tempo_massimo rc_driver=137
+/home/user/fenvix/lab/exp19-teraheap/lancia_giro.sh: line 118: syntax error near unexpected token `fi'
+/home/user/fenvix/lab/exp19-teraheap/lancia_giro.sh: line 118: `mo; break; fi'

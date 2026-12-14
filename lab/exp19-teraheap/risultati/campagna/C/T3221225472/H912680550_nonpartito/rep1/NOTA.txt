@@ -1,0 +1,1 @@
+Tolti i log del GC dei ~14.000 executor che non partivano (-Xms > -Xmx): non servono al calcolo.

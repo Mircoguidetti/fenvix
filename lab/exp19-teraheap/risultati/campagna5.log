@@ -1,0 +1,11 @@
+B T=4026531840 heap=2630667469 rep=1 esito=fallito stato=finito rc_driver=1
+B T=4026531840 heap=1973000601 rep=1 esito=ok stato=finito rc_driver=0
+B T=4026531840 heap=1315333734 rep=1 esito=ok stato=finito rc_driver=0
+B T=3623878656 heap=2228014285 rep=1 esito=ok stato=finito rc_driver=0
+B T=3623878656 heap=2228014285 rep=2 esito=ok stato=finito rc_driver=0
+B T=3623878656 heap=2228014285 rep=3 esito=ok stato=finito rc_driver=0
+B T=3623878656 heap=1671010713 rep=1 esito=ok stato=finito rc_driver=0
+B T=3623878656 heap=1671010713 rep=2 esito=ok stato=finito rc_driver=0
+B T=3623878656 heap=1671010713 rep=3 esito=ok stato=finito rc_driver=0
+B T=3623878656 heap=1114007142 rep=1 esito=ok stato=finito rc_driver=0
+CAMPAGNA5_FINITA

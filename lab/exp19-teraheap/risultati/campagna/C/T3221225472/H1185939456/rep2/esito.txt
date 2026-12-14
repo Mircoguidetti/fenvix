@@ -1,0 +1,4 @@
+conf=C T=3221225472 heap=1185939456 xmem=18399363072 rep=2 sl=MEMORY_ONLY
+esito=ok stato=finito rc_driver=0
+max_usage=3221225472 failcnt=38990
+oom_kill_disable 0 oom_kill 0 
