@@ -1,0 +1,8 @@
+piano v1 (ore del piano, senza disco)                                                   1184.98 $  (totale   1184.98 $)
++ caso peggiore delle ore (sintesi x2, ore FPGA x1,5)                                    737.50 $  (totale   1922.47 $)
++ voci nuove: passo 3a (3 h sintesi, 4 h f2.48) e r7i.8xlarge 60 h per il SoC grande     192.79 $  (totale   2115.26 $)
++ disco 300 GB e IPv4 per ogni ora di macchina                                            36.55 $  (totale   2151.81 $)
++ dominio 16 $ e S3 12 mesi                                                               29.80 $  (totale   2181.61 $)
++ riserva per i piani B                                                                  733.10 $  (totale   2914.71 $)
++ IVA 22%                                                                                641.24 $  (totale   3555.95 $)
+in euro a 1,0820 $/EUR                                                                             (totale   3286.46 EUR)

@@ -291,6 +291,27 @@ Creare account, chiavi, budget e chiedere la quota F2 chiede il sì di Mirko.
 6. **Nessun cliente sentito prima di 4,7 mesi di lavoro**: scelta di Mirko; lo riducono le soglie sui numeri.
 7. **Durata**: se una fase supera la sua data del 20%, lo dico subito con il motivo.
 
+## 7b. Concorrenti diretti: perché un cliente pagherebbe noi
+
+Fonti: memo `docs/memos/rtl-fpga-verifica-14-12.md` (sezioni 1-3) e pagine lette il 14/12/2026.
+
+| Concorrente | Cosa fa | Costo per il cliente | Dove è più forte di noi | Perché un cliente pagherebbe noi |
+|---|---|---|---|---|
+| FireSim (Berkeley) | mette il chip direttamente sulla FPGA, anche AWS | gratis (open source) + ore AWS | velocità altissima una volta costruito | ogni modifica del chip chiede una nuova immagine FPGA: "This whole process will usually take a few hours" (documentazione FireSim); con noi il chip cambia e si ricompila in minuti, senza sintesi; un chip più grande di una FPGA va diviso a mano |
+| VeriFire (SilverLining EDA) | emulazione su FPGA AWS come servizio | prezzo non pubblico | servizio già in vendita | stesso limite della sintesi a ogni modifica (VeriFire dichiara 30 minuti su F2, design non detto); dichiara "typically 10x" (blog AWS 2025), il metodo spaziale ha numeri pubblicati più alti sui chip grandi (Parendi 85× un core su lr10) |
+| GEM (NVIDIA) | simulazione su GPU dopo una sintesi a porte logiche | gratis (Apache-2.0) + ore GPU | GPU ovunque, "up to 5--40X" (README) e "up to 64×" (pagina NVIDIA) | è l'alternativa più pericolosa: il confronto si fa in fase 4 sugli stessi chip; se perdiamo, il piano B è usarlo (fase 2 B3) |
+| Manticore (EPFL) | stesso metodo nostro, su 1 FPGA | prototipo di ricerca, ultimo aggiornamento 29/01/2024 | - | non legge SystemVerilog vero, un solo clock, non contiene chip grandi (circa 900.000 istruzioni): non è un prodotto |
+| ZeBu, Palladium, Veloce (anche in cloud) | emulatori commerciali | prezzi non pubblici; unico dato: contratto Synopsys mediano 28.000 $/anno (Vendr, prodotti non detti) | maturità, supporto, testbench completi | per una startup da 10-200 ingegneri sono cari e lunghi da adottare; noi siamo a ore, dentro la CI |
+
+## 7c. Come verifichiamo che i clienti pagherebbero (proposta, decisione di Mirko)
+
+La regola attuale di Mirko è parlare con i clienti solo con il prodotto in mano (fase 6, maggio 2027). **Non sono
+d'accordo**: propongo 3-5 colloqui brevi (30 minuti) con responsabili della verifica di startup di chip **durante la
+fase 2** (gennaio 2027), quando c'è il primo numero del modello. Domande: quanto dura oggi il vostro test più lungo,
+quanto spendete in CPU per la regressione, cosa pagate oggi per accelerare, cosa vi farebbe cambiare. Costo: 0 €.
+Soglia: se nessuno dei 5 ha un test lungo che lo blocca, il piano B è la regressione (costo per test). Scrivere a
+persone esterne chiede il sì di Mirko. [deciso da Claude, da rivedere]
+
 ## 8. Cosa NON fa questo piano
 
 - Non contatta clienti né aziende (Mirko parla con i clienti solo con il prodotto in mano, fase 6).
@@ -301,3 +322,35 @@ Creare account, chiavi, budget e chiedere la quota F2 chiede il sì di Mirko.
 
 Versione 1: `docs/rtl-fpga/PIANO-revisione.md`. Versione 2: `PIANO-revisione-eng-v2.md` e
 `PIANO-revisione-ceo-v2.md` (gstack), più i giri del revisore esterno in fondo a `VERIFICHE-PIANO.md`.
+
+## 10. Cosa è cambiato dal piano v1 (1.184,98 $ e 21-28 settimane)
+
+**Soldi: da 1.184,98 $ a 3.286,46 € IVA compresa** (`lab/rtl-fpga/script/ponte_costi.py`):
+
+| Passo | Quanto aggiunge | Totale |
+|---|---|---|
+| Piano v1 (ore del piano, senza disco né IVA) | | 1.184,98 $ |
+| Caso peggiore delle ore: ogni sintesi dura il doppio, ore sulle FPGA × 1,5 | +737,50 $ | 1.922,47 $ |
+| Voci nuove: passo 3a e r7i.8xlarge per compilare il SoC grande (prima "fuori dal totale") | +192,79 $ | 2.115,26 $ |
+| Disco 300 GB e IPv4 pubblico per ogni ora di macchina | +36,55 $ | 2.151,81 $ |
+| Dominio (16 $) e S3 per 12 mesi | +29,80 $ | 2.181,61 $ |
+| Riserva per i piani B | +733,10 $ | 2.914,71 $ |
+| IVA 22% | +641,24 $ | 3.555,95 $ |
+| In euro a 1,0820 $/€ (il cambio abbassa il numero) | | **3.286,46 €** |
+
+Il v1 era la spesa "se tutto va come previsto", senza IVA. Il v2 è il massimo che si può spendere, IVA compresa.
+
+**Tempo: da 21-28 settimane a 20 settimane e 3 giorni** (più 21 settimane nel caso peggiore dei piani B):
+
+| Fase | v1 | v2 | Perché |
+|---|---|---|---|
+| 1 | 2 settimane | 10 giorni | niente Parendi e niente container per l'SDK Graphcore; strumenti in versione già compilata; piano giorno per giorno |
+| 2 | 4-6 settimane | 4 settimane | durata ricavata dai lavori (sezione 5) e dal ritmo misurato di Claude nel repo; il v1 alzava le durate per 3-5 giri di revisione, oggi misurati in 1 giorno |
+| 3a | non c'era | 1 settimana | misura nuova dello scambio tra le 8 FPGA |
+| 3 | 5-7 settimane | 5 settimane | le 30 sintesi girano 3 alla volta: stesso costo, un terzo dell'attesa |
+| 4 | 4-6 settimane | 4 settimane | le 20 sintesi girano 4 alla volta |
+| 5 | 3-4 settimane | 3 settimane | durata ricavata dai lavori |
+| 6 | 3 settimane | 2 settimane | durata ricavata dai lavori (riga di comando e azione CI 1 settimana, pagina e prova 1 settimana) |
+
+Il v2 sta vicino al valore basso del v1 (21 settimane): la differenza principale sono le sintesi in parallelo e la
+fase 1 senza Parendi.
