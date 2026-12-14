@@ -1,0 +1,988 @@
+URL: https://arxiv.org/pdf/1707.07780v1
+Scaricata: 2026-12-14 01:16 UTC
+HTTP: 200 application/pdf 
+---
+                                                       FluidMem: Memory as a Service for the Datacenter
+
+                                                   Blake Caldwell, Youngbin Im, Sangtae Ha, Richard Han, and Eric Keller
+                                                                      University of Colorado Boulder
+arXiv:1707.07780v1 [cs.OS] 25 Jul 2017
+
+
+
+
+                                                                                                                                       ① Memory Expansion
+
+                                         Abstract
+                                                                                                                      Unmodified VMs
+
+                                         Disaggregating resources in data centers is an
+                                                                                                                                                      ② Transparent
+                                         emerging trend. Recent work has begun to explore                                                             Page Fault Handling
+
+                                         memory disaggregation, but suffers limitations in-                                                FluidMem
+                                         cluding lack of consideration of the complexity of                                                                  ③ Pluggable
+                                                                                                                                                             Storage
+                                                                                                       Local Memory                                          Backends
+                                         cloud-based deployment, including heterogeneous
+                                                                                                                                                                            Key-Value Store
+                                         hardware and APIs for cloud users and operators. In
+                                         this paper, we present FluidMem, a complete sys-                             Figure 1: FluidMem Architecture
+                                         tem to realize disaggregated memory in the data-
+                                         center. Going beyond simply demonstrating remote             out in a distributed fashion either because the com-
+                                         memory is possible, we create an entire Memory as            putation is serial in nature, or the code base is
+                                         a Service. We define the requirements of Memory              viewed as legacy, where the effort or expertise re-
+                                         as a Service and build its implementation in Linux           quired for parallelization is infeasible. Memory in-
+                                         as FluidMem. We present a performance analysis               tensive scale-up applications for scientific [27, 42]
+                                         of FluidMem and demonstrate that it transparently            and business analytics purposes [11] reach the up-
+                                         supports remote memory for standard applications             per limit of memory in a single system. In contrast,
+                                         such as MongoDB and genome sequencing applica-               memory disaggregation in a data center rack-scale
+                                         tions.                                                       architecture [16, 18, 25, 26] would free memory in-
+                                                                                                      tensive applications to make allocations of memory
+                                                                                                      capacity from other nodes connected by high-speed
+                                         1   Introduction                                             networks.
+                                                                                                         New technologies are making it feasible to
+                                         Resource disaggregation in the datacenter is an              achieve memory disaggregation. We have seen a
+                                         emerging trend [8, 10, 16, 18, 25, 26, 28]. In partic-       convergence of advances in data center network
+                                         ular, memory disaggregation is a focus of much of            transports like HULL [1], a new interface to the
+                                         the recent work, in which remote memory is made              Linux kernel paging mechanism [40], and the devel-
+                                         available to improve the performance of applica-             opment of high-speed key-value stores like RAM-
+                                         tions in the datacenter. As an example, scale-up             Cloud [36]. Together, these technology trends pro-
+                                         applications are those that require more resources           vide a path forward to offer memory as a service in
+                                         on a single node to process larger problem sizes.            today’s datacenters.
+                                         These applications may be ill-suited for scaling-               The latest work in memory disaggregation [16]
+
+
+                                                                                                  1
+                                                                  Cloud
+demonstrated the feasibility of remote memory by                Customer                                   Admin API
+                                                                                                            Endpoint      REGISTER_STORE
+implementing a prototype using a swap device to                        HOT_      HOT_                                                        Cloud
+                                                                       ADD      REMOVE                                     REMOVE_STORE      Admin
+emulate remote memory, and also evaluated the per-                    Cloud
+                                                                                                 FluidMem                  OFFLINE_STORE
+                                                                       API
+formance of Spark [41] and COST [29] in a dis-                                                   API Service             DELETE_PARTITION
+                                                                                              User API
+                                                                                                                         MIGRATE_PARTITION
+aggregated datacenter environment. Their conclu-                                              Endpoint
+
+                                                                Guest VM                                                       STATS
+sion on the network requirements for datacenter dis-
+aggregation, was that network latencies of 3-5µs                  Hotplug API
+                                                                                   HOT_ADD
+                                                                                                  Distributed
+between a VM and disaggregated memory stores                    Hypervisor
+                                                                                 HOT_REMOVE   FluidMem Monitor
+were necessary for minimal performance degrada-                                                GET       PUT    DELETE
+
+tion. Their system assumptions included partial                                                          Key-value
+                                                                                                           Store
+CPU-memory disaggregation, a cache coherence
+domain that is limited to a single compute blade,                 Figure 2: Memory as a Service Architecture
+page-level remote memory access, and a VM ab-
+straction for logical resource aggregation. That                2. Demonstrates the ability to transparently pro-
+work however falls short as it is basically a simu-                vide remote memory to standard applications
+lation rather than a complete system, relies on spe-               such as MongoDB, two genome sequencing
+cialized network technologies, and does not con-                   applications, the Graph500 benchmark suite of
+sider larger issues for deployment in the cloud, such              applications, and Spark.
+as support for multiple back-end memory stores as               3. Demonstrates the feasibility of running appli-
+well as support for cloud operators in addition to                 cations inside a VM with more physical mem-
+cloud users.                                                       ory than what can be provided by a single
+                                                                   node.
+   In this paper, we present FluidMem, a complete
+                                                                4. Exposes remote physical memory to the ap-
+system to realize a disaggregated memory in the
+                                                                   plication (through hotplug), enabling those ap-
+datacenter. Its architecture is show in Figure 1. Go-
+                                                                   plications either to avoid failure due to out of
+ing beyond simply demonstrating remote memory is
+                                                                   memory conditions or perform appropriate op-
+feasible, we create an entire Memory as a Service.
+                                                                   timizations using the extra memory capacity.
+What this means is that both scale-up and scale-
+                                                                5. Demonstrates the flexibility of user-space page
+out applications and VMs can transparently access
+                                                                   fault handling by supporting three different
+remote memory on demand via a working imple-
+                                                                   key-value stores for backing memory storage
+mentation that supports current operating systems
+                                                                   and allowing optimization such as concurrent
+used in cloud datacenters, as well as today’s het-
+                                                                   and asynchronous page fault handling.
+erogeneous datacenter networking and storage tech-
+nologies. To achieve flexibility in supporting het-            In the following we discuss the challenges of re-
+erogeneous backends and networks, we adopt the              alizing Memory as a Service, define its require-
+userfaultfd mechanism in Linux. To allow VMs to             ments, then present the FluidMem implementation
+expand memory dynamically, we leverage the hot-             of Memory as a Service, followed by an evaluation
+plug mechanism in Linux. The complete system is             of FluidMem.
+shown in Figure 2.
+   We have designed and implemented FluidMem to
+enable transparently expanding memory capacity of
+                                                            2      Challenges for Memory as a Service
+cloud VMs, providing Memory as a Service. Our
+paper makes the following contributions:
+                                                            2.1       Inserting a remote memory ab-
+                                                                      straction
+ 1. Defines the memory as a service abstraction,            Our first challenge is to determine at what point in
+    and architects a system to implement it for use         the handling of a memory request do we insert a
+    in today’s datacenters.                                 remote memory abstraction. In virtualized systems
+
+
+                                                        2
+there are many steps between a load or store instruc-        by some sort of remote memory mechanism. It is
+tion originating from the application and ultimately         not clear how the management of so many devices
+accessing a physical medium. If the memory area              would scale in a cloud environment with thousands
+allocated by the application is a normal anonymous           of VMs.
+region, then there will be a page fault within the
+guest, where the virtual address is translated into a           Another option at the lowest level is to modify the
+guest physical address. If the page is resident and          hypervisors kernel to handle page faults to remote
+not on the swap device, the hypervisor will trans-           memory. Such an approach was used with kernel
+late the guest physical address to a host physical           implementations of DSM [14, 39]. A difficulty with
+address. Note for fully virtualized systems, some-           this however is that the page fault handling code in
+times this will involve an intermediate step of guest        Linux and other operating systems is core to the ker-
+physical address to host virtual address translation.        nel, and cannot be separated into a module like the
+Modern para-virtualization hypervisors such as Xen           code for a driver backing a swap device. We would
+and KVM support CPU functionality that performs              not expect cloud providers to willingly run a ker-
+this intermediate step.                                      nel maintained downstream,that will lag behind in
+   For a cloud computing environment targeting the           releasing security fixes. Furthermore, the complex-
+support of a wide range of applications and the              ity and effort to implement Memory as a Service
+ability for users to bring their own operating sys-          in kernel-space would be immense. While a mod-
+tems, we believe it is essential to not require either       ified kernel could trap to user-space, as with user-
+the guest VM or the application itself to be modi-           faultfd [40], it is unlikely that the Linux community
+fied to leverage remote memory. This rules out so-           would accept a second mechanism when userfaultfd
+lutions used in high-performance computing such              already exists. Previous kernel-space attempts at re-
+as PGAS [4, 6, 33] and direct usage of key-value             mote memory [5, 14, 21, 39] have failed to gain ac-
+stores [9, 36]. Remote memory systems that in-               ceptance as part of the Linux or FreeBSD kernels,
+terpose standard libraries [31] for virtual memory           and as a result, have not maintained compatibility
+accesses are also unacceptable because the neces-            with current versions.
+sary toolchain for compiling and linking may not
+be available. Using a remote memory system that                 We believe a better solution is to trap accesses
+modifies the guest VM kernel to handle page faults           within the user-space memory regions on the hy-
+differently for local versus remote accesses is also         pervisor. Since the Linux 4.3 kernel, an interface
+not a useful solution for the cloud. The implementa-         called userfaultfd [40] is available to notify user-
+tion would be tied to a specific kernel, and only one        space of page the faults in designated virtual address
+operating system, thus severely limiting use cases in        ranges. Additionally, userfaultfd supports shared
+the cloud.                                                   memory, tmpfs, and huge page memory regions. An
+   A reasonable alternative would be leveraging the          extension of the ioctl system call is used to handle
+swap interface of the guest kernel. The necessary            moving pages in and out of kernel-space, and wak-
+modifications to enable remote memory would be               ing up the process block on the page fault. Using
+contained in a kernel-space driver loaded as a mod-          this mechanism, a single process on the hypervi-
+ule on the hypervisor. The guest kernel is able to           sor can monitor a list of userfaultfd file descriptors
+access this driver through the standard block inter-         while making use of remote memory storage. Since
+face when swapping in or out a page. However, a              cloud providers can choose to standardize on the hy-
+drawback of this approach is that some pages cannot          pervisor used across a cloud infrastructure, we be-
+be swapped out, such as those belonging to the ker-          lieve minimal modifications at this level are accept-
+nel, explicitly pinned pages, or huge pages in Linux.        able. While this implementation choice is limited
+Additionally, every VM would instantiate a device            to Linux hypervisors, this includes the majority of
+using this driver, and each needs to be back-ended           hypervisors running in clouds today.
+
+
+                                                         3
+2.2   Designing flexibility                                 2.3     Two user groups to please
+                                                            To achieve widespread adoption of Memory as a
+Every cloud data center cannot be expected to have          Service in cloud computing environments, we must
+homogenous systems or network infrastructures.              accommodate the needs of both cloud users and
+Nor can it be expected that any two cloud providers         cloud operators as well as the trade-offs they are
+share similar deployments. There could be differ-           willing to tolerate. On the user side, the most vis-
+ences in the physical network technology, for ex-           ible qualities will be performance, ability to elas-
+ample public cloud providers are most likely to rely        tically add memory, ease-of-use, and service relia-
+on Ethernet, but private-clouds for scientific pur-         bility. The cloud user may be willing to tradeoff
+poses may be willing to deploy an Infiniband fab-           performance for improved durability of the remote
+ric. Furthermore, alternative network transports the        memory store for example. In this case, we could
+may be chosen for Ethernet, such as the user-space          leverage a backend store such as RAMCloud, which
+framework DPDK. In these cases, it is desirable for         offers durability of pages through replication. Users
+the page fault handler to also be in user-space since       of cloud services such as Amazon’s Elastic Block
+DPDK for Ethernet and libibverbs for Infiniband             Store (EBS) have already demonstrated their toler-
+make use of kernel-bypass to avoid extra context            ance of suboptimal performance for flexibility bene-
+switches. Since network latency is a significant fac-       fits such as attaching the storage device to any cloud
+tor in overall page fault time for remote memory,           instance, in dynamic capacity provisioning. On
+supporting these high-speed frameworks is a moti-           the other hand, cloud operators will be concerned
+vation for us to design a user-space page fault han-        about implementation and management complexity
+dler.                                                       weighed against any efficiency gains from aggrega-
+   Another challenge is making the backend stor-            tion and the service improvement that can be pro-
+age for remote memory capable of satisfying the             vided to a customer. Some of the prior memory dis-
+variety of service requirements that cloud providers        aggregation work [18, 16] discusses that there are
+have. Since the paging of many applications may             utilization efficiencies to be had benefiting the oper-
+be handled by a single framework, it must han-              ator, where VMs don’t need to be over provisioned
+dle concurrent operations, support low latency reads        for worst-case scenarios. Therefore, Memory as a
+and writes, scale in capacity and throughput, and           Service should provide mechanisms to ease the pro-
+provide durable storage. Satisfying all of these            visioning and deployment of VMs when dynamic
+requirements in a specialized distributed memory            allocation of remote memory is desired.
+store built into the kernel would be an enormous
+undertaking. It would be prone to bugs, have se-
+                                                            3     Defining the requirements for Mem-
+curity implications for the entire operating system,
+and be unlikely to be accepted by maintainers of                  ory as a Service
+open source kernels such as in Linux. We design
+                                                            In order to bring benefit to cloud computing envi-
+our page fault handler to flexibly support a vari-
+                                                            ronments, Memory as a Service must be more flex-
+ety of backend stores in user-space. Distributed in-
+                                                            ible than previous remote memory systems to pro-
+memory key-value stores such as RAMCloud [36]
+                                                            vide a generalized service to users while being com-
+and FaRM [9] are complex distributed systems in
+                                                            patible with heterogeneous cloud infrastructures.
+their own right, but since they have focused on the
+                                                            We have distilled the service needs down to five re-
+intended use case of high-performance in-memory
+                                                            quirements that define Memory as a Service.
+storage in user-space, they are more feature com-
+plete than the memory stores of previous works. As              1. No code modifications to applications or the
+an example, RAMCloud provides crash-recovery,                      methods to compile them. The interface to re-
+tolerating node failures without loss of availability              mote memory must adhere to the same load
+to the data store.                                                 and store interface of local memory
+
+
+                                                        4
+ 2. Current operating systems used in cloud data             hardened in production like KVM [22] or Hyper-
+    centers should be supported                              V [20].
+ 3. Heterogeneous networks and memory storage                   A separate issue though, is the choice of op-
+    systems should be supported.                             erating system for the guest VM running in a
+ 4. Each cloud user should be unaware of other               cloud. Since hypervisors decouple this choice from
+    users that may be using the memory service               the host operating system, cloud users are free to
+ 5. It is feasible for cloud operators to manage             choose from a multitude of different machine im-
+    the extra complexity. There must be some                 ages with popular operating systems (for a given
+    economies of scale as the number of users of             micro-architecture). Memory as a Service should
+    the service increases.                                   preserve this flexibility, and allow different operat-
+                                                             ing systems, both Linux and Windows to use the
+                                                             remote memory it provides. This means that remote
+3.1    Unmodified Applications                               memory must be transparent to the OS kernel, for
+Cloud computing does not impose demands that ap-             modification of every kernel in use by cloud cus-
+plications must be modified to be moved from one             tomers would be infeasible.
+cloud to another. In fact, one of its strengths is
+that applications can run anywhere. Thus, in keep-           3.3    Heterogeneous Hardware
+ing with the spirit of cloud computing, applications
+must be able to benefit from Memory as a Service             Memory as a Service should not prescribe a par-
+in their unmodified form. The use of remote mem-             ticular network infrastructure or backend memory
+ory as opposed to local memory must be transparent           storage systems, but should instead support hetero-
+to the application, with the underlying Memory as a          geneous mix present in today’s datacenters. This
+Service infrastructure handling the complexities of          means that Ethernet and the conventional TCP
+using a remote memory. This means that memory-               transport should be supported for moving pages in
+intensive applications ranging from legacy to pro-           and out of remote memory, but other transports
+prietary to cutting edge will benefit from Memory            should be supported as well. For example, those
+as a Service.                                                that support RDMA and/or kernel-bypass.
+                                                                Additionally, there should be flexibility in the
+                                                             choice of a backend memory storage system. This
+3.2    Current Operating Systems                             thesis builds the case for a distributed memory stor-
+The need to expand memory capacity dynami-                   age system in software, but the specific system can
+cally is a need of today’s applications [11, 27, 42]         vary with cloud provider’s preferences or by where
+so Memory as a Service should be an offering                 engineering expertise has accumulated for specific
+of today’s cloud platforms running these applica-            key-value stores. A cloud provider may opt to even
+tions. Both Linux and Windows have established               have multiple memory backends supporting differ-
+footholds as the hypervisor’s in public clouds with-         ent guarantees for memory reliability and perfor-
+out significant change in over 10 years. So, the prac-       mance. Memory as a Service should be agnostic to
+ticality of Memory as a Service depends on its com-          the specific type of storage system used, and should
+patibility with current operating systems.                   interface with generic and simple operations.
+   Related to the choice of operating systems used
+in cloud data centers, the hypervisor used is unlikely       3.4    Service Isolation
+to change. Cloud operators have been building engi-
+neering expertise and service offerings built on their       A public cloud is almost certain to be a multi-
+chosen hypervisor for over 10 years in some cases.           tenant environment, where multiple users can be as-
+It would be unreasonable to expect them to change            signed VMs that are co-located on the same phys-
+to a newly developed hypervisor that hasn’t been             ical server. Users should feel sufficiently isolated
+
+
+                                                         5
+                                                                            KVM Guest
+from each other, such that the activity of one cus-
+                                                                                    Qemu                                 Monitor Process
+tomer’s VM does not adversely affect the perfor-                                 memory       pass userfault
+                                                                                 hotplug                           Poll Loop
+mance of another VM. With respect to Memory as                                                file descriptor                        read
+                                                                                                                                                libexternram   Key/Value
+                                                                               libuserfault-client                 libuserfault                                  Store
+a Service, this means that the hypervisor should             page
+                                                                                                                                     evict
+
+                                                                      wake    memory                                            userfault events
+be able to handle heavy paging activity from one             faults   process allocation
+
+
+VM, with sufficient overhead should other VMs on                                                      UFFD ioctl() Interface           Userfault code
+
+the same hypervisor begin intensive paging as well.                          WAKE          REGISTER         ZERO           COPY              MOVE
+
+The acceptable oversubscription ratio of maximum                                                                    Page
+                                                                                                                Fault Handler
+memory traffic from all VMs to the remote memory                                                                                               Kernel
+paging capacity of the hypervisor will be specific
+to a cloud and the guarantees it provides customers.                       Figure 3: FluidMem Implementation
+However, all Memory as a Service implementations
+should be able to scale aggregate handling capacity
+per hypervisor with the number of VMs running.               4        FluidMem Implementation
+Additionally the backend must be capable of han-
+dling memory traffic from many VMs concurrently.             There are three main elements that work together in
+The scaling can be capped to avoid excessive degra-          our implementation of Memory as a Service, called
+dation, but it must certainly be greater than a single       FluidMem. First, there are the modifications to the
+VM per hypervisor.                                           hypervisor that make use of the hotplug interface
+                                                             to pass in memory regions registered with the user-
+   Similar to performance isolation, Memory as a
+                                                             faultfd kernel interface. Second, we modified and
+Service should also provide isolation for security
+                                                             extended the userfaultfd interface to move pages out
+purposes. A malicious user of one VM should not
+                                                             of the guest VM when evicting a page to remote
+be able to snoop or redirect the remote memory
+                                                             memory. Third, there is a daemon on each hyper-
+traffic of another VM. Additionally, listings of re-
+                                                             visor called the monitor process to handle trapped
+sources shown to one tenant should not divulge in-
+                                                             page faults and service them from remote memory
+formation about other tenants using the memory ser-
+                                                             as needed. It maps pages from different applications
+vice.
+                                                             to a partitioned key/value store.
+
+
+                                                             4.1          Hotplug modifications
+                                                             Memory hotplug was originally developed for high
+3.5    Managed Complexity
+                                                             reliability servers to add and remove DIMMs with a
+                                                             live operating system. The kernel manages mapping
+The number of VMs managed in a single day center             of page frames to the newly added physical address
+can number in the thousands or tens of thousands.            space. In virtualized environments, this functional-
+Operating Memory as a Service cannot mean that               ity can be used to add memory to a VM from outside
+10,000 SSD drives need to be installed, mapped               its original memory allocation.
+to VMs, monitored, and replaced upon failure, or                Since qemu (the user-space component of the
+the cloud provider would never offer such a ser-             KVM hypervisor) already supports memory hot-
+vice. A system that aggregates memory storage as             plug, my modifications were limited to patching
+a distributed system that can be managed as a logi-          qemu to register the memory allocation with user-
+cal entity, and tolerate individual hardware failures        faultfd and pass a file descriptor to the monitor
+without affecting availability, would be much bet-           process, as shown in Figure 3. The methods to
+ter. Practical memory as a service implementations           accomplish this are encapsulated in a dynamically
+must provide “administrative economies of scale”.            linked library that called libuserfault-client that can
+
+
+                                                         6
+be linked with qemu or any other user level applica-          4.3    The monitor process
+tion.
+                                                              The monitor’s primary responsibility is to watch for
+    By adding the new file descriptor to a list that it       page faults by monitoring a list of file descriptors
+continually polls, the monitor process will be no-            and responding appropriately. Each page fault event
+tified of page faults within this new memory re-              includes information on the address and whether the
+gion. A challenge with this mechanism is that the             fault is a read or write. The monitor process handles
+file descriptor associated with the userfaultfd re-           each event in a poll loop, deciding whether to return
+gion must move from qemu’s address space to the               a zero page or fetch the page from external stor-
+monitor’s address space. This is accomplished with            age (externram). Reads of pages that still remain
+libuserfault-client by setting up a connection be-            in the VM do not trigger a page fault. In the case
+tween qemu and the monitor by using a Unix do-                of handling a read page fault where there is deemed
+main socket.                                                  no more space left for the page pulled from exter-
+                                                              nal key-value store, the monitor process will choose
+                                                              a page to evict and invoke the userfaultfd MOVE
+4.2    Userfault handling                                     mechanism to transfer the page from the guest VMs
+                                                              hotplug memory to the key-value store.
+When a new VM starts up with a hotplugged mem-                   A write fault is always served with a zero page.
+ory region, the monitor process becomes aware of a            Even if the page exists in external key-value store,
+new file descriptor to poll by the process described          a new copy is created on the hypervisor. Since
+in the previous section. Later, when a guest VM               the VM will only ever access this page through the
+writes to a page in that region for the first time, the       monitor, it is guaranteed to have the most up-to-date
+page fault handler in the Linux kernel passes off ex-         copy. On eviction, the newly written page will re-
+ecution to the userfaultfd code, which creates an             place the old page in the external key-value store.
+event on the file descriptor and blocks the guest VM.            The monitor’s code organization is structured
+Monitor’s polling is interrupted by this event, and           such that it has an API to interact with an exter-
+it reads the address of the page fault from the file          nal key-value store. The currently supported oper-
+descriptor. Since this is a new page, the monitor re-         ations are read, write and remove. These are pack-
+turns a copy-on-write zero page to the VM with the            aged in a libexternram library that is then called by
+ZERO ioctl.                                                   the libuserfault library. This structure of linked li-
+   Eventually, the page that was given back to the            braries allows for different key-value store imple-
+VM will need to be evicted to a key-value store               mentations to be written in various languages. Flu-
+to make room for pages that were more recently                idMem supports three key-value stores in libextern-
+faulted in. In order to support this operation, we            ram: RAMCloud, memcached, and an in-memory
+extended the userfaultfd kernel interface to signal           hash structure local to the monitor.
+that a page should be removed from the VMs ad-                   There are other events the monitor is responsi-
+dress space. This leaves a “hole” where subsequent            ble for that are outside of the poll loop. Additional
+accesses will trigger another page fault. This frees          threads are spawned for registering new userfault re-
+the monitor to transfer the contents to an external           gions or detecting zombie processes whose file de-
+key-value store. Consequently, no intervention is             scriptors should be removed from the list.
+needed from the guest, and the monitor process can
+issue the MOVE ioctl when memory in the hypervi-
+sor needs to be freed.                                        4.4    The key-value store
+   When a guest re-accesses a page, FluidMem em-              We focus our implementation primarily on the ver-
+ploys the COPY ioctl in the other direction to re-            sion of FluidMem that incorporates RAMCloud as
+trieve pages from an external key/value store and             the key-value store backend. The reasons for this
+insert them into the guest.                                   are that RAMCloud stores all primary copies of
+
+
+                                                          7
+data in DRAM for fast access, supports replication               The evicted pages do not need to written to the
+without the need for waiting for a write comple-              key/value store immediately as long as they are re-
+tion, the partitioned key space is hashed over mul-           quested by the guest VM. Therefore, we store the
+tiple nodes so our storage capacity grows with the            pages to evict in a list and write to the key/value
+number of servers that are part of the RAMCloud               store in a batch using a separate thread rather than
+cluster, and performance scales since partitions are          immediately writing every single page. In this asyn-
+hashed over the nodes in the cluster. Another bene-           chronous evict mechanism, we utilize the benefits of
+fit is that RamCloud uses high speed network trans-           multi-write operation which is faster than multiple
+ports with kernel bypass, e.g. Infiniband and DPDK            write operations with the same number of values in
+over Ethernet. We also integrated two other key-              many key-value stores. For prefetching, we also use
+value stores as part of FluidMem, namely mem-                 a separate thread and multi-read operation in order
+cached [30], which uses the kernel’s TCP/IP net-              to exploit the parallelism between threads and short
+work stack, and a C++ map structure. We did this              latency.
+to demonstrate the flexibility of our user-space ap-             The monitor process checks whether an evicted
+proach.                                                       page is an all-zero page before writing to key/value
+                                                              store, thus avoiding unnecessary network transmis-
+                                                              sions. If it is an all-zero page, it marks in the data
+4.5    Implementation optimizations                           structure and does not write to key/value store. If
+                                                              the page is requested next time, the monitor process
+The monitor process implements a variety of per-
+                                                              simply returns a new all-zero page.
+formance optimizations. First, since we’re deal-
+ing with remote memory that has a higher latency                 We also found that there are frequent con-
+penalty than local memory, many existing caching              text switches when assigning a temporary memory
+strategies apply. We maintain a structure contain-            buffer, i.e., mmap call, in handing a page fault in
+ing metadata on the pages that are part of the hot-           monitor process. To avoid this inefficiency, we as-
+plugged memory region, but reside in the guest                sign a separate thread that re-initializes the array
+VM’s address space. The structure is dual-indexed             of temporary page buffers before they are used by
+as both a hash list and an LRU list for efficient             page fault handing functions. This re-initialization
+lookups and identification of pages to evict. The             thread operates for the temporary page buffers used
+size of this structure can be adjusted in response to         by page evict and read handling functions.
+memory demands on the hypervisor.                                Finally, we observed that certain threads of mon-
+                                                              itor process such as asynchronous evict/prefetch
+   In order to exploit the benefits of locality of page
+                                                              threads show a high CPU utilization than other
+accesses in many applications, we adopt a cache for
+                                                              threads. In order to avoid that the performance is
+pages. The page cache stores the pages in mem-
+                                                              bottlenecked by single CPU capacity, we run these
+ory and delivers the pages to the guest VMs when
+                                                              threads on different CPU cores than other threads
+requested with much less latency than the remote
+                                                              by setting the CPU affinity for each thread. We test
+memory. Which pages to store in the page cache
+                                                              the performance benefits of different performance
+is decided by our prefetch mechanism. We retrieve
+                                                              optimization mechanisms mentioned above in Sec-
+redundant pages that are expected to be used in the
+                                                              tion 5.2.
+near future in addition to the original requested page
+when we retrieve a page from key/value store. How-
+ever, the hit ratio was not so high in our tested gen-        4.6    Hotplugging in a cloud environ-
+eral applications, so we use a conservative prefetch-                ment
+ing mechanism: prefetch a single page if adjacent
+pages are requested consecutively. This guarantees            Cloud environments handle VM life-cycle events
+that we prefetch a page only when the program ac-             such as launching, terminating and resizing through
+cesses the pages in a sequential way.                         API calls. To accommodate cloud operators, Flu-
+
+
+                                                          8
+idMem’s memory expansion capabilities are inte-
+grated into the OpenStack [35] cloud framework.
+Users (end-users or operators) interact via a web-
+page or CLI to instantiate VMs with OpenStack’s
+nova service, which was modified to instantiate
+hotplug-enabled VMs. The nova service interacts
+with the hypervisor through the libvirt API, which
+has been modified to specify whether a qemu VM
+should be started with hotplug memory or not. If
+hotplug memory was specified, then qemu will reg-
+ister the region with userfaultfd and pass the re-
+gion’s file descriptor to the monitor process using
+libuserfault-client.
+   If additional remote memory is desired after boot,
+a Python script carries out the necessary libvirt API
+calls, which in turn call qemu’s memory hotplug
+functions. While from the guest’s perspective mem-
+ory hotplug is typically divided into 2 steps, adding
+the memory, and then on-lining it, many default             Figure 4: Distribution of latencies for individual
+Linux distributions include udev rules that automat-        components of FluidMem.
+ically online the memory once it becomes available.
+In this way, the guest will see the hotplug memory
+as part of available memory when running a com-
+                                                            eviction code. This means that most of the code
+mand such as top or free.
+                                                            sections are inclusive of the code sections to its
+                                                            right. The exception is that to code paths diverge
+5     Evaluation                                            depending on if a page is seen for the first time
+                                                            (a zero page is returned), or if it has been seen
+In this section, we analyze the latency of FluidMem         before (causing a write to RAMCloud on evic-
+components. Next we consider the performance of             tion, a read from RAMCloud, then copying the
+different optimizations of FluidMem. Finally, we            page from user-space to kernel-space). The over-
+describe use cases of standard applications running         all page fault latency for the former case is rep-
+transparently on FluidMem, demonstrating that ex-           resented by HANDLE USERFAULT ZERO, which
+posing remote physical memory to an application             has a median just over 10 microseconds, because it
+enables it to improve its optimizations (MongoDB)           does not involve a RAMCloud operation. The lat-
+or avoid failure by having sufficient memory to run         ter case, however, involves both a read and write
+to completion (genome applications).                        to RAMCloud and is represented by the rightmost
+                                                            boxplot HANDLE USERFAULT COPY EVICT. In-
+5.1    Performance analysis of FluidMem                     cluded in the timing for the rightmost boxplot is
+                                                            the function READ FROM EXTERNRAM, which
+       components
+                                                            in turn includes READ VIA PAGE CACHE and
+Shown in Figure 4 is the distribution of latencies          EVICT TO EXTERNRAM. Those two components
+for various scopes of FluidMem code paths. We in-           are mutually exclusive, where WRITE PAGE and
+strumented the FluidMem monitor process to time             READ PAGE respectively are the largest contrib-
+the contribution to overall page fault latency for          utors to delay. The three core userfaultfd meth-
+noteworthy sections of the code. For timing pur-            ods are UFFD ZEROPAGE, UFFD COPY, and
+poses, we removed the asynchronous prefetch and             UFFD REMAP. These are issued through an ioctl
+
+                                                        9
+system call and will incur a context switch into              Table 1: Average latency of a userfault handling for
+kernel-space. These are the main unavoidable de-              different optimization algorithms in sequential and
+lays in FluidMem’s design, but as can be seen in the          random applications (units: microseconds).
+Figure, they are insignificant compared to the delay
+                                                                                                    Sequential   Random
+of reading from an external key value store.
+   Some functions shown in the boxplot on the left                           Default                 75.535      69.785
+are related to our cache design, but only demon-                           +Page cache                72.37       78.4
+strate modest contributions to latency. This in-                     +Zero page optimization         55.245      78.835
+dicates that further optimizations in cache be de-
+                                                                            +Prefetch                 59.73      86.205
+sign will not significantly improve overall perfor-
+mance. Since reading and writing to RAMCloud or                      +Asynchronous eviction          36.855       66.45
+the largest contributors to latency, optimizations to                +Asynchronous prefetch          36.055      63.765
+code that batch pages together and exploit options                        +CPU affinity              39.675      50.595
+for concurrency should be continued.
+                                                                  +Asynchronous re-initialization     34.94      48.325
+   Of note is the leftmost boxplot, which is time
+around the code to compare whether a page contains
+all zeros. If the page is found empty, an optimiza-
+tion was implemented to avoid writing the page to
+RAMCloud. Whether this optimization is beneficial             function calls such as page fault handling.
+to a workload depends on the percentage of pages
+that are evicted containing all zeros. A ratio less              Table 1 shows the average latency of a user-
+than 1/100 would be beneficial. While optimiza-               fault handling for different performance optimiza-
+tion such as this may not be beneficial in the general        tion mechanisms in sequential and random test ap-
+case, they are easily implemented in user-space, and          plications. We applied different mechanisms in a
+can be turned on for particular workloads.                    cumulative way: for example, +prefetch represents
+                                                              the case when page cache, zero page optimization,
+5.2    Latency micro-benchmarking                             and prefetch are applied. As shown in Table 1, when
+                                                              all the optimization mechanisms are applied, the av-
+To deeply understand the effects of different perfor-         erage latency is significantly reduced (by 53.7% and
+mance optimization mechanisms presented in Sec-               30.7% for sequential and random applications, re-
+tion 4.5, we ran micro-benchmarks that timed be-              spectively). Several optimization mechanisms such
+tween the entry and exit points in the kernel’s page          as page cache and prefetch increase the average
+fault handler while running a simple test program             latency depending on the application due to their
+that reads from and writes to a memory region. The            overhead. However, these mechanisms are required
+test program is linked with our libuserfault library,         for other mechanisms such as zero page optimiza-
+so a memory region is registered with the monitor             tion, asynchronous prefetch, and when these addi-
+process without the involvement of the virtualiza-            tional mechanisms are combined, the overall per-
+tion layer. The test program repeatedly accesses an           formance is greatly improved. Some mechanisms
+entry of an array with the size of assigned memory            such as zero page optimization and CPU affinity of-
+region and if it is already initialized, it prints the        fer a significant performance enhancement in one
+value to the screen, increases the value, and if not,         application but a small performance degradation in
+it initializes the entry with a random value. The se-         another application. We include these mechanisms
+quential application chooses the entry to access se-          since the overall performance can be improved with
+quentially, while the random application selects the          these mechanisms for general applications whose
+entry randomly. We also implemented a function                access patterns are a combination of random and se-
+to measure the times consumed in several critical             quential accesses.
+
+
+                                                         10
+5.3     Application use cases that leverage                      strategy for caching data in memory. The evalu-
+        FluidMem                                                 ated MongoDB configuration consisted of a single
+                                                                 server, rather than a sharded cluster.
+This section describes use cases of standard applica-               The workload chosen for evaluating MongoDB
+tions running transparently on FluidMem, demon-                  with FluidMem was derived from the Yahoo Cloud
+strating that exposing remote physical memory to an              Serving Benchmark (YCSB) suite [7], and con-
+application enable better optimizations (MongoDB)                sisted of scan requests of 10 records, where each
+prevent failure from insufficient memory (genome                 record is 10 KB. The workload was run from a sep-
+applications).                                                   arate server issuing sequential scan requests to the
+    Applications that will benefit the most from Flu-            MongoDB VM. In this way, data is initially read
+idMem are those that load large datasets or indexes              from disk, but then held in the kernel’s page cache
+into memory. With FluidMem the amount of physi-                  until read again or evicted to making room for more
+cal DRAM on a server is no longer the upper bound                recently read records. The MongoDB server is run
+for the amount of addressable physical memory, so                on a VM with 4 GB of local RAM, and in the Flu-
+the application’s working set size is free to grow be-           idMem case 4 GB of off-node memory is added us-
+yond local DRAM and spill onto remote memory.                    ing memory hotplug. The FluidMem external RAM
+Some applications can easily partition their working             store used is RAMCloud.
+set into discrete chunks that will fit into the RAM
+                                                                    Figure 5 shows the results of our MongoDB ex-
+available, and as such, are not likely to see benefit
+                                                                 periments with and without FluidMem. In Figure
+from adding more memory. However, if the parti-
+                                                                 5c, we see that FluidMem reaches a steady state us-
+tioning method is not known before hand, then Flu-
+                                                                 ing all 8 GB of memory, including remote memory
+idMem can improve performance by allowing more
+                                                                 for caching records. This is in contrast to the case
+of the dataset to be resident in RAM. While par-
+                                                                 without FluidMem where the kernel is only limited
+titioning of the data for distributed operation may
+                                                                 to 4 GB, as seen in Figure 5d. With a smaller cache,
+be possible with explicit refactoring of the applica-
+                                                                 more of the records need to be pulled from disk, re-
+tion’s code, FluidMem provides an alternative solu-
+                                                                 sulting in much higher disk I/O. The effect on Mon-
+tion to load these datasets into memory with requir-
+                                                                 goDB operation is observed in Figures 5a and 5b.
+ing development effort from system engineers.
+                                                                 With FluidMem, a greater number of the records
+                                                                 can be retrieved from the in-memory cache, signifi-
+5.3.1   MongoDB                                                  cantly reducing the amount of disk I/O (Figure 5a).
+To quantitatively demonstrate the basic benefit of               However, some records need to be retrieved from
+storing larger working sets in cluster memory using              FluidMem. Figure 6 plots the remote page fault rate
+FluidMem, this evaluation looks at MongoDB as                    with FluidMem. Even though remote page faults
+an example of an in-memory application that uses                 are incurred, the overall effect on average latency
+RAM as a caching layer. MongoDB is a docu-                       is substantially reduced with FluidMem. The aver-
+ment store commonly used for cloud applications                  age latency (for a 10KB record) drops from 100 ms
+that facilitates fast retrieval of data stored on disk by        without FluidMem to 5 ms with FluidMem for each
+caching its working set of documents in-memory.                  100 KB record.
+There are two storage engine options available for
+persistence, one that uses mmap to let the kernel                5.3.2   Genome assembly
+manage which pages are cached in memory, and
+a newer engine “WiredTiger” that uses a combina-                 FluidMem offers a great benefit to some applica-
+tion of an application-specific cache and the ker-               tions that would otherwise not run to completion
+nel’s filesystem cache. This evaluation is done with             given insufficient local memory. By providing such
+the mmap storage engine because its simple cache                 applications with access to remote memory, Flu-
+design and the broad applicability of the mmap                   idMem enables them to complete their execution
+
+
+                                                            11
+                                                                          450                                                                      800                                                       450                                                          800
+                                                                                                                       Scan latency
+                                                                          400                                              I/O read                                                                          400
+                                                                                                                                                   700                                                                                                                    700
+
+
+
+
+                                        Scan latency (milliseconds)
+
+
+
+
+                                                                                                                                                                              Scan latency (milliseconds)
+                                                                          350                                                                                                                                350
+                                                                                                                                                   600                                                                                                                    600
+                                                                          300                                                                                                                                300
+
+
+
+
+                                                                                                                                                         I/O read (KB/s)
+
+
+
+
+                                                                                                                                                                                                                                                                                I/O read (KB/s)
+                                                                                                                                                   500                                                                                                                    500
+                                                                          250                                                                                                                                250
+                                                                                                                                                   400                                                                                                                    400
+                                                                          200                                                                                                                                200
+                                                                                                                                                   300                                                                                                                    300
+                                                                          150                                                                                                                                150
+                                                                                                                                                   200                                                                                                                    200
+                                                                          100                                                                                                                                100
+
+                                                                              50                                                                   100                                                        50                                                          100
+                                                                                                                                                                                                                                              Scan latency
+                                                                                                                                                                                                                                                  I/O read
+                                                                                  0                                                             0                                                                 0                                                    0
+                                                                                      0         100     200       300      400        500    600                                                                      0    100    200    300      400        500    600
+                                                                                                             Time (Seconds)                                                                                                        Time (Seconds)
+
+
+                                                                              (a) Scan latency with 4GB FluidMem                                                                                                      (b) Scan latency without FluidMem
+                                                                          12                                                                  9000                                                           12                                                      9000
+
+                                                                                                                                              8000                                                                                                                   8000
+                                                                          10                                                                                                                                 10
+                                                                                                                                              7000                                                                                                                   7000
+
+
+
+
+                                                                                                                                                         Memory usage (MB)
+
+
+
+
+                                                                                                                                                                                                                                                                                Memory usage (MB)
+                                                                              8                                                               6000                                                            8                                                      6000
+                                        CPU usage (%)
+
+
+
+
+                                                                                                                                                                              CPU usage (%)
+                                                                                                                                              5000                                                                                                                   5000
+                                                                              6                                                                                                                               6
+                                                                                                                                              4000                                                                                                                   4000
+
+                                                                              4                                                               3000                                                            4                                                      3000
+
+                                                                                                                                              2000                                                                                                                   2000
+                                                                              2                                                                                                                               2
+                                                                                                                    CPU usage                 1000                                                                                        CPU usage                  1000
+                                                                                                                  Memory usage                                                                                                          Memory usage
+                                                                              0                                                                0                                                              0                                                       0
+                                                                                  0         100        200       300      400     500       600                                                                   0       100    200    300      400     500       600
+                                                                                                            Time (Seconds)                                                                                                        Time (Seconds)
+
+
+                                       (c) CPU and memory usage with 4GB Fluid- (d) CPU and memory usage without FluidMem
+                                       Mem
+
+                                                                                            Figure 5: MongoDB experiment results with and without FluidMem.
+
+
+                                       25000
+                                                                                                                                                                                                            ing steps took 140GB of RAM [23]. Other assem-
+                                                                                                                                                                                                            blers would take terabytes of memory for a human-
+       Remote fault rate (times/sec)
+
+
+
+
+                                       20000
+
+                                                                                                                                                                                                            sized genome [38]. Since the analysis of a de Bruijn
+                                       15000
+                                                                                                                                                                                                            graph is not easily parallelizable [38] and the traver-
+                                       10000                                                                                                                                                                sal does not exhibit significant spatial locality, the
+                                                                                                                                                                                                            approach used by most assemblers is to construct
+                                       5000
+                                                                                                                                                                                                            and hold the entire graph in memory. Thus the max-
+                                                                      0
+                                                                          0               100         200       300      400      500       600
+                                                                                                                                                                                                            imum genome size that can be sequenced is limited
+                                                                                                        Time (Seconds)                                                                                      by the amount of RAM on a single node.
+Figure 6: Remote fault rate of FluidMem in Mon-
+goDB experiment.                                                                                                                                                                                               Using FluidMem, two genome sequencing appli-
+                                                                                                                                                                                                            cations SOAPdenovo [27] and Velvet [42] are able
+                                                                                                                                                                                                            to run to completion assembling the Human chro-
+                                                                                                                                                                                                            mosome 14 from the GAGE dataset [37] on a VM
+without modification.                                                                                                                                                                                       with 72GB of memory (60GB local, 12GB Flu-
+   In genomics, a large amount of memory is needed                                                                                                                                                          idMem). Our nodes only have 64GB of DRAM
+to accomplish DNA sequencing. For a complete                                                                                                                                                                each, so the only way we were able to complete
+human genome, the construction of the de Bruijn                                                                                                                                                             the assembly without FluidMem was to combine the
+graph using the memory-efficient SOAPdenovo as-                                                                                                                                                             DIMMs from two machines for a node with 128GB
+sembler [27], even after error reducing preprocess-                                                                                                                                                         of local DRAM.
+
+
+                                                                                                                                                                             12
+                            No code                     Heterogenous                  Cloud
+                                           OS support                     Isolation
+                            modification                infrastructure                management
+    Expand virtual memory
+                                 X             X              X              X                     DSM [13, 14, 39, 2], PGAS [33, 4, 6],
+    by modifying apps
+                                                                                                   key-value stores [9, 36], single sys-
+                                                                                                   tem image (SSI) [21], runtime frame-
+                                                                                                   work [31]
+    Cluster memory                             X              X              X            X        never used in cloud data centers [12, 5]
+                                                                                                   or proposing new ISA [28]
+    Kernel-level
+                                                              X                           X        requiring a specific block device set up
+    network swapping
+                                                                                                   for each system [15, 24, 19, 34]
+    Rack-scale
+                                                              X                                    prototypes simulate hardware to man-
+    memory disaggregation
+                                                                                                   age the distributed storage of memory
+                                                                                                   pages [18, 16, 25, 26]. RDMA sup-
+                                                                                                   port, but specialized distributed stor-
+                                                                                                   age [17],
+    FluidMem
+
+
+Table 2: Remote memory approaches and their limitations in terms of providing Memory as a Service (X =
+violation, checkmark = compliance).
+
+
+5.3.3      Graph500 and Spark                                            incorporate remote memory access. Cluster-based
+                                                                         memory approaches avoid this, but violate many of
+Similar to the task in genome assembly of identify-                      the other tenets of Memory as a Service. Kernel-
+ing Eulerian cycles of de Bruijn graphs, completing                      level network swap-based approaches hide the re-
+a breadth-first search (BFS) traversal is generally                      mote memory behind the block interface, thereby
+a memory-bound task due to irregular memory ac-                          limiting the physical memory available to the VM.
+cesses [3]. For this reason we tested the sequential                     We also believe that in order to flexibly support het-
+reference implementation of the Graph500 bench-                          erogeneous back ends that they will eventually have
+mark [32], which is a BFS graph traversal, on Flu-                       to move into user-space. Rack-scale memory disag-
+idMem. Like the other applications, Graph500 ran                         gregation approaches are primarily prototypes that
+successfully on FluidMem and was able to access                          do not currently support the heterogeneous com-
+remote memory without modification. Similarly,                           plexity of today’s datacenters.
+Apache Spark was deployed on our FluidMem in-
+frastructure and successfully accessed remote mem-
+ory without modification while completing execu-                         7    Conclusion
+tion.
+                                                                         In this paper, we have presented FluidMem, an im-
+                                                                         plementation of Memory as a Service in the data-
+6      Related Work                                                      center. FluidMem leverages both the userfault han-
+                                                                         dler code as well as the hotplug memory capabil-
+Table 2 summarizes many of the memory disaggre-                          ity in the Linux kernel to provide transparent re-
+gation and remote memory approaches mentioned                            mote memory to standard applications such as Mon-
+earlier. We have categorized these techniques by                         goDB, genome sequencing, Graph500 and Spark.
+some of their most prominent characteristics. The                        Such applications may use FluidMem without mod-
+columns list each of the five requirements for Mem-                      ification. MongoDB exhibits one of the benefits of
+ory as a Service identified earlier. We first observe                    FluidMem, namely that an application can improve
+that many remote memory techniques, including                            its optimizations when the added capacity of the re-
+DSM, PGAS, kev-value stores, SSI, etc., are char-                        mote physical memory is exposed to the applica-
+acterized by some type of intervention on the part of                    tion. The genome sequencing applications also ben-
+the developer, requiring refactoring of their code to                    efitted from exposure to the additional remote mem-
+
+
+                                                                   13
+ory by running to completion, since they would oth-          [5] C HAPMAN , M., AND H EISER , G. vNUMA:
+erwise fail due to lack of local memory.                         A Virtual Shared-memory Multiprocessor.
+   For future work, we hope to extend FluidMem to                In Proceedings of the 2009 Conference
+incorporate NUMA locality concepts and scale up                  on USENIX Annual Technical Conference
+the system to a larger deployment.                               (Berkeley, CA, USA, 2009), USENIX’09,
+                                                                 USENIX Association, pp. 2–2.
+
+Acknowledgments                                              [6] C HARLES , P., G ROTHOFF , C., S ARASWAT,
+                                                                 V., D ONAWA , C., K IELSTRA , A.,
+This material is based upon work supported by                    E BCIOGLU , K., VON P RAUN , C., AND
+the National Science Foundation under Grant No.                  S ARKAR , V.     X10: An object-oriented
+1337399. Additionally, we would like the thank                   approach to non-uniform cluster computing.
+William Mortl, Kannan Subramanian, and Daniel                    SIGPLAN Not. 40, 10 (Oct. 2005), 519–538.
+Zurawski for their work on this project.
+                                                             [7] C OOPER , B. F., S ILBERSTEIN , A., TAM ,
+References                                                       E., R AMAKRISHNAN , R., AND S EARS , R.
+                                                                 Benchmarking Cloud Serving Systems with
+ [1] A LIZADEH , M., K ABBANI , A., E DSALL , T.,                YCSB. In Proceedings of the 1st ACM Sym-
+     P RABHAKAR , B., VAHDAT, A., AND YA -                       posium on Cloud Computing (New York, NY,
+     SUDA , M. Less is more: Trading a little band-              USA, 2010), SoCC ’10, ACM, pp. 143–154.
+     width for ultra-low latency in the data center.
+     In Presented as part of the 9th USENIX Sym-             [8] C OSTA ,    P.,    BALLANI ,     H.,   AND
+
+     posium on Networked Systems Design and Im-                  NARAYANAN , D.          Rethinking the Net-
+     plementation (NSDI 12) (San Jose, CA, 2012),                work Stack for Rack-scale Computers. In
+     USENIX, pp. 253–266.                                        Proceedings of the 6th USENIX Conference
+                                                                 on Hot Topics in Cloud Computing (Berkeley,
+ [2] B ENNETT, J. K., C ARTER , J. B., AND                       CA, USA, 2014), HotCloud’14, USENIX
+     Z WAENEPOEL , W. Munin: Distributed shared                  Association, pp. 12–12.
+     memory based on type-specific memory co-
+     herence. In Proceedings of the Second ACM               [9] D RAGOJEVI , A., NARAYANAN , D., H OD -
+     SIGPLAN Symposium on Principles &Amp;                       SON , O., AND C ASTRO , M. FaRM: Fast
+     Practice of Parallel Programming (New York,                 remote memory. In Proceedings of the 11th
+     NY, USA, 1990), PPOPP ’90, ACM, pp. 168–                    USENIX Conference on Networked Systems
+     176.                                                        Design and Implementation, NSDI (2014),
+                                                                 vol. 14.
+ [3] B ULUÇ , A., AND M ADDURI , K. Paral-
+     lel breadth-first search on distributed memory         [10] E KMAN , M., AND S TENSTROM , P. A cost-
+     systems. In Proceedings of 2011 International               effective main memory organization for future
+     Conference for High Performance Computing,                  servers. In 19th IEEE International Parallel
+     Networking, Storage and Analysis (New York,                 and Distributed Processing Symposium (April
+     NY, USA, 2011), SC ’11, ACM, pp. 65:1–                      2005), pp. 45a–45a.
+     65:12.
+                                                            [11] F ÄRBER , F., C HA , S. K., P RIMSCH , J.,
+ [4] C HAMBERLAIN , B., C ALLAHAN , D., AND                      B ORNH ÖVD , C., S IGG , S., AND L EHNER ,
+     Z IMA , H. Parallel programmability and the                 W. SAP HANA Database: Data Management
+     Chapel language. Int. J. High Perform. Com-                 for Modern Business Applications. SIGMOD
+     put. Appl. 21, 3 (Aug. 2007), 291–312.                      Rec. 40, 4 (Jan. 2012), 45–51.
+
+
+                                                       14
+[12] F EELEY, M. J., M ORGAN , W. E., P IGHIN ,                Twelfth ACM Workshop on Hot Topics in Net-
+     E. P., K ARLIN , A. R., L EVY, H. M., AND                 works (New York, NY, USA, 2013), HotNets-
+     T HEKKATH , C. A. Implementing global                     XII, ACM, pp. 10:1–10:7.
+     memory management in a workstation cluster.
+     In Proceedings of the Fifteenth ACM Sympo-           [19] H INES , M. R., AND G OPALAN , K. MemX:
+     sium on Operating Systems Principles (New                 Supporting large memory workloads in Xen
+     York, NY, USA, 1995), SOSP ’95, ACM,                      virtual machines.   In Proceedings of the
+     pp. 201–212.                                              2nd International Workshop on Virtualization
+                                                               Technology in Distributed Computing (New
+[13] F LEISCH , B., AND P OPEK , G. Mirage: A                  York, NY, USA, 2007), VTDC ’07, ACM,
+     coherent distributed shared memory design. In             pp. 2:1–2:8.
+     Proceedings of the Twelfth ACM Symposium
+     on Operating Systems Principles (New York,           [20] Hyper-V.     https://www.microsoft.
+     NY, USA, 1989), SOSP ’89, ACM, pp. 211–                   com/en-us/cloud-platform/
+     223.                                                      server-virtualization.
+
+                                                          [21] Kerrighed Webpage.       http://kerrighed.
+[14] F LEISCH , B. D., H YDE , R. L., AND J UUL ,
+                                                               org.
+     N. C. Mirage+: A kernel implementation of
+     distributed shared memory on a network of            [22] KVM Hypervisor.                  http://www.
+     personal computers. Softw. Pract. Exper. 24,              linux-kvm.org/.
+     10 (Oct. 1994), 887–909.
+                                                          [23] L I , R., Z HU , H., RUAN , J., Q IAN , W.,
+[15] F LOURIS , M. D., AND M ARKATOS , E. P.                   FANG , X., S HI , Z., L I , Y., L I , S., S HAN ,
+     The Network RamDisk: Using Remote Mem-                    G., K RISTIANSEN , K., L I , S., YANG , H.,
+     ory on Heterogeneous NOWs. Cluster Com-                   WANG , J., AND WANG , J. De novo assem-
+     puting 2, 4 (Oct. 1999), 281–293.                         bly of human genomes with massively parallel
+                                                               short read sequencing. Genome Res 20, 2 (Feb
+[16] G AO , P. X., NARAYAN , A., K ARANDIKAR ,
+                                                               2010), 265–272. 20019144[pmid].
+     S., C ARREIRA , J., H AN , S., AGARWAL , R.,
+     R ATNASAMY, S., AND S HENKER , S. Net-               [24] L IANG , S., N ORONHA , R., AND PANDA ,
+     work requirements for resource disaggrega-                D. Swapping to Remote Memory over In-
+     tion. In 12th USENIX Symposium on Op-                     finiBand: An Approach using a High Perfor-
+     erating Systems Design and Implementation                 mance Network Block Device. In Cluster
+     (OSDI 16) (GA, 2016), USENIX Association,                 Computing, 2005. IEEE International (Sept.
+     pp. 249–264.                                              2005), pp. 1 –10.
+[17] G U , J., L EE , Y., Z HANG , Y., C HOWD -           [25] L IM , K., C HANG , J., M UDGE , T., R AN -
+     HURY, M., AND S HIN , K. G.       Efficient               GANATHAN , P., R EINHARDT, S. K., AND
+     Memory Disaggregation with Infiniswap. In                 W ENISCH , T. F. Disaggregated memory
+     14th USENIX Symposium on Networked Sys-                   for expansion and sharing in blade servers.
+     tems Design and Implementation (NSDI 17)                  SIGARCH Comput. Archit. News 37, 3 (June
+     (Boston, MA, 2017), USENIX Association,                   2009), 267–278.
+     pp. 649–667.
+                                                          [26] L IM , K., T URNER , Y., S ANTOS , J. R., AU Y-
+[18] H AN , S., E GI , N., PANDA , A., R ATNASAMY,             OUNG , A., C HANG , J., R ANGANATHAN , P.,
+     S., S HI , G., AND S HENKER , S. Network                  AND W ENISCH , T. F. System-level impli-
+     support for resource disaggregation in next-              cations of disaggregated memory. In Pro-
+     generation datacenters. In Proceedings of the             ceedings of the 2012 IEEE 18th International
+
+
+                                                     15
+     Symposium on High-Performance Computer                          USA, 2015), USENIX ATC ’15, USENIX As-
+     Architecture (Washington, DC, USA, 2012),                       sociation, pp. 291–305.
+     HPCA ’12, IEEE Computer Society, pp. 1–12.
+                                                                [34] N EWHALL , T., F INNEY, S., G ANCHEV, K.,
+[27] L UO , R., L IU , B., X IE , Y., L I , Z., H UANG ,             AND S PIEGEL , M. Nswap: A Network Swap-
+     W., Y UAN , J., H E , G., C HEN , Y., PAN , Q.,                 ping Module for Linux Clusters. Springer
+     L IU , Y., TANG , J., W U , G., Z HANG , H.,                    Berlin Heidelberg, Berlin, Heidelberg, 2003,
+     S HI , Y., L IU , Y., Y U , C., WANG , B., L U ,                pp. 1160–1169.
+     Y., H AN , C., C HEUNG , D. W., Y IU , S.-M.,
+     P ENG , S., X IAOQIAN , Z., L IU , G., L IAO ,             [35] OpenStack.      https://www.openstack.
+     X., L I , Y., YANG , H., WANG , J., L AM , T.-                  org/.
+     W., AND WANG , J. SOAPdenovo2: an empir-
+     ically improved memory-efficient short-read                [36] O USTERHOUT, J., G OPALAN , A., G UPTA ,
+     de novo assembler. GigaScience 1, 1 (2012),                     A., K EJRIWAL , A., L EE , C., M ONTAZ -
+                                                                     ERI , B., O NGARO , D., PARK , S. J.,
+     18.
+                                                                     Q IN , H., ROSENBLUM , M., RUMBLE , S.,
+[28] M A , Z., S HENG , Z., AND G U , L. DVM:                        S TUTSMAN , R., AND YANG , S. The RAM-
+     A Big Virtual Machine for Cloud Computing.                      Cloud Storage System. ACM Trans. Comput.
+     IEEE Transactions on Computers 63, 9 (Sept                      Syst. 33, 3 (Aug. 2015), 7:1–7:55.
+     2014), 2245–2258.
+                                                                [37] S ALZBERG , S. L., P HILLIPPY, A. M.,
+[29] M C S HERRY, F., I SARD , M., AND M URRAY,                      Z IMIN , A., P UIU , D., M AGOC , T., KO -
+     D. G. Scalability! but at what cost? In                         REN , S., T REANGEN , T. J., S CHATZ , M. C.,
+     Proceedings of the 15th USENIX Conference                       D ELCHER , A. L., ROBERTS , M., M ARÇAIS ,
+     on Hot Topics in Operating Systems (Berke-                      G., P OP, M., AND YORKE , J. A. GAGE: A
+     ley, CA, USA, 2015), HOTOS’15, USENIX                           critical evaluation of genome assemblies and
+     Association, pp. 14–14.                                         assembly algorithms. Genome Res 22, 3 (Mar
+                                                                     2012), 557–567. 22147368[pmid].
+[30] Memcached. http://memcached.org.
+                                                                [38] S CHATZ , M. C., D ELCHER , A. L., AND
+[31] M IDORIKAWA , H., K UROKAWA , M., H I -                         S ALZBERG , S. L.      Assembly of large
+     MENO , R., AND S ATO , M. DLM: A dis-                           genomes using second-generation sequencing.
+     tributed large memory system using remote                       Genome Res 20, 9 (Sep 2010), 1165–1173.
+     memory swapping over cluster nodes. In                          20508146[pmid].
+     2008 IEEE International Conference on Clus-
+     ter Computing (Sept 2008), pp. 268–273.                    [39] S OUTO , P., AND S TARK , E. W.         A
+                                                                     Distributed Shared Memory Facility for
+[32] M URPHY, R. C., W HEELER , K. B., BAR -                         FreeBSD. In Proceedings of the Annual Con-
+     RETT, B. W., AND A NG , J. A. Introducing                       ference on USENIX Annual Technical Confer-
+     the Graph 500. In Cray Users Group (CUG)                        ence (Berkeley, CA, USA, 1997), ATEC ’97,
+     (2010).                                                         USENIX Association, pp. 11–11.
+[33] N ELSON , J., H OLT, B., M YERS , B.,                      [40] Userfaultfd  Kernel    Documentation.
+     B RIGGS , P., C EZE , L., K AHAN , S., AND                      https://www.kernel.org/doc/
+     O SKIN , M. Latency-tolerant Software Dis-                      Documentation/vm/userfaultfd.txt.
+     tributed Shared Memory. In Proceedings
+     of the 2015 USENIX Conference on Usenix                    [41] Z AHARIA , M., C HOWDHURY, M., DAS ,
+     Annual Technical Conference (Berkeley, CA,                      T., DAVE , A., M A , J., M C C AULY, M.,
+
+
+                                                           16
+     F RANKLIN , M. J., S HENKER , S., AND S TO -
+     ICA , I. Resilient Distributed Datasets: A
+     fault-tolerant abstraction for in-memory clus-
+     ter computing. In Presented as part of the
+     9th USENIX Symposium on Networked Sys-
+     tems Design and Implementation (NSDI 12)
+     (San Jose, CA, 2012), USENIX, pp. 15–28.
+[42] Z ERBINO , D. R., AND B IRNEY, E. Velvet:
+     algorithms for de novo short read assembly us-
+     ing de Bruijn graphs. Genome Res. 18, 5 (May
+     2008), 821–829.
+
+
+
+
+                                                      17
+

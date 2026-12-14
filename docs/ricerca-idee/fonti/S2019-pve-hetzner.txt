@@ -1,0 +1,224 @@
+URL: https://forum.proxmox.com/threads/hetzner-running-3-proxmox-hosts-behind-dedicated-firewall.142618/
+Scaricata: 2026-12-14 01:17 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Hetzner - running 3 Proxmox hosts behind dedicated firewall | Proxmox Support Forum
+Home
+Forums
+New posts
+What's new
+Featured content
+New posts
+Latest activity
+Members
+Current visitors
+New profile posts
+Log in
+Register
+What's new
+New posts
+Menu
+Install the app
+Install
+Hetzner - running 3 Proxmox hosts behind dedicated firewall
+Thread starter
+madhat2r
+Start date
+Mar 2, 2024
+Tags
+hetzner
+netwokring
+opnsense
+routing
+Home
+Forums
+Proxmox Virtual Environment
+Proxmox VE: Networking and Firewall
+You are using an out of date browser. It  may not display this or other websites correctly.
+You should upgrade or use an
+alternative browser
+.
+M
+madhat2r
+New Member
+Feb 24, 2024
+3
+0
+1
+Mar 2, 2024
+#1
+Hello everyone,
+This is a question about possibilities, because I cannot seem to find anything like this when searching. This may be more of a Hetzner issue but it looks like folks on here are pretty well versed in Hetzner so I am hoping someone has some ideas.
+The premise:
+I am attempteng to replace my current colocation servers with hetzner dedicated servers. I would need to have 3 Proxmox server, with several VMs on each. I would like to have a dedicated OPNsense (Proxmox) server that all the other Servers/VMS would use as their gateway. Several of the VMs will need to have Public IPv4 addresses. Also two of the VMs are Windows servers, if that makes any difference.
+The problem:
+I cannot see a way to have all the traffic from the VMs go through the OPNsense server. Since the Dedicated server also has a public IP, I really need to lock it down as well, but it looks like the firewall provider by Hetzner is not very flexible (understatement). Can I block all traffic exept management ports using their firewall, and stil be able to route traffic through it to the OPNsense server?
+I appreciate any help or ideas you can provide. I am not a network engineer, so I am not sure if this is even possible. I am also open to other ideas if this is not possible.
+Thanks so much for your attention.
+P
+pille99
+Active Member
+Sep 14, 2022
+402
+32
+48
+Mar 3, 2024
+#2
+i have the same config and it too me a while to figure it out
+1. you have 2 ips per server, one management and this can be locked down per hetzner firewall, but you also need to add rules from each and to each server
+2. on the public ip you connect your opnsense and opnsense takes care of the traffic. no need to put hetzner firewall in front. also not much space for a lot of rules
+3. used sdwan to create networks to move the vms in all direction
+Last edited:
+Mar 3, 2024
+M
+madhat2r
+New Member
+Feb 24, 2024
+3
+0
+1
+Mar 3, 2024
+#3
+pille99 said:
+i have the same config and it too me a while to figure it out
+1. you have 2 ips per server, one management and this can be locked down per hetzner firewall, but you also need to add rules from each and to each server
+2. on the public ip you connect your opnsense and opnsense takes care of the traffic. no need to put hetzner firewall in front. also not much space for a lot of rules
+3. used sdwan to create networks to move the vms in all direction
+Click to expand...
+Thanks for your help
+@pille99
+, I am glad to know that it can be done.
+I am having a hard time understanding exactly what you mean. Would you mind posting a sanitized `/etc/network/interfaces` so I can see it in config?
+Also I am unfamiliar with sd-wan. Could the same be accomplished with Hetzner's vSwitch?
+P
+pille99
+Active Member
+Sep 14, 2022
+402
+32
+48
+Mar 3, 2024
+#4
+Code:
+auto lo
+iface lo inet loopback
+auto enp41s0
+iface enp41s0 inet manual
+#1GB UPLINK
+auto enp1s0f0
+iface enp1s0f0 inet static
+address 10.10.15.10/24
+mtu 9000
+#10GB SDN
+auto enp1s0f1
+iface enp1s0f1 inet static
+address 10.10.12.10/24
+mtu 9000
+#10GB Corosync
+auto enp33s0
+iface enp33s0 inet manual
+mtu 8972
+#10GB Ceph
+auto vmbr99
+iface vmbr99 inet static
+address 10.10.10.10/24
+bridge-ports enp33s0
+bridge-stp off
+bridge-fd 0
+bridge-vlan-aware yes
+bridge-vids 2-4094
+#Bridge Ceph
+auto vmbr0
+iface vmbr0 inet static
+address public ip
+gateway hetzner gateway
+bridge-ports enp41s0
+bridge-stp off
+bridge-fd 0
+bridge-vlan-aware yes
+bridge-vids 2-4094
+#1GB UPLINK Public
+auto vmbr99.11
+iface vmbr99.11 inet static
+address 10.10.11.10/24
+#10GB Ceph
+source /etc/network/interfaces.d/*
+P
+pille99
+Active Member
+Sep 14, 2022
+402
+32
+48
+Mar 3, 2024
+#5
+the sd-wan you need because the nodes can not talk to each other, for moving the VMs around.
+the vswitch from hetzner is something different.
+M
+madhat2r
+New Member
+Feb 24, 2024
+3
+0
+1
+Mar 4, 2024
+#6
+Thank you so much
+@pille99
+. This is very helpful.
+You must log in or register to reply here.
+Share:
+Bluesky
+LinkedIn
+Reddit
+Email
+Share
+Link
+Home
+Forums
+Proxmox Virtual Environment
+Proxmox VE: Networking and Firewall
+About
+The Proxmox community has been around for many years and offers help and support for
+Proxmox VE, Proxmox Backup Server, Proxmox Datacenter Manager, and Proxmox Mail Gateway.
+We think our community is one of the best thanks to people like you!
+Quick Navigation
+Home
+Get Subscription
+Wiki
+Downloads
+Proxmox Customer Portal
+About
+Get your subscription!
+The Proxmox team works very hard to make sure you are running the best software and getting stable updates and security enhancements, as well as quick enterprise support. Tens of thousands of happy customers have a Proxmox subscription. Get yours easily in our online shop.
+Buy now!
+Cookies
+Proxmox Support Forum - Light Mode
+Contact us
+Terms and rules
+Privacy policy
+Help
+Home
+RSS
+Community platform by XenForo
+®
+© 2010-2026 XenForo Ltd.
+Top
+Bottom
+Back
+We value your privacy
+We use essential
+cookies
+to make this site work, and optional cookies to enhance your experience.
+See further information and configure your preferences
+Accept all cookies
+Reject optional cookies
+Essential cookies
+These cookies are required to enable core functionality such as security, network management, and accessibility. You may not reject these.
+Optional cookies
+We deliver enhanced functionality for your browsing experience by setting these cookies. If you reject them, enhanced functionality will be unavailable.
+Third-party cookies
+Cookies set by third parties may be required to power functionality in conjunction with our captcha service provider for security and anti-spam purposes.
+Detailed cookie usage
+Privacy policy
+Save cookie preferences

@@ -1,0 +1,1059 @@
+URL: https://arxiv.org/pdf/2409.13327
+Scaricata: 2026-12-14 01:19 UTC
+HTTP: 200 application/pdf 
+---
+                                                                   Flexible Swapping for the Cloud
+                                                     Milan Pandurov                             Lukas Humbel                              Dmitry Sepp
+                                                milan.pandurov@huawei.com                  lukas.humbel@huawei.com                  dmitry.sepp@huawei.com
+                                                          Huawei                                    Huawei                                   Huawei
+
+                                                     Adamos Ttofari                              Leon Thomm                               Do Le Quoc
+                                                adamos.ttofari@huawei.com                  leon.thomm@huawei.com                     quoc.do.le@huawei.com
+                                                          Huawei                                    Huawei                                   Huawei
+
+                                               Siddharth Chandrasekaran                      Sharan Santhanam                               Chuan Ye
+                                             siddharth.chandrasekaran@huawei.com        sharan.santhanam@huawei.com                  yechuan@huawei.com
+arXiv:2409.13327v1 [cs.DC] 20 Sep 2024
+
+
+
+
+                                                           Huawei                                   Huawei                                 Huawei
+
+                                                      Shai Bergman                                 Wei Wang                             Sven Lundgren
+                                             shai.aviram.bergman@huawei.com                 weiwang2@huawei.com                   sven.lundgren@etascale.com
+                                                          Huawei                                   Huawei                                  Eta Scale
+
+                                                                      Konstantinos Sagonas                          Alberto Ros
+                                                                           kostis@it.uu.se                        aros@ditec.um.es
+                                                                    Uppsala University & Eta Scale               University of Murcia
+
+                                         Abstract                                                         has become the most expensive and sought-after resource
+                                         Memory has become the primary cost driver in cloud data          in the cloud [40]. Thus, to save cost, it is of paramount im-
+                                         centers. Yet, a significant portion of memory allocated to VMs   portance to effectively utilize this expensive resource.
+                                         in public clouds remains unused. To optimize this resource,         Users typically provision virtual machines’ (VM) memory
+                                         "cold" memory can be reclaimed from VMs and stored on            to accommodate for peak loads, deploying large cloud in-
+                                         slower storage or compressed, enabling memory overcommit.        stance types to avoid running out of resources. As a result,
+                                         Current overcommit systems rely on general-purpose OS            VMs often under-utilize their memory resources, contribut-
+                                         swap mechanisms, which are not optimized for virtualized         ing to the imbalance in memory resource allocation in cloud
+                                         workloads, leading to missed memory-saving opportunities         compute infrastructures. For example, at Google data cen-
+                                         and ineffective use of optimizations like prefetchers.           ters, approximately 30% of server memory is not accessed
+                                            This paper introduces a userspace memory management           for minutes and is considered cold [50]. This suggests that
+                                         framework designed for VMs. It enables custom policies           cold memory can be reclaimed and used elsewhere.
+                                         that have full control over the virtual machines’ memory            To attain flexibility in memory consumption, operating
+                                         using a simple userspace API, supports huge page-based           systems (OSes) commonly employ swapping [3, 11, 14], which
+                                         swapping to satisfy VM performance requirements, is easy         conserves memory by paging cold memory to cheaper, slower
+                                         to deploy by leveraging Linux/KVM, and supports zero-copy        memory (e.g., disks or remote memory). However, we found
+                                         I/O virtualization with shared VM memory.                        such off-the-shelf solutions unsuitable for the cloud, as they
+                                            Our evaluation demonstrates that an overcommit system         do not satisfy one or more of the following requirements:
+                                         based on our framework outperforms the state-of-the-art so-      • Flexibility. A swapping system is heavily dependent on
+                                         lutions on both micro-benchmarks and commonly used cloud         the access characteristics of workloads. Swapping systems
+                                         workloads. Specifically our implementation outperforms the       must not affect long running critical workloads and must
+                                         Linux Kernel baseline implementation by up to 25% while          be adaptable (e.g., able to deploy different reclamation al-
+                                         saving a similar amount of memory. We also demonstrate           gorithms in production). Furthermore, we do not consider
+                                         the benefits of custom policies by implementing workload-        this adaptation to ever be done, as the workloads and access
+                                         specific reclaimers and prefetchers that save 10% additional     characteristics are constantly changing. Key to achieving
+                                         memory, improve performance in a limited memory scenario         this flexibility is the separation of policy and mechanism, to
+                                         by 30% over the Linux baseline, and recover faster from hard     allow modifications to be made to each one independently.
+                                         limit releases.                                                  • Feedback loop with the control plane. The cloud control
+                                                                                                          plane requires accurate knowledge of the quantity of cold
+                                         1    Introduction                                                memory pages to provision more VMs and maximize utiliza-
+                                                                                                          tion. Further, it is essential for the control plane to properly
+                                         Memory-intensive applications [4, 15, 47, 55] are an integral
+                                         component of modern online services. In addition, memory
+Flexible Swapping for the Cloud
+
+configure the swapping system to prioritize VMs and ensure             2     Background and Motivation
+adherence to service level agreements.
+                                                                       Nested paging. Most hypervisors use a form of hardware as-
+• Transparency. Public clouds employ opaque VMs, thus,                 sisted nested paging. In this model, the guest OS is in charge
+reclamation mechanisms cannot rely on guest cooperation.               of the guest-virtual to guest-physical address translation
+   Current swapping systems are general purpose: they iden-            (GVA → GPA), given by the CR3 register. The hypervisor
+tify cold memory pages by using metrics such as relative               maintains a second translation in the extended page-table
+page access time, access frequency, and type of memory                 (EPT) [24], which translates from GPA to host-physical ad-
+pages (anonymous vs. file-backed). However, they are not               dresses (GPA → HPA). Like a regular page table, the EPT
+tailored to work with VMs: The VMs’ backing memories                   contains access- and dirty-bits that can be leveraged to infer
+appear to the hypervisor as one large, homogeneous area                which memory is accessed.
+while in reality many applications are using it, which creates            In the case of type-2 hypervisors, such as the Kernel Vir-
+a semantic gap.                                                        tual Machine (KVM) [8] on Linux, a control and device emu-
+   In this paper, we introduce a flexible userspace swapping           lation process runs in user-space (like QEMU [10]). Given its
+framework for the cloud. It is optimized for virtualization            nature as userspace process, it can not access GPAs directly,
+scenarios and offers mechanisms to bridge the semantic gap             rather it uses a dedicated mapping to access guest memory
+by inspecting the guest state without guest cooperation.               using host-virtual addresses (HVA).
+   The developed framework enables efficient exploration of            Linux Hugepages. Hugepages are commonly used to re-
+swap system designs by performing all policy decisions in              duce TLB pressure, shorten page walks [5, 19, 43] and im-
+userspace by offering a simple policy API. Further, it disentan-       prove performance [36]. A hugepage TLB entry covers 512×
+gles the policy and mechanism of swap systems, implement-              more memory than a regular entry. As a result, using hugepages
+ing both in userspace. This approach facilitates flexibility,          can significantly improve TLB hit rates.
+such as enabling strict hugepage swapping support, which                  Linux applications can use 2MB pages using Transparent
+is imperative for virtualization, and is unavailable in Linux.         Huge Pages (THP) [42] or HugeTLB Pages [17]. While THP
+   Our framework adds the ability to integrate cloud control-          requires no application modification, HugeTLB requires ex-
+plane functionality into the swap system, such as informing            plicit allocation. THP can be split into 4kB pages by Linux
+the control plane about the number of cold memory pages.               (e.g., to avoid fragmentation). On the other hand, HugeTLB
+This ability in isolation can be achieved with existing policies       are never split into 4kB pages and users can rely on the
+and mechanisms [27]. However, this method has several                  memory being backed by hugepages all the time, therefore,
+shortcomings, such as redundant cold page estimation, which            making it a popular choice for cloud virtualization hosts.
+leads to sub-optimal decisions, as we show in §6.4.                    Linux Swapping and Control Groups. The kernel iden-
+   Our system supports efficient memory reclamation by                 tifies old pages using two LRU lists, pages are promoted
+offering virtualization specific optimizations for opaque VMs.         upon page fault, and demoted when under memory pres-
+Unlike general-purpose swap systems, it addresses the need             sure [20]. HugeTLB swapping is not supported by Linux, and
+for transparency by leveraging VM contextual information               THP backed memory will be split into 4kB pages upon page
+for guest VMs, while avoiding reliance on guest cooperation.           fault. By default, the Linux kernel only reactively swaps out
+   Our work makes the following contributions:                         under memory pressure. Control Groups [53] (cgroups) can
+• An examination of the trade-offs between performance,                be memory limited to force a certain amount of memory
+data and information granularity in VMs when utilizing 2MB             reclamation and swapping.
+versus 4kB pages with swapping mechanisms (§3.1).                         KVM supports asynchronous page faults, a mechanism
+• An in-depth analysis of swap system overheads in the                 that notifies the VM if a page fault occurred before the page
+virtualization and cloud vendor scenarios (§3.2 and §3.3).             fault is handled. The rationale is if the guest also supports
+• Design (§4) and implementation (§5) in userspace of a                this mechanism, it can schedule another context which is
+memory overcommit swap system targeted at opaque VMs.                  (presumably) paged in. Using this mechanism it is possible to
+• An analysis of the opportunities presented when perform-             have multiple page faults in-flight even with just one vCPU.
+ing swap in userspace, overheads, and their mitigation (§6).
+• An extensive evaluation of the developed system using                3     Analysis
+synthetic and real-world workloads. It outperforms Linux-              3.1   The case for hugepage swapping
+based swapping by 25% under best-effort cold memory recla-
+                                                                       While hugepages are preferable for virtualization, the bene-
+mation, and by 30% in limited memory scenarios. Flexibil-
+                                                                       fits are less clear if we consider a swapping system, as there is
+ity is demonstrated in a workload-specific reclamation that
+                                                                       a trade-off between the advantages of hugepages in-memory
+saves an additional 10% of memory with only small perfor-
+                                                                       and the faster 4kB swap operations. In this subsection we
+mance degradation.
+                                                                       investigate, using a microbenchmark, the trade-off between
+                                                                   2
+Flexible Swapping for the Cloud
+
+
+
+
+                                                                                                 Memory Offset (GB)
+                                                                                                                      3.0                         30
+                                 104
+      Average access time (ns)
+
+
+
+
+                                                                                                                                                       Accessed Pages
+                                                strict-2MB
+                                                strict-4kB                                                            2.0                         20
+                                      3
+                                 10
+                                                                                                                      1.0                         10
+
+                                                                                                                      0.0                         0
+                                 102
+                                                                                                                            0   50          100
+                                          0%     10−3 %    10−2 %     10−1 %      1%                                             Time (s)
+
+
+
+
+                                                                                                 Memory Offset (GB)
+                                               Percentage of cold page accesses                                                                   30
+
+
+
+
+                                                                                                                                                       Accessed Pages
+Figure 1. Average access latency (ns) with varying percent-                                                           3.0
+                                                                                                                                                  20
+ages of cold-page accesses                                                                                            2.0
+                                                                                                                                                  10
+                                                                                                                      1.0
+strict-4kB systems, where both memory and backing store
+utilize 4kB pages, and strict-2MB systems, which utilize 2MB                                                          0.0                         0
+pages. Mixed systems that split pages on swap-in/swap-out                                                                   0   50          100
+are also conceivable, but we discuss them later and instead                                                                     Time (s)
+focus on the extremes of the design space.                                                 Figure 2. Page access pattern of a 50%/50% alternating work-
+   We use a microbenchmark in a VM that performs uni-                                      load measured directly (up) and under virtualization (down)
+formly random memory accesses to two regions in the mem-
+ory address space: the first consists of resident memory pages                             is under the guest’s control, can be arbitrary, and changes
+and the second is to swapped-out memory pages which re-                                    with each context switch. Spatial patterns (e.g., neighbor-
+side in an SSD backing store, triggering a swap-in operation.                              ing pages accessed frequently together) are not necessarily
+We gradually adjust the ratio of random memory accesses                                    visible in the (easy observable) GPA/HVA address space.
+to the resident memory pages and swapped-out pages (cold-                                     To illustrate this effect, we launch 4GB VM and warm it
+page access ratio). We then measure the average memory                                     up by running a random memory access process for 1 second
+access latencies for both the strict-2MB and strict-4kB. In                                to age the memory subsystem on the VM. We then run a
+both cases, the size of the swapped-in memory region is                                    microbenchmark that allocates 3GB of memory, accesses
+large enough to ensure near-100% TLB miss ratio.                                           only the first half of the memory for one minute, and then
+   Figure 1 shows the results. It is apparent that there are                               switches to the second half of the memory. We sample the
+two different effects at the extremes of the cold-page access                              access bit in a short interval and plot the pages accessed.
+ratio values. At low ratio values, where swap-in operations                                   Figure 2 shows the resulting accesses heatmap as mea-
+seldomly occur, we observe the benefits of hugepage access                                 sured from inside the VM and from the hypervisor. The
+over 4kB due to the shortened page-table traversal overheads.                              scrambling under virtualization is due to the way the guest
+At higher ratio values, 4kB exhibits shorter average memory                                operating system allocates pages and sets-up page tables
+access latency due to the smaller granularity pages leading                                which is outside the control of the hypervisor. This effect
+to less swapped-in data on each page fault. We notice that                                 does not only appear in our setup (QEMU with KVM), but
+once we pass the 2MB/4kB break-even of 0.01%, strict-2MB                                   any hypervisor using nested paging.
+usage starts to be faster than the strict-4kB ones.                                           This observation leads to a key challenge: when making
+   While this ratio is important, because it predicts the appli-                           spatial predictions about the memory access, we must not
+cation performance of a partially swapped out application,                                 rely on the guest physical address space, rather must we
+it is not the only factor to consider when deciding on the                                 inspect the current guest application address space (§5.2).
+granularity. For instance, opting for 2MB pages might re-                                  Furthermore, this observation has consequences for the ap-
+sult in less cold memory being identified due to hotness                                   plicability of existing techniques (§6.6).
+fragmentation [12]. Conversely, using 2MB pages acceler-
+ates page-table scans owing to smaller page table sizes. 2MB                               3.3       EPT scanning affects guest VM performance
+pages can reduce the cold-access percentage on workloads
+                                                                                           The process of scanning and zeroing the access bits to deter-
+that have sufficient locality and reuse many 4kB parts of a
+                                                                                           mine cold memory pages incurs system overheads [44].
+2MB page. We investigate these factors later (§3.3 and §6.3).
+                                                                                             We perform a scan of the access bits and zero them with-
+                                                                                           out flushing the TLB while running a sequential read-only
+3.2       Access patterns degrade under virtualization                                     memory scan on a different CPU core. EPT scanning comes
+A hypervisor dealing with opaque VMs only sees the GPA                                     with direct cost caused by the CPU utilization of the scanning
+space directly. GPAs can be trivially converted to HVAs, but it                            process and an indirect cost by slowing down the application,
+is not possible to obtain GVA ranges. GVA → GPA translation                                caused by partial-walk-caches flushed [24] on clearing the
+                                                                                       3
+Flexible Swapping for the Cloud
+
+      Normalized Runtime   3.0                                   1.0                         space, due to complexity, and lack of memory- and performance-
+
+
+
+
+                                                                       CPU Utilization
+                           2.5                                                               isolation. The developed system addresses this by implement-
+                                                                                             ing such algorithms in user space, running them isolated off
+                           2.0                                   0.5
+                                                                                             the critical path and providing a safe policy-API. Together,
+                           1.5                                                               these allow rapid policy development. The policy-API ab-
+                                                                 0.0                         stracts hardware features such as page size, architecture, and
+                           1.0
+                                 ∞   100    10 1.0 0.1 0.01 Always                           storage medium and provides a unified mechanism to obtain
+                                           Scan Interval (s)                                 memory access bitmaps. The API is safe in the sense that
+      Normalized Runtime
+
+
+
+
+                           3.0                                   1.0                         an API client is not able to corrupt guest memory or violate
+
+
+
+
+                                                                       CPU Utilization
+                                       Runtime                                               memory limits.
+                           2.5
+                                       CPU Util.
+                                                                                             • Built for the virtualization in the cloud. As described in
+                           2.0                                   0.5
+                                                                                             §3.2, developing effective, or even simply correct, swap re-
+                           1.5                                                               lated algorithms require visibility into the guest VM. The
+                                                                 0.0                         developed system provides low overhead VM introspection
+                           1.0
+                                 ∞   100    10 1.0 0.1 0.01 Always                           mechanisms. Further, we aim for its deployment in a cloud
+                                           Scan Interval (s)                                 production environment. Thus, it must integrate with exist-
+                                                                                             ing stacks, like accelerated networking using Open vSwitch
+Figure 3. Direct (% CPU ) and indirect (runtime) costs of
+                                                                                             (OVS [45]) and storage stacks (SPDK vhost [26]) relying on
+increasing the EPT scan frequency with 4kB (up) and 2MB
+                                                                                             direct memory access (DMA). To accelerate adoption, our
+pages (down).
+                                                                                             system must not require any modifications to the guest OS.
+
+access bits. Thus, Fig. 3 shows the effect of decreasing the
+                                                                                             4.1   Design overview
+EPT scan interval on the workloads runtime and on the CPU
+utilization of the scanning core. Both the direct and the indi-                              Figure 4 shows the high-level architecture of the system.
+rect cost increase as the scan interval is decreased. However,                               It consists of several processes, including the daemon, the
+a high scan interval means losing reactivity, as we have to                                  memory manager (MM), and the Storage Backend. Daemon
+wait for the next scan interval, and precision, because more                                 is launched at system startup and is responsible for spawning,
+accesses will be grouped together.                                                           configuring, and managing MM processes for each virtual
+                                                                                             machine (VM). During the boot phase, each VM process
+                                                                                             (QEMU) informs daemon 1 with the desired page size and
+3.4        DAMON                                                                             service level agreement. Based on these, daemon determines
+The data access monitor subsystem DAMON [44] is a Linux                                      a memory management configuration and launches it to man-
+proactive reclaimer, that also tackles the cost of access bit                                age memory 2 . The Storage Backend is a standalone appli-
+scanning (see §3.3). To lower this cost, DAMON relies on                                     cation that provides input/output services to multiple MMs.
+dynamically constructed “regions”, consisting of consecu-                                    MM runs the Policy Engine, mandatory modules (swapper,
+tive pages, which are randomly sampled. If a whole region                                    UFFD poller, EPT scanner), and optional modules. Modules
+reaches a configurable age, DAMON can perform a set of                                       that run swapping algorithms like reclaimers and prefetchers
+madvise actions on the region, such as page-out.                                             are optional and we refer to them as policies.
+   The current implementation of DAMON does not support                                          Memory manager modules can export a set of parame-
+scanning the EPT, but only regular processes’ virtual and                                    ters that can be controlled during runtime through the MM
+physical address spaces. While it is technically possible to                                 API. Modules can register a callback function that gets in-
+implement an EPT scanning backend for DAMON, we do                                           voked when an external application reads or writes to the
+not expect the region based sampling approach to work                                        parameters.
+well given our observation of access pattern degradation                                         We describe the high-level workflow of MM using two
+(see §3.2). Additionally, other works [32, 49] report a lack of                              different tasks: handling a page fault and reclaiming unused
+precision even without virtualization.                                                       memory.
+                                                                                             Life of a page fault. When a VM accesses swapped out
+                                                                                             data, it causes an EPT violation in the hypervisor 3 . Once
+4     Design                                                                                 the EPT violation has been raised, the faulting address is
+Our userspace framework is designed for building memory                                      passed to the Linux MM subsystem, which in turn notices
+overcommit systems supporting flexible per-VM swapping                                       this area is backed by userfaultfd, Linux’s mechanism for
+policies. We aim to achieve the following design goals:                                      handling page faults in userspace (UFFD [1]). The event is
+• Flexibility. Effective memory overcommit requires sophis-                                  then passed to the user space 4 . The UFFD Poller listens
+ticated algorithms, which are difficult to develop in kernel                                 to such events and propagates them to the Policy Engine
+                                                                                         4
+Flexible Swapping for the Cloud
+
+                                           QEMU/VMs                                                          contextual VM information. To avoid redundant swap oper-
+                                                                                 1:1 Mapping
+
+                                                         Memory Manager
+                                                                                                             ations and enforce task priorities during swap operations,
+                       register      Reclaimer                 Prefetcher     ...     Other Policy           the Policy Engine schedules work to Swapper through spe-
+            Daemon
+                        spawn
+                                                                                                             cial priority queue – Swapper queue. Each MM relies on a
+                                                                Policy API
+                                                                                                             Storage Backend application to save and restore pages from
+                                            Policy Engine (Memory Manager Core)
+LocalFS                                                                                                      cold storage.
+                                                swap
+                                                                         page fault        access bits
+                                                in/out
+                                                                                                             Lightweight VM introspection. MM attempts to bridge
+ SSD        Storage                   Swapper                  UFFD Poller            EPT Scanner
+            Backend                                                                                          the semantic gap between the policies operating in the hy-
+  ...
+
+
+
+
+                      read/write
+                                                    map/unmap            page fault        access bits
+                                                                                                             pervisor context and applications running inside the guest
+                                   page fault
+ RDMA                   pages
+                                                                                                             VM while being fully transparent to the VM execution flow.
+                                                  page fault
+                       Kernel        KVM                          UFFD                   EPT IDLE            MM provides additional context associated with the page
+                                                                                                             fault to the policies such as VM-specific registers which can
+                       Figure 4. system overview                                                             be used to build more accurate policies. For example, a policy
+                                                                                                             can differentiate between guest applications by examining
+ 5 . The Policy Engine first verifies that servicing the newly                                               the VM’s control registers. It also provides a light-weight
+received page does not result in a memory limit overrun 6 .                                                  translation component between GVA and HVA. This is useful
+Assuming that this memory limit is not exceeded, the Policy                                                  as regular application memory access patterns are generally
+Engine enqueues the necessary work in the Swapper queue                                                      only observable in GVA space, while the hypervisor and rest
+and notifies policies asynchronously. The Swapper module                                                     of the MM internally only work with HVA.
+runs multiple worker threads, and one of them picks up the                                                   Swapper queues. Swapper queues are a priority-queue pair
+new work from the queue 7 . The Swapper worker thread                                                        that can hold different requests types: page fault, reclaim,
+first contacts the storage backend via a shared memory com-                                                  and prefetch requests. The Swapper queue is designed to
+munication channel, and requests a page to be loaded into                                                    avoid redundant I/O operations and enables prioritisation of
+memory 9 . The storage backend reads data from the storage                                                   different request types, such as prioritizing page fault over
+device and populates the VM’s memory with correct page                                                       prefetch requests, without violating memory limits.
+content and signals completion to the Swapper thread. The                                                       As the Policy Engine can enqueue requests faster than
+Swapper thread then instructs the kernel to map 8 the fault-                                                 Swapper can process them, multiple conflicting requests
+ing page into the VM’s address space and complete the UFFD                                                   may accumulate in the queue. For instance, a policy might
+event. This resolves the outstanding EPT violation and the                                                   decide to swap out a page while a request to swap in the same
+VM continues its normal execution.                                                                           page is already queued, resulting in redundant operations
+Reclaiming unused memory. To identify cold pages, MM’s                                                       that waste time and I/O resources. To address this issue, the
+modules receive access bitmaps from the EPT scanner pe-                                                      Swapper queue is designed to enqueue only an indication
+riodically. The EPT scanner uses a custom kernel module                                                      of the pages that require action, rather than specifying an
+(see §5.4) to read and clear the access bit and generate a                                                   explicit operation (i.e., swap-in). Swapper will then dequeue
+bitmap. The reclaimer (an optional module) subscribes to                                                     the page, determine the necessary state of the page, and
+these events and utilizes them to determine which pages                                                      perform the required actions to achieve the desired state. If
+are cold. Upon identification of cold pages, the reclaimer                                                   the page is in its correct state, no action will be taken.
+requests pages to be reclaimed through the policy API. Once
+the Policy Engine receives this request, it will verify that
+the page is indeed swapped in and send a swap-out request                                                    4.3   Policies
+to Swapper. For swap-out operations, the Swapper thread                                                      Policies are how our system achieves flexibility: they are
+will instruct the kernel to unmap the page from all of the                                                   optional software components that can subscribe to events
+clients. Afterwards, Swapper requests the storage backend                                                    (EPT scans, page faults, etc.) and instruct the Policy Engine
+to store the page’s content to the underlying disk and finally                                               to prefetch or reclaim pages via the policy API, described
+deallocates the memory from the kernel.                                                                      in Table 1. MM can run an arbitrary number of policies
+                                                                                                             depending on the VM’s configuration and desired SLO.
+4.2       Memory Manager (MM)                                                                                   A policy using the policy API cannot compromise the
+Memory manager is an userspace process taking care of pag-                                                   correctness (e.g., corrupting guest memory) nor impact the
+ing and memory reclamation for an associated VM. It consists                                                 page fault performance, except forced reclaim under memory
+of the Policy Engine and integrates modules responsible for                                                  limit. We achieve this by executing policies in a separate
+scanning memory and handling userspace faults.                                                               thread and providing them with a separate event queue.
+   For enhanced userspace page fault handling, memory man-                                                   Policy Engine. The Policy Engine synchronizes requests
+ager provides the policies in the Policy Engine of additional                                                coming from policies and page faults coming from the UFFD
+                                                                                                         5
+Flexible Swapping for the Cloud
+
+  Function Name            Description                                           if (!next_hva) {
+  reclaim(addr)            Request page address to reclaim                           // GVA to HVA can fail, don't prefetch.
+  prefetch(addr)           Request page address to prefetch
+                                                                                     return;
+  on_event(evt_type, cb)   Register event callback: page fault, mem-
+                                                                                 }
+                           ory limit change, swap out, swap in.
+  gva_to_hva(gva, cr3)     Convert from GVA to HVA                               SYS.prefetch(next_hva);
+  scan_ept(scan_int, cb) Scan VM’s EPT at regular intervals and            }
+                           invoke the callback with access bitmap
+  get_page_state(addr)     Get current state of the page (swapped             The example code shows the page fault event callback
+                           IN or OUT)                                      function. Our system will attach additional context regis-
+  get_memory_limit()       Get current memory limit                        ters like the GVA and CR3. The example policy will then
+  get_memory_usage()       Get current memory usage                        increment the GVA by the page size, convert it to HVA, and
+  get_pf_count()           Get current page fault count
+  register_parameter(name, Registers a read & write callbacks for
+                                                                           issue a prefetch. Converting from GVA to HVA is necessary
+  read_cb, write_cb)       a parameter. Parameter is accessible            because the hypervisor only understands HVAs. Despite
+                           through MM-API.                                 the prefetcher’s straightforward implementation, it shows
+                       Table 1. Policy API                                 promising results as described in §6.6.
+
+
+poller and inserts necessary work to Swapper queue for pro-                4.4    Storage Backend
+cessing. As outlined in §4.1, Swapper is consuming requests                The Storage Backend is a single userspace process provid-
+from this queue and processing them asynchronously. Each                   ing all swap I/O services to MMs. The component receives
+time the Policy Engine adds a request to the Swapper queue                 requests from the swapper workers and subsequently ex-
+it will adjust memory usage, for example on swap-out it will               changes data with one or more connected I/O devices. It is
+decrease memory usage and increase it for swap-in. In case                 able to multiplex requests coming from different MMs, and
+an incoming request would violate the memory limit, the Pol-               save and restore pages from cold storage mediums such as
+icy Engine will either drop the request (in case of a prefetch             NVMe disk, RDMA, etc.
+request) or invoke a special memory limit reclaimer to deter-                 The Storage Backend is designed to easily interact with
+mine which page to swap out. The Policy Engine will make                   different I/O-optimized userspace frameworks, such as SPDK,
+sure that Swapper queue has the correct ratio of swap-in                   DPDK, etc.
+and swap-out requests i.e. when all requests from the queue
+get processed, the memory limit won’t be exceeded.                         5     Implementation
+Forced memory reclamation. When a page fault occurs                        5.1    Linux integration
+while the memory usage is at the limit, the Policy Engine
+must force a reclamation. The memory limit reclaimer is a                  Our system is built on top of Linux shared memory, UFFD and
+special policy that is invoked synchronously to determine                  a handful of additional memory management kernel syscalls
+the target page for reclamation. This reclaimer needs to make              to implement swap memory management in userspace. Fig. 5
+this decision quickly since it lies on the page fault processing           shows processes and their memory mappings in Linux. For
+path. Our default implementation is a LRU-based reclaimer.                 easier integration in client applications like QEMU and OVS,
+                                                                           our system provides a shared library that exposes mmap-like
+Example. We demonstrate how using the policy APIs can                      functions for mapping memory. Allocating new memory
+simplify the implementation of smart policies by designing                 through the shared library will internally create a memory-
+an application-aware next page prefetcher. In contrast to                  backed file, map it to the application’s address space, register
+the simple next (physical) page prefetcher, the application-               newly mapped memory to UFFD and send UFFD informa-
+aware one understands the guest application’s address space                tion to MM. MM and storage backend will both map the
+and can fetch a physical page that corresponds to the next                 shared memory file in their own address space. Additional
+page in the virtual address space. Most of the heavy lifting               clients like OVS can also use the shared library to mmap the
+is provided by the VM introspection APIs, described in §4.2.               managed memory.
+The following example assumes x86 architecture where CR3
+holds the page-table pointer.                                              Swap in path. When clients like QEMU or OVS access mem-
+                                                                           ory that is not mapped in their address space, a page fault 1
+void on_page_fault(page, cr3, gva) {
+                                                                           will be triggered and a UFFD page fault event is sent to MM
+    if (!cr3 || !gva) {
+                                                                            2 . When the storage backend receives a request to swap in
+        // Page fault has no associated
+        // CR3 or GVA info. Don't prefetch.                                a page from MM, it instructs the NVMe disk to DMA the
+        return;                                                            page’s content directly inside the VM’s memory 4 . This
+    }                                                                      is possible as the storage backend has the VM’s memory
+    next_gva = gva + page.size();                                          mapped in its own address space as well. Once the memory
+    next_hva = SYS.gva_to_hva(next_gva, cr3);                              content is populated, MM will issue UFFDIO_CONTINUE ioctl
+                                                                       6
+Flexible Swapping for the Cloud
+
+                Qemu/VM               Memory Manager               Storage Backend     OVS               HVA such that the system can understand it. The conversion
+                 VMA-1
+
+
+
+
+                                            VMA-2
+
+
+
+
+                                                                        VMA-3
+
+
+
+
+                                                                                             VMA-4
+                                                                                                         between GVA and HVA is done by walking the guest page
+                                                     done
+                                                                                                         tables for a given PDBP and GVA. Our framework exposes
+page fault                                                                                               an API for doing this conversion. Internally, it forwards
+                                                swap in
+                                                                                 DMA                     the request from MM to the QEMU process. QEMU will
+                                                    reclaim
+                                                                                                         perform the page table walk in a separate thread and return
+                         unmap                       save                                                the desired address to the policy. If the guest page tables are
+                                                                                                         outdated or do not yet have a mapping for a given virtual
+                                                      unmap
+                                                     done                       DMA                      address, the translation process may not succeed and return
+                           UFFDIO_          FALLOC_FL_         UFFD_
+                                                                                                         an error. In our experiments, we have noticed only a small
+                          CONTINUE          PUNCHHOLE          EVENT
+                                                                                       NIC               fraction of all translations do not succeed, and can be ignored.
+                         /hugepages/vm-id                                       NVMe
+
+
+               KVM        resume_VM          free page        Kernel
+                                                                                                         5.3   SPDK storage backend implementation
+Figure 5. Swap-in (in black) and swap-out (in red) using                                                 In the current implementation we target NVMe as swap
+shared memory                                                                                            medium since it is easily available in cloud hosts. When a
+                                                                                                         new MM is created it will establish a communication chan-
+ 6 , which will effectively resolve the page fault and resume                                            nel with the storage backend and the storage backend will
+the client’s execution.                                                                                  map the VM’s memory into its address space, as outlined
+Zero-page pool. To avoid having to zero a 2MB page, which                                                in §5.1. MM and the storage backend are communicating
+lasts around 100𝑢𝑠, on the critical swap-in path, we introduce                                           using a lock free queue in which swapper threads insert
+a zero-page pool for 2MB pages and use idle time to refill                                               I/O requests and go to sleep waiting on a semaphore. On
+the pool.                                                                                                the other side, the storage backend polls for new requests
+                                                                                                         and processes them. The SPDK storage backend, the default
+Swap out path. When MM decides to swap out a page 1 ,
+                                                                                                         storage backend, is built using the SPDK libraries used for
+it will first unmap the page from each of the clients 2 by is-
+                                                                                                         high-performance storage access and is using one physical
+suing MADVISE_DONTNEED through process_madvise syscall.
+                                                                                                         CPU core to poll the SSD. Once the SPDK storage receives a
+Once this step is finished, clients accessing memory will trig-
+                                                                                                         new request it will program NVMe’s DMA engine to read or
+ger page fault which ensures that memory cannot be modi-
+                                                                                                         write page data, for 2MB pages this is achieved in zero-copy
+fied wihout MM’s knowledge. It will request storage backend
+                                                                                                         fashion by programming DMA to access the VMs memory
+to save the page 3 and it will DMA page’s content to NVMe
+                                                                                                         directly. In the 4kB case, the data is copied into a bounce
+disk 4 and finally MM will issue FALLOC_FL_PUNCHOLE syscall
+                                                                                                         buffer, since SPDK does not support 4kB for DMA. Once the
+ 6 on a backing memory file, effectively freeing used mem-
+                                                                                                         DMA transaction is finished, the SPDK storage backend will
+ory.
+                                                                                                         identify which page it was associated with and wake up the
+                                                                                                         correct swapper thread in MM.
+5.2          VM introspection
+                                                                                                         Addressing the SPDK overhead. The CPU core that is
+Enhancing page fault information. As described in §4.3,                                                  occupied by the SPDK application cannot be used for any-
+our system adds additional guest information to the page                                                 thing else. Sacrificing one CPU core for the sole purpose of
+fault from the VM’s registers at the time of fault. To avoid                                             handling SWAP I/O is not cost effective. Fortunately, many
+passing this information through Linux’s memory subsys-                                                  cloud host setups are already using SPKD/DPDK applica-
+tem, we add a ring buffer between kernel and MM. At the                                                  tions for different purposes e.g. implementing accelerated
+time of the EPT violation, before passing the page fault to                                              networking and disk emulation. System provides a storage
+the kernel’s MM subsystem, KVM is modified to copy a set of                                              backend library that can be easily integrated inside an exist-
+registers from the virtual machine control structure (VMCS)                                              ing DPDK/SPDK application and reuse existing CPU polling
+into this ring-buffer. Currently page directory base pointer                                             time. This way, system adds minimal overhead to the overall
+(PDBP), instruction pointer (IP), and guest linear address                                               CPU load.
+(GVA). Once the UFFD fault event is received by MM, it will
+consume information from the ring buffer, find associated
+context registers, and attach it to the page fault event, which                                          5.4   Memory reclamation
+will be received later by policies.                                                                      EPT scanner. Scanning the EPT is only possible from kernel
+Translating GVA to HVA. Smart policies can use this                                                      space. Hence, we add a Linux kernel module based on the
+additional page fault information to predict which pages to                                              Intel memory-optimizer [18], which exposes access-bitmaps
+prefetch or reclaim in the GVA space. However, to issue such                                             of KVM-based VMs to userspace. The EPT scanner of MM
+a request, the policies need to convert the predicted GVA to                                             is the userspace counterpart that aggregates policy requests
+                                                                                                     7
+Flexible Swapping for the Cloud
+
+for scans, and reads and forwards this bitmap periodically              6   Evaluation
+to policies.                                                            In this section, we methodically evaluate systems compo-
+   Given our observation in §3.3 and §3.2, we do not support            nents and its core abilities. In §6.1 we compare the frame-
+hierarchical access bit tracking or sampling non-leaf page-             work’s mechanism to Linux kernel swap and in §6.2 we show
+table entries. Rather we allow policies to dynamically adjust           how systems’s working set size approximation approaches
+the scanning interval.                                                  the known working set size of a microbenchmark.
+   To support Virtual I/O devices (VIRTIO [52]), it is nec-                In §3.1 we established that strict-2MB swapping can be
+essary to scan QEMU’s page table too, as in some extreme                faster under rare cold-page accesses. In §6.3 we illustrate
+cases, like serving static files, as little as 50% of the working       how reclamation stays below this threshold and how the
+set is accessed from within the VM. Thus, we extend the                 larger granularity of 2MB affects reclamation.
+module to force an additional scan of QEMU’s page table.                   We then perform two application-level comparisons to a
+Default memory reclaimer. The default proactive re-                     Linux-based baseline implementation: In §6.4 we compare
+claimer and consumer of access bitmaps is the dt-reclaimer              performance and memory saved under proactive reclama-
+policy, based on a recent publication [31]. The dt-reclaimer            tion, while in §6.5 we compare performance under a heavy
+scans the EPT in a configurable interval (defaults to 60𝑠) and          swapping scenario (thrashing).
+maintains a history of access bitmaps. It considers pages not              Finally we demonstrate the flexibility of the developed sys-
+appearing in the last threshold bitmaps as cold and reclaims            tem in four example variations of the default policies: An im-
+them.                                                                   proved memory limit reclaimer §6.5, a simple prefetcher §6.6,
+   To determine the threshold, it maintains per-page access-            a faster reclaimer §6.7 and faster recovery from a thrashing
+distance histograms which are updated on each interval.                 memory limit §6.8.
+The histograms of all the pages are then used to calculate a            Machine setup. We performed all evaluations on a server
+proposed threshold, such that at most a 𝑋 % of the working set          with two Intel Xeon Gold 6226 Cascade Lake sockets. Power
+is predicted to fault during the next interval. 𝑋 is the target         save and hyper-threading are disabled in the BIOS. 384 GB
+promotion rate and is used to configure the aggressivity. By            DRAM are installed, half on each NUMA node. We utilize a
+default, following the publication we set this value to 2%. To          dedicated server grade 4 TB Intel® D7-P5510 [25] SSD as a
+avoid threshold fluctuations, the final threshold is smoothed           swap target, connected using 4x PCIe Gen3.
+out from the current and past proposed thresholds.
+                                                                        Benchmark setup. We run the custom Linux kernel 5.14
+                                                                        described earlier §5 as our hypervisor. When we compare
+5.5   Achieving zero-copy I/O                                           against Linux, we use the default value 3 for vm.page-cluster
+To achieve high network and disk I/O performance inside                 and asynchronous page faults are enabled.
+VMs, cloud providers often deploy zero-copy solutions for                  Our default VM uses 8 vCPUs and 128GB of RAM. We pin
+interaction between devices and VMs. For example, network-              the QEMU vCPUs individually to physical CPUs on the same
+ing is usually handled by the OVS which uses DPDK to                    NUMA node as the SSD. Baseline experiments use the same
+accelerate I/O. In this case, the OVS application has access            CPU set. In baseline and the developed system experiments,
+to the VM’s memory and can instruct devices to DMA data                 we force memory to be used from the SSD’s NUMA node by
+directly out of guest buffers. Devices must be prevented from           only allocating HugeTLB pages from that NUMA node. In
+DMAing to swapped-out pages. Hardware solutions for this                the case of Linux swapping experiments, we rely on Linux’s
+problem exist [33] but they are not widely available in data            first-touch policy to obtain memory from that NUMA node.
+centres.                                                                Comparing to Linux swapping. When using Linux swap-
+Page locking. To overcome this challenge system introduces              ping, we rely on CGroups to provide memory usage and
+a lightweight page locking mechanism that can be utilized by            to force swapping. Unlike the developed system, CGroups
+applications like OVS to prevent pages from being swapped               do not allow isolating VM memory from QEMU memory.
+out while they are being used as DMA source/destination                 We compensate for this fact by adding a constant whenever
+buffers. The core of the locking mechanism is a shared mem-             setting the limit. The constant is determined as the maxi-
+ory region between a client and MM which contains a page-               mum overhead by measuring a workload run of QEMU with
+lock bitmap, indicating which pages are locked. Locking a               HugeTLB, which allows separating between VM and QEMU
+page is a two-step process, the first client will atomically set        memory. Since the constant equals to QEMU’s maximum
+the page’s bit in the locked bitmap and afterwards read from            consumption, the Linux version usually has more memory
+that page to trigger a swap-in, in case the page was swapped            available than the developed system, due to QEMU’s variance
+out. Once the read succeeds and the lock bit is set, MM will            in memory usage.
+not swap out the page. Once the DMA is finished, clients                Comparing memory saved. To calculate the memory saved
+unlock the page by atomically resetting the bit. Our shared             between two executions, we divide the faster runtime into 5𝑠
+library provides convenient APIs for locking pages.
+                                                                    8
+Flexible Swapping for the Cloud
+
+
+
+
+                                                                                                                                                       Page Fault Rate (1/s)
+                                                           750
+
+
+
+
+                                                                                        Size (GB)
+                          75                                                                                                                     400
+       Time (µs)
+
+                                                                                                    5.0
+                          50                               500                                                                                   200
+                                                                                                    2.5
+                          25                               250                                                                                   0
+                                                                                                    0.0
+                           0                                    0                                           0      100       200     300   400
+                                 Kernel 4K       SYS 4K             SYS 2M                                               Timestamp (s)
+
+                                             I/O            VMEXIT                                        Effective WSS       Mem Usage     PFs/second
+
+Figure 6. Time spent swapping, the developed system vs
+                                                                                  Figure 8. Effective WSS, memory usage, and page fault rate
+kernel
+                                                                                  over time
+
+                                                                                  Throughput. We compare the scalability of the kernel and
+      Throughput (MB/s)
+
+
+
+
+                                                                                  the developed system by increasing the 𝑣𝐶𝑃𝑈 count and
+                          2048                                                    workload threads.
+                           512                                                      We show the throughput in Fig. 7. For the page size of 2MB,
+                                                                                  the developed system saturates the bandwidth of the system
+                           128                                                    with 2 swapper threads. 4kB page size scenarios demonstrate
+                                                                                  comparable throughput for both developed system and ker-
+                                             5            10          15          nel.
+                                                 Thread count                       We independently verify the maximum throughput achiev-
+                                 Kernel 4K           SYS 4K          SYS 2M       able in our machine with fio [9] and obtain a maximum
+                     Figure 7. Throughput of swapping related I/O                 throughput of around 2.6GB/s, which matches the maxi-
+                                                                                  mum throughput 2M system configuration achieves. Our ma-
+                                                                                  chine’s throughput is limited by the PCIe v3 bus, explaining
+buckets and align these buckets with the slower runs, using
+                                                                                  why we do not obtain the vendor specified throughput [25].
+benchmark-specific synchronization points. Thus, the slower
+run’s buckets might be longer than 5𝑠. We then average the
+relative memory over the buckets.                                                 6.2               Working set size estimation
+                                                                                  We demonstrate that developed system’s working set esti-
+                                                                                  mation approaches the effective working set. This is done
+6.1            Mechanism performance
+                                                                                  by running a synthetic workload in a VM with a known,
+We evaluate the page fault handling latency and overall                           varying working set and comparing the value against the
+throughput of the developed system and Linux swap mecha-                          reported values from the system.
+nisms by executing a microbenchmark in a VM. The bench-                             Figure 8 demonstrates effective WSS values reported di-
+mark initializes a memory region, instructs the hypervisor to                     rectly by the microbenchmark and the memory usage and
+swap out the entire memory, and then initiates a workload                         page fault rate reported by MM. We see that the reclaimer
+that performs random, page-aligned memory accesses.                               can precisely estimate the actual WSS and the memory con-
+   We disable prefetching, read-ahead, and asynchronous                           sumption adjusts to this estimate in a timely manner.
+page faults for both developed system and the Linux kernel.
+These mechanisms increase the latency of single page faults                       6.3               Performance retention and memory saving
+in the hope of amortizing it over future page faults.
+                                                                                  We evaluate the memory savings and performance impact
+Page fault latency. We use host-side tracing to break down                        of 2M and 4k compared to a non-swapping baseline. The
+the cost of a page fault into software-induced overhead (VM-                      Linux swap system, which cannot proactively reclaim cold
+EXIT ) and disk I/O. Fig. 6 shows this cost breakdown.                            memory, neither saves memory nor degrades performance.
+   Due to additional context switches of userspace swap,                          The potential performance of a proactive reclamation sys-
+our system incur additional overheads. While the VMEXIT                           tem using the Linux kernel swap mechanism is evaluated
+cost grows from 6𝑢𝑠 to 22𝑢𝑠 comparing 4k to Kernel-4k, the                        separately in §6.4.
+total latency, including I/O, increases by only 12𝑢𝑠 (13%). The                      We evaluate the following long-running cloud benchmarks:
+relative contribution of VMEXIT in 2M swapping is lowest
+(4.2%), even lower than the relative contribution in Kernel-                      bert [16] is a CPU-based ML inference workload using the
+4k (7.8%). Nevertheless, the cost of a 2M page fault is 11×                       BERT-Large model and the reference implementation of
+higher than a Kernel-4k page fault, while loading 512× as                         mlperf [46]. As performance metrics we use the average of
+much data.                                                                        the inference latency when querying one sample per second.
+                                                                              9
+Flexible Swapping for the Cloud
+
+XSBench [54] is a key computational kernel of the Monte                                        1.0
+
+
+
+
+                                                                            Rel. Performance
+Carlo neutron transport algorithm. We use the runtime−1
+of this benchmark under 450M lookups in event mode as                                          0.5
+performance metric.
+                                                                                               0.0
+elastic [54] Running Elasticsearch’s [2] benchmark tool                                                                           l
+                                                                                                        rt nch stic 500    fka tmu ginx redi
+                                                                                                                                             s
+Rally using 27 different tracks. We use the aggregated query                                         be     e   la  g   ka      a   n
+                                                                                                          B   e
+throughput as performance metric.                                                                      XS                     m
+                                                                                               1.0
+g500 [39] The graph500 reference implementation. We use
+
+
+
+
+                                                                            Rel. Memory
+scale 27 (peak memory consumption around 80GB) and a                                           0.5
+16 vCPUs VM. To decrease the execution time, we set the
+benchmark to do 2 BFS and 2 SSSP phases. We use runtime−1                                      0.0
+                                                                                                        rt nch stic 500           l          s
+                                                                                                     be                    fka tmu ginx redi
+as performance metric.
+                                                                                                           B e e la g   ka      a   n
+kafka [30] using the included perf-test and report through-                                            X  S                   m
+put as performance metric.                                                                                   SYS 2M            SYS 4k
+matmul Matrix multiplication using OpenBLAS [57] dgemm.
+We use double precision matrices of size 20480𝑥20480 for                                       Figure 9. Performance and memory usage
+two total iterations on a 4 vCPUs VM. We use runtime−1 as
+performance metric.                                                   large VMs (such as Graph500, 80GB) the additional round
+nginx [41] is benchmarked using the included wrk bench-               trips to MM almost quadruple the duration of the graph cre-
+marking tool, using a set of static file serving of 30000 4kB         ation phase, which corresponds to 34% of the total slowdown.
+and 5000 1MB files. The peak VM memory utilization is                 Excluding the graph construction, the relative performance
+around 9GB. The performance metric used is throughput as              increases to 85%, in line with other slowdowns. The problem
+reported by wrk.                                                      is not inherent to 4k, but rather to strict-4kB systems: we
+redis [47] is benchmarked using memtier [48]. The data-               measured similar overheads when forcing Linux to use strict
+base is initialized with a 12GB dataset using small keys and          4kB by disabling THP.
+1kB data entries. After initializing the database, a mix of              Another factor to consider is the locality of the workloads.
+access patterns are executed in sequence: Gauss, Random,              If a workload accesses many 4kB segments of a 2MB page,
+Sequential.                                                           swapping in the whole 2MB is beneficial. Measuring this
+                                                                      factor is not trivial, but - assuming our 2M and 4k imple-
+   Workloads that use a client/server architecture (nginx,            mentations follow a similar reclamation pattern - we can
+redis, kafka) use a dedicated load generator VM. We consider          compare the number of page faults of 2𝑀𝐵 and 4𝑘𝐵 runs as
+only memory utilization of the VM under test and ensure the           an approximation. We expect the ratio of 4kB-pfs
+                                                                                                                  2MB-pfs to be in the
+load generator VM has enough CPU and memory resources.                range of 1 (low locality, no 4kB reuse) and 512 (high locality,
+   Figure 9 compares performance and memory saved to                  all 4k segments are being reused).
+a no-swapping system. 2M maintains the application level                 We found that most workloads have a page fault ratio of
+performance while saving a considerable amount of memory,             close to 500 (kafka, xsbench, bert, graph500). The latter has
+up to 71% of memory can be reclaimed (Kafka).                         enough locality to benefit from 2MB pages. Note that the
+   Both 2M and 4k save a comparable amount of memory,                 workloads which have a high degree of random accesses,
+indicating that most of the 4kB segments of a 2MB page                such as Redis, access the memory frequently enough that
+have a similar hotness. Note, that the default reclaimer is a         virtually no reclamation happens at all. We evaluate the
+dynamic system with a feedback loop, thus we cannot not               performance with forced reclamation in §6.5.
+expect the exact same amount of memory saved in both 4KB                 To conclude, in a best-effort reclamation scenario, 2M
+and 2MB case.                                                         saves a similar amount of memory as 4k while maintaining
+   We note that 2M outperforms 4k in all the evaluated work-          performance close to the non-swapping baseline. Our 4k
+loads. This correlates to our analysis in §3.1, as we corrobo-        system incurs overheads which are partially attributed to it
+rate that all of our evaluated workloads in this experiment           being a strict-4k system, partially to the developed system’s
+exhibit a cold-access percentage below our cutoff point of            overheads, and, partially to workloads being sensitive to 4kB
+0.0001%. It does however not explain the full extent of 4k’s          paging.
+slowdown. There are two other factors involved, the first-
+touch latency and locality.                                           6.4              Our system vs. enhanced Linux reclaim
+   The increased first-touch latency affects the performance          To compare our system’s best-effort memory reclamation
+of 4k, in particular on g500: The initial touch of memory             with a vanilla Linux-based baseline, we port our default
+causes a MM invocation, with the latency studied in §6.1.             reclamation algorithm to control CGroup memory limits and
+The cost is negligible with 2MB pages or small VMs, but for           remove our system from the data path. We modify our EPT
+                                                                 10
+Flexible Swapping for the Cloud
+
+
+
+
+                                                                                       Rel. Performance
+      Rel. Memory saved
+
+                                                       SYS                                                0.50                      0.50
+                          0.2                     Aggressive       better
+                                      Kernel                                                              0.25                      0.25
+
+                          0.1                             SYS 2M                                          0.00                      0.00
+                                                                                                                                l           4k rnel 2M SR
+                                                                                                                   SR 2M 4k rne
+                                                                                                                 SY YS SYS Ke          SY S
+                                                                                                                                              Ke SYS S
+                                                                                                                                                        Y
+                                                                                                                    S
+                          0.0
+                                0.6     0.7         0.8      0.9   1.0                                                 Redis                     Matmul
+                                               Rel. Performance                                           Figure 11. Runtime under 80% memory limit
+Figure 10. g500 performance and memory usage under dif-
+ferent aggressivenes configuration                                               of 4kB swapping systems. Thus, we compare a workload
+                                                                                 with a low degree of locality (Redis with random key access)
+scanner (§5.4) to inform Linux’s memory system of pages                          to a workload with a high degree of locality (Matmul).
+being young, giving Linux a chance to reclaim unused pages.                         First, we measure the working set size of each of the bench-
+Linux uses the best-known swapping configuration, THP                            marks, and limit the available memory to 80% of the working
+is enabled (avoiding the first-touch slowdown described in                       set size (as before, compensated for QEMU overhead). We
+§6.3) and we compensate for QEMU being included in the                           then measure the performance under the developed systems
+CGroup (§6).                                                                     in both 4kB and 2MB variants and kernel (THP). We will
+   In Fig. 10 we report the relative memory savings and per-                     refer to SYS-R, an improved reclaimer, later in this section.
+formance of 2M and Linux baseline using g500. Runtime and                           Fig. 11 shows the results. Redis exhibits better performance
+memory consumption are calculated as before (§6.3). In our                       in 4kB systems, due to its random access pattern. Matmul, on
+initial comparison, we observed that the baseline exhibited                      the other hand, has a high degree of memory access locality,
+poorer performance but achieved greater memory savings.                          and the developed system has an edge over 4kB systems.
+We attribute the additional memory savings to the following                         We demonstrate the flexibility of the developed system
+factors. First, some access bits from the initial touch are miss-                by implementing a reuse-distance based reclaimer [29, 51],
+ing in the page table. In the kernel-based implementation,                       SYS-R. This reclaimer approximates Bélády’s optimal algo-
+we cannot add these bits because we lack visibility into the                     rithm by assigning each page in memory an Estimated Reuse
+page faults. In contrast, our system is able to add the fault-                   Time (ERT ), initialized to an IP-sampled reuse-distance and
+ing pages to the next access bitmap, making the reclaimer                        counting down as the page ages. Pages are reclaimed by
+more conservative. Second, unlike the kernel, our system                         victimizing the page with the highest absolute ERT.
+always faults in 2MB pages. If only a subset of the 2MB page                        The -R policy is implemented in under 200 lines of code.
+is accessed again, the kernel’s memory consumption will be                       The policy is trained on page fault events received from the
+lower. Fetching 4kB pages also leads to a degradation of THP                     Policy Engine. For each page fault event, SYS-R employs an
+coverage. By the end of the benchmark, only 40% of memory                        IP-based predictor to learn the reuse-distance of the faulting
+is covered by hugepages, and g500 is sensitive to page size.                     page with respect to historical page faults. The faulting page
+   To rule out the possibility the performance impact is due                     and its corresponding predicted reuse-distance are then en-
+to the reclaimer’s (§5.4) behavior, we vary the aggressivity                     tered in an ERT table. When MM Core requests a page to
+of the reclaimer by changing the target swap-in rate and                         reclaim, the page with the largest remaining absolute ERT
+scan interval. We found no configuration where the baseline                      in the ERT table is victimized.
+can match or exceed our system’s performance and memory                             SYS-R reduces the Matmul runtime under thrashing by
+saving.                                                                          30% over the kernel. Compared to default LRU SYS-R in this
+                                                                                 case contributes to a 44% reduction in page faults. Due to
+6.5                   Performance under forced reclamation                       the random key access in Redis, reuse-distances can not be
+Setting a memory limit that is significantly below the work-                     predicted and SYS-R does not improve upon LRU.
+ing set size will heavily impact performance, no matter the
+system. We expect a datacenter wide control plane to resolve                     6.6                Linear prefetcher
+this situation in a minute timescale. Nevertheless, such a                       We demonstrate the utility of gva_to_hva (§4.3) by imple-
+state can occur transiently and we compare the developed                         menting LinearPF, a simple prefetcher that prefetches the
+system’s performance against Linux swapping.                                     next consecutive page on page fault. We compare two ver-
+   The most important predictor of workload performance                          sions, one using GVA and the other using HVA.
+under forced reclamation is determined by its memory access                         The HVA version uses the page fault address directly to
+locality. High locality will improve the performance of 2MB                      find the next consecutive page in memory, while the GVA
+swapping, while low locality will improve the performance                        version maintains a per guest-application context, looks up
+                                                                            11
+Flexible Swapping for the Cloud
+
+the corresponding GVA address of the page fault and uses
+
+
+
+
+                                                                             Size (GB)
+this address to find the next consecutive page.
+                                                                                         50
+   To show the impact of prefetching in the two different
+address spaces, we use a synthetic sequential-write workload
+implemented such that all memory is accessed sequentially
+from the first to the last page, with sufficient time between                             0
+each memory access to prefetch the following page. We run                                     0       100    200    300          400        500
+this workload for 10 iterations under memory limit corre-                                                     Time (s)
+sponding to 75% of WSS on a single vCPU VM. In accordance                                         2MB, no swap        SYS Agg          SYS 2M
+with the experiment described in §3.2, we first warm up the
+                                                                                              Figure 12. Memory usage of g500
+VM by running a random memory access process.
+   The GVA version improves the runtime by 32% over the
+baseline, approaching the runtime without a memory limit.
+In total, the GVA version prefetches over 98% of the page                            1.0
+
+
+
+
+                                                                      (GB/s)
+faults in a timely manner. The HVA version does not improve
+
+
+
+
+                                                                       Perf.
+the runtime over the baseline at all, and prefetches under 2%
+                                                                                     0.5
+of the page faults.
+
+6.7   Detecting workload phases                                                      0.0
+
+We demonstrate flexibility by implementing a policy tailored
+
+
+                                                                         Usage (GB)
+                                                                                                                            Kernel 4k
+
+                                                                          Memory
+for workloads operating in phases, where each phase has
+                                                                                         2                                  SYS 2M
+a substantially different working set. The aggressive policy
+improves memory reclamation speed for such workloads.                                                                       SYS 4k-WSR
+When a workload enters a new phase, it will cause page                                                                      SYS 4k
+faults, assuming that some of the new working set is swapped                             1
+out. The policy detects this increase in page fault rate, and                                     0         20              40         60
+enters the reclaim mode.                                                                                         Time (s)
+   Upon entry of the reclaim mode, all pages are considered          Figure 13. Recovery time after memory limit increase, dur-
+old and are added to an old page set. To avoid reclaiming            ing memtier benchmark using Redis
+memory used after the uptick, the EPT is scanned every
+second and removes pages from the old page set that have             on page faults. The 2MB configuration restores application
+been accessed. Each second it reclaims and removes up to             performance fastest, while 4k takes longest. The kernel, due
+2GB from the old page set. When the old page set is empty,           to its prefetching, is positioned in the middle.
+the policy leaves the reclaim mode.                                     4k-WSR (working-set-restore) records the working set, and
+   g500 is an example workload that operates in phases. We           upon memory limit increase, it prefetches this working set in
+compare SYS-Agg with a non-swapping baseline and non                 LRU order. 4k-WSR recovers performance almost as fast as
+optimized system in Fig. 10, and we show the memory uti-             Linux. Prefetching does not map the page, but just removes
+lization over time in Fig. 12.                                       I/O from the page fault path (it turns major into minor faults).
+   From Fig. 12 we observe that the aggressive policy is able        Handling any faults in userspace increases latency, which
+to reclaim memory faster than the default reclamation policy.        explains the 4k to kernel gap. 2M, however, is faster than
+Also, increasing the aggressivity of the default reclaimer is        4kB counterparts because swapping 2MB pages has better
+not able to save as much memory without drastically sacri-           I/O throughput.
+ficing performance, suggesting that these types of policies
+are not easily emulated with tuning a default policy.
+                                                                     7      Related Work
+6.8   WSR: Lifting memory limit                                      Swapping and virtualization. vSwapper [7] introduces op-
+In this experiment, we consider a transient thrashing state,         timizations to the swapping mechanism for non-cooperative
+and investigate the duration of recovering application level         VM swapping. The optimizations introduced include tech-
+performance after.                                                   niques to reduce unnecessary page-ins and maintain map-
+   In Fig. 13 we compare 2MB, 4k, 4k-WSR (described below)           pings of in-memory pages backed by the VM’s virtual disk to
+system configurations with Linux swapping. We run the                reduce disk writes. However, this approach requires signifi-
+memtier benchmark using Redis, and display total memory              cant kernel changes and additional communication channels.
+usage and throughput as performance metric. 2MB and 4k are              Our system enables user-defined policies and mechanisms
+purely reactive systems, while Linux performs a read-ahead           for VM swapping, while minimizing kernel modifications.
+                                                                12
+Flexible Swapping for the Cloud
+
+In particular, it allows the implementation of additional op-
+timizations, such as those provided by vSwapper, to be in-
+cluded as part of the userspace mechanism.
+Cold memory reclamation. Several works identify cold
+memory with various techniques and policies, and migrate
+them to byte-addressable tiered and far memory. [12, 22, 28,
+31, 34, 38, 44, 56]. However, these approaches necessitate
+significant modifications to the Linux kernel and resemble a
+NUMA migration system and not a swapping mechanism.
+   The developed system also facilitates the detection of
+cold memory. Additionally, it provides a flexible and user-
+customizable policy framework, along with easily interchange-
+able backends, all implemented in userspace.
+Swapping mechanisms. Prior works focus on improving
+the swap performance either by utilizing new NVMe inter-
+faces [11], leveraging remote swapping over RDMA [6, 21],
+or performing prefetching in the swap subsystem [37].
+   Our system is an extensible userspace swap system and
+framework, which allows the implemention of the prior ap-
+proaches in userspace.
+Page fault handling in microkernels. Handling page
+faults in userspace - and optionally by the faulting appli-
+cation itself - has been proposed in various microkernels [13,
+23, 35]. We show how these ideas can be implemented on
+Linux while leveraging a rich ecosystem.
+
+8   Conclusion
+We present a transparent, flexible, userspace swapping sys-
+tem optimized for virtualization environments. It is designed
+to better suit cloud environments by leveraging and interact-
+ing with commodity software stacks, supporting strict 2MB
+swapping, and is suitable for opaque VMs.
+   Our evaluation demonstrate that developed system out-
+performs existing systems under conservative reclamation,
+offering significant improvements in performance and mem-
+ory saving.
+   Our system supports custom policies, enabling further
+performance enhancements tailored to specific workloads.
+This flexibility ensures that memory management can adapt
+to diverse cloud environments, providing a robust solution
+for efficient memory reclamation and utilization.
+
+
+
+
+                                                                 13
+Flexible Swapping for the Cloud
+
+References                                                                            [21] Juncheng Gu, Youngmoon Lee, Yiwen Zhang, Mosharaf Chowdhury,
+ [1] 2020. USERFAULTFD(2) Linux Programmer’s Manual.                                       and Kang G. Shin. 2017. Efficient Memory Disaggregation with In-
+ [2] 2024. Elasticsearch Rally. Retrieved 2024-05-13 from https://esrally.                 finiswap. In 14th USENIX Symposium on Networked Systems Design
+     readthedocs.io                                                                        and Implementation (NSDI 17) (Boston, MA, 2017-03). USENIX Associ-
+ [3] 2024. FreeBSD Handbook (4th. ed.). Chapter Adding Swap Space. https:                  ation, 649–667. https://www.usenix.org/conference/nsdi17/technical-
+     //docs.freebsd.org/en/books/handbook/config/#adding-swap-space                        sessions/presentation/gu
+ [4] Martín Abadi, Paul Barham, Jianmin Chen, Zhifeng Chen, Andy Davis,               [22] Vishal Gupta, Min Lee, and Karsten Schwan. 2015. HeteroVisor: Ex-
+     Jeffrey Dean, Matthieu Devin, Sanjay Ghemawat, Geoffrey Irving,                       ploiting Resource Heterogeneity to Enhance the Elasticity of Cloud
+     Michael Isard, et al. 2016. TensorFlow: a system for Large-Scale ma-                  Platforms. In Proceedings of the 11th ACM SIGPLAN/SIGOPS Interna-
+     chine learning. In 12th USENIX symposium on operating systems design                  tional Conference on Virtual Execution Environments (Istanbul Turkey,
+     and implementation (OSDI 16). 265–283.                                                2015-03-14). ACM, 79–92. https://doi.org/10.1145/2731186.2731191
+ [5] Mohammad Agbarya, Idan Yaniv, and Dan Tsafrir. 2018. Memoma-                     [23] Steven M Hand. 1999. Self-paging in the Nemesis Operating System.
+     nia: From Huge to Huge-Huge Pages. In Proceedings of the 11th ACM                     In OSDI, Vol. 99. 73–86.
+     International Systems and Storage Conference. 112–112.                           [24] Intel. 2011. Intel® 64 and IA-32 architectures software developer’s
+ [6] Emmanuel Amaro, Christopher Branner-Augmon, Zhihong Luo, Amy                          manual. System programming Guide (2011).
+     Ousterhout, Marcos K. Aguilera, Aurojit Panda, Sylvia Ratnasamy,                 [25] Intel. 2020.      Intel® D7-P5510 Datasheet.             https://www.
+     and Scott Shenker. 2020. Can far memory improve job through-                          solidigm.com/content/dam/solidigm/en/site/products/data-
+     put?. In Proceedings of the Fifteenth European Conference on Com-                     center/d7/p5510/documents/d7-p5510-series-product-brief.pdf
+     puter Systems (Heraklion, Greece, 2020-04-15). ACM, 1–16. https:                 [26] Intel®. 2024. SPDK. https://spdk.io Accessed: May 2024.
+     //doi.org/10.1145/3342195.3387522                                                [27] Nutanix Jonathan Davies. 2017. Memory Overcommit for Overcom-
+ [7] Nadav Amit, Dan Tsafrir, and Assaf Schuster. 2014. VSwapper: a mem-                   mitted Admins. https://events19.linuxfoundation.org/wp-content/
+     ory swapper for virtualized environments. ACM SIGPLAN Notices 49,                     uploads/2017/12/memory-overcommit_jonathan-davies-1.pdf
+     4 (April 2014), 349–366. https://doi.org/10.1145/2644865.2541969                 [28] Sudarsun Kannan, Ada Gavrilovska, Vishal Gupta, and Karsten Schwan.
+ [8] Various Authors. 2024. Kernel Virtual Machine. https://www.linux-                     2017. HeteroOS: OS Design for Heterogeneous Memory Management
+     kvm.org/                                                                              in Datacenter. In Proceedings of the 44th Annual International Sym-
+ [9] Jens Axboe. 2024. fio - Flexible I/O tester. https://github.com/axboe/fio             posium on Computer Architecture (Toronto ON Canada, 2017-06-24).
+[10] Fabrice Bellard and the QEMU team. 2024. QEMU. https://www.qemu.                      ACM, 521–534. https://doi.org/10.1145/3079856.3080245
+     org Accessed: May 2024.                                                          [29] Georgios Keramidas, Pavlos Petoumenos, and Stefanos Kaxiras. 2007.
+[11] Shai Bergman, Niklas Cassel, Matias Bjørling, and Mark Silberstein.                   Cache replacement based on reuse-distance prediction. In 25th Inter-
+     2022. ZNSwap: un-Block your Swap. In 2022 USENIX Annual Technical                     national Conference on Computer Design (Lake Tahoe, CA, USA) (ICCD
+     Conference (USENIX ATC 22) (Carlsbad, CA, 2022-07). USENIX Associ-                    2007). IEEE, 245–250. https://doi.org/10.1109/ICCD.2007.4601909
+     ation, 1–18. https://www.usenix.org/conference/atc22/presentation/               [30] Jay Kreps, Neha Narkhede, Jun Rao, et al. 2011. Kafka: A distributed
+     bergman SSD slowdown, need NS SSDs, no slowdown.                                      messaging system for log processing. In Proceedings of the NetDB,
+[12] Shai Bergman, Priyank Faldu, Boris Grot, Lluís Vilanova, and Mark Sil-                Vol. 11. Athens, Greece, 1–7.
+     berstein. 2022. Reconsidering os memory optimizations in the presence            [31] Andres Lagar-Cavilla, Junwhan Ahn, Suleiman Souhlal, Neha Agarwal,
+     of disaggregated memory. In Proceedings of the 2022 ACM SIGPLAN                       Radoslaw Burny, Shakeel Butt, Jichuan Chang, Ashwin Chaugule, Nan
+     International Symposium on Memory Management. 1–14.                                   Deng, Junaid Shahid, Greg Thelen, Kamil Adam Yurtsever, Yu Zhao,
+[13] Brian N Bershad, Craig Chambers, Susan Eggers, Chris Maeda, Dy-                       and Parthasarathy Ranganathan. 2019. Software-Defined Far Memory
+     lan McNamee, Przemyslaw Pardyak, Stefan Savage, and Emin Gün                          in Warehouse-Scale Computers. In Proceedings of the Twenty-Fourth
+     Sirer. 1994. SPIN: An extensible microkernel for application-specific                 International Conference on Architectural Support for Programming
+     operating system services. In Proceedings of the 6th workshop on ACM                  Languages and Operating Systems (Providence, RI, USA, 2019-04) (ASP-
+     SIGOPS European workshop: Matching operating systems to application                   LOS ’19). Association for Computing Machinery, New York, NY, USA,
+     needs. 68–71.                                                                         317–330. https://doi.org/10.1145/3297858.3304053
+[14] Jonathan Corbet. 2016. LWN: Reconsidering swapping.                https:        [32] Taehyung Lee, Sumit Kumar Monga, Changwoo Min, and Young Ik
+     //lwn.net/Articles/690079/                                                            Eom. 2023. MEMTIS: Efficient Memory Tiering with Dynamic Page
+[15] Databricks. 2023. Apache Spark: Unified engine for large-scale data                   Classification and Page Size Determination. In Proceedings of the 29th
+     analytics. https://spark.apache.org Accessed: Nov 2023.                               Symposium on Operating Systems Principles (, Koblenz, Germany,)
+[16] Jacob Devlin, Ming-Wei Chang, Kenton Lee, and Kristina Toutanova.                     (SOSP ’23). Association for Computing Machinery, New York, NY,
+     2019. BERT: Pre-training of Deep Bidirectional Transformers for Lan-                  USA, 17–34. https://doi.org/10.1145/3600006.3613167
+     guage Understanding. arXiv:1810.04805 [cs.CL]                                    [33] Ilya Lesokhin, Haggai Eran, Shachar Raindel, Guy Shapiro, Sagi Grim-
+[17] Linux Kernel Documentation. 2024. Hugetlb Page. https://www.                          berg, Liran Liss, Muli Ben-Yehuda, Nadav Amit, and Dan Tsafrir. 2017.
+     kernel.org/doc/Documentation/vm/hugetlbpage.txt                                       Page Fault Support for Network Controllers. In Proceedings of the
+[18] Intel Fengguang Wu. 2019. MemoryOptimizer - hot page accounting                       Twenty-Second International Conference on Architectural Support for
+     and migration daemon. https://github.com/intel/memory-optimizer                       Programming Languages and Operating Systems (Xi’an, China) (ASP-
+[19] Alexander Fuerst, Stanko Novaković, Íñigo Goiri, Gohar Irfan                          LOS ’17). Association for Computing Machinery, New York, NY, USA,
+     Chaudhry, Prateek Sharma, Kapil Arya, Kevin Broas, Eugene Bak,                        449–466. https://doi.org/10.1145/3037697.3037710
+     Mehmet Iyigun, and Ricardo Bianchini. 2022. Memory-harvesting                    [34] Huaicheng Li, Daniel S. Berger, Lisa Hsu, Daniel Ernst, Pantea Zar-
+     vms in cloud platforms. In Proceedings of the 27th ACM International                  doshti, Stanko Novakovic, Monish Shah, Samir Rajadnya, Scott Lee,
+     Conference on Architectural Support for Programming Languages and                     Ishwar Agarwal, Mark D. Hill, Marcus Fontoura, and Ricardo Bian-
+     Operating Systems. 583–594.                                                           chini. 2023. Pond: CXL-Based Memory Pooling Systems for Cloud
+[20] Mel Gorman. 2023. Understanding the Linux Virtual Memory Manager.                     Platforms. In Proceedings of the 28th ACM International Conference
+     https://www.kernel.org/doc/gorman/                                                    on Architectural Support for Programming Languages and Operating
+                                                                                           Systems, Volume 2 (Vancouver BC Canada, 2023-01-27). ACM, 574–587.
+                                                                                           https://doi.org/10.1145/3575693.3578835
+
+                                                                                 14
+Flexible Swapping for the Cloud
+
+[35] Jochen Liedtke. 1995. On Microkernel Construction. In Proceedings                   Breughe, Mark Charlebois, William Chou, et al. 2020. Mlperf inference
+     of the 15th ACM Symposium on Operating System Principles (SOSP-15).                 benchmark. In 2020 ACM/IEEE 47th Annual International Symposium
+     Copper Mountain Resort, CO. http://l4ka.org/publications/                           on Computer Architecture (ISCA). IEEE, 446–459.
+[36] Aninda Manocha, Zi Yan, Esin Tureci, Juan Luis Aragón, David Nellans,          [47] Redis. 2023. Redis. https://redis.io Accessed: Nov 2023.
+     and Margaret Martonosi. 2023. Architectural Support for Optimizing             [48] RedisLabs. 2023. Memtier Benchmark. https://github.com/RedisLabs/
+     Huge Page Selection Within the OS. Under Submission (2023).                         memtier_benchmark Accessed: Nov 2023.
+[37] Hasan Al Maruf and Mosharaf Chowdhury. 2020. Effectively Prefetch-             [49] Jie Ren, Dong Xu, Junhee Ryu, Kwangsik Shin, Daewoo Kim, and
+     ing Remote Memory with Leap. In 2020 USENIX Annual Technical                        Dong Li. 2024. MTM: Rethinking Memory Profiling and Migration for
+     Conference (USENIX ATC 20) (2020-07). USENIX Association, 843–857.                  Multi-Tiered Large Memory. In Proceedings of the Nineteenth European
+     https://www.usenix.org/conference/atc20/presentation/al-maruf                       Conference on Computer Systems (<conf-loc>, <city>Athens</city>,
+[38] Hasan Al Maruf, Hao Wang, Abhishek Dhanotia, Johannes Weiner,                       <country>Greece</country>, </conf-loc>) (EuroSys ’24). Association
+     Niket Agarwal, Pallab Bhattacharya, Chris Petersen, Mosharaf Chowd-                 for Computing Machinery, New York, NY, USA, 803–817. https:
+     hury, Shobhit Kanaujia, and Prakash Chauhan. 2023. TPP: Transparent                 //doi.org/10.1145/3627703.3650075
+     Page Placement for CXL-Enabled Tiered-Memory. In Proceedings of                [50] Zhenyuan Ruan, Malte Schwarzkopf, Marcos K Aguilera, and Adam
+     the 28th ACM International Conference on Architectural Support for Pro-             Belay. 2020. AIFM:High-Performance,Application-Integrated far mem-
+     gramming Languages and Operating Systems, Volume 3 (Vancouver BC                    ory. In 14th USENIX Symposium on Operating Systems Design and
+     Canada, 2023-03-25). ACM, 742–755. https://doi.org/10.1145/3582016.                 Implementation (OSDI 20). 315–332.
+     3582063                                                                        [51] Ishan Shah, Akanksha Jain, and Calvin Lin. 2022. Effective Mimicry
+[39] Richard C Murphy, Kyle B Wheeler, Brian W Barrett, and James A Ang.                 of Belady’s MIN Policy. In IEEE International Symposium on High-
+     2010. Introducing the graph 500. Cray Users Group (CUG) 19, 45-74                   Performance Computer Architecture (Seoul, South Korea) (HPCA 2022).
+     (2010), 22.                                                                         IEEE, 558–572. https://doi.org/10.1109/HPCA53966.2022.00048
+[40] Onur Mutlu. 2013. Memory scaling: A systems architecture perspective.          [52] OASIS VIRTIO TC. 2022. Virtual I/O Device (VIRTIO) Version 1.2.
+     In 2013 5th IEEE International Memory Workshop. IEEE, 21–25.                        Committee Specification 01 (2022).
+[41] Nginx, Inc. 2024. nginx. https://nginx.org                                     [53] Heo Tejun. 2015. Linux Kernel documentation: Control Group v2.
+[42] Alexandr Nikitin. 2017. Transparent Hugepages: measuring the per-                   https://docs.kernel.org/admin-guide/cgroup-v2.html
+     formance impact. https://alexandrnikitin.github.io/blog/transparent-           [54] John R Tramm, Andrew R Siegel, Tanzima Islam, and Martin Schulz.
+     hugepages-measuring-the-performance-impact/                                         2014. XSBench - The Development and Verification of a Perfor-
+[43] Ashish Panwar, Sorav Bansal, and K Gopinath. 2019. Hawkeye: Ef-                     mance Abstraction for Monte Carlo Reactor Analysis. In PHYSOR
+     ficient fine-grained os support for huge pages. In Proceedings of the               2014 - The Role of Reactor Physics toward a Sustainable Future. Kyoto.
+     Twenty-Fourth International Conference on Architectural Support for                 https://www.mcs.anl.gov/papers/P5064-0114.pdf
+     Programming Languages and Operating Systems. 347–360.                          [55] Ververica. 2024. Apache Flink: Stateful Computations over Data
+[44] SeongJae Park, Madhuparna Bhowmik, and Alexandru Uta. 2022.                         Streams. https://flink.apache.org/. Accessed: Nov 2023.
+     DAOS: Data Access-aware Operating System. In Proceedings of the                [56] Johannes Weiner, Niket Agarwal, Dan Schatzberg, Leon Yang, Hao
+     31st International Symposium on High-Performance Parallel and Dis-                  Wang, Blaise Sanouillet, Bikash Sharma, Tejun Heo, Mayank Jain,
+     tributed Computing (Minneapolis, MN, USA, 2022-06) (HPDC ’22).                      Chunqiang Tang, and Dimitrios Skarlatos. 2022. TMO: transparent
+     Association for Computing Machinery, New York, NY, USA, 4–15.                       memory offloading in datacenters. In Proceedings of the 27th ACM
+     https://doi.org/10.1145/3502181.3531466                                             International Conference on Architectural Support for Programming
+[45] Ben Pfaff, Justin Pettit, Teemu Koponen, Ethan Jackson, Andy Zhou,                  Languages and Operating Systems (Lausanne Switzerland, 2022-02-
+     Jarno Rajahalme, Jesse Gross, Alex Wang, Joe Stringer, Pravin Shelar,               28). ACM, 609–621. https://doi.org/10.1145/3503222.3507731 This
+     et al. 2015. The design and implementation of open {vSwitch}. In 12th               introduces the PSI metric, facebook.
+     USENIX symposium on networked systems design and implementation                [57] Zhang Xianyi and Martin Kroeker. 2024. OpenBLAS. https://www.
+     (NSDI 15). 117–130.                                                                 openblas.net
+[46] Vijay Janapa Reddi, Christine Cheng, David Kanter, Peter Mattson,
+     Guenther Schmuelling, Carole-Jean Wu, Brian Anderson, Maximilien
+
+
+
+
+                                                                               15
+

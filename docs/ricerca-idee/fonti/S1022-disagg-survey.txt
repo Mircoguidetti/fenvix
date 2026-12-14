@@ -1,0 +1,556 @@
+URL: https://arxiv.org/pdf/2305.03943
+Scaricata: 2026-12-14 01:17 UTC
+HTTP: 200 application/pdf 
+---
+                                               Memory Disaggregation: Advances and Open Challenges
+                                                                                  Hasan Al Maruf, Mosharaf Chowdhury
+                                                                                  SymbioticLab, University of Michigan
+                                        Abstract                                                          to increase capacity by 16× [33]. To provide sufficient mem-
+                                        Compute and memory are tightly coupled within each server         ory capacity and/or bandwidth, computing and networking
+                                        in traditional datacenters. Large-scale datacenter operators      resources become stranded in traditional server platforms,
+                                        have identified this coupling as a root cause behind fleet-       which eventually causes fleet-wide resource underutilization
+                                        wide resource underutilization and increasing Total Cost of       and increases TCO.
+arXiv:2305.03943v1 [cs.DC] 6 May 2023
+
+
+
+
+                                        Ownership (TCO). With the advent of ultra-fast networks              Memory disaggregation addresses memory-related rightsiz-
+                                        and cache-coherent interfaces, memory disaggregation has          ing problems at both software and hardware levels. Applica-
+                                        emerged as a potential solution, whereby applications can         tions are able to allocate memory as they need without being
+                                        leverage available memory even outside server boundaries.         constrained by server boundaries. Servers are not forced to
+                                           This paper summarizes the growing research landscape           add more computing and networking resources when they
+                                        of memory disaggregation from a software perspective and          only need additional memory capacity or bandwidth. By ex-
+                                        introduces the challenges toward making it practical un-          posing all unused memory across all the servers as a memory
+                                        der current and future hardware trends. We also reflect on        pool to all memory-intensive applications, memory disag-
+                                        our seven-year journey in the SymbioticLab to build a com-        gregation can improve both application-level performance
+                                        prehensive disaggregated memory system over ultra-fast            and overall memory utilization. Multiple hardware vendors
+                                        networks. We conclude with some open challenges toward            and hyperscalers have projected [9, 10, 28, 33] up to 25%
+                                        building next-generation memory disaggregation systems            TCO savings without affecting application performance via
+                                        leveraging emerging cache-coherent interconnects.                 (rack-scale) memory disaggregation.
+                                                                                                             While the idea of leveraging remote machines’ memory
+                                        1   Introduction                                                  is decades old [15, 18, 20, 29, 31, 35], only during the past
+                                                                                                          few years, the latency and bandwidth gaps between memory
+                                        Modern datacenter applications – low-latency online ser-          and communication technologies have come close enough
+                                        vices, big data analytics, and AI/ML workloads alike – are of-    to make it practical. The first disaggregated memory1 solu-
+                                        ten memory-intensive. As the number of users increases and        tions (Infiniswap [22] and the rest) leveraged RDMA over
+                                        we collect more data in cloud datacenters, the overall mem-       InfiniBand or Ethernet, but they are an order-of-magnitude
+                                        ory demand of these applications continue to rise. Despite        slower than local memory. To bridge this performance gap
+                                        their performance benefits, memory-intensive applications         and to address practical issues like performance isolation,
+                                        experience disproportionate performance loss whenever their       resilience, scalability, etc., we have built a comprehensive set
+                                        working sets do not completely fit in the available memory.       of software solutions. More recently, with the rise of cache-
+                                        For instance, our measurements across a range of memory-          coherent Compute Express Link (CXL) [3] interconnects and
+                                        intensive applications show that if half their working sets do    hardware protocols, the gap is decreasing even more. We are
+                                        not fit in memory, performance can drop by 8× to 25× [22].        at the cusp of taking a leap toward next-generation software-
+                                           Application developers often sidestep such disasters by        hardware co-designed disaggregated memory systems.
+                                        over-allocating memory, but pervasive over-allocation in-            This short paper is equal parts a quick tutorial, a retro-
+                                        evitably leads to datacenter-scale memory underutilization.       spective on the Infiniswap project summarizing seven years’
+                                        Indeed, memory utilization at many hyperscalers hovers            worth of research, and a non-exhaustive list of future predic-
+                                        around 40%–60% [1, 22, 25, 40]. Service providers running on      tions based on what we have learned so far.
+                                        public clouds, such as Snowflake, report 70%–80% underuti-
+                                        lized memory on average [48]. Since DRAM is a significant         2   Memory Disaggregation
+                                        driver of infrastructure cost and power consumption [33],         Simply put, memory disaggregation exposes memory capac-
+                                        excessive underutilization leads to high TCO.                     ity available in remote locations as a pool of memory and
+                                           At the same time, increasing the effective memory capac-       shares it across multiple servers over the network. It decou-
+                                        ity and bandwidth of each server to accommodate ever-larger       ples the available compute and memory resources, enabling
+                                        working sets is challenging as well. In fact, memory band-        independent resource allocation in the cluster. A server’s
+                                        width is a bigger bottleneck than memory capacity today as
+                                        the former increases at a slower rate. For example, to increase   1 Remote memory and far memory are often used interchangeably with the
+
+                                        memory bandwidth by 3.6× in their datacenters, Meta had           term disaggregated memory.
+                                                                            Table 1: Selected memory disaggregation proposals.
+              Compute Blades                 Memory Blades                                                    Hardware         OS        Application
+                                                                       Abstraction           System
+                                                                                                             Transparent   Transparent   Transparent
+              CPU       Cache                DRAM      PMEM
+                                                                                       Global Memory [19]        Yes           No            Yes
+
+
+
+
+                                   Network
+                                                                                        Memory Blade [30]        No            No            Yes
+              CPU       Cache                DRAM      DRAM                              Infiniswap [22]         Yes           Yes           Yes
+                                                                         Virtual
+                                                                                             Leap [32]           Yes           No            Yes
+                                                                        Memory
+              CPU       Cache                DRAM      DRAM                                LegoOS [44]           Yes           No            Yes
+                                                                       Management
+                                                                                            zSwap [25]           Yes           No            Yes
+                                                                         (VMM)
+                  (a) Physically Disaggregated                                               Kona [14]           Yes           No            Yes
+                                                                                          Fastswap [12]          Yes           No            Yes
+                                                                                            Hydra [27]           Yes           Yes           Yes
+             Monolithic Server               Monolithic Server          Virtual File   Memory Pager [31]         Yes           Yes           No
+                                                                       System (VFS)    Remote Regions [11]       Yes           Yes           No
+                      CPU                             CPU                                   FaRM [17]            Yes           Yes           No
+                                  Network                                Custom
+                                                                                            FaSST [24]           Yes           Yes           No
+                                                                          API
+              Memory        NIC               NIC      Memory                            Memtrade [34]           Yes           Yes           No
+                                                                       Programming          AIFM [42]            Yes           Yes           No
+               Disk         OS                 Disk         OS           Runtime           Semeru [49]           Yes           Yes           No
+
+                      (b) Logically Disaggregated
+Figure 1: Physical vs. logical disaggregation architectures.          their own OS. In some cases, the OS itself can be disaggre-
+                                                                      gated across multiple hosts [44]. Memory local to a host is
+                                                                      usually prioritized for running local jobs. Unutilized memory
+local and remote memory together constitute its total physi-
+                                                                      on remote machines can be pooled and exposed to the cluster
+cal memory. An application’s locality of memory reference
+                                                                      as remote [14, 22, 27, 32, 34, 42, 44].
+allows the server to exploit its fast local memory to maintain
+high performance, while remote memory provides expanded                  Hybrid Approach. Cache-coherent interconnects like
+capacity with an increased access latency that is still orders-       CXL provides the opportunity to build a composable hetero-
+of-magnitude faster than accessing persistent storage (e.g.,          geneous memory systems that combine logical and physi-
+HDD, SSD). The OS and/or application runtime provides the             cal disaggregation approaches. Multiple monolithic servers,
+necessary abstractions to expose all the available memory in          compute devices, memory nodes, or network specialized de-
+the cluster, hiding the complexity of setting up and access-          vices can be connected through fabric or switches where soft-
+ing remote memory (e.g., connection setup, memory access              ware stacks can provide the cache-line granular or traditional
+semantics, network packet scheduling, etc.) while providing           virtual memory-based disaggregated memory abstraction.
+resilience, isolation, security, etc. guarantees.                     2.2    Abstractions and Interfaces
+2.1   Architectures                                                   Interfaces to access disaggregated memory can either be
+Memory disaggregation systems have two primary cluster                transparent to the application or need minor to complete
+memory architectures.                                                 re-write of applications (Table 1). The former has broader
+   Physical Disaggregation. In a physically-disaggregated             applicability, while the latter might have better performance.
+architecture, compute and memory nodes are detached from                 Application-Transparent Interface. Access to remote
+each other where a cluster of compute blades are connected            disaggregated memory without significant application
+to one or more memory blades through network (e.g., PCIe              rewrites typically relies on two primary mechanisms: disag-
+bridge) [30] (Figure 1a). A memory node can be a traditional          gregated Virtual File System (VFS) [11], that exposes remote
+monolithic server with low compute resource and large mem-            memory as files and disaggregated Virtual Memory Man-
+ory capacity, or it can be network-attached DRAM. For better          ager (VMM) for remote memory paging [22, 27, 32, 44]. In
+performance, the compute nodes are usually equipped with              both cases, data is communicated in small chunks or pages
+a small amount of memory for caching purposes.                        (typically, 4KB). In case of remote memory as files, pages
+   Logical Disaggregation. In a logically-disaggregated ar-           go through the file system before they are written to/read
+chitecture, traditional monolithic servers hosting both com-          from the remote memory. For remote memory paging and
+pute and memory resources are connected to each other                 distributed OS, page faults cause the VMM to write pages to
+through the network (e.g., Infiniband, RoCEv2) (Figure 1b).           and read them from the remote memory. Remote memory
+This is a popular approach for building a disaggregated mem-          paging is more suitable for traditional applications because
+ory system because one does not need to change existing               it does not require software or hardware modifications.
+hardware architecture; simply incorporating appropriate                  Non-Transparent Interface. Another approach is to di-
+software to provide a remote memory interface is sufficient.          rectly expose remote memory through custom API (KV-
+In such a setup, usually, each of the monolithic servers has          store, remote memory-aware library or system calls) and
+                                                                  2
+                Register           0.2ns                                    • Resilience to Expanded Failure Domains. Applica-
+                           Cache      1-40ns
+                                                                              tions relying on remote memory become susceptible to
+                                                                              new failure scenarios such as independent and correlated
+                       Main Memory          80-140ns                          failures of remote machines, evictions from and corrup-
+                                                                              tions of remote memory, and network partitions. They also
+                       CXL-Memory               170-400ns                     suffer from stragglers or late-arriving remote responses
+                   (DDR, LPDDR, NVM, ...)
+                                                                              due to network congestion and background traffic [16].
+                  Network-Attached Memory              2-4μs
+                                                                              These uncertainties can lead to catastrophic failures and
+                           SSD                            10-40μs             service-level objective (SLO) violations.
+                           HDD                                 3-10ms       • Efficiency and Scalability. Disaggregated memory sys-
+Figure 2: Latency profile of different memory technologies.                   tems are inherently distributed. As the number of memory
+                                                                              servers, the total amount of disaggregated memory, and
+modify the applications incorporating these specific APIs                     the number of applications increase, the complexity of
+[17, 24, 34, 41, 42, 49]. All the memory (de)allocation, trans-               finding unallocated remote memory in a large cluster, allo-
+actions, synchronizations, etc. operations are handled by                     cating them to applications without violating application-
+the underlying implementations of these APIs. Performance                     specific SLOs, and corresponding meta-data overhead of
+optimizations like caching, local-vs-remote data placement,                   memory management increase as well. Finding efficient
+prefetching, etc. are often handled by the application.                       matching at scale is necessary for high overall utilization.
+                                                                            • Security. Although security of disaggregated memory is
+2.3   Challenges in Practical Memory Disaggregation                           often sidestepped within the confines of a private datacen-
+Simply relying on fast networks or interconnects is not suffi-                ter, it is a major challenge for memory disaggregation in
+cient to practical memory disaggregation. A comprehensive                     public clouds. Since data residing in remote memory may
+solution must address challenges in multiple dimensions:                      be read by entities without proper access, or corrupted
+• High Performance. A disaggregated memory system in-                         from accidents or malicious behavior, the confidentiality
+   volves the network in its remote memory path, which is                     and integrity of remote memory must be protected. Addi-
+   at least an order-of-magnitude slower than memory chan-                    tional concerns include side channel and remote rowham-
+   nels attached to CPU and DRAM (80–140 nanoseconds vs.                      mer attacks over the network [45, 46], distributed coor-
+   microseconds; see Figure 2). Hardware-induced remote                       dinated attacks, lack of data confidentiality and integrity
+   memory latency is significant and impacts application                      and client accountability during CPU bypass operations
+   performance [22, 32, 33]. Depending on the abstraction,                    (e.g., when using RDMA for memory disaggregation).
+   software stacks can also introduce significant overheads.
+   For example, remote memory paging over existing VMM                      3   Infiniswap: A Retrospective
+   can add tens of microseconds latency for a 4KB page [32].                To the best of our knowledge, Infiniswap is the first memory
+• Performance Isolation. When multiple applications                         disaggregation system with a comprehensive and cohesive
+   with different performance requirements (e.g., latency-                  set of solutions for all the aforementioned challenges. It ad-
+   vs. bandwidth-sensitive workloads) compete for disaggre-                 dresses host-level, network-level, and end-to-end aspects of
+   gated memory, depending on where the applications are                    practical memory disaggregation over RDMA. At a high level,
+   running and where the remote memory is located, they                     Infiniswap provides a paging-based remote memory abstrac-
+   may be contending for resources inside the server, on the                tion that can accommodate any application without changes,
+   NIC, and in the network on the hardware side and variety                 while providing a high-performance yet resilient, isolated,
+   of resources in the application runtimes and OSes. This                  and secure data path to remote disaggregated memory.
+   is further exacerbated by the presence of multiple tiers of
+   memory with different latency-bandwidth characteristics.                    Bootstrapping. Our journey started in 2016, when we
+• Memory Heterogeneity. Memory hierarchy within a                           simply focused on building an application-transparent in-
+   server is already heterogeneous (Figure 2). Disaggregated                terface to remote memory that are distributed across many
+   memory – both network-attached and emerging CXL                          servers. Infiniswap [22] transparently exposed remote disag-
+   memory [21, 28, 33] – further increases heterogeneity                    gregated memory through paging without any modifications
+   in terms of latency-bandwidth characteristics. In such a                 to applications, hardware, or OSes of individual servers. It em-
+   setup, simply allocating memory to applications is not                   ployed a block device with traditional I/O interface to VMM.
+   enough. Instead, decisions like how much memory to al-                   The block device divided its whole address space into smaller
+   locate in which tier at what time is critical as well.                   slabs and transparently mapped them across many servers’
+                                                                        3
+remote memory. Infiniswap captured 4KB page faults in run-
+time and redirected them to remote memory using RDMA.                                              32 GB/s per link
+   From the very beginning, we wanted to design a system                               CPU0         Interconnect         CPU1
+that would scale without losing efficiency down the line.                                               ~180 ns
+                                                                                       38.4 GB/s per channel
+To this end, we designed decentralized algorithms to iden-                             ~100 ns
+tify free memory, to distribute memory slabs, and to evict                            DRAM                               DRAM
+slabs for memory reclamation. This removed the overhead of
+centralized meta-data management without losing efficiency.                                       (a) Without CXL
+
+   Improving Performance. Infiniswap’s block layer-                                              64 GB/s per x16 link
+based paging caused high latency overhead during remote                               CPU0             CXL               DRAM
+memory accesses. This happens because Linux VMM is not                                              ~170-250 ns
+optimized for microsecond-scale operations. We gave up one                              38.4 GB/s per channel
+                                                                                        ~100 ns
+degree of freedom and designed Leap [32] in 2018 – we opti-
+mized the OS for remote memory data path by identifying                               DRAM
+and removing non-critical operations while paging.
+                                                                                              (b) With CXL on PCIe 5.0
+   Even with the leanest data path, a reactive page fetch-
+                                                                           Figure 3: A CXL system compared to a dual-socket server.
+ing system must suffer microsecond-scale network latency
+on the critical path. Leap introduced a remote memory
+                                                                             Expanding to Public Clouds. While Infiniswap and re-
+prefetcher to proactively bring in the correct pages into a
+                                                                          lated projects were designed for cooperative private data-
+local cache to provide sub-microsecond latency (comparable
+                                                                          centers, memory disaggregation in public clouds faces addi-
+to that of a local page access) on cache hits.
+                                                                          tional concerns. In 2021, we finished designing Memtrade
+   Providing Resilience. Infiniswap originally relied on lo-              [34] to harvest all the idle memory within virtual machines
+cal disks to tolerate remote failures, which resulted in slow             (VMs) – be it unallocated, or allocated to an application but
+failure recovery. Maintaining multiple in-memory replicas                 infrequently utilized, and exposed them to a disaggregated
+was not an option either as it effectively halved the total               memory marketplace. Memtrade allows producer VMs to
+capacity. We started exploring erasure coding as a memory-                lease their idle application memory to remote consumer VMs
+efficient alternative. Specifically, we divided each page into            for a limited period of time while ensuring confidentiality
+𝑘 splits to generate 𝑟 encoded parity splits and spread the               and integrity. It employs a broker to match producers with
+(𝑘 + 𝑟 ) splits to (𝑘 + 𝑟 ) failure domains – any 𝑘 out of (𝑘 + 𝑟 )       consumers while satisfying performance constraints.
+splits would then suffice to decode the original data. How-                  Detours Along the Way. Throughout this journey, we
+ever, erasure coding was traditionally applied to large ob-               collaborated on side quests like designing a decentralized
+jects [38]. By 2019/20, we built Hydra [27] whose carefully               resource management algorithm using RDMA primitives
+designed data path could perform online erasure coding                    [51], meta-data management inside the network using pro-
+within a single-digit microsecond tail latency. Hydra also                grammable switches [53], fine-grained compute disaggrega-
+introduced CodingSets, a new data placement scheme that                   tion [52] etc. Some of our forays into designing hardware
+balanced availability and load balancing, while reducing the              support were nipped in the bud, often because we could
+probability of data loss by an order of magnitude even under              not find the right partners. In hindsight, perhaps we were
+large correlated failures.                                                fortunate given how quickly the industry converged on CXL.
+  Multi-Tenancy Issues. We observed early on (circa                          Summing it Up. Infiniswap along with all its extensions
+2017) that accessing remote memory over a shared network                  can provide near-memory performance for most memory-
+suffers from contention in the NIC and inside the network                 intensive applications even when 75% and sometimes more of
+[54]. While our optimized data paths in Leap and Hydra                    their working sets reside in remote memory in an application-
+could address some of the challenges inside the host, they                and hardware-transparent manner, in the presence of failures,
+did not extend to resource contentions in the RDMA NIC                    load imbalance, and multiple tenants. After seven years, we
+(RNIC). We designed Justitia [56] in 2020 to improve the                  declared victory on this chapter in 2022.
+network bottleneck in RNICs by transparently monitoring
+the latency profiles of each application and providing per-               4   Hardware Trend: Cache-Coherent
+formance isolation. More recently, we have looked into im-                    Interconnects
+proving Quality-of-Service (QoS) inside the network as well               Although networking technologies like InfiniBand and Eth-
+[55].                                                                     ernet continue to improve, their latency remain considerably
+                                                                      4
+                                                          CPU – NVIDIA Grace w/ CXL 2.0
+                               Device – Samsung’s                                               CPU – Intel Diamond
+                               1st generation             CPU – AmpereOne-2                     Rapids w/ CXL3.0
+                               CXL Memory Expander        w/ CXL 2.0 on PCIe 5.0                on PCIe 6.0
+
+                                  2022 1st Half 2022 2nd Half 2023                     2024           2026
+                                   CPU – Intel Sapphire Rapids w/ CXL 1.1     Device – 1st gen memory pooling controllers
+                                   CPU – AMD Genoa w/ CXL 1.1                 CPU – AmpereOne-3 w/ CXL2.0 on PCIe 6.0
+
+     Figure 4: CXL roadmap paves the way for memory pooling and disaggregation in next-generation datacenter design.
+
+high for providing a cache-coherent memory address space                                                                                        CXL Switch
+                                                                                         CXL Switch                   CXL Switch
+across disaggregated memory devices. CXL (Compute Ex-
+press Link) [3] is a new processor-to-peripheral/accelerator
+cache-coherent interconnect protocol that builds on and                                                                                                 CXL
+                                                                                               CXL Switch                          CXL Switch
+                                                                                                                                                       Switch
+extends the existing PCIe protocol by allowing coherent
+communication between the connected devices.2 It provides                              CPU       CPU           CPU           GFAM         GFAM         NIC
+byte-addressable memory in the same physical address space
+                                                                                    Memory     Memory        Accelerator     GFAM                      NIC
+and allows transparent memory allocation using standard
+memory allocation APIs. It also allows cache-line granularity                      Figure 5: CXL 3.0 enables a rack-scale server design with
+access to the connected devices and underlying hardware                            complex networking and composable memory hierarchy.
+maintains cache-coherency and consistency. With PCIe 5.0,                          memory technologies (Figure 5). A new Port-Based Routing
+CPU-to-CXL interconnect bandwidth is similar to the cross-                         (PBR) feature provides a scalable addressing mechanism that
+socket interconnects (Figure 3) on a dual-socket machine [57].                     supports up to 4,096 nodes. Each node can be any of the
+CXL-Memory access latency is also similar to the NUMA ac-                          existing three types of devices or the new Global Fabric At-
+cess latency. CXL adds around 50-100 nanoseconds of extra                          tached Memory (GFAM) device that supports different types
+latency over normal DRAM access.                                                   of memory (i.e., Persistent Memory, Flash, DRAM, other fu-
+   CXL Roadmap. Today, CXL-enabled CPUs and memory                                 ture memory types, etc.) together in a single device. Besides
+devices support CXL 1.0/1.1 (Figure 4) that enables a point-to-                    memory pooling, CXL 3.0 enables memory sharing across
+point link between CPUs and accelerator memory or between                          multiple hosts on multiple end devices. Connected devices
+CPUs and memory extenders. CXL 2.0 spec enables one-hop                            (i.e., accelerators, memory expanders, NICs, etc.) can do peer-
+switching that allows multiple accelerators without (Type-                         to-peer communicate bypassing the host CPUs.
+1 device) or with memory (Type-2 device) to be configured                              In essence, CXL 3.0 enables large networks of memory
+to a single host and have their caches be coherent to the                          devices. This will proliferate software-hardware co-designed
+CPUs. It also allows memory pooling across multiple hosts                          memory disaggregation solutions that not only simplify and
+using memory expanding devices (Type-3 device). A CXL                              better implement previous-generation disaggregation solu-
+switch has a fabric manager (it can be on-board or external)                       tions (e.g., Infiniswap) but also open up new possibilities.
+that is in charge of the device address-space management.                          5     Disaggregation Over Intra-Server CXL
+Devices can be hot-plugged to the switch. A virtual CXL
+                                                                                  With the emergence of new hardware technologies comes the
+switch partitions the CXL-Memory and isolate the resources
+                                                                                  opportunity to rethink and revisit past design decisions, and
+between multiple hosts. It provides telemetry for load on each
+                                                                                  CXL is no different. Earlier software solutions for memory
+connected devices for load balancing and QoS management.
+                                                                                  disaggregation over RDMA are not optimized enough in CXL-
+   CXL 3.0 adds multi-hop hierarchical switching – one can
+                                                                                  based because of its much lower latency bound, especially
+have any complex types of network through cascading and
+                                                                                  for intra-server CXL (CXL 1.0/1.1) with 100s of nanoseconds
+fan-out. This expands the number of connected devices and
+                                                                                  latency. Recent works in leveraging CXL 1.0/1.1 within a
+the complexity of the fabric to include non-tree topologies,
+                                                                                  server have focused on (tiered) memory pooling [28, 33] be-
+like Spine/Leaf, mesh- and ring-based architectures. CXL 3.0
+                                                                                  cause a significant portion of datacenter application working
+supports PCIe 6.0 (64 GT/s i.e., up to 256 GB/s of throughput
+                                                                                  sets can be offloaded to a slower-tier memory without ham-
+for a x16 duplex link) and expand the horizon of very com-
+                                                                                  pering performance [25, 33, 34]. We have recently worked
+plex and composable rack-scale server design with varied
+                                                                                  on two fundamental challenges in this context.
+2 Prior industry standards in this space such as CCIX [2], OpenCAPI [8],
+
+Gen-Z [5] etc. have all come together under the banner of CXL consortium.
+                                                                                      Memory Usage Characterization. Datacenter applica-
+While there are some related research proposals (e.g., [26]), CXL is the de        tions have diverse memory access latency and bandwidth re-
+facto industry standard at the time of writing this paper.                         quirements. Sensitivity toward different memory page types
+                                                                              5
+can also vary across applications. Understanding and charac-          memory abstractions should support transparent and dy-
+terizing such behaviors is critical to designing heterogeneous        namic adjustments to memory access granularity.
+tiered-memory systems. Chameleon [33] is a lightweight
+                                                                         Memory-QoS Interface. Traditional solutions for mem-
+user-space memory access behavior characterization tool
+                                                                      ory page management focus on tracking (a subset of) pages
+that can readily be deployed in production without disrupt-
+                                                                      and counting accesses to determine the heat of the page and
+ing running application(s) or modifying the OS. It utilizes the
+                                                                      then moving pages around. While this is enough to provide
+Precise Event-Based Sampling (PEBS) mechanism of mod-
+                                                                      a two-level, hot-vs-cold QoS, it cannot capture the entire
+ern CPU’s Performance Monitoring Unit (PMU) to collect
+                                                                      spectrum of page temperature. Potential solutions include
+hardware-level performance events related to memory ac-
+                                                                      assigning a QoS level to (1) an entire application; (2) individ-
+cesses. It then generates a heat-map of memory usage for
+                                                                      ual data structures; (3) individual mmap() calls; or even (4)
+different page types and provides insights into an applica-
+                                                                      individual memory accesses. Each of these approaches have
+tion’s expected performance with multiple temperature tiers.
+                                                                      their pros and cons. At one extreme, assigning a QoS level
+   Memory Management. Given applications’ page char-                  to an entire application maybe simple, but it cannot capture
+acterizations, TPP [33] provides an OS-level transparent page         time-varying page temperature of large, long-running ap-
+placement mechanism, to efficiently place pages in a tiered-          plications. At the other end, assigning QoS levels to individ-
+memory system. TPP has three components: (a) a lightweight            ual memory accesses requires recompilation of all existing
+reclamation mechanism to demote colder pages to the slow              applications as well as cumbersome manual assignments,
+tier; (b) decoupling the allocation and reclamation logic for         which can lead to erroneous QoS assignments. A combina-
+multi-NUMA systems to maintain a headroom of free pages               tion of aforementioned approaches may reduce developer’s
+on the fast tier; and (c) a reactive page promotion mecha-            overhead while providing sufficient flexibility to perform
+nism that efficiently identifies hot pages trapped in the slow        spatiotemporal memory QoS management.
+memory tier and promote them to the fast memory tier to
+                                                                      6.2   Management and Runtime
+improve performance. It also introduces support for page
+type-aware allocation across the memory tiers.                           Memory Address Space Management. From CXL 2.0
+                                                                      onward, devices can be hot-plugged to the CXL switches.
+6     CXL-Disaggregated Memory at Rack-Scale                          Device-attached memory is mapped to the system’s coherent
+      and Beyond: Open Challenges                                     address space and accessible to host using standard write-
+                                                                      back semantics. Memory located on a CXL device can either
+Although higher than intra-server CXL latency, rack-scale
+                                                                      be mapped as Host-managed Device Memory (HDM) or Pri-
+CXL systems with a CXL switch (CXL 2.0) will experience
+                                                                      vate Device Memory (PDM). To update the memory address
+much lower latency than RDMA-based memory disaggre-
+                                                                      space for connected devices to different host devices, a sys-
+gation. With a handful of hops in CXL 3.0 setups, latency
+                                                                      tem reset is needed; traffic towards the device needs to stop
+will eventually reach a couple microseconds similar to that
+                                                                      to alter device address mapping during this reset period.
+found in today’s RDMA-based disaggregated memory sys-
+                                                                      An alternate solution to avoid this system reset is to map
+tems. For next-generation memory disaggregation systems
+                                                                      the whole physical address space to each host when a CXL-
+that operate between these two extremes, i.e., rack-scale and
+                                                                      device is added to the system. The VMM or fabric manager
+a little beyond, many open challenges exist. We may even
+                                                                      in the CXL switch will be responsible to maintain isolation
+have to revisit some of our past design decisions (§2). Here
+                                                                      during address-space management. How to split the whole
+we present a non-exhaustive list of challenges informed by
+                                                                      address-space in to sizable memory blocks for the efficient
+our experience.
+                                                                      physical-to-virtual address translation of a large memory
+6.1    Abstractions                                                   network is an interesting challenge [26, 53].
+   Memory Access Granularity. CXL enables cache-line                     Unified Runtime for Compute Disaggregation. CXL
+granular memory access over the connected devices, whereas            Type-2 devices (accelerator with memory) maintains cache
+existing OS VMM modules are designed for page-granular                coherency with the CPU. CPU and Type-2 devices can inter-
+(usually, 4KB or higher) memory access. Throughout their              changeably use each other’s memory and both get benefited.
+lifetimes, applications often write a small part of each page;        For example, applications that run on CPUs can benefit as
+typically only 1-8 cache-lines out of 64 [14]. Page-granular          they can now access very high bandwidth GPU memory.
+access causes large dirty data amplification and bandwidth            Similarly, for GPU users, it is beneficial for capacity expan-
+overuse. In contrast, fine-grained memory access over a large         sion even though the memory bandwidth to and from CPU
+memory pool causes high meta-data management overhead.                memory will be lower. In such a setup, remote memory ab-
+Based on an application’s memory access patterns, remote              stractions should track the availability of compute cores and
+                                                                  6
+efficiently perform near-memory computation to improve                hardware space. We believe that disaggregated memory sys-
+the overall system throughput.                                        tems should cautiously approach memory sharing and avoid
+   Future datacenters will likely be equipped with numerous           it unless it is absolutely necessary for specific scenarios.
+domain-specific compute resources/accelerators. In such a
+                                                                      6.4   Rack-Level Objectives
+system, one can borrow the idle cores of one compute re-
+source and perform extra computation to increase the overall             Rack-Scale Memory Temperature. To obtain insights
+system throughput. A unified runtime to support malleable             into an application’s expected performance with multiple
+processes that can be immediately decomposed into smaller             temperature tiers, it is necessary to understand the heat
+pieces and offloaded to any available compute nodes can               map of memory usage for that application. Existing hot page
+improve both application and cluster throughput [41, 52].             identification mechanisms (including Chameleon) are limited
+                                                                      to a single host OS or user-space mechanism. They either use
+6.3   Allocation Policies                                             access bit-based mechanism [4, 6, 47], special CPU feature-
+   Memory Allocation in Heterogenous NUMA Clus-                       based (e.g., Intel PEBS) tools [39, 43, 50], or OS features [7, 33]
+ter. For better performance, hottest pages need to be on the          to determine the page temperature within a single server.
+fastest memory tier. However, due to memory capacity con-             So far, there is no distributed mechanism to determine the
+straints across different tiers, it may not always be possible        cluster-wide relative page temperature. Combining the data
+to utilize the fastest or performant memory tier. Determining         of all the OS or user-space tools and coordinating between
+what fraction of memory is needed at a particular memory              them to find rack-level hot pages is an important problem.
+tier to maintain the desired performance of an application at         CXL fabric manager is perhaps the place where one can
+different points of its life cycle is challenging. This is even       get a cluster-wide view of hardware counters for each CXL
+more difficult when multiple applications coexist. Efficient          device’s load, hit, and access-related information. One can
+promotion or demotion of pages of different temperatures              envision extending Chameleon for rack-scale environments
+across memory tiers at rack scale is necessary. One can con-          to provide observability into each application’s per-device
+sider augmenting TPP by incorporating a lightweight but               memory temperature.
+effective algorithm to select the migration target considering
+                                                                         Hardware-Software Co-Design for a Better Ecosys-
+node distances from the CPU, load on CPU-memory bus,
+                                                                      tem. Hardware features can further enhance performance
+current load on different memory tiers, network state, and
+                                                                      of disaggregation systems in rack-scale setups. A memory-
+the QoS requirements of the migration-candidate pages.
+                                                                      side cache and its associated prefetcher on the CXL ASIC
+   Allocation Policy for Memory Bandwidth Expan-                      or switch might help reduce the effective latency of CXL-
+sion. For memory bandwidth-bound applications, CPU-to-                Memory. Hardware support for data movement between
+DRAM bandwidth often becomes the bottleneck and in-                   memory tiers can help reduce page migration overheads in
+creases the average memory access latency. CXL’s additional           an aggressively provisioned system with very small amount
+memory bandwidth can help by spreading memory across                  of local memory and high amount of CXL-Memory. Addition-
+the top-tier and remote nodes. Instead of only placing cold           ally, the fabric manager of a CXL switch should implement
+pages into CXL-Memory, which has low bandwidth con-                   policies like fair queuing, congestion control, load balancing
+sumption, an ideal solution should place the right amount of          etc. for better network management. Incorporating Leap’s
+bandwidth-heavy, latency-insensitive pages to CXL-Memory.             prefetcher and Hydra’s erasure-coded resilience ideas into
+The methodology to identify the ideal fraction of such work-          CXL switch designs can enhance system-wide performance.
+ing sets may even require hardware support.
+                                                                         Energy- and Carbon-Aware Memory Disaggrega-
+   Memory Sharing and Consistency. CXL 3.0 allows                     tion. Datacenters represent a large and growing source of
+memory sharing across multiple devices. Through an en-                energy consumption and carbon emissions [13]. Some esti-
+hanced coherency semantics, multiple hosts can have a co-             mates place datacenters to be responsible for 1-2% of aggre-
+herent copy of a shared segment, with back invalidation               gate worldwide electricity consumption [23, 37]. To reduce
+for synchronization. Memory sharing improves application-             the TCO and carbon footprint, and enhance hardware life
+level performance by reducing unnecessary data movement               expectancy, datacenter rack maintain a physical energy bud-
+and improves memory utilization. Sharing a large memory               get or power cap. Rack-scale memory allocation, demotion,
+address space, however, results in significant overhead and           and promotion policies can be augmented by incorporating
+complexity in the system that plagued classic distributed             energy-awareness in their decision-making process. In gen-
+shared memory (DSM) proposals [36]. Furthermore, sharing              eral, we can introduce energy-awareness in the software
+memory across multiple devices increases the security threat          stack that manage compute, memory, and network resources
+in the presence of any malicious application run on the same          in a disaggregated cluster.
+                                                                  7
+7   Conclusion                                                                  [13] T. Anderson, A. Belay, M. Chowdhury, A. Cidon, and I. Zhang. Tree-
+                                                                                     house: A case for carbon-aware datacenter software. In HotCarbon,
+We started the Infiniswap project in 2016 with the conviction                        2022.
+that memory disaggregation is inevitable, armed only with a                     [14] I. Calciu, M. T. Imran, I. Puddu, S. Kashyap, H. A. Maruf, O. Mutlu, and
+few data points that hinted it might be within reach. As we                          A. Kolli. Rethinking software runtimes for disaggregated memory. In
+conclude this paper in 2023, we have successfully built a com-                       ASPLOS, 2021.
+                                                                                [15] H. Chen, Y. Luo, X. Wang, B. Zhang, Y. Sun, and Z. Wang. A transparent
+prehensive software-based disaggregated memory solution
+                                                                                     remote paging model for virtual machines. In International Workshop
+over ultra-fast RDMA networks that can provide a seamless                            on Virtualization Technology, 2008.
+experience for most memory-intensive applications. With                         [16] J. Dean and L. A. Barroso. The tail at scale. Communications of the
+diverse cache-coherent interconnects finally converging un-                          ACM, 56(2):74–80, 2013.
+der the CXL banner, the entire industry (and ourselves) are                     [17] A. Dragojević, D. Narayanan, O. Hodson, and M. Castro. FaRM: Fast
+                                                                                     remote memory. In NSDI, 2014.
+at the cusp of taking a leap toward next-generation software-
+                                                                                [18] S. Dwarkadas, N. Hardavellas, L. Kontothanassis, R. Nikhil, and R. Stets.
+hardware co-designed disaggregated systems. Join us. Mem-                            Cashmere-VLM: Remote memory paging for software distributed
+ory disaggregation is here to stay.                                                  shared memory. In IPPS/SPDP, 1999.
+                                                                                [19] M. J. Feeley, W. E. Morgan, E. Pighin, A. R. Karlin, H. M. Levy, and C. A.
+Acknowledgements                                                                     Thekkath. Implementing global memory management in a workstation
+                                                                                     cluster. In ACM SIGOPS Operating Systems Review, volume 29, pages
+Juncheng Gu, Youngmoon Lee, and Yiwen Zhang co-led dif-                              201–212. ACM, 1995.
+ferent aspects of the Infiniswap project alongside the authors.                 [20] E. W. Felten and J. Zahorjan. Issues in the implementation of a remote
+We thank Yiwen Zhang for his feedback on this paper. Spe-                            memory paging system. Technical Report 91-03-09, University of
+cial thanks to our many collaborators, contributors, users,                          Washington, Mar 1991.
+and cloud resource providers (namely, CloudLab, Chameleon                       [21] D. Gouk, S. Lee, M. Kwon, and M. Jung. Direct access, High-
+                                                                                     Performance memory disaggregation with DirectCXL. In USENIX
+Cloud, and UM ConFlux) for making Infiniswap successful.                             ATC, 2022.
+Our expeditions into next-generation memory disaggrega-                         [22] J. Gu, Y. Lee, Y. Zhang, M. Chowdhury, and K. G. Shin. Efficient
+tion solutions have greatly benefited from our collaborations                        memory disaggregation with Infiniswap. In NSDI, 2017.
+with Meta. Our research was supported in part by National                       [23] N. Jones. How to stop data centres from gobbling up the world’s
+Science Foundation grants (CCF-1629397, CNS-1845853, and                             electricity. Nature, 561:163–166, 2018.
+                                                                                [24] A. Kalia, M. Kaminsky, and D. G. Andersen. FaSST: Fast, scalable
+CNS-2104243) and generous gifts from VMware and Meta.                                and simple distributed transactions with two-sided (RDMA) datagram
+                                                                                     RPCs. In OSDI, 2016.
+References                                                                      [25] A. Lagar-Cavilla, J. Ahn, S. Souhlal, N. Agarwal, R. Burny, S. Butt,
+ [1] Alibaba Cluster Trace 2018. https://github.com/alibaba/clusterdata/             J. Chang, A. Chaugule, N. Deng, J. Shahid, G. Thelen, K. A. Yurt-
+     blob/master/cluster-trace-v2018/trace_2018.md.                                  sever, Y. Zhao, and P. Ranganathan. Software-defined far memory in
+ [2] CCIX. https://www.ccixconsortium.com/.                                          warehouse-scale computers. In ASPLOS, 2019.
+ [3] Compute Express Link (CXL). https://www.computeexpresslink.org/.           [26] S.-s. Lee, Y. Yu, Y. Tang, A. Khandelwal, L. Zhong, and A. Bhattachar-
+ [4] DAMON:         Data    Access     MONitoring     Framework       for            jee. MIND: In-network memory management for disaggregated data
+     Fun and Memory Management Optimizations.                      https:            centers. In SOSP, 2021.
+     //www.linuxplumbersconf .org/event/7/contributions/659/                    [27] Y. Lee, H. A. Maruf, M. Chowdhury, A. Cidon, and K. G. Shin. Hydra :
+     attachments/503/1195/damon_ksummit_2020.pdf.                                    Resilient and highly available remote memory. In FAST, 2022.
+ [5] Gen-Z. https://genzconsortium.org/.                                        [28] H. Li, D. S. Berger, S. Novakovic, L. Hsu, D. Ernst, P. Zardoshti, M. Shah,
+ [6] Idle page tracking-based working set estimation. https://lwn.net/               S. Rajadnya, S. Lee, I. Agarwal, M. D. Hill, M. Fontoura, and R. Bianchini.
+     Articles/460762/.                                                               Pond: CXL-based memory pooling systems for cloud platforms. In
+ [7] NUMA Balancing (AutoNUMA). https://mirrors.edge.kernel.org/                     ASPLOS, 2023.
+     pub/linux/kernel/people/andrea/autonuma/autonuma_bench-                    [29] S. Liang, R. Noronha, and D. K. Panda. Swapping to remote memory
+     20120530.pdf.                                                                   over InfiniBand: An approach using a high performance network block
+ [8] OpenCAPI. https://opencapi.org/.                                                device. In IEEE International Conference on Cluster Computing, 2005.
+ [9] Rack-scale computing at Yahoo! http://www.intel.com/content/dam/           [30] K. Lim, J. Chang, T. Mudge, P. Ranganathan, S. K. Reinhardt, and T. F.
+     www/public/us/en/documents/presentation/idf15-yahoo-rack-scale-                 Wenisch. Disaggregated memory for expansion and sharing in blade
+     computing-presentation.pdf.                                                     servers. SIGARCH, 2009.
+[10] Tencent explores datacenter resource-pooling using Intel rack scale        [31] E. P. Markatos and G. Dramitinos. Implementation of a reliable remote
+     architecture (Intel RSA). http://www.intel.com/content/dam/www/                 memory pager. In USENIX ATC, 1996.
+     public/us/en/documents/white-papers/rsa-tencent-paper.pdf.                 [32] H. A. Maruf and M. Chowdhury. Effectively prefetching remote mem-
+[11] M. K. Aguilera, N. Amit, I. Calciu, X. Deguillard, J. Gandhi, S. No-            ory with Leap. In USENIX ATC, 2020.
+     vaković, A. Ramanathan, P. Subrahmanyam, L. Suresh, K. Tati,               [33] H. A. Maruf, H. Wang, A. Dhanotia, J. Weiner, N. Agarwal, P. Bhat-
+     R. Venkatasubramanian, and M. Wei. Remote regions: a simple ab-                 tacharya, C. Petersen, M. Chowdhury, S. Kanaujia, and P. Chauhan.
+     straction for remote memory. In USENIX ATC, 2018.                               TPP: Transparent page placement for CXL-enabled tiered-memory. In
+[12] E. Amaro, C. Branner-Augmon, Z. Luo, A. Ousterhout, M. K. Aguilera,             ASPLOS, 2023.
+     A. Panda, S. Ratnasamy, and S. Shenker. Can far memory improve job         [34] H. A. Maruf, Y. Zhong, H. Wong, M. Chowdhury, A. Cidon, and C. Wald-
+     throughput? In EuroSys, 2020.                                                   spurger. Memtrade: A disaggregated-memory marketplace for public
+                                                                            8
+     clouds. In SIGMETRICS, 2023.                                                     [47] Vladimir Davydov. Idle Memory Tracking. https://lwn.net/Articles/
+[35] T. Newhall, S. Finney, K. Ganchev, and M. Spiegel. Nswap: A network                   639341/.
+     swapping module for Linux clusters. In Euro-Par, 2003.                           [48] M. Vuppalapati, J. Miron, R. Agarwal, D. Truong, A. Motivala, and
+[36] B. Nitzberg and V. Lo. Distributed shared memory: A survey of issues                  T. Cruanes. Building an elastic query engine on disaggregated storage.
+     and algorithms. Computer, 24(8):52–60, 1991.                                          In NSDI, 2020.
+[37] F. Pearce. Energy hogs: Can world’s huge data centers be made more               [49] C. Wang, H. Ma, S. Liu, Y. Li, Z. Ruan, K. Nguyen, M. D. Bond, R. Ne-
+     efficient? Yale Environment, 2018.                                                    travali, M. Kim, and G. H. Xu. Semeru: A Memory-Disaggregated
+[38] K. Rashmi, M. Chowdhury, J. Kosaian, I. Stoica, and K. Ramchandran.                   managed runtime. In OSDI, 2020.
+     EC-Cache: Load-balanced, low-latency cluster caching with online                 [50] K. Wu, Y. Huang, and D. Li. Unimem: Runtime data managementon
+     erasure coding. In OSDI, 2016.                                                        non-volatile memory-based heterogeneous main memory. In SC, 2017.
+[39] A. Raybuck, T. Stamler, W. Zhang, M. Erez, and S. Peter. HeMem:                  [51] D. Y. Yoon, M. Chowdhury, and B. Mozafari. Distributed lock manage-
+     Scalable tiered memory management for big data applications and real                  ment with RDMA: Decentralization without starvation. In SIGMOD,
+     NVM. In SOSP, 2021.                                                                   2018.
+[40] C. Reiss, A. Tumanov, G. R. Ganger, R. H. Katz, and M. A. Kozuch.                [52] J. You, J. Wu, X. Jin, and M. Chowdhury. Ship compute or ship data?
+     Heterogeneity and dynamicity of clouds at scale: Google trace analysis.               why not both? In NSDI, 2021.
+     In SoCC, 2012.                                                                   [53] Z. Yu, Y. Zhang, V. Braverman, M. Chowdhury, and X. Jin. NetLock:
+[41] Z. Ruan, S. J. Park, M. K. Aguilera, A. Belay, and M. Schwarzkopf.                    Fast, centralized lock management using programmable switches. In
+     Nu: Achieving microsecond-scale resource fungibility with logical                     SIGCOMM, 2020.
+     processes. In NSDI, 2023.                                                        [54] Y. Zhang, J. Gu, Y. Lee, M. Chowdhury, and K. G. Shin. Performance
+[42] Z. Ruan, M. Schwarzkopf, M. K. Aguilera, and A. Belay. AIFM: High-                    isolation anomalies in RDMA. In ACM SIGCOMM KBNets, 2017.
+     performance, application-integrated far memory. In OSDI, 2020.                   [55] Y. Zhang, G. Kumar, N. Dukkipati, X. Wu, P. Jha, M. Chowdhury, and
+[43] H. Servat, A. J. Peña, G. Llort, E. Mercadal, H.-C. Hoppe, and J. Labarta.            A. Vahdat. Aequitas: Admission control for performance-critical RPCs
+     Automating the application data placement in hybrid memory systems.                   in datacenters. In ACM SIGCOMM, 2022.
+     In IEEE International Conference on Cluster Computing, 2017.                     [56] Y. Zhang, Y. Tan, B. Stephens, and M. Chowdhury. Justitia: Software
+[44] Y. Shan, Y. Huang, Y. Chen, and Y. Zhang. LegoOS: A disseminated,                     Multi-Tenancy in hardware Kernel-Bypass networks. In NSDI, 2022.
+     distributed OS for hardware resource disaggregation. In OSDI, 2018.              [57] W. Zhao and J. Ning. Project Tioga Pass Rev 0.30 : Facebook Server Intel
+[45] A. Tatar, R. K. Konoth, E. Athanasopoulos, C. Giuffrida, H. Bos, and                  Motherboard V4.0 Spec. https://www.opencompute.org/documents/
+     K. Razavi. Throwhammer: Rowhammer attacks over the network and                        facebook-server-intel-motherboard-v40-spec.
+     defenses. In ATC, 2018.
+[46] S.-Y. Tsai, M. Payer, and Y. Zhang. Pythia: Remote oracles for the
+     masses. In USENIX Security, 2019.
+
+
+
+
+                                                                                  9
+

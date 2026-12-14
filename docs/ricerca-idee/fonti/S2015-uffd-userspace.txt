@@ -1,0 +1,956 @@
+URL: https://arxiv.org/pdf/2107.13848
+Scaricata: 2026-12-14 01:16 UTC
+HTTP: 200 application/pdf 
+---
+                                             Revisiting Swapping in User-space with Lightweight
+                                                                 Threading
+                                                                    Kan Zhong† , Wenlin Cui† , Youyou Lu§ , Quanzhang Liu† ,
+                                                                   Xiaodan Yan† , Qizhao Yuan† , Siwei Luo† , and Keji Huang†
+                                                                                       † Huawei Technologies Co., Ltd
+
+                                                                                              Chengdu, China
+                                                                  § Department of Computer Science and Technology, Tsinghua University
+
+                                                                                               Beijing, China
+
+                                         Abstract                                                          Based on the virtual memory system, existing OS pro-
+arXiv:2107.13848v1 [cs.OS] 29 Jul 2021
+
+
+
+
+                                         Memory-intensive applications, such as in-memory databases,    vides swapping to enlarge the main memory by writing
+                                         caching systems and key-value stores, are increasingly de-     inactive pages to a backend store, which today is usually
+                                         manding larger main memory to fit their working sets. Con-     backed by SSDs. Compared to SSDs, DRAM still has orders
+                                         ventional swapping can enlarge the memory capacity by          of magnitude performance advantage, providing memory-
+                                         paging out inactive pages to disks. However, the heavy I/O     like performance by paging with SSDs has been explored
+                                         stack makes the traditional kernel-based swapping suffers      for decades [3–13] and still remains great challenges. Espe-
+                                         from several critical performance issues.                      cially, we find that the heavy kernel I/O stack introduces
+                                            In this paper, We redesign the swapping system and pro-     large performance penalty, more than 40% of the time is cost
+                                         pose LightSwap, an high-performance user-space swapping        by the I/O stack when swapping in/out a signal page, and
+                                         scheme that supports paging with both local SSDs and re-       this number will keep increasing if ultra-low latency storage
+                                         mote memories. First, to avoids kernel-involving, a novel      media, such as Intel Optane [14] and KIOXIA XL-FLash [15]
+                                         page fault handling mechanism is proposed to handle page       are adopted as the backend stores.
+                                         faults in user-space and further eliminates the heavy I/O         To avoid the high-latency of paging with SSDs, memory
+                                         stack with the help of user-space I/O drivers. Second, we      disaggregation architecture [16–20] proposes to expose a
+                                         co-design Lightswap with light weight thread (LWT) to im-      global memory address space to all machines to improve
+                                         prove system throughput and make it be transparent to user     memory utilization and avoid memory over-provisioning.
+                                         applications. Finally, we propose a try-catch framework in     However, existing memory disaggregation proposals require
+                                         Lightswap to deal with paging errors which are exacerbated     new hardware supports [17, 18, 21–23], making these solu-
+                                         by the scaling in process technology.                          tions infeasible and expensive in real production environ-
+                                            We implement Lightswap in our production-level system       ments. Fortunately, recent researches, such as Infiniswap [24],
+                                         and evaluate it with YCSB workloads running on memcached.      Fluidmem [25], and AIFM [26] have shown that paging or
+                                         Results show that Ligthswap reduces the page faults han-       swapping with remote memory is a promising solution to en-
+                                         dling latency by 3–5 times, and improves the throughput of     able memory disaggregation. However, we still find several
+                                         memcached by more than 40% compared with the stat-of-art       critical issues of these existing approaches.
+                                         swapping systems.                                                 First, kernel-based swapping, which relies on the heavy
+                                                                                                        kernel I/O stack exhibits large software stack overheads,
+                                         CCS Concepts: • Software and its engineering → Oper-           making it cannot fully exploit the high-performance and low-
+                                         ating systems.                                                 latency characteristics of emerging storage media (e.g., Intel
+                                                                                                        Optane) or networks (e.g., RDMA). We measured the remote
+                                         Keywords: user-space swapping, memory disaggregation,
+                                                                                                        memory access latency of Infiniswap, which is based the
+                                         light weight thread
+                                                                                                        kernel swapping, can be as high as 40𝜇s even using one-side
+                                                                                                        RDMA. Further, modern applications exhibit diverse mem-
+                                         1    Introduction                                              ory access patterns, kernel-based swapping fails to provide
+                                         Memory-intensive applications[1, 2], such as in-memory         enough flexibility to customize the eviction and prefetch-
+                                         databases, caching systems, in-memory key-value stores are     ing policy. Second, recent research [25] has also explored
+                                         increasingly demanding more and more memory to meet            the user-space swapping with userfaultfd, which however
+                                         their low-latency and high-throughput requirements as these    needs extra memory copy operations and exhibits ultra-high
+                                         applications often experience significant performance loss     page fault latency under high-concurrency (i.e., 107𝜇s un-
+                                         once their working set cannot fit in memory. Therefore, ex-    der 64 threads), leading to systems that based on userfaultfd
+                                         tending the memory capacity becomes a mission-critical task    cannot tolerate frequent page faults. Finally, new proposals
+                                         for both researchers and system administrators.                like AIFM [26] and Semeru [27], that do not rely on virtual
+memory abstraction, provide a runtime-managed swapping                                  40
+                                                                                                         Disk   Kernel stack       User stack
+to applications and can largely reduce the I/O amplification.                           30
+
+
+
+
+                                                                         Latency (us)
+                                                                                                                           60.2%            56.6%
+                                                                                                            62.9%
+However, these schemes break the compatibility and require                                   66.5%
+                                                                                        20
+large efforts to rewrite existing applications.                                                                     5.3%           5.2%         4.1%
+                                                                                                 6.3%
+   Therefore, we argue that swapping need to be redesigned                              10
+to become high-performance and remains transparent to                                   0
+applications. In this paper, we propose Lightswap, an user-                                  4K-Rnd-Rd     4K-Rnd-Wr       8K-Rnd-Rd        8K-Rnd-Wr
+space swapping that supports paging with both SSDs and
+remote memories. First, Lightswap handles page faults in             Figure 1. Random read and write latency breakdown. The
+user-space and utilizes the high-performance user I/O stack          numbers on top of each bar denote the relative fraction of I/O
+to eliminate the software stack overheads. To this end, we           stack time in the total latency.
+propose an ultra-low latency page fault handling mechanism
+                                                                     2                  Background and Motivation
+to handle page faults in user-space (§4.2). Second, when page
+faults happen, existing swapping schemes will block the              2.1                Swapping
+faulting thread to wait for data fetch, which lowers the sys-        Existing swapping approaches [3–10] depend on the existing
+tem throughput. In Lightswap, we co-design swapping with             kernel data path that is optimized for slow block devices,
+light weight thread (LWT) to achieve both high-performance           both reading and writing pages from/to the backend store
+and application-transparent (§4.3). When page fault happens,         would introduce high software stack overheads. Figure 1
+leveraging the low context switch cost of LWT, we use a ded-         compares the I/O latency breakdown for random read and
+icated swap-in LWT to handle page fault and allow other              write of XL-Flash [15] while using the kernel data path and
+LWTs to occupy the CPU while waiting for data fetch. Finally,        user-space SPDK [28] driver. The figure shows that over half
+due to the scaling in process technology and the ever increas-       (56.6% – 66.5%) of the time is spent on the kernel I/O stack
+ing capacity, we find that both DRAM and SSD become more             for both read and write while using the kernel data path.
+prone to errors. Therefore, we propose a try-catch exception         This overhead mostly comes from the generic block layer
+framework in Lightswap to deal with paging errors (§4.4).            and device driver. Comparably, the I/O stack overhead is
+   We evaluate Lightswap with memcached workloads. Eval-             negligible while using the user-space SPDK driver.
+uation results show that Lightswap can reduce the page fault            Besides using local SSDs as the backend store, the high
+handling latency by 3–5 times and improve the throughput             bandwidth and low latency RDMA network offers the oppor-
+by more than 40% when compared to Infiniswap. In summary,            tunity for swapping pages to remote memories. The newly
+we make the following contributions:                                 proposed memory disaggregation architecture [16–20] takes
+                                                                     a first look on remote memory paging. In disaggregation
+                                                                     model, computing nodes can be composed of large amount of
+                                                                     memory borrowing space from remote memory servers. Ex-
+    • We propose an user-space page fault handling mecha-
+                                                                     isting works, such as Infiniswap [24] and FluidMem [25] have
+      nism that can achieve ultra-low page fault notification
+                                                                     showed that swapping to remote memories is a promising so-
+      latency (i.e., 2.4𝜇s under 64 threads).
+                                                                     lution for memory disaggregation. Nevertheless, Infniswap
+    • We demonstrate that with the help of LWT, user-space
+                                                                     exposes remote memory as a local block device, paging in/out
+      swapping system can achieve both high-performance
+                                                                     still needs to go through the whole kernel I/O stack. Our
+      and application-transparent.
+                                                                     evaluation shows that the remote memory access in Infin-
+    • We propose a try-catch based exception framework to
+                                                                     iswap can as high as 40𝜇s, which is about 10x higher than
+      handle paging errors. To best of our knowledge, we
+                                                                     the latency of a 4KB page RDMA read. The difference is all
+      are the first work to explore handling both memory
+                                                                     caused by the slow kernel data path.
+      errors and storage device errors in a swapping system.
+    • We show the performance benefits of Lightswap with             2.2                Linux eBPF
+      YSCB workloads on memcached, and compare it to
+      other swapping schemes.                                        eBPF (for extended Berkeley Packet Filter) is a general virtual
+                                                                     machine that running inside the Linux kernel. It provides an
+                                                                     instruction set and an execution environment to run eBPF
+                                                                     programs in kernel. Thus, user-space applications can instru-
+   The rest of the paper is organized as follows. Section 2          ment the kernel by eBPF programs without changing kernel
+presents the background and motivation. Section 3 and 4              source code or loading kernel modules. eBFP programs are
+discuss our design considerations and the design details of          written in a special assembly language. Figure 2 shows how
+Lightswap, respectively. Section 5 presents the implementa-          eBPF works. As shown, eBPF bytecode can be loaded into
+tion and evaluation of Lightswap. We cover the related work          the kernel using bpf() system call. Then a number of checks
+in Section 6 and conclude the paper in Section 7.                    are performed on the eBPF bytecode by a verifier to ensure
+                                                                 2
+               eBPF program                   User App                 woke up by the OS once the requested page is fetched back
+                      LLVM/Clang                                       to local DRAM. During this process, the swap-in request
+                                              Read map
+          eBPF Prog (bytecode)                                         needs to go through the whole IO stack to read the page, and
+      Userspace       bpf()                        bpf()               a context switch is performed to put the blocked thread into
+                                                                       running state, which both bring significant latency penalty.
+      Kernel
+                                                                          Therefore, we adopt LWT as our application execution
+               eBPF bytecode                  eBPF Maps                model for high-throughput in-memory systems, and co-design
+                                     update                            Lightswap with LWT to provide an high-performance and
+          Verifier & JIT compiler
+                                                                       transparent user-space swapping to applications.
+                Native code                     Kernel
+                                    kprobe     function
+                  eBPF
+                                                                       3 LightSwap Design Considerations
+               Figure 2. Linux eBPF framework.                         This section discusses the design considerations of Lightswap.
+                                                                       To make Lightswap fast and flexible, we move page swap-
+that it cannot threaten the stability and security of the ker-         ping from kernel to user-space, and co-design swapping
+nel. Finally, the eBPF bytecode can either be executed in the          with LWT to hide the context switching cost and improve
+kernel by an interpreter or translated to native machine code          the CPU utilization. Then, we discuss the need of paging
+using a Just-in-Time (JIT) compiler.                                   error handling due to the scaling in process technology.
+   eBPF programs can be attached to predetermined hooks in
+the kernel, such as the traffic classifier (tc) [29] and eXpress
+Data Path (XDP) [30] in the network stack. One can also                3.1   Why User space?
+attach eBPF programs to kprobe tracepoint hooks, which                 We design an user space swapping framework based on the
+makes eBPF programs can be attached to any kernel function.            following reasons:
+One of most important property of eBPF is that it provides                 1) User space I/O drivers show high potential in per-
+eBPF maps for sharing data with user-space application. eBPF           formance improvements. The performance of storage de-
+maps are data structures implemented in the kernel as key-             vices has been improved significantly due to the emerging
+value stores. Keys and values are treated as binary blobs,             technologies in both storage media and interface, such the
+allowing to store user-defined data structures and types. To           Intel Optane memory [14], new NVMe (Non-Volatile Mem-
+enable handling page fault in user-space, we utilize eBPF              ory Express) [35] interface and PCI Express (PCIe) 4.0 inter-
+program to store thread context and page fault information             connect. Therefore, the overhead of legacy kernel I/O stack
+into maps when page fault happens. Then our user-space                 becomes more and more noticeable since it was originally
+page fault handler can retrieve the needed information from            optimized for slow HDDs.
+the maps to handle the page fault (§4.2).                                 To reduce the I/O stack overhead, user space I/O stacks
+                                                                       without any kernel intervention are desired to support high-
+2.3   Target Application and Execution Mode                            performance storage device. To this end, Intel released stor-
+In high-concurrency and low-latency memory-intensive ap-               age performance development kit (SPDK) [28], which moves
+plications, such as web service, in-memory cache and data-             all the necessary drivers into user-space, thus avoids syscalls
+base, each server may handle thousands of requests. The                and enables zero-copy. Other optimizations, such as polling
+traditional thread-based execution model (i.e., launching              and lock-free are also used in SPDK to enhance the I/O per-
+one thread per request) would lead to significant scheduling           formance. To accelerate network I/Os, DPDK [36], a packet
+overhead, making most of the CPU time wasted on thread                 process acceleration framework, maps Ethernet NIC into
+scheduling and context switching. To address this issue, light         user-space and control it in user-space program. DPDK also
+weight thread (LWT), as known as coroutine [31, 32] is                 provides an user-space polling mode driver (PMD), which
+proposed and widely adopted in memory-intensive applica-               uses polling to check for received data packets instead of us-
+tions to improve the throughput and reduce the response                ing interrupts as the kernel network stack would. Therefore,
+latency [33, 34]. Different from thread, such pthread in Linux,        to be beneficial from these high-performance user-space I/O
+LWT is fully controlled and scheduled by user program, in-             drivers, we build Lightswap in user-space.
+stead of the operating system. Each thread can be comprised                2) User space swapping can easily support memory
+of lots of LWTs, and each LWT has an entry function that               disaggregation. Thanks to the fast and low-latency RDMA
+can suspend its execution and resume at a later point. There-          network, the effective memory capacity can also be extended
+fore, compared to OS managed thread, LWT has much lower                through remote memory paging. To achieve this, memory
+scheduling overhead and more flexible scheduling policy.               disaggregation architecture [16–20] has been proposed to
+   Moreover, in conventional swapping, when accessing a                expose the memories in dedicated servers to computational
+non-present page, the current thread will be blocked and               severs to enlarge their memory space. Previous works [24,
+                                                                   3
+25, 37, 38] have shown that swapping is a promising solution             pages cannot be brought back due to device or network fail-
+to enable efficient memory disaggregation.                               ure, and 2) uncorrectable memory error (UCE), memory error
+   Lightswap uses an user-space key-value abstraction for                that has exceeded the correction capability of DRAM hard-
+paging in/out. Pages are read/write from/to backend stores               ware. Existing data protection methods, such as replication
+through an unified KV interface. Thus, memory disaggrega-                and erasure code, only work well for slow disk. To reduce
+tion can be enabled by writing pages to a remote KV store                the possibility of encounter memory errors in memory ac-
+in Lightswap.                                                            cess, a daemon named memory scrubber will periodically
+    3) User-space is more resilient to errors. Due to the                scan DRAM and correct any potential errors. However, the
+continuous scale in storage density and process technology,              most advanced DRAM ECC scheme (i.e., chipkill) also fails to
+both storage devices and memories becomes more prone to                  correct errors from multiple devices in a DIMM module [42].
+errors [39]. When these errors are triggered in kernel space,            When an UCE is found by memory scrubber or triggered
+Linux and UNIX-like OSes have to call a panic function,                  during memory access (i.e., load/store), the BIOS will gen-
+which cause system crash and even service termination.                   erate a hardware interrupt to notify the OS that a memory
+   To deal with the above errors in user-space, one can iso-             UCE has happened. To deal with these paging errors, in-
+late the faulted storage device or memory address and then               cluding swap-in errors and UCEs, the common wisdom is
+simply kill the corresponding applications. However, this                to terminate the related process or even restart the whole
+approach still causes application termination and thus lower             system. Undoubtedly, this “brute force” method is simple
+the system’s availability. Moreover, it is difficult to handle the       and effective, but also lower the system’s availability.
+error properly without application semantics. Therefore, we                 Fortunately, some applications, such as in-memory caching
+propose to handle memory and device errors in user-space                 system, can tolerate such memory data corruption/loss as
+with application-specific knowledges.                                    they can recovery data from disk or replicas. Therefore, in
+                                                                         Lightswap, we propose an error handling framework, which
+3.2   Swapping with LWT                                                  provides an opportunity for applications to tolerate and cor-
+Existing OS usually pays a high cost on thread context-                  rect these errors in the application context. When a paging
+switching, which can take 5–10 microseconds on x86 plat-                 error happens, the corresponding application is notified and
+forms [40]. To hide the thread context-switching latency,                then the application will try handling this error using its
+Fastswap [41] poll waits the requested page when page fault              specific error handling routine.
+happens by leveraging the low latency of RDMA network.
+However, with SSD-based swapping or larger page size, read-              4 Lightswap Design
+ing the requested page into local memory needs comparably
+                                                                         In this section, we first introduce the overview of Lightswap
+longer durations. Even paging with remote memory with
+RDMA, we still argue that polling wait is not the optimal                framework and its building blocks. Then we discuss how to
+way as the context-switching of LWT is in nanoseconds.                   effectively handle page fault in user-space and the co-design
+Thus, polling wait would cause a large waste on CPU cycles.              of swapping and LWT. Finally, we show how paging errors
+To tackle this issue, Lightswap uses asynchronous I/O: it                are handled in Lightswap.
+switches to other LWTs while waiting for data fetch.
+   To effectively swap-in pages in user-space, we co-design              4.1   Lightswap Overview
+Lightswap with LWT (§4.3). First, to make Lightswap be                   Figure 3 illustrates the overall architecture of Lightswap.
+transparent to applications, Lightswap uses a dedicated LWT,             As shown, Lightswap handles page faults in user-space and
+referred as swap-in LWT, to fetch pages from a backend store             uses a generic key-value store for swapping in/out. For the
+to local memory. When a page fault is triggered by normal                key-value store, keys are the process virtual addresses, while
+application LWT, referred as faulting LWT, it will be blocked            values are pages. Using key-value interface for swapping
+and the swap-in LWT is launched to fetch the requested                   makes pages can be swapped to arbitrary storage devices.
+pages. Second, the swap-in LWT will also be blocked and                  With one-side RDMA semantics, memory disaggregation can
+yields CPU for other worker LWTs when waiting for data                   also be enabled by swapping pages to remote memory pools.
+fetch. Finally, to reduce the overall page fault latency, we             The components of Lightswap are introduced as below.
+adjust our LWT scheduler to prioritize swap-in LWTs, thus                LWT library. An application can create multiple standard
+the requested pages can be fetched as soon as possible.                  pthreads, which usually are bounded to given CPU cores.
+                                                                         The number of pthreads is limited by the number of avail-
+3.3   Handling Paging Errors                                             able CPU cores to minimize scheduling overhead. Inside each
+Due to storage device and memory errors, pages in SSD-                   pthread, LWTs are created to process user or client requests.
+based backend store, remote memory, and local memory have                LWT library is provided to user application for creating and
+more possibility to be corrupted. Therefore, paging mainly               managing LWTs. In the LWT library, a scheduler is designed
+encounter two kinds of errors: 1) swap-in error, swapped out             for scheduling LWTs based on the priority. Different from
+                                                                     4
+                                  pthread                                                     Application                                     Backend store
+                  LWTs                schedule                                   LWT library
+                                                    Running LWT
+      Userspace
+
+                                                                   Scheduler       PF-entry       Sig handler                                      Index
+
+
+
+
+                                                                                                                        Key value interface
+                    memigd                  Swap policy                       Swap subsystem                     put/
+                                                                                                                 get                               SSDs
+                                            User strategy           Page prefetcher       Swap-out routine
+                   Cold page
+                    scanner              Default strategy          Page fault handler         Swap cache
+                                                                                                                                                  Remote
+                                                 allocate/free       page_map/page_unmap             bpf
+                                                                                                                                                  Memory
+                         access_bit
+                                              Memory management                          eBPF maps
+      Kernel
+
+
+
+
+                  memig kernel           OS UCE handler
+                                                                  eBPF prog         Default Ctx     Page fault
+                    module            OS page fault handler                            map           Ctx map                                           RNIC
+
+
+Figure 3. Lightswap architecture. Lightswap handles page faults in user-space and swap in/out pages uses a key-value
+interface.
+
+thread scheduling and context-switching, which requires ker-                   as victim pages for swapping out. In Lightswap, to reduce the
+nel involvement, the scheduling of LWTs is fully controlled                    scanning cost and make mission-critical applications fully
+by LWT library in user-space without any kernel efforts.                       reside in memory, only applications that marked as swap-
+Therefore, the scheduling overhead of LWT is minimized.                        pable will be scanned for paging out. Moreover, to reduce the
+In our measurement, LWT switching latency is usually less                      I/O operations, we also only write dirty victim pages back
+than 1 microsecond, which is orders of magnitude faster than                   to backend store, clean victim pages are discarded directly
+thread switching (several microsecond).                                        as they already existed in the backend store.
+   To handle page faults triggered by LWTs, each pthread has                      Besides cold page identification, memigd can also be em-
+a page fault entry point (PF-entry), which is the entry point                  ployed to control the physical memory usage of each process,
+of user-space page fault handler. When a page fault happens,                   enabling memory quota for user applications. Once the sys-
+this entry point will be reached and then the user-space page                  tem’s memory is under pressure or applications’ memory
+fault handler will be involved after reading the page fault                    usage exceeds the quota, memigd will starts scan cold pages
+information from eBPF maps (§4.2).                                             and notify the uswplib (see below) for swapping out.
+   The signal handler (Sig handler) is used to receive pag-                    User-space swap library (lswaplib). uswplib is the core
+ing error signals. For memory UCEs, the BIOS will notify                       component of Lightswap. It is a library that enables user-
+the OS to handle the error, and the OS UCE handler will first                  space swapping for applications. uswplib is comprised of
+tries to isolate the faulted memory address and then issues a                  two parts: swap policy and swap subsystem. The swap policy
+signal to the user application, more specifically, to the Sig                  decides which pages to be swap out based on both user spe-
+handler. For swap-in errors, signals will be generated and                     cific strategy and default strategy. Besides, swap policy can
+sent by the swap-in LWTs. In the signal handler, application-                  also be used to guide the page pre-fetching when page fault
+specific paging error handling routine will be executed to                     happens. More specifically, applications can pass application-
+try to resolve the error (§4.4).                                               specific strategy to swap policy by calling:
+Memory migration daemon (memigd). memigd is a user-                             void swap_advise(void* addr, size_t len, bool out).
+space process that responsible for scanning cold pages of                      If parameter out is true, this function provides swap out
+given applications. The results will be used as the input of                   suggestions. Pages in (addr, len) of that application will be
+default strategy in swap policy to guide the page reclaiming.                  preferred for swapping out. In our current implementation,
+To identify cold pages accurately, memigd utilizes a kernel                    if application memory quota is configured, pages belong to
+module, namely memig to periodically test and clear the ac-                    (addr, len) will be swapped out once the application’s memory
+cess bit of page table entries. The access bit of a page table                 quota is full, otherwise, the swap policy will evenly select
+entry is set to ‘1’ by hardware once the page is touched.                      victim pages (including cold pages recognized by memigd and
+Therefore, in memigd, pages whose access bits are survived                     pages suggested using swap_advice()) across applications
+during two consecutive scans are considered as hot pages,                      for swapping out.
+otherwise, they will be regarded as cold pages. When the                          If parameter out is false, this function provides prefetch
+system’s available memory below a pre-defined threshold,                       hints. Since we do not know when these pages will be used,
+memigd will start to scan cold pages of user applications that                 to reduce the memory footprints, we neither bring in pages
+labeled as swappable, then these cold pages will be selected
+                                                                         5
+                          800
+   Average latency (us)
+                                                                             607 657                                    Thread
+                                        userfaultfd    signal
+                          600
+                                                                                                       LWT
+                                                                                                        LWT                       ❺
+                                                                                                         LWT           PF-entry         PF handler
+                          400
+
+                          200                                                                 Userspace        ❷ Page fault
+                                                                       107
+                                6   1.7                   16 31   39
+                                               10 18                                          Kernel
+                            0
+                                                                                                   do_page_fault()                ❶ Save thread default
+                                    1           16       32        64         128
+                                                                                                                                  context at PF-entry
+                                                 Number of threads                                          Hook
+
+Figure 4. Average page fault events notification latency un-                                           eBPF prog                        ctx1 ctx2   ... ctxn
+der different number of threads.                                                                   ❸ Save page fault              Page fault context map
+                                                                                                       context
+in (addr, len) immediately nor bring these pages in a con-
+sequent page fault handling process. Instead, we bring in                                          ❹ Restore default
+                                                                                                       context                          ctx1 ctx2   ... ctxn
+pages belong to (addr, len) only when an address in this range
+                                                                                                                                      Default context map
+causes a page fault. In the corresponding page fault handling
+routine, we prefetch these pages from the backend store.
+   The swap subsystem do the actual paging in and out. A                                         Figure 5. eBPF-based page fault handling scheme.
+dedicated swap-out thread is launched to receive victim
+pages from swap policy and write them to backend store.
+When swapping pages out, pages will be first removed from                                  entry of the default context map stores the default context
+application’s page table use page_unmap() system call and                                  that is saved at page fault entry point (i.e., PF-entry). Each
+then added to the swap cache. Pages in swap cache are asyn-                                entry of the page fault context map stores the LWT context
+chronously writeback to the backend store, thus decoupling                                 where page fault is triggered. When page fault happens, eBPF
+page write from the critical path of swapping out routine. A                               prog is responsible for 1) saving the context of faulting LWT
+dedicate thread periodically flushes the swap cache to the                                 into the page fault context map and 2) modify the current
+backend store when its size has reached a pre-configured                                   context with the previously saved default context.
+threshold batch size. uswplib defines an user-space page
+fault handler, which will be called to swap in the requested                               4.2    Handling Page Fault in User-space
+page when page fault happens. The page fault handler will                                  Page faults are handled in user-space in Lightswap. The
+first search the swap cache for the desired page. If the page is                           key challenge here is how to notify user-space application
+found in the swap cache, we remove it from the swap cache                                  when page fault happens effectively. To achieve this, Linux
+and add it to the application’s page table at the faulted ad-                              provides userfaultfd [43] to notify and allow user-space appli-
+dress. Otherwise, page will be read from the bankend store.                                cations handle page faults of pre-registered virtual address
+In the page fault handler, we also decouple the prefetching                                regions. Besides, one can also use Linux signal to notify
+from the critical path of swapping in routine. After bringing                              user-space applications that page faults happened, which
+the desired page into memory, the page fault handler ap-                                   is similar to the memory UCE notification (§4.4). However,
+pends a prefetch request into a prefetch queue. If the faulted                             both userfaultfd and signal suffer from several performance
+address associated with an application-specific prefetch hint,                             issues as discussed below.
+the prefetch request will read pages in (addr, len) specified                                 Userfaultfd requires a fault-handling thread that pulls page
+by swap_advice(). Otherwise, a simple read-ahead policy                                    fault events through reading the userfaultfd file descriptor,
+will be used and the prefetch request tries to read the sur-                               and provides UFFD_COPY and UFFD_ZERO ioctl operations to
+rounding eight pages at the faulted address. To improve the                                resolve the page faults. When a page fault happens, The OS
+concurrency and of page prefetching, a group of I/O LWTs,                                  page fault handler puts the faulting thread into sleep and
+referred as prefetchers will constantly pull requests from the                             allocates physical page for the faulted address, then an event
+prefetch queue and bring pages into memory. Note that in                                   is generated and sent to the fault-handling thread. The fault-
+our current implementation, we do not have any special or                                  handling thread reads events from userfaultfd file descriptor
+carefully designed prefetch algorithm as this work does not                                and resolves the page fault with UFFD_COPY or UFFD_ZERO
+aim at prefetching, but these algorithm can be easily added                                ioctl operations. In userfaultfd, all the page faults are han-
+to Lightswap.                                                                              dled by the fault-handling thread, which will easily become
+eBPF prog. The eBPF prog is eBPF bytecode that injected                                    the bottleneck when multiple threads trigger page faults al-
+into the kernel using bpf() system call. It is the key compo-                              most simultaneously. Moreover, one cannot directly bring
+nent of handling page fault in user-space (§4.2). eBPF prog                                the request page from backend store to the faulted address.
+maintains two context maps: default context map and page                                   To resolve a page fault, one must first read the request page
+fault context map. Both maps contains multiple entries. Each                               from backend store to a memory buffer, and then copy the
+                                                                                       6
+                                                                            eBPF prog   PF-entry      Page fault handler     Swap in routine   LWT scheduler
+
+
+
+
+                                                                                  eBPF prog              Page fault handler             LWT execution
+    1: pthread_func() {                                                           PF-entry               Swap in routine                LWT scheduler
+    2:    ucontext *ctx = get_current_contex();
+    3:    PF-entry(ctx);                                                      Thread
+                                                                                                            ❶create
+    4:    while (current->stat != EXITING)                                              Page fault             LWT         ❸sched    sched     ❺sched
+
+    5:       LWT_sched();                                             Faulting LWT
+                                                                                                                  ❷sleep                  ❹yield
+    6: }
+                                                                      Swap-in LWT
+    1: PF-entry(ucontext *ctx) {                                                                                                yield
+    2:    if (ctx_saved == FALSE) {                                        Other LWT                 restore
+    3:       ebpf_map_save_default_ctx(ctx);                                                           ctx
+    4:       ctx_saved = TRUE;                                                Kernel
+    5:       return;
+    6:    }                                                          Figure 7. Scheduling of swap-in LWTs and faulting LWTs.
+    7:    ucontext *pf_ctx;
+    8:    pf_ctx = ebpf_retrieve_pagefault_ctx();
+    9:    pagefault_handler(pf_ctx);                                 fault happens (❸). We refer this context as page fault context
+    10: }                                                            and store it into the page fault context map, which uses the
+                                                                     thread ID (i.e., tid) as the key and the thread context as its
+                                                                     value. The page fault context contains the page fault address
+Figure 6. Swapping with LWT. Thread schedules LWTs and               and will be used to restore the execution of LWT after page
+calls page fault handler when any LWT triggers page fault.           fault is resolved. Then the thread’s default context (which is
+                                                                     saved in step ❶) is retrieved from the default context map,
+page from the buffer to the faulted address using ioctl sys-         and the current thread context is modified to the retrieved
+tem call, which brings one extra memory copy operation.              default context, which makes the execution of current thread
+    For the signal approach, when page faults happen, the            restore to PF-entry (❹). In PF-entry, thread will notice that
+OS page fault handler notifies the user-space by sending a           the default context is already saved, which means this is not
+signal, which contains the faulted address and other related         the first enter and thus thread knows page fault occurs. Then,
+information. However, as the signal handler of a process             the page fault context is also retrieved from the page fault
+is shared by all its threads, a lock is required to protect          context map and saved in the faulting LWT’s stack. The
+the signal handler data structure, which makes the signal            page fault context will be employed by the LWT scheduler
+sending routine suffers from seriously lock contention under         to restore the execution of the faulting LWT. Finally, the
+high-concurrency.                                                    user-space page fault handler is called to resolve the page
+    To show the performance of userfaultfd and signal, we            fault (❺). In the user-space page fault handler, the faulting
+record the page fault notification latency (i.e., latency from       LWT is blocked and put into sleep, then the requested page
+page fault happens to the user-space page fault handler re-          will be read from the backend store (see details in §4.3). Once
+ceives the page fault event) of both userfualtfd and signal          the page fault is resolved, the state of the faulting LWT is
+under different concurrent threads and plot their average            set to runnable and will be scheduled in the next scheduling
+latency in Figure 4. The detailed configurations can be found        period. In the next subsection, we will show how pages are
+in §5.3. As shown, with only one thread, both userfaultfd and        read from backend store using LWT.
+signal achieve very low page fault notification latency (i.e.,
+6𝜇s for userfaultfd and 1.7𝜇s for signal). However, with the         4.3    Co-design Swapping with LWT
+increasing of concurrent threads, the page fault latency of          Lightswap handles page faults in user-space. There are two
+both userfaultfd and signal increase significantly. Therefore,       challenges that we need to address. First, user applications
+neither userfaultfd nor signal is impractical for handling           must use Lightswap transparently to avoid application mod-
+page fault in user-space for high-currency applications.             ifications. Second, to reduce the total page fault latency, the
+    To effectively handling page faults in user-space, we pro-       faulting LWT must be woken up as soon as possible after
+pose the eBPF-based page fault notification scheme. As shown         the requested page is brought into memory.
+in Figure 5. In the main thread, before launching and sched-            To address these issues, we co-design swapping with LWT
+uling LWTs, thread will enter the page fault entry point             to reduce the swap-in latency. Figure 6 shows the pseudo
+(i.e., PF-entry) and saves the current thread context into           code of how LWTs are scheduled and user-space page fault
+the default context map (❶). When one of the LWT triggers            handler are called. In the main thread, the thread’s context
+a page fault (❷), the kernel page fault handler will be in-          is saved to the default context eBPF map in PF-entry()
+volved. We use the kernel page fault handling function (i.e.,        before scheduling LWT. After that, the LWT scheduler (i.e.,
+do_page_fault()) as a hook point and attached our eBPF               LWT_sched()) continuously picks and run LWTs from the
+program to this function. Once this function is involved, the        front of the ready LWT queue. When any LWT triggers page
+attached eBPF program will be executed. In the eBPF pro-             fault, the faulting LWT is blocked and the thread is restore to
+gram, we first save LWT’s context at the point that page             PF-entry(), in which the user-space page fault handler will
+                                                                 7
+                  ❹ Save error code and faulted virtual address
+                  ❺
+                  1:Restore LWT context{
+                     LIGHTSWAP_TRY                                                        Application          ❺ Save error code and faulted virtual address
+                  2:     // do something                                                                       ❻ Restore LWT context
+     Sig handler 3:          USWAP_TRY
+                         *addr = value; {
+                                                                                          Sig handler
+                  4:     // do /* protected code */
+                               something
+Userspace                                                                                                                            ❶ Save LWT context
+                             } USWAP_CATCH
+                  5: } LIGHTSWAP_CATCH       {
+                                          (_err_code, _vaddr) {
+Kernel            6:           /* error
+                         /* paging  errorhandling */ code */
+                                            handling                                  Userspace
+           SIGRTMAX                                                                                                        LIGHTSWAP_TRY {
+                             } USWAP_TRY_CATCH_END
+                  7: } LIGHTSWAP_TRY_CATCH_END                                        Kernel
+                                                                                                  SIGRTMAX                   /* protected code */
+      OS UCE                                                                                                               } LIGHTSWAP_CATCH {
+                                                 (a)
+      handler                                                                              OS UCE                            /* error handling routine*/
+
+                  1: #define❶ LIGHTSWAP_TRY
+                               Isolate corrupted physical pages                            handler                         } LIGHTSWAP_TRY_CATCH_END
+                            ❷
+                  2: do { \ Allocate new physical pages and
+             Exception
+                            setup page table mapping                                                                  ❷ Isolate corrupted physical pages
+                  3:    ucontext     *lwt_ctx = getcontext(); \                                    Exception
+                            ❸ Send memory UCE signal to                                                               ❸ Allocate new physical pages and
+                  4:    if (lightswap_has_err())           {
+                            userspace application                                                                     update page table mapping
+                  5:
+                  6: #define LIGHTSWAP_CATCH (_err_code, _vaddr)                                                      ❹ Send memory UCE signal
+                  7:     } else { \
+                  8:         int _err_code = get_error_code(); \
+                  9:         ulong _vaddr = get_pagefault_addr();                                  Figure 9. Handling memory UCE.
+                  10:
+                  11: #define LIGHTSWAP_TRY_CATCH_END                               After the requested page is brought into memory, the swap-
+                  12:    } \                                                        in LWT changes the state of faulting LWT to ready and adds
+                  13: while(0);                                                     it to the faulting LWT queue. Then it gives up the CPU by
+                                                 (b)                                calling yield() (❹). Finally, the scheduler picks the faulting
+                                                                                    LWT from the queue and schedules it to run (❺). To improve
+              Figure 8. Try-catch paging error handling framework. (a)              the throughput, we propose swap in pages asynchronously
+              Example of how application handling paging errors with the            by leveraging the negligible scheduling overhead of LWT. As
+              proposed try-catch framework; (b) Lightswap try-catch key-            shown in Figure 7, the swap-in LWT is put into sleep when
+              words macro definition.                                               waiting for page to be read from backend store (❷). Thus,
+                                                                                    other ready LWT can be scheduled to run to maximize the
+                                                                                    CPU usage(❸). After the page is brought into memory, the
+              be called. To tackle the first challenge, a new LWT (referred         swap-in LWT is set to ready and re-added to the swap-in
+              as swap-in LWT ) is created to swap in the requested page in          LWT queue. Remember that swap-in LWT queue has the
+              the page fault handler. Thus, user application does not aware         highest priority, and thus the swap-in LWTs will be preferred
+              page fault happens and the page fault will be handled by our          by the scheduler at the next LWT scheduling.
+              dedicated swap-in LWT. To tackle the second challenge, we
+              make the LWT scheduler prefers swap-in LWTs and faulting              4.4   Try-catch Exception Framework
+              LWTs. To achieve this, we classify the ready LWTs into three          Inspired by the try-catch exception handling approach in
+              queues: 1) swap-in LWT queue, swap-in LWTs are put into               C++, we designed a paging error handling framework in
+              this queue after they are created and ready to run; 2) faulting       Lightswap. Basically, applications can embed LIGHTSWAP_TRY
+              LWT queue, which contains LWTs that encounter page faults             and LIGHTSWAP_CATCH macro into their program, as shown
+              and the page faults have been resolved, which means their             in Figure 8(a). Codes that surrounded by LIGHTSWAP_TRY
+              requested pages have been brought into memory by the                  macro will be protected against from paging errors. For the
+              swap-in LWTs and their status become ready; 3) normal                 example in Figure 8(a), if the pointer deference at line 3 trig-
+              LWT queue, other ready LWTs are resided in this queue.                gers a paging error (memory UCE or swap-in error), the
+              The LWT scheduler assigns the first priority to the swap-in           application will jump to the LIGHTSWAP_CATCH immediately
+              LWT queue, second priority to the faulting LWT queue, and             to handle the paging error using application customize codes.
+              third priority to the normal LWT queue. Therefore, swap-in            For example, memory cache applications can recovery the
+              LWTs can be scheduled to run immediately after they are               data from disk. Through this way, we provide an opportunity
+              created, and once the requested pages are swapped back to             for applications to handle paging errors in user-space.
+              memory, the faulting LWTs can be scheduled to run as soon                Figure 8(b) shows the definition of Lightswap try-catch
+              as possible.                                                          macro. In LIGHTSWAP_TRY macro (line 1–4), we first save
+                 Figure 7 illustrates an example of scheduling of swap-             the context of the current LWT (line 3) and check whether
+              in LWT that reading page from backend store. As shown,                a paging error is encountered (line 5). In normal execu-
+              when page fault happens, the faulting LWT is blocked and              tion, lightswap_has_err() returns false and codes in the
+              a dedicated swap-in LWT is created in the user-space page             LIGHTSWAP_TRY block will be executed. If a paging error
+              fault handler (❶). We assume that the swap-in LWT queue is            happens when executing codes in the LIGHTSWAP_TRY block,
+              empty currently, thus when the swap-in LWT is added to the            the user-space page fault handler or the signal handler will
+              swap-in LWT queue, it will be scheduled to run immediately.           restore the program pointer to the context saving point (line
+                                                                                8
+     Number of threads/LWTs       1    16     32    64     128                                  100
+
+
+
+
+                                                                         Average latency (us)
+                   Userfaultfd    6    10     16    39     607                                            Lightswap-RDMA     Infiniswap
+    Latency (𝜇s)     Signal      1.7   18     31    107    657                                            Lightswap-SSD      Linux kernel swap
+                      eBPF       1.6   1.7    2     2.4     4
+                                                                                                50
+Table 1. Average latency of different user-space page fault
+notification schemes.
+                                                                                                 0
+3) using the previous saved LWT context. Then, function                                               1       16         32        64            128
+lightswap_has_err() will return true as an error happens,                                                      Number of threads/LWTs
+which makes the application jumps to LIGHTSWAP_CATCH
+block to handle the error.                                              Figure 10. Average page fault handling latency, from page
+    Figure 9 shows how memory UCE is handled in Lightswap.              fault happens to the requested page be brought into memory
+For memory access that causes memory UCE, the OS UCE                    by the page fault handler. Lightswap-RDMA denotes paging
+handler will first be notified by the hardware. In the OS               with remote memory via one-side RDMA, while Lightswap-SSD
+UCE handler, the corrupted physical pages are isolated and              represents paging with local SSDs.
+new pages are allocated and mapped to the faulted virtual               we use shared memory between kernel and user-space to
+addresses (❶❷). Then a standard Linux signal, which con-                share the page fault context map. Second, to support swap
+tains the signal number, error type (i.e., memory UCE), and             in/out pages in user-space, we added a pair of system calls
+faulted virtual address is sent to the corresponding appli-             (i.e., page_map() and page_unmap()) to respectively map or
+cation (❸). Currently, we utilize the maximum signal num-               unmap a page to or from a given virtual address, thus the
+ber (i.e., SIGRTMAX) as the memory UCE signal. After the                swap-in LWT can update the page table mapping for the
+signal handler captures the signal, it first saves the error            faulted address, and the swap-out thread can also remove a
+code and faulted virtual address, which will be used in the             page from the application’s page table. Third, we modified
+LIGHTSWAP_CATCH block, then it restore LWT context to the               the OS UCE handler to make it send memory UCE signal
+point that the context is saved (❹❺). With these steps, the             to our signal handler if the OS cannot correct the memory
+application will finally jump to the LIGHTSWAP_CATCH block              error. Totally, all these kernel modification effort is no more
+to handle the memory UCE.                                               than 1000 lines of code.
+    To handle swap-in errors, the user-space page fault han-                To implement the key-value based backend store, we use
+dler is responsible for restoring the LWT context. For exam-            a in-memory hash table as its index to reduce the index
+ple, if the pointer deference at line 3 in Figure 8(b) triggers a       traversal time. We use a second hash table to solve the hash
+page fault and the user-space page fault handler finds that             conflicts. Entries in the second hash table point to the actual
+the requested page cannot be brought in memory correctly,               positions of pages. For local SSDs, we organize the SSD space
+it first saves the error code and faulted virtual address, and          in a log-structured way and thus pages in swap cache can be
+then restores the LWT context to let application to handle              flushed in batches to maximize the throughput. For remote
+the swap-in error.                                                      memory, we deploy a daemon in remote memory servers to
+                                                                        reserve and allocate memory space. To reduce the number
+5     Evaluation                                                        of allocation requests, memory servers only allocate 1GB
+This section introduce the evaluation of Lightswap, we start            large memory blocks and response clients their registered
+with a brief introduction of our system implementation, then            memory region IDs and offsets for RDMA. The backend store
+give the evaluation setups and finally discuss the results.             in the client is responsible for managing memory blocks and
+                                                                        splitting them into pages.
+5.1    Implementations
+We implement and evaluate Lightswap in real production sys-             5.2                      Evaluation Setups
+tem to show its effectiveness. We made some modifications               We employ two x86 servers in the evaluation, one is used as
+to the Linux kernel to let it supports user-space swapping              client for running applications. Another server is configured
+effectively. First, we add a hook point, more especially, a             as memory server to allocate memory blocks. Each server
+empty function to the kernel. The kernel page fault han-                equips with two Intel Xeon CPUs, and each CPU contains
+dler (i.e., do_page_fault()) will call this function and then           40 cores with hyper-thread enabled. The memory capacity
+return immediately if the faulted address belongs to an ap-             of both server is 256GB. We will limit the memory usage
+plication that is supported by Lightswap. We make the eBPF              of client server in order to trigger swapping in/out. The
+program to hook this function and thus normal page faults               connection between two serves is 100G RoCE with our cus-
+still use the kernel page fault handler while only applications         tomized user-space driver that based on DPDK. For paging
+that are supported by Lightswap use our user-space page                 with local SSDs, we use the state-of-art NVMe SSD with our
+fault handler. To reduce the number of bpf() system calls,              SPDK-based user-space NVMe driver as the storage device.
+                                                                    9
+      Kernel PF handler       PF notification                Create LWT               Mapping page             Kernel IO stack
+      Index lookup            User IO stack                  RDMA read                SSD read                 Memory copy
+ Linux-kernel-swap                                                                                                      42.13%
+    Lightswap-SSD                                                                                13.09%
+          Infiniswap                                                               80.16%
+ Lightswap-RDMA                                39.76%
+                       0        5         10            15        20          25            30        35      40         45         50
+                                                                        Latency (us)
+
+Figure 11. Page fault handling latency breakdown under no concurrency. The numbers beside each bar denote the fraction of
+time cost by the software stack during handling page faults.
+
+5.3   Microbenchmarks                                                   latency under all the degrees of concurrency. When the num-
+Page fault notification latency. To show the effectiveness              ber of LWTs increases from 1 to 128, the average latency
+of eBPF-based user-space page fault handling, we first evalu-           only has a slight increment, which is mainly due to the lock
+ate the average page fault notification latency under differ-           contention of eBPF maps. In our current implementation, we
+ent concurrency, where the page fault notification latency              employ 32 eBPF hash maps for page fault context, and a lock
+denotes the latency from page fault happens to the user-                is used to protect each map. We divide the page fault contexts
+space page fault handler receives the page fault event. We              of LWTs into these eBPF maps evenly by using the core ID as
+compares the average page fault notification latency among              an index number. Thus, even with 128 LWTs, each eBPF map
+eBPF, userfaultfd and signal. Since our eBPF-based approach             only needs to store the page fault contexts of 4 LWTs, which
+is co-designed with LWT, to evaluate its performance, we                significantly reduces the lock contention and contributes to
+create multiple threads (from 1 to 128) and bound them to               the slight increment of latency under high-concurrency.
+certain CPU cores. Inside each thread, we launch a LWT                  Page fault handling latency. To show the end-to-end per-
+as the faulting LWT. For userfaultfd, we use one faulting-              formance of Lightswap, we compare the page fault handling
+handling thread to pull page fault event and create multiple            latency of Lightswap to other swapping schemes. We denotes
+threads as faulting threads. For the signal approach, a signal          the page handling latency as the time duration from page
+handler is registered as the user-space page fault handler. In          fault happens to the page fault handler finishes resolving the
+this scheme, we reuse the signal number of handling swap-in             page fault. We compare the results between Lightswap, Infin-
+errors and memory UCEs, and use error code to identify the              iswap and the Linux default kernel swap. Figure 10 illustrates
+actual fault type (i.e., page fault, swap-in error or memory            our evaluation results. Note that page fault handling latency
+UCE). In the page fault handler of all these schemes, we sim-           does not include the time duration from the page fault be re-
+ply allocate and map a zeroed page for the faulted address              solved to the point that the faulting thread/LWT is restored
+and return immediately.                                                 to run. As shown, when paging with remote memory through
+   Table 1 shows the average page fault notification latency            one-side RDMA, Lightswap achieves the lowest page fault
+of handling page faults in user-space. As shown, when there             handling latency, ranges from 10𝜇s to 13.5𝜇s under differ-
+is no concurrency, all of these page fault notification schemes         ent degrees of concurrency. The conventional Linux kernel
+perform well, achieving extreme low latency. However, with              swap has the highest page fault handling latency, ranges
+the increase of concurrency, the notification latency of both           from 43.2𝜇s to 63.2𝜇s. When paging with remote memory
+userfaultfd and signal increase exponentially. With 128 threads,        via one-side RDMA, Lightswap respectively outperforms In-
+the average latency of userfaultfd and signal as high as 607𝜇s          finiswap and Linux kernel swap by around 2.5 - 3.0 times and
+and 657𝜇s, respectively. As we discussed in §4.2, for user-             4.3 - 5.0 times in terms of page fault handling latency. Even
+faultfd, the high latency is caused by the contention of fault          paging with local SSDs, the proposed Lightswap achieves
+handling thread. The fault handling thread can launch multi-            comparable performance with Infiniswap, and has around
+ple threads to handle page faults concurrently, but this also           30% lower latency than Linux kernel swap. With ultra-low
+brings extra CPU overheads and adds synchronous costs.                  latency NVMe SSDs, such as Intel Optane and KIOXIA XL-
+For the signal scheme, in the signal sending routine (i.e.,             Flash, we believe that Lightswap-SSD can achieve lower
+force_sig_info()), a siglock must be obtained before                    latency than Infiniswap.
+sending the signal, which leads to seriously lock contention               To demystify the reason behind this improvements, we
+under high-concurrency and thus resulting the high latency              breakdown the page fault handling process and plot its de-
+of page fault notification. In the contrary, the proposed eBPF-         tailed time cost in Figure 11. In the figure, the kernel PF (page
+based page fault notification scheme achieve extreme low                fault) handler has already included the time spend on trap
+                                                                        into the kernel. In our measurement, reading a 4KB page
+                                                                   10
+                                 Lightswap-RDMA          Infiniswap                      Lightswap-SSD
+                                                                                            Lightswap-RDMA                           LinuxInfiniswap
+                                                                                                                                            kernel swap                                Lightswap-SSD
+                                                                                                                                                                                          Lightswap-RDMA                    LinuxInfiniswap
+                                                                                                                                                                                                                                   kernel swap   Lightswap
+                                      Lightswap-RDMA                               Infiniswap                                 Lightswap-SSD                                                      Linux kernel swap
+                    20                                                                  20                                                                                    20
+ TPS (Thousands)
+
+
+
+
+                                                                      TPS (Thousands)
+
+
+
+
+                                                                                                                                                          TPS (Thousands)
+                    15                                                                  15                                                                                    15
+                       20
+             TPS (Thousands)
+
+
+
+                    10                                                                  10                                                                                    10
+                          5 15                                                           5                                                                                             5
+                          0                                                              0                                                                                             0
+                               10 Baseline       75%         50%                             Baseline      75%                                50%                                              Baseline      75%                   50%
+                                        (a) Readmost                                              (b) Readwrite                                                                                     (c) Writemost
+                                5
+Figure 12. Average TPS of memcached with different swapping schemes. We compare the performance of different swapping
+        0
+schemes with 75% and 50% physical memory of the memcached dataset size. We use 32 worker threads to process requests for all
+                Baseline       75%          50%
+these configurations.
+
+from remote memory via one-side RDMA and local SSD will                                                                                      Lightswap-RDMA
+                                                                                                                                             Lightswap-RDMA            Infiniswap Lightswap-RDMA
+                                                                                                                                                            Lightswap-RDMA
+                                                                                                                                                                Infiniswap             Infiniswap                                                       In
+respectively cost 5𝜇s and 25𝜇s on average in our environment.                                                                                Lightswap-SSD
+                                                                                                                                             Lightswap-SSD  Lightswap-SSD
+                                                                                                                                                                Linux Linux
+                                                                                                                                                                       kernel swap
+                                                                                                                                                                               kernel  Linux kernel swap
+                                                                                                                                                                                   Lightswap-SSD
+                                                                                                                                                                                      swap                                                              L
+Lightswap handles page faults in user-space and avoids the                                                             150
+                                                                                                                      120                                                              150                                 150
+slow kernel data path by leverage high-performance user-
+
+
+
+
+                                                                                                                      Latency (us)
+
+
+
+
+                                                                                                                                                                        Latency (us)
+
+
+
+
+                                                                                                                                                                                                            Latency (us)
+space drivers. Therefore, in Lightswap, the page fault han-
+
+
+                                                                                                            Latency (us)
+                                                                                                                                     100                                               100                                 100
+dling latency is dominated by the page read latency. Software                                                                 80
+stack respectively takes 39.76% and 13.09% for paging with                                                                            50                                                50                                  50
+remote memory and local SSDs. However, both Infiniswap                                                                        40
+and Linux kernel swap need to go through the entire ker-                                                                                 0                                                 0                                 0
+nel I/O stack when fetch pages, making the kernel I/O stack
+takes a large fraction of the total latency. The kernel I/O stack                                                                    0
+is mainly comprised by the generic block layer that provides                                                                          (a) Readmost                                         (b) Readwrite                    (c) Writemost
+OS-level block interface and I/O scheduling, and the device
+driver that handles device specific I/O command submission                                                           Figure 13. Comparison of average operation latency under
+and completion. As shown in the figure, due to the kernel I/O                                                        different swapping schemes.
+stack, the software stack overheads for Infiniswap and Linux
+kernel swap are 80.16% and 42.13%, respectively. Despite the                                                        Lightswap is co-designed with LWT, so we first rewrite mem-
+fact that Infiniswap also one-side RDMA, the high software                                                          cached and make it to use LWTs to process client-side re-
+stack overhead makes its page fault handling latency reaches                                                        quests. In this LWT version memcached, we create mutiple
+25𝜇s, and even exceeds 40𝜇s under high-concurrency.                                                                 worker threads and bound these threads to certain CPU cores.
+                                                                                                                    Inside each thread, we launch a worker LWT for each incom-
+5.4                            Application: Memcached                                                               ing request. We limit the number of LWTs in each thread
+Memcached is an widely used in-memory key-value based                                                               to 10 to reduce the LWT management overhead. Since the
+object caching system. Memcached uses the client-server                                                             LWT execution mode is much similar to the thread mode,
+mode and in the server sides, multiple worker threads is                                                            the rewritting does not need too much efforts. In our sys-
+created to process the PUT and GET requests from the                                                                tem’s LWT implementation, each LWT has a maximum 32KB
+client side. We benchmark memcached with the YCSB work-                                                             stack, and the execution of LWTs is non-preemptive, which
+loads [44] under different swapping schemes. Each YCSB                                                              means they will hold the CPU till get terminated or reach a
+workload performs 1 million operations on memcached with                                                            waiting state (e.g., waiting semaphore) or proactively release
+10,485,760 1KB records, which are 10GB data in total. Table 2                                                       the CPU by calling yield(). For other swapping schemes,
+summarizes the characteristics of our YSCB workloads.                                                               we still use the thread version memcached.
+                                                                                                                       Figure 12 compares the average throughput of different
+                                                                                                                    swapping schemes. Besides, we also compares their average
+       Workload Name                         Read   Insert   Update           OPs             Size                  operation latency in Figure 13. In these two figures, The base-
+         Readmost                            90%      5%       5%           1 million         10GB
+                                                                                                                    line indicates the case that all memcached’s dataset is reside
+         Readwrite                           50%     25%      25%           1 million         10GB
+         Writemost                           90%      5%       5%           1 million         10GB                  in memory and there is no swap-ins/-outs. Since the number
+                                 Table 2. YCSB workloads characteristics.                                           of threads/LWTs in memcached is smaller than the number
+                                                                                                                    CPU cores (i.e., 80 in total), all the worker threads/LWTs
+                                                                                                                    can occupy the CPU continuously. Therefore, we observed
+  In memcached, mutiple worker threads are created to han-                                                          that there is no performance difference between LWT ver-
+dle requests from the client-side. However, the proposed                                                            sion and thread version memcached. We found 3 key results
+                                                                                                       11
+     Error type     Count      Terminated (%)     Survived (%)            SSDs [3–10] to enlarge the main memory. They are inte-
+    Swap-in error   10000           43%               57%
+                                                                          grated with Linux virtual memory and rely on paging mech-
+    Memory UCE      15000           74%               26%
+                                                                          anism to manage the page movement between host DRAM
+Table 3. Paging error handling results. We use the OS UCE
+                                                                          and SSDs. Different from these application transparent ap-
+handler and the swap-int LWT to randomly generate memory
+                                                                          proaches, runtime managed and application-aware swapping
+UCEs and swap-in errors, respectively.
+                                                                          schemes [11–13] are proposed to fully exploit flash’s perfor-
+                                                                          mance and alleviate the I/O amplification. However, all these
+from these figures: 1) Lightswap-RMDA has the least per-                  swapping schemes, including both OS managed and run-
+formance degradation, it outperforms Infiniswap and Linux                 time managed approaches, employ kernel-level SSD drivers
+kernel swap by 40% and 60% on average in throughput, re-                  and thus I/O traffics need to go through all the storage stack,
+spectively; 2) Due to the outstanding page fault handling                 which may introduce notable software overheads as the next-
+latency, Lightswap-RDMA also achieves the lowest latency                  generation storage technology like Intel Optane [14] and
+among these swapping schemes, it outperforms Infiniswap                   KIOXIA XL-Flash [15] are much faster than the past ones.
+and Linux kernel swap by 18% and 30% on average, respec-                     Disaggregated and remote memory. Several works [45–
+tively; 3) Even with higher operation latency, Lightswap-SSD              51] have already explored paging with remote memory in-
+still achieves 10% – 20% higher throughput than Ininifswap.               stead of local SSDs, but their performance is often restricted
+This is mainly because that Lightswap is co-desinged with                 by the slow networks and high CPU overheads. With the
+LWT. In LWT version memcached, page fault insteads of                     support of RDMA networks and emerging hardwares, it has
+blocking the current worker thread, it only blocks the fault-             became possible to reorganize resources into disaggregated
+ing LWT. Thus other worker LWT can still get scheduled and                clusters [16–20, 52–54] to improve and balance the resource
+executed by the worker thread. In contrast, in the thread ver-            utilization. To achieve memory disaggregation, Fastswap [41]
+sion memcached, the current worker thread will be blocked                 and INFINISWAP [24] explore paging with remote memory
+once page fault happens, leading to that the CPU usage can-               using the kernel based swapping. FluidMem [25] supports
+not be maximized.                                                         full memory disaggregation for virtual machines through
+   In order to show the effectiveness of the propose paging               hogplug memory regions and relies userfaultfd to achieve
+error handling framework, we generate random UCEs and                     transparent page fault handling. AIFM [26] integrates swap-
+swap-in errors for address space used by memcached. Cur-                  ping with application and operates at object granularity in-
+rently, we only add a simple paging error handling routine                stead of page granularity to reduce network amplification.
+in do_item_get() of memcached. Since the item metadata                    Semeru [27] provides a JVM based runtime to managed ap-
+and item data are placed in the same structure, and items                 plications with disaggregated memory and offloads garbage
+belong to the same slab class are linked in the same LRU                  collection to servers that holding remote memory. Remote
+list. Thus, if the error handling routine finds that any item is          Regions [55] applies file abstraction for remote memory and
+corrupted due to paging error, it has to reset the whole slab             provide both block (read()/write()) and byte (mmap()) ac-
+class and returns not found for GET requests. If paging error             cess interface. In this paper, we implement a fully user-space
+causes any corruption in the memcached metadata, such as                  swapping framework and co-design it with LWT for data-
+the hash table and slab class array, the error handling routine           intensive and high-currency applications.
+has to terminated memcached.                                                 Distributed share memory (DSM). DSM systems [56–
+   Table 3 shows the results of simulated paging error han-               61] provide an unified abstraction by exposing an shared
+dling results for Readmost workload, we generate 10 thou-                 global address space to applications. Different from remote
+sands swap-in errors and 15 thousands memory UCEs to                      memory, DSM provides an memory abstraction that data
+memcached. As we only protect the GET operation, most of                  is shared across different hosts, therefore bringing signifi-
+the memory UCE will cause process termination, memcached                  cant cache coherence costs and making DSM inefficiency.
+only survives in 26% of the errors. In contrast, memcached                To avoid the coherence costs, Partitioned Global Address
+survives in most of case (i.e., 57%) of swap-in errors as the test        Space (PGAS) [62–65] is proposed but requires application
+workload is dominated by GET operations. We believe that                  modification. Lightswap that lets applications transparently
+with more try-catch protections, memcached can eliminate                  utilize remote memory through swapping is more efficient.
+more process terminations.
+
+6     Related Work                                                        7   Conclusion
+SSD-based swapping. Swapping has been studied for years,                  This paper proposes an user-space swapping mechanism
+with magnitudes of performance improvements compared                      that can fully exploit the high performance and low latency
+to hard disks, SSDs based swapping becomes an attractive                  of emerging storage devices, as well as the RDMA-enable
+solution to extend the effective memory capacity. To this end,            remote memory. We focus on three main aspects: 1) how to
+kernel-based swapping has been revisited and optimized for                handle page faults in user-space effectively; 2) how to make
+                                                                     12
+user-space swapping both high-performance and application-                                Workshop on Hot Topics in Networks (HotNets’13), 2013.
+transparent; 3) how to deal with paging errors which are                             [18] Kevin Lim, Jichuan Chang, Trevor Mudge, Parthasarathy Ranganathan,
+necessary but not considered in previously works.                                         Steven K. Reinhardt, and Thomas F. Wenisch. Disaggregated memory
+                                                                                          for expansion and sharing in blade servers. SIGARCH Comput. Archit.
+                                                                                          News, 37(3):267–278, 2009.
+References                                                                           [19] Feng Li, Sudipto Das, Manoj Syamala, and Vivek R. Narasayya. Accel-
+ [1] Memcached. https://memcached.org/. 2021.                                             erating relational databases by leveraging remote memory and rdma.
+ [2] VoltDB. https://www.voltdb.com/. 2021.                                               In Proceedings of the 2016 International Conference on Management of
+ [3] Mohit Saxena and Michael M. Swift. FlashVM: Virtual memory man-                      Data (SIGMOD’16), pages 355–370, 2016.
+     agement on flash. In Proceedings of the 2010 USENIX Annual Technical            [20] P. S. Rao and G. Porter. Is memory disaggregation feasible? a case study
+     Conference (ATC’10), 2010.                                                           with spark sql. In Proceedings of the 2016 ACM/IEEE Symposium on
+ [4] S. Ko, S. Jun, Y. Ryu, O. Kwon, and K. Koh. A new linux swap system for              Architectures for Networking and Communications Systems (ANCS’16),
+     flash memory storage devices. In Proceedings of the 2008 International               pages 75–80, 2016.
+     Conference on Computational Sciences and Its Applications, 2008.                [21] HP. The Machine: A new kind of computer. https://www.hpl.hp.com/
+ [5] Seon-yeong Park, Dawoon Jung, Jeong-uk Kang, Jin-soo Kim, and                        research/systems-research/themachine/. 2021.
+     Joonwon Lee. CFLRU: A replacement algorithm for flash memory. In                [22] Kevin Lim, Yoshio Turner, Jose Renato Santos, Alvin AuYoung, Jichuan
+     Proceedings of the 2006 International Conference on Compilers, Architec-             Chang, Parthasarathy Ranganathan, and Thomas F. Wenisch. System-
+     ture and Synthesis for Embedded Systems (CASES’06), 2006.                            level implications of disaggregated memory. In In Proceedings of IEEE
+ [6] Jeffrey C. Mogul, Eduardo Argollo, Mehul Shah, and Paolo Faraboschi.                 International Symposium on High-Performance Computer Architecture
+     Operating system support for nvm+dram hybrid main memory. In                         (HPCA’12), pages 1–12, 2012.
+     Proceedings of the 12th Conference on Hot Topics in Operating Systems           [23] Irina Calciu, M. Talha Imran, Ivan Puddu, Sanidhya Kashyap, Hasan Al
+     (HotOS’09), 2009.                                                                    Maruf, Onur Mutlu, and Aasheesh Kolli. Rethinking Software Runtimes
+ [7] Ahmed Abulila, Vikram Sharma Mailthody, Zaid Qureshi, Jian Huang,                    for Disaggregated Memory, pages 79––92. 2021.
+     Nam Sung Kim, Jinjun Xiong, and Wen-mei Hwu. Flatflash: Exploiting              [24] Juncheng Gu, Youngmoon Lee, Yiwen Zhang, Mosharaf Chowdhury,
+     the byte-accessibility of ssds within a unified memory-storage hier-                 and Kang G. Shin. Efficient memory disaggregation with INFINISWAP.
+     archy. In Proceedings of the Twenty-Fourth International Conference                  In In Proceedings of 14th USENIX Symposium on Networked Systems
+     on Architectural Support for Programming Languages and Operating                     Design and Implementation (NSDI’17), pages 649–667, 2017.
+     Systems (ASPLOS’19), 2019.                                                      [25] Blake Caldwell. FluidMem: Open Source Full Memory Disaggregation.
+ [8] Viacheslav Fedorov, Jinchun Kim, Mian Qin, Paul V. Gratz, and                        PhD thesis, University of Colorado at Boulder, 2019.
+     A. L. Narasimha Reddy. Speculative paging for future nvm storage.               [26] Zhenyuan Ruan, Malte Schwarzkopf, Marcos K Aguilera, and Adam
+     In Proceedings of the International Symposium on Memory Systems                      Belay. {AIFM}: High-performance, application-integrated far memory.
+     (MEMSYS’17), 2017.                                                                   In Proceedings of the 14th {USENIX} Symposium on Operating Systems
+ [9] Jian Huang, Anirudh Badam, Moinuddin K Qureshi, and Karsten                          Design and Implementation (OSDI’20), pages 315–332, 2020.
+     Schwan. Unified address translation for memory-mapped ssds with                 [27] Chenxi Wang, Haoran Ma, Shi Liu, Yuanqi Li, Zhenyuan Ruan, Khanh
+     flashmap. In Proceedings of the 42Nd Annual International Symposium                  Nguyen, Michael D. Bond, Ravi Netravali, Miryung Kim, and Guo-
+     on Computer Architecture (ISCA’15), pages 580–591, 2015.                             qing Harry Xu. Semeru: A memory-disaggregated managed runtime.
+[10] Nae Young Song, Yongseok Son, Hyuck Han, and Heon Young Yeom.                        In Proceedings of the 14th USENIX Symposium on Operating Systems
+     Efficient memory-mapped i/o on fast storage device. ACM Transaction                  Design and Implementation (OSDI’20), pages 261–280, 2020.
+     on Storage, 12(4), 2016.                                                        [28] Intel Corporation. Storage Performance Development Kit. https:
+[11] Anirudh Badam and Vivek S. Pai. SSDAlloc: Hybrid ssd/ram memory                      //spdk.io/. 2021.
+     management made easy. In Proceedings of the 8th USENIX Symposium                [29] Daniel Borkmann. On getting tc classifier fully programmable with
+     on Networked Systems Design and Implementation (NSDI’11), 2011.                      cls bpf. Proceedings of netdev, 1, 2016.
+[12] C. Wang, S. S. Vazhkudai, X. Ma, F. Meng, Y. Kim, and C. Engelmann.             [30] Toke Høiland-Jørgensen, Jesper Dangaard Brouer, Daniel Borkmann,
+     NVMalloc: Exposing an aggregate ssd store as a memory partition                      John Fastabend, Tom Herbert, David Ahern, and David Miller. The
+     in extreme-scale machines. In Proceedings of the 2012 IEEE 26th In-                  express data path: Fast programmable packet processing in the operat-
+     ternational Parallel and Distributed Processing Symposium (IPDPS’12),                ing system kernel. In Proceedings of the 14th International Conference
+     2012.                                                                                on Emerging Networking EXperiments and Technologies, pages 54–66,
+[13] X. Ouyang, N. S. Islam, R. Rajachandrasekar, J. Jose, M. Luo, H. Wang,               2018.
+     and D. K. Panda. SSD-assisted hybrid memory to accelerate mem-                  [31] Melvin E. Conway. Design of a separable transition-diagram compiler.
+     cached over high performance networks. In Proceedings of the 2012                    Commun. ACM, 6(7):396–408, 1963.
+     41st International Conference on Parallel Processing (ICPP’12), 2012.           [32] Ana Lúcia De Moura and Roberto Ierusalimschy. Revisiting coroutines.
+[14] Intel Corporation. Intel Optane Technology. https://www.intel.com/                   ACM Transactions on Programming Languages and Systems (TOPLAS),
+     content/www/us/en/architecture-and-technology/intel-optane-                          31(2):1–31, 2009.
+     technology.html. 2021.                                                          [33] Christopher Jonathan, Umar Farooq Minhas, James Hunter, Justin
+[15] KIOXIA Corporation. Kioxia press release. https://business.kioxia.                   Levandoski, and Gor Nishanov. Exploiting coroutines to attack the
+     com/en-us/news/2019/memory-20190805-1.html. 2021.                                    "killer nanoseconds". Proc. VLDB Endow., 11(11):1702–1714, 2018.
+[16] Peter X. Gao, Akshay Narayan, Sagar Karandikar, Joao Carreira,                  [34] Georgios Psaropoulos, Thomas Legler, Norman May, and Anastasia
+     Sangjin Han, Rachit Agarwal, Sylvia Ratnasamy, and Scott Shenker.                    Ailamaki. Interleaving with coroutines: A practical approach for robust
+     Network requirements for resource disaggregation. In In Proceedings                  index joins. Proc. VLDB Endow., 11(2):230–242, 2017.
+     of 12th USENIX Symposium on Operating Systems Design and Imple-                 [35] NVM Express Work Group. NVM Express. https://nvmexpress.org/.
+     mentation (OSDI’16), pages 249–264, 2016.                                            2021.
+[17] Sangjin Han, Norbert Egi, Aurojit Panda, Sylvia Ratnasamy, Guangyu              [36] DPDK community. DPDK Home. https://www.dpdk.org/. 2021.
+     Shi, and Scott Shenker. Network support for resource disaggregation             [37] W. Cao and L. Liu. Hierarchical orchestration of disaggregated memory.
+     in next-generation datacenters. In Proceedings of the Twelfth ACM                    IEEE Transactions on Computers, 69(6):844–855, 2020.
+
+                                                                                13
+[38] Andres Lagar-Cavilla, Junwhan Ahn, Suleiman Souhlal, Neha Agarwal,                   of the 2013 13th IEEE/ACM International Symposium on Cluster, Cloud,
+     Radoslaw Burny, Shakeel Butt, Jichuan Chang, Ashwin Chaugule, Nan                    and Grid Computing (CCGrid’13), pages 196–197, 2013.
+     Deng, Junaid Shahid, Greg Thelen, Kamil Adam Yurtsever, Yu Zhao,                [52] Yizhou Shan, Yutong Huang, Yilun Chen, and Yiying Zhang. LegoOS:
+     and Parthasarathy Ranganathan. Software-defined far memory in                        A disseminated, distributed OS for hardware resource disaggregation.
+     warehouse-scale computers. In Proceedings of the Twenty-Fourth In-                   In Proceedings of the 13th USENIX Symposium on Operating Systems
+     ternational Conference on Architectural Support for Programming Lan-                 Design and Implementation (OSDI’18), pages 69–87, 2018.
+     guages and Operating Systems (ASPLOS’19), pages 317–330, 2019.                  [53] Amanda Carbonari and Ivan Beschasnikh. Tolerating faults in disag-
+[39] Y. Cai, S. Ghose, E. F. Haratsch, Y. Luo, and O. Mutlu. Error character-             gregated datacenters. In Proceedings of the 16th ACM Workshop on Hot
+     ization, mitigation, and recovery in flash-memory-based solid-state                  Topics in Networks (HotNets’17), pages 164–170, 2017.
+     drives. Proceedings of the IEEE, 105(9), 2017.                                  [54] Luiz Andre Barroso. Warehouse-scale computing: Entering the teenage
+[40] Vincent M Weaver. Linux perf_event features and overhead. In Pro-                    decade. In Proceedings of the 38th Annual International Symposium on
+     ceedings of the 2nd International Workshop on Performance Analysis of                Computer Architecture (ISCA’11), 2011.
+     Workload Optimized Systems (FastPath’13), volume 13, page 5, 2013.              [55] Marcos K. Aguilera, Nadav Amit, Irina Calciu, Xavier Deguillard,
+[41] Emmanuel Amaro, Christopher Branner-Augmon, Zhihong Luo, Amy                         Jayneel Gandhi, Stanko Novaković, Arun Ramanathan, Pratap Subrah-
+     Ousterhout, Marcos K. Aguilera, Aurojit Panda, Sylvia Ratnasamy,                     manyam, Lalith Suresh, Kiran Tati, Rajesh Venkatasubramanian, and
+     and Scott Shenker. Can far memory improve job throughput? In                         Michael Wei. Remote regions: a simple abstraction for remote mem-
+     Proceedings of the Fifteenth European Conference on Computer Systems                 ory. In Proceedings of the 2018 USENIX Annual Technical Conference
+     (EuroSys’20), 2020.                                                                  (ATC’18), 2018.
+[42] Vilas Sridharan, Nathan DeBardeleben, Sean Blanchard, Kurt B. Fer-              [56] John B. Carter, John K. Bennett, and Willy Zwaenepoel. Implementa-
+     reira, Jon Stearley, John Shalf, and Sudhanva Gurumurthi. Memory                     tion and performance of munin. In Proceedings of the Thirteenth ACM
+     errors in modern systems: The good, the bad, and the ugly. ACM                       Symposium on Operating Systems Principles (SOSP’91), pages 152–164,
+     SIGPLAN Notices, 50(4):297–310, 2015.                                                1991.
+[43] The kernel development community. Userfaultfd. https://www.kernel.              [57] Kai Li and Paul Hudak. Memory coherence in shared virtual memory
+     org/doc/html/latest/admin-guide/mm/userfaultfd.html. 2021.                           systems. ACM Transactions on Computer Systems, 7(4):321–359, 1989.
+[44] Brian F. Cooper, Adam Silberstein, Erwin Tam, Raghu Ramakrishnan,               [58] Bill Nitzberg and Virginia Lo. Distributed shared memory: A survey
+     and Russell Sears. Benchmarking cloud serving systems with ycsb. In                  of issues and algorithms. Computer, 24(8):52–60, 1991.
+     Proceedings of the 1st ACM Symposium on Cloud Computing (SoCC’10),              [59] Daniel J. Scales, Kourosh Gharachorloo, and Chandramohan A.
+     pages 143—-154, 2010.                                                                Thekkath. Shasta: A low overhead, software-only approach for sup-
+[45] Tia Newhall, Sean Finney, Kuzman Ganchev, and Michael Spiegel.                       porting fine-grain shared memory. In Proceedings of the Seventh Interna-
+     Nswap: A network swapping module for linux clusters. In Proceedings                  tional Conference on Architectural Support for Programming Languages
+     of the European Conference on Parallel Processing (Euro-Par’03), pages               and Operating Systems (ASPLOS’96), page 174–185, 1996.
+     1160–1169, 2003.                                                                [60] Jacob Nelson, Brandon Holt, Brandon Myers, Preston Briggs, Luis Ceze,
+[46] Sandhya Dwarkadas, Nikolaos Hardavellas, Leonidas Kontothanas-                       Simon Kahan, and Mark Oskin. Latency-tolerant software distributed
+     sis, Rishiyur Nikhil, and Robert Stets. Cashmere-vlm: Remote mem-                    shared memory. In Proceedings of the 2015 USENIX Annual Technical
+     ory paging for software distributed shared memory. In Proceedings                    Conference (ATC’15), pages 291–305, 2015.
+     13th International Parallel Processing Symposium and 10th Symposium             [61] Yizhou Shan, Shin-Yeh Tsai, and Yiying Zhang. Distributed shared
+     on Parallel and Distributed Processing (IPPS/SPDP’99)., pages 153–159,               persistent memory. In Proceedings of the 2017 Symposium on Cloud
+     1999.                                                                                Computing (SoCC’17), page 323–337, 2017.
+[47] Michael J Feeley, William E Morgan, EP Pighin, Anna R Karlin,                   [62] Bradford L Chamberlain, David Callahan, and Hans P Zima. Parallel
+     Henry M Levy, and Chandramohan A Thekkath. Implementing global                       programmability and the chapel language. The International Journal
+     memory management in a workstation cluster. In Proceedings of the                    of High Performance Computing Applications, 21(3):291–312, 2007.
+     fifteenth ACM Symposium on Operating Systems Principles (SOSP’95),              [63] Katherine Yelick, Dan Bonachea, Wei-Yu Chen, Phillip Colella, Kaushik
+     pages 201–212, 1995.                                                                 Datta, Jason Duell, Susan L. Graham, Paul Hargrove, Paul Hilfinger,
+[48] Evangelos P Markatos and George Dramitinos. Implementation of a                      Parry Husbands, Costin Iancu, Amir Kamil, Rajesh Nishtala, Jimmy Su,
+     reliable remote memory pager. In Proceedings of the USENIX Annual                    Michael Welcome, and Tong Wen. Productivity and performance using
+     Technical Conference (ATC’96), pages 177–190, 1996.                                  partitioned global address space languages. In Proceedings of the 2007
+[49] Shuang Liang, Ranjit Noronha, and Dhabaleswar K Panda. Swap-                         International Workshop on Parallel Symbolic Computation (PASCO’07),
+     ping to remote memory over infiniband: An approach using a high                      page 24–32, 2007.
+     performance network block device. In Proceedings of the 2005 IEEE               [64] Mattias De Wael, Stefan Marr, Bruno De Fraine, Tom Van Cutsem,
+     International Conference on Cluster Computing (ICCC’05), pages 1–10,                 and Wolfgang De Meuter. Partitioned global address space languages.
+     2005.                                                                                ACM Computer Surveys, 47(4), 2015.
+[50] H. Oura, H. Midorikawa, K. Kitagawa, and M. Kai. Design and evalua-             [65] Philippe Charles, Christian Grothoff, Vijay Saraswat, Christopher Don-
+     tion of page-swap protocols for a remote memory paging system. In                    awa, Allan Kielstra, Kemal Ebcioglu, Christoph von Praun, and Vivek
+     Proceedings of the 2017 IEEE Pacific Rim Conference on Communications,               Sarkar. X10: An object-oriented approach to non-uniform cluster com-
+     Computers and Signal Processing (PACRIM’17), pages 1–8, 2017.                        puting. In Proceedings of the 20th Annual ACM SIGPLAN Conference on
+[51] Hiroko Midorikawa, Yuichiro Suzuki, and Masatoshi Iwaida. User-level                 Object-Oriented Programming, Systems, Languages, and Applications
+     remote memory paging for multithreaded applications. In Proceedings                  (OOPSLA’05), pages 519–538, 2005.
+
+
+
+
+                                                                                14
+

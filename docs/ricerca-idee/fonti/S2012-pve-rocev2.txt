@@ -1,0 +1,112 @@
+URL: https://forum.proxmox.com/threads/does-proxmox-support-rocev2-rdma.100141/
+Scaricata: 2026-12-14 01:15 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Does Proxmox support RoCEv2 (RDMA)? | Proxmox Support Forum
+Home
+Forums
+New posts
+What's new
+Featured content
+New posts
+Latest activity
+Members
+Current visitors
+New profile posts
+Log in
+Register
+What's new
+New posts
+Menu
+Install the app
+Install
+Does Proxmox support RoCEv2 (RDMA)?
+Thread starter
+reckless
+Start date
+Nov 22, 2021
+Home
+Forums
+Proxmox Virtual Environment
+Proxmox VE: Networking and Firewall
+You are using an out of date browser. It  may not display this or other websites correctly.
+You should upgrade or use an
+alternative browser
+.
+R
+reckless
+Active Member
+Feb 5, 2019
+79
+4
+48
+Nov 22, 2021
+#1
+I won't need it for Ceph; in fact, I just need it for SMB Direct.
+I know iWARP is supported by Proxmox, is RoCEv2 also fully supported? Again, I don't use Ceph at all, just a single host server.
+R
+reckless
+Active Member
+Feb 5, 2019
+79
+4
+48
+Nov 23, 2021
+#2
+Bump.
+You must log in or register to reply here.
+Share:
+Bluesky
+LinkedIn
+Reddit
+Email
+Share
+Link
+Home
+Forums
+Proxmox Virtual Environment
+Proxmox VE: Networking and Firewall
+About
+The Proxmox community has been around for many years and offers help and support for
+Proxmox VE, Proxmox Backup Server, Proxmox Datacenter Manager, and Proxmox Mail Gateway.
+We think our community is one of the best thanks to people like you!
+Quick Navigation
+Home
+Get Subscription
+Wiki
+Downloads
+Proxmox Customer Portal
+About
+Get your subscription!
+The Proxmox team works very hard to make sure you are running the best software and getting stable updates and security enhancements, as well as quick enterprise support. Tens of thousands of happy customers have a Proxmox subscription. Get yours easily in our online shop.
+Buy now!
+Cookies
+Proxmox Support Forum - Light Mode
+Contact us
+Terms and rules
+Privacy policy
+Help
+Home
+RSS
+Community platform by XenForo
+®
+© 2010-2026 XenForo Ltd.
+Top
+Bottom
+Back
+We value your privacy
+We use essential
+cookies
+to make this site work, and optional cookies to enhance your experience.
+See further information and configure your preferences
+Accept all cookies
+Reject optional cookies
+Essential cookies
+These cookies are required to enable core functionality such as security, network management, and accessibility. You may not reject these.
+Optional cookies
+We deliver enhanced functionality for your browsing experience by setting these cookies. If you reject them, enhanced functionality will be unavailable.
+Third-party cookies
+Cookies set by third parties may be required to power functionality in conjunction with our captcha service provider for security and anti-spam purposes.
+Detailed cookie usage
+Privacy policy
+Save cookie preferences

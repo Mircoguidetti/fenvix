@@ -1,0 +1,1240 @@
+URL: https://www.usenix.org/system/files/osdi22-zhou-yang.pdf
+Scaricata: 2026-12-14 01:14 UTC
+HTTP: 200 application/pdf 
+---
+         Carbink: Fault-Tolerant Far Memory
+          Yang Zhou, Harvard University; Hassan M. G. Wassel, Google;
+Sihang Liu, University of Virginia; Jiaqi Gao and James Mickens, Harvard University;
+     Minlan Yu, Harvard University and Google; Chris Kennelly, Paul Turner,
+ and David E. Culler, Google; Henry M. Levy, University of Washington and Google;
+                                 Amin Vahdat, Google
+            https://www.usenix.org/conference/osdi22/presentation/zhou-yang
+
+
+
+
+          This paper is included in the Proceedings of the
+          16th USENIX Symposium on Operating Systems
+                   Design and Implementation.
+                       July 11–13, 2022 • Carlsbad, CA, USA
+                                   978-1-939133-28-1
+
+                                             Open access to the Proceedings of the
+                                             16th USENIX Symposium on Operating
+                                              Systems Design and Implementation
+                                                       is sponsored by
+                                           Carbink: Fault-Tolerant Far Memory
+
+    Yang Zhou†∗ Hassan M.G. Wassel‡                            Sihang Liu§∗ Jiaqi Gao† James Mickens† Minlan Yu†‡
+         Chris Kennelly‡ Paul Turner‡                          David E. Culler‡ Henry M. Levyk‡ Amin Vahdat‡
+
+              † Harvard University                ‡ Google      § University of Virginia     k University of Washington
+
+
+                               Abstract                                    analysis engine [28] whose data set is dozens of GBs in size.
+Far memory systems allow an application to transparently                   This workload runs 46% faster when it shuffles data purely
+access local memory as well as memory belonging to re-                     through RAM instead of between RAM and SSDs.
+mote machines. Fault tolerance is a critical property of any                  Disaggregated datacenter memory [2,5,15,16,22,44,46] is
+practical approach for far memory, since machine failures                  a promising solution. In this approach, a CPU can be paired
+(both planned and unplanned) are endemic in datacenters.                   with an arbitrary set of possibly-remote RAM modules, with
+However, designing a fault tolerance scheme that is efficient              a fast network interconnect keeping access latencies to far
+with respect to both computation and storage is difficult. In              memory small. From a developer’s perspective, far memory
+this paper, we introduce Carbink, a far memory system that                 can be exposed to applications in several ways. For example,
+uses erasure-coding, remote memory compaction, one-sided                   an OS can treat far RAM as a swap device, transparently
+RMAs, and offloadable parity calculations to achieve fast,                 exchanging pages between local RAM and far RAM [5,22,46].
+storage-efficient fault tolerance. Compared to Hydra, a state-             Alternatively, an application-level runtime like AIFM [44]
+of-the-art fault-tolerant system for far memory, Carbink has               can expose remotable pointer abstractions to developers, such
+29% lower tail latency and 48% higher application perfor-                  that pointer dereferences (or the runtime’s detection of high
+mance, with at most 35% higher memory usage.                               memory pressure) trigger swaps into and out of far memory.
+                                                                              Much of the prior work on disaggregated memory [2,44,55]
+1     Introduction                                                         has a common limitation: a lack of fault tolerance. Unfor-
+                                                                           tunately, in a datacenter containing hundreds of thousands
+In a datacenter, matching a particular application to just                 of machines, faults are pervasive. Many of these faults are
+enough memory and CPUs is hard. A commodity server                         planned, like the distribution of kernel upgrades that require
+tightly couples memory and compute, hosting a fixed number                 server reboots, or the intentional termination of a low-priority
+of CPUs and RAM modules that are unlikely to exactly match                 task when a higher-priority task arrives. However, many server
+the computational requirements of any particular application.              faults are unpredictable, like those caused by hardware fail-
+Even if a datacenter contains a heterogeneous mix of server                ures or kernel panics. Thus, any practical system for far mem-
+configurations, the load on each server (and thus the amount               ory has to provide a scalable, fast mechanism to recover from
+of available resources for a new application) changes dynam-               unexpected server failures. Otherwise, the failure rate of an
+ically as old applications exit and new applications arrive.               application using far memory will be much higher than the
+Thus, even state-of-the-art cluster schedulers [51, 52] struggle           failure rate of an application that only uses local memory;
+to efficiently bin-pack a datacenter’s aggregate collection of             the reason is that the use of far memory increases the set of
+CPUs and RAM. For example, Google [52] and Alibaba [34]                    machines whose failure can impact an application [8].
+report that the average server has only ~60% memory utiliza-                  Some prior far-memory systems do provide fault toler-
+tion, with substantial variance across machines.                           ance via replication [5, 22, 46]. However, replication-based
+   Memory is a particularly vexing resource for two reasons.               approaches suffer from high storage overheads. Hydra [29]
+First, for several important types of applications [19, 20, 33,            uses erasure coding, which has smaller storage penalties than
+54], the data set is too big to fit into the RAM of a single               replication. However, Hydra’s coding scheme stripes a sin-
+machine, even if the entire machine is assigned to a single                gle memory page across multiple remote nodes. This means
+application instance. Second, for these kinds of applications,             that a compute node requires multiple network fetches to re-
+alleviating memory pressure by swapping data between RAM                   construct a page; furthermore, computation over that page
+and storage [14] would lead to significant application slow-               cannot be outsourced to remote memory nodes, since each
+downs, because even SSD accesses are orders of magnitude                   node contains only a subset of the page’s bytes.
+slower than RAM accesses. For example, Google runs a graph
+    ∗ Contributed to this work during internships at Google.
+
+
+
+
+USENIX Association                                      16th USENIX Symposium on Operating Systems Design and Implementation           55
+    In this paper, we present Carbink,1 a new framework for       2   Background
+far memory that provides efficient, high-performance fault
+                                                                  Recent work on far memory has used one of two approaches.
+recovery. Like (non-fault-tolerant) AIFM, Carbink exposes
+                                                                  The first approach modifies the OS that runs applications,
+far memory to developers via application-level remoteable
+                                                                  exploiting the fact that preexisting OS abstractions already
+pointers. When Carbink’s runtime must evict data from lo-
+                                                                  decouple application-visible in-memory data from the back-
+cal RAM, Carbink writes erasure-coded versions of that data
+                                                                  ing storage hierarchy. For example, INFINISWAP [22],
+to remote memory nodes. The advantage of erasure coding
+                                                                  Fastswap [5], and LegoOS [46] leverage virtual memory sup-
+is that it provides equivalent redundancy to pure replication,
+                                                                  port to swap application memory to far RAM instead of a local
+while avoiding the double or triple storage overheads that
+                                                                  SSD or hard disk. Applications use standard language-level
+replication incurs. However, straightforward erasure coding
+                                                                  pointers to interact with memory objects; behind the scenes,
+is a poor fit for the memory data created by applications writ-
+                                                                  the OS swaps pages between local RAM and far RAM, e.g., in
+ten in standard programming languages like C++ and Go;
+                                                                  response to page faults for non-locally-resident pages. In con-
+those applications allocate variable-sized memory objects,
+                                                                  trast, the remote region approach [2] exposes far memory via
+but erasure coding requires equal-sized blocks. To solve this
+                                                                  file system abstractions. Applications name remote memory
+problem, Carbink eschews the object-granularity swapping
+                                                                  regions using standard filenames, and interact with regions
+strategy of AIFM, and instead swaps at the granularity of
+                                                                  using standard file operations like open() and read().
+spans. A single span consists of multiple memory pages that
+                                                                     Exposing far memory via OS abstractions is attractive be-
+contain objects with similar sizes. Carbink’s runtime asyn-
+                                                                  cause it requires minimal changes to application-level code.
+chronously and transparently moves local objects within the
+                                                                  However, invasive kernel changes are needed; such changes
+spans in local memory, grouping cold objects together and
+                                                                  require substantial implementation effort, and are difficult to
+hot objects together. When necessary, Carbink batch-evicts
+                                                                  maintain as other parts of the kernel evolve.
+cold spans, calculating parity bits for those spans at eviction
+                                                                     The second far-memory approach requires more help from
+time, and writing the associated fragments to remote memory
+                                                                  application-level code. For example, AIFM [44] uses a modi-
+nodes. Carbink utilizes one-sided remote memory accesses
+                                                                  fied C++ runtime to hide the details of managing far memory.
+(RMAs) to efficiently perform swapping activity, minimizing
+                                                                  The runtime provides special pointer types whose dereferenc-
+network utilization. Unlike Hydra, Carbink’s erasure coding
+                                                                  ing may trigger the swapping of a remote C++-level object
+scheme allows a compute node to fetch a far memory region
+                                                                  into local RAM. AIFM’s runtime tracks object hotness using
+using a single network request.
+                                                                  GC-style read/write barriers, and uses background threads to
+    In Carbink, each span lives in exactly one place: the local
+                                                                  swap out cold local objects when local memory pressure is
+RAM of a compute node, or the far RAM of a memory node.
+                                                                  high. To synchronize the local memory accesses generated
+Thus, swapping a span from far RAM to local RAM creates
+                                                                  by application threads and runtime threads, AIFM embeds a
+dead space (and thus fragmentation) in far RAM. Carbink
+                                                                  variety of metadata bits (e.g., present, isBeingEvicted)
+runs pauseless defragmentation threads in the background,
+                                                                  in each smart pointer, leveraging an RCU-like scheme [36] to
+asynchronously reclaiming space to use for later swap-outs.
+                                                                  protect concurrent accesses to a pointer’s referenced object.
+    We have implemented Carbink atop our datacenter infras-
+                                                                     Listing 1 provides an example of how applications use
+tructure. Compared to Hydra, Carbink has up to 29% lower
+                                                                  AIFM’s smart pointers. Like AIFM, Carbink exposes far mem-
+tail latency and 48% higher application performance, with
+                                                                  ory via smart pointers, but unlike AIFM, Carbink provides
+at most 35% more remote memory usage. Unlike Hydra,
+                                                                  fault tolerance.
+Carbink also allows computation to be offloaded to remote
+memory nodes.
+    In summary, this paper has four contributions:                3   Carbink Design
+• a span-based approach for solving the size mismatch be-         Figure 1 depicts the high-level architecture of Carbink. Com-
+   tween the granularity of erasure coding and the size of the    pute nodes execute single-process (but potentially multi-
+   objects allocated by compute nodes;                            threaded) applications that want to use far memory. Memory
+• new algorithms for defragmenting the RAM belonging to           nodes provide far memory that compute nodes use to store
+   remote memory nodes that store erasure-encoded spans;          application data that cannot fit in local RAM. A logically-
+• an application runtime that hides spans, object migration       centralized memory manager tracks the liveness of compute
+   within spans, and erasure coding from application-level        nodes and memory nodes. The manager also coordinates the
+   developers; and                                                assignment of far memory regions to compute nodes. When a
+• a thorough evaluation of the performance trade-offs made        memory node wants to make a local memory region available
+   by different approaches for adding fault tolerance to far      to compute nodes, the memory node registers the region with
+   memory systems.                                                the memory manager. Later, when a compute node requires
+                                                                  far memory, the compute node sends an allocation request to
+     1 Carbink is a Pokémon that has a high defense score.        the memory manager, who then assigns a registered, unallo-
+
+
+
+56     16th USENIX Symposium on Operating Systems Design and Implementation                                USENIX Association
+RemUniquePtr<Node> rem_ptr = AIFM::MakeUnique<Node>();                         Span      Object                                        Memory manager
+                                                                                                       oring
+{                                                                                                 Monit                   c.                Registration,
+                                                                                                           tion,   deallo
+  DerefScope scope;                                                                                                            Monitoring   deregistration
+                                                                                                     Alloca
+  Node* normal_ptr = rem_ptr.Deref(scope);
+  computeOverNodeObject(normal_ptr);                                                         App                                   n
+                                                                                                                             spa
+} // Scope is destroyed; Node object can be evicted.                                       threads                    p in
+                                                                                                               Swa
+
+                                                                            Remotable pointers
+Listing 1: Example of how AIFM applications interact with
+
+
+
+
+                                                                                                                                             …
+                                                                                            Carbink
+far memory. In the code above, the application first allocates a                            threads
+                                                                                                                 Swap out
+                                                                                                               spans + parit
+Node object that is managed by a particular RemUniquePtr.                                                                          y
+
+Such a remote unique pointer represents a pointer to an object
+                                                                            Compute nodes                                              Memory nodes
+that (1) can be swapped between local and far memory, and
+(2) can only be pointed to by a single application-level pointer.            Figure 1: Carbink’s high-level architecture.
+The code then creates a new scope via an open brace, declares
+a DerefScope variable, and invokes the RemUniquePtr’s                swap-outs, background threads on compute nodes group cold
+Deref() method, passing the DerefScope variable as an                objects into cold spans, and bundle a group of cold spans into a
+argument. Deref() essentially grabs an RCU lock on the               spanset; at eviction time, the threads generate erasure-coding
+remotable memory object, and returns a normal C++ pointer            parity data for the spanset, and then evict the spanset and the
+to the application. After the application has finished using the     parity data to remote nodes. As we discuss in Sections 3.4
+normal pointer, the scope terminates and the destructor of the       and 3.5, this approach simplifies memory management and
+DerefScope runs, releasing the RCU lock and allowing the             fault tolerance.
+object to be evicted from local memory.                                 Carbink disallows cross-application memory sharing. This
+                                                                     approach is a natural fit for our target applications, and has
+                                                                     the advantage of simplifying failure recovery and avoiding
+                                                                     the need for expensive coherence traffic [46].
+cated region. Upon receiving a deallocation message from a
+compute node, the memory manager marks the associated re-
+gion as available for use by other compute nodes. A memory
+                                                                     3.1    Failure Model
+node can ask the memory manager to deregister a previously           Carbink implements the logically-centralized memory man-
+registered (but currently unallocated) region, withdrawing the       ager as a replicated state machine [1, 45]. Thus, Carbink as-
+region from the global pool of far memory.                           sumes that the memory manager will not fail. Carbink as-
+    Carbink does not require participating machines to use cus-      sumes that memory nodes and compute nodes may experience
+tom hardware. For example, any machine in a datacenter can           fail-stop faults. Carbink does not handle Byzantine failures
+be a memory node if that machine runs the Carbink memory             or partial network failures.
+host daemon. Similarly, any machine can be a compute node               The memory manager tracks the liveness of compute nodes
+if that node’s applications use the Carbink runtime.                 and memory nodes via heartbeats. When a compute node fails,
+    From the perspective of an application developer, the            the memory manager instructs the memory nodes to deallo-
+Carbink runtime allows a program to dynamically allocate             cate the relevant spans; if applications desire, they can use an
+and deallocate memory objects of arbitrary size. As described        application-level fault tolerance scheme like checkpointing
+in Section 3.2, programs access those objects through AIFM-          to ensure that application-level data is recoverable. When
+like remotable pointers [44]. When applications dereference          a memory node fails, the memory manager deregisters the
+pointers that refer to non-local (i.e., swapped-out) objects,        node’s regions from the global pool of far memory. However,
+Carbink pulls the desired objects from far memory. Under             erasure-coding recovery of the node’s regions is initiated by a
+the hood, Carbink’s runtime manages objects using spans              compute node when the compute node unsuccessfully tries to
+(§3.3) and spansets (§3.4). A span is a contiguous run of            read or write a span belonging to the failed memory node. If
+memory pages; a single region allocated by a compute node            an application thread on a compute node tries to read a span
+contains one or more spans. Similar to slab allocators like          that is currently being recovered, the read will use Carbink’s
+Facebook’s jemalloc [17] and Google’s TCMalloc [21, 24],             degraded read protocol (§3.5), reconstructing the span using
+Carbink rounds up each object allocation to the bin size of the      data from other spans and parity blocks.
+relevant span, and aligns each span to the page size used by
+compute nodes and memory nodes. Carbink swaps far mem-               3.2    Remotable Pointers
+ory into local memory at the granularity of a span; however,
+when local memory pressure is high, Carbink swaps local              Like AIFM, Carbink exposes far memory through C++-level
+memory out to far memory at the granularity of a spanset             smart pointers. However, as shown in Figure 2, Carbink uses
+(i.e., a collection of spans of the same size). In preparation for   a different pointer encoding to represent span information.
+
+
+
+USENIX Association                              16th USENIX Symposium on Operating Systems Design and Implementation                                     57
+                                                                                                            10
+
+
+
+
+                                                                                           memory per sec
+P L SME                   H (8b)                     Object local address (48b)
+
+
+
+
+                                                                                           % of allocated
+63 62 61 60 59   ⋯       55   ⋯   48 47                          ⋯                    0
+                                                                                                            5
+                                      (a) Local object.
+                                                                                                            0
+P L S         Obj ID (13b)                Region ID (16b)             Span ID (32b)                                  B     B   B KB MB MB MB KB KB KB KB KB
+                                                                                                                    M    8K 64K  4        32 256 128 256     32 1 16
+                                                                                                                 128               152
+63 62 61 60          ⋯            48 47          ⋯           32 31           ⋯        0
+                                                                                                                                       Allocated object size
+                                          (b) Far object.
+                                                                                              Figure 3: Allocation sizes in our production workloads.
+      Field              Meaning
+      Present            Is the object in local RAM or far RAM?
+      Lock               Is the object (spin)locked by a thread?                          3.3                    Span-Based Memory Management
+      Shared             Is the pointer a unique pointer or a shared pointer?
+      Moving             Is the object being moved by a background thread?
+      Evicting           Is the object being evicted by a background thread?
+                                                                                          Local memory management: A span is a contiguous set of
+      Hotness            Is the object frequently accessed?                               pages that contain objects of the same size class. Carbink sup-
+                                                                                          ports 86 different size classes, and aligns each span on an 8KB
+                                    (c) Field semantics.                                  boundary; Carbink borrows these configuration parameters
+Figure 2: Carbink’s RemUniquePtr representation. In con-                                  from TCMalloc [21, 24], which observed these parameters to
+trast to AIFM [44], Carbink does not embed information about                              reduce internal fragmentation. When an application allocates
+a data structure ID or an object size. Instead, Carbink embeds                            a new object, Carbink tries to round the object size up to the
+span metadata (namely, a Region ID and a Span ID) to asso-                                nearest size class and assign a free object slot from an appro-
+ciate a pointed-to object with its backing span.                                          priate span. If the object is bigger than the largest size class,
+                                                                                          Carbink rounds the object size up to the nearest 8KB-aligned
+                                                                                          size, and allocates a dedicated span to hold it.
+                                                                                             To allocate spans locally, Carbink uses a local page heap.
+A Carbink RemUniquePtr has the same size as a traditional                                 The page heap is an array of free lists, with each list tracking
+std::unique_ptr (i.e., 8 bytes). The Present bit indicates                                8KB-aligned free spans of a particular size (e.g., 2MB, 4MB,
+whether the pointed-to object resides in local RAM. The                                   etc.). If Carbink cannot find a free span big enough to satisfy
+Shared bit indicates whether a pointer implements unique-                                 an allocation request, Carbink allocates a new span, using
+pointer semantics or shared-pointer semantics; the former                                 mmap() to request 2MB huge pages from the OS.
+only allows a single reference to the pointed-to object. The                                 Allocating and deallocating via the page heap is mutex-
+Lock, Moving, and Evicting bits are used to synchronize                                   protected because application threads may issue concurrent
+object accesses between application threads and Carbink’s                                 allocations or deallocations. To reduce contention on the page
+background threads (§3.6). The Hotness byte is consulted by                               heap, each thread reserves a private (i.e., thread-local) cache of
+the background threads when deciding whether an object is                                 free spans for each size class. Carbink also maintains a global
+cold (and thus a priority for eviction).                                                  cache of free lists, with each list having its own spinlock.
+   If an object is local, the local virtual address of the object is                      When a thread wants to allocate a span whose size can be
+directly embedded in the pointer. If an object has been evicted,                          handled by one of Carbink’s predefined size classes, the thread
+the pointer describes how to locate the object. In particular, the                        first tries to allocate from the thread-local cache, then the
+Obj ID indicates the location of an object within a particular                            global cache, and finally the page heap. For larger allocation
+span; the Span ID identifies that span; and the Region ID                                 requests, threads allocate spans directly from the page heap.
+denotes the far memory region that contains the span.                                        Carbink associates each span with several pieces of meta-
+   Carbink supports two smart pointer types: RemUniquePtr,                                data, including an integer that describes the span’s size class,
+which only allows one reference to the underlying object,                                 and a bitvector that indicates which object slots are free. To
+and RemSharedPtr, which allows multiple references. When                                  map a locally-resident object to its associated span metadata,
+moving or evicting an object, Carbink’s background threads                                Carbink uses a two-level radix tree called the local page map.
+need a way to locate and update the smart pointer(s) which                                The lookup procedure is similar to a page table walk: the first
+reference the object. To do so, Carbink uses AIFM’s approach                              20 bits of an object’s virtual address index into the first-level
+of embedding a “reverse pointer” in each object; the reverse                              radix tree table, and the next 15 bits index into a second-level
+pointer points to the object’s single RemUniquePtr, or to the                             table. The same mapping approach allows Carbink to map the
+first RemSharedPtr that references the object. An individ-                                virtual address of a locally-resident span to its metadata.
+ual RemSharedPtr is 16 bytes large, with the last 8 bytes                                 Far memory management: On a compute node, local spans
+storing a pointer that references the next RemSharedPtr in                                contain a subset of an application’s memory state. The rest of
+the list. Thus, Carbink’s runtime can find all of an object’s                             that state is stored in far spans that live in far memory regions.
+RemSharedPtrs by discovering the first one via the object’s                               Recall from Figure 2b that a Carbink pointer to a non-local
+reverse pointer, and then iterating across the linked list.                               object embeds the object’s Region ID and Span ID.
+
+
+
+58    16th USENIX Symposium on Operating Systems Design and Implementation                                                                         USENIX Association
+    To allocate or deallocate a region, a compute node sends       memory nodes). However, swapping in at span granularity
+a request to the memory manager. A single Carbink region           instead of object granularity has a potential disadvantage: if
+is 1GB or larger, since Carbink targets applications whose         a compute node swaps in a span containing multiple objects,
+total memory requirements are hundreds or thousands of GBs.        but only uses a small number of those objects, then the com-
+Upon successfully allocating a region, the compute node up-        pute node will have wasted network bandwidth (to fetch the
+dates a region table which maps the Region ID of the allocated     unneeded objects) and CPU time (to update the remotable
+region to the associated far memory node.                          pointers for those unneeded objects). We collectively refer to
+    A compute node manages far spans and far regions using         these penalties as swap-in amplification.
+additional data structures that are analogous to the ones that        To reduce the likelihood of swap-in amplification,
+manage local spans. A far page heap handles the allocation         Carbink’s filtering and eviction threads prioritize the scanning
+and deallocation of far spans belonging to allocated regions.      and eviction of spansets containing large objects. The asso-
+A far page map associates a far Span ID with metadata that (1)     ciated spans contain fewer objects per span; thus, swapping
+names the enclosing region (as a Region ID) and (2) describes      in these spans will reduce the expected number of unneeded
+the offset of the far span within that region.                     objects. Figure 3 shows that, for our production workloads,
+    Each application thread has a private far cache; Carbink       large objects occupy the majority of memory. Moreover, most
+also maintains a global far cache that is visible to all appli-    hot objects are small; for example, in our company’s geo-
+cation threads. To swap out a local span of size s, a compute      distributed database [13], roughly 95% of accesses involve
+node must first use the far page heap (or a far cache if pos-      objects smaller than 1.8KB. As a result, an eviction scheme
+sible) to allocate a free far span of size s. Similarly, after a   which prioritizes large-object spansets is well-suited for our
+compute node swaps in a far span, the node deallocates the         target applications.
+far span, returning the far span to its source (either the far        In Carbink, a local span has a three-state lifecycle. A span
+page heap or a far cache).                                         is first created due to a swap-in or local allocation. The span
+Span filtering and swapping: The Carbink runtime executes          transitions to the filtering state upon being examined by filter-
+filtering threads that iterate through the objects in locally-     ing threads. Once filtering completes, those spans transition
+resident spans and move those objects to different local spans.    to the evicting state when evicting threads begin to swap out
+Carbink’s object shuffling has two goals.                          spansets. The transition from created to filtering to evicting
+• First, Carbink wants to create hot spans (containing only        is fixed, and determines which Carbink runtime threads race
+   hot objects) and cold spans (containing only cold ones);        with application threads at any given moment (§3.6).
+   when local memory pressure is high, Carbink’s eviction
+   threads prefer to swap out spansets containing cold spans.
+   Carbink tracks object hotness using GC-style read/write         3.4    Fault Tolerance via Erasure Coding
+   barriers [4, 23]. Thus, by the time that a filtering thread     Erasure coding provides data redundancy with lower storage
+   examines an object, the Hotness byte in the object’s pointer    overhead than traditional replication. However, the design
+   (see Figure 2) has already been set. Upon examining the         space for erasure coding schemes is more complex. Carbink
+   Hotness byte, a filtering thread updates the byte using the     seeks to minimize both average and long-tail access penal-
+   CLOCK algorithm [12].                                           ties for far objects; per our fault model (§3.1), Carbink also
+• Second, object shuffling allows Carbink to garbage-collect       wants to efficiently recover from the failure of memory nodes.
+   dead objects by moving live objects to new spans and            Achieving these goals forced us to make careful decisions
+   then deallocating the old spans. During eviction, Carbink       involving coding granularity, parity recalculation, and cross-
+   utilizes efficient one-sided RMA writes to swap spansets        node transport protocols.
+   out to far memory nodes; this approach allows Carbink to        Coding granularity: To motivate Carbink’s decision to
+   avoid software-level overheads (e.g., associated with thread    erasure-code at the spanset granularity, first consider an ap-
+   scheduling) on the far node.                                    proach that erasure-codes individual spans. In this approach,
+From the application’s perspective, object movement and            to swap out a span, a compute node breaks the span into
+spanset eviction are transparent. This transparency is pos-        data fragments, generates the associated parity fragments, and
+sible because each object embeds a reverse pointer (§3.2)          then writes the entire set of fragments (data+parity) to remote
+that allows filtering threads and evicting threads to determine    nodes. During the swap-in of a span, a compute node must
+which smart pointers require updating.                             fetch multiple fragments to reconstruct the target span.
+    Carbink swaps far memory into local memory at the granu-          This scheme, which we call EC-Split, is used by Hydra [29].
+larity of a span. As with swap-outs, Carbink uses one-sided        With EC-Split, handling the failure of memory nodes during
+RMAs for swap-ins. Swapping at the granularity of a span           swap-out or swap-in is straightforward: the compute node
+simplifies far memory management, since compute nodes              who is orchestrating the swap-out or swap-in will detect the
+only have to remember how spans map to memory nodes (as            memory node failure, select a replacement memory node,
+opposed to how the much larger number of objects map to            trigger span reconstruction, and then restart the swap-in or
+
+
+
+USENIX Association                            16th USENIX Symposium on Operating Systems Design and Implementation              59
+               Schemes          EC data fragment size           Network transport                 Parity computation Defragmentation
+         EC-Split (Hydra [29])      Span chunk                      RMA in & out                         Local             N/A
+               EC-2PC                 Full span       RMA in, RPC out (+updating parity via 2PC)        Remote             N/A
+       EC-Batch Local (Carbink)       Full span                     RMA in & out                         Local       Remote compaction
+      EC-Batch Remote (Carbink)       Full span       RMA in & out (+parallel 2PC for compaction) Local (swap-out)+ Remote compaction
+                                                                                                 Remote (compaction)
+
+                                            Table 1: The erasure-coding approaches that we study.
+
+swap-out. The disadvantage of EC-Split is that, to reconstruct                • EC-Split is Hydra’s approach, which erasure-codes at
+a single span, a compute node must contact multiple memory                      the span granularity, swaps data using RMA, and syn-
+nodes to pull in all of the needed fragments. This requirement                  chronously recalculates parity at compute nodes when swap-
+to contact multiple memory nodes makes the swap-in opera-                       outs occur. Fragmentation within an erasure-coding group
+tion vulnerable to stragglers (and thus high tail latency2 ). This              never occurs, as a span is swapped in and out as a full unit.
+requirement also frequently prevents a compute node from                      • EC-2PC erasure-codes using spansets, and uses RMA to
+offloading computation to memory nodes; unless a particu-                       swap in at the span granularity. During a swap-out (which
+lar object is small, the object will span multiple fragments,                   happens at the granularity of a span), EC-2PC writes the
+meaning that no single memory node will have a complete                         updated span to the backing memory node; the memory
+local copy of the object.                                                       node then calculates the updates to the parity fragments,
+   An alternate approach is to erasure-code across a group                      and sends the updates to the relevant memory nodes which
+of equal-sized spans. We call such a group a spanset. In this                   store the parity fragments. To provide crash consistency for
+approach, each span in the spanset is treated as a fragment,                    the update to the span and the parity fragments, EC-2PC im-
+with parity data computed across all of the spans in the set.                   plements a two-phase commit protocol using RPCs. There
+To reconstruct a span, a compute node merely has to contact                     is no fragmentation within an erasure-coding group because
+the single memory node which stores the span. Carbink uses                      swap-ins and swap-outs both occur at the span granularity.
+this approach to minimize tail latencies.                                     • EC-Batch Local and EC-Batch Remote are the ap-
+Parity updating: Erasure-coding at the spanset granularity                      proaches used by Carbink. Both schemes erasure-code at
+but swapping in at the span granularity does introduce compli-                  spanset granularity, using RMA for swap-in as well as swap-
+cations involving parity updates. The reason is that swapping                   out. Swap-ins occur at the granularity of a span, but swap-
+in a span s leaves an invalid, span-sized hole in the backing                   outs occur at the granularity of spansets (§3.4.1); thus, both
+spanset; the hole must be marked as invalid because, when s                     EC-Batch approaches deallocate a span’s backing area in
+is later swapped out, s will be swapped out as part of a new                    far memory upon swapping that span into a compute node’s
+spanset. The hole created by swapping in s causes fragmen-                      local RAM. The result is that swap-ins create dead space on
+tation in the backing spanset. Determining how to garbage-                      a remote memory node. Both EC-Batch schemes reclaim
+collect the hole and update the relevant parity information                     dead space and recalculate parity data using asynchronous
+is non-trivial. Ideally, a scheme for garbage collection and                    garbage collection. EC-Batch Local always recalculates
+parity updating would not incur overhead on the critical path                   parity on compute nodes, whereas EC-Batch Remote can re-
+of swap-ins or swap-outs. An ideal scheme would also allow                      calculate parity on compute nodes or memory nodes. When
+parity recalculations to occur at either compute nodes or mem-                  EC-Batch Remote offloads parity computations to remote
+ory nodes, to enable opportunistic exploitation of free CPU                     nodes, it employs a parallel commit scheme that avoids the
+resources on both types of nodes.                                               latencies of traditional two-phase commit (§3.4.2).
+Cross-node transport protocols: In systems like RAM-                          Table 1 summarizes the various schemes. We now discuss
+Cloud [39], machines use RPCs to communicate. RPCs in-                        EC-Batch Local and Remote in more detail.
+volve software-level overheads on both sides of a communi-
+cation. Carbink avoids these overheads by using one-sided                     3.4.1   EC-Batch: Swapping
+RMA, avoiding unnecessary thread wakeups on the receiver.
+However, in and of itself, RMA does not automatically solve                   Swapping out: In both varieties of EC-Batch, a spanset con-
+the consistency issues that arise when offloading parity calcu-               tains multiple spans of the same size. At swap-out time, a
+lations to remote nodes (§3.4.2).                                             compute node writes a batch (i.e., a spanset and its parity
+                                                                              fragments) to a memory node. Figure 4a shows an exam-
+Throughout the paper, we compare Carbink’s erasure-coding                     ple. In that example, the compute node has two spansets:
+approach to various alternatives.                                             spanset1 (consisting of data spans < D1, D2, D3, D4 > and
+    2 Hydra [29] and EC-Cache [42] try to minimize straggler-induced laten-
+                                                                              parity fragments < P1, P2 >), and spanset2 (containing data
+cies by contacting k + ∆ memory nodes instead of the minimum k, using the
+                                                                              spans < D5, D6, D7, D8 > and parity fragments < P3, P4 >).
+first k responses to reconstruct an object. This approach increases network   Carbink uses Reed-Solomon codes [43] to create parity data,
+traffic and compute-node CPU overheads.                                       and prioritizes the eviction of spansets that contain cold spans
+
+
+
+60    16th USENIX Symposium on Operating Systems Design and Implementation                                             USENIX Association
+                          Memory nodes                                     Memory nodes                                     Memory nodes
+Compute node                                     Compute node                                     Compute node
+                M1   M2    M3 M4       M5   M6                   M1   M2    M3 M4       M5   M6                   M1   M2    M3 M4       M5   M6
+ Spanset1:                                        Spanset1:                                        Spanset1:
+                D1   D2    D3   D4    P1    P2                   D1   D2    D3   D4    P1    P2                   D1   D2    D3   D4    P1’   P2’
+D1,2,3,4+P1,2                                    D1,2,3,4+P1,2                                    D1,2,3,4+P1,2
+ Spanset2:                                        Spanset2:                                        Spanset2:
+                D5   D6    D7   D8    P3    P4                   D5   D6    D7   D8    P3    P4                   D5   D6    D7   D8    P3    P4
+D5,6,7,8+P3,4                                    D5,6,7,8+P3,4                                    D5,6,7,8+P3,4
+                                                                                                   Spanset3:
+                                                                                                  D3,4,5,6+P1,2
+
+(a) Swapping out spans and parity in a batch.  (b) Swapping in individual spans.     (c) Compacting spansets to reclaim space.
+                              Figure 4: EC-Batch swapping-out, swapping-in, and far compaction.
+
+(§3.3). Neither variant of EC-Batch updates spansets in place,               3.4.2    EC-Batch: Remote Compaction
+so eviction may require a compute node to request additional
+                                                                             Carbink employs remote compaction to defragment far mem-
+far memory regions from the memory manager.
+                                                                             ory using fewer network resources than the two strawmen
+Swapping in: When an application tries to access an object
+                                                                             above. On a compute node, Carbink executes several com-
+that is currently far, the Carbink runtime inspects the appli-
+                                                                             paction threads. These threads look for “matched” spanset
+cation pointer and extracts the Span ID (see Figure 2b). The
+                                                                             pairs; in each pair, the span positions containing dead space
+runtime consults the far page map (§3.3) to discover which
+                                                                             in one set are occupied in the other set, and vice versa. For ex-
+remote node holds the span. Finally, the runtime initiates the
+                                                                             ample, the two spansets in Figure 4b are a matched pair. Once
+appropriate RMA operation to swap in the span.
+                                                                             the compaction threads find a matched pair, they create a new
+    However, swapping in at the span granularity creates re-
+                                                                             spanset whose data consists of the live spans in the matched
+mote fragmentation. In Figure 4b, the compute node in the
+                                                                             pair (e.g., < D3, D4, D5, D6 > in Figure 4b). The compaction
+running example has pulled four spans (D1, D2, D7, and D8)
+                                                                             threads recompute and update the parity fragments P10 and
+into local memory. Any particular span lives exclusively in
+                                                                             P20 using techniques that we discuss in the next paragraph.
+local memory or far memory; thus, the swap-ins of the four
+                                                                             Finally, the compaction threads deallocate the dead spaces
+spans creates dead space on the associated remote memory
+                                                                             in the matched pair (e.g., < D1, D2, D7, D9, P3, P4 > in Fig-
+nodes. If Carbink wants to fill (say) D1’s dead space with a
+                                                                             ure 4b), resulting in a situation like the one shown in Figure 4c.
+new span D9, Carbink must update parity fragments P1 and
+                                                                             Carbink’s compaction can occur in the background, unlike the
+P2. For a Reed-Solomon code, those parity fragments will
+                                                                             synchronous parity updates of EC-2PC which place consensus
+depend on both D1 and D9.
+                                                                             activity on the critical path of swap-outs.
+    There are two strawman approaches to update P1 and P2:
+                                                                                So, how should compaction threads update parity infor-
+• The compute node can read D1 into local memory, generate
+                                                                             mation? Carbink uses Reed-Solomon codes over the Galois
+   the parity information, and then issue writes to P1 and P2.
+                                                                             field GF(28 ). The new parity data to compute in Figure 4c is
+• Alternatively, the compute node can send D9 to memory
+                                                                             therefore represented by the following equations on GF(28 ):
+   node M1, and request that M1 compute the new parity data
+                                                                                        P10 − P1 = A1,1 (D5 − D1) + A2,1 (D6 − D2)
+   and update P1 and P2.
+The second approach requires a protocol like 2PC to guaran-                             P20 − P2 = A1,2 (D5 − D1) + A2,2 (D6 − D2)
+tee the consistency of data fragments and parity fragments;                  where Ai, j (i ∈ {0, 1, 2, 3}, j ∈ {0, 1}) are fixed coefficient
+without such a protocol, if M1 fails after updating P1, but be-              vectors in the Reed-Solomon code. Carbink provides two
+fore updating P2, the parity information will be out-of-sync                 approaches for updating the parity information.
+with the data fragments.                                                     • In EC-Batch Local, the compute node that triggered the
+    The first approach, in which the compute node orchestrates                 swap-out orchestrates the updating of parity data. In the
+the parity update, avoids the inconsistency challenges of the                  running example, the compute node asks M1 to calculate
+second approach. If a memory node dies in the midst of a                       the span delta D5 − D1, and asks M2 to calculate the span
+parity update, the compute node will detect the failure, pick a                delta D6 − D2. After retrieving those updates, the compute
+new memory node to back the parity fragment, and retry the                     node determines the parity deltas (i.e., P10 − P1 and P20 −
+parity update. If the compute node dies in the midst of the par-               P2) and pushes those deltas to the parity nodes M5 and M6.
+ity update, then the memory manager will simply deallocate                   • In EC-Batch Remote, the compute node offloads parity
+all regions belonging to the compute node (§3.1).                              recalculation and updating to memory nodes. In the running
+    Unfortunately, both approaches require a lot of network                    example, the compute node asks M1 to calculate the span
+bandwidth to fill holes in far memory. To reclaim one vacant                   delta D5 − D1, and M2 to calculate the span delta D6 − D2.
+span, the first approach requires three span-sized transfers—                  The compute node also asks M1 and M2 to calculate partial
+the compute node must read D1 and then write P1 and P2.                        parity updates (e.g., A1,1 (D5 − D1) and A1,2 (D5 − D1) on
+The second approach requires two span-sized transfers to up-                   M1). M1 and M2 are then responsible for sending the partial
+date P1 and P2. To reduce these network overheads, Carbink                     parity updates to the parity nodes. For example, M1 sends
+performs remote compaction, as described in the next section.                  A1,1 (D5 − D1) to M5, and A1,2 (D5 − D1) to M6.
+
+
+
+
+USENIX Association                                16th USENIX Symposium on Operating Systems Design and Implementation                          61
+In EC-Batch Local, recovery from memory node failure is           memory node. The runtime does so via connection timeouts
+orchestrated by the compute node in a straightforward way,        or more sophisticated leasing protocols [15, 16]. Upon de-
+as in EC-Split (§3.4). In EC-Batch Remote, a compute node         tecting an unplanned failure, the runtime spawns background
+performs remote compaction by offloading parity updates to        threads to reconstruct the affected spans using erasure cod-
+memory nodes. The compute node ensures fault tolerance            ing. The runtime is also responsible for allowing application
+for an individual compaction via 2PC. However, the com-           threads to read spans whose recovery is in-flight.
+pute node aggressively issues compaction requests in parallel.    Span reconstruction: To reconstruct the spans belonging to
+Two compactions (i.e., two instance of the 2PC protocol) are      a failed memory node M f ail , a compute node first requests
+safe to concurrently execute if the compactions involve dif-      a new region from the memory manager. Suppose that the
+ferent spansets; the prepare and commit phases of the two         new region is provided by memory node Mnew . The compute
+compactions can partially or fully overlap.                       node iterates through each lost spanset associated with M f ail ;
+   On a compute node, Carbink’s runtime can monitor the           for each spanset, the compute node tells Mnew which external
+CPU load and network utilization of remote memory nodes.          spans and parity fragments to read in order to erasure-code-
+The runtime can default to remote compaction via EC-Batch         restore M f ail ’s data. As the relevant spans are restored, a
+Local, but opportunistically switch to EC-Batch Remote if         compute node can still swap in and remotely compact those
+spare resources emerge on memory nodes. During a switch           spans. However, the swap-in and remote compaction activity
+to a different compaction mode, Carbink allows all in-flight      will have to synchronize with recovery activity (§3.6).
+compactions to complete before issuing new compactions that          In EC-Batch Local, when a compute node detects a mem-
+use the new compaction mode.                                      ory node failure, the compute node cancels all in-flight com-
+   The strawmen defragmentation schemes in Section 3.4.1 re-      pactions involving that node. A compute node using EC-
+quire two or three span-sized network transfers to recover one    Batch Remote does the same; however, for each canceled
+dead span. In the context of Figure 4, EC-Batch Local recov-      compaction, the compute node must also instruct the surviv-
+ers four dead spans using four span-sized network transfers.      ing memory nodes in the 2PC group to cancel the transaction.
+EC-Batch Remote requires four span-sized network trans-              The data and parity for a swapped-out spanset reside on
+fers (plus some small messages generated by the consistency       multiple memory nodes. As a compute node recovers from
+protocol) to recover four dead spans.                             the failure of one of the nodes in that group, another node in
+                                                                  the group may fail. As long as the number of failed nodes
+                                                                  does not exceed the number of parity nodes, Carbink can
+3.5    Failure Recovery                                           recover the spanset. The reason is that all of the information
+Carbink handles two kinds of memory node failures: planned        needed to recover is stored on a compute node, e.g., in the far
+and unplanned. Planned failures are scheduled by the cluster      page heap (§3.3). Due to space limitations, we omit a detailed
+manager [51, 52] to allow for software updates, disk refor-       explanation of how Carbink deals with concurrent failures.
+matting, and so on. Unplanned failures happen unexpectedly,       Degraded reads: During the reconstruction of an affected
+and are caused by phenomena like kernel panics, defective         span, application threads may try to swap in the span. The
+hardware, and power disruptions.                                  runtime handles such a fetch using a degraded read proto-
+Planned failures: When the cluster manager decides to             col. For example, consider Figure 4a. Suppose that M1 fails
+schedule a planned failure, the manager sends a warning no-       unexpectedly, and while the Carbink runtime is recovering
+tification to the affected memory nodes. When a memory            M1’s spans (D1 and D5), an application thread tries to read
+node receives such a warning, the memory node informs the         an object residing in D1. The runtime will swap in data spans
+memory manager. In turn, the memory manager notifies any          D2, D3, and D4, as well as parity fragment P1, and then re-
+compute nodes that have allocated regions belonging to the        construct D1 via erasure coding. Degraded reads ensure that
+soon-to-be-offline memory node. Those compute nodes stop          the failure of a memory node merely slows down an appli-
+swapping-out to the memory node, but may continue to swap-        cation instead of blocking it. In Section 5.3, we show that
+in from the node as long as the node is still alive. Meanwhile,   application performance only drops for 0.6 seconds, and only
+the memory manager orchestrates the migration of regions          suffers a throughput degradation of 36% during that time.
+from the soon-to-be-offline memory node to other memory           Network bandwidth consumption: During failure recovery,
+nodes. When a particular region’s migration has completed,        Carbink consumes the same amount of network bandwidth
+the memory manager informs the relevant compute node, who         as Hydra. For example, suppose that both Hydra and Carbink
+then updates the local mapping from Region ID to backing          use RS4.2 encoding and have 4 spans, with a span stored on
+memory node. At some point during this process, the mem-          each of 4 memory nodes. In Hydra, a single node failure will
+ory manager may also request non-failing memory nodes to          lose four 1/4th spans. Reconstructing each 1/4th span will
+contribute additional regions to the global pool of far memory.   require the reading of four 1/4th span/parity regions from the
+Unplanned Failures: On a compute node, the Carbink run-           surviving nodes, resulting in an aggregate network bandwidth
+time is responsible for detecting the unplanned failure of a      requirement of 1 full span. So, reconstructing four 1/4th spans
+
+
+
+62    16th USENIX Symposium on Operating Systems Design and Implementation                                  USENIX Association
+will require an aggregate network bandwidth of 4 full spans.            During recovery (§3.5), Carbink spawns additional threads
+In Carbink, the failure of a single memory node results in the       to orchestrate the reconstruction of spans. Those threads ac-
+loss of 1 full span. To recover that span, Carbink (like Hydra)      quire per-spanset mutexes which are also acquired by threads
+must read 4 span/parity regions.                                     performing swap-ins, swap-outs, and remote compactions.
+
+                                                                     4   Implementation
+3.6    Thread Synchronization
+                                                                     Our Carbink prototype contains 14.3K lines of C++. It runs
+On a compute node, the main kinds of Carbink threads are             atop unmodified OSes, using standard POSIX abstractions
+applications threads (which read objects, write objects, and         for kernel-visible threads and synchronization. The runtime
+swap in spans), filtering threads (which move objects within         leverages the PonyExpress user-space network stack [35]. On
+local spans), and eviction threads (which reclaim space by           a compute node, all threads in a particular application (both
+swapping local spansets to far memory). At any given time, a         application-defined threads and Carbink-defined threads) ex-
+span may be in one of two concurrency regimes (§3.3): the            ecute in the same process. On a memory node, a Carbink
+span is either accessible to application threads and filtering       daemon exposes far memory via RMAs or RPCs. We use
+threads, or to application threads and eviction threads. In both     Intel ISA-L v2.30.0 [25] for Reed-Solomon erasure coding.
+regimes, Carbink has to synchronize how the relevant threads             Our current prototype has a simplified memory manager
+update Carbink’s smart pointers (§3.2).                              that is unreplicated, does not handle planned failures, and
+   At a high level, Carbink uses an RCU locking scheme that          statically assigns memory nodes to compute nodes. Imple-
+is somewhat reminiscent of AIFM’s approach [44]. Due to              menting the full version of the memory manager will be con-
+space restrictions, we merely sketch the design. Carbink op-         ceptually straightforward, since we can use off-the-shelf li-
+timizes for the common case in which a span is only being            braries for replicated state machines [1, 45] and cluster man-
+accessed by an application thread. In this common case, an           agement [51, 52]. We also note that the experiments in §5
+application thread grabs an RCU read lock on the pointer via         are insensitive to the performance of the memory manager,
+the pointer’s Deref() method, as shown in Listing 1. The             regardless of whether the manager is replicated or not. The
+thread sees that either (1) the Present bit is not set, in which     reason is that memory allocations and deallocations (which
+case the Carbink runtime issues an RMA read to swap in               must be routed through the memory manager) are rare and
+the appropriate span; (2) alternatively, the thread sees that        are not on the critical path of steady-state compute node oper-
+the Present bit is set, but the M and E bits are unset. In the       ations like swap-in and swap-out.
+second case, Deref() can just return a normal pointer back               To better understand the performance overheads of
+to the application. The application can be confident that con-       Carbink’s erasure-coding approach, we built an AIFM-
+current filtering or evicting threads will not move or evict the     like [44] far memory system. That system uses remotable
+object, because those threads cannot touch the object until          pointers like Carbink, but swaps in and out at the granular-
+application-level threads have released their RCU read locks         ity of objects, and provides no fault tolerance. Like Carbink,
+via the DerefScope destructor (Listing 1).                           it leverages the PonyExpress [35] user-space network stack.
+   The more complicated scenarios arise when the Present             Our AIFM clone is 5.8K lines of C++.
+bit is set and either the M or E bit are set as well. In this
+case, the (say) M bit has been set because the filtering thread
+                                                                     5   Evaluation
+set the bit and then called SyncRCU() (i.e., the RCU write
+waiting lock). The concurrent application thread and filtering       In this section, we answer the following questions:
+thread essentially race to acquire the pointer’s spinlock; if the    1. What is the latency, throughput, and remote memory us-
+application thread (i.e., Deref()) wins, it makes a copy of the          age of EC-Batch compared with the other fault tolerance
+object, clears M, releases the spinlock, and returns the address         schemes (§5.1 and §5.2)?
+of the object copy to the application. Otherwise, if the filtering   2. How does an unplanned memory node failure impact the
+thread wins, it moves the object, clears M, and releases the             performance of Carbink applications (§5.3)?
+spinlock. The losing thread has to retry the desired action. An      3. How does the performance of Carbink’s span-based mem-
+analogous situation occurs if the E bit is set.                          ory organization compare to the performance of an AIFM-
+   Carbink’s eviction and remote compaction threads directly             like object-level approach (§5.4)?
+poll the network stack to learn about RMA completions and            Testbed setup: We deployed eight machines in the same rack,
+RPC completions. An application thread which has issued              including one compute node and seven memory nodes; one of
+an RMA swap-in operation will yield, but a dedicated RMA             the memory nodes was used for failover. Each machine was
+poller thread detects when application RMAs have completed           equipped with dual-socket 2.2 GHz Intel Broadwell proces-
+and awakens the relevant application threads. Polling avoids         sors and a 50 Gbps NIC.
+the overheads of context switching to new threads and notify-        Fault tolerance schemes: Using the Carbink runtime, we
+ing old threads that network events have occurred.                   compared our proposed EC-Batch schemes to four ap-
+
+
+
+USENIX Association                              16th USENIX Symposium on Operating Systems Design and Implementation            63
+                                  Non-FT         Replication      EC-Split       EC-2PC                                     Non-FT          Replication      EC-Split        EC-2PC
+                                           EC-Batch Local      EC-Batch Remote                                                       EC-Batch Local        EC-Batch Remote
+
+
+
+
+                                                                                               Throughput (Mops)
+                        300
+     99p latency (μs)
+
+
+
+
+                                                                                                                        1
+                        200                                                                                        10
+
+
+                        100
+                                                                                                                        0
+                                                                                                                   10
+                          0
+                              0        1        2        3       4      5      6      7                                     0.0      0.2     0.4     0.6     0.8     1.0    1.2       1.4
+                                                      Offered load (Mops)                                                                  Skew of object accessing pattern
+                        Figure 5: Microbenchmark load-latency curves.                                                       Figure 7: Impact of skew on throughput.
+                                  Non-FT         Replication      EC-Split       EC-2PC
+                                           EC-Batch Local      EC-Batch Remote              threads on 32 logical cores to access objects; the access pat-
+                        100                                                                 tern had a Zipfian-distributed [41] skew of 0.99. Such skews
+                                                                                            are common in real workloads for key/value stores [7].
+                         75
+                                                                                            Object access throughput and tail latency: Figure 5 shows
+     CDF (%)
+
+
+
+
+                         50                                                                 the 99th-percentile latency with various object access loads.
+                         25                                                                 All of the fault-tolerant schemes eventually hit a “hockey stick”
+                                                                                            in tail latency growth when the schemes could no longer catch
+                         0
+                              0        50         100      150      200       250     300   up with the offered load. EC-Batch Remote had the highest
+                                             Latency of remote object access (μs)           sustained throughput (6.0 Mops), which was 40% higher than
+Figure 6: Latency distribution of remote object accesses in                                 the throughput of the state-of-the-art EC-Split (4.3 Mops).
+the microbenchmark under an offered load of 2 Mops.                                         EC-Batch Local achieved 5.6 Mops, which was 30% higher
+                                                                                            than EC-Split. EC-Split had worse performance because it
+proaches: Non-FT (a non-fault-tolerant scheme that used                                     had to issue four RMA requests to swap in one span; thus, EC-
+RMA to swap spans), Replication (which replicated spans on                                  Split quickly became bottlenecked by network IO. In contrast,
+multiple nodes), EC-Split (the approach used by Hydra [29]),                                EC-Batch only issued one RMA request per swap-in.
+and EC-2PC (Table 1). We configured all fault tolerance                                        EC-Batch Remote had 18%-29% lower tail latency than
+schemes to tolerate up to two memory node failures. So,                                     EC-Split under the same load (before reaching the “hockey-
+the Replication scheme replicated each swapped-out span on                                  stick”). The reason was that EC-Split’s larger number of
+three memory nodes, whereas the EC schemes used six mem-                                    RMAs per swap-in left EC-Split more vulnerable to strag-
+ory nodes—four held data, and two held RS4.2 parity bits [43].                              glers [29]. Also recall that EC-Batch can support computation
+EC-Batch spawned two compaction threads by default.                                         offloading [3, 27, 44, 57], which is hard with EC-Split (§3.4).
+   As mentioned in Section 4, we also built an AIFM-like far                                   EC-2PC had the worst throughput because it relied on
+memory system. This system did not provide fault tolerance,                                 costly RPCs and 2PC protocols to swap out spans. Thus, EC-
+but it provided a useful comparison with our Non-FT Carbink                                 2PC could not reclaim local memory as fast as other schemes.
+version.                                                                                    The Replication scheme was bottlenecked by network band-
+   Carbink borrows the span sizes that are used by TCMalloc                                 width, since every swap-out incurred a 3× network write
+(§3.3). These parameters have been empirically observed to                                  penalty; in contrast, EC-based schemes used RS4.2 erasure
+reduce internal fragmentation. In our evaluation, EC-Batch                                  coding to reduce the write penalty to 1.5×.
+(both Local and Remote) grouped four equal-size spans into a                                Latency distribution of remote object accesses: Figure 6
+spanset, swapping out at the granularity of a spanset. Increas-                             shows the latency of accessing remote objects under 2 Mops
+ing spanset sizes would allow Carbink to issue larger batched                               of offered load. With this low offered load, Replication and
+RMAs, improving network efficiency. However, spansets                                       EC-Batch Remote achieved similar access latencies as Non-
+whose evictions are in progress must be locked in local mem-                                FT because none of the schemes were bottlenecked by net-
+ory while RMAs complete; thus, larger spanset sizes would                                   work bandwidth. EC-Batch Local had slightly higher remote
+delay the reclamation of larger portions of local memory.                                   access latencies. However, EC-Split had significantly higher
+                                                                                            access latencies (e.g., at the median and tail) than EC-Batch
+5.1                      Microbenchmarks                                                    Local and Remote; the reason was that EC-Split issued four
+                                                                                            times as many network IOs and thus was more sensitive to
+To get a preliminary idea of Carbink’s performance, we cre-                                 stragglers. EC-2PC’s tail latency was slightly higher than that
+ated a synthetic benchmark that wrote 15 million 1 KB objects                               of EC-Batch Local and Remote due to the overhead of costly
+(totalling 15 GB) to a remotable array. The compute node’s                                  RPCs and 2PC traffic.
+local memory had space to store 7.5 GB of objects (i.e., half                               Impact of skewness: Figure 7 shows how the skewness of
+of the total set). By default, the compute node spawned 128                                 object accesses impacted throughput. EC-Batch Remote and
+
+
+
+64                      16th USENIX Symposium on Operating Systems Design and Implementation                                                                       USENIX Association
+                 # Compac- Norm. remote Avg. # remote Avg. BW                                       Non-FT         Replication                           EC-Split       EC-2PC
+                tion threads mem usage logical cores (Gbps)                                                  EC-Batch Local                     EC-Batch Remote
+                      1        2.54         0.23        1.27                            60                                                           3
+
+
+
+
+                                                                   Throughput(TPSx1k)
+   EC-Batch
+
+
+
+
+                                                                                                                                 Normalized remote
+                      2        2.35         0.53        1.64
+
+
+
+
+                                                                                                                                   memory usage
+     Local
+                      3        2.28         0.56        1.76                            40                                                           2
+                      1        1.89         1.97        2.98
+   EC-Batch                                                                             20
+                      2        1.83         2.10        3.15                                                                                         1
+    Remote
+                      3        1.74         2.27        3.40
+ W/o compaction       0        3.03           –           –                             0                                                            0
+                                                                                             0     25     50        75    100                            0      25     50        75    100
+                                                                                                 Local memory (% of 50GB)                                     Local memory (% of 50GB)
+Table 2: Remote resource usage in the microbenchmark. The
+                                                                                        (a) Transaction throughput.   (b) Remote memory usage.
+remote memory usage is normalized with respect to the us-
+age of Non-FT. The number of remote logical cores and the                                     Figure 8: Transactional KV-store evaluation.
+network bandwidth are averaged across all six memory nodes.
+                                                                   object accesses, and had different working set behaviors.
+Local performed best due to their more efficient swapping          Transactional KV-store: This application implemented a
+approaches. However, the throughput of all schemes increased       transactional in-memory B-tree, exposing it via a key/value
+with higher skewness. The reason is that high skewness led         interface similar to that of MongoDB [37]. Each remotable
+to a smaller working set and thus a higher likelihood that         object was a 4 KB value stored in a B-tree leaf. The applica-
+hot objects were locally resident. In these scenarios, schemes     tion spawned 128 threads, and each thread processed 20 K
+with faster swapping were not rewarded as much.                    transactions. The compute node provisioned 32 logical cores,
+Remote resource usage with compaction: Table 2 shows               with the application overlapping execution of the threads for
+the impact of compaction on the average memory, CPU, and           higher throughput [26, 38, 44, 56]. Each transaction contained
+bandwidth usage per memory node. Without compaction, EC-           three reads and three writes, similar to the TPC-A bench-
+Batch used 3.03× remote memory (normalized with respect to         mark [53]. Each update created a new version of a particular
+Non-FT memory consumption). With two local compaction              key’s value; asynchronously, the application trimmed old ver-
+threads, EC-Batch Remote’s memory overhead reduced to              sions. The maximum working set size during the experiment
+1.83×. The memory reduction was at the expense of 2.1 cores        was roughly 50 GB.
+and 3.15 Gbps bandwidth on each memory node. With more             Throughput: Figure 8a shows the KV-store throughput when
+compaction threads, Carbink could further reduce memory            varying the size of local memory (normalized as a fraction
+usage at the cost of higher CPU and bandwidth utilization.         of the maximum working set size). In scenarios with less
+That being said, we note that the synthetic microbenchmark         than 50% local memory, EC-Batch Remote achieved higher
+application represented an extreme case of remote CPU and          transactions per second (TPS) than all other fault tolerance
+network usage, since the workload accessed objects without         schemes. For example, TPS for EC-Batch Remote was 1.5%-
+actually computing on them.                                        48% higher than that of EC-Split; this was because EC-Batch
+EC-Batch Remote vs. Local: EC-Batch Remote had higher              only needed one RMA request to swap in a span. EC-Batch
+throughput and lower tail latency than EC-Batch Local (Fig-        Remote was at most 29% slower than Non-FT, mainly due to
+ure 5). This was because EC-Batch Local’s compaction re-           the additional parity update required for fault tolerance. EC-
+quired (1) local CPUs for parity computation and (2) network       Batch Local was at most 13% slower than EC-Batch Remote.
+bandwidth for transferring span deltas and parity updates, leav-   EC-2PC performed the worst among EC schemes.
+ing fewer local resources for application threads and RMA             All schemes achieved similar throughput when the local
+reads. Because of EC-Batch Remote’s faster compaction, EC-         memory size was above 50%. The reason was that the average
+Batch Remote also used 28%-34% less remote memory than             working set size of the workload was only half the size of the
+EC-Batch Local (Table 2). However, EC-Batch Remote con-            maximum memory usage. The maximum memory usage only
+sumed more remote CPUs (2.10 vs. 0.53 cores) and more              occurred when the B-Tree had fallen very behind in culling
+network bandwidth (3.15 vs. 1.64 Gbps) than Local. In prac-        old versions of objects.
+tice, the Carbink runtime could transparently switch between       Remote memory usage: Figure 8b plots remote memory us-
+EC-Batch Remote and Local based on an application devel-           age as a function of local memory sizes; remote memory
+oper’s policy about resource/performance trade-offs.               usage is normalized with respect to that of Non-FT. Com-
+                                                                   pared to EC-Split, EC-Batch Remote and Local used up to
+5.2    Macrobenchmarks                                             35% and 93% more remote memory, respectively. EC-Batch
+                                                                   schemes defragmented remote memory using compaction,
+We evaluated Carbink using two memory-intensive applica-           but when local memory space was less than 50%, remote
+tions that would benefit from remote memory: an in-memory          compaction could not immediately defragment the spanset
+transactional key-value store, and a graph processing algo-        holes created by frequent span swap-ins. As local memory
+rithm. The two applications exhibited different patterns of        grew larger, span fetching became less frequent, making it
+
+
+
+USENIX Association                            16th USENIX Symposium on Operating Systems Design and Implementation                                                                     65
+                                      Non-FT         Replication                           EC-Split       EC-2PC                                      Memory node lost      Replication
+
+
+
+
+                                                                                                                            Throughput(TPSx1k)
+                                                                                                                                                                                                                 15
+
+
+
+
+                                                                                                                                                                                           Recovery time (sec)
+                                                                                                                                                                                                                          Replication
+                                                                                                                                                 60                         EC-Batch
+                                               EC-Batch Local                     EC-Batch Remote                                                                                                                         EC-Batch
+                                                                                                                                                                                                                 10
+Processing time (sec)
+
+
+
+
+                                                                                                                                                 40
+
+
+
+
+                                                                   Normalized remote
+                        80                                                             3
+
+
+
+
+                                                                     memory usage
+                        60                                                                                                                       20                                                              5
+                                                                                                                                                      12.2k              Fully recovered
+                                                                                       2                                                               TPS
+                        40                                                                                                                       0                                                               0
+                                                                                       1                                                                  80        85      90        95                              0     10      20        30    40
+                        20
+                                                                                                                                                                 Time (sec)                                                 Remote data size (GB)
+                        0                                                              0
+                             0       25     50        75    100                            0     20     40      60     80                        (a) KV-store TPS over time.                         (b) Microbenchmark recovery.
+                                   Local memory (% of 40GB)                                     Local memory (% of 40GB)
+
+                                 (a) Processing time.                                                                                                         Figure 10: Failure recovery evaluation.
+                                                          (b) Remote memory usage.
+                                      Figure 9: Graph processing evaluation.
+                                                                                                                             5.3                      Failure Recovery
+ easier for remote compaction to reclaim space. In this less
+ hectic environment, EC-Batch’s remote memory usage was                                                                     We measured the recovery time for an unplanned memory
+ similar to that of the other erasure-coding schemes.3                                                                      node failure in the KV-store, the graph processor, and the
+ Graph processing: We implemented a connected-                                                                              microbenchmark application. For the graph application, all
+ components algorithm [50] that found all sets of linked                                                                    schemes achieved similar processing time during unplanned
+ vertices in a graph. This kind of algorithm is critical to                                                                 failures; thus, in the text below, we focus on the KV-store and
+ various Google services. We evaluated the algorithm using                                                                  the microbenchmark.
+ the Friendster graph [30] which contained 65 million vertexes                                                              Transactional KV-store: Figure 10a shows the KV-store
+ and 1.8 billion edges. In the graph analysis code, each                                                                    throughput of Replication and EC-Batch Local, with a data
+ vertex’s adjacency list was referenced via remotable pointers.                                                             point collected every 100 ms before and after an unplanned
+ The total size of the objects stored in Carbink was roughly 40                                                             memory node failure. Upon detecting the failure, EC-Batch
+ GB. The application used 80 application threads that ran atop                                                              Local immediately reconstructed the lost data on a pre-
+ 80 logical cores. In our experimental results, the reported                                                                configured failover memory node. We gave the KV-store 15
+ processing times exclude graph loading, since graph loading                                                                GB of local memory, equivalent to 30% of the 50 GB maxi-
+ is dominated by disk latencies.                                                                                            mum working set size.
+    Figure 9a shows that all schemes had similar processing                                                                    The throughput of both schemes fluctuated sinusoidally be-
+ times as Non-FT, regardless of the local memory size. The                                                                  cause the KV-store frequently tried to swap in remote objects,
+ reason was that the graph application had a high compute-                                                                  but the swap-ins sometimes had to synchronously block until
+ to-network ratio—the application fetched all neighbors asso-                                                               eviction threads could reclaim enough local memory. After a
+ ciated with each vertex and then spent non-trivial time enu-                                                               memory node failed, EC-Batch needed 0.6 seconds to restore
+ merating each neighbor and computing on them. As a result                                                                  normal throughput, while replication needed 0.3 seconds. This
+ of this good spatial locality and high “think time,” the graph                                                             is because, during failure recovery, an EC-Batch read that tar-
+ application did not incur frequent data swapping, and thus                                                                 geted an affected span used the degraded read protocol which
+ avoided fault tolerance overhead that the KV-store could not.                                                              uses more bandwidth than a normal read (§3.5); in contrast,
+    Figure 9b shows that EC-Batch Local and Remote had                                                                      a Replication read that targeted an affected span consumed
+ similar remote memory usage as EC-Split: 15%-39% lower                                                                     the same amount of bandwidth as a read during non-failure-
+ than EC-2PC and roughly 50% lower than Replication. All                                                                    recovery. During recovery, the throughput of Replication and
+ EC-based schemes had lower remote memory overheads than                                                                    EC-Batch dropped an average of 35% and 36% respectively.
+ Replication because the erasure coding only incurred a 1.5×                                                                   EC-Batch required 9.7 seconds to fully regenerate the lost
+ space overhead for the extra parity data.                                                                                  data on the failover node, taking 1.7× longer than Replication.
+    EC-2PC used more memory than EC-Batch because the                                                                       This difference arose because, in EC-Batch, the new memory
+ graph workload randomly fetched diverse-sized spans. The                                                                   node read 4× span/parity information involving the lost data
+ random fetch sizes reflected the fact that different vertices                                                              and computed erasure codes to reconstruct the lost data. In
+ had different sizes for their adjacency lists. This lack of span                                                           contrast, Replication lost more data per memory node, but
+ size locality hindered dead space reclamation, since EC-2PC                                                                only read one copy of the lost data. Note that with EC-Batch,
+ had to wait longer for all of the spans in an erasure-coding                                                               degraded reads mostly happened during the first second of fail-
+ group to be swapped in. EC-Batch avoided this problem by                                                                   ure recovery; the skewed workload meant that a small number
+ bundling equal-sized spans into the same spanset and using                                                                 of objects were the targets of most reads, and once a hot object
+ remote compaction.                                                                                                         was pulled into local memory (perhaps by a degraded read),
+                                                                                                                            the object would not generate additional degraded reads.
+      3 The remote memory usage of triple-replication was slightly less than 3×                                             Microbenchmark: Figure 10b shows recovery times as a
+  the usage of Non-FT because Non-FT could swap out memory faster during                                                    function of the remote data size. The recovery time of EC-
+  periods of high local memory pressure.                                                                                    Batch increased almost linearly with the remote data size,
+
+
+
+  66                             16th USENIX Symposium on Operating Systems Design and Implementation                                                                                                                      USENIX Association
+                     Obj-based (RPC)     Obj-based (RMA)          Carbink Non-FT                      Carbink EC-Batch Remote
+                                                                                                                                Graph processing: Figure 11b shows the graph application’s
+                     60                                                              300
+
+
+
+
+                                                             Processing time (sec)
+                                                                                                                                processing time. When the local memory size was below
+Throughput(TPSx1k)
+
+
+
+
+                     40                                                              200                                        87.5%, Carbink performed 18%-58% faster than the object-
+                                                                                                                                based system with RMA. This is because, in the graph work-
+                     20                                                              100
+                                                                                                                                load, 4% of large objects occupied 50% of the overall data set.
+                     0                                                                0
+                                                                                                                                Carbink prioritized swapping out large cold objects (§3.3),
+                                                                                           0     25     50        75    100
+                          0     25     50        75    100
+                                                                                               Local memory (% of 40GB)
+                                                                                                                                keeping most small objects in local memory and reducing the
+                              Local memory (% of 50GB)
+                                                                                                                                miss rate for those objects. In contrast, the object-based sys-
+    (a) KV-store application.  (b) Graph application.
+                                                                                                                                tems did not consider object sizes when swapping, leading to
+ Figure 11: Application performance: AIFM-like object-                                                                          an increased miss rate for small objects. Note that, with larger
+ based systems and Carbink.                                                                                                     local memories, all schemes had similar performance; indeed,
+                                                                                                                                when all objects fit into local memory, the object-based sys-
+with 0.6 GB/s recovery speed. This speed was 12%-44%                                                                            tem with RPC slightly outperformed the rest because it did
+slower than Replication due to the larger amount of recovery                                                                    not require a dedicated core to poll for RMA completions.
+information that EC-Batch had to transfer around the network,
+and the computational overhead of generating erasure codes.
+                                                                                                                                6   Discussion
+   Prior work [10, 29, 58] also found that, during recovery,
+erasure-coding schemes had longer recovery times and worse                                                                      EC-Batch for paging-based systems: Carbink uses EC-
+performance degradation than replication schemes. However,                                                                      Batch to transparently expose far memory via remotable point-
+this drawback only happens for unplanned failures which, in                                                                     ers. However, EC-Batch can also be used to expose far mem-
+our production environment, are rare compared to planned                                                                        ory via OS paging mechanisms [5, 22, 46]. In a traditional
+failures; in an erasure-coding scheme, handling a planned                                                                       paging-based approach for far memory, a compute node swaps
+failure just requires simple copying of the information on a                                                                    in and out at the granularity of a page. However, a compute
+departing memory node, and does not incur additional work                                                                       node can use EC-Batch to treat each page as a span, such that
+to find parity information or recompute erasure coding. Thus,                                                                   pages are swapped out at the “pageset” granularity, and pages
+in our deployment setting where unplanned failures are rare,                                                                    are swapped in at the page granularity.
+erasure-coding schemes (which have lower memory utiliza-                                                                        Custom one-sided operations: EC-Batch requires memory
+tion than replication schemes) are very attractive.                                                                             nodes to calculate span deltas and parity updates (§3.4.2). In
+                                                                                                                                our Carbink prototype, memory nodes use separate threads
+ 5.4                          Comparison with AIFM-like Systems                                                                 to execute these calculations. However, memory nodes could
+                                                                                                                                instead implement them as custom one-sided operations in the
+We compared span-based swapping in Carbink with the object-                                                                     network stack, such that the network stack itself performs the
+based approach used in AIFM [44]. We implemented two                                                                            calculations, avoiding the need to context-switch to external
+AIFM-like systems using our threading and network stack                                                                         threads. This approach has been used in prior work [6, 9, 35,
+(§4). The first system used RPCs to swap individual objects,                                                                    47, 48] to avoid thread scheduling overheads.
+with the remote memory nodes tracking the object-to-remote-                                                                     Designing the memory manager: We used a centralized
+location mapping (as done in AIFM). Our second object-                                                                          manager because such a manager (1) simplified our overall
+granularity swapping system used more-efficient RMAs to                                                                         design, and (2) made it easier to drive memory utilization high
+swap objects, and had compute nodes track the mapping be-                                                                       (because a centralized manager will have a global, accurate
+tween objects and their remote locations; recall that RMA is                                                                    view of memory allocation metadata). A similarly-centralized
+one-sided, so compute nodes could not rely on memory nodes                                                                      memory manager is used by the distributed transaction system
+to synchronously update mappings during swaps. Like the                                                                         FaRM [16]. If the centralized manager became unavailable,
+original AIFM, neither system provided fault tolerance.                                                                         Carbink could fall back to a decentralized memory allocation
+Transactional KV-store: Figure 11a shows that, if local                                                                         scheme like the one used by Hydra [29] or INFINISWAP [22].
+memory was too small to hold the average working set, Non-                                                                         The state maintained by the memory manager is not large.
+FT Carbink had 45%-167% higher throughput than the AIFM-                                                                        With 1 GB regions, we expect up to 500 regions in a typical
+like system with RPC. The reason is that, when local memory                                                                     memory node (similar to FaRM [16]). With thousands of
+pressure was high, more swapping occurred, and the better                                                                       memory nodes, the memory manager just needs to store a few
+efficiency of RMAs over RPCs became important. However,                                                                         MBs of state for region assignments.
+Non-FT Carbink achieved 5.6%-15% lower throughput than                                                                          Fault tolerance for compute nodes: In Carbink, a compute
+the object-based system with RMA. This was due to swap-in                                                                       node does not share memory with other compute nodes. Thus,
+amplification. For example, Non-FT Carbink might swap in                                                                        a Carbink application can checkpoint its own state without
+an 8KB span but only use one 4KB object in the span; this                                                                       fear of racing with other compute nodes that modify the state
+never happens in a system that swaps at an object granularity.                                                                  being checkpointed. Checkpoint data could be placed in a
+
+
+
+ USENIX Association                                                                                   16th USENIX Symposium on Operating Systems Design and Implementation                  67
+                   Fast Low Fast                  Coding         a Cocytus-style approach, a BCStore compute node buffers
+                                 Interface
+                   s/o mem s/i                 granularity
+                                                                 outgoing writes; this approach allows the node to batch the
+      On-disk rpl. 7 3 3          Various            –
+    In-memory rpl. 3 7 3          Various            –           computation of parity fragments (and thus issue fewer updates
+      Hydra [29]    3 3 7         Paging     Split 4KB pages     to remote data and parity regions). Batching reduces network
+     Cocytus [10] 3 3 7          KV-store   Across 4KB pages     overhead at the cost of increasing write latency.
+     BCStore [31] 3 3 7          KV-store      Across objs
+                                                                    Both Cocytus and BCStore rely on two-sided RPCs to ma-
+      Hybrid [32] 7      7 3     KV-store    Split 4KB pages
+       Carbink      3 3 3 Remotable pointers Across spans        nipulate far memory. RPCs incur software-level overheads
+                                                                 involving thread scheduling and context switching on remote
+Table 3: Comparison of existing fault-tolerant approaches        nodes. To avoid these costs, Carbink eschews RPCs for one-
+for far memory. “Fast s/o” indicates whether a system can        side RMA operations. Carbink also issues fewer parity up-
+swap out at network/memory speeds. “Low mem” means that          dates than Cocytus; whereas Cocytus uses expensive 2PC
+a system has relatively low memory pressure. “Fast s/i” refers   to update parity information during every write, Carbink de-
+to whether a system can swap in at network/memory speeds.        fers parity updates until compaction occurs on remote nodes
+                                                                 (§3.4.2). Carbink’s compaction approach is also more effi-
+                                                                 cient than that of BCStore. BCStore’s compaction algorithm
+non-Carbink store, obviating the need to track how check-
+                                                                 performs actual copying of data objects on memory nodes,
+pointed spans move across Carbink memory nodes during
+                                                                 whereas Carbink compaction just manipulates span pointers
+compaction and invalidation. Alternatively, Carbink itself
+                                                                 inside of spanset metadata.
+could store checkpoints, e.g., in the fault-tolerant address
+                                                                    A far memory system could use both replication and erasure
+space of a well-known Carbink application whose sole pur-
+                                                                 coding [32]. For example, during a Hydra-style swap-out, a
+pose is to store checkpoints.
+                                                                 span would be erasure-coded and the fragments written to
+                                                                 memory nodes; however, a full replica of the span would
+7     Related Work                                               also be written out. Relative to Carbink, this hybrid approach
+Fault tolerance for far memory: Many far memory systems          would have lower reconstruction costs (assuming that the full
+do not provide fault tolerance [2, 44, 55]. Of the systems       replica did not live on the failed node). However, Carbink
+that do, most replicate swapped-out data to local disks or       would have lower memory overheads because no full replica
+remote ones [5, 22, 46]. Unfortunately, this approach forces     of a span would be stored. Carbink would also have faster
+application performance to bottleneck on disk bandwidth or       swap-outs, because swap-outs in the hybrid scheme would
+disk IOPs during bursty workloads or failure recovery [29].      require an EC-2PC-like mechanism to ensure consistency.
+This behavior is unattractive, since a primary goal of a far        Table 3 summarizes the strengths and weaknesses of the
+memory system is to have applications run at memory speeds       various systems discussed above.
+as much as possible.                                             Memory compaction: In Carbink, the far memory regions
+   Like Carbink, Hydra [29] is a far memory system that          used by a program become fragmented as spans are swapped
+provides fault tolerance by writing erasure-coded local mem-     in. Memory compaction is a well-studied topic in the literature
+ory data to far RAM. Hydra uses the EC-Split coding ap-          about “moving” garbage collectors for managed languages
+proach that we describe in Section 3.4. As we demonstrate in     (e.g., [11, 18, 49]). Moving garbage collection is also possible
+Section 5, Carbink’s erasure-coding scheme provides better       for C/C++ programs; Mesh [40] represents the state-of-the-art.
+application performance in exchange for somewhat higher          With respect to this prior work, Carbink’s unique challenge
+memory consumption. Carbink’s coding scheme also enables         is that the compaction algorithm (§3.4.2) must compose well
+the offloading of computations to far memory nodes. Such of-     with an erasure coding scheme that governs how objects move
+floading can significantly improve the performance of various    between local memory and far memory.
+applications [3, 27, 44, 57].
+Fault tolerance for in-memory transactions and KV-
+                                                                 8   Conclusion
+stores: In-memory transaction systems typically provide fault    Carbink is a far memory system that provides low-latency,
+tolerance by replicating data across the memory of multiple      low-overhead fault tolerance. Carbink erasure-codes data us-
+nodes [15, 16, 26]. These approaches suffer from the classic     ing a span-centric approach that does not expose swap-in
+disadvantages of replication: double or triple storage over-     operations to stragglers. Whenever possible, Carbink uses
+head, and the associated increase in network traffic.            efficient one-sided RMAs to exchange data between com-
+   Recent in-memory KV-stores use erasure coding to provide      pute nodes and memory nodes. Carbink also uses novel com-
+fault tolerance. For example, Cocytus [10] and BCStore [31]      paction techniques to asynchronously defragment far memory.
+only rely on in-memory replication to store small instances      Compared to Hydra, a state-of-the-art fault-tolerant system
+of metadata; object data is erasure-coded using a default page   for far memory, Carbink has 29% lower tail latency and 48%
+size of 4KB. Cocytus erasure-codes using a scheme that re-       higher application performance, with at most 35% higher
+sembles EC-2PC (§3.4). To reduce the network utilization of      memory usage.
+
+
+
+68    16th USENIX Symposium on Operating Systems Design and Implementation                                USENIX Association
+Acknowledgments                                               [10] Haibo Chen, Heng Zhang, Mingkai Dong, Zhaoguo
+                                                                   Wang, Yubin Xia, Haibing Guan, and Binyu Zang. Effi-
+We thank our shepherd Luís Rodrigues and the anonymous
+                                                                   cient and Available In-Memory KV-Store with Hybrid
+reviewers for their insightful comments. We also thank Kim
+                                                                   Erasure Coding and Replication. ACM Transactions on
+Keeton and Jeff Mogul for their comments on early drafts of
+                                                                   Storage (TOS), 13(3):1–30, 2017.
+the paper, and Maria Mickens for her comments on a later
+draft. Yang Zhou and Minlan Yu were supported in part by      [11] Jon Coppeard. Compacting Garbage Collection in Spi-
+NSF CNS-1955422 and CNS-1955487.                                   derMonkey. https://hacks.mozilla.org/2015/0
+                                                                   7/compacting-garbage-collection-in-spide
+References                                                         rmonkey/, 2015.
+                                                              [12] Fernando J. Corbato. A Paging Experiment with the
+ [1] Ittai Abraham, Dahlia Malkhi, Kartik Nayak, Ling Ren,
+                                                                   Multics System. Technical report, MASSACHUSETTS
+     and Maofan Yin. Sync HotStuff: Simple and Practical
+                                                                   INST OF TECH CAMBRIDGE PROJECT MAC, 1968.
+     Synchronous State Machine Replication. In Proceed-
+     ings of IEEE Symposium on Security and Privacy, pages    [13] James C. Corbett, Jeffrey Dean, Michael Epstein, An-
+     106–118, 2020.                                                drew Fikes, Christopher Frost, Jeffrey John Furman, San-
+                                                                   jay Ghemawat, Andrey Gubarev, Christopher Heiser, Pe-
+ [2] Marcos K. Aguilera, Nadav Amit, Irina Calciu, Xavier
+                                                                   ter Hochschild, and et al. Spanner: Google’s Globally
+     Deguillard, Jayneel Gandhi, Stanko Novakovic, Arun
+                                                                   Distributed Database. ACM Transactions on Computer
+     Ramanathan, Pratap Subrahmanyam, Lalith Suresh, Ki-
+                                                                   Systems (TOCS), 31(3):1–22, 2013.
+     ran Tati, and et al. Remote Regions: A Simple Abstrac-
+     tion for Remote Memory. In Proceedings of USENIX         [14] Jeffrey Dean and Sanjay Ghemawat. MapReduce: Sim-
+     ATC, pages 775–787, 2018.                                     plified Data Processing on Large Clusters. Communica-
+ [3] Marcos K Aguilera, Kimberly Keeton, Stanko No-                tions of the ACM, 51(1):107–113, 2008.
+     vakovic, and Sharad Singhal. Designing Far Memory        [15] Aleksandar Dragojević, Dushyanth Narayanan, Miguel
+     Data Structures: Think Outside the Box. In Proceedings        Castro, and Orion Hodson. FaRM: Fast Remote Mem-
+     of ACM HotOS, pages 120–126, 2019.                            ory. In Proceedings of USENIX NSDI, pages 401–414,
+ [4] Shoaib Akram, Jennifer B. Sartor, Kathryn S. McKinley,        2014.
+     and Lieven Eeckhout. Write-Rationing Garbage Col-
+                                                              [16] Aleksandar Dragojević, Dushyanth Narayanan, Ed-
+     lection for Hybrid Memories. ACM SIGPLAN Notices,
+                                                                   mund B. Nightingale, Matthew Renzelmann, Alex
+     53(4):62–77, 2018.
+                                                                   Shamis, Anirudh Badam, and Miguel Castro. No Com-
+ [5] Emmanuel Amaro, Christopher Branner-Augmon, Zhi-              promises: Distributed Transactions with Consistency,
+     hong Luo, Amy Ousterhout, Marcos K. Aguilera, Au-             Availability, and Performance. In Proceedings of ACM
+     rojit Panda, Sylvia Ratnasamy, and Scott Shenker. Can         SOSP, pages 54–70, 2015.
+     Far Memory Improve Job Throughput? In Proceedings
+                                                              [17] Jason Evans. A Scalable Concurrent malloc (3) Imple-
+     of ACM EuroSys, pages 1–16, 2020.
+                                                                   mentation for FreeBSD. In Proceedings of BSDCan
+ [6] Emmanuel Amaro, Zhihong Luo, Amy Ousterhout,                  Conference, 2006.
+     Arvind Krishnamurthy, Aurojit Panda, Sylvia Rat-
+     nasamy, and Scott Shenker. Remote Memory Calls.          [18] Robert R. Fenichel and Jerome C. Yochelson. A LISP
+     In Proceedings of ACM HotNets, pages 38–44, 2020.             Garbage-Collector for Virtual-Memory Computer Sys-
+                                                                   tems. Communications of the ACM, 12(11):611–612,
+ [7] Berk Atikoglu, Yuehai Xu, Eitan Frachtenberg, Song            1969.
+     Jiang, and Mike Paleczny. Workload Analysis of a
+     Large-Scale Key-Value Store. ACM SIGMETRICS Per-         [19] Joseph E. Gonzalez, Yucheng Low, Haijie Gu, Danny
+     formance Evaluation Review, 40(1):53–64, 2012.                Bickson, and Carlos Guestrin. Powergraph: Distributed
+                                                                   Graph-Parallel Computation on Natural Graphs. In Pro-
+ [8] Cristina Băsescu and Bryan Ford. Immunizing Systems          ceedings of USENIX OSDI, pages 17–30, 2012.
+     from Distant Failures by Limiting Lamport Exposure.
+     In Proceedings of ACM HotNets, pages 199–205, 2021.      [20] Joseph E. Gonzalez, Reynold S. Xin, Ankur Dave,
+                                                                   Daniel Crankshaw, Michael J. Franklin, and Ion Stoica.
+ [9] Matthew Burke, Shannon Joyner, Adriana Szekeres, Ja-          Graphx: Graph Processing in a Distributed Dataflow
+     cob Nelson, Irene Zhang, and Dan R.K. Ports. PRISM:           Framework. In Proceedings of USENIX OSDI, pages
+     Rethinking the RDMA Interface for Distributed Sys-
+                                                                   599–613, 2014.
+     tems. In Proceedings of USENIX SOSP, pages 228–242,
+     2021.
+
+
+USENIX Association                         16th USENIX Symposium on Operating Systems Design and Implementation         69
+[21] Google. TCMalloc Open Source. https://github.c            [33] Yucheng Low, Joseph E. Gonzalez, Aapo Kyrola, Danny
+     om/google/tcmalloc.                                            Bickson, Carlos E. Guestrin, and Joseph Hellerstein.
+                                                                    Graphlab: A New Framework for Parallel Machine
+[22] Juncheng Gu, Youngmoon Lee, Yiwen Zhang, Mosharaf              Learning. arXiv preprint arXiv:1408.2041, 2014.
+     Chowdhury, and Kang G. Shin. Efficient Memory Dis-
+     aggregation with INFINISWAP. In Proceedings of            [34] Chengzhi Lu, Kejiang Ye, Guoyao Xu, Cheng-Zhong
+     USENIX NSDI, pages 649–667, 2017.                              Xu, and Tongxin Bai. Imbalance in the Cloud: An Analy-
+                                                                    sis on Alibaba Cluster Trace. In Proceedings of IEEE In-
+[23] Xianglong Huang, Stephen M Blackburn, Kathryn S.
+                                                                    ternational Conference on Big Data, pages 2884–2892,
+     McKinley, J. Eliot B. Moss, Zhenlin Wang, and Perry
+                                                                    2017.
+     Cheng. The Garbage Collection Advantage: Improving
+     Program Locality. ACM SIGPLAN Notices, 39(10):69–         [35] Michael Marty, Marc de Kruijf, Jacob Adriaens, Christo-
+     80, 2004.                                                      pher Alfeld, Sean Bauer, Carlo Contavalli, Michael Dal-
+                                                                    ton, Nandita Dukkipati, William C. Evans, Steve Grib-
+[24] Andrew Hamilton Hunter, Chris Kennelly, Paul Turner,
+                                                                    ble, and et al. Snap: A Microkernel Approach to Host
+     Darryl Gove, Tipp Moseley, and Parthasarathy Ran-
+                                                                    Networking. In Proceedings of ACM SOSP, pages 399–
+     ganathan. Beyond Malloc Efficiency to Fleet Efficiency:
+                                                                    413, 2019.
+     A Hugepage-Aware Memory Allocator. In Proceedings
+     of USENIX OSDI, pages 257–273, 2021.                      [36] Paul E. McKenney and John D. Slingwine. Read-Copy
+                                                                    Update: Using Execution History to Solve Concurrency
+[25] Intel. Intel Intelligent Storage Acceleration Library.
+                                                                    Problems. In Proceedings of Parallel and Distributed
+     https://github.com/intel/isa-l.
+                                                                    Computing and Systems, pages 509–518, 1998.
+[26] Anuj Kalia, Michael Kaminsky, and David G. Andersen.
+                                                               [37] MongoDB Inc. MongoDB Open Source. https://gi
+     FaSST: Fast, Scalable and Simple Distributed Trans-
+                                                                    thub.com/mongodb/mongo.
+     actions with Two-Sided RDMA Datagram RPCs. In
+     Proceedings of USENIX OSDI, pages 185–201, 2016.          [38] Amy Ousterhout, Joshua Fried, Jonathan Behrens, Adam
+[27] Dario Korolija, Dimitrios Koutsoukos, Kimberly Kee-            Belay, and Hari Balakrishnan. Shenango: Achieving
+     ton, Konstantin Taranov, Dejan Milojičić, and Gustavo        High CPU Efficiency for Latency-Sensitive Datacenter
+     Alonso. Farview: Disaggregated Memory with Operator            Workloads. In Proceedings of USENIX NSDI, pages
+     Off-loading for Database Engines. In Proceedings of            361–378, 2019.
+     Conference on Innovative Data Systems Research, 2022.     [39] John Ousterhout, Arjun Gopalan, Ashish Gupta, Ankita
+[28] Jakub Łacki,
+             ˛    Vahab Mirrokni, and Michał Włodarczyk.            Kejriwal, Collin Lee, Behnam Montazeri, Diego Ongaro,
+     Connected Components at Scale via Local Contractions.          Seo Jin Park, Henry Qin, Mendel Rosenblum, and et al.
+     arXiv preprint arXiv:1807.10727, 2018.                         The RAMCloud Storage System. ACM Transactions on
+                                                                    Computer Systems (TOCS), 33(3):1–55, 2015.
+[29] Youngmoon Lee, Hasan Al Maruf, Mosharaf Chowd-
+     hury, Asaf Cidon, and Kang G. Shin. Mitigating            [40] Bobby Powers, David Tench, Emery D. Berger, and An-
+     the Performance-Efficiency Tradeoff in Resilient Mem-          drew McGregor. Mesh: Compacting Memory Manage-
+     ory Disaggregation. arXiv preprint arXiv:1910.09727,           ment for C/C++ Applications. In Proceedings of ACM
+     2019.                                                          PLDI, pages 333–346, 2019.
+
+[30] Jure Leskovec. Friendster Social Network Dataset. ht      [41] David M.W. Powers. Applications and Explanations of
+     tps://snap.stanford.edu/data/com-Friends                       Zipf’s Law. In Proceedings of New Methods in Lan-
+     ter.html.                                                      guage Processing and Computational Natural Language
+                                                                    Learning, 1998.
+[31] Shenglong Li, Quanlu Zhang, Zhi Yang, and Yafei Dai.
+     BCStore: Bandwidth-Efficient In-Memory KV-store           [42] KV Rashmi, Mosharaf Chowdhury, Jack Kosaian, Ion
+     with Batch Coding. Proceedings of IEEE International           Stoica, and Kannan Ramchandran. EC-Cache: Load-
+     Conference on Massive Storage Systems and Technol-             Balanced, Low-Latency Cluster Caching with Online
+     ogy, 2017.                                                     Erasure Coding. In Proceedings of USENIX OSDI,
+                                                                    pages 401–417, 2016.
+[32] Yuzhe Li, Jiang Zhou, Weiping Wang, and Yong Chen.
+     RE-Store: Reliable and Efficient KV-Store with Erasure    [43] Irving S. Reed and Gustave Solomon. Polynomial Codes
+     Coding and Replication. In Proceedings of IEEE Inter-          over Certain Finite Fields. Journal of the Society for In-
+     national Conference on Cluster Computing, pages 1–12,          dustrial and Applied Mathematics, 8(2):300–304, 1960.
+     2019.
+
+
+70   16th USENIX Symposium on Operating Systems Design and Implementation                               USENIX Association
+[44] Zhenyuan Ruan, Malte Schwarzkopf, Marcos K. Aguil-           Aravind Anbudurai, and et al. Twine: A Unified Clus-
+     era, and Adam Belay. AIFM: High-Performance,                 ter Management System for Shared Infrastructure. In
+     Application-Integrated Far Memory. In Proceedings            Proceedings of USENIX OSDI, pages 787–803, 2020.
+     of USENIX OSDI, pages 315–332, 2020.
+                                                             [52] Muhammad Tirmazi, Adam Barker, Nan Deng, Md E.
+[45] Fred B. Schneider. Implementing Fault-Tolerant Ser-          Haque, Zhijing Gene Qin, Steven Hand, Mor Harchol-
+     vices Using the State Machine Approach: A Tutorial.          Balter, and John Wilkes. Borg: the Next Generation. In
+     ACM Computing Surveys (CSUR), 22(4):299–319, 1990.           Proceedings of ACM EuroSys, pages 1–14, 2020.
+[46] Yizhou Shan, Yutong Huang, Yilun Chen, and Yiying       [53] Transaction Processing Performance Council (TPC).
+     Zhang. LegoOS: A Disseminated, Distributed OS for            TPC-A. http://tpc.org/tpca/default5.asp.
+     Hardware Resource Disaggregation. In Proceedings of
+     USENIX OSDI, pages 69–87, 2018.                         [54] Volt Active Data. VoltDB. https://www.voltdb.c
+                                                                  om/.
+[47] David Sidler, Zeke Wang, Monica Chiosa, Amit Kulka-
+     rni, and Gustavo Alonso. StRoM: Smart Remote Mem-       [55] Chenxi Wang, Haoran Ma, Shi Liu, Yuanqi Li, Zhenyuan
+     ory. In Proceedings of ACM EuroSys, pages 1–16, 2020.        Ruan, Khanh Nguyen, Michael D. Bond, Ravi Netravali,
+                                                                  Miryung Kim, and Guoqing Harry Xu. Semeru: A
+[48] Arjun Singhvi, Aditya Akella, Maggie Anderson, Rob
+                                                                  Memory-Disaggregated Managed Runtime. In Proceed-
+     Cauble, Harshad Deshmukh, Dan Gibson, Milo M.K.
+                                                                  ings of USENIX OSDI, pages 261–280, 2020.
+     Martin, Amanda Strominger, Thomas F. Wenisch, and
+     Amin Vahdat. CliqueMap: Productionizing an RMA-         [56] Xingda Wei, Zhiyuan Dong, Rong Chen, and Haibo
+     Based Distributed Caching System. In Proceedings of          Chen. Deconstructing RDMA-Enabled Distributed
+     ACM SIGCOMM, pages 93–105, 2021.                             Transactions: Hybrid Is Better! In Proceedings of
+                                                                  USENIX OSDI, pages 233–251, 2018.
+[49] SUN Microystems. Memory Management in the Java
+     HotSpot Virtual Machine, 2006.                          [57] Jie You, Jingfeng Wu, Xin Jin, and Mosharaf Chowd-
+                                                                  hury. Ship Compute or Ship Data? Why Not Both? In
+[50] Michael Sutton, Tal Ben-Nun, and Amnon Barak. Op-
+                                                                  Proceedings of USENIX NSDI, pages 633–651, 2021.
+     timizing Parallel Graph Connectivity Computation via
+     Subgraph Sampling. In Proceedings of IEEE Interna-      [58] Zhe Zhang, Amey Deshpande, Xiaosong Ma, Eno
+     tional Parallel and Distributed Processing Symposium,        Thereska, and Dushyanth Narayanan. Does Erasure
+     pages 12–21, 2018.                                           Coding Have a Role to Play in My Data Center? Mi-
+[51] Chunqiang Tang, Kenny Yu, Kaushik Veeraraghavan,             crosoft Research Technical Report, 2010.
+     Jonathan Kaldor, Scott Michelson, Thawan Kooburat,
+
+
+
+
+USENIX Association                        16th USENIX Symposium on Operating Systems Design and Implementation       71
+

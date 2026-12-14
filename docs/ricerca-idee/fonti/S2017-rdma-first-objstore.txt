@@ -1,0 +1,489 @@
+URL: https://arxiv.org/pdf/2509.13997
+Scaricata: 2026-12-14 01:16 UTC
+HTTP: 200 application/pdf 
+---
+                                           An RDMA-First Object Storage System with SmartNIC Offload
+                                                                 Yu Zhu                                              Aditya Dhakal                                            Pedro Bruel
+                                                              ETH Zurich                                         Hewlett Packard Labs                                     Hewlett Packard Labs
+                                                              Switzerland                                            United States                                           United States
+                                                          yu.zhu@inf.ethz.ch                                    aditya.dhakal@hpe.com                                       bruel@hpe.com
+
+                                                         Gourav Rattihalli                                           Yunming Xiao                                          Johann Lombardi
+                                                       Hewlett Packard Labs                       Chinese University of Hong Kong, Shenzhen                             Hewlett Packard Enterprise
+                                                           United States                                            China                                                        France
+                                                     gourav.rattihalli@hpe.com                           yunmingxiao@cuhk.edu.cn                                        johann.lombardi@hpe.com
+arXiv:2509.13997v1 [cs.AR] 17 Sep 2025
+
+
+
+
+                                                                                                                    Dejan Milojicic
+                                                                                                                Hewlett Packard Labs
+                                                                                                                     United States
+                                                                                                               dejan.milojicic@hpe.com
+
+                                         Abstract                                                                                System with SmartNIC Offload. In Workshops of the International Conference
+                                         AI training and inference impose sustained, fine-grain I/O that                         for High Performance Computing, Networking, Storage and Analysis (SC
+                                                                                                                                 Workshops ’25), November 16–21, 2025, St Louis, MO, USA. ACM, New York,
+                                         stresses host-mediated, TCP-based storage paths. Motivated by
+                                                                                                                                 NY, USA, 8 pages. https://doi.org/10.1145/3731599.3767522
+                                         kernel-bypass networking and user-space storage stacks, we re-
+                                         visit POSIX-compatible object storage for GPU-centric pipelines.
+                                         We present ROS2, an RDMA-first object storage system design                             1     Introduction
+                                         that offloads the DAOS client to an NVIDIA BlueField-3 Smart-                           Remote Direct Memory Access (RDMA) has emerged as a crit-
+                                         NIC while leaving the DAOS I/O engine unchanged on the storage                          ical technology for high-performance data movement, enabling
+                                         server. ROS2 separates a lightweight control plane (gRPC for names-                     low-latency and high-throughput communication by bypassing
+                                         pace and capability exchange) from a high-throughput data plane                         the CPU in the data path and allowing direct memory-to-memory
+                                         (UCX/libfabric over RDMA or TCP) and removes host mediation                             transfers between endpoints [24, 34]. While RDMA has been widely
+                                         from the data path.                                                                     adopted in traditional high-performance computing (HPC) environ-
+                                            Using FIO/DFS across local and remote configurations, we find                        ments, the recent prosperity of artificial intelligence (AI) workloads,
+                                         that on server-grade CPUs RDMA consistently outperforms TCP                             especially large language models (LLM), introduces a new set of
+                                         for both large sequential and small random I/O. When the RDMA-                          requirements that differ fundamentally from those of conventional
+                                         driven DAOS client is offloaded to BlueField-3, end-to-end perfor-                      HPC tasks. Modern AI training pipelines [23, 43], particularly those
+                                         mance is comparable to the host, demonstrating that SmartNIC                            involving large-scale models, demand frequent access to massive
+                                         offload preserves RDMA efficiency while enabling DPU-resident                           datasets with stringent latency and throughput constraints, making
+                                         features such as multi-tenant isolation and inline services (e.g.,                      efficient data movement an indispensable factor for end-to-end
+                                         encryption/decryption) close to the NIC. In contrast, TCP on the                        performance.
+                                         SmartNIC lags host performance, underscoring the importance of
+                                         RDMA for offloaded deployments.                                                                                                                       Collaboration Workspace
+                                                                                                                                        Ingest & Filter
+                                                                                                                                                            1. Data               2. Model     POSIX Compatible,
+                                                                                                                                       High throughput,
+                                            Overall, our results indicate that an RDMA-first, SmartNIC-                                  Large capacity   Preparation            Development   Sharable,
+                                                                                                                                                                                               High reliability
+                                         offloaded object-storage stack is a practical foundation for scaling
+                                         data delivery in modern LLM training environments; integrating
+                                                                                                                                                                  Large Language Models
+                                         optional GPU-direct placement for LLM tasks is left for future work.
+
+                                         Keywords                                                                                Dataset & Checkpoint
+                                                                                                                                      High throughput,     3. Model                4. Model
+                                                                                                                                                                                               Model Deployment
+                                                                                                                                                                                               High concurrency,
+                                                                                                                                           Low latency     Training               Inference
+                                         SmartNICs, DAOS, Storage, RDMA                                                                                                                        High throughput
+
+
+                                         ACM Reference Format:
+                                         Yu Zhu, Aditya Dhakal, Pedro Bruel, Gourav Rattihalli, Yunming Xiao,                        Figure 1: Diverse requirements of storage for LLM tasks.
+                                         Johann Lombardi, and Dejan Milojicic. 2025. An RDMA-First Object Storage
+                                                                                                                                    Despite RDMA’s proven advantages, it remains largely absent
+                                                                                                                                 from contemporary cloud object storage services, which rely on
+                                         This work is licensed under a Creative Commons Attribution 4.0 International License.   TCP-based protocols over HTTP for their accessibility, scalabil-
+                                         SC Workshops ’25, St Louis, MO, USA                                                     ity, and multi-tenancy [33, 35]. These designs, while robust for
+                                         © 2025 Copyright held by the owner/author(s).
+                                         ACM ISBN 979-8-4007-1871-7/2025/11                                                      general-purpose workloads, introduce significant software stack
+                                         https://doi.org/10.1145/3731599.3767522                                                 overheads and network inefficiencies that become bottlenecks for
+SC Workshops ’25, November 16–21, 2025, St Louis, MO, USA                                                                           Zhu et al.
+
+
+AI training at scale. In contrast, recent efforts such as DeepSeek     average bytes fetched per sample after compression. Even conser-
+3FS [2] have demonstrated the substantial performance benefits of      vative choices yield multi-GiB/s per node and substantial small-I/O
+applying RDMA to distributed storage in AI training environments,      pressure due to shuffling and mixed datasets. Under these condi-
+achieving dramatic reductions in data access latency and improved      tions, host-mediated TCP paths incur nontrivial per-I/O overhead
+I/O parallelism.                                                       and CPU utilization, whereas RDMA’s kernel-bypass, zero-copy
+   In this work we integrate RDMA into an object-storage stack         transfers better match GPU/NVLink speeds. These trends moti-
+and quantify its advantages over TCP for AI data paths. Using          vate the RDMA-first, SmartNIC-offloaded object-storage design
+Distributed Asynchronous Object Storage (DAOS [27]) as a repre-        evaluated in this work.
+sentative system, we offload the POSIX-compatible DFS (DAOS File
+System) client/data plane to an NVIDIA BlueField-3 SmartNIC [12]       2.2     DeepSeek 3FS
+to reduce host involvement and enable stronger multi-tenant iso-       DeepSeek 3FS [2], also known as the Fire-Flyer File System, is a dis-
+lation. Our evaluation measures end-to-end throughput and IOPS         tributed storage system explicitly designed to meet the extreme I/O
+for remote NVMe access under TCP and RDMA on server-grade              demands of large-scale AI training and inference. Its architecture
+CPUs and a BlueField-3 SmartNIC. In our experiments, RDMA gen-         tightly integrates NVMe SSD storage with RDMA-capable high-
+erally outperformed TCP on the host, and RDMA on the SmartNIC          speed networks to enable direct, low-latency, and high-throughput
+achieved performance comparable to the host, whereas SmartNIC-         data access from compute nodes.
+based TCP was markedly lower. We also outline an optional exten-          RDMA-centric design. 3FS employs RDMA as its primary trans-
+sion for direct GPU placement via GPUDirect RDMA [3]; imple-           port, allowing compute nodes to directly read from and write to
+menting and evaluating this extension is beyond the scope of this      remote NVMe storage without intermediate CPU copies or kernel
+paper and part of ongoing work.                                        involvement. This zero-copy, kernel-bypass communication model
+   With this paper, we make the following contributions:               significantly reduces data access latency and maximizes bandwidth
+     • We implement an RDMA-first, POSIX-compatible DAOS client        utilization, which is critical when scaling AI training to thousands
+       on an NVIDIA BlueField-3 SmartNIC, separating a small           of GPUs. In production deployments with 200 Gbps InfiniBand and
+       gRPC control plane from a high-throughput data plane (UCX       180 storage servers, 3FS has achieved an aggregate read bandwidth
+       [21] or libfabric [6] over RDMA or TCP) and keeping the         of 6.6 TiB/s.
+       host CPU off the fast path.                                        Alignment with AI workflow patterns. 3FS targets the data-
+     • We conduct a systematic evaluation spanning raw NVMe            access characteristics of AI pipelines, including (i) large sequential
+       baselines, remote SPDK, and end-to-end DAOS/DFS on server-      parameter loading, (ii) high-concurrency random reads for data
+       grade CPUs and BlueField-3.                                     loaders, and (iii) asynchronous checkpointing during training. Its
+     • Our prototype sustains near line-rate throughput for large      RDMA-based client–storage path reduces kernel traversal and host
+       sequential transfers and demonstrates that SmartNIC offload     copies relative to TCP, and—combined with asynchronous zero-
+       is a practical way to reduce host involvement while preserv-    copy API (inspired by Linux io_uring [7])—exposes enough paral-
+       ing performance; we outline optional direct GPU placement       lelism to saturate network links and NVMe back ends. At present,
+       via GPUDirect RDMA as future work.                              3FS does not explicitly employ GPU-direct data placement (e.g.,
+                                                                       GPUDirect RDMA/Storage); incorporating such mechanisms is a
+2 Background                                                           natural enhancement to further reduce host mediation and PCIe
+2.1 Fast Evolution of GPUs                                             traffic, but lies outside the scope of current deployments.
+                                                                          Relevance to RDMA-based object storage research. The suc-
+Table 1 summarizes NVIDIA data-center GPUs from Pascal (P100)          cess of 3FS highlights the benefits of RDMA in distributed storage
+to Blackwell (B200) using representative server configurations. This   for AI workloads—predictable low latency, near–line-rate through-
+evolution is characterized by three architectural trends. First, on-   put, and efficient multi-node scaling. These properties make 3FS
+package memory has expanded substantially—from 16 GB HBM2 at           a useful point of reference both for RDMA-first systems such as
+0.73 TB/s (P100) to roughly 180 GB HBM3e at 8 TB/s (B200)—thereby      DAOS and for exploring RDMA integration behind or alongside
+increasing the sustained data rate that storage subsystems must        the HTTP/TCP interfaces of public cloud object stores.
+deliver. Second, inter-GPU interconnect bandwidth has advanced
+from NVLink 1 to NVLink 5 (up to ∼1.8 TB/s per GPU), making
+                                                                       2.3     Security Risks of RDMA in Clouds
+intra-node exchange markedly faster than host-mediated I/O paths.
+Third, compute throughput has progressed from scalar FP16 to           RDMA enables low-latency, zero-copy data transfer by granting
+Tensor-Core precisions (FP16/BF16, FP8, and FP4), moving peak          peers direct memory access via rkeys issued at memory registration.
+tensor performance from TFLOPS to multi-PFLOPS per GPU.                Possession of a valid rkey, along with the target address, allows
+   Implications for LLM data ingestion. As HBM bandwidth               remote read/write without CPU involvement or higher-level au-
+and tensor throughput rise, LLM training becomes increasingly          thentication. While suitable for trusted HPC clusters, this capability
+sensitive to the efficiency of data delivery. Let                      model poses risks in public clouds [38–40, 42].
+                                                                          The primary concerns are:
+                             𝐵 node ≈ 𝐺 · 𝑟 · 𝑠
+                                                                             • Cross-tenant access: Misconfiguration, overly broad mem-
+denote the required sustained ingest rate per node, where 𝐺 is the             ory regions, or rkey leakage can let one tenant read or cor-
+number of GPUs, 𝑟 is the per-GPU sample/token rate, and 𝑠 is the               rupt another’s data.
+An RDMA-First Object Storage System with SmartNIC Offload                                                        SC Workshops ’25, November 16–21, 2025, St Louis, MO, USA
+
+
+                          Table 1: NVIDIA data center GPUs across generations (representative configurations).
+
+      GPU           Architecture       Memory (GB)         Mem BW          NVLink (gen / per-GPU BW)                 FP16                  FP8                 FP4
+      P100 [15]     Pascal             16 HBM2             732 GB/s        NVLink 1 / up to 80 GB/s                  21.2 TFLOPS           N/A                 N/A
+      V100 [16]     Volta              32 HBM2             1134 GB/s       NVLink 2 / up to 300 GB/s                 130 TFLOPS†           N/A                 N/A
+      A100 [10]     Ampere             80 HBM2e            ≈2.0 TB/s       NVLink 3 / up to 600 GB/s                 624 TFLOPS            N/A                 N/A
+      H100 [13]     Hopper             80 HBM3             3.35 TB/s       NVLink 4 / up to 900 GB/s                 ≈2 PFLOPS             ≈4 PFLOPS           N/A
+      H200 [14]     Hopper             141 HBM3e           4.8 TB/s        NVLink 4 / up to 900 GB/s                 ≈2 PFLOPS             ≈4 PFLOPS           N/A
+      B200 [11]     Blackwell          186 HBM3e           8.0 TB/s        NVLink 5 / up to 1.8 TB/s                 5 PFLOPS              10 PFLOPS           20 PFLOPS
+    † V100 FP16 figure is Tensor Core throughput (FP16 inputs, FP32 accumulate). Scalar FP16 on CUDA cores is ∼28–33 TFLOPS depending on variant and clocks.
+
+
+
+
+      • Bypassing access control: RDMA operations skip software                                                         Control plane        Data plane
+
+        checks, enabling undetected high-speed data exfiltration                                                                                              fast       slow
+                                                                                                           GDR
+        once an rkey is compromised.                                                           GPU                    NIC                    NIC            SCM          SSD
+
+
+
+
+                                                                                                                                    RDMA
+      • Weak isolation: Shared protection domains or insufficient                                                     gRPC
+                                                                                                                                                    UCX/
+                                                                                                         Req                                gRPC              PMDK          SPDK
+        IOMMU/SR-IOV enforcement can allow DMA outside as-                                     LLM                DAOS Agent                        Libfabric
+                                                                                                                   bypass kernel
+                                                                                            Applications
+        signed memory.                                                                        user space
+                                                                                                                                                 DAOS Storage Engine
+                                                                                                                     DPU
+                                                                                                                                                   bypass kernel space
+   Building on concerns raised by Pythia [39], exposing low-level
+RDMA in multi-tenant settings can increase risk. Offloading the                                 Computing Server                           Object Storage Server
+RDMA-driven client stack to a BlueField-3 DPU [12] has the poten-
+tial to narrow the host attack surface and enable finer-grained con-
+trols—e.g., per-tenant protection domains/QPs, short-lived scoped                       Figure 2: RDMA-first design with SmartNIC-offloaded client
+rkeys, strict memory registration, and fabric segmentation—while                        and kernel-bypass storage engine.
+keeping policy enforcement close to the NIC [25, 44].
+                                                                                        2.5       SmartNICs and the NVIDIA BlueField-3
+2.4     Distributed Asynchronous Object Storage
+                                                                                        A SmartNIC [30] is a network interface card equipped with pro-
+The Distributed Asynchronous Object Storage (DAOS [1, 28]) sys-                         grammable processing capabilities that offload networking, storage,
+tem is an open-source, high-performance object store originally                         and security functions from the host CPU. By executing these func-
+developed by Intel to address the extreme I/O requirements of                           tions directly on the NIC, SmartNICs reduce host CPU utilization,
+next-generation HPC and data-intensive workloads. DAOS departs                          improve I/O performance, and enable in-network data processing.
+from traditional disk-based storage architectures by adopting a                         They are particularly valuable in data centers and cloud environ-
+fully disaggregated design that exploits persistent memory (PMEM                        ments where isolation, performance, and scalability are critical.
+[5]) and NVMe solid-state drives (SSDs) as the primary storage                             The NVIDIA BlueField-3 is a modern SmartNIC that integrates
+media, achieving orders-of-magnitude lower latency and higher                           a high-speed ConnectX-7 NIC with an embedded system-on-chip
+throughput compared to HDD-based systems.                                               (SoC) featuring up to 16 Arm Neoverse cores, accelerators for cryp-
+    At its core, DAOS implements a transactional, versioned object                      tography and data compression, and hardware support for RDMA
+model. Objects are distributed across a set of storage targets, each                    over Converged Ethernet (RoCEv2) and InfiniBand. It provides se-
+managed by a DAOS server process, and can store both structured                         cure, isolated execution environments for network and storage
+and unstructured data. DAOS separates metadata and data paths,                          services, including NVMe-over-Fabrics (NVMe-oF [17]) and RDMA
+employing a scalable key–array data layout and end-to-end check-                        transport termination, allowing functionality such as firewalling,
+sums to ensure consistency and reliability. Its software stack is built                 encryption, or storage protocol handling to be performed entirely
+on top of the Storage Performance Development Kit (SPDK [20])                           on the NIC. These capabilities make BlueField-3 a strong candidate
+for NVMe access and leverages the Mercury RPC framework for                             for offloading object storage data paths, enabling lower latency,
+inter-node communication.                                                               improved throughput, and enhanced multi-tenant isolation.
+    DAOS integrates with high-speed RDMA fabrics (e.g., InfiniBand
+[37], RoCEv2 [19, 26]) via UCX/libfabric and uses kernel-bypass                         3 Design and Implementation
+networking and SPDK. The native libdaos API and higher-level
+integrations (MPI-IO, HDF5 via the DAOS VOL, and POSIX via                              3.1 Overview
+DFS/dfuse) allow DAOS to serve as a common back end for HPC                             Figure 2 shows our architecture of ROS2 for POSIX-style file I/O
+simulations and emerging AI/analytics workloads.                                        over DAOS. We target GPU-centric LLM pipelines but evaluate the
+    By combining user-space networking, persistent memory, and                          data path with standard POSIX operations (read, write, randread,
+NVMe, DAOS aims to deliver extreme I/O concurrency, low tail la-                        randwrite) generated by FIO using the DAOS DFS engine. The key
+tency, and scalable metadata operations—characteristics that make                       idea is to relocate the DAOS client functionality to a SmartNIC
+it a compelling candidate for exploring RDMA optimizations and                          (NVIDIA BlueField-3 DPU) on the computing server, while keeping
+SmartNIC offloading in object storage systems.                                          the DAOS I/O engine unmodified on the object-storage server. We
+SC Workshops ’25, November 16–21, 2025, St Louis, MO, USA                                                                             Zhu et al.
+
+
+split the system into a lightweight control plane (green in the figure)         • DAOS server ↔ SCM: PMDK for low-latency, byte-addressable
+and a high-throughput data plane (yellow). The control plane uses                 access.
+gRPC [4] for session setup, authentication, and namespace/DFS                   • Host ↔ DPU: gRPC control channel; no payload bytes tra-
+metadata operations; the data plane uses user-space networking                    verse the host kernel in the fast path.
+(UCX or libfabric) over either TCP or RDMA to transfer file data.
+                                                                          This separation lets us compare the network provider (ofi+tcp
+On the storage side, DAOS accesses storage tiers entirely in user
+                                                                          vs. ucx+tcp vs. RDMA) without changing the application or the
+space: Storage Class Memory (SCM [36]) via Persistent Memory
+                                                                          storage engine.
+Development Kit (PMDK [18]) and NVMe via SPDK.
+
+3.2     Computing Server: POSIX-on-DPU                                    3.5     Optional GPU Placement via GPUDirect
+DFS client and FIO. The DFS client stack (libdaos/libdfs) executes                RDMA
+on the DPU. For benchmarking we run FIO with the DFS engine,              While our prototype terminates data in DPU DRAM, the same
+which issues POSIX-style file calls (open, read, write, fsync, etc.)      architecture naturally supports optional GPU placement:
+that the DFS client translates to DAOS RPCs and bulk transfers.
+                                                                              (1) The application (or a host helper) registers GPU buffers; the
+This keeps the host CPU off the hot path; the host only launches
+                                                                                  runtime obtains MR keys via nvidia-peermem.
+jobs and observes results.
+                                                                              (2) The control plane conveys the GPU buffer descriptors (ad-
+   Control plane. A small gRPC channel conveys mount/open/close,
+                                                                                  dresses, sizes, rkeys) to the DPU and then to the storage
+directory ops, and capability exchange (e.g., memory registration
+                                                                                  server.
+handles, QoS tokens). Control messages are few and latency-insensitive
+                                                                              (3) On reads, the storage server performs RDMA writes that
+relative to bulk I/O.
+                                                                                  target the GPU buffer; on writes, the DPU (or server) sources
+   Data plane. The DPU registers large receive/send buffers and
+                                                                                  data directly from the registered GPU memory.
+drives the transport:
+      • TCP: ofi+tcp;ofi_rxm (OFI/libfabric) or ucx+tcp (UCX).            This GPUDirect RDMA path keeps the same control/data-plane split
+      • RDMA: ucx+rc,ucx+dc_x (UCX IB/RoCE) or ofi+verbs;                 and requires no changes to the DAOS engine; it simply replaces
+        ofi_rxm (OFI/libfabric verbs).                                    the DPU-DRAM sink/source with GPU HBM when the hardware
+                                                                          topology allows it. In this paper we report results with TCP and
+Sequential I/O uses rendezvous-style transfers to amortize per-           RDMA where data lands in DPU memory, and leave GPU placement
+message overhead; random I/O uses short transfers but preserves           as incremental work.
+zero-copy where possible. All payloads currently terminate in DPU
+DRAM; the DPU notifies completion to the caller (FIO/DFS).
+                                                                          4     Evaluation
+3.3     Object Storage Server: DAOS I/O Engine                            We evaluate ROS2 to answer these questions:
+Network fabrics. DAOS’s RPC stack (CaRT/Mercury [8]) runs                       • How much overhead does DAOS (DFS) over TCP introduce
+over UCX or libfabric. Each I/O engine is configured with a single                relative to raw NVMe SSD ceilings in local and remote envi-
+fabric provider (e.g., ucx+tcp, ucx+dc_x), and clients use a match-               ronments?
+ing provider. The DAOS I/O engine executes entirely in user space               • What performance gains does RDMA provide over TCP for
+with kernel-bypass I/O—SPDK for NVMe and PMDK for SCM;                            POSIX-compatible DAOS on server-grade CPUs?
+UCX/libfabric for networking. DFS is a client-side library that maps            • When offloading the DAOS client to an NVIDIA BlueField-3
+a POSIX-like namespace onto DAOS containers; servers export                       DPU, how do TCP and RDMA perform relative to the host?
+pools/containers and service the resulting object/metadata RPCs.
+   Storage tiers. The engine accesses persistent tiers through
+                                                                          4.1     Hardware Platform
+PMDK (SCM) and SPDK (NVMe) with direct I/O queues. This avoids
+kernel block-layer overhead and lets the server scale with the num-       The storage server is equipped with 2 NUMA nodes with 128 CPU
+ber of SSDs.                                                              cores and 251GiB memory in total. We pin the experiment to use
+   DFS mapping. The DFS layer maps POSIX files and directories            NUMA node 0, which is connected with 4 NVMe SSDs (6.4TB in
+to DAOS objects and metadata entries. Read/Write/RandRead/RandWrite       total) and ConnectX-6 (up to 200Gbps per port).
+from FIO translate into aligned object I/O (extents), with client-side       For the client, we do experiments in server-grade CPU and
+batching for large requests and per-I/O checks for durability when        Bluefield-3. The CPU platform is a dual-socket server featuring
+requested.                                                                two AMD EPYC 7443 24-core processors (48 physical cores, 96
+                                                                          threads total), 251GiB of DRAM, and a 200Gbps Mellanox ConnectX-
+                                                                          6 adapter. The NVIDIA BlueField-3 DPU features a 16-core Arm
+3.4     Protocol Choices and Hardware Interfaces
+                                                                          Cortex-A78AE processor, 30GiB of onboard DRAM, and an inte-
+Our design makes protocol–device mappings explicit:                       grated Mellanox ConnectX-7 network controller capable of up to
+      • DPU ↔ DAOS server: UCX or libfabric over TCP or RDMA              400Gbps throughput
+        (data plane).                                                        The storage server and client are connected via 100Gbps switch
+      • DAOS server ↔ NVMe: SPDK queues pinned to storage                 which constrains the maximum throughput especially when multi-
+        cores.                                                            ple SSDs are enabled in the server.
+An RDMA-First Object Storage System with SmartNIC Offload                                    SC Workshops ’25, November 16–21, 2025, St Louis, MO, USA
+
+
+                                                                          track their sequential counterparts because transfer size dominates
+                                                                          seek overhead; at 4 KiB, the reverse holds, and access pattern plus
+                                                                          submission concurrency determine IOPS.
+                                                                             Implications. These measurements provide the local, stack-free
+                                                                          baselines used later to normalize TCP and RDMA results. They show
+                                                                          that (a) one job suffices to saturate large-block per-device band-
+                                                                          width, (b) adding drives yields near-linear gains for large transfers,
+                                                                          and (c) achieving high small-block performance hinges on parallel
+                                                                          submission rather than drive count alone.
+         (a) Throughput of block size 1MB for 1 NVMe SSD.
+
+                                                                          4.3    Remote Benchmark via SPDK
+                                                                          Method. We expose a single NVMe SSD from a storage node using
+                                                                          the SPDK NVMe-oF target and drive it remotely from a client.
+                                                                          The client issues POSIX-style workloads (read, write, randread,
+                                                                          randwrite) while varying client and server core counts ({1,2,4,8,16}
+                                                                          on each side). We compare transports: TCP and RDMA (Fig. 4), and
+             (b) IOPS of block size 4KB for 1 NVMe SSD.                   report large-block throughput (1 MiB; Figs. 4a, 4b) and small-block
+                                                                          IOPS (4 KiB; Figs. 4c, 4d).
+                                                                             Results. Large-block transfers (1 MiB). Throughput improves
+                                                                          with modest CPU parallelism on both ends but quickly plateaus
+                                                                          for both transports (Figs. 4a, 4b). The similarity between TCP and
+                                                                          RDMA at 1 MiB indicates a media/network ceiling with one SSD;
+                                                                          beyond a few cores, transport overheads are amortized.
+                                                                             Small-block transfers (4 KiB). RDMA delivers substantially higher
+         (c) Throughput of block size 1MB for 4 NVMe SSDs.                IOPS and better scaling with cores than TCP (compare Figs. 4c
+                                                                          and 4d). The TCP heatmaps show limited benefit from additional
+                                                                          client/server cores, while RDMA continues to gain, especially for
+                                                                          reads/randreads, reflecting lower per-I/O latency and reduced CPU
+                                                                          work in the fast path.
+                                                                             Implications. (1) For large, sequential I/O on a single drive,
+                                                                          transport choice matters little once concurrency is sufficient; the
+                                                                          bottleneck shifts to media or link rate. (2) For latency-sensitive small
+             (d) IOPS of block size 4KB for 4 NVMe SSDs.                  I/O, RDMA clearly outperforms TCP and benefits from CPU scaling
+                                                                          on both client and server. These results motivate using RDMA for
+Figure 3: Local FIO benchmark with IO_URING engine with                   POSIX-compatible DAOS over the network, and reserving TCP
+diverse number of SSDs.                                                   primarily for environments where RDMA is unavailable.
+
+                                                                          4.4    Offloading DAOS onto SmartNIC
+4.2    Local Benchmark of NVMe SSDs                                       Setup. We offload the DAOS DFS client to an NVIDIA BlueField-
+Method. To establish device ceilings independent of the storage           3 (DPU) and compare it with a server-grade CPU host, using the
+stack, we run FIO with the IO_URING engine on a single node               same storage back end (1 vs. 4 NVMe SSDs) and the same workloads
+and vary the number of jobs ({1,2,4,8,16}) over two block sizes:          (read, write, randread, randwrite). We report large-block throughput
+1 MiB (throughput) and 4 KiB (IOPS). We report four POSIX-style           (1 MiB; Fig. 5a, 5b) and small-block IOPS (4 KiB; Fig. 5c, 5d).
+workloads (read, write, randread, randwrite) for configurations with         TCP results. On the CPU, TCP reaches ∼5–6 GiB/s with one
+1 and 4 NVMe SSDs (Fig. 3).                                               SSD and ∼10 GiB/s with four SSDs at 1 MiB blocks (Fig. 5a, top),
+    Results. (i) Large-block throughput saturates per device and scales   and scales to ∼0.4–0.6 M IOPS at 4 KiB (Fig. 5c, top). In contrast, the
+with drive count. With 1 SSD, sequential and random reads plateau         DPU’s TCP path underperforms: 1 MiB reads cap at ∼1.6–3.1 GiB/s
+around ≈5–5.6 GiB/s, while writes plateau around ≈2.7 GiB/s, and          for one SSD and degrade with concurrency for four SSDs, while
+additional jobs provide no gain (Fig. 3a). With 4 SSDs, throughput        writes with four SSDs can still approach ∼10 GiB/s (Fig. 5a, bottom).
+rises nearly linearly: reads reach ≈20–22 GiB/s and writes ≈10.6–         For 4 KiB I/O, the DPU tops out near ∼0.18–0.23 M IOPS (Fig. 5c,
+10.7 GiB/s (Fig. 3c). (ii) Small-block IOPS require concurrency but       bottom). The asymmetry (good TX, weak RX) indicates a DPU TCP
+show limited scaling with drive count. For 4 KiB operations, IOPS         receive-path bottleneck.
+grow with the number of jobs from ∼80 K (1 job) to ∼600 K (16 jobs)          RDMA results. RDMA removes the DPU penalty for large trans-
+for both 1- and 4-SSD setups (Figs. 3b,d), indicating a software/host-    fers: at 1 MiB, the DPU matches the host for both one- and four-
+path limit rather than a single-drive media limit at low concurrency.     SSD setups (∼6.4 GiB/s and ∼10–11 GiB/s, respectively; Fig. 5b). For
+(iii) Random vs. sequential. At 1 MiB, randread/randwrite closely         4 KiB, RDMA on the DPU improves markedly over its TCP results
+SC Workshops ’25, November 16–21, 2025, St Louis, MO, USA                                                                     Zhu et al.
+
+
+
+
+                       (a) Throughput (1 MiB), TCP.                                  (b) Throughput (1 MiB), RDMA.
+
+
+
+
+                           (c) IOPS (4 KiB), TCP.                                       (d) IOPS (4 KiB), RDMA.
+
+                                 Figure 4: Remote SPDK benchmark of TCP and RDMA with 1 NVMe SSD.
+
+
+
+
+                              (a) DFS TCP 1M                                                (b) DFS RDMA 1M
+
+
+
+
+                              (c) DFS TCP 4K                                                (d) DFS RDMA 4K
+
+Figure 5: DFS results: TCP vs. RDMA. Left: 1 MiB throughput (GiB/s). Right: 4 KiB IOPS. Row labels use R = read, W = write, RR
+= random read, RW = random write.
+
+
+(often 2× or more), though it still trails the CPU host by roughly   5   Discussion
+20–40% depending on access pattern (Fig. 5d).                        Across SPDK (remote) and DAOS/DFS (end-to-end) experiments,
+   Takeaways. (i) Offloading the DAOS client to BlueField-3 is       RDMA consistently outperforms TCP for latency-sensitive, small-
+performance-equivalent to the host for large-block I/O when using    block workloads and matches TCP for large sequential transfers
+RDMA. (ii) The DPU’s TCP path is unsuitable for read-heavy or        where media or link limits dominate. This reflects RDMA’s kernel-
+small-block workloads, whereas RDMA narrows or eliminates the        bypass and zero-copy data path, which avoid per-packet TCP pro-
+gap. (iii) For POSIX-compatible DFS over the network, RDMA is        cessing and reduce host cycles per I/O.
+the preferred transport when deploying on SmartNICs.
+An RDMA-First Object Storage System with SmartNIC Offload                                      SC Workshops ’25, November 16–21, 2025, St Louis, MO, USA
+
+
+   Moving the DAOS client to BlueField-3 preserves RDMA per-             data paths. Third, when offloading the DAOS client to an NVIDIA
+formance—nearly identical to the server-grade CPU—while TCP              BlueField-3 DPU, we observed markedly lower TCP performance
+on the DPU underperforms, indicating a receive-path bottleneck           than the x86 host, whereas RDMA on BlueField-3 matched host
+in the DPU TCP stack. In practice, this argues for an RDMA-first         performance while shifting work off the host. Taken together, these
+deployment when using DPUs: the offload still delivers isolation         results indicate that an RDMA-driven object storage stack with
+and multi-tenant control (dedicated QPs/PDs, per-tenant queues           SmartNIC offload sustains high throughput and materially reduces
+and rate limits) while keeping the host outside the hot path.            host resource consumption, making it a compelling design point
+   OS2G [29] offloads a TCP/HTTP object-storage client to a DPU          for large-scale AI data pipelines.
+and adds a direct DPU → GPU path (GDD) to reduce host involve-
+ment. Our results complement that direction but point to a different     References
+design point: when the storage stack natively supports RDMA (e.g.,        [1] 2025. DAOS. https://docs.daos.io/v2.6/.
+DAOS/DFS), an RDMA-driven object-storage path on BlueField at-            [2] 2025. DeepSeek 3FS. https://github.com/deepseek-ai/3FS.
+                                                                          [3] 2025. GPUDirect RDMA. https://docs.nvidia.com/cuda/gpudirect-rdma/.
+tains CPU-class performance without paying TCP/HTTP overheads,            [4] 2025. gRPC. https://grpc.io/.
+making RDMA the preferable substrate for POSIX-compatible ob-             [5] 2025. Intel Persistent Memory. https://www.intel.com/content/www/us/en/
+ject I/O amid the growth of AI workloads.                                     products/details/memory-storage/optane-dc-persistent-memory.html.
+                                                                          [6] 2025. Libfabric. https://ofiwg.github.io/libfabric/.
+   For GPU-centric training clusters, a practical recipe is: expose       [7] 2025. Linux io_uring. https://kernel.dk/io_uring.pdf.
+storage tiers via userspace SPDK/PMDK; run DAOS/DFS over RDMA;            [8] 2025. Mercury. https://mercury-hpc.github.io/.
+and offload the client to DPUs for isolation and host-resource relief.    [9] 2025. MinIO S3 over RDMA. https://blog.min.io/s3-over-rdma/.
+                                                                         [10] 2025. Nvidia A100. https://www.nvidia.com/content/dam/en-zz/Solutions/Data-
+Optional GPUDirect RDMA can then be layered to place data di-                 Center/a100/pdf/nvidia-a100-datasheet-nvidia-us-2188504-web.pdf.
+rectly in GPU memory without revisiting transport or server design,      [11] 2025. Nvidia B200. https://resources.nvidia.com/en-us-blackwell-architecture/
+                                                                              datasheet.
+yielding a minimal-copy data path.                                       [12] 2025. Nvidia Bluefield-3. https://www.nvidia.com/content/dam/en-zz/Solutions/
+   Our study does not yet quantify host-side resource savings and             Data-Center/documents/datasheet-nvidia-bluefield-3-dpu.pdf.
+does not integrate GPUDirect RDMA; both are promising follow-            [13] 2025. Nvidia H100. https://resources.nvidia.com/en-us-gpu-resources/h100-
+                                                                              datasheet-24306.
+ups. We also plan to broaden device counts and NIC generations to        [14] 2025. Nvidia H200. https://nvdam.widen.net/s/nb5zzzsjdf/hpc-datasheet-sc23-
+stress multi-tenant scheduling and fairness on the DPU.                       h200-datasheet-3002446.
+                                                                         [15] 2025. Nvidia P100. https://www.nvidia.com/content/dam/en-zz/Solutions/Data-
+                                                                              Center/tesla-p100/pdf/nvidia-tesla-p100-datasheet.pdf.
+6    Related Work                                                        [16] 2025. Nvidia V100. https://images.nvidia.com/content/technologies/volta/pdf/
+                                                                              volta-v100-datasheet-update-us-1165301-r5.pdf.
+RDMA in modern data centers. A growing body of work re-                  [17] 2025. NVM Express over Fabrics. https://docs.nvidia.com/doca/sdk/nvme-of+-
+moves TCP/IP processing from storage data paths by adopting                   +nvm+express+over+fabrics/index.html.
+                                                                         [18] 2025. Persistent Memory Development Kit. https://github.com/pmem/pmdk.
+RDMA. DeepSeek 3FS [2] demonstrates an RDMA-centric storage              [19] 2025. RoCEv2. https://resources.nvidia.com/en-us-blackwell-architecture/
+design tailored to LLM training that couples fast NVMe media with             datasheet.
+an RDMA transport and GPU-aware data movement. MinIO [9] re-             [20] 2025. Storage Performance Development Kit. https://spdk.io/.
+                                                                         [21] 2025. UCX. https://openucx.github.io/ucx/api/v1.10/html/md__hpc_mtr_scrap_
+ports an S3-over-RDMA path that maps the S3 protocol onto RDMA                users_yosefe_ucx_docs_doxygen_intro.html.
+to reduce latency and host CPU consumption, particularly for large       [22] Wei Bai, Shanim Sainul Abdeen, Ankit Agrawal, Krishan Kumar Attre, Paramvir
+                                                                              Bahl, Ameya Bhagat, Gowri Bhaskara, Tanya Brokhman, Lei Cao, Ahmad Cheema,
+objects and sustained throughput. At cloud scale, Azure [22] de-              et al. 2023. Empowering azure storage with { RDMA } . In 20th USENIX Symposium
+tails an end-to-end RDMA deployment across storage frontend                   on Networked Systems Design and Implementation (NSDI 23). 49–67.
+(compute↔storage) and backend (intra-cluster) traffic, reporting         [23] Adithya Gangidi, Rui Miao, Shengbao Zheng, Sai Jayesh Bondu, Guilherme Goes,
+                                                                              Hany Morsy, Rohit Puri, Mohammad Riftadi, Ashmitha Jeevaraj Shetty, Jingyi
+broad regional rollout and significant CPU savings.                           Yang, et al. 2024. Rdma over ethernet for distributed training at meta scale. In
+   SmartNIC offloading. Recent work shows that SmartNIC/DPUs,                 Proceedings of the ACM SIGCOMM 2024 Conference. 57–70.
+particularly NVIDIA BlueField series, substantially reduce host CPU      [24] Yixiao Gao, Qiang Li, Lingbo Tang, Yongqing Xi, Pengcheng Zhang, Wenwen
+                                                                              Peng, Bo Li, Yaohui Wu, Shaozong Liu, Lei Yan, et al. 2021. When cloud storage
+usage, cut latency, and enable fair multi-tenant sharing by offload-          meets { RDMA } . In 18th USENIX Symposium on Networked Systems Design and
+ing data movement and control [31, 32, 41]. We extend this trend              Implementation (NSDI 21). 519–533.
+                                                                         [25] Stewart Grant, Anil Yelam, Maxwell Bland, and Alex C Snoeren. 2020. Smartnic
+to RDMA-driven object storage I/O by offloading DAOS’s POSIX-                 performance isolation with fairnic: Programmable networking for the cloud. In
+compatible networking and storage components to BlueField, pre-               Proceedings of the Annual conference of the ACM Special Interest Group on Data
+serving throughput and lowering host resource consumption.                    Communication on the applications, technologies, architectures, and protocols for
+                                                                              computer communication. 681–693.
+                                                                         [26] Chuanxiong Guo, Haitao Wu, Zhong Deng, Gaurav Soni, Jianxi Ye, Jitu Pad-
+7    Conclusion                                                               hye, and Marina Lipshteyn. 2016. RDMA over commodity ethernet at scale. In
+                                                                              Proceedings of the 2016 ACM SIGCOMM Conference. 202–215.
+We presented an empirical study of POSIX-compatible DAOS for AI-         [27] Michael Hennecke. 2020. Daos: A scale-out high performance storage stack for
+centric workloads along media, transport, and offload dimensions.             storage class memory. Supercomputing frontiers 40 (2020).
+                                                                         [28] Michael Hennecke. 2023. Understanding daos storage performance scalability. In
+First, by characterizing raw NVMe SSD performance in both local               Proceedings of the HPC Asia 2023 Workshops. 1–14.
+and remote settings, we showed that device ceilings are readily          [29] Zhen Jin, Yiquan Chen, Mingxu Liang, Yijing Wang, Guoju Fang, Ao Zhou,
+                                                                              Keyao Zhang, Jiexiong Xu, Wenhai Lin, Yiquan Lin, et al. 2025. OS2G: A High-
+attainable, indicating that storage media bandwidth is not the dom-           Performance DPU Offloading Architecture for GPU-based Deep Learning with
+inant bottleneck under our configurations. Second, on server-grade            Object Storage. In Proceedings of the 30th ACM International Conference on Archi-
+CPUs, benchmarking DAOS (DFS) over TCP and RDMA revealed                      tectural Support for Programming Languages and Operating Systems, Volume 2.
+                                                                              750–765.
+that RDMA consistently outperforms TCP across sequential and             [30] Elie F Kfoury, Samia Choueiri, Ali Mazloum, Ali AlSabeh, Jose Gomez, and
+random I/O, validating the benefits of kernel-bypass and zero-copy            Jorge Crichigno. 2024. A comprehensive survey on smartnics: Architectures,
+SC Workshops ’25, November 16–21, 2025, St Louis, MO, USA                                                                                                               Zhu et al.
+
+
+     development models, applications, and research directions. IEEE Access (2024).      [38] Anna Kornfeld Simpson, Adriana Szekeres, Jacob Nelson, and Irene Zhang. 2020.
+[31] Mikhail Khalilov, Marcin Chrapek, Siyuan Shen, Alessandro Vezzu, Thomas                  Securing { RDMA } for { High-Performance } Datacenter Storage Systems. In 12th
+     Benz, Salvatore Di Girolamo, Timo Schneider, Daniele De Sensi, Luca Benini, and          USENIX Workshop on Hot Topics in Cloud Computing (HotCloud 20).
+     Torsten Hoefler. 2024. { OSMOSIS } : Enabling { Multi-Tenancy } in datacenter       [39] Shin-Yeh Tsai, Mathias Payer, and Yiying Zhang. 2019. Pythia: remote oracles for
+     { SmartNICs } . In 2024 USENIX Annual Technical Conference (USENIX ATC 24).              the masses. In 28th USENIX Security Symposium (USENIX Security 19). 693–710.
+     247–263.                                                                            [40] Shin-Yeh Tsai and Yiying Zhang. 2019. A { Double-Edged } Sword: Security
+[32] Mikhail Khalilov, Salvatore Di Girolamo, Marcin Chrapek, Rami Nudelman, Gil              Threats and Opportunities in { One-Sided } Network Communication. In 11th
+     Bloch, and Torsten Hoefler. 2024. Network-offloaded bandwidth-optimal broad-             USENIX Workshop on Hot Topics in Cloud Computing (HotCloud 19).
+     cast and Allgather for distributed AI. In SC24: International Conference for High   [41] Yunming Xiao, Diman Zad Tootaghaj, Aditya Dhakal, Lianjie Cao, Puneet Sharma,
+     Performance Computing, Networking, Storage and Analysis. IEEE, 1–17.                     and Aleksandar Kuzmanovic. 2024. Conspirator: { SmartNIC-Aided } control plane
+[33] Somnath Mazumdar, Daniel Seybold, Kyriakos Kritikos, and Yiannis Verginadis.             for distributed { ML } workloads. In 2024 USENIX Annual Technical Conference
+     2019. A survey on data storage and placement methodologies for cloud-big data            (USENIX ATC 24). 767–784.
+     ecosystem. Journal of Big Data 6, 1 (2019), 1–37.                                   [42] Jiarong Xing, Kuo-Feng Hsu, Yiming Qiu, Ziyang Yang, Hongyi Liu, and Ang
+[34] Radhika Mittal, Alexander Shpiner, Aurojit Panda, Eitan Zahavi, Arvind Krishna-          Chen. 2022. Bedrock: Programmable network support for secure { RDMA }
+     murthy, Sylvia Ratnasamy, and Scott Shenker. 2018. Revisiting network support            systems. In 31st USENIX Security Symposium (USENIX Security 22). 2585–2600.
+     for RDMA. In Proceedings of the 2018 Conference of the ACM Special Interest Group   [43] Chenggang Zhao, Chengqi Deng, Chong Ruan, Damai Dai, Huazuo Gao, Jiashi Li,
+     on Data Communication. 313–326.                                                          Liyue Zhang, Panpan Huang, Shangyan Zhou, Shirong Ma, et al. 2025. Insights
+[35] Anindita Sarkar Mondal, Madhupa Sanyal, Ari Kusumastuti, Hrishav Bakul Barua,            into deepseek-v3: Scaling challenges and reflections on hardware for ai architec-
+     and Kartick Chandra Mondal. 2024. Demystifying Object-based Big Data Storage             tures. In Proceedings of the 52nd Annual International Symposium on Computer
+     Systems. arXiv preprint arXiv:2406.00550 (2024).                                         Architecture. 1731–1745.
+[36] Joel Nider, Craig Mustard, Andrada Zoltan, and Alexandra Fedorova. 2020. Pro-       [44] Yang Zhou, Mark Wilkening, James Mickens, and Minlan Yu. 2024. Smartnic
+     cessing in storage class memory. In 12th USENIX Workshop on Hot Topics in                security isolation in the cloud with s-nic. In Proceedings of the Nineteenth European
+     Storage and File Systems (HotStorage 20).                                                Conference on Computer Systems. 851–869.
+[37] Gregory F Pfister. 2001. An introduction to the infiniband architecture. High
+     performance mass storage and parallel I/O 42, 617-632 (2001), 102.
+

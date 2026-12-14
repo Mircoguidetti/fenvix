@@ -1,0 +1,166 @@
+URL: https://docs.openstack.org/arch-design/design-compute/design-compute-overcommit.html
+Scaricata: 2026-12-14 01:14 UTC
+HTTP: 200 text/html 
+---
+Overcommitting CPU and RAM — arch-design 0.0.1.dev22 documentation
+Toggle navigation
+Search
+Software
+Overview
+OpenStack Components
+SDKs
+Deployment Tools
+OpenStack Map
+Sample Configs
+Use Cases
+Users in Production
+Ironic Bare Metal
+Edge Computing
+Telecom & NFV
+Science and HPC
+Containers
+Enterprise
+User Survey
+Events
+OpenInfra Summit
+Project Teams Gathering
+OpenDev
+Community Events
+OpenStack & OpenInfra Days
+Summit Videos
+Community
+Welcome! Start Here
+OpenStack Technical Committee
+Speakers Bureau
+OpenStack Wiki
+Get Certified (COA)
+Jobs
+Marketing Resources
+Community News
+Superuser Magazine
+OpenInfra Foundation Supporting Organizations
+OpenInfra Foundation
+Marketplace
+Training
+Distros & Appliances
+Public Clouds
+Hosted Private Clouds
+Remotely Managed Private Clouds
+Consulting & Integrators
+Drivers
+Blog
+Docs
+Join
+Sign up for Foundation Membership
+Sponsor the Foundation
+More about the Foundation
+Log In
+Overcommitting CPU and RAM
+Overcommitting CPU and RAM
+¶
+OpenStack allows you to overcommit CPU and RAM on compute nodes. This
+allows you to increase the number of instances running on your cloud at the
+cost of reducing the performance of the instances. The Compute service uses the
+following ratios by default:
+CPU allocation ratio: 16:1
+RAM allocation ratio: 1.5:1
+Caution
+Using a RAM allocation ratio above 1:1 can impact running VMs if all
+available memory on the hypervisor is used. If sufficient swap space is not
+available the system will have to rely on OOM killer to free space which can
+have a detrimental effect on running VMs.
+The default CPU allocation ratio of 16:1 means that the scheduler
+allocates up to 16 virtual cores per physical core. For example, if a
+physical node has 12 cores, the scheduler sees 192 available virtual
+cores. With typical flavor definitions of 4 virtual cores per instance,
+this ratio would provide 48 instances on a physical node.
+The formula for the number of virtual instances on a compute node is
+(OR*PC)/VC
+, where:
+OR
+CPU overcommit ratio (virtual cores per physical core)
+PC
+Number of physical cores
+VC
+Number of virtual cores per instance
+Similarly, the default RAM allocation ratio of 1.5:1 means that the
+scheduler allocates instances to a physical node as long as the total
+amount of RAM associated with the instances is less than 1.5 times the
+amount of RAM available on the physical node.
+For example, if a physical node has 48 GB of RAM, the scheduler
+allocates instances to that node until the sum of the RAM associated
+with the instances reaches 72 GB (such as nine instances, in the case
+where each instance has 8 GB of RAM).
+Note
+Regardless of the overcommit ratio, an instance can not be placed
+on any physical node with fewer raw (pre-overcommit) resources than
+the instance flavor requires.
+You must select the appropriate CPU and RAM allocation ratio for your
+particular use case.
+this page last updated: 2022-09-14 10:57:31
+Except where otherwise noted, this document is licensed under
+Creative Commons
+Attribution 3.0 License
+. See all
+OpenStack Legal Documents
+.
+found an error? report a bug
+OpenStack Documentation
+Guides
+Install Guides
+User Guides
+Configuration Guides
+Operations and Administration Guides
+API Guides
+Contributor Guides
+Languages
+Deutsch (German)
+Français (French)
+Bahasa Indonesia (Indonesian)
+Italiano (Italian)
+日本語 (Japanese)
+한국어 (Korean)
+Português (Portuguese)
+Türkçe (Türkiye)
+简体中文 (Simplified Chinese)
+arch-design 0.0.1.dev22
+Conventions
+Architecture requirements
+Design
+Compute architecture
+Storage architecture
+Network architecture
+Identity architecture
+Image Service architecture
+Control plane architecture
+Cloud management architecture
+Use cases
+Appendix
+OpenStack
+Projects
+OpenStack Security
+Blog
+News
+Community
+User Groups
+Events
+Jobs
+Companies
+Contribute
+Documentation
+OpenStack Manuals
+Getting Started
+API Documentation
+Wiki
+Branding & Legal
+Legal Docs
+Logos & Guidelines
+Trademark Policy
+Privacy Policy
+OpenInfra CLA
+Stay In Touch
+The OpenStack project is provided under the
+Apache 2.0 license
+. Docs.openstack.org is powered by
+Rackspace Cloud Computing
+.

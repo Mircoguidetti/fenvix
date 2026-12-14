@@ -1,0 +1,1099 @@
+URL: https://arxiv.org/pdf/2606.19576
+Scaricata: 2026-12-14 01:16 UTC
+HTTP: 200 application/pdf 
+---
+                                                                   REMOP: REmote-Memory-aware
+                                                                      OPerator Optimization
+                                               Shiquan Zhang∗ , Yunhao Mao∗ , Yuqiu Zhang† , Gengrui Zhang‡ , Jeyhun Karimov§ , Hans-Arno Jacobsen∗
+                                                            ∗ University of Toronto        † Confluent Inc.      ‡ Concordia University    § Microsoft Corporation
+
+                                                                    {shiquan.zhang, yunhao.mao}@mail.utoronto.ca, jacobsen@eecg.toronto.edu,
+                                                                  qzhang@confluent.io, gengrui.zhang@concordia.ca, jkarimov@microsoft.com
+
+
+
+                                            Abstract—Remote and disaggregated memory tiers expand the                engines via RDMA, CXL, and network-attached memory
+                                         effective memory capacity of analytical database engines, but               pools [12], [13], [14], [15]. In this setting, spilled pages
+arXiv:2606.19576v1 [cs.DB] 17 Jun 2026
+
+
+
+
+                                         they also reshape the cost structure of out-of-memory query                 are placed in remote memory rather than on the local disk.
+                                         processing. When an operator spills beyond local DRAM, moving
+                                         pages to remote memory incurs both data-transfer time and a                 However, remote memory changes the cost structure of out-
+                                         fixed round-trip latency per transfer. Classical operator analyses          of-memory query processing: beyond data-transfer time, each
+                                         and buffer-allocation heuristics primarily target disk spilling             swap event incurs a fixed end-to-end round-trip overhead due
+                                         by minimizing total I/O volume. Under remote memory, these                  to network traversal, protocol processing, and remote-side
+                                         strategies can be suboptimal because they may trigger excessive             memory access.
+                                         transfer rounds. We present REMOP, a remote-memory-aware
+                                         operator optimization framework that uses transfer-round-aware                 Table I summarizes representative bandwidth and latency
+                                         intra-operator memory policies to improve out-of-memory ex-                 across common swapping media [16], [17], [18], [19], [20],
+                                         ecution under tight memory budgets. REMOP introduces the                    [21]. In particular, remote memory can provide higher band-
+                                         number of transfer rounds into the latency cost model and derives           width (BW) than SSDs, yet TCP/IP access adds hundreds of
+                                         operator-specific buffer-partitioning strategies, instantiating the         microseconds of round-trip time (RTT), often exceeding SSD
+                                         approach for blocked nested-loop join, external merge sort, and
+                                         external hash join in DuckDB. Our evaluation on a two-node                  access latency. This fixed cost makes the number of swap
+                                         compute–memory testbed shows that REMOP reduces transfer                    events, or transfer rounds, a first-order performance factor:
+                                         rounds by up to 97% and operator runtime by up to 48% on                    moving the same bytes in more rounds can be slower because
+                                         spill-heavy microbenchmarks, and lowers the average runtime                 every round pays the RTT. Thus, conventional disk-oriented
+                                         of spilling TPC-H and TPC-DS queries by 22.7% and 26.4%                     allocations that minimize I/O volume can be suboptimal under
+                                         end-to-end.
+                                            Index Terms—remote memory, disaggregated memory, query                   remote memory when they induce excessive rounds.
+                                         processing, out-of-memory execution, operator optimization                     To address this issue, we present REMOP, a remote-
+                                                                                                                     memory-aware operator optimization framework that tunes
+                                                                I. I NTRODUCTION                                     intra-operator buffer allocation under tight memory budgets.
+                                            Modern analytical workloads often approach the memory                    Its latency model balances data volume against transfer rounds,
+                                         limits of database engines [1], [2], [3], [4]. Concurrency and              allowing modestly more data movement when this substan-
+                                         pipeline parallelism further constrain per-operator budgets,                tially reduces round trips. We instantiate REMOP for blocked
+                                         causing operators to materialize working sets that exceed local             nested-loop join, external merge sort, and external hash join,
+                                         DRAM [5], [6], [7]. The engine must then swap pages between                 and implement it in DuckDB through a lightweight memory
+                                         DRAM and a slower tier. In such out-of-memory executions,                   policy module and optimized operator variants. Our evaluation
+                                         the time spent swapping pages can substantially affect end-to-              shows that REMOP can drastically reduce transfer rounds,
+                                         end latency [2], [3], [4], [8], [9], making performance sensitive           yielding substantial operator-level speedups and consistent
+                                         to how operators batch and schedule swaps.                                  end-to-end improvements under tight memory limits. Overall,
+                                            Decades of out-of-memory query-processing research have                  we make three main contributions:
+                                         developed operator analyses and memory-allocation heuristics                (i) We introduce a latency cost model for out-of-memory
+                                         for disk spilling [8], [9], [10], [11]. These techniques (e.g.,             execution that accounts for both data volume and transfer
+                                         multi-pass external merge sort) largely target the bandwidth-               rounds, and a lightweight operator abstraction for tuning intra-
+                                         dominated regime by reducing total I/O volume and promoting                 operator buffer partitions under remote memory (§II).
+                                         sequential access, which is a useful proxy when per-I/O                     (ii) As case studies, we instantiate REMOP on blocked
+                                         overhead is small relative to transfer time.                                nested-loop join (BNLJ), external merge sort (EMS), and
+                                            Recently, memory disaggregation has emerged as a practical               external hash join (EHJ), and derive network-adaptive buffer-
+                                         way to extend the effective memory capacity of database                     allocation strategies. For BNLJ and EMS, these reduce transfer
+                                                                                                                     rounds by a factor of Θ(M ) (on the order of the memory
+                                           This work has been submitted to the IEEE for possible publication.
+                                         Copyright may be transferred without notice, after which this version may   budget) and by up to 25% over conventional allocations,
+                                         no longer be accessible.                                                    respectively (§III).
+TABLE I: Representative order-of-magnitude bandwidth and
+                                                                                                 𝑑!"#$%                𝑑"%&'
+latency numbers across storage and memory tiers.                                                  𝐵𝑊        𝑅𝑇𝑇'#()     𝐵𝑊
+                                                                                 Memory
+          Medium                Bandwidth     Latency/RTT                         Disk
+                                                                                              𝑑!"#$%                  𝑑"%&'
+          DRAM (DDR4)           ∼25.6 GB/s      ∼100 ns                                                   𝑅𝑇𝑇"*$
+                                                                                  Local        𝐵𝑊                      𝐵𝑊
+          SSD (NAND)            ∼0.53 GB/s      ∼100 µs
+          TCP/IP (intra-DC)     ∼1.25 GB/s      ∼500 µs                          memory
+          RDMA (InfiniBand)     ∼6.8 GB/s        ∼1 µs
+
+                                                                                 Remote
+                                                                                 memory
+(iii) We implement REMOP in DuckDB over TCP-based                                                                     time
+
+REMON1 and RDMA-based Infiniswap, and evaluate it with
+                                                                     Fig. 1: Latency model for disk vs. remote memory swaps.
+microbenchmarks and analytical workloads. Compared with
+vanilla DuckDB, REMOP reduces transfer rounds by up to
+97% and operator runtime by up to 48% in single-operator
+queries, lowers the average runtime of spilling TPC-H and
+                                                                                    C
+TPC-DS queries by 22.7% and 26.4%, and achieves gains up                            X    di             D
+to 51% under higher remote-memory latency (§IV, §V).                    Latency =         ( + RT T ) =    + C · RT T             (1)
+                                                                                    i=1
+                                                                                        BW             BW
+   The rest of the paper is organized as follows. Section II
+presents the cost model and framework, and Section III derives      where di is the data volume of each swap, D is the total data
+buffer allocations for BNLJ, EMS, and EHJ. Sections IV              volume, C is the number of transfer rounds, and BW and
+and V describe the implementation and evaluation, followed          RT T capture the network conditions.
+by related work and conclusions in Sections VI and VII.                In classical disk spilling, operators amortize fixed overhead
+                                                                    through large sequential transfers, so runtime often follows the
+   II. C OST M ODEL AND O PTIMIZATION F RAMEWORK                    volume term D/BW [8], [10], [9]. Under remote memory,
+   Remote memory expands the effective capacity of database         however, the round term C · RT T can also become sub-
+engines, but changes the cost of out-of-memory processing           stantial [12], [23], [13]. For example, swapping D=10 GB in
+once queries spill beyond local DRAM. Unlike bandwidth-             C=20,000 rounds costs about D/BW ≈19 s for data transfer
+bound disk I/O, remote memory offers high bandwidth but             and C · RT T ≈2 s for round overhead on an SSD. In contrast,
+incurs a non-negligible RTT per request. Operator performance       over TCP/IP, the corresponding costs are about 8 s and 10 s, so
+therefore depends on both the total data volume and the             the round term can dominate. This creates a trade-off: reducing
+number of transfer rounds. This section formalizes this cost        C may lower total swapping time even if it increases D.
+model (§II-A), introduces REMOP’s operator optimization
+framework (§II-B), and illustrates its tuning opportunities         B. Operator Optimization Framework
+through concrete examples (§II-C).                                     REMOP is a remote-memory-aware operator optimization
+A. Cost Model with Remote Memory                                    framework for the regime where each batched transfer incurs
+                                                                    non-negligible RTT. We now define an operator abstraction
+   Classical cost models for out-of-memory operators count
+                                                                    that captures batched swapping behavior and exposes the
+pages transferred between memory and secondary storage [11],
+                                                                    buffer-allocation knobs that determine C and D. Table II
+[10], [9]. This captures disk-based systems, where sequential
+                                                                    summarizes the notation and the scope of each parameter.
+bandwidth is the bottleneck and I/O cost is roughly propor-
+                                                                       Consider an operator with an M -page memory budget
+tional to data volume, but not the different cost structure of
+                                                                    that processes data exceeding M . It partitions the budget
+remote memory.
+                                                                    into an input region Rin = rin M and an output region
+   Remote memory over TCP/IP or RDMA can match or
+                                                                    Rout = rout M , with rin + rout ≈ 1 as data blocks dominate
+exceed SSD bandwidth, but each access incurs a fixed RTT
+                                                                    runtime bookkeeping. The operator repeatedly loads up to Rin
+from network traversal, protocol processing, and remote-side
+                                                                    pages and flushes up to Rout pages when the output buffer fills.
+access [12], [13], [20]. As Table I shows, TCP/IP provides
+                                                                    Each such batched swap-in or flush-out is a transfer round.
+gigabyte-scale bandwidth, while end-to-end RTT ranges from
+                                                                    This abstraction broadly covers operators whose memory is
+hundreds of microseconds within a datacenter to milliseconds
+                                                                    divided into a few buffer regions and whose out-of-memory
+across more remote deployments.
+   Figure 1 contrasts the latency models of disk-based and          execution performs repeated batched reads and writes.
+remote-memory swapping. Despite its higher bandwidth, re-           Definition 1 (Data Transfer Cost). For an operator that reads
+mote memory can have a longer RTT, making latency sensitive         Dread total pages and writes Dwrite total pages, the total data
+to the number of swap events, or transfer rounds, because each      transferred (in pages) is D = Dread + Dwrite .
+round pays a fixed cost regardless of payload size. Specifically,
+the overall swapping latency can be expressed as:                   Definition 2 (Transfer Round Cost). For an operator that
+                                                                    performs Cread read rounds and Cwrite write rounds, the total
+  1 REMON [22] is our in-house remote-memory prototype.             number of transfer rounds is C = Cread + Cwrite .
+TABLE II: Notation summary; sizes are in pages unless noted.                                                                       Local memory
+                                                                                                      Local Memory                                      Merged         Final
+                                                                                                                     Sorted runs    Input    Output
+                                                                             Outer buffer    Inner buffer   Output                 buffers   buffers   sorted runs   sorted run
+   Symbol     Description                                     Scope                                         buffer
+
+     M        Total operator memory budget                   REMOP
+     N        Total data size                                REMOP
+     D        Total data transferred                         REMOP
+     C        Total transfer rounds                          REMOP
+      L       Total latency cost (seconds)                   REMOP
+      τ       Network parameter (∝ BW · RT T )               REMOP              ……                           ……
+      α       Memory-scaled network parameter (M/τ )         REMOP                               ……                     ……
+                                                                             LHS Outer R                    Output
+ Rin , Rout   Input/output buffer size                       REMOP                          RHS Inner S
+ rin , rout   Input/output buffer ratio (Rin /M , Rout /M )  REMOP
+  |R|, |S|    Size of NL join relations R, S                  NL Join       Fig. 2: Out-of-memory operator execution. Left: Blocked
+  PR , PS     Budget in input buffer for R and S              NL Join       nested-loop join. Right: k-way merge sort.
+   pR , pS    Fraction of budget for R and S                  NL Join
+     O        Join output size                               NL Join
+      f       Join output selectivity (O/(|R||S|)) (page−1 ) NL Join
+      β       Selectivity–memory parameter (f M )             NL Join       streaming, respectively, and show how minimizing D can
+      ℓ       Number of sorted runs                            Sort         lead to a substantially different allocation from minimizing
+      k       Merge fan-in                                     Sort
+  |B|, |Q|    Size of build/probe relations                  Hash Join      C. Figure 2 shows their execution patterns, and the following
+     P        Number of hash partitions                      Hash Join      examples quantify this trade-off.
+      σ       Fraction of spilled partitions                 Hash Join            a) Blocked Nested-Loop Join: In BNLJ, when both re-
+ MHT , Mb     Hash-table and I/O buffer-pool size            Hash Join
+  Rr/w/s/o    Per-phase read/write/stage/output buffers      Hash Join      lations exceed M , each memory-resident block of the outer
+                                                                            relation R triggers a full scan of the inner relation S, effec-
+                                                                            tively performing an all-to-all comparison (Figure 2, left).
+   The data transfer cost D corresponds to the classical I/O-                  Suppose that the two relations have |R|=500,
+volume measure and is mainly determined by the algorithm                    |S|=1,000, and M =101 pages. We reserve one page
+and data size. The transfer round cost C, in contrast, depends              for output and compare the read-side costs. The
+more on how M is partitioned across Rin /Rout and how Rin                   conventional allocation [9] places nearly all memory
+is split among inputs. From Eq. (1), we now define the total                on the outer R: PR =99, PS =1, and Rout =1. It reads
+latency cost:                                                               Dread =⌈|R|/PR ⌉|S|+|R|=⌈500/99⌉×1,000+500=6,500
+                                                                            pages      in   Cread =⌈|R|/PR ⌉⌈|S|/PS ⌉+⌈|R|/PR ⌉=6,006
+Definition 3 (Total Latency Cost). For an operator that                     rounds.
+transfers D pages in C rounds, the total latency cost is                       In contrast, with an equal split (PR =PS =50, Rout =1),
+              L = D + τ C,           τ ∝ BW · RT T,                   (2)   Dread =⌈500/50⌉×1,000+500=10,500              pages,      while
+                                                                            Cread =⌈500/50⌉×⌈1,000/50⌉+⌈500/50⌉=210                 rounds.
+   where τ is the network parameter proportional to BW ·                    Therefore, the equal split transfers 61.5% more data but uses
+RT T , setting the relative weight of the two terms. When τ →               96.5% fewer rounds, which can significantly reduce latency
+0 (e.g., bandwidth-bound local disk), L reduces to the classical            cost in remote memory.
+I/O-volume objective min D; when τ is large (e.g., RTT-bound                      b) External Merge Sort: EMS partitions the input into
+remote memory), the round term dominates and the objective                  multiple runs, sorts each in memory, and merges them over one
+approaches min C.                                                           or more passes. We focus on the merge phase, which merges ℓ
+   Given a fixed budget M , REMOP minimizes L by tuning                     sorted runs with fan-in k by repeatedly refilling per-run input
+the input/output split Rin :Rout and, when applicable, the                  buffers and flushing an output buffer (Figure 2, right).
+split among multiple inputs or runs. Under memory pressure,                    Given N =13,000 pages of data in ℓ=128 sorted
+operators commonly follow a batched read–compute–write                      runs, and M =101 pages, the conventional choice max-
+loop. REMOP sizes the buffer partitions to increase the                     imizes fan-in with k=M −1, one page per run, and
+work per swap-in or flush-out, reducing C, and prefetches                   one output page [10]. This runs ⌈logk ℓ⌉=2 merge
+the next batch to overlap transfer with computation. Our                    passes, yielding D=Dread +Dwrite =2×2N =52,000 pages
+implementation realizes both mechanisms through operator-                   and C=Cread +Cwrite =2(N +N )=52,000 rounds.
+specific buffer sizing and pin/unpin behavior controlled by a                  However, if we choose k=4 with an input-
+lightweight policy module (§IV). These intra-operator opti-                 to-output ratio of 2:1 (i.e., Rin =67, Rout =34),
+mizations complement plan-level memory budgeting [6] and                    it     runs    ⌈log4 128⌉=4      merge     passes,     yielding
+buffer-manager replacement [1], [2].                                        D=Dread +Dwrite =2×4N =104,000                pages         and
+                                                                            C=Cread +Cwrite =4(⌈N/⌊Rin /k⌋⌉+⌈N/Rout ⌉)=4,784.
+C. Case Studies: BNLJ and EMS                                               This doubles D but reduces C by roughly 10×.
+  We illustrate REMOP’s optimization opportunities through                     Overall, these examples show that tuning internal buffer
+concrete examples of two common analytical operators:                       allocations can substantially reduce transfer rounds while
+blocked nested-loop join (BNLJ) and external merge sort                     accepting additional data transfer, a favorable trade-off when
+(EMS). They represent repeated input scans and multi-pass                   remote-memory round-trip latency dominates over bandwidth.
+                                                                                                       ⋆
+Algorithm 1 Blocked Nested-Loop Join                                   TABLE III: Optimal input ratio rin (α, β) for BNLJ.
+Require: R, S, predicate Φ; budget M , ratios rin and pR             β\α        10−2    10−1      1      10      102     103      104
+ 1: Rin ← rin · M ;     Rout ← M − Rin
+                                                                     10−2       0.966   0.967   0.970   0.980   0.991    0.997   0.999
+ 2: PR ← pR · Rin ;     PS ← (1 − pR ) · Rin                         10−1       0.904   0.905   0.912   0.940   0.973    0.991   0.997
+ 3: for all blocks Ri of R with size PR do                             1        0.764   0.765   0.778   0.836   0.921    0.971   0.990
+ 4:                                       ▷ ⌈|R|/PR ⌉ blocks          10        0.547   0.549   0.560   0.633   0.789    0.913   0.970
+                                                                      102       0.330   0.331   0.337   0.384   0.549    0.769   0.910
+ 5:     Read Ri into buffer                   ▷ 1 read round
+ 6:     for all blocks Sj of S with size PS do
+ 7:                                       ▷ ⌈|S|/PS ⌉ blocks
+                                                                     The solution connects two regimes. As τ → ∞, it ap-
+ 8:         Read Sj into buffer               ▷ 1 read round
+                                                                  proaches a size-independent 1:1 equal split that minimizes the
+ 9:         Join Ri × Sj ; buffer matches
+                                                                  transfer round cost. As τ → 0, p⋆S → 0, recovering the outer-
+10:         Flush output buffer when full    ▷ 1 write round
+                                                                  heavy allocation that minimizes the data transfer cost.
+                                                                       d) Optimal Input/Output Ratio (rin : rout ): Let the out-
+        III. O PERATOR A LGORITHMS AND A NALYSIS                  put selectivity f = O/(|R||S|) be the fraction of the Cartesian
+                                                                  product emitted [24]. Given p⋆R derived in Property 4, the
+   In this section, we instantiate REMOP’s optimization
+                                                                  terms in LBNLJ affected by rin are
+framework (§II) on three representative operators: blocked
+nested-loop join (BNLJ), external merge sort (EMS), and                                        1            1        τ      f ·τ
+                                                                    min        g(rin ) =            +              ·   2 + 1−r .
+external hash join (EHJ). For each operator, we parameterize      rin ∈(0,1)               p⋆R · rin p⋆R (1 − p⋆R ) M rin       in
+its buffer allocation, derive its C, D, and L-optimal policy,
+                                                                  The optimum depends on α = M/τ and β = f M , as
+and compare it with conventional and DuckDB strategies.
+                                                                  Table III shows. In practice, PK–FK equijoins2 typically have
+A. Blocked Nested-Loop Join                                       f ∼ 1/nP ∈ [10−7 , 10−2 ] [24], [25], hence β ≪ 1 and
+                                                                    ⋆
+     a) Problem Setup: Consider joining outer relation R and      rin  ≈ 1. Low-cardinality many-to-many joins can reach
+inner relation S under predicate Φ and budget M . The input       f ∼ 10−2 –10−1 [24], requiring more output buffering.
+region Rin is split into PR = pR Rin and PS = pS Rin pages,            e) Comparison with Default Strategies: Disk-based
+where pR + pS = 1, while the remaining Rout = M − Rin             BNLJ assigns PR = M − 2, PS = 1, and Rout = 1,
+                                                                              conv                                conv
+pages buffer output.                                              yielding CBNLJ     ≈ |R||S|/(M − 2) + O and DBNLJ    = |R| +
+   BNLJ (Algorithm 1) loads each PR -page outer block and         ⌈|R|/(M − 2)⌉|S| + O. Against an equal input split, this
+                                                                                   2
+scans S in PS -page blocks, buffering matches in the Rout -       incurs up to Rin   /(4M ) times as many read rounds and Rout
+page output region. Each block read or output flush is one        times as many write rounds. For the dominant inner scans, the
+transfer round, so enlarging one region reduces its rounds but    equal split sets PR = Rin /2 instead of PR ≈ M , increasing
+leaves less memory for the others.                                the data transfer cost by M/(Rin /2) = 2/rin . Thus, the
+     b) Cost Analysis: Each outer block triggers one read and     conventional allocation minimizes transferred data, whereas
+a blocked scan of S, giving approximately (|R||S|)/(PR PS )       REMOP accepts bounded additional transfer to reduce RTT-
+read rounds, while flushing O output pages adds O/Rout            dominated rounds.
+rounds. Moreover, each outer block is read once, but S is
+                                                                  B. k-Way Merge Sort
+rescanned once per outer block. Thus,
+                                                                       a) Problem Setup: External merge sort is a common
+                 |R||S|       O
+     CBNLJ ≈           2 + R      ,                               algorithm for sorting data that exceeds memory capacity [10],
+               pR pS Rin
+                           out                                  [26], [27]. It consists of two phases: an in-memory sorting
+                       |R|                    |R||S|              phase that produces ℓ = ⌈N/M ⌉ sorted runs, and a merge
+     DBNLJ = |R| +           |S| + O ≈ |R| +         + O.
+                       PR                     pR Rin              phase that merges these runs into a single sorted output using
+We optimize the two allocation knobs, pR :pS and rin =            a k-way merge algorithm.
+Rin /M , under LBNLJ = DBNLJ + τ CBNLJ .                             During merging, Rin pages are shared by the k input runs
+      c) Optimal Inner/Outer Split (pR : pS ): Intuitively, the   and Rout = M − Rin pages buffer output. Both k and rin =
+split trades volume against rounds: a larger pR shrinks DBNLJ     Rin /M are tunable parameters.
+(fewer inner rescans) but inflates CBNLJ . Minimizing LBNLJ          The EMS merge phase (Algorithm 2) merges groups of k
+strikes a balance in this trade-off.                              remote runs, assigning about Rin /k pages to each input and
+                                                                  Rout pages to output. In each group of k runs, a selection
+Property 4. For a fixed input region Rin , the latency cost
+                                                                  structure (e.g., a min-heap or tournament tree) chooses the
+LBNLJ is minimized at the split
+                  p                                               smallest current run head and appends it to the output. The
+       p⋆R : p⋆S = 1 + Rin /τ : 1,   p⋆R + p⋆S = 1.               operator refills an input buffer when it empties and flushes the
+                                                                  output buffer when full, with each refill or flush forming a
+Proof. After removing constants, the split-dependent objective
+is 1/pR +τ /[Rin pR (1−pR )]. It is strictly convex
+                                               p on (0, 1), and     2 A PK–FK equijoin joins a primary-key column to a foreign-key column;
+setting its derivative to zero gives p⋆R /p⋆S = 1 + Rin /τ .      typically each FK tuple matches at most one PK tuple.
+Algorithm 2 k-Way Merge Sort                                         Algorithm 3 External Hash Join
+Require: ℓ sorted runs of N pages; M , fan-in k, ratio rin           Require: Build B, probe Q; budget M , radix partition P
+ 1: Rin ← rin M ;     Rout ← M − Rin                                  1: // P1: partition build                ▷ read Rr , write Rw
+ 2: while ℓ > 1 do                                                    2: for all blocks Bi of B do
+ 3:    for all groups of k runs do                                    3:     Read block Bi into buffer                ▷ 1 read round
+ 4:        Allocate Rin /k per input and Rout for output              4:     Build resident tuples and buffer spilled tuples
+ 5:        while not all k runs exhausted do                          5:     Flush write buffers when full           ▷ 1 write round
+ 6:            Merge current heads into output                        6: // P2: partition probe     ▷ read Rr , stage Rs , output Ro
+ 7:            Refill empty inputs            ▷ 1 read round          7: for all blocks Qi of Q do
+ 8:            Flush full output blocks      ▷ 1 write round          8:     Read block Qi into buffer                ▷ 1 read round
+ 9:    ℓ ← ⌈ℓ/k⌉                             ▷ 1 merge pass           9:     Probe resident and stage spilled tuples
+                                                                     10:     Flush stage/output buffers when full ▷ 1 write round
+  TABLE IV: Optimal fan-in k ⋆ (α) for EMS (α = M/τ ).               11: // P3: external rounds               ▷ read Rr , output Ro
+                                                                     12: for all spilled partition pairs do
+           α    (→ 0)    1   4   16   64    256   1024               13:     Read and join the pair                   ▷ 1 read round
+          k⋆      4      5   8   17    43   126    396               14:     Flush output buffers when full          ▷ 1 write round
+
+                                                                                   TABLE V: Per-phase costs for EHJ.
+batched transfer round. Each pass reduces the run count by a
+factor of k, requiring ⌈logk ⌈N/M ⌉⌉ passes. Thus, k and the            Phase        data transfer cost Di    transfer round cost Ci
+buffer split jointly determine rounds per pass and pass count.                                                    |B|    2
+                                                                      P1 (build)         (1 + σ)|B|               Rr
+                                                                                                                      + σ RPw|B|
+      b) Cost Analysis: In one pass, each of the ℓ runs is read                                                      2
+                                                                                                             |Q|       P |Q|
+through an Rin /k-page buffer, giving approximately kN/Rin            P2 (probe)    (1 + σ)|Q| + (1 − σ)O    Rr
+                                                                                                                 +σR    s
+                                                                                                                             + (1−σ)O
+                                                                                                                                 Ro
+read rounds; output adds N/Rout write rounds. Every page               P3 (ext.)     σ(|B| + |Q|) + σO           σ(|B|+|Q|)
+                                                                                                                             +  σO
+                                                                                                                     Rr         Ro
+is read and written once, so Dpass = 2N . Multiplying by
+logk (N/M ) passes gives
+                                                
+                           k       1                 N               about 4M/(9 log2 M ) and 4/3 times higher than the optimal
+     LEMS ≈ 2 + τ ·            +          · N logk
+                          Rin    Rout                M               4-way merge in terms of transfer rounds.
+     c) Optimal Input/Output Ratio (rin : rout ): For fixed k,
+                                                                     C. External Hash Join
+the split affects only C because Dpass = 2N . The optimum of
+LEMS is therefore independent of τ .                                        a) Problem Setup: Consider hash-joining build relation
+                                                                     B and probe relation Q under budget M . Both are hash-
+Property 5. For k-way merge √
+                            sort, the transfer-round cost is         partitioned into P = 2b partitions. Resident hash tables
+minimized when Rin : Rout = k : 1.                                   occupy MHT pages, while the phases reuse an I/O pool
+Proof.
+√       Minimizing k/Rin + 1/(M − Rin ) gives Rin /Rout =            Mb = M − MHT . A fraction σ of the partitions spill and
+   k.                                                                the rest remain resident.
+                                                    √       √           EHJ (Algorithm 3) consists of three phases: Build phase:
+      d) Optimal Fan-In√ (k): Substituting Rin = kM/( k+             partition B while building resident hash tables and spilling the
+1) and Rout = M/( k + 1) yields
+                                                                     rest; Probe phase: partition Q while probing resident tables
+                                         √
+                             N 2 + τ ( k + 1)2 /M                    and staging spilled tuples; External phase: join the spilled
+         LEMS (k) = N log2       ·                      .            partition pairs in rounds.
+                             M            log2 k
+                                                            √               b) Per-Phase Cost Analysis: Table V collects each
+With α = M/τ , minimizing the objective h(k) = [2 + ( k +            phase’s costs. In P1, reading the build side B contributes |B|
+1)2 /α]/ log2 k gives Table IV. The RTT-dominated limit is           pages to D1 and |B|/Rr rounds to C1 . For spilled partitions, it
+k ⋆ = 4; as τ falls, k ⋆ grows toward the largest feasible fan-in.   adds σ|B| pages to D1 , and since Rw is divided into σP parti-
+      e) Comparison with Default Strategies: Conventional            tion buffers of size Rw /(σP ), it requires σ|B|/[Rw /(σP )] =
+merging minimizes passes by setting k = M − 1 with one               σ 2 P |B|/Rw spilling rounds. P2 analogously reads Q, stages
+page per input and output. This minimizes D but incurs               σ|Q| pages through Rs , and writes (1 − σ)O resident output
+about 2N transfer rounds per pass, giving Lconv  EMS = 2N (1 +       through Ro , yielding the three terms in C2 . Finally, P3 rereads
+τ ) logM −1 (N/M ). Its extreme fan-in is also complex to            σ(|B| + |Q|) pages through Rr and writes the remaining σO
+implement in practice and costly at large τ .                        output through Ro .
+   DuckDB (v1.0.0) [28] uses 2-way merge with one block                     c) Optimal Allocation: For fixed |B|, |Q|, and σ, buffer
+per input and output, equivalent to k = 2, Rin = 2M/3, and           allocation does not affect Di . Thus, minimizing Li = Di +τ Ci
+Rout = M/3. Thus, LDuck  EMS = 2N (1 + 3τ /M ) log2 (N/M ). As       reduces to minimizing Ci .
+τ → ∞, conventional merging and DuckDB are respectively
+       TABLE VI: Per-phase optimal buffer split for EHJ.                                                              Query                             Result
+                                                                                                                                                                     DuckDB module
+
+ Phase             optimal split             transfer-round cost Ci⋆                          DuckDB                        Query Parser                             REMOP module
+                              √                           √
+                                                   |B|(1+σ P )2                                                                                                      Query flow
+  P1             Rr :Rw = 1:σ P                         Mb                                                              Query Planner                                Memory policy
+                          √ q                √           √         √            2                                                                                   assignment
+                                                 |Q|+σ       P |Q|+    (1−σ)O
+  P2      Rr :Rs :Ro = 1:σ P : (1−σ)O
+                                 |Q|                          Mb
+                                                                                                                              Optimizer                              Memory control
+
+                               √                      √          √ 2                                                                                                Page swap
+                    p                             σ      |B|+|Q|+ O                                     Physical operator      Physical operator       ……
+  P3        Rr :Ro = |B| + |Q|: O                             Mb
+                                                                                                              (NLJ)                 (order)                          DuckDB
+                                                                                                                                                                     page flow
+                                                                                             Pipeline
+
+  TABLE VII: Buffer-allocation ratios under each strategy.                                                       Operator
+                                                                                              Memory                                Operator         Operator
+                                                                                                                 executor           executor         executor
+                                                                                               policy          (per thread)       (per thread)     (per thread)
+          Op.     Strategy    Rin :Rout          PR :PS / k / P
+                                                                                                                      Buffer manager                              Memory node
+                  Conv.       (M −1):1            (M −2):1
+          BNLJ                                   p
+                  REMOP       ⋆ (Tab. III)
+                             rin                  1+Rin /τ :1                               Compute                                             REMON                 REMON
+                                                                                                                                             (compute node)        (memory node)
+                                                                                             node
+                  Conv.       (M −1):1                M −1                                                                        Local memory
+                                                                                                                                                                  Remote memory
+          EMS     DuckDB        2:1                    2                                                                         Disk
+                               √
+                  REMOP          k:1              k⋆ (Tab. IV)
+                                                                                     Fig. 3: REMOP system architecture: modified DuckDB with
+                  DuckDB        default                   16                         remote-memory integration.
+          EHJ
+                  REMOP      Rj⋆ (Tab. VI)                16
+
+
+                                                                                                                    IV. I MPLEMENTATION
+Property 6. For each phase, the buffer split that minimizes                             We implement REMOP in DuckDB [28] (v1.0.0). This
+Ci and the resulting minimum Ci⋆ are listed in Table VI.                             section presents its architecture (§IV-A), three optimized op-
+                               P                                                     erators (§IV-B, §IV-C, §IV-D), prefetch buffer (§IV-E), and
+    P Each Ci has the form j aj /Rj with coefficients aj
+Proof.
+                                                                                     remote-memory integration (§IV-F).
+and j Rj = Mb . The Cauchy–Schwarz inequality gives the
+                   P √ 2                  √
+minimum Ci⋆ =         j   aj /Mb at Rj ∝ aj ; substituting                           A. System Overview
+the phase coefficients yields Table VI.
+                                                                                        Figure 3 shows the DuckDB architecture with REMOP in-
+     d) Comparison with the Default Allocation: DuckDB                               tegrated. We implement our tunable memory-allocation strate-
+fixes P = 16 and repartitions oversized partitions. It provides                      gies as new operator variants in DuckDB’s pipeline engine.
+a default-sized probe-spill buffer and no dedicated write pool.                      A memory policy module between the query planner and
+Under memory pressure, per-block evictions make the σ 2 P/R                          these physical operators assigns per-operator budgets and the
+write-round terms large. REMOP keeps DuckDB’s partition-                             allocation parameters derived in §III:
+ing but enlarges Rw and Rs toward Property 6’s splits, using                         • BNLJ: memory budget M , input ratio rin , and outer
+buffer memory to reduce write rounds.                                                   fraction pR .
+                                                                                     • EMS: memory budget M , input ratio rin , and fan-in k.
+D. Summary                                                                           • EHJ: memory budget M , radix P , build write pool Rw ,
+
+   Table VII                                                                            and probe stage pool Rs .
+           p summarizes the derived policies. For BNLJ,
+p⋆R :p⋆S = 1 + Rin /τ :1 approaches an equal split as τ →                            These parameters are exposed as DuckDB runtime
+∞; compared with the outer-heavy policy, it reads up to                              settings, allowing the optimizer or the user to
+2/rin times more √ data but cuts rounds by Θ(M ). For EMS,                           tune them at query time. When the master switch
+Rin :Rout =        k:1 and RTT-dominated execution selects                           operator_memory_optimizations                  is    enabled,
+k ⋆ = 4, which uses 25% fewer rounds than DuckDB’s 2-way                             the parameters are locked to the configured values. At
+                                               √
+merge. For EHJ, each phase allocates Rj ∝ aj for its load                            execution time, each operator executor reads its policy and
+coefficient aj . Since this changes Ci but not Di , its structural                   configures its internal buffers accordingly.
+gain is smaller than for BNLJ and EMS.                                                  Under the operator executors, DuckDB’s buffer manager
+   Across the operators, REMOP minimizes L = D + τ C                                 mediates page access and evicts pages to remote memory when
+rather than D alone. The τ → 0 limit recovers conventional                           local DRAM is exhausted. Operators realize their policies
+data-minimizing policies, while larger τ favors fewer, larger                        through execution logic and pin/unpin calls, while the buffer
+transfers. More broadly, REMOP turns remote-memory-aware                             manager invokes the remote-memory system’s evict/fetch in-
+operator design into a principled buffer-allocation problem. It                      terfaces for page movement.
+jointly accounts for transferred data and round trips, derives                       Multi-threading: To support parallel execution, we divide
+deployment-aware policies, and applies to out-of-memory op-                          the memory budget equally across threads. Each executor
+erators built from repeated batched reads and flushes. Sec-                          configures its buffers for the per-thread budget and executes
+tion IV implements these policies in DuckDB.                                         tasks scheduled by the query planner and physical operators.
+B. BNLJ Implementation                                             D. EHJ Implementation
+   DuckDB’s standard NLJ materializes the shorter RHS (in-            DuckDB executes large equi-joins with an external radix-
+ner) relation S, then streams LHS (outer) relation R chunks        partitioned hash join that splits both sides into P partitions.
+and compares each against all RHS chunks, which is costly          It spills a fraction of the partitions and joins each spilled pair
+under remote memory.                                               in later rounds. This realizes the build, probe, and external
+   Our BNLJ extends DuckDB’s NLJ with configurable buffer          phases analyzed in §III-C.
+allocation. It falls back to the standard in-memory path when         REMOP preserves this execution and configures radix P
+the inner relation fits its budget. Otherwise, it performs the     and the two write-side pools optimized by our implementation.
+buffer-oriented execution with a four-phase state machine:         It realizes Rw through a minimum number of pinned page
+(1) Accumulate: incoming LHS outer-relation (R) chunks             handles per build partition and Rs through a staging capacity
+are accumulated in a buffer-managed collection of up to PR         in rows per spilled probe partition.
+pages. (2) Process blocks: for each buffered outer block, the      Build: The operator reads the build side through the Rr -page
+operator scans S in PS -page blocks, joins each block pair         input buffer and partitions it at radix P . Resident partitions
+in memory, and appends matches to the Rout -page output            are built into hash tables in place, while spilled partitions are
+buffer. (3) Drain results: when the output buffer is full, it is   flushed through the Rw write pool. The pinned-handle knob
+flushed downstream before execution resumes from the paused        retains a minimum number of pages for each build partition
+position. (4) Finished: all outer blocks have been processed       before releasing them, batching partition writes and realizing
+and all results drained.                                           the Rw allocation.
+Block pinning: As in Algorithm 1, each outer block remains         Probe: The probe side is partitioned to match the build
+pinned while the operator scans inner blocks, which are pinned     side. Tuples in resident partitions probe their hash tables on
+and unpinned one at a time. Results are accumulated until          the fly, while spilled tuples accumulate before being flushed.
+the output buffer fills, reducing pipeline interruptions and       The staging-row knob sets each spilled probe partition’s row
+amortizing remote-write round overhead.                            capacity, where a larger value batches more tuples per flush.
+Blockwise variant: For non-decomposable predicates such as         External rounds: Each spilled build partition is reloaded into
+theta joins, we provide a blockwise variant that evaluates the     a hash table and joined with its matching probe partition.
+predicate on the cross-product of each block pair while sharing       The resident hash-table reservation and the spill fraction σ
+BNLJ’s state machine, allocation, and result buffering.            are governed by DuckDB’s temporary-memory manager rather
+                                                                   than by the memory policy module. Therefore, REMOP tunes
+                                                                   the per-phase buffer pools around a system-determined σ.
+C. EMS Implementation
+   Our k-way EMS replaces DuckDB’s default two-way merge           E. Prefetch Buffer
+and is structured as a multi-pass merge pipeline.                     The allocation strategies above reduce transfer rounds, yet
+Merge passes: Each pass groups up to k runs produced by            each remaining round still stalls the operator thread for about
+the initial sort or previous pass. For each group, the sorter      one RTT when fetching a cold page. As a complementary,
+distributes Rin pages across the runs (about Rin /k each),         operator-agnostic optimization, we add a prefetch double
+reserves Rout pages for output, and uses a tournament tree to      buffer that overlaps the next input fetch with the processing
+select and advance the run with the smallest key. Exhausted        of the current batch. While the operator consumes one slot, a
+runs are marked inactive, and the resulting runs enter the next    background worker fills the other through the buffer manager,
+pass until one final run remains.                                  largely hiding the fetch latency when batch processing lasts
+Batched merge pipeline: Instead of copying one tuple at            longer than one RTT.
+a time, the merge pipeline operates in four batched phases:           We place the buffer at one input-consuming site per op-
+(1) pop a batch of tournament-tree winners, (2) copy radix-sort    erator: BNLJ prefetches inner chunks scanned against each
+keys from their source blocks, (3) copy variable-length blob       resident outer block, EMS prefetches a run’s next input block
+keys, and (4) copy payloads. Grouping copies from the same         as its current block drains, and EHJ prefetches spilled probe
+source block improves cache locality and reduces pin/unpin         partitions in external rounds. Each operator independently is-
+operations. When only one run remains active, the sorter           sues prefetching when the current batch is half consumed. The
+bypasses the tournament tree and bulk-copies its blocks.           extra slot comes from its input region, preserving budget M .
+Parallel merge: To parallelize a merge group, a partitioner
+divides the merged key range into non-overlapping partitions.      F. Integration with Remote Memory
+Each partition contains one contiguous section from every             REMOP’s DuckDB implementation is backend-agnostic,
+run; the partitioner finds their boundaries by binary search       as long as the underlying memory system exposes page-level
+and targets a total size of about Rin pages. Threads then          memory controls. To demonstrate this generality, we integrate
+merge assigned partitions concurrently through private pipeline    DuckDB with two remote-memory backends that use different
+instances and output buffers, after which the results are con-     network stacks: REMON (TCP) and Infiniswap (RDMA).
+catenated in order.                                                Table VIII summarizes their key differences.
+           TABLE VIII: Remote memory systems.                                       TABLE IX: Experimental setup.
+
+                           REMON               Infiniswap                 Spec           Value
+   Network transport       TCP/IP          RDMA (InfiniBand)              Testbed        CloudLab c6220, Ubuntu 20.04
+   Implementation         User space         Kernel module                CPU            16-core Intel Xeon E5-2650 v2 @ 2.60 GHz
+   Integration point      Allocator           Swap device                 DRAM           64 GiB physical; REMON local cap: 1.05 GB
+                                                                          Network BW     10 GbE (TCP), 48.6 GbE (RDMA)
+   Hardware required    Commodity NIC       InfiniBand NIC                Network RTT    0.155 ms (TCP), 1.16 µs (RDMA)
+                                                                          RDMA           Mellanox ConnectX-3 InfiniBand
+
+
+      a) REMON: REMON [22] transparently extends ap-
+plication memory over TCP/IP through a user-space allocator          headroom, provision 32 GB of remote memory, and use a
+on the compute node and DRAM pools on memory nodes.                  256 KB page size aligned with DuckDB’s default block size.
+It manages a reserved virtual-address region and fetches non-              b) Workloads: For operator microbenchmarks, we use
+resident pages through a user-level fault handler over persistent    single-operator queries over synthetic data. Each tuple contains
+connections. Under memory pressure, a background thread              one BIGINT and one VARCHAR with a payload of about 1 KB.
+evicts LRU pages to the memory nodes by default.                     To preserve memory pressure without a quadratic explosion
+   We     redirect    DuckDB’s       allocation    calls    (e.g.,   in join output, we use the payload as the join key and set the
+AllocateData and FreeData) to REMON’s interfaces.                    join selectivity, controlled by the key-domain size, as low as
+The buffer manager treats REMON pages as ordinary                    1/256K. For example, joining 256K and 1M tuples produces
+pointers and can use its explicit eviction and fetching APIs         about 1M output tuples (∼1 GB).
+to enhance pin/unpin. Thus, the operators’ configurable                 For end-to-end evaluation, we use TPC-H (22 queries) [31]
+block-level buffering translates into evict/fetch operations.        and TPC-DS (99 queries) [32], which represent analytical
+      b) Infiniswap: Infiniswap [23] instead integrates remote       workloads with various operator types. Except in the scalabil-
+memory with the kernel swap subsystem. Its block-device              ity experiment, both run at SF10, which consistently triggers
+driver redirects OS swap I/O to remote memory over RDMA,             spilling under the 1 GB budget while completing in reasonable
+while the kernel’s page-replacement policy selects pages and         time. We mainly compare the spilling subsets: 7 of 22 TPC-H
+Infiniswap moves them transparently. Under memory pressure,          queries and 13 of 99 TPC-DS queries.
+the OS pages DuckDB buffers to the Infiniswap device, and                  c) Baselines: We compare four configurations of the RE-
+later accesses trigger kernel-handled RDMA fetches.                  MOP DuckDB engine: Vanilla is unmodified DuckDB v1.0.0;
+                                                                     REMOP-heur uses REMOP’s operators with disk-oriented
+                       V. E VALUATION                                heuristic knobs, isolating implementation overhead without
+                                                                     tuned allocation; REMOP(noPF) uses the runtime-optimal
+  Similar to evaluations in prior work on memory-constrained
+                                                                     policies without prefetching; and REMOP enables both poli-
+query processing [29], [30], [8], we evaluate REMOP at
+                                                                     cies and prefetching. We also compare with SPHJ [29], a
+both the operator and end-to-end workload levels. We first
+                                                                     recent algorithmic EHJ optimization in DuckDB for graceful
+use controlled microbenchmarks to verify whether REMOP’s
+                                                                     spilling, and use a 2×2 ablation to show that REMOP’s
+derived allocations reduce transfer rounds and runtime. Then,
+                                                                     transfer-round optimization is complementary to this work. We
+we evaluate whether these gains carry into end-to-end TPC
+                                                                     further discuss it in §V-H and §VI.
+workloads and remain robust across various memory budgets,
+                                                                           d) Methodology: We run each configuration five times
+data sizes, network latencies, and swap backends.
+                                                                     with a 1,200 s timeout, and report the mean and standard
+A. Experimental Setup                                                deviation of the middle three runs excluding the fastest and
+                                                                     slowest ones. We profile runtime, swapped pages, and transfer
+   We use two CloudLab c6220 nodes connected by TCP/IP               rounds. Across multiple queries in TPC workloads, we use the
+and RDMA-enabled InfiniBand: one runs REMOP-modified                 geometric mean of their runtimes to reduce the influence of
+DuckDB and the other hosts the REMON memory service.                 extreme values.
+Since REMOP focuses on intra-operator buffer partitioning
+and swap batching, its benefits are largely orthogonal to the        B. Microbenchmarks
+topology of memory nodes. We therefore use a minimal setup                a) Blocked Nested-Loop Join (BNLJ): We first run a
+with one compute node and one memory node. Table IX                  controlled synthetic nested-loop join to test whether RE-
+summarizes the hardware and network specs.                           MOP’s BNLJ buffering strategy reduces transfer rounds and
+      a) Memory configuration: Except for the memory sensi-          runtime. For relations of 256K×1M tuples, we vary the input-
+tivity experiments, we keep DuckDB’s buffer manager mem-             buffer ratio rin and the outer-relation buffer fraction pR . This
+ory limit at 1 GB and a per-operator memory budget of                sweep identifies an empirical runtime optimum and evaluates
+64 MB across 16 threads. This cap places DuckDB in a                 the analysis in §III-A before we apply the configuration to
+memory-constrained regime where most experimental work-              subsequent experiments.
+loads reliably spill, making transfer-round overhead visible.          Figure 4 reports runtime improvement and transfer-round
+We set REMON’s local memory cap to 1.05 GB for runtime               reduction across the buffer ratios. Overall, allocations closer
+                 0.9 140s 92.7s 94.1s 90.9s 85.8s 93.7s 93.7s 87.8s 106s                                                    0.9 3.3K 1.9K 1.2K 1.1K 1.1K 991 1.3K 1.3K 1.9K                                             c) External Hash Join (EHJ): To evaluate REMOP’s
+                 0.8 129s 102s 89.6s 91.0s 87.2s 86.8s 93.0s 103s 85.9s            40                                       0.8 3.6K 1.9K 1.5K 1.3K 1.1K 1.3K 1.2K 1.6K 1.8K              95                      EHJ optimization, we run a single hash join under the fixed
+
+
+
+
+                                                                                        Improvement (%)
+
+
+
+
+                                                                                                                                                                                            Improvement (%)
+Input buffer ratio
+
+
+
+
+                                                                                                           Input buffer ratio
+                 0.7 130s 96.3s 81.9s 88.9s 82.7s 83.3s 94.9s 84.4s 90.4s          30                                       0.7 3.8K 2.2K 1.5K 1.4K 1.3K 1.2K 1.5K 1.6K 2.3K
+                 0.6 107s 107s 89.7s 71.8s 90.0s 86.7s 81.3s 87.1s 85.5s                                                    0.6 4.4K 4.6K 2.7K 2.1K 1.9K 1.8K 2.0K 2.9K 4.5K              90                      1 GB budget. Unlike BNLJ, EHJ avoids a quadratic number
+                                                                                   20                                                                                                                             of comparisons, so we scale the relations to 16M×64M tuples
+                 0.5 101s 101s 79.7s 74.1s 76.9s 74.9s 79.2s 79.5s 75.9s                                                    0.5 5.4K 6.1K 3.1K 2.4K 2.9K 2.3K 2.3K 2.8K 5.6K
+                 0.4 91.6s 86.2s 85.5s 73.6s 67.6s 62.0s 68.5s 71.1s 75.2s         10                                       0.4 6.1K 7.2K 7.2K 4.4K 3.9K 3.9K 4.5K 4.5K 6.8K              85                      (64 B per row) to induce spilling.
+                 0.3 88.1s 87.0s 89.9s 84.2s 78.4s 69.9s 75.2s 69.5s 73.0s         0                                        0.3 7.2K 8.7K 8.7K 11.5K 5.8K 8.4K 5.7K 11.2K 8.8K
+                                                                                                                                                                                          80                         We vary the build-write pool Rw (implemented as pinned
+                 0.2 84.9s 85.3s 86.2s 84.7s 83.8s 80.0s 68.7s 72.8s 66.5s                                                  0.2 11.5K 11.5K 11.5K 16.9K 16.9K 16.9K 16.6K 16.6K 16.6K
+                 0.1 85.5s 87.1s 85.5s 79.5s 83.6s 78.5s 79.5s 77.3s 76.7s             10                                   0.1 16.9K 16.9K 16.9K 33.3K 33.3K 33.3K 33.3K 33.3K 33.3K                             page handles per build partition) and the probe staging pool Rs
+                                                                                                                                                                                          75
+                     0.10.20.30.40.50.60.70.80.9                                                                                0.10.20.30.40.50.60.70.80.9                                                       (measured in staged rows) for different partition counts P ∈
+                     Outer relation buffer ratio                                                                                Outer relation buffer ratio
+                                                                                                                                                                                                                  {4, 8, 16}. Figure 6a reports the runtime improvement over
+  Fig. 4: REMOP improvement (%) over vanilla DuckDB for                                                                                                                                                           vanilla DuckDB. A value of zero denotes DuckDB’s default,
+  BNLJ. Left: runtime. Right: transfer rounds.                                                                                                                                                                    with no additional pinned build-partition handles or staged
+                                                                                                                                                                                                                  probe rows. Across all the partition counts, increasing either
+
+
+
+
+                                                                                                                                                                                          Total transfer rounds
+                                                                                                                                                                                                                  Rw or Rs from zero generally lowers runtime by batching
+                                                                             Total transfer rounds
+
+
+
+                                                                    4500                                                                                                                7900
+                     50                                                                                   29.5                                                                                                    build-partition writes and spilled-probe flushes, respectively.
+                                                                                   Runtime (s)
+Runtime (s)
+
+
+
+
+                     40                                             4000                                                                                                                7800                      As P grows, lower-runtime configurations favor more write-
+                     30                                             3500                                  29.0                                                                          7700                      side√capacity relative to the read buffer, consistent with the
+                     20
+                                                                    3000                                                                                                                7600                      1:σ P read-to-write and read-to-staging ratios derived in
+                     10                                                                                   28.5
+                                                                    2500
+                                                                                                                                                                                                                  §III-C. The overall optimum, P =16 with Rw =8 and Rs =512
+                      0 2 4 8 16 32                                                                                    0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9                                                        (boxed), reduces runtime by 4.6%. We use this configuration
+                                   Fan-in k                                                                                        Input buffer ratio
+                                                                                                                                                                                                                  in the remaining experiments.
+  Fig. 5: EMS performance over fan-in k and input-buffer ratio.                                                                                                                                                         d) Prefetch Buffering: Beyond buffer partitioning, RE-
+                                                                                                                                                                                                                  MOP overlaps remote transfers with computation through a
+                                                                                                                                                                                                                  per-operator prefetch double buffer. With each operator using
+  to a balanced split between the outer and inner relation                                                                                                                                                        its selected configuration, we compare runtime with prefetch-
+  buffers yield a much lower C than strongly outer-heavy                                                                                                                                                          ing disabled and enabled. As Figure 6b shows, prefetching
+  allocations. With selectivity f =1/256K and memory budget                                                                                                                                                       reduces runtime by 21.3% for BNLJ, 10.0% for EHJ, and 7.4%
+  M =4K pages, the minimum C occurs at rin =0.9, consistent                                                                                                                                                       for EMS. The benefit is largest for BNLJ because its repeated
+  with the analysis in §III-A.                                                                                                                                                                                    scans of the inner relation provide a predictable stream with
+     Runtime is minimized at (rin , pR )=(0.4, 0.6). Its pR                                                                                                                                                       substantial prefetching opportunities, whereas it is smallest for
+  lies between the C-minimizing split pR =0.5 and the D-                                                                                                                                                          EMS as its sequential merge stream already hides more of the
+  minimizing limit pR →1, reflecting the trade-off captured by L                                                                                                                                                  transfer latency.
+  for the measured network parameter τ . At this L-optimal point,                                                                                                                                                       e) SPHJ Ablation: To test whether REMOP comple-
+  REMOP improves runtime by 48.7% and reduces transfer                                                                                                                                                            ments the prior algorithmic hash-join optimization SPHJ, we
+  rounds by 97.1%. We therefore use (rin , pR )=(0.4, 0.6) for                                                                                                                                                    port SPHJ to our REMOP-modified DuckDB and run a2×2
+  BNLJ in the remaining experiments.                                                                                                                                                                              ablation on the synthetic hash join. As Figure 6c shows,
+        b) k-Way External Merge Sort (EMS): To evaluate RE-                                                                                                                                                       SPHJ alone reduces runtime by 3.1%, while REMOP’s buffer-
+  MOP’s EMS optimization, we run a synthetic ORDER BY                                                                                                                                                             partitioning and prefetch policies alone reduce it by 9.8%.
+  query over 1M tuples under the same memory budget and                                                                                                                                                           Enabling both yields an 11.9% reduction, exceeding either
+  compare vanilla DuckDB’s two-way merge sort with our k-                                                                                                                                                         optimization alone and confirming that they are complemen-
+  way merge implementation.                                                                                                                                                                                       tary. In the remaining experiments, the REMOP configuration
+     Figure 5 (left) varies the fan-in k with input-buffer ratio                                                                                                                                                  excludes SPHJ, while the SPHJ baseline excludes REMOP.
+  fixed at 0.6. Transfer rounds are minimized at k=4, consistent
+  with our analysis. Runtime instead reaches its minimum at                                                                                                                                                       C. End-to-End Benchmark
+  k=16, because increasing fan-in reduces the number of merge
+  passes and the transfer volume D, initially outweighing the                                                                                                                                                         To evaluate whether REMOP’s operator-level improve-
+  moderate increase in transfer rounds C. The improvement                                                                                                                                                         ments translate to end-to-end analytical workloads, we run
+  tapers for k≥16, as the reduction in merge passes saturates and                                                                                                                                                 TPC-H and TPC-DS at scale factor 10 (SF10) under the same
+  coordination overhead becomes more visible. This behavior is                                                                                                                                                    1 GB memory budget. We use the optimal configurations iden-
+  captured by L, whose runtime optimum shifts from the D-                                                                                                                                                         tified in the microbenchmarks (BNLJ: rin = 0.4, pR = 0.6;
+  minimizing limit k=M − 1 toward the C-minimizing k=4.                                                                                                                                                           EMS: k = 16, rin = 0.6; EHJ: P = 16, Rw = 8, Rs = 512).
+     Figure 5 (right) fixes k=4 and varies the input-buffer ratio.                                                                                                                                                This tests both the generality of the optimizations and the
+  Runtime is minimized near rin =0.6, while both runtime and                                                                                                                                                      robustness of these settings across different query plans. To
+  transfer rounds vary little across the ratios, indicating less                                                                                                                                                  better isolate the advantage of REMOP, we focus on the TPC
+  sensitivity to this knob than to fan-in k. Combining the two                                                                                                                                                    queries that spill to the remote memory.
+  parameter sweeps, we use the runtime-optimal configuration                                                                                                                                                            a) TPC-H: Figure 7 reports per-query runtime and im-
+  (k, rin )=(16, 0.6) for EMS in the remaining experiments.                                                                                                                                                       provement on the TPC-H benchmark. Across all 22 queries,
+                                 P=4                                      P=8                                  P = 16                                                   80                                                 20
+
+
+
+
+                                                                                                                                                                                                             Runtime (s)
+                 0 21.0 21.2 21.1 21.0 21.0 21.0 0 21.0 21.0 20.9 21.0 20.6 20.7 0 20.8 22.5 22.6 21.4 20.9 20.8
+                                                                                                                                      4                                                   Prefetch
+ Rw (handles)
+
+
+
+
+                                                                                                                                                          Runtime (s)
+                                                                                                                                                                                          off      on
+
+
+
+
+                                                                                                                                           Improv. (%)
+                 2 21.0 20.7 20.6 20.7 20.6 20.6 2 20.8 20.6 20.4 20.3 19.9 20.1 2 20.8 21.9 21.9 20.6 20.2 20.4                      0                                 60
+                                                                                                                                                                                                                           10
+                 4 21.0 20.6 20.7 20.7 20.8 20.5 4 20.6 20.7 20.4 20.3 20.1 20.1 4 20.2 21.7 21.6 20.6 20.0 20.5
+                                                                                                                                      −4                                20
+                 8    20.8 20.6 20.6 20.7 20.7 20.5     8   20.2 20.2 20.0 20.1 19.9 20.0     8    20.0 21.4 21.5 21.0 19.7* 19.7
+
+                16 20.8 20.6 20.8 20.6 20.5 20.5 16 20.4 20.3 20.4 20.3 20.0 19.9 16 20.0 21.9 21.9 21.1 19.8 19.9                    −8                                10                                                  0
+                                                                                                                                                                                                                                lla         J     P    J
+                       0   64    128   256   512 1024        0   64    128   256   512 1024         0    64    128   256   512 1024                                                                                        Van
+                                                                                                                                                                                                                               i         SPH REMO P⊕SPH
+                                                                                                                                                                         0                                                                       O
+                                Rs (rows)                             Rs (rows)                               Rs (rows)                                                      BNLJ        EMS     EHJ                                          REM
+
+
+(a) EHJ runtime improvement (%) across build-write handles Rw , probe (b) Per-operator                                                                                                          prefetch (c) SPHJ vs. REMOP abla-
+staging rows Rs , and partition count P .                             buffer ablation.                                                                                                                   tion on EHJ.
+                                                                                              Fig. 6: Operator-level microbenchmarks.
+
+      10.0                                                                                                                                                                                                                                                         1.0
+                                       Vanilla                    SPHJ                        REMOP-heur                              REMOP(noPF)                                         REMOP
+
+
+
+
+                                                                                                                                                                                                                                               +1%
+                                                                                                                                                                                                                                   +0%
+            7.5                                                                                                                                                                                                                                                    0.8
+
+
+
+
+                                                                                                                                                                                                                                         -8%
+
+
+                                                                                                                                                                                                                                                     -14%
+
+
+
+
+                                                                                                                                                                                                                                                                         Geomean (s)
+Runtime (s)
+
+
+
+
+                                                                                                                                                                                                                                                            -23%
+            3.5
+            3.0                                                                                                                                                                                                                                                    0.6
+            2.5
+
+                                                                                                                                                                                                                                                                   0.4
+
+                  1
+                                                                                                                                                                                                                                                                   0.2
+
+                  0                                                                                                                                                                                                                                                0.0
+                           1      2          3     4         5        6      7        8        9        10      11         12    13       14             15             16   17     18     19    20     21     22                         Overall
+                                                                                                        TPC-H query
+                                                             Fig. 7: TPC-H SF10 per-query runtime with the overall geometric mean.
+
+
+REMOP reduces the geometric-mean runtime by 22.7% rel-                                                                                E. Scalability
+ative to vanilla, versus 13.9% without prefetching. It also                                                                              To evaluate how REMOP’s benefit scales with data size, we
+outperforms the SPHJ baseline, while the classical disk-                                                                              hold the memory budget fixed at 1 GB and increase the input
+oriented heuristic configuration shows little overhead over                                                                           size. This raises the N/M ratio, transfer volume, and number
+vanilla DuckDB. In particular, on the spill-heavy queries Q7,                                                                         of transfer rounds, allowing us to test whether REMOP’s
+Q9, Q10, Q13, Q18, Q19, and Q21, REMOP reduces the                                                                                    transfer-round savings persist or compound as the working set
+geometric mean by 20.2%.                                                                                                              outgrows local memory.
+      b) TPC-DS: Figure 8 reports per-query runtime of the                                                                               For each operator, we vary one input dimension at a time
+spilling queries on the TPC-DS benchmark. Over the spilling                                                                           while holding the others fixed. As Figure 10 shows, REMOP’s
+subset (Q4, Q11, Q14, Q23, Q39, Q47, Q51, Q64, Q65,                                                                                   advantage persists and generally widens with input size. It
+Q67, Q75, Q78, and Q80), REMOP reduces the geometric-                                                                                 reduces BNLJ runtime by 33%–64% and EMS runtime by up
+mean runtime by 26.4% relative to vanilla DuckDB, which is                                                                            to 50% at 2M tuples, while EHJ sees a more modest reduction
+comparable to the SPHJ baseline (25.4%) and ahead of the                                                                              of up to 19%. The growing benefit across the three operators
+prefetch-free variant (16.3%). This confirms that REMOP’s                                                                             shows that REMOP’s transfer-round savings become more
+operator-level mechanisms remain effective across more varied                                                                         prominent as spilling pressure rises.
+analytical plans.                                                                                                                        We next evaluate scalability on the end-to-end benchmarks.
+                                                                                                                                      As Figure 11 shows, the TPC workloads follow the operator-
+D. Memory Sensitivity                                                                                                                 level trend: REMOP’s lead over vanilla DuckDB widens with
+  REMOP targets memory-constrained execution, so its ad-                                                                              scale factor, reaching 24% on TPC-H and 28% on TPC-DS at
+vantage is expected to grow with spilling pressure and di-                                                                            SF20. Thus, the per-operator transfer-round savings translate
+minish when the working set fits locally. To verify this, we                                                                          into a growing end-to-end advantage as the datasets grow.
+hold input sizes fixed and vary the local memory budget M
+over {0.5, 1, 2, 4, 8} GB. The REMON local cap is set to                                                                              F. Network Latency Sensitivity
+(M +0.05) GB accordingly.                                                                                                                To test how REMOP behaves as remote-memory access
+  Figure 9 confirms this trend. At M = 512 MB, REMOP                                                                                  becomes more expensive, we evaluate its sensitivity to in-
+reduces runtime by 26% (BNLJ), 49% (EMS), 28% (EHJ),                                                                                  creasing network latency. This models practical deployments
+47% (TPC-H spilling), and 31% (TPC-DS spilling) relative to                                                                           with higher RTTs (e.g., cross-datacenter remote memory) and
+vanilla DuckDB. The configurations converge as M grows and                                                                            allows us to quantify how well REMOP mitigates them. With
+spilling subsides, showing that the gains arise from reducing                                                                         an underlying network latency of 0.15 ms, we use Linux tc
+remote-memory transfer cost.                                                                                                          netem [33] to introduce additional delay on both the compute
+                  750
+                  500                                                                                                                                                                                                                                          8
+                                                    Vanilla                        SPHJ                    REMOP-heur                                   REMOP(noPF)                    REMOP
+
+
+
+
+                                                                                                                                                                                                                          +0%
+                  250
+
+
+
+
+                                                                                                                                                                                                                                       -1%
+
+
+
+
+                                                                                                                                                                                                                                                                   Geomean (s)
+    Runtime (s)
+
+
+
+
+                                                                                                                                                                                                                                             -16%
+                                                                                                                                                                                                                                -25%
+
+
+
+                                                                                                                                                                                                                                                    -26%
+                       30                                                                                                                                                                                                                                      6
+                       20
+                                                                                                                                                                                                                                                               4
+
+                                5
+                                                                                                                                                                                                                                                               2
+
+                                0                                                                                                                                                                                                                              0
+                                            Q4           Q11             Q14           Q23          Q39              Q47               Q51             Q64    Q65        Q67         Q75         Q78       Q80                  Overall
+                                                                                           TPC-DS query (spilling subset)
+                                                                   Fig. 8: TPC-DS SF10 runtime on spilling queries with the overall geometric mean.
+
+                                                                                             Vanilla                 SPHJ                  REMOP-heur              REMOP(noPF)              REMOP
+                                               BNLJ                                                EMS                                                  EHJ                          TPC-H Spilling                         TPC-DS Spilling
+              200                                                                                                              30                                        3.5
+                                                                            30                                                                                                                                   5
+Runtime (s)
+
+
+
+
+                                                                                                                               25                                         3
+              150
+                                                                                                                               20                                                                                4
+                                                                            20                                                                                           2.5
+                                                                                                                               15                                                                                3
+              100                                                                                                                                                         2
+                                                                            10                                                 10
+                                                                                                                                                                         1.5                                     2
+                 50                                                                                                                5
+                                                                             0                                                                                            1
+                                                                                                                                                                                                                 1
+                        0.5               1         2          4      8          0.5         1         2         4        8            0.5        1       2    4     8         0.5    1      2         4     8       0.5         1            2            4              8
+                           Memory budget (GB)                                      Memory budget (GB)                                      Memory budget (GB)                   Memory budget (GB)                       Memory budget (GB)
+
+                                                                                       Fig. 9: Runtime sensitivity to the local memory budget M .
+
+                                                                                             Vanilla                 SPHJ                  REMOP-heur              REMOP(noPF)              REMOP
+                                    BNLJ (outer=256K)                                  BNLJ (inner=1M)                                                  EMS                          EHJ (build=16M)                        EHJ (probe=64M)
+                                                                                                                                   60                                                                            25
+   Runtime (s)
+
+
+
+
+                                                                           1000
+                 200                                                                                                                                                       20                                    20
+                                                                                                                                   40
+                                                                                                                                                                                                                 15
+                                                                            500
+                 100                                                                                                                                                       10
+                                                                                                                                   20                                                                            10
+
+                                                                               0                                                       0                                                                             5
+                            K           K           K     1M        2M         64K         K        K         K          1M           K            K      K   1M    2M         4M    8M
+                 128                256       512                                      128       256       512                     128          256    512                                 16M    32M      64M       1M         2M           4M       8M           16M
+                                          Inner rows                                         Outer rows                                            Input rows                          Probe rows                                  Build rows
+
+                                                                                                                     Fig. 10: Scalability per operator.
+
+
+                                          Vanilla         SPHJ           REMOP-heur              REMOP(noPF)              REMOP                          makes the transfer-round term a greater component of latency
+                                                        TPC-H                                               TPC-DS                                       cost L. The widening advantage therefore supports our cost
+                                5                                                      5
+                                                                                                                                                         model and shows that REMOP mitigates latency growth by
+                  Runtime (s)
+
+
+
+
+                                4                                                      4
+                                3                                                      3
+                                                                                                                                                         reducing transfer rounds.
+                                2                                                      2
+
+                                1                                                      1
+                                                                                                                                                         G. Swap-Backend Comparison
+                                    1         2            5         10      20              1         2             5        10           20               To further demonstrate the generality of REMOP, we
+                                              Scale factor (SF)                                     Scale factor (SF)
+                                                                                                                                                         evaluate it under three different swap backends: REMON
+                                              Fig. 11: End-to-end TPC scalability.                                                                       (TCP-based user-space remote memory), Infiniswap (RDMA-
+                                                                                                                                                         based kernel swap), and local disk spill (DuckDB temporary
+                                                                                                                                                         files). All runs use the same query settings aligned with the
+  and memory nodes, yielding RTTs from 0.15 ms to 10 ms with                                                                                             prior experiments.
+  20% uniform jitter.                                                                                                                                       As shown in Figure 13, REMOP consistently improves
+    As Figure 12 shows, end-to-end runtime rises with RTT, and                                                                                           runtime across all three backends with different bandwidth
+  REMOP’s advantage widens as remote access becomes more                                                                                                 and latency characteristics. Moreover, under our memory cap,
+  expensive. Specifically, at an RTT of 10 ms, REMOP reduces                                                                                             using REMON as the swap backend outperforms disk-based
+  runtime by 21% (BNLJ), 40% (EMS), 31% (EHJ), 11% (TPC-                                                                                                 spilling across all workloads, highlighting the effectiveness
+  H spilling), and 51% (TPC-DS spilling) relative to vanilla                                                                                             of user-space remote memory and the advantage of RE-
+  DuckDB. As RTT increases, the larger network parameter τ                                                                                               MOP when RTT is non-negligible. In particular, although
+                                                                Vanilla         SPHJ             REMOP-heur             REMOP(noPF)                REMOP
+                                 BNLJ                                 EMS                                   EHJ                            TPC-H Spilling                        TPC-DS Spilling
+                                                     300
+                600                                                                                                                                                    12.5
+  Runtime (s)
+
+
+                                                                                           300                                     4
+                                                     200                                                                                                                10
+                400
+                                                                                           200                                     3                                    7.5
+                                                     100
+                200                                                                        100                                                                           5
+                                                                                                                                   2
+                                                                                                                                                                        2.5
+                  0.15     0.5   1   2    5     10     0.15     0.5   1   2     5     10     0.15     0.5   1     2    5     10     0.15     0.5   1   2    5     10      0.15     0.5   1   2    5     10
+                            RTT (ms)                             RTT (ms)                              RTT (ms)                               RTT (ms)                              RTT (ms)
+
+                                                                              Fig. 12: Sensitivity to network RTT.
+
+                                                                Vanilla         SPHJ             REMOP-heur             REMOP(noPF)                REMOP
+                                 BNLJ                                 EMS                                   EHJ                            TPC-H Spilling                        TPC-DS Spilling
+                                                                                                                                  2.5                                    4
+                250
+                                                      60                                    30
+  Runtime (s)
+
+
+
+
+                200                                                                                                                2                                     3
+
+                150                                   40                                    20                                    1.5
+                                                                                                                                                                         2
+                100                                                                                                                1
+                                                      20                                    10                                                                           1
+                 50                                                                                                               0.5
+
+                  0                                    0                                     0                                     0                                     0
+                      REMON InfiniSwap   Disk              REMON InfiniSwap    Disk              REMON InfiniSwap     Disk              REMON InfiniSwap   Disk               REMON InfiniSwap   Disk
+
+
+                                                                              Fig. 13: Swap-backend comparison.
+
+
+raw RDMA latency/bandwidth is substantially better than TCP                                                 In contrast, REMON provides a user-space remote-memory
+network and disk (Table I), the Infiniswap backend does not                                                 substrate with a lighter integration path and less software
+uniformly outperform REMON and disk spilling. We discuss                                                    overhead. Results in §V-G show that although REMOP still
+the plausible underlying causes in §V-H.                                                                    outperforms vanilla DuckDB with Infiniswap, this backend can
+                                                                                                            trail REMON and even local disk spilling.
+H. Discussions
+SPHJ orthogonality: SPHJ [29], building on the authors’                                                                                      VI. R ELATED W ORK
+prior work on robust out-of-memory operators [30], changes
+EHJ’s algorithmic behavior so build overflow spills through                                                       a) Disaggregated and Remote Memory: Memory disag-
+a unified, compressible buffer pool instead of triggering a                                                 gregation decouples compute from network-accessible mem-
+slower fallback. REMOP leaves the join algorithm unchanged                                                  ory, spanning early shared-memory architectures [34], Le-
+and instead optimizes an orthogonal dimension: it sizes the                                                 goOS’s split-kernel resource management [13], OS-level
+buffers in each phase to minimize transfer rounds and adopts                                                RDMA swapping in Infiniswap [23], application-level far-
+prefetching to further reduce the round-trip cost. The two tech-                                            memory abstractions in AIFM [12], and CXL pooling for
+niques therefore compose rather than overlap. Figure 6c shows                                               cloud platforms and DBMSs [14], [15]. Unlike systems re-
+that their combined 11.9% improvement exceeds either alone,                                                 quiring specialized RDMA or CXL hardware, our prior work
+demonstrating that REMOP can be layered on algorithmic                                                      REMON [22] provides remote memory through TCP/IP on
+hash-join optimizations such as SPHJ.                                                                       commodity cloud instances without kernel modifications. We
+RDMA integration overheads: Although RDMA offers sig-                                                       use it as the primary backend and Infiniswap to evaluate
+nificantly lower latency and higher bandwidth (as shown in                                                  REMOP across substrates.
+Table IX), these numbers are measured at the network level                                                        b) Memory-Aware Query Processing: Prior work stud-
+and do not directly translate to application-level performance.                                             ies memory allocation across queries and operators. Graefe
+In practice, applications need additional software wrapping to                                              surveys multi-pass sort and hash execution under insufficient
+leverage RDMA, such as Infiniswap, which provides a kernel-                                                 memory [8]. Mehta and DeWitt redistribute memory dynam-
+level swap interface over RDMA. Triggering kernel swap                                                      ically among concurrent memory-intensive queries [5], while
+introduces overheads such as page-fault handling and swap-                                                  Nag and DeWitt allocate memory across operators in complex
+in/out bookkeeping, and the database buffer manager does                                                    decision-support plans [6]. Recent work from Otaki et al. [4]
+not directly control kernel swapping decisions. Additionally,                                               provides explicit paged memory management for adaptive
+Infiniswap operates at the OS page granularity (typically                                                   query execution, and Laser [35] learns buffer-aware scheduling
+4 KiB), which mismatches DuckDB’s 256 KiB block size,                                                       under master–standby replication. These approaches primarily
+potentially increasing the number of swap events and amplify-                                               optimize inter-operator allocation and scheduling; REMOP
+ing per-round overheads. Together, these effects can increase                                               instead optimizes intra-operator buffers for remote-memory
+end-to-end latency and diminish the raw RDMA advantage.                                                     transfer granularity and latency.
+      c) Database Buffer Management: Database buffer man-               ACKNOWLEDGMENT OF AI-G ENERATED C ONTENT
+agers determine page residency and access. LeanStore [1]
+reduces lookup overhead through pointer swizzling and opti-          In this work, the authors used AI-assisted tools including
+mistic latching. Umbra [2] uses virtual memory for transparent     OpenAI ChatGPT and Anthropic Claude to facilitate prototype
+disk spilling. Anti-caching [3] gives the DBMS explicit control    system development, experiment running, and paper writing.
+over evicting cold tuples. Whereas these systems determine         The authors reviewed, edited, and verified all such output.
+which pages remain local and how they are accessed, REMOP,         All final contents including analyses, experimental data, and
+at a different level, controls remote-memory-aware allocation      conclusions were produced and checked by the authors.
+and access patterns within individual operators.
+                                                                                                R EFERENCES
+      d) Operator-Level Optimizations: Join processing under
+varying memory sizes has long been studied [9]. For hash            [1] V. Leis, M. Haubenschild, A. Kemper, and T. Neumann, “LeanStore:
+joins, Zeller and Gray adapt to changing availability in multi-         In-memory data management beyond main memory,” in Proceedings of
+                                                                        the IEEE 34th International Conference on Data Engineering (ICDE),
+user environments [36], Davison and Graefe respond to mem-              2018, pp. 185–196. [Online]. Available: https://doi.org/10.1109/ICDE.
+ory contention [7], and Jahangiri et al. [37] examine robust            2018.00026
+dynamic hybrid designs. Kuiper et al. [29] more recently            [2] T. Neumann and M. J. Freitag, “Umbra: A disk-based system with
+                                                                        in-memory performance,” in Proceedings of the 10th Conference on
+reduce degradation when build inputs exceed RAM by coordi-              Innovative Data Systems Research (CIDR), 2020. [Online]. Available:
+nating memory across concurrent hash joins. Besides the join            https://www.vldb.org/cidrdb/papers/2020/p29-neumann-cidr20.pdf
+operator, external-sort research includes classical multiway-       [3] J. A. DeBrabant, A. Pavlo, S. Tu, M. Stonebraker, and S. B. Zdonik,
+merge analysis [11], external-memory I/O bounds [26], prac-             “Anti-caching: A new approach to database management system
+                                                                        architecture,” Proceedings of the VLDB Endowment, vol. 6, no. 14,
+tical techniques such as replacement selection, read-ahead, and         pp. 1942–1953, 2013. [Online]. Available: https://www.vldb.org/pvldb/
+multi-phase merging [10], and adaptation to changing memory             vol6/p1942-debrabant.pdf
+availability [27], [38]. Balkesen et al. [39] show that hardware    [4] R. Otaki, J. H. Chang, C. Benello, A. J. Elmore, and G. Graefe,
+                                                                        “Resource-adaptive query execution with paged memory management,”
+and internal parameters can determine the sort–hash trade-off.          in 15th Annual Conference on Innovative Data Systems Research
+REMOP studies the analogous effect of transfer latency and              (CIDR), 2025. [Online]. Available: https://www.vldb.org/cidrdb/papers/
+granularity in remote memory.                                           2025/p2-otaki.pdf
+                                                                    [5] M. Mehta and D. J. DeWitt, “Dynamic memory allocation for multiple-
+   Specifically, REMOP differs primarily in its cost model.             query workloads,” in Proceedings of the 19th International Conference
+Classical operator analyses emphasize total I/O volume or               on Very Large Data Bases (VLDB). Morgan Kaufmann, 1993, pp. 354–
+                                                                        367. [Online]. Available: https://www.vldb.org/conf/1993/P354.PDF
+operations, which suits disk and bandwidth-dominated set-
+                                                                    [6] B. Nag and D. J. DeWitt, “Memory allocation strategies for
+tings. In remote memory, transferring the same bytes in                 complex decision support queries,” in Proceedings of the 7th
+more rounds can incur substantially more latency. REMOP                 International Conference on Information and Knowledge Management
+therefore models transfer rounds and derives operator-specific          (CIKM). ACM, 1998, pp. 116–123. [Online]. Available: https:
+                                                                        //doi.org/10.1145/288627.288647
+allocations that may trade data volume for fewer round trips        [7] D. L. Davison and G. Graefe, “Memory-contention responsive hash
+under a fixed local budget. This focus complements paged                joins,” in Proceedings of the 20th International Conference on Very
+query execution [4], learned buffer-aware scheduling [35], out-         Large Data Bases (VLDB). Morgan Kaufmann, 1994, pp. 379–390.
+                                                                        [Online]. Available: https://www.vldb.org/conf/1994/P379.PDF
+of-memory GPU streaming [40], and broader operator-level            [8] G. Graefe, “Query evaluation techniques for large databases,” ACM
+cost modeling [41].                                                     Computing Surveys, vol. 25, no. 2, pp. 73–169, 1993. [Online].
+                                                                        Available: https://doi.org/10.1145/152610.152611
+                                                                    [9] L. D. Shapiro, “Join processing in database systems with large main
+                     VII. C ONCLUSIONS                                  memories,” ACM Transactions on Database Systems, vol. 11, no. 3, pp.
+                                                                        239–264, 1986. [Online]. Available: https://doi.org/10.1145/6314.6315
+                                                                   [10] G. Graefe, “Implementing sorting in database systems,” ACM
+   We presented REMOP, a remote-memory-aware operator                   Computing Surveys, vol. 38, no. 3, p. 10, 2006. [Online]. Available:
+optimization framework that reduces out-of-memory query                 https://doi.org/10.1145/1132960.1132964
+                                                                   [11] D. E. Knuth, The Art of Computer Programming, Volume 3: Sorting and
+latency. REMOP formalizes a latency cost model that incor-              Searching, 2nd ed. Addison-Wesley, 1998.
+porates transfer rounds and provides a general intra-operator      [12] Z. Ruan, M. Schwarzkopf, M. K. Aguilera, and A. Belay, “AIFM:
+allocation mechanism. We demonstrated it on blocked nested-             High-performance, application-integrated far memory,” in Proceedings
+                                                                        of the 14th USENIX Symposium on Operating Systems Design
+loop join, external merge sort, and external hash join as               and Implementation (OSDI), 2020, pp. 315–332. [Online]. Available:
+representative case studies and implemented it in DuckDB                https://www.usenix.org/conference/osdi20/presentation/ruan
+over a network-based remote-memory backend.                        [13] Y. Shan, Y. Huang, Y. Chen, and Y. Zhang, “LegoOS: A disseminated,
+                                                                        distributed OS for hardware resource disaggregation,” in Proceedings
+   Across single-operator microbenchmarks and end-to-end                of the 13th USENIX Symposium on Operating Systems Design
+TPC benchmarks, REMOP reduces transfer rounds by up to                  and Implementation (OSDI), 2018, pp. 69–87. [Online]. Available:
+97% and lowers the runtime of spilling TPC-H and TPC-                   https://www.usenix.org/conference/osdi18/presentation/shan
+                                                                   [14] H. Li, D. S. Berger, L. Hsu, D. Ernst, P. Zardoshti, S. Novakovic,
+DS queries by 22.7% and 26.4% over vanilla DuckDB, with                 M. Shah, S. Rajadnya, S. Lee, I. Agarwal, M. D. Hill, M. Fontoura,
+the advantage widening as remote-memory latency grows.                  and R. Bianchini, “Pond: CXL-based memory pooling systems for
+These results show that modeling transfer rounds, rather than           cloud platforms,” in Proceedings of the 28th ACM International
+                                                                        Conference on Architectural Support for Programming Languages and
+data volume alone, is key to efficient out-of-memory query              Operating Systems (ASPLOS), 2023, pp. 574–587. [Online]. Available:
+processing over remote memory.                                          https://doi.org/10.1145/3575693.3578835
+[15] M. Ahn, T. Willhalm, N. May, D. Lee, S. Mutalik Desai,                            Large Data Bases (VLDB), 1993, pp. 618–629. [Online]. Available:
+     D. Booss, J. Kim, N. Singh, D. Ritter, and O. Rebholz, “An                        https://www.vldb.org/conf/1993/P618.PDF
+     examination of CXL memory use cases for in-memory database                   [28] M. Raasveldt and H. Mühleisen, “DuckDB: An embeddable analytical
+     management systems using SAP HANA,” Proceedings of the VLDB                       database,” in Proceedings of the ACM SIGMOD International
+     Endowment, vol. 17, no. 12, pp. 3827–3840, 2024. [Online]. Available:             Conference on Management of Data, 2019, pp. 1981–1984. [Online].
+     https://www.vldb.org/pvldb/vol17/p3827-ahn.pdf                                    Available: https://doi.org/10.1145/3299869.3320212
+[16] S. Bai, H. Chen, K. Tan, L. Xu, X. Zhang, H. Wang, J. Wu,                    [29] L. Kuiper, P. Gross, P. Boncz, and H. Mühleisen, “Saving private
+     S. Xu, and H. Chen, “µscope: Evaluating storage stack robustness                  hash join,” Proceedings of the VLDB Endowment, vol. 18, no. 8,
+     against SSD’s latency variation,” Journal of Systems Architecture,                pp. 2748–2760, 2025. [Online]. Available: https://www.vldb.org/pvldb/
+     vol. 164, p. 103405, 2025, accessed: 2026-02-18. [Online]. Available:             vol18/p2748-kuiper.pdf
+     https://doi.org/10.1016/j.sysarc.2025.103405                                 [30] L. Kuiper, P. Boncz, and H. Mühleisen, “Robust external hash aggrega-
+[17] J. Dean, “Latency numbers every programmer should know,” https://gist.            tion in the solid state age,” in 2024 IEEE 40th International Conference
+     github.com/jboner/2841832, 2012, accessed: 2026-02-16.                            on Data Engineering (ICDE). IEEE, 2024, pp. 3753–3766.
+[18] Intel      Corporation,      “Intel     ethernet     controller     X550:    [31] Transaction Processing Performance Council, “TPC-H benchmark,”
+     Product           brief,”         https://cdrdv2-public.intel.com/333293/         https://www.tpc.org/tpch/, 2026, accessed: 2026-02-18.
+     333293-intel-ethernet-controller-x550-brief.pdf,      2016,      accessed:   [32] ——, “TPC-DS benchmark,” https://www.tpc.org/tpcds/, 2026, ac-
+     2026-02-18.                                                                       cessed: 2026-02-18.
+[19] Micron Technology, Inc., “DDR4 UDIMM (e.g., pc4-3200):                       [33] S. Hemminger, “tc-netem(8): Network emulator,” https://man7.org/linux/
+     Module specifications,” https://www.digikey.com/en/products/detail/               man-pages/man8/tc-netem.8.html, 2011, accessed: 2026-02-22.
+     micron-technology-inc/MTA8ATF1G64AZ-3G2E1/10425652,                 2019,    [34] K. Lim, J. Chang, T. Mudge, P. Ranganathan, S. K. Reinhardt, and
+     accessed: 2026-02-18.                                                             T. F. Wenisch, “Disaggregated memory for expansion and sharing in
+[20] Microway, “Performance characteristics of common network                          blade servers,” in Proceedings of the 36th International Symposium on
+     fabrics,”          https://www.microway.com/knowledge-center-articles/            Computer Architecture (ISCA), 2009, pp. 267–278. [Online]. Available:
+     performance-characteristics-of-common-network-fabrics/,             2013,         https://doi.org/10.1145/1555754.1555789
+     accessed: 2026-02-18.                                                        [35] Y. Huang and G. Li, “Laser: Buffer-aware learned query scheduling
+[21] Seagate Technology LLC, “Seagate Nytro 1370 SSD product manual                    in master-standby databases,” Proceedings of the VLDB Endowment,
+     (210603000, rev. a),” https://www.seagate.com/content/dam/seagate/                vol. 18, no. 3, pp. 743–755, 2024. [Online]. Available: https:
+     assets/support/enterprise-storage/solid-state-drives/nytro-1370-sata-ssd/         //www.vldb.org/pvldb/vol18/p743-huang.pdf
+       shared/files/Seagate Nytro 1370 SATA SSD Product Manual                    [36] H. Zeller and J. Gray, “An adaptive hash join algorithm for multiuser
+     210603000A.pdf, 2025, accessed: 2026-02-18.                                       environments,” in Proceedings of the 16th International Conference on
+[22] S. Zhang et al., “REMON: A remote memory system for database                      Very Large Data Bases (VLDB), 1990, pp. 186–197.
+     operators,” 2026, accepted at IEEE ICDE 2026.                                [37] S. Jahangiri, M. J. Carey, and J. Freytag, “Design trade-offs for
+[23] J. Gu, Y. Lee, Y. Zhang, M. Chowdhury, and K. G. Shin,                            a robust dynamic hybrid hash join,” Proceedings of the VLDB
+     “Efficient memory disaggregation with Infiniswap,” in Proceedings                 Endowment, vol. 15, no. 10, pp. 2257–2269, 2022. [Online]. Available:
+     of the 14th USENIX Symposium on Networked Systems Design and                      https://www.vldb.org/pvldb/vol15/p2257-jahangiri.pdf
+     Implementation (NSDI), 2017, pp. 649–667. [Online]. Available: https:        [38] W. Zhang and P.-Å. Larson, “Dynamic memory adjustment for external
+     //www.usenix.org/conference/nsdi17/technical-sessions/presentation/gu             mergesort,” in Proceedings of the 23rd International Conference
+[24] P. G. Selinger, M. M. Astrahan, D. D. Chamberlin, R. A. Lorie, and                on Very Large Data Bases (VLDB), 1997, pp. 376–385. [Online].
+     T. G. Price, “Access path selection in a relational database management           Available: https://www.vldb.org/conf/1997/P376.PDF
+     system,” in Proceedings of the ACM SIGMOD International Conference           [39] C. Balkesen, G. Alonso, J. Teubner, and M. T. Özsu, “Multi-core,
+     on Management of Data, 1979, pp. 23–34.                                           main-memory joins: Sort vs. hash revisited,” Proceedings of the VLDB
+[25] V. Leis, A. Gubichev, A. Mirchev, P. Boncz, A. Kemper, and                        Endowment, vol. 7, no. 1, pp. 85–96, 2013. [Online]. Available:
+     T. Neumann, “How good are query optimizers, really?” Proceedings                  https://www.vldb.org/pvldb/vol7/p85-balkesen.pdf
+     of the VLDB Endowment, vol. 9, no. 3, pp. 204–215, 2015. [Online].           [40] Y. Wang, D. Li, Y. Qiao, R. Liao, and W. Guo, “Efficient graph
+     Available: https://vldb.org/pvldb/vol9/p204-leis.pdf                              data access for out-of-memory GPU streaming graph processing,”
+[26] A. Aggarwal and J. S. Vitter, “The input/output complexity                        Proceedings of the VLDB Endowment, vol. 18, no. 11, pp. 3854–
+     of sorting and related problems,” Communications of the ACM,                      3867, 2025. [Online]. Available: https://www.vldb.org/pvldb/vol18/
+     vol. 31, no. 9, pp. 1116–1127, 1988. [Online]. Available: https:                  p3854-wang.pdf
+     //doi.org/10.1145/48529.48535                                                [41] W. Wu, “A note on operator-level query execution cost modeling,”
+[27] H. Pang, M. J. Carey, and M. Livny, “Memory-adaptive external                     arXiv, 2020. [Online]. Available: https://arxiv.org/abs/2003.04410
+     sorting,” in Proceedings of the 19th International Conference on Very
+

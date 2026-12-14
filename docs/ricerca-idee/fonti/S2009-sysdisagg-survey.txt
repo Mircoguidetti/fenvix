@@ -1,0 +1,732 @@
+URL: https://arxiv.org/pdf/2202.02223
+Scaricata: 2026-12-14 01:14 UTC
+HTTP: 200 application/pdf 
+---
+                                                  Systems for Memory Disaggregation:
+                                                      Challenges & Opportunities
+                                                                                          Anil Yelam
+                                                                                        ayelam@ucsd.edu
+                                        ABSTRACT                                                        heterogeneity of applications (e.g., cloud computing)
+                                        Memory disaggregation addresses memory imbalance                with varying memory needs in proportion to the CPU,
+arXiv:2202.02223v1 [cs.DC] 3 Feb 2022
+
+
+
+
+                                        in a cluster by decoupling CPU and memory alloca-               leaving some of the traditional servers in a data cen-
+                                        tions of applications while also increasing the effective       ter with underutilized memory and others with not
+                                        memory capacity for (memory-intensive) applications             enough; the result being inefficient memory utilization
+                                        beyond the local memory limit imposed by traditional            in the cluster and hence, increased cost of ownership.
+                                        fixed-capacity servers. As the network speeds in the            Decoupling memory would allow applications to be
+                                        tightly-knit environments like modern datacenters inch          more elastic in their memory usage and improve the
+                                        closer to the DRAM speeds, there has been a recent pro-         memory utilization of the cluster at the same time. Mem-
+                                        liferation of work in this space ranging from software          ory disaggregation involves such (logical or physical)
+                                        solutions that pool memory of traditional servers for           decoupling of memory resources in a cluster from other
+                                        the shared use of the cluster to systems targeting the          (processor) resources.
+                                        memory disaggregation in the hardware. In this report,             One way to alleviate memory pressure is to scale
+                                        we look at some of these recent memory disaggregation           out and build a distributed application that runs on
+                                        systems and study the important factors that guide their        multiple nodes and adjust itself to the memory restric-
+                                        design, such as the interface through which the memory          tions on the individual nodes. Indeed, there are many
+                                        is exposed to the application, their runtime design and         platforms that provide distributed memory manage-
+                                        relevant optimizations to retain the near-native applica-       ment for such applications like distributed key-value
+                                        tion performance, various approaches they employ in             stores [15, 20, 23, 25], distributed shared memory (DSM)
+                                        managing cluster memory to maximize utilization, etc.           systems [8, 10, 16, 18], etc. These systems provide a
+                                        and we analyze the associated trade-offs. We conclude           globally accessible interface for all servers where the
+                                        with a discussion on some open questions and potential          focus is on providing fine-grained memory sharing and
+                                        future directions that can render disaggregation more           a reasonable consistency model for a distributed appli-
+                                        amenable for adoption.                                          cation. An alternative is to extend the private memory
+                                                                                                        space of (single-node) applications a la remote swap-
+                                                                                                        ping systems [11, 12] that transparently swap applica-
+                                        1    INTRODUCTION                                               tion pages to remote memory, without any notion of
+                                        With the tremendous growth of computing in the                  sharing across servers (i.e., their memory consistency
+                                        past two decades, applications have become both data-           model stops with cache coherence protocols on a sin-
+                                        intensive and latency-sensitive, which gave rise to in-         gle server). In this report, we focus on the latter kind
+                                        memory computing in lieu of going to the disk. This             where the stress is more on perfomant remote access
+                                        led to memory-intensive applications whose memory               mechanisms and efficient memory management for in-
+                                        needs on a server outweigh the processor needs, in-             dividual applications and less on memory sharing and
+                                        troducing a skew in resource usage. However, tradi-             consistency across servers.
+                                        tional servers come with fixed processor and mem-                  As the networks become faster and technologies
+                                        ory resources that does not allow dynamically resiz-            such as RDMA [10, 32] arrive to commodity clusters,
+                                        ing memory. This was generally solved by swapping
+                                        to disk but disk speeds were really slow compared to
+                                        memory affecting performance. At the same time, the
+                                        diversification of computing usecases introduced a high
+                                                                                                    1
+                                                                                                                    Anil Yelam
+
+
+the remote access latencies are inching closer to na-               2    MEMORY DISAGGREGATION
+tive DRAM latencies (which, on the contrary, are near-              Memory disaggregation aims to decouple the available
+ing saturation) [3], making remote memory more ac-                  compute and memory resources in the cluster and allow
+cessible for applications performance-wise [13]. Con-               for independent allocations of these resources regard-
+sequently, there has been a renewed interest in the                 less of where a job is placed. This means, the OS/run-
+last half-a-decade in building remote memory sys-                   time that’s running the job should provide a platform to
+tems [4, 6, 7, 9, 14, 17, 26, 27, 30, 31]. Traditional way of       expose/give access to potentially all the memory avail-
+memory disaggregation is to pool/track unused mem-                  able in the cluster. Ideally, it should hide the complexity
+ory across the cluster in software and use it to comple-            of setting up and accessing remote memory (e.g., RDMA
+ment memory on the memory-hungry servers. This is                   connection setup) and expose an easy-to-use interface
+still popular, with the work on remote swapping sys-                for working with remote memory. At the same time, it
+tems continuing to this day [6, 7, 14, 17]. The other,              should trade-off the properties of the interface with de-
+more recent approach is to disaggregate the memory in               cent performance guarantees and other requirements
+hardware and where all the memory is decoupled from                 from the system like resource sharing and isolation
+compute and is made available to the compute nodes                  across applications. At a high level, the platform is a
+via the network [19, 22, 27]. We use the terms remote               distributed system consisting of a client-side (compute-
+or disaggregated memory synonymously to refer to all                side) components (a runtime that exposes the memory
+the memory available for shared usage of the cluster                interface and acts as an agent on each compute node),
+whether it is pooled in software or hardware.                       the server-side (memory) components (to manage mem-
+   In both cases, building a system that exposes and man-           ory on each memory server) and an interconnect over
+ages such disaggregated memory face similar design                  which these components interact to provide an abstrac-
+challenges. First, the system should decide on the right            tion for shared cluster memory. It may optionally in-
+interface to expose this memory; for example, to either             clude other cluster resources like centralized managed
+be transparent and avoid any application changes, or                for global memory/metadata management and failure
+to be more expressive and provide richer functionality              handling.
+and exploit application information/semantics for per-
+                                                                    Target Architecture. Proposed solutions for memory
+formance. Moreover, remote access latencies are still
+                                                                    disaggregation target two different kind of cluster/mem-
+an order-of-magnitude worse than local, so the sys-
+                                                                    ory architectures based on existing technologies or tech-
+tem should implement performance optimizations like
+                                                                    nologies that are expected to be available in the near
+caching or at the least, enable applications to implement
+                                                                    future (shown in Figure 1).
+such optimizations to hide the impact of remote laten-
+cies. While providing reasonable programming model                  1. Software-disaggregated. Some systems [4, 6, 11,
+and minimal performance degradation for a wide range                12, 14, 17] target the traditional homogeneous datacen-
+of applications, it should also work towards efficiently            ters with monolithic servers as the basic deployment
+managing the cluster memory behind the scenes and                   unit, connected to each other by low-latency network
+maintain good memory utilization.                                   interconnects like Infiniband or RoCE. Each unit hosts
+   In this report, we explore in detail, the above design           both compute and memory resources and the software
+challenges of building a system for disaggregated mem-              provides an interface to remote memory on other nodes.
+ory, in addition to some more that is expected of a holis-          Local memory is prioritized for local jobs and unutilized
+tic system e.g., fault tolerance, reliability, security and         memory on all the nodes can be pooled and presented
+isolation, etc. through the lens of recent disaggregated/-          to the cluster as remote/disaggregated memory, which
+far memory systems. Through this analysis, we hope                  could be static or vary in capacity over time.
+to highlight the trade-offs involved with various design            2. Hardware-disaggregated. Other systems [7, 9, 26,
+considerations. Finally, we conclude with a discussion              27, 31] target a hardware disaggregated architecture
+on some remaining challenges and future opportunities               where (most of the) memory nodes are detached from
+that can help make disaggregation more amenable for                 the compute nodes and made available through the net-
+adoption.                                                           work. The memory node can be a traditional monolithic
+                                                                    server with limited compute and stuffed with DRAM [7]
+                                                                2
+Systems for Memory Disaggregation: Challenges & Opportunities
+
+
+
+                                     CPU                                            CPU                      SHARED
+                                LOCAL     SHARED                                  LOCAL DRAM                  DRAM
+                                DRAM       DRAM
+                                                                                    CPU                      SHARED
+               CPU                                          CPU                                               DRAM
+                                                                                  LOCAL DRAM
+          LOCAL   SHARED           NETWORK            LOCAL     SHARED                          NETWORK
+          DRAM     DRAM                               DRAM       DRAM                                        SHARED
+                                                                                    CPU
+                                                                                                              DRAM
+                                                                                  LOCAL DRAM
+                                        CPU
+                                                                                                             SHARED
+                                LOCAL     SHARED                                    CPU                       DRAM
+                                DRAM       DRAM                                   LOCAL DRAM
+                                                                      (a)                                             (b)
+
+Figure 1: Shows (a) software-disaggregated architecture where disaggregated memory is pooled from tra-
+ditional servers as opposed to the (b) hardware-disaggregated design where most memory is decoupled
+in hardware.
+
+or each DRAM unit itself directly-attached to a memory              of the cluster to the applications running on it. Below,
+controller and network interface [27]. Even in a purely             we talk about various aspects of the interface while
+disaggregated setup, however, it is generally assumed               referring to various interfaces proposed in previous
+that each compute node has a small amount of local                  systems (also listed in Table 1).
+memory and vice versa. [9, 27]
+   In both architectures, compute servers use the local
+memory to run the OS and other runtime essentials for               3.1.1 Transparency. Does the app (need to) know
+exposing remote memory, and only use remote mem-                    whether an access is local or remote? Does it require
+ory for the applications. There are many reasons for                a rewrite of applications or can existing applications
+this choice. First, without local DRAM, all the memory              port to it with minimal or no effort?
+accesses would be remote and the memory controller                  Virtual memory-based transparency. In a traditional
+should possess the knowledge and capability to fetch                (x86) server, access to local memory is provided through
+remote memory directly without any help from soft-                  the virtual memory abstraction using the load/store-
+ware; such complex “control path" knowledge would                   style instructions on virtual addresses whose transla-
+need either a “smart" memory controller (e.g., RMC in               tion is handled by hardware (TLB, MMU) and managed
+soNUMA [22]) or some other smart hardware (e.g., ccF-               by the OS. The same virtual memory abstraction can be
+PGA in Kona [9]) next to it. Even these solutions do                extended to remote memory as well. The abstraction
+not put OS on remote memory and and maintain local                  allows the actual pages to be backed my any device
+DRAM to exploit cache locality as remote accesses are               (disk, remote memory, files, etc.) from where they can
+still worse than local.                                             be fetched when accessed by hooking into the page
+                                                                    fault handler. The main benefit is complete backwards-
+3     DESIGN FACTORS                                                compatibility and language-agnosticism where all the
+                                                                    applications targeting x86 hardware can utilize remote
+We look at various considerations that guide the design
+                                                                    memory without a single line of code change. The flip
+of a disaggregated system and for each of them, we
+                                                                    side is that this interface is rigid (it cannot be extended
+discuss why it matters, how previous systems have
+                                                                    like a regular API) and kernel-based, and so doesn’t
+(not) treated it, are there going to be trade-offs with
+                                                                    allow any app-specific information to percolate into
+others, etc.
+                                                                    the runtime limiting its performance optimizations, as
+                                                                    we will see in section 3.2;
+3.1     Programming Model                                              Due to its complete transparency, it has been the
+A key question for a disaggregated system is how it                 go-to interface for all the remote paging systems from
+chooses to expose the memory (both local and remote)                the old [11, 12] that continue to this day [6, 7, 14, 17].
+                                                                3
+                                                                                                                Anil Yelam
+
+     Interface Type                                                                      What can be Sharing
+     (Implementation)              System           Transparent General                    Remote    support
+                            Infiniswap [14] (2017)      Yes       Yes                        All       No
+     Virtual Memory            zSwap [17] (2019)        Yes       Yes                        All       No
+     (Traditional Paging)       Leap [6] (2019)         Yes       Yes                        All       No
+                             Fastswap [7] (2020)        Yes       Yes                        All       No
+     Virtual Memory           LegoOS [27] (2018)        Yes       Yes                        All       No
+     (New Hardware)             Kona [9] (2021)         Yes       Yes                       Heap       No
+     Language-based            AIFM [26] (2020)         Yes       No                       Portion     No
+     (User space)             Semeru [31] (2020)        Yes       No                     (Java) Heap   No
+     Custom API           Remote Regions [4] (2020)     No        Yes                      Portion    Basic
+     (Kernel-based)         LITE MRs [30] (2017)        No        Yes                      Portion    Basic
+             Table 1: Various interfaces for remote memory adopted in some recent systems
+
+
+These systems target traditional servers (software-             implementation can provide the completely transpar-
+disaggregation) and provide remote memory as a swap             ent memory interface that can be exploited by all the
+space by hooking into the virtual memory manager in             traditional applications without application changes.
+the kernel. In the hardware-disaggregated setting, Le-          However, kernel-based implementations suffer from in-
+goOS [27], a operating system designed for this setting,        complete information on memory access patterns and
+provides a similar interface for disaggregated memory.          data amplification overheads because the data tracking
+LegoOS models local DRAM as next level virtually-               and movement granularity (fetching remote data) is
+indexed cache and moves address translation hardware            restricted by the virtual memory system i.e., the ker-
+(TLB, paging hardware, etc.) to the memory nodes. Sim-          nel must fetch the entire page (4 KB) just to access
+ilar to page-faults, cache misses are handled in software       even a small object. And the simplicity of the virtual
+when the remote pages are fetched into local DRAM.              memory interface (malloc and load/store) also means
+This interface also allows the whole application mem-           that it makes it harder to provide application-specific
+ory (code, stack and heap) to be in remote memory as            semantics or hints to the runtime for optimized im-
+all of it can be transparently paged out.                       plementation. For example, data structures designed
+   Kona [9] is a recent work that proposes a hardware-          with far memory awareness might perform a lot better
+based implementation for this interface that avoids soft-       than traditional ones running on a memory-transparent
+ware overhead in handling page faults/cache misses. It          interface [5].
+proposes hardware primitives that assist with trap re-             To imbibe application semantics into the runtime,
+mote memory accesses at the memory controller hard-             systems like AIFM (Application-Integrated Far Mem-
+ware and fetch them from the remote memory. In an               ory) [26] and Semeru [31] opt for implementing their
+example implementation, Kona uses cache-coherent                runtime in Userspace and bypass the kernel. Since na-
+FPGA that is connected to CPU using interconnects               tive addresses can only point to local memory, another
+like CXL[1]. This interconnect provides the FPGA with           level of indirection is needed to address memory in
+visibility to all the memory accesses through cache co-         order to hide remote memory and retain some trans-
+herence protocol and routes all remote accesses through         parency. AIFM provides such indirection using C++
+this hardware, which implements the runtime. This ap-           smart pointers while Semeru uses Java virtual addresses.
+proach however requires special hardware.                       This indirection also lets the runtime to track accesses at
+Language-based Transparency. Without special hard-              a much finer object granularity to perform more precise
+ware support like Kona [9], only a kernel (paging) based        hotness tracking (leading to better cache eviction poli-
+                                                                cies) and avoid data amplification. The indirection may
+                                                            4
+Systems for Memory Disaggregation: Challenges & Opportunities
+
+
+however add some performance overhead in critical                   memory segments (of arbitrary sizes) exposed by ma-
+path compared to native memory accesses. Also, user                 chines across the cluster and allow client apps to bind
+space runtimes cannot place entire memory remotely                  to these segments, and perform read/write through the
+(e.g., local process segments like stack and code has to            ioctl stubs. The expressive interface gives them the flexi-
+be in local memory) which may offset the decoupling                 bility to expose various additional operations to applica-
+benefits of disaggregated memory.                                   tions like the RPC support in LITE and caching/prefetch-
+   Programming languages provide inbuilt implemen-                  ing hints in Remote Regions. These interfaces however
+tations of common data structures like lists and hash               does not take all the complexity of careful memory
+tables either as language primitives or as a part of stan-          management and performance optimizations but on-
+dard libraries. One way to take achieve app-runtime                 loads some to the application. Other complex systems
+codesign while preserving transparency (i.e., no or min-            can certainly use these interfaces as a backend (e.g.,
+imal changes) for applications is to modify just these im-          LegoOS uses LITE as the interconnect) for ease of im-
+plementations under the hood to be far memory-aware.                plementation. Other (user space) examples include the
+AIFM, for example, provides remoteable alternatives to              read/write API with transactional semantics provided
+standard data structures that provide access hints to               by remote memory by recent distributed computing
+the prefetcher or offload data-intensive operations like            platforms like FARM [10] and GAM [8].
+copy, aggregation, etc. to the memory server. Similarly,
+                                                                    3.1.2 Generality. Is the exposed interface (ABI/API)
+language runtimes can optimize their implementation
+                                                                    general enough for adoption across wide range of plat-
+around remote memory. For example, remote access la-
+                                                                    forms/applications, or does it favor a particular app
+tency can be hidden by maintaining lightweight threads
+                                                                    above or particular runtime below, potentially falling
+and running other threads while some thread waits
+                                                                    out of favor with new kinds of apps/hardware? For ex-
+for remote data [26]. Similarly, garbage collectors in
+                                                                    ample, interfaces provided through the kernel-based
+managed runtimes like Java can be optimized to target
+                                                                    runtimes (either transparent ones based on virtual mem-
+remote memory by offloading the data-intensive parts
+                                                                    ory or non-transparent ones exposed through ioctl
+like object traversal to the memory servers [31].
+                                                                    stubs) are more general in the sense that they’re avail-
+No Transparency. Some interfaces provide remote                     able to all the applications regardless of the language
+memory through a custom API (usually implemented as                 they are written in. On the other hand, in addition to
+a set of library or system calls) and are not limited by the        being language-specific, user space runtimes [26, 31]
+requirement to abstract away remote memory and to be                only support remote memory access/management for
+backwards-compatible. Without such a limitation, the                a single application and hence cannot co-ordinate shar-
+API can choose to be very expressive. These APIs gener-             ing (and isolation) of available remote memory among
+ally provide methods/calls for allocating and accessing             multiple applications. Such sharing requires mediation
+remote memory, and in some cases, synchronization                   of the kernel, at least in the control path.
+or transactional primitives for sharing memory across
+machines. Performance optimizations like caching are                3.1.3 Ease of programming. How easy is it for applica-
+generally left to the applications. With non-transparent            tions to program with this interface? When working
+interfaces, however, the choice of what goes in local vs            with remote memory, this depends on the amount of
+remote memory is left to the application. Since local               the complexity of implementation that the interface and
+memory is inflexible, leaving this choice to applications           the runtime hide away from the application. Naturally,
+may hurt the ability of the runtime to efficiently per-             transparent interfaces are usually the easiest to pro-
+form memory decoupling and other goals of memory                    gram with. Of the non-transparent ones, the complexity
+disaggregation.                                                     may vary depending on how high- or low-level the ab-
+   Examples for such interfaces include Remote Re-                  stractions they provide are. For example, as pointed out
+gions [4] and LITE Memory regions [30] which expose                 in [3], adding two variables in disaggregated memory
+an expressive kernel-based remote memory API in an                  would be a very simple operation with virtual memory
+effort to provide a higher-level abstraction for RDMA.              interface (*c = *a + *b). With non-transparent but still
+These systems provide a namespace for (contiguous)                  high-level abstractions like LITE [30], we need to first
+                                                                    open the remote memory as LITE region (LT_map()),
+                                                                5
+                                                                                                                   Anil Yelam
+
+
+read the variables using LT_read() and write the re-              hardware modifications, other systems like AIFM [26]
+sult back using LT_write(). Doing the same with using             moved to user space implementations. Kona evaluates
+RDMA would be even more complex with setting up                   the effect of cache block size on the performance of Re-
+queue pairs and memory regions, and reading/writing               dis database and determines 1KB to be optimal, which
+data by posting work requests. A common but imperfect             is conveniently closer to the page size. However, Kona
+metric to compare ease of programming is the number               does not do any advanced prefetching (like Leap [6])
+of lines of code (LOC). For example, both LITE [30]               which, in combination with smaller block sizes, may
+and Remote Regions [4] show two orders of magnitude               perform better than exploiting crude spatial locality
+reduction in LOC compared to pure RDMA-based im-                  with bigger blocks. Block size also effects eviction poli-
+plementation for various applications accessing remote            cies like LRU (which most systems use) as smaller
+memory.                                                           blocks mean a larger number of blocks that need to
+                                                                  be monitored for finding eviction candidates.
+3.2     Application Performance                                   Prefetching. Prefetching remote data proactively can
+                                                                  bring in correct pages into the cache and avoid cache
+When running on a disaggregated system, we ideally
+                                                                  misses in the critical path. Runtimes can use a transpar-
+expect no or minimal degradation in application per-
+                                                                  ent prefetcher that identifies access patterns and predict
+formance when compared to the native performance.
+                                                                  future accesses and/or they can provide prefetch calls
+Depending on the application, one can look at its job
+                                                                  in the interface that applications can inject in their code.
+completion time, throughput or tail latencies as a proxy
+                                                                  While having a prefetcher is a more general solution,
+for performance. (Although, metrics like total cost of
+                                                                  it has to balance between the accuracy of predictions
+ownership (TCO) are more holistic and account for
+                                                                  and the (compute and memory) resources it consumes
+things like memory utilization across the cluster, special
+                                                                  (lower prefetching accuracy results in cache pollution
+hardware costs, etc. but they are harder to measure?).
+                                                                  and waste of cache and I/O bandwidth). Leap [6] is an
+In this section, we look at various factors that affect the
+                                                                  advanced prefetcher for remote paging that monitors
+memory performance, through these metrics.
+                                                                  page faults and uses the faulted addresses to predict
+                                                                  future pages. Even with coarse information like page
+3.2.1 Caching. Remote accesses across the network
+                                                                  faults, Leap was able to achieve 1.5-2x improvement for
+today are still on the order of magnitude slower (or
+                                                                  different applications. Systems like AIFM [26] and Re-
+worse, depending on the networking stack and inter-
+                                                                  mote Regions [4] expose prefetch API providing appli-
+connect), so application performance would be terrible
+                                                                  cations the choice of implementing custom prefetching
+if all accesses were to be remote [13]. Fortunately, most
+                                                                  such as the data structure-specific ones in AIFM.
+applications exhibit spatial and temporal locality in ac-
+cesses which can be exploited by caching remote data,             Cache Size. The bigger the size of the cache, the better;
+and as such the quality of caching can greatly affect             but the amount of local DRAM is limited (this limit is
+the performance. Depending on the interface exposed,              especially strict in hardware-disaggregated architecture
+the runtime may choose to do caching or leave it to               where the amount of local DRAM is small and fixed).
+the application itself. Custom interfaces can benefit             Even with the best prefetching and eviction policies, the
+from application-specific caching hints. For example,             cache size has to be enough to cover a minimum portion
+AIFM [26] allows applications to exclude specified data           of the working set to avoid performance degradation
+from cache and avoid cache pollution.                             and, in extreme cases, thrashing. A common chart we
+                                                                  see in the evaluation of previous systems is to show the
+Cache Block Size. Fetching remote data in bigger
+                                                                  slowdown of an application against the local memory
+chunks will help exploit spatial locality however it also
+                                                                  (or, cache size) as % of either app’s peak memory usage
+runs the risk of bringing in redundant data and pollut-
+                                                                  (which varies across apps) or an arbitrary local memory
+ing the cache, so it needs to be properly balanced for
+                                                                  capacity, and compare it to other systems; the point
+the best cache hit ratio. Traditional virtual memory-
+                                                                  being no one wants to pick a particular cache size but
+based approaches cannot go lower than the (4KB) page
+                                                                  leave that option to the reader to trade it off with perfor-
+sized blocks as they hook into kernel paging; While
+                                                                  mance. Looking at variety of applications across papers,
+LegoOS [27] and Kona [9] escaped this fate through
+                                                              6
+Systems for Memory Disaggregation: Challenges & Opportunities
+
+
+it seems like the performance degradation conforms to               RDMA has been the preferred target transport in most
+a hockey stick pattern, remaining graceful until some               of the recent systems because it cuts down on the soft-
+25-50% of the working set [9, 13, 27] is local and degrad-          ware stack on both sides and, more so, because it pro-
+ing dramatically below that. None of these systems give             vides one-sided accesses that avoid remote CPU in criti-
+an idea as to the one-size-fits-all limit for the absolute          cal path. For example, systems that [26, 30] explored the
+size of local DRAM though.                                          TCP/IP option reported up to 10 𝜇s overhead compared
+                                                                    to RDMA for remote operations. Technologies like In-
+3.2.2 Interface Overhead. The interface itself can add              tel Omnipath [2] and CCIX [1] are expected to further
+some software overhead to the each memory access.                   slash the latency by bringing the NIC much closer to
+Unlike virtual memory interfaces that use native load/-             the CPU, once they are commercially available.
+store, user space interfaces involve either library calls           Minimizing/avoiding software overheads. With re-
+or another level of pointer indirection (e.g., Java) that           spect to the remote access latency, the goal for the
+may add few cycles for each operation. For example,                 runtime is to get keep it as close as possible to the raw
+AIFM uses C++ smart pointers and when compared to                   network latency and minimize any software overheads.
+Fastswap that allows native pointers, it adds a marginal            The main software overhead comes from finding space
+overhead that becomes evident when effects of their                 for incoming remote data and deciding which data to
+runtime and interconnect are minimized. (Fig 7 [26]).               evict to make that space (i.e., the typical cache miss
+Similarly, Kona [9] that routes remote accesses through             handling), before returning to the application.
+the cache-coherent hardware that exposes remote mem-                   Paging-based systems started with conventional disk-
+ory as another physical DRAM whose accesses are                     paging subsystem and over time improved it to target
+slower compared to regular DRAM due to limited in-                  remote memory where paging is more frequent and
+terconnect bandwidth. Kernel-based custom interfaces                operates in microsecond timescales instead of millisec-
+like LITE [30] introduce syscall in the access path that            onds [20]. A common optimization is to decouple allo-
+adds significant overhead. LITE however is a low-level              cation and eviction by maintaining a free list for newly
+interface that leaves caching to the application and such           allocated or fetched-in data and moving eviction to the
+accesses can be made in the cache miss path.                        background and off the critical path [6, 20]. For example,
+                                                                    Fastswap [7] offloads memory reclamation to a dedi-
+3.2.3 Remote Access Latency. Optimizing the actual
+                                                                    cated CPU core so that the application CPU can return
+latency in fetching remote data (i.e., the cache miss
+                                                                    to user space and continue its execution. Another (de-
+path) is important not only because caching cannot
+                                                                    facto) optimization is to allocate local pages for newly
+soften the performance impact if the miss latency is
+                                                                    allocated memory and keep it local until evicted (i.e., de-
+too high but also because it impacts tail-latencies that
+                                                                    layed write-back). When bringing additional data along
+modern datacenter applications are sensitive to. This
+                                                                    with the required data (either because of prefetching
+latency depends on both the implementation overheads
+                                                                    or high data granularity to exploit locality), it is recom-
+on the client and the server side, and the choice of the
+                                                                    mended to fetch the additional data separately outside
+interconnect itself. We discuss these factors below, in
+                                                                    the critical path [7] to avoid head-of-the-line blocking.
+addition to the previous optimizations to reduce or hide
+                                                                       Fundamentally though, as long as cache misses (page
+this latency.
+                                                                    faults) are handled in software (the only available
+Network Interconnect. Gao et al. [13] analyzed the ef-              option with traditional hardware; although LegoOS,
+fect of increasing remote access latency for various ap-            with hardware modifications, still takes the software
+plications and arrive at 4-5 𝜇s upper bound to maintain             route due to miss path complexity), the software miss
+performance. (It was, however, done on paging-based                 path will inevitably involve overheads like context-
+systems with default page replacement algorithms not                switching, CPU cache pollution, etc. that add to the la-
+optimized for remote memory, and hence should be                    tency. Kona [9], for this reason, proposes new hardware
+taken as a rough estimate). Such low latencies are now              primitives to offload this path to avoid above issues and
+possible in tight-knit local area networks like modern              also benefit from the resulting hardware speedup. The
+data center racks, where TCP/IP and, more recently,
+RDMA [32] have become standard transport options.
+                                                                7
+                                                                                                                 Anil Yelam
+
+
+flip side, of course, is the complexity of implementing          allocated in the disaggregated memory and local DRAM
+part of the runtime and networking stack in hardware.            is very small and only used as cache i.e, all the app mem-
+Hiding the latency. From a throughput (CPU utilization)          ory is backed by disaggregated memory. In a software-
+standpoint, latency can be hidden by switching out the           disaggregated setup, a similar approach can be taken
+current thread and running a different thread while the          by reserving a small amount of local DRAM on each
+remote data is fetched. Kernel thread context switches           node for local workspace and the rest is pooled from
+are on the order of microseconds and may not result in           which memory is transparently allocated to all the ap-
+much savings but user space runtimes with light-weight           plications. However, this fails to exploit local affinity
+threads can use this approach, like AIFM did. [26].              in such a non-uniform memory access setting so all
+                                                                 systems proposed for traditional setting prioritize lo-
+3.2.4 Reducing remote accesses with RPCs. Some ac-               cal allocations and only expose unutilized memory for
+cess patterns like traversals may be ill-suited for remote       shared cluster use. Such disaggregated pool can then be
+fetching and cause too many cache misses no matter               used for complementing (not backing) the local mem-
+how good caching/prefetching is, and only viable op-             ory either by transparently expanding local address
+tion might be executing those operations closer to the           space (i.e., remote paging systems) or through other
+memory using remote procedures (RPCs). To support                interfaces like mmapped files [4].
+this, systems may allow applications to register/invoke
+methods on the remote node, such as function ship-               3.3.2 Memory tracking granularity. Just like paged
+ping in FaRM [10], AIFM Remote Devices [26], LITE                memory, memory allocation and mapping is done is
+RPC [30], etc. AIFM gets most of its performance bene-           fixed-size units (slabs). Although extending page size
+fits by sending such memory intensive operations of its          (4KB) to remote memory would be a natural choice, it
+data structures to the memory server. Semeru [31] does           adds a significant 0.2% space overhead for maintain-
+the same for garbage collecting the disaggregated Java           ing mapping metadata (e.g., 2 GB for a 1 TB region[4]),
+Heap. Enabling this, however, depends on the assumed             so most systems end up using a much bigger slab size
+capabilities of the memory server.                               (128B [4] segments or “multiple" pages [9, 14]). Local
+                                                                 memory allocators can then manage these slabs for fine-
+                                                                 grained allocations. However, bigger sizes may cause
+3.3    Memory Management                                         internal fragmentation or require contiguous segments
+Similar to virtual memory interface on traditional               at memory servers and hurt memory efficiency. None
+servers, a system for system for disaggregated memory            of the works, however, evaluate this aspect and slab
+needs to pool the memory on multiple servers/nodes               sizes were arbitrary.
+and present a unified interface for allocating and ac-
+cessing this memory by hiding away the underlying                3.3.3 Balancing memory usage across nodes. Remote
+physical locations. It should be further responsible for         memory used by an application is better if uniformly
+tracking available memory across the nodes, map it to            distributed across multiple memory nodes both to bal-
+an application on allocation and fetch the data when             ance the access load and to minimize the performance
+required. Most systems [4, 9, 27] employ a global mem-           impact in case of remote node failures. With a global
+ory manager that maintains this metadata and works               memory manager, we can maintain the available mem-
+with agents/daemons on the (memory) nodes to find                ory across the memory nodes and properly direct mem-
+space for new allocations. Compute nodes query the               ory allocation requests to both distribute memory foot-
+manager for new allocations and cache the mappings to            print of application as well as balance overall mem-
+directly go to the relevant memory node during access            ory usage across the memory nodes [4, 9, 27]. How-
+time. Under the hood, the system should aim for better           ever, both the overhead of constantly communicating
+memory efficiency while providing good data path per-            with memory nodes and the centralized manager may
+formance and scalability. Below, we discuss few factors          present a scalability bottleneck. Infiniswap [14] takes a
+that affect these goals.                                         decentralized approach where nodes requesting mem-
+                                                                 ory choose randomly from the list of available nodes.
+3.3.1 Memory backing or complementing. In a hard-                To help reduce imbalance, it opts for power of two
+ware disaggregated setting, all application memory is            choices [21] where instead of randomly picking one,
+                                                             8
+Systems for Memory Disaggregation: Challenges & Opportunities
+
+
+two nodes are picked randomly and the one with the                  work on performance tuning saturates, we expect there
+most available memory is chosen. However, it is unclear             to be more focus on these topics in future.
+if this approach sustains the balance with increasing
+                                                                    3.4.1 Fault Tolerance & Reliability. By distributing the
+scale or over time.
+                                                                    memory across multiple servers/nodes, memory disag-
+3.3.4 Memory reclamation on the server. As mentioned                gregation expands the fault domain of an application
+before, software-disaggregated systems need to bal-                 and makes it more prone to failures. Our system should
+ance available memory on each node between local and                account for this; we only need to worry about remote
+global memory (with priority for local use), and hence              node failures as local node failures occur in traditional
+should should be amenable to reclamation to make                    setup too and the goal is for our system to be as fault-
+space for expanding local usage. Infiniswap [14], which             tolerant as the traditional setup.
+uses remote memory as swap space, writes swapped                       One option is in-memory replication [6, 9]. This, how-
+out pages to both remote memory and disk, and hence                 ever, would consume at least twice as much memory,
+can afford to drop the remote data during reclamation               wasting precious DRAM and may prove too high of
+on a remote node. Reclamation is less of an issue in the            a cost. LegoOS [27] only maintains the log on sec-
+hardware disaggregated setting but they may still need              ondary replica to minimize the memory overhead risk-
+to swap out some memory to disk under extreme cluster               ing higher recovery time after a failure. Another alter-
+memory pressure. An interesting, rather unexplored,                 native is to write the remote pages/data to persistent
+question then is which memory should be picked to                   storage (disk) in the background along with storing it
+drop/evict to minimize performance degradation. Tradi-              in remote memory [14]. However, remote write load
+tional systems use LRU lists based on page access infor-            may be too high for disk to handle which may result in
+mation to swap out colder pages however such hotness                disk queue build-ups. Recovering from failure would
+information is either not available or, at best, distributed        also be slower but this may be tolerable if the failures
+across compute nodes in a disaggregated system. In-                 are rare. In both cases though, replication/writing to
+finiswap [14] again uses power of choices to make an                disk only happen during evictions which are generally
+informed guess (where the memory node queries a ran-                off the critical path, and hence won’t directly affect ap-
+dom subset of compute nodes for this hotness infor-                 plication performance. It is not clear, however, whether
+mation and drop relatively colder pages) rather than                we can get away without any of these and just fail the
+randomly dropping any arbitrary pages.                              applications using a memory node when it crashes.
+                                                                       Since network is involved now, transient network
+3.3.5 Summary. Memory efficiency in general is not                  failures or congestion may affect remote accesses. Nor-
+very well evaluated in any of the systems so far (only              mally this only degrades performance due to timeout-
+Infiniswap [14] had a chart showing cluster memory                  s/retries during page faults/misses but does not af-
+utilization over time), perhaps because of the focus                fect fault tolerance. In Kona [9] however, remote ac-
+on application performance which is the prime road-                 cesses are served using special hardware through cache-
+block to feasible disaggregation. Userspace runtimes                coherent protocol that is sensitive to memory access
+completely punt on the memory management aspect                     latencies and may end up crashing the application.
+and assume that required memory is pre-allocated [31]
+                                                                    3.4.2 Network Efficiency. Network bandwidth may be-
+or limit themselves to working with a single memory
+                                                                    come a limiting factor and so better network efficiency
+server [26]. While they spotlighted the performance
+                                                                    would keep the network less congested and latencies
+advantages of app integration, these systems most cer-
+                                                                    low. Amount of networked data is primarily affected by
+tainly need further work on the memory management
+                                                                    quality of caching (cache misses bring in the data) and
+side to be considered feasible for adoption.
+                                                                    the evictions (writing the dirty data back). Bigger cache
+                                                                    blocks, like the page size in most systems, will cause
+3.4     Other Considerations                                        data amplification (by bringing in redundant data) and
+There are other considerations that received less focus             hurt network efficiency, especially during the write-
+so far and were often overlooked in previous systems                backs where dirty data is usually only a small fraction
+but needs to be worked on for adoption in the wild. As              of the block size. Paging approaches cannot track dirty
+                                                                9
+                                                                                                                 Anil Yelam
+
+
+data on finer granularity but Kona [9] (with special              The right amount of memory sharing (and
+hardware) and AIFM [26] with userspace runtimes can,              consistency). Systems so far have either com-
+and avoid I/O amplification by just writing this data.            pletely avoided any explicit memory sharing across
+For example, Kona uses a log to track multiple dirty              servers or provided only coarse-grained sharing
+cache lines and sends it to the memory node in batches.           with no consistency guarantees. If sharing is to be
+                                                                  supported for transparent virtual memory interface,
+3.4.3 Security & Isolation. Kernel is (has to be) trusted,        it should provide same semantics as current cache
+and as long as the runtime (and agents on all the com-            coherence protocols on the entire address space but
+ponents) work in kernel space, remote memory can be               providing such strong consistency model across the
+indirectly provided to application where these indirec-           network is still infeasible (even the recent RDMA-based
+tion mapping/translation is controlled by the kernel,             DSMs [8, 10] do not attempt it); none of the major
+providing a security isolation similar to that provided           (transparent) disaggregation systems [14, 27] provided
+by the traditional virtual memory. All kernel-based sys-          this support, perhaps for this reason. Non-transparent
+tems provide this support to enable safe access to re-            ones like Remote Regions [4] and LITE [30] provide
+mote memory in presence of multiple applications. User            support for mapping the same region in multiple
+space runtimes cannot implement isolation and support             servers along with basic synchronization support like
+sharing between applications as they are restricted to            barriers and mutexes for synchronizing their accesses,
+a single application. Such runtimes may need to bank              but no consistency on reads/writes. Sharing generally
+on kernel-based, lower-level interfaces like Remote Re-           disallows caching and delayed write-backs, both of
+gions [4] or LITE [30] for proper isolation in presence           which are critical to making performance of remote
+of multiple applications using such runtimes. Even if             memory feasible for applications, as we have seen
+an attacker does not control these components, disag-             in section 3.2. Aguilera et al. [3] mooted the idea of
+gregated memory increases the attack surface and may              non-simultaneous sharing where at any time, memory
+enable side-channel attacks such as Pythia [29], so more          is accessed exclusively by a single host, but across time
+work on security is certainly needed.                             it can be accessed by many; which is enough for some
+                                                                  common distributed workloads like MapReduce.
+                                                                  The extent of memory-side compute. Most previ-
+4     DISCUSSION
+                                                                  ous systems differ significantly on the amount of
+In this section, we first discuss some open questions             remote/near-memory compute capabilities they expect
+regarding the design that haven’t been categorically              of the memory server. At the bare minimum, the mem-
+answered so far. We then talk about a few potential               ory server should be able to serve remote memory allo-
+directions for future exploration.                                cations and accesses while managing its local memory.
+                                                                  On top of that, some systems offload other runtime
+4.1    Open Questions                                             tasks such as address mapping, replication and persist-
+                                                                  ing to disk [27], and even garbage collection [31] to the
+Transparency vs. App Integration Transparency is im-              memory servers. Others [26, 30] go even further and
+portant for adoption so, as we’ve seen, most previous             introduce RPCs that applications can register/run on
+systems opt for it. However, as language-based run-               the memory server, which can be of arbitrary complex-
+times have shown, exploiting application hints/seman-             ity but help with performance. However, this may be
+tics for optimizing runtime can be a key factor in cut-           a slippery slope as it adds complexity to the memory
+ting down the performance impact. Perhaps there is a              server that we do not want, at least in the hardware
+middle-ground to be found here where a system pro-                disaggregated setting where there is limited compute
+vides both options and the choice is left to the applica-         on memory nodes. Even in the traditional setup, we
+tion to either run without changes or provide hints for           are still looking to decouple CPU from memory, and
+better performance. For example, a kernel-based vir-              increasing compute complexity on the remote memory
+tual memory interface that also exposes a custom API              side does not help with disaggregation and only compli-
+through ioctl (like LITE [30]) to, for example, supply            cates resource accounting. Perhaps a middle ground is
+application-specific prefetching or call an RPC.
+                                                             10
+Systems for Memory Disaggregation: Challenges & Opportunities
+
+
+to find a set of hardware-friendly primitives (as in [5])            remote accesses, which can depend on job placement,
+for common remote side operations and expose only                    is minimized. For example, given similar compute re-
+these set as RPCs through platforms like Storm [24]                  quirements, jobs with large working memory are better
+and Strom [28] that enable implementing these RPCs                   paired with the ones with smaller working sets on the
+on the remote NICs.                                                  individual compute nodes to balance out contention for
+The right benchmark to evaluate with. A disaggregated                the local DRAM (cache). Similarly, different jobs react
+system is expected to be general and support a wide                  differently to reduced local memory (cache) size which
+variety of applications, not just interface-wise but also            is another aspect on which jobs can be balanced to pri-
+w.r.t. the performance impact. As many recent systems                oritize the sensitive ones. This line of work can build
+show in their evaluation [7, 13, 27], performance degra-             on far-memory aware schedulers like Fastswap [7].
+dation can vary dramatically across applications de-                 Exploiting other new trends in the datacenters. With
+pending on the amount of local memory. Similarly, dif-               datacenters increasingly employing heterogeneous
+ferent applications react differently to perfomance opti-            hardware, disaggregated memory should be made ac-
+mizations like caching and prefetching, based on their               cessible to these devices as well. This raises the question
+memory access and locality patterns. Given this hetero-              of the best interface for accessing memory from such
+geneity, the benchmark for evaluating a diaggregated                 custom devices like GPUs or FPGAs, and how feasible
+memory system should include a variety of applications               it is for implementation on these devices. For example,
+ranging from compute to memory intensive ones. All                   traditional paging-based interfaces cannot be imple-
+recent systems, however, chose their own set of cus-                 mented on custom hardware that lacks the TLB and
+tom benchmarking applications and very few of them                   MMU hardware (LegoOS [27] moves the translation
+intersect making the comparison across the spectrum                  hardware to memory nodes making it friendlier for
+infeasible as the chosen benchmark may favor their                   such hardware). Another related trend is the adoption
+own systems. It is, therefore, preferable to have a stan-            of programmable networking hardware like NICs and
+dard benchmark.                                                      switches. Switches have been used to accelerate appli-
+                                                                     cations through in-switch caching, load balancing, etc.
+4.2     More Opportunities for Future                                Similar acceleration opporunities may be found in case
+                                                                     of diaggregated memory systems for global tasks like
+Disaggregated Memory for VMs and beyond. Most
+                                                                     memory management and load balancing in the critical
+modern workloads run on some virtualization platform
+                                                                     path.
+or the other (VMs, Containers, Lambdas, etc.) [3], so
+there is a need to extend disaggregated memory to such
+platforms for wider adoption. The hypervisor can take                REFERENCES
+the place of the kernel in implementing runtime and                   [1] 2021. CCIX: cache coherent interconnect for accelerators.
+managing/providing the diaggregated memory. How-                          https://www.ccixconsortium.com/.
+ever, VMs, unlike processes, come with strict SLOs and                [2] 2021.                  Intel     OmniPath      Architecture.
+                                                                          https://www.intel.com/content/www/us/en/high-
+with an expectation of performance isolation, so the                      performance-computing-fabrics/omni-path-driving-
+runtime needs to account for this while managing mem-                     exascale-computing.html.
+ory (e.g., proper memory accouting, maintaining sepa-                 [3] Marcos K. Aguilera, Nadav Amit, Irina Calciu, Xavier Deguil-
+rate caches, etc.). Also, the gap between the application                 lard, Jayneel Gandhi, Pratap Subrahmanyam, Lalith Suresh, Ki-
+and the runtime is further widened making it harder to                    ran Tati, Rajesh Venkatasubramanian, and Michael Wei. 2017.
+                                                                          Remote memory in the age of fast networks. SoCC 2017 - Pro-
+get app-specific information.
+                                                                          ceedings of the 2017 Symposium on Cloud Computing (2017),
+Job scheduling on disaggregated systems. Ideally, job                     121–127. https://doi.org/10.1145/3127479.3131612
+scheduling based on its CPU and memory requirements                   [4] Marcos K. Aguilera, Nadav Amit, Irina Calciu, Xavier Deguil-
+should be simple on a disaggregated system because as                     lard, Jayneel Gandhi Stanko Novakovic, Arun Ramanathan,
+                                                                          Pratap Subrahmanyam Lalith Suresh, Kiran Tati, Rajesh
+long as the cluster has enough memory for a job, it can
+                                                                          Venkatasubramanian, and Michael Wei. 2020. Remote regions:
+be placed anywhere. However, non-uniform memory                           A simple abstraction for remote memory. Proceedings of the
+access between local and remote memory means that                         2018 USENIX Annual Technical Conference, USENIX ATC 2018
+cluster throughput would be higher if total number of                     (2020), 775–787.
+                                                                11
+                                                                                                                                    Anil Yelam
+
+
+ [5] Marcos K. Aguilera, Kimberly Keeton, Stanko Novakovic, and             [16] Pete Keleher, Alan L Cox, Sandhya Dwarkadas, and Willy
+     Sharad Singhal. 2019. Designing Far Memory Data Structures:                 Zwaenepoel. 1994. TreadMarks: Distributed Shared Memory
+     Think Outside the Box. Proceedings of the Workshop on Hot                   on Standard Workstations and Operating Systems. (1994).
+     Topics in Operating Systems, HotOS 2019 (2019), 120–126. https:        [17] Andres Lagar-Cavilla, Junwhan Ahn, Suleiman Souhlal, Neha
+     //doi.org/10.1145/3317550.3321433                                           Agarwal, Radoslaw Burny, Shakeel Butt, Jichuan Chang,
+ [6] Hassan Al Maruf and Mosharaf Chowdhury. 2019. Effectively                   Ashwin Chaugule, Nan Deng, Junaid Shahid, Greg Thelen,
+     Prefetching Remote Memory with Leap. https://www.usenix.                    Kamil Adam Yurtsever, Yu Zhao, and Parthasarathy Ran-
+     org/conference/atc20/presentation/al-maruf                                  ganathan. 2019. Software-Defined Far Memory in Warehouse-
+ [7] Emmanuel Amaro, Christopher Branner-Augmon, Zhihong                         Scale Computers. International Conference on Architectural
+     Luo, Amy Ousterhout, Marcos K. Aguilera, Aurojit Panda,                     Support for Programming Languages and Operating Systems
+     Sylvia Ratnasamy, and Scott Shenker. 2020. Can far memory                   - ASPLOS (2019), 317–330. https://doi.org/10.1145/3297858.
+     improve job throughput?. In Proceedings of the 15th European                3304053
+     Conference on Computer Systems, EuroSys 2020. ACM, 16. https:          [18] Kai Li and Paul Hudak. 1989. Memory Coherence in Shared
+     //doi.org/10.1145/3342195.3387522                                           Virtual Memory Systems. ACM Transactions on Computer
+ [8] Qingchao Cai, Wentian Guo, Hao Zhang, Divyakant Agrawal,                    Systems (TOCS) 7, 4 (1989), 321–359. https://doi.org/10.1145/
+     Gang Chenz, Beng Chin Ooi, Kian Lee Tan, Yong Meng Teo,                     75104.75105
+     and Sheng Wang. 2018. Efficient distributed memory man-                [19] Kevin Lim, Jichuan Chang, Trevor Mudge, Parthasarathy Ran-
+     agement with RDMA and caching. Proceedings of the VLDB                      ganathan, Steven K. Reinhardt, and Thomas F. Wenisch. 2009.
+     Endowment 11, 11 (2018), 1604–1617. https://doi.org/10.14778/               Disaggregated memory for expansion and sharing in blade
+     3236187.3236209                                                             servers. In Proceedings - International Symposium on Com-
+ [9] Irina Calciu, M. Talha Imran, Ivan Puddu, Sanidhya Kashyap,                 puter Architecture. 267–278. https://doi.org/10.1145/1555754.
+     Hasan Al Maruf, Onur Mutlu, and Aasheesh Kolli. 2021. Re-                   1555789
+     thinking software runtimes for disaggregated memory. In AS-            [20] Kevin Lim, Yoshio Turner, Jose Renato Santos, Alvin AuYoung,
+     PLOS. 79–92. https://doi.org/10.1145/3445814.3446713                        Jichuan Chang, Parthasarathy Ranganathan, and Thomas F.
+[10] Aleksandar Dragojević, Dushyanth Narayanan, Orion Hodson,                   Wenisch. 2012. System-level implications of disaggregated mem-
+     and Miguel Castro. 2014. FaRM: Fast remote memory. Pro-                     ory. Technical Report. 1–12 pages. https://doi.org/10.1109/
+     ceedings of the 11th USENIX Symposium on Networked Systems                  hpca.2012.6168955
+     Design and Implementation, NSDI 2014 (2014), 401–414.                  [21] Michael David Mitzenmacher and Alistair Sinclair. 1996. The
+[11] Sandhya Dwarkadas, Nikolaos Hardavellas, Leonidas Kon-                      Power of Two Choices in Randomized Load Balancing. Ph.D.
+     tothanassis, Rishiyur Nikhil, and Robert Stets. 1999. Cashmere-             Dissertation. AAI9723118.
+     VLM: Remote memory paging for software distributed shared              [22] Stanko Novaković, Alexandros Daglis, Edouard Bugnion,
+     memory. Proceedings of the International Parallel Processing                Babak Falsafi, and Boris Grot. 2014. Scale-Out NUMA. In-
+     Symposium, IPPS (1999), 153–159. https://doi.org/10.1109/                   ternational Conference on Architectural Support for Program-
+     ipps.1999.760451                                                            ming Languages and Operating Systems - ASPLOS (2014), 3–17.
+[12] M. J. Feeley, W. E. Morgan, E. P. Pighin, A. R. Karlin, H. M.               https://doi.org/10.1145/2541940.2541965
+     Levy, and C. A. Thekkath. 1995. Implementing Global Memory             [23] Stanko Novakovic, Alexandros Daglis, Edouard Bugnion,
+     Management in a Workstation Cluster. In Proceedings of the                  Babak Falsafi, and Boris Grot. 2016. The case for rackout:
+     Fifteenth ACM Symposium on Operating Systems Principles                     Scalable data serving using rack-scale systems. In Proceedings
+     (Copper Mountain, Colorado, USA) (SOSP ’95). Association for                of the 7th ACM Symposium on Cloud Computing, SoCC 2016.
+     Computing Machinery, New York, NY, USA, 201–212. https:                     182–195. https://doi.org/10.1145/2987550.2987577
+     //doi.org/10.1145/224056.224072                                        [24] Stanko Novakovic, Yizhou Shan, Aasheesh Kolli, Michael
+[13] Peter X. Gao, Akshay Narayan, Sagar Karandikar, Joao Car-                   Cui, Yiying Zhang, Haggai Eran, Boris Pismenny, Liran Liss,
+     reira, Sangjin Han, Rachit Agarwal, Sylvia Ratnasamy, and                   Michael Wei, Dan Tsafrir, and Marcos Aguilera. 2019. StoRM:
+     Scott Shenker. 2016. Network Requirements for Resource Dis-                 A fast transactional dataplane for remote data structures. SYS-
+     aggregation. In 12th USENIX Symposium on Operating Systems                  TOR 2019 - Proceedings of the 12th ACM International Systems
+     Design and Implementation (OSDI 16). USENIX Association,                    and Storage Conference (2019), 97–108. https://doi.org/10.
+     Savannah, GA, 249–264. https://www.usenix.org/conference/                   1145/3319647.3325827 arXiv:1902.02411
+     osdi16/technical-sessions/presentation/gao                             [25] John Ousterhout, Parag Agrawal, David Erickson, Christos
+[14] Juncheng Gu, Youngmoon Lee, Yiwen Zhang, Mosharaf                           Kozyrakis, Jacob Leverich, David Mazières, Subhasish Mi-
+     Chowdhury, and Kang G. Shin. 2017. Efficient memory disag-                  tra, Aravind Narayanan, Guru Parulkar, Mendel Rosenblum,
+     gregation with Infiniswap. 649–667 pages. https://www.usenix.               Stephen M Rumble, Eric Stratmann, and Ryan Stutsman. 2009.
+     org/conference/nsdi17/technical-sessions/presentation/gu                    The Case for RAMClouds: Scalable High-Performance Storage
+[15] Anuj Kalia, Michael Kaminsky, and David G. Andersen. 2015.                  Entirely in DRAM. Stanfordedu 43 (2009), 1–14. http://www.
+     Using RDMA efficiently for key-value services. Computer                     stanford.edu/$\sim$ouster/cgi-bin/papers/ramcloud.pdf
+     Communication Review 44, 4 (2015), 295–306. https://doi.org/
+     10.1145/2619239.2626299
+                                                                       12
+Systems for Memory Disaggregation: Challenges & Opportunities
+
+
+[26] Zhenyuan Ruan, Malte Schwarzkopf, Marcos K. Aguilera, and                 usenix.org/conference/usenixsecurity19/presentation/tsai
+     Adam Belay. 2020. AIFM: High-Performance, application-               [30] Shin Yeh Tsai and Yiying Zhang. 2017. LITE Kernel RDMA
+     integrated far memory. Proceedings of the 14th USENIX Sympo-              Support for Datacenter Applications. SOSP 2017 - Proceedings
+     sium on Operating Systems Design and Implementation, OSDI                 of the 26th ACM Symposium on Operating Systems Principles
+     2020 (2020), 315–332.                                                     (2017), 306–324. https://doi.org/10.1145/3132747.3132762
+[27] Yizhou Shan, Yutong Huang, Yilun Chen, and Yiying Zhang.             [31] Chenxi Wang, Haoran Ma, Shi Liu, Yuanqi Li, Zhenyuan Ruan,
+     2007. Legoos: A disseminated, distributed OS for hardware                 Khanh Nguyen, Michael D. Bond, Ravi Netravali, Miryung
+     resource disaggregation. Proceedings of the 13th USENIX                   Kim, and Guoqing Harry Xu. 2020. Semeru: A memory-
+     Symposium on Operating Systems Design and Implementation,                 disaggregated managed runtime. 261–280 pages. https:
+     OSDI 2018 (2007), 69–87. https://www.usenix.org/conference/               //www.usenix.org/conference/osdi20/presentation/wang
+     osdi18/presentation/shan                                             [32] Yibo Zhu, Haggai Eran, Daniel Firestone, Chuanxiong Guo,
+[28] David Sidler, Zeke Wang, Monica Chiosa, Amit Kulkarni, and                Marina Lipshteyn, Yehonatan Liron, Jitendra Padhye, Shachar
+     Gustavo Alonso. 2020. StRoM: Smart remote memory. Pro-                    Raindel, Mohamad Haj Yahia, and Ming Zhang. 2015. Con-
+     ceedings of the 15th European Conference on Computer Systems,             gestion Control for Large-Scale RDMA Deployments. Com-
+     EuroSys 2020 (2020). https://doi.org/10.1145/3342195.3387519              puter Communication Review 45, 4 (2015), 523–536. https:
+[29] Shin Yeh Tsai, Mathias Payer, and Yiying Zhang. 2019. Pythia:             //doi.org/10.1145/2785956.2787484
+     Remote oracles for the masses. 693–710 pages. https://www.
+
+
+
+
+                                                                     13
+

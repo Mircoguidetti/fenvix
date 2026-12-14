@@ -1,0 +1,206 @@
+URL: https://docs.openstack.org/watcher/latest/strategies/index.html
+Scaricata: 2026-12-14 01:14 UTC
+HTTP: 200 text/html 
+---
+Strategies — Watcher 17.1.0.dev61 documentation
+Toggle navigation
+Global Search
+Software
+Overview
+OpenStack Components
+SDKs
+Deployment Tools
+OpenStack Map
+Sample Configs
+Use Cases
+Users in Production
+Ironic Bare Metal
+Edge Computing
+Telecom & NFV
+Science and HPC
+Containers
+Enterprise
+User Survey
+Events
+OpenInfra Summit
+Project Teams Gathering
+OpenDev
+Community Events
+OpenStack & OpenInfra Days
+Summit Videos
+Community
+Welcome! Start Here
+OpenStack Technical Committee
+Speakers Bureau
+OpenStack Wiki
+Get Certified (COA)
+Jobs
+Marketing Resources
+Community News
+Superuser Magazine
+OpenInfra Foundation Supporting Organizations
+OpenInfra Foundation
+Marketplace
+Training
+Distros & Appliances
+Public Clouds
+Hosted Private Clouds
+Remotely Managed Private Clouds
+Consulting & Integrators
+Drivers
+Blog
+Docs
+Join
+Sign up for Foundation Membership
+Sponsor the Foundation
+More about the Foundation
+Log In
+Strategies
+Strategies
+¶
+Actuator
+Basic Offline Server Consolidation
+Host Maintenance Strategy
+Node Resource Consolidation Strategy
+Noisy neighbor
+Outlet Temperature Based Strategy
+Saving Energy Strategy
+Storage capacity balance
+Uniform Airflow Migration Strategy
+VM Workload Consolidation Strategy
+Workload Stabilization Strategy
+Workload Balance Migration Strategy
+Zone migration
+Strategies status matrix
+¶
+The status of each strategy reflects how thoroughly it is verified:
+Supported
+: covered by unit tests and by tempest scenario tests that are
+executed in the check and gate pipelines.
+Experimental
+: functional, but not continuously verified in CI. It may
+change or be removed in a future release.
+Deprecated
+: scheduled for removal. Refer to the strategy page for the
+release in which it will be removed.
+Strategy Name
+Status
+Testing
+Actuator
+Supported
+Unit, Integration
+Basic Offline Server Consolidation
+Supported
+Unit, Integration
+Host Maintenance Strategy
+Supported
+Unit, Integration
+Node Resource Consolidation Strategy
+Supported
+Unit, Integration
+Noisy neighbor
+Deprecated
+Unit
+Outlet Temperature Based Strategy
+Deprecated
+Unit
+Saving Energy Strategy
+Deprecated
+Unit
+Storage capacity balance
+Experimental
+Unit, Integration (disabled - bug 2122430)
+Uniform Airflow Migration Strategy
+Deprecated
+Unit
+VM Workload Consolidation Strategy
+Supported
+Unit, Integration
+Workload Stabilization Strategy
+Supported
+Unit, Integration
+Workload Balance Migration Strategy
+Supported
+Unit, Integration
+Zone migration
+Supported
+Unit, Integration
+this page last updated: 2026-09-18 16:04:42
+Except where otherwise noted, this document is licensed under
+Creative Commons
+Attribution 3.0 License
+. See all
+OpenStack Legal Documents
+.
+found an error? report a bug
+OpenStack Documentation
+Guides
+Install Guides
+User Guides
+Configuration Guides
+Operations and Administration Guides
+API Guides
+Contributor Guides
+Languages
+Deutsch (German)
+Français (French)
+Bahasa Indonesia (Indonesian)
+Italiano (Italian)
+日本語 (Japanese)
+한국어 (Korean)
+Português (Portuguese)
+Türkçe (Türkiye)
+简体中文 (Simplified Chinese)
+Watcher 17.1.0.dev61
+System Architecture
+Contribution Guide
+Install Guide
+Administrator Guide
+Using WSGI with Watcher
+Installing API behind mod_wsgi
+Guru Meditation Reports
+Policies
+Strategies
+Actions
+Datasources
+Notifications in Watcher
+Concurrency
+User Guide
+Configuration Guide
+Plugin Guide
+Integrations
+Watcher Manual Pages
+API Reference
+Watcher API Microversion History
+Glossary
+Page Contents
+Strategies
+Strategies status matrix
+OpenStack
+Projects
+OpenStack Security
+Blog
+News
+Community
+User Groups
+Events
+Jobs
+Companies
+Contribute
+Documentation
+OpenStack Manuals
+Getting Started
+API Documentation
+Wiki
+Branding & Legal
+Legal Docs
+Logos & Guidelines
+Trademark Policy
+Privacy Policy
+OpenInfra CLA
+Stay In Touch
+The OpenStack project is provided under the
+Apache 2.0 license
+. Docs.openstack.org is powered by
+Rackspace Cloud Computing
+.

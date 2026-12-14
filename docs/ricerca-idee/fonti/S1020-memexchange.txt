@@ -1,0 +1,1020 @@
+URL: https://arxiv.org/pdf/2607.11579
+Scaricata: 2026-12-14 01:17 UTC
+HTTP: 200 application/pdf 
+---
+                                             MemExchange: Utility-Driven Distributed Memory
+                                                Reallocation for Multi-Tenant Datacenters
+                                                    AmirHossein Seyri                              Abhisek Pan                              Balajee Vamanan
+                                                University of Illinois Chicago                      Microsoft                          University of Illinois Chicago
+                                                      Chicago, IL, USA                          Redmond, WA, USA                            Chicago, IL, USA
+                                                amirhossein.seyri@gmail.com                    abpan@microsoft.com                         bvamanan@uic.edu
+
+                                         Abstract                                                               set sizes are often dynamic and may exceed the statically
+                                         To handle unpredictable workloads, cloud providers typically           provisioned memory assigned to a tenant [10, 11, 41, 42, 44].
+                                         over-provision memory to meet peak demand, resulting in                Static allocation and manual right-sizing are inefficient for
+                                         substantial underutilization across datacenter clusters. At the        such workloads and frequently lead to over-provisioning.
+                                         same time, memory-constrained tenants may suffer elevated              As a result, some tenants suffer from memory pressure and
+                                         cache miss rates, even when idle capacity remains stranded             elevated miss rates, while others hold idle memory.
+                                         elsewhere in the infrastructure. MemExchange is a cluster-                This imbalance is amplified in multi-tenant cloud envi-
+                                         wide, multi-tenant memory management system that dynam-                ronments. Commercial cloud providers such as Microsoft
+                                         ically right-sizes in-memory caching tenants according to              Azure and AWS offer caching as a service (e.g., Redis-based
+                                         workload demand. Leveraging marginal-utility–based alloca-             offerings [33, 40]). Multiple tenants are co-located on shared
+arXiv:2607.11579v2 [cs.DC] 14 Jul 2026
+
+
+
+
+                                         tion derived from online Miss Ratio Curve (MRC) estimation,            infrastructure [22, 44], which improves consolidation but
+                                         MemExchange redistributes idle memory between tenants                  leads to rigid per-tenant memory quotas. Despite extensive
+                                         across physical nodes using RDMA. This approach trans-                 work on multi-tenant cache management [11, 12, 38, 41, 42],
+                                         forms the dedicated caching memory scattered across servers            most prior systems operate within a single physical server
+                                         into a logically aggregated pool, enabling cross-node mem-             and cannot reclaim idle memory across the cluster.
+                                         ory exchange without centralized coordination or forced ten-              Meanwhile, cluster-wide memory utilization in large-scale
+                                         ant co-location. To support efficient remote access, we design         datacenters often remains between 40% and 60% [29], leav-
+                                         the MemExchange Tracker Communication (MTC) protocol,                  ing substantial idle capacity distributed across thousands
+                                         an application-layer mechanism that coordinates memory                 of servers. This underutilization stems primarily from con-
+                                         reallocation and enables one-sided RDMA operations with-               servative over-provisioning: tenants are allocated memory
+                                         out involving remote CPUs. We implement MemExchange                    based on peak demand to satisfy Service Level Objectives
+                                         in Memcached and evaluate it through microbenchmarks,                  (SLOs), even though their steady-state working sets are fre-
+                                         medium and rack-scale deployments of up to 100 CloudLab                quently much smaller. Because these allocations are enforced
+                                         servers. Our results show up to 2.3× lower remote-access               per server and per tenant, idle memory on one node cannot
+                                         overhead compared to TCP-based designs, a 13% increase                 be repurposed to relieve memory pressure elsewhere in the
+                                         in cluster-wide memory utilization at rack scale, and up to            cluster. As a result, some tenants experience elevated miss
+                                         63% reduction in miss rate for memory-constrained tenants              rates due to insufficient memory, while unused capacity re-
+                                         under skewed workloads.                                                mains stranded across the infrastructure. If this fragmented
+                                                                                                                idle memory could be dynamically and safely redistributed
+                                                                                                                to memory-constrained tenants, both overall memory uti-
+                                         1   Introduction                                                       lization and per-tenant cache hit rates could improve simul-
+                                         Memory caches and key-value stores are essential compo-                taneously.
+                                         nents of modern web services. By storing frequently accessed              Enabling such redistribution across physical nodes re-
+                                         objects in DRAM, they reduce backend database load and                 quires efficient remote memory access. Remote Direct Mem-
+                                         improve request latency by orders of magnitude. A cache                ory Access (RDMA) provides low-latency, high-throughput
+                                         hit is served directly from memory, whereas a cache miss               communication that bypasses the remote CPU and operating
+                                         requires retrieving the item from a backend database, often            system [17]. Although remote memory access is slower than
+                                         multiple network hops away and backed by storage signif-               local DRAM, the overhead is modest. In our evaluation, a
+                                         icantly slower than DRAM. Even small improvements in                   workload in which 94% of GET requests were served from
+                                         cache hit rate can have tremendous impact; for example, a              remote memory incurred an average latency of 31 𝜇s com-
+                                         1% increase in hit rate can reduce request latency by 35% [11].        pared to 22 𝜇s for purely local access—an additional cost of
+                                         Maintaining high hit rates is therefore critical for user-facing       approximately 9 𝜇s per request. This overhead is negligible
+                                         services.                                                              relative to the latency of a cache miss that requires fetching
+                                            Achieving high hit rates requires the cache’s working               data from a backend database (e.g., ∼10 ms for MySQL [11]).
+                                         set to fit within its allocated memory. However, working               Thus, even when most requests are served remotely, the
+                                                                                                            1
+                                                                                    AmirHossein Seyri, Abhisek Pan, and Balajee Vamanan
+
+
+latency increase is orders of magnitude smaller than the             equal-sized chunks, and items are placed into the smallest
+penalty avoided by preventing a miss.                                class that can accommodate them. Each slab class maintains
+   In this paper, we present MemExchange, a cluster-wide             a segmented LRU (hot, warm, and cold). Frequently accessed
+multi-tenant memory management system that dynamically               items are promoted toward the hot segment, while colder
+right-sizes caching tenants by reallocating idle memory across       items migrate toward the cold segment and become eviction
+physical nodes. MemExchange extends marginal-utility–based           candidates. Although this design reduces memory fragmen-
+resizing beyond a single machine, enabling memory to be              tation, each instance operates with a fixed memory quota. In
+transferred between any two tenants in the cluster. Using            multi-tenant deployments, idle memory in one tenant cannot
+RDMA, remote memory becomes a transparent overflow tier              be reallocated to others, leading to cluster-wide inefficien-
+for under-provisioned tenants while preserving fast local            cies.
+access for hot data.
+   MemExchange unifies the dedicated caching memory scat-            2.1   Miss Ratio Curves and Shadow Queues
+tered across hundreds of servers into a logically aggregated         Dynamic memory resizing requires estimating how addi-
+pool. Rather than relying solely on careful VM placement             tional memory would affect cache performance. Miss Ratio
+or bin-packing strategies, MemExchange dynamically re-               Curves (MRCs) characterize the relationship between cache
+allocates capacity according to workload demand. A dis-              size and miss rate [30]. Traditional MRC construction relies
+tributed tracker on each server maintains metadata about             on stack distance or reuse distance analysis [16, 35], which
+available memory, tenant allocations, and reallocation deci-         can be computationally expensive.
+sions. Trackers coordinate through the MemExchange Tracker              MemExchange leverages shadow queues [11, 41] to ap-
+Communication (MTC) protocol, enabling fully distributed             proximate MRCs online with minimal overhead. When an
+memory exchange without centralized brokers.                         item is evicted from the main LRU, its shadow remains in a
+                                                                     secondary queue; its value is removed but its metadata (e.g.,
+1.1    Contributions.                                                key and flags) is retained. Because shadow entries omit object
+The main contributions of this paper are:                            payloads, they are lightweight and can be stored efficiently.
+                                                                        Each shadow page mirrors the structure of its correspond-
+      • Cluster-wide utility-aware resizing: We extend               ing slab class and holds the same number of entries as a reg-
+        marginal-utility–based cache resizing to operate across      ular page (e.g., 13,107 items per page in class 1 [32]). When
+        physical servers, enabling dynamic redistribution of         a request misses in the main cache but hits in the shadow
+        memory between tenants throughout the cluster.               queue, this indicates that the item would have been a hit
+      • RDMA-enabled remote caching tier: We integrate               if the cache were larger. The position of the shadow entry
+        RDMA operations directly into Memcached to support           in the LRU provides an estimate of the additional memory
+        low-latency remote memory access without involving           required to prevent similar misses in the future. By tracking
+        remote CPUs.                                                 shadow hits across different reuse-distance intervals, ten-
+      • Fully distributed coordination: We design the MemEx-         ants approximate the local slope of their MRC, quantifying
+        change Tracker Communication (MTC) protocol, an              the expected hit-rate improvement per additional page of
+        application-layer mechanism for decentralized mem-           memory.
+        ory reallocation.
+      • Comprehensive cloud-scale evaluation: We evalu-              2.2   Marginal Utility–Driven Allocation
+        ate MemExchange on up to 100 CloudLab servers [18],          A sustained concentration of shadow hits within a reuse-
+        demonstrating up to 2.3× lower remote-access over-           distance interval signals unmet demand, and the position of
+        head than TCP-based designs, a 50% utilization in-           that interval determines the additional memory requested
+        crease in medium-scale benchmarks, a 13% increase            by the tenant. Because tenant quotas and server capacity are
+        at rack scale, and up to 63% miss-rate reduction under       finite, increasing one tenant’s allocation requires reclaiming
+        skewed workloads.                                            memory from another, ideally from tenants whose hit rates
+                                                                     will degrade the least.
+2     Background                                                        To identify victors (tenants seeking memory) and victims
+This section reviews the background underlying MemEx-                (tenants that can relinquish memory), we adopt the scoring
+change, including Memcached’s memory organization, MRC-              method of [42], based on Marginal Utility (MU) [39]. MU
+based resizing with shadow queues and marginal utility,              quantifies the expected hit-rate improvement per additional
+RDMA, and the memory underutilization that motivates                 page of memory. A high MU indicates strong benefit from
+cluster-wide reallocation.                                           additional capacity, while a low/zero MU indicates surplus
+   Memcached [31] uses a slab-based allocator that divides           memory that can be reclaimed with minimal impact. Ten-
+memory into fixed-size 1 MB pages, each assigned to a slab           ants compute MU locally using internal statistics (e.g., hit
+class for a predefined item size. Pages are partitioned into         counters on shadow/main pages) but report only their scores
+                                                                 2
+MemExchange: Utility-Driven Distributed Memory Reallocation for Multi-Tenant Datacenters
+
+
+to the tracker. Internal cache state remains private. When re-             —around 24% in Alibaba’s HPC systems [36], 42%-65% in its
+allocation occurs, the victim releases its lowest-utility page,            datacenters [9, 24], and below 60% in Google Cloud [29].
+minimizing performance degradation.                                          This inefficiency arises primarily from over-provisioning
+   This utility-driven mechanism enables principled, workload-             and dynamic workloads. Tenants are typically allocated mem-
+aware resizing of tennats. Unlike prior intra-server approaches,           ory based on peak demand to satisfy Service Level Objectives
+MemExchange generalizes this utility-driven mechanism to                   (SLOs), leaving substantial idle capacity during operation.
+operate across the entire cluster, enabling memory redistribu-             These observations motivate a cluster-wide mechanism ca-
+tion between tenants regardless of their physical placement.               pable of dynamically redistributing memory according to
+When tenants reside on different nodes, memory is reallo-                  workload demand while preserving performance isolation
+cated and accessed via RDMA.                                               and minimizing latency overhead.
+
+2.3   RDMA Fundamentals                                                    3     Related Work
+Remote Direct Memory Access (RDMA) enables direct memory-                  Prior research has addressed memory efficiency in datacen-
+to-memory transfers between machines without involving                     ters through cache resizing, memory harvesting, remote
+the remote CPU or operating system. By bypassing the                       memory systems, and memory disaggregation. While these
+TCP/IP stack and kernel, RDMA provides lower latency and                   systems improve either utilization or performance, none
+higher throughput than traditional networking in datacen-                  jointly support cluster-wide dynamic resizing with marginal-
+ters.                                                                      utility–driven allocation and RDMA-enabled remote mem-
+   Applications interact with the specialized NIC using RDMA               ory in a fully distributed architecture.
+verbs, including one-sided operations such as RDMA_READ and
+RDMA_WRITE, and two-sided operations such as Send/Receive.
+Operations are issued through a Queue Pair (QP) and com-                   3.1   Cache Performance and MRC Estimation
+pletion events are reported via a Completion Queue (CQ).                   MemExchange builds on a long line of work in cache analysis
+One-sided operations access remote memory without remote                   and performance modeling. Mattson et al. [30] introduced
+CPU intervention, while two-sided operations require coor-                 the concept of stack distance and demonstrated how it can be
+dination at both endpoints. To enable remote access, memory                used to construct Miss Ratio Curves (MRCs). Efficient reuse-
+regions must be registered with the NIC [3], producing a                   distance tracking mechanisms were later proposed in [16, 35],
+Memory Region (MR) and associated lkey and rkey. Before                    forming the basis for online MRC approximation. Shadow
+issuing one-sided operations, endpoints exchange metadata                  queues and their use in approximating MRCs were stud-
+(e.g., address and rkey) via an initial two-sided operation.               ied in systems such as Cliffhanger [11] and MemShare [12].
+   RDMA operations copy data between registered memory                     The balanced search tree techniques (e.g., AVL trees) used
+regions without guaranteeing application-level correctness.                to track reuse distance and compute marginal benefit in
+For RDMA_WRITE, data must be prepared locally and the buffer               MemExchange follow the approach of [42]. The concept of
+cannot be reused until completion. For RDMA_READ, the local                Marginal Utility (MU) and the LookAhead algorithm were
+destination must not be accessed until the operation com-                  introduced in [39], which formalized utility-driven resource
+pletes. In multi-threaded systems such as Memcached, con-                  allocation. While these works established the theoretical and
+current RDMA operations must use non-overlapping buffers                   algorithmic foundation for cache resizing and utility-aware
+to avoid corruption. Because memory accounts for a signifi-                allocation, they primarily operate at the single-tenant or
+cant fraction of server cost [20], efficient buffer management             single-server level. MemExchange extends these principles
+is critical. MemExchange uses a small 2 MB registered region               to cluster-wide memory reallocation.
+(split between reads and writes) to safely support thousands
+of concurrent RDMA operations while minimizing memory                      3.2   Memory Management and Autoscaling
+overhead.
+                                                                           Managing the memory of caching tenants has been widely
+                                                                           studied. Prior work optimizes eviction and allocation policies
+2.4   Memory Underutilization in Clouds                                    within single-tenant caches [4, 5, 11, 23, 34, 45]. Multi-tenant
+      Environments                                                         systems address allocation among co-located tenants on the
+Major cloud providers (Azure, AWS, Google Cloud) offer                     same server [6, 7, 10, 12, 38, 41, 42, 44]. MemSweeper [42] is
+flexible resources enabling rapid adaptation without sig-                  particularly relevant. It dynamically adjusts memory alloca-
+nificant hardware investment. Emerging applications like                   tion among tenants based on estimated Miss Ratio Curves de-
+machine learning and generative AI (e.g., Large Language                   rived from shadow queues and reuse-distance tracking. How-
+Models) have sharply increased demand for cloud resources.                 ever, these systems are confined to server-level allocation.
+Although resource management has been widely studied [14,                  They cannot reclaim or redistribute memory across phys-
+20, 21, 27, 37, 46], memory utilization remains notably low                ical nodes, leaving cluster-wide idle capacity unexploited.
+                                                                       3
+                                                                                     AmirHossein Seyri, Abhisek Pan, and Balajee Vamanan
+
+
+MemExchange adopts a similar MRC-based utility frame-                 uses RDMA to access remote objects and manages memory
+work but extends resizing across the entire cluster, enabling         in 1 MB slabs similar to Memcached. While FaRM emphasizes
+inter-node memory reallocation.                                       high-throughput transactional access to distributed memory,
+                                                                      it does not perform workload-aware resizing or inter-tenant
+3.3 Memory Harvesting                                                 memory reallocation.
+Memory harvesting mechanisms reclaim unused memory                       HERD [25] and MICA [28] focus on minimizing request la-
+from one application, VM, or server and reallocate it to others       tency using RDMA write-based request injection and server-
+with higher demand, improving overall utilization.                    side polling. Redy [47] and GAM [8] similarly leverage RDMA
+   Memtrade [29] enables public cloud VMs (producers) to              verbs and unified memory abstractions to maximize through-
+offer memory to remote VMs (consumers) through a cen-                 put and reduce latency compared to TCP/IP-based systems.
+tralized broker. Consumers submit memory requests to the              These systems optimize request processing performance but
+broker, while producers periodically report available capacity.       do not incorporate marginal-utility–based resizing or cluster-
+The broker coordinates memory reclamation and monitors                wide memory redistribution.
+performance via swap-in events, returning memory when
+degradation is detected. Memtrade relies on key-value stores             Summary. Prior work addresses cache modeling, intra-
+such as Redis [40], requiring a dedicated Redis instance per          server resizing, memory harvesting, and remote-memory ar-
+producer-consumer pair. While previously allocated remote             chitectures, but treats these dimensions in isolation. MemEx-
+memory remains accessible if the broker fails, any broker             change combines cluster-wide dynamic resizing, marginal-
+crash/unavailability halts future remote reallocations cluster-       utility–based allocation via shadow queues, fully distributed
+wide.                                                                 coordination, and RDMA-enabled remote memory. Our eval-
+   In contrast, MemExchange employs a fully distributed               uation therefore compares against MemSweeper [42] and
+tracker architecture, confining failures to individual nodes          INFINISWAP [21], which represent the closest approaches
+and preventing cluster-wide reallocation shutdowns (see               along the resizing and remote-memory dimensions.
+§4.5). Moreover, Memtrade emphasizes resource matching
+and tenant-driven participation using price-per-hit values            4     MemExchange’s Design
+derived from estimated MRCs, but its methodology for con-
+                                                                      MemExchange extends Memcached with a distributed, utility-
+structing these curves is not clearly specified. MemExchange
+                                                                      driven memory reallocation framework that enables cluster-
+instead builds MRCs using the approach of [42], which has
+                                                                      wide dynamic resizing without centralized control.
+been shown to outperform techniques such as Cliffhanger [11,
+42]. Finally, Memtrade exposes remote memory through a
+KV-based interface. MemExchange leverages RDMA for di-                4.1   Architecture Overview
+rect memory access, yielding significantly lower remote ac-           On each physical server, MemExchange consists of multiple
+cess latency, as demonstrated in Microbenchmark A (§5.3.3).           tenants and a lightweight process called the Tracker. The
+   Hypervisor-level ballooning approaches [20, 43] reclaim            Tracker oversees a shared-memory region from which all
+memory within a single host but operate below the applica-            local tenants draw their memory. It maintains metadata de-
+tion layer.                                                           scribing the total shared-memory size, allocated and unallo-
+                                                                      cated regions, and per-tenant limits. In addition, it coordi-
+3.4   Remote Memory and Disaggregation                                nates memory reallocations both locally and across servers,
+Memory disaggregation decouples memory from compute                   and facilitates RDMA metadata exchange between remote
+nodes and pools it into a network-accessible resource shared          tenants.
+across tenants. High-speed interconnects such as RDMA and                The shared-memory region is initialized and managed by
+CXL [15, 27] make such architectures feasible.                        the Tracker at server startup. Tenants allocate memory using
+   INFINISWAP [21] uses RDMA to swap memory pages                     mmap and release it using munmap, ensuring that all memory
+to remote idle nodes instead of local disk. Its decentralized         requests are mediated through the shared-memory region
+design improves swap latency and increases effective mem-             rather than through standard heap allocation. This design
+ory capacity. However, INFINISWAP does not reclaim idle               allows the Tracker to maintain global visibility over server-
+memory from co-located tenants and assumes tenants are                level memory availability while preserving process isolation
+correctly sized. It supplements local memory with remote              between tenants.
+swap even when local redistribution may be more efficient.               Each tenant is initially assigned memory equal to its pur-
+MemExchange instead dynamically right-sizes tenants based             chased capacity. However, these allocations are not strictly
+on workload demand and reallocates memory cluster-wide                static. Because the total server-level caching memory is fi-
+according to marginal utility.                                        nite, and because cluster-wide memory utilization is often
+   FaRM [17] provides a distributed memory platform in                significantly below peak capacity [29], MemExchange treats
+which applications share a cluster-wide address space. It             memory as a dynamically adjustable resource. Tenants may
+                                                                  4
+MemExchange: Utility-Driven Distributed Memory Reallocation for Multi-Tenant Datacenters
+
+
+temporarily exceed their purchased capacity if the realloca-               times out and restarts the protocol. This design favors sim-
+tion mechanism determines that doing so increases overall                  plicity and scalability over transport-layer reliability, which
+memory utility. Conversely, tenants with surplus capacity                  would impose additional overhead in large clusters.
+may relinquish memory with minimal impact on their hit                        Once a victim is selected, the protocol transitions to RDMA
+rate.                                                                      setup. If the victor and victim tenants reside on different
+   MemExchange preserves both performance and security                     servers, the victim registers the selected page as a remote
+isolation. From a performance standpoint, a tenant operating               memory region and transmits the required metadata (specifi-
+within MemExchange performs at least as well as an isolated                cally the remote address and rkey) using a two-sided RDMA_SEND
+Memcached instance without memory sharing (§5.5). From                     operation. Before this exchange occurs, both tenants deter-
+a security standpoint, standard kernel page protections pre-               mine whether an RDMA connection between them already
+vent unauthorized cross-tenant access. Pages selected for                  exists. Because establishing RDMA connections is relatively
+reallocation are cleared and their contents safely evicted                 expensive, MemExchange maintains persistent connections
+before reuse. When pages are exposed as remote memory                      once established. Each tenant keeps a table of active con-
+regions, access is granted explicitly through RDMA regis-                  nections indexed by the tuple (IP address, Memcached port),
+tration, ensuring that only authorized tenants can access                  which uniquely identifies a tenant within the cluster. If no
+them.                                                                      connection exists, one is established prior to metadata ex-
+                                                                           change; otherwise, the existing connection is reused.
+4.2   MemExchange Tracker Communication (MTC)                                 After metadata exchange completes, subsequent accesses
+The MemExchange Tracker Communication (MTC) protocol                       to the reallocated page proceed via one-sided RDMA oper-
+enables distributed coordination of memory reallocations                   ations (RDMA_READ and RDMA_WRITE), allowing the victor to
+across the cluster without relying on a centralized controller.            access remote memory without involving the remote CPU.
+Because tenants may reside on different physical servers,                  The completion of this phase marks the end of the MTC
+and because the reallocation mechanism requires identifying                protocol for that page transfer.
+the most suitable victim tenant cluster-wide, Trackers must                   Figure 1 illustrates the sequence of interactions in the
+exchange lightweight coordination messages to discover and                 MTC protocol. Next, we discuss the reallocation mechanism
+finalize victim–victor pairings.                                           that governs victim–victor selection and page transfers.
+   When a tenant’s score, as determined by the reallocation
+mechanism, exceeds the currently known highest score in the                4.3 Reallocation Mechanism
+cluster, the Tracker managing that tenant initiates the MTC                The reallocation mechanism determines when, how much,
+protocol. The initiating Tracker multicasts a small request                and between which tenants memory is transferred. It imple-
+message to all other Trackers in the cluster. This message                 ments workload-aware resizing by continuously evaluating
+announces the presence of a potential victor and includes                  each tenant’s memory demand and identifying opportunities
+its current score. Upon receiving this request, each remote                to improve cluster-wide utility through page exchanges.
+Tracker evaluates its locally managed tenants and responds                    Each tenant periodically computes two scalar scores that
+via unicast with the identity and score of its lowest-scored               estimate its expected benefit from acquiring an additional
+candidate that could serve as a victim.                                    memory page or, conversely, the expected loss from relin-
+   The initiating Tracker collects responses within a bounded              quishing one. The score is grounded in marginal utility,
+discovery window. After this window expires, it selects the                which captures the change in expected cache hits per addi-
+most suitable victim among the received candidates (the                    tional/fewer page of memory, and incorporates workload-
+tenant with the lowest score) and proceeds to notify the cor-              sensitive signals such as recent miss rate, reuse-distance
+responding Tracker of its intent to reallocate memory. This                observations from the shadow queue, current allocation size,
+notification constitutes the second phase of the protocol, dur-            and historical memory transfers.
+ing which the victim’s Tracker acknowledges the request and                   Let 𝑆 0 denote the extreme marginal utility of a tenant’s
+prepares the selected page for release. To prevent ambiguity               queues, specifically, the maximum marginal utility over the
+between overlapping requests, each message is assigned a                   shadow queues and the minimum marginal utility over the
+unique Message Identifier (MID). All responses include this                main queues. The final score is computed as (for both queues):
+identifier, allowing the initiating Tracker to discard stale or                                       
+unrelated replies.                                                                                    𝑁𝑟                 1
+                                                                                           𝑆1 = 𝑆0 ·       · 𝑀𝑅𝑖𝑛𝑠 · 𝑡 ·              (1)
+   MTC uses small UDP packets for inter-Tracker communi-                                              𝑁𝑔                 𝑀
+cation. Because the protocol does not require strict reliability              where 𝑁𝑟 and 𝑁𝑔 are the cumulative numbers of pages
+guarantees, lost or delayed packets do not introduce dead-                 released and gained, 𝑀𝑅𝑖𝑛𝑠 captures recent per-second miss
+lock or inconsistency. If no suitable responses are received               rate, 𝑡 encodes temporal recency, and 𝑀 normalizes by cur-
+within the discovery window, or if direct communication                    rent allocation. A high shadow queue score indicates that
+with a selected victim fails, the initiating Tracker simply                a tenant is memory-constrained and likely to benefit from
+                                                                       5
+                                                                                        AmirHossein Seyri, Abhisek Pan, and Balajee Vamanan
+
+
+  Requester Tracker            Peer Trackers   Victim Tracker            initiates the MTC protocol to discover suitable victims. Track-
+                                                                         ers do not propagate every score update. Instead, a Tracker
+                                                                         initiates coordination only when one of its local tenants
+                                                                         exceeds the currently known global maximum score. This
+         Phase 1    Candidate discovery                                  event-driven propagation ensures that global state is updated
+                                                                         only when necessary, avoiding unnecessary coordination
+          Multicast memory request                                       overhead while still maintaining an accurate view of the
+            Candidate availability                                       highest-scored tenant in the cluster. If a new tenant sur-
+                                                                         passes the current victor during an ongoing reallocation
+                                                                         sequence, the previous victor transitions into a waiting state
+                                                                         after completing its current page transfer. This ensures that
+         Phase 2      Victim selection                                   reallocations proceed in descending order of expected utility
+                                                                         gain, preserving the objective of maximizing cluster-wide
+                           Notify victim                                 benefit.
+                           Acknowledge                                      Victim discovery occurs during the first phase of MTC.
+                                                                         The initiating Tracker aggregates candidate responses from
+                                                                         peers and selects the tenant with the lowest reported score.
+                                                                         However, selection is not purely score-driven. MemExchange
+         Phase 3      RDMA setup                                         incorporates locality-awareness into victim selection to re-
+                                                                         duce the performance overhead of remote access. Local ten-
+              Lookup                                                     ants are preferred over remote ones whenever their scores
+                                                                         are comparable. For remote candidates, physical proxim-
+                   R/E                                                   ity implicitly influences selection due to bounded discovery
+                          Connection info                                windows: Trackers that respond earlier are more likely to
+                                                         Lookup          be considered. As a result, victims tend to be chosen from
+                                                                         the same server or from nearby servers, minimizing addi-
+                                                             R/E         tional latency introduced by RDMA operations. This design
+                                                         Prep page       balances utility maximization with practical performance
+                                                                         considerations, ensuring that reallocations do not introduce
+                                                                         unnecessary cross-cluster latency.
+                            RDMA send                                       Memory is transferred one page at a time. Even when a
+                                                                         victor requests multiple pages, reallocations are performed
+                                                                         sequentially. Because tenant scores evolve dynamically as
+                                                                         workloads shift and pages are gained or released, selecting
+         Steady state     After MTC                                      multiple victims in advance could result in suboptimal or
+                                                                         outdated decisions. By reevaluating the system state between
+                   One-sided RDMA operations
+                                                                         page transfers, MemExchange ensures that each reallocation
+                                                                         reflects the most current demand conditions.
+                                                                            Page transfers are atomic. Once a victim is selected and a
+                                                                         page reallocation begins, the transfer proceeds to completion
+                                                                         w/o interruption. Victor transitions and MTC initiations by
+Figure 1. MTC protocol in MemExchange. R/E denotes reuse                 a newly emerged higher-scored tenant occur only between
+or establishment of RDMA connections.                                    page transfers. This guarantees consistency and prevents
+                                                                         partially executed reallocations.
+                                                                            The page chosen for release by a victim is always its lowest-
+additional capacity (a potential victor), whereas a low main             utility page, ensuring minimal degradation in hit rate. Over
+queue score indicates that a tenant can relinquish memory                time, as workloads evolve, tenants may alternate between
+with minimal impact (a potential victim). Tenants compute                being victors and victims, reflecting shifting demand. This
+these scores independently and report only the final values to           continuous score-driven adaptation enables MemExchange
+their local Tracker, preserving encapsulation and minimizing             to dynamically balance memory across the cluster without
+coordination overhead.                                                   centralized coordination or static provisioning decisions.
+  At any given time, the system prioritizes the tenant with
+the highest score in the cluster. When a local tenant’s score
+exceeds the currently known global maximum, its Tracker
+                                                                     6
+MemExchange: Utility-Driven Distributed Memory Reallocation for Multi-Tenant Datacenters
+
+
+4.4   Remote Memory Access                                                 4.4.2 Victor-Side Responsibilities. Upon receiving the
+MemExchange extends Memcached with transparent sup-                        metadata for a newly reallocated page, the victor integrates
+port for remote memory, enabling tenants to utilize capacity               it into its slab class as remote capacity. Unlike locally allo-
+located on other physical servers while preserving the se-                 cated pages, remote pages cannot be directly mapped into
+mantics of a local cache. Once a page has been reallocated                 the victor’s address space. Instead, the victor initializes a
+through the reallocation mechanism and coordinated via                     local representation of empty slots corresponding to that
+MTC, it becomes accessible to the victor tenant through                    slab class and prepares the page layout remotely using an
+RDMA. From the tenant’s perspective, this page augments                    RDMA_WRITE. This ensures that the remote page mirrors the
+its effective cache capacity, even though it physically resides            structure expected by Memcached for that slab class.
+in another server’s memory.                                                    Subsequent SET operations may store objects in remote
+   Unlike local reallocation, remote reallocation does not                 slots when local capacity is exhausted. Because RDMA_WRITE
+transfer ownership of the underlying physical memory. The                  operations can be issued asynchronously, remote insertions
+victim tenant retains process-level ownership of the page but              do not block request handling. In contrast, GET operations
+registers it as an RDMA memory region, granting controlled                 require synchronous RDMA_READ operations, as the value
+access permissions to the victor. Because RDMA registration                must be retrieved before responding to the client. Despite
+pins the memory region, the operating system cannot swap                   this, empirical results show that the additional latency intro-
+it out, ensuring that remote pages remain resident in DRAM                 duced by RDMA is small compared to backend miss penalties
+and suitable for high-performance access.                                  (Section 5.3).
+   To integrate remote pages into Memcached without modi-
+fying its core memory layout assumptions, MemExchange                      4.4.3 Modified Insertion and Lookup Paths. MemEx-
+introduces an abstraction called a remote item. Remote items               change modifies Memcached’s insertion and lookup paths
+are lightweight local structures that represent objects stored             to incorporate remote memory as a secondary storage tier.
+in remote memory. Each remote item contains the key, meta-                    For SET operations, the system first attempts to allocate
+data fields required for cache management, and the remote                  space within local pages of the corresponding slab class. If
+address and rkey identifying the corresponding memory                      no local slots are available and local allocation fails, MemEx-
+region on the victim’s server. The value itself is not stored              change attempts insertion into an available remote slot. Only
+locally; it resides exclusively in remote memory.                          when both local and remote capacity are exhausted does the
+   This indirection allows the tenant to track remote objects              system revert to standard eviction behavior. Remote pages
+using standard cache mechanisms while delegating value                     therefore act as overflow capacity, reducing eviction pressure
+storage to remote pages. When a request references a remote                on hot local items.
+item, the tenant retrieves the associated remote address and                  For GET operations, MemExchange maintains separate
+rkey and issues the appropriate one-sided RDMA operation                   hash tables for local and remote items. Because local memory
+to access the value. In this way, remote objects participate in            offers lower access latency, the local hash table is probed
+normal cache operations without requiring the remote CPU                   first. If the item is not found locally, the remote hash table is
+to process requests.                                                       consulted. A hit in the remote table triggers a synchronous
+                                                                           RDMA read to retrieve the value from remote memory. A
+                                                                           miss in both tables is reported as a cache miss. Notably,
+4.4.1 Victim-Side Responsibilities. When instructed by                     eviction decisions apply only to local items. Remote objects
+its Tracker to relinquish a page, the victim tenant first selects          are excluded from local eviction selection and are treated
+its lowest-utility page. All cached items in that page are safely          as capacity extensions rather than as part of the primary
+evicted, and the page contents are cleared to prevent residual             eviction pool. This design preserves locality for frequently
+data exposure. The page is then registered as an RDMA                      accessed objects while leveraging remote memory to absorb
+memory region with the necessary access permissions.                       excess demand.
+   Because one-sided RDMA operations require the remote
+address and rkey, these metadata must be communicated
+to the victor. This exchange is performed using a two-sided                4.5   Fault Tolerance
+RDMA_SEND operation, which consumes a pre-posted receive                   MemExchange adopts a fully distributed architecture in which
+request on the victor’s queue pair. Once this metadata trans-              each server independently manages memory exchange de-
+fer completes, the page becomes accessible via one-sided                   cisions through its local Tracker, eliminating single points
+RDMA_READ and RDMA_WRITE operations.                                       of failure, localizing faults, and avoiding global coordination
+   Importantly, after the initial RDMA_SEND, the victim does               bottlenecks.
+not participate in subsequent data accesses to that page.                     If a Tracker fails, only the tenants hosted on that server
+Remote reads and writes occur without remote (victim) CPU                  cease participating in future cross-node reallocations. Those
+involvement.                                                               tenants continue operating as standard Memcached instances
+                                                                       7
+                                                                                       AmirHossein Seyri, Abhisek Pan, and Balajee Vamanan
+
+
+using local memory only. Existing remote mappings involv-               bytes); Uniform Synthetic, a uniform workload with fixed-
+ing other servers (and the server with the failed tracker)              size (650-byte) objects; and Facebook ETC (Mutilate) [1],
+remain valid, and the rest of the cluster continues executing           evaluated under both uniform and Zipf access variants.
+the MTC protocol without disruption.
+   Tenant failures are handled similarly. If a victim (donor)           5.2 Evaluation Methodology
+crashes, subsequent accesses to its remote pages are treated            Our evaluation proceeds in four stages. We first present
+as cache misses by the owning victor and handled via the                microbenchmarks isolating the latency cost of remote mem-
+normal insertion path. If a victor crashes, its remote pages re-        ory access (Microbenchmark A) and the overhead of dy-
+main allocated in the victim’s address space but are no longer          namic right-sizing (Microbenchmark B). We then conduct
+referenced. Reclaiming such orphaned pages is a potential               medium-scale experiments comparing MemExchange with
+enhancement but does not affect correctness or isolation. The           Memcached, MemSweeper [42], and Infiniswap [21] under
+reallocation mechanism tolerates transient coordination fail-           Twitter and Facebook ETC workloads, measuring hit rate,
+ures. Because MTC is event-driven and restartable, timeouts             memory utilization, and latency. Finally, we present a large-
+during victim selection trigger retries rather than deadlock.           scale 100-node cloud experiment to evaluate scalability and
+If a selected victim fails during reallocation, the victor se-          convergence behavior. Although Memtrade [29] is architec-
+lects another candidate. If the current highest-scored tenant           turally related, its implementation was not publicly available
+in the cluster crashes, other memory-constrained tenants                at the time of evaluation; we therefore compare against Mem-
+eventually surpass its stale score [42], triggering a new MTC           Sweeper and Infiniswap as the closest open systems.
+round and resuming reallocations in the cluster. This ensures
+continued progress and prevents starvation.                             5.3   Microbenchmark A: Remote Memory Access
+   The next section evaluates MemExchange under microbench-                   Latency
+mark, medium-scale, and large-scale deployments to quan-                5.3.1 Experimental setup and scope. This microbench-
+tify its performance overheads, hit-rate improvements, and              mark quantifies the end-to-end latency of accessing remote
+impact on cluster-wide memory utilization.                              memory through a caching layer. We measure SET and GET
+                                                                        latency in MemExchange when items reside either in local
+5     Evaluation                                                        DRAM or in remote memory exposed via different transport
+5.1   Experimental Setup                                                mechanisms. All measurements include full Memcached re-
+                                                                        quest processing and client round-trip time, and therefore
+5.1.1 System Implementation. MemExchange is imple-
+                                                                        reflect cache-level access latency rather than raw memory
+mented on top of Memcached and consists of over 6,000
+                                                                        latency.
+lines of modifications and additions.1 The implementation
+                                                                           Each experiment involves two tenants on separate phys-
+introduces cluster-wide memory sharing, shadow queues
+                                                                        ical servers: a donor (victim) provisioned with enough lo-
+with marginal-utility scoring, the MemExchange Tracker
+                                                                        cal memory to store the entire working set, and a receiver
+Communication (MTC) protocol, and RDMA-based remote
+                                                                        (victor) provisioned with 64 MB of local memory, with the
+memory access.
+                                                                        remaining 94% of the 1,074 MB working set stored remotely.
+5.1.2 Testbed. Experiments were conducted on Cloud-                     Both tenants receive the same synthetic uniform random
+Lab’s Utah cluster [18] using both c6525-25g and m510 nodes             workload (slab class 10) at 20K requests/s. This rate was cho-
+depending on compatibility requirements. The c6525-25g                  sen to remain below saturation for all transport schemes,
+nodes provide 16-core AMD EPYC CPUs, 128 GB RAM, and                    ensuring that latency differences reflect transport overhead
+Mellanox ConnectX-5 25 Gbps NICs. The m510 nodes pro-                   rather than overload effects.
+vide 8-core Intel Xeon D CPUs, 64 GB RAM, and Mellanox                     After an initial SET-only warm-up phase, experiments
+ConnectX-3 10 Gbps NICs.                                                run a GET-only steady-state phase in which all requests
+                                                                        are hits. Due to the uniform access pattern and limited lo-
+5.1.3 Workloads and Benchmarking Tools. We used
+                                                                        cal memory, approximately 94% of the victor’s GETs are
+CloudSuite [13, 19] and Mutilate [26]. CloudSuite reports
+                                                                        served from remote memory, while the victim serves all re-
+per-second throughput and latency statistics (average and
+                                                                        quests locally and provides the baseline for each experiment.
+percentiles), which we aggregate as the median across ten-
+                                                                        The victor’s performance reflects the cost of accessing data
+ants during steady state. Mutilate reports summary through-
+                                                                        stored remotely. We evaluate three remote memory access
+put, latency, and miss rates; when aggregating across tenants,
+                                                                        mechanisms: RDMA (hardware), RXE (Software RDMA over
+we compute weighted miss rates and median latencies for
+                                                                        Converged Ethernet) [2], and TCP (remote instance accessed
+comparability.
+                                                                        via the Memcached binary protocol). All other parameters
+  We evaluate three workloads: Twitter (CloudSuite), a
+                                                                        (hardware, NIC (Mellanox ConnectX-5 25 GB), Memcached
+skewed (Zipfian) trace with heterogeneous object sizes (80–440
+                                                                        configuration, workload, and request rate) remain identical
+1 Source code is available at: https://github.com/AAMH/memcached.       across schemes.
+                                                                    8
+MemExchange: Utility-Driven Distributed Memory Reallocation for Multi-Tenant Datacenters
+
+
+5.3.2 Local vs. remote access latency. We first compare                       RDMA GET operations require synchronous remote reads:
+the victor tenant against its victim to isolate remote-access              the victor cannot complete a request until the RDMA read
+overhead.                                                                  finishes. Despite this strict synchronization requirement,
+                                                                           hardware RDMA minimizes overhead through kernel by-
+   GET-only phase. Table 1 reports the typical steady-state                pass, zero-copy transfers, and NIC offload, resulting in the
+GET latency (median average and p99). Under the local base-                smallest gap relative to local access. We further optimized
+line, median average latency is 22 𝜇s with p99 of ∼29 𝜇s                   the completion path by replacing sleep-based polling with
+across schemes. When serving data remotely (94% remote                     cooperative yielding, ensuring latency reflects RDMA service
+portion), median average latency increases to 31 𝜇s (41 𝜇s                 time rather than scheduling artifacts.
+p99) for RDMA, 62 𝜇s (71 𝜇s p99) for RXE, and 73 𝜇s (115 𝜇s                   RXE preserves RDMA semantics but executes entirely in
+p99) for TCP. Relative to the local baseline, remote GETs in-              software over UDP, introducing additional overhead from
+cur slowdowns of approximately 1.4× (RDMA), 2.8× (RXE),                    the software RDMA stack, packet processing, and kernel
+and 3.3× (TCP). Tail amplification is most pronounced for                  involvement. This explains its consistently higher latency
+TCP.                                                                       compared to hardware RDMA, while still outperforming TCP.
+   SET-only phase. Table 1 also reports the median average                 In contrast, the TCP-based scheme incurs an additional full
+and p99 latency for SET requests. Under the local baseline,                Memcached hop on the victim side, including request parsing,
+median average latency ranges from 25–26 𝜇s, with substan-                 hash lookup, slab management, and TCP/IP stack processing.
+tially higher p99 values (557–584 𝜇s). When inserting into                 This extra indirection increases both average and tail latency.
+remote memory, SET latency does not increase. Median av-                   Although structurally different from RDMA-based access, it
+erage latency is 16 𝜇s (20 𝜇s p99) for RDMA, 26 𝜇s (31 𝜇s                  represents a common alternative for remote caching [29],
+p99) for RXE, and 21 𝜇s (25 𝜇s p99) for TCP. In all cases,                 providing a meaningful comparison point. Our results show
+remote SET latency is comparable to or lower than the local                that RDMA-based approaches substantially reduce overhead
+baseline.                                                                  relative to such TCP-based designs.
+   Unlike GET operations, which require synchronous re-
+                                                                           5.4   Microbenchmark B: Resizing Overhead
+mote reads, remote SET operations bypass Memcached’s
+local object insertion path and decouple local cache man-                  5.4.1 Goal. This microbenchmark isolates the transient
+agement from request completion. RDMA writes are issued                    overhead introduced by resizing, beyond the steady-state
+asynchronously to remote memory and are therefore not on                   cost of serving requests from remote memory. Specifically, it
+the critical path of SET processing. As a result, the victor               quantifies the overhead of (i) the MTC protocol and (ii) mem-
+experiences lower SET latency than the local baseline, which               ory reallocation activity while resizing is in progress. Unlike
+performs full in-cache insertion and metadata updates.                     the previous microbenchmark, which compares converged
+                                                                           steady states, this experiment measures the incremental per-
+                                                                           formance impact during active resizing.
+Table 1. Microbenchmark A: Local vs. Remote Request La-
+tency (Median).                                                            5.4.2 Experimental setup. We use two physical nodes
+                                                                           with the CloudSuite Twitter dataset under a Zipfian access
+        Access         Request     Request Latency (𝜇𝑠)                    pattern. A 1 GB working set is offered at 25K RPS (90% GET,
+        Method          Type       Remote     Baseline                     10% SET). The victor is provisioned with 64 MB local mem-
+                                  Avg p99 Avg p99                          ory, with the remainder supplied via MemExchange until
+                        SET        16   20     25   557                    its effective capacity reaches 1 GB, after which resizing is
+        RDMA
+                        GET        31   41    22     30                    disabled. We collect application-level metrics (throughput,
+                        SET        26   31     26   562
+        RXE                                                                average latency, p90–p99) and system-level measurements
+                        GET        62   71    22     29
+                                                                           (CPU utilization and network counters, including UDP and
+                        SET        21   25     26   584
+        TCP-based
+                        GET        73  115    22     29
+                                                                           RDMA statistics). Due to skewed access, most requests are
+                                                                           served locally even after resizing; RDMA counters confirm
+                                                                           that steady-state serving traffic remains limited. This setup
+                                                                           isolates resizing overhead while keeping the request-serving
+5.3.3 RDMA vs. RXE vs. TCP. We next compare the three
+                                                                           path largely unchanged.
+remote mechanisms directly. Across both phases, hardware
+RDMA consistently achieves the lowest latency, followed by                   Quiet point detection and window selection. To sep-
+RXE and then TCP. While RXE relies on software processing                  arate resizing from steady state, we define a quiet point as
+and UDP transport, it still outperforms the TCP-based design.              the first timestamp at which UDP traffic drops to zero and
+Although all schemes provide functional remote access, tail                remains zero. Since MTC coordination uses UDP, zero UDP
+behavior diverges sharply: during the GET-only phase, TCP’s                deltas indicate that resizing has stopped. RDMA traffic is
+p99 latency is 2.8× higher than RDMA.                                      excluded from detection because it remains active in steady
+                                                                       9
+                                                                                      AmirHossein Seyri, Abhisek Pan, and Balajee Vamanan
+
+
+state. We analyze two 60-second windows: an active window              5.4.5 Network and RDMA activity. Network counters
+preceding the quiet point and a quiet window following it.             clearly separate resizing from steady state. During the active
+These windows isolate resizing overhead while minimizing               window, the MTC protocol generates sustained UDP control
+long-term drift.                                                       traffic ( 5 packets/s, 320–330 bytes/s per node), which drops to
+                                                                       near zero once resizing completes. RDMA data-plane activity
+                                                                       shows a complementary transition. On the victor, received
+Table 2. Microbenchmark B: Resizing overhead during active
+                                                                       RDMA traffic remains stable at 2.2 MB/s across both win-
+and quiet windows (60 s each).
+                                                                       dows, while transmit traffic decreases from 1.3 MB/s during
+                                                                       resizing to 0.1 MB/s afterward. The victim mirrors this pat-
+ Metric                                Victor         Victim
+                                   Active Quiet   Active Quiet         tern: transmit traffic stays near 2.2 MB/s, whereas received
+ Request latency                                                       traffic drops from 1.3 MB/s to 0.1 MB/s.
+ Avg latency (𝜇s)                   26.9   23.9    22.8   22.4            Victim’s RDMA request counters clarify the cause. Write
+ p99 latency (𝜇s)                   86.0   48.3    34.0   31.0         requests fall from 807/s during resizing to near zero once
+ CPU utilization                                                       resizing stops, while read requests remain steady at 1.4K/s.
+ CPU utilization (%)               10.46   9.68    6.75   6.73
+ Load (1 min)                       3.44   3.19    2.23   2.17
+                                                                       The disappearance of writes reflects the end of remote page
+ MTC control traffic (UDP)                                             allocation and associated SET activity, whereas reads persist
+ UDP packets/s                      5.32   0.43    5.39   0.40         due to steady-state GET servicing. Together, these measure-
+ UDP bytes/s                       326.7     0    319.2     0          ments show that resizing introduces transient UDP control
+ RDMA NIC activity (RoCE)                                              traffic and RDMA writes tied to page allocation. After con-
+ RDMA recv data (KB/s)             2194    2234   1288    108
+                                                                       vergence, control traffic and write-heavy reallocation cease,
+ RDMA xmit data (KB/s)             1309    109    2176    2211
+ RDMA read reqs/s (target-side)      0      0     1390    1447         while steady-state RDMA reads remain unchanged.
+ RDMA write reqs/s (target-side)     0      0      807     4              Overall, resizing introduces only transient control-plane
+                                                                       traffic and additional RDMA writes associated with page
+                                                                       allocation. Once convergence is reached, latency, through-
+                                                                       put, and RDMA read behavior return to steady-state levels,
+5.4.3 Latency and throughput overhead. Table 2 com-
+                                                                       indicating that resizing overhead is confined to the active
+pares application-level performance during active and quiet
+                                                                       resizing interval.
+windows. On the victor, throughput remains stable at 25K
+RPS, indicating that resizing does not throttle request admis-
+sion. From the active to the quiet window, average latency
+decreases from 26.9 𝜇s to 23.9 𝜇s and p99 latency decreases            5.5   Medium-scale Benchmarks
+from 86 𝜇s to 48.3 𝜇s, corresponding to resizing overheads
+                                                                       5.5.1 Twitter (Zipfian). We compare MemExchange against
+of 3 𝜇s (average) and 37.7 𝜇s (p99).
+                                                                       Memcached, MemSweeper [42], and Infiniswap [21] on a
+   On the victim, latency changes are minimal and slightly
+                                                                       10-server cluster. Because Infiniswap requires kernel 4.4, ex-
+improve after resizing completes (22.8 𝜇s to 22.4 𝜇s average;
+                                                                       periments in this section are conducted on CloudLab m510
+34 𝜇s to 31 𝜇s p99), confirming that resizing mainly affects
+                                                                       nodes (Mellanox ConnectX-3 10 Gbps NICs). While absolute
+the victor.
+                                                                       performance differs from newer hardware, all systems are
+   Remote GET stability. Because remote GETs synchronously             evaluated under identical conditions.
+wait for RDMA completion, latency differences could reflect               Each server hosts two tenants. Three servers contain only
+either resizing overhead or changes in remote-hit frequency.           over-provisioned tenants, three contain only under-provisioned
+However, victim-side RDMA read counters remain stable                  tenants, and four host a mix of both. Over-provisioned ten-
+at 1400 reads/s across both windows (Table 2), indicating              ants are allocated 2 GB of local memory; under-provisioned
+that the fraction of remote GETs does not change. The la-              tenants have only 64 MB. All tenants receive a 1 GB dataset
+tency reduction after the quiet point therefore reflects the           driven by a CloudSuite client at 25K requests/s (25 connec-
+removal of resizing-related control-plane and reallocation             tions, 90:10 GET:SET). Keys and values follow the skewed
+activity rather than changes in steady-state serving behavior.         distribution of the Twitter trace. After a warm-up phase
+                                                                       that preloads the dataset, systems enter main phase, during
+5.4.4 CPU overhead. During the active window, the vic-                 which additional memory is dynamically allocated according
+tor’s CPU utilization is 10.46%, decreasing to 9.68% in the            to each system’s mechanism. MemExchange may allocate
+quiet window, reflecting the additional work of resizing logic.        remote memory when local memory is insufficient, whereas
+The victim shows a similarly small change (6.75% to 6.73%).            MemSweeper relies solely on local reallocation. Because the
+Load averages decline from 3.44 to 3.19 (victor) and from              workload is highly skewed, the majority of requests target
+2.23 to 2.17 (victim), indicating that resizing introduces only        hot items that remain in local memory, while remote accesses
+modest and transient CPU overhead.                                     primarily serve colder items.
+                                                                  10
+MemExchange: Utility-Driven Distributed Memory Reallocation for Multi-Tenant Datacenters
+
+
+  Behavioral differences are most evident on servers host-                 eliminates misses, it incurs higher latency due to page-fault
+ing only under-provisioned tenants. On mixed servers, over-                and block-layer overhead. Overall, MemExchange achieves
+provisioned tenants reduce memory pressure and schemes                     the highest effective working-set coverage among adaptive
+behave similarly. On under-provisioned-only servers, MemEx-                systems without relying on swap-based indirection.
+change allocates remote memory while MemSweeper re-
+mains locally constrained, resulting in fundamentally differ-                 Memory Utilization. We next examine cluster-wide mem-
+ent handling of overflowed data.                                           ory redistribution. Initially, utilization is approximately 50%:
+                                                                           10 under-provisioned tenants have 64 MB each, while 10
+   Infiniswap. Unlike MemExchange, Infiniswap [21] does
+                                                                           over-provisioned tenants have 2 GB each, leaving substantial
+not perform workload-aware right-sizing. Instead, it pre-
+                                                                           unused capacity.
+serves each tenant’s configured memory allocation and trans-
+                                                                              MemExchange reclaims and redistributes approximately
+parently swaps pages to remote memory when local DRAM
+                                                                           10 GB to under-provisioned tenants, effectively doubling
+is insufficient.
+                                                                           their useful working-set capacity. Cluster-wide utilization
+   In our experiments, Infiniswap-backed Memcached ten-
+                                                                           increases by roughly 50%, directly enabling the discussed hit-
+ants are provisioned with a logical memory allocation at least
+                                                                           rate gains. Reallocations occur both on mixed servers and on
+as large as their working set, but their local DRAM usage is
+                                                                           under-provisioned-only servers by leveraging remote mem-
+capped via cgroups to match the local-memory constraints
+                                                                           ory to eliminate stranded capacity. MemSweeper improves
+imposed on MemExchange victors. This configuration forces
+                                                                           utilization by approximately 20%. Because it reallocates only
+a comparable fraction of the working set to reside in remote
+                                                                           locally, gains are limited to mixed servers; homogeneous
+swap, ensuring a fair comparison of remote-access overhead.
+                                                                           under-provisioned servers remain memory-constrained. In-
+When local DRAM limit is exceeded, the operating system
+                                                                           finiswap similarly increases effective memory via remote
+swaps pages to remote memory via Infiniswap rather than
+                                                                           swap, yielding aggregate utilization comparable to MemEx-
+to disk.
+                                                                           change. However, it does not perform workload–aware right-
+   From Memcached’s perspective, the entire key space al-
+                                                                           sizing; instead, all pages remain resident via remote swap,
+ways fits in memory and no items are evicted; all accesses are
+                                                                           eliminating misses at the cost of higher latency, as discussed
+cache hits served either from local DRAM or remote swap.
+                                                                           next.
+Consequently, Infiniswap tenants exhibit an effective 100%
+cache hit rate. Performance differences therefore reflect the
+                                                                              Request Latency. Table 3 reports the median per-second
+latency overhead of serving a portion of hits from remote
+                                                                           average and p99 latency across tenants. Memcached achieves
+swap rather than local memory.
+                                                                           the lowest latency, as all accesses are local, but also the lowest
+   Next, we compare systems in terms of hit rate, memory
+                                                                           hit rate. MemSweeper incurs modest overhead from peri-
+utilization, and request latency. Latency is reported as the
+                                                                           odic local reallocation while avoiding RDMA costs, keeping
+median of per-second measurements across tenants, with
+                                                                           latency close to baseline.
+tail behavior evaluated using the median per-second p99,
+                                                                              MemExchange introduces slightly higher latency due to re-
+capturing typical per-tenant experience while preserving
+                                                                           mote accesses. Microbenchmark A (§5.3) showed that a fully
+sensitivity to tail amplification.
+                                                                           remote GET incurs an incremental penalty of 9 𝜇s (31 𝜇s vs.
+   Hit Rate. We evaluate hit rate across 10 under-provisioned              22 𝜇s median average). Under the skewed Twitter workload,
+(victor) tenants; over-provisioned tenants maintain 100% hit               receiver-side RDMA counters show approximately 1,900 re-
+rate under all systems and are excluded. As shown in Table 3,              mote GETs per second out of 22,500 total GETs (∼8–9%).
+all schemes begin with nearly identical initial hit rates due              Applying a 9 𝜇s penalty to this fraction predicts an average
+to identical allocations. Memcached reaches a final hit rate               increase of <1 𝜇s, consistent with measured results. Thus,
+of 86.9%, improving through natural warm-up but remaining                  most hot items remain local, and remote accesses primarily
+constrained by static memory limits. MemSweeper increases                  serve colder overflow data. Tail effects are more visible: be-
+the final hit rate to 92.0%, corresponding to a 38.6% miss-                cause 8–9% of requests incur higher remote latency, these
+rate reduction relative to Memcached. Gains arise primarily                disproportionately influence the top 1% of the distribution,
+on mixed servers, where under-provisioned tenants reclaim                  leading to a modest p99 increase relative to MemSweeper.
+unused local memory from co-located victims.                                  SET operations do not materially affect latency. Remote
+   MemExchange further improves the final hit rate to 95.2%,               SETs are not on the critical path and constitute only 10% of
+reducing miss rate by 63.1% relative to Memcached. The addi-               requests in this workload. Infiniswap exhibits substantially
+tional benefit over MemSweeper stems from under-provisioned-               higher average and tail latency. Although it maintains 100%
+only servers, where MemExchange allocates remote memory                    hit rate, remote swap incurs page-fault handling and block-
+to extend effective working-set capacity beyond local DRAM                 layer overheads beyond direct RDMA access, resulting in
+limits. Infiniswap maintains a structural 100% hit rate be-                roughly 5.5× higher average latency and nearly 13.8× higher
+cause all data remains resident via remote swap. While this                p99 latency than Memcached.
+                                                                      11
+                                                                                     AmirHossein Seyri, Abhisek Pan, and Balajee Vamanan
+
+
+Metric      Memcached MemSweep. MemExchange Infini.                   10.9%, and MemExchange further to 9.8%. Although the ab-
+                                                                      solute improvement appears modest, at 25K RPS per tenant,
+Avg lat.      36.2 𝜇s       43.4 𝜇s        43.6 𝜇s     201 𝜇s
+p99 lat.      109 𝜇s        299 𝜇s         319 𝜇s      1500 𝜇s        a 1.8% reduction translates to thousands of avoided backend
+                                                                      fetches per second cluster-wide.
+Final HR      86.9%         92.0%          95.2%        100%             As in the Twitter workload, differences between Mem-
+Miss Red.      0%           38.6%          63.1%        100%
+                                                                      Sweeper and MemExchange are visible on under-provisioned-
+Table 3. Twitter workload. Initial hit rates ∼77% across              only servers. On mixed servers, both reclaim idle local mem-
+schemes. Miss reduction relative to Memcached. Latencies              ory; on homogeneous under-provisioned servers, only MemEx-
+are median per-second values across tenants.                          change can allocate remote memory. Under both ETC vari-
+                                                                      ants, this additional capacity allows MemExchange to retain
+                                                                      a larger fraction of the working set. Overall, ETC results
+                                                                      confirm that MemExchange improves hit rate both when
+5.5.2 Facebook ETC (Zipfian). We evaluate MemExchange                 locality is weak (Uniform) and when skew is present (Zipf),
+against Memcached, MemSweeper [42], and Infiniswap [21]               consistently outperforming purely local reallocation.
+using the Facebook ETC workload [1] on the same 10-server
+cluster described earlier. To maintain comparability with In-
+                                                                       Workload    Scheme           Miss % R Avg R p99 U Avg U p99
+finiswap, all experiments in this section run on m510 nodes.
+   Each server hosts two tenants (three over-provisioned-                          Memcached         94.4   53.0   107    63.2   122
+                                                                                   MemSweeper        83.5   66.4   120    80.4   136
+only, three under-provisioned-only, and four mixed). Over-             Uniform
+                                                                                   MemExchange       68.7   74.7   131    85.4   150
+provisioned tenants are allocated 2 GB of local memory;                            Infiniswap         0     416    1573   606    1998
+under-provisioned tenants have 64 MB. Each tenant serves a
+                                                                                      Memcached      11.6   50.0   86.2   55.2   92.4
+1 GB dataset generated via mutilate using Facebook ETC                                MemSweeper     10.9   53.6   108    59.8   116
+key and value size distributions, driven at 25K requests/s             Zipf (𝛼 = 1.1)
+                                                                                      MemExchange    9.8    67.4   179    73.4   189
+(25 connections, 95:05 GET:SET). After a sequential warm-                             Infiniswap      0     103    329    139    476
+up phase, systems dynamically adjust memory according to              Table 4. ETC workload under Uniform and Zipf access. Miss
+their respective mechanisms.                                          rate weighted by requests; latencies in 𝜇s (median across ten-
+   We evaluate two ETC variants: Uniform ETC, the default             ants). R and U denote read and update latencies, respectively.
+mutilate configuration with uniformly sampled keys; and
+Zipf ETC, where keys follow a Zipf distribution (𝛼 = 1.1)
+to introduce strong popularity skew consistent with prior
+analyses [1]. The two ETC variants represent distinct local-
+ity regimes. Uniform ETC provides limited cache locality                 Memory Utilization. Memory utilization under ETC is
+and higher miss pressure, whereas Zipf ETC concentrates               independent of the access distribution (Uniform vs. Zipf),
+requests on hot keys that remain resident in local memory,            as dataset size, tenant allocations, and reallocation mecha-
+reducing miss rates and sustaining higher effective through-          nisms are identical. Each tenant serves a 1 GB dataset; under-
+put. Together, they allow evaluation under both low- and              provisioned tenants have 64 MB of local memory and over-
+high-locality conditions. As in the Twitter evaluation, we            provisioned tenants 2 GB, resulting in ∼50% initial cluster
+report hit rate, memory utilization, and request latency (me-         utilization. MemExchange reclaims unused memory from
+dian and p99 across tenants during steady state).                     over-provisioned tenants and redistributes it cluster-wide,
+                                                                      including to homogeneous under-provisioned servers via
+   Overall Hit Rate. Table 4 shows distinct behavior under            remote allocation. This eliminates nearly all stranded capac-
+Uniform and Zipf ETC due to their different locality charac-          ity and improves utilization by ∼50%, consistent with the
+teristics.                                                            Twitter workload.
+   Under Uniform ETC, accesses are evenly distributed across             MemSweeper also reclaims idle memory but is limited to
+the working set, yielding limited locality. With a 64 MB cache        local reallocation. Stranded capacity on under-provisioned-
+serving a 1 GB dataset, Memcached exhibits a high miss                only servers remains unused, leading to a smaller overall
+rate. Memory reallocation remains beneficial: MemSweeper              improvement. Infiniswap achieves a similar aggregate uti-
+reduces misses on mixed servers via local reclamation, while          lization to MemExchange by keeping entire working sets
+MemExchange further improves hit rate by allocating remote            resident via remote swap. However, it does not prioritize re-
+memory on other servers. Infiniswap reports zero misses by            claiming idle local memory on mixed servers, as it assumes
+utilizing remote swap.                                                tenants are already right-sized and that memory pressure
+   Under Zipf ETC (𝛼 = 1.1), locality is stronger and Mem-            arises from insufficient server-level main memory. While
+cached’s miss rate drops to 11.6%, indicating that a small hot        effective in raising utilization, this approach introduces the
+set captures most requests. MemSweeper reduces misses to              latency overhead discussed next.
+                                                                 12
+MemExchange: Utility-Driven Distributed Memory Reallocation for Multi-Tenant Datacenters
+
+
+
+
+                                             Victims                                          Total Remote Allocated: 31 GB
+                               500          (Donors)
+  Memory Differential (MB)
+
+
+
+
+                                 0
+
+
+
+                             −500
+
+
+
+                             −1000
+                                                                                                       Victors
+                                                                                                     (Receivers)
+                                     Total Donated: 52.9 GB
+                             −1500
+
+                                                                            Tenants
+                                                              Memory Type       Local      Remote
+
+
+
+
+Figure 2. Cluster-wide memory redistribution across 200 tenants, sorted by total memory differential (local + remote). Negative
+values denote over-provisioned tenants relinquishing memory; positive values denote under-provisioned tenants receiving
+capacity. Light blue bars show local adjustments and dark blue bars remote RDMA allocations.
+
+   Request Latencies. Table 4 reports median per-tenant                       5.6     Large-scale Benchmark
+latencies under Uniform and Zipf ETC. Unlike Twitter, ETC                     To evaluate MemExchange under realistic cloud-scale condi-
+uses a heavy-tailed Pareto inter-arrival distribution, leading                tions, we conducted a large-scale experiment spanning 100
+to burstier arrivals and visible queuing effects.                             servers (CloudLab c6525-25g), deploying 200 tenants with
+   Under Uniform ETC, elevated miss rates increase back-                      two tenants co-located per node. Each server was provi-
+end pressure. Baseline Memcached sustains 10.9K QPS with                      sioned with 4 GB of shared memory, evenly divided between
+53 𝜇s median read latency (107 𝜇s p99). MemSweeper and                        its two resident tenants. Tenants were randomly designated
+MemExchange incur additional overhead from reallocation                       as either under-provisioned (victors) or over-provisioned (vic-
+and, for MemExchange, remote accesses; MemExchange re-                        tims), modeling the heterogeneous and imbalanced memory
+ports 74.7 𝜇s median read latency (131 𝜇s p99). Because                       demands commonly observed in production clusters.
+uniform access lacks a sharply defined hot set, remote re-                       Under-provisioned tenants were assigned working sets
+quests occur more frequently, making their penalty more                       of 2.5 GB but constrained to 2 GB of local memory, deliber-
+visible. MemExchange therefore trades moderate latency                        ately inducing sustained memory pressure. Over-provisioned
+increases for substantial miss-rate reduction. Infiniswap per-                tenants remained idle and acted as potential donors of un-
+forms significantly worse (416 𝜇s median, >1.5 ms p99), as                    used memory. Memory-hungry tenants requested additional
+swap-backed accesses trigger page faults and block-layer                      capacity via the MTC protocol, and MemExchange redis-
+overhead, which amplify queuing under bursty load.                            tributed memory across the cluster according to its utility-
+   Under Zipf ETC (𝛼 = 1.1), strong skew concentrates re-                     driven reallocation policy. This decentralized coordination
+quests on a small hot set and all systems sustain 25K QPS.                    continuously rebalances supply and demand while preserv-
+Memcached achieves 50 𝜇s median read latency (86.2 𝜇s                         ing locality and avoiding centralized bottlenecks.
+p99); MemSweeper remains close at 53.6 𝜇s (108 𝜇s p99),                          Each tenant was driven at 25 K requests per second us-
+while MemExchange reports 67.4 𝜇s (179 𝜇s p99). The mod-                      ing a GET-dominant workload derived from the CloudSuite
+est average-latency increase for MemExchange reflects the                     Twitter dataset. The access pattern followed a sequential
+fraction of synchronous remote GETs, which lie on the crit-                   progression through the working set, creating sharp perfor-
+ical path. As in Microbenchmark A(§5.3), remote accesses                      mance cliffs once local capacity was exceeded. This workload
+primarily affect tail latency, explaining the larger p99 gap.                 is particularly sensitive to memory shortfalls and therefore
+Infiniswap improves relative to Uniform (103 𝜇s median)                       well suited for stress-testing cluster-wide reallocation mech-
+due to stronger locality but remains slower than all other                    anisms.
+systems.                                                                         The experiment ran continuously for 12 hours. Memory
+                                                                              reallocations converged after approximately 7 hours, after
+
+
+                                                                        13
+                                                                                   AmirHossein Seyri, Abhisek Pan, and Balajee Vamanan
+
+
+which the system operated in a stable steady state under sus-        6   Conclusion
+tained load. This convergence period reflects the gradual re-        In this paper, we presented MemExchange, a cluster-scale
+distribution of memory across 100 servers, as MemExchange            memory management system driven by marginal utility for
+incrementally reallocates capacity based on measured utility         multi-tenant in-memory caching. MemExchange dynami-
+while avoiding disruptive oscillations.                              cally redistributes idle memory across physical nodes us-
+   Over the course of the experiment, MemExchange real-              ing RDMA, improving both individual tenant hit rates and
+located a total of 53 GB of memory cluster-wide, including           overall cluster memory utilization without requiring careful
+32 GB served remotely via RDMA. This redistribution in-              tenant placement or co-location.
+creased overall memory utilization by 13.25%, demonstrat-               To enable efficient remote memory access and low-overhead
+ing MemExchange’s ability to reclaim and repurpose idle              reallocation, we introduced the MemExchange Tracker Com-
+capacity at scale. Among the 104 under-provisioned ten-              munication (MTC) protocol, which coordinates victim se-
+ants, 99 achieved sustained 100% hit rates, and 4 additional         lection and memory transfer while avoiding remote CPU
+tenants exceeded 90%, indicating that MemExchange effec-             involvement in the data path. This design preserves fast lo-
+tively eliminates performance cliffs for the vast majority of        cal access for hot items while using remote memory as an
+memory-constrained workloads even in large deployments.              overflow tier to relieve capacity pressure.
+   Figure 2 visualizes the final memory differentials across            Across medium-scale and rack-scale deployments—including
+all 200 tenants, highlighting the asymmetric but coordinated         a 100-server experiment with 200 tenants—MemExchange
+redistribution of capacity between victors and victims. To           improved memory utilization by up to 50% in medium-scale
+better expose convergence behavior, tenants are sorted by            benchmarks and reallocated up to 53 GB cluster-wide, in-
+the 25th percentile of their per-second hit rate, capturing          creasing overall utilization by 13.25% at rack scale. Com-
+the duration and severity of low-hit-rate intervals during           pared to TCP-based remote memory approaches, RDMA
+memory acquisition. As illustrated in Figure 3, tenants with         reduced request latency by up to 3.5× while maintaining
+prolonged near-zero hit rates appear toward the bottom,              stable convergence at scale. These results demonstrate that
+while faster-converging tenants cluster near the top, reveal-        fine-grained, marginal-utility–guided memory reallocation
+ing a clear gradient of stabilization across the cluster.            is both practical and effective at cluster scale. By transform-
+                                                                     ing memory from a static per-tenant allocation into a dy-
+                                                                     namically shared resource, MemExchange provides a viable
+                                                                     foundation for efficient memory disaggregation and memory-
+                                                                     as-a-service deployments.
+
+
+                                                                     7   Discussion and Future Work
+                                                                     MemExchange leaves several avenues for future improve-
+                                                                     ment.
+                                                                        First, remote memory currently serves primarily as an
+                                                                     overflow tier and does not actively migrate items back to
+                                                                     local memory. Under long-running or highly skewed work-
+                                                                     loads, frequently accessed remote items may incur sustained
+                                                                     RDMA overhead. Adaptive migration policies (such as pro-
+                                                                     moting hot remote items or evicting persistently cold ones)
+                                                                     could further improve latency and throughput. Item size–aware
+                                                                     placement may also reduce steady-state RDMA costs for
+                                                                     large items, prioritizing their placement in local memory
+                                                                     when remote fetch latency would be disproportionately high.
+                                                                        Second, remote pages are not reclaimed once allocated,
+                                                                     which simplifies bookkeeping but may limit long-term flexi-
+                                                                     bility under tenant churn. Mechanisms for recycling or re-
+                                                                     balancing remote pages would improve memory efficiency
+                                                                     and fault tolerance.
+                                                                        Third, while the MTC protocol’s wait-for-score mecha-
+Figure 3. Per-second hit rate heatmap for under-provisioned
+                                                                     nism favors stability over responsiveness, proactive victim
+tenants during the large-scale experiment.
+                                                                     selection based on historical scoring or predictive heuristics
+                                                                     could reduce reallocation delay while preserving decision
+                                                                     quality.
+                                                                14
+MemExchange: Utility-Driven Distributed Memory Reallocation for Multi-Tenant Datacenters
+
+
+   Finally, while MemExchange targets caching systems where                         [16] Chen Ding and Yutao Zhong. 2003. Predicting whole-program locality
+utility is expressed as hit rate, the marginal-utility framework                         through reuse distance analysis. In Proceedings of the ACM SIGPLAN
+may extend to other distributed or heterogeneous memory                                  2003 conference on Programming language design and implementation.
+                                                                                         245–257.
+environments where resource benefit can be quantified.                              [17] Aleksandar Dragojević, Dushyanth Narayanan, Miguel Castro, and
+                                                                                         Orion Hodson. 2014. FaRM: Fast remote memory. In 11th USENIX
+References                                                                               Symposium on Networked Systems Design and Implementation (NSDI
+                                                                                         14). 401–414.
+ [1] Berk Atikoglu, Yuehai Xu, Eitan Frachtenberg, Song Jiang, and Mike             [18] Dmitry Duplyakin, Robert Ricci, Aleksander Maricq, Gary Wong,
+     Paleczny. 2012. Workload analysis of a large-scale key-value store.                 Jonathon Duerig, Eric Eide, Leigh Stoller, Mike Hibler, David John-
+     In ACM SIGMETRICS Performance Evaluation Review, Vol. 40. ACM,                      son, Kirk Webb, Aditya Akella, Kuangching Wang, Glenn Ricart,
+     53–64.                                                                              Larry Landweber, Chip Elliott, Michael Zink, Emmanuel Cecchet,
+ [2] Dotan Barak. 2011. rxe - Software RDMA over Ethernet. https://man7.                 Snigdhaswin Kar, and Prabodh Mishra. 2019. The Design and Op-
+     org/linux/man-pages/man7/rxe.7.html. [Accessed: 2026-03-03].                        eration of CloudLab. In Proceedings of the USENIX Annual Technical
+ [3] Dotan Barak. 2012. RDMAmojo – blog on RDMA technology and                           Conference (ATC). 1–14. https://www.flux.utah.edu/paper/duplyakin-
+     programming. https://www.rdmamojo.com/2012/09/07/ibv_reg_mr/.                       atc19
+     [Accessed: 2026-03-03].                                                        [19] Michael Ferdman, Almutaz Adileh, Onur Kocberber, Stavros Volos,
+ [4] Nathan Beckmann, Haoxian Chen, and Asaf Cidon. 2018. LHD: Im-
+                                                                                         Mohammad Alisafaee, Djordje Jevdjic, Cansu Kaynak, Adrian Daniel
+     proving cache hit rate by maximizing hit density. In 15th USENIX                    Popescu, Anastasia Ailamaki, and Babak Falsafi. 2012. Clearing
+     Symposium on Networked Systems Design and Implementation (NSDI                      the Clouds: A Study of Emerging Scale-out Workloads on Mod-
+     18). 389–403.                                                                       ern Hardware. SIGPLAN Not. 47, 4 (March 2012), 37–48. https:
+ [5] Nathan Beckmann and Daniel Sanchez. 2015. Talus: A simple way                       //doi.org/10.1145/2248487.2150982
+     to remove cliffs in cache performance. In 2015 IEEE 21st International         [20] Alexander Fuerst, Stanko Novaković, Íñigo Goiri, Gohar Irfan
+     Symposium on High Performance Computer Architecture (HPCA). IEEE,                   Chaudhry, Prateek Sharma, Kapil Arya, Kevin Broas, Eugene Bak,
+     64–75.                                                                              Mehmet Iyigun, and Ricardo Bianchini. 2022. Memory-harvesting
+ [6] Daniel S Berger, Benjamin Berg, Timothy Zhu, Siddhartha Sen, and                    vms in cloud platforms. In Proceedings of the 27th ACM International
+     Mor Harchol-Balter. 2018. RobinHood: Tail Latency Aware Caching–                    Conference on Architectural Support for Programming Languages and
+     Dynamic Reallocation from Cache-Rich to Cache-Poor. In 13th USENIX                  Operating Systems. 583–594.
+     Symposium on Operating Systems Design and Implementation (OSDI                 [21] Juncheng Gu, Youngmoon Lee, Yiwen Zhang, Mosharaf Chowdhury,
+     18). 195–212.                                                                       and Kang G Shin. 2017. Efficient memory disaggregation with infin-
+ [7] Daniel Byrne, Nilufer Onder, and Zhenlin Wang. 2018. mPart: miss-                   iswap. In 14th USENIX Symposium on Networked Systems Design and
+     ratio curve guided partitioning in key-value stores. In Proceedings of              Implementation (NSDI 17). 649–667.
+     the 2018 ACM SIGPLAN International Symposium on Memory Manage-                 [22] Ori Hadary, Luke Marshall, Ishai Menache, Abhisek Pan, Esaias E
+     ment. 84–95.                                                                        Greeff, David Dion, Star Dorminey, Shailesh Joshi, Yang Chen, Mark
+ [8] Qingchao Cai, Wentian Guo, Hao Zhang, Divyakant Agrawal, Gang                       Russinovich, et al. 2020. Protean: VM Allocation Service at Scale. In
+     Chen, Beng Chin Ooi, Kian-Lee Tan, Yong Meng Teo, and Sheng                         14th USENIX Symposium on Operating Systems Design and Implemen-
+     Wang. 2018. Efficient distributed memory management with RDMA                       tation (OSDI 20). 845–861.
+     and caching. Proceedings of the VLDB Endowment 11, 11 (2018), 1604–            [23] Xiameng Hu, Xiaolin Wang, Yechen Li, Lan Zhou, Yingwei Luo, Chen
+     1617.                                                                               Ding, Song Jiang, and Zhenlin Wang. 2015. LAMA: Optimized locality-
+ [9] Wenyan Chen, Kejiang Ye, Yang Wang, Guoyao Xu, and Cheng-Zhong                      aware memory allocation for key-value cache. In 2015 USENIX Annual
+     Xu. 2018. How does the workload look like in production cloud?                      Technical Conference (USENIX ATC 15). 57–69.
+     analysis and clustering of workloads on alibaba cluster trace. In 2018         [24] Congfeng Jiang, Guangjie Han, Jiangbin Lin, Gangyong Jia, Weisong
+     IEEE 24th International Conference on Parallel and Distributed Systems
+                                                                                         Shi, and Jian Wan. 2019. Characteristics of co-allocated online services
+     (ICPADS). IEEE, 102–109.                                                            and batch jobs in internet data centers: a case study from Alibaba cloud.
+[10] Asaf Cidon, Assaf Eisenman, Mohammad Alizadeh, and Sachin Katti.                    IEEE Access 7 (2019), 22495–22508.
+     2015. Dynacache: Dynamic cloud caching. In 7th USENIX Workshop                 [25] Anuj Kalia, Michael Kaminsky, and David G Andersen. 2014. Using
+     on Hot Topics in Cloud Computing (HotCloud).                                        RDMA efficiently for key-value services. In Proceedings of the 2014
+[11] Asaf Cidon, Assaf Eisenman, Mohammad Alizadeh, and Sachin Katti.                    ACM Conference on SIGCOMM. 295–306.
+     2016. Cliffhanger: Scaling performance cliffs in web memory caches.            [26] Jacob Leverich. 2015. Mutilate. https://github.com/leverich/mutilate.
+     In 13th USENIX Symposium on Networked Systems Design and Imple-                     [Accessed: 2026-03-03].
+     mentation (NSDI 16). 379–392.                                                  [27] Huaicheng Li, Daniel S Berger, Lisa Hsu, Daniel Ernst, Pantea Zar-
+[12] Asaf Cidon, Daniel Rushton, Stephen M. Rumble, and Ryan Stutsman.                   doshti, Stanko Novakovic, Monish Shah, Samir Rajadnya, Scott Lee,
+     2017. Memshare: a Dynamic Multi-tenant Key-value Cache. In                          Ishwar Agarwal, et al. 2023. Pond: Cxl-based memory pooling sys-
+     2017 USENIX Annual Technical Conference (USENIX ATC 17). USENIX                     tems for cloud platforms. In Proceedings of the 28th ACM International
+     Association, Santa Clara, CA, 321–334. https://www.usenix.org/                      Conference on Architectural Support for Programming Languages and
+     conference/atc17/technical-sessions/presentation/cidon                              Operating Systems, Volume 2. 574–587.
+[13] Cloudsuite. 2025. Datacenter Benchmarking with CloudSuite 4.0.
+                                                                                    [28] Hyeontaek Lim, Dongsu Han, David G Andersen, and Michael Kamin-
+     https://www.cloudsuite.ch. [Accessed: 2026-03-03].                                  sky. 2014. MICA: A holistic approach to fast In-Memory Key-Value
+[14] Eli Cortez, Anand Bonde, Alexandre Muzio, Mark Russinovich, Marcus                  storage. In 11th USENIX Symposium on Networked Systems Design and
+     Fontoura, and Ricardo Bianchini. 2017. Resource central: Understand-                Implementation (NSDI 14). 429–444.
+     ing and predicting workloads for improved resource management                  [29] Hasan Al Maruf, Yuhong Zhong, Hongyi Wang, Mosharaf Chowdhury,
+     in large cloud platforms. In Proceedings of the 26th Symposium on                   Asaf Cidon, and Carl Waldspurger. 2023. Memtrade: Marketplace for
+     Operating Systems Principles. 153–167.                                              Disaggregated Memory Clouds. Proceedings of the ACM on Measure-
+[15] CXL. 2025.        Compute Express Link Specification.          https://             ment and Analysis of Computing Systems 7, 2 (2023), 1–27.
+     computeexpresslink.org. [Accessed: 2026-03-03].
+                                                                               15
+                                                                                                      AmirHossein Seyri, Abhisek Pan, and Balajee Vamanan
+
+
+[30] Richard L. Mattson, Jan Gecsei, Donald R. Slutz, and Irving L. Traiger.             to partition shared caches. In 2006 39th Annual IEEE/ACM International
+     1970. Evaluation techniques for storage hierarchies. IBM Systems                    Symposium on Microarchitecture (MICRO’06). IEEE, 423–432.
+     journal 9, 2 (1970), 78–117.                                                   [40] Redis. 2025. In-Memory Database. https://redis.io/. [Accessed: 2026-
+[31] Memcached. 2025. a distribtued memory object caching system. https:                 03-03].
+     //memcached.org. [Accessed: 2026-03-03].                                       [41] AmirHossein Seyri, Abhisek Pan, and Balajee Vamanan. 2019. Dynam-
+[32] Memcached. 2025. Performance and Efficiency - Memcached Docu-                       ically Sharing Memory between Memcached Tenants using Tingo. In
+     mentation. https://docs.memcached.org/serverguide/performance/.                     Proceedings of the 15th International Conference on emerging Network-
+     [Accessed: 2026-03-03].                                                             ing EXperiments and Technologies. 40–42.
+[33] Microsoft. 2025. Azure Cache for Redis. https://azure.microsoft.com/           [42] AmirHossein Seyri, Abhisek Pan, and Balajee Vamanan. 2022. Mem-
+     en-us/services/cache/. [Accessed: 2026-03-03].                                      Sweeper: Virtualizing cluster memory management for high memory
+[34] Rajesh Nishtala, Hans Fugal, Steven Grimm, Marc Kwiatkowski, Her-                   utilization and isolation. In Proceedings of the 2022 ACM SIGPLAN
+     man Lee, Harry C Li, Ryan McElroy, Mike Paleczny, Daniel Peek, Paul                 International Symposium on Memory Management. 15–28.
+     Saab, et al. 2013. Scaling memcache at facebook. In 10th USENIX                [43] Carl A Waldspurger. 2002. Memory resource management in VMware
+     Symposium on Networked Systems Design and Implementation (NSDI).                    ESX server. ACM SIGOPS Operating Systems Review 36, SI (2002),
+     385–398.                                                                            181–194.
+[35] Frank Olken. 1981. Efficient methods for calculating the success               [44] Kan Wu, Kaiwei Tu, Yuvraj Patel, Rathijit Sen, Kwanghyun Park,
+     function of fixed space replacement policies. (1981).                               Andrea Arpaci-Dusseau, and Remzi Arpaci-Dusseau. 2022. NyxCache:
+[36] Gagandeep Panwar, Da Zhang, Yihan Pang, Mai Dahshan, Nathan                         Flexible and efficient multi-tenant persistent memory caching. In 20th
+     DeBardeleben, Binoy Ravindran, and Xun Jian. 2019. Quantifying                      USENIX Conference on File and Storage Technologies (FAST 22). 1–16.
+     memory underutilization in hpc systems and using it to improve per-            [45] Juncheng Yang, Yao Yue, and Rashmi Vinayak. 2021. Segcache: a
+     formance via architecture support. In Proceedings of the 52nd Annual                memory-efficient and scalable in-memory key-value cache for small
+     IEEE/ACM International Symposium on Microarchitecture. 821–835.                     objects.. In NSDI. 503–518.
+[37] Sebastian Perez-Salazar, Ishai Menache, Mohit Singh, and Alejandro             [46] Andrew J Younge, Gregor Von Laszewski, Lizhe Wang, Sonia Lopez-
+     Toriello. 2022. Dynamic resource allocation in the cloud with near-                 Alarcon, and Warren Carithers. 2010. Efficient resource management
+     optimal efficiency. Operations Research 70, 4 (2022), 2517–2537.                    for cloud computing environments. In International conference on green
+[38] Qifan Pu, Haoyuan Li, Matei Zaharia, Ali Ghodsi, and Ion Stoica. 2016.              computing. IEEE, 357–364.
+     Fairride: Near-optimal, fair cache sharing. In 13th USENIX Symposium           [47] Qizhen Zhang, Philip A Bernstein, Daniel S Berger, and Badrish Chan-
+     on Networked Systems Design and Implementation (NSDI 16). 393–406.                  dramouli. 2021. Redy: remote dynamic memory cache. arXiv preprint
+[39] Moinuddin K Qureshi and Yale N Patt. 2006. Utility-based cache                      arXiv:2112.12946 (2021).
+     partitioning: A low-overhead, high-performance, runtime mechanism
+
+
+
+
+                                                                               16
+

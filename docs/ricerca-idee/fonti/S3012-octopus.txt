@@ -1,0 +1,1350 @@
+URL: https://arxiv.org/pdf/2501.09020v3
+Scaricata: 2026-12-14 01:15 UTC
+HTTP: 200 application/pdf 
+---
+                                                        Octopus: Enhancing CXL Memory Pods via Sparse Topology
+                                                     Yuhong Zhong     Fiodar Kazhamiaka      Pantea Zardoshti      Shuwei Teng
+                                                             Rodrigo Fonseca     Mark D. Hill     Daniel S. Berger
+                                               Columbia University         Microsoft Azure        University of Wisconsin–Madison                    University of Washington
+
+                                                                 Abstract
+                                        The Compute Express Link (CXL) interconnect enables com-                                          External MPDs interconnect islands to
+                                        pute “pods” that pool memory across servers to reduce cost           P0    ...   P7
+                                                                                                                                              ensure expansion for pooling
+
+                                        and improve efficiency. These pods also facilitate pairwise                                                  P0        P1   ...   P71
+arXiv:2501.09020v3 [cs.AR] 3 Apr 2026
+
+
+
+
+                                                                                                             S0   S1 S2 S3                       k
+                                        communication whose needs conflict with pooling. Impor-
+                                                                                                                                          L   Lin
+                                        tantly, existing pod designs are small or require indirection      (a) Fully-connected          CX
+
+                                        through expensive switches. These conventional designs im-                  MPD                  ... S15                ... S15              ... S15
+                                                                                                                                   S0                     S0                    S0
+                                        plicitly assume that pods must fully connect all servers to all                                                                   ...
+                                                                                                              P0 P1 ... P9         P0 ... P19             P0 ... P19            P0 ... P19
+                                        CXL pooling devices.
+                                                                                                               CXL Switch           Island 0               Island 1              Island 5
+                                           This paper breaks with this conventional wisdom by intro-
+                                                                                                                                        Each island ensures pairwise MPD overlap
+                                        ducing Octopus pods. Octopus directly connects servers to             S0 S1 ... S19
+                                                                                                                                             for low-latency communication
+                                        low-port-count CXL pooling devices (e.g., 4 ports) yet scales        (b) CXL Switch              (c) Octopus: sparse MPD topology
+                                        to large pods without switches by constructing a sparse CXL
+                                        topology in which each pooling device connects to a carefully      Figure 1: High-level view of (a) a fully-connected MPD pod, (b)
+                                                                                                           a CXL switch pod, and (c) an Octopus pod with six islands (96
+                                        chosen subset of servers. Octopus explicitly balances “over-
+                                                                                                           servers (“S”) and 192 MPDs (“P”)). Within each Octopus island,
+                                        lap”, where two servers connect to the same pooling device:        servers use a subset of CXL ports to connect to island-specific MPDs,
+                                        overlap reduces pooling efficiency but enables low-latency         guaranteeing pairwise MPD overlap for low-latency communication.
+                                        communication. Octopus resolves this tension by grouping           Remaining server ports connect to external MPDs that interconnect
+                                        servers into “islands” with low-latency intra-island communi-      islands and enable effective memory pooling.
+                                        cation and interconnecting islands to favor pooling.
+                                           We build a three-server CXL pod prototype and simulate          While expansion adds latency (≈ 230 ns vs. 115 ns), many
+                                        scaled pods with 96 servers under measured device charac-          web, key-value, analytics, and database workloads tolerate
+                                        teristics and physical constraints (1.5 m copper cables). On       this NUMA-like penalty [3, 75, 147].
+                                        hardware, Octopus RPCs are 3.2× faster than in-rack RDMA
+                                                                                                              This paper explores CXL “pods” spanning multiple servers
+                                        and 2.4× faster than CXL switches. In simulation, Octopus
+                                                                                                           with CXL as a scale-up interconnect. Pods enable memory
+                                        achieves net server cost savings of 3–5.4% whereas CXL
+                                                                                                           pooling, which reduces DRAM spend (often half of server
+                                        switches result in a net cost increase.
+                                                                                                           cost) by multiplexing capacity demand across servers [3, 31,
+                                                                                                           64, 73, 135, 141]. The intra-pod CXL fabric also creates a low-
+                                        1   Introduction                                                   latency communication and data sharing fabric that improves
+                                                                                                           performance of several workload classes. Specifically, pod-
+                                        Cloud memory pressure. General-purpose cloud systems               wide RPCs, coordination, and collective-based data move-
+                                        face a growing memory shortfall. Compute scales with die           ment can be sped up by sharing memory buffers over the
+                                        area (n2 ), but the DRAM a socket can attach over DDR4/5           CXL fabric [2, 10, 82, 120, 136, 145, 146, 148, 149]. Realizing
+                                        is “beachfront”-limited (4n). As core counts and per-core          these promises, however, largely depends on the CXL fabric’s
+                                        performance have driven per-socket compute up by 5–10×             performance and topology.
+                                        over the past decade, socket-attached DRAM capacity has
+                                        grown only 2–3× [31, 63, 89]. Right-sizing cores or pushing        Existing pod options and their tradeoffs. Two practical
+                                        more work to scale-out helps, but the most cost-effective lever    ways exist to connect servers to CXL memory modules:
+                                        is: attach more memory to the same socket.                          • Multi-ported devices (MPDs) collapse a tiny on-device
+                                           CXL memory expansion is the first step. Compute Express            interconnect with the memory controllers so multiple
+                                        Link (CXL) provides a practical path today to add capacity            servers can attach directly, without a CXL switch [30,
+                                        with CPU load/store semantics [28]. CXL-attached DRAM                 36, 38, 47, 73, 81, 134]. Today’s MPDs are small (2–4
+                                        (“expansion”) is accessed like local memory (ld/st); it is            ports; ≈ 270 ns access) [17, 30, 42, 60, 83, 108, 137], and
+                                        supported by major CPU platforms [1, 6, 23] and shipping              thus thought to limit pods to a handful of servers. Prior
+                                        servers that double memory capacity [69, 107, 118, 121, 124].         work assumes fully-connected pods, in which every MPD
+   connects to every server, to enable hardware interleaving                                       Device              P50
+   across MPDs for higher bandwidth [30,36,38,73,81,134].                                          CXL expansion       230–270 ns
+ • CXL switches expand connectivity (dozens of ports), but                                         CXL 2/4-port MPD    260–300 ns
+                                                                                                   CXL switch          490–600 ns
+   add (de)serialization hops, raising latency and server cap-                                     RDMA via ToR        3550 ns
+   ital expenditure (CapEx) [11, 28, 72].
+However, both options have key drawbacks: fully-connected         Figure 2: Left: example two-port CXL device. Right: Load-to-
+MPDs limit pooling benefits due to their small pod sizes,         use read latency (P50) on random 64-byte cachelines accessed via
+whereas CXL switches increase latency and CapEx to the            different CXL devices and RDMA on Intel Xeon 6 and AMD Turin.
+point where switch costs can outweigh the pooling savings.
+                                                                  96 servers based on 4-port MPDs. Octopus achieves similarly
+Our approach: sparse MPD topologies. We address the               low intra-island communication latency as fully-connected
+pod size limitations of MPD topologies by breaking from           MPD topologies. Octopus’s savings from memory pooling
+prior work and considering sparsely connected servers and         alone can pay for the extra device costs both in cases with ex-
+MPDs. In a sparsely-connected topology, each server connects      isting CXL expansion (5.4% overall cost reduction) and with-
+to multiple MPDs, which in turn connect to different sets of      out CXL in place (3.0% overall cost reduction). CXL switches
+servers. This allows pods to scale beyond the MPD port count,     always cost more, even after factoring in their pooling sav-
+e.g., dozens of servers with 4-port MPDs, without the expense     ings. We open source Octopus pods and cost models at https:
+and latency of CXL switches [72].                                 //github.com/yuhong-zhong/Octopus-CXL-Pod.
+   We propose Octopus, a deployable, cost-conscious CXL              While CXL can outperform Ethernet and RDMA, it does
+pod design built on sparse MPD topologies that targets both       not replace them. As with GPU pods, we expect inter-pod
+memory pooling and low-latency communication. Octopus             communication to still use Ethernet or RDMA. Unlike GPU
+accounts for practical CXL constraints, including the length      pods, however, CXL use cases are cost sensitive; our work
+of copper CXL cables, port count limits of commodity MPDs,        shows how to make the intra-pod CXL fabric cost-effective
+and the number of CXL ports available on modern servers.          across multiple use cases.
+   However, designing sparse MPD topologies that simulta-
+                                                                  Contributions. We make the following contributions:
+neously support both use cases is challenging. Low-latency
+communication and memory pooling have conflicting require-         • We propose Octopus, the first CXL pod design based on
+ments in terms of MPD overlap, i.e., whether servers connect         sparse MPD topologies, challenging the assumption that
+to a common MPD. Low-latency communication favors pair-              CXL pods must fully connect servers and pooling devices.
+wise MPD overlap between any two servers, whereas memory           • We systematize practical CXL pod constraints and identify
+pooling disfavors MPD overlap among "hot" servers so that            key MPD topology properties for CXL use cases.
+their excess memory demand can be spread across as many            • We evaluate Octopus using real sparse MPD hardware and
+MPDs as possible (§5.1).                                             simulation, and use a cost model to compare cost savings
+   To overcome this challenge, we observe that low-latency           across CXL pod designs.
+communication is typically needed only at modest scale (e.g.,
+one dozen of servers), whereas effective memory pooling re-
+quires much larger scale (dozens to hundreds of servers). Oc-     2   State of CXL in 2026
+topus therefore organizes each pod into multiple islands (Fig-
+ure 1). Within each island, servers use a subset of ports to      The Compute Express Link (CXL) interconnect standard itself
+connect to island-specific MPDs arranged using Balanced           is described in detail in a recent tutorial [28]. We discuss
+Incomplete Block Design (BIBD) [26, 94], which guarantees         real devices and constraints when using CXL.mem today.
+pairwise MPD overlap for low-latency communication. The           When a CPU issues a ld to an address associated with a CXL
+remaining server ports are used for interconnecting islands via   device and CPU caches do not have the data, the CPU sends
+additional MPDs, limiting MPD overlap among hot servers           a CXL.mem read flit to the device. CXL.mem flits use PCIe
+and enabling effective memory pooling across the pod (§5.2).      physical lanes and electrical signaling but implement custom
+   We implement a minimal prototype of Octopus on real            low-latency protocol layers. The device reads the cache line
+hardware spanning three servers and three MPDs. Octopus           from its (DDR4 or DDR5) DRAM and sends it back to the
+closely matches the performance of existing CXL memory            CPU, which places it into processor caches and the core.
+expansion systems, where a CXL switch would otherwise in-         Latency and bandwidth. On Intel Xeon 6 platforms, a lo-
+crease the slowdown of 25% of applications by 3×. Octopus’s       cal DDR5 read takes about 115 ns. Reading from a good
+communication latency is 3.2× lower than in-rack RDMA,            CXL.mem expansion device takes 200–300 ns. Using a CXL
+2.4× lower than a CXL switch, and 4.5× lower than other           bus analyzer, we measure that 75–170 ns of this latency is
+sparse MPD topologies with good memory pooling savings.           due to the CPU (most of the variability), 65 ns is due to CPU
+   We simulate scaled-up Octopus topologies of 25, 64, and        port round-trips and flight time, 25 ns is due to device-internal
+Expan-         N=2 MPD 24-port Switch
+ sion                                                    Type         CXL×8    DDR5      Area [mm2 ]   Price [$]   CXL Cable
+                                                                                                                   Length [m]   AWG   Price [$]
+                                          32-port        Expansion         1       2         16           200
+          N=8 MPD                                        MPD               2       2         18           240      0.50         30       23
+                                          Switch
+N=4 MPD                                                  MPD               4       4         32           510      0.75         28       29
+                                                         MPD               8       8         64         2,650      1.00         28       36
+                                                         Switch           24       0        120         5,230      1.25         26       55
+ CXL x8 Port    DDR5 PHY   NOC/Fabric   SRAM Engines     Switch           32       0        209         7,400      1.50         26       75
+
+Figure 3: Cost model for CXL devices and cables. Left: Die area estimates for devices with different CXL and DDR5 configurations.
+Middle: Prices based on a yield and markup model. Die area figures are simplified but based on a real 8-port MPD layout and modern IO dies.
+Right: Cable prices are based on copper material prices and markup.
+
+processing, and 35–40 ns is due to DRAM access. On AMD                         but limits pod size by the MPD port count. 2 The other
+Turin platforms, performance is similar. Devices typically                     approach uses CXL switches [73, 142], which fan out con-
+offer multiple DDR4 or DDR5 DRAM channels.                                     nectivity so many servers can connect to many devices; this
+   A single CPU typically has multiple CXL ports. For exam-                    supports larger pods but incurs higher latency and cost.
+ple, Intel Xeon 6 production platforms use 64 CXL lanes per
+                                                                               Physical constraints. CXL devices connect to the CPU via
+CPU socket, e.g., [52, 56, 68, 97, 123]. A single ×8 CXL port1
+                                                                               PCIe5 pins and cables, whose reach is limited by insertion
+offers 25–30 GiB/s of read-only bandwidth, and twice that for
+                                                                               loss. At 16 GHz, the total budget is 36 dB; after the CPU pack-
+×16. The CPU socket’s CXL lanes are configurable as four
+                                                                               age, motherboard, and MPD board consume ≈ 26 dB, only
+×16 CXL ports or eight ×8 CXL ports. In aggregate, a CPU
+                                                                               ≈ 10 dB remains for the cable and connectors, constraining
+socket can thus read from CXL devices at 200–240 GiB/s.
+                                                                               cable lengths to ≤ 1.5 m [103, 125]. Longer runs would re-
+Device types. There are three CXL.mem device types:                            quire retimers [7] or optical cables [102], both of which add
+    1 An expansion device offers a single CXL port and ex-                     latency, power, or cost.
+poses its memory to a single CPU.
+    2 A multi-ported device (MPD) integrates N CXL ports,
+allowing N CPUs to connect to the same controller and access                   3       Modeling CXL Device Cost
+its memory concurrently. Both expansion devices and MPDs
+are available today, and some products support both modes.                     To understand the cost tradeoffs of different CXL pod designs,
+N = 2 MPDs with two ×8 ports (e.g., Figure 2) are offered                      we model the cost of CXL devices and cables. As is common
+by AsteraLabs [60], Marvell [83], Google and Meta [17], and                    with datacenter server components, vendor prices are subject
+xFusion [42]; Seagate and SKH have N = 4 prototypes [30,                       to non-disclosure agreements [9]. We thus rely on a die area
+108, 116, 137]. On our lab system, our N = 2 MPD offers                        model that captures typical IO-pad limitations [117].
+267 ns read latency and 28 GiB/s read bandwidth per port.                         We estimate die area and cost using three data points. First,
+    3 A CXL switch offers up to 32 ×8 CXL ports and                            we use a 5 nm design and its die area for an MPD with eight
+can forward CXL packets between them, e.g., the XC50256                        ×8 CXL ports and eight DDR5 channels, as proposed by
+switch offered by XConn [139]. In today’s CXL 2.0 stan-                        ARM [38]. Second, we scale die-area estimates from the 6 nm
+dard, switches connect to servers and expansion devices, but                   AMD Zen 4 (Genoa) I/O die [88] and infer die cost by interpo-
+cannot connect to other switches. For every flit round-trip, a                 lating the I/O-die contribution from CPUs with different core
+switch must deserialize and reserialize the flit twice, which                  counts. Third, we incorporate pricing for today’s expansion
+adds at least 220 ns of latency [50] (Figure 2). This added                    devices, 2-port devices, and switches based on discussions
+latency also reduces effective bandwidth by increasing the                     with supply-chain experts and public numbers [142]. In addi-
+bandwidth-delay product, as CPUs often support limited out-                    tion, we model cable costs using copper and assembly prices.
+standing requests to fully utilize the link [76, 78].                          MPDs. Figure 3 shows our die area estimates, CXL device
+CXL pods. A CXL pod [43, 44] is a group of servers con-                        costs, and cable costs. The cheapest device is a single-ported
+nected to shared CXL devices, enabling direct access to                        (×8) expansion device with two DDR5 channels, at $200.
+device-attached memory and supporting memory pooling and                       Compared to expansion devices, we provision MPDs with
+shared memory buffers across the pod. There are two com-                       twice the number of CXL ports per DDR5 channel (i.e., one
+mon ways to build a CXL pod: 1 One approach uses MPDs,                         ×8 CXL port for each DDR5 channel), and assume this CXL-
+where each MPD connects directly to several servers; prior                     port-to-DDR-channel ratio for all MPDs. This makes an N =
+MPD-based pods assume a fully-connected design, in which                       2-port MPD slightly more expensive than an expansion device,
+every MPD connects to every server within the pod [73]. Us-                    which is pessimistic because we know that in practice many
+ing MPDs avoids expensive switches and keeps latency low,                      expansion devices actually use one ×16 that can be bifurcated
+                                                                               into two ×8 ports. An N = 4 MPD amortizes some of the fixed
+   1 A ×8 CXL port has 8 CXL lanes. Similarly, a ×16 port has 16 lanes.        area overheads, but we assume that vendors would charge a
+                                                                                                4.1    Memory Capacity Expansion
+        vs local DDR5 [%]
+                                Single
+                             NUMA hop
+            Slowdowns
+
+
+                               already
+                              common                                               Outliers
+                                today                                              off the
+                                                                                   chart        DDR5 memory capacity per unit socket performance has de-
+                                         P75 increase                                           creased over time, as core counts grow faster than the number
+                                         manageable
+                                                                                                of available DDR channels [12]. This is a structural trend:
+                              NUMA         Matches      CXL-A    CXL-D    CXL-B        CXL-C
+                    Xeon 5    190 ns       P50          215 ns   230 ns   275 ns       390 ns   DDR and other parallel memory interfaces (LPDDR, HBM)
+                    Xeon 6    230 ns                     255     270 ns   315 ns       435 ns
+                                                                                                consume large bundles of pins, routing layers, and on-package
+Figure 4: Box plots of workload slowdowns under different CXL la-                               PHY area per channel, limiting how many channels fit on a
+tencies show that an increasing fraction of workloads sees slowdown                             package. Individual DIMMs are also capacity-limited, and
+around 390 ns on Xeon 5, which is equivalent to 435 ns on Xeon 6.                               high-capacity parts carry steep $/GiB premiums (e.g., 3D
+                                                                                                stacking with TSV [40, 70]). CXL addresses both constraints
+                                                                                                by using serial links that deliver 5–10× more capacity per
+ Ratio of Peak-to-Mean
+
+
+
+
+                                                                                                pin than DDR, decoupling the memory controller from the
+   Memory Demand
+
+
+
+
+                                                                                                CPU package and enabling fan-out. Practically, CXL can 2–
+                                                                                                2.5× socket memory capacity today, and CXL-based memory
+                                                                                                expansion is already deployed in production in Azure [8, 12].
+                                                                                                   CXL memory expansion is latency sensitive. Figure 4
+                                                                                                shows that application slowdowns on CXL significantly in-
+                                           Number of Hosts Grouped Together
+                                                                                                crease for devices at around 400 ns of latency, based on data
+                                                                                                from prior work [75]. Adapting applications [3, 64], OS tier-
+Figure 5: Ratio of peak memory demand to average memory demand
+                                                                                                ing [29,65,77,110,133,140], or hardware tiering [17,147] can
+across groups of servers of different sizes show that we need to group
+large numbers of servers to reduce outliers [78]. Even groups of 25-                            only partially offset these slowdowns, especially at the tail.
+32 servers would still need about 1.5× memory capacity to handle                                Thus both datacenters and workloads look for low-latency
+peaks. This data is based on VM traces from Azure, gathered from                                access to CXL memory.
+ten production clusters over two weeks [101].
+
+slightly higher markup. At N = 8, MPDs are IO-pad limited                                       4.2    Memory Capacity Pooling
+and prices increase significantly in our model.
+                                                                                                Servers are typically provisioned with enough memory ca-
+Switches. Our cost model shows that switches with 24 or                                         pacity to handle peak demands. Unfortunately, capacity de-
+32 ports are substantially more expensive than MPDs: a 32-                                      mand is highly variable across time and servers which leads
+port switch would cost $7,400. A recent paper reports that                                      to a large gap between average demand and peak [73, 101],
+the XConn XC50256, a 32 ×8-port CXL switch, is priced at                                        causing low memory utilization. Pooling capacity aims to
+approximately $5,800 [142]. This gap is largely explained by                                    multiplex these per-server peaks so that capacity can be provi-
+process technology: while our model assumes 5 nm or 6 nm                                        sioned much closer to the average demand, thus provisioning
+nodes for consistency with modern CPUs, CXL switches are                                        less memory overall and improving memory utilization. CXL
+often fabricated on mature nodes such as TSMC 16 nm to                                          enables memory pooling within a pod by allocating CXL-
+reduce wafer and NRE costs [138]. Even at 16 nm, switches                                       attached memory to servers (e.g., at 1 GiB granularity [73])
+remain an order of magnitude more expensive than MPDs.                                          and dynamically changing this allocation over time.
+Power. MPD-based CXL pods are also more power efficient                                            Prior work has shown significant cost savings from CXL
+than switch-based designs. Using a simple additive model                                        capacity pooling and that these savings increase with the
+where each CXL port consumes 2 W and assuming X = 8                                             number of servers within a pod. Figure 5 shows that as pod
+CXL ports per server, MPD pods incur about 72 W per server                                      size increases, aggregate peak memory demand within a pod
+versus 89.6 W for switch-based pods (24% more), due to the                                      approaches the aggregate average, with diminishing returns
+switch silicon and expansion devices. Although the per-server                                   beyond about 96 servers. Thus, effectively reducing demand
+difference is modest (about 3% of total power at 500 W), the                                    outliers requires pooling across dozens of servers.
+overhead compounds at scale.                                                                       Beyond pod size, CXL access latency also affects pooling
+                                                                                                savings, since higher latency reduces the fraction of work-
+                                                                                                loads that can tolerate CXL memory and thus limits how
+4                   CXL Use Cases                                                               much memory can be pooled. Using workload sensitivity to
+                                                                                                CXL latency (Figure 4), the measured latencies of MPDs and
+We briefly review CXL memory capacity expansion (§4.1),                                         switches (Figure 2), and assuming a tolerable slowdown of
+which is already deployed in production [8, 12], as well as                                     10%, we estimate that 65% of memory can be pooled and pro-
+memory pooling (§4.2) and shared memory use cases (§4.3).                                       visioned from MPDs, compared to 35% when using switches.
+  Parameter      Description                                                 MPD Topology                   Pooling      Communication Latency
+  X              Number of CXL ports per server
+  N              Number of CXL ports per MPD                                 Fully-connected [73] (S=4)       Poor             Low (4)
+                                                                             BIBD [26, 94] (S=25)             Poor             Low (25)
+  S              Number of servers in a pod
+                                                                             Expander [115, 131] (S=96)     Optimal              High
+  M              Number of MPDs in a pod
+                                                                             Octopus (S=96)               Near Optimal         Low (16)
+  Xi             Number of server ports to island-specific MPDs
+                  Table 1: MPD topology notation.                           Table 2: Memory pooling effectiveness and communication latency
+                                                                            of MPD topologies with N = 4 and X ≤ 8 constraints. “Low (k)”
+                                                                            denotes low-latency communication among k servers, while “High”
+4.3     Practical Shared Memory Use Cases                                   indicates multi-hop server-level forwarding.
+
+Besides memory pooling, where CXL-attached memory is                        5     Octopus Design
+allocated exclusively to individual servers, CXL today also
+allows multiple servers to concurrently access shared mem-                  Rather than relying on CXL switches, Octopus builds on
+ory buffers on CXL devices2 . Shared CXL memory enables                     MPDs as a low latency and cost-effective building block for
+low-latency communication between servers via load/store                    CXL pods. We seek to fulfill the following three goals:
+instructions, and eliminates the need to serialize large and                 1. Effective memory pooling, which requires a large num-
+complex data structures when sharing them between servers,                      ber of interconnected servers within a CXL pod (§4.2).
+as required by Ethernet and RDMA.
+                                                                             2. Low-latency communication, which requires servers to
+Low-latency communication. Communication between two                            directly share an MPD (§4.3).
+servers in a CXL pod can be implemented by having one                        3. Practical deployability, which limits us to short copper
+server write to a message queue in a shared CXL buffer                          CXL cables (≤ 1.5 m), MPDs with N = 4 ports, and at
+while the other busy-polls it [149]. In the best case, com-                     most eight CXL links per server (§2).
+munication requires one CXL write and one CXL read, total-                     Octopus uses sparse MPD topologies, where each MPD
+ing roughly 600 ns, which is orders of magnitude lower than                 connects to only a subset of servers, enabling larger pods
+typical RDMA latencies in datacenters (tens of µs [104]).                   despite limited MPD port counts. However, designing sparse
+   This is especially useful for distributed systems that rely              MPD topologies that simultaneously satisfy goals #1 and #2
+on frequent small messages, including consensus protocols                   is challenging because they favor conflicting properties.
+such as Viewstamped Replication [74], ZooKeeper [45],                          We first describe the conflicting topology requirements
+Raft [92], proposer-acceptor messaging in Paxos [62], and                   for effective memory pooling and low-latency communica-
+HotStuff [143]. More broadly, even complex communication                    tion (§5.1). We then present Octopus’s logical server-to-MPD
+patterns are commonly expressed using message-passing in-                   topologies (§5.2), physical layout in racks (§5.3), and soft-
+terfaces [19, 24, 79, 111].                                                 ware stack (§5.4).
+   Many high-availability scale-out systems operate at modest
+cluster sizes, typically between 3 and 16 servers: MySQL                    5.1    Tension & Balancing Use Cases
+InnoDB Cluster (3–7 nodes) [93], MongoDB replica sets
+(3–7) [86], SAP HANA TDI (up to 16) [105, 106], Ama-                        To show the tension between memory pooling (goal #1) and
+zon Aurora (up to 15 read replicas) [4], Redis Cluster (6                   low-latency communication (goal #2), we model a CXL pod
+nodes) [100], Bigtable (3+ nodes) [34], and primary-backup                  as a bipartite graph with two vertex sets: servers and MPDs.
+replication [20, 85, 90, 126, 146, 150].                                    Edges represent CXL links between servers and MPDs. Each
+                                                                            server has degree X, corresponding to the number of CXL
+Eliminating serialization. Sharing large and complex data                   ports per server, and each MPD has degree N, corresponding
+structures over Ethernet and RDMA requires expensive seri-                  to the number of ports per MPD. The notation is summarized
+alization and compression. Prior work shows that these over-                in Table 1. For example, a fully-connected topology is a com-
+heads account for 6–10% of CPU time in RPC-heavy services                   plete bipartite graph where the MPD port count (N) equals
+and up to 20% for small 1 KB payloads [46, 51, 80, 82, 96, 98,              the number of servers (S). In contrast, in a sparse topology, S
+109, 119, 145]. In CXL pods, these serialization and compres-               can be much larger than N.
+sion overheads can be avoided by allocating pairwise shared                    The tension between memory pooling and low-latency com-
+CXL buffers between servers [10, 80, 82, 145, 146].                         munication is because they have conflicting requirements in
+                                                                            terms of MPD overlap, i.e., whether servers connect to a com-
+   2 CXL devices available today do not support cross-server cache coher-
+                                                                            mon MPD. We will show why they favor opposing overlap
+ence. Although the CXL 3.0 specification introduces Back-Invalidate (BI),
+                                                                            properties as well as why existing topologies (e.g., datacenter
+an optional cross-server hardware coherence mechanism [25], it requires     network topologies [18, 26, 35, 94, 115, 131]) fail to balance
+significant hardware changes on both processors and devices.                the tension.
+5.1.1    Communication Favors Pairwise Overlap                                                              Expander (96 Servers)   BIBD (25 Servers)
+                                                                                                            Octopus (96 Servers)
+                                                                                                  125
+Low-latency communication over CXL requires pairs of
+                                                                                                  100
+
+
+
+
+                                                                                      Expansion
+servers to be able to issue load/store instructions to the same                                    75
+MPD directly. Although servers without a common MPD can                                            50
+still communicate through intermediate hops by forwarding                                          25
+messages through other servers and MPDs, we find that this                                          0
+server-level forwarding loses CXL’s latency advantages over                                             0        5      10         15      20           25
+RDMA (§6.2).                                                                                                         Number of Hot Servers
+   Therefore, the ideal graph property for low-latency com-                     Figure 6: Expansion across topologies as the number of hot servers
+munication is pairwise MPD overlap, where every pair of                         varies. Expansion denotes the number of distinct MPDs connected
+servers in a pod connects to at least one common MPD.                           to the worst-case hot server set.
+   The best graphs for this property are Balanced Incomplete
+Block Design (BIBD) graphs [16, 32, 112], which have also
+been used for datacenter networks [26,94]. BIBD is a classical
+combinatorial design used to construct bipartite graphs in
+which every pair of vertices on one side (servers) connects to
+exactly one common vertex on the other side (MPDs)3 .
+   With N = 4-port MPDs and using X ≤ 8 ports per server,
+BIBD yields three pod topologies with different sizes: 13
+                                                                                Figure 7: An Octopus island guarantees pairwise MPD overlap,
+servers (X = 4), 16 servers (X = 5), and 25 servers (X = 8).
+                                                                                i.e., every pair of servers connects to exactly one common MPD.
+Note that the 25-server graph is the largest BIBD graph with
+                                                                                The MPDs and links connecting server “S0” to other servers are
+N = 4 and X ≤ 8, implying that larger pods cannot satisfy                       highlighted; the same applies to each server.
+the pairwise overlap property. As we show later (Table 2),
+although the 25-server BIBD graph maximizes the number of                       and Ramanujan graphs (e.g., Xpander [131]), provide asymp-
+servers that can communicate at low latency (goal #2) under                     totically optimal expansion for fixed X and N [41]. Moreover,
+practical CXL constraints (goal #3), it performs poorly for                     larger expander graphs achieve better expansion than smaller
+memory pooling (goal #1).                                                       ones. Under practical cabling constraints (goal #3), expander
+                                                                                graphs with up to 96 servers are feasible (§5.3).
+5.1.2    Pooling Disfavors Overlap Among Hot Servers                               Figure 6 shows that a 96-server expander graph achieves
+Memory pooling reduces overall memory capacity by mul-                          stronger expansion than the 25-server BIBD graph. While
+tiplexing server demand peaks (§4.2). Pooling savings are                       expander graphs are well suited for memory pooling, they do
+determined by the peak memory usage across MPDs because                         not satisfy the pairwise overlap property required for low-
+MPDs must be provisioned to handle the worst-case load.                         latency communication. In the 96-server expander graph,
+Therefore, our goal is to minimize the peak memory usage                        worst-case communication between two servers requires for-
+across MPDs in a pod.                                                           warding through two intermediate servers (Table 2).
+   Memory demand in datacenters is highly spiky across
+servers [37, 73, 101]. As a result, peak MPD usage is of-                       5.2     Logical Network Topology
+ten dominated by a small subset of “hot” servers with high
+memory demand in a pod. To maximize pooling savings,                            To balance the tension between memory pooling and low-
+the topology should therefore avoid MPD overlap among                           latency communication, we observe that low-latency commu-
+worst-case hot server sets, allowing their excess demand to                     nication operates at smaller scales (e.g., 16 servers (§4.3))
+be spread across as many distinct MPDs as possible, since                       than effective memory pooling, which begins to show mean-
+demand patterns are not known in advance.                                       ingful gains at around 64 servers (§6.3).
+   MPD overlap among servers can be characterized using                            Octopus leverages this observation by organizing each pod
+graph expansion [41]. For a given subset size k, we define                      into multiple islands of highly connected servers that provide
+the graph’s expansion ek as the minimum number of distinct                      low-latency intra-island communication, while maintaining
+MPDs connected to any subset of k servers [41, 131]. Expan-                     sufficient inter-island connectivity to increase expansion and
+sion directly yields a lower bound on peak MPD usage4 . Ex-                     enable effective memory pooling (Figure 1).
+pander graphs, including random graphs (e.g., Jellyfish [115])                     Each island satisfies the pairwise MPD overlap property.
+    3 BIBD uses the parameter λ to control the number of vertices on one side
+                                                                                A subset of Xi server ports on each server is dedicated to
+of the bipartite graph shared by each pair of vertices on the other side. We
+                                                                                connecting to island-specific MPDs, while the remaining X −
+set λ = 1 to enforce the pairwise overlap requirement.                          Xi ports connect to additional MPDs that interconnect islands
+    4 The theorem and its proof appear in Appendix A.1.                         and provide the expansion required for pooling.
+ # islands   # servers per island   Server count (S)   MPD count (M)   5.2.2   Inter-Island Connectivity
+     1               25                   25                50         The main purpose of inter-island connectivity is to increase
+     4               16                   64               128         the expansion of hot server sets for memory pooling. We
+     6               16                   96               192
+                                                                       achieve this using dedicated "external" MPDs and the re-
+Table 3: Octopus defines MPD pod designs parameterized by island       maining X − Xi server ports. With Xi = 5, each island has 48
+count. The default pod (shown in bold) has 6 islands and 96 servers.   external links. In the 96-server Octopus pod with six islands,
+All designs use X=8 ports per server and N=4-port MPDs.                this corresponds to 72 external MPDs, or 37.5% of all MPDs.
+                                                                          Designing inter-island connectivity is a challenging com-
+                                                                       binatorial problem. A natural starting heuristic is to connect
+                                                                       each external MPD to servers from different islands. However,
+                                                                       achieving good expansion requires enforcing strong symme-
+                                                                       try. Specifically, each pair of islands must share the same
+                                                                       number of external MPDs, and any two servers from differ-
+                                                                       ent islands should share at most one external MPD to bound
+                                                                       worst-case MPD overlap. In short, the design must maintain
+                                                                       uniformity across islands, island pairs, and server pairs.
+                                                                          We address this design problem using a two-level approach.
+             Figure 8: A 3-rack Octopus configuration.
+                                                                       At the first level, we select the set of islands connected by each
+                                                                       external MPD using a block design similar to BIBD. When
+   One might expect Octopus’s hierarchical design to reduce
+                                                                       an exact solution is not feasible, we fall back to a round-
+expansion. However, Figure 6 shows that a 96-server Octopus
+                                                                       robin heuristic. At the second level, we assign servers from
+topology achieves expansion close to that of a 96-server ex-
+                                                                       the selected islands to the specific ports of each MPD. With
+pander graph. Octopus trades off the size of the low-latency
+                                                                       Xi = 5, each server has three external ports, and we perform
+communication domain to achieve this expansion. In partic-
+                                                                       the assignment in three rounds such that each server is used
+ular, using Xi = 8 yields an island of 25 servers, while we
+                                                                       exactly once per round. We additionally enforce that any two
+empirically find that Xi = 5 provides strong expansion with
+                                                                       servers from different islands share at most one external MPD.
+islands of 16 servers, a 36% reduction in low-latency commu-
+nication domain. This tradeoff is reasonable given the typical
+cluster sizes for low-latency communication (§4).                      5.3     Physical Layout
+   Octopus forms a family of MPD pod designs parameter-
+ized by the number of islands (Table 3). Octopus includes a            The physical layout of an Octopus pod is largely driven by
+single-island configuration with 25 servers, where all server          CXL cable lengths, cable routing, and constraints of typical
+ports are used for intra-island connectivity. For multi-island         datacenter rack layouts. Reasonable cable lengths should be
+pods, we allocate Xi = 5 ports per server for intra-island con-        less than 1.5 m (§2). To deploy pods with up to 96 servers
+nectivity, yielding feasible pod sizes of 64 (four islands) and        in a datacenter row, we propose a 3-rack pod designs where
+96 (six islands). We use the 96-server pod by default, as it           MPDs are places in the middle rack and servers placed in
+achieves near-optimal memory pooling (goal #1) and low-                adjacent racks. Figure 8 sketches this design. The middle rack
+latency communication within each island (goal #2) while               can hold a varying number of MPDs in each slot, depending
+satisfying deployability constraints (goal #3).                        on the MPD size (e.g., N = 4 vs N = 8). The dimension of
+   We next describe how islands are constructed and intercon-          each standard rack slot is approximately 100 × 60 × 5 cm.
+nected in more detail.                                                    To further optimize cable lengths, we assume servers where
+                                                                       CXL edge connectors are located at the front corner of the
+                                                                       server chassis closest to the MPD rack, directly on the moth-
+5.2.1    Intra-Island Connectivity                                     erboard. This is a similar requirement to those imposed by the
+Each island is a subgraph in which every pair of servers con-          OCP NIC 3.0 specification [91] which also requires PCIe5
+nects to exactly one common MPD (§5.1.1), enabling low-                ports at the front of the server. Based on existing designs,
+latency communication within the island without intermediate           we assume that CXL ports on the MPD side are in the front-
+hops (Figure 7). In multi-island Octopus pods, each island is          middle of each MPD.
+a BIBD graph with 16 servers and 20 island-specific MPDs,                 We validate achievable Octopus pod designs in §6.4.
+where each server uses Xi = 5 ports to connect to the island-
+specific MPDs. The larger 25-server BIBD graph (§5.1.1) is             5.4     Octopus Software Stack
+used only in the single-island Octopus configuration, as it
+consumes all eight CXL ports per server for island-specific            API and exposure. In fully-connected MPD pods, server
+MPDs, leaving no ports available for inter-island connectivity.        firmware interleaves MPDs at 256 B granularity [21], yielding
+                                                                         NUMA0
+    NUMA0
+    H1-local                           Firmware hardware-
+                                                                         H1-local
+                                                                         memory
+                                                                                    1TB
+                                                                                                            Firmware exposes
+                                                                                                            each of X            P1    1TB   Simulations. Our simulations study MPD topologies with
+               1TB                                           P1    1TB                                      pooling
+    memory                             interleaves
+                                       accross X
+                                                                         NUMA1      1TB
+                                                                                                            devices
+                                                                                                            separately
+                                                                                                                                             between 2 to 8 MPD ports (N), though we focus on N = 4. We
+
+
+
+
+                                                                                          Host memory map
+                                       pooling
+                                                                           P1
+                                       devices
+                                                                                                                                             consider server ports (X) between 4 to 16, though we focus
+                     Host memory map
+
+                                                                         memory                                                  P2    1TB
+    NUMA1
+    P1+P2+     XTB                                           P2    1TB
+     ...+PX
+                                                                         NUMA2
+                                                                                    1TB                        H1
+                                                                                                                                             on X = 8. Our main configuration is the 96-server Octopus
+
+
+
+
+                                                                                                                           ...
+                                                                           P2
+    memory                                 H1                            memory
+
+
+
+                                                       ...
+                                                                                                              1TB
+                                                                                                                                             pod (Octopus-96) consisting of six islands of 16 servers each.
+
+                                                             ...
+
+
+
+
+                                                                                    ...
+                                          1TB
+               ...
+
+
+
+
+                                                                         NUMAX
+                                                                           PX
+                                                                                    1TB                                          PX    1TB      Memory pooling simulations play back VM memory de-
+                                                             PX    1TB memory
+                                                                                                                                             mand traces from Azure [101]. We collected trace data over a
+
+
+
+
+                                                                                                                                 ...
+                (a) Fully-connected.                                                (b) Octopus (sparse).                                    two-week period in December 2024 from thousands of cloud
+                                                                                                                                             VMs. For each VM, we record its allocation and deallocation
+Figure 9: Host view of CXL memory under interleaving vs. Octopus.
+                                                                                                                                             times, resource allocation, and the hosting server.
+                                                                                                                                                When a VM launches, it greedily allocates memory from
+one large pool (Figure 9a). Octopus disables this interleaving                                                                               the least utilized connected MPDs (§5.4), potentially spanning
+in firmware and exposes each CXL port as a distinct NUMA                                                                                     multiple MPDs, and releases memory on termination. We
+node (Figure 9b). This lets software target a specific MPD                                                                                   randomly group servers into CXL pods, replay the traces, and
+for capacity balancing and for sharing with peer servers that                                                                                record the peak usage across all MPDs. This peak determines
+connect to the same MPD. A datacenter control plane (e.g.,                                                                                   per-MPD capacity, with lower peaks indicating better pooling.
+Borg/Protean-like) assigns server IDs and disseminates the
+                                                                                                                                             Physical layout model. We validate the physical realization
+MPD pod topology and each server’s MPD set [37, 127].
+                                                                                                                                             of Octopus topologies within the 3-rack layout (§5) under
+Pooling policy. When allocating CXL memory, each server                                                                                      CXL cable length constraints by modeling server and MPD
+allocates from the least-loaded connected MPD, prioritizing                                                                                  placement as a satisfiability (SAT) problem. Each potential
+those with the most available capacity. This reduces allocation                                                                              server and MPD location within the racks is modeled as a
+failures caused by individual MPDs becoming fully utilized,                                                                                  3-D coordinate that specifies the location of the ports for each
+without requiring global defragmentation.                                                                                                    server/MPD slot.
+                                                                                                                                                The cable length limit is modeled as a three-dimensional
+                                                                                                                                             Manhattan distance between server and MPD ports, and is
+6         Evaluation                                                                                                                         enforced through constraints on the one-to-one mapping of
+                                                                                                                                             logical MPD and server pairs to physical locations in the
+Our evaluation of Octopus includes a small-scale hardware
+                                                                                                                                             racks. If a mapping that satisfies the constraints is found, then
+prototype evaluation (§6.2), scaled-up simulations (§6.3),
+                                                                                                                                             the mapping should be realizable physically, modulo cabling
+physical layout validation (§6.4), and cost modeling (§6.5).
+                                                                                                                                             complexity. We implement the model in PySAT [48] and
+                                                                                                                                             use MiniSat 2.2 to sweep cable lengths to find the shortest
+6.1            Evaluation Setup                                                                                                              satisfiable cable constraint.
+Hardware. We have access to three pre-production MPDs                                                                                        Cost model. We focus on CapEx. We model CXL costs in a
+with two ×8 CXL 2.0 ports (i.e., N = 2). To connect them,                                                                                    hyperscale setting and normalize CXL costs by the number
+we soldered custom risers to route CXL control signals to                                                                                    of servers. This is because although a smaller CXL pod has
+all ports. We use three servers each with an AMD EPYC                                                                                        lower cost per pod, a hyperscaler must deploy more such pods
+9825 Processor, local DDR5-5600 memory, and a 100 Gbit                                                                                       to serve the same number of servers, resulting in similar per-
+Mellanox CX5 NIC. Each server has 64 CXL lanes, but we                                                                                       server CXL cost. We assume a server cost of $30K [71, 122]
+connect only 16 lanes (two ×8 lanes) per CPU to form a sim-                                                                                  and use the estimated per-MPD cost from Figure 3.
+plified Octopus island (X = N = 2): each pair of servers shares
+one MPD. All servers additionally connect with a 100 Gbit                                                                                    6.2    Hardware Prototype
+Arista 7060X series switch and run an updated Ubuntu 24.04.
+                                                                                                                                             We briefly describe our current MPD’s characteristics and
+RPC. We implement a simple CXL-based RPC by passing a
+                                                                                                                                             then evaluate our three-server island prototype. We show that
+message that contains the RPC parameters from one server
+                                                                                                                                             we can achieve low-latency RPCs, motivate why islands are
+to another and returning a new message containing the return
+                                                                                                                                             necessary, and quantify bandwidth gains for island-wide col-
+value back to the initiating server. To pass a message, the
+                                                                                                                                             lective communication. Our prototype server each uses two
+sender first writes the message to a MPD, while the receiver
+                                                                                                                                             ×8 CXL ports and a single 100 Gbit NIC (vs. eight ports and
+busy polls the MPD to retrieve the message. The message
+                                                                                                                                             400 Gbit at production scale), scaling both CXL and Ethernet
+can be a copy of parameters/return values or a pointer to
+                                                                                                                                             by the same 4× factor so that CXL-vs.-network comparisons
+them. To measure the RPC latency with RDMA, we use the
+                                                                                                                                             remain representative.
+send RDMA verb to send RPC parameters and to send return
+values between two servers. We also measure RPC latency                                                                                      MPD hardware characteristics. We measure each ×8 CXL
+with a user-space networking stack [33].                                                                                                     link to deliver 24.7 GiB/s read-only and 22.5 GiB/s write-
+                    1.00                                                                      1.00
+                                                                                                                                                                           100%
+
+
+
+
+                                                                          Probability (CDF)
+                                                                                                                                               CXL
+Probability (CDF)
+
+
+
+                                                                CXL                           0.75                                             CXL
+
+
+
+
+                                                                            Cumulative
+                    0.75
+  Cumulative
+
+
+
+
+                                                                Octopus
+                                                                Acadia                                                                         pointer
+                                                                                                                                               passing
+                                                                                                                                                                           80%
+                                                                CXL                                  CXL
+
+
+
+
+                                                                                                                                                                 CDF (%)
+                    0.50
+                                                                Switch
+                                                                                              0.50
+                                                                                                     pointer                                   RDMA                        60%                                    Expansion
+                                                                RDMA                                 passing
+                                                                                              0.25
+                    0.25
+                                                                User-
+                                                                                                                                       User- space                         40%                                    MPD
+                                                                                                                                       (off the chart)
+                    0.00
+                           0              5       10       15
+                                                                space                         0.00
+                                                                                                     0         5        10     15       20                                 20%
+                                      Latency [us]                                                                 Latency [ms]
+                                                                                                                                                                                             Tolerable Slowdown
+                                                                                                                                                                            0%
+                                     (a) 64 Bytes.                                                             (b) 100 MB.                                                        0%   10%    20%      30%     40%    50%     60%
+                                                                                                                                                                                       Slowdown Relative to Local DRAM (%)
+Figure 10: Distribution of RPC round-trip latency for small and
+large messages.                                                                                                                                          Figure 12: Cumulative distribution of application slowdown for
+                                                                                                                                                         CXL expansion devices and MPDs relative to local DRAM.
+                                                  1 MPD            2 MPDs                                3 MPDs               4 MPDs
+                                100
+                                                                                                                                                         Large RPCs. We measure 100 MB parameters and 64 B re-
+                                     75
+                                                                                                                                                         turn values. With Octopus, we can pass RPC parameters by
+                           CDF (%)
+
+
+
+
+                                     50
+                                                                                                                                                         value or by reference. For the latter we assume that all param-
+                                     25
+                                                                                                                                                         eters are already in the MPD, so there is no need to serialize
+                                      0
+                                              0        2          4                      6                 8             10         12
+                                                                                                                                                         and copy the parameter.
+                                                                Round-Trip Latency (µs)                                                                     Figure 10b shows the round-trip RPC latency. When pass-
+Figure 11: Round-trip RPC latency with messages being transmit-                                                                                          ing by value, CXL achieves 5.1 ms median latency. The me-
+ted through a varying number of MPDs. Within an island, passing                                                                                          dian latency with RDMA is 3.3× higher. When passing by
+messages between any pair of servers only go through a single MPD.                                                                                       reference, CXL latency matches the 64 B case, orders of mag-
+                                                                                                                                                         nitude lower than passing by value.
+only bandwidth. For mixed 1:1 read-write workloads, total                                                                                                Broadcast collectives. The source server connects directly
+bandwidth increases to only 28.8 GiB/s. This is lower than                                                                                               to the two other servers each via a separate MPD. Thus, the
+expected given that the CXL link is fully bidirectional, and is                                                                                          source server writes the data to the two MPDs in parallel and
+due to a MPD firmware issue. When both servers are active,                                                                                               both destination servers read the data from the corresponding
+per-server bandwidth saturates at 22.1 GiB/s.                                                                                                            MPD in a pipeline while the source server is still writing. We
+                                                                                                                                                         measure the completion time for broadcasting 32 GB to two
+Application slowdown. Given that MPDs have higher la-                                                                                                    servers at 1.5 s, confirming the MPD serves at full bandwidth
+tency than expansion devices (267 ns vs. 233 ns, measured                                                                                                to both servers in parallel, a 2× speedup over RDMA.
+with our hardware), we evaluate slowdown across a broad
+set of cloud workloads: web (Ruby YJIT [144]), key-value                                                                                                 All-gather collectives. The CXL links in our three-server
+stores (YCSB [22] on Redis [99] and Memcached [84]), and                                                                                                 island form a cycle, so we use the ring all-gather algorithm.
+databases (TPC-C [128] on Silo [130], and TPC-H [129] on                                                                                                 With 32 GiB shards per server the all-gather completes in
+PostgreSQL [95]).                                                                                                                                        2.9 s, achieving 22.1 GiB/s aggregate bidirectional bandwidth
+                                                                                                                                                         (vs. 28.8 GiB/s expected), limited by the same MPD firmware
+   Figure 12 shows that about 65% of applications incur less
+                                                                                                                                                         bottleneck noted above.
+than 10% slowdown with MPDs, consistent with our earlier
+estimate (§4.2). Note that latency-sensitive workloads that ex-
+ceed 10% slowdown with expansion devices degrade further                                                                                                 6.3       Scaled-Up Simulations
+on MPDs; however, such workloads would not be provisioned
+                                                                                                                                                         We use the hardware measurements to simulate scaled-up
+with CXL memory in practice.
+                                                                                                                                                         versions of Octopus with 96 servers.
+Small RPCs. We measure the round-trip latency of RPC
+where RPC parameters and return values are both 64 B. Fig-                                                                                               6.3.1       Memory Pooling Savings
+ure 10a shows that the median RPC latency within an Octo-
+pus island is 1.2 µs. A CXL switch has 2.4× higher latency.                                                                                              We show that Octopus achieves almost optimal memory pool-
+RDMA has 3.2× higher latency at 3.8 µs. User-space net-                                                                                                  ing savings among MPD topologies with X = 8 and N = 4.
+working has 9.5× higher latency at over 11 µs.                                                                                                           We also compare Octopus to CXL switches which have better
+                                                                                                                                                         reachability than MPDs. However, CXL switches also have
+   We validate Octopus’s island concept (§5.2) by measuring
+                                                                                                                                                         higher latency and thus can pool a smaller fraction of memory.
+RPC latency when servers have to forward messages because
+                                                                                                                                                         By pooling a larger fraction of memory capacity, Octopus is
+they do not share a MPD. For example, expander topologies
+                                                                                                                                                         able to match the pooling savings of CXL switches even under
+with 96 servers typically require traversing 3 MPDs. We mea-
+                                                                                                                                                         very optimistic assumptions on the CXL switch topology.
+sure the round-trip RPC latency with a varying number of
+intermediate MPDs. Figure 11 shows that transmitting a mes-                                                                                              Octopus vs. other MPD topologies. To show that Octopus
+sage through two MPDs increases the median latency from                                                                                                  achieves near-optimal pooling savings, we compare it against
+1.2 µs to 3.8 µs, comparable to RDMA.                                                                                                                    expander topologies (Jellyfish [115]) with varying pod sizes
+                                       Expander           Octopus                                                    X=1      X=2       X=4     X=8       X=16
+                         20%
+     Memory Saving (%)
+                                                                                                      25%
+
+
+
+
+                                                                                  Memory Saving (%)
+                         15%                                                                          20%
+                                               Cannot satisfy cabling                                 15%
+                         10%
+                                               constraints (goal #3)                                  10%
+                         5%                                                                            5%
+                         0%                                                                            0%
+                               0   50   100      150    200      250    300                                 0         100   200      300     400      500      600
+                                     Number of Servers Per Pod (S)                                                       Number of Servers Per Pod (S)
+Figure 13: Average memory pooling savings with Octopus and                    Figure 14: Average pooling savings of expander MPD topologies
+expander topologies with a varying pod size (S).                              with a varying pod size (S) and a varying server port count (X).
+                                                                                                                       Expander (96 Servers)   Octopus (96 Servers)
+under X = 8 and N = 4. Expander topologies are known                                                                   Switch (90 Servers)
+to have asymptotically optimal expansion [115, 131]. All                                               100%
+
+
+
+
+                                                                                  Bandwidth (%)
+topologies have the same MPD cost per server, since the                                                 80%
+
+
+
+
+                                                                                   Normalized
+                                                                                                        60%
+server-to-MPD ratio is identical.
+                                                                                                        40%
+   Figure 13 shows pooling savings for expander topologies                                              20%
+up to 256 servers. Note that some of these are not physically                                            0%
+feasible topologies, as copper cable lengths will not scale                                                     0%    5%   10% 15% 20% 25% 30% 35% 40%
+beyond two server racks, and roughly 100 severs. These large                                                                  Active Servers (%)
+
+and unrealistic MPD topologies save up to 18% compared to                     Figure 15: Average normalized bandwidth under random traffic with
+Octopus-96 which saves 16%. The benefits flatten out around                   a varying number of active servers.
+100 servers, consistent with the peak-to-average demand ratios
+in Figure 5, validating Octopus’s focus on 96 servers with                    imal with N = 2. This configuration cannot reach sufficient
+practical copper cabling.                                                     MPDs even with X = 8. Conversely, N = 8 is far more effec-
+                                                                              tive than N = 4, though no N = 8 MPDs exist today.
+Octopus vs. CXL switches. CXL switches are subject to
+similar limitations as MPDs under fully-connected wiring
+assumptions. Specifically, when every CXL switch must con-                    6.3.2                   Bandwidth-Bound Communication
+nect to every server (as in prior work [73]), we cannot connect               Octopus provides both low server-to-server communication
+more than 20 servers in a pod, because we must at least use                   latency and high bandwidth within each island. We show that
+10 ports for CXL devices and 2 ports for management [50].                     Octopus achieves optimal performance for bandwidth-bound
+When pooling across 20 servers, CXL switches can save 12%                     communication within each island.
+of memory, compared to 16% for Octopus-96.
+                                                                              Single active island. We simulate the optimal completion
+   We therefore simulate an optimistic CXL switch design
+                                                                              time of a uniform all-to-all communication within an island.
+to upper-bound its pooling savings. Specifically, we assume
+                                                                              The optimal completion time is obtained by solving a multi-
+switches adopt a sparse topology similar to Octopus, forgo
+                                                                              commodity max flow problem [66] using linear programming.
+management ports, and connect up to 90 servers. Although
+                                                                              We assume that only one island is active, which allows the
+such a sparse switch topology would be less efficient than
+                                                                              active island to also route traffic through inactive islands.
+a switch fabric that fully connects servers and devices, we
+                                                                                 Our simulations show that all-to-all communication within
+optimistically model it as a global pool with 90 servers. Under
+                                                                              the active island achieves optimal bandwidth, with each server
+this optimistic assumption, the switch topology achieves 16%
+                                                                              fully saturating its 8 CXL links (5 intra-island, 3 inter-island),
+memory savings, matching Octopus. This is because it pools
+                                                                              demonstrating that Octopus can leverage unused inter-island
+only 35% of total DRAM and saves 46% of that pooled mem-
+                                                                              link bandwidth.
+ory. In contrast, Octopus pools 65% of total DRAM while
+saving 25% of the pooled memory (§4.2).                                       Random traffic. However, as Octopus has less inter-island
+                                                                              bandwidth, it has lower performance under random communi-
+Sensitivity analysis. We use expander topologies (Jelly-                      cation across the entire pod compared to an expander topology.
+fish [115]) to show how pooling savings vary with pod size                    Figure 15 shows that with 10% active servers, Octopus has
+(S), server port count (X), and MPD port count (N). For ref-                  12% lower performance. In contrast, switches achieve higher
+erence, Octopus-96 exhibits behavior similar to a expander                    bandwidth due to their high fanout.
+topology with 64 servers. Figure 14 shows memory savings
+for expander topologies with S ranging from 2 to 512 servers
+                                                                              6.3.3                   CXL Link Failures
+and X from 1 to 16. Pooling savings generally increase with
+X, with diminishing returns beyond X = 8.                                     CXL link failures are the dominant failure factor introduced
+   In terms of MPD port count (N), pooling savings are min-                   by CXL memory [12]. To study how CXL link failures affect
+                                 Expander (96 Servers)     Octopus (96 Servers)           Topology    Pod Size    CXL CapEx       Mem Saving
+                       20%
+                                                                                          Expansion       \       $800 / server         \
+      Pooling Saving
+
+                       15%
+                                                                                           Octopus       96      $1548 / server       16%
+                       10%                                                                 Switch        90      $3460 / server       16%
+                           5%
+                                                                                   Table 5: Comparison of CXL device CapEx and memory pooling
+                           0%                                                      cost savings of Octopus and CXL switches.
+                                0% 1% 2% 3% 4% 5% 6% 7% 8% 9% 10%
+                                       CXL Link Failure Ratio
+                                                                                       Power factor              1.00      1.25     1.50       2.00
+Figure 16: Average memory pooling savings under a varying CXL
+link failure ratio. The standard deviation is shown as the error bars.                 Switch CapEx ($/server)   $2969    $3589    $4613      $9487
+                                                                                       Server CapEx              +1.7%    +3.7%    +7.1%     +22.9%
+        Islands                  Pod Size     CXL CapEx Cost        Cable Len.     Table 6: Switch cost sensitivity under a power-law die-area model.
+                       1           25           $1252 / server         0.7 m
+                       4           64           $1292 / server         0.9 m       6.5      Cost Comparison
+                       6           96           $1548 / server         1.3 m
+                                                                                   CXL CapEx. Table 5 summarizes the CXL device CapEx
+Table 4: Octopus configurations with X = 8 server ports and N = 4                  and memory pooling cost savings of the 96-server Octopus
+MPD ports. The CXL cost includes CXL devices and required cables.                  and the 90-server CXL switch topology. Although Octopus
+The cable length is the known minimum required to realize the                      and the CXL switch topology achieve the same memory pool-
+Octopus topology within a 3-rack configuration. Increased cable                    ing savings, the switch topology’s device cost is more than
+cost is the main reason for increasing costs of Octopus-96.
+                                                                                   twice that of Octopus. Octopus’s cost is 5% of server CapEx
+                                                                                   vs. 12% for switches.
+different CXL use cases, we simulate memory pooling savings
+and bandwidth-bound communication performance with a                               Server CapEx. Combining device CapEx with memory pool-
+varying CXL link failure ratio. For a given failure ratio, we                      ing savings, Octopus reduces overall server CapEx by 3.0%
+uniformly randomly select CXL links to fail5 .                                     compared to servers without CXL. This reduction may appear
+                                                                                   small at first, but is significant at hyperscale. Moreover, this
+Pooling savings. CXL link failures reduce pooling savings                          estimate excludes additional savings from data sharing and
+because affected servers can access fewer MPDs. If such a                          communication use cases, which can further reduce CPU core
+server becomes “hot,” its excess memory demand can only be                         requirements by lowering RPC overheads.
+served by the remaining MPDs it connects to, which lowers                             The overall server CapEx of the switch topology is 3.3%
+pooling savings. We compare the memory pooling savings be-                         higher than the baseline without CXL. Due to the expensive
+tween Octopus and the expander topology with a varying CXL                         price of switch and the many cables required, the CXL switch
+link failure ratio. Figure 16 shows that the pooling savings of                    topology costs more than it saves in terms of DRAM CapEx.
+both Octopus and the expander topology degrade gracefully                             So far, we have assumed a server without CXL as a base-
+from 17% to 14% with 5% failed CXL links.                                          line. Since CXL memory expansion is seeing increasing adop-
+Communication performance. We also simulate communi-                               tion [8], we consider a baseline where the server includes CXL
+cation under random traffic with CXL link failures. With 5%                        memory expansion. In this case, Octopus reduces the server
+link failures, performance degrades by 5%–12%, indicating                          CapEx by 5.4%. The key is that Octopus’s MPDs cost little
+Octopus’s path diversity helps sustain performance.                                more than existing expansion devices, whereas the switch
+                                                                                   topology still increases CapEx by 0.6%.
+6.4            Physical Layout Validation                                          Sensitivity analysis. We also evaluate an alternative switch
+                                                                                   cost model in which die cost scales as a power law with
+To find physical placements for Octopus topologies within                          die area, reflecting non-linear yield effects in semiconductor
+a 3-rack system (§5.3), we solve the physical mapping SAT                          manufacturing. We vary the power factor starting from 1.0
+problem for various cable lengths and determine the length                         (linear scaling). Table 6 shows that even under the optimistic
+required to realize each topology in Table 3. The cable lengths                    linear model, server CapEx still increases by 1.7%.
+for which a solution was found within 48 hours of wall-clock
+time are documented in Table 4. All three Octopus topologies
+can be realized with cable lengths of 1.3 m or less.                               7      Discussion
+    5 Disconnecting CXL devices from a running server (e.g., caused by CXL
+                                                                                   Limitations. In terms of communication, Octopus is opti-
+link failures) is termed surprise removal of devices in CXL specifications [25].
+As of CXL 3.0, surprise removal may cause server faults and reboots. We
+                                                                                   mized for low-latency and high-bandwidth communication
+therefore assume affected servers have rebooted and can access remaining           within an island. Communication between servers in different
+MPDs via functional links.                                                         islands may traverse two MPD hops, incurring higher latency
+and lower bandwidth compared to fully-connected MPD or             memory allocation more challenging when bandwidth con-
+switched topologies. In addition, broadcast-style collectives      straints are considered.
+(e.g., all-gather over shared CXL memory [2, 132, 136]) also
+                                                                   Multi-socket servers. Octopus supports multi-socket servers
+favor full connectivity, as a sender can write once and all re-
+                                                                   in two ways: treating each server as a single node, or treating
+ceivers read from the same MPD; in Octopus, such patterns
+                                                                   each socket as a separate node. This choice again trades off
+require multi-hop reads or replication across MPDs.
+                                                                   pod size and latency. Treating an entire server as one node
+   For memory pooling, Octopus may have suboptimal sav-            can enable larger pods, but communication may traverse inter-
+ings when server demands are extremely skewed. For exam-           socket links (e.g., UPI), increasing latency.
+ple, if a single server needs to allocate nearly all CXL memory,
+only a fully-connected (MPD or switch) topology can serve
+this extreme skew; Octopus’s per-server MPD reachability is        8   Related Work
+bounded by the number of MPDs a server connects to.
+   Finally, Octopus’s irregular cabling may be harder to man-      CXL pod topologies. Octopus is, to our knowledge, the first
+age than a single-switch or fully-connected MPD pod [115,          work to compare sparsely connected CXL pod topologies and
+131], though the comparison is less clear at sub-rack scale.       layouts rather than assuming one wiring pattern. Most prior
+Port count changes. Octopus assumes X = 8 CXL ports                work and industry decks adopt fully connected MPD pods
+per server and N = 4 ports per MPD, based on existing Intel        or switch fabrics and study device properties, not topology
+Xeon 6 and AMD 5th Gen EPYC deployments [5, 49]. CXL               tradeoffs across pooling and communication [30, 36, 38, 47,
+4.0 over PCIe 6.0 will double per-lane bandwidth, making           73, 81, 134]. Typical designs connect every CPU to the same
+narrower links (×4 or even ×2) viable, so X = 8 independent        X MPDs so that N-ported MPDs yield pods of size N; this
+×4 links on 32 total lanes is realistic and MPDs can scale to      scales poorly in port count [30, 36, 38, 47, 73, 81, 134].
+N ≥ 4 within today’s form factors. Octopus’s topologies are        Scale-up “islands.” Large shared-memory systems (HPE
+specific to X and N; the split between island-specific ports       Superdome Flex, SGI UV) compose high-bandwidth islands
+(Xi ) and cross-island ports (X − Xi ) must be re-optimized for    with longer inter-island paths; Octopus islands mirror this:
+each configuration, which we leave to future work.                 dense local sharing on a common MPD with sparser inter-
+CXL switch topologies and future interconnects. CXL                island links, aligning with MDC/OpenFAM-style locality-
+3.0 enables non-tree switch topologies and direct switch-to-       aware programming [39, 54, 55, 113, 114].
+switch links [25], but each switch hop adds ≈ 220 ns of la-        Interconnection evolution. Point-to-point device fabrics
+tency, making multi-level switching unattractive for latency-      and switches have traded places across decades: trees to
+sensitive workloads. A promising middle ground is to com-          high-radix, low-diameter designs (flattened butterfly, Slim/X-
+bine MPD-based Octopus islands with a small switch fabric          pander), and Clos-like CXL 3.0 fabrics [13–15, 27, 53, 57–
+for global reachability. A transition from copper to optical       59, 61, 67, 87]. Octopus targets near-term copper-first deploy-
+CXL links could extend reach but does not eliminate the need       ments with sparse MPD bipartite graphs with one-hop sharing
+for topology design as long as switches remain electrical.         while expanding pooling reach. Server-forwarded schemes
+Security. Within a single server, CXL memory isolation re-         like BCube [35] are less attractive under CXL latency.
+lies on the OS or hypervisor page tables, exactly as with local
+DRAM. Across servers sharing a CXL device, CXL 2.x pro-
+vides no inter-server access control; pooling and sharing must     9   Conclusion
+also rely on hypervisor page tables. CXL 3.x Dynamic Ca-
+pacity Devices (DCD) [25, 36] adds hardware-enforced, per-         Octopus challenges the assumption that effective CXL pods
+server access control for shared regions, enabling fine-grained    require fully-connected topologies with large pooling de-
+multi-tenant isolation. Octopus works with both: static MPD        vices, showing that sparsely-connected topologies can be
+partitioning under CXL 2.x, and on-demand secure sharing           cost-efficient for pooling and low-latency communication.
+via DCD under CXL 3.x.                                             Octopus offers a practical blueprint for CXL memory pooling
+                                                                   that balances cost, scalability, and performance.
+Memory allocation. Memory allocation for pooling in Oc-
+topus is challenging: greedily allocating from MPDs shared
+with neighbors may cause contention when those servers later       Acknowledgments
+become hot. Whether per-server demand prediction or limited
+memory migration can improve pooling efficiency remains            We thank our shepherd, Alex C. Snoeren, and the anonymous
+an open problem.                                                   reviewers for their helpful comments. We also thank Midhul
+  In addition, bandwidth-sensitive workloads may require           Vuppalapati for his feedback and contributions to the memory
+software interleaving across multiple MPDs, making pooled          pooling analysis.
+References                                                    [10] A. Baumstark, M. Paradies, K.-U. Sattler, S. Kläbe,
+                                                                   and S. Baumann. So far and yet so near-accelerating
+ [1] Advanced Micro Devices, Inc. AMD EPYC™ 9005                   distributed joins with cxl. In Proceedings of the 20th
+     Processor Architecture Overview. https://www.amd.             International Workshop on Data Management on New
+     com/content/dam/amd/en/documents/epyc-tec                     Hardware, pages 1–9, 2024.
+     hnical-docs/user-guides/58462_amd-epyc-9
+     005-tg-architecture-overview.pdf, Apr. 2025.             [11] D. S. Berger, D. Ernst, H. Li, P. Zardoshti, M. Shah,
+     Specifies up to 64 lanes of CXL 2.0 and examples of           S. Rajadnya, S. Lee, L. Hsu, I. Agarwal, M. D. Hill,
+     CXL-backed memory capacity.                                   et al. Design tradeoffs in cxl-based memory pools
+                                                                   for public cloud platforms. IEEE Micro, 43(2):30–38,
+ [2] H. Ahn, S. Kim, Y. Park, W. Han, S. Ahn, T. Tran,             2023.
+     B. Ramesh, H. Subramoni, and D. K. Panda. Mpi
+     allgather utilizing cxl shared memory pool in multi-     [12] D. S. Berger, K. Kumar, M. Vuppalapati, C. Douglas,
+     node computing systems. In 2024 IEEE International            J. Sathre, I. Robinson, P. Tandon, and M. D. Hill. CXL
+     Conference on Big Data (BigData), pages 332–337.              in Cloud Practice: Practical Lessons for Incrementally
+     IEEE, 2024.                                                   Scaling Deployment. Computer, 2026. Special Issue
+ [3] M. Ahn, T. Willhalm, N. May, D. Lee, S. M. Desai,             on Compute Express Link (CXL).
+     D. Booss, J. Kim, N. Singh, D. Ritter, and O. Reb-
+                                                              [13] M. Besta and T. Hoefler. Slim fly: A cost effective low-
+     holz. An examination of cxl memory use cases for in-
+                                                                   diameter network topology. In SC’14: proceedings
+     memory database management systems using sap hana.
+                                                                   of the international conference for high performance
+     Proceedings of the VLDB Endowment, 17(12):3827–
+                                                                   computing, networking, storage and analysis, pages
+     3840, 2024.
+                                                                   348–359. IEEE, 2014.
+ [4] Amazon Web Services. Adding aurora replicas to a
+     db cluster, 2025. Aurora DB cluster supports up to 15    [14] T. Bjerregaard and S. Mahadevan. A survey of research
+     read replicas plus one writer.                                and practices of network-on-chip. ACM Computing
+                                                                   Surveys (CSUR), 38(1):1–es, 2006.
+ [5] 5th Gen AMD EPYC™ Processor Architecture. http
+     s://www.amd.com/content/dam/amd/en/documen               [15] N. Blach, M. Besta, D. De Sensi, J. Domke, H. Harake,
+     ts/epyc-business-docs/white-papers/5th-g                      S. Li, P. Iff, M. Konieczny, K. Lakhotia, A. Kubicek,
+     en-amd-epyc-processor-architecture-white                      et al. A {High-Performance} design, implementation,
+    -paper.pdf. Accessed: 2025-08-02.                              deployment, and evaluation of the slim fly network.
+                                                                   In 21st USENIX Symposium on Networked Systems
+ [6] Arm Limited. Overview of Neoverse V2 Reference                Design and Implementation (NSDI 24), pages 1025–
+     Design. https://developer.arm.com/document                    1044, 2024.
+     ation/102759/latest/Overview-of-Neovers
+     e-V2-reference-design, 2024. States eight CML            [16] R. C. Bose. On balanced incomplete block designs.
+     links support CML_SMP and CXL 2.0 for connections             Annals of Human Genetics, 9:353–399, 1939.
+     to accelerators/memory devices.
+                                                              [17] P. Chauhan, C. Petersen, B. Morris, and J. Glisse. Hy-
+ [7] I. Astera Labs. Aries pcie®/cxl® smart cable mod-
+                                                                   perscale tiered memory expander specification for com-
+     ules™. https://www.asteralabs.com/product
+                                                                   pute express link. Available at https://www.open
+     s/aries-smart-cable-modules/, 2024. Product
+                                                                   compute.org/documents/hyperscale-tiered-m
+     Brief.
+                                                                   emory-expander-specification-for-compute
+ [8] Azure delivers the first cloud VM with Intel Xeon 6          -express-link-cxl-1-pdf, 2023. Open Compute
+     and CXL memory. https://techcommunity.mi                      Project, Revision 1, Effective October 27, 2023.
+     crosoft.com/blog/sapapplications/azure-d
+     elivers-the-first-cloud-vm-with-intel-xeo                [18] A. Cidon, S. Rumble, R. Stutsman, S. Katti, J. Ouster-
+     n-6-and-cxl-memory---now-in-priv/4470067.                     hout, and M. Rosenblum. Copysets: Reducing the fre-
+                                                                   quency of data loss in cloud storage. In 2013 USENIX
+ [9] L. A. Barroso, J. Clidaras, and U. Hölzle. The Dat-           Annual Technical Conference (USENIX ATC 13), pages
+     acenter as a Computer: Designing Warehouse-Scale              37–48, San Jose, CA, June 2013. USENIX Associa-
+     Machines. Morgan & Claypool, 3rd edition, 2018. Dis-          tion.
+     cusses how hyperscale server component procurement
+     and pricing are typically confidential and governed by   [19] L. Clarke, I. Glendinning, and R. Hempel. The mpi
+     non-disclosure agreements.                                    message passing interface standard. In Programming
+     Environments for Massively Parallel Distributed Sys-       [31] M. Ewais and P. Chow. Disaggregated memory in the
+     tems: Working Conference of the IFIP WG 10.3, April             datacenter: A survey. IEEE Access, 11:20688–20712,
+     25–29, 1994, pages 213–218. Springer, 1994.                     2023.
+
+[20] D. Cohen, S. Cohen, D. Naor, D. Waddington, and            [32] R. A. Fisher and F. Yates. The construction of balanced
+     M. Hershcovitch. Dictionary based cache line com-               incomplete block designs. Annals of Human Genetics,
+     pression. In Proceedings of the 16th ACM Workshop               9:30–43, 1938.
+     on Hot Topics in Storage and File Systems, pages 8–14,
+                                                                [33] J. Fried, G. I. Chaudhry, E. Saurez, E. Choukse, Í. Goiri,
+     2024.
+                                                                     S. Elnikety, R. Fonseca, and A. Belay. Making kernel
+[21] Compute Express Link Consortium. Compute Express                bypass practical for the cloud with junction. In 21st
+     Link (CXL) Specification, Revision 2.0, nov 2020. Ac-           USENIX Symposium on Networked Systems Design
+     cessed: 2025-03-11.                                             and Implementation (NSDI 24), pages 55–73, 2024.
+
+                                                                [34] Google Cloud. Create a production instance (cloud
+[22] B. F. Cooper, A. Silberstein, E. Tam, R. Ramakrishnan,
+                                                                     bigtable sample), 2025. Sample shows minimum of 3
+     and R. Sears. Benchmarking cloud serving systems
+                                                                     serve nodes for production instances.
+     with YCSB. In SoCC, 2010.
+                                                                [35] C. Guo, G. Lu, D. Li, H. Wu, X. Zhang, Y. Shi, C. Tian,
+[23] I. Corporation. Intel Flat Memory Mode: Expanding               Y. Zhang, and S. Lu. Bcube: a high performance, server-
+     System Memory with CXL. https://www.intel.co                    centric network architecture for modular data centers.
+     m/content/www/us/en/products/docs/xeon-6                        SIGCOMM Comput. Commun. Rev., 39(4):63–74, aug
+    -product-brief.html, 2024.                                       2009.
+[24] M. Cowan, S. Maleki, M. Musuvathi, O. Saarikivi, and       [36] M. Ha, J. Ryu, J. Choi, K. Ko, S. Kim, S. Hyun,
+     Y. Xiong. Mscclang: Microsoft collective communi-               D. Moon, B. Koh, H. Lee, M. Kim, et al. Dynamic
+     cation language. In Proceedings of the 28th ACM                 capacity service for improving cxl pooled memory ef-
+     International Conference on Architectural Support for           ficiency. IEEE Micro, 43(2):39–47, 2023.
+     Programming Languages and Operating Systems, Vol-
+     ume 2, pages 502–514, 2023.                                [37] O. Hadary, L. Marshall, I. Menache, A. Pan, E. E. Gre-
+                                                                     eff, D. Dion, S. Dorminey, S. Joshi, Y. Chen, M. Russi-
+[25] Compute Express Link (CXL) 3.0 Specification. http              novich, and T. Moscibroda. Protean:VM allocation
+     s://computeexpresslink.org/wp-content/upl                       service at scale. In 14th USENIX Symposium on Oper-
+     oads/2024/02/CXL-3.0-Specification.pdf.                         ating Systems Design and Implementation (OSDI 20),
+                                                                     pages 845–861, 2020.
+[26] R. Cypher and R. A. Armistead III. Configuring
+     networks using balanced incomplete block designs,          [38] D. Hawkins and M. Bromage. Design Considerations
+     Sept. 29 2015. US Patent 9,148,371.                             for CXL Device Hardware Coherency (HDM-DB). ht
+                                                                     tps://www.youtube.com/watch?v=2ktM7dPcmqI,
+[27] W. J. Dally. Performance analysis of k-ary n-cube               2024.
+     interconnection networks. IEEE transactions on Com-
+                                                                [39] Hewlett Packard Enterprise. Hpe superdome flex server
+     puters, 39(6):775–785, 1990.
+                                                                     architecture and ras. Technical white paper, Hewlett
+[28] D. Das Sharma, R. Blankenship, and D. Berger. An                Packard Enterprise, 2021. Accessed 2025-09-16.
+     introduction to the compute express link (cxl) intercon-   [40] Hewlett Packard Enterprise. Hpe 256 gb (1×256 gb)
+     nect. ACM Computing Surveys, 56(11):1–37, 2024.                 quad rank ×4 ddr5-6400 ec8 registered 3ds smart mem-
+                                                                     ory kit. Technical report, Hewlett Packard Enterprise,
+[29] P. Duraisamy, W. Xu, S. Hare, R. Rajwar, D. Culler,
+                                                                     2025. Product data sheet for 3DS DDR5-6400 256 GB
+     Z. Xu, J. Fan, C. Kennelly, B. McCloskey, D. Mi-
+                                                                     Smart Memory module.
+     jailovic, B. Morris, C. Mukherjee, J. Ren, G. Thelen,
+     P. Turner, C. Villavieja, P. Ranganathan, and A. Vahdat.   [41] S. Hoory, N. Linial, and A. Wigderson. Expander
+     Towards an Adaptable Systems Architecture for Mem-              graphs and their applications. Bulletin of the American
+     ory Tiering at Warehouse-Scale. In ASPLOS, 2023.                Mathematical Society, 43(4):439–561, 2006.
+
+[30] M. El-Batal. Seagate Composable Memory Appliance           [42] T. Huang, Y. Liang, S. Yu, and K. Chen. Txcocket: an
+     (CMA) Architecture. https://www.youtube.com/                    innovative solution for efficient cross-node data trans-
+     watch?v=KCgE0WejXl0, June 2024.                                 mission enabled by cxl-based shared memory. CCF
+     Transactions on High Performance Computing, Jan-              tch-for-a-Composable-Memory-System_FMS-2
+     uary 2025. Regular Paper, Published: 22 January 2025.         024_FINAL.pdf, October 2024.
+
+[43] Y. Huang, H. Chen, N. Ni, Y. Sun, V. Chidambaram,        [54] K. Keeton. Memory-driven computing. In Proceed-
+     D. Tang, and E. Witchel. Tigon: a distributed database        ings of FAST ’17: 15th USENIX Conference on File
+     for a cxl pod. In Proceedings of the 19th USENIX Con-         and Storage Technologies, Santa Clara, CA, Feb. 2017.
+     ference on Operating Systems Design and Implementa-           USENIX Association.
+     tion, OSDI ’25, USA, 2025. USENIX Association.
+                                                              [55] K. Keeton, S. Singhal, and M. A. Raymond. The open-
+[44] Y. Huang, N. Ni, V. Chidambaram, E. Witchel, and              fam api: A programming model for disaggregated per-
+     D. Tang. Pasha: An efficient, scalable database archi-        sistent memory. In S. Pophale, N. S. V. Imam, F. Ader-
+     tecture for cxl pods. In 15th Annual Conference on            holdt, and M. G. Venkata, editors, OpenSHMEM and
+     Innovative Data Systems Research (CIDR ’25), Amster-          Related Technologies. OpenSHMEM in the Era of Ex-
+     dam, The Netherlands, 2025. The University of Texas           treme Heterogeneity, volume 11283 of Lecture Notes
+     at Austin. Published under the Creative Commons               in Computer Science, pages 70–89. Springer, 2019.
+     Attribution 4.0 International (CC-BY 4.0) license.       [56] P. Kennedy. Lenovo has a cxl memory monster with
+[45] P. Hunt, M. Konar, F. P. Junqueira, and B. Reed.              128x 128gb ddr5 dimms, 2024. Accessed: 2024-12-18.
+     Zookeeper: Wait-free coordination for internet-scale     [57] J. Kim, W. J. Dally, and D. Abts. Flattened butterfly: a
+     systems. In Proceedings of the USENIX Annual Tech-            cost-efficient topology for high-radix networks. In Pro-
+     nical Conference (ATC), pages 145–158. USENIX As-             ceedings of the 34th annual international symposium
+     sociation, 2010.                                              on Computer architecture, pages 126–137, 2007.
+[46] D. Huye, Y. Shkuro, and R. R. Sambasivan. Lifting the    [58] J. Kim, W. J. Dally, S. Scott, and D. Abts. Technology-
+     veil on meta’s microservice architecture: Analyses of         driven, highly-scalable dragonfly topology. ACM
+     topology and request workflows. In 2023 USENIX An-            SIGARCH Computer Architecture News, 36(3):77–88,
+     nual Technical Conference (USENIX ATC ’23), 2023.             2008.
+[47] R. Hyatt. The quest for bandwidth and capacity: Mem-     [59] J. Kim, W. J. Dally, B. Towles, and A. K. Gupta.
+     ory edition, 2023. https://www.hpcuserforum.com               Microarchitecture of a high radix router. In 32nd
+     /wp-content/uploads/2023/09/Ronen-Hyatt_U                     International Symposium on Computer Architecture
+     nifabriX_The-Quest-for-Bandwidth-and-Cap                      (ISCA’05), pages 420–431. IEEE, 2005.
+     acity-Memory-Edition_Sept-2023-HPC-UF.pdf.
+                                                              [60] A. Labs. Leo cxl smart memory controllers. Available
+[48] A. Ignatiev, Z. L. Tan, and C. Karamanos. Towards             at https://www.asteralabs.com/products/le
+     universally accessible SAT technology. In SAT, pages          o-cxl-smart-memory-controllers/, December
+     4:1–4:11, 2024.                                               2023. Product Brief.
+[49] Intel® Xeon® 6 Processors. https://www.intel.            [61] K. Lakhotia, M. Besta, L. Monroe, K. Isham, P. Iff,
+     com/content/www/us/en/products/details/pro                    T. Hoefler, and F. Petrini. Polarfly: a cost-effective
+     cessors/xeon/xeon6-e-cores.html. Accessed:                    and flexible low-diameter topology. In SC22: Interna-
+     2025-08-02.                                                   tional Conference for High Performance Computing,
+                                                                   Networking, Storage and Analysis, pages 1–15. IEEE,
+[50] J. Jiang. CXL Switch for Scalable & Composable                2022.
+     Memory Pooling/Sharing. FMS presentation available
+     at https://www.xconn-tech.com/products, 2024.            [62] L. Lamport. The part-time parliament. ACM Trans-
+                                                                   actions on Computer Systems (TOCS), 16(2):133–169,
+[51] A. Kalia, M. Kaminsky, and D. G. Andersen. Data-              May 1998.
+     center rpcs can be general and fast. In 16th USENIX
+     Symposium on Networked Systems Design and Imple-         [63] D. Lee and O. Mutlu. Dram scaling challenges and
+     mentation (NSDI ’19), 2019.                                   solutions. IEEE Micro, 42(2):14–25, 2022.
+
+[52] M. Kalodrich. New supermicro x14 systems, 2024.          [64] D. Lee, T. Willhalm, M. Ahn, S. Mutalik Desai,
+     Accessed: 2024-12-18.                                         D. Booss, N. Singh, D. Ritter, J. Kim, and O. Rebholz.
+                                                                   Elastic use of far memory for in-memory database man-
+[53] J. Kao. CXL 2.0 Switch for a Composable Memory                agement systems. In Proceedings of the 19th Interna-
+     System. https://computeexpresslink.org/wp-c                   tional Workshop on Data Management on New Hard-
+     ontent/uploads/2024/09/Xconn_CXL-2.0-Swi                      ware, pages 35–43, 2023.
+[65] T. Lee, S. K. Monga, C. Min, and Y. I. Eom. Memtis:       [77] J. Liu, H. Hadian, H. Xu, and H. Li. Tiered mem-
+     Efficient memory tiering with dynamic page classifi-           ory management beyond hotness. In Proceedings of
+     cation and page size determination. In Proceedings of          the 19th USENIX Conference on Operating Systems
+     the 29th Symposium on Operating Systems Principles,            Design and Implementation, OSDI ’25, USA, 2025.
+     pages 17–34, 2023.                                             USENIX Association.
+
+[66] T. Leighton and S. Rao. Multicommodity max-flow           [78] J. Liu, H. Xu, D. S. Berger, M. K. Aguilera, and H. Li.
+     min-cut theorems and their use in designing approxima-         Performance predictability in heterogeneous memory.
+     tion algorithms. J. ACM, 46(6):787–832, Nov. 1999.             In Proceedings of the 31st ACM International Confer-
+                                                                    ence on Architectural Support for Programming Lan-
+[67] C. E. Leiserson. Fat-trees: Universal networks for             guages and Operating Systems (ASPLOS), 2026.
+     hardware-efficient supercomputing. IEEE transactions
+     on Computers, 100(10):892–901, 1985.                      [79] N. Luehr. Nvidia collective communications library
+                                                                    (nccl). https://developer.nvidia.com/nccl,
+[68] Lenovo. Lenovo thinksystem sr860 v3 server, 2024.              2016. Accessed 1/1/2025.
+     Accessed: 2024-12-18.
+                                                               [80] T. Ma, Z. Liu, C. Wei, J. Huang, Y. Zhuo, H. Li,
+[69] Lenovo. Implementing cxl memory on linux on                    N. Zhang, Y. Guan, D. Niu, M. Zhang, et al. Hy-
+     thinksystem v4 servers. White paper, 2025.                     draRPC:RPC in the CXL era. In 2024 USENIX Annual
+                                                                    Technical Conference (USENIX ATC 24), pages 387–
+[70] Lenovo. Thinksystem memory summary: 256 gb                     395, 2024.
+     truddr5 3ds registered dimm (ddr5-6400). Technical
+     report, Lenovo Press, July 2025. Memory summary           [81] G. Mackey. You don’t know ’jack’: Cxl fabric or-
+     listing 256 GB 3DS TruDDR5 RDIMM for ThinkSys-                 chestration and management. Available at https:
+     tem servers.                                                   //files.futurememorystorage.com/proceeding
+                                                                    s/2024/20240806_CXLT-102-1_Mackey.pdf, 2024.
+[71] Thinksystem sr650 v3, 2025. Accessed: 2025-04-02,              Presented by Jackrabbit Labs.
+     available at https://www.lenovo.com/us/en/con
+     figurator/dcg/index.html?lfo=7D76A03XNA.                  [82] S. Mahar, E. Hajyjasini, S. Lee, Z. Zhang, M. Shen,
+                                                                    and S. Swanson. Telepathic datacenters: Fast RPCs
+[72] P. Levis, K. Lin, and A. Tai. A case against cxl memory        using shared CXL memory, 2024.
+     pooling. In Proceedings of the 22nd ACM Workshop
+     on Hot Topics in Networks, pages 18–24, 2023.             [83] I. Marvell Technology. Structera a 2504 memory-
+                                                                    expansion controller. Available at https://www.ma
+[73] H. Li, D. S. Berger, L. Hsu, D. Ernst, P. Zardoshti,           rvell.com/content/dam/marvell/en/public-c
+     S. Novakovic, M. Shah, S. Rajadnya, S. Lee, I. Agar-           ollateral/assets/marvell-structera-a-250
+     wal, M. D. Hill, M. Fontoura, and R. Bianchini. Pond:          4-near-memory-accelerator-product-brief
+     CXL-Based Memory Pooling Systems for Cloud Plat-               .pdf, 2024. Product Brief, P/N MV-SLA25041-A0-
+     forms. In ASPLOS, 2023.                                        HF350AA-C000.
+[74] B. Liskov and J. Cowling. Viewstamped replication         [84] Memcached. Memcached. https://memcached.or
+     revisited. Technical Report MIT-CSAIL-TR-2012-021,             g/, 2024.
+     MIT, July 2012.
+                                                               [85] MemVerge. Memverge unveils world’s first cxl-based
+[75] J. Liu, H. Hadian, Y. Wang, D. S. Berger, M. Nguyen,           multi-server shared memory at isc. Press release, May
+     X. Jian, S. H. Noh, and H. Li. Systematic CXL mem-             2023. International Supercomputing Conference (ISC),
+     ory characterization and performance analysis at scale.        Hamburg, Germany.
+     In Proceedings of the 2025 ACM International Confer-
+     ence on Architectural Support for Programming Lan-        [86] MongoDB, Inc. Replica set members, 2025. Up to 50
+     guages and Operating Systems (ASPLOS’25), 2025.                members, 7 voting; common 3–7 voting members.
+
+[76] J. Liu, H. Hadian, Y. Wang, D. S. Berger, M. Nguyen,      [87] D. Moore and D. D. Sharma. CXL 3.0: Enabling
+     X. Jian, S. H. Noh, and H. Li. Systematic CXL Memory           composable systems with expanded fabric capabilities.
+     Characterization and Performance Analysis at Scale,            https://computeexpresslink.org/wp-content
+     page 1203–1217. Association for Computing Machin-              /uploads/2023/12/CXL_3.0-Webinar_FINAL.p
+     ery, New York, NY, USA, 2025.                                  df, October 2022.
+ [88] B. Munger, K. Wilcox, J. Sniderman, C. Tung, B. John-     [101] B. Reidys, P. Zardoshti, I. n. Goiri, C. Irvene, D. S.
+      son, R. Schreiber, C. Henrion, K. Gillespie, T. Burd,           Berger, H. Ma, K. Arya, E. Cortez, T. Stark, E. Bak,
+      H. Fair, D. Johnson, J. White, S. McLelland, S. Bakke,          M. Iyigun, S. Novakovic, L. Hsu, K. Trueba, A. Pan,
+      J. Olson, R. McCracken, M. Pickett, A. Horiuchi,                C. Bansal, S. Rajmohan, J. Huang, and R. Bianchini.
+      H. Nguyen, and T. H. Jackson. “zen 4”: The amd 5nm              Coach: Exploiting temporal patterns for all-resource
+      5.7ghz x86-64 microprocessor core. In 2023 IEEE                 oversubscription in cloud platforms. In Proceedings of
+      International Solid-State Circuits Conference (ISSCC),          the 30th ACM International Conference on Architec-
+      pages 38–39, 2023.                                              tural Support for Programming Languages and Oper-
+                                                                      ating Systems, Volume 1, ASPLOS ’25, page 164–181,
+ [89] O. Mutlu. Memory scaling: A systems architecture                New York, NY, USA, 2025. Association for Computing
+      perspective. International Memory Workshop (IMW),               Machinery.
+      2013.
+ [90] A. Name. Investigating States and Logged Contents in      [102] Pcuo – PCIe®-over-fiber, firefly™ optical cable assem-
+      CXL Memory. PhD thesis, University Name, 2025.                  bly. https://www.samtec.com/products/pcuo.
+                                                                      Accessed 2025-09-11.
+ [91] O. N. s. OCP Server Workgroup. OCP NIC 3.0 Design
+      Specification Version 1.5.0 - Release, September 2024.    [103] I. Samtec. Successful pcie interconnect guidelines,
+      Available at https://drive.google.com/file/d/                   2021. Available at ttps://blog.samtec.com/wp
+      1z7MU6Lpu8xQ19rprxHrL1bjaxtx106iV/view.                        -content/uploads/2021/04/04_15_2021_succ
+                                                                      essful_PCIe_interconnect_guidelines.pdf.
+ [92] D. Ongaro and J. Ousterhout. In search of an under-             Accessed March 11, 2025.
+      standable consensus algorithm. In 2014 USENIX an-
+      nual technical conference (USENIX ATC 14), pages          [104] A. Sanaee, V. Jabrayilov, I. Marinos, A. Kalia, D. Sax-
+      305–319, 2014.                                                  ena, P. Goyal, K. Kaffes, and G. Antichi. Fast
+                                                                      userspace networking for the rest of us. arXiv preprint
+ [93] Oracle. Mysql innodb cluster—introduction, 2025.                arXiv:2502.09281, 2025.
+      Production clusters require at least three instances.
+ [94] Y.-A. Pignolet, S. Schmid, and G. Tredan. Load-           [105] SAP SE. Sap hana tailored data center integra-
+      optimal local fast rerouting for resilient networks. In         tion—frequently asked questions, 2018. FAQ repeating
+      2017 47th Annual IEEE/IFIP International Conference             the 16 worker-node limit for TDI.
+      on Dependable Systems and Networks (DSN), pages           [106] SAP SE. Understanding the maximum number of
+      345–356, 2017.                                                  nodes in sap hana scale-out (kba 3557729), 2024.
+ [95] PostgreSQL Database Management System. https:                   States HANA TDI scale-out is limited to 16 worker
+      //www.postgresql.org/.                                          nodes.
+
+ [96] A. Pourhabibi, M. Sutherland, A. Daglis, and B. Fal-      [107] S. Scargall. Cxl server buyer’s guide: A complete list
+      safi. Cerebros: Evading the rpc tax in datacenters. In          of ga platforms (updated 2025). Blog post, June 2025.
+      Proceedings of MICRO-54: 54th Annual IEEE/ACM
+      International Symposium on Microarchitecture, Virtual     [108] Seagate Technology Team Member(s). Composable
+      Event, Greece, 2021. ACM.                                       memory appliance (cma) base specification. Specifi-
+                                                                      cation, Open Compute Project, Nov. 2024. Seagate
+ [97] A. Rack. Gnrd8-2l2t preliminary ceb specifications,             contribution to OCP CMS; the CFM spec references
+      2024. Accessed: 2024-12-18.                                     this Base Spec.
+ [98] D. Raghavan, P. Levis, M. Zaharia, and I. Zhang. Break-   [109] K. Seemakhupt, B. E. Stephens, S. Khan, S. Liu,
+      fast of champions: Towards zero-copy serialization              H. Wassel, S. H. Yeganeh, A. C. Snoeren, A. Krishna-
+      with nic scatter-gather. In Proceedings of the Work-            murthy, D. E. Culler, and H. M. Levy. A cloud-scale
+      shop on Hot Topics in Operating Systems (HotOS ’21).            characterization of remote procedure calls. In Pro-
+      ACM, 2021.                                                      ceedings of the 29th ACM Symposium on Operating
+ [99] Redis, an in-memory data structure store. http://re             Systems Principles (SOSP ’23), pages 1–17, Koblenz,
+      dis.io.                                                         Germany, 2023. ACM.
+
+[100] Redis Ltd. Scale with redis cluster—recommended           [110] S. Sha, C. Li, Y. Luo, X. Wang, and Z. Wang. vTMM:
+      topologies, 2025. Recommends 6-node production                  Tiered Memory Management for Virtual Machines. In
+      clusters (3 masters + 3 replicas).                              EuroSys, 2023.
+[111] A. Shah, V. Chidambaram, M. Cowan, S. Maleki,             [121] Super Micro Computer, Inc. Storage superserver ssg-
+      M. Musuvathi, T. Mytkowicz, J. Nelson, O. Saarikivi,            121e-ne3x12r datasheet, 2025. Datasheet PDF.
+      and R. Singh. TACCL: Guiding collective algorithm
+                                                                [122] Supermicro A+ Server 2115S-NE332R, 2025. Ac-
+      synthesis using communication sketches. In 20th
+                                                                      cessed: 2025-04-02, available at https://www.thin
+      USENIX Symposium on Networked Systems Design
+                                                                      kmate.com/system/storage-a+-server-2115s
+      and Implementation (NSDI 23), pages 593–612, 2023.
+                                                                     -ne332r.
+[112] S. S. Shrikhande. A survey of balanced incomplete         [123] K. Systems. Kr2280v3 platform intel amd, 2024. Ac-
+      block designs. Journal of Combinatorial Theory, Series          cessed: 2024-12-18.
+      A, 15(3):271–291, 1973.
+                                                                [124] D. Technologies. Cxl-supported dell poweredge plat-
+[113] Silicon Graphics International Corp. SGI UV 300 sys-            forms. Dell InfoHub → “CXL Memory Expanded and
+      tem reliability, availability and serviceability. White         Optimized for Dell PowerEdge Servers”, 2025.
+      paper, Silicon Graphics International Corp., 2016. Ac-
+      cessed 2025-09-16.                                        [125] S. Telian. Pcie gen5 signal integrity implementation.
+                                                                      In DesignCon 2023, 2023. Available at https://si
+[114] S. Singhal, C. R. Crasta, M. Abdulla, F. Barmawer,              guys.com/wp-content/uploads/2023/02/DesCo
+      D. Emberson, R. Ahobala, et al. Openfam: A li-                  n23_PAPER_Track7_PCIeGen5SignalIntegrity
+      brary for programming disaggregated memory. In                  Implemenation_Telian.pdf. Accessed March 11,
+      S. Poole, O. Hernandez, M. Baker, and T. Curtis, edi-           2025.
+      tors, OpenSHMEM and Related Technologies. Open-
+                                                                [126] Y. Tian. Project gismo: Global i/o-free shared memory
+      SHMEM in the Era of Exascale and Smart Networks,
+                                                                      objects. Presented at Flash Memory Summit (FMS)
+      volume 13159 of Lecture Notes in Computer Science,
+                                                                      2023, https://memverge.com/wp-content/uploa
+      pages 21–38. Springer, 2022.
+                                                                      ds/MemVerge-Gismo-FMS2023.pdf, 2023.
+[115] A. Singla, C.-Y. Hong, L. Popa, and P. B. Godfrey.        [127] M. Tirmazi, A. Barker, N. Deng, M. E. Haque, Z. G.
+      Jellyfish: Networking data centers randomly. In 9th             Qin, S. Hand, M. Harchol-Balter, and J. Wilkes. Borg:
+      USENIX Symposium on Networked Systems Design                    the Next Generation. In Proceedings of the fifteenth
+      and Implementation (NSDI ’12), pages 225–238, San               European conference on computer systems, pages 1–14,
+      Jose, CA, apr 2012. USENIX Association.                         2020.
+[116] SK hynix. Fms 2025: Sk hynix presents future of ai        [128] TPC Benchmark C (TPC-C). http://www.tpc.org/
+      and storage through innovative tech showcase. https:            tpcc/.
+      //news.skhynix.com/future-of-memory-and-s
+                                                                [129] TPC Benchmark H (TPC-H). https://www.tpc.or
+      torage-2025/, Aug. 2025. Press Release.
+                                                                      g/tpch/.
+[117] A. B. Smith and J. L. Walrand. Integrated circuit         [130] S. Tu, W. Zheng, E. Kohler, B. Liskov, and S. Madden.
+      yield and cost analysis: A critical area approach. In           Speedy transactions in multicore in-memory databases.
+      Proceedings of the IEEE International Conference on             In Proceedings of the Twenty-Fourth ACM Symposium
+      VLSI Design, pages 115–120. IEEE, 2005.                         on Operating Systems Principles, pages 18–32, 2013.
+[118] P. Solutions. Cxl memory expansion servers from           [131] A. Valadarsky, G. Shahaf, M. Dinitz, and M. Schapira.
+      penguin solutions. Product page / datasheet, 2025.              Xpander: Towards optimal-performance datacenters.
+                                                                      In Proceedings of the 12th International Conference on
+[119] A. Sriraman and A. Dhanotia. Accelerometer: Un-                 Emerging Networking Experiments and Technologies
+      derstanding acceleration opportunities for data center          (CoNEXT ’16), pages 205–219, Heidelberg, Germany,
+      overheads at hyperscale. In Proceedings of the 25th             dec 2016. ACM.
+      International Conference on Architectural Support for
+      Programming Languages and Operating Systems (AS-          [132] S. Vanecek, M. Turner, M. Gajbe, M. Wolf, and
+      PLOS ’20). ACM, 2020.                                           M. Schulz. Modeling the potential of message-free
+                                                                      communication via cxl.mem. In Proceedings of the
+[120] J. Suetterlein, J. Manzano, and A. Marquez. Synchro-            Supercomputing Asia and International Conference
+      nization for cxl based memory. In Proceedings of the            on High Performance Computing in Asia Pacific Re-
+      International Symposium on Memory Systems, MEM-                 gion, SCA/HPCAsia ’26, page 258–270, New York,
+      SYS ’24, page 178–185, New York, NY, USA, 2024.                 NY, USA, 2026. Association for Computing Machin-
+      Association for Computing Machinery.                            ery.
+[133] M. Vuppalapati and R. Agarwal. Tiered memory man-          [143] M. Yin, D. Malkhi, M. K. Reiter, G. G. Gueta, and
+      agement: Access latency is the key! In Proceedings               I. Abraham. Hotstuff: Bft consensus with linearity
+      of the ACM SIGOPS 30th Symposium on Operating                    and responsiveness. In Proceedings of the 2019 ACM
+      Systems Principles, pages 79–94, 2024.                           Symposium on Principles of Distributed Computing,
+                                                                       pages 347–356, 2019.
+[134] M. Wagh and R. Sodke. Compute express link 2.0
+      specification: Memory pooling. Available at https:         [144] Shopify/yjit-bench: Set of benchmarks for the YJIT
+      //computeexpresslink.org/wp-content/upl                          CRuby JIT compiler and other Ruby implementations.
+      oads/2023/12/CXL-2.0-Memory-Pooling.pdf,                         https://github.com/Shopify/yjit-bench.
+      2021. Presented at the CXL Consortium.
+                                                                 [145] J. Zhang, X. Chen, Y. Zhang, and Z. Wang. Dmrpc:
+[135] J. Wahlgren, M. Gokhale, and I. B. Peng. Evaluating              Disaggregated memory-aware datacenter rpc for data-
+      emerging cxl-enabled memory pooling for hpc sys-                 intensive applications. In 2024 IEEE 40th Interna-
+      tems. In 2022 IEEE/ACM Workshop on Memory Cen-                   tional Conference on Data Engineering (ICDE), pages
+      tric High Performance Computing (MCHPC), pages                   3796–3809. IEEE, 2024.
+      11–20. IEEE, 2022.
+                                                                 [146] M. Zhang, T. Ma, J. Hua, Z. Liu, K. Chen, N. Ding,
+[136] X. Wang, B. Ma, J. Kim, B. Koh, H. Kim, and D. Li.               F. Du, J. Jiang, T. Ma, and Y. Wu. Partial failure re-
+      cmpi: Using cxl memory sharing for mpi one-sided and             silient memory management system for (cxl-based)
+      two-sided inter-node communications. In Proceedings              distributed shared memory. In Proceedings of the 29th
+      of the International Conference for High Performance             Symposium on Operating Systems Principles, SOSP
+      Computing, Networking, Storage and Analysis, SC ’25,             ’23, page 658–674, New York, NY, USA, 2023. Asso-
+      page 2216–2232, New York, NY, USA, 2025. Associa-                ciation for Computing Machinery.
+      tion for Computing Machinery.
+                                                                 [147] Y. Zhong, D. S. Berger, C. Waldspurger, R. Wee,
+[137] M. Weisgut, D. Ritter, P. Tözün, L. Benson, and T. Rabl.         I. Agarwal, R. Agarwal, F. Hady, K. Kumar, M. D. Hill,
+      Cxl memory performance for in-memory data process-               M. Chowdhury, et al. Managing memory tiers with
+      ing. Proceedings of the VLDB Endowment, 18(9):3119–              CXL in virtualized environments. In 18th USENIX
+      3133, 2025.                                                      Symposium on Operating Systems Design and Imple-
+                                                                       mentation (OSDI 24), pages 37–56, 2024.
+[138] Meeting Petabyte-scale MemorySystems Challenges
+      with CXLMemory Pooling. https://memverge.com               [148] Y. Zhong, D. S. Berger, P. Zardoshti, E. Saurez, J. Nel-
+      /wp-content/uploads/2022/10/CXL-Forum-OCP                        son, A. Psistakis, J. Fried, and A. Cidon. Beware, PCIe
+      _Samsung-Xconn.pdf.                                              Switches! CXL Pools Are Out to Get You. In Proceed-
+                                                                       ings of the 20th Workshop on Hot Topics in Operat-
+[139] XConn. XC50256 CXL 2.0 Switch Chip. https:                       ing Systems (HotOS XX), Banff, Alberta, Canada, May
+      //www.xconn-tech.com/products, 2024.                             2025. ACM SIGOPS.
+[140] L. Xiang, Z. Lin, W. Deng, H. Lu, J. Rao, Y. Yuan,         [149] Y. Zhong, E. Saurez, A. Psistakis, D. S. Berger, J. Nel-
+      and R. Wang. Nomad:Non-Exclusive memory tier-                    son, J. Fried, P. Zardoshti, D. R. K. Ports, and A. Cidon.
+      ing via transactional page migration. In 18th USENIX             Oasis: Pooling PCIe Devices Over CXL to Boost Uti-
+      Symposium on Operating Systems Design and Imple-                 lization. In Proceedings of the 30th ACM Symposium
+      mentation (OSDI 24), pages 19–35, 2024.                          on Operating Systems Principles (SOSP ’25), 2025.
+[141] C. Xu, Y. Liu, Z. Li, Q. Chen, H. Zhao, D. Zeng,           [150] Z. Zhu, N. Ni, Y. Huang, Y. Sun, Z. Jia, N. S. Kim,
+      Q. Peng, X. Wu, H. Zhao, S. Fu, and M. Guo. FaaS-                and E. Witchel. Lupin: Tolerating partial failures in
+      Mem: Improving Memory Efficiency of Serverless                   a cxl pod. In Proceedings of the 2nd Workshop on
+      Computing with Memory Pool Architecture. In Pro-                 Disruptive Memory Systems, pages 41–50, 2024.
+      ceedings of the 29th ACM International Conference on
+      Architectural Support for Programming Languages and
+      Operating Systems, Volume 3, pages 331–348, 2024.
+
+[142] X. Yang, Q. Hu, J. Li, F. Li, Y. Zhu, Y. Zhou, Q. Lin,
+      J. Dai, Y. Kong, J. Zhang, et al. Beluga: A CXL-
+      Based Memory Architecture for Scalable and Effi-
+      cient LLM KVCache Management. arXiv preprint
+      arXiv:2511.20172, 2025.
+A     Appendix
+
+A.1    Expansion and Pooling Benefits
+The expansion ek of an MPD topology directly yields a lower
+bound on peak MPD usage within a pod:
+Theorem A.1. Let Dk denote the maximum aggregate mem-
+ory demand of any subset of k servers in a pod. Assume a
+worst-case scenario in which, for each k, a subset of k servers
+U ⊆ S that attains Dk also connects to only ek distinct MPDs.
+Then the peak memory usage across all MPDs, denoted L⋆ ,
+satisfies
+                                    Dk
+                      L⋆ ≥ max         ,
+                            1≤k≤|S| ek
+
+where |S| is the number of servers in the pod.
+Proof. Fix k and let U be a subset of k servers that attains
+Dk and, by the assumption, connects to ek distinct MPDs.
+All demand from servers in U must be served by these ek
+MPDs, so at least one of them must carry load at least Dk /ek .
+Therefore L⋆ ≥ Dk /ek for any k. Taking the maximum over k
+completes the proof.
+

@@ -1,0 +1,72 @@
+Provider 100 server x 512 GB = 51200 GB di DRAM. Prezzo tetto 17.97 euro/GB/anno.
+
+== Azure, CPU condivisa (Coach): p=0.49, RAM bloccata s0=8.0% [S3010] -> 4,096 GB bloccati
+  k=25% u=1.0 b=0.0 w=5%: livelli   8,363 GB (  150,277 EUR) | pool da solo  4,096 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA + 1,254 GB (+15.0%,   22,542 EUR, a noi   5,635)
+  k=25% u=1.0 b=0.0 w=10%: livelli   8,363 GB (  150,277 EUR) | pool da solo  4,096 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA + 2,509 GB (+30.0%,   45,083 EUR, a noi  11,271)
+  k=25% u=1.0 b=0.5 w=5%: livelli   8,363 GB (  150,277 EUR) | pool da solo  2,048 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA + 1,254 GB (+15.0%,   22,542 EUR, a noi   5,635)
+  k=25% u=1.0 b=0.5 w=10%: livelli   8,363 GB (  150,277 EUR) | pool da solo  2,048 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA + 2,048 GB (+24.5%,   36,803 EUR, a noi   9,201)
+  k=25% u=0.5 b=0.0 w=5%: livelli   4,181 GB (   75,139 EUR) | pool da solo  4,096 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   627 GB (+15.0%,   11,271 EUR, a noi   2,818)
+  k=25% u=0.5 b=0.0 w=10%: livelli   4,181 GB (   75,139 EUR) | pool da solo  4,096 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA + 1,254 GB (+30.0%,   22,542 EUR, a noi   5,635)
+  k=25% u=0.5 b=0.5 w=5%: livelli   4,181 GB (   75,139 EUR) | pool da solo  2,048 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   627 GB (+15.0%,   11,271 EUR, a noi   2,818)
+  k=25% u=0.5 b=0.5 w=10%: livelli   4,181 GB (   75,139 EUR) | pool da solo  2,048 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA + 1,254 GB (+30.0%,   22,542 EUR, a noi   5,635)
+  k=35% u=1.0 b=0.0 w=5%: livelli  13,509 GB (  242,755 EUR) | pool da solo  4,096 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA + 1,254 GB (+ 9.3%,   22,542 EUR, a noi   5,635)
+  k=35% u=1.0 b=0.0 w=10%: livelli  13,509 GB (  242,755 EUR) | pool da solo  4,096 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA + 2,509 GB (+18.6%,   45,083 EUR, a noi  11,271)
+  k=35% u=1.0 b=0.5 w=5%: livelli  13,509 GB (  242,755 EUR) | pool da solo  2,048 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA + 1,254 GB (+ 9.3%,   22,542 EUR, a noi   5,635)
+  k=35% u=1.0 b=0.5 w=10%: livelli  13,509 GB (  242,755 EUR) | pool da solo  2,048 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA + 2,048 GB (+15.2%,   36,803 EUR, a noi   9,201)
+  k=35% u=0.5 b=0.0 w=5%: livelli   6,754 GB (  121,378 EUR) | pool da solo  4,096 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   627 GB (+ 9.3%,   11,271 EUR, a noi   2,818)
+  k=35% u=0.5 b=0.0 w=10%: livelli   6,754 GB (  121,378 EUR) | pool da solo  4,096 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA + 1,254 GB (+18.6%,   22,542 EUR, a noi   5,635)
+  k=35% u=0.5 b=0.5 w=5%: livelli   6,754 GB (  121,378 EUR) | pool da solo  2,048 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   627 GB (+ 9.3%,   11,271 EUR, a noi   2,818)
+  k=35% u=0.5 b=0.5 w=10%: livelli   6,754 GB (  121,378 EUR) | pool da solo  2,048 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA + 1,254 GB (+18.6%,   22,542 EUR, a noi   5,635)
+
+== Azure, core dedicati (Coach): p=0.29, RAM bloccata s0=18.0% [S3010] -> 9,216 GB bloccati
+  k=25% u=1.0 b=0.0 w=5%: livelli   4,949 GB (   88,940 EUR) | pool da solo  4,949 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   742 GB (+15.0%,   13,341 EUR, a noi   3,335)
+  k=25% u=1.0 b=0.0 w=10%: livelli   4,949 GB (   88,940 EUR) | pool da solo  4,949 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA + 1,485 GB (+30.0%,   26,682 EUR, a noi   6,670)
+  k=25% u=1.0 b=0.5 w=5%: livelli   4,949 GB (   88,940 EUR) | pool da solo  4,608 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   742 GB (+15.0%,   13,341 EUR, a noi   3,335)
+  k=25% u=1.0 b=0.5 w=10%: livelli   4,949 GB (   88,940 EUR) | pool da solo  4,608 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA + 1,485 GB (+30.0%,   26,682 EUR, a noi   6,670)
+  k=25% u=0.5 b=0.0 w=5%: livelli   2,475 GB (   44,470 EUR) | pool da solo  2,475 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   371 GB (+15.0%,    6,670 EUR, a noi   1,668)
+  k=25% u=0.5 b=0.0 w=10%: livelli   2,475 GB (   44,470 EUR) | pool da solo  2,475 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   742 GB (+30.0%,   13,341 EUR, a noi   3,335)
+  k=25% u=0.5 b=0.5 w=5%: livelli   2,475 GB (   44,470 EUR) | pool da solo  2,475 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   371 GB (+15.0%,    6,670 EUR, a noi   1,668)
+  k=25% u=0.5 b=0.5 w=10%: livelli   2,475 GB (   44,470 EUR) | pool da solo  2,475 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   742 GB (+30.0%,   13,341 EUR, a noi   3,335)
+  k=35% u=1.0 b=0.0 w=5%: livelli   7,995 GB (  143,672 EUR) | pool da solo  7,995 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   742 GB (+ 9.3%,   13,341 EUR, a noi   3,335)
+  k=35% u=1.0 b=0.0 w=10%: livelli   7,995 GB (  143,672 EUR) | pool da solo  7,995 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA + 1,485 GB (+18.6%,   26,682 EUR, a noi   6,670)
+  k=35% u=1.0 b=0.5 w=5%: livelli   7,995 GB (  143,672 EUR) | pool da solo  4,608 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   742 GB (+ 9.3%,   13,341 EUR, a noi   3,335)
+  k=35% u=1.0 b=0.5 w=10%: livelli   7,995 GB (  143,672 EUR) | pool da solo  4,608 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA + 1,485 GB (+18.6%,   26,682 EUR, a noi   6,670)
+  k=35% u=0.5 b=0.0 w=5%: livelli   3,998 GB (   71,836 EUR) | pool da solo  3,998 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   371 GB (+ 9.3%,    6,670 EUR, a noi   1,668)
+  k=35% u=0.5 b=0.0 w=10%: livelli   3,998 GB (   71,836 EUR) | pool da solo  3,998 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   742 GB (+18.6%,   13,341 EUR, a noi   3,335)
+  k=35% u=0.5 b=0.5 w=5%: livelli   3,998 GB (   71,836 EUR) | pool da solo  3,998 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   371 GB (+ 9.3%,    6,670 EUR, a noi   1,668)
+  k=35% u=0.5 b=0.5 w=10%: livelli   3,998 GB (   71,836 EUR) | pool da solo  3,998 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   742 GB (+18.6%,   13,341 EUR, a noi   3,335)
+
+== VPS medio, CPU condivisa (ipotesi): p=0.90, RAM bloccata s0=1.6% [ipotesi: 10% server limitati da CPU con 15,7% bloccato come Azure] -> 819 GB bloccati
+  k=25% u=1.0 b=0.0 w=5%: livelli  15,360 GB (  276,019 EUR) | pool da solo    819 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   819 GB (+ 5.3%,   14,721 EUR, a noi   3,680)
+  k=25% u=1.0 b=0.0 w=10%: livelli  15,360 GB (  276,019 EUR) | pool da solo    819 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   819 GB (+ 5.3%,   14,721 EUR, a noi   3,680)
+  k=25% u=1.0 b=0.5 w=5%: livelli  15,360 GB (  276,019 EUR) | pool da solo    410 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   410 GB (+ 2.7%,    7,361 EUR, a noi   1,840)
+  k=25% u=1.0 b=0.5 w=10%: livelli  15,360 GB (  276,019 EUR) | pool da solo    410 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   410 GB (+ 2.7%,    7,361 EUR, a noi   1,840)
+  k=25% u=0.5 b=0.0 w=5%: livelli   7,680 GB (  138,010 EUR) | pool da solo    819 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   819 GB (+10.7%,   14,721 EUR, a noi   3,680)
+  k=25% u=0.5 b=0.0 w=10%: livelli   7,680 GB (  138,010 EUR) | pool da solo    819 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   819 GB (+10.7%,   14,721 EUR, a noi   3,680)
+  k=25% u=0.5 b=0.5 w=5%: livelli   7,680 GB (  138,010 EUR) | pool da solo    410 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   410 GB (+ 5.3%,    7,361 EUR, a noi   1,840)
+  k=25% u=0.5 b=0.5 w=10%: livelli   7,680 GB (  138,010 EUR) | pool da solo    410 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   410 GB (+ 5.3%,    7,361 EUR, a noi   1,840)
+  k=35% u=1.0 b=0.0 w=5%: livelli  24,812 GB (  445,877 EUR) | pool da solo    819 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   819 GB (+ 3.3%,   14,721 EUR, a noi   3,680)
+  k=35% u=1.0 b=0.0 w=10%: livelli  24,812 GB (  445,877 EUR) | pool da solo    819 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   819 GB (+ 3.3%,   14,721 EUR, a noi   3,680)
+  k=35% u=1.0 b=0.5 w=5%: livelli  24,812 GB (  445,877 EUR) | pool da solo    410 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   410 GB (+ 1.7%,    7,361 EUR, a noi   1,840)
+  k=35% u=1.0 b=0.5 w=10%: livelli  24,812 GB (  445,877 EUR) | pool da solo    410 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   410 GB (+ 1.7%,    7,361 EUR, a noi   1,840)
+  k=35% u=0.5 b=0.0 w=5%: livelli  12,406 GB (  222,939 EUR) | pool da solo    819 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   819 GB (+ 6.6%,   14,721 EUR, a noi   3,680)
+  k=35% u=0.5 b=0.0 w=10%: livelli  12,406 GB (  222,939 EUR) | pool da solo    819 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   819 GB (+ 6.6%,   14,721 EUR, a noi   3,680)
+  k=35% u=0.5 b=0.5 w=5%: livelli  12,406 GB (  222,939 EUR) | pool da solo    410 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   410 GB (+ 3.3%,    7,361 EUR, a noi   1,840)
+  k=35% u=0.5 b=0.5 w=10%: livelli  12,406 GB (  222,939 EUR) | pool da solo    410 GB | livelli+pool TCP +   0 GB | livelli+pool RDMA +   410 GB (+ 3.3%,    7,361 EUR, a noi   1,840)
+
+SINTESI caso centrale VPS medio (k=30%, u=1, b=0, w=10%):
+  livelli locali: +19,749 GB = 354,882 EUR/anno tetto, a noi 88,720
+  RAM bloccata nel cluster: 819 GB; pool da solo: +819 GB
+  livelli + pool TCP: +0 GB; livelli + pool RDMA: +819 GB = 14,721 EUR/anno, a noi 3,680
+SINTESI caso Azure CPU condivisa (k=30%, u=1, b=0, w=10%):
+  livelli locali: +10,752 GB = 193,213 EUR/anno; RAM bloccata 4,096 GB; pool da solo +4,096 GB; livelli+pool TCP +0; livelli+pool RDMA +2,509 GB = 45,083 EUR/anno, a noi 11,271
+
+Controllo CPU che blocca la RAM (host 512 GB, 128 thread, listino 2 GB per vCPU):
+  2 GB/vCPU, CPU 1:1 -> RAM vendibile 256 GB, bloccata 256 GB (50%)
+  2 GB/vCPU, CPU 2:1 -> RAM vendibile 512 GB, bloccata 0 GB (0%)
+  2 GB/vCPU, CPU 4:1 -> RAM vendibile 512 GB, bloccata 0 GB (0%)
+  2 GB/vCPU, CPU 16:1 -> RAM vendibile 512 GB, bloccata 0 GB (0%)
+  4 GB/vCPU, CPU 1:1 -> RAM vendibile 512 GB, bloccata 0 GB (0%)
+  4 GB/vCPU, CPU 2:1 -> RAM vendibile 512 GB, bloccata 0 GB (0%)
+  4 GB/vCPU, CPU 4:1 -> RAM vendibile 512 GB, bloccata 0 GB (0%)
+  4 GB/vCPU, CPU 16:1 -> RAM vendibile 512 GB, bloccata 0 GB (0%)

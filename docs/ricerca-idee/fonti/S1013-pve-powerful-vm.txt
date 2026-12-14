@@ -1,0 +1,264 @@
+URL: https://forum.proxmox.com/threads/powerful-virtual-machine.161844/
+Scaricata: 2026-12-14 01:15 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Powerful virtual machine | Proxmox Support Forum
+Home
+Forums
+New posts
+What's new
+Featured content
+New posts
+Latest activity
+Members
+Current visitors
+New profile posts
+Log in
+Register
+What's new
+New posts
+Menu
+Install the app
+Install
+Powerful virtual machine
+Thread starter
+GoXLd
+Start date
+Feb 6, 2025
+Home
+Forums
+Proxmox Datacenter Manager
+Datacenter Manager: Installation and configuration
+You are using an out of date browser. It  may not display this or other websites correctly.
+You should upgrade or use an
+alternative browser
+.
+G
+GoXLd
+New Member
+Jan 18, 2025
+21
+7
+3
+35
+Feb 6, 2025
+#1
+Hello, everyone!
+I have multiple nodes and would like to combine their computing resources to create a single powerful virtual machine. However, after searching the forum, I found old discussions dating back to 2017, and it seems that this feature is still not available. Has anything changed?
+While reading the
+Proxmox Datacenter Manager
+roadmap, I noticed the following points:
+First-class SDN integration, for example, for setting up EVPN between different clusters. Probably the most important feature in the long run.
+Stretching EVPN VNets across clusters
+Support for multiple VRFs across clusters
+Automatic configuration of RT Import/Export
+Click to expand...
+This means that there are plans for
+EVPN implementation
+, but as I understand it, there is still
+no native way to pool compute resources across nodes into a single VM
+.
+I might be missing something—does Proxmox currently support any approach for aggregating CPU and RAM across multiple nodes to create a single high-performance VM? If not, are there any workarounds or alternative solutions within Proxmox?
+I would appreciate any insights, as I would prefer not to switch to another hypervisor.
+dherzig
+Proxmox Staff Member
+Staff member
+Sep 2, 2024
+120
+36
+38
+Feb 6, 2025
+#2
+Hi GoXLd,
+is there a specific Hypervisor you are thinking about? I wouldn't know about any, that claims to interconnect CPU and RAM across physical server borders via network connections. That's the main problems I'd see on this endeavour.  Modern RAM-speeds handled on the mainboard by far exceed what typical NICs can do and similar things are valid for CPU regarding latency. These seem like borders to me that are difficult to be by-passed by software, not matter how great it is written.
+Storage is another thing, you can easily span Ceph across your nodes. But also here, decent networking hardware is prime for performance!
+Depending on your computing needs, one could use clustering workload managers like slurm [0] which is built for distributed workloads. But this is rather different from a 'single' VM, but a way to distribute highly parallel workloads onto distinct computers/servers/VMs. Another project that comes to my mind in this respect would be BOINC [1].
+Best regards,
+Daniel
+[0]
+https://slurm.schedmd.com/overview.html
+[1]
+https://boinc.berkeley.edu/
+Toggle signature
+Best regards,
+Daniel
+Do you already have a Commercial Support Subscription? - If not,
+Buy now
+and read the
+documentation
+Reactions:
+GoXLd
+and
+Johannes S
+G
+GoXLd
+New Member
+Jan 18, 2025
+21
+7
+3
+35
+Feb 6, 2025
+#3
+Hi Daniel,
+Thank you for your response!
+Virtualization is something new to me—I've been working with networking for the past years, but I started exploring virtualization only recently. To add more context: I wanted to try something different—creating
+one big machine out of multiple nodes
+, similar to
+link aggregation
+in networking or how
+enterChannel
+works in distributed computing.
+However, the more I read, the more I understand why this is not feasible—primarily due to
+speed differences between RAM and network interfaces
+. The latency and bandwidth limitations make it nearly impossible to share CPU and RAM between nodes in real-time.
+But what about
+distributing the workload of a single large task
+?
+My idea is to
+run heavyweight AI models
+for training and inference. Instead of trying to aggregate hardware resources into a single VM, would it be possible to distribute one AI workload across multiple nodes in a cluster?
+I've read about
+Slurm
+, Kubernetes, Ray, and DeepSpeed
+, but I'm still trying to figure out the best approach for running a large AI model (400GB in size) efficiently across multiple nodes.
+Would love to hear your thoughts on this!
+Best regards,
+Last edited:
+Feb 6, 2025
+J
+Johannes S
+Distinguished Member
+Sep 7, 2024
+2,935
+2,703
+213
+Feb 6, 2025
+#4
+Usually such things are done on an application level ( like distributedComputing mentioned by you, one prominent example would be Nasas Seti@Home project), where an application is designed in a way to distribute the tasks on a fleet of several clients/nodes.. Another one would be what large research institutions do in their simulations and calculations. For example I would expect that CERN knows a lot on this topic (their papers on storage e.g. their Ceph cluster are quite insightful, maybe they have something on their compute clusters as well).
+So if you want to do this you need to use a software (e.G. an AI LLMA) which is designed to allow such usecases or need to develop your own.
+Kubernetes, Openstack or ProxmoxVE in the end only give you the Infrastructure for your applications to actually to the work you still need develop and setup the applications, whether you are developing them yourself or using already existing ones.  At least if we talk about virtualization on the architecture Vmware and KVM (the kernel level hypervisor of Linux which is utilized by ProxmoxVE), maybe super-computers or other plattforms for computational sciences are designed differently (I have no idea to be honest and havn't meet my former coworker who now works at the computing center of our old university for a long time, otherwise I would ask him
+)
+Reactions:
+dherzig
+and
+GoXLd
+fireon
+Distinguished Member
+Proxmox Subscriber
+Oct 25, 2010
+4,689
+606
+183
+Austria/Graz
+deepdoc.at
+Feb 6, 2025
+#5
+Yes, the application must be able to do something like that. Years ago, I had a compiler cluster for Gentoo. It worked very well. Just as an example.
+Toggle signature
+Best Regards
+Fireon
+Deutsch PVE Dokumentation: https://deepdoc.at/dokuwiki/doku.php?id=virtualisierung
+DEEPDOC.AT - enjoy your brain
+Reactions:
+dherzig
+,
+Johannes S
+and
+GoXLd
+D
+deakus
+New Member
+Proxmox Subscriber
+Jan 7, 2025
+12
+13
+3
+Feb 6, 2025
+#6
+You could create your own application "cluster" on top of proxmox. There are a number of components, pacemaker,keep-alived, corosync, nginx. It depends on the app, but these are first tools i would consider
+Example:
+https://www.youtube.com/watch?v=hPfk0qd4xEY
+im currently looking at this myself:
+https://github.com/exo-explore/exo
+Reactions:
+dherzig
+,
+GoXLd
+and
+Johannes S
+G
+GoXLd
+New Member
+Jan 18, 2025
+21
+7
+3
+35
+Feb 6, 2025
+#7
+deakus said:
+You could create your own application "cluster" on top of proxmox. There are a number of components, pacemaker,keep-alived, corosync, nginx. It depends on the app, but these are first tools i would consider
+Example:
+https://www.youtube.com/watch?v=hPfk0qd4xEY
+im currently looking at this myself:
+https://github.com/exo-explore/exo
+Click to expand...
+Looks like someone was impressed by HSRP
+Thank you so much for this information!
+You must log in or register to reply here.
+Share:
+Bluesky
+LinkedIn
+Reddit
+Email
+Share
+Link
+Home
+Forums
+Proxmox Datacenter Manager
+Datacenter Manager: Installation and configuration
+About
+The Proxmox community has been around for many years and offers help and support for
+Proxmox VE, Proxmox Backup Server, Proxmox Datacenter Manager, and Proxmox Mail Gateway.
+We think our community is one of the best thanks to people like you!
+Quick Navigation
+Home
+Get Subscription
+Wiki
+Downloads
+Proxmox Customer Portal
+About
+Get your subscription!
+The Proxmox team works very hard to make sure you are running the best software and getting stable updates and security enhancements, as well as quick enterprise support. Tens of thousands of happy customers have a Proxmox subscription. Get yours easily in our online shop.
+Buy now!
+Cookies
+Proxmox Support Forum - Light Mode
+Contact us
+Terms and rules
+Privacy policy
+Help
+Home
+RSS
+Community platform by XenForo
+®
+© 2010-2026 XenForo Ltd.
+Top
+Bottom
+Back
+We value your privacy
+We use essential
+cookies
+to make this site work, and optional cookies to enhance your experience.
+See further information and configure your preferences
+Accept all cookies
+Reject optional cookies
+Essential cookies
+These cookies are required to enable core functionality such as security, network management, and accessibility. You may not reject these.
+Optional cookies
+We deliver enhanced functionality for your browsing experience by setting these cookies. If you reject them, enhanced functionality will be unavailable.
+Third-party cookies
+Cookies set by third parties may be required to power functionality in conjunction with our captcha service provider for security and anti-spam purposes.
+Detailed cookie usage
+Privacy policy
+Save cookie preferences

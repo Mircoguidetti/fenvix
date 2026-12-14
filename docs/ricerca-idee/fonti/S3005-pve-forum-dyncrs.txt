@@ -1,0 +1,194 @@
+URL: https://forum.proxmox.com/threads/question-about-proxmox-cluster-resource-scheduling.185636/
+Scaricata: 2026-12-14 01:14 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Question about Proxmox Cluster Resource Scheduling | Proxmox Support Forum
+Home
+Forums
+New posts
+What's new
+Featured content
+New posts
+Latest activity
+Members
+Current visitors
+New profile posts
+Log in
+Register
+What's new
+New posts
+Menu
+Install the app
+Install
+Question about Proxmox Cluster Resource Scheduling
+Thread starter
+josephnp
+Start date
+Aug 10, 2026
+Home
+Forums
+Proxmox Virtual Environment
+Proxmox VE: Installation and configuration
+You are using an out of date browser. It  may not display this or other websites correctly.
+You should upgrade or use an
+alternative browser
+.
+J
+josephnp
+New Member
+Apr 6, 2026
+10
+0
+1
+Aug 10, 2026
+#1
+Proxmox Cluster Resource Scheduling currently running with these settings
+Scheduling Mode - Dynamic Load
+Rebalance on Start - Check
+Automatic Rebalance - Check
+Imbalance Threshold - 30
+Rebalancing Method = TOPSIS
+Hold duration - default (3)
+Minimum imbalance improvement = 10
+There is a VM that's usually using 90 - 95% of its assigned memory of 128 GB. It's constantly being migrated between the nodes and I'm not sure why. I thought the migration only happens if the node is being pressurized, instead of just the VM. The nodes in the cluster have 768 GB of memory and don't have much load on it. The VM workload profile is memory intensive.
+Francois Baillargeon
+Member
+Proxmox Subscriber
+Jun 23, 2026
+72
+35
+18
+Quebec city, Canada
+www.croit.io
+Aug 10, 2026
+#2
+I'd try and raise the minimum imbalance to say 25 so it stops doing it so frequently see where it lands.
+You could also change the hold duration to a higher value
+Toggle signature
+croit Consulting / Training / 24x7 Support & Management - https://www.croit.io/services/proxmox
+J
+josephnp
+New Member
+Apr 6, 2026
+10
+0
+1
+Aug 10, 2026
+#3
+Regardless of threshold/margin/hold-duration tuning (within reasonable ranges), the reported cluster imbalance sits around 36-40%, and the 128GB/95%-utilized VM gets migrated repeatedly without the imbalance meaningfully or durably dropping afterward. I had to up the threshold to 45% to stop it.
+Here's my cluster setup at the moment:
+5 nodes, each with 768 GB memory
+1 HA-managed VM per node, sizes ranging from 32 GB to 256 GB
+One VM (128 GB allocated) consistently runs at ~95% of its own assigned memory; the other 4 VMs use a much smaller fraction of their respective allocations
+Overall node-level resource usage is low across the board — nowhere near capacity on any node
+From the docs, cluster imbalance is derived from the standard deviation and mean of individual node loads, normalized to 0-100%. Given that I only have 1 VM per node, and one VM is using a much higher fraction of its allocation than the others, my working theory is that this naturally produces a persistently high relative spread (something like a coefficient of variation) even though absolute utilization is low cluster-wide — and that moving the VM around doesn't fix this because the outlier just changes nodes rather than the underlying variance improving.
+Given this topology, is there a recommended way to configure CRS so it doesn't chase a statistically unfixable imbalance — e.g., is excluding a single VM from dynamic rebalancing (while keeping it in HA) supported, or is a much higher static threshold the only practical option?
+UdoB
+Distinguished Member
+Proxmox Subscriber
+Nov 1, 2016
+4,039
+2,803
+273
+Germany
+Aug 11, 2026
+#4
+josephnp said:
+e.g., is excluding a single VM from dynamic rebalancing (while keeping it in HA) supported
+Click to expand...
+Sure: in <your vm> - top right "More" - "Manage HA" you can find two checkboxes, one being "Auto-Rebalance [x]".
+I did
+not
+test the actual behavior, but I would give it a try...
+Toggle signature
+Best regards, Udo B.
+I always advocate using ZFS. Please, don't feel pushed to use it. You just should know what you're missing, if you do
+not
+use it
+Note that I'm talking about my Homelab usually, except otherwise noted.
+drwadu
+Proxmox Staff Member
+Staff member
+Dec 1, 2025
+14
+7
+8
+Aug 18, 2026
+#5
+josephnp said:
+Regardless of threshold/margin/hold-duration tuning (within reasonable ranges), the reported cluster imbalance sits around 36-40%, and the 128GB/95%-utilized VM gets migrated repeatedly without the imbalance meaningfully or durably dropping afterward. I had to up the threshold to 45% to stop it.
+Here's my cluster setup at the moment:
+5 nodes, each with 768 GB memory
+1 HA-managed VM per node, sizes ranging from 32 GB to 256 GB
+One VM (128 GB allocated) consistently runs at ~95% of its own assigned memory; the other 4 VMs use a much smaller fraction of their respective allocations
+Overall node-level resource usage is low across the board — nowhere near capacity on any node
+Click to expand...
+one thing to keep in mind about what causes imbalance and why migrations might not be effective is that non-HA-managed VMs contribute to imbalance too, but other than HA-managed resources they cannot be moved around to reduce imbalance
+josephnp said:
+From the docs, cluster imbalance is derived from the standard deviation and mean of individual node loads, normalized to 0-100%. Given that I only have 1 VM per node, and one VM is using a much higher fraction of its allocation than the others, my working theory is that this naturally produces a persistently high relative spread (something like a coefficient of variation) even though absolute utilization is low cluster-wide — and that moving the VM around doesn't fix this because the outlier just changes nodes rather than the underlying variance improving.
+Click to expand...
+your working theory sounds plausible
+josephnp said:
+Given this topology, is there a recommended way to configure CRS so it doesn't chase a statistically unfixable imbalance — e.g., is excluding a single VM from dynamic rebalancing (while keeping it in HA) supported, or is a much higher static threshold the only practical option?
+Click to expand...
+lifting the threshold is an option, so is unticking "Auto-Rebalance [x]". However, tbh I'd rather not constrain the CRS that much. Instead I'd suggest tweaking the "Minimum imbalance improvement" value, because I'd rather have the CRS not find a good enough migration than not even trigger at a reasonably high amount of imbalance
+Last edited:
+Aug 18, 2026
+Reactions:
+dakralex
+You must log in or register to reply here.
+Share:
+Bluesky
+LinkedIn
+Reddit
+Email
+Share
+Link
+Home
+Forums
+Proxmox Virtual Environment
+Proxmox VE: Installation and configuration
+About
+The Proxmox community has been around for many years and offers help and support for
+Proxmox VE, Proxmox Backup Server, Proxmox Datacenter Manager, and Proxmox Mail Gateway.
+We think our community is one of the best thanks to people like you!
+Quick Navigation
+Home
+Get Subscription
+Wiki
+Downloads
+Proxmox Customer Portal
+About
+Get your subscription!
+The Proxmox team works very hard to make sure you are running the best software and getting stable updates and security enhancements, as well as quick enterprise support. Tens of thousands of happy customers have a Proxmox subscription. Get yours easily in our online shop.
+Buy now!
+Cookies
+Proxmox Support Forum - Light Mode
+Contact us
+Terms and rules
+Privacy policy
+Help
+Home
+RSS
+Community platform by XenForo
+®
+© 2010-2026 XenForo Ltd.
+Top
+Bottom
+Back
+We value your privacy
+We use essential
+cookies
+to make this site work, and optional cookies to enhance your experience.
+See further information and configure your preferences
+Accept all cookies
+Reject optional cookies
+Essential cookies
+These cookies are required to enable core functionality such as security, network management, and accessibility. You may not reject these.
+Optional cookies
+We deliver enhanced functionality for your browsing experience by setting these cookies. If you reject them, enhanced functionality will be unavailable.
+Third-party cookies
+Cookies set by third parties may be required to power functionality in conjunction with our captcha service provider for security and anti-spam purposes.
+Detailed cookie usage
+Privacy policy
+Save cookie preferences

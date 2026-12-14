@@ -1,0 +1,4 @@
+URL: https://www.memverge.com/
+Scaricata: 2026-12-14 01:15 UTC
+HTTP: 000 text/html curl: (56) CONNECT tunnel failed, response 403
+---

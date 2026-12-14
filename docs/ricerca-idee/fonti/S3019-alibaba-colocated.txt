@@ -1,0 +1,746 @@
+URL: https://arxiv.org/pdf/1808.02919
+Scaricata: 2026-12-14 01:18 UTC
+HTTP: 200 application/pdf 
+---
+                                                          Characterizing Co-located Datacenter Workloads:
+                                                                       An Alibaba Case Study
+
+                                                                                         Yue Cheng, Zheng Chai, Ali Anwar†
+
+                                                                                George Mason University † IBM Research–Almaden
+                                         ABSTRACT                                                                  While confirming old issues still surprisingly persist (e.g., the strag-
+                                                                                                                   gler issues for batch workloads) that have long been observed in
+arXiv:1808.02919v2 [cs.DC] 15 Aug 2018
+
+
+
+
+                                         Warehouse-scale cloud datacenters co-locate workloads with differ-
+                                         ent and often complementary characteristics for improved resource         other work [11, 42], we make several unique insightful findings.
+                                         utilization. To better understand the challenges in managing such         Some of them may be specific to the Alibaba infrastructure, but we
+                                         intricate, heterogeneous workloads while providing quality-assured        believe the generality is critical and applicable to designers, admin-
+                                         resource orchestration and user experience, we analyze Alibaba’s          istrators, and users of co-located resource management systems.
+                                         co-located workload trace, the first publicly available dataset with      Our key findings are summarized as follows:
+                                         precise information about the category of each job. Two types                Overbooking, over-provisioning, and over-commitment.
+                                         of workload—long-running, user-facing, containerized production           Overbooking happens at long-running container deployment phase
+                                         jobs, and transient, highly dynamic, non-containerized, and non-          but just sparsely, only for few jobs that may not have strict over-
+                                         production batch jobs—are running on a shared cluster of 1313             booking requirements (e.g., CPU core sharing). Over-provisioning
+                                         machines. Our multifaceted analysis reveals insights that we be-          mainly happens for long-running containerized jobs for accom-
+                                         lieve are useful for system designers and IT practitioners working        modating potential load spikes; but most time long-running jobs
+                                         on cluster management systems.                                            are CPU-inactive, leaving co-located batch jobs ample opportunity
+                                                                                                                   space for elastic resource over-commitment for improved cluster re-
+                                         1   INTRODUCTION                                                          source utilization. Long-running jobs are more memory-demanding,
+                                         While modern datacenter management systems play a central role            hence yielding an overall cluster memory utilization higher than
+                                         in delivering quality-assured cloud computing services, warehouse-        that of CPU.
+                                         scale datacenter infrastructure often comes with a tremendously              Notoriously persistent old issues. Old issues such as poorly
+                                         huge cost of low resource utilization. Google’s production cluster        predicted resource usage and stragglers for batch job workloads still
+                                         trace analysis reports that the overall utilization are between 20–       persist at Alibaba’s datacenters. Accurate resource usage estimation
+                                         40% [9] most of the time. Another study [31] observes that a fraction     for batch jobs is not an urgently demanding mission since non-
+                                         of Amazon servers hosting EC2 virtual machines (VMs) show an              production batch jobs can always over-commit resources that are
+                                         average CPU utilization of 7% over one week.                              reserved but not utilized by long-running production jobs. On the
+                                            To improve resource utilization and thereby reduce costs, lead-        other hand, straggler issues still exist and demand fixings at either
+                                         ing cloud infrastructure operators such as Google and Alibaba             administrator or developer side.
+                                         co-locate transient batch jobs with long-running, latency-sensitive,         Co-location implications. High resource sharing means intri-
+                                         user-facing jobs [17, 39] on the same cluster. Workload co-location       cate resource contentions at different levels of the software stack,
+                                         resembles hypervisor-based server consolidation [16] but at mas-          and potentially high performance interference. Our analysis also
+                                         sive datacenter scale. At its core, the driving force is what is called   reveals evidences implying that Alibaba’s workload-specific sched-
+                                         a Datacenter Operating System [41], managing job scheduling, re-          ulers for long-running and batch jobs may not be as cohesively
+                                         source allocation, and so on. As one example, Google’s Borg [39]          coordinated as they should, stressing the need for a more integrated,
+                                         adopts the workload co-location technique by leveraging resource          co-location-optimized solution.
+                                         isolation provided by Linux containers [6].                               2    BACKGROUND AND RELATED WORK
+                                            Workload co-location has become a common practice [17, 39]             Cluster trace studies. In 2011, Google open-sourced the first pub-
+                                         and there have been studies focusing on enabling more efficient co-       licly available cluster trace data [3] spanning several clusters. Reiss
+                                         location based cluster management [24, 25, 30, 34, 37, 45]. To better     et al. [36] study the heterogeneity and dynamicity properties of
+                                         facilitate the understanding of interactions among the co-located         the Google workloads. Other works [26, 32, 44] focus their studies
+                                         workloads and their real-world operational demands Alibaba re-            on different aspects of the Google trace. Alibaba, the largest cloud
+                                         cently released a cluster usage and co-located workload dataset [1],      service provider in China, released their cluster trace [1] in late
+                                         which was collected from Alibaba’s production cluster in a 24-hour        2017. Different from the Google trace, the Alibaba trace contains
+                                         period.                                                                   information about the two co-located container and batch job work-
+                                            We perform a characterization case study targeting Alibaba’s           loads, facilitating better understanding of their interactions and
+                                         co-located long-running and batch job workloads across several di-        interferences. Lu et al. [33] perform characterization of the Alibaba
+                                         mensions. We analyze the resource request and reservation patterns,       trace to reveal basic workload statistics. Our study is focused on
+                                         resource usage, workload dynamicity, straggler issues, interaction        providing a unique and microscopic view about how the co-located
+                                         and interference of co-located workloads, among other aspects.            workloads interact and impact each other.
+                                      Level-0
+        SigmaMaster                  Controller                FuxiMaster
+
+                                       Level-0
+                                        data
+
+
+             Sigma                     Level-0                      Fuxi
+             Agent                      agent                      Agent
+
+                                                                                                                              (a) CPU usage.                                        (b) Memory usage.
+            container
+                container
+          container 1 2 3                          Job 1       Job 2                                                        Figure 2: Cluster resource usage (hour 11–23).
+            Production Jobs                        Non-Production Jobs
+             (Long-running)                              (Batch)                                                        35%                                                     35%
+
+
+
+
+                                                                                             Frac of time at avg util
+
+
+
+
+                                                                                                                                                     Frac of time at avg util
+                                                                                                                        30%                                                     30%
+Figure 1: Alibaba cluster management system architecture. Each                                                          25%                                                     25%
+server machine has an instance of Sigma agent and Fuxi agent                                                            20%                                                     20%
+which coordinate with the Level-0 management component to en-                                                           15%                                                     15%
+                                                                                                                        10%                                                     10%
+able Sigma and Fuxi schedulers to work together.                                                                         5%                                                      5%
+                                                                                                                         0%0% 20% 40% 60% 80% 100%                               0%0% 20% 40% 60% 80% 100%
+   Cluster management systems. A series of state-of-the-art                                                                      CPU usage                                              Memory usage
+cluster management systems (CMSs) support co-located long-running
+                                                                                                                          (a) Average CPU usage.                                 (b) Average memory usage.
+and batch services. Monolithic CMSs such as Borg [39]1 (and its
+open-sourced implementation Kubernetes [5]) and Quasar [25] use                                                             Figure 3: Histogram of average resource usage.
+a centralized resource scheduler for performing resource allocation                          making effort to co-locate them on shared clusters. In Section 6 we
+and management. Two-level CMSs such as Mesos [29] adopts a                                   analyze Alibaba’s workload co-location and its implication.
+hierarchical structure where a Level-0 resource manager is used to                              Alibaba cluster trace. The Alibaba cluster trace captures de-
+jointly coordinate multiple Level-1 application-specific schedulers.                         tailed statistics for the co-located workloads of long-running and
+Other CMSs achieve low-latency scheduling by using approaches                                batch jobs over a course of 24 hours. The trace consists of three
+such as shared-state parallel schedulers [37].                                               parts: (1) statistics of the studied homogeneous cluster of 1313 ma-
+   Alibaba’s CMS and co-located workloads. Alibaba’s CMS re-                                 chines, including each machine’s hardware configuration2 , and the
+sembles the architecture of a two-level CMS, as shown in Figure 1.                           runtime {CPU, Memory, Disk} resource usage for a duration of 12
+The logical architecture consists of three component: (1) a global                           hours (the 2nd half of the 24-hour period); (2) long-running job
+Level-0 controller. (2) a Sigma [7] scheduler that manages the long-                         workloads, including a trace of all container deployment requests
+running workload, and (3) a Fuxi [46] scheduler that manages the                             and actions, and a resource usage trace for 12 hours; (3) co-located
+batch workloads. Sigma is responsible for scheduling online ser-                             batch job3 workloads, including a trace of all batch job requests and
+vice containers [8] for the production jobs. These online ser-                               actions, and a trace of per-instance resource usage over 24 hours.
+vices are user-facing, and typically require low latency and high                            Unlike the Google trace [36] that lacks precise information about
+performance. Sigma has been used for large-scale container deploy-                           exact purpose of individual jobs, the Alibaba trace well compen-
+ment purposes by Alibaba for several years. It has also been used                            sates this by tracing the two different workloads separately, thus
+during the Alibaba Double 11 Global Shopping Festival. We analyze                            offering researchers visibility of real-world operational demands of
+the long-running workloads in Section 4. Fuxi, on the other hand,                            co-located workloads.
+manages non-containerized non-production batch jobs. Fuxi
+is used for vast amounts of data processing and complex large-scale                          3                          OVERALL CLUSTER USAGE
+computing type applications. Fuxi employs data-driven multi-level
+pipelined parallel computing framework, which is compatible with                             We start with the overall cluster usage to understand the aggregated
+MapReduce [23], Map-Reduce-Merge [40], and other batch pro-                                  workload characteristics. Figure 2 shows the per-machine resource
+gramming modes. We study the batch workloads in Section 5. The                               usage temporal pattern across the 12-hour duration. Cluster CPU
+Level-0 mechanism coordinates and manages both types of work-                                utilization (Figure 2(a)) is at medium level (40%–50%) for the first 4
+loads (Sigma and Fuxi) for coordinated global operations. Particu-                           hours but decreases during the rest time, while memory utilization
+larly the Level-0 controller performs four important functionalities.                        (Figure 2(b)) is above 50% in majority of the time. This can also be
+(1) manages colocation clusters, (2) performs resource matching                              reflected from Figure 3, which shows the average usage distribution.
+between each scheduling tenant, (3) strategies for everyday use                              The cluster spends over 80% of its time running between 10%–30%
+and use during large-scale promotions, and (4) performs exception                            CPU usage (Figure 3(a)). Average memory usage (Figure 3(b)) is
+detection and processing. Different types of workloads were run-                             2 Over 99.6% machines have the same hardware composition (64-core CPU, normalized
+ning on separate clusters before 2015, since when Alibaba has been                           memory capacity 0.69, and normalized disk capacity 1, except a few with slightly
+                                                                                             different memory capacity).
+                                                                                             3 Each job is a directed acyclic graph (DAG), having one or more tasks; each task has
+1 Technically, Borg partitions the whole cluster into cells and assigns a replicated
+                                                                                             multiple instances; all instances within a task execute the same binary; instance is the
+scheduler for each cell that provides a certain set of services, e.g., batch services.       smallest scheduling unit of a batch job scheduler.
+                                                                                         2
+                    120             Reserved CPU
+                    100             Reserved mem
+    # CPU cores
+
+
+                     80
+
+
+
+
+                                                                             Fraction
+                     60
+                     40                                                     1.0
+                     20                                                     0.5
+                      0            200 400 600 800 1000 1200
+                                                                            0.0
+                                          Machine ID
+Figure 4: Distribution of reserved resources at container creation
+                                                                                                          (a) CPU usage.                          (b) Memory usage.
+time across the cluster (note reserved memory capacity (normal-
+                                                                                                     Figure 8: Container job resource usage (hour 11–23).
+ized) are shown on secondary Y-axis).
+
+                    700                              637
+                                                                                            get all 64 cores reserved for containerized long-running applica-
+                    600
+    # of machines
+
+
+
+
+                                                                                            tions; 60–80% of memory on 74% machines are reserved for contain-
+                    500                                                                     ers. Deep troughs in Figure 4 are due to zero container deployment
+                    400
+                    300                           249
+                                                                                            on the machines. In fact, container management systems such as
+                    200 175                                                                 Sigma [7] need to consider a lot of other constraints when per-
+                    100 21                      78
+                                              44 2 31541 2 1
+                      00 3 202 3 3 3405 261311 60
+                                                                                            forming scheduling for long-running containers, including affinity
+                                                                              1
+                                                          80        100       120           and anti-affinity constraints (e.g., co-locating applications that be-
+                                  # reserved CPU cores                                      long to the same services for reducing network cost, or co-locating
+                               Figure 5: Histogram of reserved CPU cores.                   applications with complementary runtime behaviors), application
+                                                                                            priorities, whether or not the co-located applications tolerate re-
+                    350                  320 345 307
+                    300
+                                                                                            source overbooking of the same host machine [27]. A side effect
+    # of machines
+
+
+
+
+                    250                                                                     of such multi-constraint multi-objective optimization is that the
+                    200 198                                                                 number of containers is unevenly distributed across the cluster as
+                    150                                                                     shown in Figure 7.
+                    100              66                                                        Resource usage. The container workload trace (container_usage.csv)
+                     50       4 6 28                 33
+                            1
+                      00% 20% 40% 60% 80% 100%          1 1                                 samples the resource usage of each container every 5 minutes. We
+                                                          120% 140%                         aggregate all the container-level resource usage statistics by the
+                                  Reserved % memory                                         machine ID based on container → machine_ID mapping recorded
+                               Figure 6: Histogram of reserved memory.                      in the container_event.csv file and plot the resource usage heat
+                          20                                                                map shown in Figure 8. The dominating pattern is the horizontal
+                                                                                            stripes across the 12-hour tracing period4 . Each stripe corresponds
+                          15
+           # containers
+
+
+
+
+                                                                                            to one machine holding multiple containers, clearly reflecting the
+                          10                                                                long-running nature5 of containerized applications. Another ob-
+                           5                                                                servation we make is that, even though Sigma tries to balance out
+                           0       200     400      600 800     1000 1200
+                                                                                            the amount of reserved resources (as one constraint of the sched-
+                                                                                            uling heuristic), the actual CPU and memory usage by container
+                                                   Machine ID                               workloads are imbalanced across all machines.
+                    Figure 7: Distribution of containers across the cluster.                   Resource Over-provisioning and Usage Dynamicity. To bet-
+relatively higher and in over 55% of the time the machines have                             ter understand the observed resource usage imbalance, we compare
+a memory usage above 50%. Google trace analysis [36] reports                                the reserved CPU and memory capacity with the actual usage, as
+that the CPU and memory usage were capped at 60% and 50%,                                   shown in Figure 9. We make the following observations: (1) CPU
+respectively. In contrast, at Alibaba, memory tends to be more                              resources are over-provisioned by all containers (Figure 9(a)), while
+precious with over half of the capacity consumed for over half of                           memory resources are over-committed by a large majority of con-
+the time.                                                                                   tainers (Figure 9(b)). (2) The CPU and memory request patterns are
+                                                                                            clearly visible—CPU requests have 4 distinguishable patterns while
+4             LONG-RUNNING JOB WORKLOADS                                                    memory requests have 6. (3) ∼ 60% of containers are inactive in
+                                                                                            terms of CPU usage, having less than 1% average CPU utilization
+Resource reservation. We first calculate the per-machine resource
+                                                                                            with the maximum percentile capped at 3%; average resource us-
+amount requested and reserved by containerized long-running jobs
+                                                                                            age correlates to temporal stability—the more resource consumed
+from the container request trace (container_event.csv). Figure 4
+                                                                                            on average, the higher the temporal variation tends to be—this is
+show that, except for a few servers with overbooked CPUs (spikes
+in machine 671–679, and semi-spikes in machine 797–829), the                                4 The wide dark blue stripe showing no container activity is due to that Alibaba
+machine-level CPU allocation are consistently capped at 64–the                              intentionally leave a portion of machines as buffer area which, if the long-running
+maximum number of CPU cores of one machine. Figure 5 and Fig-                               applications (containers) are of low load, are solely designated for running batch jobs.
+                                                                                            When online service are experiencing high load, batch jobs running in buffer area can
+ure 6 plot the same trend: for both CPU and memory allocation,                              be evicted and resources can be preempted by the containers [7].
+                                                                                            5 Container re-scheduling and migration is not fully supported in Sigma yet.
+overbooking is rare but does exist; about half of the machines (637)
+                                                                                        3
+                               100%
+      Fraction of containers
+
+
+                                80%
+                                60%
+                                40%                                            Reserved CPU
+                                                                               Max CPU util
+                                20%                                            Avg CPU util
+                                                                               Min CPU util
+                                 0%0    2        4    6       8      10    12      14         16
+                                                          # CPU cores
+                                                                                                                     (a) CPU usage.                                             (b) Memory usage.
+                                                       (a) CPU.
+                                                                                                                 Figure 10: Batch job resource usage (hour 11–23).
+                               100%                                                                                                                                        100%
+    Fraction of containers
+
+
+
+
+                                80%
+
+
+
+
+                                                                                                                                                   Fraction of task inst
+                                                                                                                                                                            80%
+                                60%                                                                                                                                         60%
+                                40%                                       Max memory util                                                                                   40%
+                                                                          Avg memory util
+                                                                          Min memory util                                                                                   20%
+                                20%
+                                                                          Reserved memory                                                                                    0% 0   1     2 3 4 5         6
+                                 0%0%       2%       4%       6%          8%        10%                                                                                                 Avg_usage/req
+                                                          % memory
+                                                                                                                 (a) Avg vs. requested CPU.                                (b) Avg/requested CPU ratio.
+                                                     (b) Memory.
+                                                                                                                                                                         100%
+Figure 9: Reserved CPU and memory vs. their actual usage. We
+
+
+
+
+                                                                                                                                                 Fraction of task inst
+                                                                                                                                                                          80%
+break down each container’s 12-hour usage changes into {Min, Avg,
+                                                                                                                                                                          60%
+Max} to show the dynamicity. The X-axis is sorted by the reserved
+                                                                                                                                                                          40%
+resource amount.
+                                                                                                                                                                          20%
+especially true for CPU; memory usage dynamicity is not as high                                                                                                            0%       5     10 15 20 25
+as that of CPU. (4) Most containers have a higher average memory                                                                                                                        Avg_usage/req
+usage above 2%, which is as expected since containers need a mini-
+                                                                                                               (c) Avg vs. requested memory.                               (d) Avg/requested memory.
+mum amount of memory to keep online services functional. This
+                                                                                                       Figure 11: CDF of the average CPU and memory usage relative to
+is, in fact, consistent with the well-studied behaviors of web-scale
+                                                                                                       the resource request for the corresponding task instance.
+distributed storage workloads [12–14, 18, 19].
+    Insights. Based on the observations, we infer the following. (1) A                                 accuracy of the results by comparing it against the sum of all batch
+majority of the long-running containerized interactive services stay                                   task instances’ runtime usage values under a certain timestamp.
+inactive (at least during the 12-hour trace period); this finding is                                   The vertical stripes (batch job waves) in Figure 10 is due to the
+consistent with other interactive workload studies [15, 35]6 , im-                                     dynamic nature of batch job workloads—task instances are tran-
+plying a demand for elastic interactive service systems. (2) Long-                                     sient and most of them finish in seconds. We can also observe that,
+running services are relatively more memory-hungry; ample CPU                                          within a single wave, the CPU and memory resource usage are
+resources reserved through resource over-provisioning are needed                                       roughly balanced across the cluster (later quantitatively demon-
+to provide performance guarantee (stringent latency and through-                                       strated in Section 6), except for some regions with no batch jobs
+put requirement); this is especially true for in-memory computing                                      scheduled (i.e., the horizontal, dark blue stripes). This is because:
+whose first-priority resources are essentially memory7 . (3) It is                                     (1) Fuxi is not constrained by data locality thanks to compute and
+possible to make accurate resource usage prediction based on the                                       storage disaggregated infrastructure at Alibaba (for batch jobs all
+temporal usage dynamicity profiling [21], especially for memory                                        data are stored and accessed remotely [2]), hence task instances can
+which has a relatively stable usage pattern (see Figure 9(b)); the                                     be scheduled anywhere there is enough resource8 ; (2) Fuxi adopts
+prediction can be used for more informed resource management                                           an incremental scheduling heuristic that incrementally fulfills the
+decision making such as container re-scheduling/migration.                                             resource demands at per-machine level [46].
+5                       BATCH JOB WORKLOADS                                                               Figure 11 depicts the CDFs of requested CPU amount vs. run-
+Resource usage. The batch job workloads exhibit different re-                                          time CPU usage. The over-commitment trend is clearly shown in
+source patterns compared to that of containerized long-running                                         Figure 11(a) and Figure 11(c). Quantitatively, ∼ 30% task instances
+job workloads. We calculate the batch job workload resource usage                                      use CPU cores more than requested (Figure 11(b)), while more than
+shown in Figure 10 by subtracting the usage of containers (Figure 8)                                   70% task instances have an overcommitment ratio (avд_usaдe : req
+from the overall usage (Figure 2) of the cluster. We confirmed the                                     ratio) from 1–5 (Figure 11(d)). This is understandable, as a large
+                                                                                                       number of short-task-dominated, transient batch jobs can elasti-
+6 E.g., Facebook’s largest Memcached pool ETC deploys hundreds of Memcached
+                                                                                                       cally over-commit resources that are originally reserved by the
+servers but only absorbs an incredibly low average of 50K queries per second [15].
+7 Being consistent with the observations made in the Memcached workload study [15],                    over-provisioned long-running jobs.
+companies like Facebook use a large Memcached pool driven by the huge demand for
+                                                                                                       8 Batch job trace has no disk statistics capturing intermediate data storage usage.
+large memory capacity.
+                                                                                                   4
+                                                                                        (a) Straggler ratio distribution.    (b) CDF of straggler ratios.
+          (a) Execution waves.                    (b) DAG.
+Figure 12: Job 556’s execution profile; blue squares correspond to
+the start of the makespan for a specific task instance, and orange
+circles correspond to the end of the makespan. Figure 12(a) depicts
+the task waves with Y-axis showing the machine IDs. Figure 12(b)
+plots the job DAG with Y-axis showing the task IDs. S1: Straggler 1;
+S2: Straggler 2; T2933: Task 2933. We can infer the DAG dependencies
+as follows: T2932 waits for T2943 to complete; T2943 depends on
+T2933; T2933 waits for all tasks of the 1s t wave to finish.
+                                                                                       (c) Starvation delay distribution.   (d) CDF of starvation delays.
+   Task scheduling. The trace files batch_task.csv and batch_instance.csvFigure 13: Straggler and starver analysis. In Figure 13(a) and Fig-
+contain the detailed batch job profile information including job         ure 13(c), the X-axis is sorted smallest to largest by the number of
+composition (how many tasks per job and how many instances per           instances per task.
+task), spacial (how task instances are mapped to the machines) and
+temporal information (how long each task instance runs), and aver-       slower than the rest, which seems a common case due to either
+age/max resource usage (though not complete). By combining the           misconfiguration (e.g., disabling speculative execution [4]) or se-
+spacial/temporal and job composition information, we can easily          verely imbalanced load (e.g., a task instance getting more work to
+infer the DAG structure of a specific batch job.                         do than the rest). (2) Some task instances have long execution time
+   One question we want to answer is whether the well-studied            and hence suffer a higher chance of getting failed; failed instances
+issue [11, 42] still persists in Alibaba’s datacenters–The answer        get re-scheduled (caught in the trace) and as a result suffer long
+is surprisingly yes. To illustrate the impact of stragglers on job       starvation delay. (3) A straggler is spotted and interrupted9 at a
+performance, Figure 12 visualizes Job 556’s execution. We can easily     very late time (one extreme example in the trace: few hours after
+spot two stragglers. S1, which has a starting timestamp same as the      99% of task instances of have finished the execution, while most
+rest other instances of the same task T2938 but an end timestamp         of other task instances finish in seconds) by Fuxi; as a result, Fuxi
+way behind the rest, results in delayed scheduling and execution         launches a speculative backup instance, which may finish quick or
+of T2933 (the 2nd wave in Figure 12(a)). S2, belonging to T2943,         take very long time to finish; either way, this scenario results in a
+has a lagged starting timestamp greater than that of the rest; a         false positive long starvation delay, or much worse–an extremely
+direct result is the delayed execution of T2932 (the 4t h wave in        large straggler ratio. (4) Some task instance is interrupted and gets
+Figure 12(a)). To distinguish between these two typical cases, we        indefinitely starved (possibly due to low priority) while waiting for
+call the S1 kind of task instances as stragglers, and the S2 kind of     re-scheduling, resulting in surprisingly long starvation delay.
+tasks instances starvers.                                                    Insights. Based on the observations, we infer the following.
+   We then scan the execution profiles of all tasks included in the      (1) Workloads of transient batch jobs with many short-lived tasks
+trace. We iterate through all tasks and calculate the straggler ra-      exhibit resource patterns perfectly complementing that of over-
+tios (defined as the ratio of the maximum and minimum instance           provisioned, long-running, mostly CPU-inactive, containerized
+makespan of the corresponding tasks) and starvation delays (de-          applications; those free resources not yet consumed by the long-
+fined as the difference between the largest and the smallest instance    running applications have to be efficiently utilized by batch jobs;
+starting timestamp of the corresponding tasks). Figure 13(a) and         essentially, this is key to improve the overall cluster utilization; fur-
+Figure 13(c) depict the straggler and starver distribution, respec-      thermore, users do not quite care about accurately estimating the
+tively. As the task size (i.e., number of instances per task) increases, actual resource usage of the to-be-submitted batch jobs10 ; (2) The
+the straggler ratio and starvation delay increases accordingly. As       notoriously persisting straggler issues might be eliminated by en-
+shown in Figure 13(b), around 50% tasks have a straggler ratio of        forcing/adding more comprehensive configuration settings at the
+1, because half of them have 1 or 2 instances. ∼ 7% tasks have           administrator/developer side or via more careful data partitioning
+a straggler ratio greater than 5×, with the highest as 8522×. Fig-       planning at the user side. For example, for interrupted task instances
+ure 13(d) shows that ∼ 4% tasks have a starvation delay longer than      that are suffering from starvation (Fuxi failed to re-schedule them
+100 seconds, with the longest as 23379 seconds.
+   We further investigate the reasons by looking into the detailed       9 Fuxi’s speculative execution technique where Fuxi interrupts long-tail instance and
+task traces. Straggler patterns included in the trace and possible       launches backup instance [46].
+causes are classified as follows. (1) Some straggler is significantly    10 Our hypothesis got confirmed by Alibaba engineers.
+
+                                                                              5
+        90%                                               100%                                            12                                           25
+        80%                                                                                               10
+        70%                                                80%                                                                                         20
+        60%                                                                                                8
+
+
+
+
+                                               % memory
+        50%                                                60%                                                                                         15
+% CPU
+
+
+
+
+                                                                                                           6
+
+
+
+
+                                                                                                                                                MPKI
+        40%
+
+
+
+
+                                                                                                    CPI
+        30%                                                40%                                                                                         10
+                                                                                                           4
+        20%                                                20%                                                                                          5
+        10%                                                                                                2
+         0%                                                 0%                                             0                                            0
+                   ly
+
+
+                              ted
+
+
+                                        ted
+
+
+
+
+                                                                    ly
+
+
+                                                                               ted
+
+
+                                                                                         ted
+
+
+
+
+                                                                                                               %)
+
+                                                                                                                       %)
+
+                                                                                                                               %)
+
+
+                                                                                                                                     [0, )
+                                                                                                                                           %)
+
+
+
+                                                                                                                                                            %)
+
+                                                                                                                                                                    %)
+
+                                                                                                                                                                            %)
+
+
+                                                                                                                                                                                  [0, )
+                                                                                                                                                                                        %)
+               on
+
+
+
+
+                                                                   on
+
+
+
+
+                                                                                                                                          %
+
+
+
+
+                                                                                                                                                                                       %
+                             ca
+
+
+                                           a
+
+
+
+
+                                                                               ca
+
+
+                                                                                            a
+
+
+
+
+                                                                                                           [40
+
+
+                                                                                                                    40
+
+                                                                                                                            30
+
+                                                                                                                                    20
+                                                                                                                                        10
+
+
+
+                                                                                                                                                        [80
+
+
+                                                                                                                                                                 80
+
+                                                                                                                                                                         60
+
+                                                                                                                                                                                 40
+                                                                                                                                                                                     20
+                                        oc
+
+
+
+
+                                                                                         oc
+              tch
+
+
+
+
+                                                                 tch
+                          -lo
+
+
+
+
+                                                                            -lo
+
+
+
+
+                                                                                                                    %,
+
+                                                                                                                          %,
+
+                                                                                                                                  %,
+
+
+
+
+                                                                                                                                                                 %,
+
+                                                                                                                                                                       %,
+
+                                                                                                                                                                              %,
+                                    o-l
+
+
+
+
+                                                                                     o-l
+              Ba
+
+
+
+
+                                                             Ba
+                         co
+
+
+
+
+                                                                          co
+
+
+
+
+                                                                                                                 [30
+
+                                                                                                                         [20
+
+                                                                                                                               [10
+
+
+
+
+                                                                                                                                                              [60
+
+                                                                                                                                                                      [40
+
+                                                                                                                                                                            [20
+                                  Ac
+
+
+
+
+                                                                                    Ac
+                        tch
+
+
+
+
+                                                                         tch
+                                                                                                                    CPU usage range                           Memory usage range
+                               LR
+
+
+
+
+                                                                                LR
+                    Ba
+
+
+
+
+                                                                       Ba
+               (a) CPU usage.                                    (b) Memory usage.                                     (a) CPI.                                   (b) MPKI.
+
+
+Figure 14: Box-and-whisker plots showing CPU and memory us-                                         Figure 15: Box-and-whisker plots showing maximum CPI and
+age distributions. Batch only: the machine region hosting batch jobs                                MPKI distribution as a function of machine’s resource usage range
+only; Batch co-located: batch jobs’ resource usage in region hosting                                (for both CPI and MPKI the lower the better).
+both batch and long-running applications (LRA); LRA co-located:
+LRA’s resource usage in region hosting both.
+                                                                                                    a homogeneous resource pool, regardless of the co-existence of
+in time), some priority-based scheme (e.g., MLFQ-liked schedul-                                     the long-running container deployment; however, the heterogene-
+ing heuristic [20]) may help. Users also take responsibilities. Users                               ity caused by Sigma should be hinted via the global Level-0 con-
+should carefully plan on data partitioning to avoid imbalanced input                                troller [7] to Fuxi for more efficient resource scheduling. For exam-
+assignments.                                                                                        ple, a smart global controller would be able to detect low resource
+                                                                                                    utilization and take action by accommodating more batch jobs at
+6       WORKLOAD CO-LOCATION                                                                        Batch only region. Multiple workload-specific resource schedulers
+Resource usage Recall that Figure 8 shows machine region in the                                     demand a better global controller design that cohesively manages
+cluster with no container deployment (the dark blue horizontal                                      complex co-located workloads—this may be directly applicable to
+stripe). We are particularly interested in how Fuxi [46] allocates                                  Alibaba’s two-level CMS architecture; we argue, however, that the
+resources in such Batch only machine region. We thus partition                                      generality of the insights is critical for system designers and IT
+the cluster into a Batch only region where only batch jobs are                                      practitioners working on CMSs as well.
+running, and a Co-located region where both long-running and
+batch jobs are sharing the resources. Figure 14 depicts the CPU and
+                                                                                                    7     CONCLUSION, DISCUSSION POINTS, AND
+memory resource usage distribution as a function of workload type
+and partitioned machine region. We observe that in Batch only                                             FUTURE WORK
+region the average resource utilization is almost the same as that of                               Aiming at improving the overall resource utilization, workload co-
+batch jobs in Co-located region. This implies that: (1) Batch only                                  location results in exponentially increased complexity for warehouse-
+region’s resource utilization is significantly lower than that of the                               scale datacenter resource management. Analysis of the Alibaba
+co-located region; and (2) Fuxi–the batch scheduler–does not take                                   cluster trace reveals such challenges, for which new resource sched-
+into account the resource usage heterogeneity caused by co-located                                  uling approach that has a deeper sense of co-location will likely be
+long-running job workloads.                                                                         necessary. We believe that our findings will lead to hot discussion on
+   Performance metrics The container trace records the runtime                                      the following points of interest. (1) How to improve current global
+performance metrics including mean/maximum CPI (cycles per                                          coordinator design so as to seamlessly incorporates the diversified
+instruction) and MPKI (memory accesses per kilo-instructions). To                                   but complementary workload behaviors of co-located workloads
+study the container co-location impact on performance, we break                                     for more efficient resource management? (2) What machine learn-
+down the CPU and memory resource usage into ranges and parti-                                       ing (ML) algorithms are most suitable and how much training data
+tion the cluster based on that. Figure 15 plots the maximum CPI and                                 is needed for accurately predicting the resource dynamicity and
+MPKI distributions at different resource usage ranges at per ma-                                    footprint of container workloads or even the highly dynamic batch
+chine level. Statistically, both CPI and MPKI (the major percentiles                                workloads with interferences [21]? (3) Potential issues introduced
+e.g. medium) reaches the highest at highest resource utilization:                                   to designers of CMSs when co-locating more than 2 types of work-
+40%+ for CPU usage, and 80%+ for memory usage. Outliers at other                                    loads with diversified dynamicity and resource usage patterns. A
+usage ranges do exist and account for only a negligible set of data                                 particular point of interest is co-locating and managing large-scale
+points. Note that the resource usage here accounts for both con-                                    ML workloads [10, 28, 43] with intensive use of heterogeneous
+tainerized long-running applications and non-containerized batch                                    accelerators [22, 38]. In the future, we would like to investigate and
+job workloads. This also implies that co-location tends to introduce                                explore the above directions as well.
+performance interference when resource contention (i.e., resource
+usage) increases.                                                                                      Acknowledgments. We thank Dr. Haiyang Ding from Alibaba for
+   Insights Based on the observations, we infer the following. Fuxi                                 his valuable feedback on an early version of this manuscript. This
+makes seemingly independent scheduling decisions by assuming                                        work was sponsored by GMU.
+                                                                                                6
+REFERENCES                                                                                     [26] Di, S., Kondo, D., and Cirne, W. Characterization and comparison of cloud
+ [1] Alibaba production cluster data. https://github.com/alibaba/clusterdata.                       versus grid workloads. In 2012 IEEE International Conference on Cluster Computing
+ [2] Alibaba Vendor BoF. https://www.usenix.org/conference/fast18/bofs#alibaba.                     (Sept 2012), pp. 230–238.
+ [3] Google cluster workload traces. https://github.com/google/cluster-data.                   [27] Garefalakis, P., Karanasos, K., Pietzuch, P., Suresh, A., and Rao, S. Medea:
+ [4] Hadoop Tutorial: Fault Tolerance. https://developer.yahoo.com/hadoop/tutorial/                 Scheduling of long running applications in shared production clusters. In ACM
+     module4.html.                                                                                  EuroSys ’18 (2018).
+ [5] Kubernetes: Production-Grade Container Orchestration. https://kubernetes.io/.             [28] Harlap, A., Tumanov, A., Chung, A., Ganger, G. R., and Gibbons, P. B. Proteus:
+ [6] Linux Containers. https://linuxcontainers.org/.                                                Agile ml elasticity through tiered reliability in dynamic resource markets. In
+ [7] Maximizing CPU Resource Utilization on Alibaba’s Servers. https://102.alibaba.                 Proceedings of the Twelfth European Conference on Computer Systems (New York,
+     com/detail/?id=61.                                                                             NY, USA, 2017), EuroSys ’17, ACM, pp. 589–604.
+ [8] Pouch - An Efficient Enterprise-class Rich Container Engine. https://github.com/          [29] Hindman, B., Konwinski, A., Zaharia, M., Ghodsi, A., Joseph, A. D., Katz, R.,
+     alibaba/pouch.                                                                                 Shenker, S., and Stoica, I. Mesos: A platform for fine-grained resource sharing
+ [9] The Datacenter as a Computer: An Introduction to the Design of                                 in the data center. In Proceedings of the 8th USENIX Conference on Networked
+     Warehouse-Scale Machines, Second edition.                  https://doi.org/10.2200/            Systems Design and Implementation (Berkeley, CA, USA, 2011), NSDI’11, USENIX
+     S00516ED2V01Y201306CAC024.                                                                     Association, pp. 295–308.
+[10] Abadi, M., Barham, P., Chen, J., Chen, Z., Davis, A., Dean, J., Devin, M.,                [30] Janus, P., and Rzadca, K. Slo-aware colocation of data center tasks based on
+     Ghemawat, S., Irving, G., Isard, M., Kudlur, M., Levenberg, J., Monga, R.,                     instantaneous processor requirements. In Proceedings of the 2017 Symposium on
+     Moore, S., Murray, D. G., Steiner, B., Tucker, P., Vasudevan, V., Warden,                      Cloud Computing (New York, NY, USA, 2017), SoCC ’17, ACM, pp. 256–268.
+     P., Wicke, M., Yu, Y., and Zheng, X. Tensorflow: A system for large-scale                 [31] Liu, H. A measurement study of server utilization in public clouds. In 2011 IEEE
+     machine learning. In 12th USENIX Symposium on Operating Systems Design and                     Ninth International Conference on Dependable, Autonomic and Secure Computing
+     Implementation (OSDI 16) (Savannah, GA, 2016), USENIX Association, pp. 265–                    (Dec 2011), pp. 435–442.
+     283.                                                                                      [32] Liu, Z., and Cho, S. Characterizing machines and workloads on a google cluster.
+[11] Ananthanarayanan, G., Ghodsi, A., Shenker, S., and Stoica, I. Effective                        In 2012 41st International Conference on Parallel Processing Workshops (Sept 2012),
+     straggler mitigation: Attack of the clones. In Presented as part of the 10th USENIX            pp. 397–403.
+     Symposium on Networked Systems Design and Implementation (NSDI 13) (Lombard,              [33] Lu, C., Ye, K., Xu, G., Xu, C. Z., and Bai, T. Imbalance in the cloud: An analysis
+     IL, 2013), USENIX, pp. 185–198.                                                                on alibaba cluster trace. In 2017 IEEE International Conference on Big Data (Big
+[12] Anwar, A., Cheng, Y., Gupta, A., and Butt, A. R. Taming the cloud object                       Data) (Dec 2017), pp. 2884–2892.
+     storage with mos. In Proceedings of the 10th Parallel Data Storage Workshop (New          [34] Mars, J., Tang, L., Hundt, R., Skadron, K., and Soffa, M. L. Bubble-up: Increas-
+     York, NY, USA, 2015), PDSW ’15, ACM, pp. 7–12.                                                 ing utilization in modern warehouse scale computers via sensible co-locations.
+[13] Anwar, A., Cheng, Y., Gupta, A., and Butt, A. R. Mos: Workload-aware                           In Proceedings of the 44th Annual IEEE/ACM International Symposium on Microar-
+     elasticity for cloud object stores. In Proceedings of the 25th ACM International               chitecture (New York, NY, USA, 2011), MICRO-44, ACM, pp. 248–259.
+     Symposium on High-Performance Parallel and Distributed Computing (New York,               [35] Nishtala, R., Fugal, H., Grimm, S., Kwiatkowski, M., Lee, H., Li, H. C., McElroy,
+     NY, USA, 2016), HPDC ’16, ACM, pp. 177–188.                                                    R., Paleczny, M., Peek, D., Saab, P., Stafford, D., Tung, T., and Venkatara-
+[14] Anwar, A., Mohamed, M., Tarasov, V., Littley, M., Rupprecht, L., Cheng, Y.,                    mani, V. Scaling memcache at facebook. In Presented as part of the 10th USENIX
+     Zhao, N., Skourtis, D., Warke, A. S., Ludwig, H., Hildebrand, D., and Butt,                    Symposium on Networked Systems Design and Implementation (NSDI 13) (Lombard,
+     A. R. Improving docker registry design based on production workload analysis.                  IL, 2013), USENIX, pp. 385–398.
+     In 16th USENIX Conference on File and Storage Technologies (FAST 18) (Oakland,            [36] Reiss, C., Tumanov, A., Ganger, G. R., Katz, R. H., and Kozuch, M. A. Hetero-
+     CA, 2018), USENIX Association, pp. 265–278.                                                    geneity and dynamicity of clouds at scale: Google trace analysis. In Proceedings
+[15] Atikoglu, B., Xu, Y., Frachtenberg, E., Jiang, S., and Paleczny, M. Workload                   of the Third ACM Symposium on Cloud Computing (New York, NY, USA, 2012),
+     analysis of a large-scale key-value store. In Proceedings of the 12th ACM SIG-                 SoCC ’12, ACM, pp. 7:1–7:13.
+     METRICS/PERFORMANCE Joint International Conference on Measurement and                     [37] Schwarzkopf, M., Konwinski, A., Abd-El-Malek, M., and Wilkes, J. Omega:
+     Modeling of Computer Systems (New York, NY, USA, 2012), SIGMETRICS ’12,                        Flexible, scalable schedulers for large compute clusters. In Proceedings of the
+     ACM, pp. 53–64.                                                                                8th ACM European Conference on Computer Systems (New York, NY, USA, 2013),
+[16] Barham, P., Dragovic, B., Fraser, K., Hand, S., Harris, T., Ho, A., Neugebauer,                EuroSys ’13, ACM, pp. 351–364.
+     R., Pratt, I., and Warfield, A. Xen and the art of virtualization. In Proceedings         [38] Tumanov, A., Zhu, T., Park, J. W., Kozuch, M. A., Harchol-Balter, M., and
+     of the Nineteenth ACM Symposium on Operating Systems Principles (New York,                     Ganger, G. R. Tetrisched: Global rescheduling with adaptive plan-ahead in
+     NY, USA, 2003), SOSP ’03, ACM, pp. 164–177.                                                    dynamic heterogeneous clusters. In Proceedings of the Eleventh European Con-
+[17] Burns, B., Grant, B., Oppenheimer, D., Brewer, E., and Wilkes, J. Borg, omega,                 ference on Computer Systems (New York, NY, USA, 2016), EuroSys ’16, ACM,
+     and kubernetes. Queue 14, 1 (Jan. 2016), 10:70–10:93.                                          pp. 35:1–35:16.
+[18] Cheng, Y., Gupta, A., and Butt, A. R. An in-memory object caching framework               [39] Verma, A., Pedrosa, L., Korupolu, M., Oppenheimer, D., Tune, E., and Wilkes,
+     with adaptive load balancing. In Proceedings of the Tenth European Conference on               J. Large-scale cluster management at google with borg. In Proceedings of the
+     Computer Systems (New York, NY, USA, 2015), EuroSys ’15, ACM, pp. 4:1–4:16.                    Tenth European Conference on Computer Systems (New York, NY, USA, 2015),
+[19] Cidon, A., Rushton, D., Rumble, S. M., and Stutsman, R. Memshare: a dynamic                    EuroSys ’15, ACM, pp. 18:1–18:17.
+     multi-tenant key-value cache. In 2017 USENIX Annual Technical Conference                  [40] Yang, H.-c., Dasdan, A., Hsiao, R.-L., and Parker, D. S. Map-reduce-merge:
+     (USENIX ATC 17) (Santa Clara, CA, 2017), USENIX Association, pp. 321–334.                      Simplified relational data processing on large clusters. In Proceedings of the 2007
+[20] Corbató, F. J., Merwin-Daggett, M., and Daley, R. C. An experimental                           ACM SIGMOD International Conference on Management of Data (New York, NY,
+     time-sharing system. In Proceedings of the May 1-3, 1962, Spring Joint Computer                USA, 2007), SIGMOD ’07, ACM, pp. 1029–1040.
+     Conference (New York, NY, USA, 1962), AIEE-IRE ’62 (Spring), ACM, pp. 335–344.            [41] Zaharia, M., Hindman, B., Konwinski, A., Ghodsi, A., Joesph, A. D., Katz,
+[21] Cortez, E., Bonde, A., Muzio, A., Russinovich, M., Fontoura, M., and Bian-                     R., Shenker, S., and Stoica, I. The datacenter needs an operating system. In
+     chini, R. Resource central: Understanding and predicting workloads for improved                Proceedings of the 3rd USENIX Conference on Hot Topics in Cloud Computing
+     resource management in large cloud platforms. In ACM SOSP ’17 (2017).                          (Berkeley, CA, USA, 2011), HotCloud’11, USENIX Association, pp. 17–17.
+[22] Cui, H., Zhang, H., Ganger, G. R., Gibbons, P. B., and Xing, E. P. Geeps: Scalable        [42] Zaharia, M., Konwinski, A., Joseph, A. D., Katz, R., and Stoica, I. Improving
+     deep learning on distributed gpus with a gpu-specialized parameter server. In                  mapreduce performance in heterogeneous environments. In Proceedings of the 8th
+     Proceedings of the Eleventh European Conference on Computer Systems (New York,                 USENIX Conference on Operating Systems Design and Implementation (Berkeley,
+     NY, USA, 2016), EuroSys ’16, ACM, pp. 4:1–4:16.                                                CA, USA, 2008), OSDI’08, USENIX Association, pp. 29–42.
+[23] Dean, J., and Ghemawat, S. Mapreduce: Simplified data processing on large                 [43] Zhang, H., Stafman, L., Or, A., and Freedman, M. J. Slaq: Quality-driven
+     clusters. In Proceedings of the 6th Conference on Symposium on Opearting Systems               scheduling for distributed machine learning. In Proceedings of the 2017 Symposium
+     Design & Implementation - Volume 6 (Berkeley, CA, USA, 2004), OSDI’04, USENIX                  on Cloud Computing (New York, NY, USA, 2017), SoCC ’17, ACM, pp. 390–404.
+     Association, pp. 10–10.                                                                   [44] Zhang, Q., Zhani, M. F., Zhang, S., Zhu, Q., Boutaba, R., and Hellerstein, J. L.
+[24] Delimitrou, C., and Kozyrakis, C. Paragon: Qos-aware scheduling for hetero-                    Dynamic energy-aware capacity provisioning for cloud computing environments.
+     geneous datacenters. In Proceedings of the Eighteenth International Conference on              In Proceedings of the 9th International Conference on Autonomic Computing (New
+     Architectural Support for Programming Languages and Operating Systems (New                     York, NY, USA, 2012), ICAC ’12, ACM, pp. 145–154.
+     York, NY, USA, 2013), ASPLOS ’13, ACM, pp. 77–88.                                         [45] Zhang, X., Tune, E., Hagmann, R., Jnagal, R., Gokhale, V., and Wilkes, J.
+[25] Delimitrou, C., and Kozyrakis, C. Quasar: Resource-efficient and qos-aware                     Cpi2: Cpu performance isolation for shared compute clusters. In Proceedings of
+     cluster management. In Proceedings of the 19th International Conference on                     the 8th ACM European Conference on Computer Systems (New York, NY, USA,
+     Architectural Support for Programming Languages and Operating Systems (New                     2013), EuroSys ’13, ACM, pp. 379–391.
+     York, NY, USA, 2014), ASPLOS ’14, ACM, pp. 127–144.                                       [46] Zhang, Z., Li, C., Tao, Y., Yang, R., Tang, H., and Xu, J. Fuxi: A fault-tolerant
+                                                                                                    resource management and job scheduling system at internet scale. Proc. VLDB
+                                                                                           7
+Endow. 7, 13 (Aug. 2014), 1393–1404.
+
+
+
+
+                                       8
+

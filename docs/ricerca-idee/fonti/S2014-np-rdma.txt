@@ -1,0 +1,819 @@
+URL: https://arxiv.org/pdf/2310.11062
+Scaricata: 2026-12-14 01:16 UTC
+HTTP: 200 application/pdf 
+---
+                                                    NP-RDMA: Using Commodity RDMA without
+                                                               Pinning Memory
+                                              Huijun Shen, Guo Chen∗ , Bojie Li, Xingtong Lin, Xingyu Zhang, Xizheng Wang,
+                                              Amit Geron, Shamir Rabinovitch, Haifeng Lin, Han Ruan, Lijun Li, Jingbin Zhou,
+                                                                                 Kun Tan
+                                         ABSTRACT                                                                              31]. However, an RDMA application must “pin” the memory
+                                         Remote Direct Memory Access (RDMA) has been haunted                                   region before local and remote accesses, which fixedly allo-
+arXiv:2310.11062v1 [cs.NI] 17 Oct 2023
+
+
+
+
+                                         by the need of pinning down memory regions. Pinning lim-                              cates physical memory pages for virtual addresses and makes
+                                         its the memory utilization because it impedes on-demand                               the memory non-swappable.
+                                         paging and swapping. It also increases the initialization la-                            Pinning has several drawbacks. First, pinning affects mem-
+                                         tency of large memory applications from seconds to min-                               ory utilization. Even if a page is never accessed, it still occu-
+                                         utes. To remove memory pining, existing approaches often                              pies physical memory, invalidating on-demand paging. Also,
+                                         require special hardware which supports page fault, and still                         pages cannot be swapped out under memory pressure, thus
+                                         have inferior performance. We propose NP-RDMA, which                                  cannot expand the capacity of DRAMs with inexpensive disks.
+                                         removes memory pinning during memory registration and                                 Second, pinning complicates programming, since applications
+                                         enables dynamic page fault handling with commodity RDMA                               cannot utilize existing virtual memory abstraction offered by
+                                         NICs. NP-RDMA does not require NICs to support page                                   the operating system (OS). Many applications therefore main-
+                                         fault. Instead, by monitoring local memory paging and swap-                           tain small pinned buffer for communication and copy data
+                                         ping with MMU-notifier, combining with IOMMU/SMMU-                                    on both sending and receiving, undermining the efficiency of
+                                         based address mapping, NP-RDMA efficiently detects and                                RDMA. Finally, pinning memory during initialization is slow
+                                         handles page fault in the software with near-zero additional                          for applications with large memory footprint, which takes
+                                         latency to non-page-fault RDMA verbs. We implement an                                 several minutes for hundreds GB of memory.
+                                         LD_PRELOAD library (with a modified kernel module),                                      To remove memory pining, existing approaches often re-
+                                         which is fully compatible with existing RDMA applications.                            quire special Network Interface Card (NIC) hardware that
+                                         Experiments show that NP-RDMA adds only 0.1∼2 𝜇s la-                                  supports page fault. Mellanox ODP1 [10, 29] modifies NICs
+                                         tency under non-page-fault scenarios. Moreover, NP-RDMA                               to re-RDMA the data upon page faults. However, it needs
+                                         adds only 3.5∼5.7 𝜇s and 60 𝜇s under minor or major page                              to wait for a millisecond-level timeout in case of burdening
+                                         faults, respectively, which is 500x faster than ODP which                             the network, making its latency 100x larger in such scenar-
+                                         uses advanced NICs that support page fault. With non-pinned                           ios [18, 43]. PART [43] proposes a clean-slate NIC archi-
+                                         memory, Spark initialization is 20x faster and the physical                           tecture to support page faults efficiently, but fleet-wide de-
+                                         memory usage reduces by 86% with only 5.4% slowdown.                                  ployment of new NICs takes time. Our goal is to develop a
+                                         Enterprise storage can expand to 5x capacity with SSDs while                          pure software approach to non-pinned RDMA memory using
+                                         the average latency is only 10% higher. To the best of our                            commodity RDMA NICs.
+                                         knowledge, NP-RDMA is the first efficient and application-                               In this paper, we propose NP-RDMA (Non-Pinned RDMA),
+                                         transparent software approach to remove memory pinning                                which removes memory pinning during memory registration
+                                         using commodity RDMA NICs.                                                            and enables efficiently dynamic page fault handling, requiring
+                                                                                                                               no page fault support by NIC hardware. NP-RDMA adopts
+                                         1     INTRODUCTION                                                                    several key ideas to address the following challenges: 1) To
+                                                                                                                               avoid NIC DMA failures, NP-RDMA maps fault pages to a
+                                         Remote Direct Memory Access (RDMA) is prevalent in data-
+                                                                                                                               special pre-allocated signature or black-hole page, utilizing
+                                         centers due to its low latency and high throughput [19, 21, 27,
+                                                                                                                               IOMMU [1]/SMMU [2] as an additional address mapping
+                                         * Corresponding author: Guo Chen                                                      layer. 2) To detect page faults in software efficiently, NP-
+                                         H. Shen, G. Chen, X. Lin, X. Zhang and X. Wang are with Hunan University,             RDMA adds an additional check on the DMAed data content
+                                         Changsha, Hunan, China. E-mail: {shj, guochen, inperson, zhangxingyu,
+                                         xzwang}@hnu.edu.cn
+                                                                                                                               to see if it matches the signature. 3) To handle page fault
+                                         B. Li, A. Geron, S. Rabinovitch, H. Lin, H. Ruan, L. Li, J. Zhou,
+                                         and K. Tan are with Huawei, China. E-mail: bojieli@gmail.com,
+                                         {amit.geron, shamir.rabinovitch, haifeng.lin, ruanhan, jerry.lilijun, zhoujing-
+                                                                                                                               1 Stands for on-demand paging.
+                                         bin, kun.tan}@huawei.com
+                                                                                                                           1
+,
+
+quickly, NP-RDMA converts the original one-sided Read-                   operations. Operations with non-overlapping memory and re-
+/Write verb into two-sided operations, which swaps in the                laxed ordering can be executed out-of-order, without waiting
+pages on target memory and redo the transmission.                        for preceding slow operations blocked by page faults.
+   Particularly, NP-RDMA combines an (1) optimistic one-                    We implement NP-RDMA as an LD_PRELOAD library
+sided approach and a (2) catch-all two-sided approach:                   for RDMA verbs and a modified kernel module for Mellanox
+                                                                         NICs. Unmodified applications can use NP-RDMA with com-
+    (1) The optimistic one-sided approach maps page-fault vir-
+                                                                         modity NICs, e.g., Mellanox ConnectX-4/5/6 [3, 4].
+        tual addresses to a special signature page that contains
+                                                                            Experiments show that NP-RDMA adds only 0.1∼2 𝜇s la-
+        magic numbers, while non-fault pages are mapped nor-
+                                                                         tency under non-page-fault scenarios, adds 3.5∼5.7𝜇s under
+        mally. One-sided Read operation will always success,
+                                                                         minor page faults, and adds 60 𝜇s under major page faults. We
+        but we can check the contents to find the fault pages
+                                                                         evaluate NP-RDMA on two end-to-end applications. Spark
+        and use the two-sided approach which converts Reads
+                                                                         initialization time reduces from 120 to 6 seconds with 300
+        to reverse Writes. For one-sided Writes, we use an aux-
+                                                                         GB memory pool, and TPC-DS benchmark saves 86% phys-
+        iliary memory region that maps fault pages to a special
+                                                                         ical memory with only 5.4% performance slowdown. By
+        black-hole page, and issue an auxiliary one-sided Read
+                                                                         enabling enterprise storage to use SSDs as an expansion of
+        after the Write to check whether the read data equals
+                                                                         DDR memory, the capacity increases to 5 times while the
+        to the written data. When the content checking indi-
+                                                                         average end-to-end I/O latency is only 10% higher.
+        cates possible page faults, it then triggers the catch-all
+                                                                            Our main contributions are summarized as follows.
+        two-sided approach.
+    (2) The catch-all two-sided approach converts any Read-                 • We propose NP-RDMA, the first efficient and applica-
+        /Write to reverse Write/Read. It temporarily pins the                 tion transparent software approach to remove memory
+        local buffer, sends the local and remote addresses via                pinning using commodity RDMA NICs.
+        RDMA Send, then the target software temporarily pins                • We propose an one-sided optimistic way to detect fault
+        its local memory and Writes the data back to the initia-              pages without actually triggering page faults, which
+        tor. As an optimization, small messages are directly sent             skillfully maps fault pages to special signature and back-
+        inline using RDMA Send, thus reducing the latency of                  hole pages, and tracks per-page versions.
+        pinning pages and reverse Read/Write round-trip-time                • We propose a two-sided approach to resolve page faults
+        (RTT).                                                                efficiently which utilizes IOMMU/SMMU to manage
+For optimistic large Reads and Writes, the overhead of check-                 memory mapping instead of MTT in RDMA NICs.
+ing magic numbers and additional Reads would be consid-                     • Testbed evaluations and enterprise application deploy-
+erable. To minimize per-page overhead, we propose a page                      ment results show that NP-RDMA achieves low over-
+versioning approach for large optimistic transfers. Each vir-                 head for non-page-fault remote memory accesses, there-
+tual page is associated with a remotely accessible version,                   fore reducing memory registration latency during ini-
+which increments by 1 on each swap-in and swap-out. We                        tialization and enabling dynamic and swappable mem-
+issue 3 consecutive one-sided verbs in parallel: Read version,                ory for RDMA applications.
+Read/Write data, and Read version again. If the versions agree
+and have odd parity, the page keeps in memory during the                 2 BACKGROUND AND RELATED WORK
+data Read/Write.
+   We utilize x86 IOMMU and ARM SMMU to mobilize the                     2.1 RDMA and the Memory Pinning
+virtual-to-physical address mapping without dynamic mod-                    2.1.1 RDMA Background. RDMA has been widely de-
+ifications to the NIC’s Memory Translation Table (MTT),                  ployed in data centers to save significant CPU resources,
+because not all NICs support mutable MTTs and flushing                   reducing the average and tail latency, and improve the over-
+the MTT cache inside NIC is costly. Synchronizing the IOM-               all throughput. By offloading all the network stack process-
+MU/SMMU mappings with MMU is not an easy task. Linux                     ing into the RDMA NIC (RNIC), it provides the ability to
+provides the MMU notifiers mechanism so that the NP-RDMA                 bypass the remote CPU and OS to access remote memory
+callback can be invoked when the OS swaps out an page.                   directly. RDMA applications post work requests (WRs) to
+However, there is no callback when a page is swapped in. So,             RNICs through verbs API. Read/Write verbs can directly
+swap-in updates are done lazily when the two-sided approach              read/write remote memory, without involving the remote CPU
+finds a page fault.                                                      (called one-sided verbs). Traditional message-passing verbs
+   To mitigate the head-of-line blocking inefficiency when a             (i.e., Send/Recv) are also supported, which require explicit
+page-fault access is followed by non-page-fault accesses, we             participant of the remote CPU in data transmission (called
+enable applications to specify configurable ordering among               two-sided verbs).
+                                                                     2
+NP-RDMA: Using Commodity RDMA without Pinning Memory                                                                              ,
+
+   In order to access host memory directly using the RNIC
+(through DMA), RDMA applications need to register memory
+regions (MRs) before communication. It involves copying
+OS page table entries of the corresponding memory to the
+memory transaction table (MTT) in the RNIC. According
+to the MTT, RNICs then can translate the application-wise
+virtual address (VA) into the host-wise physical address (PA),
+bypassing the CPU. In virtualized scenarios, there is another
+address translation between the real PA and the “PA” viewed
+by IO devices like RNICs (called IOVA). X86 IOMMU [1]
+or ARM SMMU [2] conducts such translation. To ensure
+security, two keys (lkey and rkey) are generated for each
+MR for local and remote access. Memory in an MR can                  Figure 1: Performance overhead of managing memory
+only be accessed with the correct VA associated with the             in RDMA applications, limited by the memory pinning
+corresponding access keys.                                           problem.
+   2.1.2 Memory Pinning in RDMA. Pinning roots from
+                                                                     Send/Recv to notify the remote software to perform the MR
+the current virtual memory architecture. To provide each pro-
+                                                                     registration, wasting CPU resources. The second approach is
+cess the abstraction of exclusively holding a large and linear
+                                                                     to pin a small “communication buffer” and explicitly copy
+memory address space, the mapping from VA to PA can be dy-
+                                                                     data to the send buffer and from the receive buffer [17, 23, 33,
+namically changed by the OS. Memory pages can be swapped
+                                                                     35, 36, 45, 48–51]. Nevertheless, this data copying approach
+out (paging) to disk if the memory spare space is limited, or
+                                                                     essentially eliminates the benefits of zero-copy in RDMA.
+even will not be allocated until the first access. Under such
+                                                                     We conduct a small experiment to show their performance
+case, the memory mappings in the MTT would be invalid and
+                                                                     overhead. We generate 15 Reads, where the size of the 1st-5th
+DMA failures would occur in RNIC. Therefore, RDMA will
+                                                                     Reads is 64B, and the size of the 6th-10th Reads is 128B,
+"pin" (or "lock") the page when registering memory, that is,
+                                                                     and the size of the 11th-15th ones is 192B. Detailed testbed
+lock the mapping relationship of VA-PA and ensure that this
+                                                                     settings are introduced in §5.1. We emulate three applica-
+memory area will always exist in physical memory without
+                                                                     tion modes: 1) statically pinning all the buffer (MR) used
+paging during the communication.
+                                                                     for Reads, 2) dynamically registering/deregistering the buffer
+   With the pin-down caches in MTT, RNIC can work without
+                                                                     (MR) before/after a Read, and 3) pinning a small dedicated
+the cooperation of the host and have ultra low-latency and
+                                                                     communication buffer (64B) and explicitly splitting large
+high-throughput in network communication. However, this
+                                                                     Reads into 64B ones and copying data out. Figure 1 shows
+sacrifices the flexibility of using memory. Obviously, pinning
+                                                                     the results. Such memory management manners limited by
+all the memory that may be accessed in RDMA brings very
+                                                                     the pinning problem can slowdown the RDMA performance
+poor memory utilization [13, 15, 30, 35, 42, 44, 47, 51, 52].
+                                                                     by 39%∼97%, and dynamic MR registration costs even more.
+Moreover, pinning incurs costly overhead during memory
+registration. For example, MR registration takes about 120              2.2.2 Supporting Page Fault in NICs. There are a
+seconds for 300 GB of memory (see §6.1), which is several            few recent works trying to directly support page faults in
+times higher than the actual data transmission time in RDMA.         RNICs [29, 43], thus to remove the burden of pinning mem-
+The memory bottleneck has greatly hindered the further de-           ory in applications. However, the requirement of new NIC
+velopment of RDMA, making it a necessary requirement to              hardware impedes their deployment. Moreover, their perfor-
+efficiently support dynamic memory paging.                           mance under page fault is inferior due to the non-optimal
+                                                                     collaboration between the NIC hardware and the host OS.
+2.2   Existing Solutions and the Drawbacks                              Mellanox (now NVIDIA) On-Demand Paging (ODP) [10,
+  2.2.1 Traditional Memory Management in RDMA                        29, 32] enables RDMA-triggered page faults on RNICs. ODP
+Applications. Applications typically use two approaches to           modifies the RNIC such that, when doing an RDMA verb
+avoid pinning all their memory that will be possibly used in         that accesses a VA which is not mapped into a existing PA,
+RDMA communication. The first is to dynamically register/de-         the RNIC can ask a driver to raise an interrupt to query for
+register MRs [13, 17, 20, 26, 30, 39–41, 46, 47, 50]. How-           the OS kernel. Then, the OS tries to swap in the VA and then
+ever, each MR registration takes ∼50 𝜇s, making the end-to-          returns the corresponding PA to the RNIC by updating its
+end latency one order of magnitude higher. In addition, for          MTT. Then, the initiator RNIC will retransmit the operation
+one-sided Read/Write, the application must use two-sided             through network after a timeout.
+                                                                 3
+,
+
+                                                                      about 496x∼2514x. Moreover, if there are subsequent WRs
+                                                                      on the fly, they will all be dropped and retransmitted until
+                                                                      the previous WR which encounters page faults has been com-
+                                                                      pleted2 . Significant network bandwidth and NIC processing
+                                                                      capability will be wasted under such cases.
+                                                                         Third, the requirement of new NIC hardware increases de-
+                                                                      ployment difficulties. RDMA ODP is still not available in
+                                                                      RNICs from some vendors other than Mellanox [11]. Also,
+                                                                      Mellanox legacy RNICs such as ConnectX-3 [5] do not sup-
+                                                                      port ODP. Moreover, it is hard to incrementally deploy ODP
+                                                                      in a datacenter since it needs the support of the RNICs on
+                                                                      both two communication sides. This impedes the deployment.
+                                                                         More recently, PART [43] proposes a new NIC hardware
+Figure 2: ODP performance under local and remote mi-                  that improves the page fault performance compared to ODP.
+nor page faults when doing an RDMA Read. The time of                  However, it is a new clean-slate architecture that integrates
+RDMA ideal page fault handling is calculated by summa-                the RNIC in the same chip or package with the main pro-
+rizing the time of doing two normal RDMA Reads and the                cessor, which is still hard to deploy in existing datacenters.
+time of handling one minor page fault in the OS.                      Moreover, it still has some of the aforementioned drawbacks
+                                                                      of supporting page-fault in the hardware.
+   There are three major drawbacks in ODP: first, commu-
+                                                                      Wrap-up of existing solutions. There still lacks a solution
+nication between the local RNIC and the local host OS is
+                                                                      which is easy to deploy requiring no hardware modifications,
+costly upon page fault. Particularly, it takes significant time
+                                                                      incurs little performance overhead to normal RDMA oper-
+a) for the RNIC to notify the OS by raising interrupt when
+                                                                      ations and is transparent to applications, and handles page
+page fault happens, and b) for the OS to notify the RNIC and
+                                                                      faults quickly when they happens.
+update its MTT when the page has been swapped in. To verify
+the latency overhead, we deliberately generate a local page
+fault when an RNIC Reads some remote memory to a local                2.3      Goals and Challenges of NP-RDMA
+address. Fig. 2 shows that (detailed settings in §5.1), for a            2.3.1 Goals. Our desire is a pure software approach to
+local minor page fault which needs only about several 𝜇s to           non-pinned RDMA which is transparent to existing applica-
+handle in OS, the communication between the RNIC and OS               tions using commodity RDMA NICs, only incurring slight
+incurs about 28x∼37x extra latency (about 231∼286𝜇s).                 latency or CPU overhead to normal RDMA operations, and
+   Second, communication between the local RNIC and the               handling page fault fast.
+remote host OS/RNIC is even more complicated and costs
+more. When remote page fault happens (e.g., an RNIC Write                2.3.2 Challenges. Bearing this goal in mind, NP-RDMA
+to some remote addresses that do not exist in the remote              faces several critical challenges:
+memory), besides the local communication discussed before,                  • The first challenge is without page-fault support in exist-
+the remote side also needs to interact with the local RNIC.                   ing RNIC hardware, how to avoid DMA failures when
+Particularly, it needs to notify the local RNIC to pause re-                  the target VA is not in the memory?
+transmitting this WR, otherwise the network and the NIC                     • Without notification from the RNIC hardware, how to
+processing capacity will be wasted. Moreover, after the mem-                  detect page faults in software efficiently?
+ory has been swapped in, the remote OS needs to quickly                     • After detecting the page fault in software and swapping-
+notify the local RNIC to resume the operation and retrans-                    in the fault page, how to quickly notify the local or
+mit the RDMA WR through network. Such manner signif-                          remote RNIC to redo the WR and (R)DMA the data
+icantly complicates the RNIC implementation and the NIC                       again?
+retransmission takes time. For example, to avoid the imple-
+mentation complexity of getting notification from the remote             Next, we introduce the design of NP-RDMA in more de-
+OS, Mellanox ODP RNICs implements a simple conservative               tails and show how the above challenges are addressed.
+retransmission scheme [18, 43]. After a remote page fault,
+the local RNIC will conservatively retransmit the WR after a          2 A possible better solution may be to selectively retransmitted the page-fault
+ms-level timeout. Fig. 2 shows that, even for a remote minor          WR and temporarily buffer all the subsequent non-page-fault ones at the re-
+page fault, ODP still waits more than 16ms to retransmit the          mote side. However, implementing high-performance selective transmission
+WR, which exaggerates the page fault handling latency by              on RNICs is also a difficult task [34, 37].
+                                                                  4
+NP-RDMA: Using Commodity RDMA without Pinning Memory                                                                                         ,
+
+
+
+
+         (a) Read messages workflow.                (b) Write small messages workflow.               (c) Write large messages workflow.
+                              Figure 3: Workflow of optimistic one-sided transfer in NP-RDMA.
+3     NP-RDMA DESIGN
+NP-RDMA first attempts to complete a one-sided RDMA
+Read/Write in an optimistic way without introducing too
+much overhead (Sec.3.1). If the optimistic one-sided oper-
+ation detects a page fault, the operation will be converted
+to a two-sided operation which involves the remote CPU to
+resolve the page fault (Sec.3.2). Sec.3.3 extends the RDMA
+semantics to support configurable RDMA transaction order-
+ing to parallelize page-fault handling and normal operations.
+
+3.1    Optimistic One-sided Read/Write                                  (a) Invalid VAs mapped to signature (b) Invalid VAs mapped to version
+                                                                        or black-hole pages (for small MRs) datasheets or black-hole pages (for
+Fig. 3 shows the workflow of the one-sided Read/Write in NP-                                                large MRs)
+RDMA. The first step is to check whether the local page is in                      Figure 4: MR mappings in NP-RDMA.
+memory, and fall back to two-sided page fault handling if not.
+Second, it issues one-sided Read/Write verbs to perform the             by coincidence, the result would still be correct, but it would
+actual operation. For Write, it also issues an auxiliary Read           incur 2 RTTs of extra latency.
+to check whether the Write has succeeded. To handle large                  Handling local faults. The scratchpad approach above
+Writes efficiently, Fig. 3(c) checks the version of a page rather       can only handle remote Read page faults. Considering local
+than its contents. Third, it checks the data to see whether the         page faults of RDMA Read and remote page faults of RDMA
+Read/Write succeeds, and generates completion if so. If the             Write, we need a way to handle DMA write faults. If we
+check fails, step 4 falls back to the two-sided way.                    simply enable the MR to handle DMA writes, the magic
+                                                                        numbers in the signature page would be overwritten. To solve
+   3.1.1 Signature Page with Magic Number. We de-                       this problem, we allocate another special page namely black-
+sign a novel mechanism to detect page faults with one-sided             hole page, and create an auxiliary Write MR which maps
+verbs without actually triggering page faults. Rather than map-         non-existing virtual pages to the black-hole page. As its name
+ping non-existing virtual addresses to NULL, when pages are             indicates, the black-hole page is never read. The original
+swapped out by the OS, we utilize x86 IOMMU or ARM                      MR is renamed as Read MR because it is never written by
+SMMU to map the IOVAs to a special page called signature                DMA. RDMA Read uses Write MR on the initiator and Read
+page filled with magic numbers (e.g., 0xdeadbeef repeated               MR on the target. To enable the host CPU to read the magic
+1K times), as shown in Fig. 4(a). After reading data from the           numbers correctly when there are local page faults, we remap
+remote side, the initiator compares the data against the magic          the Read MR to a virtual memory space in the process. If the
+numbers. If the data equals to the magic number, it may be the          data equals to the magic number, it may be local or remote
+actual data or a page fault. We do not know which is the case,          page fault, or a coincidence. Otherwise, the one-sided Read
+and always use the two-sided page fault handling approach to            is successful, and the only overhead is checking the read data
+redo the transfer. If the actual data matches the magic number          with host CPU.
+                                                                    5
+,
+
+   Handling Writes. RDMA Writes are much tougher. RDMA                can postpone the Reads to the first signaled WR in the same
+Write uses Read MR on the initiator and Write MR on the               QP, and the Write-Read latency is amortized.
+target. After the one-sided Write, we do not have any clue
+about whether the data is written into a normal page or the              3.1.2 Page Versioning. Signature page approach clearly
+black-hole page. So, we issue an additional Read after the            incurs significant overhead for large Write operations because
+original Write, and then check the response. The Read and             it doubles the bandwidth usage. So for large Writes, We pro-
+Write can be in parallel because RDMA QP is strictly ordered.         pose a complementary approach to the above one. Realizing
+The auxiliary Read is written into a temporary local buffer. If       that we need to know whether the page is always in swap-in
+the read response equals the data to be written and it does not       state when the target NIC is accessing it, we explicitly main-
+match the magic numbers, the Write is successful. Otherwise,          tain a version for each page. The version is incremented by
+the local or remote buffer has a page fault, or coincidence, or       1 on both swap-in and swap-out, and the version table is a
+the written data has been altered before the read.                    pinned MR that can be remotely accessible. When the MR
+   Check per DMA granularity. An optimization is that we              is registered, the version is 1 if the page exists and 0 if not.
+actually do not need to check every byte against the magic            So, odd versions indicate existing pages and even versions
+number. Checking 4 bytes per page is insufficient because             are fault pages.
+the NIC does not read a page atomically. The page may be                 To read or write remote data, we first read its version,
+swapped out in the meantime of NIC access, and the first part         then perform the actual read or write, and finally read its
+of the read data is normal but the remaining part matches the         version again. If the two versions are equal, then no page
+magic numbers. Checking first and last bytes do not help be-          swapping occurs between the two read version operations. So,
+cause the page may be swapped out and swapped in during the           the actual read or write succeeds if the two versions are equal
+Read. So, the only safe way is to check 4 bytes per NIC DMA           and have odd parity. Otherwise, we fall back to the two-sided
+granularity. FaRM [16] makes use of the finding that 64-byte          mechanism to handle page faults. To detect local page faults,
+RDMA Read and Write are atomic. Using a PCIe protocol                 we also need to read and compare the local versions before
+analyzer, we find that for larger DMA transfers, Mellanox             and after the remote request, which has negligible overhead.
+ConnectX-5/6 NICs [6, 7] issue DMA operations according to            Page versioning adds two small RDMA reads for each actual
+the maximum TLP size of PCIe DMA Read and Write, which                read or write. Since the version table is contiguous in memory,
+can be found via lspci. We only need to check 4 bytes per             and 4-byte versions are sufficient to prevent reusing a version
+the minimum atomic DMA Read/Write size in initiator and               during an RDMA operation, the read overhead is 8 bytes per
+target, which is typically 256 bytes. To ensure page swap-out         page, or 0.2%. The overheads of the signature page and page
+does not occur while a DMA transaction is in-flight, we use           versioning approaches will be compared in Sec.5.2.
+MMU notifiers [14] to flush IOMMU/SMMU when a page
+is swapped out. Although the PCIe root complex may split
+                                                                      3.2    Two-sided Page Fault Handling
+DMA read completions to 128-byte chunks [24], IOMMU
+flushing still makes sure that a PCIe Read started before swap-       When the optimistic approach detects a possible page fault,
+out completes before the page is reclaimed. Notice that we            we need a way to swap in the pages. If the page fault is at local
+still read all the data from target to initiator because small        buffer, we can simply swap in the page and try again. However,
+work requests have low throughput.                                    for remote page faults, we need to notify the software on target
+   Pre-check local page faults. In the case of local page             host to swap in the pages. We establish a control QP as the
+faults, the approach above would still introduce one RTT to           notification channel, which is associated with a small pinned
+detect them. We can check the pages against magic numbers             buffer on both initiator and target to make sure that the control
+before issuing the optimistic one-sided Read/Write. The check         channel does not trigger page faults.
+introduces an overhead of 10 ns per page, but it saves one               The page-fault handling process is shown in Fig. 5, and
+RTT for a local page fault.                                           the major steps are summarized as follows: 1) the initiator
+   Batch unsignaled Writes. For Writes, the Write-Read pat-           pins local buffer and updates IOMMU/SMMU mapping; 2)
+tern introduces a performance problem because inside the              the initiator sends a request message to the target including
+target NIC the Read needs to wait for the Write DMA to                Read/Write opcode, local address, remote address and length;
+complete, adding 1.5 𝜇s latency and reducing small message            3) the target receives the message with a polling thread, pins
+throughput by 90%. We find that applications issuing consec-          the remote buffer, and updates IOMMU/SMMU mapping;
+utive Writes often use unsignaled WRs that do not generate            4) the target issues a reverse Write/Read operation as the
+CQEs. The application on initiator knows the Writes are com-          local and remote buffers are all temporarily pinned; 5) upon
+pleted when it receives the CQE of a signaled WR. So, we              completion of the reverse Write/Read, the target unpins the
+                                                                      remote buffer and sends a completion message to the initiator;
+                                                                  6
+NP-RDMA: Using Commodity RDMA without Pinning Memory                                                                                 ,
+
+
+
+
+                                                                        Figure 6: The implementation architecture of NP-RDMA.
+
+                                                                        queue to the application’s receive buffer. In our measurements,
+                                                                        messages smaller than or equal to 1KB is more efficient to be
+              (a) Read/Write small messages workflow.                   sent inline.
+
+                                                                        3.3    Configurable Ordering
+                                                                        Readers may have already found ordering problems of the
+                                                                        optimistic one-sided approach. If a write operation fails, the
+                                                                        subsequent write may succeed, violating the ordering require-
+                                                                        ment in an RDMA QP. Waiting the last request to complete
+                                                                        before sending the next would result in poor performance.
+                                                                        The mismatch between varying access latency and strict or-
+                                                                        dering is a fundamental problem. Even if we have a new NIC
+                                                                        hardware that can handle page faults, a read still needs to wait
+                                                                        until the last page-fault read to complete, which takes ∼ 50𝜇s
+                                                                        to read from the SSD.
+                                                                           Realizing this problem, we aim to provide configurable
+                                                                        ordering to the applications. In most cases, what we care is
+                                                                        the ordering between operations with overlapping memory.
+                                                                        The initiator maintains a table to track in-flight operations.
+                                                                        If an operation has overlapping memory with an in-flight
+                                                                        operation, it and its subsequent operations in the same QP
+              (b) Read/Write large messages workflow.                   will be stored in a pending request buffer, waiting for the in-
+   Figure 5: Two-sided basic workflow of NP-RDMA.                       flight operation to complete. We find that most applications
+                                                                        can work well with the overlapping memory heuristic.
+6) the initiator unpins the local buffer and generates CQE to
+                                                                           In some special cases (e.g., metadata and data), the appli-
+notify the application.
+                                                                        cation also desires strict ordering between work requests. We
+   In steps 3) and 6), the target and initiator need to poll
+                                                                        provide two ordering bits: order-before bit and order-after
+request and completion messages. To minimize polling over-
+                                                                        bit in the work request. When the order-before bit is set, the
+head, we share a polling thread among all CQs in a process
+                                                                        work request always wait for all in-flight operations to com-
+which handles both initiator and target tasks. So, each process
+                                                                        plete, making it strictly ordered with preceding work requests.
+only requires one additional thread. If its overhead is still too
+                                                                        When the order-after bit is set, we wait until the work re-
+large, the application can configure to use interrupt mode at
+                                                                        quest to complete before issuing new work requests, making
+the cost of additional ∼5 𝜇s latency for page-fault operations.
+                                                                        it strictly ordered with subsequent work requests.
+   Short message inline optimization. To avoid the addi-
+tional RTT and the overhead of temporary pinning, we can
+send the data inline via the pinned control command queue.              4     IMPLEMENTATION
+This would require copying data from the application’s send             NP-RDMA is implemented with an LD_PRELOAD user-space
+buffer to the pinned send queue, and from the pinned receive            library libnprdma with 5,500 LoC and a modified RDMA
+                                                                    7
+,
+
+kernel module with a 2,800 LoC patch to Mellanox OFED                  each application CQ. A polling thread polls all NIC CQs in
+5.8 [8]. It’s architecture is shown in Figure 6.                       the process and generates a CQE to the user-space CQ when
+                                                                       a WR is completed. To support interrupt mode, NP-RDMA
+                                                                       creates completion channels and eventfds in user space.
+4.1    Enabling Unmodified Applications
+                                                                       When a CQ is in interrupt mode, the polling threads triggers
+To enable NP-RDMA for unmodified applications, we build                the eventfd on WR completion, and the waiting application
+an LD_PRELOAD user-space library libnprdma which im-                   thread is waken up.
+plements a subset of libibverbs APIs including MR,                        Error handling. To achieve full compatibility, NP-RDMA
+QP, CQ management on the control plane, and WQE post-                  needs to handle all error conditions, especially when control-
+ing, CQE polling and event waiting on the data plane. The              plane operations (e.g., destroy QP or unregister MR) are con-
+libnprdma APIs create MR and QP, CQ resources inter-                   current with in-flight data plane operations. We build a tool
+nally via a slightly modified user-kernel interface, so that           to generate hundreds of such combinations, and compare the
+Read/Write MRs can be differentiated by the kernel. Other              behavior of standard IB verbs and NP-RDMA.
+libibverbs APIs are kept unchanged, e.g., device and PD                   NP-RDMA also needs to free up resources when the pro-
+management. To simplify implementation, NP-RDMA only                   cess exits abnormally. This is handled by the kernel module
+supports RC mode and does not support experimental APIs,               which monitors the close event of the IB device.
+e.g., Mellanox direct verbs.
+   Overwriting inline functions. A challenge is that some
+APIs, e.g., ibv_post_send, are inline functions in libib-
+verbs, so we cannot replace it without re-compiling the appli-
+cations. To avoid re-compilation of applications, we observe
+                                                                       4.2    IOMMU-based Page Mapping
+that the inline functions actually invoke function pointers of
+the IB context. So, we replace the internal post send functions        We do not make intrusive changes to the OS kernel. All mod-
+when the context is created by ibv_open_device.                        ifications are in the standard IB common modules and NIC
+   Key mapping of auxiliary MRs. When the application                  drivers. To enable IOMMU or SMMU, BIOS settings and
+creates an MR, three MRs are created: Read, Write, and Ver-            kernel command line may need to change. Applications not
+sion. The IOMMU mappings of the Read and Write MR are                  using NP-RDMA are not affected because the IOMMU per-
+initialized according to the page mappings at registration time.       forms identity mapping by default. During initialization of the
+The version MR is a pinned MR where every 4 bytes repre-               NP-RDMA driver, it allocates two pinned pages for signature
+sents a page, which is initialized according to whether the            and black-hole pages, which are shared globally.
+page exists. Auxiliary Write and Version MRs introduce a                  Updating page mapping on swap-out. During MR regis-
+challenge: MRs are referenced by lkey and rkey, which is               tration, rather than setting up the MTT to reflect the pinned
+allocated by both the driver and NIC. The keys are exchanged           page mapping, the driver configures the MTT to an immutable
+by the application using side channel, but 3 keys cannot be            identity mapping, and then configures IOMMU/SMMU page
+packed into one key. How can the initiator know the rkey of            table to map IOVAs to PAs by copying the OS page table.
+the auxiliary MRs given the rkey of Read MR? To solve this             Page-fault virtual addresses are mapped to the signature or
+problem, we synchronize the key mappings of auxiliary MRs              black-hole page rather than NULL. The driver also inserts
+between initiator and target whenever an MR or QP is created.          MMU notifiers [14], so the OS will synchronously invoke the
+When a QP is first used to transmit a message, key mappings            callback when a page is swapped out in the MR range. The
+of existing MRs are sent through control commands. This pro-           callback updates the IOMMU/SMMU mapping of the corre-
+cedure introduces an extra RTT to exchange the remote key              sponding Read/Write MRs to the signature and black-hole
+mappings. Notice that QP creation is too early for synchro-            pages, and increments the version MR. Then, it flushes the
+nization because the other side may not be prepared. After             IOMMU/SMMU cache in case of in-flight DMA transactions.
+the initial synchronization, key mappings of newly created             Finally, the callback returns, and the OS is free to reallocate
+MRs are also sent through the QP.                                      this page.
+   QP management. When the application creates a QP, only                 Updating page mapping on swap-in. Although Linux sup-
+one QP is created, but the queue depth is 3x of the original.          ports swap-out event callbacks, it currently does not support
+This is because an application work request (WR) translates            swap-in. So, we use a lazy approach where the first access
+to at most 3 WRs in the NIC. We also create a small pinned             to a swapped-in page is still considered a page fault in the
+MR to transfer control commands, e.g., two-sided page fault            optimistic checking, and two-sided page fault handling will
+handling. The size of MR is 64 bytes multiplied by the QP              update the IOMMU mapping.
+depth. For CQ, we create a user-space CQ and a NIC CQ for
+                                                                   8
+NP-RDMA: Using Commodity RDMA without Pinning Memory                                                                                        ,
+
+   Handling race conditions. In two-sided page fault han-              cables. The driver version is Mellanox OFED 5.8, and the OS
+dling, the target temporarily pins the pages to guarantee suc-         is Ubuntu 20.04 with Linux 5.11.1 kernel version.
+cessful one-sided Write/Read. To avoid race conditions be-
+                                                                       Methods compared and the workload: We compare NP-
+tween concurrent pinning and unpinning, the NP-RDMA ker-
+                                                                       RDMA with original RDMA and ODP. We use the existing
+nel module maintain a thread-safe hash table tracking the
+                                                                       tools in Perftest package [9] (v6.09) to test Read/Write la-
+reference counts of all pinned pages. A page is only unpinned
+                                                                       tency and throughput, setting the affinity to using one CPU
+when the reference count drops to zero.
+                                                                       core. The results for each Read/Write message size is the
+                                                                       average of 1000 runs. Our test is mainly aimed at RDMA one-
+4.3    Supporting Non-Pinned                                           sided operations, i.e., Read/Write. Send/Recv is originally
+       Atomic/Send/Recv                                                designed to involve CPU which is easy to handle page fault
+Now we have discussed Read and Write verbs. Atomic is                  as introduced in §4.3, so it is not the focus of our evaluation.
+different from Write because it is not idempotent. The op-
+timistic approach cannot distinguish between a coincidence
+                                                                       5.2     Non-page-fault Scenarios
+with magic numbers and an actual page fault, so it is always           Latency: Figure 7 shows the end-to-end latency and its break-
+retried with the two-sided approach. However, if an atomic             down for doing Read and Write operation with different mes-
+operation is executed twice, the result would be incorrect. So,        sage sizes. For Read operation (Fig. 7(a)), NP-RDMA only in-
+we always implement atomics with the two-sided approach                curs about 0.4%∼1% extra time compared to original RDMA
+and execute the atomics using host CPU on the target.                  or ODP under various message sizes. The signature page ap-
+   Send/Recv are easy to support. The send and receive buffers         proach (denoted as NP-RDMA 1st Check, NP-RDMA Read,
+can be temporarily pinned and mapped by IOMMU. The ini-                and NP-RDMA 2nd Check) always outperform page version-
+tiator and target unpin the buffers when it receives the CQEs.         ing (denoted as NP-RDMA Read version + data, NP-RDMA
+During production deployment, customers require further op-            Read 2nd version), because the CPU overhead for checking
+timizations to the pinning of receive buffers, because receive         magic numbers is lower than issuing two additional WQEs.3
+buffers need to be posted into the RQ beforehand. In these                For Write operation that uses the signature page approach
+cases, we implement Send/Recv in a rendezvous manner, sim-             (Fig. 7(b)), NP-RDMA only needs about 0.5𝜇s more to suc-
+ilar to the reverse read in two-sided page fault handling. The         cessfully write the actual data to the remote memory. With
+initiator pins and sends the address of send buffer, then the          regard to the extra 0.5𝜇s, only a small part (∼0.2𝜇s) comes
+target temporarily pins the receive buffer, performs reverse           from checking the data content and the initializing the auxil-
+one-sided read, and unpins the receive buffer.                         iary Read WR. Detailed examination shows the major delay
+   Write-with-immediate is implemented as a Write followed             is due to that processing the subsequent Read WR on RNICs
+by a Send. Upon reception of the Send command, the tar-                may delay the former Write WR processing, although the
+get checks magic numbers against the written data. If the              former operation should not be affected by subsequent ones
+optimistic Write succeeds, it generates CQE and does not               according to the RDMA specification. While, if we focus on
+introduce extra RTT. Otherwise, it notifies the initiator to use       the time when the initiator confirms that a Write is completed
+two-sided page fault handling.                                         correctly, NP-RDMA will take twice as long as RDMA. The
+                                                                       overhead mainly comes from that, using the signature page
+5     PERFORMANCE EVALUATION                                           approach (§3.1.1), the auxiliary Read needs to read the same
+In this section, we evaluate the performance of NP-RDMA                data back. As such, we use this approach only for 4KB and
+through a series of micro-benchmarks. First, §5.2 shows that           shorter messages. For larger Write messages, the page ver-
+NP-RDMA incurs only slight overhead under normal non-                  sioning approach outperforms signature page because it does
+page-fault operations. Second, §5.3 shows that NP-RDMA                 not need to double the transfer size.
+can handle it fast when operations encounter page-faults. Fi-          Throughput: We first use ib_read_bw/ib_ write_bw in perftest
+nally, §5.4 evaluates the states consumption and time cost in          to evaluate the throughput of NP-RDMA. Fig. 10(a) and
+NP-RDMA’s control-plane.                                               Fig. 10(b) show that NP-RDMA reach almost the same through-
+                                                                       put as original RDMA. When testing Write bandwidth, Perftest
+5.1    Environment Settings                                            periodically 100 unsignaled Writes followed by a signaled
+                                                                       Write. Since NP-RDMA batches the page-fault check of
+Testbed: Our testbed consists of 2 machines (Dell R740,                unsignaled Writes (§3.1.1), it incurs only a slight CPU and
+Intel(R) Xeon(R) Silver 4210R CPU @ 2.40GHz), with Mel-                3 In Fig. 7(a), signature and page versioning approaches are tested with
+lanox CX-5 and CX-6 RNICs connected by 100G network                    different NICs, so their latencies are not directly comparable.
+                                                                   9
+,
+
+throughput overhead. Such manner of using consecutive unsig-            Throughput: Figure 9(a) and Figure 9(b) show that NP-
+naled Writes is common for most bandwidth-greedy applica-               RDMA loses 3x Read throughput and 4x Write throughput
+tions that need to transmit large data.                                 for 2-byte messages when encountering minor page faults
+   However, there are also some bandwidth-sensitive applica-            compared to pinned RDMA. This is because a NP-RDMA
+tions which may generate a large amount of signaled Writes              thread can only handle 1.5M minor page faults, which is the
+(e.g., small write transactions in data bases). Fig. 10(c) eval-        bottleneck of small message processing. In contrast, a thread
+uates NP-RDMA’s performance under such scenarios, all                   can issue 5M Read and 6M Write requests to the NIC using
+using signaled Writes. Results show that for small Writes,              pinned RDMA. Although the overhead of NP-RDMA seems
+NP-RDMA’s throughput is about half of original RDMA,                    to be high, it is still 600x faster than ODP.
+because of processing an extra Read for each Write. However,               When NP-RDMA converts from inline send mode to re-
+as the message size grows up to 4KB, NP-RDMA can saturate               verse Write/Read, the throughput sees a drop for Read, which
+the 100Gbps bandwidth.                                                  is the worst case compared to pinned RDMA. With 2 KB mes-
+                                                                        sages, NP-RDMA loses up to 18x Read and 7x Write through-
+                                                                        put due to the overheads in temporary pinning, IOMMU map-
+                                                                        ping update, reverse one-sided operations, and page fault
+5.3    Page-fault Scenarios
+                                                                        handling. For large messages, NP-RDMA can almost keep
+To generate minor page faults, we allocate a large piece of             the same Read performance as under non-page-fault scenar-
+memory with mmap. Due to on-demand paging of Linux,                     ios and saturate the NIC bandwidth. The Write throughput
+remote accesses to it always generates minor page faults. To            of NP-RDMA saturates at half of NIC bandwidth due to lim-
+generate major page faults, we first allocate large memory and          ited credits in the flow control of NIC. For large messages,
+initialize it, then run a memory pressure process that keeps            e.g., 1 MB, NP-RDMA still outperforms ODP by 19x (Read)
+allocating and accessing memory until the large memory is               and 7x (Write) because NP-RDMA parallelizes page fault
+completely swapped out.                                                 handling and thus can leverage the SSD throughput, while in
+Latency: Figure 8(a) and Figure 8(b) show that NP-RDMA                  ODP one page-fault message blocks all subsequent messages.
+only needs 3.5 𝜇s (Read) or 5.7 𝜇s (Write) to handle a minor               Because NP-RDMA parallelizes page fault handling, it can
+page fault and complete the data transmission. Compared                 leverage the SSD throughput better than ODP, where one
+with Mellanox ODP, NP-RDMA reduces 2-byte message                       page-fault message blocks all subsequent messages.
+latency to 1/594 for read and 1/364 for Write, because ODP
+waits for a 2 ms timeout in Mellanox CX-5 NICs. As shown                5.4     Control-Plane Overhead
+in Sec.2, the Mellanox CX-6 NICs in our testbed have a
+16 ms timeout. For 2-byte messages, NP-RDMA adds 2.8 𝜇s                                4B    PTE of Write MR IOMMU mapping
+(Read) or 1.9 𝜇s (Write) to the latency of pinned RDMA due               Per-page      4B     PTE of Read auxiliary MR mapping
+to its two-sided nature. It does not introduce extra round-                            4B                Version MR
+trips, though, because the data is sent inline. For messages                          1MB      Pinned MR for control cmd queue
+larger than 1KB, NP-RDMA uses the reverse Write/Read                                 128KB Memory ranges of in-flight requests
+mechanism to handle page faults, which introduces an extra                Per-QP
+                                                                                      32KB    Atomic locks of temp pinned pages
+round-trip and the need to temporarily pin the pages and                             16𝑁𝑀𝑅         Remote MR key mapping
+update IOMMU mapping. So, we see a jump of latency at                     Per-CQ 128KB                  User-space CQ
+the 2KB message size of Fig. 8(a), where the extra delay                Table 1: States consumption in NP-RDMA’s control-plane
+increases to 10 𝜇s. At 2 KB message size, NP-RDMA still
+has 1/160 latency of ODP. For larger messages, the overhead
+of NP-RDMA is dominated by the time to resolve page faults.
+For a 8 MB message, NP-RDMA has 67% higher latency                                             Original       NP-RDMA
+than pinned RDMA.                                                          Library init         43 ms            49 ms
+   For major page faults, NP-RDMA only needs 60 𝜇s (Read)                  Create MR      50 𝜇s base +     135 𝜇s base +
+or 57 𝜇s (Write) which simply adds the time to swap in a page                             400 ms per GB    20 ms per GB
+from SSD. The latency is 1 to half orders of magnitude lower                  Create QP          45 𝜇s           67 𝜇s
+than ODP. For large messages, the latency is dominated by                     Create CQ          29 𝜇s           56 𝜇s
+the throughput of SSD swap-in, which is roughly 1 GB/s on                      QP init           12 𝜇s           19 𝜇s
+our testbed. The latency of a 8 MB message with major page
+                                                                              Swap out           75 𝜇s           78 𝜇s
+fault is 1.7x of minor fault.
+                                                                              Table 2: Time cost in NP-RDMA’s control-plane.
+                                                                   10
+NP-RDMA: Using Commodity RDMA without Pinning Memory                                                                                  ,
+
+
+
+
+                          (a) Reads                                (a) Read latency.                    (a) Read throughput.
+
+
+
+
+                                                                   (b) Write latency.                  (b) Write throughput.
+                                                           Figure 8: Latency under page       Figure 9: Throughput under
+                          (b) Writes
+                                                           faults.                            page faults.
+      Figure 7: Latency under no page faults.
+                                                                         the latency increases by 3 𝜇s, but it is a small fraction of SSD
+                                                                         latency.
+
+                                                                         6     APPLICATIONS AND DEPLOYMENT
+                                                                               EXPERIENCE
+                                                                         We deploy NP-RDMA in two production applications, namely
+                                                                         Spark [53] and enterprise storage.
+            (a) Read                    (b) Write (ib_write_bw)
+                                                                         6.1     Spark
+
+                                                                               Data Size      100GB 200GB 300GB 1TB
+                                                                                   Original    725s   1401s    2138s 7336s
+                                                                          Exec
+                                                                                 NP-RDMA       765s   1425s    2167s 7340s
+                                                                          time
+                                                                                  Slowdown     5.4%    1.6%    1.3%   0.0%
+                                                                                   Original    14.4     26.0    36.0  68.8
+                                                                          Mem Swap-out         12.4     20.8    30.6  46.1
+                                                                          (GB)     Physical     2.0      5.2     5.4  22.7
+                  (c) Write (all signaled Writes)                                  Savings     86%     80%      85%   67%
+ Figure 10: Throughput under non-page-fault scenarios.                          Table 3: Performance of Spark TPC-DS.
+   Previous experiments show that NP-RDMA incurs very
+slight overhead to data-plane operations, however, it do incurs             The main challenge for Spark is to reduce initialization
+some control-plane overhead which is not on the data path.               latency and use SSD as swap area when the system is un-
+The memory overhead to maintain auxiliary states of NP-                  der memory pressure. Prior to using NP-RDMA, our Spark
+RDMA is summarized in Table 1. NP-RDMA introduces                        RDMA implementation pins the entire memory pool during
+small time overheads on the control plane due to initialization          initialization, which takes 120 seconds for 300 GB of memory
+of auxiliary data structures, key exchange during QP init, and           pool. With NP-RDMA, the initialization time reduces to 6
+creation of auxiliary MRs, as Table 2 shows. Creating large              seconds.
+MRs is much faster by removing pinning. Since IOMMU                         By enabling swap area to store cold data and using on-
+mappings need to be updated when a page is swapped out,                  demand paging, TPC-DS [38] applications on Spark reduce
+                                                                    11
+,
+
+67% to 86% physical memory utilization with only 0.0% to                OS MMU notifiers to update IOMMU/SMMU mappings.
+5.4% performance slowdown, as shown in Table 3.                         Instead, we provide two callbacks for the customized memory
+   A challenge is that some deployment scenarios do not                 swapping mechanism to notify swap-in and swap-out events.
+allow us to install kernel modules. So, we design a pure                   Enterprise storage also has strict security requirements that
+user-space implementation for these scenarios. Rather than              disallow reverse one-sided Write/Read in two-sided page fault
+using IOMMU to remap the pages, we always use the two-                  handling. We find that after the page fault is resolved, the one-
+sided approach, and register standard MRs on the fly. More              sided Read/Write can be simply retried using the optimistic
+concretely, we replace pinning and unpinning in steps 1), 3),           one-sided approach. So, the target sends a Receiver Ready
+5), and 6) of Sec.3.2 with MR registration and deregistration.          message to the initiator, and the initiator retries, which only
+Since MR registration takes ∼50 𝜇s, the latency of small                introduces 0.1∼2 𝜇s extra latency due to optimistic checks.
+work requests become 10∼20x worse. Fortunately, most Spark
+applications use RDMA to transfer large amounts of data,
+so the MR reg and dereg overhead is amortized. No MR is                 7   DISCUSSION
+actually registered during application MR registration, so the
+initialization time is even shorter: 4 seconds. By enabling             Limitations of NP-RDMA. The latency, bandwidth, CPU
+swap, TPC-DS application on Spark uses 82% less physical                and memory overheads of NP-RDMA has been evaluated in
+memory with 10.9% slowdown.                                             Sec. 5. During execution of Read and Write operations, the
+                                                                        buffers may be written twice when the optimistic transfer
+6.2    Enterprise Storage                                               actually succeeds but considered as failed due to concurrency
+                                                                        or coincidence with magic numbers. Although commodity
+                                                                        NICs guarantees each address is only written once, writing
+                                                                        twice is allowed in the Infiniband specification [12] due to
+                                                                        idempotence of Reads and Writes.
+                                                                           Commodity NICs do not support hardware RDMA virtu-
+                                                                        alization [22, 25], so using IOMMU/SMMU for NP-RDMA
+                                                                        would not affect NICs’ virtualization features.
+                                                                        Implications for hardware NP-RDMA. A NIC that can
+                                                                        gracefully handle page faults may be more efficient than our
+      Figure 11: Performance of Enterprise Storage.                     software NP-RDMA approach. However, some modifications
+                                                                        should be made to the current RDMA abstractions and pro-
+   We enable NP-RDMA for an in-house enterprise storage                 tocol. First, to avoid head-of-line blocking caused by page
+application. Back-end servers in the storage cluster maintains          faults, the NIC should provide out-of-order execution ability
+a memory pool as caching layer for persistent storage, which            in a QP by enabling the applications to specify ordering con-
+needs to be remotely accessed by the front-end servers of the           straints of work requests (Sec.3.3). Second, after the target
+storage cluster. Traditionally, to avoid pinning the entire mem-        software resolves a page fault, the operation must be resumed.
+ory pool, the storage application maintains pinned send and             One approach is to buffer the failed operation at the target.
+receive buffers, and copies data from and to the application            This would require significant scratchpad memory for Write,
+buffers. With NP-RDMA, front-end servers can enjoy the low              which is often not available on the NIC. The other approach is
+latency, high throughput and low CPU overhead of one-sided              to notify the initiator to retransmit the message. This requires
+RDMA for cache-hit accesses. We use IO-500 [28] to generate             addition of a new notification message type to the RDMA
+the workload. Figure 11 shows the end-to-end IO latency of              protocol.
+the enterprise storage. Compared to the traditional approach,              Hardware NP-RDMA still requires page table synchroniza-
+the average 8KB IO latency of NP-RDMA decreases by up to                tion between OS and NIC. First, currently Linux only sup-
+24% because of the removal of remote CPU involvement in                 ports MMU notifiers on swap-out, so swap-in events cannot
+cache-hit scenarios. Compared to a pure in-memory baseline              be monitored. We expect future work to improve it. Second,
+without any persistent storage, NP-RDMA increases average               updating NIC MTTs dynamically as in Mellanox ODP is a
+latency by 10%, which mostly attributes to the SSD access               feasible solution, but it requires communication over PCIe on
+latency of cache-miss Read/Writes.                                      page swap. We propose to use IOMMU/SMMU to perform
+   In production deployment, the enterprise storage develops            virtual address mapping rather than MTTs, reducing synchro-
+a customized memory swapping mechanism. It allocates large              nization overhead. An ultimate solution we expect in future
+chunks of physical memory during initialization, and maintain           architectures is to enable IOMMU/SMMU to use MMU page
+MMU mappings internally. So, we can no longer rely on the
+                                                                   12
+NP-RDMA: Using Commodity RDMA without Pinning Memory                                                                                                         ,
+
+tables directly, so that the software no longer need to maintain                           Symposium on Networked Systems Design and Implementation
+and synchronize two page tables.                                                           ({NSDI} 14). 401–414.
+                                                                                      [17] Philip Werner Frey and Gustavo Alonso. 2009. Minimizing the Hidden
+                                                                                           Cost of RDMA. In 2009 29th IEEE International Conference on Dis-
+8    CONCLUSION                                                                            tributed Computing Systems. 553–560. https://doi.org/10.1109/ICDCS.
+This paper presents NP-RDMA, the first efficient software                                  2009.32
+approach to using commodity RDMA without pinning mem-                                 [18] Takuya Fukuoka, Shigeyuki Sato, and Kenjiro Taura. 2021. Pitfalls
+                                                                                           of InfiniBand with on-demand paging. In 2021 IEEE International
+ory. Its key innovation is an optimistic one-sided approach                                Symposium on Performance Analysis of Systems and Software (ISPASS).
+that maps page-fault virtual addresses to special signature and                            IEEE, 265–275.
+black-hole pages using IOMMU/SMMU, which enables the                                  [19] Yixiao Gao, Qiang Li, Lingbo Tang, Yongqing Xi, Pengcheng Zhang,
+initiator to detect page faults without actually triggering page                           Wenwen Peng, Bo Li, Yaohui Wu, Shaozong Liu, Lei Yan, Fei Feng,
+faults on the target NIC. NP-RDMA achieves close-to-zero                                   Yan Zhuang, Fan Liu, Pan Liu, Xingkui Liu, Zhongjie Wu, Junping Wu,
+                                                                                           Zheng Cao, Chen Tian, Jinbo Wu, Jiaji Zhu, Haiyong Wang, Dennis Cai,
+overhead for non-page-fault accesses and only add two ex-                                  and Jiesheng Wu. 2021. When Cloud Storage Meets RDMA. In 18th
+tra RTTs for page-fault accesses. With non-pinned memory,                                  USENIX Symposium on Networked Systems Design and Implementation
+Spark and enterprise storage applications increases memory                                 (NSDI 21). USENIX Association, 519–533. https://www.usenix.org/
+capacity to 5∼7x with less than 10% performance drop.                                      conference/nsdi21/presentation/gao
+   This work does not raise any ethical issues.                                       [20] D. Goldenberg, M. Kagan, R. Ravid, and M.S. Tsirkin. 2005. Zero copy
+                                                                                           sockets direct protocol over infiniband-preliminary implementation
+                                                                                           and performance analysis. In 13th Symposium on High Performance
+REFERENCES                                                                                 Interconnects (HOTI’05). 128–137. https://doi.org/10.1109/CONECT.
+ [1] [n. d.]. AMD I/O Virtualization Technology (IOMMU) Speci-                             2005.35
+     fication. ([n. d.]).      https://www.amd.com/en/support/tech-docs/              [21] Chuanxiong Guo, Haitao Wu, Zhong Deng, Gaurav Soni, Jianxi Ye, Jitu
+     amd-io-virtualization-technology-iommu-specification.                                 Padhye, and Marina Lipshteyn. 2016. RDMA over commodity Ethernet
+ [2] [n. d.]. Arm System Memory Management Unit Architecture Specifi-                      at scale. In Proceedings of the 2016 ACM SIGCOMM Conference. 202–
+     cation, SMMU architecture version 3. ([n. d.]). https://developer.arm.                215.
+     com/documentation/ihi0070/latest.                                                [22] Zhiqiang He, Dongyang Wang, Binzhang Fu, Kun Tan, Bei Hua, Zhi-Li
+ [3] [n. d.]. ConnectX SmartNICs. ([n. d.]). https://www.nvidia.com/en-us/                 Zhang, and Kai Zheng. 2020. MASQ: RDMA for virtual private cloud.
+     networking/ethernet-adapters/.                                                        In Proceedings of the Annual conference of the ACM Special Inter-
+ [4] [n. d.]. Mellanox Adapters Programmer’s Reference Manual (PRM). ([n.                  est Group on Data Communication on the applications, technologies,
+     d.]). https://www.mellanox.com/related-docs/user_manuals/Ethernet_                    architectures, and protocols for computer communication. 1–14.
+     Adapters_Programming_Manual.pdf.                                                 [23] Anuj Kalia, Michael Kaminsky, and David G. Andersen. 2014. Using
+ [5] [n. d.]. Mellanox ConnectX-3 EN Product Brief. ([n. d.]). https://i.dell.             RDMA Efficiently for Key-Value Services. In Proceedings of the 2014
+     com/sites/csdocuments/Shared-Content_data-Sheets_Documents/en/                        ACM Conference on SIGCOMM (SIGCOMM ’14). Association for
+     Dell_Mellanox_ConnectX3_10_40GbE_PCI_cards.pdf.                                       Computing Machinery, New York, NY, USA, 295–306. https://doi.org/
+ [6] [n. d.]. Mellanox ConnectX-5. ([n. d.]). https://www.nvidia.com/en-us/                10.1145/2619239.2626299
+     networking/ethernet/connectx-5/.                                                 [24] Anuj Kalia, Michael Kaminsky, and David G Andersen. 2016. Design
+ [7] [n. d.]. Mellanox ConnectX-6. ([n. d.]). https://www.nvidia.com/en-us/                guidelines for high performance {RDMA} systems. In 2016 {USENIX}
+     networking/ethernet/connectx-6/.                                                      Annual Technical Conference ({USENIX} {ATC} 16). 437–450.
+ [8] [n. d.]. Mellanox OFED Linux Drivers. ([n. d.]). https://network.nvidia.         [25] Daehyeok Kim, Tianlong Yu, Hongqiang Harry Liu, Yibo Zhu, Jitu
+     com/products/infiniband-drivers/linux/mlnx_ofed/.                                     Padhye, Shachar Raindel, Chuanxiong Guo, Vyas Sekar, and Srinivasan
+ [9] [n. d.]. PERFTEST PACKAGE. ([n. d.]). https://enterprise-support.                     Seshan. 2019. FreeFlow: Software-based Virtual RDMA Networking
+     nvidia.com/s/article/perftest-package.                                                for Containerized Clouds.. In NSDI. 113–126.
+[10] [n. d.].      Understanding On Demand Paging (ODP).                  ([n.        [26] Xinhao Kong, Jingrong Chen, Wei Bai, Yechen Xu, Mahmoud Elhad-
+     d.]).    https://mymellanox.force.com/mellanoxcommunity/s/article/                    dad, Shachar Raindel, Jitendra Padhye, Alvin R. Lebeck, and Danyang
+     understanding-on-demand-paging--odp-x.                                                Zhuo. 2023. Understanding RDMA Microarchitecture Resources for
+[11] 2023.      Huawei IN200 NIC User Guide.             (2023).       https:              Performance Isolation. In USENIX Symposium on Networked Systems
+     //support.huawei.com/enterprise/en/doc/EDOC1100063073/f7e636ce/                       Design and Implementation (NSDI).
+     technical-specifications.                                                        [27] Xinhao Kong, Yibo Zhu, Huaping Zhou, Zhuo Jiang, Jianxi Ye, Chuanx-
+[12] InfiniBand Trade Association. 2007. InfiniBand Architecture Specifica-                iong Guo, and Danyang Zhuo. 2022. Collie: Finding Performance
+     tion Volume 1, Release 1.2.1. (2007).                                                 Anomalies in RDMA Subsystems. In 19th USENIX Symposium on
+[13] C. Bell and D. Bonachea. 2003. A new DMA registration strategy                        Networked Systems Design and Implementation (NSDI 22). 287–305.
+     for pinning-based high performance networks. In Proceedings Inter-               [28] J Kunkel, John Bent, Jay Lofstead, and George S Markomanolis. 2016.
+     national Parallel and Distributed Processing Symposium. 10 pp.–.                      Establishing the io-500 benchmark. White Paper (2016).
+     https://doi.org/10.1109/IPDPS.2003.1213363                                       [29] Ilya Lesokhin, Haggai Eran, Shachar Raindel, Guy Shapiro, Sagi Grim-
+[14] Jonathan Corbet. 2008. Memory management notifiers. (2008). https:                    berg, Liran Liss, Muli Ben-Yehuda, Nadav Amit, and Dan Tsafrir. 2017.
+     //lwn.net/Articles/266320/.                                                           Page fault support for network controllers. ACM SIGARCH Computer
+[15] Alexandre Denis. 2011. A High Performance Superpipeline Protocol                      Architecture News 45, 1 (2017), 449–466.
+     for InfiniBand. In European Conference on Parallel Processing.                   [30] Scott Levy, Patrick M. Widener, Craig D. Ulmer, and Todd Kordenbrock.
+[16] Aleksandar Dragojević, Dushyanth Narayanan, Miguel Castro, and                       2020. The Case for Explicit Reuse Semantics for RDMA Communi-
+     Orion Hodson. 2014. FaRM: Fast remote memory. In 11th {USENIX}                        cation. 2020 IEEE International Parallel and Distributed Processing
+                                                                                 13
+,
+
+     Symposium Workshops (IPDPSW) (2020), 879–888.                                        and Manolis Katevenis. 2020. PART: Pinning avoidance in RDMA
+[31] Yuliang Li, Rui Miao, Hongqiang Harry Liu, Yan Zhuang, Fei Feng,                     technologies. In 2020 14th IEEE/ACM International Symposium on
+     Lingbo Tang, Zheng Cao, Ming Zhang, Frank Kelly, Mohammad Al-                        Networks-on-Chip (NOCS). IEEE, 1–8.
+     izadeh, et al. 2019. HPCC: High precision congestion control. In                [44] Mohammad J. Rashti and Ahmad Afsahi. 2011. Exploiting application
+     Proceedings of the ACM Special Interest Group on Data Communica-                     buffer reuse to improve MPI small message transfer protocols over
+     tion (SIGCOMM). 44–58.                                                               RDMA-enabled networks. Cluster Computing 14 (2011), 345–356.
+[32] Liran Liss. 2013. On demand paging for user-level networking. Open              [45] Konstantin Taranov, Rodrigo Bruno, Gustavo Alonso, and Torsten Hoe-
+     Fabrics Alliance. Mellanox Technologies (2013).                                      fler. 2021. Naos: Serialization-free RDMA networking in Java. In 2021
+[33] Jiuxing Liu, Jiesheng Wu, Sushmitha P. Kini, Pete Wyckoff, and                       USENIX Annual Technical Conference (USENIX ATC 21). USENIX As-
+     Dhabaleswar K. Panda. 2003. High Performance RDMA-Based                              sociation, 1–14. https://www.usenix.org/conference/atc21/presentation/
+     MPI Implementation over InfiniBand. In Proceedings of the 17th An-                   taranov
+     nual International Conference on Supercomputing (ICS ’03). Asso-                [46] Konstantin Taranov, Steve Byan, Virendra Marathe, and Torsten Hoefler.
+     ciation for Computing Machinery, New York, NY, USA, 295–304.                         2022. KafkaDirect: Zero-Copy Data Access for Apache Kafka over
+     https://doi.org/10.1145/782814.782855                                                RDMA Networks. In Proceedings of the 2022 International Conference
+[34] Yuanwei Lu, Guo Chen, Zhenyuan Ruan, Wencong Xiao, Bojie Li,                         on Management of Data (SIGMOD ’22). Association for Computing
+     Jiansong Zhang, Yongqiang Xiong, Peng Cheng, and Enhong Chen.                        Machinery, New York, NY, USA, 2191–2204. https://doi.org/10.1145/
+     2017. Memory efficient loss recovery for hardware-based transport                    3514221.3526056
+     in datacenter. In Proceedings of the First Asia-Pacific Workshop on             [47] Hiroshi Tezuka, Francis O’Carroll, Atsushi Hori, and Yutaka Ishikawa.
+     Networking. 22–28.                                                                   1998. Pin-down cache: a virtual memory management technique for
+[35] Frank Mietke, Robert Rex, Robert Baumgartl, Torsten Mehlan, Torsten                  zero-copy communication. Proceedings of the First Merged Interna-
+     Hoefler, and Wolfgang Rehm. 2006. Analysis of the Memory Registra-                   tional Parallel Processing Symposium and Symposium on Parallel and
+     tion Process in the Mellanox InfiniBand Software Stack. In Euro-Par                  Distributed Processing (1998), 308–314. https://doi.org/10.1109/IPPS.
+     2006 Parallel Processing, Wolfgang E. Nagel, Wolfgang V. Walter, and                 1998.669932
+     Wolfgang Lehner (Eds.). Springer Berlin Heidelberg, Berlin, Heidel-             [48] Shin-Yeh Tsai and Yiying Zhang. 2017. LITE Kernel RDMA Support
+     berg, 124–133.                                                                       for Datacenter Applications. In Proceedings of the 26th Symposium on
+[36] Frank Mietke, Robert Rex, Torsten Mehlan, Torsten Hoefler, and Wolf-                 Operating Systems Principles (SOSP ’17). Association for Computing
+     gang Rehm. 2006. Reducing the Impact of Memory Registration in                       Machinery, New York, NY, USA, 306–324. https://doi.org/10.1145/
+     InfiniBandTM. (2006).                                                                3132747.3132762
+[37] Radhika Mittal, Alexander Shpiner, Aurojit Panda, Eitan Zahavi,                 [49] Michalis Vardoulakis, Giorgos Saloustros, Pilar González-Férez, and
+     Arvind Krishnamurthy, Sylvia Ratnasamy, and Scott Shenker. 2018.                     Angelos Bilas. 2021. Using RDMA for Efficient Index Replication in
+     Revisiting network support for RDMA. In Proceedings of the 2018 Con-                 LSM Key-Value Stores. (10 2021). https://doi.org/10.48550/arxiv.2110.
+     ference of the ACM Special Interest Group on Data Communication.                     09918
+     313–326.                                                                        [50] Xiaoliang Wang, Hexiang Song, Cam-Tu Nguyen, Dongxu Cheng,
+[38] Raghunath Othayoth Nambiar and Meikel Poess. 2006. The Making of                     and Tiancheng Jin. 2021. Maximizing the Benefit of RDMA at End
+     TPC-DS.. In VLDB, Vol. 6. 1049–1058.                                                 Hosts. In IEEE INFOCOM 2021 - IEEE Conference on Computer
+[39] Jarek Nieplocha, Vinod Tipparaju, Amina Saify, and Dhabaleswar                       Communications. 1–10. https://doi.org/10.1109/INFOCOM42981.2021.
+     Panda. 2002. Protocols and strategies for optimizing performance                     9488875
+     of remote memory operations on clusters. In Parallel and Distributed            [51] J. Wu, P. Wyckoff, and Dhabaleswar Panda. 2003. PVFS over In-
+     Processing Symposium, International, Vol. 3. Citeseer, 0164–0164.                    finiBand: design and performance evaluation. In 2003 International
+[40] Li Ou, Xubin He, and Jizhong Han. 2009. An efficient design for fast                 Conference on Parallel Processing, 2003. Proceedings. 125–132. https:
+     memory registration in RDMA. Journal of Network and Computer                         //doi.org/10.1109/ICPP.2003.1240573
+     Applications 32, 3 (2009), 642–651. https://doi.org/10.1016/j.jnca.2008.        [52] Jiesheng Wu, Pete Wyckoff, Dhabaleswar K. Panda, and Robert B.
+     07.008                                                                               Ross. 2004. Unifier: unifying cache management and communication
+[41] Li Ou, Xubin He, and Jizhong Han. 2009. An efficient design for fast                 buffer management for PVFS over InfiniBand. IEEE International
+     memory registration in RDMA. J. Network and Computer Applications                    Symposium on Cluster Computing and the Grid, 2004. CCGrid 2004.
+     32 (05 2009), 642–651. https://doi.org/10.1016/j.jnca.2008.07.008                    (2004), 523–530.
+[42] Jonas Pfefferle, Patrick Stuedi, Animesh Trivedi, Bernard Metzler, Ion-         [53] Matei Zaharia, Mosharaf Chowdhury, Michael J Franklin, Scott
+     nis Koltsidas, and Thomas R. Gross. 2015. A Hybrid I/O Virtualization                Shenker, Ion Stoica, et al. 2010. Spark: Cluster computing with working
+     Framework for RDMA-Capable Network Interfaces. SIGPLAN Not.                          sets. HotCloud 10, 10-10 (2010), 95.
+     50, 7 (mar 2015), 17–30. https://doi.org/10.1145/2817817.2731200
+[43] Antonis Psistakis, Nikos Chrysos, Fabien Chaix, Marios Asiminakis,
+     Michalis Giannioudis, Pantelis Xirouchakis, Vassilis Papaefstathiou,
+
+
+
+
+                                                                                14
+

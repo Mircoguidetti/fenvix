@@ -1,0 +1,1253 @@
+URL: https://arxiv.org/pdf/2203.09615
+Scaricata: 2026-12-14 01:14 UTC
+HTTP: 200 application/pdf 
+---
+                                                         Canvas: Isolated and Adaptive Swapping for Multi-Applications
+                                                                              on Remote Memory
+                                                            Chenxi Wang†∗ Yifan Qiao†∗ Haoran Ma† Shi Liu† Yiying Zhang‡
+                                                            Wenguang Chen§ Ravi Netravali] Miryung Kim† Guoqing Harry Xu†
+                                                                UCLA† UCSD‡ Tsinghua University§ Princeton University]
+                                         Abstract                                                             out. Upon a page fault, the OS looks up the swap cache;
+                                                                                                              a cache miss would trigger a demand swap and a number
+                                          Remote memory techniques for datacenter applications have
+                                                                                                              of prefetching swaps. Swaps are served by RDMA and all
+                                         recently gained a great deal of popularity. Existing remote
+arXiv:2203.09615v2 [cs.OS] 12 Oct 2022
+
+
+
+
+                                                                                                              fetched pages are initially placed in the swap cache. The de-
+                                         memory techniques focus on the efficiency of a single ap-
+                                                                                                              mand page is then mapped to a virtual page and moved out
+                                         plication setting only. However, when multiple applications
+                                                                                                              of the swap cache, completing the fault handling process.
+                                         co-run on a remote-memory system, significant interference
+                                         could occur, resulting in unexpected slowdowns even if the           Problems. Current swap systems run multiple applications
+                                         same amounts of physical resources are granted to each ap-           over shared swap resources (i.e., swap partition, RDMA,
+                                         plication. This slowdown stems from massive sharing in ap-           etc.). This design works for disk-based swapping where disk
+                                         plications’ swap data paths. Canvas is a redesigned swap             access is slow—each application can allow only a tiny num-
+                                         system that fully isolates swap paths for remote-memory ap-          ber of pages to be swapped to maintain an acceptable over-
+                                         plications. Canvas allows each application to possess its ded-       head. This assumption, however, no longer holds under far
+                                         icated swap partition, swap cache, prefetcher, and RDMA              memory because an application can place more data in far
+                                         bandwidth. Swap isolation lays a foundation for adaptive             memory than local memory and yet still be efficient, thanks
+                                         optimization techniques based on each application’s own              to RDMA’s low latency and high bandwidth.
+                                         access patterns and needs. We develop three such tech-                  As such, applications have orders-of-magnitude more
+                                         niques: (1) adaptive swap entry allocation, (2) semantics-           swap requests under far memory than disks. Millions of
+                                         aware prefetching, and (3) two-dimensional RDMA schedul-             swap requests from different applications go through the
+                                         ing. A thorough evaluation with a set of widely-deployed ap-         same shared data path in a short period of time, leading to se-
+                                         plications demonstrates that Canvas minimizes performance            vere performance interference. Our experiments show that,
+                                         variation and dramatically reduces performance degradation.          with the same amounts of CPU and local-memory resources,
+                                                                                                              co-running applications leads up to a 6× slowdown, an over-
+                                         1    Introduction                                                    head unacceptable for any real-world deployment.
+                                         Techniques enabling datacenter applications to use far mem-          State of the Art. Interference is a known problem in data-
+                                         ory [36, 39, 8, 62, 73, 91, 104, 90, 19] have gained trac-           center applications and a large body of work exists on iso-
+                                         tion due to their potential to break servers’ memory capacity        lation of CPU [64, 16, 25], I/O [40, 96], network band-
+                                         wall, thereby improving performance and resource utiliza-            width [13, 37, 94, 87, 77, 53] and processing [59]. Most
+                                         tion. Existing far-memory techniques can be roughly classi-          of these techniques build on Linux’s cgroup mechanism,
+                                         fied into two categories: (1) clean-slate techniques [90, 19]        which focuses on isolation of traditional resources such as
+                                         that provide new primitives for developers to manage remote          CPU and memory, not swap resources such as remote mem-
+                                         memory, and (2) swap-based techniques [39, 91, 8, 104, 2]            ory usage and RDMA. Prior swap optimizations such as In-
+                                         that piggyback on existing swap mechanisms in the OS ker-            finiswap [39] and Fastswap [8] focus on reducing remote ac-
+                                         nel. Clean-slate techniques provide greater efficiency by en-        cess latency, overlooking the impact of swap interference in
+                                         abling user-space far memory accesses, while swap-based              realistic settings. Justitia [113] isolates RDMA bandwidth
+                                         techniques offer transparency, allowing legacy code to run           between applications, but does not eliminate other types of
+                                         as is on a far-memory system. This paper focuses on swap             interference such as locking and swap cache usage.
+                                         mechanisms as they are more practical and easier to adopt.           Contribution #1: Interference Study (§3). We conducted
+                                            A typical swap system in the OS uses a swap partition and         a systematic study with a set of widely-deployed applica-
+                                         swap cache for applications to swap data between memory              tions on Linux 5.5, the latest kernel version compatible with
+                                         and external storage. The swap partition is a storage-backed         Mellanox’s latest driver (4.9-3.1.5.0) for our InfiniBand card.
+                                         swap space. The swap cache is an intermediate buffer be-             Our results reveal three major performance problems:
+                                         tween the local memory and storage—it caches unmapped
+                                         pages that were just swapped in or are about to be swapped           • Severe lock contention: Since all applications share a
+                                                                                                                single swap partition, extensive locking is needed for
+                                             ∗ Contributed equally.                                             swap entry allocation (needed by every swap-out), reduc-
+
+
+                                                                                                          1
+  ing throughput and precluding full utilization of RDMA’s            Canvas can charge each application’s cgroup for the usage
+  bandwidth. Our experience shows that in windows of fre-             of all kinds of swap resources, preventing certain applica-
+  quent remote accesses, applications can spend 70% of the            tions from aggressively invading others’ resources.
+  windows’ time on swap entry allocation.                             Contribution #3: Isolation-Enabled Adaptive Optimiza-
+• Uncontrolled use of swap resources (e.g., RDMA): The                tions (§5). To solve the second problem, we develop a
+  use of the shared RDMA bandwidth is often dominated                 set of adaptive optimizations that can tailor their policies
+  by the pages fetched for applications with many threads             and strategies to application-specific swap behaviors and re-
+  simultaneously performing frequent remote accesses. For             source needs. Our adaptive optimizations bring a further
+  example, aggressively (pre)fetching pages to fulfill one            boost on top of the isolation-provided benefits, making co-
+  application’s needs can disproportionally reduce other ap-          running applications even outperform their individual runs.
+  plications’ bandwidth usage. Further, even within one                  (1) Adaptive Swap Entry Allocation (§5.1) Separating
+  application, prefetching competes for resources with de-            swap partitions reduces lock contention at swap entry alloca-
+  mand swaps, leading to either prolonged fault handling or           tions to a certain degree, but the contention can still be heavy
+  delayed prefetching that fails to bring back pages in time.         for multi-threaded applications. For example, Spark creates
+• Reduced prefetching effectiveness: Applications use the             many threads to fully utilize cores and these threads need
+  same prefetcher, prefetching data based on low-level (se-           synchronizations before obtaining swap entries. The syn-
+  quential or strided) access patterns across applications.           chronization overhead increases dramatically with the num-
+  However, modern applications exhibit far more diverse ac-           ber of cores (§6.4.1), creating a scalability bottleneck. We
+  cess patterns, making it hard for prefetching to be effec-          develop an adaptive swap entry allocator that dynamically
+  tive across the board. For example, co-running Spark and            balances between the degree of lock contention (i.e., time)
+  native applications reduces Leap [73]’s prefetching contri-         and the amount of swap space needed (i.e., space) based on
+  bution by 3.19×.                                                    each application’s memory behaviors.
+                                                                         (2) Adaptive Two-tier Prefetching (§5.2) Current ker-
+   These results highlight two main problems. First, in-              nel prefetchers build on low-level access patterns (e.g., se-
+terference is caused by sharing a combination of swap re-             quential or strided). Although such patterns are useful for
+sources including the swap partition/cache, and RDMA                  applications with large array usages, many cloud applica-
+(bandwidth and SRAM on RNIC). Although recent kernel                  tions are written in high-level, managed languages such as
+versions added support [47] for charging prefetched pages             Java or Python; their accesses come from multiple threads
+into cgroup, resolving interference requires a holistic ap-           or exhibit pointer-chasing behavior as opposed to sequential
+proach that can isolate all these resources. Furthermore,             or strided patterns. As effective prefetching is paramount
+interference stems not only from resource racing, but also            to remote-memory performance, Canvas employs a two-tier
+from fundamental limitations with the current design of the           prefetching design. Our kernel-tier prefetcher prefetches
+swap system. For instance, reducing interference between              data for each application into its private swap cache based
+prefetching and demand swapping requires understanding                on low-level patterns. Once this prefetcher cannot effectively
+whether a prefetching request can come back in time. If not,          prefetch data, Canvas adaptively forwards the faulty address
+it should be dropped to give resources to demand requests,            up to the application tier via a modified userfaultfd in-
+which are on the critical path. This, in turn, requires a re-         terface, enabling customized prefetching logic at the level of
+design of the kernel’s fault handling logic.                          reference-based or thread-based access patterns.
+   Second, cloud applications exhibit highly diverse behav-              (3) Adaptive RDMA Scheduling (§5.3) Isolating RDMA
+iors and resource profiles. For example, applications with a          bandwidth alone for each application is insufficient. As there
+great number of threads are more sensitive to locking than            could be many more prefetching requests than demand swap
+single-threaded applications. Furthermore, managed appli-             requests, naı̈vely sending all to RDMA delays demand re-
+cations such as Spark often make heavy use of reference-              quests, increasing fault-handling latency. On the other hand,
+based data structures while native applications are often             naı̈vely delaying prefetching requests (as in FastSwap [8])
+dominated by large arrays. The application-agnostic nature            reduces their timeliness, making prefetched pages useless.
+of the swap system makes it hard for a one-size-fits-all policy       We built a two-dimensional RDMA scheduler, which sched-
+(e.g., a global prefetcher) to work well for diverse applica-         ules packets not only between applications but also between
+tions. Effective per-application policies dictates (1) holistic       prefetching and demand requests for each application.
+swap isolation and (2) understanding application semantics,           Results. Our evaluation (§6) with a set of 14 widely-
+which is currently inaccessible in the kernel.                        deployed applications (including Spark [109], Cassan-
+Contribution #2: Holistic Swap Isolation (§4). To solve               dra [10], Neo4j [79], Memcached [4], XGBoost [23, 22],
+the first problem, we develop Canvas, a fully-isolated swap           Snappy [38], etc.) demonstrates that Canvas improves the
+system, which enables each application to have its dedicated          overall application performance by up to 6.2× (average
+swap partition, swap cache, and RDMA usage. In doing so,              3.5×) and reduces applications’ performance variation (i.e.,
+
+                                                                  2
+     Hit              Enough local memory                                     fetched pages. Clean pages can be removed right away and
+                      Otherwise                                               dirty pages must be written back. To write back a page, the
+   Lookup Miss cgroup                         Prefetching
+                               Swap Out                         Update        swap system must first allocate a swap entry using a free-list-
+ Swap Cache   Accounting      (Entry Alloc)                    Metadata
+                                              RDMA Read                       based allocation algorithm. Finally, an RDMA write request
+                                                               Set PTE        is generated and the page is written into the entry via RDMA.
+    Begin      Use locks to serialize concurrent executions.     End             In each remote access, extensive locking is needed for
+                                                                              swap entry allocation—shared allocation metadata (e.g., free
+       Figure 1: The kernel’s remote-access data path.                        list) must be protected when multiple applications/threads
+                                                                              request swap entries simultaneously. Although there are ac-
+                                                                              tive efforts [48, 46] in the Linux community to optimize
+standard deviation) by 7×, from an overall of 1.72 to 0.23.                   swap entry allocation, their performance and scalability is
+Canvas improves the overall RDMA bandwidth utilization                        unsatisfactory for cloud workloads (see Appendix B).
+by 2.8× for co-run applications. Canvas is available at
+https://github.com/uclasystem/canvas.                                         3                       Motivating Performance Study
+2    Background                                                               To understand the impact of interference, we conducted a
+                                                                              study with a set of widely-deployed applications including
+This section presents the necessary background in Linux                       Apache Spark [109], Neo4j [79], XGBoost [23] (i.e., a pop-
+5.5, which is the latest kernel version compatible with Mel-                  ular ML library), Snappy [38] (i.e., Google’s fast compres-
+lanox’s latest driver for our InfiniBand adapter.                             sor/decompressor), as well as Memcached [4]. Spark and
+   Figure 1 illustrates the kernel’s remote access data path                  Neo4j are managed applications running on the JVM, while
+where remote memory is mapped into the host server as a                       the other three are native applications. They cover a spec-
+swap partition where applications access remote memory via                    trum of cloud workloads from data storage through analyt-
+page faults. The swap partition is split into a set of 4KB swap               ics to ML. In addition, they include both batch jobs (such
+entries, each mapping to an actual remote memory cell and                     as Spark) and latency-sensitive jobs (such as Memcached).
+has a unique entry ID. Upon a page fault, the kernel uses                     Co-running them represents a typical scenario in a mod-
+the swap entry ID contained in the corresponding page table                   ern datacenter where operators fill left-over cores unused by
+entry (PTE) to locate the swap entry that stores the page.                    latency-sensitive tasks with batch-processing applications to
+   The first step in handling the fault is to look up the swap                improve CPU utilization [15]. For example, in a Microsoft
+cache, which is a set of radix trees, each containing a number                Bing cluster, batch jobs are colocated with latency-sensitive
+of cached and unmapped pages for a block (e.g., 64MB) of                      services on over 90,000 servers [49]. Google also reported
+swap entries. These pages were either just swapped in due to                  that 60% of machines in their compute cluster co-run at least
+demand swapping or prefetching, or are about to be swapped                    five jobs [112].
+out. If a page can be found there, it gets mapped to a vir-                      We ran these programs, individually vs. together, on a
+tual page and removed from the swap cache. Otherwise, the                     machine with two Xeon(R) Gold 6252 processors, running
+kernel needs to perform a demand swap-in.                                     Linux 5.5. Another machine with two Xeon(R) CPU E5-
+   Before issuing the request, the kernel first does cgroup                   2640 v3 processors and 128GB memory was used for re-
+accounting to understand if there is enough physical memory                   mote memory. Each machine was equipped with a 40
+to swap in the page. If there is, the kernel issues an RDMA                   Gbps Mellanox ConnectX-3 InfiniBand adapter and inter-
+read request, which is then pushed into RDMA’s dispatch                       connected by one Mellanox 100 Gbps InfiniBand switch.
+queue. As the demand swap occurs, the kernel prefetches                       Using cgroup, the same amounts of CPU and local mem-
+a number of pages that will likely be needed in the future.                   ory resources were given to each application throughout the
+This number depends on the swap history at the past few                       experiments. RDMA bandwidth was not saturated for both
+page faults. For example, if the pages fetched follow a se-                   application individual runs and co-runs. The amount of lo-
+quential or strided pattern, the kernel will use this pattern to              cal memory configured for each application was 25% of its
+fetch a few more pages. If no pattern is found, the kernel re-                working set.
+duces the number of prefetched pages until it stops prefetch-
+                                                                              Normalized Slowdown
+
+
+
+
+                                                                                                                                                            S+M+X+Spark
+ing completely. Once these demand and prefetched pages                                              5.0                                                     S+M+X+Neo4j
+arrive, they are placed into the swap cache. Their swap en-
+tries in remote memory are then freed.                                                              2.5
+   If cgroup accounting deems that local memory is insuf-
+                                                                                                    0.0
+ficient for the new page, the kernel uses an LRU algorithm                                                    py (S
+                                                                                                                    )
+                                                                                                                                  d (M
+                                                                                                                                       )           X)   Spark    Neo4
+                                                                                                                                                                      j
+                                                                                                          Snap              cache           oost (
+to evict pages. Evicting a page unmaps it and pushes it into                                                            Mem             XGB
+the swap cache. When memory runs low, the kernel releases
+                                                                              Figure 2: Slowdowns of co-running applications compared
+existing pages from the swap cache to make room for newly
+                                                                              to running each individually.
+
+                                                                          3
+Performance Interference and Degradation. To understand                                               garbage collection (GC) is ineffective—e.g., prefetching for
+the overall performance degradation and how it changes with                                           a GC thread has zero benefit and only incurs overhead. De-
+different applications, we used two managed applications:                                             tailed evaluation of prefetching can be found in §6.4.
+Spark and Neo4j. Figure 2 reports each application’s perfor-
+
+
+
+
+                                                                                           #(Alloc. Entries) / s
+mance degradation when co-running with other applications                                                          400K                                Snappy         Spark
+compared to running alone. The blue/orange bars show the                                                                                               XGBoost        Total
+slowdowns when the three native applications co-run with
+                                                                                                                   200K
+Spark/Neo4j. Clearly, co-running applications significantly
+reduces each application’s performance. We observed an
+overall 3.9/2.2× slowdown when native applications co-run                                                            0K
+with Spark/Neo4j. Spark persists a large RDD in memory                                                                200         300        400 200         300            400
+                                                                                                                            Elapsed Time (s)           Elapsed Time (s)
+and keeps swapping in/out different parts of the RDD, while
+                                                                                                                     (a) Running individually.         (b) Co-running.
+Neo4j is a graph database and holds much of its graph data
+in local memory and thus does not swap as much as Spark.                                              Figure 4: Swap entry allocation throughput when applica-
+   Another observation is that the impact of interference dif-                                        tions run individually (a) and together (b).
+fers significantly for different applications. Applications that
+generate high swap throughputs aggressively invade swap                                                            3000
+
+
+
+                                                                                           Swap-in BW (MB/s)
+                                                                                                                                                                  Snappy
+and RDMA resources of other applications. In our experi-
+                                                                                                                                                                  XGBoost
+ments, Memcached, XGBoost, and Spark all need frequent                                                             2000
+                                                                                                                                                                  Spark
+swaps. However, Spark runs many more threads (>90 ap-
+                                                                                                                                                                  Total
+plication and runtime threads) than Memcached (4) and XG-                                                          1000
+Boost (16), resulting in a much higher swap throughput. As
+                                                                                                                     0
+such, Spark takes disproportionally more resources, leading                                                          200          300        400 200         300            400
+to severe degradation for Memcached and XGBoost.                                                                            Elapsed Time (s)           Elapsed Time (s)
+                            100
+                                                                                                                    (a) Running individually.          (b) Co-running.
+Prefetch Contribution (%)
+
+
+
+
+                                                                                                      Figure 5: RDMA swap-in bandwidth when applications run
+                             50                                                                       individually (a) and together (b).
+
+                                                                                                      Lock Contention. We observed severe lock contention in the
+                              0                                                                       swap system when applications co-run, particularly at swap
+                                                       ) (M) t (X)
+                                  k-LR -KM k-TC y (S                     M+X M+X M+X
+                              Spar Spark Spar SnappmcachedXGBoos      +S+ +S+ +S+                     entry allocation associated with each swap-out.
+                                               Me                  SLR SKM STC
+                                                                                                         We experimented with Spark (Logistic Regression), XG-
+Figure 3: Prefetching contribution of Leap: the percentage                                            Boost, and Snappy. Our results show that in windows of
+of page faults served by Leap-prefetched pages (%).                                                   frequent remote accesses, co-running applications can spend
+                                                                                                      up to 70% of the window time on obtaining swap entries.
+Reduced Prefetching Effectiveness. Sharing the same                                                   Lock contention leads to significantly reduced swap-entry al-
+prefetching policy reduces the prefetching effectiveness                                              location throughput, reported in Figure 4. The total lines in
+when multiple applications co-run. Figure 3 reports prefetch-                                         Figure 4(a) and (b) show the total throughput (i.e., the sum
+ing contribution—the percentage of page faults served by                                              of each application’s allocation throughput). The co-running
+prefetched pages—the higher the better; if a prefetched page                                          throughput (b) is drastically reduced compared to the indi-
+is never used, prefetching it would only incur overhead. We                                           vidual run’s throughput (a) (i.e., ∼450Kps to ∼200Kps).
+used Leap [73] as our prefetcher. The left six bars report such                                       Reduced RDMA Utilization. Figure 5 compares the RDMA
+percentages for the applications running individually. When                                           read bandwidth (for swap-ins) when applications run indi-
+applications co-run, the rightmost three bars report the aver-                                        vidually and together. Similarly, the total line represents
+age percentages across applications. As shown, co-running                                             the sum of each application’s RDMA bandwidth. The total
+dramatically reduces the contribution.                                                                RDMA utilization is constantly below ∼1000MBps in Fig-
+   Note that Leap [73] uses a majority-vote algorithm to                                              ure 5(b), which is 3.28× lower than that in Figure 5(a) due to
+identify patterns across multiple applications. However,                                              various issues (e.g., locking, reduced prefetching, etc.). The
+when applications that exhibit drastically different behaviors                                        RDMA write bandwidth degrades by an overall of 2.80×.
+co-run, Leap cannot adapt its prefetching mechanism and                                               Demand v.s. Prefetching Interference. Optimizations such
+policy to each application. Furthermore, Leap is an aggres-                                           as Fastswap [8] improve swap performance by dividing the
+sive prefetcher—even if Leap does not find any pattern, it                                            RDMA queue pairs (QP) into sync and async. The high-
+always prefetches a number of contiguous pages. However,                                              priority synchronous QP is used for demand swaps, while
+aggressive prefetching for applications such as Spark with                                            the low priority async QP is used for prefetching requests.
+
+
+                                                                                       4
+                                  100%                                            separate swap-entry manager is used for allocating and free-
+         Accumulated Percentage   80%                                             ing swap entries. Swap entry allocation can now be charged
+                                  60%
+                                                                                  to the cgroup, which controls how much remote memory
+                                                                                  each application can use. Our adaptive swap entry allocation
+                                  40%                                             algorithm is discussed in §5.1.
+                                  20%                                                Canvas explicitly enables a private swap cache for each
+                                   0%                                             cgroup (a default value of 32MB), whose size is charged to
+                                         0   60 120 180 240 300 360 420 480       the memory budget specified in the cgroup. As a result, the
+                                                RDMA Load Latency (us)            size of an application’s swap cache changes in response to
+                                   Async Prefetching     Sync On-Demand           its own memory usage, without affecting other applications.
+Figure 6: Latency of prefetching and on-demand swapping.                             For each demand swap-in, Canvas first checks the
+                                                                                  mapcount of the page, which indicates how many processes
+This separation reduces head-of-line blocking incurred by                         this page has been mapped to before. If the page belongs
+prefetching. However, when applications co-run, this design                       only to one process, it is placed in its private swap cache.
+adds a delay for prefetching. Figure 6 depicts the CDF of                         Otherwise, it has to be placed in a global swap cache (dis-
+the latency of RDMA packets from demand and prefetch-                             cussed shortly). To release pages (e.g., when the applica-
+ing requests, when the four applications co-run on Leap. As                       tion’s working set increases, pushing the boundary of the
+shown, 99% of the on-demand requests are served within                            swap cache), Canvas scans the swap cache’s page list, re-
+40µs. However, the latency of 36.9% of prefetching requests                       leasing a batch of pages to shrink the cache.
+is longer than 512µs and it can reach up to 52ms! Long la-                        RDMA Bandwidth Isolation. For each cgroup, Canvas iso-
+tency renders prefetched pages useless because prefetching                        lates RDMA bandwidth with a set of virtual RDMA queue
+is meant to load pages to be used soon. Our profiling shows                       pairs (VQPs) and a centralized packet scheduler. Users can
+that among the prefetched pages that are actually accessed                        set the swap-in/swap-out RDMA bandwidth of a cgroup
+by the application, 90% are accessed within 70µs, indicat-                        with our extended interface. Our RDMA scheduler works
+ing that ∼70% of the pages prefetched return too late. A late                     in two dimensions. The first dimension schedules pack-
+prefetch of a page would subsequently block a demand re-                          ets across applications, while the second dimension sched-
+quest of the page when it is accessed by the application. This                    ules on a per-application basis—each cgroup has its sub-
+problem motivates our two-dimensional RDMA scheduling                             scheduler that schedules packets that belong to the cgroup
+(§5.3).                                                                           between demand swapping and prefetching.
+Takeaway. The root cause of performance degradation is that                          VQPs are high-level interfaces, implemented with lock-
+multiple applications, whose resource needs and swap be-                          free linked lists. Each cgroup pushes its requests to the
+haviors are widely apart, all run on a global swap system with                    head of its VQP, while the scheduler pops requests from
+the same allocator and prefetcher. Table 1 summarizes these                       their tails. At the low level, our scheduler maintains three
+problems, their performance impact, and our solutions.                            physical queue pairs (PQP) per core, for demand swap-in,
+                                                                                  prefetching, and swap-out, respectively. The scheduler polls
+4   Swap System Isolation                                                         all VQPs and forwards packets to the corresponding PQPs,
+Canvas extends cgroup for users to specify size constraints                       using a two-dimensional scheduling algorithm (see §5.3).
+for swap partition, swap cache, and RDMA bandwidth. We                            Handling of Shared Pages. Processes can share pages due to
+discuss the kernel support to enforce these new constraints,                      shared libraries or memory regions. These pages cannot go
+laying a foundation for adaptive optimizations in §5.                             to any private swap cache. Canvas maintains a global swap
+Swap Partition Isolation. In Linux, remote memory is man-                         partition and cache for shared pages. When a page is evicted
+aged via a swap partition interface, shared by all applica-                       and ummapped, Canvas checks its mapcount and adds it to
+tions. If there are multiple available swap partitions, they are                  the global swap cache if the page is shared between different
+used in a sequential manner according to their priorities. As                     processes. All pages in the global swap cache will be even-
+a result, data of different applications are mixed and stored                     tually swapped out to the global partition using the original
+in arbitrary locations.                                                           lock-based allocation algorithm. Conversely, pages swapped
+   Canvas separates remote memory of each cgroup to iso-                          in (and prefetched) from the global swap partition are all
+late capacity and performance. The user creates a cgroup to                       placed into the global swap cache. For typical cloud ap-
+set a size limit of remote memory for an application. Canvas                      plications such as Spark, Cassandra and Neo4j, the number
+allocates remote memory in a demand-driven manner—upon                            of shared pages is much smaller than process-private pages,
+a pressure in local memory, Canvas allocates remote mem-                          using locks in a normal way would not incur a large over-
+ory and registers it as a RDMA buffer. Canvas enables per-                        head. We cannot charge applications’ cgroups for pages
+cgroup swap partitions by creating a swap partition inter-                        in the global swap cache, because which process(es) share
+face and attaching it to each cgroup. For each cgroup, a                          these pages is unknown before they get mapped into pro-
+
+
+                                                                              5
+    Problem Description               Performance Impact                        Canvas’s Solution
+    Unlimited use of swap             Apps generating higher swap thruput Holistic isolation of swap system
+    and RDMA resources                use disproportionately more resources RDMA isolation and scheduling (§4, §5.3)
+    Lock conten. at swap entry alloc. Reduced swap-out thruput                  (1) Swap parti. isolation (§4); (2) adaptive entry alloc. (§5.1)
+    Single low-level prefetcher       Increased fault-handling latency          Two-tier adaptive prefetching (§5.2)
+    prefetching v.s. demand interfere Increased fault-handling latency          Two-dimensional RDMA scheduling (§5.3)
+
+                                       Table 1: Summary of major issues and Canvas’s solution.
+cesses’ address spaces. Canvas allows users to create a spe-                 page residing in local memory also has a remote page, result-
+cial cgroup, named cgroup-shared, to limit the size of                       ing in a 33% overhead). However, this overhead may not be
+the global swap cache/partition.                                             necessary. For example, modern applications exhibit strong
+   One limitation of our cgroup-based approach is that                       epochal behaviors. Under the original allocator, swap entries
+cgroup can only partition resources statically while appli-                  for pages accessed in one epoch can be reused for those in
+cations’ resource usage may change from time to time and                     another epoch. Under this approach, however, all pages in
+static partitioning could lead to resource underutilization.                 all epochs must have their dedicated swap entries through-
+However, the focus of this paper is to ensure isolation and                  out the execution, which can lead to an order-of-magnitude
+future work could incorporate max-min fair allocation to im-                 increase in remote memory usage.
+prove resource utilization.                                                     Our key insight is: we should trade off space for time if
+5      Isolation-Enabled Swap Optimizations                                  an application has much available swap space, but time for
+                                                                             space when its space limit is about to be reached. As such,
+On top of the isolated swap system, we develop three opti-                   when the remote memory usage is about to reach the limit
+mizations, which dynamically adapt their strategies to each                  specified in cgroup (i.e., 75% in our experiments), Canvas
+application’s resource patterns and semantics.                               starts removing reservations to save space. The next ques-
+5.1     Adaptive Swap Entry Allocation                                       tion is which pages we should consider first as our candi-
+                                                                             dates for reservation removal. Our idea is that we should first
+As discussed in §3, swap entry allocation suffers from severe                consider “hot pages” that always stay in local memory and
+lock contention under frequent remote accesses—allocation                    are rarely swapped. This is because hot pages (i.e., data on
+is needed at every swap-out. To further motivate, we use                     such pages are frequently accessed) are likely to stay in local
+a simple experiment by running Memcached alone on re-                        memory for a long time; hence, locking overhead is less rele-
+mote memory with different core numbers. As the number                       vant for them. On the contrary, “cold” pages whose accesses
+of cores increases, the average entry allocation time grows                  are spotty are more likely to be swapped in/out and hence
+super-linearly—it grows from 10µs under 16 cores quickly                     swap efficiency is critical. Here “hot” and “cold” pages are
+to 130µs under 48 cores due to increased lock contention                     relatively defined as they are specific to execution stages—a
+(see Figure 16). Creating a per-application swap partition                   cold page swapped out in a previous stage can be swapped
+mitigates the problem to a certain degree. However, applica-                 in and become hot in a new stage.
+tions like Spark run more than 90 threads; frequent swaps in
+these threads can still incur significant locking overhead.                     To this end, we develop an adaptive allocator. Canvas
+   To further reduce contention, we develop a novel swap en-                 starts an execution by reserving swap entries for all pages to
+try allocator that adapts allocation strategies in response to               minimize lock contention. Reservation removal begins when
+each application’s own memory access/usage. Our first idea                   remote-memory pressure is detected. Canvas adaptively re-
+is to enable a one-to-one mapping between pages and swap                     moves reservations for hot pages. We detect hot pages for
+entries. At the first time a page is swapped out, we allocate                each application by periodically scanning the application’s
+a new swap entry using the original (lock-protected) algo-                   LRU active list—pages recently accessed are close to the
+rithm. Once the entry is allocated, Canvas writes the entry                  head of the active list. Each scan identifies a set of pages
+ID into the page metadata (i.e., struct page). This ID re-                   from the head of the list; a page is considered “hot” if it ap-
+mains on the page throughout its life span. As a result, sub-                pears in a consecutive number of sets recently identified.
+sequent swap-outs of the page can write data directly into the                  Removing the reservation for a hot page can be done by
+entry corresponding to this ID. We pay the locking overhead                  (1) removing the entry ID from the page metadata and (2)
+only once for each page at its first swap-out.                               freeing its reserved swap entry in remote memory, adding
+   This approach requires a swap entry to be reserved for                    the entry back to the free list. Once a hot page becomes cold
+each page. For example, if the local memory size is S and                    and gets evicted, it does not have a reservation any more,
+the remote memory allocation is 3S, with one-to-one map-                     and hence, it goes through the original (lock-protected) al-
+ping the remote memory allocation would be 4S (i.e., each                    location algorithm to obtain an entry. In this case, the page
+
+
+                                                                         6
+receives a new swap entry and remembers this new ID in its                terns. While such patterns exist widely in native array-
+metadata.                                                                 based programs, applications written in high-level languages
+                             Hot Page                                     such as Python and Java are dominated by reference-based
+       Init: newly
+     allocated Page         3                                             data structures—operations over such data structures involve
+             1
+                                                                          large amounts of pointer chasing, making it hard for current
+                                Cold Page
+                                                 frequent accessd
+
+                                                    Cold Page
+                                                remove swap-entry
+                                                                          prefetchers to identify clear patterns.
+                            2                     5 with swap-entry
+           swap-out                 lock-free                                Furthermore, cloud applications such as Spark are heav-
+      allocate swap-entry           swap-out                              ily multi-threaded. Modern language runtimes, such as the
+                                            swap-in                       JVM, run an additional set of auxiliary threads, e.g., for GC
+     Swapped-out Page 4
+                                                                          or JIT compilation. How these user-level threads map to ker-
+Figure 7: FSM describing our page management when                         nel threads is often implemented differently in different run-
+remote-memory pressure is detected.                                       times. Consequently, kernel prefetchers such as Leap [73]
+                                                                          cannot distinguish patterns from different threads.
+   Figure 7 shows the page state machine, which describes                    To develop an adaptive prefetcher, Canvas employs a two-
+the page handling logic. A cold page (to be evicted) can be               tier design, illustrated in Figure 8. At the low (kernel) tier,
+in one of the two states: state 2 and state 5. A page comes               Canvas uses an existing kernel prefetcher that prefetches data
+to state 2 if it is (1) a brand new page that has never been              for each application into its own private swap cache (un-
+swapped out or (2) previously a hot page but has not been                 less data comes from the global swap partition). A ker-
+accessed for long. Once it reaches state 2, the page does not             nel prefetcher is extremely efficient and can already cover a
+have a reserved swap entry ID and hence, swapping out this                range of (array-based) applications. For applications whose
+page goes through the normal allocation path. In the case of              accesses are too complex for the kernel prefetcher to handle,
+swap-in (state 5), the swap entry ID is already remembered                we forward the addresses up to the application level, letting
+on the page. The next swap-out will directly use this entry               the application/runtime analyze semantic access patterns at
+and be lock-free. If the page becomes hot (from state 5 to 3),            the level of threads, references, arrays, etc.
+Canvas removes the entry ID and releases the entry reserva-
+                                                                          Prefetching Logic. In Canvas, we adopt the sync/async sep-
+tion. The entry is then added back to the free list.
+                                                                          aration design in Fastswap [8], which prevents head-of-line
+Performance Analysis. To understand the performance of                    blocking. As stated earlier, we use three PQPs per core, one
+the adaptive entry allocation algorithm, let us consider the              for swap-out, one for (sync) demand swap-in, and one for
+following two scenarios. In the first scenario, the application           (async) prefetching. Canvas polls for completions of crit-
+performs uniformly random accesses. As a result, Canvas                   ical (demand) operations, while configuring interrupt com-
+cannot clearly distinguish hot/cold pages, and thus randomly              pletions for asynchronous prefetches.
+cancels their reservations. However, due to the random pro-                  Canvas determines whether to use an application-tier
+cess, when a page is swapped out, it has a certain probability            prefetcher based on how successful kernel-tier prefetching
+of still possessing a reserved swap entry (depending on the               is. If the number of pages prefetched for an application is
+ratio of remaining reservations) and hence Canvas can still               lower than a threshold at the most recent N (=3 in our evalua-
+improve the allocation performance.                                       tion) faults consecutively, Canvas starts forwarding the fault-
+   In the second scenario, the application follows a repetitive           ing addresses up to the application-tier prefetcher (discussed
+pattern of accessing a page a few times (making it hot) and               shortly) although the kernel-tier prefetcher is still used as the
+then moving on to accessing another page; it will not come                first-line prefetcher.
+back to the page in a long while. Under our allocation algo-                 Canvas stops forwarding whenever the kernel-tier
+rithm, every page will be identified as a hot page, leading to            prefetcher becomes effective again. Our key insight is: the
+the cancellation of its reservation. However, each page will              kernel-tier prefetcher is efficient without needing additional
+be swapped out when it is cold enough; at each swap-out,                  compute resources (as it uses the same core as the faulting
+the page has to go through the original allocation algorithm.             thread), while the application-tier prefetcher needs extra
+This is the worst-case scenario, and even in this case, Canvas            compute resources to run. As such, we disable application-
+has the same (worst-case) performance as the original Linux               tier prefetchers as long as the kernel-tier prefetcher is
+allocator, which allocates an entry at each swap-out.                     effective. To pass a faulting address to the application, we
+   Some of the recent patches submitted to the Linux com-                 modify the kernel’s userfaultfd interface, allowing appli-
+munity also attempt to reduce lock contention for swap entry              cations to handle faults at the user space. Our modification
+allocation. A detailed description of how Canvas differs from             makes the kernel forward the faulting address only if the
+these patches can be found in Appendix B.                                 kernel’s prefetcher continuously fails to prefetch pages.
+5.2 Two-tier Adaptive Prefetching                                         Runtime Support for Application-tier Prefetching. A ma-
+Problems with Current Prefetchers. Current prefetchers                    jor challenge is how to develop application-tier prefetchers.
+all focus on low-level (streaming or strided) access pat-                 On the one hand, application-tier prefetchers should conduct
+
+
+                                                                      7
+         App A                                         App B                                     the graph from the node that represents the accessed page
+                                User u = session.getUser();
+    for(i = 0; i < 1000; i++)
+                                Account a =                                                      and prefetch pages that can be reached within 3 hops. The
+    { b = a[i]; … }                                                   High‐tier
+                                u.getAccount();                      Prefetcher                  traversal does not follow cycles and its overhead is negligi-
+User space                      Balance b = a.getBalance();
+                                …                                                                ble. This approach is suitable for applications that store a
+   Kernel                                                forward via
+             major fault                major fault                            asyn.             large amount of data in memory, such as Spark and Cassan-
+                            …                            userfaultfd           prefetching
+                    Low‐tier                       Low‐tier
+                                                                                                 dra.
+                   Prefetcher                     Prefetcher                                        For (2), we leverage the JVM’s user-kernel thread map.
+         demand swap         prefetching       demand swap
+Swap Partition
+                                                                                                 For each faulting address, Canvas additionally forwards the
+                                                                                                 thread information (i.e., pid) to the JVM, which consults the
+Figure 8: Canvas’s two-tier prefetcher: App A is an array-                                       map to filter out non-application (e.g., GC, compilation, etc.)
+based program while B is a modern web application that uses                                      threads and segregate addresses based on Java threads (as
+reference-based data structures. The low-tier prefetcher suc-                                    opposed to kernel threads). Segregated addresses allow us
+cessfully prefetches pages for A, but not for B. Hence, Can-                                     to analyze (sequential/strided) patterns on a per-thread basis
+vas forwards the addresses up to B’s high-tier prefetcher.                                       (using Leap’s majority-vote algorithm [73]). Once patterns
+                                                                                                 are found, the prefetcher sends the prefetching requests to
+prefetching based on application semantics, of which the                                         the kernel via async prefetch.
+kernel is unaware. On the other hand, application developers                                        For native programs that directly use kernel threads (e.g.,
+may not be familiar with a low-level activity like prefetch-                                     pthread), the thread information is straightforward and im-
+ing; understanding memory access patterns and developing                                         mediately visible to Canvas. We can easily segregate ad-
+prefetchers can be a daunting task for them.                                                     dresses accessed from different threads and analyze patterns
+   Our insight is: applications that benefit from application-                                   based upon addresses from each individual thread.
+tier prefetching are mostly written in high-level languages                                      Policy. To improve effectiveness, the JVM uses a search tree
+and run on a managed runtime such as the JVM. Inspired                                           to record information about large arrays. Upon the allocation
+by previous work on using language runtime to solve mem-                                         of an array whose size exceeds a threshold (i.e., 1MB in our
+ory efficiency problems for data analytics applications [81,                                     experiments), the JVM records its starting address and size
+78, 82, 80, 72], Canvas currently supports application-tier                                      into the tree. The JVM runs a daemon prefetching thread.
+prefetching for the JVM as a platform. However its support                                       Once receiving a sequence of faulting addresses, we deter-
+could be easily extended to other managed runtimes for high-                                     mine which semantic pattern to use based on how many ap-
+level languages like Go and C#. Leveraging language run-                                         plication threads are running and whether the faulting ad-
+time solves both problems discussed above—it has access to                                       dresses fall into a large array. If there are many threads and
+semantic information such as how objects are connected and                                       the faulting addresses fall into arrays, the JVM uses (2) to
+the number of application threads; furthermore, the burden                                       find per-thread patterns. If either condition does not hold,
+of developing an application-tier prefetcher is shifted from                                     the JVM uses (1) to prefetch based on references. For native
+application developers to runtime developers. Thus, it is not                                    applications, we only enable (2), as we observed that our na-
+necessary to supply a custom application-tier prefetcher per                                     tive programs do not use many deep data structures.
+application, but define it once for each language runtime.
+                                                                                                 5.3   Two-Dimensional RDMA Scheduling
+   In this work, we develop an application-tier prefetcher in
+Oracle’s OpenJDK as a proof-of-concept. It works for all                                         To provide predictable performance for applications sharing
+(Java, Scala, Python, etc.) programs that run on the JVM.                                        RDMA resources, our RDMA scheduling algorithm should
+Our JVM-based prefetcher considers two semantic patterns:                                        provide four properties: (1) weighted fair bandwidth shar-
+(1) reference-based (i.e., accessing an object brings in pages                                   ing [18, 30] across applications; (2) high overall utilization;
+containing objects referenced by this object) and (2) thread-                                    (3) treating demand and prefetching requests with different
+based (i.e., accesses from different application threads are                                     priorities; and (4) timely handling of prefetching requests.
+separately analyzed to find patterns).                                                              Canvas performs two-dimensional scheduling by extend-
+   For (1), we modify the JVM to add support that can                                            ing existing techniques. Canvas uses max-min fair schedul-
+quickly find, from a faulting address, the object in which                                       ing to assign bandwidth across applications, and priority-
+the address falls. We use write barrier, a piece of code in-                                     based scheduling with timeliness to schedule prefetching and
+strumented by the JVM at each object field write, as well                                        demand requests within each application. Although these
+as the garbage collector to record references between pages.                                     scheduling techniques are not new themselves, Canvas com-
+For example, for each write of the form a.f=b, if the ob-                                        bines them in a unique way to solve the interference problem.
+jects referenced by a and b are on different page groups, we                                     Canvas maintains three PQPs on each core, respectively,
+record an edge on a summary graph where each node repre-                                         for swap-outs, demand swap-ins, and prefetching swap-ins.
+sents a consecutive group of pages and each edge represents                                      Swap-outs are only subject to fair scheduling while swap-ins
+references between groups. During prefetching, we traverse                                       are subject to both fair and priority-based scheduling.
+
+
+                                                                                             8
+Vertical: Fair Scheduling. Under max-min fairness, each               the go is valid. Once a faulting thread identifies a delayed
+application receives a fair share of bandwidth. If there is ex-       prefetching request (by using the timestamp as discussed
+tra bandwidth, we give it to the applications in the reverse          above), it sets the valid field in the swap entry to false and
+order of their bandwidth demand until bandwidth is satu-              then creates a new physical page in the swap cache. The
+rated. The high overall utilization of bandwidth is achieved          thread goes ahead and issues another (demand) I/O request
+by redistributing unconsumed bandwidth proportionally to              based on this new page. When the delayed prefetching re-
+the weights of unsatisfied applications. Canvas implements            quest returns, it checks the valid field and discards itself once
+weighted fair queuing with virtual clock [84, 30, 110].               it sees the false value. The field is then set back to true.
+Horizontal: Priority Scheduling with Timeliness. Within                  When a demand request is issued, Canvas clears the times-
+each cgroup, Canvas schedules demand requests with a                  tamp field in its corresponding swap entry. If a thread faults
+higher priority than prefetching requests. However, this              on the same page, it will block on the request instead of is-
+could lead to long latency for prefetching requests. To               suing a new one due to the empty timestamp (indicating that
+bound the latency of prefetching, our scheduler employs a             the request on the go is a demand one).
+history-based heuristic algorithm to identify and drop out-           6   Evaluation
+dated prefetching requests. In particular, Canvas maintains
+the timeliness distribution of prefetched pages per cgroup.           It took us 17 months to implement Canvas in Linux 5.5. The
+Timeliness is a metric that measures the time between a page          application-tier prefetcher was implemented in OpenJDK 12.
+being prefetched and accessed. We attach a timestamp to               Application Workload                       Dataset       Size / (|E|, |V |)
+each request when pushing it into a VQP. The scheduler                Managed
+maintains packets statistics on-the-fly to estimate the round-        Cassandra   5M read, 5M insert              YCSB[26]        10M records
+trip latency and arrival time of each prefetching request. Re-        Neo4j       PageRank                        Baidu[5]          (17M, 2M)
+                                                                      Spark       PageRank (SPR)                  Wikipedia[5]   (57M, 1.5M)
+quests are dropped if the estimated arrival time exceeds the                      KMeans (SKM)                    Wikipedia[5]    188M points
+estimated timeliness threshold.                                                   Logistic Regression (SLR)       Wikipedia[5]    188M points
+   Special care must be taken to drop prefetching requests.                       Skewed Groupby (SSG)            synthetic      256K records
+                                                                                  Triangle Counting (GTC)         synthetic     (1.5M, 384K)
+Before issuing a prefetching request, the kernel creates a            MLlib       Bayes Classifiers (MBC)         KDD [3]      1.5M instances
+page in the swap cache and sets up its corresponding PTE.             GraphX      Connected Components (GCC) Wikipedia[5]         (188M, 9M)
+The page is left in a locked state until its data comes back.                     PageRank (GPR)                  Wikipedia[5]    (188M, 9M)
+                                                                                  Single Src. Shortest Path (GSP) synthetic        2M vertices
+However, a thread that accesses an address falling into the
+                                                                      Native
+page may find this locked page in the swap cache and block            XGBoost   Binary Classification            HIGGS[12]      22M instances
+on it. Dropping prefetching requests may cause the thread to          Snappy    Compression                      enwik9 [1]            16GB
+hang. To solve the problem, we detect threads that block on           Memcached 45M gets, 5M sets                YCSB[26]        10M records
+prefetching requests for too long and generate new demand                         Table 2: Programs and their workloads.
+requests for them.
+   We rely on a per-entry timestamp to efficiently detect             Setup. We included a variety of cloud applications in our
+threads that block on prefetching requests. In Canvas, we             experiments, including managed (Java) applications such as
+attach a timestamp field to the swap entry metadata. Can-             Spark [109], Cassandra [10] (a NoSQL database), Neo4j [79]
+vas’s scheduler records the timestamp every time it enqueues          (a graph database), as well as three native applications:
+a prefetching request into VQP. If another thread faults on           XGBoost [23], Snappy [38], and Memcached [4]. Spark,
+the same page later, it will retrieve the same swap entry             Cassandra, Neo4j, Memcached, and XGBoost are multi-
+from the PTE. If the swap entry contains a timestamp, the             threaded while Snappy is single-threaded. The Spark appli-
+faulting thread knows that a prefetching request has already          cations span popular libraries such as GraphX and MLlib.
+been issued. Next, the faulting thread calculates the time               We co-ran different combinations of programs. The
+elapsed since the timestamp, and compares it with a time-             same application in different combinations receives the same
+out threshold (maintained by the RDMA scheduler based on              amount of local (CPU and memory) resources. To sim-
+page-fetching latencies). If it exceeds the timeout threshold,        plify performance analysis, we let each combination of ap-
+the faulting thread drops the prefetching request. The drop           plications co-run contain one managed (Spark, Cassandra,
+operation is elaborated below:                                        or Neo4j) application and the three native programs, which
+   Before issuing each (demand or prefetching) request, the           consume less resources. These experiments were conducted
+kernel first allocates a physical page in the swap cache and          on two machines, one used to execute applications and a sec-
+locks the page until the request returns. Upon the return of          ond to provide remote memory. The configurations of these
+the data, the data is written into the page; the page is un-          machines was reported earlier in §3. We carefully config-
+locked and mapped into the page table. In order to safely             ured Linux with the following configuration to achieve the
+drop a request, we add another field valid in the swap en-            best performance for Linux: (1) SSD-like swap model, (2)
+try metadata, indicating whether the prefetching request on           per-VMA prefetching policy, and (3) cluster-based swap en-
+
+
+                                                                  9
+try allocation. We disabled hyper-threads, CPU C-states, dy-                            6.2   Overall Performance
+namic CPU frequency scaling, transparent huge pages, and                                Next, we demonstrate the overall performance when appli-
+the kernel’s mitigation for speculation attacks.                                        cations co-run together under Canvas. Each experiment ran
+    For each combination, we limited the amounts of CPU re-                             the same set of three native programs with one managed ap-
+sources for the managed application, XGBoost, Memcached,                                plication: Spark-LR, Spark-KM, Cassandra, or Neo4j. The
+and Snappy to be 24, 16, 4, and 1 core(s). For local memory,                            results for the 25% and 50% local memory configurations
+we used two ratios: 50% and 25%, meaning each application                               are reported in Figure 10(a) and (b), respectively.
+has 50/25% of its working set locally. When using Canvas,                                  The four bars in each group represent an application’s per-
+we additionally limited the sizes of swap partitions in such a                          formance when running alone on Linux 5.5, co-running with
+way that for each application the total size of its swap par-                           other applications on Linux 5.5, co-running on the original
+tition and assigned local memory is slightly larger than its                            Fastswap, and co-running on Canvas (with all optimizations
+working set. In doing so, each application has just enough                              enabled). Across all experiments, Canvas improves applica-
+(local and remote) memory to run and reservation cancella-                              tions’ co-run performance by up to 6.2× (average 3.5×) and
+tion (§5.1) is triggered in all executions.                                             up to 3.8× (average 1.9×) under the two memory configura-
+   The swap cache size for each application starts at 32MB                              tions. Canvas enables Spark and Neo4j to even outperform
+and changes dynamically. The global swap cache size (con-                               their individual runs due to the optimizations that could also
+figured by cgroup-share) was also set to 32MB. Canvas                                   improve single-application performance.
+uses max-min fair scheduling to assign bandwidth across ap-                             6.3   Isolation Reduces Degradation and Variation
+plications, and their initial weights are proportional to their
+swap partition assignments. We ran each application 10                                  This experiment measures the effectiveness of isolation
+times. Their average execution times (with error bars) are                              alone. We used a variant of Canvas with the isolated swap
+reported in all experiments throughput this section.                                    system and RDMA bandwidth (i.e., vertical scheduling be-
+                                                                                        tween applications) but without our swap-entry optimization,
+                                                                                        two-tier prefetcher, and horizontal RDMA scheduling.
+                           Infiniswap     Leap        Fastswap       Canvas-swap
+                                                                                        Degradation Reduction. We ran the same set of experiments
+Elapsed Time (s)
+
+
+
+
+                   750
+                                                                                        under 25% local memory. As shown in Figure 11, isolation
+                   500                                                                  reduces the running time by up to 5.2×, with an average of
+                   250
+                                                                                        2.5×. Isolation is particularly useful for applications that do
+                                                                                        not have many threads but need to frequently access remote
+                     0
+                              py      ed    st   rk       py      ed    st   rk         memory, such as Memcached, which has 4 threads and can-
+                          Snap Memcach XGBoo Spa      Snap Memcach XGBoo Spa
+                                                                                        not compete for resources with managed applications such as
+                     (a) 25% local memory.            (b) 50% local memory.             Spark and Cassandra, which have more than 90 (application
+                                                                                        and runtime) threads. As such, its performance is improved
+                         Figure 9: Performance of different swap systems.
+                                                                                        by 3.3× with dedicated swap resources. Isolation improves
+                                                                                        the average RDMA utilization by 2.8× from 692MB/s to
+6.1                      Basic Swap Systems                                             1908MB/s, making the peak bandwidth reach 4494MB/s.
+
+We used Fastswap [8] as our underlying swap system, with                                Table 3: Performance variations of three native applications
+a small amount of code changes to port Fastswap (originally                             when co-running with each of the 11 managed applications
+built against Linux 4.11) to Linux 5.5. We first compared the                           under 25% local memory (Canvas / Linux 5.5 / Fastswap).
+performance of each individual application running on ba-
+sic swap systems including Infiniswap [39], Infiniswap with                             Program            Mean                 Min                  Max                   σ
+Leap [73], the original Fastswap [8], and Canvas’s ported                               Snappy      1.07   1.28   1.23   1.03   1.10   1.08   1.23   1.69   1.46   0.07   0.20   0.14
+                                                                                        Memcached   1.45   3.24   3.76   1.30   1.48   2.05   1.91   6.05   8.17   0.20   1.82   2.14
+Fastswap (without isolation and optimizations). We could                                XGBoost     1.05   3.17   2.81   1.01   1.38   1.91   1.13   6.13   4.76   0.04   1.59   1.11
+not run LegoOS [91] as it does not support network-related                              Overall     1.21   2.56   2.60   1.01   1.10   1.08   1.91   6.13   8.17   0.23   1.64   1.72
+system calls, which are required for applications such as
+Spark. LegoOS implements swaps with RPCs as opposed to                                  Variation Reduction. One significant impact of interference
+paging, but our idea (i.e., isolation and adaptive swapping) is                         is performance variation—the same application has drasti-
+applicable to this approach as well.                                                    cally different performance when co-running with different
+  We ran Infiniswap and Leap on Linux 4.4, and Fastswap                                 applications (as shown in Figure 2). To demonstrate our
+on Linux 4.11. The results are reported in Figure 9. Infin-                             benefits, we co-ran the three native applications with each
+iswap hung on XGBoost and Spark, and its corresponding                                  of the eleven managed applications listed in Table 2, which
+bars are thus not reported in Figure 9. Since Canvas-swap                               cover a wide spectrum of computation and memory access
+was built off Fastswap, they have similar performance.                                  behaviors. Table 3 reports various statistics of their perfor-
+
+
+                                                                                   10
+                                                    Individual on Linux 5.5               Co-run on Linux 5.5               Co-run on FastSwap           Co-run on Canvas
+                                      3000
+                   Elapsed Time (s)
+
+
+                                      2000
+
+                                      1000
+
+                                         0
+                                              S      M       X Spark-LR         S        M        X Spark-KM        S        M      X Cassandra    S      M       X     Neo4j
+                                                                                              (a) 25% local memory.
+                                      1500
+                   Elapsed Time (s)
+
+
+
+
+                                      1000
+
+                                       500
+
+                                         0
+                                              S      M       X Spark-LR         S        M        X Spark-KM        S        M      X Cassandra    S      M       X     Neo4j
+                                                                                              (b) 50% local memory.
+
+Figure 10: Performance of each program under 25% and 50% local memory when the three native programs, Snappy (S),
+Memcached (M), and XGBoost (X), co-run with a managed application. Canvas ran with all optimizations enabled.
+                                                  Individual on Linux 5.5            Co-run on Linux 5.5                Co-run on FastSwap         Co-run on Canvas Isolation
+                                      3000
+               Elapsed Time (s)
+
+
+
+
+                                      2000
+
+                                      1000
+
+                                         0
+                                              S      M       X Spark-LR         S        M        X Spark-KM        S       M      X Cassandra     S      M       X     Neo4j
+                                        (a) Co-run with Spark-LR. (b) Co-run with Spark-KM. (c) Co-run with Cassandra. (d) Co-run with Neo4j.
+Figure 11: Performance of native applications co-run with different managed applications under 25% local memory; for Canvas,
+only isolation was enabled (i.e., without adaptive optimizations).
+Elapsed Time (s)
+
+
+
+
+                                                                              Individual on Linux 5.5           Cassandra, their processing threads still have to go through
+                    500                                                       Co-run with Isolation Only        the locking process. In this subsection, we focus on managed
+                                                                              Co-run with Isolation +           applications due to their extensive use of threads. Figure 12
+                                                                              Adaptive Entry Allocator
+                                 0                                                                              shows the performance of Spark LR, Spark KM, Cassandra,
+                                            -LR   -KM    ndra Neo4j
+                                       Spark Spark Cassa                                                        and Neo4j when they each co-run with the other three na-
+                                                                                                                tive programs. On average, our adaptive allocation enables
+Figure 12: Benefit of adaptive swap entry allocation. Com-                                                      an additional boost of 1.50× for Spark LR, 1.77× for Spark
+pared are the times of the application running individually                                                     KM, 1.31× for Cassandra, and 1.28× for Neo4j.
+on Linux 5.5, co-running on Canvas with adaptive entry al-
+location disabled, and enabled.                                                                                 Table 4: Swap-out throughput w/ and w/o adaptive swap-
+                                                                                                                entry allocation when native programs co-run with Spark.
+mance including the mean, minimum, maximum, and stan-
+                                                                                                                Thruput (KPages/s) Linux 5.5 Canvas w/o adap. alloc. Canvas w/
+dard deviation of their slowdowns (compared to their indi-
+vidual runs). Clearly, the performance of the three programs                                                    Avg. Spark apps               98                  164           295
+is much more stable (indicated by a small σ) under Canvas                                                       Avg. all apps                185                  309           468
+than Linux—variations are reduced by 7× overall.
+                                                                                                                   Table 4 reports the swap-out throughput when the native
+6.4                                   Effectiveness of Adaptive Optimizations                                   applications co-run with Spark. As shown, isolation im-
+This subsection evaluates the benefit of each swap optimiza-                                                    proves the throughput by 1.67× while adaptive allocation
+tion on top of the isolated swap system by turning it on/off.                                                   provides an additional boost of 1.51×. This benefit is ob-
+                                                                                                                tained after applying all optimizations in Linux 5.5.
+6.4.1                                   Adaptive Swap Entry Allocator
+                                                                                                                Effectiveness of Entry Reservation. We compared our adap-
+Isolation already reduces lock contention at swap entry allo-                                                   tive allocation algorithm with the original allocator in Linux
+cation because each process has its own swap entry manager.                                                     5.5 by running Memcached with varying (8 – 48) cores under
+However, for multi-threaded applications such as Spark and                                                      25% local memory. As shown in Figure 13(a), for Canvas,
+
+
+                                                                                                           11
+                                Linux-5.5 Swap-out Rate                       Linux 5.5            Canvas        prefetching useless pages wastes the RDMA bandwidth and
+                                Canvas Swap-out Rate                          102                                the swap cache. Leap slows down our managed applications
+
+
+
+
+                                                           Alloc. Time (us)
+#(Pages / Entries) / s
+
+
+
+                                Canvas Entry Alloc. Rate                                                         by 1.4×, compared to the kernel’s default prefetcher.
+
+
+
+
+                                                              Per-entry
+                         500K                                                 101
+                                                                                                                 Table 5: Prefetching contribution and accuracy when differ-
+                                                                                                                 ent Spark and Neo4j co-run with native applications.
+                                                                              100
+                          0K8      16 24 32           48                         8   16 24 32          48
+                                      #(cores)                                          #(cores)                    Contribution      Spark-LR Spark-KM Spark-TC Neo4j
+ (a) Swap-out and entry alloc rates. (b) Per-entry alloc time.                                                      Leap               23.4%     25.8%      42.2%     67.0%
+                                                                                                                    Kernel             63.3%     68.0%      65.9%     41.1%
+Figure 13: Entry allocation comparison between the allo-                                                            Canvas Two-tier    79.2%     79.3%      75.3%     45.0%
+cation algorithm in Canvas and Linux 5.5 for Memcached
+                                                                                                                    Accuracy          Spark-LR Spark-KM Spark-TC Neo4j
+under 25% local memory. The Y-axis in (b) is log-scaled.
+                                                                                                                    Leap               16.8%     17.2%      35.9%      6.1%
+(1) the swap-out rate increases with the core number (show-                                                         Kernel             95.6%     96.4%      93.9%     80.4%
+ing good scalability) and (2) the swap entry allocation rate                                                        Canvas Two-tier    94.3%     94.8%      94.9%     87.1%
+remains low. This is due to Canvas’s entry reservation al-
+gorithm that effectively reuses a significant number of swap                                                     Prefetching Contribution and Accuracy. Table 5 compares
+entries for page swap-outs. On the contrary, in Linux 5.5,                                                       prefetching contribution and accuracy for the four managed
+the swap-out rate (which is the same as its entry allocation                                                     applications when each of them co-runs with the same three
+rate) decreases when more cores are used. This is because                                                        native applications. Contribution is defined as a ratio be-
+each entry allocation takes significantly longer, reducing the                                                   tween the number of page faults hitting on the swap cache
+swap-out throughput. A comparison of per-entry allocation                                                        and the total number of page faults (including both cache
+time can be seen in Figure 13(b). We additionally com-                                                           hits and demand swap-ins). Accuracy is defined as a ratio
+pared the allocation algorithm between Canvas, Linux 5.5,                                                        between the number of page faults hitting on the swap cache
+and Linux 5.14; these results are reported in Appendix B.                                                        and the total number of prefetches. Clearly, contribution has
+6.4.2 Prefetching Effectiveness                                                                                  a strong correlation with performance while accuracy mea-
+                                                                                                                 sures the pattern recognition ability of a prefetcher. For ex-
+Our baseline is the kernel’s default prefetcher on the isolated
+                                                                                                                 ample, for a conservative prefetcher that prefetches pages
+swap system with adaptive swap allocator enabled. Since
+                                                                                                                 only if a pattern can be clearly identified, it can have a high
+application-tier prefetching is designed primarily for high-
+                                                                                                                 accuracy (i.e., prefetched pages are all useful) but a low con-
+level languages, here we focus on managed programs.
+                                                                                                                 tribution (i.e., the number of prefetches is small).
+Time. We compare the running time for three Spark ap-                                                               Here we report prefetching contribution and accuracy for
+plications LR, KM, TC, and Neo4j, between the kernel’s                                                           three prefetchers: Leap (on our isolated swap system), the
+prefetcher over Canvas’s isolated swap system and Canvas’s                                                       kernel prefetcher (also on our isolated swap system), and
+two-tier prefetcher, when each managed application co-runs                                                       Canvas’s two-tier prefetcher. Among the three prefetchers,
+with the three native applications under the 25% local mem-                                                      for all but Neo4j, Leap has the lowest accuracy and contri-
+ory configuration. Application-tier prefetching brings 33%,                                                      bution because it is an aggressive prefetcher. Leap keeps
+17%, 19%, and 8% additional performance benefits on top                                                          prefetching pages even when it cannot detect any patterns,
+of the kernel prefetching with the isolated swap system. All                                                     which greatly reduces the prefetching accuracy. Second, due
+the four managed applications benefit from the thread-level                                                      to the limited swap cache, the useless pages prefetched can
+pattern analysis while the managed applications have seen                                                        cause previously prefetched pages to be released before they
+5-9% contributions from using the reference-based pattern.                                                       are accessed, hurting contribution. The kernel prefetcher
+The thread-level pattern analysis we added for native pro-                                                       and Canvas have comparable accuracy because the kernel
+grams brings a 5% and 11% improvement for Memcached                                                              prefetcher is much more conservative than Leap. It stops
+and XGBoost.                                                                                                     prefetching when no clear pattern can be observed. However,
+   We have also run Leap [73], a prefetcher that aggressively                                                    Linux has lower contribution than our two-tier prefetcher
+prefetches a number of contiguous pages if it cannot find any                                                    since Canvas prefetches more useful pages using semantics.
+pattern. This approach may work for native applications be-
+                                                                                                                 6.4.3 RDMA Scheduling
+cause these applications access arrays; hence, the contigu-
+ous pages aggressively prefetched are likely to be useful for                                                    We evaluate our two-dimensional RDMA scheduling. For
+array accesses. However, it works poorly for high-level lan-                                                     the vertical dimension, we use the weighted min-max ratio
+                                                                                                                             min(xi /wi )
+guage applications such as Spark and Neo4j, which use deep                                                       (WMMR) max(x      i /wi )
+                                                                                                                                           [96] as our bandwidth fairness metric
+data structures and run graph-traversal GC tasks (which ex-                                                      (the closer to 1, the better), where xi is the bandwidth con-
+hibit neither sequential nor strided patterns). Aggressively                                                     sumption of the application i, and wi is its weight. We set the
+
+
+                                                                                                            12
+weight proportionally to the average bandwidth of each ap-                                           Resource Isolation. Interference exists in a wide variety of
+plication when running individually. Our vertical scheduling                                         settings [29, 69, 111] and resource isolation is crucial for
+achieves an overall of 0.88 WMMR.                                                                    delivering reliable performance for user workloads. There
+   The horizontal dimension (i.e., priority scheduling with                                          is a large body of work on isolation of various kinds of
+timeliness) is our focus here because interference between                                           resources including compute time [64, 16, 25], processor
+prefetching and demand swapping is a unique challenge we                                             caches [35, 57, 106], memory bandwidth [67, 68, 71, 50,
+overcome in this work. We ran GraphX Connected Compo-                                                107], I/O bandwidth [40, 96, 70, 74, 97, 103, 108], net-
+nents (GraphX-CC) with the three native applications. Fig-                                           work bandwidth [13, 41, 37, 94, 87, 77, 53], congestion con-
+ure 14 compares the latency of sync vs. async swap-in re-                                            trol [27, 44], as well as CPU involved in network process-
+quests with and without the horizontal scheduling of RDMA.                                           ing [59]. Techniques such as IX [17] and MTCP [52] isolate
+                                                                                                     data-plane and application processing at the core granularity.
+                         100%
+Accumulated Percentage
+
+
+
+
+                                                                                                     Prefetching. Prefetching has been extensively studied, in
+                         90%                                        w/o horizontal scheduling        the design of hardware cache [101, 42, 114, 100, 76], com-
+                                              Demand w/o
+                                              horizon. scheduling   Contribution: 52.1%              pilers [98, 63, 89, 86, 60, 33], as well as operating sys-
+                         80%
+                                              Prefetching w/o       Accuracy: 46.9%                  tems [102, 73]. Detecting spatial patterns [75] is a common
+                                              horizon. scheduling
+                         70%                                                                         way to prefetch data. For example, various hardware tech-
+                                              Demand w/             w/ horizontal scheduling
+                                              horizon. scheduling   Contribution: 62.8%              niques [93, 54, 51] have been developed to identify patterns
+                         60%
+                                              Prefetching w/
+                                              horizon. scheduling   Accuracy: 52.4%                  (i.e., sequential or stride) in addresses accessed. Leap [73]
+                         50%                                                                         is a kernel prefetcher designed specifically for applications
+                                0       50       100      150
+                                    Round-trip Latency (us)                                          using remote memory. Swap interference can reduce the ef-
+                            (a) Latency CDF.                  (b) Prefetching effectiveness.         fectiveness of any existing prefetchers, let alone that none
+                                                                                                     of them consider complex (semantic) patterns. Early work
+Figure 14: Horizontal scheduling effectiveness for GraphX-                                           such as [85, 20] proposes application-level prefetching for
+CC: (a) prefetching latency reduced, and (b) prefetching con-                                        efficient file operations on slow disks. Our prefetcher is,
+tribution and accuracy improved.                                                                     however, designed for a new setting where applications trig-
+   As shown, our scheduler does not incur overhead for the                                           ger page faults frequently and read pages from fast remote
+synchronous, demand requests but reduces the (90th per-                                              memory, with much tighter latency budgets.
+centile) latency of the asynchronous prefetching requests by                                         RDMA Optimizations. There is a body of recent work on
+∼5%. Note that these results were obtained with Canvas’s                                             RDMA scheduling [88, 92] and scalability improvement [99,
+two-tier prefetcher enabled, which already generates precise                                         24, 56, 55, 113]. These techniques focus more on scalability
+prefetching requests. With the Leap prefetcher, the (90th per-                                       when RDMA NICs are shared among multiple clients.
+centile) latency reduction can be as high as 9×. To under-                                           8   Conclusion
+stand how the latency reduction improves prefetching effec-
+tiveness, we have also compared the prefetching contribution                                         We observed swap resources must be isolated when multiple
+and accuracy with and without the horizontal scheduling, as                                          applications use remote memory simultaneously. As such,
+shown in Figure 14(b). Due to the high timeliness require-                                           Canvas isolates swap cache, swap partition, and RDMA
+ment of prefetching requests, even 5% latency reduction can                                          bandwidth to prevent applications from invading each other’s
+lead to noticeable improvements in prefetching—e.g., the                                             resources. Now that resource accounting is done separately
+contribution/accuracy of GraphX-CC increases by 10.7%                                                for applications, Canvas offers three optimizations that adapt
+and 5.5% on top of the two-tier prefetcher—which ulti-                                               kernel operations such as swap-entry allocation, prefetching,
+mately translate to a 7-12% overall improvement.                                                     and RDMA scheduling to each application’s resource usage,
+                                                                                                     providing additional performance boosts.
+7                         Related Work
+Remote Memory. The past few years have seen a prolif-
+                                                                                                     Acknowledgement
+eration of remote-memory systems that built on the ker-                                              We thank the anonymous reviewers for their valuable and
+nel’s swap mechanisms (including recent works such as Le-                                            thorough comments. We are grateful to our shepherd
+goOS [91], Infiniswap [39], Fastswap [8], and Semeru [104]                                           Danyang Zhuo for his feedback. This work is supported
+as well as earlier attempts [32, 6, 31, 34, 28, 45, 61, 105]).                                       by NSF grants CNS-1703598, CCF-1723773, CNS-
+Remote memory is part of a general trend of resource disag-                                          1763172, CCF-1764077, CNS-1907352, CHS-1956322,
+gregation in datacenters [43, 21, 36, 14, 11, 66, 65, 58, 7, 9,                                      CNS-2007737, CNS-2006437, CNS-2128653, CCF-
+83, 95], which holds the promise of improving resource uti-                                          2106404, CNS-2106838, CNS-2147909, CNS-2152313,
+lization and simplifying new hardware adoption. Under dis-                                           CNS-2151630, and CNS-2140552, CNS-2153449, ONR
+aggregated memory, application data are stored on memory                                             grant N00014-18-1-2037, a Sloan Research Fellowship, and
+servers, making swap interference a more serious problem.                                            research grants from Cisco, Intel CAPA, and Samsung.
+
+
+                                                                                                13
+References                                                        [15] L. A. Barroso, U. Hölzle, and P. Ranganathan. The
+ [1] Large Text Compression Benchmark.                                 Datacenter as a Computer: Designing Warehouse-
+                                                                       Scale Machines, Third Edition. Synthesis Lectures on
+ [2] NVMe    over  fabrics.       http://                              Computer Architecture, 2018.
+     community.mellanox.com/s/article/
+                                                                  [16] D. B. Bartolini, F. Sironi, D. Sciuto, and M. D. San-
+     what-is-nvme-over-fabrics-x.
+                                                                       tambrogio. Automated fine-grained cpu provisioning
+ [3] Libsvm data: Classification. https://www.                         for virtual machines. ACM Trans. Archit. Code Op-
+     csie.ntu.edu.tw/˜cjlin/libsvmtools/                               tim., 11(3), July 2014.
+     datasets, 2012.
+                                                                  [17] A. Belay, G. Prekas, A. Klimovic, S. Grossman,
+ [4] Memcached - a distributed memory object caching                   C. Kozyrakis, and E. Bugnion. IX: A protected dat-
+     system. http://memcached.org, 2020.                               aplane operating system for high throughput and low
+                                                                       latency. In OSDI, pages 49–65, 2014.
+ [5] Konect networks data.      http://konect.cc/
+     networks/, 2021.                                             [18] D. Bertsekas and R. Gallager. Data Networks (2nd
+                                                                       Ed.). Prentice-Hall, Inc., USA, 1992.
+ [6] M. K. Aguilera, N. Amit, I. Calciu, X. Deguillard,
+     J. Gandhi, S. Novakovic, A. Ramanathan, P. Subrah-           [19] I. Calciu, M. T. Imran, I. Puddu, S. Kashyap, H. A.
+     manyam, L. Suresh, K. Tati, R. Venkatasubramanian,                Maruf, O. Mutlu, and A. Kolli. Rethinking soft-
+     and M. Wei. Remote regions: A simple abstraction                  ware runtimes for disaggregated memory. In ASPLOS,
+     for remote memory. In USENIX ATC, pages 775–787,                  pages 79–92, 2021.
+     2018.                                                        [20] P. Cao, E. W. Felten, A. R. Karlin, and K. Li. Imple-
+                                                                       mentation and performance of integrated application-
+ [7] M. K. Aguilera, K. Keeton, S. Novakovic, and
+                                                                       controlled file caching, prefetching, and disk schedul-
+     S. Singhal. Designing far memory data structures:
+                                                                       ing. ACM Trans. Comput. Syst., 14(4):311–343, Nov.
+     Think outside the box. In HotOS, pages 120–126,
+                                                                       1996.
+     2019.
+                                                                  [21] A. Carbonari and I. Beschasnikh. Tolerating faults
+ [8] E. Amaro, C. Branner-Augmon, Z. Luo, A. Ouster-
+                                                                       in disaggregated datacenters. In HotNets-XVI, pages
+     hout, M. K. Aguilera, A. Panda, S. Ratnasamy, and
+                                                                       164–170, 2017.
+     S. Shenker. Can far memory improve job throughput?
+     In EuroSys, 2020.                                            [22] T. Chen and C. Guestrin. XGBoost: A scalable tree
+                                                                       boosting system. In KDD, pages 785–794, 2016.
+ [9] S. Angel, M. Nanavati, and S. Sen. Disaggregation
+     and the application. In HotCloud, 2020.                      [23] T. Chen and C. Guestrin.              extreme gradi-
+                                                                       ent boosting for applied machine learning.
+[10] Apache.    Apache cassandra.                https:                https://xgboost.readthedocs.io/en/latest/, 2021.
+     //cassandra.apache.org, 2021.
+                                                                  [24] Y. Chen, Y. Lu, and J. Shu. Scalable RDMA RPC on
+[11] K. Asanović, R. Bodik, B. C. Catanzaro, J. J. Gebis,             reliable connection with efficient resource sharing. In
+     P. Husbands, K. Keutzer, D. A. Patterson, W. L.                   EuroSys, 2019.
+     Plishker, J. Shalf, S. W. Williams, and K. A. Yelick.
+     The landscape of parallel computing research: A              [25] L. Cherkasova, D. Gupta, and A. Vahdat. Compari-
+     view from berkeley. Technical Report UCB/EECS-                    son of the three cpu schedulers in xen. SIGMETRICS
+     2006-183, EECS Department, University of Califor-                 Perform. Eval. Rev., 35(2):42–51, 2007.
+     nia, Berkeley, Dec 2006.
+                                                                  [26] B. F. Cooper, A. Silberstein, E. Tam, R. Ramakr-
+[12] P. Baldi, P. Sadowski, and D. Whiteson. Searching                 ishnan, and R. Sears. Benchmarking cloud serving
+     for exotic particles in high-energy physics with deep             systems with ycsb. In Proceedings of the 1st ACM
+     learning. Nature communications, 5(1):1–9, 2014.                  Symposium on Cloud Computing, SoCC ’10, page
+                                                                       143–154, New York, NY, USA, 2010. Association for
+[13] H. Ballani, P. Costa, T. Karagiannis, and A. Row-                 Computing Machinery.
+     stron. Towards predictable datacenter networks. In
+     SIGCOMM, pages 242–253, 2011.                                [27] B. Cronkite-Ratcliff, A. Bergman, S. Vargaftik,
+                                                                       M. Ravi, N. McKeown, I. Abraham, and I. Keslassy.
+[14] L. A. Barroso. Warehouse-scale computing: Entering                Virtualized congestion control. In SIGCOMM, pages
+     the teenage decade. In ISCA, 2011.                                230–243, 2016.
+
+
+                                                             14
+[28] M. D. Dahlin, R. Y. Wang, T. E. Anderson, and                 [42] Y. Guo. Compiler-Assisted Hardware-Based Data
+     D. A. Patterson. Cooperative caching: Using remote                 Prefetching for next Generation Processors. PhD the-
+     client memory to improve file system performance. In               sis, 2007.
+     OSDI, 1994.
+                                                                   [43] S. Han, N. Egi, A. Panda, S. Ratnasamy, G. Shi, and
+[29] C. Delimitrou and C. Kozyrakis. Bolt: I know what                  S. Shenker. Network support for resource disaggrega-
+     you did last summer... in the cloud. In ASPLOS, pages              tion in next-generation datacenters. In HotNets, pages
+     599–613, 2017.                                                     10:1–10:7, 2013.
+[30] A. Demers, S. Keshav, and S. Shenker. Analysis and            [44] K. He, E. Rozner, K. Agarwal, Y. J. Gu, W. Felter,
+     simulation of a fair queueing algorithm. SIGCOMM                   J. Carter, and A. Akella. AC/DC TCP: Virtual con-
+     Comput. Commun. Rev., 19(4):1–12, Aug. 1989.                       gestion control enforcement for datacenter networks.
+                                                                        In SIGCOMM, pages 244–257, 2016.
+[31] M. J. Feeley, W. E. Morgan, E. P. Pighin, A. R. Kar-
+     lin, H. M. Levy, and C. A. Thekkath. Implementing             [45] L. Iftode, K. Li, and K. Petersen. Memory servers
+     global memory management in a workstation cluster.                 for multicomputers. In Digest of Papers. Compcon
+     In SOSP, pages 201–212, 1995.                                      Spring, pages 538–547, Feb 1993.
+[32] E. Felten and J. Zahorjan. Issues in the implementa-          [46] Intel.  Batch allocation for swap entries.
+     tion of a remote memory paging system. In University               https://github.com/torvalds/linux/
+     of Washington CSE TR CSE TR, 1991.                                 commit/ed43af10975eef7e, 2020.
+[33] M. Ferdman, C. Kaynak, and B. Falsafi. Proactive              [47] Intel. Memcontrol: Charge swap-in pages to
+     instruction fetch. In MICRO, pages 152–162, 2011.                  cgroup. https://github.com/torvalds/
+                                                                        linux/commit/4c6355b25e8bb83c, 2020.
+[34] M. D. Flouris and E. P. Markatos. The network
+     ramdisk: Using remote memory on heterogeneous                 [48] Intel. Per-core cluster allocation. https:
+     nows. Cluster Computing, 2(4), Dec 1999.                           //github.com/torvalds/linux/commit/
+[35] L. Funaro, O. A. Ben-Yehuda, and A. Schuster. Gin-                 490705888107c3ed, 2020.
+     seng: Market-driven LLC allocation. In USENIX
+                                                                   [49] C. Iorgulescu, R. Azimi, Y. Kwon, S. Elnikety,
+     ATC, pages 295–308, 2016.
+                                                                        M. Syamala, V. Narasayya, H. Herodotou, P. Tomita,
+[36] P. X. Gao, A. Narayan, S. Karandikar, J. Carreira,                 A. Chen, J. Zhang, and J. Wang. PerfIso: Performance
+     S. Han, R. Agarwal, S. Ratnasamy, and S. Shenker.                  isolation for commercial Latency-Sensitive services.
+     Network requirements for resource disaggregation. In               In USENIX ATC, pages 519–532, 2018.
+     OSDI, pages 249–264, 2016.
+                                                                   [50] R. Iyer, L. Zhao, F. Guo, R. Illikkal, S. Makineni,
+[37] A. Ghodsi, M. Zaharia, B. Hindman, A. Konwinski,                   D. Newell, Y. Solihin, L. Hsu, and S. Reinhardt. QoS
+     S. Shenker, and I. Stoica. Dominant resource fairness:             policies and architecture for cache/memory in CMP
+     Fair allocation of multiple resource types. In NSDI,               platforms. In SIGMETRICS, pages 25–36, 2007.
+     pages 323–336, 2011.
+                                                                   [51] A. Jain and C. Lin. Linearizing irregular memory ac-
+[38] Google. Google’s fast compressor/decompressor.                     cesses for improved correlated prefetching. In MI-
+     https://github.com/google/snappy, 2020.                            CRO, pages 247–259, 2013.
+
+[39] J. Gu, Y. Lee, Y. Zhang, M. Chowdhury, and K. G.              [52] E. Y. Jeong, S. Woo, M. Jamshed, H. Jeong, S. Ihm,
+     Shin. Efficient memory disaggregation with infin-                  D. Han, and K. Park. MTCP: A highly scalable user-
+     iswap. In NSDI, pages 649–667, 2017.                               level TCP stack for multicore systems. In NSDI, pages
+                                                                        489–502, 2014.
+[40] A. Gulati, A. Merchant, and P. J. Varman. MClock:
+     Handling throughput variability for hypervisor IO             [53] V. Jeyakumar, M. Alizadeh, D. Mazières, B. Prab-
+     scheduling. In OSDI, pages 437–450, 2010.                          hakar, and C. Kim. EyeQ: Practical network perfor-
+                                                                        mance isolation for the multi-tenant cloud. In Hot-
+[41] C. Guo, G. Lu, H. J. Wang, S. Yang, C. Kong, P. Sun,               Cloud, 2012.
+     W. Wu, and Y. Zhang. SecondNet: A data center net-
+     work virtualization architecture with bandwidth guar-         [54] D. Joseph and D. Grunwald. Prefetching using
+     antees. In Co-NEXT, 2010.                                          markov predictors. In ISCA, pages 252–263, 1997.
+
+
+                                                              15
+[55] A. Kalia, M. Kaminsky, and D. G. Andersen. Design              [68] L. Liu, Y. Li, Z. Cui, Y. Bao, M. Chen, and C. Wu. Go-
+     guidelines for high performance RDMA systems. In                    ing vertical in memory management: Handling mul-
+     USENIX ATC, pages 437–450, 2016.                                    tiplicity by multi-policy. In ISCA, pages 169–180,
+                                                                         2014.
+[56] A. Kalia, M. Kaminsky, and D. G. Andersen. FaSST:
+     Fast, scalable and simple distributed transactions with        [69] D. Lo, L. Cheng, R. Govindaraju, P. Ranganathan,
+     two-sided (RDMA) datagram RPCs. In OSDI, pages                      and C. Kozyrakis. Improving resource efficiency at
+     185–201, 2016.                                                      scale with heracles. ACM Trans. Comput. Syst., 34(2),
+                                                                         2016.
+[57] H. Kasture and D. Sanchez. Ubik: Efficient cache
+     sharing with strict qos for latency-critical workloads.        [70] L. Lu, Y. Zhang, T. Do, S. Al-Kiswany, A. C. Arpaci-
+     In ASPLOS, pages 729–742, 2014.                                     Dusseau, and R. H. Arpaci-Dusseau. Physical disen-
+                                                                         tanglement in a container-based file system. In OSDI,
+[58] K. Keeton. The Machine: An architecture for                         pages 81–96, 2014.
+     memory-centric computing. In ROSS, 2015.
+                                                                    [71] J. Ma, X. Sui, N. Sun, Y. Li, Z. Yu, B. Huang, T. Xu,
+[59] J. Khalid, E. Rozner, W. Felter, C. Xu, K. Rajamani,                Z. Yao, Y. Chen, H. Wang, L. Zhang, and Y. Bao.
+     A. Ferreira, and A. Akella. Iron: Isolating network-                Supporting differentiated services in computers via
+     based cpu in container environments. In NSDI, pages                 programmable architecture for resourcing-on-demand
+     313–328, 2018.                                                      (PARD). In ASPLOS, pages 131–143, 2015.
+[60] A. Kolli, A. Saidi, and T. F. Wenisch. RDIP: Return-           [72] M. Maas, K. Asanović, T. Harris, and J. Kubiatowicz.
+     address-stack directed instruction prefetching. In MI-              Taurus: A holistic language runtime system for coor-
+     CRO, pages 260–271, 2013.                                           dinating distributed managed-language applications.
+[61] S. Koussih, A. Acharya, and S. Setia. Dodo: a user-                 In ASPLOS, pages 457–471, 2016.
+     level system for exploiting idle memory in worksta-            [73] H. A. Maruf and M. Chowdhury. Effectively prefetch-
+     tion clusters. In HPDC, pages 301–308, Aug 1999.                    ing remote memory with Leap. In USENIX ATC,
+[62] A. Lagar-Cavilla, J. Ahn, S. Souhlal, N. Agarwal,                   pages 843–857, 2020.
+     R. Burny, S. Butt, J. Chang, A. Chaugule, N. Deng,             [74] J. C. McCullough, J. Dunagan, A. Wolman, and A. C.
+     J. Shahid, G. Thelen, K. A. Yurtsever, Y. Zhao, and                 Snoeren. Stout: An adaptive interface to scalable
+     P. Ranganathan. Software-defined far memory in                      cloud storage. In USENIX ATC, 2010.
+     warehouse-scale computers. In ASPLOS, pages 317–
+     330, 2019.                                                     [75] M. K. McKusick, W. N. Joy, S. J. Leffler, and R. S.
+                                                                         Fabry. A fast file system for UNIX. ACM Trans. Com-
+[63] C. Lattner and V. Adve. Automatic pool allocation:                  put. Syst., 2(3):181–197, 1984.
+     improving performance by controlling data structure
+     layout in the heap. In PLDI, pages 129–142, 2005.              [76] S. Mittal. A survey of recent prefetching techniques
+                                                                         for processor caches. ACM Comput. Surv., 49(2),
+[64] T. Li, D. Baumberger, and S. Hahn. Efficient and scal-              2016.
+     able multiprocessor fair scheduling using distributed
+     weighted round-robin. In PPoPP, pages 65–74, 2009.             [77] Y. Mundada, A. Ramachandran, and N. Feamster. Sil-
+                                                                         verline: Data and network isolation for cloud services.
+[65] K. Lim, J. Chang, T. Mudge, P. Ranganathan, S. K.                   In HotCloud, 2011.
+     Reinhardt, and T. F. Wenisch. Disaggregated memory
+     for expansion and sharing in blade servers. In ISCA,           [78] C. Navasca, C. Cai, K. Nguyen, B. Demsky, S. Lu,
+     pages 267–278, 2009.                                                M. Kim, and G. H. Xu. Gerenuk: Thin computation
+                                                                         over big native data using speculative program trans-
+[66] K. Lim, Y. Turner, J. R. Santos, A. AuYoung,                        formation. In SOSP, pages 538–553, 2019.
+     J. Chang, P. Ranganathan, and T. F. Wenisch. System-
+     level implications of disaggregated memory. In                 [79] Neo4j. Neo4j graph data platform.         https://
+     HPCA, pages 1–12, 2012.                                             neo4j.com, 2021.
+
+[67] L. Liu, Z. Cui, M. Xing, Y. Bao, M. Chen, and C. Wu.           [80] K. Nguyen, L. Fang, C. Navasca, G. Xu, B. Demsky,
+     A software memory partition approach for eliminat-                  and S. Lu. Skyway: Connecting managed heaps in
+     ing bank-level interference in multicore systems. In                distributed big data systems. In ASPLOS, pages 56–
+     PACT, pages 367–376, 2012.                                          69, 2018.
+
+
+                                                               16
+[81] K. Nguyen, L. Fang, G. Xu, B. Demsky, S. Lu,                    [94] A. Shieh, S. Kandula, A. Greenberg, and C. Kim. Sea-
+     S. Alamian, and O. Mutlu. Yak: A high-performance                    wall: Performance isolation for cloud datacenter net-
+     big-data-friendly garbage collector. In OSDI, pages                  works. In HotCloud, 2010.
+     349–365, 2016.
+                                                                     [95] V. Shrivastav, A. Valadarsky, H. Ballani, P. Costa,
+[82] K. Nguyen, K. Wang, Y. Bu, L. Fang, J. Hu, and                       K. S. Lee, H. Wang, R. Agarwal, and H. Weather-
+     G. Xu. Facade: A compiler and runtime for (almost)                   spoon. Shoal: A network architecture for disaggre-
+     object-bounded big data applications. In ASPLOS,                     gated racks. In NSDI, pages 255–270, 2019.
+     pages 675–690, 2015.
+                                                                     [96] D. Shue, M. J. Freedman, and A. Shaikh. Performance
+[83] A. Ousterhout, J. Fried, J. Behrens, A. Belay, and                   isolation and fairness for multi-tenant cloud storage.
+     H. Balakrishnan. Shenango: Achieving high CPU ef-                    In OSDI, pages 349–362, 2012.
+     ficiency for latency-sensitive datacenter workloads. In
+     NSDI, pages 361–378, 2019.                                      [97] E. Thereska, H. Ballani, G. O’Shea, T. Karagian-
+                                                                          nis, A. Rowstron, T. Talpey, R. Black, and T. Zhu.
+[84] A. Parekh and R. Gallager. A generalized processor                   IOFlow: A software-defined storage architecture. In
+     sharing approach to flow control in integrated services              SOSP, pages 182–196, 2013.
+     networks: the single-node case. IEEE/ACM Transac-
+     tions on Networking, 1(3):344–357, 1993.                        [98] Tien-Fu Chen and Jean-Loup Baer.            Effec-
+                                                                          tive hardware-based data prefetching for high-
+[85] R. H. Patterson, G. A. Gibson, E. Ginting, D. Stodol-                performance processors. IEEE Transactions on Com-
+     sky, and J. Zelenka. Informed prefetching and                        puters, 44(5):609–623, 1995.
+     caching. In SOSP, pages 79–95, 1995.
+                                                                     [99] S.-Y. Tsai and Y. Zhang. LITE kernel RDMA support
+[86] L. Peled, S. Mannor, U. Weiser, and Y. Etsion. Seman-                for datacenter applications. In SOSP, pages 306–324,
+     tic locality and context-based prefetching using rein-               2017.
+     forcement learning. In ISCA, pages 285–297, 2015.
+                                                                    [100] S. P. Vander Wiel and D. J. Lilja. When caches
+[87] L. Popa, A. Krishnamurthy, S. Ratnasamy, and I. Sto-                 aren’t enough: data prefetching techniques. Com-
+     ica. Faircloud: Sharing the network in cloud comput-                 puter, 30(7):23–30, 1997.
+     ing. In SIGCOMM, pages 187–198, 2012.
+                                                                    [101] S. P. Vander Wiel and D. J. Lilja. A compiler-assisted
+[88] H. Qiu, X. Wang, T. Jin, Z. Qian, B. Ye, B. Tang,                    data prefetch controller. In Proceedings 1999 IEEE
+     W. Li, and S. Lu. Toward effective and fair RDMA                     International Conference on Computer Design: VLSI
+     resource sharing. In APNet, pages 8–14, 2018.                        in Computers and Processors, pages 372–377, 1999.
+
+[89] R. M. Rabbah, H. Sandanagobalane, M. Ekpa-                     [102] G. M. Voelker, E. J. Anderson, T. Kimbrel, M. J. Fee-
+     nyapong, and W.-F. Wong. Compiler orchestrated                       ley, J. S. Chase, A. R. Karlin, and H. M. Levy. Im-
+     prefetching via speculation and predication. In AS-                  plementing cooperative prefetching and caching in a
+     PLOS, pages 189–198, 2004.                                           globally-managed memory system. In SIGMETRICS,
+                                                                          pages 33–43, 1998.
+[90] Z. Ruan, M. Schwarzkopf, M. K. Aguilera, and A. Be-
+     lay. AIFM: High-performance, application-integrated            [103] M. Wachs, M. Abd-El-Malek, E. Thereska, and G. R.
+     far memory. In OSDI, pages 315–332, 2020.                            Ganger. Argon: Performance insulation for shared
+                                                                          storage servers. In FAST, 2007.
+[91] Y. Shan, Y. Huang, Y. Chen, and Y. Zhang. LegoOS:
+     A disseminated, distributed OS for hardware resource           [104] C. Wang, H. Ma, S. Liu, Y. Li, Z. Ruan, K. Nguyen,
+     disaggregation. In OSDI, pages 69–87, 2018.                          M. D. Bond, R. Netravali, M. Kim, and G. H. Xu. Se-
+                                                                          meru: A memory-disaggregated managed runtime. In
+[92] D. Shen, J. Luo, F. Dong, X. Guo, K. Wang, and                       14th USENIX Symposium on Operating Systems De-
+     J. C. S. Lui. Distributed and optimal rdma resource                  sign and Implementation (OSDI 20), pages 261–280.
+     scheduling in shared data center networks. In INFO-                  USENIX Association, Nov. 2020.
+     COM, pages 606–615, 2020.
+                                                                    [105] C. Wang, H. Ma, S. Liu, Y. Qiao, J. Eyolfson,
+[93] T. Sherwood, S. Sair, and B. Calder. Predictor-                      C. Navasca, S. Lu, and G. H. Xu. MemLiner: Lining
+     directed stream buffers. In MICRO, pages 42–53,                      up tracing and application for a Far-Memory-Friendly
+     2000.                                                                runtime. In OSDI, pages 35–53, 2022.
+
+
+                                                               17
+[106] X. Wang and J. F. Martı́nez. ReBudget: Trading off
+      efficiency vs. fairness in market-based multicore re-
+      source allocation via runtime budget reassignment. In
+      ASPLOS, pages 19–32, 2016.
+[107] H. Yang, A. Breslow, J. Mars, and L. Tang. Bubble-
+      Flux: Precise online qos management for increased
+      utilization in warehouse scale computers. In ISCA,
+      pages 607–618, 2013.
+[108] S. Yang, T. Harter, N. Agrawal, S. S. Kowsalya, A. Kr-
+      ishnamurthy, S. Al-Kiswany, R. T. Kaushik, A. C.
+      Arpaci-Dusseau, and R. H. Arpaci-Dusseau. Split-
+      level i/o scheduling. In SOSP, pages 474–489, 2015.
+[109] M. Zaharia, M. Chowdhury, M. J. Franklin,
+      S. Shenker, and I. Stoica. Spark: Cluster computing
+      with working sets. HotCloud, page 10, Berkeley, CA,
+      USA, 2010.
+[110] L. Zhang. A new architecture for packet switch-
+      ing network protocols. Technical report, MAS-
+      SACHUSETTS INST OF TECH CAMBRIDGE LAB
+      FOR COMPUTER SCIENCE, 1989.
+
+[111] W. Zhang, S. Rajasekaran, S. Duan, T. Wood, and
+      M. Zhuy. Minimizing interference and maximizing
+      progress for hadoop virtual machines. SIGMETRICS
+      Perform. Eval. Rev., 42(4):62–71, 2015.
+[112] X. Zhang, E. Tune, R. Hagmann, R. Jnagal,
+      V. Gokhale, and J. Wilkes. CPI2 : CPU performance
+      isolation for shared compute clusters. In EuroSys,
+      pages 379–391, 2013.
+[113] Y. Zhang, Y. Tan, B. E. Stephens, and M. Chowdhury.
+      RDMA performance isolation with justitia. In NSDI,
+      2022.
+[114] D. F. Zucker, R. B. Lee, and M. J. Flynn. Hardware
+      and software cache prefetching techniques for MPEG
+      benchmarks. IEEE Transactions on Circuits and Sys-
+      tems for Video Technology, 10(5):782–796, 2000.
+
+
+
+
+                                                               18
+A                            Extended Motivation                                            In fact, the probability of collision increases quickly with
+                                                                                        the number of cores. As shown below in Figure 16, the allo-
+                                                                                        cation performance of these patches degrades super-linearly
+ Swap Entry Alloc time (%)
+
+
+
+
+                                           Snappy                                       when the number of cores exceeds 24. Another major draw-
+                             60                                                         back is that none of these patches build on isolated swap par-
+                                           XGBoost
+                                                                                        titions. Lack of swap partition isolation makes applications
+                                           Spark
+                             40                                                         search for swap entries globally, which can still result in in-
+                                                                                        terference—applications such as Spark can quickly saturate
+                             20                                                         these clusters with all its executor threads, making other ap-
+                                                                                        plications wait before they can obtain the locks. By reserving
+                             0                                                          entries, our algorithm significantly reduces the number of en-
+                             200         300        400 200       300        400        try allocation requests (due to entry reusing) and the cost of
+                                   Elapsed Time (s)         Elapsed Time (s)            each allocation (due to reduced lock contention).
+                         (a) Running individually.           (b) Corunning.
+                                                                                                                    Linux 5.5      Linux 5.14                     Canvas (Linux 5.5)
+
+
+
+
+                                                                                         #(Alloc. Entries) / s
+Figure 15: Percentage of time spent on swap entry allocation                                                     600K                                       102
+
+
+
+
+                                                                                                                                        Per-entry Alloc.
+when applications run individually (a) and together (b).
+
+
+
+
+                                                                                                                                           Time (us)
+                                                                                                                 400K                                       101
+  Figure 15 compares the percentage of time spent on swap                                                        200K                                       100
+entry allocation between individual runs and co-runs under
+Linux 5.5. As shown, each application, when co-run with                                                           0K8 16 24 32     48                      10−18 16 24 32        48
+other applications, spend significantly more time on allocat-                                                           #(cores)                                   #(cores)
+ing swap entries due to the increased locking time.                                     (a) Swap entry allocation rate. (b) Per-entry allocation time.
+B                            Recent Kernel Development                                  Figure 16: Entry allocation comparison between Canvas and
+As an optimization in Linux 5.5, the kernel keeps swap en-                              the allocation algorithm when Memcached runs on Linux
+tries for clean pages—when clean pages are evicted, they                                5.14 on RAMDisk.
+do not need to be written back if their swap entries are not
+released for other allocations. Once a page becomes dirty,                              Comparison with Linux 5.5 and Linux 5.14. As the ker-
+its swap entry must be immediately released. Clearly, this                              nel is fast evolving and our latest InfiniBand driver is only
+approach works for read-intensive applications where most                               compatible with Linux 5.5, we compared the swap-entry al-
+pages are clean, but not for write-intensive workloads such                             location performance between Canvas, Linux 5.5, and the
+as Spark. We tried various entry-keeping thresholds (i.e.,                              latest Linux 5.14 over RAMDisk, by running Memcached
+entry keeping starts when the percentage of available swap                              with varying (8 – 48) cores.
+entries exceeds this threshold) between 25% and 75%, and                                   As Figure 16(a) shows, our adaptive entry reservation al-
+saw only marginal performance differences (<5%) across                                  gorithm reduces the allocation rate by several orders of mag-
+our programs.                                                                           nitude compared to Linux 5.14. Note that the allocation rate
+   We have closely followed the kernel development since                                under Linux 5.5 drops as the number cores increases because
+the release of Linux 5.5 and found two recent patches re-                               each allocation takes much longer and hence the swap-out
+lated to our approach. These two patches, submitted by Intel                            throughput (i.e., allocation throughput) reduces (i.e., the ap-
+and merged into the kernel at 5.8, also attempt to optimize                             plication runs slower).
+locking overhead at swap entry allocation. The idea of the                                 Figure 16(b) compares our algorithm with Linux 5.5 and
+first patch [48] is using fine-grained locking—dividing swap                            Linux 5.14 on per-entry allocation time. As shown, the
+entries into clusters and assigning each core a random clus-                            optimization in [48, 46] is unscalable—as the number of
+ter upon an allocation request. The second patch [46] per-                              cores increases, the per-entry allocation cost increases signif-
+forms batch entry allocation by scanning more swap entries                              icantly. In fact, the allocation cost grows superlinearly after
+while holding the lock to make each batch larger. Note that                             24 cores due to core collision. On the contrary, Canvas’s per-
+our adaptive allocation algorithm solves a much bigger prob-                            entry allocation cost remains low and stable. With 48 cores,
+lem than these patches—Canvas avoids allocating entries for                             our algorithm outperforms Linux 5.14’s entry allocator (that
+most swap-outs, while these patches reduce the overhead of                              uses [48, 46]) by 13×.
+locking for each allocation. As such, Canvas is completely
+lock-free for reserved entries while these patches must still
+go through the allocation path, requiring locking if multiple
+cores are assigned the same cluster (i.e., core collision).
+
+
+                                                                                   19
+

@@ -1,0 +1,792 @@
+URL: https://en.wikipedia.org/wiki/RDMA_over_Converged_Ethernet
+Scaricata: 2026-12-14 01:17 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+RDMA over Converged Ethernet - Wikipedia
+Jump to content
+Main menu
+Main menu
+move to sidebar
+hide
+Navigation
+Main page
+Contents
+Current events
+Random article
+About Wikipedia
+Contact us
+Contribute
+Help
+Learn to edit
+Community portal
+Recent changes
+Upload file
+Special pages
+Search
+Search
+Appearance
+Donate
+Create account
+Log in
+Personal tools
+Donate
+Create account
+Log in
+Contents
+move to sidebar
+hide
+(Top)
+1
+Background
+2
+RoCE Family
+Toggle RoCE Family subsection
+2.1
+RoCE v1
+2.2
+RoCE v1.5
+2.3
+RoCE v2
+3
+RoCE versus InfiniBand
+4
+RoCE versus iWARP
+5
+Criticism
+6
+Vendors
+7
+References
+Toggle the table of contents
+RDMA over Converged Ethernet
+5 languages
+Deutsch
+Español
+فارسی
+Українська
+中文
+Edit links
+Article
+Talk
+English
+Read
+Edit
+View history
+Save
+Tools
+Tools
+move to sidebar
+hide
+Actions
+Read
+Edit
+View history
+Save
+General
+What links here
+Related changes
+Upload file
+Permanent link
+Page information
+Cite this page
+Get shortened URL
+Switch to legacy parser
+Print/export
+Download as PDF
+Printable version
+In other projects
+Wikidata item
+Appearance
+move to sidebar
+hide
+From Wikipedia, the free encyclopedia
+Network protocol
+RDMA over Converged Ethernet
+(
+RoCE
+)
+[
+1
+]
+is a network protocol which allows
+remote direct memory access
+(RDMA) over an
+Ethernet
+network. There are multiple RoCE versions. RoCE v1 is an Ethernet
+link layer
+protocol and hence allows communication between any two hosts in the same Ethernet
+broadcast domain
+. RoCE v2 is an
+internet layer
+protocol which means that RoCE v2 packets can be routed. Although the RoCE protocol benefits from the characteristics of a
+converged Ethernet network
+, the protocol can also be used on a traditional or non-converged Ethernet network.
+[
+2
+]
+[
+3
+]
+[
+4
+]
+[
+5
+]
+The RoCE protocol is published and maintained by the
+InfiniBand
+Trade Association (IBTA)
+[
+6
+]
+.
+Background
+[
+edit
+]
+Network-intensive applications like networked storage or cluster computing need a network infrastructure with a high bandwidth and low latency. The advantages of RDMA over other network
+application programming interfaces
+such as
+Berkeley sockets
+are lower latency, lower CPU load and higher bandwidth.
+[
+7
+]
+The RoCE protocol allows lower latencies than its predecessor, the
+iWARP
+protocol.
+[
+8
+]
+There are RoCE HCAs (Host Channel Adapter) with a latency as low as 1.3 microseconds
+[
+9
+]
+[
+10
+]
+while the lowest known iWARP HCA latency in 2011 was 3 microseconds.
+[
+11
+]
+RoCE Family
+[
+edit
+]
+RoCE Header format
+RoCE versions differ in
+Layers 3
+through
+Layer 4
+of the
+OSI model
+[
+3
+]
+. All versions of RoCE support RDMA functionality via the same underlying
+InfiniBand messages
+. These messages exist within the Base Transport Header (BTH), Extended Transport Header, (ETH) and payload, followed by an invariant
+cyclic redundancy check
+used for
+data integrity
+.
+[
+2
+]
+RoCE v1
+[
+edit
+]
+The RoCE v1 protocol is an Ethernet link layer protocol with Ethertype 0x8915.
+[
+2
+]
+This means that the frame length limits of the Ethernet protocol apply: 1500 bytes for a regular
+Ethernet frame
+and 9000 bytes for a
+jumbo frame
+.
+RoCE v1.5
+[
+edit
+]
+The RoCE v1.5 is an uncommon, experimental, non-standardized protocol that is based on the IP protocol. RoCE v1.5 uses the IP protocol field to differentiate its traffic from other IP protocols such as
+TCP
+and
+UDP
+. The value used for the protocol number is unspecified and is left to the deployment to select.
+RoCE v2
+[
+edit
+]
+The RoCE v2 protocol exists on top of either the UDP/IPv4 or the UDP/IPv6 protocol.
+[
+3
+]
+The UDP destination port number 4791 has been reserved for RoCE v2.
+[
+12
+]
+Since RoCE v2 packets are routable the RoCE v2 protocol is sometimes called Routable RoCE
+[
+13
+]
+or RRoCE.
+[
+4
+]
+Although in general the delivery order of UDP packets is not guaranteed, the RoCE v2 specification requires that packets with the same UDP source port and the same destination address must not be reordered.
+[
+4
+]
+In addition, RoCE v2 defines a congestion control mechanism that uses the IP ECN bits for marking and CNP
+[
+14
+]
+frames for the acknowledgment notification.
+[
+15
+]
+Software support for RoCE v2 is still emerging
+[
+when?
+]
+. Mellanox OFED 2.3 or later has RoCE v2 support and also Linux Kernel v4.5.
+[
+16
+]
+RoCE versus InfiniBand
+[
+edit
+]
+Both InfiniBand and RoCE are comprehensive network standards, not individual protocols. However, InfiniBand specifies the transport layer, as the 'InfiniBand Transport Layer', which RoCE also makes use of. This can lead to confusion between the two standards, as RoCE implements the uppermost layers of InfiniBand but not the rest of the architecture.
+[
+6
+]
+RoCE defines how to perform RDMA over
+Ethernet
+while the
+InfiniBand
+architecture specification defines how to perform RDMA over an InfiniBand network. RoCE was expected to bring InfiniBand applications, which are predominantly based on clusters, onto a common Ethernet converged fabric.
+[
+17
+]
+Others expected that InfiniBand will keep offering a higher bandwidth and lower latency than what is possible over Ethernet.
+[
+18
+]
+The technical differences between the RoCE and InfiniBand protocols are:
+Link Level Flow Control: InfiniBand uses a credit-based algorithm to guarantee lossless HCA-to-HCA communication. RoCE runs on top of Ethernet. Implementations may require lossless Ethernet network for reaching to performance characteristics similar to InfiniBand. Lossless Ethernet is typically configured via
+Ethernet flow control
+or priority flow control (PFC). Configuring a
+Data center bridging
+(DCB) Ethernet network can be more complex than configuring an InfiniBand network.
+[
+19
+]
+Congestion Control: Infiniband defines congestion control based on FECN/BECN marking, RoCE v2 defines a congestion control protocol that uses ECN for marking as implemented in standard switches and CNP frames for acknowledgments.
+InfiniBand switches typically have lower latency than Ethernet switches. Port-to-port latency for one particular type of Ethernet switch is 230
+ns
+[
+20
+]
+versus 100
+ns
+[
+21
+]
+for an InfiniBand switch with the same number of ports.
+RoCE versus iWARP
+[
+edit
+]
+While the RoCE protocols define how to perform RDMA using Ethernet and UDP/IP frames, the
+iWARP
+protocol defines how to perform RDMA over a connection-oriented transport like the
+Transmission Control Protocol
+(TCP). RoCE v1 is limited to a single Ethernet
+broadcast domain
+. RoCE v2 and iWARP packets are routable. The memory requirements of a large number of connections along with TCP's flow and reliability controls lead to scalability and performance issues when using iWARP in large-scale datacenters and for large-scale applications (i.e., large-scale enterprises, cloud computing,
+web 2.0
+applications etc.
+[
+22
+]
+). Also, multicast is defined in the RoCE specification while the current iWARP specification does not define how to perform multicast RDMA.
+[
+23
+]
+[
+24
+]
+[
+25
+]
+Reliability in
+iWARP
+is given by the protocol itself, as
+TCP
+is reliable. RoCE v2 on the other hand utilizes
+UDP
+which has a far smaller overhead and better performance but does not provide inherent reliability, and therefore reliability must be implemented alongside RoCE v2. One solution is to use converged Ethernet switches to make the
+local area network
+reliable. This requires converged Ethernet support on all the switches in the local area network and prevents RoCE v2 packets from traveling through a wide area network such as the internet which is not reliable. Another solution is to add reliability to the RoCE protocol (i.e., reliable RoCE) which adds handshaking to RoCE to provide reliability at the cost of performance.
+The question of which protocol is better depends on the vendor. Chelsio recommends and exclusively support iWARP. Mellanox, Xilinx, and Broadcom recommend and exclusively support RoCE/RoCE v2. Intel initially supported iWARP but now supports both iWARP and RoCE v2.
+[
+26
+]
+Other vendors involved in the network industry provide support for both protocols such as Marvell, Microsoft, Linux and Kazan.
+[
+27
+]
+Cisco supports both RoCE
+[
+28
+]
+and their own VIC RDMA protocol.
+Both Protocols are standardized with iWARP being the standard for RDMA over TCP defined by the
+IETF
+and RoCE being the standard for RDMA over Ethernet defined by the
+IBTA
+.
+[
+27
+]
+Criticism
+[
+edit
+]
+Some aspects that could have been defined in the RoCE specification have been left out. These are:
+How to translate between primary RoCE v1 GIDs and Ethernet
+MAC addresses
+.
+[
+29
+]
+How to translate between secondary RoCE v1 GIDs and Ethernet MAC addresses. It is not clear whether it is possible to implement secondary GIDs in the RoCE v1 protocol without adding a RoCE-specific address resolution protocol.
+How to implement VLANs for the RoCE v1 protocol. Current RoCE v1 implementations store the VLAN ID in the twelfth and thirteenth byte of the sixteen-byte GID, although the RoCE v1 specification does not mention VLANs at all.
+[
+30
+]
+How to translate between RoCE v1 multicast GIDs and Ethernet MAC addresses. Implementations in 2010 used the same address mapping that has been specified for mapping IPv6 multicast addresses to Ethernet MAC addresses.
+[
+31
+]
+[
+32
+]
+How to restrict RoCE v1 multicast traffic to a subset of the ports of an Ethernet switch. As of September 2013, an equivalent of the
+Multicast Listener Discovery
+protocol has not yet been defined for RoCE v1.
+In addition, any protocol running over IP cannot assume the underlying network has guaranteed ordering, any more than it can assume congestion cannot occur.
+It is known that the use of primary flow control (PFC) can lead to a network-wide deadlock.
+[
+33
+]
+[
+34
+]
+[
+35
+]
+Vendors
+[
+edit
+]
+Some vendors of RoCE enabled equipment include:
+Mellanox
+(acquired by
+Nvidia
+in 2020,
+[
+36
+]
+brand retained
+[
+37
+]
+)
+ATTO Technology
+Bloombase
+Broadcom
+Emulex
+(acquired by
+Broadcom
+)
+Cavium
+(acquired by
+Marvell
+, rebranded)
+QLogic
+(acquired by
+Cavium
+, rebranded)
+Dell Technologies
+H3C
+Huawei
+Intel
+Xilinx
+(acquired by
+AMD
+) (via
+FPGA
+soft IP core)
+Grovf
+[
+38
+]
+Cerio
+[
+39
+]
+References
+[
+edit
+]
+↑
+"Roland's Blog
+» Blog Archive
+» Two notes on IBoE"
+.
+1
+2
+3
+"InfiniBand™ Architecture Specification Release 1.2.1 Annex A16: RoCE"
+.
+InfiniBand Trade Association
+. 13 April 2010. Archived from
+the original
+on 9 March 2016
+. Retrieved
+29 April
+2015
+.
+1
+2
+3
+"InfiniBand™ Architecture Specification Release 1.2.1 Annex A17: RoCEv2"
+.
+InfiniBand Trade Association
+. 2 September 2014. Archived from
+the original
+on 17 September 2020
+. Retrieved
+19 October
+2014
+.
+1
+2
+3
+Ophir Maor (December 2015).
+"RoCEv2 Considerations"
+.
+Mellanox
+.
+↑
+Ophir Maor (December 2015).
+"RoCE and Storage Solutions"
+.
+Mellanox
+.
+1
+2
+"InfiniBand - A low-latency, high-bandwidth interconnect"
+.
+InfiniBand Trade Association
+. Retrieved
+2026-03-31
+.
+↑
+Cameron, Don; Regnier, Greg (2002).
+Virtual Interface Architecture
+. Intel Press.
+ISBN
+978-0-9712887-0-6
+.
+↑
+Feldman, Michael (22 April 2010).
+"RoCE: An Ethernet-InfiniBand Love Story"
+.
+HPC wire
+.
+↑
+"End-to-End Lowest Latency Ethernet Solution for Financial Services"
+(PDF)
+.
+Mellanox
+. March 2011.
+↑
+"RoCE vs. iWARP Competitive Analysis Brief"
+(PDF)
+.
+Mellanox
+. 9 November 2010.
+↑
+"Low Latency Server Connectivity With New Terminator 4 (T4) Adapter"
+.
+Chelsio
+. 25 May 2011.
+↑
+Diego Crupnicoff (17 October 2014).
+"Service Name and Transport Protocol Port Number Registry"
+.
+IANA
+. Retrieved
+14 October
+2018
+.
+↑
+InfiniBand Trade Association (November 2013).
+"RoCE Status and Plans"
+(PDF)
+.
+IETF
+.
+↑
+Ophir Maor (December 2015).
+"RoCEv2 CNP Packet Format"
+.
+Mellanox
+.
+↑
+Ophir Maor (December 2015).
+"RoCEv2 Congestion Management"
+.
+Mellanox
+.
+↑
+"Kernel GIT"
+. January 2016.
+↑
+Merritt, Rick (19 April 2010).
+"New converged network blends Ethernet, InfiniBand"
+.
+EE Times
+.
+↑
+Kerner, Sean Michael (2 April 2010).
+"InfiniBand Moving to Ethernet
+?"
+.
+Enterprise Networking Planet
+.
+↑
+Mellanox (2 June 2014).
+"Mellanox Releases New Automation Software to Reduce Ethernet Fabric Installation Time from Hours to Minutes"
+.
+Mellanox
+.
+Archived
+from the original on 3 March 2016
+. Retrieved
+12 July
+2014
+.
+↑
+"SX1036 - 36-Port 40/56GbE Switch System"
+.
+Mellanox
+. Retrieved
+April 21,
+2014
+.
+↑
+"IS5024 - 36-Port Non-blocking Unmanaged 40Gb/s InfiniBand Switch System"
+.
+Mellanox
+. Retrieved
+April 21,
+2014
+.
+↑
+Rashti, Mohammad (2010).
+"iWARP Redefined: Scalable Connectionless Communication over High-Speed Ethernet"
+(
+(PDF)
+)
+.
+International Conference on High Performance Computing (HiPC)
+. Archived from
+the original
+on 2017-08-10
+. Retrieved
+2015-04-07
+.
+↑
+H. Shah; et
+al. (October 2007).
+"Direct Data Placement over Reliable Transports"
+.
+RFC 5041
+.
+doi
+:
+10.17487/RFC5041
+. Retrieved
+May 4,
+2011
+.
+↑
+C. Bestler; et
+al. (October 2007). Bestler, C.; Stewart, R. (eds.).
+"Stream Control Transmission Protocol (SCTP) Direct Data Placement (DDP) Adaptation"
+.
+RFC 5043
+.
+doi
+:
+10.17487/RFC5043
+. Retrieved
+May 4,
+2011
+.
+↑
+P. Culley; et
+al. (October 2007).
+"Marker PDU Aligned Framing for TCP Specification"
+.
+RFC 5044
+.
+doi
+:
+10.17487/RFC5044
+. Retrieved
+May 4,
+2011
+.
+↑
+"Intel® Ethernet 800 Series"
+. Intel. May 2021.
+1
+2
+T Lustig; F Zhang; J Ko (October 2007).
+"RoCE vs. iWARP – The Next "Great Storage Debate"
+"
+. Archived from
+the original
+on May 20, 2019
+. Retrieved
+August 22,
+2018
+.
+↑
+"Benefits of Remote Direct Memory Access Over Routed Fabrics"
+(PDF)
+. Cisco. October 2018.
+↑
+Dreier, Roland (6 December 2010).
+"Two notes on IBoE"
+.
+Roland Dreier's blog
+.
+↑
+Cohen, Eli (26 August 2010).
+"IB/core: Add VLAN support for IBoE"
+.
+kernel.org
+.
+↑
+Cohen, Eli (13 October 2010).
+"RDMA/cm: Add RDMA CM support for IBoE devices"
+.
+kernel.org
+.
+↑
+Crawford, M. (1998).
+"RFC 2464 - Transmission of IPv6 Packets over Ethernet Networks"
+.
+IETF
+.
+doi
+:
+10.17487/RFC2464
+.
+↑
+Hu, Shuihai; Zhu, Yibo; Cheng, Peng; Guo, Chuanxiong; Tan, Kun; Padhye1, Jitendra; Chen, Kai (2016).
+Deadlocks in Datacenter Networks: Why Do They Form, and How to Avoid Them
+(PDF)
+. 15th ACM Workshop on Hot Topics in Networks. pp.
+92–
+98.
+{{
+cite conference
+}}
+:  CS1 maint: numeric names: authors list (
+link
+)
+↑
+Shpiner, Alex; Zahavi, Eitan; Zdornov, Vladimir; Anker, Tal; Kadosh, Matty (2016).
+Unlocking credit loop deadlocks
+. 15th ACM Workshop on Hot Topics in Networks. pp.
+85–
+91.
+↑
+Mittal, Radhika; Shpiner, Alexander; Panda, Aurojit; Zahavi, Eitan; Krishnamurthy, Arvind; Ratnasamy, Sylvia; Shenker, Scott (21 June 2018). "Revisiting Network Support for RDMA".
+arXiv
+:
+1806.08159
+[
+cs.NI
+].
+↑
+"Nvidia: Mellanox Deal May Not Close Until Early 2020"
+. 14 November 2019.
+↑
+"Israel's AI Ecosystem Toasts NVIDIA's Proposed Mellanox Acquisition
+|
+NVIDIA Blog"
+. 27 March 2019.
+↑
+"Grovf Inc. Releases Low Latency RDMA RoCE V2 FPGA IP Core for Smart NICs"
+.
+Yahoo News
+.
+↑
+"ACCELERATED COMPUTING PLATFORM"
+.
+Retrieved from "
+https://en.wikipedia.org/w/index.php?title=RDMA_over_Converged_Ethernet&oldid=1378902934
+"
+Categories
+:
+Operating system technology
+Parallel computing
+Ethernet
+Hidden categories:
+Articles with short description
+Short description matches Wikidata
+All articles with vague or ambiguous time
+Vague or ambiguous time from January 2023
+CS1 maint: numeric names: authors list
+This page was last edited on 6 October 2026, at 20:50
+(UTC)
+.
+Page was rendered with
+Parsoid
+.
+Text is available under the
+Creative Commons Attribution-ShareAlike 4.0 License
+;
+additional terms may apply. By using this site, you agree to the
+Terms of Use
+and
+Privacy Policy
+. Wikipedia® is a registered trademark of the
+Wikimedia Foundation, Inc.
+, a non-profit organization.
+Privacy policy
+About Wikipedia
+Disclaimers
+Contact Wikipedia
+Legal & safety contacts
+Code of Conduct
+Developers
+Statistics
+Cookie statement
+Mobile view
+Search
+Search
+Toggle the table of contents
+RDMA over Converged Ethernet
+5 languages
+Add topic

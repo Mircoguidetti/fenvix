@@ -1,0 +1,1623 @@
+URL: https://arxiv.org/pdf/1910.09727
+Scaricata: 2026-12-14 01:14 UTC
+HTTP: 200 application/pdf 
+---
+                                                     Hydra : Resilient and Highly Available Remote Memory
+                                                     Youngmoon Lee∗1 , Hasan Al Maruf∗1 , Mosharaf Chowdhury1 , Asaf Cidon2 , Kang G. Shin1
+                                                                                            University of Michigan1 Columbia University2
+
+                                         ABSTRACT                                                                   erasure coding [76, 80, 84, 86] and compression [58]. Unfortunately,
+                                         We present Hydra, a low-latency, low-overhead, and highly avail-           they suffer from some combinations of the following problems.
+                                         able resilience mechanism for remote memory. Hydra can access                 High latency: Disk backup has no additional memory overhead,
+                                         erasure-coded remote memory within a single-digit 𝜇s read/write            but the access latency is intolerably high under any correlated
+                                         latency, significantly improving the performance-efficiency trade-         failures. Systems that take the third approach do not meet the
+                                                                                                                    single-digit 𝜇s latency requirement of remote memory even when
+arXiv:1910.09727v3 [cs.DC] 28 May 2023
+
+
+
+
+                                         off over the state-of-the-art – it performs similar to in-memory
+                                         replication with 1.6× lower memory overhead. We also propose               paired with RDMA (Figure 1).
+                                         CodingSets, a novel coding group placement algorithm for erasure-             High cost: Replication has low latency, but it doubles memory
+                                         coded data, that provides load balancing while reducing the proba-         consumption and network bandwidth requirements. Disk backup
+                                         bility of data loss under correlated failures by an order of magnitude.    and replication represent the two extreme points in the performance-
+                                         With Hydra, even when only 50% memory is local, unmodified                 vs-efficiency tradeoff space (Figure 1).
+                                         memory-intensive applications achieve performance close to that               Low availability: All three approaches lose availability to low
+                                         of the fully in-memory case in the presence of remote failures and         latency memory when even a very small number of servers become
+                                         outperforms the state-of-the-art solutions by up to 4.35×.                 unavailable. With the first approach, if a single server fails its data
+                                                                                                                    needs to be reconstituted from disk, which is a slow process. In the
+                                         1    INTRODUCTION                                                          second and third approach, when even a small number of servers
+                                                                                                                    (e.g., three) fail simultaneously, some users will lose access to data.
+                                         Modern datacenters are embracing a paradigm shift toward disag-
+                                                                                                                    This is due to the fact that replication and erasure coding assign
+                                         gregation, where each resource is decoupled and connected through
+                                                                                                                    replicas and coding groups to random servers. Random data place-
+                                         a high-speed network fabric [4, 9, 13, 35–37, 58, 61, 62, 81]. In such
+                                                                                                                    ment is susceptible to data loss when a small number of servers fail
+                                         disaggregated datacenters, each server node is specialized for spe-
+                                                                                                                    at the same time [27, 28] (Figure 2).
+                                         cific purposes – some are specialized for computing, while others
+                                                                                                                       In this paper, we present Hydra, a low-latency, low-overhead,
+                                         for memory, storage, and so on. Memory, being the prime resource
+                                                                                                                    and highly available resilience mechanism for remote memory to
+                                         for high-performance services, is becoming an attractive target for
+                                                                                                                    mitigate these problems. While erasure codes are known for reduc-
+                                         disaggregation [18, 19, 22, 32, 39, 47, 50, 58, 61].
+                                                                                                                    ing storage overhead and for better load balancing, it is challenging
+                                            Recent remote-memory frameworks allow an unmodified appli-
+                                                                                                                    for remote memory with 𝜇s-scale access requirements (preferably,
+                                         cation to access remote memory in an implicit manner via well-
+                                                                                                                    3-5𝜇s) [47]. We demonstrate how to achieve resilient erasure-coded
+                                         known abstractions such as distributed virtual file system (VFS)
+                                                                                                                    cluster memory with single-digit 𝜇s latency even under simultane-
+                                         and distributed virtual memory manager (VMM) [18, 47, 50, 58, 65,
+                                                                                                                    ous failures at a reduced data amplification overhead.
+                                         81, 87]. With the advent of RDMA, remote-memory solutions are
+                                                                                                                       We explore the challenges and tradeoffs for resilient remote mem-
+                                         now close to meeting the single-digit 𝜇s latency required to support
+                                                                                                                    ory without sacrificing application-level performance or incurring
+                                         acceptable application-level performance [47, 58]. However, real-
+                                                                                                                    high overhead in the presence of correlated failures (§2). We also
+                                         izing remote memory for heterogeneous workloads running in a
+                                                                                                                    explore the trade-off between load balancing and high availability
+                                         large-scale cluster faces considerable challenges [19, 24] stemming
+                                                                                                                    in the presence of simultaneous server failures. Our solution, Hydra,
+                                         from two root causes:
+                                                                                                                    is a configurable resilience mechanism that applies online erasure
+                                         (1) Expanded failure domains: As applications rely on memory               coding to individual remote memory pages while maintaining high
+                                              across multiple machines in a remote-memory cluster, they             availability (§3). Hydra’s carefully designed data path enables it
+                                              become susceptible to a wide variety of failure scenarios. Po-        to access remote memory pages within a single-digit 𝜇s median
+                                              tential failures include independent and correlated failures of       and tail latency (§4). Furthermore, we develop CodingSets, a novel
+                                              remote machines, evictions from and corruptions of remote             coding group placement algorithm for erasure codes that provides
+                                              memory, and network partitions.                                       load balancing while reducing the probability of data loss under
+                                         (2) Tail at scale: Applications also suffer from stragglers or late-       correlated failures (§5).
+                                              arriving remote responses. Stragglers can arise from many                We develop Hydra as a drop-in resilience mechanism that can
+                                              sources including latency variabilities in a large network due        be applied to existing remote memory frameworks [18, 22, 50, 65,
+                                              to congestion and background traffic [41].                            81]. We integrate Hydra with the two major remote memory ap-
+                                         While one leads to catastrophic failures and the other manifests           proaches widely embraced today: disaggregated VMM (used by
+                                         as service-level objective (SLO) violations, both are unacceptable         Infiniswap [50], and Leap [65]) and disaggregated VFS (used by
+                                         in production [58, 68]. Existing solutions take three primary ap-          Remote Regions [18]) (§6). Our evaluation using production work-
+                                         proaches to address them: (i) local disk backup [50, 81], (ii) remote      loads shows that Hydra achieves the best of both worlds (§7). Hydra
+                                         in-memory replication [30, 42, 46, 64], and (iii) remote in-memory         closely matches the performance of replication-based resilience
+                                         * These authors contributed equally to this work                           with 1.6× lower memory overhead with or without the presence
+                             1000                                                                                                                            100
+                                                     Infiniswap (NSDI’17)                                      High
+       Median 4KB Page Read Latency (μs)
+
+                                                                                                                                                                                                                                       High
+                                                                                                              Latency
+                                                                                                                                                                                                                                     Data Loss
+                                                      EC-Cache (OSDI’16)
+
+
+
+
+                                                                                                                                          Probability of Data Loss (%)
+                                                       Infiniswap w/
+                                           100
+                                                     Local SSD Backup           LegoOS (OSDI’ 18)                                                                                     EC-Cache              LegoOS
+                                                                                  w/ SSD Backup
+                                                      EC-Cache                                                                                                           10 Infiniswap Compressed             FaRM
+                                                      w/ RDMA                                                                                                                               Far Memory    2-way Replication
+                                                                       Compressed Far Memory (ASPLOS’19)                                                                                                                                FaSST
+                                                                                                                                                                                                                                    3-way Replication
+                                           10
+                                                        Hydra                                         FaSST (OSDI’16)
+
+
+
+
+                                                                                                                                                                                 r
+                                                                                FaRM (NSDI’14)             3-way Replication
+
+
+
+
+                                                                                                                                                                                 te
+                                                                                                                                                                             Bet
+                                                                                  2-way Replication
+                                                                                                          High                                                                            Hydra                                   High
+                                                             t   ter                                  Memory Overhead                                                                                                         Memory Overhead
+                                                          Be
+                                            1                                                                                                                            1
+                                                 1                     1.5               2            2.5                      3                                             1                   1.5             2            2.5                       3
+                                                                                Memory Overhead                                                                                                          Memory Overhead
+
+
+
+Figure 1: Performance-vs-efficiency tradeoff in the resilient                                                                      Figure 2: Availability-vs-efficiency tradeoff considering 1%
+cluster memory design space. Here, the Y-axis is in log scale.                                                                     simultaneous server failures in a 1000-machine cluster.
+
+
+
+of failures. At the same time, it improves latency and through-                                                                    remotely. To illustrate possible performance penalties in the pres-
+put of the benchmark applications by up to 64.78× and 20.61×,                                                                      ence of such unpredictable events, we consider a resilience solution
+respectively, over SSD backup-based resilience with only 1.25×                                                                     from the existing literature [50], where each page is asynchronously
+higher memory overhead. While providing resiliency, Hydra also                                                                     backed up to a local SSD. We run transaction processing benchmark
+improves the application-level performance by up to 4.35× over its                                                                 TPC-C [16] on an in-memory database system, VoltDB [17]. We
+counterparts. CodingSets reduces the probability of data loss under                                                                set VoltDB’s available memory to 50% of its peak memory to force
+simultaneous server failures by about 10×. Hydra is available at                                                                   remote paging for up to 50% of its working set.
+https://github.com/SymbioticLab/hydra.
+                                                                                                                                      1. Remote Failures and Evictions. Machine failures are the
+   In this paper, we make the following contributions:
+                                                                                                                                   norm in large-scale clusters where thousands of machines crash
+• Hydra is the first in-memory erasure coding scheme that achieves                                                                 over a year due to a variety of reasons, including software and
+  single-digit 𝜇s tail memory access latency.                                                                                      hardware failures [31, 33, 38, 88]. Concurrent failures within a rack
+• Novel analysis of load balancing and availability trade-off for                                                                  or network segments are quite common and typically occur dozens
+  distributed erasure codes.                                                                                                       of times a year. Even cluster-wide power outage is not uncommon
+• CodingSets is a new data placement scheme that balances avail-                                                                   – occurs once or twice per year in a given data center. For example,
+  ability and load balancing, while reducing probability of data                                                                   during a recent cluster-wide power outage in Google Cloud, around
+  loss by an order of magnitude during failures.                                                                                   23% of the machines were unavailable for hours [6].
+                                                                                                                                      Without redundancy, applications relying on remote memory
+2 BACKGROUND AND MOTIVATION                                                                                                        may fail when a remote machine fails or remote memory pages are
+                                                                                                                                   evicted. As disk operations are significantly slower than the latency
+2.1 Remote Memory                                                                                                                  requirement of remote memory, disk-based fault-tolerance is far
+Remote memory exposes memory available in remote machines as a                                                                     from being practical. In the presence of a remote failure, VoltDB
+pool of memory shared by many machines. It is often implemented                                                                    experiences almost 90% throughput loss (Figure 3a); throughput
+logically by leveraging stranded memory in remote machines via                                                                     recovery takes a long time after the failure happens.
+well-known abstractions, such as the file abstraction [18], remote
+memory paging [22, 47, 50, 59, 65], and virtual memory manage-                                                                        2. Background Network Load. Network load throughout a
+ment for distributed OS [81]. In the past, specialized memory appli-                                                               large cluster can experience significant fluctuations [41, 53], which
+ances for physical memory disaggregation were proposed [61, 63].                                                                   can inflate RDMA latency and application-level stragglers, causing
+   All existing remote-memory solutions use the 4KB page gran-                                                                     unpredictable performance issues [40, 89]. In the presence of an
+ularity. While some applications use huge pages for performance                                                                    induced bandwidth-intensive background load, VoltDB throughput
+enhancement [57], the Linux kernel still performs paging at the ba-                                                                drops by about 50% (Figure 3b).
+sic 4KB level by splitting individual huge pages because huge pages
+                                                                                                                                      3. Request Bursts. Applications can have bursty memory access
+can result in high amplification for dirty data tracking [23]. Existing
+                                                                                                                                   patterns. Existing solutions maintain an in-memory buffer to absorb
+remote-memory systems use disk backup [50, 81] and in-memory
+                                                                                                                                   temporary bursts [18, 50, 74]. However, as the buffer ties remote
+replication [46, 64] to provide availability during failures.
+                                                                                                                                   access latency to disk latency when it is full, the buffer can become
+                                                                                                                                   the bottleneck when a workload experiences a prolonged burst.
+2.2    Failures in Remote Memory                                                                                                   While a page read from remote memory is still fast, backup page
+The probability of failure or temporary unavailability is higher in                                                                writes to the local disk become the bottleneck after the 100𝑡ℎ second
+a large remote-memory cluster, since memory is being accessed                                                                      in Figure 3c. As a result, throughput drops by about 60%.
+Hydra : Resilient and Highly Available Remote Memory
+
+
+
+                        SSD Backup              Replication                                SSD Backup              Replication                                SSD Backup         Replication                                SSD Backup              Replication
+               40                                                                 40                                                                 40                                                            40
+
+
+
+
+                                                                    TPS (x1000)
+ TPS (x1000)
+
+
+
+
+                                                                                                                                                                                                     TPS (x1000)
+                                                                                                                                       TPS (x1000)
+               30                                                                                                                                                     In-memory Buffer Full                        30
+                                                                                  30                                                                 30                                                                               Page Corruption
+               20                 Remote Failure                                  20                 Network Load                                    20                                                            20
+               10                                                                 10                                                                 10                                                            10
+                0                                                                  0                                                                  0                                                             0
+                    0        50        100        150         200                      0        50        100        150         200                      0        50      100      150        200                      0        50        100        150         200
+                                     Time (s)                                                           Time (s)                                                         Time(s)                                                         Time (s)
+
+                          (a) Remote failure                                       (b) Background Network Load                                                   (c) Request burst                                           (d) Page Corruption
+
+
+Figure 3: TPC-C throughput on VoltDB when 50% of the working set fits in memory. Arrows point to uncertainty injection time.
+
+
+   4. Memory Corruption. During remote memory access, if any one                                                                            (1) Non-negligible coding overhead: When using erasure codes
+of the remote servers experiences a corruption, or if the memory                                                                                with on-disk data or over slower networks that have hundreds-
+gets corrupted over the network a memory corruption event will oc-                                                                              of-𝜇s latency, its 0.7𝜇s encoding and 1.5𝜇s decoding overheads
+cur and disk access causes failure-like performance loss (Figure 3d).                                                                           can be ignored. However, they become non-negligible when
+                                                                                                                                                dealing with DRAM and RDMA.
+    Performance vs. Efficiency Tradeoff for Resilience. In all of                                                                           (2) Stragglers and errors: As erasure codes require 𝑘 splits before
+these scenarios, the obvious alternative – in-memory 2× or 3×                                                                                   the original data can be constructed, any straggler can slow
+replication [46, 64] – is effective in mitigating a small-scale failure,                                                                        down a remote read. To detect and correct an error, erasure
+such as the loss of a single server (Figure 3a). When an in-memory                                                                              codes require additional splits; an extra read adds another round-
+copy becomes unavailable, we can switch to an alternative. Unfor-                                                                               trip to double the overall read latency.
+tunately, replication incurs high memory overhead in proportion to
+                                                                                                                                            (3) Interruption overhead: Splitting data also increases the total
+the number of replicas. This defeats the purpose of remote memory.
+                                                                                                                                                number of RDMA operations for each request. Any context
+Hedging requests to avoid stragglers [41] in a replicated system
+                                                                                                                                                switch in between can further add to the latency.
+doubles its bandwidth requirement as well.
+    This leads to an impasse: one has to either settle for high latency                                                                     (4) Data copy overhead: In a latency-sensitive system, additional
+in the presence of a failure or incur high memory overhead. Figure 1                                                                            data movement can limit the lowest possible latency. During
+depicts this performance-vs-efficiency tradeoff under failures and                                                                              erasure coding, additional data copy into different buffers for
+memory usage overhead to provide resilience. Beyond these two                                                                                   data and parity splits can quickly add up.
+extremes, there are two primary alternatives to achieve high re-                                                                                Availability Under Simultaneous Failures. Existing erasure
+silience with low overhead. The first is replicating pages to remote                                                                         coding schemes can handle a small-scale failure without interrup-
+memory after compressing them (e.g., using zswap) [58], which im-                                                                            tions. However, when a relatively modest number of servers fail
+proves the tradeoff in both dimensions. However, its latency can be                                                                          or become unavailable at the same time (e.g., due to a network
+more than 10𝜇s when data is in remote memory. Especially, during                                                                             partition or a correlated failure event), they are highly susceptible
+resource scarcity, the presence of a prolonged burst in accessing                                                                            to losing availability to some of the data.
+remote compressed pages can even lead to orders of magnitude                                                                                    This is due to the fact that existing erasure coding schemes
+higher latency due to the demand spike in both CPU and local                                                                                 generate coding groups on random sets of servers [76]. In a coding
+DRAM consumption for decompression. Besides, this has similar                                                                                scheme with 𝑘 data and 𝑟 parity splits, an individual coding group,
+issues as replication such as latency inflation due to stragglers.                                                                           will fail to decode the data if 𝑟 + 1 servers fail simultaneously. Now
+    The alternative is erasure coding, which has recently made its                                                                           in a large cluster with 𝑟 + 1 failures, the probability that those
+way from disk-based storage to in-memory cluster caching to re-                                                                              𝑟 + 1 servers will fail for a specific coding group is low. However,
+duce storage overhead and improve load balancing [20, 25, 76, 83,                                                                            when coding groups are generated randomly (i.e., each one of them
+84, 86]. Typically, an object is divided into 𝑘 data splits and en-                                                                          compromises a random set of 𝑘 + 𝑟 servers), and there are a large
+coded to create 𝑟 equal-sized parity splits (𝑘 > 𝑟 ), which are then                                                                         number of coding groups per server, then the probability that those
+distributed across (𝑘 + 𝑟 ) failure domains. Existing erasure-coded                                                                          𝑟 + 1 servers will affect any coding group in the cluster is much
+memory solutions deal with large objects (e.g., larger than 1 MB                                                                             higher. Therefore, state-of-the-art erasure coding schemes, such as
+[76]), where hundreds-of-𝜇s latency of the TCP/IP stack can be                                                                               EC-Cache, will experience a very high probability of unavailability
+ignored. Simply replacing TCP with RDMA is not enough either.                                                                                even when a very small number of servers fail simultaneously.
+For example, the EC-Cache with RDMA (Figure 1) provides a lower
+storage overhead than compression but with a latency around 20𝜇s.                                                                             3               HYDRA ARCHITECTURE
+    Last but not least, all of these approaches experience high un-
+                                                                                                                                              Hydra is an erasure-coded resilience mechanism for existing remote-
+availability in the presence of correlated failures [28].
+                                                                                                                                              memory techniques to provide better performance-efficiency trade-
+                                                                                                                                              off under remote failures while ensuring high availability under
+2.3                     Challenges in Erasure-Coded Memory                                                                                    simultaneous failures. It has two main components (Figure 4): (i)
+   High Latency. Individually erasure coding 4 KB pages that are                                                                              Resilience Manager coordinates erasure-coded resilience opera-
+already small lead to even smaller data chunks ( 𝑘4 KB), which con-                                                                           tions during remote read/write; (ii) Resource Monitor handles
+tributes to the higher latency of erasure-coded remote memory                                                                                 the memory management in a remote machine. Both can be present
+over RDMA due to following primary reasons:                                                                                                   in every machine and work together without central coordination.
+                               Unmodified Application                                                           HYDRA Resilience Manager Address Space
+                                             Page Access Request
+                                                                                           k-slab address ranges
+      Virtual File System                 Paging               Distributed VMM
+   (Remote Regions - ATC’18)      (Infiniswap - NSDI’17)      (LegoOS – OSDI’18)           (k+r) remote slabs
+                                                                                                                                              Data/Parity Slab
+                                                                                                for each
+  Remote Write                                                      Remote Read
+                                                                                             address range 1    2   3    2   3   1      # Slab Mapped to
+                          HYDRA Resilience Manager                                                                                        Machine#
+
+                          Encode                                        Decode
+         k split
+                         r parities                                 first k arrivals   Figure 5: Hydra’s address space is divided into fixed-size ad-
+             sync          async                                                       dress ranges, each spans (𝑘 + 𝑟 ) slabs in remote machines; i.e.,
+   M1           M2         M3                        M1          M2           M3       𝑘 for data and 𝑟 for parity (𝑘=2 and 𝑟 =1 in this figure).
+                                       Remote      Resource    Resource     Resource
+ Resource     Resource   Resource     Machines
+ Monitor      Monitor    Monitor                   Monitor     Monitor      Monitor
+
+                                                                                       regions and allocates slabs on the remote machines based on its
+Figure 4: Resilience Manager provides with resilient, erasure-                         memory demand. Memory regions are usually large (by default,
+coded remote memory abstraction. Resource Monitor man-                                 1GB) and the whole address space is homogeneously splitted. More-
+ages the remote memory pool.                                                           over, RDMA drivers guarantee the memory regions are generated
+                                                                                       in a contiguous physical address space to ensure faster remote-
+3.1     Resilience Manager                                                             memory access. Hydra introduces no additional fragmentation in
+                                                                                       remote machines.
+Hydra Resilience Manager provides remote memory abstraction
+to a client machine. When an unmodified application accesses re-
+                                                                                       3.3     Failure Model
+mote memory through different state-of-the-art remote-memory
+solutions (e.g., via VFS or VMM), the Resilience Manager trans-                           Assumptions. In a large remote-memory cluster, (a) remote servers
+parently handles all aspects of RDMA communication and erasure                         may crash or networks may become partitioned; (b) remote servers
+coding. Each client has its own Resilience Manager that handles                        may experience memory corruption; (c) the network may become
+slab placement through CodingSets, maintains remote slab-address                       congested due to background traffic; and (d) workloads may have
+mapping, performs erasure-coded RDMA read/write. Resilience                            bursty access patterns. These can lead to catastrophic application-
+Manager communicates to Resource Monitor(s) running on remote                          failures, high tail latencies, or unpredictable performance. Hydra
+memory host machines, performs remote data placement, and en-                          addresses all of these uncertainties in its failure domain. Although
+sures resilience. As a client’s Resilience Manager is responsible for                  Hydra withstands a remote-network partition, as there is no local-
+the resiliency of its remote data, the Resilience Managers do not                      disk backup, it cannot handle local-network failure. In such cases,
+need to coordinate with each other.                                                    the application is anyways inaccessible.
+    Following the typical (𝑘, 𝑟 ) erasure coding construction, the Re-                    Single vs. Simultaneous Failure. A single node failure means the
+silience Manager divides its remote address space into fixed-size                      unavailability of slabs in a remote machine. In such an event, all the
+address ranges. Each address range resides in (𝑘 + 𝑟 ) remote slabs:                   data or parity allocated on the slab(s) become unavailable. As we
+𝑘 slabs for page data and 𝑟 slabs for parity (Figure 5). Each of the                   spread the data and parity splits for a page across multiple remote
+(𝑘 + 𝑟 ) slabs of an address range are distributed across (𝑘 + 𝑟 ) inde-               machines (§5), during a single node failure, we assume that only a
+pendent failure domains using CodingSets (§5). Page accesses are                       single data or parity split for that page is being affected.
+directed to the designated (𝑘 +𝑟 ) machines according to the address–                     Simultaneous host failures typically occur due to large-scale
+slab mapping. Although remote I/O happens at the page level, the                       failures, such as power or network outage that cause multiple ma-
+Resilience Manager coordinates with remote Resource Monitors to                        chines to become unreachable. In such a case, we assume multiple
+manage coarse-grained memory slabs to reduce metadata overhead                         data and/or parity splits for a page become unavailable. Note that in
+and connection management complexity.                                                  both cases, the data is unavailable, but not compromised. Resilience
+                                                                                       Manager can detect the unreachability and communicate to other
+3.2     Resource Monitor                                                               available Resource Monitor(s) on to regenerate specific slab(s).
+Resource Monitor manages a machine’s local memory and ex-
+poses them to the remote Resilience Manager in terms of fixed-                         4     RESILIENT DATA PATH
+size (𝑆𝑙𝑎𝑏𝑆𝑖𝑧𝑒) memory slabs. Different slabs can belong to dif-
+                                                                                       Hydra can operate on different resilient modes based on a client’s
+ferent machines’ Resilience Manager. During each control period
+                                                                                       need – (a) Failure Recovery: provides resiliency in the presence
+(𝐶𝑜𝑛𝑡𝑟𝑜𝑙𝑃𝑒𝑟𝑖𝑜𝑑), the Resource Monitor tracks the available memory
+                                                                                       of any remote failure or eviction; (b) Corruption Detection: only
+in its local machine and proactively allocates (reclaims) slabs to
+                                                                                       detects the presence of corruption in remote memory; (c) Corruption
+(from) remote mapping when memory usage is low (high). It also
+                                                                                       Correction: detects and corrects remote memory corruption; and
+performs slab regeneration during remote failures or corruptions.
+                                                                                       (d) EC-only mode: provides erasure-coded faster remote-memory
+  Fragmentation in Remote Memory. During the registration of Re-                       data path without any resiliency guarantee. Note that both of the
+source Monitor(s), Resilience Manager registers the RDMA memory                        corruption modes by default inherit the Failure Recovery mode.
+Hydra : Resilient and Highly Available Remote Memory
+
+
+                                                                                                           # of     Minimum Memory
+                                                                                      Resilience Mode
+      Resilience   Data Data Parity
+                                              Resilience
+                                                                                                           Errors # of Splits Overhead
+      Manager      Slab 1 Slab 2 Slab 1                    Data Data Parity
+                                              Manager      Slab 1 Slab 2 Slab 1      Failure Recovery      𝑟        𝑘          1 + 𝑘𝑟
+ Encoding
+                                                                                     Corruption Detection  Δ        𝑘+Δ        1 + 𝑘Δ
+                                          Decoding                                   Corruption Correction Δ        𝑘 + 2Δ + 1 1 + 2Δ+1
+                                                                                                                                      𝑘
+                                           End IO
+   End IO                                                                            EC-only               –        𝑘          1 + 𝑘𝑟
+                                                                                  Table 1: Min. number of splits needs to be written to/read
+            (a) Remote Write                         (b) Remote Read
+                                                                                  from remote machines for resilience during a remote I/O.
+Figure 6: To handle failures, Hydra (a) first writes data splits,
+then encodes/writes parity splits to hide encoding latency;                       Manager tries to write that specific split(s) after a timeout period to
+(b) reads from 𝑘 + Δ slabs to avoid stragglers, finishes with                     another remote machine. Figure 6a depicts the timeline of a page
+first arrival of 𝑘 splits.                                                        write in the failure recovery mode.
+                                                                                  4.1.2 Late-Binding Resilient Read. During read, any 𝑘 out of
+                                                                                  the 𝑘 + 𝑟 splits suffice to reconstruct a page. However, in failure
+   Before initiating the Resilience Manager, one needs to configure
+                                                                                  recovery mode, to be resilient in the presence of Δ failures, during a
+Hydra to a specific mode according to the resilience requirements
+                                                                                  remote read, Hydra Resilience Manager reads from 𝑘 + Δ randomly
+and memory overhead concerns (Table 1). Multiple resilience modes
+                                                                                  chosen splits in parallel. A page can be decoded as soon as any 𝑘
+cannot act simultaneously, and the modes do not switch dynami-
+                                                                                  splits arrive out of 𝑘 + Δ. The additional Δ reads mitigate the impact
+cally during runtime. In this section, we present Hydra’s data path
+                                                                                  of stragglers on tail latency as well. Figure 6b provides an example
+design to address the resilience challenges mentioned in §2.3.
+                                                                                  of a read operation in the failure recovery mode with 𝑘 = 2 and
+                                                                                  Δ = 1, where one of the data slabs (Data Slab 2) is a straggler. Δ = 1
+4.1    Hydra Remote Memory Data Path                                              is often enough in practice.
+To minimize erasure coding’s latency overheads, Resilience Man-                      If simply “detect and discard corrupted memory" is enough for
+ager’s data path incorporate following design principles.                         any application, one can configure Hydra with corruption detection
+                                                                                  mode and avoid the extra memory overhead of corruption correction
+4.1.1 Asynchronously Encoded Write. To hide the erasure cod-
+                                                                                  mode. In corruption detection mode, before decoding a page, the
+ing latency, existing systems usually perform batch coding where
+                                                                                  Resilience Manager waits for 𝑘 + Δ splits to arrive to detect Δ
+multiple pages are encoded together. The encoder waits until a
+                                                                                  corruptions. After the detection of a certain amount of corruptions,
+certain number of pages are available. This idle waiting time can be
+                                                                                  Resilience Manager marks the machine(s) with corrupted splits as
+insignificant compared to disk or slow network (e.g., TCP) access.
+                                                                                  probable erroneous machines, initiates a background slab recovery
+However, to maintain the tail latency of a remote I/O within the
+                                                                                  operation, and avoids them during future remote I/O.
+single-digit 𝜇𝑠 range, this “batch waiting” time needs to be avoided.
+                                                                                     To correct the error, in corruption correction mode, when an error
+   During a remote write, Resilience Manager applies erasure cod-
+                                                                                  is detected, it requests additional Δ + 1 reads from the rest of the
+ing within each individual page by dividing it into 𝑘 splits (for
+                                                                                  𝑘 + 𝑟 machines. Otherwise, the read completes just after the arrival
+a 4 KB page, each split size is 𝑘4 KB), encodes these splits using
+                                                                                  of the 𝑘 + Δ splits. If the error rate for a remote machine exceeds
+Reed-Solomon (RS) codes [77] to generate 𝑟 parity splits. Then, it
+                                                                                  a user-defined threshold (𝐸𝑟𝑟𝑜𝑟𝐶𝑜𝑟𝑟𝑒𝑐𝑡𝑖𝑜𝑛𝐿𝑖𝑚𝑖𝑡), subsequent read
+writes these (𝑘 + 𝑟 ) splits to different (𝑘 + 𝑟 ) slabs that have al-
+                                                                                  requests involved with that machine initiates with 𝑘 +2Δ +1 split re-
+ready been mapped to unique remote machines. Each Resilience
+                                                                                  quests as there is a high probability to reach an erroneous machine.
+Manager can have their own choice of 𝑘 and 𝑟 . This individual
+                                                                                  This will reduce the wait time for additional Δ + 1 reads. This con-
+page-based coding decreases latency by avoiding the “batch wait-
+                                                                                  tinues until the error rate for the involved machine gets lower than
+ing” time. Moreover, the Resilience Manager does not have to read
+                                                                                  the 𝐸𝑟𝑟𝑜𝑟𝐶𝑜𝑟𝑟𝑒𝑐𝑡𝑖𝑜𝑛𝐿𝑖𝑚𝑖𝑡. If this continues for long and/or the er-
+unnecessary pages within the same batch during remote reads,
+                                                                                  ror rate goes beyond another threshold (𝑆𝑙𝑎𝑏𝑅𝑒𝑔𝑒𝑛𝑒𝑟𝑎𝑡𝑖𝑜𝑛𝐿𝑖𝑚𝑖𝑡),
+which reduces bandwidth overhead. Distributing remote I/O across
+                                                                                  Resilience Manager initiates the slab regeneration request.
+many remote machines increases I/O parallelism too.
+                                                                                     One can configure Hydra with EC-only mode to access erasure-
+   Resilience Manager sends the data splits first, then it encodes
+                                                                                  coded remote memory and benefit from the fast data path without
+and sends the parity splits asynchronously. Decoupling the two
+                                                                                  any resiliency guarantee. In this mode, a remote I/O completes
+hides encoding latency and subsequent write latency for the parities
+                                                                                  just after writing/reading any k splits. Table 1 summarizes the
+without affecting the resilience guarantee. In the absence of failure,
+                                                                                  minimum number of splits requires to write/read during a remote
+any 𝑘 successful writes of the (𝑘 +𝑟 ) allow the page to be recovered.
+                                                                                  I/O operation to provide resiliency in different modes.
+However, to ensure resilience guarantee for 𝑟 failures, all (𝑘 + 𝑟 )
+must be written. In the failure recovery mode, a write is considered                 Overhead of Replication. To remain operational after 𝑟 failures,
+complete after all (𝑘 + 𝑟 ) have been written. In the corruption cor-             in-memory replication requires at least 𝑟 + 1 copies of an entire 4
+rection (detection) mode, to correct (detect) Δ corruptions, a write              KB page, and hence the memory overhead is (𝑟 + 1)×. However, a
+waits for 𝑘 + 2Δ + 1 (𝑘 + Δ) to be written. If the acknowledgement                remote I/O operation can complete just after the confirmation from
+fails to reach the Resilience Manager due to a failure in the remote              one of the 𝑟 +1 machines. To detect and fix Δ corruptions, replication
+machine, the write for that split is considered failed. Resilience                needs Δ + 1 and 2Δ + 1 copies of the entire page, respectively. Thus,
+   DataData           Parity
+        SplitSplit Parity               Page
+                          SplitSplit Page
+
+
+
+    k In-Page
+k In-Page  DataData           r Parities
+                    Splits r Parities
+                Splits                    in Buffer
+                                      in Buffer
+
+
+
+
+                                                                                               periodically monitors local memory usage and maintains a head-
+                                                        Data
+                                                      Data   Split
+                                                           Split
+                                                                                               room to provide enough memory for local applications. When the
+                           Page
+                         Page                           Parity
+                                                      Parity   Split
+                                                             Split                             amount of free memory shrinks below the headroom (Figure 8a),
+                                                                                               the Resource Monitor first proactively frees/evicts slabs to ensure
+              k Data
+            k Data   Splits
+                   Splits    in Page
+                          in Page     r Parity
+                                   r Parity    Splits
+                                            Splits    in Buffer
+                                                   in Buffer               In-place
+                                                                        In-place    Decoding
+                                                                                 Decoding      local applications are unaffected. To find the eviction candidates,
+                                  (a) Remote Write                     (b) Remote Read         we avoid random selection as it has a higher likelihood of evict-
+                                                                                               ing a busy slab. Rather, we uses the decentralized batch eviction
+              Figure 7: Hydra performs in-place coding with an extra buffer                    algorithm [50] to select the least active slabs. To evict 𝐸 slabs, we
+              of 𝑟 splits to reduce the data-copy latency.                                     contact (𝐸 + 𝐸 ′ ) slabs (where 𝐸 ′ ≤ 𝐸) and find the least-frequently-
+                                                                                               accessed slabs among them. This doesn’t require to maintain a
+                                                                                               global knowledge or search across all the slabs.
+                                                                                                  When the amount of free memory grows above the headroom
+              to provide the correctness guarantee over Δ corruptions, replication
+                                                                                               (Figure 8b), the Resource Monitor first attempts to make the local
+              needs to wait until it writes to or reads from at least 2Δ + 1 of the
+                                                                                               Resilience Manager to reclaim its pages from remote memory and
+              replicas along with a memory overhead of (2Δ + 1)×.
+                                                                                               unmap corresponding remote slabs. Furthermore, it proactively
+              4.1.3 Run-to-Completion. As Resilience Manager divides a 4 KB                    allocates new, unmapped slabs that can be readily mapped and used
+              page into 𝑘 smaller pieces, RDMA messages become smaller. In fact,               by remote Resilience Managers.
+              their network latency decrease to the point that run-to-completion                  Background Slab Regeneration. The Resource Monitor also
+              becomes more beneficial than a context switch. Hence, to avoid                   regenerates unavailable slabs – marked by the Resilience Manager
+              interruption-related overheads, the remote I/O request thread waits              – in the background. During regeneration, writes to the slab are
+              until the RDMA operations are done.                                              disabled to prevent overwriting new pages with stale ones; reads
+              4.1.4 In-Place Coding. To reduce the number of data copies,                      can still be served without interruption.
+              Hydra Resilience Manager uses in-place coding with an extra buffer                  Hydra Resilience Manager uses the placement algorithm to find
+              of 𝑟 splits. During a write, the data splits are always kept in-page             a new regeneration slab in a remote Resource Monitor with a lower
+              while the encoded 𝑟 parities are put into the buffer (Figure 7a).                memory usage. It then hands over the task of slab regeneration
+              Likewise, during a read, the data splits arrive at the page address,             to that Resource Monitor. The selected Resource Monitor decodes
+              and the parity splits find their way into the buffer (Figure 7b).                the unavailable slab by directly reading the 𝑘 randomly-selected
+                 In the failure recovery mode, a read can complete as soon as any              remaining valid slab for that address region. Once regeneration
+              𝑘 valid splits arrive. Corrupted/straggler data split(s) can arrive late         completes, it contacts the Resilience Manager to mark the slab as
+              and overwrite valid page data. To address this, as soon as Hydra                 available. Requests thereafter go to the regenerated slab.
+              detects the arrival of 𝑘 valid splits, it deregisters relevant RDMA
+              memory regions. It then performs decoding and directly places the                5    CODINGSETS FOR HIGH AVAILABILITY
+              decoded data in the page destination. Because the memory region                  Hydra uses CodingSets, a novel coding group placement scheme
+              has already been deregistered, any late data split cannot access                 to perform load-balancing while reducing the probability of data
+              the page. During all remote I/O, requests are forwarded directly to              loss. Prior works show orders-of-magnitude more frequent data
+              RDMA dispatch queues without additional copying.                                 loss due to events causing multiple nodes to fail simultaneously
+                                                                                               than data loss due to independent node failures [27, 31]. Several
+              4.2         Handling Uncertainties                                               scenarios can cause multiple servers to fail or become unavailable
+                                                                                               simultaneously, such as network partitions, partial power outages,
+                  Remote Failure. Hydra uses reliable connections (RC) for all
+                                                                                               and software bugs. For example, a power outage can cause 0.5%-1%
+              RDMA communication. Hence, we consider unreachability due
+                                                                                               machines to fail or go offline concurrently [28]. In case of Hydra,
+              to machine failures/reboots or network partition as the primary
+                                                                                               data loss will happen if a concurrent failure kills more than 𝑟 + 1 of
+              cause of failure. When a remote machine becomes unreachable, the
+                                                                                               (𝑘 + 𝑟 ) machines for a particular coding group.
+              Resilience Manager is notified by the RDMA connection manager.
+                                                                                                  We are inspired by copysets, a scheme for preventing data loss
+              Upon disconnection, it processes all the in-flight requests in order
+                                                                                               under correlated failures in replication [27, 28], which constraints
+              first. For ongoing I/O operations, it resends the I/O request to other
+                                                                                               the number of replication groups, in order to reduce the frequency
+              available machines. Since RDMA guarantees strict ordering, in the
+                                                                                               of data loss events. Using the same terminology as prior work, we
+              read-after-write case, read requests will arrive at the same RDMA
+                                                                                               define each unique set of (𝑘 + 𝑟 ) servers within a coding group as
+              dispatch queue after write requests; hence, read requests will not
+                                                                                               a 𝑐𝑜𝑝𝑦𝑠𝑒𝑡. The number of copysets in a single coding group will
+              be served with stale data. Finally, Hydra marks the failed slabs and                       
+              future requests are directed to the available ones. If the Resource              be: 𝑘+𝑟
+                                                                                                     𝑟 +1 . For example, in an (8+2) configuration, where nodes are
+              Monitor in the failed machine revives and communicates later,                    numbered 1, 2, . . . , 10, the 3 nodes that will cause failure if they
+              Hydra reconsiders the machine for further remote I/O.                            fail at the same time (i.e., copysets) will be every 3 combinations
+                                                                                               of 10 nodes: (1, 2, 3), (1, 2, 4), . . . , (8, 9, 10), and the total number of
+                 Adaptive Slab Allocation/Eviction. Resource Monitor allo-                     copysets will be 10 3 = 120.
+              cates memory slabs for Resilience Managers as well as proactively                   For a data loss event impacting exactly 𝑟 + 1 random nodes
+              frees/evicts them to avoid local performance impacts (Figure 8). It              simultaneously, the probability of losing data of a single specific
+Hydra : Resilient and Highly Available Remote Memory
+
+
+                 Remote slab       Unmapped slab   Mapped slab               group are chosen from a set of (𝑘 + 𝑟 + 𝑙) nodes, where 𝑙 is the
+  Remote Memory
+                                                                             load-balancing factor. The nodes chosen within the extended group
+                  Local Memory         Remote Memory    Local Memory
+    ECswap                                ECswap                             are the least loaded ones. While extending the coding group in-
+   …
+  Block Device   Local
+                Free    Memory
+                           Used         Block Device     Local
+                                                          Free Memory        creases the number of copysets (instead of 𝑘+𝑟
+                                                                                                                                     
+                                                                                                                                 𝑟 +1 copysets, now
+  …                                                                                                                         +𝑙 
+       Grow Free Free/Evicts
+                           Used           Reclaim      Free
+                                                            Allocate         each extended coding group creates 𝑘+𝑟      𝑟 +1 copysets, while the
+    Remote Slabs      Slabs             Remote Slabs         Slabs                                         𝑁
+      Map             Free                  Unmap           Allocate         number of groups is 𝐺 =            ), it still has a significantly lower
+        Freeslabs
+ new remote  Memory Monitorslabs
+                  unmapped                   Free Memory Monitor                                        𝑘 +𝑟 +𝑙
+                                          remote slabs     new slabs         probability of data loss than having each node belong to multiple
+         Resource Monitor                     Resource Monitor
+        Free Memory Monitor                   Free Memory Monitor            coding groups. Hydra uses CodingSets as its load balancing and
+      (a) ECswap  Daemon
+          High memory pressure                  ECswap
+                                           (b) Low     Daemon
+                                                   memory pressure           slab placement policy. We evaluate it in Section 7.2.
+
+Figure 8: Resource Monitor proactively allocates memory for                     Tradeoff. Note that while CodingSets reduces the probability
+remote machines and frees local memory pressure.                             of data loss, it does not reduce the expected amount of data lost
+                                                                             over time. In other words, it reduces the number of data loss events,
+                                                                             but each one of these events will have a proportionally higher mag-
+                                 Num. of Copysets in Coding Group   ( )
+                                                                     𝑘+𝑟     nitude of data loss (i.e., more slabs will be affected) [28]. Given that
+coding group: P[𝐺𝑟𝑜𝑢𝑝] =                                          = 𝑟𝑁+1 ,
+                                          Total Copysets            ( )
+                                                                     𝑟 +1
+                                                                             our goal with Hydra is high availability, we believe this is a favor-
+where 𝑁 is the total number of servers.                                      able trade off. For example, providers often provide an availability
+   In a cluster with more than (𝑘 + 𝑟 ) servers, we need to use more         SLA, that is measured by the service available time (e.g., the service
+than one coding group. However, if each server is a member of a              is available 99.9999% of the time). CodingSets would optimize for
+single coding group, hot spots can occur if one or more members of           such an SLA, by minimizing the frequency of unavailability events.
+that group are overloaded. Therefore, for load-balancing purposes,
+a simple solution is to allow each server to be a member of multiple         6   IMPLEMENTATION
+coding groups, in case some members of a particular coding group
+are over-loaded at the time of online coding.                                Resilience Manager is implemented as a loadable kernel module
+   Assuming we have 𝐺 disjoint coding groups, and the correlated             for Linux kernel 4.11 or later. Kernel-level implementation facil-
+failure rate is 𝑓 %, the total probability of data loss is: 1 − (1 −         itates its deployment as an underlying block device for different
+                 𝑁 ·𝑓                                                        remote-memory systems [18, 50, 81]. We integrated Hydra with
+P[𝐺𝑟𝑜𝑢𝑝] · 𝐺) ( 𝑟 +1 ) . We define disjoint coding groups where the          two remote-memory systems: Infiniswap, a disaggregated VMM
+groups do not share any copysets; or in other words, they do not             and Remote Regions, a disaggregated VFS. All I/O operations (e.g.,
+overlap by more than 𝑟 nodes.                                                slab mapping, memory registration, RDMA posting/polling, erasure
+    Strawman: Multiple Coding Groups per Server. In order to                 coding) are independent across threads and processed without syn-
+equalize load, we consider a scheme where each slab forms a coding           chronization. All RDMA operations use RC and one-sided RDMA
+group with the least-loaded nodes in the cluster at coding time.             verbs (RDMA WRITE/READ). Each Resilience Manager maintains
+We assume the nodes that are least loaded at a given time are                one connection for each active remote machine. For erasure coding,
+distributed randomly, and the number of slabs per server is 𝑆. When          we use x86 AVX instructions and the ISA library [8] that achieves
+𝑆 ·(𝑟 +𝑘) ≪ 𝑁 , the coding groups are highly likely to be disjoint [28],     over 4 GB/s encoding throughput per core for (8+2) configuration
+                                               𝑁 ·𝑆                          in our evaluation platform.
+and the number of groups is equal to: 𝐺 =           .                           Resource Monitor is implemented as a user-space program. It
+                                              𝑘 +𝑟
+    We call this placement strategy the EC-Cache scheme, as it pro-          uses RDMA SEND/RECV for all control messages.
+duces a random coding group placement used by the prior state-
+of-the-art in-memory erasure coding system, EC-Cache [76]. In
+this scheme, with even a modest number of slabs per server, a high
+                                                                             7   EVALUATION
+number of combinations of 𝑟 + 1 machines will be a copyset. In               We evaluate Hydra on a 50-machine 56 Gbps InfiniBand CloudLab
+other words, even a small number of simultaneous node failures in            cluster against Infiniswap [50], Leap [65] (disaggregated VMM) and
+the cluster will result in data loss. When the number of slabs per           Remote Regions [18] (disaggregated VFS). Our evaluation addresses
+server is high, almost every combination of only 𝑟 +1 failures across        the following questions:
+the cluster will cause data loss. Therefore, to reduce the probability       • Does it improve the resilience of cluster memory? (§7.1)
+of data loss, we need to minimize the number of copysets, while              • Does it improve the availability? (§7.2)
+achieving sufficient load balancing.                                         • What is its overhead and sensitivity to parameters? (§7.3)
+   CodingSets: Reducing Copysets for Erasure Coding. To this                 • How much TCO savings can we expect? (§7.4)
+end, we propose CodingSets, a novel load-balancing scheme, which             • What is its benefit over a persistent memory setup? (§7.5)
+reduces the number of copysets for distributed erasure coding. In-
+stead of having each node participate in several coding groups                  Methodology. Unless otherwise specified, we use 𝑘=8, 𝑟 =2, and
+like in EC-Cache, in our scheme, each server belongs to a single,            Δ=1, targeting 1.25× memory and bandwidth overhead. We select
+extended coding group. At time of coding, (𝑘 + 𝑟 ) slabs will still          𝑟 =2 because late binding is still possible even when one of the re-
+be considered together, but the nodes participating in the coding            mote slab fails. The additional read Δ=1 incurs 1.125× bandwidth
+                                                                     Remote Regions             HYDRA       Replication                       EC-Cache+RDMA          Late-binding                             EC-Cache+RDMA           In-place Coding
+            Infiniswap        HYDRA         Replication
+                                                                    100                                                                       Run-to-completion      In-place Coding                          Async. Encoding         Run-to-completion
+          100                                                                                                                                                                               100
+
+
+
+
+                                                     26.8
+                                 22.9
+                                                                                                                               100
+
+
+
+
+                                                                                             17.4
+
+
+
+
+                                                                                                                  15.5
+                                           14.1
+
+
+
+
+                                                                                                     12.8
+                       13.7
+
+
+
+
+                                                  12.4
+
+
+
+
+                                                                                11.5
+                              11.9
+
+
+
+
+                                                  11.7
+                              11.2
+Latency (us)
+
+
+
+
+                                                            Latency (us)
+
+
+
+
+                                                                                          8.9
+
+
+
+
+                                                                                                               8.9
+                                                                                          8.3
+
+
+
+
+                                                                                                               8.3
+
+
+
+
+                                                                                                                                                                                        CCDF (%)
+                                        7.4
+                    7.2
+                    6.9
+
+
+
+
+                                        7.0
+
+
+
+
+                                                                                                                          CCDF (%)
+                                                                                                         5.4
+                                                                                   5.2
+                                                                           10
+
+
+
+
+                                                                                   4.5
+
+
+
+
+                                                                                                        4.6
+               10
+                                                                                                                                     10                                                            10
+
+                1                                                           1
+                    Median    99th      Median   99th                           Median        99th   Median      99th                                                                                1
+                                                                                                                                        1
+                        Page-in            Page-out                                    Read                 Write                              0       5      10        15         20                         0      5   10     15    20     25     30
+                                                                                                                                                   Random Read Latency (μs)                                        Random Write Latency (μs)
+               (a) Disaggregated VMM Latency                                (b) Disaggregated VFS Latency
+                                                                                                                                                     (a) Remote Read                                                 (b) Remote Write
+
+Figure 9: Hydra provides better latency characteristics during
+both disaggregated VMM and VFS operations.                                                                                                    Figure 10: Hydra latency breakdown through CCDF.
+
+
+
+overhead during reads. We use 1GB 𝑆𝑙𝑎𝑏𝑆𝑖𝑧𝑒, The additional num-                                                                        RDMA MR              RDMA Read         Decode                    RDMA MR              RDMA Write           Encode
+ber of choices for eviction 𝐸 ′ = 2. Free memory headroom is set to                                                                    15                                                                15
+25%, and the control period is set to 1 second. Each machine has 64
+
+
+
+
+                                                                                                                                                                                               Latency (us)
+                                                                                                                               Latency (us)
+                                                                                                                                              10                                                                               0.7
+                                                                                                                                                                                                              10
+GB of DRAM and 2× Intel Xeon E5-2650v2 with 32 virtual cores.                                                                                                 11.9               1.5
+  We compare Hydra against the following alternatives:                                                                                         5                                                               5               10.0               7.6
+                                                                                                                                                                                 5.8
+• SSD Backup: Each page is backed up in a local SSD for the                                                                                                  0.6              0.7                              0
+                                                                                                                                                                                                                               0.7       0.6
+                                                                                                                                               0
+  minimum 1× remote memory overhead. We consider both disag-                                                                                           w/o           Late-binding                                   Synchronous Asynchronous
+                                                                                                                                                   Late-binding                                                       Encoding    Encoding
+  gregated VMM and VFS systems.
+• Replication: We directly write each page over RDMA to two                                                                                         (a) Read breakdown                                               (b) Write breakdown
+  remote machines’ memory for a 2× overhead.
+• EC-Cache w/ RDMA: Implementation of the erasure coding                                                                  Figure 11: Hydra latency breakdown at the 99𝑡ℎ percentile.
+  scheme in EC-Cache [76], but implemented on RDMA.
+  Workload Characterization. Our evaluation consists of both
+micro-benchmarks and cluster-scale evaluations with real-world                                                            disaggregated memory for remote page-in, Hydra improves page-in
+applications and workload combinations.                                                                                   latency over Infiniswap with SSD backup by 1.79× at median and
+                                                                                                                          1.93× at the 99th percentile. Page-out latency is improved by 1.9×
+• We use TPC-C [16] on VoltDB [17]. We perform 5 different types
+                                                                                                                          and 2.2× over Infiniswap at median and 99th percentile, respectively.
+  of transactions to simulate an order-entry environment. We set
+                                                                                                                          Replication provides at most 1.1× improved latency over Hydra,
+  256 warehouses and 8 sites and run 2 million transactions. Here,
+                                                                                                                          while incurring 2× memory and bandwidth overhead (Figure 9a).
+  the peak memory usage is 11.5 GB.
+• We use Facebook’s ETC, SYS workloads [21] on Memcached [12].                                                               Disaggregated VFS Latency. We use fio [5] to generate one
+  First, we use 10 million SETs to populate the Memcached server.                                                         million random read/write requests of 4 KB block I/O. During reads,
+  Then we perform another 10 million operations (for ETC: 5%                                                              Hydra provides improved latency over Remote Regions by 2.13× at
+  SETs, 95% GETs, for SYS: 25% SETs, 75% GETs). The key size is                                                           median and 2.04× at the 99th percentile. During writes, Hydra also
+  16 bytes and 90% of the values are evenly distributed between                                                           improves the latency over Remote Regions by 2.22× at median and
+  16–512 bytes. Peak memory usages are 9 GB for ETC and 15 GB                                                             1.74× at the 99th percentile. Replication has a minor latency gain
+  for SYS.                                                                                                                over Hydra, improving latency by at most 1.18× (Figure 9b).
+• We use PageRank on PowerGraph [48] and Apache Spark /
+                                                                                                                              Benefit of Data Path Components. Erasure coding over RDMA
+  GraphX [49] to measure the influence of Twitter users on fol-
+                                                                                                                          (i.e., EC-Cache with RDMA) performs worse than disk backup due
+  lowers on a graph with 11 million vertices [56]. Peak memory
+                                                                                                                          to its coding overhead. Figure 10 shows the benefit of Hydra’s data
+  usages are 9.5 GB and 14 GB, respectively.
+                                                                                                                          path components to reduce the latency.
+                                                                                                                          (1) Run-to-completion avoids interruptions during remote I/O, re-
+7.1                 Resilience Evaluation
+                                                                                                                               ducing the median read and write latency by 51%.
+We evaluate Hydra both in the presence and absence of failures
+                                                                                                                          (2) In-place coding saves additional time for data copying, which
+with microbenchmarks and real-world applications.
+                                                                                                                               substantially adds up in remote-memory systems, reducing 28%
+7.1.1 Latency Characteristics. First, we measure Hydra’s la-                                                                   of the read and write latency.
+tency characteristics with micro-benchmarks in the absence of                                                             (3) Late binding specifically improves the tail latency during remote
+failures. Then we analyze the impact of its design components.                                                                 read by 61% by avoiding stragglers. The additional read request
+                                                                                                                               increases the median latency only by 6%.
+  Disaggregated VMM Latency. We use a simple application
+with its working set size set to 2GB. It is provided 1GB memory to                                                        (4) Asynchronous encoding hides erasure coding overhead during
+ensure that 50% of its memory accesses cause paging. While using                                                               writes, reducing the median write latency by 38%.
+Hydra : Resilient and Highly Available Remote Memory
+
+
+
+                                                                                                                                                 Apache Spark/GraphX          PowerGraph
+                    SSD Backup        HYDRA        Replication                       SSD Backup HYDRA Replication
+      100                                                              100                                                                        Completion Time (s)     Completion Time (s)
+                                                                                         80.5   82.4 40.4 42.0                                  100%      75%      50%   100%     75%    50%
+                                    19.2
+
+
+
+
+                                                          17.8
+                      14.2
+
+
+
+
+                                            14.2
+
+
+
+
+                                                         13.6
+                                  12.3                                                                                              Hydra       77.91 105.41 191.93      73.10 66.90 68.00
+
+
+
+
+                                                                 Latency (us)
+
+
+
+
+                                                                                                   9.8
+                                 9.2
+
+
+
+
+                                                       9.0
+
+
+
+
+                                                                                                                     8.8
+ Latency (us)
+
+
+
+
+                                                                                                  8.3
+
+
+
+
+                                                                                                                     8.3
+                          5.9
+
+
+
+
+                                                                                         5.9
+
+
+
+
+                                                                                                            5.5
+                                                5.5
+            10                                                                  10                                                Replication   77.91    91.89 195.54    73.10 73.30 73.70
+
+
+
+
+                                                                                        4.5
+
+
+
+
+                                                                                                           4.6
+                         4.6
+
+
+
+
+                                               4.6
+                                                                                                                           Table 3: Hydra also provides similar completion time to repli-
+                1                                                                1                                         cation for graph analytic applications.
+                     Median          99th   Median      99th                          Median      99th   Median   99th
+                              Read                 Write                                   Read              Write
+                    (a) Background network flow                                         (b) Remote Failures
+                                                                                                                           of the peak memory usage for each application. For 100%, applica-
+     Figure 12: Latency in the presence of uncertainty events.                                                             tions run completely in memory. For 75% and 50%, applications hit
+                                                                                                                           their memory limits and performs remote I/O via Hydra.
+                                                                                                                              We present Hydra’s application-level performance against repli-
+                                                 TPS/OPS                                                                   cation (Table 2 and Table 3) to show that it can achieve similar
+                                                                                        Latency (ms)
+                                               (thousands)                                                                 performance with a lower memory overhead even in the absence of
+                                                                      50th                             99th
+                                             HYD         REP     HYD       REP                    HYD       REP            any failures. For brevity, we omit the results for SSD backup, which
+                                     100%     39.4       39.4     52.8     52.8                   134.0 134.0              performs much worse than both Hydra and replication – albeit
+                     VoltDB           75%     36.1       35.3     56.3     56.1                   142.0 143.0              with no memory overhead.
+                                      50%     32.3       34.0     57.8     59.0                   161.0 168.0
+                                     100%    123.0      123.0    123.0 123.0                      257.0 257.0                 For VoltDB, when half of its data is in remote memory, Hydra
+                       ETC            75%    119.0      125.0    120.0 121.0                      255.0 257.0              achieves 0.82× throughput and almost transparent latency charac-
+                                      50%    119.0      119.0    118.0 122.0                      254.0 264.0
+                                                                                                                           teristics compared to the fully in-memory case.
+                                     100%    108.0      108.0    125.0 125.0                      267.0 267.0
+                        SYS           75%    100.0      104.0    120.0 125.0                      262.0 305.0                 For Memcached, at 50% case, Hydra achieves 0.97× throughput
+                                      50%    101.0      102.0    117.0 123.0                      257.5 430.0              with read-dominant ETC workloads and 0.93× throughput with
+Table 2: Hydra (HYD) provides similar performance to repli-                                                                write-intensive SYS workloads compared to the 100% scenario. Here,
+cation (REP) for VoltDB and Memcached (ETC and SYS).                                                                       latency overhead is almost zero.
+Higher is better for throughput; Lower is better for latency.                                                                 For graph analytics, Hydra could achieve almost transparent
+                                                                                                                           application performance for PowerGraph; thanks to its optimized
+                                                                                                                           heap management. However, it suffers from increased job comple-
+                                                                                                                           tion time for GraphX due to massive thrashing of in-memory and
+   Tail Latency Breakdown. The latency of Hydra consists of the
+                                                                                                                           remote memory data – the 14 GB working set oscillates between
+time for (i) RDMA Memory Registration (MR), (ii) actual RDMA
+                                                                                                                           paging-in and paging-out. This causes bursts of RDMA reads and
+read/write, and (iii) erasure coding. Even though decoding a page
+                                                                                                                           writes. Even then, Hydra outperforms Infiniswap with SSD backup
+takes about 1.5𝜇𝑠, late binding effectively improves the tail latency
+                                                                                                                           by 8.1×. Replication does not have significant gains over Hydra.
+by 1.55× (Figure 11a). During writes, asynchronous encoding hides
+encoding latency and latency impacts of straggling splits, improving                                                          Performance with Leap. Hydra’s drop-in resilience mechanism is
+tail latency by 1.34× w.r.t. synchronous encoding (Figure 11b). At                                                         orthogonal to the functionalities of remote-memory frameworks.
+the presence of corruption (𝑟 = 3), accessing extra splits increases                                                       To observe Hydra’s benefit even with faster in-kernel lightweight
+the tail latency by 1.51× and 1.09× for reads and writes, respectively.                                                    remote-memory data path, we integrate it to Leap [65] and run
+                                                                                                                           VoltDB and PowerGraph with 50% remote-memory configurations.
+7.1.2                 Latency Under Failures.
+                                                                                                                              Leap waits for an interrupt during a 4KB remote I/O, whereas
+   Background Flows. We generate RDMA flows on the remote                                                                  Hydra splits a 4KB page into smaller chunks and performs asyn-
+machine constantly sending 1 GB messages. Unlike SSD backup and                                                            chronous remote I/O. Note that RDMA read for 4KB-vs-512B is
+replication, Hydra ensures consistent latency due to late binding                                                          4𝜇s-vs-1.5𝜇s. With self-coding and run-to-completion, Hydra pro-
+(Figure 12a). Hydra’s latency improvement over SSD backup is                                                               vides competitive performance guarantees as Leap for both VoltDB
+1.97–2.56×. It even outperforms replication at the tail read (write)                                                       (0.99× throughput) and PowerGraph (1.02× completion time) in the
+latency by 1.33× (1.50×).                                                                                                  absence of failures.
+
+   Remote Failures. Both read and write latency are disk-bound                                                             7.1.4 Application Performance Under Failures. Now we ana-
+when it’s necessary to access the backup SSD (Figure 12b). Hydra                                                           lyze Hydra’s performance in the presence of failures and compare
+reduces latency over SSD backup by 8.37–13.6× and 4.79–7.30×                                                               against the alternatives. In terms of impact on applications, we
+during remote read and write, respectively. Furthermore, it matches                                                        first go back to the scenarios discussed in Section 2.2 regarding
+the performance of replication.                                                                                            to VoltDB running with 50% memory constraint. Except for the
+                                                                                                                           corruption scenario where we set 𝑟 =3, we use Hydra’s default pa-
+7.1.3 Application-Level Performance. We now focus on Hy-                                                                   rameters. At a high level, we observe that Hydra performs similar
+dra’s benefits for real-world memory-intensive applications and                                                            to replication with 1.6× lower memory overhead (Figure 13).
+compare it with that of SSD backup and replication. We consider                                                               Next, we start each benchmark application in 50% settings and in-
+container-based application deployment [82] and run each applica-                                                          troduce one remote failure while it is running. We select a Resource
+tion in an lxc container with a memory limit to fit 100%, 75%, 50%                                                         Monitor with highest slab activities and kill it. We measure the
+                                SSD Backup    Replication         HYDRA                  SSD Backup   Replication     HYDRA                    SSD Backup    Replication    HYDRA                                                        SSD Backup                                 Replication                    HYDRA
+                               40                                                                                                               40                                                                                      40
+
+
+
+
+                                                                                                                               TPS (x1000)
+                 TPS (x1000)
+
+
+
+
+                                                                          TPS (x1000)
+                                                                                                                                                        In-memory Buffer Full
+
+
+
+
+                                                                                                                                                                                                                          TPS (x1000)
+                                                                                        40           Network Load
+                               30                                                       30                                                      30                                                                                      30
+                                                                                                                                                                                                                                                                               Page Corruption
+                               20                                                       20                                                      20                                                                                      20
+                                              Remote Failure
+                               10                                                       10                                                      10                                                                                      10
+                                0                                                        0                                                       0                                                                                       0
+                                  0      50     100         150     200                    0      50    100       150    200                       0     50    100      150   200                                                          0      50                                  100              150                200
+                                              Time (s)                                                Time (s)                                               Time (s)                                                                                                               Time (s)
+                                      (a) Remote failure                                   (b) Remote Network Load                                                      (c) Request Burst                                                                        (d) Page Corruption
+
+
+                                                                          Figure 13: Hydra throughput with the same setup in Figure 3.
+
+                                                                                                             1954.9
+
+
+
+
+                                                                                                                  353.3
+                                                                                                                  339.8
+                                         302.2
+                                         215.3
+                                        152.1
+
+
+
+
+                                                                                                                                                    CodingSets                   EC-Cache/Power of 2-Choices                                   CodingSets                 EC-Cache/Power of 2-Choices
+
+                                       124.4
+                       1000
+                                       111.8
+
+
+
+                                      100.1
+Completion Time (s)
+
+
+
+
+                                      99.8
+                                      98.1
+                                      85.8
+                                      84.1
+
+
+
+                                      84.1
+
+
+
+
+                                     67.8
+
+                                     69.7
+                                     69.4
+                                                                                                                                                                                                                99.8
+                                     61.9
+                                     62.2
+
+
+
+
+                                                                                                                                             Probability of Loss
+                                     61.1
+
+
+
+
+                                                                                                                                                                                                                                          Probability of Loss
+                                                                                                                                                                   100                                                                                          100             13.0
+                               100                                                                                                                                                               13.0 36.4                                                                                       13.0                    13.0
+                                                                                                                                                                      10                                                                                         10
+                                                                                                                                                                                                                                                                       1.1               1.3                       1.6
+                                                                                                                                                                                           1.3
+
+
+
+
+                                                                                                                                                   (%)
+
+
+
+
+                                                                                                                                                                                                                                                (%)
+                                10                                                                                                                                    1              0.2                                                                          1
+                                                                                                                                                                    0.1       0.03                                                                              0.1
+                                 1                                                                                                                                 0.01                                                                                       0.01
+                                     SSD Backup
+
+                                      Replication
+
+                                     SSD Backup
+
+                                      Replication
+
+                                     SSD Backup
+
+                                      Replication
+
+                                     SSD Backup
+
+                                      Replication
+
+                                     SSD Backup
+
+                                      Replication
+                                      w/o Failure
+
+
+
+
+                                      w/o Failure
+
+
+
+
+                                      w/o Failure
+
+
+
+
+                                      w/o Failure
+
+
+
+
+                                      w/o Failure
+                                        HYDRA
+
+
+
+
+                                        HYDRA
+
+
+
+
+                                        HYDRA
+
+
+
+
+                                        HYDRA
+
+
+
+
+                                        HYDRA
+
+
+
+
+                                                                                                                                                                                 r=3
+
+
+
+                                                                                                                                                                                             r=2
+
+
+
+                                                                                                                                                                                                                r=1
+
+
+
+
+                                                                                                                                                                                                                                                                             l=1
+
+
+
+                                                                                                                                                                                                                                                                                                 l=2
+
+
+
+                                                                                                                                                                                                                                                                                                                         l=3
+                                                                                                                                                                             (a) Varied parities, 𝑟                                             (b) Varied load balancing factors, 𝑙
+                                                                                                                                                    CodingSets EC-Cache/Power of 2-Choices                                                     CodingSets EC-Cache/Power of 2-Choices
+                                       VoltDB            ETC              SYS                 PowerGraph     GraphX
+                                                                                                                                                Probability of Loss
+
+
+
+
+                                                                                                                                                                                                                                        Probability of Loss
+                                                                                                                                                                      100                                        58.1                                           100                                  40.9   73.2
+                                                                                                                                                                                                 13.0                                                                                   13.0
+                                                                                                                                                                       10                                                                                        10                                4.9 11.8
+Figure 14: Hydra provides transparent completions in the
+                                                                                                                                                      (%)                      1.3 1.7 1.3                1.3                                                              1.1 1.3
+
+
+
+
+                                                                                                                                                                                                                                              (%)
+                                                                                                                                                                        1                                                                                         1
+presence of failure. Note that the Y-axis is in log scale.                                                                                                                                                                                                             0.1
+                                                                                                                                                                       0.1                                                                                       0.1
+                                                                                                                                                                      0.01                                                                                      0.01
+
+
+
+
+                                                                                                                                                                                                                                                                                        f = 1%
+
+
+
+
+                                                                                                                                                                                                                                                                                                                          f = 2%
+                                                                                                                                                                                  S=2
+
+
+
+                                                                                                                                                                                                 S = 16
+
+
+
+                                                                                                                                                                                                                S = 100
+
+
+
+
+                                                                                                                                                                                                                                                                         f = 0.5%
+
+
+
+
+                                                                                                                                                                                                                                                                                                        f = 1.5%
+application’s performance while the Resilience Manager initiates
+the regeneration of affected slabs.                                                                                                                           (c) Varied slabs per machine, 𝑆                                                                     (d) Varied failure rate, 𝑓
+   Hydra’s application-level performance is transparent to the pres-
+ence of remote failure. Figure 14 shows Hydra provides almost                                                                                Figure 15: Probability of data loss at different scenarios (base
+similar completion times to that of replication at a lower memory                                                                            params. 𝑘=8, 𝑟 =2, 𝑙=2, 𝑆=16, 𝑓 =1%) on a 1000-machine cluster.
+overhead in the presence of remote failure. In comparison to SSD
+backup, workloads experience 1.3–5.75× lower completion times
+using Hydra. Hydra provides similar performance at the presence                                                                              cluster. Our baseline comparison is against the best case scenario
+of memory corruption. Completion time gets improved by 1.2–4.9×                                                                              for EC-Cache and power-of-two-choices, where the number of slabs
+w.r.t. SSD backup.                                                                                                                           per server is low (1 GB slabs, with 16 GB of memory per server).
+                                                                                                                                                Even for a small number of slabs per server, Hydra reduces the
+7.2                              Availability Evaluation                                                                                     probability of data loss by an order of magnitude. With a large
+In this section, we evaluate Hydra’s availability and load balancing                                                                         number of slabs per server (e.g., 100) the probability of failure for
+characteristics in large clusters.                                                                                                           EC-Cache becomes very high during correlated failure. Figure 15
+                                                                                                                                             shows that there is an inherent trade-off between the load-balancing
+7.2.1 Analysis of CodingSets. We compare the availability and                                                                                factor (𝑙) and the probability of data loss under correlated failures.
+load balancing of Hydra with EC-Cache and power-of-two-choices [67].
+In CodingSets, each server is attached to a disjoint coding group.                                                                               Load Balancing of CodingSets. Figure 16 compares the load
+During encoded write, the (𝑘 + 𝑟 ) least loaded nodes are chosen                                                                             balancing of the three policies. EC-Cache’s random selection of
+from a subset of the (𝑘 + 𝑟 + 𝑙) coding group at the time of replica-                                                                        (𝑘 + 𝑟 ) nodes causes a higher load imbalance, since some nodes will
+tion. EC-Cache simply assigns slabs to coding groups comprising                                                                              randomly be overloaded more than others. As a result, CodingSets
+of random nodes. Power-of-two-choices finds two candidate nodes                                                                              improves load balancing over EC-Cache scheme by 1.1× even when
+at random for each slab, and picks the less loaded one.                                                                                      𝑙 = 0, since CodingSets’ coding groups are non-overlapping. For
+                                                                                                                                             𝑙 = 4, CodingSets provides with 1.5× better load balancing over
+   Probability of Data Loss Under Simultaneous Failures. To                                                                                  EC-Cache at 1M machines. The power of two choices improves
+evaluate the probability of data loss of Hydra under different sce-                                                                          load balancing by 0%-20% compared CodingSets with 𝑙 = 2, because
+narios in a large cluster setting, we compute the probability of                                                                             it has more degrees of freedom in choosing nodes, but suffers from
+data loss under the three schemes. Note that, in terms of data loss                                                                          an order of magnitude higher failure rate (Figure 15).
+probability, we assume EC-Cache and power of two choices select
+random servers, and are therefore equivalent. Figure 15 compares                                                                             7.2.2 Cluster Deployment. We run 250 containerized applica-
+the probabilities of loss for different parameters on a 1000-machine                                                                         tions across 50 machines. For each application and workload, we
+Hydra : Resilient and Highly Available Remote Memory
+
+
+                            4.0    Power of two Choices   EC-Cache
+           Load Imbalance          CodingSets (l = 0)     CodingSets (l = 2)                    Monthly Pricing      Google    Amazon    Microsoft
+                            3.5    CodingSets (l = 4)     Optimal                               Standard machine      $1,553    $2,304      $1,572
+                            3.0
+                            2.5
+                                                                                                1% memory              $5.18     $9.21       $5.92
+                            2.0                                                                 Hydra                  6.3%       8.4%         7.3%
+                            1.5                                                                 Replication            3.3%       4.8%         3.9%
+                            1.0                                                                 PM Backup              3.5%       7.6%         4.9%
+                               100     1000        10000   100000     1000000
+                                      Number of Machines and Slabs                    Table 5: Revenue model and TCO savings over three years
+                                                                                      for each machine with 30% unused memory on average.
+Figure 16: CodingSets enhances Hydra with better load bal-
+ancing across the cluster (base parameters k=8, r=2).
+                                                                                         Figure 19b shows read latency for varying values of Δ. Although
+                                                                                      just one additional read (from Δ=0 to Δ=1) helps tail latency, more
+                                              50th                   99th             additional reads have diminishing returns; instead, it hurts latency
+         Latency (ms)
+                                       SSD    HYD    REP      SSD    HYD        REP   due to proportionally increasing communication overheads. Fig-
+                               100%      55     60    48       179     173      177   ure 19c shows write latency variations for different 𝑟 values. In-
+       VoltDB                   75%      60     57    48       217     185      225
+                                50%      78     61    48       305     243      225   creasing 𝑟 does not affect the median write latency. However, the
+                               100%     138    119   118       260     245      247   tail latency increases from 𝑟 = 3 due to the increase in overall
+         ETC                    75%     148    113   120      9912     240      263
+                                50%     167    117   111     10175     244      259
+                                                                                      communication overheads.
+                               100%     145    127   125       249     269      267
+         SYS                    75%     154    119   113     17557     271      321
+                                                                                         Resource Overhead. We measure average CPU utilization of
+                                50%     124    111   117     22828     452      356   Hydra components during remote I/O. Resilience Manager uses
+Table 4: VoltDB and Memcached (ETC, SYS) latencies for SSD                            event-driven I/O and consumes only 0.001% CPU cycles in each
+backup, Hydra (HYD) and replication (REP) in cluster setup.                           core. Erasure coding causes 0.09% extra CPU usage per core. As
+                                                                                      Hydra uses one-sided RDMA, remote Resource Monitors do not
+                                                                                      have CPU overhead in the data path.
+create a container and randomly distribute it across the cluster.                        In cluster deployment, Hydra increases CPU utilization by 2.2%
+Here, total memory footprint is 2.76 TB; our cluster has 3.20 TB                      on average and generates 291 Mbps RDMA traffic per machine,
+of total memory. Half of the containers use 100% configuration;                       which is only 0.5% of its 56 Gbps bandwidth. Replication has negli-
+about 30% use the 75% configuration; and the rest use the 50%                         gible CPU usage but generates more than 1 Gbps traffic per machine.
+configuration. There are at most two simultaneous failures.                              Background Slab Regeneration. To observe the overall latency
+   Application Performance. We compare application performance                        to regenerate a slab, we manually evict one of the remote slabs.
+in terms of completion time (Figure 17) and latency (Table 4) that                    When it is evicted, Resilience Manager places a new slab and pro-
+demonstrate Hydra’s performance benefits in the presence of clus-                     vides the evicted slab information to the corresponding Resource
+ter dynamics. Hydra’s improvements increase with decreasing local                     Monitor, which takes 54 ms. Then the Resource Monitor randomly
+memory ratio. Its throughput improvements w.r.t. SSD backup were                      selects 𝑘 out of remaining remote slabs and read the page data,
+up to 4.87× for 75% and up to 20.61× for 50%. Its latency improve-                    which takes 170 ms for a 1 GB slab. Finally, it decodes the page
+ments were up to 64.78× for 75% and up to 51.47× for 50%. Hydra’s                     data to the local memory slab within 50 ms. Therefore, the total
+performance benefits are similar to replication (Figure 17c), but                     regeneration time for a 1 GB size slab is 274 ms, as opposed to
+with lower memory overhead.                                                           taking several minutes to restart a server after failure.
+                                                                                         To observe the impact of slab regeneration on disaggregated
+   Impact on Memory Imbalance and Stranding. Figure 18                                VMM, we run the micro-benchmark mentioned in §7.1. At the half-
+shows that Hydra reduces memory usage imbalance w.r.t. coarser-                       way of the application’s runtime, we evict one of the remote slabs.
+grained memory management systems: in comparison to SSD backup-                       Background slab regeneration has a minimal impact on the remote
+based (replication-based) systems, memory usage variation de-                         read – remote read latency increases by 1.09×. However, as remote
+creased from 18.5% (12.9%) to 5.9% and the maximum-to-minimum                         writes to the victim slab halts until it gets regenerated, write latency
+utilization ratio decreased from 6.92× (2.77×) to 1.74×. Hydra better                 increases by 1.31×.
+exploits unused memory in under-utilized machines, increasing the
+minimum memory utilization of any individual machine by 46%.                          7.4    TCO Savings
+Hydra incurs about 5% additional total memory usage compared to                       We limit our TCO analysis only to memory provisioning. The TCO
+disk backup, whereas replication incurs 20% overhead.                                 savings of Hydra is the revenue from leveraged unused memory
+                                                                                      after deducting the TCO of RDMA hardware. We consider capital
+7.3    Sensitivity Evaluation                                                         expenditure (CAPEX) of acquiring RDMA hardware and operational
+   Impact of (𝑘, 𝑟 , Δ) Choices. Figure 19a shows read latency                        expenditure (OPEX) including their power usage over 3 years. An
+characteristics for varying 𝑘. Increasing from 𝑘=1 to 𝑘=2 reduces                     RDMA adapter costs $600 [10], RDMA switch costs $318 [11] per
+median latency by parallelizing data transfers. Further increasing                    machine, and the operating cost is $52 over 3 years [50] – overall,
+𝑘 improves space efficiency (measured as 𝑘+𝑟𝑟 ) and load balancing,                   the 3-year TCO is $970 for each machine. We consider the standard
+but latency deteriorates as well.                                                     machine configuration and pricing from Google Cloud Compute
+                                                                                                                                                                                                                           ETC/SYS         Graph
+                      10000                    616     2000               3254                                         10000                                                                          10000
+Completion time (s)
+
+
+
+
+                                    260563 405       466
+
+
+
+
+                                                                                                                                                                                Completion time (s)
+                                                                                                                                                                                                                                                            393
+
+
+
+
+                                                                                                 Completion time (s)
+                       1000                                             159                                             1000                                              286                          1000                                           188
+                                                                    155
+                        100
+                                 62       95      96       66 80 97
+                                                                                                                         100
+                                                                                                                                65 79 84 85 83 83 90 99 97 69 71 70 136139
+                                                                                                                                                                                                        100   58 82 103 86 80 94 92 90 112 70 75 73 124
+                         10                                                                                               10                                                                             10
+                          1                                                                                                1                                                                              1
+
+
+
+
+                                                                                                                                                                                                              100%
+                                                                                                                                                                                                               75%
+                                                                                                                                                                                                               50%
+                                                                                                                                                                                                              100%
+                                                                                                                                                                                                               75%
+                                                                                                                                                                                                               50%
+                                                                                                                                                                                                              100%
+                                                                                                                                                                                                               75%
+                                                                                                                                                                                                               50%
+                                                                                                                                                                                                              100%
+                                                                                                                                                                                                               75%
+                                                                                                                                                                                                               50%
+                                                                                                                                                                                                              100%
+                                                                                                                                                                                                               75%
+                                                                                                                                                                                                               50%
+                                                                                                                                100%
+
+
+
+                                                                                                                                100%
+
+
+
+
+                                                                                                                                100%
+                                                                                                                                 75%
+
+
+
+
+                                                                                                                                100%
+                                                                                                                                 50%
+
+                                                                                                                                 75%
+                                                                                                                                 50%
+
+                                                                                                                                 75%
+                                                                                                                                 50%
+                                                                                                                                100%
+                                                                                                                                 75%
+                                                                                                                                 50%
+
+                                                                                                                                 75%
+                                                                                                                                 50%
+                                 100%
+                                  75%
+                                  50%
+                                 100%
+                                  75%
+                                  50%
+                                 100%
+                                  75%
+                                  50%
+                                 100%
+                                  75%
+                                  50%
+                                 100%
+                                  75%
+                                  50%
+                                 VoltDB                 Memcached      Power GraphX                                             VoltDB        Memcached     Power GraphX                                      VoltDB      Memcached       Power GraphX
+                                                         ETC/SYS       Graph                                                                   ETC/SYS      Graph                                                          ETC/SYS        Graph
+                                                   (a) SSD Backup                                                                             (b) Hydra                                                                (c) Replication
+
+
+                                                   Figure 17: Median completion times (i.e., throughput) of 250 containers on a 50-machine cluster.
+
+                                                                System                        Year                      Deployability          Fault Tolerance         Load Balancing                              Latency Tolerance
+                                                      Memory Blade [61]                        ’09                       HW Change               Reprovision               None                                           None
+                                                       RamCloud [73]                           ’10                       App. Change            Remote Disks        Power of Choices                                      None
+                                                          FaRM [42]                            ’14                       App. Change             Replication       Central Coordinator                                    None
+                                                        EC-Cache [76]                          ’16                       App. Change           Erasure Coding     Multiple Coding Groups                               Late Binding
+                                                       Infiniswap [50]                         ’17                       Unmodified              Local Disk         Power of Choices                                      None
+                                                     Remote Regions [18]                       ’18                       App. Change                None             Central Manager                                      None
+                                                         LegoOS [81]                           ’18                        OS Change             Remote Disk                None                                           None
+                                                  Compressed Far Memory [58]                   ’19                        OS Change                 None                   None                                           None
+                                                          Leap [65]                            ’20                        OS Change                 None                   None                                           None
+                                                          Kona [22]                            ’21                       HW Change               Replication               None                                           None
+                                                            Hydra                                                        Unmodified            Erasure Coding           CodingSets                                     Late Binding
+                                                                             Table 6: Selected proposals on remote memory in recent years.
+
+
+                                                SSD Backup                 Replication               HYDRA                                            7.5     Disaggregation with Persistent Memory
+                                             100%
+                                                                                                                                                              Backup
+                                   Memory Load
+
+
+
+
+                                                 75%
+                                                                                                                                                      To observe the impact of persistent memory (PM), we run all the
+                                                 50%
+                                                                                                                                                      micro-benchmarks and real-world applications mentioned earlier
+                                                 25%                                                                                                  over Infiniswap with local PM backup. Unfortunately, at the time of
+                                                 0%                                                                                                   writing, we cannot get hold of a real Intel Optane DC. We emulate
+                                                        1 4 Servers
+                                                            7 10 13 16
+                                                                    Sorted
+                                                                       19 22by
+                                                                            25 28
+                                                                               Memory
+                                                                                  31 34 37
+                                                                                         Usage
+                                                                                           40 43 46 49
+                                                                                                                                                      PM using DRAM with the latency characteristics mentioned in
+                                                                                                                                                      prior work [34].
+                          Figure 18: Average memory usage across 50 servers.                                                                             Replacing SSD with local PM can significantly improve Infin-
+                                                                                                                                                      iswap’s performance in a disaggregated cluster. However, for the
+                                                                                                                                                      micro-benchmark mentioned in §7.1, Hydra still provides 1.06×
+                                                                                                                                                      and 1.09× better 99th percentile latency over Infiniswap with PM
+                10            Median               99th                Median         99th        15                           Median       99th      backup during page-in and page-out, respectively. Even for real-
+                                                      8.0      15
+                                                                    12.0                 11.8                                           10.9 10.7
+                                                                                                                                                      world applications mentioned in §7.1.3, Hydra almost matches the
+      Latency (us)
+
+
+
+
+                                   5.5            5.5          10          8.0   8.2              10                     8.6    8.2
+                           5.0                                                                                                                        performance of local PM backup – application-level performance
+                      5
+                                                         5.6
+                           4.6     4.0            4.0           5                                         5                                           varies within 0.94–1.09× of that with PM backup. Note that re-
+                                                                     4.7   5.2   5.1     5.7                              4.7    5.2     5.1 5.3
+                                                                                                                                                      placing SSD with PM throughout the cluster does not improve the
+                      0                                         0                                         0
+                            1          2          4      8            0     1     2       3                               1      2       3     4      availability guarantee in the presence of cluster-wide uncertain-
+                                                                                                                        Number of Parity Split r
+                          Number of Page Split k                    Number of Add. Reads ∆                                                            ties. Moreover, while resiliency through unused remote DRAM is
+                              (a) r=4, Δ=1                             (b) k=8, r=4                                       (c) k=8, Δ=1                free, PM backup costs $11.13/GB [14]. In case of Google, the ad-
+                                                                                                                                                      ditional cost of $2671.2 per machine for PM reduces the savings
+Figure 19: Impact of page splits (𝑘), additional reads (Δ) on                                                                                         of disaggregation over 3 years from 6.3% to (($5.18*30*36)-$970-
+read latency, and parity splits (𝑟 ) on write latency.                                                                                                $2671.2)/($1553*36)*100% = 3.5% (Table 5).
+
+
+                                                                                                                                                      8     RELATED WORK
+[7], Amazon EC2 [2], and Microsoft Azure [2] to build revenue                                                                                            Remote-Memory Systems. Many software systems tried lever-
+models and calculate the TCO savings for 30% of leveraged memory                                                                                      aging remote machines’ memory for paging [1, 22, 26, 43, 45, 50, 58,
+for each machine (Table 5). For example, in Google, the savings                                                                                       59, 64, 65, 71, 79], global virtual memory abstraction [15, 44, 55],
+of disaggregation over 3 years using Hydra is (($5.18*30*36)/1.25-                                                                                    and to create distributed data stores [3, 29, 30, 42, 54, 60, 73, 78].
+$970)/($1553*36)*100% = 6.3%.                                                                                                                         Hardware-based remote access to memory using PCIe interconnects
+Hydra : Resilient and Highly Available Remote Memory
+
+
+[61] and extended NUMA fabric [72] are also proposed. Table 6                                  [12] [n.d.]. Memcached - A distributed memory object caching system. http://
+compares a selected few.                                                                            memcached.org.
+                                                                                               [13] [n.d.]. Open Compute Project : Open Rack Charter. https://github.com/
+                                                                                                    facebookarchive/opencompute/blob/master/open_rack/charter/Open_Rack_
+   Cluster Memory Solutions . With the advent of RDMA, there                                        Charter.pdf.
+has been a renewed interest in cluster memory solutions. The pri-                              [14] [n.d.].     Pricing of Intel’s Optane DC Persistent Memory.                  https:
+                                                                                                    //www.anandtech.com/show/14180/pricing-of-intels-optane-dc-persistent-
+mary way of leveraging cluster memory is through key-value in-                                      memory-modules-leaks.
+terfaces [42, 52, 66, 73], distributed shared memory [70, 75], or                              [15] [n.d.]. The Versatile SMP ( vSMP ) Architecture. http://www.scalemp.com/
+distributed lock [85]. However, these solutions are either limited                                  technology/versatile-smp-vsmp-architecture/.
+                                                                                               [16] [n.d.]. TPC Benchmark C (TPC-C). http://www.tpc.org/tpcc/.
+by their interface or replication overheads. Hydra, on the contrary,                           [17] [n.d.]. VoltDB. https://github.com/VoltDB/voltdb.
+is a transparent, memory-efficient, and load-balanced mechanism                                [18] Marcos K. Aguilera, Nadav Amit, Irina Calciu, Xavier Deguillard, Jayneel Gandhi,
+for resilient remote memory.                                                                        Stanko Novaković, Arun Ramanathan, Pratap Subrahmanyam, Lalith Suresh,
+                                                                                                    Kiran Tati, Rajesh Venkatasubramanian, and Michael Wei. 2018. Remote regions:
+                                                                                                    a simple abstraction for remote memory. In USENIX ATC.
+   Erasure Coding in Storage. Erasure coding has been widely                                   [19] Marcos K Aguilera, Nadav Amit, Irina Calciu, Xavier Deguillard, Jayneel Gandhi,
+employed in RAID systems to achieve space-efficient fault tolerance                                 Pratap Subrahmanyam, Lalith Suresh, Kiran Tati, Rajesh Venkatasubramanian,
+                                                                                                    and Michael Wei. 2017. Remote memory in the age of fast networks. In SoCC.
+[80, 90]. Recent large-scale clusters leverage erasure coding for stor-                        [20] M. K. Aguilera, R. Janakiraman, and L. Xu. 2005. Using erasure codes efficiently
+ing cold data in a space-efficient manner to achieve fault-tolerance                                for storage in a distributed system. In DSN.
+[51, 69, 83]. EC-Cache [76] is an erasure-coded in-memory cache for                            [21] Berk Atikoglu, Yuehai Xu, Eitan Frachtenberg, Song Jiang, and Mike Paleczny.
+                                                                                                    2012. Workload Analysis of a Large-Scale Key-Value Store. In SIGMETRICS.
+1MB or larger objects, but it is highly susceptible to data loss under                         [22] Irina Calciu, M. Talha Imran, Ivan Puddu, Sanidhya Kashyap, Hasan Al Maruf,
+correlated failures, and its scalability is limited due to communica-                               Onur Mutlu, and Aasheesh Kolli. 2021. Rethinking Software Runtimes for Disag-
+tion overhead. In contrast, Hydra achieves resilient erasure-coded                                  gregated Memory. In ASPLOS.
+                                                                                               [23] Irina Calciu, Ivan Puddu, Aasheesh Kolli, Andreas Nowatzyk, Jayneel Gandhi,
+remote memory with single-digit 𝜇s page access latency.                                             Onur Mutlu, and Pratap Subrahmanyam. 2019. Project PBerry: FPGA Accelera-
+                                                                                                    tion for Remote Memory (HotOS).
+                                                                                               [24] Amanda Carbonari and Ivan Beschasnikh. 2017. Tolerating Faults in Disaggre-
+9     CONCLUSION                                                                                    gated Datacenters. In HotNets.
+                                                                                               [25] Jeremy C. W. Chan, Qian Ding, Patrick P. C. Lee, and Helen H. W. Chan. 2014.
+Hydra leverages online erasure coding to achieve single-digit 𝜇s                                    Parity Logging with Reserved Space: Towards Efficient Updates and Recovery in
+latency under failures, while judiciously placing erasure-coded                                     Erasure-coded Clustered Storage. In FAST.
+data using CodingSets to improve availability and load balancing.                              [26] Haogang Chen, Yingwei Luo, Xiaolin Wang, Binbin Zhang, Yifeng Sun, and
+                                                                                                    Zhenlin Wang. 2008. A transparent remote paging model for virtual machines.
+It matches the resilience of replication with 1.6× lower memory                                     In International Workshop on Virtualization Technology.
+overhead and significantly improves latency and throughput of                                  [27] Asaf Cidon, Robert Escriva, Sachin Katti, Mendel Rosenblum, and Emin Gun
+real-world memory-intensive applications over SSD backup-based                                      Sirer. 2015. Tiered Replication: A Cost-effective Alternative to Full Cluster
+                                                                                                    Geo-replication. In USENIX ATC.
+resilience. Furthermore, CodingSets allows Hydra to reduce the                                 [28] Asaf Cidon, Stephen M Rumble, Ryan Stutsman, Sachin Katti, John Ousterhout,
+probability of data loss under simultaneous failures by about 10×.                                  and Mendel Rosenblum. 2013. Copysets: Reducing the Frequency of Data Loss
+                                                                                                    in Cloud Storage. In USENIX ATC.
+Overall, Hydra makes resilient remote memory practical.                                        [29] Alexandre Verbitski, Anurag Gupta, Debanjan Saha, Murali Brahmadesam,
+                                                                                                    Kamal Gupta, Raman Mittal, Sailesh Krishnamurthy, Sandor Maurice, Tengiz
+                                                                                                    Kharatishvili, and Xiaofeng Bao. 2017. Amazon Aurora: Design Considerations
+ACKNOWLEDGMENTS                                                                                     for High Throughput Cloud-Native Relational Databases . In SIGMOD.
+We thank the anonymous reviewers, our shepherd, Danyang Zhuo,                                  [30] Anuj Kalia, Michael Kaminsky, and David G. Andersen. 2016. FaSST: Fast, Scalable
+                                                                                                    and Simple Distributed Transactions with Two-Sided (RDMA) Datagram RPCs .
+and SymbioticLab members for their insightful feedback that helped                                  In OSDI.
+improve the paper. This work was supported in part by National Sci-                            [31] Daniel Ford, François Labelle, Florentina I. Popovici, Murray Stokely, Van-Anh
+ence Foundation grants (CNS-1845853, CNS-1900665, CNS-2104243)                                      Truong, Luiz Barroso, Carrie Grimes, and Sean Quinlan. 2010. Availability in
+                                                                                                    Globally Distributed Storage Systems . In OSDI.
+and a gift from VMware.                                                                        [32] Feng Li, Sudipto Das, Manoj Syamala, and Vivek R. Narasayya. 2016. Accelerating
+                                                                                                    Relational Databases by Leveraging Remote Memory and RDMA . In SIGMOD.
+                                                                                               [33] Jeffrey Dean. 2010. Evolution and Future Directions of Large-scale Storage and
+REFERENCES                                                                                          Computation Systems at Google . In SoCC.
+ [1] [n.d.]. Accelio based network block device. https://github.com/accelio/NBDX.              [34] Joseph Izraelevitz, Jian Yang, Lu Zhang, Juno Kim, Xiao Liu, Amirsaman
+ [2] [n.d.]. Amazon EC2 Pricing. https://aws.amazon.com/ec2/pricing. Accessed:                      Memaripour, Yun Joon Soh, Zixuan Wang, Yi Xu, Subramanya R. Dulloor, Jishen
+     2019-08-05.                                                                                    Zhao, and Steven Swanson. 2019. Basic Performance Measurements of the Intel
+ [3] [n.d.]. ApsaraDB for POLARDB: A next-generationrelational database - Alibaba                   Optane DC Persistent Memory Module . arXiv preprint arXiv:1903.05714 (2019).
+     cloud. https://www.alibabacloud.com/products/apsaradb-for-polardb .                       [35] K. Katrinis, D. Syrivelis, D. Pnevmatikatos, G. Zervas, D. Theodoropoulos, I.
+ [4] [n.d.]. Facebook announces next-generation Open Rack frame. https://                           Koutsopoulos, K. Hasharoni, D. Raho, C. Pinto, F. Espina, S. Lopez-Buedo, Q. Chen,
+     engineering.fb.com/2019/03/15/data-center-engineering/open-rack/.                              M. Nemirovsky, D. Roca, H. Klos, and T. Berends. 2016. Rack-scale Disaggregated
+ [5] [n.d.]. Fio - Flexible I/O Tester. https://github.com/axboe/fio.                               cloud data centers: The dReDBox project vision . In DATE.
+ [6] [n.d.]. Google Cloud Networking Incident 20005. https://status.cloud.google.              [36] Kimberly Keeton. 2015. The Machine: An Architecture for Memory-Centric
+     com/incident/cloud-networking/20005.                                                           Computing . In ROSS.
+ [7] [n.d.]. Google Compute Engine Pricing. https://cloud.google.com/compute/                  [37] Krste Asanović. 2014. FireBox: A Hardware Building Block for 2020 Warehouse-
+     pricing. Accessed: 2019-08-05.                                                                 Scale Computers . In FAST. USENIX Association.
+ [8] [n.d.]. Intel Intelligent Storage Acceleration Library (Intel ISA-L). https://software.   [38] Robert J. Chansler. 2012. Data Availability and Durability with the Hadoop
+     intel.com/en-us/storage/ISA-L.                                                                 Distributed File System . login Usenix Mag. 37 (2012).
+ [9] [n.d.].        Intel Rack Scale Design Architecture Overview.                    https:   [39] Wolf Rödiger, Tobias Mühlbauer, Alfons Kemper, and Thomas Neumann. 2015.
+     //www.intel.com/content/dam/www/public/us/en/documents/white-                                  High-speed Query Processing over High-speed Networks . In VLDB.
+     papers/rack-scale-design-architecture-white-paper.pdf.                                    [40] Yiwen Zhang, Juncheng Gu, Youngmoon Lee, Mosharaf Chowdhury, and Kang G.
+[10] [n.d.]. Mellanox InfiniBand Adapter Cards. https://www.mellanoxstore.com/                      Shin. 2017. Performance Isolation Anomalies in RDMA . In KBNets.
+     categories/adapters/infiniband-and-vpi-adapter-cards.html.                                [41] Jeffrey Dean and Luiz André Barroso. 2013. The tail at scale. Commun. ACM 56,
+[11] [n.d.]. Mellanox Switches. https://www.mellanoxstore.com/categories/switches/                  2 (2013), 74–80.
+     infiniband-and-vpi-switch-systems.html.
+[42] Aleksandar Dragojević, Dushyanth Narayanan, Orion Hodson, and Miguel Cas-          [71] Tia Newhall, Sean Finney, Kuzman Ganchev, and Michael Spiegel. 2003. Nswap:
+     tro. 2014. FaRM: Fast Remote Memory. In NSDI.                                           A network swapping module for Linux clusters. In Euro-Par.
+[43] Sandhya Dwarkadas, Nikolaos Hardavellas, Leonidas Kontothanassis, Rishiyur         [72] Stanko Novakovic, Alexandros Daglis, Edouard Bugnion, Babak Falsafi, and Boris
+     Nikhil, and Robert Stets. 1999. Cashmere-VLM: Remote memory paging for                  Grot. 2014. Scale-out NUMA. In ASPLOS.
+     software distributed shared memory. In IPPS/SPDP.                                  [73] Diego Ongaro, Stephen M Rumble, Ryan Stutsman, John Ousterhout, and Mendel
+[44] Michael J Feeley, William E Morgan, EP Pighin, Anna R Karlin, Henry M Levy, and         Rosenblum. 2011. Fast Crash Recovery in RAMCloud. In SOSP.
+     Chandramohan A Thekkath. 1995. Implementing global memory management               [74] John Ousterhout, Parag Agrawal, David Erickson, Christos Kozyrakis, Jacob
+     in a workstation cluster. In SOSP.                                                      Leverich, David Mazières, Subhasish Mitra, Aravind Narayanan, Guru Parulkar,
+[45] Edward W. Felten and John Zahorjan. 1991. Issues in the implementation of a             Mendel Rosenblum, Stephen M. Rumble, Eric Stratmann, and Ryan Stutsman.
+     remote memory paging system. Technical Report 91-03-09. University of Wash-             2010. The Case for RAMClouds: Scalable High Performance Storage Entirely in
+     ington.                                                                                 DRAM. SIGOPS OSR 43, 4 (2010).
+[46] Michail D. Flouris and Evangelos P. Markatos. 1999. The network RamDisk:           [75] Russell Power and Jinyang Li. 2010. Building fast, distributed programs with
+     Using remote memory on heterogeneous NOWs. Journal of Cluster Computing                 partitioned tables. In OSDI.
+     2, 4 (1999), 281–293.                                                              [76] K V Rashmi, Mosharaf Chowdhury, Jack Kosaian, Ion Stoica, and Kannan Ram-
+[47] Peter X Gao, Akshay Narayan, Sagar Karandikar, Joao Carreira, Sangjin Han,              chandran. 2016. EC-Cache: Load-Balanced, Low-Latency Cluster Caching with
+     Rachit Agarwal, Sylvia Ratnasamy, and Scott Shenker. 2016. Network require-             Online Erasure Coding. In OSDI.
+     ments for resource disaggregation. In OSDI.                                        [77] I. Reed and G. Solomon. 1960. Polynomial Codes Over Certain Finite Fields. J.
+[48] Joseph E Gonzalez, Yucheng Low, Haijie Gu, Danny Bickson, and Carlos Guestrin.          Soc. Indust. Appl. Math. 8, 2 (1960), 300–304.
+     2012. PowerGraph: Distributed graph-parallel computation on natural graphs.        [78] Zhenyuan Ruan, Malte Schwarzkopf, Marcos K. Aguilera, and Adam Belay. 2020.
+     In OSDI.                                                                                AIFM: High-Performance, Application-Integrated Far Memory. In OSDI.
+[49] Joseph E Gonzalez, Reynold S Xin, Ankur Dave, Daniel Crankshaw, Michael J          [79] Ahmad Samih, Ren Wang, Christian Maciocco, Tsung-Yuan Charlie Tai, Ronghui
+     Franklin, and Ion Stoica. 2014. GraphX: Graph processing in a distributed               Duan, Jiangang Duan, and Yan Solihin. 2012. Evaluating dynamics and bottle-
+     dataflow framework. In OSDI.                                                            necks of memory collaboration in cluster systems. In CCGrid.
+[50] Juncheng Gu, Youngmoon Lee, Yiwen Zhang, Mosharaf Chowdhury, and Kang G.           [80] Maheswaran Sathiamoorthy, Megasthenis Asteris, Dimitris S. Papailiopoulos,
+     Shin. 2017. Efficient Memory Disaggregation with Infiniswap. In NSDI.                   Alexandros G. Dimakis, Ramkumar Vadali, Scott Chen, and Dhruba Borthakur.
+[51] Cheng Huang, Huseyin Simitci, Yikang Xu, Aaron Ogus, Brad Calder, Parikshit             2013. XORing Elephants: Novel Erasure Codes for Big Data. In VLDB.
+     Gopalan, Jin Li, and Sergey Yekhanin. 2012. Erasure Coding in Windows Azure        [81] Yizhou Shan, Yutong Huang, Yilun Chen, and Yiying Zhang. 2018. LegoOS: A
+     Storage. In USENIX ATC.                                                                 Disseminated, Distributed OS for Hardware Resource Disaggregation. In OSDI.
+[52] Anuj Kalia Michael Kaminsky and David G Andersen. 2014. Using rdma efficiently     [82] Abhishek Verma, Luis Pedrosa, Madhukar Korupolu, David Oppenheimer, Eric
+     for key-value services. In SIGCOMM.                                                     Tune, and John Wilkes. 2015. Large-scale cluster management at Google with
+[53] Srikanth Kandula, Sudipta Sengupta, Albert Greenberg, Parveen Patel, and Ron-           Borg. In EuroSys.
+     nie Chaiken. 2009. The Nature of Datacenter Traffic: Measurements and Analysis.    [83] Sage A. Weil, Scott A. Brandt, Ethan L. Miller, Darrell D. E. Long, and Carlos
+     In IMC.                                                                                 Maltzahn. 2006. Ceph: A Scalable, High-performance Distributed File System. In
+[54] Chinmay Kulkarni, Aniraj Kesavan, Tian Zhang, Robert Ricci, and Ryan Stutsman.          OSDI.
+     2017. Rocksteady: Fast Migration for Low-latency In-memory Storage. In SOSP.       [84] Matt M. T. Yiu, Helen H. W. Chan, and Patrick P. C. Lee. 2017. Erasure Coding
+[55] Yossi Kuperman, Joel Nider, Abel Gordon, and Dan Tsafrir. 2016. Paravirtual             for Small Objects in In-memory KV Storage. In SYSTOR.
+     Remote I/O. In ASPLOS.                                                             [85] Dong Young Yoon, Mosharaf Chowdhury, and Barzan Mozafari. 2018. Distributed
+[56] Haewoon Kwak, Changhyun Lee, Hosung Park, and Sue Moon. 2010. What is                   lock management with RDMA: decentralization without starvation. In SIGMOD.
+     Twitter, a social network or a news media?. In WWW.                                [86] Heng Zhang, Mingkai Dong, and Haibo Chen. 2016. Efficient and Available
+[57] Youngjin Kwon, Hangchen Yu, Simon Peter, Christopher J Rossbach, and Emmett             In-memory KV-Store with Hybrid Erasure Coding and Replication. In FAST.
+     Witchel. 2016. Coordinated and efficient huge page management with Ingens. In      [87] Qizhen Zhang, Yifan Cai, Xinyi Chen, Sebastian Angel, Ang Chen, Vincent Liu,
+     OSDI.                                                                                   and Boon Thau Loo. 2020. Understanding the Effect of Data Center Resource
+[58] Andres Lagar-Cavilla, Junwhan Ahn, Suleiman Souhlal, Neha Agarwal, Radoslaw             Disaggregation on Production DBMSs. In VLDB.
+     Burny, Shakeel Butt, Jichuan Chang, Ashwin Chaugule, Nan Deng, Junaid Shahid,      [88] Qi Zhang, Mohamed Faten Zhani, Shuo Zhang, Quanyan Zhu, Raouf Boutaba,
+     Greg Thelen, Kamil Adam Yurtsever, Yu Zhao, and Parthasarathy Ranganathan.              and Joseph L Hellerstein. 2012. Dynamic energy-aware capacity provisioning
+     2019. Software-Defined Far Memory in Warehouse-Scale Computers. In ASPLOS.              for cloud computing environments. In ICAC.
+[59] Shuang Liang, Ranjit Noronha, and Dhabaleswar K Panda. 2005. Swapping to           [89] Yiwen Zhang, Yue Tan, Brent Stephens, and Mosharaf Chowdhury. 2022. Justitia:
+     remote memory over Infiniband: An approach using a high performance network             Software Multi-Tenancy in Hardware Kernel-Bypass Networks. In USENIX NSDI.
+     block device. In Cluster Computing.                                                [90] Zhe Zhang, Zmey Deshpande, Xiasong Ma, Eno Thereska, and Dushyanth
+[60] Hyeontaek Lim, Dongsu Han, David G Andersen, and Michael Kaminsky. 2014.                Narayanan. 2010. Does erasure coding have a role to play in my data center?
+     MICA: A Holistic Approach to Fast In-Memory Key-Value Storage. In NSDI.                 Technical Report May. Microsoft Research Technical Report MSR-TR-2010-52,
+[61] Kevin Lim, Jichuan Chang, Trevor Mudge, Parthasarathy Ranganathan, Steven K             May 2010.
+     Reinhardt, and Thomas F Wenisch. 2009. Disaggregated memory for expansion
+     and sharing in blade servers. In ISCA.
+[62] K. Lim, Y. Turner, Jichuan Chang, J. Santos, and P. Ranganathan. 2011. Disaggre-
+     gated Memory Benefits for Server Consolidation.
+[63] Kevin Lim, Yoshio Turner, Jose Renato Santos, Alvin AuYoung, Jichuan Chang,
+     Parthasarathy Ranganathan, and Thomas F Wenisch. 2012. System-level impli-
+     cations of disaggregated memory. In HPCA.
+[64] Evangelos P Markatos and George Dramitinos. 1996. Implementation of a Reliable
+     Remote Memory Pager. In USENIX ATC.
+[65] Hasan Al Maruf and Mosharaf Chowdhury. 2020. Effectively Prefetching Remote
+     Memory with Leap. In USENIX ATC.
+[66] Christopher Mitchell, Yifeng Geng, and Jinyang Li. 2013. Using One-Sided RDMA
+     Reads to Build a Fast, CPU-Efficient Key-Value Store. In USENIX ATC.
+[67] Michael Mitzenmacher, Andrea W. Richa, and Ramesh Sitaraman. 2001. The
+     Power of Two Random Choices: A Survey of Techniques and Results. Handbook
+     of Randomized Computing (2001), 255–312. Issue 1.
+[68] Jeffrey C Mogul and John Wilkes. 2019. Nines are Not Enough: Meaningful
+     Metrics for Clouds. In HotOS.
+[69] Subramanian Muralidhar, Wyatt Lloyd, Southern California, Sabyasachi Roy,
+     Cory Hill, Ernest Lin, Weiwen Liu, Satadru Pan, Subramanian Muralidhar, Wyatt
+     Lloyd, Sabyasachi Roy, Cory Hill, Ernest Lin, Weiwen Liu, Satadru Pan, Shiva
+     Shankar, Viswanath Sivakumar, Linpeng Tang, and Sanjeev Kumar. 2014. Face-
+     book’s Warm BLOB Storage System. In OSDI.
+[70] Jacob Nelson, Brandon Holt, Brandon Myers, Preston Briggs, Luis Ceze, Simon
+     Kahan, and Mark Oskin. 2015. Latency-tolerant software distributed shared
+     memory. In USENIX ATC.
+
