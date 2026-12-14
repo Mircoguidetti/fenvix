@@ -39,7 +39,7 @@ non si contano.
 - **È vuoto il metodo:** nessuno vende "oggetti vivi freddi spostati fuori dalla RAM". Azul riduce la memoria con codice
   più veloce e con l'heap elastico che restituisce la memoria vuota [fonte: memo `idee-stile-olix.md`, "Concorrenza";
   NON VERIFICATO: altri meccanismi di Azul non documentati]. È il caso Bumble/Tinder: stesso bisogno, modo diverso.
-- **Perché il metodo è vuoto:** TeraHeap (2023) chiedeva Spark modificato e un GC vecchio (Parallel) ed è GPL [fonte:
+- **Perché il metodo è vuoto:** TeraHeap (2023) chiedeva Spark modificato ed è GPL (il GC Parallel invece non blocca Spark batch, vedi (b)2) [fonte:
   W4002, W1]; e il valore in $ di un GB risparmiato è salito nel 2026 (OVH: DDR5 "sei volte" un anno prima [fonte:
   W4008]; previsioni TrendForce di +58-63% nel 2Q26 e +13-18% nel 3Q26 sui contratti [fonte: U1002, U1001]).
 - **Il rischio vero che il red flag segnala:** Azul è un concorrente **diretto** nella testa del cliente ("ho già una
@@ -48,13 +48,14 @@ non si contano.
 - **Le piattaforme gestite chiudono la porta solo in parte:** su EMR su EC2 la JVM si cambia con `JAVA_HOME` [fonte: K06]; su
   Databricks il cliente mette la JDK nella sua immagine con i container personalizzati [fonte: K12 r.72, 83]; ma **non** su
   Databricks serverless [fonte: K15 r.106-107], sul runtime ML e sulle istanze Graviton [fonte: K12 r.30, 36], e solo su
-  calcolo dedicato con il servizio abilitato dall'amministratore [fonte: K12 r.2-25]; su EMR Serverless AWS permette
+  calcolo dedicato (in beta anche su calcolo standard) con il servizio abilitato dall'amministratore
+  [fonte: K12 r.2-25, r.11]; su EMR Serverless AWS permette
   "le tue versioni di JDK" in un'immagine personalizzata, ma vieta di cambiare `JAVA_HOME` e avverte che toccare i
   binari dell'immagine può far fallire i job [fonte: K16 r.26, 347-357]. NON VERIFICATO in pratica che una JVM
   modificata funzioni lì dentro.
 
 **Cosa cambia:** Azul entra come concorrente diretto da battere sui numeri; la prova TeraHeap deve confrontarsi anche
-con Azul Prime (le versioni Stream sono gratuite per la valutazione [fonte: memo `idee-stile-olix.md`, "Fonti"]). La
+con Azul Prime (le versioni Stream sono gratuite per la valutazione [fonte: memo `idee-stile-olix.md` r.304, ramo memo-e-laboratorio]). La
 prova resta ferma fino a un nuovo sì di Mirko.
 
 ## (a) Quanto incassa chi vende JVM migliori, e su cosa si basa quel valore
@@ -91,8 +92,8 @@ NON VERIFICATO: che i ricercatori non stiano già lavorando a un'azienda (il CV 
 
 ## (c) Che quota di Spark gira dove la JVM non si cambia
 
-- **Databricks:** con i container personalizzati la JDK la mette il cliente [fonte: K12 r.72, 83], ma solo su calcolo
-  dedicato e con il servizio abilitato [fonte: K12 r.2-25]. **Non si cambia** su serverless [fonte: K15 r.106-107], sul
+- **Databricks:** con i container personalizzati la JDK la mette il cliente [fonte: K12 r.72, 83], su calcolo dedicato
+  (in beta anche su standard) e con il servizio abilitato [fonte: K12 r.2-25, r.11]. **Non si cambia** su serverless [fonte: K15 r.106-107], sul
   runtime ML e su Graviton [fonte: K12 r.30, 36]: lì si sceglie solo tra le JDK di Databricks (17 o 21) [fonte: K11].
   NON VERIFICATO: che una JVM modificata funzioni nei container e quanta parte di Databricks sia serverless, ML o
   Graviton.
@@ -103,8 +104,10 @@ NON VERIFICATO: che i ricercatori non stiano già lavorando a un'azienda (il CV 
   EMR, Dataproc, Cloudera) 49-62%; modo 2 (nessun ingresso in comune: solo la classifica "Big Data Analytics" di 6sense, Databricks contro Hadoop e
   Spark SQL) 62-77%. Fuori da Databricks: 12-21 mila organizzazioni (modo 1) o ~18 mila domini (modo 2). Limiti: aziende, non RAM; doppioni.
 - **Quindi:** la JVM non si cambia su Databricks serverless, ML e Graviton (quota non nota); è difficile sul resto di
-  Databricks (container su calcolo dedicato). Databricks pesa il 49-77% delle aziende Spark contate. Il cliente facile è
-  fuori da Databricks: 12-21 mila organizzazioni su EMR, Dataproc, Cloudera, Kubernetes e server propri.
+  Databricks (container su calcolo dedicato, in beta su standard). Databricks pesa il 49-77% delle aziende contate (modo 1:
+  utenti di Spark gestito; modo 2: domini di Databricks, Hadoop e Spark SQL). Il cliente facile è
+  fuori da Databricks: 12-21 mila organizzazioni su EMR, Dataproc e Cloudera (le sole contate); Kubernetes e server propri
+  in più, non contati.
 - **Un numero affidabile sulla quota di RAM o di spesa non esiste** in pubblico (cercato nel giro Q5: niente) [fonte:
   Q5-spark-spesa.md r.94-95].
 
@@ -114,8 +117,9 @@ NON VERIFICATO: che i ricercatori non stiano già lavorando a un'azienda (il CV 
   risparmiare RAM": resta vero per il **metodo**. Ma lì Azul era scritto come "non fa la nostra cosa"; ora è un
   concorrente diretto sul **bisogno** (fatto nuovo: K02 r.49, J01 r.68). Aggiungo Terracotta BigMemory (K04, K05).
 - L'handoff Java dice che a Mirko "un campo vuoto insospettisce": è lo stesso istinto di oggi. I dati dicono che il campo
-  non è vuoto (si paga per aggirare il GC), è vuoto solo il motivo RAM, e da pochi mesi.
-- Il cliente facile si restringe a chi sta fuori da Databricks; dentro Databricks solo i container su calcolo dedicato
+  non è vuoto (si paga per aggirare il GC e per avere meno memoria su Java): è vuoto solo il nostro metodo.
+- Il cliente facile si restringe a chi sta fuori da Databricks; dentro Databricks solo i container su calcolo dedicato (in beta
+  su standard)
   (fatti nuovi: K12, K15, K16).
 
 ## Fonti lette
@@ -148,3 +152,9 @@ Databricks (pagina vuota), LinkedIn. Dai giri precedenti: J01, J08, J13, J22; Q5
 - MEDIO, secondo modo con tre ingressi in comune: **accettato**; il modo 2 ora non ha ingressi in comune (classifica
   6sense "Big Data Analytics", K13): 62-77%.
 - BASSI (commento del .py, meccanismo di Azul, data dello shock: settembre 2025 [W4008 r.1352]): corretti.
+
+**Giro 3 — PULITO: 0 critici, 0 alti, 2 medi, 3 bassi.** Calcoli rilanciati: identici; modo 2 indipendente. Correzioni:
+- MEDIO, frase vecchia in "Coerenza" ("è vuoto solo il motivo RAM"): ora "è vuoto solo il nostro metodo".
+- MEDIO, "solo su calcolo dedicato": aggiunta la beta su calcolo standard (K12 r.11).
+- BASSI: verdetto allineato a (b)2 sul GC Parallel; piattaforme contate dal calcolo scritte con precisione; rimando al
+  memo olix corretto (r.304).
