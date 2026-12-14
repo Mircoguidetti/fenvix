@@ -1,0 +1,593 @@
+URL: https://www.route-fifty.com/artificial-intelligence/2025/05/how-tech-sped-honolulus-housing-permits/405065/
+Scaricata: 2026-12-14 01:53 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+How tech sped up Honolulu’s housing permits - Route Fifty
+Connecting state and local government leaders
+Continue to the site
+Continue to the site
+Skip to Content
+Notice at Collection
+Your Privacy Choices
+Exercise Your Privacy Rights
+State unemployment websites hit by AI-driven cyberattacks
+A drug dealer’s murder conviction and the ‘digital footprint’ that brought it
+How GIS data helps airports improve customer experience
+Water utilities in 26 states have signed up for cyber help, new center says
+sponsor content
+Trustworthy AI Depends on Strong, Ongoing Governance
+sponsor content
+Bringing AI and digital transformation in government
+State unemployment websites hit by AI-driven cyberattacks
+A drug dealer’s murder conviction and the ‘digital footprint’ that brought it
+How GIS data helps airports improve customer experience
+Water utilities in 26 states have signed up for cyber help, new center says
+sponsor content
+Trustworthy AI Depends on Strong, Ongoing Governance
+sponsor content
+Bringing AI and digital transformation in government
+Subscribe
+Artificial Intelligence
+Cybersecurity
+Digital Government
+Emerging Tech
+Customer Experience
+Public Safety
+People
+Events
+More
+Artificial Intelligence
+Cybersecurity
+Digital Government
+Emerging Tech
+Customer Experience
+Public Safety
+People
+Topics
+Artificial Intelligence
+State Government
+Cybersecurity
+Infrastructure
+See all »
+Events
+About
+Leadership Voices
+Insights
+Contact
+Advertise
+Subscribe
+Notice at Collection
+Your Privacy Choices
+Exercise Your Privacy Rights
+Trending
+Future Nation
+Climate
+Broadband
+Public Safety
+Human Services
+State unemployment websites hit by AI-driven cyberattacks
+A drug dealer’s murder conviction and the ‘digital footprint’ that brought it
+How GIS data helps airports improve customer experience
+Water utilities in 26 states have signed up for cyber help, new center says
+[SPONSORED]
+Trustworthy AI Depends on Strong, Ongoing Governance
+[SPONSORED]
+Bringing AI and digital transformation in government
+How tech sped up Honolulu’s housing permits
+simonkr via Getty Images
+Sign up for Route Fifty Today
+Your daily read on state and local government
+email
+Register for Newsletter
+Featured eBooks
+Insights & Reports
+Unifying AI, Geospatial Intelligence, Secure Cloud for Predictive Safety, Resilience, and Mobility
+Presented By Google Public Sector
+Download Now
+Beyond The Subscriber List
+Presented By Granicus
+Download Now
+By
+Molly Bolan
+By
+Molly Bolan
+|
+May 6, 2025
+Using automation to pre-screen applications has brought the pre-check process down to a matter of days, while AI helps reviewers check code compliance in a more streamlined way.
+Artificial intelligence
+Hawaii
+Housing
+For years, the Honolulu Department of Planning and Permitting made headlines for all the wrong reasons. Building permits
+sat in limbo for months,
+sometimes years, frustrating stakeholders across the city.
+But the department has dramatically slashed parts of its permitting timeline, thanks in part to new technology, including artificial intelligence.
+“I think we're at a point where we're finally turning a new page in our story,” said the department’s Second Deputy Director Regina Malepeai.
+Around the country, slow permitting processes hinder construction and can be a critical slowdown as communities continue to navigate
+high housing costs
+and a shortage of units. Ever-changing regulations can be difficult for builders and city staff to stay on top of, and in many places, outdated technology isn’t meeting the needs of planning departments.
+As part of the new page in its story, planners in Honolulu are embracing innovative tools in their efforts to move building applications faster through the pipeline.
+Related articles
+Minneapolis automates food permitting, removes ‘two-feet high’ paper stack
+California city turns to AI to meet housing goals
+Shaping the future of New York’s state’s affordable housing
+Keeping the public up to date as regulations, requirements and ordinances change over time is difficult, said Abe Toma, the department’s innovation director. That leads to one of the biggest challenges that slow down permit approvals: low-quality applications.
+“We run into issues … because the initial plan that comes in just is not close to being something that we can even start reviewing,” Toma said, “because it's missing a lot of pieces that are required for review, and it's not compliant with the rules that it needs to be following.” That leads to a lot of back and forth between applicants and the department, he said, causing delays.
+To improve the caliber of plans coming in, the department started using robotic process automation in 2022 to check the completeness of applications in a pre-screening, Malepeai said. The bot runs each application through a checklist, and if information is missing or incomplete, the application is rejected. By implementing automation, the pre-check process was slashed from about six months in 2022 to now just a few days, Toma added.
+Once pre-screening improved, the backlog of applications then shifted to reviewers checking code compliance. That’s a more complicated part of the permitting system, Malepeai said, because it requires a strong understanding of local codes and regulations.
+In 2023, the department partnered with CivCheck, a software company that uses AI to build jurisdiction-specific platforms to streamline permitting. The software guides users through the permit application process, ensuring applicants are submitting all the necessary documentation and information, said the company’s CEO and co-founder Dheekshita Kumar. CivCheck also checks for code compliance issues, including conflicts in zoning, building codes and fire codes.
+On the municipal side, CivCheck helps streamline the review process by presenting reviewers with a list of regulations associated with the specific project they’re reviewing and highlighting key information related to code compliance. The software will also offer a suggestion as to whether the plans are code compliant based on specific points in the plan, but the final decision always lies with the reviewer, Kumar said.
+In Honolulu, this helped reduce the time reviewers spent
+on each plan
+from about 60 to 90 minutes on average per application, to 15 to 20 minutes.
+“It's not like AI is replacing the plan reviewer or completely automating the whole process,” Kumar said. “The AI is acting more like a copilot, and in doing so, is just reducing the time it takes for the plan reviewer to make a decision on whether or not a project is compliant with a given regulation.”
+CivCheck also aims to help train a new generation of plan reviewers, Kumar said. Many cities are losing experienced plan reviewers to retirement, and it often takes new hires years to fully understand how to move through an application and what to look for. CivCheck works with a department’s senior reviewers to “translate their knowledge onto the platform so that even the most entry-level plan reviewers can conduct the review to the same level of quality as your most experienced plan reviewers,” Kumar said.
+CivCheck is now working with several other cities. The software is in no way meant to replace city employees, but rather to augment existing workflows, Kumar said, adding that human input is critical to tasks like permitting that ultimately affect residents’ health and safety.
+Now that the pilot program with Honolulu has ended, the department is working with CivCheck to develop a long-term partnership, Malepeai said.
+“It's important that we do our reviews and that we can ensure compliance and that rules are being followed — that's critical, and we understand that,” she said. “But if we can do it more efficiently so that it doesn't take months and months or years for people to get through DPP to their next step, that's the goal.”
+Share This:
+NEXT STORY:
+AI could be key to quicker disease detection and treatment, expert says
+State unemployment websites hit by AI-driven cyberattacks
+A drug dealer’s murder conviction and the ‘digital footprint’ that brought it
+How GIS data helps airports improve customer experience
+Water utilities in 26 states have signed up for cyber help, new center says
+States roll out initial plans for Meta settlement funds
+sponsor content
+How Modern DCIM Supports CIOs in Managing Distributed, AI-Driven IT Environments
+State unemployment websites hit by AI-driven cyberattacks
+A drug dealer’s murder conviction and the ‘digital footprint’ that brought it
+How GIS data helps airports improve customer experience
+Water utilities in 26 states have signed up for cyber help, new center says
+States roll out initial plans for Meta settlement funds
+sponsor content
+How Modern DCIM Supports CIOs in Managing Distributed, AI-Driven IT Environments
+×
+Sign up for our daily newsletter:
+--select--
+Department of Defense (Civilian)
+Department of Defense (Military)
+Federal Government
+State/Local Government
+Government Contractor
+Private Sector
+Retired
+Submit
+×
+Almost There!
+Help us tailor content specifically for you:
+Full Name
+Agency/Department
+--select--
+Department of the Air Force
+Department of the Army
+Department of the Navy
+Joint Chiefs of Staff
+National Intelligence Agency
+Office of the Secretary of Defense
+Other Defense Agency
+Air Force
+Army
+Coast Guard
+Navy
+Marines
+Department of Agriculture
+Department of Commerce
+Department of Education
+Department of Energy
+Department of HHS
+Department of Homeland Security
+Department of HUD
+Department of Interior
+Department of Justice
+Department of Labor
+Department of State
+Department of Transportation
+Department of Treasury
+Department of Veterans Affairs
+EPA
+Executive Office of the President/Vice President
+Federal Bureau of Investigation
+Federal Communications Commission
+Federal Trade Commission
+GSA
+Judiciary Branch
+Legislative Branch
+NASA
+National Institute of Health
+OMB
+OPM
+SSA
+USPS
+Other Agency
+Government Association
+County
+Municipal
+Special District
+State
+Organization Function
+--select--
+Elected Official/Legislative/Executive Office
+Environment/Energy
+Finance/Budget
+Health & Human Services
+Public Safety/Emergency Services/Law Enforcement
+Technology
+Transportation/Utilities/Infrastructure
+Other
+Organization Name
+Job Function
+--select--
+Agency Leadership
+Business & Operations
+Communications & Marketing
+Financial/Contract Management
+Human Resource Management
+Technology Management
+Phone number
+Zip code
+Country
+United States
+EEA (European Economic Area)
+Canada
+Other
+Country Name
+Yes, Route Fifty can email me on behalf of carefully selected companies and organizations.
+I agree to the use of my personal data by Government Executive Media Group and its partners to serve me targeted ads.
+Learn more
+.
+Submit
+Privacy Policy
+X
+This website uses cookies to enhance user experience and to analyze performance and
+traffic on our website. We also share information about your use of our site with our social media, advertising
+and analytics partners.
+Learn More
+/
+Do Not Sell My
+Personal Information
+Accept Cookies
+X
+Cookie Preferences
+Cookie List
+Do Not Sell My Personal Information
+When you visit our website, we store cookies on your browser to collect
+information. The information collected might relate to you, your preferences or your device, and is mostly
+used to make the site work as you expect it to and to provide a more personalized web experience. However, you
+can choose not to allow certain types of cookies, which may impact your experience of the site and the
+services we are able to offer. Click on the different category headings to find out more and change our
+default settings according to your preference. You cannot opt-out of our First Party Strictly Necessary
+Cookies as they are deployed in order to ensure the proper functioning of our website (such as prompting the
+cookie banner and remembering your settings, to log into your account, to redirect you when you log out,
+etc.). For more information about the First and Third Party Cookies used please follow this link.
+Allow All Cookies
+Manage Consent Preferences
+Strictly Necessary Cookies - Always Active
+We do not allow you to opt-out of our certain cookies, as they are necessary to
+ensure the proper functioning of our website (such as prompting our cookie banner and remembering your privacy
+choices) and/or to monitor site performance. These cookies are not used in a way that constitutes a “sale” of
+your data under the CCPA. You can set your browser to block or alert you about these cookies, but some parts
+of the site will not work as intended if you do so. You can usually find these settings in the Options or
+Preferences menu of your browser. Visit
+www.allaboutcookies.org
+to learn more.
+Sale of Personal Data, Targeting & Social Media Cookies
+Under the California Consumer Privacy Act, you have the right to opt-out of the
+sale of your personal information to third parties. These cookies collect information for analytics and to
+personalize your experience with targeted ads. You may exercise your right to opt out of the sale of personal
+information by using this toggle switch. If you opt out we will not be able to offer you personalised ads and
+will not hand over your personal information to any third parties. Additionally, you may contact our legal
+department for further clarification about your rights as a California consumer by using this Exercise My
+Rights link
+If you have enabled privacy controls on your browser (such as a plugin), we have
+to take that as a valid request to opt-out. Therefore we would not be able to track your activity through the
+web. This may affect our ability to personalize ads according to your preferences.
+Targeting cookies may be set through our site by our advertising partners. They
+may be used by those companies to build a profile of your interests and show you relevant adverts on other
+sites. They do not store directly personal information, but are based on uniquely identifying your browser and
+internet device. If you do not allow these cookies, you will experience less targeted advertising.
+Social media cookies are set by a range of social media services that we have
+added to the site to enable you to share our content with your friends and networks. They are capable of
+tracking your browser across other sites and building up a profile of your interests. This may impact the
+content and messages you see on other websites you visit. If you do not allow these cookies you may not be
+able to use or see these sharing tools.
+If you want to opt out of all of our lead reports and lists, please submit a
+privacy request at our
+Do Not Sell
+page.
+Save Settings
+Cookie Preferences
+Cookie List
+Cookie List
+A cookie is a small piece of data (text file) that a website – when visited by a
+user – asks your browser to store on your device in order to remember information about you, such as your
+language preference or login information. Those cookies are set by us and called first-party cookies. We also
+use third-party cookies – which are cookies from a domain different than the domain of the website you are
+visiting – for our advertising and marketing efforts. More specifically, we use cookies and other tracking
+technologies for the following purposes:
+Strictly Necessary Cookies
+We do not allow you to opt-out of our certain cookies, as they are necessary to
+ensure the proper functioning of our website (such as prompting our cookie banner and remembering your privacy
+choices) and/or to monitor site performance. These cookies are not used in a way that constitutes a “sale” of
+your data under the CCPA. You can set your browser to block or alert you about these cookies, but some parts
+of the site will not work as intended if you do so. You can usually find these settings in the Options or
+Preferences menu of your browser. Visit
+www.allaboutcookies.org
+to learn more.
+Functional Cookies
+We do not allow you to opt-out of our certain cookies, as they are necessary to
+ensure the proper functioning of our
+website (such as prompting our cookie banner and remembering your privacy choices) and/or to monitor site
+performance. These cookies are not used in a way that constitutes a “sale” of your data under the CCPA. You
+can set your browser to block or alert you about these cookies, but some parts of the site will not work as
+intended if you do so. You can usually find these settings in the Options or Preferences menu of your
+browser. Visit
+www.allaboutcookies.org
+to learn more.
+Performance Cookies
+We do not allow you to opt-out of our certain cookies, as they are necessary to
+ensure the proper functioning of our
+website (such as prompting our cookie banner and remembering your privacy choices) and/or to monitor site
+performance. These cookies are not used in a way that constitutes a “sale” of your data under the CCPA. You
+can set your browser to block or alert you about these cookies, but some parts of the site will not work as
+intended if you do so. You can usually find these settings in the Options or Preferences menu of your
+browser. Visit
+www.allaboutcookies.org
+to learn more.
+Sale of Personal Data
+We also use cookies to personalize your experience on our websites, including by
+determining the most relevant content and advertisements to show you, and to monitor site traffic and
+performance, so that we may improve our websites and your experience. You may opt out of our use of such
+cookies (and the associated “sale” of your Personal Information) by using this toggle switch. You will still
+see some advertising, regardless of your selection. Because we do not track you across different devices,
+browsers and GEMG properties, your selection will take effect only on this browser, this device and this
+website.
+Social Media Cookies
+We also use cookies to personalize your experience on our websites, including by
+determining the most relevant content and advertisements to show you, and to monitor site traffic and
+performance, so that we may improve our websites and your experience. You may opt out of our use of such
+cookies (and the associated “sale” of your Personal Information) by using this toggle switch. You will still
+see some advertising, regardless of your selection. Because we do not track you across different devices,
+browsers and GEMG properties, your selection will take effect only on this browser, this device and this
+website.
+Targeting Cookies
+We also use cookies to personalize your experience on our websites, including by
+determining the most relevant content and advertisements to show you, and to monitor site traffic and
+performance, so that we may improve our websites and your experience. You may opt out of our use of such
+cookies (and the associated “sale” of your Personal Information) by using this toggle switch. You will still
+see some advertising, regardless of your selection. Because we do not track you across different devices,
+browsers and GEMG properties, your selection will take effect only on this browser, this device and this
+website.
+About
+Contact Us
+Advertising
+Privacy Policy
+Terms and Conditions
+Government Executive
+Nextgov/FCW
+Defense One
+Washington Technology
+GovTribe
+More
+© 2026 by Government Media Executive Group LLC. All rights reserved.
+Back to top
+Almost There!
+Help us tailor content specifically for you:
+Full Name
+*
+I Work For...
+*
+— select —
+Department of Defense (Civilian)
+Department of Defense (Military)
+Federal Government
+State/Local Government
+Government Contractor
+Private Sector
+Retired
+Agency/Department
+*
+— select —
+Department of the Air Force
+Department of the Army
+Department of the Navy
+Joint Chiefs of Staff
+National Intelligence Agency
+Office of the Secretary of Defense
+Other Defense Agency
+Agency/Department
+*
+— select —
+Air Force
+Army
+Coast Guard
+Navy
+Marines
+Agency/Department
+*
+— select —
+Department of Agriculture
+Department of Commerce
+Department of Education
+Department of Energy
+Department of HHS
+Department of Homeland Security
+Department of HUD
+Department of Interior
+Department of Justice
+Department of Labor
+Department of State
+Department of Transportation
+Department of Treasury
+Department of Veterans Affairs
+EPA
+Executive Office of the President/Vice President
+Federal Bureau of Investigation
+Federal Communications Commission
+Federal Trade Commission
+GSA
+Judiciary Branch
+Legislative Branch
+NASA
+National Institute of Health
+OMB
+OPM
+SSA
+USPS
+Other Agency
+Agency/Department
+*
+— select —
+Government Association
+County
+Municipal
+Special District
+State
+Agency/Department
+*
+— select —
+Organization Function
+*
+— select —
+Elected Official/Legislative/Executive Office
+Environment/Energy
+Finance/Budget
+Health & Human Services
+Public Safety/Emergency Services/Law Enforcement
+Technology
+Transportation/Utilities/Infrastructure
+Other
+Please Provide Your Org.'s Name
+*
+Industry
+*
+— select —
+Job Title
+*
+Job Function
+*
+— select —
+Agency Leadership
+Business & Operations
+Communications & Marketing
+Financial/Contract Management
+Human Resource Management
+Technology Management
+Country
+*
+United States
+EEA (European Economic Area)
+Canada
+Other
+Country Name
+*
+Postal code
+*
+Phone Number
+Yes, I want to receive occasional updates from partners
+I agree to the use of my personal data by Government Executive
+Media Group and its partners to serve me targeted ads.
+Learn more
+.
+Thank you!
+Thank you for subscribing! Please check out our other newsletter offerings on our
+Newsletter page.
+Close
+×
+Join thousands of innovators in state and local government who start their morning with our daily newsletter.
+Sign up for Route Fifty Today
+My email is ...
+I work for ...
+--select--
+Department of Defense (Civilian)
+Department of Defense (Military)
+Federal Government
+State/Local Government
+Government Contractor
+Private Sector
+Retired
+Sign up
+Privacy Policy
+Almost There!
+Help us tailor content specifically for you:
+Full Name
+Agency/Department
+--select--
+Department of the Air Force
+Department of the Army
+Department of the Navy
+Joint Chiefs of Staff
+National Intelligence Agency
+Office of the Secretary of Defense
+Other Defense Agency
+Air Force
+Army
+Coast Guard
+Navy
+Marines
+Department of Agriculture
+Department of Commerce
+Department of Education
+Department of Energy
+Department of HHS
+Department of Homeland Security
+Department of HUD
+Department of Interior
+Department of Justice
+Department of Labor
+Department of State
+Department of Transportation
+Department of Treasury
+Department of Veterans Affairs
+EPA
+Executive Office of the President/Vice President
+Federal Bureau of Investigation
+Federal Communications Commission
+Federal Trade Commission
+GSA
+Judiciary Branch
+Legislative Branch
+NASA
+National Institute of Health
+OMB
+OPM
+SSA
+USPS
+Other Agency
+Government Association
+County
+Municipal
+Special District
+State
+Organization Function
+--select--
+Elected Official/Legislative/Executive Office
+Environment/Energy
+Finance/Budget
+Health & Human Services
+Public Safety/Emergency Services/Law Enforcement
+Technology
+Transportation/Utilities/Infrastructure
+Other
+Organization Name
+Job Function
+--select--
+Agency Leadership
+Business & Operations
+Communications & Marketing
+Financial/Contract Management
+Human Resource Management
+Technology Management
+Phone number
+Zip code
+Country
+United States
+EEA (European Economic Area)
+Canada
+Other
+Country Name
+Yes, Route Fifty can email me on behalf of carefully selected companies and organizations.
+I agree to the use of my personal data by Government Executive Media Group and its partners to serve me targeted ads.
+Learn more
+.
+Submit
+Privacy Policy

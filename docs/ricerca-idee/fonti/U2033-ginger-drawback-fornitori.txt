@@ -1,0 +1,420 @@
+URL: https://gingercontrol.com/blog/duty-drawback-service-how-to-choose-provider
+Scaricata: 2026-12-14 01:53 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+How to Choose a Duty Drawback Service Provider
+How
+Who
+Why
+EN
+Let’s Begin!
+How it works
+GingerOS
+How Ginger runs your trade compliance
+Business engagement
+How the project runs, and how little of your week it takes
+GingerLite & Services
+The app’s five tools, the enterprise API, plus audits, refunds and advisory
+Who it is for
+Finance
+Know what the next notice costs, the day it lands
+IT
+One read-only layer over your ERPs, not an eighth system
+Procurement & supply chain
+See the duty before you switch the supplier
+Trade compliance
+The reason on paper, for every SKU
+Why GingerControl
+Case studies
+How a broker cut tariff updates to about 30 minutes
+How we test
+Accuracy you can check, ruling by ruling
+Education
+The library: webinars, field guides, the forum and the game
+About us
+The people, the mission, and one fun fact each
+Ginger
+Paying duty on goods you later export? Want us to run it for you?
+Get your drawback claim sized
+In this post
+How much do duty drawback providers typically charge?
+What a Duty Drawback Service Actually Does
+The Five Selection Criteria That Matter
+How GingerControl's Duty Drawback Service Is Different
+Frequently Asked Questions
+Talk to Us About Drawback
+Related Articles
+References
+All posts
+Tariffs & Duties
+How to Choose a Duty Drawback Service Provider
+Chen Cui
+Co-Founder of GingerControl
+Published May 11, 2026
+·
+Updated Oct 12, 2026
+8 min read
+Reviewed by Michael Weick
+,
+LCB / CCS
+What changed:
+Section 122 is described as applying only to goods entered February 24 to July 23, 2026; a retired estimator, no-cost and contingency-pricing claims are removed; our drawback filing partner submits each claim. The year is dropped from the title. GingerControl's drawback service row now says what the service confirms: a drawback filing partner submits each claim in ACE, pricing is quoted for scope, and no refund timing is promised.
+The short answer
+The five things that separate a strong duty drawback provider from a mediocre one are: contingency fee transparency (a single all-in rate, no hidden splits), realistic processing speed with accelerated payment privileges, direct ABI filing authority (not a handoff to a third-party broker), algorithmic import-export matching (manual Excel matching leaves 15-20% on the table), and active engagement on small-to-mid claim sizes (many traditional providers deprioritize accounts under $500K).
+Next step:
+See how a drawback claim gets built
+In this post
+How much do duty drawback providers typically charge?
+What a Duty Drawback Service Actually Does
+The Five Selection Criteria That Matter
+How GingerControl's Duty Drawback Service Is Different
+Frequently Asked Questions
+Talk to Us About Drawback
+Related Articles
+References
+How much do duty drawback providers typically charge?
+Most providers charge a
+contingency fee of 15-30%
+of recovered duties, with no upfront cost. Watch for layered fee structures advertised as "2-3% on paper" but split into setup, data processing, and audit-support charges that can quietly double the effective rate. The best providers offer a single all-in contingency rate.
+If you import goods that are later exported, destroyed, or re-exported through a 3PL, the U.S. duty drawback program at 19 U.S.C. 1313 lets you recover up to 99% of customs duties, taxes, and fees [1]. The hard part is not the law. The hard part is choosing a service provider that actually maximizes your recovery, files cleanly, and pays you fast.
+GingerControl's duty drawback service
+is built around the components below: full tariff stack visibility from the
+Tariff Calculator
+, audit-ready classification from the
+HTS Classification Researcher
+, and a drawback filing partner that submits each claim in ACE under 19 CFR 190.
+Check
+duty drawback eligibility and claims for exporters
+when imported goods or their manufactured outputs leave the United States.
+Ginger’s shortcut
+Paying duty on goods you later export?
+Each export matched to the import that paid duty, filed through our drawback partner.
+See how a drawback claim gets built
+What a Duty Drawback Service Actually Does
+A drawback service provider does five things on your behalf:
+Quantifies the recoverable amount.
+Pulls your import history (entry summaries) and export history (EEI filings, bills of lading), maps duties paid against goods exported, and calculates the eligible refund.
+Files the drawback claim.
+Submits Type 47 entries
+through ACE under TFTEA rules
+with the supporting documentation [2].
+Manages CBP communication.
+Responds to CBP information requests and challenges during the claim review.
+Pursues accelerated payment.
+Files for and maintains accelerated payment privileges so refunds arrive in 30-45 days instead of waiting for liquidation (up to 4 years) [3].
+Maintains the claim file.
+Keeps records ready for CBP post-payment review and any later audit.
+A good provider does all five. A mediocre provider does two or three and the rest comes apart in a CBP audit.
+The Five Selection Criteria That Matter
+1. Contingency Fee Transparency
+The standard pricing model is
+contingency
+, you pay a percentage of recovered duties, with no upfront cost or retainer. The market rate sits between
+15% and 30%
+of recovered amounts, depending on volume and complexity.
+The trap is layered fee structures. Some providers advertise a low headline rate (e.g., 2-3%) but split internal fees into setup charges, data-processing charges, audit-support charges, and per-claim filing fees that quietly double or triple the effective rate. Before signing, ask for:
+The single all-in contingency rate.
+A complete list of any other fees (setup, data, audit, per-claim).
+Whether the rate changes if recovery exceeds a threshold (some providers reduce the rate above $1M recovered).
+What happens if a claim is rejected or partially approved.
+A clean fee structure looks like:
+"We charge X% of approved refunds. No upfront cost. No additional fees. If a claim is rejected, you owe nothing."
+2. Processing Speed and Accelerated Payment Privileges
+Drawback refunds are slow without accelerated payment privileges. The standard timeline:
+Filing path
+Refund timeline
+With accelerated payment privileges
+30-45 days from claim filing [3]
+Without accelerated payment privileges
+Up to 4 years (waits for liquidation)
+A provider that does not file for accelerated payment on your behalf is leaving cash flow on the table. Confirm in writing that accelerated payment is part of the service.
+3. Direct ABI Filing Authority
+Drawback claims are filed through the Automated Broker Interface (ABI) into ACE. There are two patterns:
+Direct filer:
+the provider has its own ABI filer code and submits claims directly to CBP.
+Handoff filer:
+the provider prepares the claim and hands it to a third-party customs broker for filing.
+Direct filing is faster (no handoff lag), reduces the chance of submission errors, and consolidates accountability. Ask the provider for its ABI filer code and verify it on the
+CBP licensed customs broker list
+.
+4. Algorithmic Matching, Not Excel
+Drawback recovery comes down to matching imports to exports. The matching is non-trivial, substitution drawback under 19 U.S.C. 1313(j)(2) lets you match imported and substituted merchandise of the same 8-digit HTS classification, which produces many possible match combinations across years of entry data.
+Manual Excel-based matching produces a workable answer. Algorithmic matching that computes every legal combination produces
+15-20% more recovery
+on the same data set [4]. For a $5M annual recovery, that is $750K-$1M of additional refund.
+Ask the provider:
+Does the matching engine compute all legal substitution combinations or only first-fit matches?
+How does the matching handle multi-year, multi-entry, multi-export scenarios?
+Can the provider show a worked example of matching optimization on a sample dataset?
+5. Engagement on Small-to-Mid Claim Sizes
+Traditional drawback providers were built for Fortune 500 clients with annual recoveries above $1M. Smaller importers ($50K-$500K annual recovery) often sign up but get deprioritized: the claims sit, accelerated payment never gets filed, and the relationship dies on the vine.
+If your annual recovery is under $500K, ask for:
+A named account contact, not a generic intake email.
+A committed first-claim filing date.
+A quarterly cadence for new claim batches.
+Confirmation that the provider actively works the program at your size.
+How
+GingerOS
+handles this
+GingerOS does the reading, checking and drafting. Your team reviews and signs.
+GingerOS
+Import
+Export
+Compliance Radar
+Classification
+Trade checks
+Product Database
+English
+T
+Tiffany
+Entries watched
+Entry deadlines
+Entry 7xx-4410
+Protest window
+12 days left
+Entry 7xx-3982
+PSC before liquidation
+31 days left
+Entry 7xx-3517
+Refund filed
+Accepted
+Entry 7xx-2290
+Drawback claim
+Ready to sign
+Review and sign
+Reviewed by Michael Weick
+,
+LCB / CCS
+Get your drawback claim sized
+How GingerControl's Duty Drawback Service Is Different
+GingerControl is an AI trade compliance platform that helps importers, exporters, and customs brokers classify products, calculate duties, and track policy changes. The duty drawback service pairs that platform with a drawback filing partner that submits each claim in ACE:
+Component
+What it does
+Recovery assessment
+Pulls entry data, classifies products through the HTS Classification Researcher, calculates the full tariff stack via the Tariff Calculator, and quantifies recoverable duties before you commit
+Algorithmic matching
+Computes every legal import-export match across substitution and direct identification rules
+Audit-ready classification
+Each entry's classification is grounded in Section Notes, Chapter Notes, and CROSS rulings, defensible during a post-payment review
+Filing
+A drawback filing partner submits each claim in ACE
+Claim tracking
+Every claim tracked until it is paid; accelerated payment depends on the privileges you hold with CBP
+Pricing
+Quoted for your scope before work starts
+For importers with significant Section 301 exposure (or Section 122 duty paid on goods entered February 24 to July 23, 2026) on goods that get re-exported, or Section 232 derivative exposure on Trade Agreement Partner goods used in manufacturing for export (the only Section 232 drawback route since April 6, 2026), the recoverable amount is often material enough to justify a quick assessment.
+For imported inputs incorporated into exported goods, evaluate
+manufacturing drawback for Section 301 and Section 232
+rather than assuming every tariff layer is recoverable.
+Frequently Asked Questions
+How long does it take to get a drawback refund?
+With accelerated payment privileges, 30-45 days from claim filing [3]. Without accelerated payment, refunds wait for liquidation, which can take up to 4 years.
+What is a typical contingency fee for a drawback service?
+15-30% of recovered duties, depending on volume and complexity. Larger annual recoveries often command lower rates. Watch for layered fee structures that look low on the headline but include hidden setup, data, or audit fees.
+Can I file drawback claims myself without a service provider?
+Yes, but it is rare to see in-house filing produce comparable recovery. The matching optimization, accelerated payment privilege management, and CBP communication are operationally intensive. Most importers find the contingency fee is well below the in-house cost of building the same capability.
+What duties are eligible for drawback?
+Up to 99% of base MFN duty, Section 301 (China tariffs), the Section 122 surcharge (goods entered February 24 to July 23, 2026), Chapter 99 additional tariffs, and (as of April 6, 2026) Section 232 manufacturing drawback for Trade Agreement Partner-origin derivative articles [5]. AD/CVD duties are not eligible. The Merchandise Processing Fee (MPF) and Harbor Maintenance Fee (HMF) are recoverable.
+What is the filing deadline for drawback claims?
+Five years from the date of importation. The export or destruction must occur within that window, and the claim must be filed before the five-year deadline expires. Imports from 2021 are already at risk in mid-2026.
+How do I evaluate whether my company has a recoverable drawback opportunity?
+The first pass is a recovery assessment: pull two years of import entry data and export records, run them through a matching engine, and calculate the eligible refund. GingerControl's duty drawback service offers this assessment, quoted for your scope.
+Book a call with Chen
+.
+What happens if CBP rejects a drawback claim?
+A rejection is usually a documentation gap that can be cured with additional information. A good provider handles the CBP communication and resubmission. With contingency pricing, a rejected claim costs you nothing.
+Are paper drawback refund checks still issued?
+No. Effective February 6, 2026, CBP permanently discontinued paper refund checks. All drawback refunds now route through ACH electronic transfer [6].
+Talk to Us About Drawback
+If your company imports goods that are later exported, re-exported through a 3PL, or destroyed, you likely have a recoverable drawback opportunity. GingerControl's duty drawback service starts with a recovery assessment using your entry data, quoted for your scope.
+Book a recovery assessment with Chen
+to start.
+Compare
+tariff audit software versus duty drawback
+before choosing between correction of past entries and recovery tied to later exports.
+Related Articles
+Duty Drawback in the USA: How to Recover Up to 99% of Import Duties
+IEEPA Tariff Refund Guide
+Tariff Calculator Software Compared: Coverage, Accuracy, Architecture
+References
+19 U.S.C. 1313, Drawback and Refunds
+Source:
+Cornell LII
+U.S. Customs and Border Protection, Drawback Overview
+Source:
+CBP Drawback
+Comstock & Holt, Duty Drawback Timeline
+Source:
+Comstock & Holt
+Industry analysis, Drawback service comparison 2026
+Source:
+Zollback
+Federal Register, Strengthening Actions on Aluminum, Steel, and Copper, April 9, 2026
+Source:
+Federal Register
+CBP, ACH Electronic Refund Implementation
+Source:
+CBP IEEPA Duty Refunds
+Your next step
+Paying duty on goods you later export?
+Hand this to GingerOS.
+Get your drawback claim sized
+See how a drawback claim gets built
+Pick a 30-minute slot on the next page with Chen Cui, our CEO. Bring one notice or one SKU list (an ERP export, a spreadsheet or an email will do) and see what GingerOS does with it.
+Reviewed by Michael Weick
+,
+LCB / CCS
+Customs compliance manager with 42 years of experience (ex Subaru of America, Merck, and Motorola).
+More in Tariffs & Duties
+Duty Drawback Forms: CBP Form 7551, 7552 and 7553, and What Replaced Them
+Nov 20, 2026
+How to Recover Overpaid Import Duties: PSC, Protest, 1520(d), or Drawback
+Aug 3, 2026
+Your Substitution Drawback Is Capped and Finance Never Modeled It: Applying the 'Lesser of Two' Rule Across a High-Volume Drawback Program
+Jul 10, 2026
+Get your drawback claim sized
+Our Risk-Free Promise
+Full refund.
+If you’re
+not satisfied
+before MVP acceptance, get a
+full refund
+of
+your deposit.
+Click Me!
+See if you qualify
+Ginger’s Den
+GingerControl
+Blog
+Guides & deep dives
+GingerControl
+News
+Headlines for importers
+GingerControl
+Policy Digest
+When a rule changes, from the primary documents
+GingerControl
+Resources
+The reference library
+GingerControl
+Free Tools
+Calculators & estimators
+GingerControl
+Glossary
+Trade terms, defined
+Ginger, head teacher
+Ginger, head teacher
+Library of Future
+Now Playing
+1 of 1
+Library of Future
+Ginger’s Den
+Den Radio
+0:00
+-
+-:--
+MENU
+CH
+01
+HTS Classification
+AI-powered HTS code research and classification
+Open ›
+CH
+02
+New
+ECCN Classification
+Export control classification, new on the channel
+Open ›
+CH
+03
+Tariff Calculator
+Calculate duties with full tariff stacking
+Open ›
+CH
+04
+Compliance Radar
+Personalized policy alerts matched to your product portfolio
+Open ›
+CH
+05
+Parts Library
+N x M tariff matrix for product-line sourcing decisions
+Open ›
+POST /openapi/v1/tariff
+{"description": "Cotton knit T-shirt",
+"country_of_origin": "DE"}
+→ {"hts_code": "6109.10.0012",
+"general_rate": "16.5%"}
+CH
+06
+Tariff API
+HTS + Tariff classification and calculation API
+Open ›
+CH
+07
+GingerControl on YouTube
+Webinars and podcast episodes
+Watch ↗
+in
+CH
+08
+GingerControl on LinkedIn
+Follow the company page
+Follow ↗
+1
+HTS
+2
+ECCN
+3
+Tariff
+4
+Radar
+5
+Parts
+6
+API
+CH −
+CH +
+YouTube
+LinkedIn
+ginger
+Our tools, one per channel. Grab the remote
+Industries
+All Industries
+Automotive & Parts
+Electronics & Semiconductors
+Industrial Machinery
+Steel, Aluminum & Copper
+Chemicals & Materials
+Apparel & Footwear
+Consumer Goods & Retail
+Furniture & Home Goods
+Toys & Juvenile Products
+Medical Devices & Life Sciences
+Services
+All services
+Compliance audit
+Duty drawback
+IEEPA refund
+PO reconciliation
+Trade advisory
+Compare
+GingerControl vs Alternatives
+Pax vs Trava vs Caspian vs GingerControl
+Gaia Dynamics vs GingerControl
+About Us
+Data security
+FAQ
+Contact
+Follow
+LinkedIn
+YouTube
+Instagram
+Our Partners
+Address
+Unit 12-324, 701 Tillery Street, Austin, TX 78702
+Research results are for general reference and educational purposes only.
+Privacy Policy
+Compliance Disclaimer
+Cookie settings
+©2026 Flowyth Co - All rights reserved.

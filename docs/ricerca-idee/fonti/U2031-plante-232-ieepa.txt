@@ -1,0 +1,369 @@
+URL: https://www.plantemoran.com/explore-our-thinking/insight/2026/04/section-232-changes-and-ieepa-refund-status
+Scaricata: 2026-12-14 01:53 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Tariff update: Section 232 changes and IEEPA refund status | Our Insights | Plante Moran
+Skip to Content
+Client login
+Contact us
+Subscribe
+Industries
+Services
+Insights
+Careers
+Events & Webinars
+About us
+Client login
+Contact us
+Subscribe
+Back to Main Menu
+Industries
+Aerospace & Defense
+Automotive
+Business Services
+Construction
+Consumer Products
+Dealerships
+Education
+Energy
+Financial Services
+Food & Beverage
+Franchise
+Government
+Healthcare
+Insurance Services
+Life Sciences & Medical Device
+Manufacturing
+Not-for-Profit
+Private Equity
+Professional Services
+Real Estate
+Restaurants
+Retail
+Sports & Entertainment
+Technology Companies
+Explore All Industries
+Back to Main Menu
+Services
+Audit
+Audit and Assurance Overview
+Employee Benefit Plan Audit
+Financial Statement Audit
+International Audit
+SEC Surprise Audit
+Single Audit
+Tax
+Tax Overview
+International Tax
+Mergers & Acquisition Tax
+National Corporate Tax
+Personal Tax
+State & Local Tax
+Tax Controversy Services
+Tax Credits, Incentives, & Deductions
+Tax Technology & Operations
+Transfer Pricing
+Consulting
+Consulting Overview
+AI Consulting
+Commercial Real Estate Advisors (Realpoint)
+Cost & Margin Intelligence
+Cybersecurity
+Data and Analytics
+ERP Consulting
+Finance & Accounting Advisory
+Forensic Accounting
+International Services
+Investment Banking (PMCF)
+Outsourced Finance and Accounting Services
+People, Workforce, & Rewards
+Real Estate Investment Advisors (Realpoint)
+Restructuring & Turnaround Services
+Risk Management
+Senior Living Development Consulting (Living Forward)
+Strategy
+Supply Chain & Operations
+Technology Consulting
+Transaction Advisory Services
+Valuation Services
+Wealth Management
+Wealth Management Overview
+Business Transition Services
+Estate Planning
+Family Legacy
+Family Office Services
+Financial Planning
+Insurance
+Investment Advisory
+Personal Tax Planning
+Trust
+Explore All Services
+Submit RFP
+Tax Policy Changes
+Back to Main Menu
+Insights
+Digital transformation
+Inflation Reduction Act tax credits
+Learn from leaders
+Outlook on tax changes
+Perspective on global trade and tariff policy
+Reimagining the future of healthcare systems
+Risk management strategies for growth and innovation
+Explore All Insights
+Back to Main Menu
+About us
+Diversity, Equity, & Inclusion
+Get to Know Plante Moran
+Client Experience Elevated
+Locations
+People
+Plante Moran Press Room
+Industries
+Aerospace & Defense
+Automotive
+Business Services
+Construction
+Consumer Products
+Dealerships
+Education
+Energy
+Financial Services
+Food & Beverage
+Franchise
+Government
+Healthcare
+Insurance Services
+Life Sciences & Medical Device
+Manufacturing
+Not-for-Profit
+Private Equity
+Professional Services
+Real Estate
+Restaurants
+Retail
+Sports & Entertainment
+Technology Companies
+Explore All Industries
+Services
+Audit
+Audit and Assurance Overview
+Employee Benefit Plan Audit
+Financial Statement Audit
+International Audit
+SEC Surprise Audit
+Single Audit
+Tax
+Tax Overview
+International Tax
+Mergers & Acquisition Tax
+National Corporate Tax
+Personal Tax
+State & Local Tax
+Tax Controversy Services
+Tax Credits, Incentives, & Deductions
+Tax Technology & Operations
+Transfer Pricing
+Consulting
+Consulting Overview
+AI Consulting
+Commercial Real Estate Advisors (Realpoint)
+Cost & Margin Intelligence
+Cybersecurity
+Data and Analytics
+ERP Consulting
+Finance & Accounting Advisory
+Forensic Accounting
+International Services
+Investment Banking (PMCF)
+Outsourced Finance and Accounting Services
+People, Workforce, & Rewards
+Real Estate Investment Advisors (Realpoint)
+Restructuring & Turnaround Services
+Risk Management
+Senior Living Development Consulting (Living Forward)
+Strategy
+Supply Chain & Operations
+Technology Consulting
+Transaction Advisory Services
+Valuation Services
+Wealth Management
+Wealth Management Overview
+Business Transition Services
+Estate Planning
+Family Legacy
+Family Office Services
+Financial Planning
+Insurance
+Investment Advisory
+Personal Tax Planning
+Trust
+Explore All Services
+Submit RFP
+Tax Policy Changes
+Insights
+Latest Trends
+Digital transformation
+Inflation Reduction Act tax credits
+Learn from leaders
+Outlook on tax changes
+Perspective on global trade and tariff policy
+Reimagining the future of healthcare systems
+Risk management strategies for growth and innovation
+Explore All Insights
+Careers
+Events & Webinars
+About us
+Diversity, Equity, & Inclusion
+Get to Know Plante Moran
+Client Experience Elevated
+Locations
+People
+Plante Moran Press Room
+Home
+Our Insights
+Tariff update: Section 23…
+Blog
+Tariff update: Section 232 changes and IEEPA refund status
+Authors:
+Alejandro Rodriguez
+June 12, 2026 /      7 min read
+Print
+Subscribe
+Share
+LinkedIn
+Facebook
+U.S. tariff policy continues to evolve. This update summarizes recent Section 232 changes affecting metals and pharmaceuticals, including targeted refinements introduced in June 2026, along with the status of the refund process for International Emergency Economic Powers Act (IEEPA) duties.
+This article has been updated to reflect
+Presidential Proclamation 11032
+(June 1, 2026), which further refines the Section 232 tariff framework for steel, aluminum, and copper. While the core structure remains unchanged, recent updates expand reduced-duty eligibility and adjust treatment for certain downstream products, particularly machinery and equipment. For a concise summary of these changes, read our latest article, “
+Section 232 update: Metals tariff treatment for downstream products
+.”
+U.S. tariff policy continues to evolve, with recent developments under Section 232 of the Trade Expansion Act of 1962 (Section 232) and important updates to the refund process for International Emergency Economic Powers Act (IEEPA) duties. This update provides a high-level overview of recent actions, highlighting what has changed and what companies should monitor as implementation continues.
+Expansion of Section 232 tariffs
+Recent presidential proclamations have made significant changes to Section 232 tariffs, affecting steel (
+Proclamation 9705
+), aluminum (
+Proclamation 9704
+), copper (
+Proclamation 10962
+), and pharmaceuticals (
+Proclamation 11020
+). These actions create new and adjust existing tariff rates, expand the scope of covered products, and increase the importance of content and country of origin. For manufacturers, the changes may affect import costs, supplier strategies, and margin assumptions, particularly for products containing meaningful metal content or imported equipment. More recent updates suggest a shift from broad expansion to ongoing calibration of tariff treatment, particularly for downstream products.
+Taken together, these developments reflect a broader evolution of Section 232 — combining standardized tariff frameworks for metals with more tailored, sector-specific approaches in other industries.
+Metals: Expanded coverage and revised tariff calculations
+The proclamations addressing steel, aluminum, and copper represent the most immediate change by expanding scope to the full value of the imported product, not just the metal portion — a meaningful change for manufacturers importing complex assemblies or equipment. These changes apply to:
+Articles made entirely or almost entirely of steel, aluminum, or copper (50% tariff).
+Products substantially made of these metals (25% tariff).
+Certain metal-intensive industrial and electrical grid equipment (temporary 15% tariff through Dec. 31, 2027), with expanded eligibility to include additional downstream products such as certain agricultural equipment and residential HVAC systems.
+More recent refinements introduced in June 2026 maintain this framework while adjusting how certain downstream products — including equipment and machinery — are treated within it.
+Reduced rates apply in certain cases based on the origin of the metal content, including U.S.-origin or U.K.-origin material. Products containing more than one covered metal will generally be subject to only one Section 232 tariff. Note that the prior petition-based inclusion process has ended, and the commerce department and United States Trade Representative may now adjust product coverage on a rolling basis.
+Additional refinements include targeted relief for select industrial equipment, expanded derivative product coverage, and a reduced threshold (85%) for U.S. metal content qualification, which may broaden eligibility for preferential tariff treatment. Certain products are removed from derivative coverage if they contain no or minimal metal content. White House guidance references a 15% or less metal content threshold, which may reduce tariff exposure for some complex assemblies.
+Section 232 and pharmaceuticals
+The administration announced new Section 232 tariffs on certain patented pharmaceuticals and pharmaceutical ingredients, citing national security concerns tied to import reliance. Unlike prior tariff actions, the pharmaceutical proclamation introduces a tiered tariff structure that varies based on:
+Product type.
+Country of origin.
+Company-specific commitments to onshoring.
+Pricing arrangements with the U.S. government.
+Tariff rates range from 0% to 100%, depending on the circumstances. Generic pharmaceuticals and biosimilars are currently excluded but are subject to future review. While these measures apply narrowly today, they’re notable for introducing a more customized, company-specific application of Section 232.
+While unchanged by recent metals-related updates, this approach highlights a broader trend toward more customized, sector-specific applications of Section 232, in contrast to the standardized framework used for metals.
+Timing
+Metals changes under the revised Section 232 framework apply to goods entered on or after April 6, 2026. Additional refinements introduced in June 2026 apply beginning June 8, 2026, with certain provisions remaining in effect through Dec. 31, 2027, unless further modified.
+Pharmaceutical tariffs generally begin July 31, 2026.
+Duty drawback remains available under certain conditions. Metals changes apply to goods entered on or after April 6, 2026.
+Recommended actions
+The Section 232 changes — including recent refinements — may affect import costs, supplier strategies, and margin assumptions, particularly for products containing meaningful metal content or imported equipment. Given the evolving nature of the regime, manufacturers should proactively:
+Identify products with meaningful steel, aluminum, or copper content.
+Assess classification risk, particularly for downstream equipment and machinery.
+Review supplier documentation related to metal origin and production.
+Evaluate potential cost and margin impacts under a full-value tariff framework.
+Monitor ongoing changes to product coverage and tariff future changes to product coverage treatment.
+Incorporate scenario planning tied to temporary tariff provisions through 2027.
+Because Section 232 outcomes are increasingly highly product- and fact-specific — and subject to ongoing policy refinement — companies should consult with their advisors to understand how these changes apply to their operations.
+IEEPA tariff refunds: Filing underway through CBP CAPE system
+June 2026 update
+CBP’s CAPE system for IEEPA refunds is now live, and companies are actively submitting claims and beginning to receive refunds under Phase 1.
+U.S. Customs and Border Protection (CBP) continues to move forward with implementation of the refund process for tariffs collected under IEEPA. Current status
+Current status
+CBP’s Consolidated Administration and Processing of Entries (CAPE) tool for IEEPA refunds is now live, and companies are actively submitting claims. On March 31, CBP filed an updated status report with the Court of International Trade indicating that development of its electronic refund system remains on track for mid-April deployment.
+CBP has outlined a two-phase CAPE rollout for processing IEEPA refunds. Phase 1, the initial rollout, accepts refund claims for unliquidated entries and entries that are up to 80 days past their liquidation date. CBP estimates this phase will cover approximately 63% of entries for which IEEPA duties were paid or deposited.
+For these entries:
+Duties will be recalculated as if IEEPA tariffs never applied.
+Refunds will reflect the difference between amounts paid and adjusted duties.
+Refunds (plus interest) will be consolidated and paid in a single lump sum, rather than entry by entry.
+Phase 2 will cover liquidated entries beyond the voluntary liquidation period and entries that have reached final liquidation (i.e., no protest filed). CBP has indicated it intends to build functionality to process refunds for these entries, but no timeline has been provided for Phase 2 deployment.
+Filing refund claims through CAPE
+On April 13, CBP issued instructions allowing Importers of Record (IOR) and customs brokers to submit refund requests through CAPE, utilizing their existing ACE account. Importantly, only IOR and customs brokers who filed the entries are eligible to file CAPE refund claims. Key points to note:
+CAPE declaration submissions began 8:00 a.m. ET on Monday, April 20.
+Declarations will be validated before processing.
+Refunds and interest will be consolidated into one payment.
+Any outstanding debts owed to CBP will be offset against the refund.
+According to CBP, valid Phase 1 refunds are generally expected within 60–90 days following acceptance of a CAPE declaration, unless compliance concerns trigger additional review.
+For additional information refers to:
+CAPE guidance
+to file for refunds.
+CBP FAQ page
+on filing for refunds.
+Operational considerations to be aware of
+Refunds are electronic only — no paper checks will be issued. Refund recipients must set up ACH banking information within ACE — a separate step from filing the refund declaration. Given the evolving refund process, companies should take the following actions:
+Monitor liquidation timing for relevant entries.
+Confirm ACE registration and ACH setup are complete.
+Coordinate with your customs broker to verify status.
+Evaluate internal processes for receiving and allocating refunds.
+Track refund claim status and processing timelines within ACE.
+Because eligibility and timing depend heavily on entry status and filing history, companies should validate their facts and circumstances to assess how the refund process may apply.
+Post-refund considerations
+Refunds will be issued to the IOR, and in many cases, this may not be the party that ultimately bears the economic burden of the tariff. Companies should consider how refunded amounts will flow internally or downstream, and allocation of refunded amounts may depend on commercial agreements, internal arrangements, and negotiation between parties. Companies should also consider the financial reporting and accounting implications flowing from the refunds.
+Emerging considerations
+As the refund process progresses, companies should also monitor processing timelines and reconciliation issues, including how CBP applies offsets for outstanding debts, validates claims, and aggregates payments. Variability in processing times and documentation requirements may affect cash flow timing.
+The bottom line
+While the core Section 232 tariff framework remains intact, recent updates highlight a shift toward ongoing refinement — particularly for downstream products and equipment. At the same time, the IEEPA refund process is now operational, creating opportunities for cash recovery alongside compliance complexity.
+As tariff rules and refund processes continue to evolve, the impact will depend on your company’s products, sourcing strategy, and import activity. Take a proactive approach and work with your advisors to monitor changes, validate product data, and evaluate cost exposure in this increasingly dynamic environment.
+Related Topics:
+Perspective on global trade and tariff policy
+Related Services:
+International Services
+Supply Chain & Operations
+Related Industries:
+Automotive
+Construction
+Consumer Products
+Dealerships
+Food and Beverage
+Franchise
+Life Sciences & Medical Device
+Manufacturing
+Metals
+Plastics
+Restaurants
+Retail
+Related Thinking
+Mar. 5, 2026
+Understanding the Supreme Court’s IEEPA tariff decision: What it means and what to do now
+Webinar
+1 hour watch
+January 26, 2026
+Growing through tariff uncertainty
+Article
+7 min read
+May 1, 2025
+Tariff impact: Don’t speculate — assess and act
+Article
+4 min read
+We are here to help.
+Get in touch.
+Join us on social
+Careers
+Disclaimers
+Employment Fraud Scheme
+Privacy
+Subscribe
+Site Map
+Transparency in Coverage
+Cookie Settings
+Subscribe Now
+Audit. Tax. Consulting. Wealth Management.
+2026 Plante & Moran, PLLC. All rights reserved.
+Plante Moran refers to one or more entities owned in whole or in part by P&M Holding Group, LLP. P&M Holding Group, LLP does not provide services to clients. References on this website to affiliated companies, member firms, “one firm,” subsidiaries, or related organizations are provided for informational purposes only and do not create a partnership, joint venture, agency, or single integrated enterprise among such entities. Each of the Plante Moran entities operate as legally separate and independent entities, which cannot obligate or bind each other in respect of third parties. P&M Holding Group, LLP and each of its affiliated entities are liable only for their own acts and omissions, and not those of each other.
+Ask Northstar
+Our AI Agent
+Ask Northstar

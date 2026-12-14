@@ -1,0 +1,263 @@
+URL: https://www.ess-news.com/2026/11/10/shared-grid-connection-could-cut-payback-for-dutch-apartment-battery/
+Scaricata: 2026-12-14 01:54 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+Shared grid connection could cut payback for Dutch apartment battery - Energy Storage
+Advertisement
+Search for
+News & Analysis
+Projects & Applications
+Distributed
+Grid-scale
+Offgrid
+Revenue streams
+Second-life batteries
+Markets
+Policy
+Supply chain
+Tenders
+Industry
+Finance
+Manufacturing
+Recycling
+Technologies
+Flow batteries
+R&D
+Sodium-ion batteries
+Products & Services
+Fire risk and safety
+Products
+Software
+Projects & Applications
+Distributed
+Grid-scale
+Offgrid
+Revenue streams
+Second-life batteries
+Magazine
+Global Events
+More
+Sponsored Content
+Press Releases
+Opinion & Analysis
+About Us
+Advertise
+Projects & Applications
+Distributed
+Grid-scale
+Offgrid
+Revenue streams
+Second-life batteries
+Terms & Conditions
+Privacy Policy
+Legal notice
+© pv magazine 2026
+Search for
+Search
+Newsletter
+News & Analysis
+Projects & Applications
+Distributed
+Grid-scale
+Offgrid
+Revenue streams
+Second-life batteries
+Markets
+Policy
+Supply chain
+Tenders
+Industry
+Finance
+Manufacturing
+Recycling
+Technologies
+Flow batteries
+R&D
+Sodium-ion batteries
+Products & Services
+Fire risk and safety
+Products
+Software
+Projects & Applications
+Distributed
+Grid-scale
+Offgrid
+Revenue streams
+Second-life batteries
+Magazine
+Global Events
+More
+Sponsored Content
+Press Releases
+Opinion & Analysis
+About Us
+Advertise
+Projects & Applications
+Distributed
+Grid-scale
+Offgrid
+Revenue streams
+Second-life batteries
+Advertisement
+Advertisement
+Projects & Applications
+Shared grid connection could cut payback for Dutch apartment battery
+Researchers in the Netherlands say most of the value of a battery in a multi-apartment building could come from avoiding individual grid-connection charges rather than from how the battery is dispatched.
+By
+Brian Publicover
+Nov 10, 2026
+Projects & Applications
+Revenue streams
+Image: Brian Publicover, pv magazine
+A 70 kWh battery in a 58-apartment building in the Dutch city of Utrecht would pay for itself in about 0.55 years if the apartments’ individual grid connections were folded into the building’s existing facilities connection, according to a new study from Utrecht University.
+The researchers said the scenario is notional: they did not assess whether such consolidation is contractually or legally possible.
+The 1970s 10-story building was renovated to an energy-positive standard in 2019 and 2020, with 356.6 kWp of roof- and facade-integrated PV, roof-mounted heat pumps, and two
+iwell PowerCube batteries
+with a combined 70 kWh and 60 kW of discharge power. About 175 kWp of the PV serves the building’s shared facilities, and 181.6 kWp sits behind individual apartment meters. In 2022 the building consumed 200 MWh and generated 255 MWh.
+The researchers modeled battery dispatch on a full year of measured hourly data from 2022, including a cost for battery degradation.
+Combining all 58 apartments behind the facilities’ 110.4 kW connection would push summed PV exports past that limit for 122 hours a year, mostly at summer middays. The researchers found the installed battery clears all of those hours, which would let the building drop 58 apartment connections at €350.45 ($393.90) each a year under grid operator Stedin’s tariffs, saving €20,326 annually. In that scenario, after capital and degradation costs, the 70 kWh battery yields a net benefit of €25,297 a year.
+The economic optimum lies near 280 kWh, at €32,829 a year and a payback of 1.7 years. Varying battery replacement cost by 50% in either direction moves the optimum between 245 kWh and 350 kWh, and payback at 70 kWh stays under one year.
+Peak shaving adds nothing at this site. Optimized dispatch cuts peak grid import to about 56 kW at the installed capacity, but Stedin’s connection tariff is set in capacity brackets, so the reduction earns no savings. The researchers said per-kilowatt capacity pricing would change that.
+In the building’s current setup, where the batteries serve only the facilities, there is no peak to shave, and the batteries raise facilities’ PV self-consumption from 37.4% to 53.4%. That is worth a net €4,227 a year, a payback of about 3.3 years, with an optimum near 175 kWh.
+The measured data also allowed a comparison with the batteries’ installed control system, which was configured for PV peak shaving. Over 7,895 hours of valid metering, facility self-consumption under the default control was 37.5%, against 37.7% simulated with no battery.
+Optimized dispatch of the same 70 kWh reached 52.8%. The researchers said the default control had little to act on because facility flows never approached the connection limit, and that their optimization assumes perfect foresight, so it marks an upper bound for a real-time controller.
+The valuation credits no revenue for exported PV, which the researchers said matches the situation once the Netherlands
+ends net metering
+on Jan. 1, 2027. The connection saving is not affected by that reform. The study uses hourly data, which the researchers said makes self-consumption figures slightly optimistic, and a single year, 2022, that was above average for solar irradiation in the Netherlands. It combines 2024 Stedin tariffs with 2022 operating data and a 2022 average household electricity price of €0.40/kWh. The work was supported by the TKI Urban Energy Apt-Bat project and the EU Horizon 2020 ARV project.
+The building, owned by housing corporation Bo-Ex, was the subject of the earlier Apt-Bat project, which included iwell as a partner. That project’s final report found the building could run on a single 3x80A connection with more battery capacity. It said a June 2024 amendment to the Dutch Energy Act made energy sharing possible, but that apartment buildings still face two barriers: residents must remain free to choose their own supplier, and the tax treatment of energy sharing is unclear.
+The Dutch storage market is expanding ahead of the net metering phase-out, with about
+5 GWh of new storage forecast across market segments by the end of 2026
+, according to Dutch New Energy Research. The Dutch regulator, the Netherlands Authority for Consumers and Markets, has
+advised households to self-consume solar power
+, since suppliers’ feed-in charges will cut returns once net metering ends. Connection capacity is also constrained at the transmission level, where grid operator TenneT has signed a
+capacity control contract for a 200 MW/800 MWh battery
+to relieve congestion.
+The Dutch researchers described their findings in “
+Unlocking flexibility in buildings through batteries: a case study of the Netherlands
+,” which was recently published in
+Applied Energy
+.
+More about
+Battery Storage
+BESS
+Written by
+Brian Publicover
+View author posts
+This content is protected by copyright and may not be reused. If you want to cooperate with us and would like to reuse some of our content, please contact:
+editors@pv-magazine.com
+.
+Advertisement
+Advertisement
+PV MAGAZINE
+Out now: Winter Issue
+Best and brightest
+The new issue of pv magazine Global is out now!
+Available in print and digital – get your copy today!
+VISIT WEBSHOP
+IN PERSON EVENT
+Battery Business & Development Forum 2027
+April 6-7, 2027
+Connect with Europe’s energy storage leaders at the Battery Business & Development Forum 2026 Frankfurt and gain insights into evolving business models, financing strategies, and market trends.
+Hotel Meliá Frankfurt City | Frankfurt am Main, Germany
+REGISTER NOW
+Popular Posts
+View article
+Grid-scale
+Terra One, Mirai Power, Greentech, and Aukera secure major slices of Germany’s 12.4 GW battery grid allocation
+6.45 GW is now public, leaving some nearly 5.95 GW still to be revealed.
+Tristan Rayner
+Dec 09, 2026
+View article
+Projects & Applications
+UK residential batteries are on a charge
+Monthly records continue to tumble for UK small-scale battery installations. Leading distributors, manufacturers and utilities all expect further growth for a segment that may finally be taking flight, amid volatile energy prices, planned government policy support and a growing range of products.
+Matthew Lynas
+Dec 08, 2026
+View article
+Markets
+Philippines adopts first energy storage rules, eyes 65 GWh by 2030
+The new rules eliminate double transmission charges, enable revenue stacking and restrict grid operator participation in commercial ancillary services markets.
+Vincent Shaw
+Dec 08, 2026
+View article
+Manufacturing
+South Korean battery maker ships first US-made LFP storage system
+Samsung SDI has started shipping its first US-made lithium iron phosphate (LFP) energy storage system from its Indiana joint venture with Stellantis, giving the South Korean battery maker US production of both LFP and nickel-based storage batteries.
+Brian Publicover
+Dec 03, 2026
+Newsletter
+Get the latest news about energy storage in your inbox
+Sign up to our daily free newsletter below by entering your email
+Email
+(Required)
+Sign Up
+Advertisement
+Advertisement
+Related articles
+View article
+Grid-scale
+Europe’s largest battery storage project secures approval
+Netherlands-based developer Giga Storage has obtained the irrevocable permit for the construction of a 600 MW/2,400 MWh battery energy storage system (BESS) project in Belgium.
+Marija Maisch
+Apr 19, 2024
+2
+View article
+Policy
+Netherlands allocates €100 million for battery storage subsidies
+The Dutch government has earmarked €100 million ($106.7 million) of subsidies for the deployment of battery storage alongside PV projects. The funds are part of a €416 million subsidy program announced last year to alleviate grid congestion.
+Marija Maisch
+Apr 18, 2024
+View article
+Policy
+US battery storage demand to surge within this decade, says SEIA
+US demand for battery energy storage systems will grow sixfold by 2030, according to a recent report by the Solar Energy Industries Association (SEIA), but only with serious investment, coordination with experienced manufacturers, and collaboration with allies.
+Anne Fischer
+Jan 03, 2024
+View article
+Software
+German startup Suena secures cash for its battery energy trading technolgy business
+The Hamburg-based battery energy trading software and services company has raised €3 million ($3.27 million) seed funding to expand its software-driven trading services across Europe. The capital will be used to introduce its software, dubbed Autopilot, and its trading services to new European markets.
+Valerie Thompson
+Jan 07, 2024
+View article
+Grid-scale
+Hawaiian utility to balance grid with 565 MWh battery
+A large grid-scale energy storage project in Hawaii, featuring Tesla Megapacks, could potentially minimize the curtailment of renewables output.
+Ryan Kennedy
+Jan 12, 2024
+View article
+Manufacturing
+Dutch solid-state battery maker acquires factory in Scotland
+Dutch startup LionVolt has acquired AMTE Power’s battery cell production line in Scotland. It says it will use the assets for pilot production of its 3D solid-state thin-film batteries.
+Marija Maisch
+Jan 31, 2024
+Advertisement
+Advertisement
+Back to top
+Newsletter
+Get the latest news about energy storage in your inbox
+Sign up to our daily free newsletter below by entering your email
+Email
+(Required)
+Sign Up
+News & Analysis
+Projects & Applications
+Markets
+Industry
+Technologies
+Products & Services
+Helpful Links
+Advertise
+The Team
+About us
+Advertise with us
+Terms & Conditions
+Privacy Policy
+Legal notice
+© pv magazine 2026
+Back to top
+This website uses cookies to anonymously count visitor numbers.
+View our privacy policy.
+x
+The cookie settings on this website are set to "allow cookies" to give you the best browsing experience possible. If you continue to use this website without changing your cookie settings or you click "Accept" below then you are consenting to this.
+Close

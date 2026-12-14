@@ -1,0 +1,220 @@
+URL: https://bradyware.com/cbp-unlocks-5-billion-in-next-ieepa-tariff-refund-phase/
+Scaricata: 2026-12-14 01:53 UTC
+HTTP: 200 text/html; charset=UTF-8 
+---
+CBP Targets $5B in Next IEEPA Tariff Refund Phase
+Search
+Menu
+Contact Us
+Solutions & Industries
+About
+Insights
+Leadership
+Careers
+Client Resources
+Contact Us
+Close
+Search
+Solutions & Industries
+About
+Insights
+Leadership
+Careers
+Client Resources
+Contact Us
+Solutions & Industries
+Back
+Close
+Close
+Services
+Tax
+Audit & Assurance
+Advisory
+Industries & Markets Served
+Industries
+Back
+Close
+Tax
+Overview
+Federal Tax
+State and Local Tax
+Tax Compliance & Planning
+Tax Credits & Incentives
+Tax Structuring
+Estates and Trusts
+International Tax
+Korean Cross-Border Solutions
+Cost Segregation Studies
+Provision Outsource
+Back
+Close
+Audit & Assurance
+Overview
+Audits, Reviews & Compilations
+Agreed-Upon Procedures
+Employee Benefit Plan Audits (EBPs)
+FAR Audit / AASHTO Audits
+Single Audits
+Technical Accounting Advisory
+Back
+Close
+Advisory
+Overview
+Bankruptcy & Turnaround Consulting
+Budgeting & Forecasting
+Employee Stock Ownership Plans (ESOP) Consulting
+Fraud, Forensics, & Internal Controls
+Capital Sourcing & SBA Assistance
+Litigation Support
+Operations Consulting
+Outsourced Accounting & Finance
+Strategic Financial Modeling & Planning
+Succession Planning
+Transaction Advisory
+Valuations
+Back
+Close
+Industries
+Industries Overview
+A/E Firms
+Construction
+Dealerships
+Franchising & Hospitality
+Long-Term Care
+Manufacturing & Supply Chain
+Nonprofit Organizations
+Private Equity
+Professional Services
+Real Estate
+Renewable Energy
+Technology
+Insights & Perspectives
+CBP Unlocks $5 Billion in Next IEEPA Tariff Refund Phase
+December 7, 2026
+U.S. Customs Expands CAPE System Eligibility for Type 09 Reconciliations and Duty Drawback Claims
+U.S. Customs and Border Protection (CBP) plans to unlock $5 billion in International Emergency Economic Powers Act (IEEPA) tariff refunds.
+The next software upgrade will cover more than 380,000 import entries linked to Type 09 reconciliation forms and duty drawback claims. CBP trade official Brandon Lord shared this update in a December 1 court filing with the
+U.S. Court of International Trade
+.
+Key Takeaways
+U.S. Customs and Border Protection is preparing a major software update to expand its automated tariff refund portal for commercial importers. While overall payouts have surpassed $130 billion, millions of entries still face automated validation hurdles that require accurate documentation and proactive tax management.
+$5 Billion Expansion:
+The upcoming CAPE system update will unlock roughly $5 billion in IEEPA tariff refunds across more than 380,000 entries tied to finalized Type 09 reconciliation forms and duty drawback claims.
+$130.94 Billion Repaid:
+Customs has returned $130.94 billion across 36.77 million entries as of November 24, including over 16.09 million accepted claims for finally liquidated Phase 3 shipments.
+Validation Disputes:
+Roughly 6.99 million entries failed initial automated screenings, prompting importers to ask the U.S. Court of International Trade to address formatting and tariff schedule errors within the CAPE software.
+Questions about Tariff Refunds?
+VISIT FAQ
+Q: What is the next phase of the CBP tariff refund program?
+A:
+CBP is currently developing technical requirements for the next update to its Consolidated Administration and Processing of Entries (CAPE) system. This upgrade expands
+IEEPA tariff refund eligibility
+to include two specific categories of complex shipments.
+First, the system will process entries flagged for reconciliation that now have a finalized Type 09 entry on file. Second, it will cover shipments designated on duty drawback claims. Together, these two groups represent roughly $5 billion in paid duties across more than 380,000 entries.
+Q: How do Type 09 entries and duty drawback claims work?
+A:
+Importers file Type 09 reconciliation forms to finalize shipment details that lacked complete data during initial entry. These updates typically resolve open questions regarding product valuations or exact tariff classifications.
+Duty drawback allows businesses to recover tariffs paid on imported goods that they later export or destroy. Until this upcoming CAPE update, neither shipment type could access the automated
+CAPE tariff refund system
+.
+Q: When will Customs launch this $5 billion refund phase?
+A:
+CBP has not announced an exact launch date for this upcoming CAPE upgrade. However, the agency has steadily rolled out previous phases throughout the year:
+Phase 1:
+Launched in April to establish the core refund framework.
+Phase 2:
+Deployed in June to cover unresolved entries flagged for reconciliation.
+Phase 3:
+Went live in October to process shipments that reached final liquidation.
+The agency continues to refine technical specifications before deploying the next update for Type 09 and drawback filings.
+“U.S. Customs and Border Protection plans to unlock $5 billion in IEEPA tariff refunds across more than 380,000 import entries linked to Type 09 reconciliation forms and duty drawback claims.”
+Q: How much money has CBP refunded to importers so far?
+A:
+As of November 24, CBP has returned $130.94 billion in IEEPA duties across 36.77 million entries. This marks a notable increase from November 5, when total payouts stood at $128.4 billion.
+Within the
+Phase 3 liquidated entries
+category alone, Customs has accepted claims for over 16.09 million shipments. That figure grew by more than 82,000 accepted entries since the start of November.
+Q: Why is the CAPE system rejecting millions of refund claims?
+A:
+CBP has rejected approximately 6.99 million entries because they failed initial entry-level validations. This automated screening verifies that each claim matches an eligible shipment and contains all required supporting paperwork.
+However, a coalition of importers argued in a November 6 court motion that
+CAPE system validation errors
+cause many rejections. Importers state that formatting mismatches in older entry documents often trigger automatic denials. Additionally, updates to the Harmonized Tariff Schedule after a shipment’s import date confuse the software.
+The coalition emphasized that these technical glitches do not dispute the actual duty amounts importers originally paid. They asked the court to force CBP to fix the software or offer an alternative filing path. On November 13, Judge Richard Eaton paused further legal briefings on the dispute until the court issues a new order.
+How Brady Ware Can Help Importers Navigate Tariff Refunds
+Securing IEEPA tariff refunds requires careful data alignment, strict adherence to evolving CBP portal standards, and proactive corporate tax planning. Brady Ware’s International Tax and Tariff advisory team evaluates your import records, formats complex Type 09 and drawback filing packets, and collaborates alongside your existing customs brokers to prevent validation rejections. Because duty reimbursements also act as taxable events under federal tax rules, our advisors integrate refund recovery with forward-looking tax strategy to manage your cost of goods sold, adjust quarterly estimates, and protect your bottom line.
+Disclaimer:
+This article provides general information and should not be considered professional financial or tax advice. Please consult with a qualified CPA or financial advisor for guidance specific to your individual business needs.
+Questions about Tariff Refunds?
+VISIT FAQ
+Related Articles
+CBP Glitches Block Tariff Refunds
+CAPE Phase 3 Customs Refund Updates
+The CAPE Phase 2 Pitfall
+Questions?
+Jin leads Brady Ware’s International Tax – Tariff team. With extensive
+cross-border advisory experience
+, he provides
+entity setup
+,
+compliance
+, and
+M&A services
+, as well as
+outsourced accounting
+and business consulting for
+international companies
+and
+high-net-worth individuals
+navigating the U.S. market.
+Jin Lim, CPA
+[email protected]
+View Bio
+More About Tariff Refunds
+Related Insights
+Gain deeper insight from our articles, white papers, and videos.
+Explore All
+Read this article
+Dealership Insights
+Preparing a Dealership for Sale
+Read this article
+Valuation Insights
+Valuing Start-Ups
+Read this article
+Real Estate, Tax Business
+Rental Property Operating Expenses Deductions
+Read this article
+Tax Personal
+Understanding Capital Gains Tax
+Read this article
+Dealership Insights
+Dealership Trends In Fall 2024 To Look Out For
+Read this article
+General News, Tax Business
+Mileage Tracking Apps vs. Manual Logs
+Get in Touch
+We’d love to know more about your business and how we can help.
+Contact Us
+Contact Us
+Tax
+Audit & Assurance
+Advisory
+Industries
+Insights
+About
+Careers
+Leadership
+For Clients
+Accountants | Consultants | CPAs
+– Brady Ware is a top 200 advisory and CPA firm serving clients from our Dayton (OH), Columbus (OH), Atlanta (GA) and Richmond (IN) office locations. Our team of over 150 professionals is focused on serving small to middle-market privately held companies, high net worth families, and nonprofit organizations. We serve the needs of auto dealerships, private equity, construction, real estate, manufacturing and supply chain, and technology industries. We also provide assistance with tax structuring, benefit plan audits, transaction advisory, valuations, forensic accounting, litigation support, and dispute resolution services. For additional information call
+937.223.5247
+.
+facebook-square
+instagram
+linkedin-square
+youtube
+Site Map
+Privacy Policy
+Cookie Policy
+Terms of Service
