@@ -8,7 +8,8 @@
 # Uscite: risultati/B_<carico>_<backend>/livelli.csv + uscite grezze di memtier.
 D=$(cd "$(dirname "$0")" && pwd); . $D/comune.sh
 CAR=$1; BK=$2; O=$D/risultati/${GIRO:-giro2}/B_${CAR}_${BK}; mkdir -p $O/grezzi; exec > >(tee -a $O/log.txt) 2>&1
-N=${N:-1600000}; DUR=${DUR:-60}; VMMB=${VMMB:-3072}; LIMITE=${LIMITE:-3000}
+N=${N:-1600000}; SMP=${SMP:-2}; RISC=${RISC:-20}; DUR=${DUR:-60}; VMMB=${VMMB:-3072}; LIMITE=${LIMITE:-3000}
+PINVM=""; PINMT=""; [ "${PIN:-0}" = 1 ] && { PINVM="taskset -c 0"; PINMT="taskset -c 1"; }   # giro 3: VM sulla CPU 0, memtier sulla CPU 1
 W=/mnt/poolw; mkdir -p $W; CG=/sys/fs/cgroup/poolvm; mkdir -p $CG
 info_sistema > $O/sistema.txt 2>&1
 command -v memtier_benchmark >/dev/null || { log "memtier mancante"; exit 1; }
@@ -46,7 +47,7 @@ UD
   cloud-localds -N network-config seed.iso user-data meta-data || return 1
   ip tuntap add dev tap0 mode tap 2>/dev/null; ip addr add 192.168.77.1/24 dev tap0 2>/dev/null; ip link set tap0 up
   modprobe vhost_net 2>/dev/null; local VH=on; [ -c /dev/vhost-net ] || VH=off
-  sh -c "echo \$\$ > $CG/cgroup.procs; exec qemu-system-x86_64 -enable-kvm -cpu host -smp 2 -m $VMMB -display none -monitor none \
+  sh -c "echo \$\$ > $CG/cgroup.procs; exec $PINVM qemu-system-x86_64 -enable-kvm -cpu host -smp $SMP -m $VMMB -display none -monitor none \
     -serial file:$O/vm_serial.log -drive file=$W/disk.qcow2,if=virtio,cache=none -drive file=$W/seed.iso,if=virtio,format=raw,readonly=on,cache=none \
     -netdev user,id=n0,hostfwd=tcp:127.0.0.1:$FP-:$GP -device virtio-net-pci,netdev=n0,mac=52:54:00:12:34:01 \
     -netdev tap,id=n1,ifname=tap0,script=no,downscript=no,vhost=$VH -device virtio-net-pci,netdev=n1,mac=52:54:00:12:34:02" > $O/qemu.log 2>&1 &
@@ -74,13 +75,13 @@ H=""; MODO=""
 avvia_vm || avvia_proc || { log "nessun servizio avviato"; exit 1; }
 echo max > $CG/memory.high
 
-MT="memtier_benchmark -s $H -p $P -P $PROTO --hide-histogram -d 1000 --random-data --key-minimum=1 --key-maximum=$N"
+MT="$PINMT memtier_benchmark -s $H -p $P -P $PROTO --hide-histogram -d 1000 --random-data --key-minimum=1 --key-maximum=$N"
 log "carico dei dati: $N chiavi da 1000 byte (100 connessioni, ordine intercalato)"
 timeout 900 $MT --ratio=1:0 --key-pattern=P:P --requests=allkeys --threads=2 --clients=50 > $O/grezzi/popola.txt 2>&1
 log "popola: $(python3 $D/parse_memtier.py $O/grezzi/popola.txt)"
 PAT="--key-pattern=G:G"   # gaussiana, media al centro, dev. std. = (max-min)/6 (predefinito memtier)
 CARICO="$MT --ratio=1:10 $PAT --threads=2 --clients=8 --print-percentiles=50,99,99.9"
-timeout 120 $CARICO --test-time=20 > $O/grezzi/riscaldamento.txt 2>&1
+timeout $((RISC+100)) $CARICO --test-time=$RISC > $O/grezzi/riscaldamento.txt 2>&1
 M100=$(cat $CG/memory.current); log "memoria del cgroup a regime (100%): $M100 byte"
 echo "M100=$M100 MODO=$MODO H=$H" > $O/parametri.txt
 st() { local s=$CG/memory.stat; echo "$(cat $CG/memory.current),$(cat $CG/memory.swap.current),$(cat $CG/memory.zswap.current 2>/dev/null || echo 0),$(awk '$1=="zswapped"{print $2}' $s),$(awk '$1=="anon"{print $2}' $s),$(awk '$1=="file"{print $2}' $s)"; }
@@ -136,6 +137,11 @@ else
     done
     kill $RP 2>/dev/null
   fi
+fi
+if [ "${FINALE:-0}" = 1 ] && [ $BK != damon ] && [ $BK != reclaimritmo ]; then
+  echo max > $CG/memory.high; log "controllo deriva: memory.high=max, carico acceso 120 s, poi 2 misure 'finale'"
+  timeout 210 $CARICO --test-time=120 > /dev/null 2>&1
+  misura $((i+1)) 100 finale max 0; misura $((i+2)) 100 finale max 0
 fi
 log "fine; swap usato: $(swapon --show --noheadings | tr '\n' ' ')"
 pkill -f qemu-system; pkill -x redis-server; pkill -x memcached

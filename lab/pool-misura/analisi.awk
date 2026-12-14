@@ -20,7 +20,7 @@ FNR == 1 { if (!intestB) { intestB = 1; print ""
     print "== B: per passo. quota = 1 - (anon+zswap) del cgroup / (anon+zswap) a riposo (righe base); rall = 1 - ops/ops a riposo"
     print "prova,passo,livello_pct,parametro,quota_spostata_pct,swap_GB,zswap_GB,ops_s,rall_pct,p50_ms,p99_ms,p99_rel,fault_magg_s" }
   for (i = 1; i <= NF; i++) col[$i] = i
-  split(FILENAME, pz, "/"); nb++; prova[nb] = pz[3]; nr[nb] = 0; next }
+  split(FILENAME, pz, "/"); nb++; prova[nb] = pz[2] "/" pz[3]; nr[nb] = 0; next }
 ($col["ops"] ~ /^[0-9.]+$/) && ($col["ops"] + 0 > 0) { k = ++nr[nb]; for (i = 1; i <= NF; i++) V[nb, k, i] = $i }
 END {
   for (p = 1; p <= nb; p++) {
@@ -34,7 +34,7 @@ END {
     for (k = 1; k <= nr[p]; k++) {
       q = (1 - (V[p, k, col["anon"]] + V[p, k, col["zswap_current"]]) / mb) * 100; rall = (1 - V[p, k, col["ops"]] / ob) * 100; p99r = V[p, k, col["p99_ms"]] / pb
       printf "%s,%s,%s,%s,%.1f,%.2f,%.2f,%.0f,%.1f,%.3f,%.3f,%.2f,%.0f\n", prova[p], V[p, k, col["passo"]], V[p, k, col["livello_pct"]], V[p, k, col["parametro"]], q, V[p, k, col["swap_current"]] / 1e9, V[p, k, col["zswap_current"]] / 1e9, V[p, k, col["ops"]], rall, V[p, k, col["p50_ms"]], V[p, k, col["p99_ms"]], p99r, V[p, k, col["majflt"]] / 30.0
-      if (V[p, k, col["parametro"]] != "base") { s = ++ns[p]; SQ[p, s] = q; SR[p, s] = rall; SP[p, s] = (p99r - 1) * 100 }
+      if (V[p, k, col["parametro"]] != "base" && V[p, k, col["parametro"]] != "finale") { s = ++ns[p]; SQ[p, s] = q; SR[p, s] = rall; SP[p, s] = (p99r - 1) * 100 }
     }
   }
   if (!intestB) { print ""

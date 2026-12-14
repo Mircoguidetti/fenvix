@@ -35,8 +35,8 @@ righeC = []
 print()
 print("== B: per passo. quota = 1 - (anon+zswap) del cgroup / (anon+zswap) a riposo (righe base); rall = 1 - ops/ops a riposo")
 print("prova,passo,livello_pct,parametro,quota_spostata_pct,swap_GB,zswap_GB,ops_s,rall_pct,p50_ms,p99_ms,p99_rel,fault_magg_s")
-for f in sorted(glob.glob("risultati/giro2/B_*/livelli.csv")):
-    prova = f.split("/")[2]
+for f in sorted(glob.glob("risultati/giro[23]/B_*/livelli.csv")):
+    prova = f.split("/")[1] + "/" + f.split("/")[2]
     rows = [r for r in csv.DictReader(open(f)) if num(r["ops"]) is not None and num(r["ops"]) > 0]
     base = [r for r in rows if r["parametro"] == "base"]
     if len(base) == 0:
@@ -53,7 +53,7 @@ for f in sorted(glob.glob("risultati/giro2/B_*/livelli.csv")):
         print("%s,%s,%s,%s,%.1f,%.2f,%.2f,%.0f,%.1f,%.3f,%.3f,%.2f,%.0f" % (prova, r["passo"], r["livello_pct"], r["parametro"], q,
               num(r["swap_current"]) / 1e9, num(r["zswap_current"]) / 1e9, num(r["ops"]), rall,
               num(r["p50_ms"]), num(r["p99_ms"]), p99r, num(r["majflt"]) / 30.0))
-        if r["parametro"] != "base":
+        if r["parametro"] not in ("base", "finale"):
             seq.append((q, rall, (p99r - 1) * 100))
     righeC.append((prova, rumore, mb, seq))
 
