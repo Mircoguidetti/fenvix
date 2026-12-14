@@ -6,6 +6,8 @@ Ruolo: prima avvocato del diavolo, poi difensore. Nessun commit, nessun contatto
 
 **Aggiornata il 14/12/2026 dopo la revisione esterna** (`revisione-T-giro1.md`; risposta punto per punto in
 `risposta-revisione-T-giro1.md`). Le parti cambiate sono segnate "(dopo revisione)".
+**Aggiornata ancora dopo il giro 2** (`revisione-T-giro2.md`; risposta in `risposta-revisione-T-giro2.md`). Le parti
+cambiate sono segnate "(giro 2)".
 
 ## Fonti
 
@@ -26,11 +28,22 @@ source, 13/10/2026), T4007 (InferenceX B200 contro H100); usate anche R2001 (Run
 Alibaba) scaricate dal revisore, rilette da me per intero. Bloccata: T4003 (blog SAP su NSE, 403). Usata da T2: T2021
 (costo di possesso H100).
 
+**(giro 2) Aggiunte, lette:** R7001 (Nvidia Dynamo, "agentic inference", marzo 2026, scaricata dal revisore, riletta da
+me nelle parti su agent hints e ritenzione), R7002 (Dynamo v1.0.0, guida "agents", righe 150-200), T5002 (Dynamo
+v1.0.1, "SGLang for Agentic Workloads", letta per intero), T5003 (Dynamo v1.7.1, ultima versione, stessa pagina di
+R7001: grep mirato su TTL, priority, retention), T5004 (TensorRT-LLM, "How to Change Block Priorities", righe 270-540),
+T5005 (scheda Nvidia H100: solo la riga del consumo), T5006 (EIA, prezzi dell'elettricità USA, settembre 2026).
+Vuota: T5001 (forum vLLM sulla priorità nella ritenzione della KV: la pagina scaricata contiene solo il titolo).
+
 Fatti dalle pagine: [fonte: ID]. Numeri dei venditori: segnati "(venditore)". Mie deduzioni: [deduzione].
-Calcoli: `docs/ricerca-idee/calcoli/T1_valore.py` (uscita `T1_valore.out`). (dopo revisione) `T1_valore.awk` era
-solo lo stesso conto riscritto: lo tengo come controllo aritmetico delle righe "affitto", non come secondo modo. Il
-**secondo modo indipendente** ora è `T1_indipendente.awk` (uscita `T1_indipendente.out`): simulazione di sessioni di
-agenti (A) e simulazione minuto per minuto dei modelli accesi (B), invece delle formule.
+Calcoli: `docs/ricerca-idee/calcoli/T1_valore.py` (uscita `T1_valore.out`). (giro 2) `T1_valore.awk` (uscita
+`T1_valore_awk.out`) è **solo un controllo aritmetico** di tutte le righe del Python (A, B con la RAM tolta, C0, R),
+non un secondo modo. Secondi modi:
+- T1-B: `T1_indipendente.awk` parte B (simulazione minuto per minuto): **indipendente** (modello diverso).
+- T1-A: `T1_indipendente.awk` parte A **non è indipendente come stima**: non fa pagare la HBM occupata durante la pausa,
+  quindi dà solo un **tetto**. (giro 2) Il secondo modo davvero indipendente è `T1_ritenzione.awk` (uscita
+  `T1_ritenzione.out`): conta il tempo-GPU e fa pagare la HBM tenuta durante la pausa.
+- Regola unica per le GPU proprie liberate (giro 2): `T1_valore.py`, sezione R (la stessa regola è in `T2_calcoli.py`).
 
 ## La scarsità di fondo (vale per tutte le idee)
 
@@ -92,8 +105,28 @@ per la KV cache (venditore) [fonte: T1039].
 - llm-d (CNCF, open source) fa già l'instradamento che sa in quale livello sta ogni blocco; IBM conclude che
   "l'offload in CPU è la scelta semplice di default" [fonte: T1016]. SGLang ha HiCache [fonte: T1015].
 Quindi "spostare la KV cache su DRAM/NVMe" è una configurazione del software che il cliente usa già.
+(giro 2) **E anche una parte del cuneo "agenti" è già configurazione gratuita:**
+- Nvidia Dynamo ha le "agent hints": il programma dell'agente allega a ogni richiesta `priority`, `osl` e
+  `speculative_prefill` "giving the router and runtime the context they need to make agent aware scheduling and
+  caching decisions" [fonte: R7001 righe 129, 189-193]. Nvidia descrive proprio il nostro problema: "A 2-30 second tool
+  call pause can age out an agent's entire prefix, forcing full recomputation when it resumes" [fonte: R7001 riga 309].
+- Con SGLang si accende con due opzioni: `--enable-priority-scheduling` e `--radix-eviction-policy priority` ("Evicts
+  lowest-priority leaf nodes first"); con HiCache i blocchi a bassa priorità scendono prima in RAM [fonte: T5002 righe
+  43-79; R7002 righe 160-170]. Nell'ultima versione è "the supported production path" [fonte: T5003 righe 124-125].
+- TensorRT-LLM (Nvidia, gratuito) permette priorità per intervalli di token e una durata (`TokenRangeRetentionConfig`,
+  `decode_duration_ms`) [fonte: T5004 righe 376-448].
+- Il TTL "alla Continuum" Nvidia l'ha già provato: in Dynamo v1.0 "Cache pinning (experimental)" con TTL, che il NeMo
+  Agent Toolkit calcola "as the product of how many times a block is expected to be reused and the time between those
+  requests" [fonte: R7002 righe 172-183].
 
 **Difensore — cosa resta che non è una riga di configurazione:**
+- (giro 2) Il TTL non è in produzione: nell'ultima versione di Dynamo "`nvext.cache_control` is not a supported
+  cache-pinning request extension" e "TTL or per-token-range retention directives are future API work" [fonte: T5003
+  righe 72, 124; R7001 righe 196-198, 341-344]. La versione sperimentale era "available on development branches only",
+  spenta di default e con TTL "clamped to [300, 3600] seconds. You cannot pin for less than 5 minutes" [fonte: T5002
+  righe 115, 257-259]: troppo grossolana per pause di 2-30 secondi [R7001 riga 309]. Per vLLM la priorità nella
+  ritenzione **non risulta** ancora unita [solo ricerca, pagina del forum T5001 vuota]. Il buco esiste, ma è stretto e
+  dentro c'è Nvidia, che lo ha in programma: per le regole questo prova la domanda, non scarta.
 - Le pause degli agenti: i motori buttano la KV cache di una richiesta finita se ci sono altre richieste in coda;
   con gli agenti (chiamata a uno strumento, poi si riprende) questo rompe il riuso. Continuum (Berkeley, Stoica)
   tiene la KV in GPU per un tempo deciso dal costo di ricarica e dalla coda, e dichiara tempi di completamento
@@ -108,39 +141,64 @@ Quindi "spostare la KV cache su DRAM/NVMe" è una configurazione del software ch
   autori e ringraziamenti di LMCache [fonte: T1003, T1031] [deduzione: è lo stesso gruppo, il cuneo "agenti" è nel
   loro piano].
 
-**(1) Chi lo vende già:** Tensormesh (LMCache): 4,5 M$ seed + 20 M$ (Nvidia, AMD, CoreWeave, Laude, Valley),
+**(1) Chi lo vende già:** (giro 2) Nvidia Dynamo con agent hints e priorità, gratuito, e il TTL in programma
+[fonte: R7001, T5003]; Tensormesh (LMCache): 4,5 M$ seed + 20 M$ (Nvidia, AMD, CoreWeave, Laude, Valley),
 prodotto SaaS "Tensormesh Inference", clienti con colpi in cache oltre il 70% (venditore), nessun cliente nominato
 [fonte: T1009]. WEKA Augmented Memory Grid: incluso in NeuralMesh, provato su Oracle OCI [fonte: T1004]. VAST:
 35 GB/s verso una H100 con Dynamo [fonte: T1001]. Nvidia Dynamo KVBM: gratuito [fonte: T1001]. Prezzi: non trovati
 (pagina prezzi WEKA non letta).
 **(2) In casa?** Sì: "compagnia T" e "F" lo usano in produzione, banche e aziende di raccomandazione (nomi
 nascosti) [fonte: T1003]; DeepSeek ha 3FS, ByteDance InfiniStore [fonte: T1003].
-**(3) Chi paga e quanto** (`T1_valore.py`, A). Si conta: dollari di ore-GPU l'anno per una H100 se il riuso della
-KV toglie una quota s del lavoro. (dopo revisione) Il cliente dichiarato ha **GPU proprie**: per lui conta il costo di
-possesso, 1,17 $/h [fonte: T2021]; l'affitto 3,00-3,90 $/h [fonte: T1039] vale solo per chi affitta. Con s = 10-50%
-[ipotesi]: GPU propria **1.025-5.125 $ per GPU l'anno, a noi (25%) 256-1.281 $**; in affitto 2.628-17.082 $, a noi
-657-4.270 $.
-Secondo modo indipendente (`T1_indipendente.awk`, A): invece di supporre s, la ricavo simulando sessioni di agenti
-(10-30 turni, 2.000-5.000 token nuovi per turno, KV buttata durante lo strumento nel 30-80% dei casi, un token di
-uscita costa 10-30 volte uno di ingresso: tutte ipotesi). Contro un motore **senza** offload s = 22-88%; contro un
-motore con **offload in CPU già configurato** (il caso giusto per la regola severa: ricaricare costa il 20% del
-ricalcolo, ipotesi) s = **5-60%**, a 1,17 $/h **559-6.193 $ per GPU l'anno**. I due modi danno lo stesso ordine di
-grandezza: centinaia o poche migliaia di dollari a noi per GPU l'anno. Serve un cliente con decine di GPU.
+**(3) Chi paga e quanto** (`T1_valore.py`, A e R). Si conta: dollari l'anno per una H100 se il riuso della KV toglie
+una quota s del tempo-GPU. Per chi **affitta** vale l'affitto 3,00-3,90 $/h [fonte: T1039]: con s = 10-50% [ipotesi]
+2.628-17.082 $, a noi 657-4.270 $.
+(giro 2) **Per chi ha GPU proprie vale la regola unica** (la stessa di T1-B e T2-A; `T1_valore.py` sezione R):
+- domanda **ferma**: la GPU liberata non vale nulla come capacità; al massimo l'energia, se si spegne: 350-700 W
+  [fonte: T5005 riga 376] a 9,52-14,27 c/kWh [fonte: T5006, media USA] = 292-875 $ per GPU l'anno. Con s = 10-50%:
+  **29-438 $ l'anno, a noi 7-109 $**;
+- domanda che **cresce**: vale la capacità nuova evitata, al prezzo di quella che si comprerebbe davvero. Chi cresce
+  compra B200, che per token costa 4,2-6,3 volte meno dell'H100 [fonte: T4007 righe 51-52, un solo modello grande]:
+  un'ora-H100 liberata vale 0,19-0,28 $. Con s = 10-50%: **163-1.220 $ l'anno, a noi 41-305 $**. Solo se si
+  ricomprassero H100 (non verificato che convenga) varrebbe il conto di prima: 1.025-5.125 $, a noi 256-1.281 $.
+- 1,17 $/h è il costo di possesso di un **grande** compratore ("Large-hyperscaler-volume ownership" [T4007 riga 45]): un
+  piccolo paga di più.
+Secondi modi:
+- `T1_indipendente.awk` parte A (simulazione di sessioni, tutte ipotesi): s = 5-60% contro un motore con offload già
+  configurato. (giro 2) **È un tetto, non una stima**: la HBM tenuta durante la pausa non costa nulla nel modello.
+- (giro 2) **Secondo modo davvero indipendente**, `T1_ritenzione.awk`: conta il tempo-GPU e fa pagare la HBM occupata
+  durante la pausa (KV × durata / HBM disponibile). Ingressi diversi dal primo modo: prompt di sistema 32.000 token e 20
+  turni [R7001 righe 328, 349], pause 2-30 s [R7001 riga 309], ricarica a 4 GB/s (rete da 32 Gbps [T1003]) o 35 GB/s
+  (VAST verso una H100 [T1001 riga 40]); velocità di prefill 5.000-20.000 token/s, token per turno: ipotesi. Esito:
+  - tenere la KV in HBM batte la **ricarica** da un offload veloce (35 GB/s) solo per pause sotto **1,7 s**; le pause
+    degli agenti sono 2-30 s: **s = 0%**. Con offload lento (4 GB/s) s = 0-66%;
+  - batte il **ricalcolo** per pause sotto 24-96 s: senza offload s = 0-91%.
+  - Quindi contro un motore con offload veloce già configurato (il caso della regola severa) il cuneo vale **circa
+    zero**; vale solo dove la ricarica è lenta o l'offload non è acceso.
+- **I due modi NON danno lo stesso ordine di grandezza** (prima avevo scritto il contrario): 5-60% (tetto, senza costo
+  della HBM) contro 0% (offload veloce) - 66% (offload lento). La parte che decide è la velocità della ricarica, che la
+  prova sotto misura.
 Chi firma: il capo dell'infrastruttura di un piccolo cloud GPU o di un team che serve modelli propri.
 **(4) Difendibile contro "lo rifaccio con Claude e open source"?** No per la parte base (è già open source e di
-Nvidia). Forse sì per la misura neutrale "quanto mi fa risparmiare davvero", ma Tensormesh la regala nel prodotto.
+Nvidia). (giro 2) No neanche per il cuneo: priorità per agente in Dynamo + SGLang e in TensorRT-LLM sono gratuite, il
+TTL è nel programma di Nvidia [R7001, T5003, T5004]. Forse sì per la misura neutrale "quanto mi fa risparmiare
+davvero", ma Tensormesh la regala nel prodotto.
 
 **Prova che decide:** su una H100 affittata, un agente di programmazione aperto (es. SWE-Bench) servito con vLLM
-in tre modi: senza offload, con offload in CPU configurato bene, con ritenzione durante gli strumenti (codice di
-Continuum, oggi un fork degli autori, non vLLM: non verificato). Si misurano ore-GPU per compito. Costo stimato:
+in quattro modi: senza offload, con offload in CPU configurato bene, con ritenzione durante gli strumenti (codice di
+Continuum, oggi un fork degli autori, non vLLM: non verificato), e (giro 2) SGLang dentro Dynamo con priorità per
+agente (`--enable-priority-scheduling`, `--radix-eviction-policy priority`, HiCache [T5002]). Si misurano ore-GPU per
+compito. Se il quarto modo arriva entro il 10% del terzo, il cuneo è configurazione e cade. Costo stimato:
 10-20 ore a 3-4 $/h = 30-80 $ [deduzione da T1039].
 Non si fa sulla macchina Linux da 4 CPU e 16 GB: serve una GPU. Serve il sì di Mirko.
 
-**Esito: candidato debole (solo il cuneo "agenti"; la base è B scheda 2 del registro, già debole).** La scarsità è
-vera e il mercato è validato, ma la parte "architettura diversa" è già una configurazione gratuita (vLLM, Dynamo,
-LMCache, llm-d) e il cuneo che resta (agenti) è studiato dallo stesso gruppo che ha la società con 24,5 M$. Con il
-costo di possesso il valore per GPU scende di circa 2,6-3,3 volte. Non scartata: un cuneo resta finché la prova sopra
-non dice quanto vale.
+**Esito: candidato debole (solo il cuneo "agenti"; la base è B scheda 2 del registro, già debole), più debole dopo il
+giro 2.** La scarsità è vera e il mercato è validato, ma la parte "architettura diversa" è già una configurazione
+gratuita (vLLM, Dynamo, LMCache, llm-d) e (giro 2) **il cuneo è in arrivo come funzione gratuita di Dynamo**: la
+priorità per agente è già configurazione (SGLang, TensorRT-LLM), il TTL è "future API work" di Nvidia [R7001, T5003,
+T5004]. Il secondo modo indipendente dice che contro un offload veloce già acceso la ritenzione vale circa zero. Con GPU
+proprie il valore è zero a domanda ferma e 41-305 $ a noi per GPU l'anno se la domanda cresce (capacità nuova B200).
+Non scartata: oggi il TTL in produzione non c'è (T5003) e vLLM non ha la priorità nella ritenzione (solo ricerca); la
+prova sopra dice quanto vale.
 
 ---
 
@@ -159,7 +217,8 @@ richiesta (non la divisione della GPU), e le prove nuove sotto (Run:ai GPU Memor
 1. Collo di bottiglia: **in parte**. GPU care e poco usate: media 5% su "decine di migliaia" di cluster Kubernetes
    nel cloud (Cast AI, dato del venditore) [fonte: T1030]. (dopo revisione) Su "un modello per GPU": Alibaba scrive
    che oltre il 90% dei modelli è usato poco e che la soluzione standard è "riservare almeno un'istanza per modello"
-   [fonte: R2003].
+   [fonte: R2003]. (giro 2) Quel 90% si riferisce al **catalogo mondiale** ("Hugging Face now hosts over one million
+   models" [R2003 riga 33]), non ai modelli di una singola azienda.
 2. Architettura alternativa: **sì**: la GPU diventa una cache dei modelli, la RAM il deposito [fonte: T1026].
 3. Vantaggio strutturale: **in parte**. Cambio modello da 30-100 s a 0,1-6 s (venditore/progetto) [fonte: T1026];
    ma serve RAM per i pesi (livello 1), che oggi è cara [fonte: T1032, T1034].
@@ -178,7 +237,9 @@ to the CPU memory"; si accende con `global.core.swap.enabled`, poi `gpuResourceO
 `cpuSwapMemorySize` sul gruppo di nodi; "warm start that takes only a fraction of a second to a few seconds"
 [fonte: R2001]. Nvidia dal 13/10/2026 dichiara open source "the full platform" Run:ai, gratis come "Community
 Product" [fonte: T4004]; che il GPU Memory Swap sia dentro la parte open source **non l'ho verificato** (T4004 non lo
-nomina). È configurazione più progetti gratuiti.
+nomina). (giro 2) Anche l'avvio a freddo dei modelli si accorcia con configurazione gratuita: Model Streamer, open
+source, "integrated upstream" in vLLM con `--load-format runai_streamer` [fonte: T4004 righe 170-179]. È
+configurazione più progetti gratuiti.
 
 **Difensore (cosa resta, dopo revisione):** llmux tiene **un solo modello attivo per volta** e ha una politica FIFO
 [fonte: T1027]; le regressioni di vLLM sul sonno (v0.14+) vanno corrette con patch [fonte: T1027]. In Run:ai la scelta
@@ -186,8 +247,11 @@ di **dove mandare ogni richiesta** resta all'amministratore: "Using an applicati
 can control to which server each inference request is sent"; lo swap rallenta se più modelli lavorano insieme e
 "it is important to evaluate whether memory swapping is suitable" [fonte: R2001]. Quindi un regolatore della flotta
 esiste in parte (Run:ai fa lo swap, non la regola su quale modello mettere dove); Aegaeon fa anche la regola, ma è
-interno ad Alibaba [fonte: R2003] (se il codice sia pubblico: non verificato). Il buco che resta è piccolo: chi serve
-molti modelli, non usa Run:ai e non lo vuole installare.
+interno ad Alibaba [fonte: R2003] (se il codice sia pubblico: non verificato). (giro 2) Un limite di Run:ai a favore
+del buco: la RAM della CPU per i modelli parcheggiati è "limited" e va limitata dall'amministratore; l'esempio della
+pagina suppone GPU condivise da 2-4 carichi ("assuming", è un esempio, non una misura) [fonte: R2001 riga 239], meno
+dei 10 modelli su 1-3 GPU dello scenario sotto. Il buco che resta è piccolo: chi serve molti modelli, non usa Run:ai e
+non lo vuole installare.
 
 **(1) Chi lo vende già:** Nvidia Run:ai (GPU Memory Swap) [fonte: R2001], venduto come prodotto con supporto e dal
 13/10/2026 anche open source [fonte: T4004]; Aegaeon in casa Alibaba [fonte: R2003]. Modal, Baseten: non letti.
@@ -195,13 +259,25 @@ molti modelli, non usa Run:ai e non lo vuole installare.
 **(3) Chi paga e quanto** (`T1_valore.py`, B). Si conta: GPU liberate in un anno mettendo 10 modelli su meno GPU
 con obiettivo di uso 60%, **meno la RAM in più** (dopo revisione). RAM: 160 GB per 10 modelli 8B in BF16 [deduzione]
 a 47,9 $/GB (DDR5 64 GB a 3.066,99 $ [fonte: T4001]) = 7.667 $, cioè 2.556 $ l'anno in 3 anni [ipotesi].
-Prezzo GPU: 1,17 $/h per chi ha GPU proprie [fonte: T2021], 3,00-3,90 $/h solo per chi affitta [fonte: T1039].
-- Formula (Python): uso 5% → 10→1 GPU: GPU proprie **89.687 $ l'anno, a noi 22.422 $**; in affitto 233.964-304.920 $,
-  a noi 58.491-76.230 $. Uso 20% → 10→4: proprie 58.939 $ (a noi 14.735 $). Uso 50% → 10→9: proprie 7.693 $ (a noi 1.923 $).
+Prezzo GPU: 3,00-3,90 $/h solo per chi affitta [fonte: T1039]. Per chi ha GPU proprie (giro 2) **vale la regola
+unica** (la stessa di T1-A e T2-A, `T1_valore.py` sezione R): a domanda **ferma** le GPU liberate valgono solo
+l'energia se si spengono (292-875 $ per GPU l'anno [T5005, T5006]); se la domanda **cresce** (nuovi modelli da
+servire) valgono il posto nuovo evitato, al prezzo della scheda che si comprerebbe davvero per un modello 8B: dalla
+RTX PRO 6000 a 0,68 $/h [fonte: T2020 riga 57] fino a ricomprare una H100 a 1,17 $/h [fonte: T2021] (costi di
+possesso da grande compratore [T4007 riga 45]: un piccolo paga di più).
+- Formula (Python), GPU liberate: uso 5% → 10→1; uso 20% → 10→4; uso 50% → 10→9.
 - Secondo modo indipendente (`T1_indipendente.awk`, B): simulazione minuto per minuto per 30 giorni, modelli accesi a
-  raffiche (media 10 minuti, ipotesi), GPU che bastano nel 99% dei minuti. Uso 5% → servono **3** GPU, non 1: GPU
-  proprie 69.189 $ (a noi 17.297 $); uso 20% → 5 GPU, non 4: 48.690 $ (a noi 12.173 $); uso 50% → 9 GPU, uguale.
-  La formula sopravvalutava i casi a uso basso perché ignorava le raffiche contemporanee.
+  raffiche (media 10 minuti, ipotesi), GPU che bastano nel 99% dei minuti. Uso 5% → servono **3** GPU, non 1; uso 20%
+  → 5, non 4; uso 50% → 9, uguale. La formula sopravvalutava i casi a uso basso perché ignorava le raffiche.
+- Valori l'anno, già tolta la RAM (2.556 $), simulazione (formula tra parentesi):
+
+| Uso | Affitto (simulazione a 3,90 $/h; formula 3,00-3,90) | GPU proprie, domanda ferma (solo energia) | GPU proprie, domanda che cresce (RTX PRO 6000 - H100) | A noi 25%, domanda che cresce |
+|---|---|---|---|---|
+| 5% | 236.592 a 3,90 $/h (233.964-304.920) | -513 / 3.569 (71 / 5.320) | 39.142-69.189 (51.055-89.687) | 9.785-17.297 (12.764-22.422) |
+| 20% | 168.264 a 3,90 $/h (155.124-202.428) | -1.096 / 1.819 (-805 / 2.694) | 27.228-48.690 (33.185-58.939) | 6.807-12.173 (8.296-14.735) |
+| 50% | 31.608 a 3,90 $/h (23.724-31.608) | negativo (-2.264 / -1.681) | 3.401-7.693 | 850-1.923 |
+
+  A domanda ferma la RAM in più può costare più dell'energia risparmiata: valore **circa zero o negativo**.
 Il valore dipende tutto dall'uso reale per modello, che non conosco (il 5% di Cast AI [T1030] è una media di cluster,
 non per modello).
 **(4) Difendibile?** Debole: un cliente con un ingegnere rifà llmux + un po' di regole.
@@ -209,10 +285,13 @@ non per modello).
 **Prova che decide:** 4-10 modelli piccoli su 1-2 GPU affittate, traffico sintetico con picchi; misurare latenza in
 più e GPU risparmiate rispetto a "un modello per GPU". Costo 20-60 $ di GPU [deduzione da T1039]. Non si fa senza GPU.
 
-**Esito: candidato debole, più debole di prima (dopo revisione).** Il problema ora è provato (Aegaeon: oltre il 90%
-dei modelli usati poco, R2003), ma la soluzione è un'impostazione di Run:ai (R2001), che Nvidia ha reso open source
-(T4004), oltre a vLLM sleep mode e llmux. Resta solo chi serve molti modelli senza Run:ai, e il valore con GPU proprie
-è circa 2,6-3,3 volte più basso di quanto scritto prima. Nessuna prova che qualcuno paghi un terzo.
+**Esito: candidato debole, più debole di prima (dopo revisione e giro 2).** Il problema è provato per le piattaforme
+con molti modelli (Aegaeon: oltre il 90% dei modelli del catalogo mondiale usati poco, R2003), ma la soluzione è
+un'impostazione di Run:ai (R2001), che Nvidia ha reso open source (T4004), oltre a vLLM sleep mode, llmux e Model
+Streamer. Resta solo chi serve molti modelli senza Run:ai. (giro 2) Con GPU proprie il valore è **circa zero a domanda
+ferma**; se la domanda cresce, a uso 5% è 39.142-89.687 $ l'anno (prima 236.520-307.476 $ a prezzo d'affitto senza
+RAM: da 2,6 a 7,9 volte più basso; con la sola H100 2,6-3,4 volte con la formula, 3,4-4,4 con la simulazione).
+Nessuna prova che qualcuno paghi un terzo.
 
 ---
 
@@ -253,6 +332,9 @@ tolto]: togliere memoria riduce la licenza solo per chi ha Enterprise Edition.
   a 47,9 $/GB [fonte: T4001] in 3-5 anni, **1.917-23.961 $ l'anno, a noi 479-5.990 $**.
 - **Cliente Enterprise (a GB):** supporto 22% sulla licenza dei GB tolti (206-220 $/GB l'anno [fonte: T1008, T1006])
   **se** SAP lascia ridurre i GB in licenza (non verificato): 41.250-330.000 $ l'anno, a noi 10.312-82.500 $.
+  (giro 2) 206-220 $/GB è una **media**: la licenza è "a tiered pricing model, meaning the more you buy, the cheaper the
+  unit cost becomes" [fonte: T1008 riga 38], quindi gli ultimi GB di un sistema da 2-5 TB costano meno della media e
+  questi numeri sono **alti** (quanto, non verificato: listino a gradini non pubblico).
 - Il TCO di SNP (250.000 €/TB l'anno, 50.000-375.000 € l'anno, a noi 12.500-93.750 €) resta solo come tetto del
   venditore: non vale per i clienti Runtime.
 I prezzi di T1008 sono del 2021.
@@ -330,8 +412,8 @@ diventata scarsa (DRAM).
 
 | Idea | Regola severa | Esito |
 |---|---|---|
-| A. KV cache a livelli, cuneo agenti (base = registro B scheda 2) | parte base = configurazione (vLLM, Dynamo, LMCache, llm-d) | candidato debole (solo il cuneo) |
-| B. GPU come cache dei modelli (vicina a registro B scheda 3) | vLLM sleep mode + llmux + Run:ai GPU Memory Swap | candidato debole, più debole dopo revisione |
+| A. KV cache a livelli, cuneo agenti (base = registro B scheda 2) | parte base = configurazione (vLLM, Dynamo, LMCache, llm-d); cuneo: priorità per agente già in Dynamo + SGLang e TensorRT-LLM, TTL in programma (giro 2) | candidato debole (solo il cuneo), più debole dopo il giro 2 |
+| B. GPU come cache dei modelli (vicina a registro B scheda 3) | vLLM sleep mode + llmux + Run:ai GPU Memory Swap + Model Streamer | candidato debole, più debole dopo revisione; circa zero con GPU proprie a domanda ferma |
 | C. HANA: dati freddi fuori dalla RAM | archiviazione SAP + SNP (NSE: solo ricerca); licenza Runtime non a GB | candidato debole; per i clienti Runtime valore piccolo |
 | D. Redis/Valkey su flash | su AWS basta il tipo di nodo | scartato (cloud); server propri non verificato |
 | E. Vettori su disco/object storage | OpenSearch on_disk; turbopuffer | scartato |
@@ -340,9 +422,13 @@ diventata scarsa (DRAM).
 
 Nessun candidato forte in T1. Il motivo comune, con prove: in memoria e dati l'architettura alternativa è già
 arrivata dentro il software gratuito (vLLM, Kafka, OpenSearch) o è venduta da chi ha raccolto molto (Tensormesh,
-WEKA, turbopuffer, SNP). La più vicina a OLIX resta A (il cuneo "agenti"); la prova sopra (30-80 $ di GPU) dice se
-vale qualcosa. Dopo la revisione nessun verdetto è cambiato di categoria: A, B, C restano "deboli", B e C più deboli
-nei numeri (costo di possesso delle GPU, RAM, licenza Runtime).
+WEKA, turbopuffer, SNP). (giro 2) Tolto "la più vicina a OLIX resta A": non regge, perché anche il cuneo di A è in
+gran parte configurazione gratuita di Nvidia (Dynamo, SGLang, TensorRT-LLM) e il secondo modo indipendente lo dà
+vicino a zero contro un offload veloce. Nessuna delle tre deboli è chiaramente sopra le altre: A, B, C hanno ognuna un
+buco stretto (A: vLLM e il TTL non ancora in produzione; B: chi serve molti modelli senza Run:ai; C: clienti HANA
+Enterprise). La prova di A (30-80 $ di GPU, con il quarto modo) resta la più economica da fare. Dopo i due giri di
+revisione nessun verdetto è cambiato di categoria: A, B, C restano "deboli", tutte più deboli nei numeri (costo di
+possesso, regola delle GPU proprie, RAM, licenza Runtime, prezzi a gradini).
 
 ## Cosa non ho potuto verificare
 
@@ -355,7 +441,14 @@ nei numeri (costo di possesso delle GPU, RAM, licenza Runtime).
 - Se il codice di Aegaeon (Alibaba) è pubblico.
 - Se SAP lascia ridurre i GB della licenza HANA Enterprise e incassare il risparmio sul supporto.
 - I parametri delle due simulazioni in `T1_indipendente.awk` (turni, token, probabilità di buttare la KV, raffiche):
-  tutte ipotesi.
+  tutte ipotesi. (giro 2) In `T1_ritenzione.awk` sono ipotesi la velocità di prefill (5.000-20.000 token/s per un 8B
+  su H100), i token per turno e la HBM libera (60 GB); la velocità per utente viene da un altro modello [T4007].
+- (giro 2) Se vLLM ha già la priorità nella ritenzione della KV (forum vLLM scaricato vuoto, T5001; solo ricerca dice
+  "non ancora"). Perché il TTL sperimentale di Dynamo v1.0 non è nell'ultima versione (T5002 contro T5003).
+- (giro 2) Il consumo vero di una H100 ferma o spenta nel server (uso solo il TDP della scheda, T5005) e il prezzo
+  dell'energia fuori dagli USA.
+- (giro 2) Il rapporto 4,2-6,3 di costo per token B200/H100 è misurato su un solo modello grande (T4007): per i
+  modelli piccoli non verificato.
 - Prezzi di WEKA, VAST, Tensormesh, SNP: non pubblici o pagine bloccate.
 - Il funzionamento di NSE e il caso Denner: pagine SAP bloccate (T1007, T1021, T1024).
 - Quante aziende hanno "un modello per GPU" con uso basso: nessun dato trovato; il 5% di Cast AI è una media di

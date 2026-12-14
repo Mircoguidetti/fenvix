@@ -11,6 +11,10 @@ dati in `calcoli/dati_U1_kit/`), `calcoli/U1_ram_nvme_rapporto.{py,out}`, `calco
 calcolo). Ho dato ragione al revisore solo con file e riga. `lab/gto-picco/README.md` non esiste: come chiesto, ho
 ignorato quella prova (non ho usato i suoi risultati né il suo codice; ho scaricato io gli stessi dati pubblici KIT da
 Zenodo, file identici).
+*Nota aggiunta alla fine:* il README è comparso dopo il mio lavoro (14/12). L'ho letto solo per confronto: il suo
+programma (`lab/gto-picco/picco_gruppo.py`, diverso dal mio) sugli stessi dati dà KIT 2016 tutte e 20 = **0,798** e
+KIT 2017 N=20 = **0,708** sul picco annuo; il mio `U1_gto_fee_sim.out` dà 0,798 e 0,709. È un terzo controllo
+indipendente del rapporto naturale. Il lab misura solo la diversità naturale, non il coordinamento: non cambia la fee.
 
 **Limiti onesti.** Lette per intero solo U5001, U5002, U5010 (e U3020, U3023 rilette); le altre fonti nuove lette in
 parte (corpo dell'articolo o capitoli trovati con `grep`). U5003, U5004, U5009 scaricate e non lette. Bloccate:
@@ -35,7 +39,7 @@ U5015 (404), U5016 (000), U5017 (403), U5022 (403).
 | U1-11 | Accettato | regola "un concorrente non scarta" (istruzioni-giro r.27) | F: "debole / non approfondita" |
 | U1-12 | Accettato | U1032 vuota | Lette per intero 29 → 28 |
 | U3-1 | **Accettato**, con una precisazione | U3015 r.447-457; U5021 r.52-55; U5023 r.441, r.589-608 | Tre basi di costo; valore che dipende da noi su base B |
-| U3-2 | Accettato | istruzioni-ricercatori r.18 | 24 → 20 (2 fonti rilette per intero, 4 spostate in "in parte") |
+| U3-2 | Accettato | istruzioni-ricercatori r.32, r.45 | 24 → 20 (2 fonti rilette per intero, 4 spostate in "in parte") |
 | U3-3 | Accettato | U3018 r.77, r.81, r.84-87; U3019 r.54 | Stessa finestra (3 anni): 50-85 punti; 20 punti solo come caso basso |
 | U3-4 | Accettato | U3027 r.60 | F: "scartata con condizione" |
 | U3-5 | Accettato | U3006 r.104 | Attribuzione a Moor |
@@ -99,7 +103,7 @@ Altri valori del software, controllati:
 - **Generatori diesel:** nessun prezzo trovato (non verificato).
 - **Valore sociale lordo** (tetto massimo, non disponibilità a pagare): mediana 1.217 € per MWh non fornito in media
   tensione [U5005 r.1760]; BCG: 10-40 G€/anno per ~10.000 aziende [U5002 r.71-73]. Ecorys stessa dice che il lordo
-  sovrastima [U5005 r.240-247]: non lo uso nella fee.
+  sovrastima [U5005 r.224, r.235]: non lo uso nella fee.
 - **Limite (dalla fonte):** il GTO aiuta "in alcuni casi", dipende da posizione, gruppo e tempi [U1009 r.46]; tutti
   i membri devono stare sullo stesso "stroomveld" [R5011 r.316].
 
@@ -124,7 +128,7 @@ valore della congestione, non con la tariffa [U5006 r.1920-1937]) [deduzione].
   GTO firmato [R5013 r.22].
 - **Hapert:** 5 aziende → 12; tengono il 60-70% della somma dei contratti [R5011 r.299, r.302].
 - **Lage Weide (Kenter Groendus):** 5 aziende; il solo impianto frigo sposta 0,5-1 MW [R5007 r.34, r.38].
-- **Pannenweg:** 20 aziende, EMS su sole e batterie [U5012 r.25, r.39].
+- **Pannenweg:** 20 aziende, EMS a Nederweert su sole e batterie [U5012 r.25, r.39].
 - **Nessun hub pubblica il rapporto misurato** picco di gruppo / somma dei picchi (cercato; non trovato).
 - **Dato misurato che ho usato (metodo B):** 20 aziende industriali tedesche, quarto d'ora (KIT, Zenodo 3899018): gruppi
   di 8 → rapporto naturale **0,856** annuo (p10 0,816, p90 0,893) e **0,893** sul massimo mensile
