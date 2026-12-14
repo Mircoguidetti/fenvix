@@ -1,11 +1,5 @@
 Provider 100 x 512 GB. k=30%, u=1.0, b=0.0. Prezzo tetto 17.97 euro/GB/anno.
-Lettura NVMe D = 25.0 us: il pool batte l'NVMe solo se la rete X < D.
-
-Punto di pareggio X* (sopra X* il pool non aggiunge nulla) per diverse letture NVMe D:
-  D = 10 us -> X* = 10 us
-  D = 20 us -> X* = 20 us
-  D = 25 us -> X* = 25 us
-  D = 40 us -> X* = 40 us
+Lettura NVMe D = 25.0 us. Pareggio: vedi S3_pareggio_D.py (qui X = D per ipotesi del modello).
 
 == VPS medio, dopo = prima (ipotesi): livelli (A) +19,749 GB; dopo i livelli p=0.9, RAM bloccata 1.6% = 819 GB
   X (us)  a=0.8 Lnvme=43.2  a=0.8 Lnvme=63.2  a=1.0 Lnvme=43.2  a=1.0 Lnvme=63.2  a=1.2 Lnvme=43.2  a=1.2 Lnvme=63.2
