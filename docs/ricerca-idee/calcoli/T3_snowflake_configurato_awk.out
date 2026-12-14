@@ -6,3 +6,15 @@ SIMULAZIONE (awk) crediti/mese, da confrontare con T3_snowflake_configurato.py
   esterna 24/7,  1.0 query/min:   472.2 crediti/mese -> risparmio   4852- 10518 $/anno, a noi  1213- 2629
   esterna 24/7,  5.0 query/min:   716.4 crediti/mese -> risparmio  10714- 19311 $/anno, a noi  2679- 4828
   esterna 24/7, 20.0 query/min:   960.4 crediti/mese -> risparmio  16570- 28095 $/anno, a noi  4143- 7024
+(giro 2) motore DuckDB AL SECONDO (1-4 CU x 0,25 $/CU-ora) e result cache non garantito (rho)
+  interna, dati ogni    5 min, rho 1.0:  58.7 crediti/mese, DuckDB  5.87-23.47 $/mese -> risparmio  1126- 2042 $/anno, a noi  282- 510
+  interna, dati ogni   60 min, rho 1.0:   4.9 crediti/mese, DuckDB  5.87-23.47 $/mese -> risparmio     0-  106 $/anno, a noi    0-  26
+  interna, dati ogni   60 min, rho 0.5:  32.6 crediti/mese, DuckDB  5.87-23.47 $/mese -> risparmio   501- 1104 $/anno, a noi  125- 276
+  interna, dati ogni   60 min, rho 0.0:  58.7 crediti/mese, DuckDB  5.87-23.47 $/mese -> risparmio  1126- 2042 $/anno, a noi  282- 510
+  interna, dati ogni 1440 min, rho 1.0:   0.6 crediti/mese, DuckDB  5.87-23.47 $/mese -> risparmio     0-    0 $/anno, a noi    0-   0
+  interna, dati ogni 1440 min, rho 0.5:  30.2 crediti/mese, DuckDB  5.87-23.47 $/mese -> risparmio   442- 1016 $/anno, a noi  111- 254
+  interna, dati ogni 1440 min, rho 0.0:  58.7 crediti/mese, DuckDB  5.87-23.47 $/mese -> risparmio  1126- 2042 $/anno, a noi  282- 510
+  esterna 24/7,  0.2 query/min:  137.6 crediti/mese, DuckDB   2.39-  9.54 $/mese -> risparmio  3189- 4926 $/anno, a noi  797-1231
+  esterna 24/7,  1.0 query/min:  469.8 crediti/mese, DuckDB  11.93- 47.71 $/mese -> risparmio 10702-16769 $/anno, a noi 2676-4192
+  esterna 24/7,  5.0 query/min:  716.4 crediti/mese, DuckDB  60.16-240.62 $/mese -> risparmio 14307-25070 $/anno, a noi 3577-6268
+  esterna 24/7, 20.0 query/min:  959.2 crediti/mese, DuckDB 239.80-959.21 $/mese -> risparmio 11511-31654 $/anno, a noi 2878-7913

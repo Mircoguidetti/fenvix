@@ -5,22 +5,26 @@ Non ho letto memo, registro o altre schede.
 
 ## Fonti
 
-**Lette per intero (24):** U3001-splunk-faq, U3002-cribl-300m, U3003-s1-observo, U3004-sentinel-lake-ga,
+**Lette per intero (20):** U3001-splunk-faq, U3002-cribl-300m, U3003-s1-observo, U3004-sentinel-lake-ga,
 U3005-sentinel-billing, U3006-splunk-pricing-shift, U3008-paddle-ios-ext, U3009-rc-iap-vs-web,
 U3010-appcharge-58m, U3011-appcharge-26m, U3012-scotusblog-apple, U3013-macrumors-feefight,
-U3015-twilio-verify-price, U3016-nhs-passkeys, U3017-yahoojp-passkeys, U3018-corbado-enterprise,
-U3019-fido-vicroads, U3020-snowflake-datometry, U3021-ms-ora2pg-ai, U3022-aws-plsql-claude,
-U3023-vmware-72core, U3027-aiven-kip1150, U3028-confluent-warpstream, U3030-sqlserver-airbyte.
+U3016-nhs-passkeys, U3017-yahoojp-passkeys, U3018-corbado-enterprise, U3019-fido-vicroads,
+U3020-snowflake-datometry, U3023-vmware-72core, U3027-aiven-kip1150, U3028-confluent-warpstream.
+(U3020 e U3023 riletti dalla prima all'ultima riga con `sed -n` il 14/12, dopo la revisione.)
 
-Nota onesta sul metodo: per U3015, U3020, U3021, U3022, U3023, U3030 le righe di menu (righe corte di navigazione,
-ripetute) le ho scorse a blocchi o filtrate con `awk 'length>N'`; il testo dell'articolo l'ho letto tutto.
+**Lette in parte (4):** U3015-twilio-verify-price, U3021-ms-ora2pg-ai, U3022-aws-plsql-claude,
+U3030-sqlserver-airbyte: righe filtrate con `awk 'length>N'`, quindi non lette per intero come chiede il metodo
+(corretto dopo il rilievo U3-2; prima erano contate tra le "lette per intero", e il totale era 24).
+**Fonti nuove (14/12, lette in parte):** U5021 (Plivo Verify, prezzi), U5023 (Twilio, prezzi SMS USA e sovrapprezzi
+operatori). **Bloccata:** U5022 (Vonage Verify, 403).
 
 **Bloccate (6):** U3007 e U3026 (courthousenews, HTTP 403), U3014 (Twilio support, aumento tariffe T-Mobile
 gennaio 2026, 403), U3024 (brentozar, 403), U3025 (gamesbeat Appcharge 1 miliardo, 403), U3029 (PDF listino
 SQL Server 2025, 403). Per lo stesso fatto ho usato altre fonti dove possibile (U3012/U3013 per lo stato legale
 Apple, U3030 per i prezzi SQL Server); l'aumento T-Mobile resta **non verificato**.
 
-**Calcoli:** `docs/ricerca-idee/calcoli/U3_sms_passkey.py/.awk`, `U3_appstore_web.py/.awk`,
+**Calcoli:** `docs/ricerca-idee/calcoli/U3_sms_passkey_v2.py/.awk` (ricalcolo dopo la revisione, sostituisce i
+numeri di `U3_sms_passkey`), `U3_sms_passkey.py/.awk`, `U3_appstore_web.py/.awk`,
 `U3_licenze_core.py/.awk` (con file `.out` e `_awk.out`). I due metodi danno gli stessi numeri (differenza NHS
 0,0167 vs 0,0160 GBP perché uno usa la formula della rampa e l'altro la somma mese per mese).
 
@@ -45,13 +49,13 @@ serve, a team sicurezza di aziende medio-grandi che pagano il SIEM a GB; pagati 
   all'ingresso, si paga quando si cerca; obiettivo dichiarato "aggiungere uno zero ai dati a costo uguale"
   [fonte: U3006]. La pagina prezzi Splunk offre già Ingest/Edge Processor per filtrare prima e Federated Search
   per cercare i dati "dove stanno" (S3) [fonte: U3001].
-- Microsoft Sentinel: data lake GA dal 30/09/2025 [fonte: U3004]; basta cambiare una tabella da "Analytics" a
-  "Lake" in "Data management > Tables" per pagare il livello economico [fonte: U3005]. È una **configurazione**.
+- Microsoft Sentinel: data lake GA dal 30/09/2025 [fonte: U3004]; le tabelle "with retention set to data lake tier only" si
+  pagano al livello economico [fonte: U3005 r.124] (il percorso di menu che scrivevo prima non è nella fonte). È una **configurazione**.
 - Il mercato "pipeline davanti al SIEM" è già preso: Cribl oltre 300 M$ di ARR nel 2025, ~50% delle Fortune 100
   [fonte: U3002, numeri del venditore]; SentinelOne compra Observo AI per ~225 M$ [fonte: U3003].
 
-**Difensore.** Il dolore è vero: Splunk stesso dice che i clienti "sono ancora preoccupati per i costi in
-crescita" [fonte: U3006, analista Moor]. Datadog non l'ho studiato: lì il pedaggio potrebbe restare (non verificato).
+**Difensore.** Il dolore è vero: l'analista di Moor Insights scrive che i clienti di Splunk "sono ancora
+preoccupati per i costi in crescita" [fonte: U3006 r.104] (non è Splunk a dirlo: corretto). Datadog non l'ho studiato: lì il pedaggio potrebbe restare (non verificato).
 
 **5 caratteristiche OLIX:** 1 collo di bottiglia: in parte (costo, non scarsità) [U3006]; 2 architettura
 diversa: in parte (separare storage e analisi) ma ormai dentro i prodotti [U3004, U3006]; 3 vantaggio strutturale:
@@ -102,14 +106,25 @@ pagamento permesso da un giudice, non un'architettura); 3 in parte (dipende dall
 
 ---
 
-## Idea C — Pedaggio SMS OTP → passkey (candidato debole, il migliore del giro)
+## Idea C — Pedaggio SMS OTP → passkey (candidato debole; più basso dopo la revisione)
 
 **Cosa vendiamo e a chi:** un livello "passkey-first" che si mette sopra il login esistente e sposta i login da
 SMS OTP a passkey, per aziende B2C con ≥1 milione di OTP al mese; pilot fisso, poi % delle fatture SMS in meno.
 
-**Il pedaggio.** Twilio Verify: 0,05 $ per verifica riuscita + 0,0083 $ per SMS USA; i tentativi SMS si pagano
-anche se l'utente non finisce [fonte: U3015]. Con 1 milione di OTP/mese = **699.600 $/anno**
-[`U3_sms_passkey.out`]. L'aumento delle tariffe operatori 2026 (T-Mobile) è **non verificato** (pagina bloccata U3014).
+**Il pedaggio (corretto dopo il rilievo U3-1).** Twilio Verify: 0,05 $ per verifica riuscita + 0,0083 $ per SMS
+USA; i tentativi SMS si pagano anche se l'utente non finisce [fonte: U3015 r.409-410, r.439, r.468-469]. L'85,8% è la
+**tariffa della piattaforma Verify** (uguale per email, voce, push, TOTP [U3015 r.447-457]), non il costo
+dell'operatore. Tre costi per OTP [`U3_sms_passkey_v2.out`]:
+- A) Twilio Verify SMS: 0,0583 $ → 1 M OTP/mese = 699.600 $/anno;
+- B) solo SMS + sovrapprezzo operatore: 0,0083 $ [U5023 r.441] + media semplice dei sovrapprezzi long code USA
+  0,0044 $ [U5023 r.589-608] = 0,0127 $ → 152.880 $/anno;
+- C) solo SMS: 0,0083 $ → 99.600 $/anno.
+**Quale paga il cliente se cambia:** chi lascia Verify per un fornitore senza tariffa di verifica paga B (Plivo:
+"$0 Verification fee", protezione frodi inclusa [U5021 r.52-55]; il prezzo SMS USA di Plivo non era nella pagina
+scaricata: non verificato). Lo può fare **senza passkey**: quindi il valore che dipende da noi va calcolato su B, non
+su A. Chi sposta i login su passkey dentro Twilio Verify ("Pilot program" [U3015 r.479]) potrebbe pagare ancora la
+base 0,05 $ (prezzo pilota non pubblico: non verificato). Se il canone 0,0083 di Verify includa già i sovrapprezzi:
+non verificato. L'aumento T-Mobile 2026 resta **non verificato** (U3014 bloccata).
 
 **L'architettura diversa.** La passkey è una firma fatta dal telefono dell'utente: niente messaggio, niente
 operatore, quindi il pedaggio per messaggio sparisce per quei login. Prove che funziona e fa risparmiare:
@@ -139,9 +154,15 @@ operatore, quindi il pedaggio per messaggio sparisce per quei login. Prove che f
   prodotto/esperimenti, adatto a un fondatore con Claude.
 - Il risparmio **si misura bene**: numero di SMS in fattura prima/dopo, con gruppo di controllo. È il caso più
   pulito del giro per farsi pagare a percentuale.
-- Con 1 M OTP/mese: passaggio dal 10% (fai-da-te) al 30% (VicRoads a 7 settimane) = 139.920 $/anno di risparmio
-  incrementale → 27.984 $/anno per noi al 20%; con 10 M OTP/mese → 279.840 $/anno [`U3_sms_passkey.out`, verificato
-  in awk].
+- Con 1 M OTP/mese, valore che dipende da noi (costo B, quota 20%) [`U3_sms_passkey_v2.out`, rifatto in awk
+  `U3_sms_passkey_v2_awk.out`]:
+  - stessa finestra di 3 anni, numeri del venditore (risparmio SMS fai-da-te 5-10% contro 60-90% con Corbado
+    [U3018 r.84-87]; le righe vicine su adozione e login dicono "3 yrs", r.77 e r.81): 50-85 punti in più →
+    **15.288-25.990 $/anno** per noi;
+  - il vecchio confronto (30% VicRoads a **7 settimane** [U3019 r.54] contro 10% fai-da-te a **3 anni**) mescolava
+    finestre diverse (rilievo U3-3): 20 punti → 6.115 $/anno; lo tengo solo come caso basso;
+  - con il costo A (cliente che resta su Verify) i numeri sono 4,6 volte più alti (27.984 $ a 20 punti), ma non
+    dipendono da noi. Con 10 M OTP/mese, base B: 61.152-259.896 $/anno.
 
 **5 caratteristiche:** 1 collo di bottiglia: in parte (costo per messaggio dell'operatore, non scarsità; aumenti
 2026 non verificati); 2 architettura diversa: sì (firma sul dispositivo invece di messaggio via operatore)
@@ -151,7 +172,9 @@ Twilio Verify esiste [U3015], quante aziende sopra 1 M OTP/mese: non verificato)
 
 **Regola severa:** passa **solo in parte**. Aggiungere la passkey all'IdP esistente è una configurazione; quello
 che la configurazione non dà è l'adozione alta (5-10% contro 50-80%, numero del venditore [U3018]). Il prodotto
-vendibile è "adozione misurata", non "passkey".
+vendibile è "adozione misurata", non "passkey". **In più (rilievo U3-1):** la parte più grossa del costo per OTP
+(tariffa Verify) si toglie cambiando fornitore OTP, che è un cambio di configurazione/contratto, senza passkey
+[U5021 r.52-53].
 
 (1) Corbado, Twilio (pilot), Authsignal (solo risultato di ricerca, non letto). (2) Sì, la tecnica sì [U3016]; l'alta
 adozione richiede esperimenti UX [U3017]. (3) Chi firma: responsabile identità/CIAM; spesa: vedi calcolo. (4) Debole:
@@ -163,8 +186,9 @@ un cliente con ≥1 M OTP/mese, 8 settimane, gruppo di controllo, si misura SMS 
 un pilot, non gratis. (c) Prima di tutto, gratis: leggere se Cognito/Auth0/Okta offrono già passkey + prompt
 post-login (se sì, la regola severa pesa di più).
 
-**Esito: candidato debole.** Risparmio misurabile e architettura vera, ma tecnica facile da copiare, incumbenti che
-entrano, e soldi interessanti solo sopra ~1 M OTP/mese.
+**Esito: candidato debole, più basso** (non più "il migliore del giro"). Risparmio misurabile e architettura vera,
+ma il pedaggio vero (SMS + operatore) è 4,6 volte più piccolo di quello che usavo, la tecnica è facile da copiare,
+gli incumbenti entrano, e i soldi diventano interessanti solo sopra ~10 M OTP/mese (61-260 k$/anno, base B).
 
 ---
 
@@ -242,7 +266,9 @@ WarpStream (13 persone, 20 M$ raccolti) comprata da Confluent nel 2024 [fonte: U
 accettato in Apache Kafka il 2/03/2026 con 9 voti vincolanti, implementazione aperta (Inkless) di Aiven
 [fonte: U3027]. Quando sarà nel Kafka ufficiale sarà **una configurazione per topic**.
 
-**Esito: scartato** (fatto da altri e in arrivo come configurazione dell'open source [U3027]). Lezione utile: un
+**Esito: scartato con condizione** (corretto dopo il rilievo U3-4): il motivo è la regola severa, non il concorrente
+(WarpStream prova la domanda). KIP-1150 accettato [U3027 r.60] ma non ancora una configurazione rilasciata in Kafka:
+lo scarto vale **quando Diskless è in una release di Apache Kafka**; fino ad allora "debole". Lezione utile: un
 team piccolo con un'architettura giusta su un pedaggio cloud è stato comprato in ~1 anno [U3028].
 
 ---
@@ -250,6 +276,8 @@ team piccolo con un'architettura giusta su un pedaggio cloud è stato comprato i
 ## Cosa non ho potuto verificare
 
 - Aumenti 2026 delle tariffe operatori SMS (T-Mobile): pagina Twilio bloccata (U3014).
+- Prezzo delle passkey dentro Twilio Verify (pilota) e prezzo SMS USA di Plivo/Vonage (U5022 bloccata).
+- Se il canone 0,0083 $ di Verify include i sovrapprezzi degli operatori.
 - Se Cognito/Auth0/Okta offrono passkey con prompt post-login "di serie" (decide quanto pesa la regola severa su C).
 - Quante aziende mandano ≥1 M OTP/mese (dimensione reale del mercato C).
 - Soldi raccolti da Corbado.

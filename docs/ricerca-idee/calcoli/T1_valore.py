@@ -73,3 +73,34 @@ for tb in (2, 5):
         gb = tb * 1000 * r
         lo, hi = gb * 1_500_000 / 1600 * 0.22, gb * 1_500_000 / 1500 * 0.22
         print(f"  {tb} TB, tolto {r:.0%} ({gb:.0f} GB): supporto evitato {lo:8.0f}-{hi:8.0f} $/anno, a noi {lo*QUOTA_NOSTRA:7.0f}-{hi*QUOTA_NOSTRA:7.0f}")
+
+print("== R) REGOLA UNICA per le GPU PROPRIE liberate (giro 2 della revisione, rilievo M1; la stessa regola e' in T2_calcoli.py) ==")
+print("  Una GPU propria gia' pagata che si libera vale:")
+print("   (i)  domanda FERMA: 0 di capacita'. Al massimo l'energia, e solo se la GPU si spegne davvero:")
+print("        350-700 W [T5005 riga 376: H100 PCIe 350-400 W, SXM fino a 700 W] x 8760 h x 9,52-14,27 c/kWh")
+print("        [T5006: media USA settembre 2026, industria-commercio]; solo la scheda, senza server e raffreddamento.")
+print("   (ii) domanda che CRESCE: il costo evitato della capacita' NUOVA, al prezzo di quella che si comprerebbe davvero:")
+print("        - lavoro a token (T1-A, T2-A): B200, costo per token 4,2-6,3 volte piu' basso dell'H100 [T4007 righe 51-52,")
+print("          un solo modello grande, Qwen 3.5 397B]: un'ora-H100 liberata vale 1,17/6,3 - 1,17/4,2 $;")
+print("        - posti per modelli (T1-B: serve memoria per un modello, non token): la scheda nuova piu' economica nelle")
+print("          fonti, RTX PRO 6000 0,68 $/h di possesso [T2020 riga 57], fino a ricomprare una H100 1,17 $/h [T2021].")
+print("          (Una B200, 1,73 $/h [T2020 riga 55], per un modello 8B non e' un acquisto credibile: non la uso.)")
+print("        Tutti costi di possesso da grande compratore [T4007 riga 45]: un piccolo paga di piu'.")
+E_LO = 350 * ORE_ANNO / 1000 * 0.0952
+E_HI = 700 * ORE_ANNO / 1000 * 0.1427
+ORA_B200 = (1.17 / 6.3, 1.17 / 4.2)
+print(f"  energia per GPU spenta: {E_LO:.0f}-{E_HI:.0f} $/anno; ora-H100 al costo per token B200: {ORA_B200[0]:.3f}-{ORA_B200[1]:.3f} $/h")
+print("  T1-A (quota s del tempo-GPU tolta, 10-50% IPOTESI come sezione A):")
+for s in (0.10, 0.50):
+    e = (s * E_LO, s * E_HI)
+    b = (s * ORE_ANNO * ORA_B200[0], s * ORE_ANNO * ORA_B200[1])
+    print(f"    s={s:.0%}: domanda ferma {e[0]:4.0f}-{e[1]:4.0f} $/anno (a noi {e[0]*QUOTA_NOSTRA:3.0f}-{e[1]*QUOTA_NOSTRA:3.0f});"
+          f" domanda che cresce, B200 {b[0]:5.0f}-{b[1]:5.0f} (a noi {b[0]*QUOTA_NOSTRA:4.0f}-{b[1]*QUOTA_NOSTRA:4.0f});"
+          f" se si ricomprano H100 {s*ORE_ANNO*1.17:5.0f} (a noi {s*ORE_ANNO*1.17*QUOTA_NOSTRA:4.0f})")
+print("  T1-B (10 modelli 8B; GPU liberate dalla formula / dalla simulazione T1_indipendente.awk; RAM in piu' 2.556 $/anno):")
+for u, lib_f, lib_s in ((0.05, 9, 7), (0.20, 6, 5), (0.50, 1, 1)):
+    for nome, lib in (("formula", lib_f), ("simulazione", lib_s)):
+        fermo = (lib * E_LO - ram_anno, lib * E_HI - ram_anno)
+        nuova = (lib * 0.68 * ORE_ANNO - ram_anno, lib * 1.17 * ORE_ANNO - ram_anno)
+        print(f"    u={u:.0%} {nome:11s} liberate {lib}: domanda ferma {fermo[0]:7.0f} - {fermo[1]:7.0f} $/anno;"
+              f" domanda che cresce {nuova[0]:7.0f} (RTX PRO 6000) - {nuova[1]:7.0f} (H100), a noi {nuova[0]*QUOTA_NOSTRA:6.0f} - {nuova[1]*QUOTA_NOSTRA:6.0f}")

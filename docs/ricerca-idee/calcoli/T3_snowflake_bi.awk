@@ -13,7 +13,7 @@ BEGIN {
   worst = 1*176*2*12 - vm; if (worst < 0) worst = 0
   printf "B: a noi %.0f - %.0f $/anno (VM %.0f $/anno)\n", worst*fee, best, vm
   # (3) tetto mondiale
-  r = 6.232e9
+  r = 6.23e9
   printf "tetto: al 25%% %.2f - %.2f mld $\n", r*0.30*0.54*0.80*fee/1e9, r*0.50*0.85*0.95*fee/1e9
   # quanti clienti servono per 1 M$/anno a noi, con spesa 100k
   printf "clienti per 1 M$/anno: %.0f - %.0f\n", 1e6/hi, 1e6/lo

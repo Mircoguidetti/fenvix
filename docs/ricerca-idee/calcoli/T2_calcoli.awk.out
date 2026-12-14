@@ -30,14 +30,23 @@ IDEA A (awk), parco gia' pagato: simulazione mensile 36 mesi, 128 H100 all'inizi
   la domanda cresce g all'anno (composto mese per mese); quando supera la capacita' si aggiungono H100.
   Con il mix la capacita' e' (1+k) volte. Si conta la media annua delle GPU-ora aggiunte evitate.
   k=0.10 g=0.00: GPU-ora evitate        0/anno ->         0 $ (TCO 1,17) -         0 $ (affitto 2,86), nostro        0 -        0
+           regola GPU proprie, capacita' nuova al costo per token B200 (H100/6,3 - H100/4,2 [T4007]):        0 -        0 $, nostro       0 -       0
   k=0.10 g=0.20: GPU-ora evitate    83123/anno ->     97254 $ (TCO 1,17) -    237731 $ (affitto 2,86), nostro    24313 -    59433
+           regola GPU proprie, capacita' nuova al costo per token B200 (H100/6,3 - H100/4,2 [T4007]):    15437 -    23156 $, nostro    3859 -    5789
   k=0.10 g=0.50: GPU-ora evitate    87795/anno ->    102720 $ (TCO 1,17) -    251093 $ (affitto 2,86), nostro    25680 -    62773
+           regola GPU proprie, capacita' nuova al costo per token B200 (H100/6,3 - H100/4,2 [T4007]):    16305 -    24457 $, nostro    4076 -    6114
   k=0.25 g=0.00: GPU-ora evitate        0/anno ->         0 $ (TCO 1,17) -         0 $ (affitto 2,86), nostro        0 -        0
+           regola GPU proprie, capacita' nuova al costo per token B200 (H100/6,3 - H100/4,2 [T4007]):        0 -        0 $, nostro       0 -       0
   k=0.25 g=0.20: GPU-ora evitate   181235/anno ->    212045 $ (TCO 1,17) -    518331 $ (affitto 2,86), nostro    53011 -   129583
+           regola GPU proprie, capacita' nuova al costo per token B200 (H100/6,3 - H100/4,2 [T4007]):    33658 -    50487 $, nostro    8414 -   12622
   k=0.25 g=0.50: GPU-ora evitate   206347/anno ->    241426 $ (TCO 1,17) -    590151 $ (affitto 2,86), nostro    60356 -   147538
+           regola GPU proprie, capacita' nuova al costo per token B200 (H100/6,3 - H100/4,2 [T4007]):    38322 -    57482 $, nostro    9580 -   14371
   k=0.64 g=0.00: GPU-ora evitate        0/anno ->         0 $ (TCO 1,17) -         0 $ (affitto 2,86), nostro        0 -        0
+           regola GPU proprie, capacita' nuova al costo per token B200 (H100/6,3 - H100/4,2 [T4007]):        0 -        0 $, nostro       0 -       0
   k=0.64 g=0.20: GPU-ora evitate   304264/anno ->    355989 $ (TCO 1,17) -    870195 $ (affitto 2,86), nostro    88997 -   217549
+           regola GPU proprie, capacita' nuova al costo per token B200 (H100/6,3 - H100/4,2 [T4007]):    56506 -    84759 $, nostro   14127 -   21190
   k=0.64 g=0.50: GPU-ora evitate   456688/anno ->    534325 $ (TCO 1,17) -   1306128 $ (affitto 2,86), nostro   133581 -   326532
+           regola GPU proprie, capacita' nuova al costo per token B200 (H100/6,3 - H100/4,2 [T4007]):    84813 -   127220 $, nostro   21203 -   31805
 IDEA B (awk): Accenture >1 mld $/anno per 100 MW => >10 M$ per MW-anno [T2035] (ricavi lordi)
      5 MW,  6 mesi: ricavi rinviati >     25.0 M$
      5 MW, 24 mesi (con batteria): ricavi rinviati >    100.0 M$

@@ -49,3 +49,26 @@
   2 TB, tolto 30% (600 GB): supporto evitato   123750-  132000 $/anno, a noi   30938-  33000
   5 TB, tolto 10% (500 GB): supporto evitato   103125-  110000 $/anno, a noi   25781-  27500
   5 TB, tolto 30% (1500 GB): supporto evitato   309375-  330000 $/anno, a noi   77344-  82500
+== R) REGOLA UNICA per le GPU PROPRIE liberate (giro 2 della revisione, rilievo M1; la stessa regola e' in T2_calcoli.py) ==
+  Una GPU propria gia' pagata che si libera vale:
+   (i)  domanda FERMA: 0 di capacita'. Al massimo l'energia, e solo se la GPU si spegne davvero:
+        350-700 W [T5005 riga 376: H100 PCIe 350-400 W, SXM fino a 700 W] x 8760 h x 9,52-14,27 c/kWh
+        [T5006: media USA settembre 2026, industria-commercio]; solo la scheda, senza server e raffreddamento.
+   (ii) domanda che CRESCE: il costo evitato della capacita' NUOVA, al prezzo di quella che si comprerebbe davvero:
+        - lavoro a token (T1-A, T2-A): B200, costo per token 4,2-6,3 volte piu' basso dell'H100 [T4007 righe 51-52,
+          un solo modello grande, Qwen 3.5 397B]: un'ora-H100 liberata vale 1,17/6,3 - 1,17/4,2 $;
+        - posti per modelli (T1-B: serve memoria per un modello, non token): la scheda nuova piu' economica nelle
+          fonti, RTX PRO 6000 0,68 $/h di possesso [T2020 riga 57], fino a ricomprare una H100 1,17 $/h [T2021].
+          (Una B200, 1,73 $/h [T2020 riga 55], per un modello 8B non e' un acquisto credibile: non la uso.)
+        Tutti costi di possesso da grande compratore [T4007 riga 45]: un piccolo paga di piu'.
+  energia per GPU spenta: 292-875 $/anno; ora-H100 al costo per token B200: 0.186-0.279 $/h
+  T1-A (quota s del tempo-GPU tolta, 10-50% IPOTESI come sezione A):
+    s=10%: domanda ferma   29-  88 $/anno (a noi   7- 22); domanda che cresce, B200   163-  244 (a noi   41-  61); se si ricomprano H100  1025 (a noi  256)
+    s=50%: domanda ferma  146- 438 $/anno (a noi  36-109); domanda che cresce, B200   813- 1220 (a noi  203- 305); se si ricomprano H100  5125 (a noi 1281)
+  T1-B (10 modelli 8B; GPU liberate dalla formula / dalla simulazione T1_indipendente.awk; RAM in piu' 2.556 $/anno):
+    u=5% formula     liberate 9: domanda ferma      71 -    5320 $/anno; domanda che cresce   51055 (RTX PRO 6000) -   89687 (H100), a noi  12764 -  22422
+    u=5% simulazione liberate 7: domanda ferma    -513 -    3569 $/anno; domanda che cresce   39142 (RTX PRO 6000) -   69189 (H100), a noi   9785 -  17297
+    u=20% formula     liberate 6: domanda ferma    -805 -    2694 $/anno; domanda che cresce   33185 (RTX PRO 6000) -   58939 (H100), a noi   8296 -  14735
+    u=20% simulazione liberate 5: domanda ferma   -1096 -    1819 $/anno; domanda che cresce   27228 (RTX PRO 6000) -   48690 (H100), a noi   6807 -  12173
+    u=50% formula     liberate 1: domanda ferma   -2264 -   -1681 $/anno; domanda che cresce    3401 (RTX PRO 6000) -    7693 (H100), a noi    850 -   1923
+    u=50% simulazione liberate 1: domanda ferma   -2264 -   -1681 $/anno; domanda che cresce    3401 (RTX PRO 6000) -    7693 (H100), a noi    850 -   1923

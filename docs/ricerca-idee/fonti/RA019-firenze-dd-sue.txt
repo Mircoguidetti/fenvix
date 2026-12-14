@@ -1,0 +1,4 @@
+URL: https://affidamenti.comune.fi.it/sites/affidamenti.comune.fi.it/files/profilo/aggiudicazione-definitiva/20250917/20250916-DD06645-Affidamento.pdf
+Scaricata: 2026-12-14 02:22 UTC
+HTTP: 000 curl: (35) Recv failure: Connection reset by peer
+---

@@ -1,8 +1,12 @@
 # T2 - secondo modo (awk). Uso: awk -f T2_calcoli.awk
 # Cosa e' davvero indipendente e cosa no (rilievo M1 della revisione):
 # - Idea A, spesa x quota: SOLO controllo aritmetico di T2_calcoli.py (stessa formula).
-# - Idea A, parco gia' pagato: METODO DIVERSO. Python usa la formula min(g,k) x N; qui si simula mese per
-#   mese per 3 anni una domanda che cresce, e si contano le GPU-ora comprate/affittate in piu' con e senza mix.
+# - Idea A, parco gia' pagato: CONTROLLO dell'integrazione nel tempo, NON metodo indipendente (giro 2 della
+#   revisione, rilievo M4): stesso modello della formula Python (capacita' x (1+k), stessi k, g e prezzi), qui
+#   simulato mese per mese per 3 anni. Un metodo davvero indipendente richiede un ingresso diverso per k (una
+#   misura del guadagno del mix sul traffico vero): non esiste nelle fonti (Spheron e' illustrativo [T2004],
+#   HMA-Serve e' "fino a" su modelli 4-32B [T2005]). Con g <= k il valore non dipende da k: decidono g (ipotesi)
+#   e il prezzo della capacita' evitata. Dichiarato: NON indipendente.
 # - Idea B: FONTE DIVERSA (Accenture: >1 mld $ rinviati per un anno su 100 MW [T2035]) contro Occam in Python.
 # - Idea C: stessa formula di Python (minuti x prezzo al minuto); l'ingresso diverso e' solo il listino [T4005].
 #   Un metodo davvero indipendente richiede i minuti per job del cliente: non li ho. Dichiarato.
@@ -29,6 +33,7 @@ BEGIN {
     }
     ev = ev / 3                                        # media per anno
     printf "  k=%.2f g=%.2f: GPU-ora evitate %8.0f/anno -> %9.0f $ (TCO 1,17) - %9.0f $ (affitto 2,86), nostro %8.0f - %8.0f\n", k, g, ev, ev*1.17, ev*2.86, ev*1.17*q, ev*2.86*q
+    printf "           regola GPU proprie, capacita' nuova al costo per token B200 (H100/6,3 - H100/4,2 [T4007]): %8.0f - %8.0f $, nostro %7.0f - %7.0f\n", ev*1.17/6.3, ev*1.17/4.2, ev*1.17/6.3*q, ev*1.17/4.2*q
   }
   print "IDEA B (awk): Accenture >1 mld $/anno per 100 MW => >10 M$ per MW-anno [T2035] (ricavi lordi)"
   split("5 20 100", mw, " "); split("6 24", mesi, " ")

@@ -53,9 +53,10 @@ Conto con i token (NON e' una conferma: usa lo stesso 39% di Spheron, la coincid
 Contro-prova 1 (HBM contro GDDR, stessa generazione): Qwen 3.5 397B, 118 tok/s/utente, traccia 8k/1k fp4
   B200 0,049 $ contro RTX PRO 6000 0,35 $ per Mtok [T2020]: la B200 costa 86% in meno per token.
 Contro-prova 2 (NUOVO contro VECCHIO, stessa traccia agentica fp8, stessa pagina) [T4007]:
-   71 tok/s/utente: B200 0.013 $/Mtok, H100 0.054 $/Mtok -> H100 costa 4.2 volte la B200
-  123 tok/s/utente: B200 0.014 $/Mtok, H100 0.091 $/Mtok -> H100 costa 6.5 volte la B200
-  176 tok/s/utente: B200 0.022 $/Mtok, H100 0.130 $/Mtok -> H100 costa 5.9 volte la B200
+   71 tok/s/utente: B200 0.013 $/Mtok, H100 0.054 $/Mtok -> H100 costa 4.2 volte la B200 (scritto sulla pagina)
+  123 tok/s/utente: B200 0.014 $/Mtok, H100 0.091 $/Mtok -> H100 costa 6.3 volte la B200 (scritto sulla pagina)
+  176 tok/s/utente: B200 0.022 $/Mtok, H100 0.130 $/Mtok -> H100 costa 5.9 volte la B200 (scritto sulla pagina)
+  Vale per UN modello grande (Qwen 3.5 397B MoE); per i modelli piccoli non verificato.
   Quindi chi deve CRESCERE compra GPU nuove; il parco misto vale solo per le GPU gia' pagate.
 
 Valore sul PARCO GIA' PAGATO (rilievo M5): il mix da' k% di capacita' in piu' con le stesse GPU;
@@ -80,11 +81,28 @@ k e g sono IPOTESI (k=39% e' il caso Spheron illustrativo, convertito in capacit
   128 H100, k=64% g=50% TCO 1,17: evitati    524,759 $/anno, nostro   131,190 $
   128 H100, k=64% g=50% affitto 2,86: evitati  1,282,744 $/anno, nostro   320,686 $
 
+REGOLA UNICA delle GPU proprie (giro 2, rilievi M1 e M2; la stessa e' in T1_valore.py, sezione R):
+  domanda ferma -> 0 (il mix non spegne H100: energia non contata);
+  domanda che cresce -> capacita' NUOVA evitata al prezzo di quella che si comprerebbe davvero.
+  Chi cresce compra B200 (la scheda lo dice sopra): costo per token 4,2-6,3 volte piu' basso dell'H100 [T4007],
+  quindi la capacita' evitata vale 1,17/6,3 - 1,17/4,2 $ per ora-H100 (un solo modello grande: vedi B1).
+  128 H100 propri, k=10% g=0%: al prezzo H100         0 $; al costo B200        0-       0 $/anno, nostro       0-      0 $
+  128 H100 propri, k=10% g=20%: al prezzo H100   104,952 $; al costo B200   16,659-  24,989 $/anno, nostro   4,165-  6,247 $
+  128 H100 propri, k=10% g=50%: al prezzo H100   104,952 $; al costo B200   16,659-  24,989 $/anno, nostro   4,165-  6,247 $
+  128 H100 propri, k=25% g=0%: al prezzo H100         0 $; al costo B200        0-       0 $/anno, nostro       0-      0 $
+  128 H100 propri, k=25% g=20%: al prezzo H100   209,904 $; al costo B200   33,318-  49,977 $/anno, nostro   8,330- 12,494 $
+  128 H100 propri, k=25% g=50%: al prezzo H100   262,380 $; al costo B200   41,648-  62,471 $/anno, nostro  10,412- 15,618 $
+  128 H100 propri, k=64% g=0%: al prezzo H100         0 $; al costo B200        0-       0 $/anno, nostro       0-      0 $
+  128 H100 propri, k=64% g=20%: al prezzo H100   209,904 $; al costo B200   33,318-  49,977 $/anno, nostro   8,330- 12,494 $
+  128 H100 propri, k=64% g=50%: al prezzo H100   524,759 $; al costo B200   83,295- 124,943 $/anno, nostro  20,824- 31,236 $
+
 ==============================================================================
 IDEA B - inferenza che segue la potenza (allaccio flessibile ottenuto spostando l'inferenza)
 Cosa si conta: valore di accendere un sito di inferenza N mesi prima grazie a un allaccio
 flessibile; due livelli: ricavi di mercato e ricavi contrattuali dello sviluppatore.
-SONO RICAVI LORDI, NON MARGINE. 24 mesi = caso Aligned/PGE, ottenuto con una BATTERIA da 31 MW [T2010 riga 151],
+SONO RICAVI LORDI, NON MARGINE, e RINVIATI, NON PERSI ('defers' [T2036 riga 21]): il valore vero dell'anticipo
+e' il valore nel tempo di quei ricavi (molto piu' piccolo), non calcolato: il margine non e' noto.
+24 mesi = caso Aligned/PGE, ottenuto con una BATTERIA da 31 MW [T2010 riga 151],
 non con lo spostamento del software: e' il caso 'con batteria', non il caso del nostro prodotto.
 ------------------------------------------------------------------------------
      5 MW,  6 mesi prima: ricavi di mercato     21.0-    27.0 M$; ricavi sviluppatore     4.5 M$; 1% di questi a noi  0.04 M$
@@ -99,7 +117,8 @@ non con lo spostamento del software: e' il caso 'con batteria', non il caso del 
 IDEA C - CI che non ricalcola (cache verificata senza migrare a Bazel)
 Cosa si conta: minuti di runner evitati x prezzo di un minuto di MACCHINA. Prezzo: listino GitHub dei
 runner OSPITATI Linux x64 [T4005]: 1 core 0,002; 2 core 0,006; 4 core 0,012; 8 core 0,022 $/min.
-Per un runner proprio e' un TETTO (la propria macchina costa meno del listino GitHub: non verificato quanto).
+Per un runner proprio e' un TETTO (la propria macchina costa meno del listino GitHub: non verificato quanto),
+e vale ZERO se le macchine proprie restano accese comunque (stessa regola delle GPU proprie, giro 2 rilievo M1).
 Minuti: utente che stimava 3.500 $/mese alla tassa di 0,002 $/min, cioe' 1,75 M min/mese [T2016].
 ------------------------------------------------------------------------------
   1 core (0.002 $/min), evitati 20%: risparmio      8,400 $/anno, nostro     2,100 $/anno

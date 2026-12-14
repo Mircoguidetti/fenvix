@@ -9,10 +9,27 @@ Scenario | crediti/mese | Snowflake $/mese (2-3 $) | DuckDB VM $/mese | risparmi
   esterna 24/7, 20 query/min         |   960.0 |    1920-   2880 |    540 |   16560-  28080 |   4140-  7020
   (per cliente con 1-4 dashboard di questo tipo moltiplicare per il numero; sincronizzazione non contata)
 
+(giro 2) METODO B' con motore DuckDB AL SECONDO [T3025:113-119] e result cache non garantito [T4002]
+Scenario | rho | crediti/mese | Snowflake $/mese (2-3 $) | DuckDB al secondo $/mese (1-4 CU) | risparmio $/anno | a noi 25%
+  interna, dati ogni 5 min           | 1.0 |   58.7 |   117-  176 |   5.87- 23.47 |   1126-  2042 |   282-  510
+  interna, dati ogni ora             | 1.0 |    4.9 |    10-   15 |   5.87- 23.47 |      0-   106 |     0-   26
+  interna, dati ogni ora             | 0.5 |   31.8 |    64-   95 |   5.87- 23.47 |    481-  1074 |   120-  268
+  interna, dati ogni ora             | 0.0 |   58.7 |   117-  176 |   5.87- 23.47 |   1126-  2042 |   282-  510
+  interna, dati 1 volta al giorno    | 1.0 |    0.6 |     1-    2 |   5.87- 23.47 |      0-     0 |     0-    0
+  interna, dati 1 volta al giorno    | 0.5 |   29.6 |    59-   89 |   5.87- 23.47 |    430-   997 |   107-  249
+  interna, dati 1 volta al giorno    | 0.0 |   58.7 |   117-  176 |   5.87- 23.47 |   1126-  2042 |   282-  510
+  esterna 24/7, 0.2 query/min        | --- |  138.3 |   277-  415 |   2.40-  9.60 |   3205-  4951 |   801- 1238
+  esterna 24/7, 1 query/min          | --- |  472.2 |   944- 1417 |  12.00- 48.00 |  10757- 16856 |  2689- 4214
+  esterna 24/7, 5 query/min          | --- |  716.5 |  1433- 2150 |  60.00-240.00 |  14317- 25075 |  3579- 6269
+  esterna 24/7, 20 query/min         | --- |  960.0 |  1920- 2880 | 240.00-960.00 |  11520- 31680 |  2880- 7920
+  (motore al secondo = prezzo di MotherDuck, venditore e concorrente; sincronizzazione non contata: TETTO)
+
 METODO A' (dall'alto): spesa x (1 - c) x quota BI x instradabile x risparmio per query x 25%
   c = parte che la configurazione toglie da sola, 20-40% [T3025:45, venditore]; il result cache non si
   toglie di nuovo perche' e' acceso di default ed e' gia' nella bolletta [T4002].
   spesa 100000: a noi 1944-8075 $/anno (prima, senza togliere c: 3240-10094)
-    clienti per 1 M$/anno: 124-514
+    clienti per 1 M$/anno: 124-514 (MINIMO necessario, motore al secondo; ipotesi)
+    (giro 2) con macchina DuckDB sempre accesa, 6.480 $/anno tolti: a noi 324-6455 $/anno; clienti per 1 M$: 155-3086
   spesa 300000: a noi 5832-24225 $/anno (prima, senza togliere c: 9720-30281)
-    clienti per 1 M$/anno: 41-171
+    clienti per 1 M$/anno: 41-171 (MINIMO necessario, motore al secondo; ipotesi)
+    (giro 2) con macchina DuckDB sempre accesa, 6.480 $/anno tolti: a noi 4212-22605 $/anno; clienti per 1 M$: 44-237

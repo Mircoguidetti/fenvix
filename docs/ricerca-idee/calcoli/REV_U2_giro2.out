@@ -1,0 +1,13 @@
+con 232: M1 7.63-10.17; M2 3.23-9.63; unione 3.23-10.17; sovrapposizione 7.63-9.63 mld$
+   M2 con il tetto FY2025 come chiesto, k=0.5: -1.09 mld$
+   M2 con il tetto FY2025 come chiesto, k=1.0: +5.32 mld$
+   k di pareggio (rimborsabile = tetto 7,49): 0.585
+senza 232: M1 5.48-7.31; M2 2.32-6.93; unione 2.32-7.31; sovrapposizione 5.48-6.93 mld$
+   M2 con il tetto FY2025 come chiesto, k=0.5: -2.89 mld$
+   M2 con il tetto FY2025 come chiesto, k=1.0: +1.72 mld$
+   k di pareggio (rimborsabile = tetto 7,49): 0.813
+D lettura 'errore per spedizione' su tutte le fatture: 460,784 $ = 9.2% della spesa
+D lettura della scheda (solo 3-10% con errore): 13,824-46,078 $
+V2: 23,440 pratiche/anno x 9.95 $ = 0.23 M$/anno
+V2: 23,440 pratiche/anno x 100 $ = 2.34 M$/anno
+V2: 23,440 pratiche/anno x 1000 $ = 23.44 M$/anno

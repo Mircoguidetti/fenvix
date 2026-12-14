@@ -21,7 +21,7 @@ file == 1 && FNR > 1 {
     split($0, f, ",")
     pool = f[2]
     if (index(pool, POOL) != 1) next          # solo i gruppi di questo dataset
-    if (POOL == "KIT2016" && pool != "KIT2016") next
+    if (FMT == "kit" && pool != POOL) next   # esclude KIT*_1h (ricampionati) e KIT49_misto
     G++
     py_anno[G] = f[4]; py_mese[G] = f[5]; py_bol[G] = f[6]
     nm[G] = split(f[7], mem, "|")

@@ -18,7 +18,7 @@ FONTI (file in docs/ricerca-idee/fonti/)
 - T3025: X-Small = 1 credito/ora; esempio a 3 $/credito; 176 ore/mese (8h x 22gg) o 720 ore/mese (sempre acceso);
          risparmio >95% nell'esempio di MotherDuck (venditore).
 - T3027: minimo di 60 secondi a ogni ripresa del warehouse (documentazione Snowflake).
-- T3033: 15.129 clienti Snowflake, ricavi prodotto FY2027 previsti 6,232 mld $.
+- T3033: 15.129 clienti Snowflake, ricavi prodotto FY2027 previsti 6,23 mld $ ("$6.23 billion" [T3033 riga 283]; prima scritto 6,232, corretto al giro 2).
 IPOTESI NOSTRE (non verificate): quota BI 30-50% della spesa; 1-4 warehouse BI per cliente;
 prezzo del credito 2-3 $; nostra quota 25% del risparmio.
 """
@@ -68,7 +68,7 @@ print("\nCONFRONTO a noi per cliente: A (spesa 100k) "
 
 # ---------- Mercato teorico (tetto) ----------
 clienti = 15_129               # [T3033]
-ricavi = 6.232e9               # [T3033]
+ricavi = 6.23e9                # [T3033]
 print("\nMERCATO TEORICO (tetto, tutti i clienti Snowflake del mondo)")
 for b, r, q in product(quota_bi, instradabile, risparmio_query):
     pool = ricavi * b * r * q

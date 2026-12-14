@@ -1,0 +1,23 @@
+== Pausa di pareggio (oltre questa durata tenere la KV in HBM costa piu' che non tenerla) ==
+  contro il ricalcolo, P= 5000 token/s: pareggio a  96.0 s
+  contro il ricalcolo, P=20000 token/s: pareggio a  24.0 s
+  contro la ricarica che blocca la GPU, BW= 4 GB/s: pareggio a  15.0 s
+  contro la ricarica che blocca la GPU, BW=35 GB/s: pareggio a   1.7 s
+  contro la ricarica sovrapposta, BW= 4 GB/s, contesto 100.000 token: pareggio a  1.56 s
+  contro la ricarica sovrapposta, BW=35 GB/s, contesto 100.000 token: pareggio a  0.18 s
+  (pause degli agenti: 2-30 s [R7001 righe 309, 326])
+
+== Quota s di tempo-GPU tolta dalla ritenzione furba (min e max su D, O, v, w per ogni caso) ==
+  senza offload, P=5000                            s =  55.7% -  90.7%
+  senza offload, P=20000                           s =   0.0% -  80.7%
+  offload gia' configurato (blocca), BW=4 GB/s     s =   0.0% -  65.9%
+  offload gia' configurato (blocca), BW=35 GB/s    s =   0.0% -   0.0%
+  offload gia' configurato (sovrapposta), BW=4 GB/s s =   0.0% -   0.4%
+  offload gia' configurato (sovrapposta), BW=35 GB/s s =   0.0% -   0.0%
+
+== Valore per una H100 propria l'anno, con la regola delle GPU proprie (vedi T1_valore.py, sezione R) ==
+  caso offload configurato (il caso giusto per la regola severa): righe 3-6 sopra
+  s = 0.0% - 65.9%
+  domanda ferma, solo energia (350-700 W [T5005 riga 376] x 9,52-14,27 c/kWh [T5006]):    0 -  577 $/anno, a noi    0 -  144
+  domanda che cresce, capacita' nuova al costo per token della B200 (H100 / 6,3 - H100 / 4,2 [T4007]):    0 - 1608 $/anno, a noi    0 -  402
+  domanda che cresce e si ricomprano H100 (1,17 $/h [T2021]):    0 - 6754 $/anno, a noi    0 - 1688

@@ -1,0 +1,888 @@
+URL: https://par.nsf.gov/servlets/purl/10276618
+Scaricata: 2026-12-14 02:22 UTC
+HTTP: 200 application/pdf 
+---
+         FluidMem: Full, Flexible, and Fast Memory Disaggregation for the Cloud
+
+
+                Blake Caldwell*, Sepideh Goodarzy,                                      Youngbin Im
+         Sangtae Ha, Richard Han, Eric Keller, Eric Rozner            School of Electrical and Computer Engineering
+                 Department of Computer Science                                            UNIST
+                  University of Colorado Boulder                                    Ulsan, South Korea
+                      Boulder, Colorado, USA                                         ybim@unist.ac.kr
+                      first.last@colorado.edu
+
+
+
+   Abstract—This paper presents a new approach to memory           required significant re-writes of operating systems (e.g.,
+disaggregation called FluidMem that leverages the userfault        single system images [11], [12]), or required applications
+mechanism in Linux to achieve full memory disaggregation in        to be modified to explicitly deal with remote memory
+software. FluidMem enables dynamic and transparent resizing
+of an unmodified Virtual Machine’s (VM’s) memory footprint         (e.g., with key-value stores [13], [14], [15]). Recent work
+in the cloud. As a result, a VM’s memory footprint can             on memory disaggregation, however, takes a fresh look at
+seamlessly scale over multiple machines or even be downsized       the problem. In the disaggregation model, computational
+to a near-zero footprint on a given server. FluidMem’s ar-         units can be composed of discrete quantities of memory
+chitecture provides flexibility to cloud operators to manage       from many different servers. Hardware designs are being
+remote memory without requiring guest intervention, while
+also supporting paging out the entirety of a VM’s pages within     investigated to provide this model natively [16], [17], [18],
+its address space. FluidMem integrates with a remote memory        [19], but require new datacenter infrastructure. The case for a
+backend in a modular way, easily supporting systems such           software approach has received renewed attention [20], [21]
+as RAMCloud to harness remote memory. We demonstrate               due to advances in network technology. Some systems such
+FluidMem outperforms an existing memory disaggregation             as Infiniswap [22] are transparent to applications and work
+approach based on network swap. Microbenchmarks are eval-
+uated to characterize the latency of different components of the   with existing operating systems by leveraging the Linux
+FluidMem architecture, and two memory-intensive applications       swap interface. Swap suffers from a key limitation, however,
+are demonstrated using FluidMem, the Graph500 benchmark,           because it only provides partial memory disaggregation.
+and MongoDB. Additionally, we show FluidMem can flexibly              This paper introduces FluidMem, a system that provides
+and efficiently grow and shrink the memory footprint of a VM       full memory disaggregation in software for VM-based
+as defined by a cloud provider.
+                                                                   workloads that requires no changes in hardware design.
+  Keywords-memory disaggregation; virtualization; cloud            There are two key differences between full and partial mem-
+                     I. I NTRODUCTION                              ory disaggregation. First, with full memory disaggregation,
+                                                                   all memory pages are capable of being disaggregated (able
+   While fast random access memory repeatedly increases            to be stored in any server). Remote paging with swap only
+in speed and capacity, the memory demands of applications          enables anonymous pages to be disaggregated, and therefore
+also continue to match or outpace availability. Whether            many other pages such as file-backed pages (e.g., allocated
+for genomic [1], [2], enterprise [3], storage [4], or data         with mmap) or unevictable pages (e.g., pinned memory,
+analytic purposes [5], memory-intensive applications contin-       kernel memory) cannot be disaggregated. FluidMem can
+ually require large memory footprints to satisfy performance       support full memory disaggregation for any of a VM’s pages.
+requirements. Without sufficient memory, performance suf-          Second, full memory disaggregation can decouple memory
+fers, or in the worst case, out-of-memory (OOM) errors             management from the entity using the memory, the VM,
+are encountered. Developers and administrators typically           with no requirements of guest assistance. As a result, a cloud
+have little recourse when encountering insufficient memory:        provider can manage the memory of tenant VMs running an
+options range from reinitiating workloads, to manually ad-         unmodified operating system (OS), without needing to co-
+justing configurations, to modifying code, and to eventually       ordinate with the guest OS or processes running in the VM.
+giving up and paying for more memory capacity. None of             Together, full memory disaggregation enables a provider to
+these solutions are ideal, and therefore decades of research       both increase and decrease memory allocation, enabling a
+have long envisioned leveraging underutilized memory in a          VM’s memory footprint to scale to many machines or be
+cluster of servers [6], [7].                                       downsized to nearly zero memory on a given server.
+   Early work to share memory suffered from poor per-
+                                                                      We have implemented FluidMem by leveraging a new
+formance (e.g., Distributed Shared Memory [8], [9], [10]),
+                                                                   Linux kernel feature userfaultfd [23]. Intuitively, supporting
+  * At Brown University since completion of this work              software-based full memory disaggregation would come at
+a cost when compared to software-based partial memory                Our goal is to provide full memory disaggregation in
+disaggregation approaches. In reality, this is not the case       software. That is, rather than re-architecting system hard-
+when comparing FluidMem with swap-based approaches.               ware to build systems on-demand from disparate resources,
+FluidMem’s performance compares favorably to swap-based           we instead utilize a software layer to provide the same
+approaches because full memory disaggregation moves un-           abstraction with resources pooled across a collection of
+used operating system pages out of DRAM and FluidMem              commodity servers. Today, virtualization software runs on a
+efficiently rearranges the ordering of operations in a page       single physical server to provide the abstraction of a machine
+fault, reducing the latency of the page fault handling critical   built on-demand for a given tenant. With full memory
+path. Our microbenchmarks show that from inside a VM,             disaggregation, the virtualization layer extends usage beyond
+page access latencies via FluidMem to RAMCloud [14] are           a single physical server to include memory from multiple
+40% faster than the NVMe over Fabrics [24] remote memory          machines. This approach enables cloud providers to allocate
+swap device and 77% faster than SSD swap. Our macro               memory to a tenant’s VM and then dynamically manage the
+benchmarks demonstrate that FluidMem outperforms swap-            assignment of the VM’s memory in a deterministic fashion
+based remote memory used by existing memory disaggre-             to physical resources throughout the cloud infrastructure.
+gation implementations in a MongoDB [4] workload and                 To motivate the need for a new approach to memory disag-
+the Graph500 [25] benchmark. Finally, we demonstrate the          gregation, we step back and discuss the leading alternative to
+scale of downsizing possible with full disaggregation. With       achieve transparent memory disaggregation – remote paging
+the memory footprint reduced to 180 pages (720 KB), a VM          with swap [22], [27]. The swap mechanism moves pages
+can still respond and open up an SSH shell.                       between main memory and disk, and its design provides a
+   In summary, this paper makes the following contributions:      convenient translation layer between memory and block sec-
+  • We introduce the notion of software-based full memory         tors. By assigning a block device to reside over a network,
+    disaggregation, allowing any page of a VM’s memory            swap-based memory disaggregation enables remote memory
+    footprint to be stored anywhere in the datacenter.            use without modifying VMs. The key limitation, however,
+  • We present a new design to realize full memory dis-
+                                                                  is that it is difficult to support full memory disaggregation
+    aggregation transparently, requiring no changes to the        with swap. We examine why this difficulty exists, from both
+    VM, while allowing providers to scale or restrict a VM        inside and outside the VM.
+    memory footprint across machines.                                Within the VM some types of pages cannot be swapped
+  • We implement FluidMem and compare to swap-based
+                                                                  out. File-backed memory pages are written to the original
+    schemes, showing favorable performance while en-              filesystem. This occurs for pages in memory-mapped re-
+    abling more flexible memory management. Fluidmem’s            gions created by the mmap system call, commonly used to
+    code is available on GitHub [26].                             store file executables in memory and by some in-memory
+                                                                  databases [28]. There is no capability to store these pages
+   The outline of this paper is as follows. Section II first
+                                                                  in swap space. Also pages belonging to the kernel, and
+motivates full memory disaggregation. Section III provides
+                                                                  pages pinned by the mlock system call must remain resi-
+an overview of FluidMem, while Sections IV-V provide ar-
+                                                                  dent in memory. Because of these distinctions, swap-based
+chitectural details. FluidMem is evaluated in Section VI, and
+                                                                  approaches are unable to decouple a VM’s memory usage
+related work is covered in Section VII before concluding.
+                                                                  from their DRAM footprint on the hypervisor. Even VM
+                                                                  ballooning is not able to reduce the footprint below a fixed
+  II. M OTIVATING S OFTWARE - BASED F ULL M EMORY
+                                                                  minimum (see Section VII).
+                 D ISAGGREGATION
+                                                                     One could imagine an approach from the hypervisor that
+   Resource disaggregation should be transparent to the soft-     seeks full memory disaggregation using existing (swap-
+ware running on the disaggregated system. This transparency       based) approaches. In particular, if a VM is run inside a
+model matches the deployment model in cloud computing,            container and memory limits are enforced with cgroups [29],
+which decouples the provider running the infrastructure from      then an approach like Infiniswap could decrease the memory
+the tenant running its software. With disaggregation, a cloud     footprint of the container (and thus the VM) through swap.
+provider can assemble computing resources to an exact             While the majority of memory part of a QEMU process
+tenant specification, and then provision complete control of      on Linux corresponds to the memory of the VM, there
+software using those resources to the tenant. Providers can       are other functionalities supporting the VM that would be
+allocate assembled resources as a one-time build, or even         subject to the same cgroup limit. Treating the entire process
+dynamically change the assembly by adding more memory,            as swappable to remote memory is both dangerous, as
+CPU, and storage. Given the promise of such flexibility,          critical memory supporting virtualization can be swapped
+industry and academia alike are researching new hardware          out, and wasteful, as extra memory beyond what is used by
+architectures that can efficiently support this model of full     the application becomes disaggregated. One might consider
+disaggregation [16], [17], [18], [19].                            this suitable, but we argue that a design to realize full
+memory disaggregation in software should match the model                                      operator. Since minimal changes to the hypervisor stack
+as cleanly as possible.                                                                       will be tolerated by the cloud provider for reliability and
+   Instead of requiring custom server hardware or a re-                                       security reasons, we have chosen to define an interface of
+designed hypervisor, FluidMem presents an opportunity for                                     registering memory regions with FluidMem that is analogous
+cloud VMs to benefit from full memory disaggregation                                          to allocating local memory.
+in datacenters with current cloud software stacks. Existing                                      FluidMem can manage memory requested by the hyper-
+cloud workloads with unpredictable memory demands can                                         visor in two basic modes: a normal VM can add extra Fluid-
+benefit as well emerging cloud use cases. With the advent                                     Mem memory via memory hotplug (left VM in Figure 1) or
+of lightweight VMs [30], VMs can be put to sleep often                                        a VM can be started with all its memory registered with the
+(and resumed on a whim), scaled to support microservice                                       FluidMem page fault handler (right VM in Figure 1). VMs
+models, or migrated quickly. Today, providers like Amazon                                     backed with FluidMem memory are completely unmodified.
+provision lightweight VMs to house transient workloads like                                   Hotplug is natively supported in Linux, Windows, and
+serverless functions with Firecracker [31]. On the opposite                                   FreeBSD guest VMs through QEMU [33], which means
+end of the spectrum, VMs may still represent their large,                                     memory can be added to a VM at any time, even if the VM
+monolithic ancestors, with a specific VM requiring a large                                    did not anticipate using additional memory at boot time.
+memory footprint, or supporting an application that aims                                         The guest kernel views FluidMem memory as if it were
+to process large amounts of data in memory. FluidMem                                          standard physical memory. VM memory that is not registered
+seamlessly enables full memory disaggregation for all of                                      with FluidMem is serviced by the standard kernel page fault
+these deployment scenarios, even in cases were hypervisor                                     handler and uses DRAM memory local to the hypervisor.
+swap is disabled, as in Firecracker [32] deployments.                                         In FluidMem-registered regions, memory accesses will pass
+                                                                                              through the FluidMem page fault handler and be routed to
+                       III. F LUID M EM A RCHITECTURE                                         the appropriate location in a remote key-value store. Full
+   We aim to create a software layer that enables full memory                                 memory disaggregation is enabled when all VM memory
+disaggregation on existing computer systems. Rather than                                      has been registered with VM.
+co-opting the swap interface, we find a more efficient                                        How can FluidMem achieve transparent page fault
+path in Linux memory management that naturally allows                                         handling? As with swap, FluidMem implements a page
+full memory disaggregation and granular management of                                         fault mechanism that allows memory accesses to be fast
+hypervisor memory. In this way, memory pages can natively                                     (when accesses are in local memory) but also supports the
+be stored in a key-value store on a remote server.                                            use of remote memory in a key-value store. In contrast
+   Three key questions need to be answered to collectively                                    to swap, FluidMem leverages the userfaultfd feature in the
+define how FluidMem works. We highlight these below                                           Linux kernel [23], supported since Linux 4.3 and originally
+and then describe the detailed structure and mechanics                                        designed to support VM live migration. This allows us to
+of FluidMem in subsequent sections. An overview of the                                        directly tap into the kernel’s page fault handling mechanism,
+FluidMem system architecture is illustrated in Figure 1.                                      and because of this, we can disaggregate all memory pages,
+                                                                                              unlike swap. Further, as we directly handle the page faults
+            Unmodified VMs                                                                    in user space, there are a variety of optimizations that are
+                                                                       Cloud Infrastructure
+                                                  FluidMem Page
+   FluidMem via          All FluidMem              Fault Handler                              immediately possible. In particular, no additional context
+      Hot Plug              Memory
+                                                    Resizable LRU                             switch is needed for user space network transport protocols
+                                                        Buffer
+
+                                                                            Key-Value
+                                                                                              like RAMCloud. Additionally, libraries such as Boost and
+                                                                              Store           the Zookeeper client can easily be linked in to build indexing
+                                                                                              structures or synchronize cluster state.
+                                                         User Space
+
+                                           Linux KVM
+                                                                                              How can FluidMem dynamically manage the allocation
+   Kernel Page Fault    Userfaultfd Page                Kernel Space
+       Handler           Fault Handler     Hypervisor                                         of local and remote memory resources? A key motivation
+                                                                          Remote Memory
+                                                                                              of full memory disaggregation is that it allows the cloud
+                                                                                              provider to dynamically manage the memory of a tenant VM
+   Local Memory                                                                               transparently. FluidMem uses the userfaultfd mechanism
+                       Figure 1: FluidMem Architecture                                        to track all FluidMem-registered memory. Unlike swap,
+                                                                                              userfaultfd is invoked on the first page fault of every page,
+How can FluidMem manage memory without explicit                                               giving the user space page fault handler the ability to
+VM support? Transparency to tenant VMs is an important                                        identify all pages belonging to a VM. An administrator
+goal in memory disaggregation for the cloud. While VMs                                        can then manage VM memory allocations in a fine-grained
+(including the operating system) are typically defined by                                     manner, dynamically mapping VM memory between local
+the user, the hypervisor emulator (e.g. QEMU) and hyper-                                      and remote memory pages. The userfaultfd capability allows
+visor kernel (e.g. Linux/KVM) are managed by the cloud                                        the local memory buffer to be actively sized up or down to
+balance the demands of the VM’s workload with the resource         descriptors (corresponding to registered userfaultfd regions)
+constraints or policies of the cloud operator.                     for events indicating a userfaultfd page fault. The list of
+   Cloud providers can further benefit from the flexibility        descriptors is extended whenever a new region is registered
+that comes from handling memory paging in user space to            (VM started) and shrunk when regions become invalid (VM
+rapidly deploy a variety of customizations needed for their        shut down). The memory region initially contains no mapped
+infrastructure or specific use cases. Examples are compress-       pages so any access to an address within the range will
+ing page contents for network transport and remote storage,        trigger a page fault. Below in Figure 2, we show a trace of
+replicating pages across remote servers, and customizing           the components involved in handling a first-time access.
+memory policies for different VMs on the same hypervisor.
+          IV. E XPANDING T O R EMOTE M EMORY
+   In this section, we describe how FluidMem registers
+remote-backed memory and supports storing memory pages
+in a key-value store.
+   FluidMem’s scheme for expanding to remote memory is
+implemented in QEMU by wrapping the allocation of a guest
+VM’s memory with an allocation that also registers the mem-
+ory region with the FluidMem user space page fault handler.
+Registration is accomplished via the userfaultfd system
+call, which returns a file descriptor that is monitored for
+page fault events. The size of the memory allocation is
+the amount of physical memory that appears in the guest
+                                                                   Figure 2: First page access handling critical path (red) begins
+VM. This wrapper function is provided in a user functions
+                                                                   when the guest is halted (1) as a page fault occurs (2).
+library component of FluidMem that is dynamically linked
+                                                                   The monitor process is notified of the fault via a userfaultfd
+to QEMU. Other hypervisors besides QEMU could become
+                                                                   event (3). With FluidMem’s pagetracker feature, the monitor
+FluidMem-enabled by linking the same library.
+                                                                   process only has to make a UFFD_ZERO ioctl for the
+   FluidMem interfaces with key-value stores via a generic
+                                                                   zero-filled page (4) before waking up the QEMU guest (5).
+API that supports partitions and allows multiple VMs to
+                                                                   Asynchronous (blue) page eviction (6) is accomplished by
+share the same key-value store. For networked key-value
+                                                                   moving the page out of the VM via UFFD_REMAP (7) and
+stores such as RAMCloud [14] and Memcached [34] that
+                                                                   writing the page to a key-value store (8).
+natively support partitions, we use their user space clients for
+preparing PUT and GET requests. The 4 KB page contents
+serve as the value portion of the request and the key is a 64-        When a QEMU/KVM virtual machine accesses an address
+bit integer matching the first 52 bits of the virtual memory       without a corresponding page mapping (i.e. when the VM is
+address used by the faulting application (e.g. QEMU). This         booting), the vCPU thread within the process must be halted
+is adequate to uniquely represent each 4 KB page in the 64-        until the fault can be resolved. This appears as a page fault to
+bit virtual address space. To support other key-value stores       the VM at the guest virtual address, but the hypervisor will
+without partition support, we use the remaining 12 bits to         see the page fault at a virtual address belonging to the VM’s
+index a “virtual partition”. The index is created using the        QEMU process and will run userfaultfd-specific handling
+process PID, a hypervisor ID, and a nonce, where global            code before sending an event to the monitor process via a
+uniqueness is ensured by a replicated and globally consistent      file descriptor. On notification of a page fault, the monitor
+table stored in Zookeeper [35].                                    receives the faulting address and the process PID belonging
+                                                                   to the VM. The monitor keeps a list of already seen pages
+     V. FAST H ANDLING OF R EMOTE PAGE FAULTS                      to avoid reads from the remote key-value store for first-time
+  This section describes in greater detail the path followed       accesses. Instead, the fault is resolved by placing the special
+by a page fault through the FluidMem page fault handler            zero-filled page1 at the faulting address and then resuming
+and optimizations made to reduce page fault latency.               execution of the vCPU thread.
+                                                                      The monitor maintains an LRU list to manage page
+A. User space page fault handler                                   evictions, where the size of the list determines the number
+   The process that is responsible for handling page faults        of pages held in DRAM for one or more VMs. Evictions
+in FluidMem runs entirely in user space and is called              come from the top of the LRU list and will be triggered
+the monitor process. Its primary responsibility is to watch           1 The zero page within the kernel is a copy-on-write page that returns
+for page faults and resolve them before waking up the              all zeroes on read, but on a subsequent write fault, it will trigger a regular
+faulting process. The monitor process waits on a list of file      page fault to allocate a normal empty page allocation.
+by the monitor process when the number of pages reaches                     configured batch size of pages or a stale file descriptor has
+the configured maximum size and another page fault arrives.                 been found. We leverage RAMCloud’s multi-write operation
+Note that the LRU list is only updated when a page is seen                  to write batches of pages belonging to the same userfaultfd
+by the monitor process, which only happens on first access                  region. This optimization is most beneficial when slower
+and after an eviction. A future optimization would be to                    network transports are used for the key-value store such as
+trigger faults for pages not yet evicted to the key-value store.            with TCP with Memcached. In a related optimization, the
+At present, the internal ordering of the list does not change.              page fault handler can steal pages from the pending write
+   To perform evictions, we use a proposed UFFD_REMAP                       list to resolve a page fault and shortcut two round trips to
+operation with userfaultfd to remove a page from the VM                     the remote key-value store.
+and place it in a user space buffer by changing page table                     Asynchronous reads: Other than when a VM first boots
+entries2 . The page is then sent to the key-value store.                    up, reads are typically accompanied by an eviction to
+   When a page is accessed for the second time after having                 maintain a constant memory footprint. Even though eviction
+been evicted to a key-value store, a slightly different path is             with UFFD_REMAP moves a page from inside the VM to
+taken. This time the monitor process notes that the faulting                outside by only modifying page table entries, it needs to
+page address has been seen before, so it issues a read to                   synchronize processor page tables for KVM guests using
+the key-value store. After a successful read, the page is                   interprocessor interrupts. In our microbenchmarks, we found
+copied into the VM and the vCPU woken up. Our early                         this call took 4-5 µs. Combined with the observation that
+technical report on FluidMem contains more details on the                   a page read from RAMCloud involved waiting (10 µs), we
+code organization of the monitor process [36].                              saw the opportunity to interleave the eviction operation with
+   An advantage of using the userfaultfd kernel feature is that             the network read. Both RAMCloud and Memcached read
+FluidMem pages can be transparently managed like other                      operations were split into top and bottom halves, making use
+kernel pages. For example, in an emergency, it would be                     of their respective asynchronous API calls. This optimization
+possible for VM pages to be paged out to swap space on                      reduced overall CPU usage by running UFFD_REMAP when
+the hypervisor without intervention by the monitor process.                 the vCPU thread was already suspended, and even reduced
+We assume that the remote key-value store determines if its                 the UFFD_REMAP latency to 2 µs. The asynchronous op-
+pages should remain in DRAM. RAMCloud, for example,                         timizations above are similar to the optimizations already
+pins memory to ensure that it is not paged out [14]. On the                 present in the kernel swap interface where kernel threads
+other hand, it may be desirable to allow remote memory to                   decouple eviction from the read critical path.
+spill over to another storage medium such as NVRAM.                            Zero-copy semantics: A benefit that stems from operat-
+   In contrast to swap-based memory-disaggregation sys-                     ing entirely in one context (user space or kernel space) is
+tems that share swap devices on the hypervisor, multiple                    that data copy operations can be avoided. The UFFD_REMAP
+instantiations of the monitor process can run simultaneously                operation demonstrates this, but it is not always faster than
+to independently manage LRU lists and remote memory                         UFFD_COPY because of the synchronization required. We
+backends for arbitrary groups of VMs. Even though the                       took care throughout the page fault handling code to avoid
+monitor process runs on the hypervisor and will therefore                   copies by reusing buffers. With the swap interface, such
+not be accessible to cloud users, the process itself can run                copying is necessary because a page must be put into a
+as a non-root user, thus minimizing security risks.                         block device request as it traverses several layers of kernel
+                                                                            code before being shuttled to remote memory.
+B. Optimizations to page fault handling                                        This benefit has not fully been realized in our implemen-
+   This section describes various performance optimizations                 tation because RAMCloud does not use RDMA network
+to FluidMem’s page fault handling.                                          transport and incurs a copy into the Infiniband network
+   Asynchronous writeback: Asynchronous writeback to                        buffer. Substituting RAMCloud for an RDMA key-value
+the key-value store is an important optimization made to                    store such as FaRM [13] or HERD [37] would further reduce
+FluidMem because evicted pages do not need to be written                    FluidMem’s page fault latency.
+to the key-value store immediately as long as they are not                                       VI. E VALUATION
+requested by the guest VM. Rather than waiting for the
+write to complete before handling the next page fault, the                     This section examines the performance of FluidMem.
+critical path in the monitor only evicts the page from the                  We first describe the experimental platforms, followed by
+VM and puts the page on a write list before moving on                       a comparison to current swap-based memory disaggregation
+to the next fault. A separate thread periodically flushes the               systems. Next, we present our findings from code profiling
+write list to the key-value store when its size has reached a               that informed the potential of asynchronous optimizations
+                                                                            and the performance improvements achieved by those opti-
+  2 Our patches have been submitted to the Linux kernel mailing list for    mizations. Lastly, we demonstrate FluidMem’s performance
+upstream inclusion and work is ongoing to merge them into mainline Linux.   with the Graph500 benchmark [25] and MongoDB [4].
+A. Test platforms
+   We performed evaluations on two different test platforms,                                    1        Infiniswap read (63.5 µs @ 0.99)
+
+
+
+
+                                                                   Fraction of page accesses
+                                                                                                         Infiniswap write (262.1 µs @ 0.99)
+CloudLab [38] and a local cluster. On CloudLab we used                                                   FluidMem read (53.2 µs @ 0.99)
+                                                                                               0.8       FluidMem write (57.3 µs @ 0.99)
+the c6220 hardware class in the APT cluster with dual Intel                                              NVMeoF read (86.0 µs @ 0.99)
+                                                                                                         NVMeoF write (172.0 µs @ 0.99)
+Xeon E5-2650 v2 processors and 64 GB DRAM. Our local                                           0.6
+cluster servers have dual Intel Xeon E5-2620 v4 processors
+with 64 GB DRAM. All tests were run between two servers                                        0.4
+connected by FDR Infiniband (56 Gb/s). For tests involving
+RAMCloud [14], Infiniswap [22], and NVMeoF, we used the                                        0.2
+native Infiniband transport, while tests with Memcached [34]
+                                                                                                0
+relied on the IP over IB transport at 40 Gb/s. Tests with                                            1                               10            100
+DRAM as the backend used a local in-memory key-value                                                                          Latency (µs) (log)
+store (FluidMem) or /dev/pmem0 [39] (Infiniswap). Tests
+on CloudLab were run with kernel 4.10, while tests on the         Figure 3: CDFs of hypervisor page access latencies for
+local cluster used kernel 4.20. We configured RAMCloud to         FluidMem with RAMCloud and swap-based systems.
+pin 25 GB of DRAM for its key-value storage and we also
+turned off RAMCloud’s replication feature. For NVMeoF,            We limited pmbench to 10 MB of local DRAM using
+the remote target was 32 GB of DRAM via /dev/pmem0                cgroups with swap-based systems. The analogous FluidMem
+and for Infiniswap, the remote target was 32 GB of DRAM           configuration consisted of a 10 MB LRU list size.
+pinned by the Infiniswap daemon. FluidMem’s pagetracker              Figure 3 shows the CDFs of each system’s page access la-
+feature was turned off since first-time page faults represented   tencies from the hypervisor. The 99th percentiles are shown
+a small fraction of total page faults in every case.              in the figure legend. While Infiniswap has the lowest median
+                                                                  read and write latencies, it has the highest 99th percentile
+B. Comparison to swap-based disaggregation
+                                                                  for writes. Similarly, NVMeoF’s 99th percentile for writes
+   We compared FluidMem with RAMCloud, Infiniswap,                is over twice as high as that for reads. FluidMem has lower
+and NVMeoF using the same hardware and OS on Cloud-               read and write tail latencies, where the main difference is
+Lab. Our goal was to examine their respective latency             user space page fault handling and the optimizations enabled
+profiles of paging to remote memory under steady-state con-       by the flexibility it provides (Section VI-D).
+ditions. We chose the workload to avoid caching (other than          We have shown how FluidMem’s low-level performance is
+the defined application footprint in DRAM) and initialization     comparable to existing swap-based alternatives for transpar-
+delays to avoid atypical latencies and achieve low inter-trial    ent memory disaggregation. Now we will examine page fault
+variation. Since allocating new swap space or expanding           latency from within the VM. In the following experiments,
+key-value storage involves extra operations, access latency       we use NVMeoF as a representative configuration for swap-
+during initialization can be significantly higher. We observed    based remote memory disaggregation.
+this slowdown with Infiniswap, where allocations are done at
+a coarse granularity. Before mapping parts of swap to remote      C. Latency micro-benchmarks
+memory, Infiniswap sends synchronous I/O requests to the             To better understand the raw page fault latency seen by
+local hard disk [22]. However, once the entire swap device        different FluidMem backends and how they influenced appli-
+had been mapped to remote memory, all access latencies            cation performance in Section VI-E, we used an unmodified
+stabilized at values consistent with remote memory.               pmbench [40] to measure latency from inside the VM. The
+   We used pmbench [40] to measure page fault latencies           tests begin with an untimed warm-up period where all pages
+by making memory accesses from the hypervisor. Three              in a 4 GB region are accessed, followed by 100 s of an equal
+minor modifications [41] were made to pmbench: 1) stop            number of reads and writes within the entire region.
+after completing as many page accesses as there are pages            For the swap cases, the VM was given 1 GB of DRAM
+in the allocated region 2) draw a random page address for         and a swap device backed by either local DRAM via
+every page access 3) optionally use FluidMem’s libuserfault       /dev/pmem0, remote DRAM via NVMeoF, or local SSD.
+library to register memory allocations with the monitor           When FluidMem was used, we registered the VM’s memory
+process. We configured pmbench to first initialize a 4 GB         with the FluidMem page fault handler on boot, meaning all
+memory allocation with random values and then clear the           memory accesses were served by FluidMem. The monitor
+kernel’s page cache before beginning the timed portion of         process enforced a 1 GB LRU list size, so up to 1 GB of
+the benchmark. After initialization, pmbench measured the         pages could reside in DRAM before any pages were evicted.
+individual latency of accessing a memory offset within a          An additional 4 GB of hotplug memory was added, raising
+random 4 KB page. The first test was with 100% reads, and         the capacity to 5 GB while maintaining a maximum footprint
+then 100% writes, with the 2nd of 3 trials shown in Figure 3.     of 1 GB in local DRAM.
+                                                    1                                                                                              1                                                                                                     1
+                                                               Read                                                                                           Read                                                                                                  Read
+      Fraction of page accesses in VM
+
+
+
+
+                                                                                                     Fraction of page accesses in VM
+
+
+
+
+                                                                                                                                                                                                           Fraction of page accesses in VM
+                                                               Write                                                                                          Write                                                                                                 Write
+                                                   0.8                                                                                            0.8                                                                                                   0.8
+
+
+                                                   0.6                                                                                            0.6                                                                                                   0.6
+
+
+                                                   0.4                                                                                            0.4                                                                                                   0.4
+
+
+                                                   0.2                                                                                            0.2                                                                                                   0.2
+
+
+                                                    0                                                                                              0                                                                                                     0
+                                                         0.1           1                  10   100                                                      0.1           1                  10      100                                                          0.1           1                  10       100
+                                                                           Latency (µs)                                                                                   Latency (µs)                                                                                          Latency (µs)
+
+                                                   (a) FluidMem DRAM (24.84 µs)                                  (b) FluidMem RAMCloud (24.87 µs)                                                                   (c) FluidMem Memcached (65.79 µs)
+                                                     1                                                                                              1                                                                                                     1
+                                                               Read                                                                                           Read                                                                                                  Read
+                 Fraction of page accesses in VM
+
+
+
+
+                                                                                                                Fraction of page accesses in VM
+
+
+
+
+                                                                                                                                                                                                                      Fraction of page accesses in VM
+                                                               Write                                                                                          Write                                                                                                 Write
+                                                   0.8                                                                                            0.8                                                                                                   0.8
+
+
+                                                   0.6                                                                                            0.6                                                                                                   0.6
+
+
+                                                   0.4                                                                                            0.4                                                                                                   0.4
+
+
+                                                   0.2                                                                                            0.2                                                                                                   0.2
+
+
+                                                     0                                                                                              0                                                                                                     0
+                                                         0.1           1                  10   100                                                      0.1           1                  10       100                                                         0.1           1                  10       100
+                                                                           Latency (µs)                                                                                   Latency (µs)                                                                                          Latency (µs)
+
+
+                                                         (d) Swap DRAM (26.34 µs)                                                                  (e) Swap NVMeoF (41.73 µs)                                                                                  (f) Swap SSD (106.56 µs)
+Figure 4: CDF of access latencies measured with pmbench. The plots are arranged row-wise by mechanism (FluidMem vs.
+Swap). Average latencies for each backend are shown in parenthesis.
+
+   Figure 4 shows each backend’s CDF of page access                                                                                                                              Table I: Latencies of key parts of FluidMem code involved
+latencies from inside a VM. The average latency is lower                                                                                                                         when the page is accessed (units: µs).
+with DRAM-backed FluidMem than DRAM-backed swap.                                                                                                                                                        Code path
+                                                                                                                                                                                                                                                                                         Latency
+                                                                                                                                                                                                                                                                            Avg           Stdev     99th
+Latency is reduced by 40% in remote memory configura-                                                                                                                                         UPDATE_PAGE_CACHE                                                             2.56          0.25      3.32
+tions between FluidMem with RAMCLoud and swap with                                                                                                                                            INSERT_PAGE_HASH_NODE                                                         2.58          1.26      8.36
+NVMeoF. The similarity between DRAM and RAMCloud                                                                                                                                              INSERT_LRU_CACHE_NODE                                                         2.87          0.47      3.65
+                                                                                                                                                                                              UFFD_ZEROPAGE                                                                 2.61          0.44      3.51
+performance with FluidMem indicates that asynchronous                                                                                                                                         UFFD_REMAP                                                                    1.65          2.57      18.03
+optimizations effectively hide network latency.                                                                                                                                               UFFD_COPY                                                                     3.89          0.77      5.43
+                                                                                                                                                                                              READ_PAGE                                                                     15.62         31.01     20.90
+   The CDFs highlight differences in page fault handling                                                                                                                                      WRITE_PAGE                                                                    14.70         1.52      17.45
+between FluidMem and swap. Any page access that took
+less than 10 µs must have been cached in DRAM (slightly
+                                                                                                                                                                                 Table II: Average page access latencies measured from the
+over 25% from the local to remote memory ratio). The early
+                                                                                                                                                                                 application with various FluidMem optimizations (units: µs).
+part of the CDF reflects latencies from page faults that do
+not require a network round trip to resolve. For FluidMem,                                                                                                                                                FluidMem with DRAM                                                          FluidMem with RAMCloud
+                                                                                                                                                                                     Optimization         Sequential   Random                                                         Sequential    Random
+these accesses are represented in the flat section of the CDF                                                                                                                        Default                27.25       28.15                                                           66.71        58.70
+that ends before 10.5 µs. In the swap case, there are multiple                                                                                                                       Async Read             25.26       25.00                                                           51.08        49.33
+                                                                                                                                                                                     Async Write            23.67       30.26                                                           42.88        43.40
+flat parts corresponding to a more complex page fault path.                                                                                                                          Async Read/Write       21.30       24.37                                                           29.47        29.20
+
+D. FluidMem optimizations                                                                                                                                                           To examine application performance implications, we
+   FluidMem has the built-in ability to profile individual                                                                                                                       measured the time between entry and exit points in the
+code sections of the page fault handler. We used this to                                                                                                                         kernel’s page fault handler when faults are generated by
+measure the contributions to page fault latency during syn-                                                                                                                      a simple test program that reads from and writes to a
+chronous page fault handling with the RAMCloud backend.                                                                                                                          memory region. Memory can be accessed sequentially or
+A takeaway from the results shown in Table I is that reducing                                                                                                                    randomly. The program was linked with FluidMem’s libuser-
+the time spent waiting for network operations holds the most                                                                                                                     fault library, so there was no involvement of a virtualization
+potential for decreasing overall latency. FluidMem’s cache                                                                                                                       layer, and the LRU list size was set to 1, meaning every
+management functions make relatively small contributions                                                                                                                         page access results in a page fault. We used the Linux
+to total latency as compared to network operations. Note                                                                                                                         perf command to measure the time the kernel took to
+that the 99th percentile for UFFD_REMAP latency is high                                                                                                                          resolve each page fault with various optimizations enabled.
+because the operation requires sending an interrupt to all                                                                                                                       Average latencies with RAMCloud are shown in Table II.
+CPUs to flush the page’s entry in the TLB.                                                                                                                                       The improvements come from enabling the monitor process
+to hide the network latency by interleaving asynchronous            adding 4 GB of remote memory via hotplug. Swap was
+operations in the page fault handling path. An improvement          turned off for FluidMem tests.
+from baseline to fully-optimized with DRAM indicates that              Figure 5 shows the results of the Graph500 benchmark
+interleaving the userfaultfd system calls was helpful even          run on VMs configured to use FluidMem or swap, each
+without a network latency component. Comparing latencies            with three different backends. The benchmark creates a
+between DRAM and RAMCloud show that a network key-                  graph in memory of configurable size and then performs
+value store incurs a 20-40% overhead.                               64 consecutive BFS traversals. The scale factor controls the
+                                                                    size of the graph which in our evaluation ranges from 1 GB
+E. Application Use Cases                                            (scale factor 20) to 5 GB (scale factor 20). Performance is
+                                                                    measured using the metric (millions of) traversed edges per
+    This subsection describes use cases of standard appli-          second (TEPS). For each configuration, the harmonic mean
+cations running on FluidMem and demonstrates the per-               of TEPS for the 64 trials is reported in Figure 5.
+formance improvement from expanding a VM’s physical                    The purpose of varying the scale factor was to evaluate
+memory in contrast to only increasing swap space.                   performance when the application WSS fits entirely within
+    Applications that load large datasets or indexes into           DRAM (600 MB for scale factor 20) to when the WSS
+memory will benefit greatly from FluidMem when the                  necessitates storing a majority of frequently used pages
+application’s WSS is free to grow beyond local DRAM and             remotely (scale factor 23 uses 4.8 GB). The results in
+expand to remote memory. While some applications can                Figure 5 can generalize to a larger VM with a higher
+easily partition their working set into discrete chunks and         scale factor by comparing the percentage of WSS that can
+spread them across the aggregate DRAM of multiple nodes,            remain in DRAM. Note that the memory footprint of the
+the heterogeneity of cloud applications means that this             OS is approximately 300 MB of DRAM at boot (shown
+assumption cannot always be made. If the capability to par-         in Table III), which would become a smaller percentage
+tition data does not exist without explicit refactoring of the      memory overhead with a larger VM.
+application’s code, or if a partitioning method is not known           Figure 5a shows the harmonic mean TEPS at scale fac-
+beforehand, FluidMem can still improve performance by               tor 20. Since this test involved purely local accesses, it was
+allowing more of the dataset to reside in DRAM. FluidMem            used to assess the overhead of FluidMem’s full memory
+provides an alternative solution to loading these datasets into     disaggregation. Since FluidMem traps to user space and
+memory that doesn’t require engineer development effort.            performs a hash lookup for each page it hasn’t seen before,
+    1) Graph500: We chose the Graph500 benchmark to                 the cost of the kernel triggering a “minor page fault” with
+evaluate how page fault latency on various key-value stores         FluidMem is slightly higher than with swap. At scale factor
+affected overall application performance in a VM capable            20, the number of minor page faults was about 150,000, but
+of full memory disaggregation. Completing a breadth-first           this only resulted in a 2.6% slowdown with FluidMem.
+search (BFS) traversal is generally a memory-bound task due            The FluidMem configurations do significantly better than
+to irregular memory accesses [42]. For this reason, we used         swap-based ns at scale factor 21 where the WSS occupies
+the sequential reference implementation of Graph500 [25].           120% of local memory (Figure 5b). The large performance
+We note that there are many prior works on parallel BFS on          difference is primarily because FluidMem allows more un-
+distributed clusters [42], but the focus of this paper is on full   used kernel pages to be removed from DRAM and replaced
+memory disaggregation in the cloud, limited to individual           with useful application pages. Another aspect of Figure 5b
+VMs, not a distributed shared address space.                        that has promise for cloud datacenters with standard Ethernet
+    All experiments were run on a QEMU/KVM virtual                  networks is that the Memcached backend for FluidMem
+machine with 2 vCPUs and 1 GB of local memory on                    performs better than swap backed by NVMeoF and SSD.
+the hypervisor. For swap, this meant a memory capacity              This is due to the increased amount of application pages in
+of 1 GB for the VM. Block devices backed by different               local memory due to full memory disaggregation.
+mediums were configured as swap space within the VM.                   At scale factor 22 5c, FluidMem with RAMCloud out-
+The libvirt configuration to present the block device to the        performs swap with NVMeoF, consistent with lower re-
+VM used the virtio driver with caching mode set to                  mote memory latencies measured previously. However, the
+“none”, meaning O_DIRECT semantics were used and the                DRAM backed storage via swap is slightly faster than
+host’s page cache was not involved. This setting was critical       DRAM through FluidMem. Since we have shown above
+for an accurate comparison between swap and FluidMem.               that page fault latencies for FluidMem backed by DRAM
+With the disk caching mode set to “writeback”, writes               are lower than swap backed by DRAM, we believe the
+to the swap device would be buffered in the hypervisor’s            difference is a result of the kswapd process within the
+cache. Using “writeback” actually made swapping to DRAM             guest being better able to pick candidates for eviction using
+slower because of the extra caching layer. For FluidMem,            the kernel’s active/inactive list mechanism. This is a current
+1 GB of DRAM was used by fixing the LRU list size before            limitation of our LRU list design mentioned in section V-A.
+                        Traversed Edges per Second (millions)
+
+
+
+
+                                                                                                                                       Traversed Edges per Second (millions)
+                                                                60                                                                                                             20
+
+
+                                                                45                                                                                                             15
+
+
+                                                                30                                                                                                             10
+
+
+                                                                15                                                                                                              5
+
+
+                                                                 0                                                                                                              0
+                                                                        DRAM    RAMCloud memcached   DRAM   NVMeoF   SSD                                                            DRAM    RAMCloud memcached   DRAM   NVMeoF   SSD
+                                                                               FluidMem                      Swap                                                                          FluidMem                      Swap
+
+
+                                                                     (a) WSS 60% of DRAM (scale factor 20)                                                                      (b) WSS 120% of DRAM (scale factor 21)
+            Traversed Edges per Second (millions)
+
+
+
+
+                                                                                                                           Traversed Edges per Second (millions)
+                                                                20                                                                                                             20
+
+
+                                                                15                                                                                                             15
+
+
+                                                                10                                                                                                             10
+
+
+                                                                5                                                                                                              5
+
+
+                                                                0                                                                                                              0
+                                                                        DRAM   RAMCloud memcached    DRAM   NVMeoF   SSD                                                            DRAM   RAMCloud memcached    DRAM   NVMeoF   SSD
+                                                                               FluidMem                      Swap                                                                          FluidMem                      Swap
+
+
+
+                                                                 (c) WSS 240% of DRAM (scale factor 22)                                                                        (d) WSS 480% of DRAM (scale factor 23)
+
+Figure 5: Graph500 performance with working set sizes (WSS) from 600 MB (scale factor 20) to 4.8 GB (scale factor 23).
+The overhead of FluidMem page faults is 2.6% in (a). The benefit of storing OS pages in remote memory with FluidMem
+is most pronounced in (b) when WSS is 120% of DRAM. At higher scale factors (c) and (d), the performance of FluidMem
+RAMCloud exceeds swap to NVMeoF, but choices in page eviction penalize FluidMem DRAM compared to swap.
+
+
+   The same relative comparisons hold at scale factor 23                                                                                                       allows applications such as MongoDB to efficiently use
+(WSS 480% of local memory) 5d. While the ability to                                                                                                            remote memory even if applications have their own cache
+choose pages to evict may give swap an edge when network                                                                                                       management system that is incompatible with swap.
+latency is low (e.g. DRAM), the FluidMem page fault                                                                                                               MongoDB is a document store commonly used for cloud
+handler effectively hides network latency with RAMCloud                                                                                                        applications that facilitates fast retrieval of data stored on
+compared to swap with NVMeoF.                                                                                                                                  disk by caching its working set of documents in memory.
+   Beyond scale factor 23, where the WSS takes up more                                                                                                         MongoDB has two storage engine options, mmapv1 that
+than 480% of DRAM, Graph500 will still run to comple-                                                                                                          uses the memory-mapping system call mmap to let the
+tion. However, other applications could impose timeouts on                                                                                                     kernel manage which pages are cached in memory, and
+certain operations that will be exceeded when using remote                                                                                                     WiredTiger that uses an application-specific cache and the
+memory. Infiniswap only explored applications with 50%                                                                                                         kernel’s filesystem cache. We only evaluate WiredTiger here.
+of their working set in memory and cited problems with                                                                                                            One of the limitations of swap is that it cannot be used
+thrashing and failing to complete beyond that split of remote                                                                                                  to store memory-mapped pages. When an application uses
+memory. Applications such as Spark likely have timeouts                                                                                                        mmap with remote memory via swap, the performance is
+that cause such failures and changing the application code to                                                                                                  the same as without remote memory because the operating
+account for the remote memory delay could resolve them. In                                                                                                     system will write out pages from the memory mapping to
+addition to the 480% WSS case, we explored an analogous                                                                                                        disk, not to remote memory via swap. While MongoDB has
+situation, but at the opposite extreme, where a VM is booted                                                                                                   deprecated the mmapv1 storage engine, emerging data stores
+with a DRAM footprint of fewer than 200 pages (1 MB).                                                                                                          continue to use mmap [28]. We point out that FluidMem can
+This is discussed further in Section VI-F.                                                                                                                     benefit such applications that continue to use mmap.
+   2) MongoDB: Not all applications can take advantage of                                                                                                         We chose the read-only workload from the Yahoo Cloud
+extra memory through the swap interface which is necessary                                                                                                     Serving Benchmark (YCSB) suite [43] with 1 KB reads for
+to benefit from remote memory through systems such as                                                                                                          our evaluation of MongoDB. With this workload, data will
+Infiniswap. Full memory disaggregation through FluidMem                                                                                                        be cached in memory until evicted to make room for newly
+                                                       2000                                                                                          2000
+                                                                          1GB Cache (1040 us avg.)                                                                       1GB Cache (534 us avg.)
+
+
+
+
+                   1KB record retrieval latency (µs)
+
+
+
+
+                                                                                                                 1KB record retrieval latency (µs)
+                                                                           2GB Cache (905 us avg.)                                                                       2GB Cache (494 us avg.)
+                                                                           3GB Cache (631 us avg.)                                                                       3GB Cache (463 us avg.)
+                                                       1500                                                                                          1500
+
+
+
+                                                       1000                                                                                          1000
+
+
+
+                                                       500                                                                                           500
+
+
+
+                                                         0                                                                                             0
+                                                              0   500   1000 1500 2000 2500 3000 3500                                                       0   200 400 600 800 1000 1200 1400 1600 1800
+                                                                           Runtime (Seconds)                                                                            Runtime (Seconds)
+
+                                                       (a) Read latency with swap (NVMeoF)                       (b) Read latency with FluidMem (RAMCloud)
+
+Figure 6: Latency of YCSB 1 KB read-only workload for MongoDB with WiredTiger storage engine. When cache size
+exceeds DRAM capacity, the storage engine is not capable of achieving a stable working set when only given swap space
+via NVMeoF. When remote memory performance is comparable (Figure 4), FluidMem achieves significantly lower average
+latencies because it transparently provides the storage engine with native memory capacity.
+
+                                                                                                                                                                                                    Revived by
+                                                                                VM footprint         VM footprint
+                                                                                                                                                      Response to SSH         Response to ICMP      increasing
+                                                                                (pages)              (MB)
+                                                                                                                                                                                                    footprint
+            After startup                                                           81042              316.570                                                  Yes                    Yes              N/A
+            Max VM balloon size                                                     20480              64.750                                                   Yes                    Yes              N/A
+            FluidMem (KVM)                                                           180                0.703                                                   Yes                    Yes              Yes
+            FluidMem (KVM)                                                            80                0.300                                                   No                     Yes              Yes
+            FluidMem (full virtualization)                                            1                 0.004                                                   No                     No               Yes
+
+                                                              Table III: Summary of the effects of reducing VM footprint to 1 page
+
+read records. For swap, the MongoDB server is run on a                                                                                    records will require disk I/O, while others can be read from
+VM with 1 GB of local DRAM. The swap device is backed                                                                                     the in-memory cache. While average latency decreases for
+by either DRAM on a remote server via /dev/pmem0,                                                                                         both remote memory configurations with increasing cache
+an NVMeoF target device, or a local SSD partition. For                                                                                    size, the WiredTiger storage engine is unable to smoothly
+FluidMem, the VM was created with 4 GB of memory, but                                                                                     take advantage of swap space as extra capacity for the
+it was limited to a DRAM footprint of 1 GB by the LRU list.                                                                               workload. Regardless of the cache size configured, the
+Swap space was turned off for tests with FluidMem. For all                                                                                storage engine has difficulty establishing a stable working
+test configurations, transparent huge pages and NUMA were                                                                                 set in memory. The poor interaction between the WiredTiger
+disabled. Since, for swap configurations, we used remote                                                                                  storage engine’s memory cache and kswapd leads to 36-
+memory rather than a local hard drive, vm.swappiness                                                                                      95% higher average latencies than with FluidMem.
+and disk readahead were set to 100 and 0, respectively.
+   YCSB workload C (read-only) was run from the same                                                                                      F. Full memory disaggregation
+VM to reduce the impact of network latency on the results.                                                                                   Table III demonstrates FluidMem’s ability to perform
+Since full memory disaggregation most directly applies to                                                                                 full memory disaggregation by minimizing a VM’s memory
+a single server, the evaluated MongoDB configuration was                                                                                  footprint. Virtual machines may remain on, but unused,
+not sharded across several servers. A VM with 3 vCPUs was                                                                                 and cloud providers could benefit from a mechanism to
+used, where the kernel was free to schedule the MongoDB                                                                                   repurpose idle memory capacity for increasing density. Users
+and YCSB processes on any vCPU. Before initiating the                                                                                     may opt for a billing model that allows them to keep VMs
+measured experiment, dataset records were inserted into the                                                                               reachable, with the capacity to scale up on demand.
+MongoDB store by YCSB. Once loading was complete, the                                                                                        Without FluidMem enforcing the LRU list size, a VM
+storage engine used approximately 5 GB on a local SSD. To                                                                                 will consume 317 MB of memory just from booting to a
+ensure that the WiredTiger memory cache and kernel page                                                                                   command prompt. This memory will be resident in DRAM
+cache had been flushed, the VM was rebooted between tests.                                                                                and the usage will grow over time up to the allotted memory
+   The time courses of read latency for the WiredTiger                                                                                    size of the VM. An alternative for reducing the memory
+storage engine on swap backed by NVMeoF and FluidMem                                                                                      footprint is KVM’s balloon driver for reclaiming guest
+backed by RAMCloud are shown in Figures 6a and 6b,                                                                                        pages, but the driver reaches its maximum size when the
+respectively. The latency measurements represent the time it                                                                              VM footprint is still 64 MB. In contrast, FluidMem’s LRU
+takes to read a 1 KB record from MongoDB. Some of the                                                                                     list can be resized to enforce a near-zero footprint. When
+the footprint is reduced to 180 pages (0.7 MB), the VM is         System resource disaggregation Rack-scale memory dis-
+still able to accept SSH logins before a timeout. Even part       aggregation approaches include hardware prototypes [17],
+of the ssh binary will have to be stored in FluidMem, along       a Xen hypervisor-based implementation of remote pag-
+with all libraries and kernel code needed to complete a user      ing [47], and a new kernel [48] that implements a memory
+authentication. Afterward, if the LRU size is increased, the      transfer service for system resource disaggregation. All of
+VM will instantly return to normal responsiveness.                these require major changes to existing cloud hardware
+   At only 80 pages, the VM can still respond to an ICMP          or software stacks. Like FluidMem, dReDBox [17] uses
+echo request every 1 s. Within the 1 s interval, the VM is        memory hotplug to add additional memory, but does not
+able to retrieve the network packet and send out a response.      expose a mechanism to provide decreasing memory capac-
+Below 80 pages, ICMP requests will queue up, but will still       ity for full memory disaggregation. Remote swap devices
+trigger a response if the footprint is increased again.           that implement memory disaggregation [21], [22] provide a
+   To reduce the footprint down to 1 page, full virtualization    transparent way to add memory, but are not able to provide
+using QEMU [33] was used to keep the VM functional,               native memory to benefit applications like MongoDB, nor
+though it appeared non-responsive. Increasing the footprint       do they provide full memory disaggregation.
+would make the VM usable again. We suspect there was
+a deadlock in the page fault handling with KVM hardware-          VM Ballooning A technique to dynamically balance
+assisted virtualization since handling a page fault can trigger   memory usage among virtual machines is using a balloon
+more page faults. With full virtualization, the recursive         driver [49]. This kernel module installed in the guest VM
+triggering of page faults would still succeed.                    coordinates with the hypervisor to either inflate or deflate
+                                                                  its memory allocations within the guest. Ballooning takes
+                   VII. R ELATED W ORK                            a relatively long time to reclaim pages used within the
+                                                                  guest because they must be flushed to disk before they
+Distributed Shared Memory (DSM) Some of the earliest
+                                                                  can be reused. Other work has improved performance with
+implementations of shared memory were found in DSM
+                                                                  intelligent prefetching, cache replacement, and fair share
+hardware-based systems. Due to the high cost of such sys-
+                                                                  algorithms [50]. Ballooning approaches, however, require
+tems, many software-based DSM systems were proposed [8],
+                                                                  explicit VM cooperation or modifying applications in the
+[9], [10]. They provide a single address space, like hardware
+                                                                  VM, whereas FluidMem works with unmodified VMs.
+DSM systems, but added protocols for sharing and inval-
+idation into the OS. Network and coordination overheads           Hypervisor paging Hypervisor paging allows the hypervi-
+posed a problem for the design and performance of these           sor to directly swap out guest physical memory, guaranteeing
+protocols. An optimization to DSM that avoids the high            a set amount of memory to be reclaimed on short timescales.
+overhead from global coherency traffic is to split a global       As opposed to ballooning, hypervisor paging is done without
+coherency domain into partitions. These systems, known as         full information of pages used by the guest so the wrong
+PGAS systems, allow for the existence of multiple, separate       choices for reclaiming can be expensive. VSwapper [51]
+key domains [44], [45]. PGAS approaches, however, require         modifies the hypervisor by adding the visibility necessary
+modifying application code, and hence have limited appli-         to avoid common swap inefficiencies. Other work shows
+cability to cloud settings.                                       swapping pages back in is expensive and moves pages
+Single System Images (SSI) SSI implementations provide            into a shared memory swap device on the host to reduce
+the abstraction of a machine comprised of resources from          overheads [52]. None of these techniques examine full
+many nodes [11]. They require heavyweight OS modifica-            memory disaggregation like FluidMem. Other research [53]
+tions and implement DSM to provide a single address space         modified the hypervisor to provide disaggregated memory.
+with coherency guarantees. Linux SSI implementations [46]         The downsides with their method are the requirement of a
+run individual processes, so they don’t provide the trans-        custom hypervisor and that their solution is in kernel space.
+parency benefits of VMs as used in cloud computing today.         Live migration (LM) LM [54] can relocate an entire VM,
+They are also incompatible with current Linux kernels.            including its memory footprint, to another hypervisor. LM
+Remote-backed swap space The transparent use of remote            and memory disaggregation are complementary since LM is
+memory by unmodified applications can be realized using a         capable of moving execution and memory disaggregation
+custom kernel module for a block device backed by memory.         can offload memory from the hypervisor. The emulator
+The device is then configured as the swap device [22], [27].      QEMU provides a LM technique called post-copy migration
+The design space is broad, with works supporting VMs [27],        that uses userfaultfd [23]. In this way, a VM can be mi-
+containers [22], and utilizing a variety of technologies like     grated before all its memory pages have been copied. When
+Ethernet [27] and RDMA networks [22]. As described                accessing a page page left behind, userfaultfd allows the
+earlier, swap-based approaches to memory disaggregation           missing page to be copied over the network. Unlike QEMU,
+cannot provide full memory disaggregation like FluidMem.          FluidMem was designed for full memory disaggregation.
+                    VIII. C ONCLUSION                                  [8] J. K. Bennett, J. B. Carter, and W. Zwaenepoel, “Munin:
+                                                                           Distributed shared memory based on type-specific memory
+   This paper has motivated, presented, and evaluated a new
+                                                                           coherence,” in Proceedings of the Second ACM SIGPLAN
+approach to software-based full memory disaggregation in                   Symposium on Principles & Practice of Parallel Program-
+virtualized cloud computing environments. Our technique,                   ming, ser. PPOPP ’90. New York, NY, USA: ACM, 1990,
+called FluidMem, achieves full memory disaggregation by                    pp. 168–176.
+enabling any page of a VM to be moved to remote                        [9] B. D. Fleisch, R. L. Hyde, and N. C. Juul, “Mirage+: A
+memory using a variety of datacenter network transports                    Kernel Implementation of Distributed Shared Memory on
+and distributed key-value stores. Importantly, full memory                 a Network of Personal Computers,” Softw. Pract. Exper.,
+disaggregation is easily integrated with cloud software stacks             vol. 24, no. 10, pp. 887–909, Oct. 1994. [Online]. Available:
+                                                                           http://dx.doi.org/10.1002/spe.4380241003
+and does not require guest VM support. Our scheme allows
+the memory footprint of a VM to seamlessly expand across              [10] P. Souto and E. W. Stark, “A Distributed Shared Memory
+multiple machines and even enables a cloud provider to                     Facility for FreeBSD,” in Proceedings of the Annual Con-
+                                                                           ference on USENIX Annual Technical Conference, ser. ATEC
+shrink the memory footprint of a given VM to near zero                     ’97. Berkeley, CA, USA: USENIX Association, 1997, p. 11.
+on a server. As opposed to swap-based partial memory
+disaggregation techniques, FluidMem makes novel use of                [11] C. Morin, P. Gallard, R. Lottiaux, and G. Vallée, “Towards
+                                                                           an efficient single system image cluster operating system,”
+the userfaultfd page fault handler to efficiently and flex-                Future Generation Computer Systems, vol. 20, no. 4, pp. 505–
+ibly enable full memory disaggregation. The FluidMem                       521, 2004.
+implementation and its optimizations were presented with
+                                                                      [12] Z. Ma, Z. Sheng, and L. Gu, “DVM: A Big Virtual Machine
+a detailed investigation of page fault latency. Evaluations                for Cloud Computing,” IEEE Transactions on Computers,
+on applications Graph500 and MongoDB demonstrate that                      vol. 63, no. 9, pp. 2245–2258, Sept 2014.
+FluidMem outperforms the swap-based alternatives used by
+                                                                      [13] A. Dragojević et al., “FaRM: Fast remote memory,” in
+existing memory disaggregation research.                                   Proceedings of the 11th USENIX Conference on Networked
+                    ACKNOWLEDGMENT                                         Systems Design and Implementation, NSDI, vol. 14, 2014.
+
+   This material is based upon work supported by the Na-              [14] J. Ousterhout et al., “The RAMCloud Storage System,” ACM
+tional Science Foundation (NSF) under CNS grant 1337399                    Trans. Comput. Syst., vol. 33, no. 3, pp. 7:1–7:55, Aug. 2015.
+and CAREER award 1652698. Support was also provided                   [15] C. Mitchell, Y. Geng, and J. Li, “Using one-sided RDMA
+through the 2019 Research Fund (1.190149.01) of UNIST.                     reads to build a fast, CPU-efficient key-value store,” in
+                                                                           Presented as part of the 2013 USENIX Annual Technical
+Finally, we would like to thank William Mortl, Kannan
+                                                                           Conference (USENIX ATC 13). San Jose, CA: USENIX,
+Subramanian, and Daniel Zurawski for their FluidMem code                   2013, pp. 103–114.
+and testing contributions.
+                                                                      [16] P. Costa, H. Ballani, and D. Narayanan, “Rethinking the
+                         R EFERENCES                                       Network Stack for Rack-scale Computers,” in Proceedings
+                                                                           of the 6th USENIX Conference on Hot Topics in Cloud
+ [1] R. Luo et al., “SOAPdenovo2: an empirically improved                  Computing, ser. HotCloud’14. Berkeley, CA, USA: USENIX
+     memory-efficient short-read de novo assembler,” Giga-                 Association, 2014, p. 12.
+     Science, vol. 1, no. 1, p. 18, 2012.
+ [2] D. R. Zerbino and E. Birney, “Velvet: algorithms for de novo     [17] M. Bielski et al., “dReDBox: Materializing a full-stack rack-
+     short read assembly using de Bruijn graphs,” Genome Res.,             scale system prototype of a next-generation disaggregated
+     vol. 18, no. 5, pp. 821–829, May 2008.                                datacenter,” in 2018 Design, Automation Test in Europe
+                                                                           Conference Exhibition (DATE), March 2018, pp. 1093–1098.
+ [3] F. Färber et al., “SAP HANA Database: Data Management
+     for Modern Business Applications,” SIGMOD Rec., vol. 40,         [18] H. Volos et al., “Memory-oriented distributed computing at
+     no. 4, pp. 45–51, Jan. 2012.                                          rack scale,” in Proceedings of the ACM Symposium on Cloud
+                                                                           Computing, ser. SoCC ’18. New York, NY, USA: ACM,
+ [4] “MongoDB,” https://www.mongodb.com/.                                  2018, p. 529.
+ [5] M. Zaharia et al., “Resilient Distributed Datasets: A fault-
+     tolerant abstraction for in-memory cluster computing,” in Pre-   [19] K. Lim et al., “Disaggregated Memory for Expansion and
+     sented as part of the 9th USENIX Symposium on Networked               Sharing in Blade Servers,” SIGARCH Comput. Archit. News,
+     Systems Design and Implementation (NSDI 12). San Jose,                vol. 37, no. 3, pp. 267–278, Jun. 2009.
+     CA: USENIX, 2012, pp. 15–28.                                     [20] M. K. Aguilera et al., “Remote Memory in the Age of
+ [6] D. E. Comer and J. Griffioen, “A new design for distributed           Fast Networks,” in Proceedings of the 2017 Symposium
+     systems: The remote memory model,” in Proceedings of the              on Cloud Computing, ser. SoCC ’17. New York, NY,
+     Summer 1990 USENIX Conference, June 1990.                             USA: ACM, 2017, pp. 121–127. [Online]. Available:
+                                                                           http://doi.acm.org/10.1145/3127479.3131612
+ [7] A. Samih et al., “Evaluating Dynamics and Bottlenecks of
+     Memory Collaboration in Cluster Systems,” in Proceedings of      [21] P. X. Gao et al., “Network Requirements for Resource Disag-
+     the 2012 12th IEEE/ACM International Symposium on Clus-               gregation,” in 12th USENIX Symposium on Operating Systems
+     ter, Cloud and Grid Computing (Ccgrid 2012). Washington,              Design and Implementation (OSDI 16).         GA: USENIX
+     DC, USA: IEEE Computer Society, 2012, pp. 107–114.                    Association, 2016, pp. 249–264.
+[22] J. Gu et al., “Efficient Memory Disaggregation with Infin-        [42] A. Buluç and K. Madduri, “Parallel Breadth-first Search
+     iswap,” in 14th USENIX Symposium on Networked Systems                  on Distributed Memory Systems,” in Proceedings of 2011
+     Design and Implementation (NSDI 17).         Boston, MA:               International Conference for High Performance Computing,
+     USENIX Association, 2017, pp. 649–667.                                 Networking, Storage and Analysis, ser. SC ’11. New York,
+                                                                            NY, USA: ACM, 2011, p. 65.
+[23] “Userfaultfd Kernel Documentation,” https://www.kernel.org/
+     doc/html/latest/admin-guide/mm/userfaultfd.html.                  [43] B. F. Cooper et al., “Benchmarking cloud serving systems
+                                                                            with YCSB,” in Proceedings of the 1st ACM Symposium on
+[24] “NVM Express over Fabrics,” https://nvmexpress.org/.
+                                                                            Cloud Computing, ser. SoCC ’10. New York, NY, USA:
+[25] R. C. Murphy, K. B. Wheeler, B. W. Barrett, and J. A. Ang,             ACM, 2010, pp. 143–154.
+     “Introducing the Graph 500,” in Cray User’s Group, 2010.
+                                                                       [44] P. Charles et al., “X10: An object-oriented approach to non-
+[26] “FluidMem,” https://github.com/blakecaldwell/fluidmem.                 uniform cluster computing,” SIGPLAN Not., vol. 40, no. 10,
+                                                                            pp. 519–538, Oct. 2005.
+[27] T. Newhall, S. Finney, K. Ganchev, and M. Spiegel, Nswap:
+     A Network Swapping Module for Linux Clusters. Berlin,             [45] J. Nelson et al., “Latency-tolerant Software Distributed
+     Germany: Springer Berlin Heidelberg, 2003, pp. 1160–1169.              Shared Memory,” in Proceedings of the 2015 USENIX Con-
+                                                                            ference on Usenix Annual Technical Conference, ser. USENIX
+[28] A. Papagiannis et al., “An Efficient Memory-Mapped Key-
+                                                                            ATC ’15. Berkeley, CA, USA: USENIX Association, 2015,
+     Value Store for Flash Storage,” in Proceedings of the ACM
+                                                                            pp. 291–305.
+     Symposium on Cloud Computing, ser. SoCC ’18. New York,
+     NY, USA: ACM, 2018, pp. 490–502.                                  [46] “Kerrighed,” http://www.kerrighed.org.
+[29] Zhenyun Zhuang, Cuong Tran, J. Weng, H. Ramachandra,              [47] K. Lim et al., “System-level Implications of Disaggregated
+     and B. Sridharan, “Taming memory related performance                   Memory,” in Proceedings of the 2012 IEEE 18th International
+     pitfalls in linux cgroups,” in 2017 International Conference on        Symposium on High-Performance Computer Architecture,
+     Computing, Networking and Communications (ICNC), 2017,                 ser. HPCA ’12. Washington, DC, USA: IEEE Computer
+     pp. 531–535.                                                           Society, 2012, pp. 1–12. [Online]. Available: http://dx.doi.
+                                                                            org/10.1109/HPCA.2012.6168955
+[30] F. Manco et al., “My VM is lighter (and safer) than your con-
+     tainer,” in Proceedings of the 26th Symposium on Operating        [48] Y. Shan et al., “LegoOS: A Disseminated, Distributed OS
+     Systems Principles, ser. SOSP ’17. New York, NY, USA:                  for Hardware Resource Disaggregation,” in 13th USENIX
+     ACM, 2017, pp. 218–233.                                                Symposium on Operating Systems Design and Implementation
+                                                                            (OSDI 18). Carlsbad, CA: USENIX Association, 2018, pp.
+[31] “Firecracker,” https://firecracker-microvm.github.io.
+                                                                            69–87.
+[32] “Firecracker Production Host Setup Recommendations,”              [49] C. A. Waldspurger, “Memory Resource Management in
+     https://github.com/firecracker-microvm/firecracker/blob/               VMware ESX Server,” SIGOPS Oper. Syst. Rev., vol. 36,
+     master/docs/prod-host-setup.md.                                        no. SI, pp. 181–194, Dec. 2002. [Online]. Available:
+[33] “QEMU,” http://www.qemu.org.                                           http://doi.acm.org/10.1145/844128.844146
+[34] “Memcached,” http://memcached.org.                                [50] J. Hwang et al., “Mortar: Filling the Gaps in Data Center
+                                                                            Memory,” SIGPLAN Not., vol. 49, no. 7, pp. 53–64,
+[35] P. Hunt et al., “Zookeeper: Wait-free coordination for                 Mar. 2014. [Online]. Available: http://doi.acm.org/10.1145/
+     internet-scale systems,” in Proceedings of the 2010 USENIX             2674025.2576203
+     Conference on USENIX Annual Technical Conference, ser.
+     USENIXATC’10. Berkeley, CA, USA: USENIX Associa-                  [51] N. Amit, D. Tsafrir, and A. Schuster, “VSwapper: A Memory
+     tion, 2010, p. 11.                                                     Swapper for Virtualized Environments,” in Proceedings of
+                                                                            the 19th International Conference on Architectural Support
+[36] B. Caldwell, Y. Im, S. Ha, R. Han, and E. Keller,                      for Programming Languages and Operating Systems, ser.
+     “Fluidmem: Memory as a service for the datacenter,”                    ASPLOS ’14. New York, NY, USA: ACM, 2014, pp. 349–
+     CoRR, vol. abs/1707.07780, 2017. [Online]. Available:                  366.
+     http://arxiv.org/abs/1707.07780
+                                                                       [52] Q. Zhang et al., “MemFlex: A Shared Memory Swapper for
+[37] A. Kalia, M. Kaminsky, and D. G. Andersen, “Using RDMA                 High Performance VM Execution,” IEEE Transactions on
+     efficiently for key-value services,” SIGCOMM Comput. Com-              Computers, vol. 66, no. 9, pp. 1645–1652, Sep. 2017.
+     mun. Rev., vol. 44, no. 4, pp. 295–306, Aug. 2014.
+                                                                       [53] K. Koh et al., “Disaggregated cloud memory with elas-
+[38] D. Duplyakin et al., “The design and operation of                      tic block management,” IEEE Transactions on Computers,
+     CloudLab,” in Proceedings of the USENIX Annual Technical               vol. 68, no. 1, pp. 39–52, 2019.
+     Conference (ATC), Jul. 2019, pp. 1–14. [Online]. Available:
+     https://www.flux.utah.edu/paper/duplyakin-atc19                   [54] C. Clark et al., “Live Migration of Virtual Machines,” in Pro-
+                                                                            ceedings of the 2nd Conference on Symposium on Networked
+[39] “Persistent Memory Programming,” https://pmem.io/.                     Systems Design & Implementation - Volume 2, ser. NSDI’05.
+[40] J. Yang and J. Seymour, “Pmbench: A Micro-Benchmark                    Berkeley, CA, USA: USENIX Association, 2005, pp. 273–
+     for Profiling Paging Performance on a System with Low-                 286.
+     Latency SSDs,” in Information Technology-New Generations.
+     Springer, 2018, pp. 627–633.
+[41] “Modified pmbench code repository,” https://github.com/
+     blakecaldwell/pmbench/.
+

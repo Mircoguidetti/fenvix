@@ -1,0 +1,286 @@
+URL: https://shbakram.github.io/assets/slides/teraheap-asplos23-kolokasis.pdf
+Scaricata: 2026-12-14 02:24 UTC
+HTTP: 200 application/pdf 
+---
+        UNIVERSITY
+        OF CRETE
+
+
+
+
+   TeraHeap: Reducing Memory Pressure in
+       Managed Big Data Frameworks
+ Iacovos G. Kolokasis      Giannos Evdorou            Shoaib Akram          Christos Kozanitis
+kolokasis@ics.forth.gr   evdorou@ics.forth.gr   shoaib.akram@anu.edu.au   kozanitis@ics.forth.gr
+
+ Anastasios Papagiannis     Foivos Zakkak          Polyvios Pratikakis         Angelos Bilas
+anastasios@isovalent.com fzakkak@redhat.com       polyvios@ics.forth.gr     bilas@ics.forth.gr
+Analytics frameworks need large heaps
+▪ Analytics frameworks use managed runtimes
+
+▪ To process large amounts of data they need large heaps
+
+▪ Large heaps are expensive (DRAM) and increase GC cost!
+   ▪ DRAM is expensive in dollar cost, energy, and power
+   ▪ GC requires expensive scans over large heaps
+
+▪ For these reasons analytics frameworks avoid large heaps
+
+
+
+
+ASPLOS 2023                                                  2
+  Common practice: Move objects off-heap
+▪ Off-heap storage in this context means                                                        Other   S/D
+   ▪ Off DRAM → on fast storage                                               8000
+
+   ▪ Unmanaged → no GC scans
+
+
+
+
+                                                         Execution Time (s)
+                                                                              6000
+
+▪ Off-heap demands serialization/deserialization (S/D)                        4000
+
+   ▪ Transform object closure into byte streams
+                                                                              2000
+
+▪ S/D is signiﬁcant problem!                                                    0
+   ▪ Takes up to 47% in Spark workloads                                              PageRank   Linear     Logistic
+                                                                                              Regression Regression
+   ▪ Not everything is serializable!                                                       Spark Workloads
+   ▪ Off-heap can be unsafe
+
+
+  ASPLOS 2023                                                                                                  3
+  Eliminate S/D: Extend the heap over storage
+Framework                                        ▪ Today OpenJDK naively uses mmap()
+JVM
+                                                ☹ GC cost increases dramatically!
+Managed Heap                                       ▪ Random accesses over storage
+                                                   ▪ Object compaction over storage
+                                                   ▪ High I/O traffic
+
+
+
+                           File-backed mmap()
+
+                DRAM (OS Page Cache)
+
+
+
+
+  ASPLOS 2023                                                                     4
+  TeraHeap: Eliminate S/D without increasing GC cost
+Framework                                                ▪ Provides the illusion of a single heap
+JVM
+                                                         ▪ Avoid GC scans over the device heap
+ Regular Heap (H1)           Second Heap (H2)
+                                                         ▪ Custom management for the device heap
+                                                            ▪ Lazy GC due to high storage capacity
+                                                            ▪ Minimizing I/O traffic
+
+                 DRAM               File-backed mmap()
+
+                        OS Page Cache
+
+
+
+
+   ASPLOS 2023                                                                                      5
+   Outline
+▪ Motivation
+
+▪ Design
+   ▪ Identify objects for moving to H2
+   ▪ Reclaim objects in H2 without GC scans
+   ▪ Update cross-heap references with low I/O cost
+
+▪ Evaluation
+
+▪ Conclusions
+
+
+
+ASPLOS 2023                                           6
+  Move off-heap objects to H2
+                             Goal: Find large clusters of objects with similar lifetime
+Framework
+ h2_mark_root(A,
+      Partition A label)
+    h2_move(label)
+                           ▪ Frameworks move partitions off-heap
+JVM
+      Regular Heap (H1)
+                           ▪ Frameworks have eventually immutable objects
+
+                           ▪ TeraHeap provides two hints
+                              ▪ h2_mark_root(): Mark key object with a label
+                              ▪ h2_move(): Advice when to move objects to H2
+
+                           ▪ Move objects to H2 during GC
+
+                           ▪ GC propagates the label from key object to all reachable objects
+   ASPLOS 2023                                                                            7
+  Can move objects to H2 eagerly
+                            Goal: Reduce memory pressure in H1
+Framework
+
+                          ▪ Increased memory pressure before transfer hint?
+JVM
+      Regular Heap (H1)
+                          ▪ Eager transfers to H2 → decrease memory pressure in H1
+
+                          ▪ Use a high threshold to identify memory pressure
+
+                          ▪ Bypass transfer hint
+
+                          ▪ Move only a few marked objects to H2
+                             ▪ Reduce read-modify-write operations in storage
+
+
+  ASPLOS 2023                                                                        8
+ Leverage storage capacity to free objects lazily
+                                                    Goal: Reclaim dead objects without GC scans
+JVM
+Regular Heap (H1)         Second Heap (H2)
+                                                  ▪ TeraHeap organizes H2 in ﬁxed-sized regions
+                     Region 0 Region 1 Region 2
+                                                     ▪ Objects with same label in the same region
+                                                     ▪ Reclaim whole regions (bulk free)
+
+  JVM Metadata (DRAM)                             ▪ Per region DRAM metadata (avoid object access)
+               Region 0    Region 1 Region 2         ▪ Live bit → region liveness
+              Live List Live List Live List          ▪ Dependency list → cross-region references
+
+                    Region 1
+                                                  ▪ GC identiﬁes H2 live regions
+                                                     ▪ Free regions by zeroing regions metadata
+
+    ASPLOS 2023                                                                                     9
+ Preserve correctness of object liveness
+JVM                                                Goal: Track H2 to H1 references with low I/O cost
+Regular Heap (H1)       Second Heap (H2)
+                    Region 0 Region 1 Region 2
+                                                 ▪ Card table (byte array in DRAM)
+                                                    ▪ One byte per ﬁxed-size H2 segments
+                                                    ▪ Large segments to reduce card table size
+  JVM Metadata (DRAM)
+                                                 ▪ Categorize cards to scan less segments
+                        H2 Card Table
+
+                                                 ▪ Based on GC type, we scan speciﬁc segments
+
+
+
+
+    ASPLOS 2023                                                                                  10
+   Testbed
+▪ We implement TeraHeap in OpenJDK 8 (we now support OpenJDK 17)
+  ▪ Extend Parallel Scavenge garbage collector
+  ▪ Extend interpreter, C1 and C2 (JIT) compilers to support updates in H2
+
+▪ We use one servers with 2 TB NVMe SSD and 256 GB DRAM
+  ▪ Also, we evaluate TeraHeap with NVM
+
+▪ Real world applications
+  ▪ Spark with SparkBench suite
+  ▪ Giraph with Graphalytics benchmark suite
+
+▪ Limit DRAM capacity using cgroups
+ ASPLOS 2023                                                                 11
+                            TeraHeap outperforms native Spark by up to 54%
+                                    Other     Minor GC    Major GC   S/D + I/O
+                            1.0
+                                                                                 ▪ Teraheap reduces S/D overhead
+Normalized Execution Time
+
+
+
+
+                            0.75            40%          50%          54%        ▪ S/D in TeraHeap is due to shuffling
+
+                            0.50
+
+
+                            0.25
+
+
+                             0
+                                   Native TH Native TH Native TH
+                                    PageRank     Linear   Logistic
+                                              Regression Regression
+                             ASPLOS 2023                                                                                 12
+                            TeraHeap outperforms native Giraph by up to 28%
+                                         Other     Minor GC   Major GC
+                            1.0
+                                                                         ▪ Main performance improvement
+Normalized Execution Time
+
+
+
+
+                                         28%           24%         26%      ▪ Reduction of major GC (up to 50%)
+                            0.75
+                                   60%
+                                                                         ▪ Off-heap reduces heap pressure temporarily
+                            0.50                                            ▪ Giraph processes objects only on-heap
+                                                                            ▪ Increases heap pressure → Increased GC!
+                            0.25
+
+
+                             0
+                                   Native TH     Native TH Native TH
+                                    PageRank      Connected  Shortest
+                                                 Components     Path
+                             ASPLOS 2023                                                                          13
+                            TeraHeap reduces DRAM requirements
+                                            Native    TeraHeap
+
+                             1                                          ▪ Provide direct access to H2 objects
+Normalized Execution Time
+
+
+
+
+                            0.75                                        ▪ Outperforms native Spark using 4.6x less DRAM
+
+                            0.50                                        ▪ Outperforms native Giraph using 1.2x less DRAM
+                                              4.6x           1.2x
+
+                            0.25
+
+
+                            0
+                                      48 80 144 32        85 74
+                                                 DRAM (GB)
+                                   Spark - PageRank   Giraph PageRank
+                            ASPLOS 2023                                                                             14
+   Key Takeaways
+▪ Analytics frameworks deal with large datasets using S/D
+
+▪ TeraHeap provides the illusion of single managed heap
+   ▪ No S/D and no GC scans in the device heap for freeing space
+
+▪ Improves native Spark and Giraph performance by up to 54% and 28%
+
+▪ TeraHeap requires up to 4.6x less DRAM
+
+Future work
+    ▪ Eliminate hints by dynamically determining which objects to move to H2
+
+
+ ASPLOS 2023                                                                   15
+TeraHeap: Reducing Memory Pressure
+  for Managed Big Data Frameworks
+
+
+
+
+           github.com/CARV-ICS-FORTH/teraheap
+    We thankfully acknowledge the support of the European Commision projects
+               EVOLVE (GA No 825061) and Eupex (GA No 101033975)
+Iacovos G. Kolokasis is supported by the Meta Research PhD Fellowship (2022 – 2024)
+
