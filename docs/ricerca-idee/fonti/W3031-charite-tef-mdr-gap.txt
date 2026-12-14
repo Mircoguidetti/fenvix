@@ -1,0 +1,167 @@
+URL: https://tef.charite.de/services/72
+Scaricata: 2026-12-14 02:36 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Regulatory Consulting: Regulatory Roadmap/ Technical Documentation Gap Analysis | TEF-Health
+Skip to Content
+Home
+About
+About
+What is TEF?
+TEF-Health Stakeholders
+Partners and Nodes
+Hospital Network
+Robotics
+Coordination
+Advisory Board
+Roadmap
+Q&A
+Services
+Education
+Open Calls
+News & Demonstrators
+Events
+Helpdesk
+0
+Sign in
+Home
+About
+About
+What is TEF?
+TEF-Health Stakeholders
+Partners and Nodes
+Hospital Network
+Robotics
+Coordination
+Advisory Board
+Roadmap
+Q&A
+Services
+Education
+Open Calls
+News & Demonstrators
+Events
+Helpdesk
+Sign in
+Home
+Services
+Regulatory Consulting: Regulatory Roadmap/ Technical Documentation Gap Analysis
+←
+Back to services
+Service Details
+Pricing
+Operational Details
+Regulatory Consulting: Regulatory Roadmap/ Technical Documentation Gap Analysis
+Select +
+TEF-Health Service
+Consulting
+Pricing/Discount Options:
+Call #2
+Call #1
+Unique Identifier:
+70c5529a-da16-40ae-ac49-780d31e3a803
+Service Description
+IPN performs gap analysis, in order to assist the success of MD or IVD development projects, with the ultimate goal of making the devices available in the intended markets. This analysis identifies data gaps in projects, procedures, and product regulatory roadmaps, considering the regulatory requirements.
+The regulatory/market assessment gap analysis consists, among others, of the following steps: map out current policies and procedures; outline the regulatory and normative framework and determine which requirements the organization and/or project needs to meet; identify and analyze the gaps; establish concrete recommendations on how to resolve the gaps.
+Keywords:
+MDR
+Gap Analyses
+IVDR
+Service categories:
+Regulatory support › Regulatory Roadmap
+Service offering types:
+Technological Solutions & Documentation
+Ethics & Regulatory Affairs
+Business (market readiness, monitoring, feasibility, etc.)
+Conformity & Compliance (certification, audit, corrective and preventive action, documentation, gap & risk analysis, etc.)
+TEF-Health Use Case Domain:
+all
+Provider & Contact
+Provider Organisation
+Instituto Pedro Nunes Associacao Para A Inovacao E Desenvolvimento Em Ciencia E Tecnologia (IPN)
+Provider Country
+Portugal
+Ask about this service
+Billing: per hour
+Full Price
+85–150 EUR
+Reduced Price
+55–120 EUR
+Pricing Detail
+depending on seniority
+Select +
+Operational Details
+Service Inputs
+1- Device description and general information.
+2- Existing test reports (according to mandatory applicable standards)
+3- raw material technical information (if applicable)
+Service Outputs
+Execution report
+Certification Support
+CE Marking (MDR, IVDR)
+Related services
+3T MRI Human imaging data acquisition (clinical)
+Centre Hospitalier Universitaire De Rennes (CHU RENNES)
+MRI 3 Tesla (Philips Ingenia Edition X), imaging, data acquisition, clinical
+View service →
+3T MRI  Imaging data acquisition (Clinical)
+Karolinska Institutet (KI)
+Centre for Imaging Research (CIR) is a world-leading imaging centre at Karolinska Institutet in Sweden in collaboration with SciLIfeLab and RISE. It offers an exceptional and unique collection of core facilities for cutting-edge structural, functional, and metabolic in vivo multimodal imaging and endovascular/minimally invasive surgical techniques.
+The core facility, MRI Centre, aims to catalyse novel and translational research using MRI. We offer a state-of-the-art 3 Tesla GE SIGNA Premier system-wide bore gantry and high-performance XT gradients. We support all types of MRI studies in humans, ranging from small single-centre projects to large-scale international multi-centre studies. A special focus is on offering MRI suitable for multi-modal integration such as CT, PET, EEG and MEG. The KI MRI Centre also offers a full-service lab for drawing blood and investigating psychophysiology (EDA, PPG, Eye-tracking) along with standardised image post-processing and data storage facilities with cluster computing for data analysis. In this service, we offer full support in project consultation, ethical permits and module technical support.
+For more information, visit the website: https://imagingresearch.se/facilities/corefacilities/mrc
+View service →
+3T MRI  Imaging data acquisition (Pre-clinical, Large animal)
+Karolinska Institutet (KI)
+Centre for Imaging Research (CIR) is a world-leading imaging centre at Karolinska Institutet in Sweden in collaboration with SciLIfeLab and RISE. It offers an exceptional and unique collection of core facilities for cutting-edge structural, functional, and metabolic in vivo multimodal imaging and endovascular/minimally invasive surgical techniques.
+The core facilities, Karolinska Experimental Research and Imaging Centre (KERIC) and the MRI Centre, aim to catalyse novel and translatory research using MRI. At KERIC, we offer a 9.4T MRI for animals such as rabbits and small piglets (see service for small animal 9.4T MRI). A state-of-the-art 3 Tesla GE SIGNA Premier system-wide bore gantry and high-performance XT gradients are available for large animal preclinical studies. We offer specialised services for large animal models as well as ex vivo imaging and support all types of MRI studies in humans, ranging from small single-centre projects to large-scale international multi-centre studies. A special focus is on offering MRI suitable for multi-modal integration such as CT, PET, EEG and MEG. The KI MRI Centre also offers a full-service lab for drawing blood and investigating psychophysiology (EDA, PPG, Eye-tracking) along with standardised image post-processing and data storage facilities with cluster computing for data analysis. In this service, we offer full support in project consultation, ethical permits, module technical support and animal technicians.
+For more information, visit the website: https://imagingresearch.se/facilities/corefacilities/mrc
+Or  https://imagingresearch.se/facilities/corefacilities/keric
+View service →
+7T MRI Imaging data acquisition (Clinical)
+Karolinska Institutet (KI)
+Centre for Imaging Research (CIR) is a world-leading imaging centre at Karolinska Institutet in Sweden in collaboration with SciLIfeLab and RISE. It offers an exceptional and unique collection of core facilities for cutting-edge structural, functional, and metabolic in vivo multimodal imaging and endovascular/minimally invasive surgical techniques.
+The core facility, MRI Centre, aims to catalyse novel and translational research using MRI. A unique next-generation clinical 7 Tesla Siemens MAGNETOM Terra.X. equipped with an ultra-high field scanner also offers cutting-edge gradient performance (130 mT/m at 250 T/m/s), parallel transmission, as well as deep learning-based acceleration and denoising for improved image quality. Micrometre resolution in vivo for microstructural imaging and layered fMRI. We support all types of MRI studies in humans, ranging from small single-centre projects to large-scale international multi-centre studies. A special focus is on offering MRI suitable for multi-modal integration such as CT, PET, EEG and MEG. The KI MRI Centre also offers a full-service lab for drawing blood and investigating psychophysiology (EDA, PPG, Eye-tracking) along with standardised image post-processing and data storage facilities with cluster computing for data analysis. In this service, we offer full support in project consultation, ethical permits and module technical support.
+For more information, visit the website: https://imagingresearch.se/facilities/corefacilities/mrc
+View service →
+9.4T MRI Imaging data acquisition (Pre-clinical, Small animal )
+Karolinska Institutet (KI)
+Centre for Imaging Research (CIR) is a world-leading imaging centre at Karolinska Institutet in Sweden in collaboration with SciLIfeLab and RISE. It offers an exceptional and unique collection of core facilities for cutting-edge structural, functional, and metabolic in vivo multimodal imaging and endovascular/minimally invasive surgical techniques.
+The core facility Karolinska Experimental Research and Imaging Centre (KERIC), we have a preclinical 9.4T Bruker USR 94/30 MRI system. The state-of-the-art 9.4T MRI is equipped with single-mouse, single-rat, or double-mouse beds. It has three gradient bore sizes to arrange an effective inner diameter of 20cm (large animals), 12cm (medium animals) or 6cm (small animals). Methods in anatomical imaging, fMRI, Ex vivo, Pharmacological MRI and Cardiac imaging (CINE). For the mouse brain, a 4-channel phased array cry-coil drastically increased signal-to-noise. In this service, we offer full support in project consultation, ethical permits, module technical support, animal technicians and data analysis. We can host animals directly or indirectly through collaboration within KU (AKM) and other animal labs.
+For more information, visit the website: https://imagingresearch.se/facilities/corefacilities/keric
+View service →
+Access to Compound Collection
+Karolinska Institutet (KI)
+The Unit: Chemical Biology Consortium Sweden (https://www.scilifelab.se/units/cbcs/)
+The infrastructure is part of Science for Life Laboratory (SciLifeLab) which is an academic collaboration between Swedish universities (including Karolinska Institutet) and a national research infrastructure with a focus on life science.
+Chemical Biology Consortium Sweden (CBCS) is a national research infrastructure offering an extensive portfolio of services - from computational and organic chemistry to phenotypic small molecule screens in cells and model organisms, cell painting and functional precision medicine. The mission of CBCS is to provide a state-of-the-art platform and expertise for the generation of high-quality bioactive chemical tools (small organic molecules) for applications within life science research in general and with the ultimate goal to explore complex biology.
+Our units comprise compound handling labs (hosting the SciLifeLab Compound Collection of ca 350,000 molecules), screening labs (microtiter format liquid handling robotics and a wide range of plate readers), and chemistry labs (equipment and instrumentation for organic chemistry synthesis and analysis).
+The service: Access to compound collection
+https://www.cbcs.se/the-compound-collection
+The Scilifelab Compound Collection is managed by the Compound Center at CBCS KI, and is based on donations of high-quality sets from the pharmaceutical industry (Biovitrum, Karobio, Orexo/Biolipox, KDev) and has been developed and expanded with compounds from various commercial compound vendors.
+The compounds can be readily available in assay-ready plates through acoustic nano-litre scale liquid dispensing or in 96-tube racks; compounds are stored at 10mM concentration in DMSO solution at - 20 °C under humidity control.
+We provide:
+o	Management, storage, and processing of solids and liquids.
+o	Compound delivery and interface with key customers.
+o	Performance of instruments and automation that support these operations.
+o	Analytical techniques used for quality assurance.
+o	Sample informatics, including registration and compound quality data.
+View service →
+Co-funded by
+Grant Agreement No 101100700
+Imprint
+Disclaimer
+Privacy Policy
+Internal
+© TEF-Health.
+All rights reserved.
+The content on this website, including text, graphics, and images, is protected by copyright and other intellectual property laws. The information on this site/platform is provided for general purposes only and is non-binding, tentative, and subject
+to change.
+Accessibility
+Text size
+−
+100%
++
+High contrast
+Reduce motion
+Highlight links & spacing
+Reset all

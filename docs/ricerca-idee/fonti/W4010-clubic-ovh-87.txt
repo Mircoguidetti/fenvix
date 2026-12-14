@@ -1,0 +1,277 @@
+URL: https://clubic.com/actualite-625477-le-boom-de-l-ia-fait-grimper-les-prix-d-ovhcloud-jusqu-a-87.html
+Scaricata: 2026-12-14 02:36 UTC
+HTTP: 200 text/html; charset=utf-8 
+---
+Le boom de l'IA fait grimper les prix d'OVHcloud jusqu'à 87 %
+Menu
+Actus
+Tests
+Guides
+Tutos
+Bons Plans
+Télécharger
+Comparer
+Awards 2026
+Cybersécurité
+Intelligence artificielle
+Logiciels & services
+PC & Gaming
+Mobile & Telecom
+TV & Audio
+Maison connectée
+Cyber Pro by
+Mode sombre
+Explorez Clubic
+Actus
+Tests
+Guides
+Tutos
+Bons Plans
+Télécharger
+Comparer
+Toutes les rubriques
+Top Cybersécurité
+Meilleur VPN
+VPN gratuit
+VPN gratuit iphone
+VPN gratuit android
+Meilleur antivirus
+Antivirus gratuit
+Antivirus Mac
+Top Services en ligne
+Meilleur forfait mobile
+Meilleur forfait esim
+Meilleur hébergeur Web
+Hébergeur web gratuit
+Meilleur stockage en ligne
+Stockage en ligne gratuit
+Top Logiciels
+Meilleur navigateur web
+Meilleure boîte mail gratuite
+Meilleur logiciel de retouche photo
+Meilleur logiciel de montage vidéo
+Meilleur logiciel PDF
+Meilleur logiciel de capture d'écran
+Meilleur logiciel de récupération de données
+Meilleur logiciel de nettoyage de PC
+Meilleur logiciel de facturation
+À découvrir
+Cybersécurité
+Intelligence artificielle
+Logiciels & services
+PC & Gaming
+Mobile & Telecom
+TV & Audio
+Maison connectée
+Cyber Pro by
+Awards 2026
+Suivez-nous
+Facebook
+X
+YouTube
+LinkedIn
+Instagram
+TikTok
+Que recherchez-vous ?
+Articles, tests, comparatifs et logiciels.
+Rechercher
+Accès rapides
+VPN
+Smartphones
+Intelligence artificielle
+Logiciels
+Entrée pour rechercher · Échap pour fermer · ⌘K / Ctrl+K pour ouvrir
+Awards 2026
+Meilleur VPN
+Meilleur antivirus
+Meilleur forfait esim
+Meilleur forfait mobile
+Meilleure box internet
+Accueil
+Intelligence artificielle
+Le boom de l'IA fait grimper les prix d'OVHcloud jusqu'à 87 %
+Par
+Mélina Loupia
+Journaliste rédactrice, spécialiste tech et cybersécurité
+Publié le
+16 août 2026 à 11h15
+Suivez-nous
+Favoris Google
+WhatsApp
+Partager sur Facebook
+Partager sur X
+Partager sur LinkedIn
+Commenter
+0
+OVHcloud a annoncé une hausse de ses tarifs sur les serveurs neufs à compter de septembre, avec une progression moyenne de 51 % sur sa dernière génération et de 87 % sur sa gamme Game. Selon Octave Klaba, fondateur et directeur général de l’hébergeur, cette révision est consécutive à l’explosion du coût des composants mémoire que réclame l’IA.
+Le boom de l'IA fait grimper les prix d'OVHcloud jusqu'à 87 % - ©Robert Way / Shutterstock
+Octave Klaba a publié la nouvelle grille tarifaire du troisième trimestre pour les
+offres Baremetal
+et Public Cloud
+d’OVHcloud
+sur son compte
+X.com
+. Les tarifs des gammes d’entrée, Kimsufi, So You Start et Rise, ne bougent pas.
+Les options mémoire et stockage sont revues depuis le 1
+er
+juillet, pour les nouvelles commandes, et les nouvelles configurations de serveurs à compter du 1
+er
+septembre. Pour le matériel déjà en production, sur les gammes Advance, Game, Scale et High Grade, ce sera à compter du 1
+er
+octobre. Sur la gamme Game, la génération 2026 subit une hausse de 87 %, celle de 2024 aucune.
+En moyenne, tous types de serveurs confondus, la génération 2026 augmente de 51 %, la génération 2024 de 28 %. Sur la boutique américaine, l’entrée de gamme Game démarre à 309 euros, soit 357 dollars.
+Avast Antivirus
+Sponsorisé
+Les meilleurs produits tech de 2026 par la rédaction Clubic
+Après une année de tests, la rédaction a tranché. Retrouvez les lauréats et les raisons de nos choix, catégorie par catégorie.
+Découvrir le palmarès
+Sponsorisé
+OVHcloud répercute moins que son vrai surcoût de mémoire
+OVHcloud avait
+gonflé ses tarifs au printemps
+, en resserrant ses commandes mois par mois sur douze mois, sans garantie sur le prix d’achat futur ni sur la demande réelle de ses clients. Sur les options déjà installées, chez les clients existants, OVHcloud applique un barème réduit. La RAM augmente de 20 % pour la génération 2024 et de 40 % pour la génération 2026, quand un report intégral du surcoût aurait exigé 127 %. Les disques affichent une évolution comparable, 10 % et 15 % au lieu de 89 %. «
+Un client déjà équipé aura donc une hausse de 3 à 6 fois plus faible que pour une nouvelle commande
+», écrit Octave Klaba sur X.
+...
+Mais chez OVHcloud même, le prix d’achat progresse bien plus vite. Selon
+The Register
+, Octave Klaba indique que le coût de la RAM pour l’entreprise a été multiplié par six sur l’année écoulée jusqu’à juin, le sera par neuf en septembre, et pourrait l’être par douze en 2027. Le prix du NVMe a été multiplié par sept, celui des disques durs par 3,5. Les processeurs, cartes mères et cartes réseau coûtent de 15 à 20 % plus cher.
+Pour les clients déjà engagés, rien ne change ; leur contrat en cours n’est20 % pas concerné par la nouvelle grille. Pour figer un tarif dans la durée, OVHcloud propose un engagement de 12, 24 ou 48 mois avec paiement d’avance, à souscrire avant le 1er octobre pour un serveur déjà en production. Selon Octave Klaba, l’écart avec la concurrence se resserre sans disparaître. D’un rapport de un à trois, OVHcloud passe à un rapport de un à deux, à condition que les autres hébergeurs n’augmentent pas eux-mêmes leurs tarifs.
+OVHCloud
+OVHCloud
+OVHCloud
+money_off
+Remboursement 30 jours
+security
+Certificat SSL inclus
+install_desktop
+Compatible WordPress
+8
+/ 10
+8
+/
+10
+Voir l'offre
+Toute l’industrie du cloud sous la même pression mémoire
+La hausse chez OVHcloud n’est pas un cas isolé. Pour le premier trimestre, la société d’analyse taïwanaise TrendForce
+prévoyait des hausses de 105 à 110 % sur la DRAM
+destinée aux ordinateurs et de 55 à 60 % sur la mémoire NAND. Les prix de la RAM avaient déjà quadruplé depuis juillet 2025, selon des relevés allemands. Les fabricants sont unanimes, les centres de données consacrés à l’intelligence artificielle absorbent une part croissante de leur production, et aucun fabricant n’anticipe d’amélioration avant 2028.
+En parallèle,
+The Register
+a interrogé le fondateur d’un fournisseur de services managés de taille moyenne. Il s’attend à des annonces similaires chez Azure et AWS. La plupart des hébergeurs revendent une capacité louée à des tiers. OVHcloud construit et possède ses propres serveurs, un choix industriel peu courant, et s’expose de ce fait plus directement au prix des composants.
+Nikkei Asia prévoit, de son côté,
+une pénurie prolongée jusqu’en 2027 environ, avec seulement 60 % de la demande en puces mémoire satisfaite
+sur la période. Les fabricants prévoient une hausse de capacité de 12 % par an, mais ne l’atteignent qu’à hauteur de 7,5 %. Samsung, SK Hynix et Micron dominent ce marché ; le chinois YMTC pourrait combler une partie de l’écart. Selon The Register, un retour à des prix normaux n'est espéré qu'en 2029.
+À découvrir
+Meilleur hébergeur web, le comparatif en 2026
+Comparatifs services
+Cloud Gaming
+Logiciels & services
+Intelligence artificielle
+Actus
+Comparer
+Clubic Awards 2026 - Prix de la rédaction
+Vidéos
+Voir tout
+Le vrai secret des touches * et # du téléphone !
+Fin de la 2G au 15 décembre :vérifiez votre mobile
+Texte IA réécrit par une IA : indétectable ?
+Siri AI : sur Mac mais pas iPhone ?
+La RTX 6060 pourrait n'arriver qu'en 2029
+Cet IA coûte deux fois moins cher que ChatGPT
+Pourquoi Siri AI boude mais pas ChatGPT ?
+Pourquoi votre IA vous désobéit ?
+Le Pixel 11 512 Go sous les 700 euros !
+Black Friday : protégez-vous avec Norton !
+Inscrivez-vous à notre newsletter quotidienne
+Je m'inscris !
+3 offres VPN à ne pas rater !
+CyberGhost (2,63€/mois)
+Voir l'offre
+Proton VPN (2,99€/mois)
+Voir l'offre
+ExpressVPN (2,99€/mois)
+Voir l'offre
+Les tendances
+Awards 2026
+Meilleur VPN
+Meilleur antivirus
+Meilleur forfait esim
+Meilleur forfait mobile
+Meilleure box internet
+Sur le même sujet
+Les lecteurs réagissent aussi à ces actualités.
+À lire sur Clubic
+J'ai laissé Muse, l'IA de Meta, gérer ma semaine : il a tout bien fait, sauf me rassurer
+max6
+13 déc.
+Commentaire populaire
+Vous avez donc tellement perdu de neurones que vous n’êtes même plus capable de gérer le quotidien. L’avenir s’annonce bien sombre.
+5
+5
+9
+commentaires
+À lire sur Clubic
+Selon OpenAI, préparer une cafetière consomme autant d’électricité que 40 requêtes moyennes sur ChatGPT
+soaf78
+11 déc.
+Commentaire populaire
+Je vais me faire un bon bol de requêtes tous les matins, ça va bien me réveiller… Selon l’industrie du tabac, fumer était même bénéfique pour la santé jusque dans les années 70, selon leurs études… (avec la fameuse T-zone) Donc OpenAI fait une étude obscure de son IA, et ne compte que l’électricité et l’eau nécessaire au calcul… Exit l’entrainement (en continu), exit les couts energétiques et environnementaux des processeurs, de la ram et des serveurs, bref ils en oublient plus de la moitié et font des comparaisons bancales. Il y a de nombreuses ACV (analyse du cycle de vie) sur les ia qui sont disponibles et les résultats quand les études sont indépendantes sont (oh surprise) bien moins favorables. Un peu de lecture : https://www.greenit.fr/2026/09/30/ia-des-impacts-insoutenables-multiplies-par-7-dici-2030/ @clubic, un article un peu plus critique n’aurait fait de mal à personne
+3
+3
+4
+commentaires
+À lire sur Clubic
+SpaceX : pour mettre fin aux nuisances sonores de ses data centers, la société d'Elon Musk veut construire... un mur
+claucour
+12 déc.
+Commentaire populaire
+Eh oui! Un mur arrête le bruit, pourquoi en construirons le long des autoroutes ?
+1
+1
+6
+commentaires
+À lire sur Clubic
+Emmanuel Macron appelle les Européens à soutenir Mistral AI
+Squeak
+11 déc.
+Commentaire populaire
+Oui ça a bel et bien eu lieu et des articles parlent d’une dégringolade de l’équivalent de 480 milliards de dollars. https://www.7sur7.be/economie/en-chine-la-bulle-ia-se-fissure-deja~a0667c43/?referrer=https%3A%2F%2Fwww.google.com%2F Les gens ont été encouragés par l’état lui-même à investir dans toutes ces startups d’IA et il y a bel et bien eu des pertes. D’où le fait que si des politiques en Europe commencent à vouloir inciter les gens à investir dans l’IA, alors que ces technologies ne sont toujours pas considérées comme massivement rentables, on pourrait avoir des soucis.
+1
+1
+7
+commentaires
+À lire sur Clubic
+Un Ukrainien a codé avec Claude Code un jeu où vous défendez Kiev contre les drones russes
+Blackalf
+14 déc.
+Commentaire populaire
+Squeak: Un jeu orienté politiquement et qui en plus serait payant? Et selon toi, que sont les Call of duty, ainsi d’ailleurs que la grande majorité des fps ?
+0
+2
+commentaires
+Voir toutes les discussions
+Actus
+Vidéos
+Partager
+Réagir
+Abonnez-vous à notre newsletter !
+Recevez un résumé quotidien de l'actu technologique.
+S'inscrire
+Indépendance, transparence et expertise
+Clubic est un média de recommandation de produits 100% indépendant. Chaque jour, nos experts testent et comparent des produits et services technologiques pour vous informer et vous aider à consommer intelligemment.
+À propos
+Nous contacter
+Référencer un logiciel
+Marques tech
+Événements tech
+Archives
+RSS
+© CLUBIC SAS 2026
+Infos légales
+Confidentialité
+CGU
+CGV
+Modération
+Politique cookie
+Gestion des cookies

@@ -1,0 +1,4 @@
+URL: https://statistica.cultura.gov.it/wp-content/uploads/2025/07/SA_TAVOLA7_2023.pdf
+Scaricata: 2026-12-14 02:35 UTC
+HTTP: 000 curl: (35) Recv failure: Connection reset by peer
+---

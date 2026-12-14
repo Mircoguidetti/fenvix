@@ -1,0 +1,4 @@
+phi=5%: mesi con soglia del mese prima SFORATA 226/440 = 51%; sforo mediano oltre la soglia 2.7% ; disaccordi tra i due modi: 0
+   EMS senza previsione (soglia iniziale = ottimo del mese prima): taglio del picco mensile ottenuto = mediana 83% (media 67%, p10 0%) di quello della simulazione U1 che conosce il mese intero
+phi=10%: mesi con soglia del mese prima SFORATA 213/440 = 48%; sforo mediano oltre la soglia 2.3% ; disaccordi tra i due modi: 0
+   EMS senza previsione (soglia iniziale = ottimo del mese prima): taglio del picco mensile ottenuto = mediana 68% (media 62%, p10 19%) di quello della simulazione U1 che conosce il mese intero

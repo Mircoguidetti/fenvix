@@ -30,7 +30,7 @@ Confronto automatico `S3_pareggio_D_confronto.py`: 28 pareggi (scarto massimo 0,
 **Giro 4:** `S3_pareggio_D` con due colonne in più (X = 41 e 54,6 µs, TCP del kernel in VM) e la tabella 3 (caso
 "rallentamento ammesso fisso", rilievo G3-M2): confronto 28 pareggi (0,05 µs), 780 celle (4 GB), tabella 3 con
 4 K' (0,0 punti), 20 righe di (A) e 80 celle del pool (3 GB). Nuovo `calcoli/S3_fluidmem_vm.py` / `.awk` (formula
-contro simulazione + scansione): dalle medie in VM di R8001 al page fault remoto e a X; scarto massimo circa 1 µs.
+contro simulazione + scansione): dalle medie in VM di R8001 al page fault remoto e a X; scarto massimo 1,5 µs.
 
 Legenda: [fonte: ID r.N] = letto da me nel file, riga N; "numero del venditore" = dato di chi vende o di un
 iperscalatore che parla di sé; [deduzione] = ragionamento mio; "non verificato" = non ho trovato la prova.

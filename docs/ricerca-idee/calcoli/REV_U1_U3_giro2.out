@@ -1,0 +1,14 @@
+1) crescita/bolletta per kW:
+   gestori 60                 60.0 EUR/kW/anno -> 0.85 volte la bolletta
+   batteria con sussidio     187.5 EUR/kW/anno -> 2.67 volte la bolletta
+   batteria 312,5            312.5 EUR/kW/anno -> 4.44 volte la bolletta
+   batteria 500              500.0 EUR/kW/anno -> 7.11 volte la bolletta
+2) metodo A con r_nat=0.856, delta=5.0%: tariffa 4,755 EUR/hub/anno (B phi 5%: 4.702)
+2) metodo A con r_nat=0.856, delta=5.2%: tariffa 4,946 EUR/hub/anno (B phi 5%: 4.702)
+2) metodo A con r_nat=0.826, delta=5.2%: tariffa 4,772 EUR/hub/anno (B phi 5%: 4.702)
+3) fee x500 0.60-0.81 M EUR -> con meta' degli hub in GTO 0.30-0.41 M EUR
+3) fee x500 0.59-1.06 M EUR -> con meta' degli hub in GTO 0.29-0.53 M EUR
+4) Corbado login passkey su tutti i login: 30%-72%; fai-da-te 0.25%-1.00%
+   punti in piu' 29.0 -> nostro 20% a 1 M OTP/mese, base B: 8,867 $/anno (U3 v2 usa 50-85 punti: 15.288-25.990)
+   punti in piu' 71.8 -> nostro 20% a 1 M OTP/mese, base B: 21,938 $/anno (U3 v2 usa 50-85 punti: 15.288-25.990)
+5) costo A con sovrapprezzi 0.0627 $; A/B = 4.92 (U3: 0,0583/0,0127 = 4.58)
